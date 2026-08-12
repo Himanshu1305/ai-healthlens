@@ -42,7 +42,14 @@ _Night 1 (2026-08-12):_
 
 ## Numbered lessons
 
-_(empty — populated from real failures as they occur)_
+1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
+   the caller's role (service_role vs authenticated) must be **SECURITY INVOKER**
+   (the default). Under `SECURITY DEFINER`, `current_user` becomes the function
+   owner (`postgres`), so a role-allowlist check silently always passes.
+   Caught by `verify-rls` N3 (own-plan update wasn't blocked). Fix: drop
+   `security definer` from `guard_premium_columns`. Functions that read
+   `auth.uid()` (e.g. `owns_report`) are unaffected — `auth.uid()` reads the JWT
+   claim regardless of the security context.
 
 ## Runbook
 
@@ -85,5 +92,8 @@ usdvisionai@gmail.com).
 
 ## Open items
 
-_(populated during the night — failures logged after 5 fix attempts, pending
-credentials, pending resource provisioning, etc.)_
+- **Cloudflare bindings pending provisioning.** `wrangler.toml` declares KV
+  (incremental cache), R2, and Queue `report-pipeline` as commented placeholders.
+  KV is free to create; R2 + Queues need the paid Workers plan. The base worker
+  is deployed without them. Provision → uncomment → wire in `open-next.config.ts`.
+- No test failures logged (Phases 1–2 gates all green).
