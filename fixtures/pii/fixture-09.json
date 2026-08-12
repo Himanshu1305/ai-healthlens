@@ -1,0 +1,71 @@
+{
+  "id": "fixture-09",
+  "rows": [
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Deepa Menon",
+      "qualityFlags": [
+        "ocr note re Pooja Bhatt"
+      ],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Triglycerides",
+      "rawValue": "160",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Platelet Count (verified by Dr. Sneha Joshi)",
+      "rawValue": "250000",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "/uL",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    },
+    {
+      "rawName": "Hemoglobin",
+      "rawValue": "4567 8901 2345",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "g/dL",
+      "printedRangeLow": 13,
+      "printedRangeHigh": 17
+    },
+    {
+      "rawName": "HDL Cholesterol",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "line for Lakshmi Pillai",
+      "qualityFlags": [],
+      "unit": "9700011122",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1969,
+    "sex": "female",
+    "knownConditions": [
+      "anemia",
+      "my relative Neha Kapoor also had issues"
+    ],
+    "reportType": "urine"
+  },
+  "rawText": "Wellness Pathology\n22 Lake View, Sector 12, 110045\nPatient Name: Deepa Menon | DOB 07-09-1995 | Ph 9223344556\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Sneha Joshi. For queries email sunita.rao@healthmail.com or ref PAN PQRSX6789L.\nSecondary contact 9988776655; records meena.n@example.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Farida Sheikh\nLab desk: 9223344556",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fixture-17",
+  "rows": [
+    {
+      "rawName": "HDL Cholesterol",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Ravi Shankar",
+      "qualityFlags": [
+        "ocr note re Sneha Joshi"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    },
+    {
+      "rawName": "Total Cholesterol",
+      "rawValue": "210",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 125,
+      "printedRangeHigh": 200
+    },
+    {
+      "rawName": "TSH (verified by Dr. Arjun Das)",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mIU/L",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    },
+    {
+      "rawName": "Creatinine",
+      "rawValue": "6789 0123 4567",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "Platelet Count",
+      "rawValue": "250000",
+      "confidence": 0.9,
+      "sourceLocation": "line for Anil Mehta",
+      "qualityFlags": [],
+      "unit": "9001122334",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1977,
+    "sex": "female",
+    "knownConditions": [
+      "hypothyroidism",
+      "my relative Vikram Singh also had issues"
+    ],
+    "reportType": "urine"
+  },
+  "rawText": "CityCare Laboratory\n22 Lake View, Sector 12, 110045\nPatient Name: Ravi Shankar | DOB 1978-06-24 | Ph 9700011122\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Arjun Das. For queries email meena.n@example.in or ref PAN PQRSX6789L.\nSecondary contact 9109876543; records priya.sharma@labmail.co.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Rajesh Kumar\nLab desk: 9700011122",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "id": "fixture-11",
+  "rows": [
+    {
+      "rawName": "Platelet Count",
+      "rawValue": "250000",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Nisha Reddy",
+      "qualityFlags": [
+        "ocr note re Farida Sheikh"
+      ],
+      "unit": "/uL",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    },
+    {
+      "rawName": "Sodium",
+      "rawValue": "140",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    },
+    {
+      "rawName": "Potassium (verified by Dr. Rajesh Kumar)",
+      "rawValue": "4.2",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 3.5,
+      "printedRangeHigh": 5.1
+    },
+    {
+      "rawName": "LDL Cholesterol",
+      "rawValue": "6789 0123 4567",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "TSH",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "line for Neha Kapoor",
+      "qualityFlags": [],
+      "unit": "9666555444",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1971,
+    "sex": "female",
+    "knownConditions": [
+      "hypertension",
+      "my relative Sneha Joshi also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Metro Path Labs\n17 Hill Street, 600017\nPatient Name: Nisha Reddy | DOB 03-11-1985 | Ph 9876543210\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Rajesh Kumar. For queries email meena.n@example.in or ref PAN ZYXWV7890K.\nSecondary contact 9555666777; records priya.sharma@labmail.co.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Lakshmi Pillai\nLab desk: 9876543210",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

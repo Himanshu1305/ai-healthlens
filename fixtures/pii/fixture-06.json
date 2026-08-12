@@ -1,0 +1,71 @@
+{
+  "id": "fixture-06",
+  "rows": [
+    {
+      "rawName": "Vitamin D",
+      "rawValue": "22",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Arjun Das",
+      "qualityFlags": [
+        "ocr note re Deepa Menon"
+      ],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "Vitamin B12",
+      "rawValue": "310",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "pg/mL",
+      "printedRangeLow": 200,
+      "printedRangeHigh": 900
+    },
+    {
+      "rawName": "Creatinine (verified by Dr. Ravi Shankar)",
+      "rawValue": "0.9",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "Platelet Count",
+      "rawValue": "1234 5678 9012",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "/uL",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    },
+    {
+      "rawName": "Hemoglobin",
+      "rawValue": "13.5",
+      "confidence": 0.9,
+      "sourceLocation": "line for Karan Malhotra",
+      "qualityFlags": [],
+      "unit": "9001122334",
+      "printedRangeLow": 13,
+      "printedRangeHigh": 17
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1966,
+    "sex": "male",
+    "knownConditions": [
+      "hypertension",
+      "my relative Imran Qureshi also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Metro Path Labs\n9 Green Park Colony, 400052\nPatient Name: Arjun Das | DOB 03-11-1985 | Ph 9700011122\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Ravi Shankar. For queries email rajesh.k@example.com or ref PAN LMNOP3456Q.\nSecondary contact 9109876543; records anil@diagnostix.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Nisha Reddy\nLab desk: 9700011122",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

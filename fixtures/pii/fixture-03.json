@@ -1,0 +1,71 @@
+{
+  "id": "fixture-03",
+  "rows": [
+    {
+      "rawName": "HDL Cholesterol",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Sunita Rao",
+      "qualityFlags": [
+        "ocr note re Arjun Das"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    },
+    {
+      "rawName": "Total Cholesterol",
+      "rawValue": "210",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 125,
+      "printedRangeHigh": 200
+    },
+    {
+      "rawName": "TSH (verified by Dr. Farida Sheikh)",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mIU/L",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    },
+    {
+      "rawName": "Creatinine",
+      "rawValue": "4567 8901 2345",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "Platelet Count",
+      "rawValue": "250000",
+      "confidence": 0.9,
+      "sourceLocation": "line for Sanjay Verma",
+      "qualityFlags": [],
+      "unit": "9876543210",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1963,
+    "sex": "female",
+    "knownConditions": [
+      "high cholesterol",
+      "my relative Pooja Bhatt also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Prime Health Diagnostics\n17 Hill Street, 600017\nPatient Name: Sunita Rao | DOB 28/02/1972 | Ph 9001122334\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Farida Sheikh. For queries email sunita.rao@healthmail.com or ref PAN ZYXWV7890K.\nSecondary contact 9345678901; records meena.n@example.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Ramesh Gupta\nLab desk: 9001122334",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

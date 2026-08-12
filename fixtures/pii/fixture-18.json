@@ -1,0 +1,71 @@
+{
+  "id": "fixture-18",
+  "rows": [
+    {
+      "rawName": "Total Cholesterol",
+      "rawValue": "210",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Neha Kapoor",
+      "qualityFlags": [
+        "ocr note re Manish Yadav"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 125,
+      "printedRangeHigh": 200
+    },
+    {
+      "rawName": "TSH",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mIU/L",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    },
+    {
+      "rawName": "Vitamin D (verified by Dr. Kavita Iyer)",
+      "rawValue": "22",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HbA1c",
+      "rawValue": "1234 5678 9012",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Sodium",
+      "rawValue": "140",
+      "confidence": 0.9,
+      "sourceLocation": "line for Sunita Rao",
+      "qualityFlags": [],
+      "unit": "9555666777",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1978,
+    "sex": "male",
+    "knownConditions": [
+      "high cholesterol",
+      "my relative Meena Nair also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Prime Health Diagnostics\n9 Green Park Colony, 400052\nPatient Name: Neha Kapoor | DOB 28/02/1972 | Ph 9345678901\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Kavita Iyer. For queries email rajesh.k@example.com or ref PAN LMNOP3456Q.\nSecondary contact 9876543210; records anil@diagnostix.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Priya Sharma\nLab desk: 9345678901",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

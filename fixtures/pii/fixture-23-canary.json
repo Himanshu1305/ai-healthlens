@@ -1,0 +1,71 @@
+{
+  "id": "fixture-23-canary",
+  "rows": [
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Priya Sharma",
+      "qualityFlags": [
+        "ocr note re Vikram Singh"
+      ],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Triglycerides",
+      "rawValue": "160",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Platelet Count (verified by Dr. Pooja Bhatt)",
+      "rawValue": "250000",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "/uL",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    },
+    {
+      "rawName": "Hemoglobin",
+      "rawValue": "6789 0123 4567",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "g/dL",
+      "printedRangeLow": 13,
+      "printedRangeHigh": 17
+    },
+    {
+      "rawName": "HDL Cholesterol",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "line for Ramesh Gupta",
+      "qualityFlags": [],
+      "unit": "9223344556",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1983,
+    "sex": "female",
+    "knownConditions": [
+      "high cholesterol",
+      "my relative Sanjay Verma also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Prime Health Diagnostics\n17 Hill Street, 600017\nPatient Name: Priya Sharma | DOB 28/02/1972 | Ph 9123456780\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Pooja Bhatt. For queries email meena.n@example.in or ref PAN ZYXWV7890K.\nSecondary contact 9812345678; records priya.sharma@labmail.co.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Arjun Das\nLab desk: 9123456780",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

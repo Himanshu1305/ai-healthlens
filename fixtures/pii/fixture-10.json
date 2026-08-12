@@ -1,0 +1,71 @@
+{
+  "id": "fixture-10",
+  "rows": [
+    {
+      "rawName": "Triglycerides",
+      "rawValue": "160",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Sanjay Verma",
+      "qualityFlags": [
+        "ocr note re Karan Malhotra"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Platelet Count",
+      "rawValue": "250000",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "/uL",
+      "printedRangeLow": 150000,
+      "printedRangeHigh": 410000
+    },
+    {
+      "rawName": "Sodium (verified by Dr. Manish Yadav)",
+      "rawValue": "140",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    },
+    {
+      "rawName": "Fasting Glucose",
+      "rawValue": "5678 9012 3456",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 70,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "Total Cholesterol",
+      "rawValue": "210",
+      "confidence": 0.9,
+      "sourceLocation": "line for Ravi Shankar",
+      "qualityFlags": [],
+      "unit": "9345678901",
+      "printedRangeLow": 125,
+      "printedRangeHigh": 200
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1970,
+    "sex": "male",
+    "knownConditions": [
+      "diabetes",
+      "my relative Ajay Bose also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Sunrise Diagnostics Center\n9 Green Park Colony, 400052\nPatient Name: Sanjay Verma | DOB 12/05/1990 | Ph 9109876543\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Manish Yadav. For queries email vikram@pathlab.org or ref PAN LMNOP3456Q.\nSecondary contact 9001122334; records rajesh.k@example.com.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Imran Qureshi\nLab desk: 9109876543",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

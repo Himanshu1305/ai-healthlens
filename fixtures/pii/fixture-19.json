@@ -1,0 +1,71 @@
+{
+  "id": "fixture-19",
+  "rows": [
+    {
+      "rawName": "TSH",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Ajay Bose",
+      "qualityFlags": [
+        "ocr note re Rajesh Kumar"
+      ],
+      "unit": "mIU/L",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    },
+    {
+      "rawName": "Vitamin D",
+      "rawValue": "22",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "Vitamin B12 (verified by Dr. Ramesh Gupta)",
+      "rawValue": "310",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "pg/mL",
+      "printedRangeLow": 200,
+      "printedRangeHigh": 900
+    },
+    {
+      "rawName": "Triglycerides",
+      "rawValue": "2345 6789 0123",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Potassium",
+      "rawValue": "4.2",
+      "confidence": 0.9,
+      "sourceLocation": "line for Vikram Singh",
+      "qualityFlags": [],
+      "unit": "9812345678",
+      "printedRangeLow": 3.5,
+      "printedRangeHigh": 5.1
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1979,
+    "sex": "female",
+    "knownConditions": [
+      "anemia",
+      "my relative Arjun Das also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Wellness Pathology\n17 Hill Street, 600017\nPatient Name: Ajay Bose | DOB 07-09-1995 | Ph 9666555444\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Ramesh Gupta. For queries email priya.sharma@labmail.co or ref PAN ZYXWV7890K.\nSecondary contact 9123456780; records sunita.rao@healthmail.com.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Anil Mehta\nLab desk: 9666555444",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

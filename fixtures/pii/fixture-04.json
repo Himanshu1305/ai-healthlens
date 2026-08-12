@@ -1,0 +1,71 @@
+{
+  "id": "fixture-04",
+  "rows": [
+    {
+      "rawName": "Total Cholesterol",
+      "rawValue": "210",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Vikram Singh",
+      "qualityFlags": [
+        "ocr note re Kavita Iyer"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 125,
+      "printedRangeHigh": 200
+    },
+    {
+      "rawName": "TSH",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mIU/L",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    },
+    {
+      "rawName": "Vitamin D (verified by Dr. Imran Qureshi)",
+      "rawValue": "22",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5678 9012 3456",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Sodium",
+      "rawValue": "140",
+      "confidence": 0.9,
+      "sourceLocation": "line for Nisha Reddy",
+      "qualityFlags": [],
+      "unit": "9123456780",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1964,
+    "sex": "male",
+    "knownConditions": [
+      "anemia",
+      "my relative Karan Malhotra also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Wellness Pathology\nFlat 4B, MG Road, 560001\nPatient Name: Vikram Singh | DOB 07-09-1995 | Ph 9555666777\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Imran Qureshi. For queries email vikram@pathlab.org or ref PAN ABCDE1234F.\nSecondary contact 9666555444; records rajesh.k@example.com.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Deepa Menon\nLab desk: 9555666777",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

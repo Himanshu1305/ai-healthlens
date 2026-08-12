@@ -1,0 +1,71 @@
+{
+  "id": "fixture-01",
+  "rows": [
+    {
+      "rawName": "Fasting Glucose",
+      "rawValue": "98",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Priya Sharma",
+      "qualityFlags": [
+        "ocr note re Vikram Singh"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 70,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "LDL Cholesterol",
+      "rawValue": "150",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HDL Cholesterol (verified by Dr. Pooja Bhatt)",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    },
+    {
+      "rawName": "Vitamin D",
+      "rawValue": "2345 6789 0123",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "line for Ramesh Gupta",
+      "qualityFlags": [],
+      "unit": "9223344556",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1961,
+    "sex": "female",
+    "knownConditions": [
+      "hypertension",
+      "my relative Sanjay Verma also had issues"
+    ],
+    "reportType": "urine"
+  },
+  "rawText": "Metro Path Labs\n22 Lake View, Sector 12, 110045\nPatient Name: Priya Sharma | DOB 03-11-1985 | Ph 9123456780\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Pooja Bhatt. For queries email priya.sharma@labmail.co or ref PAN PQRSX6789L.\nSecondary contact 9812345678; records sunita.rao@healthmail.com.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Arjun Das\nLab desk: 9123456780",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

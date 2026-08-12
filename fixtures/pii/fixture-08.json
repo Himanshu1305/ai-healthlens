@@ -1,0 +1,71 @@
+{
+  "id": "fixture-08",
+  "rows": [
+    {
+      "rawName": "Creatinine",
+      "rawValue": "0.9",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Ramesh Gupta",
+      "qualityFlags": [
+        "ocr note re Nisha Reddy"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Triglycerides (verified by Dr. Ajay Bose)",
+      "rawValue": "160",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Potassium",
+      "rawValue": "3456 7890 1234",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 3.5,
+      "printedRangeHigh": 5.1
+    },
+    {
+      "rawName": "LDL Cholesterol",
+      "rawValue": "150",
+      "confidence": 0.9,
+      "sourceLocation": "line for Imran Qureshi",
+      "qualityFlags": [],
+      "unit": "9812345678",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 100
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1968,
+    "sex": "male",
+    "knownConditions": [
+      "high cholesterol",
+      "my relative Ravi Shankar also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Prime Health Diagnostics\nFlat 4B, MG Road, 560001\nPatient Name: Ramesh Gupta | DOB 28/02/1972 | Ph 9666555444\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Ajay Bose. For queries email anil@diagnostix.in or ref PAN ABCDE1234F.\nSecondary contact 9123456780; records vikram@pathlab.org.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Karan Malhotra\nLab desk: 9666555444",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

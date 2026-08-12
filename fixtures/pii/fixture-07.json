@@ -1,0 +1,71 @@
+{
+  "id": "fixture-07",
+  "rows": [
+    {
+      "rawName": "Vitamin B12",
+      "rawValue": "310",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Kavita Iyer",
+      "qualityFlags": [
+        "ocr note re Sanjay Verma"
+      ],
+      "unit": "pg/mL",
+      "printedRangeLow": 200,
+      "printedRangeHigh": 900
+    },
+    {
+      "rawName": "Creatinine",
+      "rawValue": "0.9",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "HbA1c (verified by Dr. Neha Kapoor)",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Sodium",
+      "rawValue": "2345 6789 0123",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    },
+    {
+      "rawName": "Fasting Glucose",
+      "rawValue": "98",
+      "confidence": 0.9,
+      "sourceLocation": "line for Farida Sheikh",
+      "qualityFlags": [],
+      "unit": "9555666777",
+      "printedRangeLow": 70,
+      "printedRangeHigh": 100
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1967,
+    "sex": "female",
+    "knownConditions": [
+      "hypothyroidism",
+      "my relative Lakshmi Pillai also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "CityCare Laboratory\n17 Hill Street, 600017\nPatient Name: Kavita Iyer | DOB 1978-06-24 | Ph 9345678901\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Neha Kapoor. For queries email priya.sharma@labmail.co or ref PAN ZYXWV7890K.\nSecondary contact 9876543210; records sunita.rao@healthmail.com.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Pooja Bhatt\nLab desk: 9345678901",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

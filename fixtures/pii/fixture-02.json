@@ -1,0 +1,71 @@
+{
+  "id": "fixture-02",
+  "rows": [
+    {
+      "rawName": "LDL Cholesterol",
+      "rawValue": "150",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Anil Mehta",
+      "qualityFlags": [
+        "ocr note re Meena Nair"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HDL Cholesterol",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    },
+    {
+      "rawName": "Total Cholesterol (verified by Dr. Karan Malhotra)",
+      "rawValue": "210",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 125,
+      "printedRangeHigh": 200
+    },
+    {
+      "rawName": "Vitamin B12",
+      "rawValue": "3456 7890 1234",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "pg/mL",
+      "printedRangeLow": 200,
+      "printedRangeHigh": 900
+    },
+    {
+      "rawName": "Triglycerides",
+      "rawValue": "160",
+      "confidence": 0.9,
+      "sourceLocation": "line for Deepa Menon",
+      "qualityFlags": [],
+      "unit": "9109876543",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1962,
+    "sex": "male",
+    "knownConditions": [
+      "hypothyroidism",
+      "my relative Nisha Reddy also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "CityCare Laboratory\n9 Green Park Colony, 400052\nPatient Name: Anil Mehta | DOB 1978-06-24 | Ph 9988776655\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Karan Malhotra. For queries email anil@diagnostix.in or ref PAN LMNOP3456Q.\nSecondary contact 9700011122; records vikram@pathlab.org.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Kavita Iyer\nLab desk: 9988776655",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

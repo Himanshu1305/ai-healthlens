@@ -39,6 +39,13 @@ _Night 1 (2026-08-12):_
    product name/URL may live.
 8. **Core types are frozen by name** in `lib/types.ts` — extend, never rename;
    DB check constraints and the safety layer mirror these strings.
+9. **Safety layer is an allowlist CONSTRUCTOR, not a scrubber.**
+   `buildSanitizedContext` emits only enums, numbers, and canonical tokens from
+   allowlists — there is no code path that echoes a raw OCR string. Unrecognized
+   parameter names are dropped; PII-shaped values are dropped; units are
+   sanitized. `scrub.ts` is defense-in-depth for future narrative text. The
+   `verify-pii` gauntlet (22 adversarial fixtures + a canary proving the harness
+   can catch leaks) gates this. **Awaits human review before any AI call.**
 
 ## Numbered lessons
 

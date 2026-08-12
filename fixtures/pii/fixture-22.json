@@ -1,0 +1,71 @@
+{
+  "id": "fixture-22",
+  "rows": [
+    {
+      "rawName": "Creatinine",
+      "rawValue": "0.9",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Rajesh Kumar",
+      "qualityFlags": [
+        "ocr note re Sunita Rao"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Triglycerides (verified by Dr. Nisha Reddy)",
+      "rawValue": "160",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Potassium",
+      "rawValue": "5678 9012 3456",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 3.5,
+      "printedRangeHigh": 5.1
+    },
+    {
+      "rawName": "LDL Cholesterol",
+      "rawValue": "150",
+      "confidence": 0.9,
+      "sourceLocation": "line for Kavita Iyer",
+      "qualityFlags": [],
+      "unit": "9666555444",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 100
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1982,
+    "sex": "male",
+    "knownConditions": [
+      "hypothyroidism",
+      "my relative Deepa Menon also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "CityCare Laboratory\n9 Green Park Colony, 400052\nPatient Name: Rajesh Kumar | DOB 1978-06-24 | Ph 9876543210\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Nisha Reddy. For queries email vikram@pathlab.org or ref PAN LMNOP3456Q.\nSecondary contact 9555666777; records rajesh.k@example.com.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Meena Nair\nLab desk: 9876543210",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

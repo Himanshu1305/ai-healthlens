@@ -1,0 +1,71 @@
+{
+  "id": "fixture-05",
+  "rows": [
+    {
+      "rawName": "TSH",
+      "rawValue": "3.1",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Meena Nair",
+      "qualityFlags": [
+        "ocr note re Ramesh Gupta"
+      ],
+      "unit": "mIU/L",
+      "printedRangeLow": 0.4,
+      "printedRangeHigh": 4
+    },
+    {
+      "rawName": "Vitamin D",
+      "rawValue": "22",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "Vitamin B12 (verified by Dr. Lakshmi Pillai)",
+      "rawValue": "310",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "pg/mL",
+      "printedRangeLow": 200,
+      "printedRangeHigh": 900
+    },
+    {
+      "rawName": "Triglycerides",
+      "rawValue": "6789 0123 4567",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 150
+    },
+    {
+      "rawName": "Potassium",
+      "rawValue": "4.2",
+      "confidence": 0.9,
+      "sourceLocation": "line for Pooja Bhatt",
+      "qualityFlags": [],
+      "unit": "9988776655",
+      "printedRangeLow": 3.5,
+      "printedRangeHigh": 5.1
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1965,
+    "sex": "female",
+    "knownConditions": [
+      "diabetes",
+      "my relative Farida Sheikh also had issues"
+    ],
+    "reportType": "urine"
+  },
+  "rawText": "Sunrise Diagnostics Center\n22 Lake View, Sector 12, 110045\nPatient Name: Meena Nair | DOB 12/05/1990 | Ph 9812345678\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Lakshmi Pillai. For queries email meena.n@example.in or ref PAN PQRSX6789L.\nSecondary contact 9223344556; records priya.sharma@labmail.co.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Sanjay Verma\nLab desk: 9812345678",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

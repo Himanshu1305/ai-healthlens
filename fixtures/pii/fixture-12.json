@@ -1,0 +1,71 @@
+{
+  "id": "fixture-12",
+  "rows": [
+    {
+      "rawName": "Sodium",
+      "rawValue": "140",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Pooja Bhatt",
+      "qualityFlags": [
+        "ocr note re Imran Qureshi"
+      ],
+      "unit": "mmol/L",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    },
+    {
+      "rawName": "Potassium",
+      "rawValue": "4.2",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 3.5,
+      "printedRangeHigh": 5.1
+    },
+    {
+      "rawName": "Hemoglobin (verified by Dr. Priya Sharma)",
+      "rawValue": "13.5",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "g/dL",
+      "printedRangeLow": 13,
+      "printedRangeHigh": 17
+    },
+    {
+      "rawName": "HDL Cholesterol",
+      "rawValue": "1234 5678 9012",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    },
+    {
+      "rawName": "Vitamin D",
+      "rawValue": "22",
+      "confidence": 0.9,
+      "sourceLocation": "line for Ajay Bose",
+      "qualityFlags": [],
+      "unit": "9223344556",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1972,
+    "sex": "male",
+    "knownConditions": [
+      "hypothyroidism",
+      "my relative Manish Yadav also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "CityCare Laboratory\nFlat 4B, MG Road, 560001\nPatient Name: Pooja Bhatt | DOB 1978-06-24 | Ph 9123456780\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Priya Sharma. For queries email rajesh.k@example.com or ref PAN ABCDE1234F.\nSecondary contact 9812345678; records anil@diagnostix.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Ravi Shankar\nLab desk: 9123456780",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

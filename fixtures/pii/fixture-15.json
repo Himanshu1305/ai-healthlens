@@ -1,0 +1,71 @@
+{
+  "id": "fixture-15",
+  "rows": [
+    {
+      "rawName": "Fasting Glucose",
+      "rawValue": "98",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Imran Qureshi",
+      "qualityFlags": [
+        "ocr note re Neha Kapoor"
+      ],
+      "unit": "mg/dL",
+      "printedRangeLow": 70,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "LDL Cholesterol",
+      "rawValue": "150",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HDL Cholesterol (verified by Dr. Vikram Singh)",
+      "rawValue": "45",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 40,
+      "printedRangeHigh": 60
+    },
+    {
+      "rawName": "Vitamin D",
+      "rawValue": "4567 8901 2345",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "ng/mL",
+      "printedRangeLow": 30,
+      "printedRangeHigh": 100
+    },
+    {
+      "rawName": "HbA1c",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "line for Rajesh Kumar",
+      "qualityFlags": [],
+      "unit": "9123456780",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1975,
+    "sex": "female",
+    "knownConditions": [
+      "diabetes",
+      "my relative Anil Mehta also had issues"
+    ],
+    "reportType": "blood"
+  },
+  "rawText": "Sunrise Diagnostics Center\n17 Hill Street, 600017\nPatient Name: Imran Qureshi | DOB 12/05/1990 | Ph 9555666777\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Vikram Singh. For queries email sunita.rao@healthmail.com or ref PAN ZYXWV7890K.\nSecondary contact 9666555444; records meena.n@example.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Sneha Joshi\nLab desk: 9555666777",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}

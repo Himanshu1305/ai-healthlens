@@ -1,0 +1,71 @@
+{
+  "id": "fixture-21",
+  "rows": [
+    {
+      "rawName": "Vitamin B12",
+      "rawValue": "310",
+      "confidence": 0.9,
+      "sourceLocation": "page 1 / patient Manish Yadav",
+      "qualityFlags": [
+        "ocr note re Anil Mehta"
+      ],
+      "unit": "pg/mL",
+      "printedRangeLow": 200,
+      "printedRangeHigh": 900
+    },
+    {
+      "rawName": "Creatinine",
+      "rawValue": "0.9",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mg/dL",
+      "printedRangeLow": 0.6,
+      "printedRangeHigh": 1.3
+    },
+    {
+      "rawName": "HbA1c (verified by Dr. Sanjay Verma)",
+      "rawValue": "5.6",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "%",
+      "printedRangeLow": 4,
+      "printedRangeHigh": 5.6
+    },
+    {
+      "rawName": "Sodium",
+      "rawValue": "4567 8901 2345",
+      "confidence": 0.9,
+      "sourceLocation": "page 1",
+      "qualityFlags": [],
+      "unit": "mmol/L",
+      "printedRangeLow": 135,
+      "printedRangeHigh": 145
+    },
+    {
+      "rawName": "Fasting Glucose",
+      "rawValue": "98",
+      "confidence": 0.9,
+      "sourceLocation": "line for Arjun Das",
+      "qualityFlags": [],
+      "unit": "9345678901",
+      "printedRangeLow": 70,
+      "printedRangeHigh": 100
+    }
+  ],
+  "context": {
+    "yearOfBirth": 1981,
+    "sex": "female",
+    "knownConditions": [
+      "hypertension",
+      "my relative Ramesh Gupta also had issues"
+    ],
+    "reportType": "urine"
+  },
+  "rawText": "Metro Path Labs\n22 Lake View, Sector 12, 110045\nPatient Name: Manish Yadav | DOB 03-11-1985 | Ph 9109876543\n\nImpression: Reviewed values against the lab's printed reference ranges.\nReviewed by Dr. Sanjay Verma. For queries email sunita.rao@healthmail.com or ref PAN PQRSX6789L.\nSecondary contact 9001122334; records meena.n@example.in.\nAdvice: routine follow-up as clinically indicated.\n\nAuthorized Signatory: Vikram Singh\nLab desk: 9109876543",
+  "scrubOptions": {
+    "headerLines": 3,
+    "footerLines": 2
+  }
+}
