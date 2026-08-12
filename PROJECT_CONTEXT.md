@@ -46,6 +46,14 @@ _Night 1 (2026-08-12):_
    sanitized. `scrub.ts` is defense-in-depth for future narrative text. The
    `verify-pii` gauntlet (22 adversarial fixtures + a canary proving the harness
    can catch leaks) gates this. **Awaits human review before any AI call.**
+10. **next-intl without URL routing; copy = message keys.** All user-facing copy
+    lives in `locales/en.json`; the product name is interpolated via a `{brand}`
+    placeholder so `lib/brand.ts` stays the only home of the name. Legal long-form
+    lives in `content/legal/*.md`, rendered by a tiny dependency-free renderer
+    (`lib/markdown.tsx`) at build time (static prerender → works on Workers).
+11. **Pricing tiers are constants** in `lib/pricing.ts` (INR + USD). Page chrome
+    is i18n; tier feature lists are the constants. No dark patterns; safety is
+    never paywalled.
 
 ## Numbered lessons
 
@@ -90,6 +98,8 @@ _Night 1 (2026-08-12):_
 | `npm run verify:content` | Banned-terms + off-palette scan (Phase 4)|
 | `npm run verify:rls`     | Live Supabase RLS positive/negative test |
 | `npm run seed:dictionary`| Seed the parameter dictionary            |
+| `tsx scripts/apply-migrations.ts` | Apply migrations (RESET=1 to reset)|
+| `tsx scripts/gen-fixtures.ts` | Regenerate PII fixtures + manifest   |
 
 **Deploy (Cloudflare):**
 
@@ -109,4 +119,8 @@ usdvisionai@gmail.com).
   (incremental cache), R2, and Queue `report-pipeline` as commented placeholders.
   KV is free to create; R2 + Queues need the paid Workers plan. The base worker
   is deployed without them. Provision → uncomment → wire in `open-next.config.ts`.
-- No test failures logged (Phases 1–2 gates all green).
+- **Playwright is not in CI** (kept out to avoid browser install + build cost in
+  CI). It runs locally via `npm run test:e2e`. Add a dedicated e2e job later.
+- **Full 150-parameter dictionary + cited reference ranges** is deferred (Night 2+);
+  10 real parameters seeded as the upsert structure tonight.
+- No test failures logged after 5 attempts — all Phase 1–5 gates green.
