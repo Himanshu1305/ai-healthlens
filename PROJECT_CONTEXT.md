@@ -57,6 +57,12 @@ _Night 1 (2026-08-12):_
    `security definer` from `guard_premium_columns`. Functions that read
    `auth.uid()` (e.g. `owns_report`) are unaffected — `auth.uid()` reads the JWT
    claim regardless of the security context.
+2. **Playwright `reuseExistingServer` reuses a STALE server.** With
+   `reuseExistingServer: true` (the `!CI` default), a leftover `next start` on
+   :3000 from a prior/older build is reused, so the suite tests stale HTML and
+   fails confusingly (404s on new routes, missing new copy). Fix: set
+   `reuseExistingServer: false` so Playwright always builds + starts fresh. When
+   debugging e2e failures, first confirm which build is actually being served.
 
 ## Runbook
 

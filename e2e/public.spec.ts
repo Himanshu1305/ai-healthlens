@@ -1,0 +1,78 @@
+import { test, expect } from "@playwright/test";
+
+// Mobile viewport (390×844) is the default from playwright.config.ts.
+
+const PUBLIC_PAGES = [
+  "/",
+  "/pricing",
+  "/security",
+  "/legal/privacy",
+  "/legal/terms",
+  "/legal/disclaimer",
+  "/legal/cookies",
+  "/legal/refunds",
+];
+
+const DISCLAIMER_PAGES = [
+  "/",
+  "/pricing",
+  "/legal/privacy",
+  "/legal/terms",
+  "/legal/disclaimer",
+  "/legal/cookies",
+  "/legal/refunds",
+];
+
+const TRUST_LINES = [
+  "Your original report is deleted within seconds — unless you choose to save it to your encrypted vault.",
+  "Your name never reaches the AI.",
+  "No ads in the app. Your data is never sold.",
+];
+
+for (const path of PUBLIC_PAGES) {
+  test(`renders 200 with an h1: ${path}`, async ({ page }) => {
+    const res = await page.goto(path);
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1").first()).toBeVisible();
+  });
+}
+
+for (const path of DISCLAIMER_PAGES) {
+  test(`medical disclaimer present: ${path}`, async ({ page }) => {
+    await page.goto(path);
+    await expect(
+      page.locator('[data-testid="medical-disclaimer"]').first(),
+    ).toBeVisible();
+  });
+}
+
+test("landing shows the three trust-strip lines", async ({ page }) => {
+  await page.goto("/");
+  for (const line of TRUST_LINES) {
+    await expect(page.getByText(line, { exact: false }).first()).toBeVisible();
+  }
+});
+
+test("landing uses no critical-red token", async ({ page }) => {
+  await page.goto("/");
+  const count = await page.locator('[class*="status-critical"]').count();
+  expect(count).toBe(0);
+});
+
+test("pricing shows all three tiers", async ({ page }) => {
+  await page.goto("/pricing");
+  for (const name of ["Free", "Pro", "Unlimited"]) {
+    await expect(
+      page.getByRole("heading", { name, exact: true }),
+    ).toBeVisible();
+  }
+});
+
+test.describe("desktop spot-check", () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test("landing renders on desktop", async ({ page }) => {
+    const res = await page.goto("/");
+    expect(res?.status()).toBe(200);
+    await expect(page.locator("h1").first()).toBeVisible();
+  });
+});

@@ -23,3 +23,5 @@ jobs:
         run: npm test
       - name: PII gauntlet (safety-critical)
         run: npm run verify:pii
+      - name: Content guardrails (banned terms + palette)
+        run: npm run verify:content

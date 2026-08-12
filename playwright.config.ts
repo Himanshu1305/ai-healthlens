@@ -19,6 +19,7 @@ export default defineConfig({
     command: "npm run build && npm run start",
     url: "http://localhost:3000",
     timeout: 180_000,
-    reuseExistingServer: !process.env.CI,
+    // Always build + start a fresh server; never reuse a possibly-stale one.
+    reuseExistingServer: false,
   },
 });

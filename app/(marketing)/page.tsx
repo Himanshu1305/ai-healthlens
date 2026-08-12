@@ -1,0 +1,196 @@
+import Link from "next/link";
+import {
+  Upload,
+  ScanLine,
+  ClipboardList,
+  Check,
+  TriangleAlert,
+  TrendingUp,
+  Users,
+  Stethoscope,
+  ShieldCheck,
+  Trash2,
+  EyeOff,
+} from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { brand } from "@/lib/brand";
+
+export default async function LandingPage() {
+  const t = await getTranslations("landing");
+
+  const steps = [
+    { icon: Upload, title: t("how1Title"), body: t("how1Body") },
+    { icon: ScanLine, title: t("how2Title"), body: t("how2Body") },
+    { icon: ClipboardList, title: t("how3Title"), body: t("how3Body") },
+  ];
+
+  const trust = [
+    { icon: Trash2, text: t("trust1") },
+    { icon: EyeOff, text: t("trust2") },
+    { icon: ShieldCheck, text: t("trust3") },
+  ];
+
+  const features = [
+    { icon: TrendingUp, title: t("feat1Title"), body: t("feat1Body") },
+    { icon: Users, title: t("feat2Title"), body: t("feat2Body") },
+    { icon: Stethoscope, title: t("feat3Title"), body: t("feat3Body") },
+  ];
+
+  const faqs = [
+    { q: t("faq1Q"), a: t("faq1A", { brand: brand.name }) },
+    { q: t("faq2Q"), a: t("faq2A") },
+    { q: t("faq3Q"), a: t("faq3A") },
+  ];
+
+  return (
+    <div>
+      {/* Hero */}
+      <section className="mx-auto max-w-5xl px-4 pt-14 pb-8 sm:px-6 sm:pt-20">
+        <p className="text-sm font-medium uppercase tracking-wide text-brand">
+          {t("heroKicker")}
+        </p>
+        <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
+          {t("heroTitle")}
+        </h1>
+        <p className="mt-5 max-w-xl text-lg text-muted">{t("heroSubtitle")}</p>
+
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Link
+            href="/pricing"
+            className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
+          >
+            {t("heroCta")}
+          </Link>
+          <p className="inline-flex items-center gap-2 text-sm text-muted">
+            <ShieldCheck className="size-4 shrink-0" aria-hidden />
+            {t("uploadTrust")}
+          </p>
+        </div>
+
+        {/* Trust strip */}
+        <ul className="mt-10 grid gap-3 sm:grid-cols-3">
+          {trust.map(({ icon: Icon, text }) => (
+            <li
+              key={text}
+              className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink"
+            >
+              <Icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* How it works */}
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("howTitle")}
+        </h2>
+        <ol className="mt-6 grid gap-6 sm:grid-cols-3">
+          {steps.map(({ icon: Icon, title, body }, i) => (
+            <li key={title} className="rounded-lg border border-hairline bg-surface p-5">
+              <div className="flex items-center gap-3">
+                <span className="flex size-9 items-center justify-center rounded-full bg-brand/10 text-brand">
+                  <Icon className="size-5" aria-hidden />
+                </span>
+                <span className="text-sm font-medium text-muted">
+                  Step {i + 1}
+                </span>
+              </div>
+              <h3 className="mt-3 text-lg font-semibold text-ink">{title}</h3>
+              <p className="mt-1 text-sm text-muted">{body}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Sample result preview — overall picture first, one amber card, NO red */}
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("sampleTitle")}
+        </h2>
+        <p className="mt-2 max-w-xl text-muted">{t("sampleLede")}</p>
+
+        <div className="mt-6 rounded-xl border border-hairline bg-surface p-5 sm:p-6">
+          {/* Summary first */}
+          <div className="flex items-center gap-3">
+            <span className="flex size-10 items-center justify-center rounded-full bg-status-good/10 text-status-good">
+              <Check className="size-6" aria-hidden />
+            </span>
+            <p className="font-serif text-xl font-semibold text-ink tabular-nums">
+              {t("sampleSummary")}
+            </p>
+          </div>
+
+          <div className="mt-5 grid gap-3 sm:grid-cols-2">
+            {/* Within-range example: green + check + label */}
+            <div className="rounded-lg border border-hairline p-4">
+              <div className="flex items-center justify-between">
+                <span className="font-medium text-ink">
+                  {t("sampleWithinExample")}
+                </span>
+                <span className="tabular-nums text-ink" data-numeric>
+                  {t("sampleWithinValue")}
+                </span>
+              </div>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-status-good">
+                <Check className="size-4" aria-hidden />
+                {t("sampleWithinLabel")}
+              </p>
+            </div>
+
+            {/* Slightly-outside: amber + triangle icon + label (never red here) */}
+            <div className="rounded-lg border border-status-warn/30 bg-status-warn/5 p-4">
+              <div className="flex items-center justify-between">
+                <span className="font-medium text-ink">
+                  {t("sampleParamName")}
+                </span>
+                <span className="tabular-nums text-ink" data-numeric>
+                  {t("sampleParamValue")}
+                </span>
+              </div>
+              <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-status-warn">
+                <TriangleAlert className="size-4" aria-hidden />
+                {t("sampleSlightLabel")}
+              </p>
+              <p className="mt-2 text-sm text-muted">{t("sampleParamNote")}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Features */}
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("featuresTitle")}
+        </h2>
+        <div className="mt-6 grid gap-6 sm:grid-cols-3">
+          {features.map(({ icon: Icon, title, body }) => (
+            <div key={title} className="rounded-lg border border-hairline bg-surface p-5">
+              <Icon className="size-6 text-brand" aria-hidden />
+              <h3 className="mt-3 text-lg font-semibold text-ink">{title}</h3>
+              <p className="mt-1 text-sm text-muted">{body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* FAQ — question headings, answer-first */}
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("faqTitle")}
+        </h2>
+        <dl className="mt-6 space-y-6">
+          {faqs.map(({ q, a }) => (
+            <div key={q} className="border-b border-hairline pb-6">
+              <dt className="font-serif text-lg font-semibold text-ink">{q}</dt>
+              <dd className="mt-2 text-muted">{a}</dd>
+            </div>
+          ))}
+        </dl>
+        <MedicalDisclaimer className="mt-8 max-w-2xl" />
+      </section>
+    </div>
+  );
+}
