@@ -1,0 +1,6 @@
+# Copy to `.dev.vars` and fill in. `.dev.vars` is gitignored (never commit secrets).
+# Used locally by scripts (seed-dictionary, verify-rls) and by wrangler dev.
+SUPABASE_URL=
+SUPABASE_ANON_KEY=
+SUPABASE_SERVICE_ROLE_KEY=
+SUPABASE_DB_URL=

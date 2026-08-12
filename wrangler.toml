@@ -1,0 +1,42 @@
+# Cloudflare Workers config for AI HealthLens (via @opennextjs/cloudflare).
+#
+# The worker entry + assets are produced by `opennextjs-cloudflare build`.
+# nodejs_compat is required by the OpenNext runtime.
+#
+# The KV / R2 / Queue bindings below are PLACEHOLDERS. They are left commented
+# so the base worker deploys cleanly tonight; uncomment and fill real resource
+# ids once the namespaces/buckets/queues are provisioned (KV is free; R2 and
+# Queues require the paid Workers plan). See PROJECT_CONTEXT.md → Open items.
+
+name = "aihealthlens"
+main = ".open-next/worker.js"
+compatibility_date = "2025-03-25"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+binding = "ASSETS"
+directory = ".open-next/assets"
+
+[observability]
+enabled = true
+
+# --- Placeholder bindings (provision + uncomment later) ---------------------
+
+# Incremental cache (OpenNext reads/writes ISR cache here).
+# [[kv_namespaces]]
+# binding = "NEXT_INC_CACHE_KV"
+# id = "REPLACE_WITH_KV_NAMESPACE_ID"
+
+# Object storage for report originals / vault documents.
+# [[r2_buckets]]
+# binding = "REPORTS_BUCKET"
+# bucket_name = "aihealthlens-reports"
+
+# Report processing pipeline (OCR → extraction → analysis).
+# [[queues.producers]]
+# binding = "REPORT_PIPELINE"
+# queue = "report-pipeline"
+
+# [[queues.consumers]]
+# queue = "report-pipeline"
+# max_batch_size = 5

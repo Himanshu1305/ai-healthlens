@@ -1,0 +1,18 @@
+{
+  "common": {
+    "skipToContent": "Skip to content",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "home": "Home",
+    "pricing": "Pricing",
+    "security": "Security",
+    "analyzeCta": "Analyze a report (free)"
+  },
+  "footer": {
+    "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",
+    "product": "Product",
+    "legal": "Legal",
+    "rightsReserved": "All rights reserved."
+  }
+}
