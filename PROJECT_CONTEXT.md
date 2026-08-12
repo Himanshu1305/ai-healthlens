@@ -78,7 +78,10 @@ _(empty — populated from real failures as they occur)_
 | `npm run cf:build`  | OpenNext build for Workers     |
 | `npm run cf:deploy` | Deploy to `*.workers.dev`      |
 
-Deployed URL: _(recorded at Phase 1 gate — see Open items if pending)_
+Deployed URL: **https://aihealthlens.usdvisionai.workers.dev** (OpenNext →
+Cloudflare Workers, Night 1, verified HTTP 200). Redeploy with
+`npm run cf:build && npm run cf:deploy` (wrangler authenticated as
+usdvisionai@gmail.com).
 
 ## Open items
 

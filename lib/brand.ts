@@ -9,6 +9,8 @@ export const brand = {
   codename: "aihealthlens",
   url: process.env.APP_URL ?? "http://localhost:3000",
   supportEmail: "support@placeholder.invalid",
+  // Night-1 OpenNext/Cloudflare deployment (fallback reference URL).
+  deployedUrl: "https://aihealthlens.usdvisionai.workers.dev",
 } as const;
 
 export type Brand = typeof brand;
