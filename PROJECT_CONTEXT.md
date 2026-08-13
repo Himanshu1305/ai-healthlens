@@ -62,9 +62,11 @@ _Day 2 (2026-08-13):_
     Workers runtime. Middleware refreshes the session and gates
     `/dashboard /family /settings*`; open-redirect guard (`lib/auth/redirect`);
     `/api` excluded from the matcher (own auth + large upload bodies).
-13. **Sign-in methods:** Google OAuth + email magic link (primary) + password
-    (tertiary). New users are detected in `app/auth/callback` via a profiles
-    row (created by the `handle_new_user` trigger) and sent through `/consent`.
+13. **Sign-in methods:** ~~Google OAuth + email magic link + password~~ →
+    **email + password only** (see Fixes, 2026-08-13). New users are detected in
+    `app/auth/callback` via a profiles row (created by the `handle_new_user`
+    trigger) and sent through `/consent`. The callback route is retained but
+    dormant (only OAuth/magic-link email links hit it).
 14. **Consent (DPDP):** per-purpose, never pre-ticked, `analysis` required;
     idempotent upsert on a unique `(user_id, consent_version_id)` index (added
     via `scripts/create-consent-constraint.sql`; migrations are frozen).
@@ -83,6 +85,25 @@ _Day 2 (2026-08-13):_
 19. **AI router + provider stubs** (`lib/ai/*`): Gemini primary (flash/pro),
     OpenAI fallback (fetch, key pending). `analyzeReport` returns mock output;
     real prompt is Day 3.
+
+_Fixes (2026-08-13, post-Day-2):_
+
+20. **Auth simplified to email + password only.** Removed Google OAuth
+    (`signInWithGoogle` + button/icon) and the email magic link (`sendMagicLink`
+    + check-email UI + password-collapse toggle). The password form is now the
+    primary, always-visible sign-in method.
+21. **Legal copy is BUNDLED, not read from the filesystem.** Moved
+    `content/legal/*.md` into `content/legal/content.ts` (`LEGAL_MARKDOWN`); the
+    `.md` files are deleted and this TS module is the single source of truth.
+    Fixes the deployed 500s — `readFileSync(process.cwd()/…)` has no filesystem
+    on Cloudflare Workers at request time.
+22. **No PDF page limit.** Removed the client-side 10-page check
+    (`pdfPageCount` / `MAX_PDF_PAGES`); size + MIME limits still apply.
+23. **Flagging only flags out-of-range values.** `computeFlag` no longer marks
+    in-range values borderline; a value within `[refLow, refHigh]` (inclusive) is
+    always `normal`. Borderline/low/high apply only OUTSIDE the range; critical
+    still wins; malformed/non-finite → `unparsed`. (Supersedes the "frozen
+    flagging" note in decision #9 — this was an explicit, reviewed change.)
 
 ## Numbered lessons
 
@@ -112,6 +133,14 @@ _Day 2 (2026-08-13):_
    shared i18n disclaimer key there instead of rendering the component.
 6. **Next 15 `searchParams`/`params` are Promises** in pages/route handlers —
    must be awaited.
+7. **No runtime filesystem on Cloudflare Workers.** `readFileSync(process.cwd()/…)`
+   inside a route/component 500s on the deployed site even when the page looks
+   "static" — bundle file content as a TS module instead (see decision #21).
+8. **`.dev.vars` can accumulate duplicate keys.** `export VAR=$(grep '^KEY=' …
+   | cut -d= -f2-)` then returns multiple newline-joined values, inlining garbage
+   into the client bundle at `cf:build`. Use `grep -m1` (first occurrence) when
+   exporting `NEXT_PUBLIC_*` for the OpenNext build; `loadDevVars` already
+   first-wins, so scripts/tests are unaffected.
 
 ## Runbook
 
@@ -159,9 +188,11 @@ _Day 2 (2026-08-13):_
 | `npm run cf:deploy` | Deploy to `*.workers.dev`      |
 
 Deployed URL: **https://aihealthlens.usdvisionai.workers.dev** (OpenNext →
-Cloudflare Workers, Night 1, verified HTTP 200). Redeploy with
-`npm run cf:build && npm run cf:deploy` (wrangler authenticated as
-usdvisionai@gmail.com).
+Cloudflare Workers; post-Day-2 fixes verified HTTP 200 on all pages incl. legal).
+Redeploy: export single-value `NEXT_PUBLIC_*` (use `grep -m1` — `.dev.vars` may
+have duplicates) with `NEXT_PUBLIC_APP_URL` = the workers.dev URL, then
+`npm run cf:build && npm run cf:deploy` (wrangler = usdvisionai@gmail.com). Edge
+cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
 
 ## Open items
 
