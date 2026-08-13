@@ -38,11 +38,6 @@
     "signInTo": "Sign in to {brand}",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
-    "sendMagicLink": "Send magic link",
-    "checkEmailTitle": "Check your email",
-    "checkEmailBody": "We sent a sign-in link to {email}.",
-    "checkEmailHint": "Didn't receive it? Check spam or try again.",
-    "passwordToggle": "Sign in with password instead",
     "passwordLabel": "Password",
     "passwordSignIn": "Sign in",
     "errorGeneric": "Something went wrong signing in — please try again."

@@ -42,7 +42,6 @@ test.describe("authenticated app pages", () => {
 
   test("empty dashboard + billing badge after sign-in", async ({ page }) => {
     await page.goto("/login?next=%2Fdashboard");
-    await page.getByTestId("password-toggle").click();
     const form = page.getByTestId("password-form");
     await form.locator('input[name="email"]').fill(email);
     await form.locator('input[name="password"]').fill(PASSWORD);

@@ -4,23 +4,13 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 // Mobile viewport (390×844) is the default from playwright.config.ts.
 
 test.describe("login page", () => {
-  test("renders email (magic link) and a hidden password form", async ({ page }) => {
+  test("renders the password sign-in form (no Google, no magic link)", async ({ page }) => {
     await page.goto("/login");
     await expect(page.getByTestId("google-signin")).toHaveCount(0);
-    await expect(page.locator("#magic-email")).toBeVisible();
-    // password form collapsed by default
-    await expect(page.getByTestId("password-form")).toHaveCount(0);
-    await page.getByTestId("password-toggle").click();
+    await expect(page.locator("#magic-email")).toHaveCount(0);
     await expect(page.getByTestId("password-form")).toBeVisible();
-  });
-
-  test("shows the check-your-email state after submitting the magic link", async ({
-    page,
-  }) => {
-    await page.goto("/login");
-    await page.locator("#magic-email").fill("someone@example.com");
-    await page.getByRole("button", { name: /magic link/i }).click();
-    await expect(page.getByTestId("check-email")).toBeVisible();
+    await expect(page.locator("#login-email")).toBeVisible();
+    await expect(page.locator("#login-password")).toBeVisible();
   });
 
   test("shows a calm error banner on ?error=auth_failed", async ({ page }) => {
@@ -98,7 +88,6 @@ test.describe("consent form (authenticated)", () => {
     page,
   }) => {
     await page.goto("/login?next=%2Fconsent");
-    await page.getByTestId("password-toggle").click();
     const form = page.getByTestId("password-form");
     await form.locator('input[name="email"]').fill(email);
     await form.locator('input[name="password"]').fill(PASSWORD);
@@ -130,6 +119,6 @@ test.describe("desktop spot-check", () => {
   test("login renders on desktop", async ({ page }) => {
     const res = await page.goto("/login");
     expect(res?.status()).toBe(200);
-    await expect(page.getByTestId("password-toggle")).toBeVisible();
+    await expect(page.getByTestId("password-form")).toBeVisible();
   });
 });
