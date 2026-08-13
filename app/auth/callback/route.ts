@@ -1,0 +1,87 @@
+import { NextResponse, type NextRequest } from "next/server";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { createClient } from "@/lib/supabase/server";
+import { decideCallbackRedirect } from "@/lib/auth/callback";
+
+async function profileExistsFor(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<boolean> {
+  const { data } = await supabase
+    .from("profiles")
+    .select("id")
+    .eq("id", userId)
+    .maybeSingle();
+  return !!data;
+}
+
+/** Fire-and-forget welcome email (do not await in the redirect path). */
+function fireWelcomeEmail(origin: string, to: string, name: string | null) {
+  const secret = process.env.INTERNAL_API_SECRET;
+  if (!secret || !to) return;
+  void fetch(`${origin}/api/email/send`, {
+    method: "POST",
+    headers: {
+      "content-type": "application/json",
+      "x-internal-secret": secret,
+    },
+    body: JSON.stringify({
+      template: "welcome",
+      to,
+      data: { name, appUrl: origin },
+    }),
+  }).catch(() => {
+    /* email is best-effort; never block auth */
+  });
+}
+
+export async function GET(request: NextRequest) {
+  const url = new URL(request.url);
+  const code = url.searchParams.get("code");
+  const next = url.searchParams.get("next");
+  const origin = process.env.NEXT_PUBLIC_APP_URL ?? url.origin;
+
+  if (!code) {
+    return NextResponse.redirect(new URL("/login?error=auth_failed", origin));
+  }
+
+  const supabase = await createClient();
+
+  let exchangeOk = true;
+  let userId: string | null = null;
+  let userEmail: string | null = null;
+  let userName: string | null = null;
+  try {
+    const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+    if (error) {
+      exchangeOk = false;
+    } else {
+      userId = data.user?.id ?? null;
+      userEmail = data.user?.email ?? null;
+      userName =
+        (data.user?.user_metadata?.full_name as string | undefined) ??
+        (data.user?.user_metadata?.name as string | undefined) ??
+        null;
+    }
+  } catch {
+    exchangeOk = false;
+  }
+
+  // New vs returning: the profiles trigger may lag slightly — retry once.
+  let profileExists = false;
+  if (exchangeOk && userId) {
+    profileExists = await profileExistsFor(supabase, userId);
+    if (!profileExists) {
+      await new Promise((r) => setTimeout(r, 500));
+      profileExists = await profileExistsFor(supabase, userId);
+    }
+  }
+
+  const target = decideCallbackRedirect({ code, next, exchangeOk, profileExists });
+
+  if (exchangeOk && userId && !profileExists && userEmail) {
+    fireWelcomeEmail(origin, userEmail, userName);
+  }
+
+  return NextResponse.redirect(new URL(target, origin));
+}
