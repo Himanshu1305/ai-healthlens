@@ -20,6 +20,13 @@ directory = ".open-next/assets"
 [observability]
 enabled = true
 
+# Public (NEXT_PUBLIC_*) build/runtime vars. These are not secrets. In production
+# they don't come from .dev.vars, so they must be declared here.
+[vars]
+NEXT_PUBLIC_SUPABASE_URL = "https://cpgopirrlqivkbtyupkl.supabase.co"
+NEXT_PUBLIC_APP_URL = "https://aihealthlens.usdvisionai.workers.dev"
+# NEXT_PUBLIC_SUPABASE_ANON_KEY — set via: wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY
+
 # --- Placeholder bindings (provision + uncomment later) ---------------------
 
 # Incremental cache (OpenNext reads/writes ISR cache here).
