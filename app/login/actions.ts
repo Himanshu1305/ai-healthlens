@@ -13,20 +13,6 @@ function callbackUrl(next: string): string {
   return `${appUrl()}/auth/callback?next=${encodeURIComponent(safe)}`;
 }
 
-/** Google OAuth — form action. Redirects the browser to Google's consent screen. */
-export async function signInWithGoogle(formData: FormData): Promise<void> {
-  const next = String(formData.get("next") ?? "/dashboard");
-  const supabase = await createClient();
-  const { data, error } = await supabase.auth.signInWithOAuth({
-    provider: "google",
-    options: { redirectTo: callbackUrl(next) },
-  });
-  if (error || !data?.url) {
-    redirect("/login?error=auth_failed");
-  }
-  redirect(data.url);
-}
-
 /**
  * Magic link — called from the client. Always resolves successfully to the UI
  * (we never reveal whether an account exists); errors are logged server-side.

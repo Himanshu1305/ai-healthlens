@@ -36,8 +36,6 @@
   },
   "login": {
     "signInTo": "Sign in to {brand}",
-    "google": "Continue with Google",
-    "or": "or",
     "emailLabel": "Email",
     "emailPlaceholder": "you@example.com",
     "sendMagicLink": "Send magic link",

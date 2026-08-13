@@ -4,9 +4,9 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 // Mobile viewport (390×844) is the default from playwright.config.ts.
 
 test.describe("login page", () => {
-  test("renders Google, email, and a hidden password form", async ({ page }) => {
+  test("renders email (magic link) and a hidden password form", async ({ page }) => {
     await page.goto("/login");
-    await expect(page.getByTestId("google-signin")).toBeVisible();
+    await expect(page.getByTestId("google-signin")).toHaveCount(0);
     await expect(page.locator("#magic-email")).toBeVisible();
     // password form collapsed by default
     await expect(page.getByTestId("password-form")).toHaveCount(0);
@@ -130,6 +130,6 @@ test.describe("desktop spot-check", () => {
   test("login renders on desktop", async ({ page }) => {
     const res = await page.goto("/login");
     expect(res?.status()).toBe(200);
-    await expect(page.getByTestId("google-signin")).toBeVisible();
+    await expect(page.getByTestId("password-toggle")).toBeVisible();
   });
 });
