@@ -61,6 +61,34 @@
     "continue": "Continue",
     "requiredError": "This is needed to use {brand}"
   },
+  "upload": {
+    "title": "Upload your report",
+    "tabFile": "File or PDF",
+    "tabCamera": "Camera",
+    "dropzone": "Drag a file here, or tap to choose",
+    "chooseFile": "Choose a file",
+    "cameraLabel": "Take a photo of your report",
+    "trust": "Deleted within seconds. Your name never reaches the AI.",
+    "submit": "Analyze this report",
+    "selected": "Selected",
+    "retry": "Try again",
+    "errorType": "Please upload a PDF, JPEG, or PNG.",
+    "errorSize": "That file is {size} — the limit is 15MB.",
+    "errorPages": "That PDF has more than 10 pages. Please upload a shorter report.",
+    "errorUpload": "Upload failed — please try again."
+  },
+  "processing": {
+    "stage1": "Reading your report…",
+    "stage2": "Finding your results…",
+    "stage3": "Checking against your lab's reference ranges…",
+    "stage4": "Preparing your plain-language explanation…",
+    "failedTitle": "We had trouble reading this report.",
+    "failedBody": "This can happen with very low-quality photos. Please try again with a clearer image.",
+    "tryAgain": "Try again",
+    "slowTitle": "This is taking longer than usual.",
+    "slowBody": "We'll keep trying — you can leave this page and check back later.",
+    "checkLater": "Check later"
+  },
   "landing": {
     "heroKicker": "Understand your health",
     "heroTitle": "Your lab report shouldn't require a medical degree to understand.",
