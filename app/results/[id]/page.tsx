@@ -1,0 +1,232 @@
+import { notFound } from "next/navigation";
+import Link from "next/link";
+import {
+  Check,
+  TriangleAlert,
+  OctagonAlert,
+  HelpCircle,
+} from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { SaveResultsBanner } from "@/components/SaveResultsBanner";
+import { ProcessingScreen } from "@/app/results/[id]/processing";
+import {
+  MOCK_REPORT_PARAMETERS,
+  MOCK_DOCTOR_QUESTIONS,
+} from "@/fixtures/mock-report";
+import {
+  computeSummary,
+  orderParameters,
+  statusTone,
+  allWithinRange,
+  shouldLeadWithUrgent,
+  type ParamLike,
+  type Tone,
+} from "@/lib/results/summary";
+
+const TONE: Record<Tone, { text: string; border: string; bg: string; Icon: typeof Check }> = {
+  good: { text: "text-status-good", border: "border-hairline", bg: "", Icon: Check },
+  warn: { text: "text-status-warn", border: "border-status-warn/30", bg: "bg-status-warn/5", Icon: TriangleAlert },
+  critical: { text: "text-status-critical", border: "border-status-critical/40", bg: "bg-status-critical/5", Icon: OctagonAlert },
+  muted: { text: "text-muted", border: "border-hairline", bg: "", Icon: HelpCircle },
+};
+
+function statusKey(flag: string): string {
+  if (flag === "borderline_low" || flag === "borderline_high") return "status_borderline";
+  if (flag === "critical_low") return "status_critical_low";
+  if (flag === "critical_high") return "status_critical_high";
+  if (flag === "low") return "status_low";
+  if (flag === "high") return "status_high";
+  if (flag === "normal") return "status_normal";
+  return "status_unparsed";
+}
+
+function blurbKey(flag: string): string {
+  if (flag.startsWith("borderline")) return "blurb_borderline";
+  if (flag.startsWith("critical")) return "blurb_critical";
+  if (flag === "low") return "blurb_low";
+  if (flag === "high") return "blurb_high";
+  return "blurb_normal";
+}
+
+export default async function ResultsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const service = createServiceClient();
+  const { data: report } = await service
+    .from("reports")
+    .select("id, owner_id, status")
+    .eq("id", id)
+    .maybeSingle();
+
+  if (!report) notFound();
+
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+
+  if (report.owner_id && (!user || user.id !== report.owner_id)) {
+    // Not the owner — surfaced by results/[id]/error.tsx.
+    throw new Error("forbidden");
+  }
+
+  if (report.status !== "complete" && report.status !== "failed") {
+    return <ProcessingScreen reportId={id} />;
+  }
+
+  const t = await getTranslations("results");
+
+  if (report.status === "failed") {
+    return (
+      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6">
+        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-status-warn/10 text-status-warn">
+          <TriangleAlert className="size-6" aria-hidden />
+        </span>
+        <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
+          {t("failedTitle")}
+        </h1>
+        <p className="mt-2 text-muted">{t("failedBody")}</p>
+        <Link
+          href="/upload"
+          className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          {t("failedCta")}
+        </Link>
+      </div>
+    );
+  }
+
+  // TODO: replace mock with real data from the analyses table in Day 3.
+  const paramsList = MOCK_REPORT_PARAMETERS as readonly ParamLike[];
+  const summary = computeSummary(paramsList);
+  const ordered = orderParameters(paramsList);
+  const urgent = shouldLeadWithUrgent(summary);
+
+  return (
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+      <MedicalDisclaimer />
+
+      <div className="mt-4">
+        <SaveResultsBanner authed={!!user} />
+      </div>
+
+      {urgent && (
+        <div
+          data-testid="urgent-callout"
+          className="mt-4 rounded-lg border border-status-critical/40 bg-status-critical/5 p-4"
+        >
+          <p className="flex items-center gap-2 font-semibold text-status-critical">
+            <OctagonAlert className="size-5 shrink-0" aria-hidden />
+            {t("urgentTitle")}
+          </p>
+          <p className="mt-1 text-sm text-ink">{t("urgentBody")}</p>
+        </div>
+      )}
+
+      {/* Overall picture first */}
+      <section data-testid="results-summary" className="mt-6">
+        <p className="flex items-center gap-3">
+          <span className="flex size-10 items-center justify-center rounded-full bg-status-good/10 text-status-good">
+            <Check className="size-6" aria-hidden />
+          </span>
+          <span className="font-serif text-xl font-semibold text-ink tabular-nums">
+            {allWithinRange(summary)
+              ? t("summaryAllWithin", { total: summary.total })
+              : t("summaryWithin", { normal: summary.normal, total: summary.total })}
+          </span>
+        </p>
+        <ul className="mt-3 space-y-1 text-sm">
+          {summary.slightlyOutside > 0 && (
+            <li className="flex items-center gap-2 text-status-warn">
+              <TriangleAlert className="size-4" aria-hidden />
+              {t("summarySlightly", { count: summary.slightlyOutside })}
+            </li>
+          )}
+          {summary.low > 0 && (
+            <li className="flex items-center gap-2 text-muted">
+              <HelpCircle className="size-4" aria-hidden />
+              {t("summaryLow", { count: summary.low })}
+            </li>
+          )}
+          {summary.high > 0 && (
+            <li className="flex items-center gap-2 text-muted">
+              <HelpCircle className="size-4" aria-hidden />
+              {t("summaryHigh", { count: summary.high })}
+            </li>
+          )}
+        </ul>
+      </section>
+
+      {/* Parameter cards — attention-worthy first */}
+      {ordered.length === 0 ? (
+        <div className="mt-8 rounded-lg border border-hairline bg-surface p-5">
+          <h2 className="font-serif text-lg font-semibold text-ink">
+            {t("emptyTitle")}
+          </h2>
+          <p className="mt-1 text-muted">{t("emptyBody")}</p>
+        </div>
+      ) : (
+        <section className="mt-8 space-y-3" data-testid="result-cards">
+          {ordered.map((p, i) => {
+            const tone = statusTone(p.flag);
+            const c = TONE[tone];
+            const Icon = c.Icon;
+            return (
+              <div
+                key={`${p.canonical}-${i}`}
+                data-flag={p.flag}
+                className={`rounded-lg border p-4 ${c.border} ${c.bg}`}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="font-medium text-ink">{p.canonical}</h3>
+                  <span className="tabular-nums font-semibold text-ink" data-numeric>
+                    {p.value} {p.unit}
+                  </span>
+                </div>
+                <p className="mt-1 text-sm text-muted tabular-nums">
+                  {t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit })}
+                </p>
+                <p className={`mt-2 inline-flex items-center gap-1.5 text-sm font-medium ${c.text}`}>
+                  <Icon className="size-4" aria-hidden />
+                  {t(statusKey(p.flag) as "status_normal")}
+                </p>
+                {tone !== "critical" && (
+                  <p className="mt-2 text-sm text-muted">
+                    {t(blurbKey(p.flag) as "blurb_normal")}
+                  </p>
+                )}
+              </div>
+            );
+          })}
+        </section>
+      )}
+
+      {/* Agency ending — questions for the doctor */}
+      <section data-testid="doctor-questions" className="mt-10">
+        <h2 className="font-serif text-2xl font-semibold text-ink">
+          {t("questionsTitle")}
+        </h2>
+        <p className="mt-1 text-muted">{t("questionsIntro")}</p>
+        <ul className="mt-4 space-y-2">
+          {MOCK_DOCTOR_QUESTIONS.map((q) => (
+            <li
+              key={q}
+              className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
+            >
+              {q}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <div className="mt-10">
+        <MedicalDisclaimer variant="inline" />
+      </div>
+    </div>
+  );
+}

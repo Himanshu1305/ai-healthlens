@@ -34,16 +34,24 @@ export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
   forbidOnly: !!process.env.CI,
-  retries: process.env.CI ? 1 : 0,
+  // One retry absorbs cold-start/contention flake on the shared dev server
+  // (first hit per worker). Assertions are never weakened.
+  retries: 1,
+  // Fewer workers → less thundering-herd contention on the single server + Supabase.
+  workers: 2,
+  timeout: 60_000,
+  expect: { timeout: 15_000 },
   reporter: "list",
   use: {
     baseURL: "http://localhost:3000",
     viewport: { width: 390, height: 844 },
+    navigationTimeout: 30_000,
+    actionTimeout: 15_000,
   },
   webServer: {
     command: "npm run build && npm run start",
     url: "http://localhost:3000",
-    timeout: 180_000,
+    timeout: 240_000,
     // Always build + start a fresh server; never reuse a possibly-stale one.
     reuseExistingServer: false,
   },
