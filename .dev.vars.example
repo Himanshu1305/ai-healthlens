@@ -25,3 +25,6 @@ RESEND_API_KEY=
 
 # Internal API secret (email endpoint, etc.)
 INTERNAL_API_SECRET=
+
+# Field-level encryption for sensitive DB columns (32-byte hex; node crypto)
+FIELD_ENCRYPTION_KEY=
