@@ -1,6 +1,27 @@
 # Copy to `.dev.vars` and fill in. `.dev.vars` is gitignored (never commit secrets).
-# Used locally by scripts (seed-dictionary, verify-rls) and by wrangler dev.
+# Used locally by scripts (seed-dictionary, verify-rls, apply-*) and by wrangler dev.
+
+# Supabase (server)
 SUPABASE_URL=
 SUPABASE_ANON_KEY=
 SUPABASE_SERVICE_ROLE_KEY=
 SUPABASE_DB_URL=
+
+# Supabase (public / client — inlined at build time)
+NEXT_PUBLIC_SUPABASE_URL=
+NEXT_PUBLIC_SUPABASE_ANON_KEY=
+NEXT_PUBLIC_APP_URL=
+
+# Google OAuth (Supabase Auth provider)
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+
+# AI providers
+GEMINI_API_KEY=
+OPENAI_API_KEY=
+
+# Email (Resend)
+RESEND_API_KEY=
+
+# Internal API secret (email endpoint, etc.)
+INTERNAL_API_SECRET=

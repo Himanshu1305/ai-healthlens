@@ -55,6 +55,35 @@ _Night 1 (2026-08-12):_
     is i18n; tier feature lists are the constants. No dark patterns; safety is
     never paywalled.
 
+_Day 2 (2026-08-13):_
+
+12. **Auth = Supabase SSR** (`@supabase/ssr`). Browser + server + middleware
+    clients (`lib/supabase/*`); all cookie ops wrapped in try/catch for the
+    Workers runtime. Middleware refreshes the session and gates
+    `/dashboard /family /settings*`; open-redirect guard (`lib/auth/redirect`);
+    `/api` excluded from the matcher (own auth + large upload bodies).
+13. **Sign-in methods:** Google OAuth + email magic link (primary) + password
+    (tertiary). New users are detected in `app/auth/callback` via a profiles
+    row (created by the `handle_new_user` trigger) and sent through `/consent`.
+14. **Consent (DPDP):** per-purpose, never pre-ticked, `analysis` required;
+    idempotent upsert on a unique `(user_id, consent_version_id)` index (added
+    via `scripts/create-consent-constraint.sql`; migrations are frozen).
+15. **Auth-aware header is a CLIENT island** (`AuthNav`) so the shared layout
+    stays static-friendly — a server-side session read in the layout would make
+    every page dynamic and break the legal pages' build-time file reads on Workers.
+16. **Uploads:** private `intake` Storage bucket (15MB, pdf/jpeg/png), server-side
+    upload via the service role; `reports` created with `owner_id` null for anon
+    (session mode). Narrated processing screen mock-completes (Day-3 TODO).
+17. **Results page uses mock analysis data** (`fixtures/mock-report.ts`) — the
+    single source shared by the page and tests. Summary/ordering logic is pure
+    (`lib/results/summary.ts`). Real analyses table wiring is Day 3.
+18. **Email = Resend**, 7 templates (`lib/email/templates/*`) via a base template;
+    disclaimer in every footer; brand only via the data param; internal
+    `/api/email/send` guarded by `INTERNAL_API_SECRET` + rate limit.
+19. **AI router + provider stubs** (`lib/ai/*`): Gemini primary (flash/pro),
+    OpenAI fallback (fetch, key pending). `analyzeReport` returns mock output;
+    real prompt is Day 3.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -71,12 +100,29 @@ _Night 1 (2026-08-12):_
    fails confusingly (404s on new routes, missing new copy). Fix: set
    `reuseExistingServer: false` so Playwright always builds + starts fresh. When
    debugging e2e failures, first confirm which build is actually being served.
+3. **Playwright cold-start contention** — with 4 workers hammering a just-started
+   server, the first navigation per worker times out (~30s), even on static
+   pages. Fix: `workers: 2`, `retries: 1`, and longer timeouts. Retries absorb
+   the cold-start flake without weakening assertions.
+4. **Gemini `gemini-1.5-*-latest` ids are retired** on the v1beta API (404). Use
+   the version-agnostic aliases `gemini-flash-latest` / `gemini-pro-latest`;
+   query `.../v1beta/models?key=` to see what a key can actually call.
+5. **Async server components can't render inside a client error boundary.**
+   `MedicalDisclaimer` is an async RSC; `error.tsx` is `'use client'`. Inline the
+   shared i18n disclaimer key there instead of rendering the component.
+6. **Next 15 `searchParams`/`params` are Promises** in pages/route handlers —
+   must be awaited.
 
 ## Runbook
 
-**Secrets:** local dev reads `.dev.vars` (gitignored). Keys:
-`SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
-`SUPABASE_DB_URL`. Template: `.dev.vars.example`.
+**Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
+`.dev.vars.example`: `SUPABASE_URL`, `SUPABASE_ANON_KEY`,
+`SUPABASE_SERVICE_ROLE_KEY`, `SUPABASE_DB_URL`, `NEXT_PUBLIC_SUPABASE_URL`,
+`NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_APP_URL` (required), `GOOGLE_CLIENT_ID`,
+`GOOGLE_CLIENT_SECRET`, `GEMINI_API_KEY`, `RESEND_API_KEY`,
+`INTERNAL_API_SECRET` (required, generate with `openssl`/node crypto),
+`OPENAI_API_KEY` (pending). Production `NEXT_PUBLIC_*` come from `wrangler.toml`
+`[vars]` + `wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY`.
 
 **Dev / build:**
 
@@ -100,6 +146,10 @@ _Night 1 (2026-08-12):_
 | `npm run seed:dictionary`| Seed the parameter dictionary            |
 | `tsx scripts/apply-migrations.ts` | Apply migrations (RESET=1 to reset)|
 | `tsx scripts/gen-fixtures.ts` | Regenerate PII fixtures + manifest   |
+| `tsx scripts/apply-trigger.ts` | Apply the profiles trigger          |
+| `tsx scripts/apply-sql.ts <f>` | Apply a post-migration SQL file      |
+| `tsx scripts/create-buckets.ts` | Create the intake Storage bucket    |
+| `tsx scripts/gemini-check.ts`  | Prove Gemini connectivity            |
 
 **Deploy (Cloudflare):**
 
@@ -121,6 +171,15 @@ usdvisionai@gmail.com).
   is deployed without them. Provision → uncomment → wire in `open-next.config.ts`.
 - **Playwright is not in CI** (kept out to avoid browser install + build cost in
   CI). It runs locally via `npm run test:e2e`. Add a dedicated e2e job later.
-- **Full 150-parameter dictionary + cited reference ranges** is deferred (Night 2+);
-  10 real parameters seeded as the upsert structure tonight.
-- No test failures logged after 5 attempts — all Phase 1–5 gates green.
+- **Full 150-parameter dictionary + cited reference ranges** is deferred;
+  10 real parameters seeded as the upsert structure.
+- **Day 3:** wire real Document AI OCR pipeline (needs a service-account JSON key);
+  wire the real Gemini analysis prompt; replace mock completion in the processing
+  screen; replace `fixtures/mock-report` on the results page with the `analyses`
+  table; wire `analysis-ready`/`report-saved` emails.
+- **Day 4:** Razorpay + merchant-of-record payments (billing waitlist is the stub).
+- **Later:** `OPENAI_API_KEY` for the fallback provider; add Playwright to CI.
+- **Deferred (frozen-file conflict):** the `/?deleted=1` landing confirmation banner
+  (5.3) was not added — `app/(marketing)/page.tsx` is frozen. Deletion redirects to
+  `/?deleted=1` and signs the user out; a confirmation email is planned (Day 3).
+- No test failure survived 5 attempts — all Day 1–2 gates green.
