@@ -90,3 +90,39 @@ export async function recordConsents(
 
   return { written: rows.length };
 }
+
+/**
+ * Grant or withdraw a single consent purpose (Settings). Withdrawal is a soft
+ * update (granted=false, revoked_at set) — the consent history row is kept.
+ * Idempotent.
+ */
+export async function setConsent(
+  supabase: SupabaseClient,
+  userId: string,
+  purpose: ConsentPurpose,
+  granted: boolean,
+): Promise<void> {
+  await ensureVersions(supabase);
+  const { data: version, error } = await supabase
+    .from("consent_versions")
+    .select("id")
+    .eq("purpose", purpose)
+    .eq("version", CONSENT_VERSION)
+    .eq("lang", "en")
+    .maybeSingle();
+  if (error) throw error;
+  if (!version) throw new Error(`consent version missing for ${purpose}`);
+
+  const now = new Date().toISOString();
+  const { error: upErr } = await supabase.from("user_consents").upsert(
+    {
+      user_id: userId,
+      consent_version_id: version.id,
+      granted,
+      granted_at: granted ? now : null,
+      revoked_at: granted ? null : now,
+    },
+    { onConflict: "user_id,consent_version_id" },
+  );
+  if (upErr) throw upErr;
+}
