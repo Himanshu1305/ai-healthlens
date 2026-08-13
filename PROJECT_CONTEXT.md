@@ -105,6 +105,41 @@ _Fixes (2026-08-13, post-Day-2):_
     still wins; malformed/non-finite → `unparsed`. (Supersedes the "frozen
     flagging" note in decision #9 — this was an explicit, reviewed change.)
 
+_Day 3 pages (2026-08-14):_
+
+24. **Field encryption** (`lib/crypto/fields.ts`): AES-256-GCM, format
+    `v1:<iv>:<tag>:<ciphertext>`, key from `FIELD_ENCRYPTION_KEY` (read at call
+    time). Columns to encrypt at pipeline write-time (Day 4): `report_parameters.
+    raw_value`, `family_members.known_conditions`. Never logs key/plaintext.
+25. **Auth completeness:** explicit `/signup` (Supabase `signUp` + email confirm
+    → `/auth/callback`), password reset (`/reset-password` → `/reset-password/
+    callback` route exchanges the recovery code → `/reset-password/confirm`).
+    Login gained Forgot-password + Sign-up links + a reset-success message.
+    `password-reset` email template omits the medical disclaimer (security email);
+    `lib/email/base` gained a `showDisclaimer` flag.
+26. **`(app)` route group:** `app/(app)/` pass-through layout; dashboard, family,
+    settings, upload, results, consent moved under it (route-group parens don't
+    change URLs; middleware/PROTECTED_PATHS unchanged).
+27. **SEO foundation:** `app/sitemap.ts`, `app/robots.ts` (welcomes Googlebot +
+    GPTBot/ClaudeBot/PerplexityBot; disallows private), `public/llms.txt`,
+    `public/og-default.svg`. `lib/parameters/catalog.ts` mirrors the frozen
+    PARAM_ALLOWLIST (slugs). Auth/upload pages are `noindex`.
+28. **Content = TypeScript bundles (no filesystem — Lesson #7).**
+    `content/learn/{categories,articles}.ts` and `content/parameters/data.ts`
+    hold content as bundled TS (HTML strings). Articles carry `reviewed: false`
+    + a visible amber "Draft — pending review" banner until founder review.
+29. **Interlinking:** `lib/results/article-links.ts` +
+    `lib/results/parameter-page-links.ts`. Results → parameter pages + "Related
+    reading" (≤3, none for normal); parameter pages → `/upload`. Links carry no
+    user/report identifiers.
+30. **Admin dictionary UI:** `/admin` (admin-only via `profiles.plan = 'admin'`,
+    403 otherwise), dictionary + ranges + review-queue placeholder. `/admin` added
+    to PROTECTED_PATHS. The `profiles` plan CHECK was widened to include `'admin'`
+    via `scripts/allow-admin-plan.sql` (migrations frozen).
+31. **`/how-it-works`** standalone, indexable page with FAQPage JSON-LD; the
+    header "How it works" link now targets it (the homepage `#how-it-works`
+    section id and footer anchor are unchanged).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -141,6 +176,16 @@ _Fixes (2026-08-13, post-Day-2):_
    into the client bundle at `cf:build`. Use `grep -m1` (first occurrence) when
    exporting `NEXT_PUBLIC_*` for the OpenNext build; `loadDevVars` already
    first-wins, so scripts/tests are unaffected.
+9. **Frozen-table CHECK constraints block new enum values.** `profiles.plan`
+   only allowed `free/pro/unlimited`, so setting `'admin'` silently failed the
+   `profiles_plan_check` constraint (update affected 0 rows). Widen via a
+   post-migration script (`scripts/allow-admin-plan.sql`), not by editing frozen
+   migrations. When a service-role write "does nothing," check for a CHECK/where
+   mismatch before assuming an RLS/permission issue.
+10. **vitest (node env) cannot import `.tsx` pages** — the JSX transform errors.
+    Test pure logic, server actions, and route/data modules (`.ts`) in vitest;
+    test page rendering + redirects via Playwright. (Applies to metadata exports
+    that live inside a page.tsx too — assert `noindex` via the rendered meta tag.)
 
 ## Runbook
 
@@ -150,8 +195,10 @@ _Fixes (2026-08-13, post-Day-2):_
 `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_APP_URL` (required), `GOOGLE_CLIENT_ID`,
 `GOOGLE_CLIENT_SECRET`, `GEMINI_API_KEY`, `RESEND_API_KEY`,
 `INTERNAL_API_SECRET` (required, generate with `openssl`/node crypto),
+`FIELD_ENCRYPTION_KEY` (required, 32-byte hex — field encryption),
 `OPENAI_API_KEY` (pending). Production `NEXT_PUBLIC_*` come from `wrangler.toml`
-`[vars]` + `wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+`[vars]` + `wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY`;
+`FIELD_ENCRYPTION_KEY` is set via `wrangler secret put FIELD_ENCRYPTION_KEY`.
 
 **Dev / build:**
 
@@ -204,11 +251,19 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
   CI). It runs locally via `npm run test:e2e`. Add a dedicated e2e job later.
 - **Full 150-parameter dictionary + cited reference ranges** is deferred;
   10 real parameters seeded as the upsert structure.
-- **Day 3:** wire real Document AI OCR pipeline (needs a service-account JSON key);
-  wire the real Gemini analysis prompt; replace mock completion in the processing
-  screen; replace `fixtures/mock-report` on the results page with the `analyses`
-  table; wire `analysis-ready`/`report-saved` emails.
-- **Day 4:** Razorpay + merchant-of-record payments (billing waitlist is the stub).
+- **Day 3 pages: DONE** — field encryption lib, signup + password reset, `(app)`
+  route group, SEO (sitemap/robots/llms/OG), 5 learn articles, 22 parameter pages,
+  interlinking, admin dictionary UI, `/how-it-works`.
+- **Founder review queue:** 5 articles are `reviewed: false` (show a draft banner)
+  and need review before being marked `reviewed: true` — see DAY3_PAGES_REPORT.md.
+- **Field encryption is built but not yet wired** into the pipeline write path
+  (Day 4): encrypt `report_parameters.raw_value` + `family_members.known_conditions`
+  on write; decrypt on read.
+- **Core pipeline (was "Day 3", now Day 4):** real Document AI OCR (needs a
+  service-account JSON key); real Gemini analysis prompt; replace mock completion
+  in the processing screen; replace `fixtures/mock-report` on the results page with
+  the `analyses` table; wire `analysis-ready`/`report-saved` emails.
+- **Payments:** Razorpay + merchant-of-record (billing waitlist is the stub).
 - **Later:** `OPENAI_API_KEY` for the fallback provider; add Playwright to CI.
 - **Deferred (frozen-file conflict):** the `/?deleted=1` landing confirmation banner
   (5.3) was not added — `app/(marketing)/page.tsx` is frozen. Deletion redirects to
