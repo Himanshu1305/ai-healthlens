@@ -8,7 +8,6 @@ export const ALLOWED_MIME = [
   "image/jpeg",
   "image/png",
 ] as const;
-export const MAX_PDF_PAGES = 10;
 
 export type FileMeta = { type: string; size: number };
 export type FileValidation =

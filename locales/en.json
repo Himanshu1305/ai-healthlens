@@ -67,7 +67,6 @@
     "retry": "Try again",
     "errorType": "Please upload a PDF, JPEG, or PNG.",
     "errorSize": "That file is {size} — the limit is 15MB.",
-    "errorPages": "That PDF has more than 10 pages. Please upload a shorter report.",
     "errorUpload": "Upload failed — please try again."
   },
   "processing": {

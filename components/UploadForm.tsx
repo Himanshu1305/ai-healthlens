@@ -4,25 +4,14 @@ import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { ShieldCheck, Check, TriangleAlert, FileUp, Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { validateUpload, MAX_PDF_PAGES } from "@/lib/upload/validation";
+import { validateUpload } from "@/lib/upload/validation";
 
 function formatBytes(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
   return `${Math.max(1, Math.round(bytes / 1024))}KB`;
 }
 
-/** Best-effort browser PDF page count; returns null if it can't tell. */
-async function pdfPageCount(file: File): Promise<number | null> {
-  try {
-    const text = await file.text();
-    const matches = text.match(/\/Type\s*\/Page\b/g);
-    return matches ? matches.length : null;
-  } catch {
-    return null;
-  }
-}
-
-type ErrKind = "type" | "size" | "pages" | "upload" | null;
+type ErrKind = "type" | "size" | "upload" | null;
 
 export function UploadForm() {
   const t = useTranslations("upload");
@@ -46,13 +35,6 @@ export function UploadForm() {
       if (v.reason === "size") setErrDetail(formatBytes(selected.size));
       setErr(v.reason === "missing" ? "type" : v.reason);
       return;
-    }
-    if (selected.type === "application/pdf") {
-      const pages = await pdfPageCount(selected);
-      if (pages !== null && pages > MAX_PDF_PAGES) {
-        setErr("pages");
-        return;
-      }
     }
     setFile(selected);
   }
@@ -83,11 +65,9 @@ export function UploadForm() {
       ? t("errorType")
       : err === "size"
         ? t("errorSize", { size: errDetail })
-        : err === "pages"
-          ? t("errorPages")
-          : err === "upload"
-            ? t("errorUpload")
-            : "";
+        : err === "upload"
+          ? t("errorUpload")
+          : "";
 
   return (
     <div data-testid="upload-form">
