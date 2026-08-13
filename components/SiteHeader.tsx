@@ -17,7 +17,7 @@ export async function SiteHeader() {
           {brand.name}
         </Link>
         <nav className="flex items-center gap-4 text-sm sm:gap-6">
-          <Link href="/#how-it-works" className="text-muted hover:text-ink">
+          <Link href="/how-it-works" className="text-muted hover:text-ink">
             {t("howItWorks")}
           </Link>
           <Link href="/pricing" className="text-muted hover:text-ink">
