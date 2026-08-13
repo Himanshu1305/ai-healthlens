@@ -254,6 +254,11 @@ export function getArticlesByCategory(category: string): Article[] {
   return ARTICLES.filter((a) => a.category === category);
 }
 
+/** Find an article by slug alone (used when only the slug is known). */
+export function findArticleBySlug(slug: string): Article | null {
+  return ARTICLES.find((a) => a.slug === slug) ?? null;
+}
+
 export function categoryTitle(category: string): string {
   return category in CATEGORIES
     ? CATEGORIES[category as CategorySlug].title

@@ -1,0 +1,82 @@
+import { describe, it, expect } from "vitest";
+import {
+  PARAMETER_PAGES,
+  getParameterPage,
+} from "@/content/parameters/data";
+import {
+  PARAMETER_CANONICALS,
+  slugifyParameter,
+} from "@/lib/parameters/catalog";
+import sitemap from "@/app/sitemap";
+
+const CITATION_RE = /\[[^\]]+,\s*\d{4}\]/;
+const DIAGNOSTIC_RE = /\b(diagnose|cure|treat)\b/i;
+
+function allText(p: (typeof PARAMETER_PAGES)[number]): string {
+  return [
+    p.title,
+    p.metaDescription,
+    p.whatItIs,
+    p.whyItMatters,
+    p.normalRange.india,
+    p.normalRange.global,
+    p.normalRange.note,
+    p.highMeans,
+    p.lowMeans,
+    ...p.questionsForDoctor,
+  ].join(" ");
+}
+
+describe("parameter pages — data", () => {
+  it("has one entry per catalog canonical", () => {
+    expect(PARAMETER_PAGES).toHaveLength(PARAMETER_CANONICALS.length);
+    const canon = new Set(PARAMETER_PAGES.map((p) => p.canonical));
+    for (const c of PARAMETER_CANONICALS) expect(canon.has(c)).toBe(true);
+  });
+
+  it("every slug matches the catalog slugifier", () => {
+    for (const p of PARAMETER_PAGES) {
+      expect(p.slug).toBe(slugifyParameter(p.canonical));
+    }
+  });
+
+  it("special-character canonicals produce clean slugs", () => {
+    expect(getParameterPage("alt-sgpt")?.canonical).toBe("ALT (SGPT)");
+    expect(getParameterPage("vitamin-d-25-oh")?.canonical).toBe("Vitamin D (25-OH)");
+  });
+
+  it("lookups: valid → page, invalid → null", () => {
+    expect(getParameterPage("hemoglobin")?.canonical).toBe("Hemoglobin");
+    expect(getParameterPage("ldl-cholesterol")?.canonical).toBe("LDL Cholesterol");
+    expect(getParameterPage("invalid-parameter")).toBeNull();
+  });
+
+  it("every page has a unique meta description", () => {
+    const descs = PARAMETER_PAGES.map((p) => p.metaDescription);
+    expect(new Set(descs).size).toBe(PARAMETER_PAGES.length);
+  });
+});
+
+describe("parameter pages — content quality", () => {
+  for (const p of PARAMETER_PAGES) {
+    it(`${p.slug}: has 3 doctor questions + a range citation`, () => {
+      expect(p.questionsForDoctor).toHaveLength(3);
+      expect(CITATION_RE.test(p.citation)).toBe(true);
+    });
+    it(`${p.slug}: no diagnostic language, no hardcoded brand`, () => {
+      const text = allText(p);
+      expect(DIAGNOSTIC_RE.test(text)).toBe(false);
+      expect(text).not.toContain("screen for");
+      expect(text).not.toContain("AI HealthLens");
+    });
+  }
+});
+
+describe("sitemap includes all parameter pages", () => {
+  const urls = sitemap().map((e) => e.url);
+  for (const p of PARAMETER_PAGES) {
+    it(`sitemap has /parameters/${p.slug}`, () => {
+      expect(urls.some((u) => u.endsWith(`/parameters/${p.slug}`))).toBe(true);
+    });
+  }
+});
