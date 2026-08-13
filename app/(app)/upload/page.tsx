@@ -1,6 +1,13 @@
+import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
+import { brand } from "@/lib/brand";
 import { UploadForm } from "@/components/UploadForm";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+
+export const metadata: Metadata = {
+  title: `Upload your report | ${brand.name}`,
+  robots: { index: false, follow: false },
+};
 
 export default async function UploadPage() {
   const t = await getTranslations("upload");

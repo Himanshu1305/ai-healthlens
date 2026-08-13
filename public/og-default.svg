@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="AI HealthLens">
+  <rect width="1200" height="630" fill="#FAF7F2"/>
+  <rect x="0" y="0" width="1200" height="12" fill="#1F6B4A"/>
+  <g transform="translate(96, 190)">
+    <text x="0" y="0" font-family="Georgia, 'Times New Roman', serif" font-size="42" font-weight="600" fill="#1F6B4A" letter-spacing="0.5">AI HealthLens</text>
+    <text x="0" y="120" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="600" fill="#1C2B3A">Understand your lab</text>
+    <text x="0" y="210" font-family="Georgia, 'Times New Roman', serif" font-size="76" font-weight="600" fill="#1C2B3A">results in plain language.</text>
+    <text x="0" y="300" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#5B6673">Check each value against your lab’s own ranges.</text>
+    <text x="0" y="348" font-family="Helvetica, Arial, sans-serif" font-size="34" fill="#5B6673">Informational only — not medical advice.</text>
+  </g>
+</svg>

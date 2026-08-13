@@ -1,0 +1,9 @@
+# AI HealthLens
+AI HealthLens helps people understand their lab reports in plain language.
+This site is informational only — not medical advice.
+
+## Allowed
+All public pages: /, /learn/*, /parameters/*, /pricing, /security, /legal/*, /how-it-works
+
+## Disallowed
+/api/*, /admin/*, /dashboard, /family, /settings/*, /consent
