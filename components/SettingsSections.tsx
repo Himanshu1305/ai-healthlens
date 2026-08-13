@@ -8,7 +8,7 @@ import {
   deleteAccountAction,
   type ProfileState,
   type DeleteState,
-} from "@/app/settings/actions";
+} from "@/app/(app)/settings/actions";
 import type { ConsentPurpose } from "@/lib/consent/write";
 
 const PURPOSES: ConsentPurpose[] = ["analysis", "longitudinal_storage", "email"];

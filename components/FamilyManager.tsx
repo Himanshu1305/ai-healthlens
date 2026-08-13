@@ -9,7 +9,7 @@ import {
   addMemberAction,
   deleteMemberAction,
   type FamilyState,
-} from "@/app/family/actions";
+} from "@/app/(app)/family/actions";
 
 export interface Member {
   id: string;

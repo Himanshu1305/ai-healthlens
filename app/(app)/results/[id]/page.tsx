@@ -10,7 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
-import { ProcessingScreen } from "@/app/results/[id]/processing";
+import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
 import {
   MOCK_REPORT_PARAMETERS,
   MOCK_DOCTOR_QUESTIONS,

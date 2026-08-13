@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { brand } from "@/lib/brand";
-import { submitConsent, type ConsentState } from "@/app/consent/actions";
+import { submitConsent, type ConsentState } from "@/app/(app)/consent/actions";
 
 interface CheckboxRowProps {
   name: string;

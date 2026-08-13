@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { joinWaitlistAction, type WaitlistState } from "@/app/settings/billing/actions";
+import { joinWaitlistAction, type WaitlistState } from "@/app/(app)/settings/billing/actions";
 
 export function WaitlistForm({ plan }: { plan: string }) {
   const t = useTranslations("billing");
