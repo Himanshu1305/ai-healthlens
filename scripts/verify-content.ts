@@ -34,6 +34,12 @@ const ALLOWED_HEX = new Set([
   "2e7d52",
   "b45309",
   "b91c1c",
+  // Google "G" logo — required exact brand colors (third-party asset, not part
+  // of our palette). Used only in the "Continue with Google" button icon.
+  "4285f4",
+  "34a853",
+  "fbbc05",
+  "ea4335",
 ]);
 
 const BANNED_ROOTS = ["app", "locales", "content"];

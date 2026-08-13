@@ -8,6 +8,7 @@ export async function SiteFooter() {
   const t = await getTranslations("footer");
 
   const product = [
+    { href: "/#how-it-works", label: t("linkHowItWorks") },
     { href: "/pricing", label: t("linkPricing") },
     { href: "/security", label: t("linkSecurity") },
   ];

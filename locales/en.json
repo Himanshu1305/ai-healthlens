@@ -8,12 +8,18 @@
     "home": "Home",
     "pricing": "Pricing",
     "security": "Security",
+    "howItWorks": "How it works",
+    "signIn": "Sign in",
+    "account": "Account",
+    "settings": "Settings",
+    "signOut": "Sign out",
     "analyzeCta": "Analyze a report (free)"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",
     "product": "Product",
     "legal": "Legal",
+    "linkHowItWorks": "How it works",
     "linkPricing": "Pricing",
     "linkSecurity": "Security",
     "linkPrivacy": "Privacy",
@@ -27,6 +33,33 @@
     "inline": "Informational only — not medical advice.",
     "title": "This is not medical advice",
     "body": "{brand} helps you understand your lab results and prepare questions for your doctor. It is informational only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified clinician about your health. If you think you may have a medical emergency, contact your doctor or local emergency services."
+  },
+  "login": {
+    "signInTo": "Sign in to {brand}",
+    "google": "Continue with Google",
+    "or": "or",
+    "emailLabel": "Email",
+    "emailPlaceholder": "you@example.com",
+    "sendMagicLink": "Send magic link",
+    "checkEmailTitle": "Check your email",
+    "checkEmailBody": "We sent a sign-in link to {email}.",
+    "checkEmailHint": "Didn't receive it? Check spam or try again.",
+    "passwordToggle": "Sign in with password instead",
+    "passwordLabel": "Password",
+    "passwordSignIn": "Sign in",
+    "errorGeneric": "Something went wrong signing in — please try again."
+  },
+  "consent": {
+    "title": "Before you begin",
+    "subtitle": "Tell us how you'd like to use {brand}",
+    "c1Label": "Analyze my reports",
+    "c1Desc": "{brand} will read your report and explain each result in plain language. This is the core function of the product.",
+    "c2Label": "Save my history so I can track changes over time",
+    "c2Desc": "We'll store your results so you can see how they change across reports. You can withdraw this anytime in Settings.",
+    "c3Label": "Email me my analysis results",
+    "c3Desc": "We'll send you an email when your report is ready. You can unsubscribe anytime.",
+    "continue": "Continue",
+    "requiredError": "This is needed to use {brand}"
   },
   "landing": {
     "heroKicker": "Understand your health",

@@ -83,7 +83,7 @@ export default async function LandingPage() {
       </section>
 
       {/* How it works */}
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <section id="how-it-works" className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
           {t("howTitle")}
         </h2>

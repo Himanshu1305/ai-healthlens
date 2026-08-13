@@ -1,0 +1,92 @@
+/**
+ * lib/consent/write.ts — consent recording (DPDP: per-purpose, withdrawable).
+ *
+ * Purposes map to the three consent checkboxes. `analysis` is required to use
+ * the product; the other two are optional. Writing is idempotent (upsert on the
+ * unique (user_id, consent_version_id) index), so re-submitting is safe.
+ *
+ * The caller passes a service-role Supabase client + an already-authenticated
+ * userId (identity verified separately). Works with any @supabase/supabase-js
+ * client.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+export const CONSENT_PURPOSES = [
+  "analysis",
+  "longitudinal_storage",
+  "email",
+] as const;
+export type ConsentPurpose = (typeof CONSENT_PURPOSES)[number];
+
+export type ConsentChoices = Record<ConsentPurpose, boolean>;
+
+export const CONSENT_VERSION = "1";
+
+const CONSENT_BODY: Record<ConsentPurpose, string> = {
+  analysis:
+    "We read your report and explain each result in plain language. This is the core function of the product.",
+  longitudinal_storage:
+    "We store your results so you can track how they change across reports. Withdraw anytime in Settings.",
+  email:
+    "We email you when your report is ready. You can unsubscribe anytime.",
+};
+
+/** checkbox 1 (analysis) is required to proceed. */
+export function isConsentValid(choices: Partial<ConsentChoices>): boolean {
+  return choices.analysis === true;
+}
+
+async function ensureVersions(supabase: SupabaseClient): Promise<void> {
+  for (const purpose of CONSENT_PURPOSES) {
+    await supabase
+      .from("consent_versions")
+      .upsert(
+        {
+          purpose,
+          version: CONSENT_VERSION,
+          lang: "en",
+          body_md: CONSENT_BODY[purpose],
+        },
+        { onConflict: "purpose,version,lang", ignoreDuplicates: true },
+      );
+  }
+}
+
+/**
+ * Record all three consent decisions for a user. Optional purposes that are not
+ * granted are written with granted=false + revoked_at set (audit history kept).
+ */
+export async function recordConsents(
+  supabase: SupabaseClient,
+  userId: string,
+  choices: ConsentChoices,
+): Promise<{ written: number }> {
+  await ensureVersions(supabase);
+
+  const { data: versions, error } = await supabase
+    .from("consent_versions")
+    .select("id,purpose")
+    .eq("version", CONSENT_VERSION)
+    .eq("lang", "en")
+    .in("purpose", CONSENT_PURPOSES as unknown as string[]);
+  if (error) throw error;
+
+  const now = new Date().toISOString();
+  const rows = (versions ?? []).map((v: { id: string; purpose: string }) => {
+    const granted = choices[v.purpose as ConsentPurpose] === true;
+    return {
+      user_id: userId,
+      consent_version_id: v.id,
+      granted,
+      granted_at: granted ? now : null,
+      revoked_at: granted ? null : now,
+    };
+  });
+
+  const { error: upErr } = await supabase
+    .from("user_consents")
+    .upsert(rows, { onConflict: "user_id,consent_version_id" });
+  if (upErr) throw upErr;
+
+  return { written: rows.length };
+}
