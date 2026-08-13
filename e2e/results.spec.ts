@@ -83,4 +83,22 @@ test.describe("results page (mobile 390x844)", () => {
       page.getByRole("heading", { name: /couldn't complete this report/i }),
     ).toBeVisible();
   });
+
+  test("non-normal cards link to parameter pages", async ({ page }) => {
+    await page.goto(`/results/${ids.complete}`);
+    const links = page.getByTestId("learn-about-link");
+    expect(await links.count()).toBeGreaterThanOrEqual(1);
+    const href = await links.first().getAttribute("href");
+    expect(href).toMatch(/^\/parameters\//);
+  });
+
+  test("Related reading section present with article links (no identifiers)", async ({ page }) => {
+    await page.goto(`/results/${ids.complete}`);
+    const section = page.getByTestId("related-reading");
+    await expect(section).toBeVisible();
+    const link = section.getByRole("link").first();
+    const href = await link.getAttribute("href");
+    expect(href).toMatch(/^\/learn\//);
+    expect(href).not.toContain("?");
+  });
 });

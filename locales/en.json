@@ -142,6 +142,8 @@
     "blurb_critical": "This value is in a critical range — please seek medical care.",
     "questionsTitle": "Questions to bring to your doctor",
     "questionsIntro": "Based on these results, you might ask:",
+    "learnAbout": "Learn about {name}",
+    "relatedReadingTitle": "Related reading",
     "saveTitle": "Want to track how your results change?",
     "saveBody": "Saving takes 30 seconds.",
     "saveCta": "Sign up",

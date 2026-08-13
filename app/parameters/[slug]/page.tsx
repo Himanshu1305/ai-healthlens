@@ -90,6 +90,15 @@ export default async function ParameterPage({
       <section className="mt-6">
         <h2 className="font-serif text-xl font-semibold text-ink">{t("whyItMatters")}</h2>
         <p className="mt-2 leading-relaxed text-muted">{p.whyItMatters}</p>
+        <p className="mt-3 text-sm">
+          <Link
+            href="/upload"
+            data-testid="parameter-context-link"
+            className="text-brand hover:underline"
+          >
+            {t("contextLink", { name: p.canonical })}
+          </Link>
+        </p>
       </section>
 
       {/* Reference ranges box */}

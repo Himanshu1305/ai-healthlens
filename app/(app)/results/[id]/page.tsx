@@ -24,6 +24,12 @@ import {
   type ParamLike,
   type Tone,
 } from "@/lib/results/summary";
+import { getParameterPageUrl } from "@/lib/results/parameter-page-links";
+import {
+  getArticlesForParameter,
+  type ArticleLink,
+} from "@/lib/results/article-links";
+import type { Flag } from "@/lib/types";
 
 const TONE: Record<Tone, { text: string; border: string; bg: string; Icon: typeof Check }> = {
   good: { text: "text-status-good", border: "border-hairline", bg: "", Icon: Check },
@@ -106,6 +112,20 @@ export default async function ResultsPage({
   const summary = computeSummary(paramsList);
   const ordered = orderParameters(paramsList);
   const urgent = shouldLeadWithUrgent(summary);
+
+  // Related reading — up to 3 articles for non-normal parameters. Carries no
+  // user/report identifiers, just article URLs.
+  const relatedReading: ArticleLink[] = [];
+  const seenSlugs = new Set<string>();
+  for (const p of ordered) {
+    if (p.flag === "normal") continue;
+    for (const link of getArticlesForParameter(p.canonical, p.flag as Flag)) {
+      if (!seenSlugs.has(link.slug) && relatedReading.length < 3) {
+        seenSlugs.add(link.slug);
+        relatedReading.push(link);
+      }
+    }
+  }
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
@@ -200,9 +220,43 @@ export default async function ResultsPage({
                     {t(blurbKey(p.flag) as "blurb_normal")}
                   </p>
                 )}
+                {p.flag !== "normal" &&
+                  (() => {
+                    const url = getParameterPageUrl(p.canonical);
+                    return url ? (
+                      <Link
+                        href={url}
+                        data-testid="learn-about-link"
+                        className="mt-3 inline-flex text-sm font-medium text-brand hover:underline"
+                      >
+                        {t("learnAbout", { name: p.canonical })} →
+                      </Link>
+                    ) : null;
+                  })()}
               </div>
             );
           })}
+        </section>
+      )}
+
+      {/* Related reading — educational context, only when something is outside range */}
+      {relatedReading.length > 0 && (
+        <section data-testid="related-reading" className="mt-10">
+          <h2 className="font-serif text-2xl font-semibold text-ink">
+            {t("relatedReadingTitle")}
+          </h2>
+          <ul className="mt-4 space-y-2">
+            {relatedReading.map((a) => (
+              <li key={a.slug}>
+                <Link
+                  href={`/learn/${a.category}/${a.slug}`}
+                  className="block rounded-lg border border-hairline bg-surface p-3 text-sm text-ink hover:border-brand/50"
+                >
+                  {a.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 
