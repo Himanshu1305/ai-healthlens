@@ -20,6 +20,8 @@ export interface BaseOpts {
   appUrl: string;
   year?: number;
   showUnsubscribe?: boolean;
+  /** Security emails (e.g. password reset) omit the medical disclaimer. */
+  showDisclaimer?: boolean;
 }
 
 export function baseTemplate(o: BaseOpts): string {
@@ -28,6 +30,10 @@ export function baseTemplate(o: BaseOpts): string {
     o.showUnsubscribe === false
       ? ""
       : `<p style="font-size:12px;color:${MUTED};margin:8px 0 0;">To manage your email preferences, visit your <a href="${o.appUrl}/settings" style="color:${BRAND};">Settings page</a>.</p>`;
+  const disclaimer =
+    o.showDisclaimer === false
+      ? ""
+      : `<p style="font-size:12px;color:${MUTED};margin:0;">${DISCLAIMER_TEXT}</p>`;
 
   return `<!doctype html>
 <html>
@@ -39,7 +45,7 @@ export function baseTemplate(o: BaseOpts): string {
         ${o.bodyHtml}
       </div>
       <hr style="border:none;border-top:1px solid #E7E0D6;margin:24px 0;" />
-      <p style="font-size:12px;color:${MUTED};margin:0;">${DISCLAIMER_TEXT}</p>
+      ${disclaimer}
       ${unsub}
       <p style="font-size:12px;color:${MUTED};margin:12px 0 0;">&copy; ${year} ${o.brandName}. All rights reserved.</p>
     </div>

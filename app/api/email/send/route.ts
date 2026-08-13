@@ -8,6 +8,7 @@ import * as planUpgraded from "@/lib/email/templates/plan-upgraded";
 import * as planCancelled from "@/lib/email/templates/plan-cancelled";
 import * as retestReminder from "@/lib/email/templates/retest-reminder";
 import * as accountDeleted from "@/lib/email/templates/account-deleted";
+import * as passwordReset from "@/lib/email/templates/password-reset";
 
 type Renderer = (data: Record<string, unknown>) => { subject: string; html: string };
 
@@ -21,6 +22,7 @@ const TEMPLATES: Record<string, Renderer> = {
   "plan-cancelled": asRenderer(planCancelled.render),
   "retest-reminder": asRenderer(retestReminder.render),
   "account-deleted": asRenderer(accountDeleted.render),
+  "password-reset": asRenderer(passwordReset.render),
 };
 
 // Simple in-memory rate limit: max 10/min per recipient.

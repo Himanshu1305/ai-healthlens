@@ -214,3 +214,13 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
   (5.3) was not added — `app/(marketing)/page.tsx` is frozen. Deletion redirects to
   `/?deleted=1` and signs the user out; a confirmation email is planned (Day 3).
 - No test failure survived 5 attempts — all Day 1–2 gates green.
+
+_Day 3 (2026-08-14):_
+
+- **External blocker — Gemini API credits depleted.** `tests/phase7-ai-router.test.ts`
+  → "Gemini connectivity (live)" fails with `429 … prepayment credits are depleted`.
+  This is a billing/quota issue on the `GEMINI_API_KEY` account, NOT a code
+  regression (the retry logic works; the "key never logged" security assertion is
+  unaffected). Test left intact per protocol (not weakened/skipped). `npm test`
+  therefore reports 1 failing / N passing until the account is topped up. All
+  Day-3 code gates (crypto, auth, SEO, content, linking, admin) are green.
