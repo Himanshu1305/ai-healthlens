@@ -4,7 +4,7 @@
  * Protected routes require a session; everything else is public. `/settings`
  * covers `/settings/billing` via the prefix rule.
  */
-export const PROTECTED_PATHS = ["/dashboard", "/family", "/settings"] as const;
+export const PROTECTED_PATHS = ["/dashboard", "/family", "/settings", "/admin"] as const;
 
 export function isProtectedPath(pathname: string): boolean {
   return PROTECTED_PATHS.some(
