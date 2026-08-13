@@ -1,0 +1,66 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { brand } from "@/lib/brand";
+import { CATEGORIES } from "@/content/learn/categories";
+import { getArticlesByCategory } from "@/content/learn/articles";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("learn");
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+  return {
+    title: `${t("hubTitle")} | ${brand.name}`,
+    description:
+      "Plain-language guides to understanding your lab results — cholesterol, thyroid, Vitamin D, and how to read a blood test report.",
+    alternates: { canonical: `${base}/learn` },
+    openGraph: { images: [`${base}/og-default.svg`] },
+  };
+}
+
+export default async function LearnHubPage() {
+  const t = await getTranslations("learn");
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t("hubTitle")}
+      </h1>
+      <p className="mt-2 text-lg text-muted">{t("hubSubtitle")}</p>
+
+      <div className="mt-10 space-y-10">
+        {Object.values(CATEGORIES).map((cat) => {
+          const articles = getArticlesByCategory(cat.slug);
+          return (
+            <section key={cat.slug}>
+              <h2 className="font-serif text-2xl font-semibold text-ink">
+                <Link href={`/learn/${cat.slug}`} className="hover:text-brand">
+                  {cat.title}
+                </Link>
+              </h2>
+              <p className="mt-1 text-sm text-muted">{cat.description}</p>
+              {articles.length === 0 ? (
+                <p className="mt-3 text-sm text-muted">{t("emptyCategory")}</p>
+              ) : (
+                <ul className="mt-4 space-y-2">
+                  {articles.map((a) => (
+                    <li key={a.slug}>
+                      <Link
+                        href={`/learn/${a.category}/${a.slug}`}
+                        className="block rounded-lg border border-hairline bg-surface p-4 hover:border-brand/50"
+                      >
+                        <span className="font-medium text-ink">{a.title}</span>
+                        <span className="mt-1 block text-sm text-muted">
+                          {a.description}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
