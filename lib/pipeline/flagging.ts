@@ -8,8 +8,11 @@
  *  - Anything non-finite, or a malformed range (refLow > refHigh), is "unparsed"
  *    — NEVER a false "normal".
  *  - Critical bounds win over everything else.
- *  - "borderline" = within 5% of the relevant bound (inclusive at exactly 5%),
- *    measured as a fraction of that bound's magnitude.
+ *  - Only values OUTSIDE the reference range are ever flagged. A value within
+ *    [refLow, refHigh] (inclusive) is always "normal" — proximity to a bound does
+ *    not flag an in-range value.
+ *  - "borderline" = just outside a bound, within 5% of that bound's magnitude
+ *    (inclusive at exactly 5%); further out is "low"/"high".
  */
 import type { Flag } from "@/lib/types";
 
@@ -48,8 +51,7 @@ export function computeFlag(
     return value - refHigh <= highMargin ? "borderline_high" : "high";
   }
 
-  // In range — but flag proximity to either bound.
-  if (value - refLow <= lowMargin) return "borderline_low";
-  if (refHigh - value <= highMargin) return "borderline_high";
+  // Within the reference range (inclusive) → normal. In-range values are never
+  // flagged, even when close to a bound.
   return "normal";
 }

@@ -39,7 +39,7 @@ describe("buildSanitizedContext — positive", () => {
       knownConditions: ["diabetes"],
       reportType: "blood",
       parameters: [
-        { name: "Hemoglobin", value: 13.5, unit: "g/dL", refLow: 13, refHigh: 17, refSource: "printed_range", flag: "borderline_low" },
+        { name: "Hemoglobin", value: 13.5, unit: "g/dL", refLow: 13, refHigh: 17, refSource: "printed_range", flag: "normal" },
         { name: "Fasting Glucose", value: 110, unit: "mg/dL", refLow: 70, refHigh: 100, refSource: "printed_range", flag: "high" },
       ],
     };

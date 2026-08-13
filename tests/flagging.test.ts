@@ -11,14 +11,14 @@ describe("computeFlag — positive", () => {
   it("flags inside range as normal", () => {
     expect(computeFlag(15, 10, 20)).toBe("normal");
   });
-  it("borderline at exactly 5% below the low bound", () => {
+  it("borderline at exactly 5% below the low bound (just outside)", () => {
     // 5% of 100 = 5; value exactly 5 below refLow → borderline (inclusive)
     expect(computeFlag(95, 100, 200)).toBe("borderline_low");
   });
-  it("borderline at exactly 5% inside the low bound", () => {
-    expect(computeFlag(105, 100, 200)).toBe("borderline_low");
+  it("an in-range value near the low bound is normal (only outside is flagged)", () => {
+    expect(computeFlag(105, 100, 200)).toBe("normal");
   });
-  it("borderline at exactly 5% above the high bound", () => {
+  it("borderline at exactly 5% above the high bound (just outside)", () => {
     expect(computeFlag(210, 100, 200)).toBe("borderline_high");
   });
   it("critical beats high", () => {
@@ -40,11 +40,15 @@ describe("computeFlag — negative", () => {
 });
 
 describe("computeFlag — edge", () => {
-  it("value equal to the low bound → borderline_low", () => {
-    expect(computeFlag(10, 10, 20)).toBe("borderline_low");
+  it("value equal to the low bound → normal (inside the range)", () => {
+    expect(computeFlag(10, 10, 20)).toBe("normal");
   });
-  it("value equal to the high bound → borderline_high", () => {
-    expect(computeFlag(20, 10, 20)).toBe("borderline_high");
+  it("value equal to the high bound → normal (inside the range)", () => {
+    expect(computeFlag(20, 10, 20)).toBe("normal");
+  });
+  it("an in-range value close to a bound is never flagged", () => {
+    expect(computeFlag(10.1, 10, 20)).toBe("normal");
+    expect(computeFlag(19.9, 10, 20)).toBe("normal");
   });
   it("missing critical bounds classifies normally", () => {
     expect(computeFlag(25, 10, 20)).toBe("high");
