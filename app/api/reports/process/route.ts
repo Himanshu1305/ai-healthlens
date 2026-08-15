@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
 import { runPipeline } from "@/lib/pipeline/run";
+import { sendCompletionEmails } from "@/lib/pipeline/notify";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -43,7 +44,11 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ skipped: true, status: report.status });
   }
 
-  void runPipeline(reportId).catch((err) =>
+  void runPipeline(reportId, {
+    // Fire-and-forget post-completion emails (never affects the pipeline result).
+    onComplete: (supabase, report, info) =>
+      sendCompletionEmails(supabase, report, info.matches),
+  }).catch((err) =>
     console.error(`[process] pipeline error report=${reportId}: ${(err as Error)?.message}`),
   );
 

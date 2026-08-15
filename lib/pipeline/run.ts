@@ -21,6 +21,7 @@ import { extractCandidateRows } from "@/lib/pipeline/extract";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { analyzeReport } from "@/lib/ai/index";
 import { storeResults } from "@/lib/pipeline/store";
+import type { AnalysisOutput, ParameterMatch } from "@/lib/types";
 import { buildStoragePath } from "@/lib/upload/validation";
 import type { SanitizeInput } from "@/lib/pipeline/pii-strip";
 
@@ -51,7 +52,11 @@ export interface PipelineDeps {
   analyze?: typeof analyzeReport;
   store?: typeof storeResults;
   /** Fired after a successful completion (Phase 7 wires emails here). */
-  onComplete?: (report: ReportRow) => Promise<void> | void;
+  onComplete?: (
+    supabase: SupabaseClient,
+    report: ReportRow,
+    info: { matches: ParameterMatch[]; output: AnalysisOutput },
+  ) => Promise<void> | void;
   region?: Region;
   referenceYear?: number;
 }
@@ -215,7 +220,7 @@ export async function runPipeline(reportId: string, deps: PipelineDeps = {}): Pr
 
     await setStatus("complete");
     try {
-      await deps.onComplete?.(r);
+      await deps.onComplete?.(supabase, r, { matches, output: analysis.output });
     } catch (err) {
       // Post-completion side effects (emails) never affect the pipeline result.
       console.error(`[pipeline] onComplete hook failed report=${reportId}: ${(err as Error)?.message}`);
