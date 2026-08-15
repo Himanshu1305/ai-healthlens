@@ -5,9 +5,12 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { createClient } from "@/lib/supabase/client";
 import {
-  computeStageIndex,
   decidePoll,
+  statusStageKey,
+  failureKey,
+  TIMEOUT_MS,
   POLL_INTERVAL_MS,
 } from "@/lib/results/processing";
 
@@ -16,27 +19,21 @@ type View = "processing" | "failed" | "slow";
 export function ProcessingScreen({ reportId }: { reportId: string }) {
   const t = useTranslations("processing");
   const router = useRouter();
-  const [elapsed, setElapsed] = useState(0);
   const [view, setView] = useState<View>("processing");
-  const statusRef = useRef<string>("queued");
-  const mockFired = useRef(false);
+  const [status, setStatus] = useState<string>("queued");
+  const [failureStage, setFailureStage] = useState<string | null>(null);
 
   useEffect(() => {
     const start = Date.now();
     let stopped = false;
+    const supabase = createClient();
 
-    async function poll(ms: number) {
-      try {
-        const res = await fetch(`/api/reports/${reportId}`, { cache: "no-store" });
-        if (res.ok) {
-          const data = await res.json();
-          statusRef.current = data.status ?? statusRef.current;
-        }
-      } catch {
-        /* transient — keep trying */
-      }
+    // Apply a freshly-observed status (from realtime OR the polling backstop).
+    function apply(newStatus: string, newFailureStage: string | null) {
       if (stopped) return;
-      const decision = decidePoll(statusRef.current, ms, mockFired.current);
+      setStatus(newStatus);
+      setFailureStage(newFailureStage);
+      const decision = decidePoll(newStatus, Date.now() - start);
       if (decision === "complete") {
         stopped = true;
         router.replace(`/results/${reportId}`);
@@ -44,28 +41,48 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
         setView("failed");
       } else if (decision === "timeout") {
         setView("slow");
-      } else if (decision === "mock") {
-        mockFired.current = true;
-        void fetch(`/api/reports/${reportId}`, {
-          method: "POST",
-          headers: { "content-type": "application/json" },
-          body: JSON.stringify({ mockComplete: true }),
-        }).catch(() => {});
       }
     }
+
+    async function poll() {
+      try {
+        const res = await fetch(`/api/reports/${reportId}`, { cache: "no-store" });
+        if (res.ok) {
+          const data = await res.json();
+          apply(data.status ?? "queued", data.failureStage ?? null);
+        }
+      } catch {
+        /* transient — the interval keeps trying */
+      }
+    }
+
+    // Realtime: instant updates when RLS permits (authed owner). Anon/session
+    // reports are covered by the polling backstop below (service-role GET).
+    const channel = supabase
+      .channel(`report-${reportId}`)
+      .on(
+        "postgres_changes",
+        { event: "UPDATE", schema: "public", table: "reports", filter: `id=eq.${reportId}` },
+        (payload) => {
+          const row = payload.new as { status?: string; failure_stage?: string | null };
+          apply(row.status ?? "queued", row.failure_stage ?? null);
+        },
+      )
+      .subscribe();
 
     const tick = setInterval(() => {
       if (stopped) return;
       const ms = Date.now() - start;
-      setElapsed(ms);
-      if (ms % POLL_INTERVAL_MS < 1000) void poll(ms);
+      if (ms >= TIMEOUT_MS) setView((v) => (v === "processing" ? "slow" : v));
+      if (ms % POLL_INTERVAL_MS < 1000) void poll();
     }, 1000);
 
-    void poll(0);
+    void poll();
 
     return () => {
       stopped = true;
       clearInterval(tick);
+      supabase.removeChannel(channel);
     };
   }, [reportId, router]);
 
@@ -78,7 +95,7 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
           {t("failedTitle")}
         </h1>
-        <p className="mt-2 text-muted">{t("failedBody")}</p>
+        <p className="mt-2 text-muted">{t(failureKey(failureStage))}</p>
         <Link
           href="/upload"
           className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
@@ -106,8 +123,7 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
     );
   }
 
-  const stage = computeStageIndex(elapsed);
-  const stageText = t(`stage${stage + 1}` as "stage1");
+  const stageText = t(statusStageKey(status));
 
   return (
     <div
@@ -118,7 +134,7 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
         <div className="h-full w-1/2 animate-pulse rounded-full bg-brand" />
       </div>
       <p
-        key={stage}
+        key={status}
         data-testid="processing-stage"
         className="mt-6 animate-in fade-in font-serif text-xl text-ink"
       >

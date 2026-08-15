@@ -117,7 +117,11 @@
     "tryAgain": "Try again",
     "slowTitle": "This is taking longer than usual.",
     "slowBody": "We'll keep trying — you can leave this page and check back later.",
-    "checkLater": "Check later"
+    "checkLater": "Check later",
+    "prep": "Preparing your report…",
+    "failedOcr": "We had trouble reading this report. Please try uploading a clearer image.",
+    "failedExtraction": "We couldn't extract results from this report format.",
+    "failedAnalysis": "We had trouble analyzing this report. Please try again."
   },
   "results": {
     "summaryWithin": "{normal} of {total} results within range",

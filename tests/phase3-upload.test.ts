@@ -70,23 +70,20 @@ describe("processing stages", () => {
   });
 });
 
-describe("decidePoll", () => {
+describe("decidePoll (real status — no mock completion)", () => {
   it("detects completion (and it beats timeout)", () => {
-    expect(decidePoll("complete", 1000, false)).toBe("complete");
-    expect(decidePoll("complete", 999999, false)).toBe("complete");
+    expect(decidePoll("complete", 1000)).toBe("complete");
+    expect(decidePoll("complete", 999999)).toBe("complete");
   });
   it("detects failure", () => {
-    expect(decidePoll("failed", 1000, false)).toBe("failed");
+    expect(decidePoll("failed", 1000)).toBe("failed");
   });
   it("shows the slow/timeout message after 90s", () => {
-    expect(decidePoll("queued", 90000, false)).toBe("timeout");
+    expect(decidePoll("queued", 90000)).toBe("timeout");
   });
-  it("fires mock completion once after 15s while still queued/ocr", () => {
-    expect(decidePoll("queued", 15000, false)).toBe("mock");
-    expect(decidePoll("ocr", 15000, false)).toBe("mock");
-    expect(decidePoll("queued", 15000, true)).toBe("polling"); // already fired
-  });
-  it("keeps polling early on", () => {
-    expect(decidePoll("queued", 1000, false)).toBe("polling");
+  it("keeps polling while the real pipeline is still working", () => {
+    expect(decidePoll("queued", 1000)).toBe("polling");
+    expect(decidePoll("ocr", 15000)).toBe("polling");
+    expect(decidePoll("analyzing", 15000)).toBe("polling");
   });
 });
