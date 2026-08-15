@@ -54,3 +54,4 @@ next-env.d.ts
 
 # stray unrelated dir (not part of this project)
 aajayanaitservices/
+fixtures/samples/

@@ -35,6 +35,49 @@ export interface CandidateRow {
   qualityFlags: string[];
 }
 
+// --- OCR (Document AI) output shapes (Day 4). ---------------------------------
+export interface OcrFormField {
+  name: string;
+  value: string;
+  confidence: number;
+  boundingBox?: string; // source location for audit
+}
+
+export interface OcrTable {
+  headers: string[];
+  rows: string[][];
+  confidence: number;
+}
+
+export interface OcrPage {
+  pageNumber: number;
+  tables: OcrTable[];
+  formFields: OcrFormField[];
+}
+
+export interface OcrResult {
+  rawText: string; // full document text
+  pages: OcrPage[];
+  avgConfidence: number; // average across all tokens
+}
+
+// --- Canonicalization (Day 4). ParameterMatch extends a raw CandidateRow. -----
+export interface ParameterMatch extends CandidateRow {
+  parameterId: string | null; // null = unmatched
+  canonicalName: string | null;
+  category: string | null;
+  canonicalUnit: string | null;
+  conversionFactor: number | null;
+  canonicalValue: number | null; // after unit conversion
+  refLow: number | null;
+  refHigh: number | null;
+  criticalLow: number | null;
+  criticalHigh: number | null;
+  refSource: string; // 'printed_range' | 'ICMR' | 'WHO' | 'none'
+  flag: Flag;
+  matchMethod: "exact" | "synonym" | "fuzzy" | "unmatched";
+}
+
 export interface SanitizedContext {
   ageRange: string;
   sex: "male" | "female" | "unspecified";
@@ -58,7 +101,18 @@ export interface AnalysisOutput {
     canonicalName: string;
     explanation: string;
     flagContext: string;
-    lifestyle: { diet: string[]; exercise: string[]; other: string[] };
+    lifestyle: {
+      diet: string[];
+      exercise: string[];
+      other: string[];
+      // Day 4: sleep guidance added to the per-parameter lifestyle block.
+      sleep?: string[];
+    };
+    // Day 4 (analysis-v1): richer per-parameter fields from the model. Optional
+    // so pre-Day-4 consumers/fixtures remain valid.
+    whatItMeasures?: string;
+    whatYourValueMeans?: string;
+    questionsForDoctor?: string[];
   }>;
   overallLifestyle: {
     diet: string[];
