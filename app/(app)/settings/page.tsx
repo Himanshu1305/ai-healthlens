@@ -4,6 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 import { SettingsSections } from "@/components/SettingsSections";
 import type { ConsentPurpose } from "@/lib/consent/write";
 import { getReminderPreference } from "@/lib/engagement/preferences";
+import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -38,6 +39,7 @@ export default async function SettingsPage() {
   }
 
   const reminderEnabled = await getReminderPreference(supabase, user.id);
+  const aiChatEnabled = await hasAiChatConsent(supabase, user.id);
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
@@ -49,6 +51,7 @@ export default async function SettingsPage() {
           language={profile?.language ?? "en"}
           consents={consents}
           reminderEnabled={reminderEnabled}
+          aiChatEnabled={aiChatEnabled}
         />
       </div>
     </div>

@@ -10,6 +10,8 @@ import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
+import { AssistantSection } from "@/components/AssistantSection";
+import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
@@ -147,6 +149,9 @@ export default async function ResultsPage({
   const { summary, analysisByName, doctorQuestions } = view;
   const ordered = view.params;
   const urgent = view.urgent;
+
+  // Bounded assistant is gated on ai_chat consent (authenticated users only).
+  const aiChatConsent = user ? await hasAiChatConsent(supabase, user.id) : false;
 
   // Related reading — up to 3 articles for non-normal parameters. Carries no
   // user/report identifiers, just article URLs.
@@ -323,6 +328,14 @@ export default async function ResultsPage({
             ))}
           </ul>
         </section>
+      )}
+
+      {user && (
+        <AssistantSection
+          reportId={id}
+          parameters={ordered.map((p) => p.canonical)}
+          available={aiChatConsent}
+        />
       )}
 
       <div className="mt-10">

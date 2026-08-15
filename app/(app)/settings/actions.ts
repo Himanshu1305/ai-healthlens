@@ -6,6 +6,7 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { setConsent, type ConsentPurpose } from "@/lib/consent/write";
 import { isDeleteConfirmed, deleteAccount } from "@/lib/settings/account";
 import { hasEmailConsent, setReminderPreference } from "@/lib/engagement/preferences";
+import { setAiChatConsent } from "@/lib/ai/assistant-consent";
 
 export interface ProfileState {
   ok?: boolean;
@@ -57,6 +58,19 @@ export async function setReminderPreferenceAction(formData: FormData): Promise<v
   const enabled = formData.get("enabled") === "true";
   const emailConsent = await hasEmailConsent(supabase, user.id);
   await setReminderPreference(supabase, user.id, enabled, emailConsent);
+  revalidatePath("/settings");
+}
+
+export async function setAiChatConsentAction(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=%2Fsettings");
+
+  const granted = formData.get("granted") === "true";
+  const service = createServiceClient();
+  await setAiChatConsent(service, user.id, granted);
   revalidatePath("/settings");
 }
 

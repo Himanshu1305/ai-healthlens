@@ -465,6 +465,28 @@
     "relatedReadingTitle": "Related reading",
     "breadcrumbPanels": "Panels"
   },
+  "assistant": {
+    "title": "Ask about your results",
+    "intro": "I can only explain your results, how they've changed, and questions for your doctor — nothing else.",
+    "targetLabel": "About which result?",
+    "promptExplain": "Explain this result more simply",
+    "promptTrend": "How has this value changed over time?",
+    "promptDoctor": "What should I ask my doctor?",
+    "freeTextPlaceholder": "Ask about a result…",
+    "send": "Ask",
+    "thinking": "Thinking…",
+    "error": "Something went wrong. Please try again.",
+    "consentNeeded": "The assistant is optional and off by default.",
+    "enableInSettings": "Enable it in Settings",
+    "title2": ""
+  },
+  "settingsAssistant": {
+    "title": "Results assistant",
+    "body": "An optional assistant that can re-explain your results, describe how a value has changed, and suggest questions for your doctor. It never diagnoses or recommends treatment.",
+    "toggleLabel": "Enable the results assistant",
+    "on": "On",
+    "off": "Off"
+  },
   "privacyFirst": {
     "breadcrumbHome": "Home",
     "title": "Privacy",

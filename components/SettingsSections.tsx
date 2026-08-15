@@ -6,6 +6,7 @@ import {
   updateProfileAction,
   setConsentAction,
   setReminderPreferenceAction,
+  setAiChatConsentAction,
   deleteAccountAction,
   type ProfileState,
   type DeleteState,
@@ -20,15 +21,18 @@ export function SettingsSections({
   language,
   consents,
   reminderEnabled = false,
+  aiChatEnabled = false,
 }: {
   displayName: string;
   email: string;
   language: string;
   consents: Record<ConsentPurpose, boolean>;
   reminderEnabled?: boolean;
+  aiChatEnabled?: boolean;
 }) {
   const t = useTranslations("settings");
   const tr = useTranslations("settingsReminders");
+  const ta = useTranslations("settingsAssistant");
   const [profileState, profileAction, profilePending] = useActionState<ProfileState, FormData>(
     updateProfileAction,
     {},
@@ -181,6 +185,33 @@ export function SettingsSections({
         ) : (
           <p className="mt-4 text-sm text-status-warn">{tr("needsEmailConsent")}</p>
         )}
+      </section>
+
+      {/* Results assistant — optional, opt-in ai_chat consent */}
+      <section data-testid="assistant-settings">
+        <h2 className="font-serif text-xl font-semibold text-ink">{ta("title")}</h2>
+        <p className="mt-2 text-sm text-muted">{ta("body")}</p>
+        <form action={setAiChatConsentAction} className="mt-4 flex items-center gap-3">
+          <input type="hidden" name="granted" value={aiChatEnabled ? "false" : "true"} />
+          <span className="text-sm text-ink">{ta("toggleLabel")}</span>
+          <button
+            type="submit"
+            role="switch"
+            aria-checked={aiChatEnabled}
+            className={`inline-flex h-6 w-11 items-center rounded-full transition ${
+              aiChatEnabled ? "bg-brand" : "bg-hairline"
+            }`}
+          >
+            <span
+              className={`inline-block size-5 rounded-full bg-surface transition ${
+                aiChatEnabled ? "translate-x-5" : "translate-x-1"
+              }`}
+            />
+          </button>
+          <span className={aiChatEnabled ? "text-sm text-status-good" : "text-sm text-muted"}>
+            {aiChatEnabled ? ta("on") : ta("off")}
+          </span>
+        </form>
       </section>
 
       {/* Delete account — the one place red is a UI action, not a health flag */}

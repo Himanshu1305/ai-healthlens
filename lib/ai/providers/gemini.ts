@@ -104,3 +104,19 @@ export async function callGeminiWithSystem(
     `gemini-${model} failed: ${(lastErr as Error)?.message ?? "unknown error"}`,
   );
 }
+
+/**
+ * Plain-text call (no JSON constraint) used by the bounded assistant, which
+ * returns prose, not structured analysis. Single attempt; never logs content.
+ */
+export async function callGeminiText(system: string, user: string): Promise<string> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) throw new Error("Gemini not configured");
+  const genAI = new GoogleGenerativeAI(key);
+  const client = genAI.getGenerativeModel({
+    model: MODEL_IDS.flash,
+    systemInstruction: system,
+  });
+  const result = await client.generateContent(user);
+  return result.response.text();
+}

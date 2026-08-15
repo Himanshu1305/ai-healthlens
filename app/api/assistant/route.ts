@@ -1,0 +1,80 @@
+import { NextResponse } from "next/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
+import { loadAssistantContext } from "@/lib/ai/assistant-context";
+import {
+  runAssistant,
+  assistantAvailable,
+  type AssistantIntent,
+} from "@/lib/ai/assistant";
+import { callGeminiText } from "@/lib/ai/providers/gemini";
+
+const VALID_INTENTS: AssistantIntent[] = [
+  "explain_simpler",
+  "trend_question",
+  "doctor_questions",
+];
+
+export async function POST(req: Request) {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) {
+    return NextResponse.json({ error: "unauthorized" }, { status: 401 });
+  }
+
+  // Gate: authenticated users with ai_chat consent only.
+  const consent = await hasAiChatConsent(supabase, user.id);
+  if (!assistantAvailable(consent)) {
+    return NextResponse.json({ error: "consent_required" }, { status: 403 });
+  }
+
+  let body: {
+    reportId?: string;
+    question?: string;
+    intent?: string;
+    targetParameter?: string;
+  };
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+
+  const reportId = String(body.reportId ?? "");
+  const question = String(body.question ?? "").slice(0, 500);
+  const intent =
+    body.intent && VALID_INTENTS.includes(body.intent as AssistantIntent)
+      ? (body.intent as AssistantIntent)
+      : undefined;
+  const targetParameter = body.targetParameter ? String(body.targetParameter) : undefined;
+
+  if (!reportId || !question) {
+    return NextResponse.json({ error: "bad_request" }, { status: 400 });
+  }
+
+  const context = await loadAssistantContext(supabase, user.id, reportId);
+  const result = await runAssistant(
+    { question, intent, targetParameter, context },
+    callGeminiText,
+  );
+
+  // Meter usage (best-effort, never blocks the response).
+  try {
+    const service = createServiceClient();
+    await service.from("usage_events").insert({
+      user_id: user.id,
+      event_type: "ai_chat",
+      metadata: { intent: result.intent, refused: result.refused },
+    });
+  } catch {
+    /* ignore metering failures */
+  }
+
+  return NextResponse.json({
+    message: result.message,
+    refused: result.refused,
+    intent: result.intent,
+  });
+}
