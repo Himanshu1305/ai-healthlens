@@ -207,7 +207,32 @@
     "reportLabel": "Blood report",
     "statusComplete": "Complete",
     "statusProcessing": "Processing",
-    "statusFailed": "Couldn't be read"
+    "statusFailed": "Couldn't be read",
+    "improvementTitle": "Moving in the right direction",
+    "familyTitle": "Family",
+    "annualReviewLink": "See your year in review"
+  },
+  "annualReview": {
+    "title": "Your year in review",
+    "subtitle": "A calm summary of the last year — reports, what changed, and questions worth raising. No health score, because a single number would mislead.",
+    "emptyTitle": "Nothing to review yet",
+    "emptyBody": "Once you have uploaded a report or two, your year-in-review summary will appear here.",
+    "emptyCta": "Analyze a report (free)",
+    "reportsUploaded": "Reports uploaded",
+    "parametersTracked": "Parameters tracked",
+    "questionsRaised": "Values worth asking about",
+    "valuesChangedTitle": "Values that changed",
+    "valuesStableTitle": "Values that stayed steady",
+    "changedItem": "{name}: {from} → {to}",
+    "noScoreNote": "We deliberately don't give a single health score — your results are best understood together, with your doctor.",
+    "backToDashboard": "Back to your reports"
+  },
+  "settingsReminders": {
+    "title": "Retest reminders",
+    "body": "Get a gentle, occasional email suggesting it may be time to ask your doctor about retesting. Never alarmist, and only sent if you've allowed email.",
+    "toggleLabel": "Send me retest reminders",
+    "needsEmailConsent": "Turn on email in your consent choices above to enable reminders.",
+    "saved": "Saved."
   },
   "family": {
     "title": "Family",

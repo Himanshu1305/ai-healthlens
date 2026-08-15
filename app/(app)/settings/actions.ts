@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { setConsent, type ConsentPurpose } from "@/lib/consent/write";
 import { isDeleteConfirmed, deleteAccount } from "@/lib/settings/account";
+import { hasEmailConsent, setReminderPreference } from "@/lib/engagement/preferences";
 
 export interface ProfileState {
   ok?: boolean;
@@ -43,6 +44,19 @@ export async function setConsentAction(formData: FormData): Promise<void> {
   const granted = formData.get("granted") === "true";
   const service = createServiceClient();
   await setConsent(service, user.id, purpose, granted);
+  revalidatePath("/settings");
+}
+
+export async function setReminderPreferenceAction(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=%2Fsettings");
+
+  const enabled = formData.get("enabled") === "true";
+  const emailConsent = await hasEmailConsent(supabase, user.id);
+  await setReminderPreference(supabase, user.id, enabled, emailConsent);
   revalidatePath("/settings");
 }
 

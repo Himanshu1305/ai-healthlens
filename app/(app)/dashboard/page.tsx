@@ -3,6 +3,9 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { groupReportsByYear, type ReportRow } from "@/lib/dashboard/timeline";
+import { loadEngagementData } from "@/lib/engagement/load";
+import { detectImprovement, buildImprovementCopy } from "@/lib/engagement/trends";
+import { familyCompleteness } from "@/lib/engagement/family";
 
 function EmptyIllustration() {
   return (
@@ -55,6 +58,20 @@ export default async function DashboardPage() {
   const statusLabel = (s: string) =>
     s === "complete" ? t("statusComplete") : s === "failed" ? t("statusFailed") : t("statusProcessing");
 
+  // Ethical engagement surfaces: genuine improvement + factual family
+  // completeness. Only shown when the data truly supports it — never fabricated.
+  const nowISO = new Date().toISOString();
+  const eng = await loadEngagementData(supabase, user.id);
+  const improvements: string[] = [];
+  for (const [canonical, series] of eng.seriesByCanonical) {
+    const imp = detectImprovement(series);
+    if (imp)
+      improvements.push(
+        buildImprovementCopy(canonical, imp, series[series.length - 1]?.unit ?? ""),
+      );
+  }
+  const family = familyCompleteness(eng.family, nowISO);
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6" data-testid="dashboard-timeline">
       <div className="flex items-center justify-between">
@@ -64,6 +81,31 @@ export default async function DashboardPage() {
           className="rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-foreground hover:opacity-95"
         >
           {t("uploadAnother")}
+        </Link>
+      </div>
+
+      {improvements.length > 0 && (
+        <section
+          data-testid="improvement-surface"
+          className="mt-6 rounded-xl border border-status-good/30 bg-status-good/10 p-4"
+        >
+          <h2 className="text-sm font-medium text-status-good">
+            {t("improvementTitle")}
+          </h2>
+          <ul className="mt-2 space-y-1 text-sm text-ink tabular-nums">
+            {improvements.map((line) => (
+              <li key={line}>{line}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+        {family.total > 0 && (
+          <span data-testid="family-completeness">{family.label}</span>
+        )}
+        <Link href="/annual-review" className="text-brand hover:underline">
+          {t("annualReviewLink")}
         </Link>
       </div>
 

@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { SettingsSections } from "@/components/SettingsSections";
 import type { ConsentPurpose } from "@/lib/consent/write";
+import { getReminderPreference } from "@/lib/engagement/preferences";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -36,6 +37,8 @@ export default async function SettingsPage() {
     }
   }
 
+  const reminderEnabled = await getReminderPreference(supabase, user.id);
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
@@ -45,6 +48,7 @@ export default async function SettingsPage() {
           email={user.email ?? ""}
           language={profile?.language ?? "en"}
           consents={consents}
+          reminderEnabled={reminderEnabled}
         />
       </div>
     </div>
