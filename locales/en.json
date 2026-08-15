@@ -440,6 +440,23 @@
     "relatedReadingTitle": "Related reading",
     "breadcrumbPanels": "Panels"
   },
+  "privacyFirst": {
+    "breadcrumbHome": "Home",
+    "title": "Privacy",
+    "dataFlowTitle": "Exactly where your data goes",
+    "comparisonTitle": "Why not just paste it into ChatGPT or Gemini?",
+    "comparisonNote": "A fair, factual comparison — framed as differences in design, not an attack.",
+    "colAspect": "What differs",
+    "colChatbot": "A consumer chatbot",
+    "neverSayTitle": "What we will never say",
+    "promisesTitle": "What we promise instead",
+    "faqTitle": "Frequently asked questions",
+    "statusGood": "By design",
+    "statusWarn": "No guarantee",
+    "ctaTitle": "See it on your own report",
+    "ctaBody": "Upload a report to see the de-identified, in-code flagging in action.",
+    "ctaButton": "Analyze a report (free)"
+  },
   "pregnancy": {
     "pillarTitle": "Pregnancy blood tests, by trimester",
     "pillarSubtitle": "Which antenatal tests happen when, what they check, and what to discuss with your obstetrician.",

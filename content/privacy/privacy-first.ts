@@ -1,0 +1,192 @@
+/**
+ * content/privacy/privacy-first.ts — the honest privacy + "why not just use
+ * ChatGPT?" page content, as a pure module so it is unit-testable and scanned by
+ * verify:content.
+ *
+ * TRUTH DISCIPLINE: this page's persuasive power is transparency, not absolutes.
+ * It states plainly that the report IS sent over the internet (to Google
+ * Document AI and Gemini) and never uses any of the banned absolute claims about
+ * offline processing, secrecy, or perfect security — not even in the
+ * "what we will never say" section, which paraphrases those claims to disavow
+ * them rather than quoting them (the content verifier scans this file too).
+ */
+export interface DataFlowStep {
+  n: number;
+  title: string;
+  body: string;
+}
+
+export interface ComparisonRow {
+  aspect: string;
+  chatbot: string;
+  healthlens: string;
+  chatbotStatus: "good" | "warn";
+  healthlensStatus: "good" | "warn";
+}
+
+export interface Faq {
+  q: string;
+  a: string;
+}
+
+export const PRIVACY_H1 =
+  "What happens to your lab report when you upload it";
+
+export const PRIVACY_LEDE =
+  "We remove your identity before anything is analysed, delete the original within seconds, and use AI providers whose business terms prohibit training on your data. Your report is sent over the internet to two Google services to be read and explained — here is exactly how, step by step.";
+
+export const DATA_FLOW: DataFlowStep[] = [
+  {
+    n: 1,
+    title: "Upload",
+    body: "Your file arrives over an encrypted (TLS) connection into private storage. It is not public and is not shared.",
+  },
+  {
+    n: 2,
+    title: "Reading",
+    body: "The file is sent to Google Document AI to extract the text and tables. This is an internet API call under business terms — it is what turns a scanned report into machine-readable values.",
+  },
+  {
+    n: 3,
+    title: "Deletion of the original",
+    body: "The original file is deleted within seconds of extraction, unless you have explicitly opted into the encrypted vault to keep it.",
+  },
+  {
+    n: 4,
+    title: "De-identification",
+    body: "Before anything reaches the AI, an allowlist builder constructs the payload from scratch: an age band, sex, any conditions you typed, and the numeric values with their ranges. Names, addresses, phone numbers, doctor names, hospital IDs and dates are never included — there is no code path that copies raw report text into the AI request.",
+  },
+  {
+    n: 5,
+    title: "Analysis",
+    body: "Those anonymous numbers are sent to Google Gemini under a paid business API, whose terms prohibit using the content to train models.",
+  },
+  {
+    n: 6,
+    title: "Storage",
+    body: "If you have consented to keep history, values are stored encrypted at rest and encrypted again at the field level. If you have not, nothing is kept.",
+  },
+  {
+    n: 7,
+    title: "Deletion, on your terms",
+    body: "One click removes everything, permanently.",
+  },
+];
+
+export const COMPARISON: ComparisonRow[] = [
+  {
+    aspect: "What is sent",
+    chatbot:
+      "The entire document, including the name, address, doctor, hospital ID and dates printed on it.",
+    healthlens:
+      "Only anonymous numbers — an age band, sex, and the values with their ranges.",
+    chatbotStatus: "warn",
+    healthlensStatus: "good",
+  },
+  {
+    aspect: "Training on your content",
+    chatbot:
+      "On consumer tiers, submitted content may be retained and used to improve the service, and human reviewers may see it.",
+    healthlens:
+      "Paid business APIs are used, where training on the content is prohibited.",
+    chatbotStatus: "warn",
+    healthlensStatus: "good",
+  },
+  {
+    aspect: "The uploaded file",
+    chatbot: "A general chatbot has no deletion guarantee for the uploaded file.",
+    healthlens: "The original is deleted within seconds by default.",
+    chatbotStatus: "warn",
+    healthlensStatus: "good",
+  },
+  {
+    aspect: "Deciding a value is 'high'",
+    chatbot:
+      "A chatbot decides whether a value is high or low from its own memory.",
+    healthlens:
+      "Every flag is computed in code, against the reference range printed on your own report — the AI is never allowed to decide a range or a flag, only to explain one.",
+    chatbotStatus: "warn",
+    healthlensStatus: "good",
+  },
+  {
+    aspect: "Critical-value safety",
+    chatbot: "A general chatbot has no critical-value safety layer.",
+    healthlens:
+      "Panic values are detected deterministically in code, and the result leads with an urgent-care message.",
+    chatbotStatus: "warn",
+    healthlensStatus: "good",
+  },
+  {
+    aspect: "Trends over time",
+    chatbot: "A chatbot has no memory of previous reports, so no trends.",
+    healthlens: "Values are tracked across reports over time.",
+    chatbotStatus: "warn",
+    healthlensStatus: "good",
+  },
+  {
+    aspect: "Medical advice",
+    chatbot: "Informational only — not medical advice.",
+    healthlens:
+      "Informational only — not medical advice. We do not claim to be more medically accurate.",
+    chatbotStatus: "warn",
+    healthlensStatus: "warn",
+  },
+];
+
+/**
+ * Honesty section — these DISAVOW the banned absolute claims by paraphrasing
+ * them, deliberately without quoting the banned phrases (so they read as honest,
+ * and pass the content verifier).
+ */
+export const NEVER_SAY: string[] = [
+  "We won't tell you your report stays only on your device — it is sent to two Google services, and that is exactly what makes the analysis possible.",
+  "We won't claim we cannot see your data — our servers process it to produce your results.",
+  "We won't claim certifications we do not hold; the certified infrastructure belongs to our providers, not to us.",
+  "We won't promise security that no online service can honestly guarantee — no online service can promise perfect security.",
+];
+
+export const NEVER_SAY_POINT =
+  "Being straight about this is the point — transparency is what makes the rest of these promises credible.";
+
+/** What we promise instead (truth-rule T2). */
+export const PROMISES: string[] = [
+  "Your name and identifying details never reach the AI — only an age band, sex, and the numeric values are sent.",
+  "Your original file is deleted within seconds unless you opt into the encrypted vault.",
+  "The AI providers operate under business API terms that prohibit training on your data.",
+  "Stored values are encrypted in transit, at rest, and again at the field level.",
+  "Your data is never sold, and never shared with advertisers or data brokers.",
+  "You can delete everything permanently, anytime.",
+  "The infrastructure our providers run on is SOC 2 Type II / ISO 27001-certified — that describes them, not a certification we claim for ourselves.",
+  "No online service can promise perfect security, and we won't pretend otherwise.",
+];
+
+export const PRIVACY_FAQS: Faq[] = [
+  {
+    q: "Does my report go to the internet?",
+    a: "Yes — and here is exactly where. It is sent over an encrypted connection to Google Document AI to read the text, and the anonymous numbers are then sent to Google Gemini to be explained. That internet step is what makes the analysis possible.",
+  },
+  {
+    q: "Can your staff read my results?",
+    a: "Our servers process your report to produce your results, and access is restricted and audited. We do not sell or share your data, and identifying details are removed before analysis.",
+  },
+  {
+    q: "Is my name sent to the AI?",
+    a: "No. The payload sent to the AI is built from an allowlist — an age band, sex, any conditions you typed, and the numeric values with their ranges. Your name, address, phone number, doctor and hospital IDs are never included.",
+  },
+  {
+    q: "Is the AI trained on my report?",
+    a: "No. The analysis runs on paid business APIs whose terms prohibit using your content to train models.",
+  },
+  {
+    q: "What if I want nothing stored?",
+    a: "Storage is opt-in. If you do not consent to keep history, your values are not stored, and the original file is deleted within seconds after it is read.",
+  },
+  {
+    q: "How do I delete everything?",
+    a: "One click removes your data permanently, at any time.",
+  },
+  {
+    q: "Is this HIPAA compliant?",
+    a: "HIPAA is a United States healthcare-privacy framework; this service is built for India and operates under the Digital Personal Data Protection (DPDP) framework. We do not claim a HIPAA certification. What we can point to is concrete: de-identification before analysis, deletion by default, field-level encryption, and business API terms that prohibit training on your data.",
+  },
+];

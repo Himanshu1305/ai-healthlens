@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { UploadForm } from "@/components/UploadForm";
@@ -19,6 +20,14 @@ export default async function UploadPage() {
       <div className="mt-8">
         <UploadForm />
       </div>
+      <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
+        Your name is removed before analysis and the original is deleted within
+        seconds.{" "}
+        <Link href="/privacy-first" className="text-brand hover:underline">
+          See exactly where your data goes
+        </Link>
+        .
+      </p>
       <div className="mt-10">
         <MedicalDisclaimer variant="inline" />
       </div>
