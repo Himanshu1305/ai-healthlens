@@ -140,6 +140,54 @@ _Day 3 pages (2026-08-14):_
     header "How it works" link now targets it (the homepage `#how-it-works`
     section id and footer anchor are unchanged).
 
+_Day 4 core pipeline (2026-08-15):_
+
+32. **Document AI OCR** (`lib/pipeline/ocr.ts`): service-account auth from
+    `GOOGLE_APPLICATION_CREDENTIALS_JSON` parsed **in-memory** (never written to
+    disk — Workers rule), Form Parser `processDocument`, location-scoped API
+    endpoint. `documentToOcrResult` maps tables/form-fields/token-confidence into
+    a structured `OcrResult`. Post-extraction: intake file deleted immediately
+    (belt-and-suspenders with TTL); encrypted OCR snapshot stored (`ocr_snapshots`,
+    30-day `purge_after`). Errors are tagged `ocr_failed:<reportId>` so the
+    pipeline sets `failure_stage='ocr'` without leaking the provider error.
+33. **Extraction** (`lib/pipeline/extract.ts`): table-first → form-field →
+    raw-text regex fallback. `parseNumeric` tolerates `<`/`>` prefixes;
+    `parseRange` is dash-safe (unsigned match so "13-17" ≠ negative). Per-row
+    `qualityFlags` (`low_confidence`/`missing_unit`/`missing_range`/
+    `value_not_numeric`).
+34. **Canonicalization** (`lib/pipeline/canonicalize.ts`): exact→synonym→
+    fuzzy(Levenshtein ≤2, length-guarded) match ladder against the DB dictionary;
+    region-aware reference-range source (IN→ICMR-first, GLOBAL→WHO-first) with
+    printed-range fallback; unit conversion via `unit_conversions`; `computeFlag`
+    (FROZEN) applied. Unmatched rows are kept with the printed range + `flag='unparsed'`.
+35. **Analysis prompt v1** (`prompts/analysis-v1.ts` + `lib/ai/validate.ts`):
+    static cache-eligible system prompt (the medical-safety contract) + dynamic
+    user prompt (de-identified context, region dietary framing). Gemini called
+    with `responseMimeType: application/json`. Untrusted output is validated —
+    schema, **no invented parameter names**, banned diagnosis/dosage/medication
+    scan, `urgentCare` must equal the deterministic critical decision — with one
+    corrective retry, then fail. `analyzeReport` gates prompt params through the
+    FROZEN `buildSanitizedContext` allowlist; deterministic flag/range/urgent
+    ALWAYS win. Model escalation flash→pro→openai; cost estimated in ₹.
+36. **Orchestrator** (`lib/pipeline/run.ts`): `queued→ocr→extracting→analyzing→
+    complete|failed`, report-level idempotency (terminal = no-op), per-stage
+    `failure_stage`, usage-credit refund on failure, fully dependency-injected
+    (every stage mockable). Triggered by `app/api/reports/process` (guarded by
+    `INTERNAL_API_SECRET`, fire-and-forget); `/api/reports` self-calls it — no
+    Cloudflare Queue needed in dev (TODO: swap for a Queue message).
+37. **Encrypt-on-write** (`lib/pipeline/store.ts`): `report_parameters.raw_value`
+    is AES-256-GCM encrypted; `canonical_value` stays plaintext numeric (trends).
+    `ocr_snapshots.encrypted_text` is written as a `\x`-hex bytea literal.
+    `usage_events` gated on `longitudinal_storage` consent; append-only `audit_log`
+    entry (`action='report_analyzed'`, `table_name='reports'`). Idempotent (replaces
+    a prior result set).
+38. **Real results + realtime processing**: results page merges
+    `report_parameters` (deterministic flag/range) with `analyses.output` (AI
+    prose) via the pure `lib/results/build.ts` — the **DB flag always wins**.
+    Processing screen is driven by REAL status via Supabase Realtime + a polling
+    backstop (the old time-based mock completion is gone). Post-completion emails
+    (`lib/pipeline/notify.ts`) are fire-and-forget and counts-only (never values).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -186,6 +234,20 @@ _Day 3 pages (2026-08-14):_
     Test pure logic, server actions, and route/data modules (`.ts`) in vitest;
     test page rendering + redirects via Playwright. (Applies to metadata exports
     that live inside a page.tsx too — assert `noindex` via the rendered meta tag.)
+11. **Document AI processors are IAM-scoped.** A valid service-account key still
+    gets gRPC `NOT_FOUND` / `PERMISSION_DENIED` on `processDocument`/`getProcessor`
+    if the SA lacks a Document AI role on that processor (or the processor lives in
+    another project). A *structured gRPC* error (not an auth error) proves auth
+    succeeded — the resource/permission is the problem. Diagnose with
+    `getProcessor`/`listProcessors` before assuming a code bug.
+12. **Supabase Realtime obeys RLS.** Anon/session reports (`owner_id IS NULL`)
+    can't be delivered to the anon browser client — the select policy is
+    `auth.uid() = owner_id`, which is false for a null owner. Keep the
+    service-role-backed polling GET as the reliable backstop; realtime is a
+    best-effort enhancement for authenticated owners.
+13. **`bytea` via PostgREST needs a `\x`-hex literal.** Inserting an arbitrary
+    string into a bytea column (`ocr_snapshots.encrypted_text`) requires
+    `"\\x" + Buffer.from(s).toString("hex")`, not the raw string.
 
 ## Runbook
 
@@ -226,6 +288,9 @@ _Day 3 pages (2026-08-14):_
 | `tsx scripts/apply-sql.ts <f>` | Apply a post-migration SQL file      |
 | `tsx scripts/create-buckets.ts` | Create the intake Storage bucket    |
 | `tsx scripts/gemini-check.ts`  | Prove Gemini connectivity            |
+| `tsx scripts/test-ocr.ts <pdf>` | Run one PDF through real Document AI |
+| `tsx scripts/gen-sample-report.ts` | Generate a sample lab PDF (puppeteer) |
+| `tsx scripts/e2e-pipeline.ts`  | Full pipeline smoke (real DB+Gemini, OCR stubbed) |
 
 **Deploy (Cloudflare):**
 
@@ -256,13 +321,23 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
   interlinking, admin dictionary UI, `/how-it-works`.
 - **Founder review queue:** 5 articles are `reviewed: false` (show a draft banner)
   and need review before being marked `reviewed: true` — see DAY3_PAGES_REPORT.md.
-- **Field encryption is built but not yet wired** into the pipeline write path
-  (Day 4): encrypt `report_parameters.raw_value` + `family_members.known_conditions`
-  on write; decrypt on read.
-- **Core pipeline (was "Day 3", now Day 4):** real Document AI OCR (needs a
-  service-account JSON key); real Gemini analysis prompt; replace mock completion
-  in the processing screen; replace `fixtures/mock-report` on the results page with
-  the `analyses` table; wire `analysis-ready`/`report-saved` emails.
+- **Field encryption wired (Day 4): DONE.** `report_parameters.raw_value` is
+  encrypted on write (canonical_value plaintext for trends); `ocr_snapshots`
+  encrypted; `family_members.known_conditions` decrypted defensively on read.
+- **Core pipeline (Day 4): DONE.** Real Document AI OCR module, table/form/regex
+  extraction, DB canonicalization, Gemini analysis prompt v1 + validation, the
+  orchestrator + process route, real results page, realtime processing screen,
+  encrypt-on-write storage, `analysis-ready`/`report-saved` emails. Verified
+  end-to-end (real Supabase + Gemini) via `scripts/e2e-pipeline.ts`.
+- **BLOCKER — Document AI processor is not accessible.** `DOCAI_PROCESSOR_ID`
+  `7fb09700d2a1a35d` @ `asia-south1` (project `gen-lang-client-0759798904`)
+  returns `PERMISSION_DENIED` for the service account on process/get/list. The
+  key authenticates (structured gRPC errors, not auth errors) — the SA simply
+  lacks a Document AI IAM role on that processor, or the processor is in another
+  project. **Action:** grant the SA `roles/documentai.apiUser` on the processor
+  (or point `DOCAI_PROCESSOR_ID`/`GOOGLE_CLOUD_PROJECT_ID` at an accessible one),
+  then `tsx scripts/test-ocr.ts fixtures/samples/sample-report.pdf` should extract
+  the table. Everything downstream of OCR is verified live; only real OCR is gated.
 - **Payments:** Razorpay + merchant-of-record (billing waitlist is the stub).
 - **Later:** `OPENAI_API_KEY` for the fallback provider; add Playwright to CI.
 - **Deferred (frozen-file conflict):** the `/?deleted=1` landing confirmation banner
@@ -272,10 +347,15 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
 
 _Day 3 (2026-08-14):_
 
-- **External blocker — Gemini API credits depleted.** `tests/phase7-ai-router.test.ts`
-  → "Gemini connectivity (live)" fails with `429 … prepayment credits are depleted`.
-  This is a billing/quota issue on the `GEMINI_API_KEY` account, NOT a code
-  regression (the retry logic works; the "key never logged" security assertion is
-  unaffected). Test left intact per protocol (not weakened/skipped). `npm test`
-  therefore reports 1 failing / N passing until the account is topped up. All
-  Day-3 code gates (crypto, auth, SEO, content, linking, admin) are green.
+- **RESOLVED (Day 4) — Gemini API credits restored.** The Day-3 "Gemini
+  connectivity (live)" 429 (prepayment credits depleted) is gone; the live test
+  and the real Gemini analysis path pass. `npm test` is fully green (415/415).
+
+_Day 4 (2026-08-15):_
+
+- **Full Day-4 sweep green:** lint clean · `tsc` clean · vitest 415/415 ·
+  verify:pii 22/22 + canary · verify:content 0/0 · verify:rls 7/7 · Playwright
+  green · `next build` clean. See DAY4_PIPELINE_REPORT.md.
+- **Only open blocker is the Document AI IAM grant** (above). Cloudflare Queue
+  (self-call used instead), OpenAI fallback key, and the accuracy harness
+  (needs ground-truth labels) remain deferred.
