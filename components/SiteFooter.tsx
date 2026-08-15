@@ -19,13 +19,14 @@ export async function SiteFooter() {
     { href: "/legal/cookies", label: t("linkCookies") },
     { href: "/legal/refunds", label: t("linkRefunds") },
   ];
+  // "How it works" intentionally stays only in the Product column (kept single
+  // across the footer). The Learn column groups the new content clusters.
   const learn = [
     { href: "/learn", label: t("linkAllArticles") },
     { href: "/parameters", label: t("linkParameters") },
     { href: "/parameters/panels/cbc", label: t("linkPanels") },
     { href: "/pregnancy", label: t("linkPregnancy") },
     { href: "/privacy-first", label: t("linkPrivacyFirst") },
-    { href: "/how-it-works", label: t("linkHowItWorks") },
   ];
 
   return (

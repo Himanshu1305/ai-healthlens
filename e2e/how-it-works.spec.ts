@@ -19,6 +19,9 @@ test.describe("how-it-works page", () => {
   });
 
   test("nav 'How it works' link points to /how-it-works", async ({ page }) => {
+    // The primary nav is a hamburger on mobile (default viewport); the inline
+    // links live in the desktop nav, so assert at a desktop width.
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     const link = page.getByRole("navigation").getByRole("link", { name: "How it works" }).first();
     await expect(link).toHaveAttribute("href", "/how-it-works");

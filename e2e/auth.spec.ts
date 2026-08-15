@@ -28,6 +28,9 @@ test.describe("consent access control", () => {
 
 test.describe("header + footer navigation", () => {
   test("header shows How it works and Sign in (logged out)", async ({ page }) => {
+    // Inline header links live in the desktop nav; on mobile they're behind the
+    // hamburger (covered by nav-search.spec). Assert at a desktop width.
+    await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
     await expect(
       page.getByRole("link", { name: "How it works" }).first(),
