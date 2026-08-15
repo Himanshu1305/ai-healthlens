@@ -67,6 +67,27 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Upload failed" }, { status: 500 });
     }
 
+    // Kick off the pipeline via an internal self-call (fire-and-forget). This
+    // makes the pipeline run without a provisioned Cloudflare Queue in dev.
+    // TODO: replace self-call with a Queue message when Cloudflare Queue is
+    // provisioned (see wrangler.toml commented placeholder).
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    const internalSecret = process.env.INTERNAL_API_SECRET;
+    if (internalSecret) {
+      void fetch(`${appUrl}/api/reports/process`, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-internal-secret": internalSecret,
+        },
+        body: JSON.stringify({ reportId: report.id }),
+      }).catch((err) =>
+        console.error("[api/reports] process trigger failed:", (err as Error)?.message),
+      );
+    } else {
+      console.error("[api/reports] INTERNAL_API_SECRET missing — pipeline not triggered");
+    }
+
     return NextResponse.json({ reportId: report.id }, { status: 201 });
   } catch (err) {
     console.error("[api/reports] error:", (err as Error)?.message);

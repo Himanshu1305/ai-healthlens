@@ -48,7 +48,7 @@ async function main() {
   });
   try {
     const page = await browser.newPage();
-    await page.setContent(HTML, { waitUntil: "networkidle0" });
+    await page.setContent(HTML, { waitUntil: "load" });
     const pdf = await page.pdf({ format: "A4", printBackground: true });
     writeFileSync(outPath, pdf);
     console.log(`Wrote ${outPath} (${pdf.length} bytes)`);
