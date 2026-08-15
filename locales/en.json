@@ -155,7 +155,10 @@
     "emptyBody": "Please try uploading a clearer image of your report.",
     "loadErrorTitle": "We couldn't load this report.",
     "loadErrorTryAgain": "Try again",
-    "loadErrorDashboard": "Go to dashboard"
+    "loadErrorDashboard": "Go to dashboard",
+    "failedOcr": "We had trouble reading this report. Please try uploading a clearer image.",
+    "failedExtraction": "We couldn't extract results from this report format.",
+    "failedAnalysis": "We had trouble analyzing this report. Please try again."
   },
   "errors": {
     "genericTitle": "Something went wrong",

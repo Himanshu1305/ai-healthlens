@@ -11,19 +11,18 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
+// fixtures/mock-report.ts is used by tests only — not imported here.
 import {
-  MOCK_REPORT_PARAMETERS,
-  MOCK_DOCTOR_QUESTIONS,
-} from "@/fixtures/mock-report";
+  buildResultsView,
+  explanationFor,
+  type DbReportParameter,
+} from "@/lib/results/build";
 import {
-  computeSummary,
-  orderParameters,
   statusTone,
   allWithinRange,
-  shouldLeadWithUrgent,
-  type ParamLike,
   type Tone,
 } from "@/lib/results/summary";
+import type { AnalysisOutput } from "@/lib/types";
 import { getParameterPageUrl } from "@/lib/results/parameter-page-links";
 import {
   getArticlesForParameter,
@@ -65,7 +64,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status")
+    .select("id, owner_id, status, failure_stage")
     .eq("id", id)
     .maybeSingle();
 
@@ -88,6 +87,15 @@ export default async function ResultsPage({
   const t = await getTranslations("results");
 
   if (report.status === "failed") {
+    // User-safe message derived from the failure stage (no internal errors).
+    const stageKey =
+      report.failure_stage === "ocr"
+        ? "failedOcr"
+        : report.failure_stage === "extraction"
+          ? "failedExtraction"
+          : report.failure_stage === "analysis"
+            ? "failedAnalysis"
+            : "failedBody";
     return (
       <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6">
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-status-warn/10 text-status-warn">
@@ -96,7 +104,7 @@ export default async function ResultsPage({
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
           {t("failedTitle")}
         </h1>
-        <p className="mt-2 text-muted">{t("failedBody")}</p>
+        <p className="mt-2 text-muted">{t(stageKey as "failedBody")}</p>
         <Link
           href="/upload"
           className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
@@ -107,11 +115,38 @@ export default async function ResultsPage({
     );
   }
 
-  // TODO: replace mock with real data from the analyses table in Day 3.
-  const paramsList = MOCK_REPORT_PARAMETERS as readonly ParamLike[];
-  const summary = computeSummary(paramsList);
-  const ordered = orderParameters(paramsList);
-  const urgent = shouldLeadWithUrgent(summary);
+  // Real data: deterministic parameter rows (flag + range) + AI analysis (prose).
+  // We display canonical_value / value (plaintext) — raw_value stays encrypted
+  // and is never read here, so no decryption is needed.
+  const { data: paramRows } = await service
+    .from("report_parameters")
+    .select(
+      "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, flag, quality_flags, parameters(display_name, canonical_unit)",
+    )
+    .eq("report_id", id);
+
+  const { data: analysisRow } = await service
+    .from("analyses")
+    .select("output")
+    .eq("report_id", id)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+
+  // analyses.output is jsonb (already an object); guard against a bad shape.
+  let analysis: AnalysisOutput | null = null;
+  const rawOutput = analysisRow?.output as unknown;
+  if (rawOutput && typeof rawOutput === "object" && !Array.isArray(rawOutput)) {
+    analysis = rawOutput as AnalysisOutput;
+  }
+
+  const view = buildResultsView(
+    (paramRows ?? []) as unknown as DbReportParameter[],
+    analysis,
+  );
+  const { summary, analysisByName, doctorQuestions } = view;
+  const ordered = view.params;
+  const urgent = view.urgent;
 
   // Related reading — up to 3 articles for non-normal parameters. Carries no
   // user/report identifiers, just article URLs.
@@ -220,6 +255,16 @@ export default async function ResultsPage({
                     {t(blurbKey(p.flag) as "blurb_normal")}
                   </p>
                 )}
+                {(() => {
+                  // AI-generated prose (never a flag/range). Deterministic flag
+                  // above always wins; this only explains.
+                  const text = explanationFor(analysisByName[p.canonical]);
+                  return text ? (
+                    <p className="mt-2 text-sm text-ink/80" data-testid="ai-explanation">
+                      {text}
+                    </p>
+                  ) : null;
+                })()}
                 {p.flag !== "normal" &&
                   (() => {
                     const url = getParameterPageUrl(p.canonical);
@@ -260,23 +305,25 @@ export default async function ResultsPage({
         </section>
       )}
 
-      {/* Agency ending — questions for the doctor */}
-      <section data-testid="doctor-questions" className="mt-10">
-        <h2 className="font-serif text-2xl font-semibold text-ink">
-          {t("questionsTitle")}
-        </h2>
-        <p className="mt-1 text-muted">{t("questionsIntro")}</p>
-        <ul className="mt-4 space-y-2">
-          {MOCK_DOCTOR_QUESTIONS.map((q) => (
-            <li
-              key={q}
-              className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
-            >
-              {q}
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* Agency ending — questions for the doctor (from the AI analysis) */}
+      {doctorQuestions.length > 0 && (
+        <section data-testid="doctor-questions" className="mt-10">
+          <h2 className="font-serif text-2xl font-semibold text-ink">
+            {t("questionsTitle")}
+          </h2>
+          <p className="mt-1 text-muted">{t("questionsIntro")}</p>
+          <ul className="mt-4 space-y-2">
+            {doctorQuestions.map((q) => (
+              <li
+                key={q}
+                className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
+              >
+                {q}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       <div className="mt-10">
         <MedicalDisclaimer variant="inline" />
