@@ -51,7 +51,56 @@ export async function callGemini(
   );
 }
 
-// TODO: wire real analysis prompt in Day 3.
-export async function analyzePlaceholder(): Promise<string> {
-  return "PLACEHOLDER_ANALYSIS";
+export interface GeminiResult {
+  text: string;
+  tokensIn: number;
+  tokensOut: number;
+}
+
+/**
+ * Analysis call: STATIC systemInstruction (cache-eligible) + dynamic user
+ * prompt. Returns the text plus token usage for cost accounting. Never logs the
+ * key, the prompt, or the response.
+ */
+export async function callGeminiWithSystem(
+  system: string,
+  user: string,
+  model: "flash" | "pro",
+): Promise<GeminiResult> {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) {
+    throw new Error("Gemini not configured — add GEMINI_API_KEY to .dev.vars");
+  }
+
+  const genAI = new GoogleGenerativeAI(key);
+  const client = genAI.getGenerativeModel({
+    model: MODEL_IDS[model],
+    systemInstruction: system,
+    generationConfig: { responseMimeType: "application/json" },
+  });
+
+  let lastErr: unknown;
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+    try {
+      const result = await client.generateContent(user);
+      const usage = result.response.usageMetadata;
+      return {
+        text: result.response.text(),
+        tokensIn: usage?.promptTokenCount ?? 0,
+        tokensOut: usage?.candidatesTokenCount ?? 0,
+      };
+    } catch (err) {
+      lastErr = err;
+      const msg = (err as Error)?.message ?? "";
+      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+        console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
+        await sleep(BACKOFF_MS[attempt]);
+        continue;
+      }
+      break;
+    }
+  }
+  throw new Error(
+    `gemini-${model} failed: ${(lastErr as Error)?.message ?? "unknown error"}`,
+  );
 }

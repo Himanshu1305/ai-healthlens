@@ -1,18 +1,29 @@
 /**
- * lib/ai/index.ts — analysis orchestrator.
+ * lib/ai/index.ts — analysis orchestrator (Day 4: real Gemini call).
  *
- * Day 2: returns a deterministic MOCK AnalysisOutput (no real model call). The
- * router + providers exist and are unit-tested; wiring the real call is Day 3.
- * The caller records model_used='mock', tokens_in/out=0, cost_usd=0 on the
- * reports row.
+ * Flow: build the PII-safe context via the frozen allowlist constructor → route
+ * a model by extraction confidence → call it with the static system prompt +
+ * dynamic user prompt → validate the untrusted JSON (schema, no invented
+ * parameters, no diagnosis/dosage language, urgentCare matches the deterministic
+ * critical decision) → one corrective retry → else fail. The deterministic
+ * flag/range/urgent decision ALWAYS wins; the model only supplies prose.
  */
-import type { CandidateRow, AnalysisOutput } from "@/lib/types";
-import type { SanitizeInput } from "@/lib/pipeline/pii-strip";
+import type { AnalysisOutput, ParameterMatch } from "@/lib/types";
+import { buildSanitizedContext, type SanitizeInput } from "@/lib/pipeline/pii-strip";
+import { parseNumeric } from "@/lib/pipeline/extract";
+import { routeModel, type ModelTier } from "@/lib/ai/router";
+import { callGeminiWithSystem } from "@/lib/ai/providers/gemini";
+import { callOpenAI } from "@/lib/ai/providers/openai";
 import {
-  MOCK_REPORT_PARAMETERS,
-  MOCK_SUMMARY,
-  MOCK_DOCTOR_QUESTIONS,
-} from "@/fixtures/mock-report";
+  validateAnalysis,
+  type ValidationResult,
+} from "@/lib/ai/validate";
+import {
+  ANALYSIS_SYSTEM_PROMPT,
+  ANALYSIS_PROMPT_VERSION,
+  buildUserPrompt,
+  type UserPromptParam,
+} from "@/prompts/analysis-v1";
 
 export interface AnalysisMeta {
   model_used: string;
@@ -28,26 +39,157 @@ export const MOCK_META: AnalysisMeta = {
   cost_usd: 0,
 };
 
+export interface AnalysisResult {
+  output: AnalysisOutput;
+  meta: AnalysisMeta;
+  promptVersion: string;
+}
+
+export class AnalysisFailedError extends Error {
+  constructor(public reason: string) {
+    super(`analysis_failed:${reason}`);
+    this.name = "AnalysisFailedError";
+  }
+}
+
+/** One model invocation: returns text + token usage. Injectable for tests. */
+export type CallModel = (
+  system: string,
+  user: string,
+  tier: ModelTier,
+) => Promise<{ text: string; tokensIn: number; tokensOut: number }>;
+
+/** Rough cost estimate (INR) per the Day-4 pricing note. */
+export function estimateCost(tier: ModelTier, tokensIn: number, tokensOut: number): number {
+  const perK = tier === "gemini-flash" ? 0.15 : tier === "gemini-pro" ? 0.75 : 0.5;
+  return ((tokensIn + tokensOut) / 1000) * perK;
+}
+
+const defaultCallModel: CallModel = async (system, user, tier) => {
+  if (tier === "gemini-flash" || tier === "gemini-pro") {
+    const model = tier === "gemini-flash" ? "flash" : "pro";
+    return callGeminiWithSystem(system, user, model);
+  }
+  // OpenAI fallback carries no usage metadata from our lightweight client.
+  const text = await callOpenAI(`${system}\n\n${user}`);
+  return { text, tokensIn: 0, tokensOut: 0 };
+};
+
+export interface AnalyzeOptions {
+  callModel?: CallModel;
+  referenceYear?: number;
+}
+
+/**
+ * Analyze a canonicalized report. `region` steers dietary framing ("IN" |
+ * "GLOBAL"). The trusted flags/ranges come from `matches`; the model supplies
+ * only explanatory text.
+ */
 export async function analyzeReport(
-  _rows: CandidateRow[],
-  _ctx: SanitizeInput,
-  _avgConfidence: number,
-): Promise<AnalysisOutput> {
-  // TODO: replace with real call in Day 3 (route via lib/ai/router → providers).
-  void _rows;
-  void _ctx;
-  void _avgConfidence;
+  matches: ParameterMatch[],
+  ctx: SanitizeInput,
+  avgConfidence: number,
+  region: string,
+  opts: AnalyzeOptions = {},
+): Promise<AnalysisResult> {
+  const callModel = opts.callModel ?? defaultCallModel;
+
+  // 1. PII-safe allowlist gate (FROZEN). Only allowlisted canonical names with
+  //    numeric values + sanitized units survive — this is the AI boundary.
+  const sanitized = buildSanitizedContext(matches, {
+    ...ctx,
+    referenceYear: opts.referenceYear ?? ctx.referenceYear,
+  });
+  const allowedNames = new Set(sanitized.parameters.map((p) => p.name));
+
+  // Build the prompt params from the TRUSTED matches, gated by the allowlist.
+  const flagByName: Record<string, string> = {};
+  const promptParams: UserPromptParam[] = [];
+  for (const m of matches) {
+    if (!m.canonicalName || !allowedNames.has(m.canonicalName)) continue;
+    const value = m.canonicalValue ?? parseNumeric(m.rawValue);
+    if (value === null) continue;
+    flagByName[m.canonicalName] = m.flag;
+    promptParams.push({
+      canonicalName: m.canonicalName,
+      value,
+      unit: m.canonicalUnit || m.unit || "",
+      refLow: m.refLow,
+      refHigh: m.refHigh,
+      refSource: m.refSource,
+      flag: m.flag,
+      criticalLow: m.criticalLow,
+      criticalHigh: m.criticalHigh,
+    });
+  }
+
+  // urgentCare is deterministic from ALL trusted matches (safety never hidden).
+  const expectUrgent = matches.some(
+    (m) => m.flag === "critical_low" || m.flag === "critical_high",
+  );
+  const expectedNames = promptParams.map((p) => p.canonicalName);
+
+  const userPrompt = buildUserPrompt({
+    ageRange: sanitized.ageRange,
+    sex: sanitized.sex,
+    knownConditions: sanitized.knownConditions,
+    region: region === "IN" ? "IN" : "GLOBAL",
+    parameters: promptParams,
+  });
+
+  // 2. Route + call, escalating on model failure.
+  const failed: ModelTier[] = [];
+  let text = "";
+  let tier: ModelTier = routeModel(avgConfidence, failed).model;
+  let tokensIn = 0;
+  let tokensOut = 0;
+
+  for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
+    tier = routeModel(avgConfidence, failed).model;
+    try {
+      const r = await callModel(ANALYSIS_SYSTEM_PROMPT, userPrompt, tier);
+      text = r.text;
+      tokensIn = r.tokensIn;
+      tokensOut = r.tokensOut;
+      break;
+    } catch (err) {
+      console.warn(`[analyze] model ${tier} failed: ${(err as Error)?.message}`);
+      failed.push(tier);
+      if (failed.length >= 3) {
+        throw new AnalysisFailedError("all_models_failed");
+      }
+    }
+  }
+
+  // 3. Validate; one corrective retry on the SAME model before failing.
+  let result: ValidationResult = validateAnalysis(text, expectedNames, expectUrgent, flagByName);
+  if (!result.ok) {
+    const corrective =
+      userPrompt +
+      `\n\nYour previous response was rejected (${result.reason}). Respond again with ONLY valid JSON matching the schema, using exactly these canonicalName values: ${expectedNames.join(", ") || "(none)"}, and set urgentCare to ${expectUrgent}.`;
+    try {
+      const retry = await callModel(ANALYSIS_SYSTEM_PROMPT, corrective, tier);
+      text = retry.text;
+      tokensIn += retry.tokensIn;
+      tokensOut += retry.tokensOut;
+      result = validateAnalysis(text, expectedNames, expectUrgent, flagByName);
+    } catch (err) {
+      console.warn(`[analyze] retry model call failed: ${(err as Error)?.message}`);
+    }
+  }
+
+  if (!result.ok) {
+    throw new AnalysisFailedError(result.reason);
+  }
+
   return {
-    summary: `${MOCK_SUMMARY.normal} of ${MOCK_SUMMARY.total} results within range`,
-    urgentCare: MOCK_SUMMARY.critical > 0,
-    parameters: MOCK_REPORT_PARAMETERS.map((p) => ({
-      canonicalName: p.canonical,
-      explanation: "Plain-language explanation coming from the model in Day 3.",
-      flagContext: p.flag,
-      lifestyle: { diet: [], exercise: [], other: [] },
-    })),
-    overallLifestyle: { diet: [], exercise: [], yoga: [], sleep: [] },
-    doctorDiscussionPoints: [...MOCK_DOCTOR_QUESTIONS],
-    language: "en",
+    output: result.output,
+    meta: {
+      model_used: tier,
+      tokens_in: tokensIn,
+      tokens_out: tokensOut,
+      cost_usd: estimateCost(tier, tokensIn, tokensOut),
+    },
+    promptVersion: ANALYSIS_PROMPT_VERSION,
   };
 }
