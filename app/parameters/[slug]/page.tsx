@@ -4,11 +4,28 @@ import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
-import { PARAMETER_PAGES, getParameterPage } from "@/content/parameters/data";
+import { DraftBanner } from "@/components/DraftBanner";
+import { RelatedContent } from "@/components/RelatedContent";
+import {
+  PARAMETER_PAGES,
+  getParameterPage,
+  getParameterPageByCanonical,
+  PANEL_BY_KEY,
+} from "@/content/parameters/data";
 import { findArticleBySlug } from "@/content/learn/articles";
+import {
+  breadcrumbList,
+  faqPage,
+  medicalWebPage,
+  jsonLdString,
+} from "@/lib/seo/jsonld";
 
 export function generateStaticParams() {
   return PARAMETER_PAGES.map((p) => ({ slug: p.slug }));
+}
+
+function baseUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
 
 export async function generateMetadata({
@@ -19,8 +36,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const p = getParameterPage(slug);
   if (!p) return {};
-  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
-  const url = `${base}/parameters/${p.slug}`;
+  const url = `${baseUrl()}/parameters/${p.slug}`;
   return {
     title: `${p.title} | ${brand.name}`,
     description: p.metaDescription,
@@ -30,7 +46,7 @@ export async function generateMetadata({
       title: p.title,
       description: p.metaDescription,
       url,
-      images: [`${base}/og-default.svg`],
+      images: [`${baseUrl()}/og-default.svg`],
     },
   };
 }
@@ -45,36 +61,51 @@ export default async function ParameterPage({
   if (!p) notFound();
 
   const t = await getTranslations("parameters");
-  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+  const base = baseUrl();
+  const url = `${base}/parameters/${p.slug}`;
+  const panel = PANEL_BY_KEY[p.panel];
 
-  const related = p.relatedArticleSlugs
+  const relatedParams = p.relatedParameterCanonicals
+    .map((c) => getParameterPageByCanonical(c))
+    .filter((x): x is NonNullable<typeof x> => x !== null)
+    .map((x) => ({ label: x.canonical, href: `/parameters/${x.slug}` }));
+
+  const relatedArticles = p.relatedArticleSlugs
     .map((s) => findArticleBySlug(s))
-    .filter((a): a is NonNullable<typeof a> => a !== null);
+    .filter((a): a is NonNullable<typeof a> => a !== null)
+    .map((a) => ({ label: a.title, href: `/learn/${a.category}/${a.slug}` }));
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "MedicalWebPage",
-    name: p.title,
-    description: p.metaDescription,
-    about: { "@type": "MedicalTest", name: p.canonical },
-    publisher: { "@type": "Organization", name: brand.name },
-    mainEntityOfPage: `${base}/parameters/${p.slug}`,
-  };
+  const jsonLd = jsonLdString(
+    medicalWebPage({
+      name: p.title,
+      description: p.metaDescription,
+      url,
+      aboutName: p.canonical,
+      lastReviewed: p.lastReviewed,
+    }),
+    faqPage(p.faqs),
+    breadcrumbList([
+      { name: t("breadcrumbHome"), url: `${base}/` },
+      { name: t("breadcrumbParameters"), url: `${base}/parameters` },
+      { name: panel.name, url: `${base}/parameters/panels/${panel.slug}` },
+      { name: p.canonical, url },
+    ]),
+  );
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
-        <Link href="/" className="hover:text-ink">
-          {t("breadcrumbHome")}
-        </Link>
+        <Link href="/" className="hover:text-ink">{t("breadcrumbHome")}</Link>
         <span className="px-1.5">/</span>
-        <Link href="/parameters" className="hover:text-ink">
-          {t("breadcrumbParameters")}
+        <Link href="/parameters" className="hover:text-ink">{t("breadcrumbParameters")}</Link>
+        <span className="px-1.5">/</span>
+        <Link href={`/parameters/panels/${panel.slug}`} className="hover:text-ink">
+          {panel.name}
         </Link>
       </nav>
 
@@ -82,34 +113,50 @@ export default async function ParameterPage({
         {p.title}
       </h1>
 
+      {/* Answer-first opening (AI engines quote this) */}
+      <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="answer-lede">
+        {p.whatItIs} {p.whyTested}
+      </p>
+
+      {p.alsoKnownAs.length > 0 && (
+        <p className="mt-2 text-sm text-muted">
+          <span className="font-medium text-ink">{t("alsoKnownAs")}:</span>{" "}
+          {p.alsoKnownAs.join(", ")}
+        </p>
+      )}
+
+      {!p.reviewed && <DraftBanner label={t("draftBanner")} />}
+      <p className="mt-2 text-xs text-muted" data-testid="last-reviewed">
+        {t("lastReviewed", { date: p.lastReviewed })}
+      </p>
+
       <section className="mt-8">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("whatItIs")}</h2>
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          {t("qWhatIs", { name: p.canonical })}
+        </h2>
         <p className="mt-2 leading-relaxed text-muted">{p.whatItIs}</p>
       </section>
 
       <section className="mt-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("whyItMatters")}</h2>
-        <p className="mt-2 leading-relaxed text-muted">{p.whyItMatters}</p>
-        <p className="mt-3 text-sm">
-          <Link
-            href="/upload"
-            data-testid="parameter-context-link"
-            className="text-brand hover:underline"
-          >
-            {t("contextLink", { name: p.canonical })}
-          </Link>
-        </p>
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          {t("qWhyTested", { name: p.canonical })}
+        </h2>
+        <p className="mt-2 leading-relaxed text-muted">{p.whyTested}</p>
       </section>
 
-      {/* Reference ranges box */}
+      {/* Reference ranges (region-aware, India + international both visible) */}
       <section className="mt-8 rounded-xl border border-hairline bg-surface p-5">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("rangeTitle")}</h2>
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          {t("qRange", { name: p.canonical })}
+        </h2>
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-hairline p-3">
             <dt className="text-xs font-medium uppercase tracking-wide text-muted">
               {t("rangeIndia")}
             </dt>
-            <dd className="mt-1 text-ink tabular-nums">{p.normalRange.india}</dd>
+            <dd className="mt-1 text-ink tabular-nums" data-testid="range-india">
+              {p.normalRange.india}
+            </dd>
           </div>
           <div className="rounded-lg border border-hairline p-3">
             <dt className="text-xs font-medium uppercase tracking-wide text-muted">
@@ -118,26 +165,52 @@ export default async function ParameterPage({
             <dd className="mt-1 text-ink tabular-nums">{p.normalRange.global}</dd>
           </div>
         </dl>
-        <p className="mt-3 flex items-start gap-2 text-sm text-status-warn">
-          {p.normalRange.note}
-        </p>
+        <p className="mt-3 text-sm text-status-warn">{p.normalRange.note}</p>
         <p className="mt-2 text-xs text-muted">
           {t("citation")}: {p.citation}
         </p>
       </section>
 
       <section className="mt-8">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("highTitle")}</h2>
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          {t("qHigh", { name: p.canonical })}
+        </h2>
         <p className="mt-2 leading-relaxed text-muted">{p.highMeans}</p>
       </section>
 
       <section className="mt-6">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("lowTitle")}</h2>
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          {t("qLow", { name: p.canonical })}
+        </h2>
         <p className="mt-2 leading-relaxed text-muted">{p.lowMeans}</p>
       </section>
 
+      {p.factorsAffecting.length > 0 && (
+        <section className="mt-6">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("qFactors", { name: p.canonical })}
+          </h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-muted">
+            {p.factorsAffecting.map((f) => (
+              <li key={f}>{f}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      {p.indiaContext && (
+        <section className="mt-6">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("indiaContextTitle")}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.indiaContext}</p>
+        </section>
+      )}
+
       <section className="mt-8">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("questionsTitle")}</h2>
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          {t("questionsTitle")}
+        </h2>
         <ul className="mt-3 space-y-2">
           {p.questionsForDoctor.map((q) => (
             <li
@@ -150,25 +223,51 @@ export default async function ParameterPage({
         </ul>
       </section>
 
-      {related.length > 0 && (
-        <section className="mt-8">
-          <h2 className="font-serif text-xl font-semibold text-ink">
-            {t("relatedArticles")}
-          </h2>
-          <ul className="mt-3 space-y-2">
-            {related.map((a) => (
-              <li key={a.slug}>
-                <Link
-                  href={`/learn/${a.category}/${a.slug}`}
-                  className="text-brand hover:underline"
-                >
-                  {a.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      {/* FAQ block (FAQPage schema above) */}
+      <section className="mt-8" data-testid="faq-block">
+        <h2 className="font-serif text-xl font-semibold text-ink">{t("faqTitle")}</h2>
+        <dl className="mt-3 space-y-4">
+          {p.faqs.map((f) => (
+            <div key={f.q}>
+              <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
+              <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {/* Sources */}
+      <section className="mt-8" data-testid="sources">
+        <h2 className="font-serif text-xl font-semibold text-ink">{t("sourcesTitle")}</h2>
+        <ul className="mt-3 space-y-1.5 text-sm text-muted">
+          {p.sources.map((s) => (
+            <li key={s.body + s.detail}>
+              <span className="font-medium text-ink">
+                {s.body}
+                {s.year ? ` (${s.year})` : ""}
+              </span>
+              {s.detail ? ` — ${s.detail}` : ""}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Cluster links: panel pillar + related parameters + related reading */}
+      <RelatedContent
+        groups={[
+          {
+            title: t("panelPillarTitle", { panel: panel.name }),
+            links: [
+              {
+                label: t("panelPillarLink", { panel: panel.name }),
+                href: `/parameters/panels/${panel.slug}`,
+              },
+            ],
+          },
+          { title: t("relatedParametersTitle"), links: relatedParams },
+          { title: t("relatedReadingTitle"), links: relatedArticles },
+        ]}
+      />
 
       <section
         data-testid="parameter-cta"

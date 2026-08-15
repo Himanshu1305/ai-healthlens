@@ -3,9 +3,14 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import {
+  PANELS,
   PARAMETER_PAGES,
-  PARAMETER_GROUPS,
+  getParametersByPanel,
 } from "@/content/parameters/data";
+import {
+  ParametersBrowser,
+  type BrowserGroup,
+} from "@/components/ParametersBrowser";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("parameters");
@@ -13,7 +18,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `${t("indexTitle")} | ${brand.name}`,
     description:
-      "Plain-language explanations for common lab values — cholesterol, thyroid, blood counts, kidney and liver tests, and more.",
+      "Plain-language explanations for 150+ lab values — grouped by panel, with normal ranges, what high and low mean, and named citations.",
     alternates: { canonical: `${base}/parameters` },
     openGraph: { images: [`${base}/og-default.svg`] },
   };
@@ -22,6 +27,17 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function ParametersIndexPage() {
   const t = await getTranslations("parameters");
 
+  const groups: BrowserGroup[] = PANELS.map((panel) => ({
+    key: panel.key,
+    name: panel.name,
+    slug: panel.slug,
+    params: getParametersByPanel(panel.key).map((p) => ({
+      canonical: p.canonical,
+      slug: p.slug,
+      aka: p.alsoKnownAs,
+    })),
+  })).filter((g) => g.params.length > 0);
+
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
@@ -29,29 +45,15 @@ export default async function ParametersIndexPage() {
       </h1>
       <p className="mt-2 text-lg text-muted">{t("indexSubtitle")}</p>
 
-      <div className="mt-10 space-y-8">
-        {PARAMETER_GROUPS.map((group) => {
-          const params = PARAMETER_PAGES.filter((p) => p.group === group);
-          if (params.length === 0) return null;
-          return (
-            <section key={group}>
-              <h2 className="font-serif text-xl font-semibold text-ink">{group}</h2>
-              <ul className="mt-3 flex flex-wrap gap-2">
-                {params.map((p) => (
-                  <li key={p.slug}>
-                    <Link
-                      href={`/parameters/${p.slug}`}
-                      className="inline-flex rounded-full border border-hairline bg-surface px-3 py-1.5 text-sm text-ink hover:border-brand/50"
-                    >
-                      {p.canonical}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          );
-        })}
-      </div>
+      <p className="mt-4 text-sm text-muted">
+        {PARAMETER_PAGES.length} tests across{" "}
+        <Link href="/parameters/panels/cbc" className="text-brand hover:underline">
+          {groups.length} panels
+        </Link>
+        .
+      </p>
+
+      <ParametersBrowser groups={groups} />
     </div>
   );
 }

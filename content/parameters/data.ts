@@ -13,6 +13,7 @@ import {
   type ParameterFact,
   type ParameterPageContent,
   type PanelKey,
+  type PanelDef,
   type Source,
   type Faq,
 } from "@/content/parameters/types";
@@ -209,3 +210,37 @@ export function getParametersByPanel(panel: PanelKey): ParameterPageContent[] {
 export const PARAMETER_GROUPS: string[] = PANELS.filter((panel) =>
   PARAMETER_PAGES.some((p) => p.panel === panel.key),
 ).map((panel) => panel.name);
+
+export interface PanelPillar {
+  def: PanelDef;
+  members: ParameterPageContent[];
+  faqs: Faq[];
+  metaDescription: string;
+  lastReviewed: string;
+}
+
+const PANEL_BY_SLUG = new Map(PANELS.map((p) => [p.slug, p]));
+
+export function getPanelPillar(slug: string): PanelPillar | null {
+  const def = PANEL_BY_SLUG.get(slug);
+  if (!def) return null;
+  const members = getParametersByPanel(def.key);
+  const names = members.map((m) => m.canonical);
+  const faqs: Faq[] = [
+    { q: `What is included in the ${def.name}?`, a: `${def.whatItMeasures} It typically reports ${names.length} results: ${names.slice(0, 8).join(", ")}${names.length > 8 ? ", and more" : ""}.` },
+    { q: `Why is the ${def.name} ordered?`, a: def.whyOrdered },
+    { q: `How should the ${def.name} be read as a whole?`, a: `No single value tells the full story — the results are read together, and each value is compared against the reference range printed on your own report, which can vary by lab, method and equipment.` },
+    { q: `Do the reference ranges in the ${def.name} vary between labs?`, a: `Yes. Ranges depend on the laboratory's equipment and method, so the range printed on your own report is the one that applies to your result. Each test page names the standards body behind its range.` },
+  ];
+  return {
+    def,
+    members,
+    faqs,
+    metaDescription: clampMeta(
+      `${def.name}: ${def.blurb} See what each test measures, normal ranges, and what high or low values may mean.`,
+    ),
+    lastReviewed: LAST_REVIEWED,
+  };
+}
+
+export const ALL_PANEL_SLUGS: string[] = PANELS.map((p) => p.slug);
