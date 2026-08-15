@@ -1,0 +1,283 @@
+/**
+ * lib/pipeline/canonicalize.ts — CandidateRow[] → ParameterMatch[].
+ *
+ * Matches raw parameter names against the DB dictionary via a match ladder
+ * (exact canonical/synonym → fuzzy Levenshtein ≤ 2 → unmatched), attaches
+ * region-aware reference ranges and unit conversions, and applies the frozen
+ * deterministic flagging. The AI NEVER determines a flag or a range — only this
+ * module (and the printed range) does.
+ */
+import { distance } from "fastest-levenshtein";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { CandidateRow, ParameterMatch, Flag } from "@/lib/types";
+import { computeFlag } from "@/lib/pipeline/flagging";
+import { parseNumeric } from "@/lib/pipeline/extract";
+
+export type Region = "IN" | "GLOBAL";
+
+const FUZZY_MAX_DISTANCE = 2;
+const FUZZY_MIN_LEN = 4;
+
+function normalize(raw: string): string {
+  return (raw ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function eqUnit(a?: string | null, b?: string | null): boolean {
+  return (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+}
+
+function num(v: unknown): number | null {
+  if (v === null || v === undefined) return null;
+  const n = typeof v === "number" ? v : Number.parseFloat(String(v));
+  return Number.isFinite(n) ? n : null;
+}
+
+interface DictParam {
+  id: string;
+  canonicalName: string; // display_name
+  category: string | null;
+  canonicalUnit: string | null;
+}
+
+interface RefRange {
+  parameter_id: string;
+  source: string;
+  sex?: string | null;
+  low?: number | null;
+  high?: number | null;
+  critical_low?: number | null;
+  critical_high?: number | null;
+  verified?: boolean | null;
+}
+
+interface UnitConversion {
+  parameter_id: string;
+  from_unit: string;
+  to_unit: string;
+  factor: number;
+}
+
+/** Region-aware source preference for choosing a reference range. */
+function pickRange(ranges: RefRange[], region: Region): RefRange | null {
+  if (!ranges.length) return null;
+  const order =
+    region === "IN"
+      ? ["icmr", "who", "us", "printed_range"]
+      : ["who", "us", "icmr", "printed_range"];
+  const rank = (src: string) => {
+    const i = order.indexOf((src ?? "").toLowerCase());
+    return i < 0 ? order.length : i;
+  };
+  return [...ranges].sort((a, b) => {
+    const d = rank(a.source) - rank(b.source);
+    if (d !== 0) return d;
+    // Prefer verified, then sex-agnostic ranges.
+    return Number(!!b.verified) - Number(!!a.verified);
+  })[0];
+}
+
+async function selectAll<T>(
+  supabase: SupabaseClient,
+  table: string,
+  columns: string,
+): Promise<T[]> {
+  const { data, error } = await supabase.from(table).select(columns);
+  if (error) {
+    console.error(`[canonicalize] load ${table} failed: ${error.message}`);
+    return [];
+  }
+  return (data ?? []) as T[];
+}
+
+/**
+ * Canonicalize candidate rows against the dictionary. `region` steers which
+ * reference-range source is preferred (IN → ICMR-first; GLOBAL → WHO-first).
+ */
+export async function canonicalizeRows(
+  rows: CandidateRow[],
+  supabase: SupabaseClient,
+  region: Region = "GLOBAL",
+): Promise<ParameterMatch[]> {
+  const params = await selectAll<{
+    id: string;
+    canonical_name: string;
+    display_name: string;
+    category: string | null;
+    canonical_unit: string | null;
+  }>(supabase, "parameters", "id, canonical_name, display_name, category, canonical_unit");
+
+  const synonyms = await selectAll<{ parameter_id: string; synonym: string }>(
+    supabase,
+    "parameter_synonyms",
+    "parameter_id, synonym",
+  );
+  // NOTE: reference/conversion tables are tiny today; select-all + JS filter is
+  // fine and keeps the query surface trivial to mock. Add `.in()` when they grow.
+  const refRanges = await selectAll<RefRange>(supabase, "reference_ranges", "*");
+  const conversions = await selectAll<UnitConversion>(supabase, "unit_conversions", "*");
+
+  const paramById = new Map<string, DictParam>();
+  const canonicalKeys = new Map<string, string>(); // normalized → paramId
+  const synonymKeys = new Map<string, string>();
+  for (const p of params) {
+    paramById.set(p.id, {
+      id: p.id,
+      canonicalName: p.display_name ?? p.canonical_name,
+      category: p.category ?? null,
+      canonicalUnit: p.canonical_unit ?? null,
+    });
+    for (const key of [normalize(p.canonical_name), normalize(p.display_name)]) {
+      if (key) canonicalKeys.set(key, p.id);
+    }
+  }
+  for (const s of synonyms) {
+    const key = normalize(s.synonym);
+    if (key && !synonymKeys.has(key)) synonymKeys.set(key, s.parameter_id);
+  }
+
+  const rangesByParam = new Map<string, RefRange[]>();
+  for (const r of refRanges) {
+    const arr = rangesByParam.get(r.parameter_id) ?? [];
+    arr.push(r);
+    rangesByParam.set(r.parameter_id, arr);
+  }
+  const convByParam = new Map<string, UnitConversion[]>();
+  for (const c of conversions) {
+    const arr = convByParam.get(c.parameter_id) ?? [];
+    arr.push(c);
+    convByParam.set(c.parameter_id, arr);
+  }
+
+  // Fuzzy candidate keys (length-guarded to avoid spurious short-token matches).
+  const fuzzyKeys: Array<{ key: string; paramId: string }> = [];
+  for (const [key, paramId] of canonicalKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
+  for (const [key, paramId] of synonymKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
+
+  const matches: ParameterMatch[] = [];
+
+  for (const row of rows) {
+    if (!row?.rawName?.trim()) continue; // empty name → dropped
+    const norm = normalize(row.rawName);
+
+    let paramId: string | null = null;
+    let matchMethod: ParameterMatch["matchMethod"] = "unmatched";
+
+    if (canonicalKeys.has(norm)) {
+      paramId = canonicalKeys.get(norm)!;
+      matchMethod = "exact";
+    } else if (synonymKeys.has(norm)) {
+      paramId = synonymKeys.get(norm)!;
+      matchMethod = "synonym";
+    } else if (norm.length >= FUZZY_MIN_LEN) {
+      let best: { paramId: string; d: number } | null = null;
+      for (const { key, paramId: pid } of fuzzyKeys) {
+        if (Math.abs(key.length - norm.length) > FUZZY_MAX_DISTANCE + 1) continue;
+        const d = distance(norm, key);
+        if (d <= FUZZY_MAX_DISTANCE && (!best || d < best.d)) best = { paramId: pid, d };
+      }
+      if (best) {
+        paramId = best.paramId;
+        matchMethod = "fuzzy";
+      }
+    }
+
+    const printedValue = parseNumeric(row.rawValue);
+    const printedLow = Number.isFinite(row.printedRangeLow as number)
+      ? (row.printedRangeLow as number)
+      : null;
+    const printedHigh = Number.isFinite(row.printedRangeHigh as number)
+      ? (row.printedRangeHigh as number)
+      : null;
+
+    if (!paramId) {
+      // Unmatched: keep the raw name + the lab's own printed range; no trusted flag.
+      matches.push({
+        ...row,
+        parameterId: null,
+        canonicalName: null,
+        category: null,
+        canonicalUnit: null,
+        conversionFactor: null,
+        canonicalValue: printedValue,
+        refLow: printedLow,
+        refHigh: printedHigh,
+        criticalLow: null,
+        criticalHigh: null,
+        refSource: printedLow !== null || printedHigh !== null ? "printed_range" : "none",
+        flag: "unparsed",
+        matchMethod: "unmatched",
+      });
+      continue;
+    }
+
+    const param = paramById.get(paramId)!;
+
+    // Unit conversion (printed unit → canonical unit) when a factor exists.
+    let conversionFactor: number | null = null;
+    let canonicalValue = printedValue;
+    const rowUnit = (row.unit ?? "").trim();
+    if (rowUnit && param.canonicalUnit && !eqUnit(rowUnit, param.canonicalUnit)) {
+      const conv = (convByParam.get(paramId) ?? []).find(
+        (c) => eqUnit(c.from_unit, rowUnit) && eqUnit(c.to_unit, param.canonicalUnit),
+      );
+      if (conv && printedValue !== null) {
+        conversionFactor = Number(conv.factor);
+        canonicalValue = printedValue * conversionFactor;
+      }
+    }
+
+    const chosen = pickRange(rangesByParam.get(paramId) ?? [], region);
+    let refLow: number | null;
+    let refHigh: number | null;
+    let criticalLow: number | null = null;
+    let criticalHigh: number | null = null;
+    let refSource: string;
+
+    if (chosen) {
+      refLow = num(chosen.low);
+      refHigh = num(chosen.high);
+      criticalLow = num(chosen.critical_low);
+      criticalHigh = num(chosen.critical_high);
+      refSource = chosen.source;
+    } else if (printedLow !== null || printedHigh !== null) {
+      refLow = printedLow;
+      refHigh = printedHigh;
+      refSource = "printed_range";
+    } else {
+      refLow = null;
+      refHigh = null;
+      refSource = "none";
+    }
+
+    const flag: Flag = computeFlag(
+      canonicalValue ?? Number.NaN,
+      refLow ?? Number.NaN,
+      refHigh ?? Number.NaN,
+      criticalLow ?? undefined,
+      criticalHigh ?? undefined,
+    );
+
+    matches.push({
+      ...row,
+      parameterId: paramId,
+      canonicalName: param.canonicalName,
+      category: param.category,
+      canonicalUnit: param.canonicalUnit,
+      conversionFactor,
+      canonicalValue,
+      refLow,
+      refHigh,
+      criticalLow,
+      criticalHigh,
+      refSource,
+      flag,
+      matchMethod,
+    });
+  }
+
+  return matches;
+}
