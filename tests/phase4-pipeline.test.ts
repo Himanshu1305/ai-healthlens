@@ -201,7 +201,7 @@ describe("runPipeline — negative + failure stages", () => {
   });
 
   it("duplicate trigger after completion → second call no-op", async () => {
-    const { client, state } = makeSupabase({ id: RID, owner_id: null, member_id: null, report_type: "blood", status: "queued" });
+    const { client } = makeSupabase({ id: RID, owner_id: null, member_id: null, report_type: "blood", status: "queued" });
     const { deps, store } = happyDeps({ getSupabase: () => client });
     await runPipeline(RID, deps); // completes
     await runPipeline(RID, deps); // no-op (status now 'complete')

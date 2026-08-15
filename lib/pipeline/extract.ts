@@ -9,7 +9,7 @@
  * Pure: no I/O. Each row carries quality flags describing what (if anything) is
  * wrong with it; the PII stripper / canonicalizer drop or downgrade accordingly.
  */
-import type { CandidateRow, OcrResult, OcrPage } from "@/lib/types";
+import type { CandidateRow, OcrResult } from "@/lib/types";
 
 const LOW_CONFIDENCE = 0.6;
 

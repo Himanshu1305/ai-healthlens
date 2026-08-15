@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { MOCK_REPORT_PARAMETERS, MOCK_DOCTOR_QUESTIONS } from "../fixtures/mock-report";
 
 const hasDb = !!(
   process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -26,6 +27,42 @@ test.describe("results page (mobile 390x844)", () => {
       if (error) throw error;
       ids[status] = data.id;
     }
+
+    // Day 4: the results page reads REAL DB data (no more mock import). Seed the
+    // complete report's parameters + analysis so the page renders like before.
+    const rows = MOCK_REPORT_PARAMETERS.map((p) => ({
+      report_id: ids.complete,
+      parameter_id: null,
+      raw_name: p.canonical,
+      value: p.value,
+      canonical_value: p.value,
+      unit: p.unit,
+      ref_low: p.refLow,
+      ref_high: p.refHigh,
+      ref_source: "printed_range",
+      flag: p.flag,
+      quality_flags: [],
+    }));
+    await admin.from("report_parameters").insert(rows);
+    await admin.from("analyses").insert({
+      report_id: ids.complete,
+      output: {
+        summary: "Seeded analysis for e2e.",
+        urgentCare: false,
+        parameters: MOCK_REPORT_PARAMETERS.map((p) => ({
+          canonicalName: p.canonical,
+          explanation: "",
+          flagContext: p.flag,
+          lifestyle: { diet: [], exercise: [], other: [] },
+        })),
+        overallLifestyle: { diet: [], exercise: [], yoga: [], sleep: [] },
+        doctorDiscussionPoints: [...MOCK_DOCTOR_QUESTIONS],
+        language: "en",
+      },
+      language: "en",
+      model: "seed",
+      prompt_version: "v1",
+    });
   });
 
   test.afterAll(async () => {
