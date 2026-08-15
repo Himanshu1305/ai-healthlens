@@ -20,6 +20,13 @@ GOOGLE_CLIENT_SECRET=
 GEMINI_API_KEY=
 OPENAI_API_KEY=
 
+# Google Document AI (OCR pipeline)
+# Service-account JSON as a single-line string (never written to disk on Workers)
+GOOGLE_APPLICATION_CREDENTIALS_JSON=
+DOCAI_PROCESSOR_ID=
+DOCAI_PROCESSOR_LOCATION=
+GOOGLE_CLOUD_PROJECT_ID=
+
 # Email (Resend)
 RESEND_API_KEY=
 
