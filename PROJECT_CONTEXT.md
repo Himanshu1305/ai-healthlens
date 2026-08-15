@@ -188,6 +188,65 @@ _Day 4 core pipeline (2026-08-15):_
     backstop (the old time-based mock completion is gone). Post-completion emails
     (`lib/pipeline/notify.ts`) are fire-and-forget and counts-only (never values).
 
+_Day 5 content, discovery & SEO/AEO/GEO (2026-08-16):_
+
+39. **Content truth verifier first (T1–T6).** `scripts/verify-content.ts` gained
+    the Day-5 banned-phrase gauntlet (no "never leaves your device"/"fully
+    offline"/"zero-knowledge"/"end-to-end encrypted"/"100% secure"/"completely
+    safe" absolutes; no "IMA range"; no "medically reviewed"/"doctor-approved";
+    no diagnose/cure/screen-for). The two security absolutes are **negation-aware**
+    — the honest hedge "no method is 100% secure" (T2) is allowed; the claim form
+    is banned. Ran green (0 hits) BEFORE any content was written.
+40. **Nav + zero-cost client search.** Header rebuilt (`HeaderNav` client island:
+    Learn dropdown, Parameters, How it works, Pricing, search, AuthNav, CTA;
+    mobile hamburger → full-screen panel). `scripts/build-search-index.ts`
+    (prebuild + cf:build) emits `public/search-index.json`; synonyms come from
+    the parameter `aka` lists **and** the frozen `PARAM_ALLOWLIST` tokens (read as
+    source text — never imported/edited), so "Hb/HGB/SGPT/FBS" resolve. Ranking is
+    pure (`lib/search/filter.ts`), query treated as a literal substring (no regex
+    injection), min 2 chars.
+41. **~150 parameters via deterministic generation.** Medical FACTS authored as
+    JSON (`content/parameters/facts/*.json`, one object per parameter) and expanded
+    by a deterministic generator in `data.ts` into full pages — so every page
+    uniformly satisfies the SEO/truth invariants (answer-first, unique 120–155
+    meta, ≥4 FAQ, ≥1 named source, honest "no India-specific interval published"
+    line where none exists). 151 parameters across 14 panels; ESR is multi-panel
+    (CBC + Inflammation) with ONE page. Panel pillar pages (`panels.ts` metadata in
+    `types.ts` + `/parameters/panels/[slug]`) are the pillar; parameter pages are
+    the cluster (`RelatedContent` links pillar ⇄ cluster ⇄ article).
+42. **Pregnancy cluster is stricter.** `content/pregnancy/*` (16 antenatal tests +
+    3 trimester views + pillar). Every page carries an obstetrician-first amber
+    line (`ObstetricianNotice`); reassurance phrasing that could delay care is
+    banned and asserted; trimester-specific ranges appear ONLY where genuinely
+    published, each with a named source, else an honest no-range note.
+43. **Honest privacy page.** `/privacy-first` (content in `content/privacy/*` for
+    testability + verifier scanning): 7-step data-flow that STATES the report goes
+    to Google Document AI + Gemini, a ChatGPT comparison table (colour+icon+label,
+    no red), a "what we will never say" section that **paraphrases** the banned
+    absolutes to disavow them (never quotes them), and the T2 promises. Landing
+    trust-strip + `/security` links are a FROZEN-file conflict (open item); linked
+    from footer + upload microcopy + llms.txt instead.
+44. **Ethical engagement, no dark patterns.** `lib/engagement/*` (pure): retest
+    reminders (interval + email-consent + idempotency gate), genuine trend
+    improvement detection, family completeness as a fact, annual review with **no
+    health score**. Dashboard surfaces improvement + completeness; settings has an
+    opt-in retest-reminder toggle gated on email consent
+    (`profiles.retest_reminders`, post-migration). A test greps app/lib/components
+    for streak/badge/leaderboard/gamified-points → zero.
+45. **Bounded three-intent assistant.** `lib/ai/assistant.ts`: explain_simpler /
+    trend_question / doctor_questions only; deterministic classifier routes
+    everything else (symptoms, meds, diagnosis, injection) to a scripted refusal
+    with no model call. Trend numbers come from the DB (invented numbers rejected);
+    output runs the analysis-path banned-pattern validator with one retry then a
+    grounded fallback (never fails open). Gated on a new **optional** `ai_chat`
+    consent purpose (kept OUT of the required 3-purpose onboarding union to avoid
+    ripple — see lesson #14). `/api/assistant` meters `usage_events`.
+46. **Programmatic SEO gate.** `scripts/verify-seo.ts` reconstructs each of the
+    186 Day-5 content pages from the same data + JSON-LD builders and asserts the
+    13-point checklist. `scripts/build-llms.ts` regenerates `public/llms.txt` (full
+    content map + honest privacy summary). Sitemap covers every param/panel/
+    pregnancy/article with priorities + `lastModified` from `lastReviewed`.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -248,6 +307,24 @@ _Day 4 core pipeline (2026-08-15):_
 13. **`bytea` via PostgREST needs a `\x`-hex literal.** Inserting an arbitrary
     string into a bytea column (`ocr_snapshots.encrypted_text`) requires
     `"\\x" + Buffer.from(s).toString("hex")`, not the raw string.
+14. **Grow an enum union sparingly — ripple.** Adding `ai_chat` to the required
+    `CONSENT_PURPOSES` union (`lib/consent/write.ts`) would have forced every
+    consumer (ConsentForm's 3 hardcoded checkboxes, the settings consents literal,
+    `Record<ConsentPurpose,boolean>` sites) to change. Instead `ai_chat` is a
+    standalone OPTIONAL purpose (`lib/ai/assistant-consent.ts`) reusing the same
+    `consent_versions`/`user_consents` tables — opt-in only, no onboarding churn.
+15. **Word-boundary greps false-positive on compounds.** A "no gamification" gate
+    grepping bare `points` hit `doctorDiscussionPoints` (camelCase — safe) but
+    also "entry points"/"data points" (real English). Scope such greps to a
+    gamification CONTEXT (`(reward|loyalty|xp|gamified) points`), not the bare word.
+16. **A banned-phrase verifier scans your own comments/tests too.** The privacy
+    page's docstring quoted the banned absolutes to explain the discipline — the
+    verifier (scans `content/`) flagged them. Paraphrase banned phrases in source
+    comments; keep literal banned strings only in `tests/` (not a scanned root).
+17. **Responsive nav breaks viewport-naive e2e.** Moving primary links behind a
+    mobile hamburger broke existing tests that asserted them at the default
+    390px Playwright viewport. The links moved to the desktop nav, so those tests
+    assert at a desktop width — same assertions, correct surface.
 
 ## Runbook
 
@@ -279,8 +356,11 @@ _Day 4 core pipeline (2026-08-15):_
 | `npm test`               | Vitest unit tests                        |
 | `npm run test:e2e`       | Playwright public-page smoke             |
 | `npm run verify:pii`     | PII gauntlet over fixtures (Phase 3)     |
-| `npm run verify:content` | Banned-terms + off-palette scan (Phase 4)|
+| `npm run verify:content` | Banned-terms (incl. Day-5 T1–T6) + off-palette |
+| `npm run verify:seo`     | 13-point SEO/AEO/GEO gate over 186 content pages |
 | `npm run verify:rls`     | Live Supabase RLS positive/negative test |
+| `npm run search:index`   | Regenerate `public/search-index.json` (also `prebuild`) |
+| `npm run gen:llms`       | Regenerate `public/llms.txt` (also `prebuild`) |
 | `npm run seed:dictionary`| Seed the parameter dictionary            |
 | `tsx scripts/apply-migrations.ts` | Apply migrations (RESET=1 to reset)|
 | `tsx scripts/gen-fixtures.ts` | Regenerate PII fixtures + manifest   |
@@ -308,6 +388,32 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
 
 ## Open items
 
+- **Day 5 DONE:** nav + client search, 151 parameters + 14 panels, pregnancy
+  cluster (16 tests + trimesters), `/privacy-first`, ethical engagement libs +
+  surfaces, bounded assistant, `verify-seo` + llms.txt. Full sweep green (lint ·
+  tsc · vitest 876 · verify:pii 22/22+canary · verify:content 0/0 · verify:seo
+  186/186 · verify:rls 7/7 · Playwright 82 · build). See DAY5_REPORT.md.
+- **Founder review queue (Day 5):** ALL 151 parameter pages, 14 panel pages, 16
+  pregnancy test pages + 3 trimester + pillar, and `/privacy-first` ship as
+  `reviewed: false` (amber draft banner). They need founder sign-off before
+  flipping `reviewed: true`. Parameter/pregnancy facts were drafted by sub-agents
+  under strict truth rules and are mechanically verified (no banned phrases, no
+  IMA, every range sourced) but NOT clinically reviewed.
+- **147/151 parameters have no India-specific published interval** (agents did
+  not invent one — T4). They render the honest "no national interval published"
+  line and rely on the lab's printed range. Full list in DAY5_REPORT.md — this is
+  genuinely-unavailable data, not missing work.
+- **FROZEN-file conflicts (Day 5):** the `/privacy-first` link could not be added
+  to the landing trust strip (`app/(marketing)/page.tsx`) or `/security`
+  (frozen). It is linked from the footer + upload microcopy + llms.txt instead.
+- **Post-migration pending:** `scripts/add-reminder-pref.sql` (adds
+  `profiles.retest_reminders`) must be applied for the settings retest-reminder
+  toggle to persist (`tsx scripts/apply-sql.ts scripts/add-reminder-pref.sql`).
+  Until then the toggle no-ops defensively. The `ai_chat` consent version is
+  seeded on first grant (no migration needed).
+- **Retest-reminder dispatch not wired to a scheduler.** The decision logic
+  (`shouldQueueRetestReminder`) + copy exist and are tested; actual email
+  dispatch needs a cron/Queue (deferred with the other Cloudflare bindings).
 - **Cloudflare bindings pending provisioning.** `wrangler.toml` declares KV
   (incremental cache), R2, and Queue `report-pipeline` as commented placeholders.
   KV is free to create; R2 + Queues need the paid Workers plan. The base worker
