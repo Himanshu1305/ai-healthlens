@@ -1,0 +1,817 @@
+[
+  {
+    "canonical": "Hemoglobin",
+    "slug": "hemoglobin",
+    "layTerm": "blood count / anaemia test",
+    "trimesters": [1, 2, 3],
+    "whenInSchedule": "Checked at the first antenatal visit, again around 28 weeks, and near term; additional checks if anaemia is found.",
+    "whatItIs": "Hemoglobin measures the protein in red blood cells that carries oxygen to the body and to the baby.",
+    "whyInPregnancy": "Iron-deficiency anaemia is very common in Indian pregnancies and regular measurement allows timely supplementation or treatment before it affects the mother or baby.",
+    "trimesterRanges": [],
+    "noRangeNote": "WHO and ICMR use a single pregnancy cut-off (Hb < 11 g/dL = anaemia in pregnancy) rather than trimester-specific ranges; severity grading (mild, moderate, severe) and management depend on the clinical picture, so the lab's printed range and the obstetrician's assessment apply.",
+    "discussWithObstetrician": "Ask your obstetrician about appropriate iron and folate supplementation, dietary advice, and how often your hemoglobin should be rechecked given your result.",
+    "primarySource": {
+      "body": "WHO",
+      "detail": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity. WHO/NMH/NHD/MNM/11.1",
+      "year": "2011"
+    },
+    "extraSources": [
+      {
+        "body": "ICMR",
+        "detail": "ICMR-NIN Nutrient Requirements for Indians; anaemia thresholds for pregnant women",
+        "year": "2020"
+      },
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Good Clinical Practice Recommendations: Anaemia in Pregnancy",
+        "year": "2019"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What hemoglobin level is considered anaemia during pregnancy?",
+        "a": "WHO defines anaemia in pregnancy as a hemoglobin level below 11 g/dL at any stage of pregnancy. Levels between 10–10.9 g/dL are classified as mild anaemia, 7–9.9 g/dL as moderate, and below 7 g/dL as severe."
+      },
+      {
+        "q": "Why is anaemia so common in Indian pregnancies?",
+        "a": "India has high background rates of iron deficiency due to dietary patterns, closely spaced pregnancies, and pre-existing micronutrient gaps; pregnancy further increases iron demand, making anaemia particularly prevalent."
+      },
+      {
+        "q": "Can anaemia in pregnancy affect the baby?",
+        "a": "Significant anaemia can be associated with preterm birth, low birth weight, and reduced oxygen delivery; this is why antenatal programmes monitor hemoglobin and provide iron-folate supplements routinely."
+      },
+      {
+        "q": "How is anaemia in pregnancy usually managed?",
+        "a": "Management depends on the severity and cause; options range from oral iron-folate supplements for mild cases to parenteral iron or, rarely, transfusion for severe cases — your obstetrician will recommend the appropriate approach based on your level and trimester."
+      },
+      {
+        "q": "Does hemoglobin normally change across pregnancy?",
+        "a": "Yes — plasma volume expands more than red-cell mass in the second trimester, which can cause a physiological dip in hemoglobin concentration; this is normal and distinct from true iron-deficiency anaemia, and your obstetrician can help interpret the result in context."
+      }
+    ],
+    "relatedParameterSlug": "hemoglobin"
+  },
+  {
+    "canonical": "TSH",
+    "slug": "tsh",
+    "layTerm": "thyroid function test",
+    "trimesters": [1, 2, 3],
+    "whenInSchedule": "Ideally at the first antenatal visit (before 10 weeks) and repeated in the second trimester if abnormal or if the woman has known thyroid disease.",
+    "whatItIs": "TSH (Thyroid-Stimulating Hormone) is a pituitary hormone that regulates how much thyroid hormone the thyroid gland produces.",
+    "whyInPregnancy": "Thyroid hormones are essential for the baby's brain development, particularly in the first trimester when the baby has no thyroid of its own, so maternal thyroid function is monitored closely.",
+    "trimesterRanges": [
+      {
+        "trimester": 1,
+        "range": "Approximately 0.1–2.5 mIU/L (population- and laboratory-specific; verify with your lab)",
+        "sourceBody": "American Thyroid Association (ATA)",
+        "sourceDetail": "2017 ATA Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+        "sourceYear": "2017"
+      },
+      {
+        "trimester": 2,
+        "range": "Approximately 0.2–3.0 mIU/L (population- and laboratory-specific; verify with your lab)",
+        "sourceBody": "American Thyroid Association (ATA)",
+        "sourceDetail": "2017 ATA Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+        "sourceYear": "2017"
+      },
+      {
+        "trimester": 3,
+        "range": "Approximately 0.3–3.0 mIU/L (population- and laboratory-specific; verify with your lab)",
+        "sourceBody": "American Thyroid Association (ATA)",
+        "sourceDetail": "2017 ATA Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+        "sourceYear": "2017"
+      }
+    ],
+    "noRangeNote": "",
+    "discussWithObstetrician": "Ask your obstetrician whether your TSH result falls within the trimester-specific range used by your specific laboratory, and whether thyroid antibody testing or further monitoring is recommended.",
+    "primarySource": {
+      "body": "American Thyroid Association (ATA)",
+      "detail": "2017 Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum, Thyroid 27(3):315–389",
+      "year": "2017"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Position Statement on Thyroid Disorders in Pregnancy",
+        "year": "2019"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why does the TSH range change in each trimester?",
+        "a": "Pregnancy hormones, especially hCG, stimulate the thyroid and cause TSH to fall in the first trimester; ranges shift progressively across trimesters to reflect these normal physiological changes."
+      },
+      {
+        "q": "Can I use a single general TSH normal range during pregnancy?",
+        "a": "The ATA explicitly recommends against using a single general population reference range during pregnancy; the ATA advises that each laboratory should establish its own trimester-specific ranges derived from its local pregnant population, and that a single global number is not appropriate."
+      },
+      {
+        "q": "What if my TSH is low in the first trimester?",
+        "a": "A mildly suppressed TSH in the first trimester can be physiological due to hCG stimulation; whether it requires any intervention depends on free T4 levels, symptoms, and your obstetrician's assessment — do not adjust any thyroid medication without consulting your obstetrician."
+      },
+      {
+        "q": "Does untreated hypothyroidism affect my baby?",
+        "a": "Adequately managed thyroid levels during pregnancy are important for fetal brain development; your obstetrician will advise on the appropriate monitoring and management for your specific result."
+      },
+      {
+        "q": "Do I need to test TSH if I am already on thyroid medication?",
+        "a": "Yes — thyroid hormone requirements often increase during pregnancy, so TSH is typically monitored more frequently in women already taking levothyroxine to ensure the dose remains adequate."
+      }
+    ],
+    "relatedParameterSlug": "tsh"
+  },
+  {
+    "canonical": "Free T4 (FT4)",
+    "slug": "free-t4-ft4",
+    "layTerm": "free thyroid hormone level",
+    "trimesters": [1, 2, 3],
+    "whenInSchedule": "Usually ordered alongside TSH at the first antenatal visit or when TSH is outside the trimester-specific reference range.",
+    "whatItIs": "Free T4 is the unbound, biologically active form of thyroxine, the main hormone produced by the thyroid gland.",
+    "whyInPregnancy": "Free T4 levels help distinguish true thyroid dysfunction from changes in carrier proteins that are normal in pregnancy, and are used alongside TSH to guide management decisions.",
+    "trimesterRanges": [],
+    "noRangeNote": "Published trimester-specific FT4 reference ranges are highly assay-dependent and vary considerably between laboratories and population groups; no single set of trimester values is universally accepted, so the lab's own printed range and the obstetrician's interpretation apply.",
+    "discussWithObstetrician": "Ask your obstetrician what the assay-specific reference range for FT4 is in your laboratory and how it should be interpreted alongside your TSH result.",
+    "primarySource": {
+      "body": "American Thyroid Association (ATA)",
+      "detail": "2017 Guidelines for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum, Thyroid 27(3):315–389",
+      "year": "2017"
+    },
+    "extraSources": [],
+    "faqs": [
+      {
+        "q": "Why is Free T4 measured instead of Total T4 in pregnancy?",
+        "a": "Estrogen increases thyroid-binding globulin during pregnancy, which raises total T4 but does not reflect the actual amount of active hormone; free T4, being the unbound fraction, gives a more accurate picture of thyroid function."
+      },
+      {
+        "q": "Can the FT4 reference range from a non-pregnant report be used during pregnancy?",
+        "a": "No — general population FT4 ranges are not appropriate during pregnancy because physiological changes alter assay results; only ranges established for pregnant women and for your specific laboratory assay should be used."
+      },
+      {
+        "q": "What does a low Free T4 alongside a high TSH mean in pregnancy?",
+        "a": "This pattern is consistent with hypothyroidism, which requires assessment and management by your obstetrician; do not modify any medication without professional guidance."
+      },
+      {
+        "q": "Is Free T4 always checked together with TSH?",
+        "a": "Not always — many guidelines recommend starting with TSH and adding Free T4 only when TSH is outside the trimester-specific range, though practice may vary by clinician and facility."
+      },
+      {
+        "q": "Does thyroid dysfunction always cause symptoms in pregnancy?",
+        "a": "Not necessarily — many thyroid abnormalities in pregnancy are asymptomatic, which is why laboratory testing rather than symptoms alone guides monitoring."
+      }
+    ],
+    "relatedParameterSlug": "free-t4-ft4"
+  },
+  {
+    "canonical": "Fasting Glucose",
+    "slug": "fasting-glucose",
+    "layTerm": "fasting blood sugar test",
+    "trimesters": [1, 2],
+    "whenInSchedule": "Often done at the first antenatal visit to establish a baseline, and again around 24–28 weeks as part of gestational diabetes assessment.",
+    "whatItIs": "Fasting glucose measures the level of sugar in the blood after an overnight fast of at least 8 hours.",
+    "whyInPregnancy": "Pregnancy hormones create insulin resistance, and detecting elevated fasting glucose early allows timely management to support healthy outcomes for mother and baby.",
+    "trimesterRanges": [
+      {
+        "trimester": 1,
+        "range": "Fasting plasma glucose ≥ 92 mg/dL (5.1 mmol/L) at any gestational age meets the WHO/IADPSG threshold for gestational diabetes mellitus",
+        "sourceBody": "WHO / IADPSG",
+        "sourceDetail": "WHO Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy, WHO/NMH/MND/13.2",
+        "sourceYear": "2013"
+      },
+      {
+        "trimester": 2,
+        "range": "Fasting plasma glucose ≥ 92 mg/dL (5.1 mmol/L) on a 75 g OGTT meets the WHO/IADPSG threshold for gestational diabetes mellitus",
+        "sourceBody": "WHO / IADPSG",
+        "sourceDetail": "WHO Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy, WHO/NMH/MND/13.2",
+        "sourceYear": "2013"
+      }
+    ],
+    "noRangeNote": "",
+    "discussWithObstetrician": "Ask your obstetrician whether a standalone fasting glucose or a full OGTT is more appropriate at your gestational age, and what additional monitoring or dietary changes your result suggests.",
+    "primarySource": {
+      "body": "WHO / IADPSG",
+      "detail": "Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy, WHO/NMH/MND/13.2",
+      "year": "2013"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI / DIPSI",
+        "detail": "DIPSI (Diabetes in Pregnancy Study Group India) guidelines for management of gestational diabetes mellitus",
+        "year": "2018"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is a fasting glucose test the same as the gestational diabetes test?",
+        "a": "A fasting glucose is one component — it is the first measurement in a 75 g oral glucose tolerance test (OGTT); a standalone fasting result can also raise concern, but the OGTT with additional time-points gives a fuller picture."
+      },
+      {
+        "q": "What level of fasting glucose raises concern during pregnancy?",
+        "a": "Using WHO/IADPSG criteria, a fasting plasma glucose of 92 mg/dL (5.1 mmol/L) or above at any point in pregnancy meets the threshold for gestational diabetes mellitus."
+      },
+      {
+        "q": "Do I need to fast for a specific number of hours before this test?",
+        "a": "Yes — a minimum 8-hour overnight fast is required for the result to be valid; consuming any food or caloric drink will invalidate the result."
+      },
+      {
+        "q": "Can I have gestational diabetes with a normal fasting glucose?",
+        "a": "Yes — some women have a normal fasting level but elevated values at 1 or 2 hours after the glucose load on an OGTT; this is why the full OGTT is the standard assessment rather than fasting glucose alone."
+      },
+      {
+        "q": "What happens if my fasting glucose is high?",
+        "a": "Your obstetrician will advise on the next steps, which may include a full OGTT if not already done, dietary counselling, blood glucose monitoring at home, and follow-up appointments."
+      }
+    ],
+    "relatedParameterSlug": "fasting-glucose"
+  },
+  {
+    "canonical": "OGTT",
+    "slug": "ogtt",
+    "layTerm": "pregnancy sugar loading test",
+    "trimesters": [2],
+    "whenInSchedule": "Typically performed between 24 and 28 weeks of gestation; may be done earlier if risk factors for gestational diabetes are present.",
+    "whatItIs": "The oral glucose tolerance test (OGTT) measures how the body processes a standard glucose drink by testing blood sugar at fasting, 1-hour, and 2-hour time points.",
+    "whyInPregnancy": "Pregnancy hormones cause insulin resistance that peaks in the second trimester, making 24–28 weeks the optimal window to identify gestational diabetes mellitus (GDM).",
+    "trimesterRanges": [
+      {
+        "trimester": 2,
+        "range": "75 g OGTT thresholds (any ONE value met = GDM): Fasting ≥ 92 mg/dL; 1-hour ≥ 180 mg/dL; 2-hour ≥ 153 mg/dL",
+        "sourceBody": "WHO / IADPSG",
+        "sourceDetail": "WHO Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy, WHO/NMH/MND/13.2",
+        "sourceYear": "2013"
+      }
+    ],
+    "noRangeNote": "",
+    "discussWithObstetrician": "Ask your obstetrician which glucose tolerance criteria (WHO/IADPSG or DIPSI) your care team is using, what your individual results mean, and what monitoring or lifestyle adjustments are recommended.",
+    "primarySource": {
+      "body": "WHO / IADPSG",
+      "detail": "Diagnostic Criteria and Classification of Hyperglycaemia First Detected in Pregnancy, WHO/NMH/MND/13.2",
+      "year": "2013"
+    },
+    "extraSources": [
+      {
+        "body": "ADA",
+        "detail": "Standards of Medical Care in Diabetes — Gestational Diabetes Mellitus section, Diabetes Care",
+        "year": "2023"
+      },
+      {
+        "body": "DIPSI / FOGSI",
+        "detail": "DIPSI Guidelines: Management of GDM in India using a single-step 75 g 2-hour post-glucose value ≥ 140 mg/dL",
+        "year": "2018"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why is the OGTT done specifically around 24–28 weeks?",
+        "a": "Placental hormones that cause insulin resistance peak in the second trimester, making this the window when gestational diabetes is most likely to become apparent; testing earlier may miss cases that develop later."
+      },
+      {
+        "q": "What do the three blood draws in the OGTT measure?",
+        "a": "The fasting draw establishes the baseline; the 1-hour draw shows peak glucose rise after the drink; the 2-hour draw shows how well the body is clearing the glucose — all three together give a picture of glucose metabolism."
+      },
+      {
+        "q": "Is the DIPSI one-step test different from the WHO 75 g OGTT?",
+        "a": "DIPSI uses a 75 g glucose load and measures only the 2-hour post-glucose value (cut-off ≥ 140 mg/dL), without requiring a prior fast; it is widely used in India for practical reasons, while WHO/IADPSG criteria use three time-points — your obstetrician will specify which approach your clinic follows."
+      },
+      {
+        "q": "What should I do on the day of the OGTT?",
+        "a": "Fast for at least 8 hours, attend your appointment in the morning, remain seated and avoid strenuous activity during the test, and do not eat or drink anything other than water until the final blood draw is done."
+      },
+      {
+        "q": "Does a GDM result mean I will have diabetes after pregnancy?",
+        "a": "GDM usually resolves after delivery, but it does increase the long-term risk of developing type 2 diabetes; your obstetrician will advise on a postnatal glucose check and longer-term lifestyle monitoring."
+      },
+      {
+        "q": "Can gestational diabetes be managed without insulin?",
+        "a": "Many cases are managed with dietary changes, appropriate physical activity, and blood glucose monitoring; insulin or other medications are added when glucose targets are not met — your obstetrician and a diabetes care team will guide this decision."
+      }
+    ],
+    "relatedParameterSlug": "ogtt"
+  },
+  {
+    "canonical": "HbA1c",
+    "slug": "hba1c",
+    "layTerm": "three-month average blood sugar test",
+    "trimesters": [1],
+    "whenInSchedule": "May be checked at the first antenatal visit in women with pre-existing diabetes or strong risk factors; it has a limited role in later pregnancy.",
+    "whatItIs": "HbA1c reflects the average blood glucose level over approximately the preceding 8–12 weeks by measuring the proportion of hemoglobin with glucose attached.",
+    "whyInPregnancy": "In early pregnancy, HbA1c can give an indication of glucose control in the weeks before conception and in the first trimester, which is relevant for women with pre-existing diabetes.",
+    "trimesterRanges": [],
+    "noRangeNote": "No reliable trimester-specific HbA1c reference range is established for pregnancy; HbA1c is recognised to be less reliable in the second and third trimesters due to increased red cell turnover (which shortens red cell lifespan and falsely lowers the value), so the lab's printed range and the obstetrician's clinical judgement apply — the OGTT remains the standard assessment for gestational diabetes.",
+    "discussWithObstetrician": "Ask your obstetrician whether HbA1c is relevant to your specific situation and what other blood glucose monitoring is appropriate given your gestational age and history.",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Management of Diabetes in Pregnancy, Diabetes Care",
+      "year": "2023"
+    },
+    "extraSources": [
+      {
+        "body": "NICE",
+        "detail": "NICE Guideline NG3: Diabetes in Pregnancy — Management from Preconception to the Postnatal Period",
+        "year": "2023"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why is HbA1c considered less reliable in the second and third trimesters?",
+        "a": "Pregnancy increases red blood cell turnover — cells are replaced more rapidly, so they spend less time with glucose attached; this shortens the 'memory window' of HbA1c and tends to produce falsely lower values, making it an unreliable measure of glucose control in later pregnancy."
+      },
+      {
+        "q": "Can HbA1c be used to identify gestational diabetes?",
+        "a": "HbA1c is not recommended for identifying gestational diabetes; the 75 g OGTT is the established method — HbA1c's limitations in pregnancy make it unsuitable for this purpose."
+      },
+      {
+        "q": "When is HbA1c useful during pregnancy?",
+        "a": "It is most informative in early pregnancy, particularly in women with known pre-existing diabetes, as it reflects glucose control in the weeks around conception, which is relevant for assessing early pregnancy risk."
+      },
+      {
+        "q": "Does a high HbA1c early in pregnancy have any significance?",
+        "a": "An elevated HbA1c in the first trimester may indicate poorly controlled pre-existing diabetes and is associated with increased risk of certain pregnancy complications; your obstetrician will discuss the implications and an appropriate management plan."
+      },
+      {
+        "q": "How does HbA1c differ from a fasting glucose or OGTT?",
+        "a": "Fasting glucose and OGTT measure blood sugar at a single point in time or after a glucose challenge; HbA1c reflects an average over weeks — in pregnancy, all three serve different purposes and are not interchangeable."
+      }
+    ],
+    "relatedParameterSlug": "hba1c"
+  },
+  {
+    "canonical": "Blood Group & Rh",
+    "slug": "blood-group-rh",
+    "layTerm": "blood type and Rh factor test",
+    "trimesters": [1],
+    "whenInSchedule": "Done at the first antenatal visit, typically before 12 weeks, and the result is recorded for the entire pregnancy.",
+    "whatItIs": "This test identifies the ABO blood group and whether the Rhesus (Rh) factor protein is present on the surface of red blood cells.",
+    "whyInPregnancy": "Knowing blood group is essential for safe transfusion in an emergency; identifying Rh-negative women is critical because they may need anti-D immunoglobulin to prevent haemolytic disease of the fetus and newborn in future pregnancies.",
+    "trimesterRanges": [],
+    "noRangeNote": "Blood group and Rh type are fixed biological characteristics, not measured values with a reference range; there is no trimester-specific range to report.",
+    "discussWithObstetrician": "If you are Rh-negative, ask your obstetrician about the timing and need for anti-D immunoglobulin injections, and whether your partner's blood group should also be tested.",
+    "primarySource": {
+      "body": "RCOG",
+      "detail": "RCOG Green-top Guideline No. 22: The Use of Anti-D Immunoglobulin for Rhesus D Prophylaxis",
+      "year": "2011"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Clinical Practice Guidelines: Antenatal Care in Low-Risk Pregnancies",
+        "year": "2020"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What does Rh-negative mean?",
+        "a": "Rh-negative means the Rh protein is absent from your red blood cells; it is not a disease or abnormality — it simply means your Rh status needs to be managed carefully during pregnancy if your baby may be Rh-positive."
+      },
+      {
+        "q": "What is anti-D immunoglobulin and why might I need it?",
+        "a": "Anti-D immunoglobulin is an injection given to Rh-negative women to prevent them from forming antibodies against Rh-positive red blood cells from the baby; it is typically recommended at certain points in pregnancy and after delivery if the baby is found to be Rh-positive."
+      },
+      {
+        "q": "Does blood group affect pregnancy if I am Rh-positive?",
+        "a": "Being Rh-positive means you have the Rh protein and are not at risk of Rh sensitisation; blood group may still be relevant for safe blood transfusion if needed."
+      },
+      {
+        "q": "Will I need anti-D if I have a miscarriage or any bleeding in pregnancy?",
+        "a": "Rh-negative women may need anti-D immunoglobulin following any potentially sensitising event, including miscarriage, threatened miscarriage with bleeding, amniocentesis, or abdominal trauma — discuss any such event with your obstetrician promptly."
+      },
+      {
+        "q": "Can an Rh-negative mother have a healthy baby?",
+        "a": "Yes — with appropriate antenatal care, including timely anti-D prophylaxis when indicated, Rh-negative women routinely have healthy pregnancies and babies."
+      }
+    ],
+    "relatedParameterSlug": ""
+  },
+  {
+    "canonical": "Ferritin",
+    "slug": "ferritin",
+    "layTerm": "iron stores test",
+    "trimesters": [1, 2, 3],
+    "whenInSchedule": "Often checked at the first antenatal visit, particularly if hemoglobin is low or dietary iron intake is a concern; may be repeated if iron deficiency is found.",
+    "whatItIs": "Ferritin is a protein that stores iron in cells and tissues; its blood level reflects the total iron reserves in the body.",
+    "whyInPregnancy": "The demand for iron increases substantially during pregnancy; depleted iron stores (low ferritin) can precede anaemia and detecting low ferritin early allows supplementation before hemoglobin falls.",
+    "trimesterRanges": [],
+    "noRangeNote": "Ferritin naturally falls during pregnancy as iron is mobilised for fetal and placental use; no validated trimester-specific reference range has been universally established for pregnant women, and the lab's own printed range alongside obstetrician interpretation applies.",
+    "discussWithObstetrician": "Ask your obstetrician what your ferritin result means in the context of your hemoglobin level and dietary intake, and whether oral or intravenous iron supplementation is appropriate.",
+    "primarySource": {
+      "body": "WHO",
+      "detail": "WHO Guideline: Daily Iron and Folic Acid Supplementation in Pregnant Women",
+      "year": "2012"
+    },
+    "extraSources": [
+      {
+        "body": "ICMR",
+        "detail": "ICMR-NIN Nutrient Requirements for Indians; iron requirements during pregnancy",
+        "year": "2020"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why is ferritin checked separately from hemoglobin?",
+        "a": "Hemoglobin reflects current oxygen-carrying capacity, while ferritin reflects iron reserves; ferritin can be low before hemoglobin drops, meaning ferritin testing can identify iron depletion at an earlier stage."
+      },
+      {
+        "q": "What is considered a low ferritin in pregnancy?",
+        "a": "Many guidelines use a ferritin below 30 ng/mL as indicative of depleted iron stores in pregnancy, though cut-offs vary between laboratories and guidelines; your obstetrician will interpret your result in context."
+      },
+      {
+        "q": "Can ferritin be falsely normal even when iron stores are low?",
+        "a": "Yes — ferritin is an acute-phase reactant and can be elevated by infection or inflammation, masking true iron deficiency; your obstetrician may consider additional tests such as serum iron or transferrin saturation if there is clinical concern."
+      },
+      {
+        "q": "Does routine iron supplementation in pregnancy make ferritin testing unnecessary?",
+        "a": "Routine iron-folate supplementation is recommended for all pregnant women in India regardless of ferritin level; ferritin testing helps identify women who may need higher-dose or intravenous iron rather than standard supplements."
+      },
+      {
+        "q": "Will my ferritin recover after delivery?",
+        "a": "Iron stores typically begin to recover postpartum, especially in women who are supplementing, though this can take several months; your obstetrician may recommend continued supplementation after delivery."
+      }
+    ],
+    "relatedParameterSlug": "ferritin"
+  },
+  {
+    "canonical": "Vitamin D",
+    "slug": "vitamin-d",
+    "layTerm": "sunshine vitamin blood test",
+    "trimesters": [1, 2],
+    "whenInSchedule": "Often checked at the first antenatal visit or in the second trimester, particularly in women with limited sun exposure, darker skin, or dietary restrictions.",
+    "whatItIs": "This test measures 25-hydroxyvitamin D (25-OH Vitamin D) in the blood, which is the main circulating form and reflects the body's overall vitamin D stores.",
+    "whyInPregnancy": "Adequate vitamin D is important for calcium absorption, fetal bone development, and immune function; deficiency is common in Indian pregnant women due to diet and sun exposure patterns.",
+    "trimesterRanges": [],
+    "noRangeNote": "No trimester-specific vitamin D reference ranges are established for pregnancy; general sufficiency thresholds (commonly ≥ 20 ng/mL or ≥ 50 nmol/L per many bodies, with some recommending ≥ 30 ng/mL) are applied across pregnancy, and the lab's printed range alongside the obstetrician's assessment applies.",
+    "discussWithObstetrician": "Ask your obstetrician what vitamin D level is considered adequate for your pregnancy, whether supplementation is recommended, and what dose is appropriate given your result.",
+    "primarySource": {
+      "body": "FOGSI",
+      "detail": "FOGSI Good Clinical Practice Recommendations: Vitamin D Supplementation in Pregnancy",
+      "year": "2021"
+    },
+    "extraSources": [
+      {
+        "body": "ICMR",
+        "detail": "ICMR-NIN Nutrient Requirements for Indians; vitamin D recommendations in pregnancy",
+        "year": "2020"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "How common is vitamin D deficiency in pregnant women in India?",
+        "a": "Studies suggest vitamin D deficiency (typically defined as levels below 20 ng/mL) affects a substantial proportion of pregnant women in India, including those living in sunny regions, due to indoor lifestyles, clothing choices, and dietary factors."
+      },
+      {
+        "q": "Can I get enough vitamin D from sunlight during pregnancy?",
+        "a": "Sunlight exposure contributes to vitamin D synthesis in the skin, but adequacy depends on duration, time of day, skin tone, clothing, and geographic latitude; many pregnant women need dietary or supplemental sources as well."
+      },
+      {
+        "q": "What foods contain vitamin D?",
+        "a": "Vitamin D is found in fatty fish, egg yolks, and fortified foods such as certain milks and cereals; dietary sources alone are often insufficient to meet requirements during pregnancy, which is why supplementation is widely recommended."
+      },
+      {
+        "q": "Is it safe to take vitamin D supplements in pregnancy?",
+        "a": "Vitamin D supplementation at doses recommended by your obstetrician is considered safe in pregnancy; very high doses over an extended period can be harmful, so supplementation should follow professional guidance rather than self-prescription."
+      },
+      {
+        "q": "Does low vitamin D affect the baby?",
+        "a": "Severe vitamin D deficiency in pregnancy has been associated with impaired fetal bone mineralisation and other concerns; your obstetrician will advise on the appropriate management based on your blood level."
+      }
+    ],
+    "relatedParameterSlug": "vitamin-d-25-oh"
+  },
+  {
+    "canonical": "Vitamin B12",
+    "slug": "vitamin-b12",
+    "layTerm": "vitamin B12 blood test",
+    "trimesters": [1, 2],
+    "whenInSchedule": "Typically checked at the first antenatal visit, especially in vegetarian or vegan women or those with dietary restrictions, as B12 is found primarily in animal products.",
+    "whatItIs": "Vitamin B12 is an essential nutrient required for nerve function, red blood cell production, and DNA synthesis; the test measures its concentration in the blood.",
+    "whyInPregnancy": "Adequate B12 is important for fetal neural development and for preventing a form of megaloblastic anaemia; deficiency is more common in India due to the prevalence of vegetarian diets.",
+    "trimesterRanges": [],
+    "noRangeNote": "No trimester-specific vitamin B12 reference ranges have been established; the general adult reference range (commonly 200–900 pg/mL, though this varies by laboratory) is used throughout pregnancy, and the lab's printed range alongside obstetrician interpretation applies.",
+    "discussWithObstetrician": "Ask your obstetrician what your B12 level means in the context of your diet and whether oral or injectable supplementation is recommended for your pregnancy.",
+    "primarySource": {
+      "body": "ICMR",
+      "detail": "ICMR-NIN Nutrient Requirements for Indians; vitamin B12 requirements during pregnancy",
+      "year": "2020"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Good Clinical Practice Recommendations: Nutrition in Pregnancy",
+        "year": "2020"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Why are vegetarian and vegan women at higher risk of B12 deficiency in pregnancy?",
+        "a": "Vitamin B12 is found almost exclusively in animal-derived foods such as meat, fish, eggs, and dairy; women who avoid these foods rely entirely on fortified foods or supplements and are at higher risk of deficiency, particularly during the increased demands of pregnancy."
+      },
+      {
+        "q": "What are the consequences of low B12 in pregnancy?",
+        "a": "Low B12 has been associated with megaloblastic anaemia, fatigue, and neurological symptoms in the mother, and with concerns around fetal neural development; your obstetrician can advise on management if your level is low."
+      },
+      {
+        "q": "Can folic acid supplements mask a B12 deficiency?",
+        "a": "Yes — high-dose folate supplementation can correct the blood picture of megaloblastic anaemia without correcting the underlying B12 deficiency, and the neurological consequences of B12 deficiency may progress undetected; this is why B12 testing is important alongside folate."
+      },
+      {
+        "q": "Is B12 supplementation safe in pregnancy?",
+        "a": "B12 supplements at doses recommended by your obstetrician are considered safe in pregnancy; injectable B12 may be preferred if absorption is impaired."
+      },
+      {
+        "q": "Does the baby receive B12 from the mother during pregnancy?",
+        "a": "Yes — the fetus depends on the mother's B12 status for its own stores; low maternal B12 can result in the baby having limited reserves at birth, which has implications for early infant development especially if breastfeeding."
+      }
+    ],
+    "relatedParameterSlug": "vitamin-b12"
+  },
+  {
+    "canonical": "Platelet Count",
+    "slug": "platelet-count",
+    "layTerm": "platelet / clotting cell count",
+    "trimesters": [1, 2, 3],
+    "whenInSchedule": "Part of the complete blood count (CBC) done at the first antenatal visit; often repeated in the third trimester and before delivery if a low count has been found.",
+    "whatItIs": "Platelet count measures the number of tiny blood cells (platelets) that help blood clot and stop bleeding.",
+    "whyInPregnancy": "Platelet counts commonly fall mildly in the third trimester (gestational thrombocytopenia), but a significantly low count may indicate other conditions that need evaluation before delivery.",
+    "trimesterRanges": [],
+    "noRangeNote": "While platelets commonly decline mildly as pregnancy progresses, no universally validated trimester-specific reference range exists; the lab's own reference range and the obstetrician's clinical assessment — particularly when planning for delivery — apply.",
+    "discussWithObstetrician": "Ask your obstetrician what level of platelet count is considered safe for your planned mode of delivery, whether further testing is needed, and how often your count should be rechecked.",
+    "primarySource": {
+      "body": "RCOG",
+      "detail": "RCOG Green-top Guideline No. 24: Management of Thrombocytopenia in Pregnancy",
+      "year": "2011"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Clinical Practice Guidelines: Haematological Disorders in Pregnancy",
+        "year": "2019"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What is gestational thrombocytopenia?",
+        "a": "Gestational thrombocytopenia is a mild, common fall in platelet count that occurs in the second and third trimesters, typically with counts remaining above 70,000–80,000 per microlitre; it is the most frequent cause of low platelets in pregnancy and usually resolves after delivery."
+      },
+      {
+        "q": "At what platelet level does anaesthesia or delivery planning become a concern?",
+        "a": "The threshold varies by institution and the type of anaesthesia being considered; most anaesthetic teams are comfortable with epidurals at counts above 80,000 per microlitre, but your obstetric and anaesthetic team will advise based on your specific count and clinical situation."
+      },
+      {
+        "q": "Are all low platelet counts in pregnancy due to gestational thrombocytopenia?",
+        "a": "No — while gestational thrombocytopenia is the most common cause, severely low counts or rapidly falling counts may indicate other conditions such as immune thrombocytopenia, pre-eclampsia-related thrombocytopenia, or other disorders that require further evaluation."
+      },
+      {
+        "q": "Does a low platelet count affect the baby's platelet count?",
+        "a": "In most cases of gestational thrombocytopenia the baby's platelet count is not affected; in certain conditions such as immune thrombocytopenia, the baby may be at small risk of a low platelet count, and your obstetrician will advise on monitoring."
+      },
+      {
+        "q": "What symptoms should prompt me to contact my obstetrician about platelet concerns?",
+        "a": "Unusual bruising, petechiae (tiny red spots on the skin), prolonged bleeding from minor cuts, or severe headache and visual disturbances (which may relate to pre-eclampsia) should prompt prompt contact with your obstetric care team."
+      }
+    ],
+    "relatedParameterSlug": "platelet-count"
+  },
+  {
+    "canonical": "Urine Routine & Protein",
+    "slug": "urine-routine-protein",
+    "layTerm": "urine test strip and protein check",
+    "trimesters": [1, 2, 3],
+    "whenInSchedule": "Checked at every antenatal visit throughout pregnancy as a routine part of maternal monitoring.",
+    "whatItIs": "Urine routine examination checks for protein, glucose, blood, white cells, and other components in a urine sample; protein measurement specifically assesses whether the kidneys are leaking protein.",
+    "whyInPregnancy": "Significant protein in the urine (proteinuria) alongside high blood pressure can be a sign of pre-eclampsia, a serious pregnancy complication that requires prompt assessment.",
+    "trimesterRanges": [],
+    "noRangeNote": "Urine protein is typically reported as absent or graded on a dipstick (+, ++, +++), not as a trimester-specific numeric range; a 24-hour urine protein or spot protein-creatinine ratio may be used for quantification when indicated, and the obstetrician's interpretation in the clinical context applies.",
+    "discussWithObstetrician": "Report any headaches, visual changes, swelling of the face or hands, or upper abdominal pain to your obstetrician immediately, as these may accompany proteinuria in pre-eclampsia and require urgent assessment.",
+    "primarySource": {
+      "body": "ISSHP",
+      "detail": "International Society for the Study of Hypertension in Pregnancy (ISSHP): Classification, Diagnosis, and Management of Hypertensive Disorders of Pregnancy",
+      "year": "2018"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Good Clinical Practice Recommendations: Hypertensive Disorders in Pregnancy",
+        "year": "2021"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What does a trace or + of protein on a urine dipstick mean?",
+        "a": "A trace or single + can occur due to contamination, concentrated urine, or a urinary tract infection, among other reasons; it requires clinical context and often a repeat test or further assessment rather than immediate alarm — your obstetrician will advise."
+      },
+      {
+        "q": "What is the significance of protein in urine alongside high blood pressure?",
+        "a": "The combination of persistent high blood pressure and significant proteinuria after 20 weeks of pregnancy is a key indicator of pre-eclampsia, which requires prompt evaluation by your obstetrician."
+      },
+      {
+        "q": "Can a urinary tract infection cause protein in the urine?",
+        "a": "Yes — infection, fever, or contamination of the urine sample can all cause a false-positive protein result; if protein is found on dipstick, your obstetrician may request a mid-stream clean-catch sample for repeat testing or culture."
+      },
+      {
+        "q": "What is a 24-hour urine protein test?",
+        "a": "When significant proteinuria is suspected, a 24-hour urine collection quantifies the total amount of protein lost over a day; a value of 300 mg or more in 24 hours is the traditional threshold used in the definition of pre-eclampsia, though a spot urine protein-creatinine ratio is increasingly used as a quicker alternative."
+      },
+      {
+        "q": "Is some protein in urine normal during pregnancy?",
+        "a": "A small amount of protein excretion is normal in pregnancy due to increased kidney filtration rate, but levels above accepted thresholds are not considered a normal pregnancy change and warrant obstetrician review."
+      }
+    ],
+    "relatedParameterSlug": "microalbumin"
+  },
+  {
+    "canonical": "TORCH",
+    "slug": "torch",
+    "layTerm": "pregnancy infection panel",
+    "trimesters": [1],
+    "whenInSchedule": "Typically offered at the first antenatal visit, particularly for women with no prior immunity documentation or those with specific risk factors.",
+    "whatItIs": "TORCH is a panel of blood tests for antibodies to a group of infections — Toxoplasma, Rubella, Cytomegalovirus (CMV), and Herpes Simplex Virus — that can affect fetal development if the mother acquires them in pregnancy.",
+    "whyInPregnancy": "These infections can cross the placenta and affect fetal development, particularly in the first trimester; knowing immune status helps guide counselling about risk reduction and monitoring.",
+    "trimesterRanges": [],
+    "noRangeNote": "TORCH results are reported as IgG and IgM antibody levels interpreted as immune/susceptible/possible recent infection — they are not measured against a numeric trimester-specific reference range; interpretation requires clinical context and obstetrician assessment.",
+    "discussWithObstetrician": "Ask your obstetrician what your individual TORCH results mean for your pregnancy, whether any follow-up or precautions are recommended, and if vaccination (e.g. for rubella) should be considered after delivery.",
+    "primarySource": {
+      "body": "RCOG",
+      "detail": "RCOG Scientific Impact Paper: Infection and Pregnancy",
+      "year": "2020"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Clinical Practice Guidelines: Infections in Pregnancy",
+        "year": "2019"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What does IgG positive mean on a TORCH test?",
+        "a": "IgG antibodies indicate past exposure or vaccination and generally suggest immunity; an IgG positive result for rubella, for example, indicates prior immunity and that the mother is unlikely to acquire rubella during the current pregnancy."
+      },
+      {
+        "q": "What does IgM positive mean on a TORCH test?",
+        "a": "IgM antibodies can indicate a recent or current infection, though interpretation is complex — IgM can persist for months after an infection and can also give false-positive results; a positive IgM always requires further clinical assessment by your obstetrician and possibly a specialist."
+      },
+      {
+        "q": "If I have no immunity to rubella, what should I do?",
+        "a": "The rubella vaccine (MMR) cannot be given during pregnancy; if you are not immune, your obstetrician will advise on precautions during pregnancy and recommend vaccination after delivery to protect future pregnancies."
+      },
+      {
+        "q": "Is CMV the same as the herpes virus?",
+        "a": "CMV (cytomegalovirus) and herpes simplex virus are both members of the herpesvirus family but are distinct viruses with different effects; the TORCH panel checks for antibodies to both separately."
+      },
+      {
+        "q": "How can I reduce my risk of Toxoplasma during pregnancy?",
+        "a": "Practical steps include avoiding undercooked or raw meat, washing hands after handling raw meat or soil, wearing gloves when gardening, and having someone else change cat litter; your obstetrician or midwife can provide more detailed guidance."
+      }
+    ],
+    "relatedParameterSlug": ""
+  },
+  {
+    "canonical": "HIV / HBsAg / VDRL",
+    "slug": "hiv-hbsag-vdrl",
+    "layTerm": "routine antenatal infection blood tests",
+    "trimesters": [1],
+    "whenInSchedule": "Offered at the first antenatal visit as part of routine antenatal care; re-testing in the third trimester may be recommended in high-risk situations.",
+    "whatItIs": "These are three separate blood tests offered routinely to all pregnant women: HIV tests for the human immunodeficiency virus; HBsAg tests for hepatitis B surface antigen (indicating hepatitis B infection); and VDRL tests for antibodies associated with syphilis.",
+    "whyInPregnancy": "These tests are offered as part of routine antenatal care because each of these infections can be transmitted from mother to baby during pregnancy or at delivery, and timely identification allows interventions that substantially reduce the risk of transmission.",
+    "trimesterRanges": [],
+    "noRangeNote": "HIV, HBsAg, and VDRL are reported as reactive or non-reactive (positive or negative) — they are not measured against a numeric reference range, and the lab's result should be interpreted by the obstetrician in the clinical context.",
+    "discussWithObstetrician": "If any result is reactive, ask your obstetrician about the next steps for confirmatory testing, available interventions to protect the baby, and where specialist care is available — early information enables effective action.",
+    "primarySource": {
+      "body": "NACO / Ministry of Health and Family Welfare, India",
+      "detail": "NACO Guidelines for HIV Testing in Pregnancy and Prevention of Parent-to-Child Transmission (PPTCT)",
+      "year": "2021"
+    },
+    "extraSources": [
+      {
+        "body": "WHO",
+        "detail": "WHO Consolidated Guidelines on HIV Prevention, Testing, Treatment, Service Delivery and Monitoring",
+        "year": "2021"
+      },
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Good Clinical Practice Recommendations: Hepatitis B in Pregnancy",
+        "year": "2019"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Are these tests mandatory for all pregnant women?",
+        "a": "In India, HIV testing under the PPTCT programme is offered and recommended for all pregnant women as part of routine antenatal care; HBsAg and VDRL are also part of the standard antenatal panel offered universally, though testing remains voluntary."
+      },
+      {
+        "q": "What happens if my HIV test is reactive?",
+        "a": "A reactive HIV result on an initial test requires confirmatory testing; if HIV is confirmed, your obstetrician will refer you to the appropriate programme for antiretroviral therapy and planning for safe delivery and infant feeding — interventions available today substantially reduce the risk of transmission to the baby."
+      },
+      {
+        "q": "What does a reactive HBsAg result mean for my baby?",
+        "a": "A reactive HBsAg result means you carry the hepatitis B virus; your baby can receive hepatitis B immunoglobulin and the first dose of hepatitis B vaccine shortly after birth, which greatly reduces the chance of the baby becoming infected."
+      },
+      {
+        "q": "What is VDRL testing for, and what does a reactive result mean?",
+        "a": "VDRL is a test that checks for antibodies associated with syphilis, which can be passed to the baby during pregnancy and cause serious complications; a reactive VDRL result requires confirmatory testing and, if confirmed, timely management by your obstetrician and specialist."
+      },
+      {
+        "q": "Does a reactive VDRL always mean syphilis?",
+        "a": "Not always — VDRL can give false-positive results in conditions such as certain infections, autoimmune conditions, and in pregnancy itself; a reactive VDRL result always requires confirmatory testing with a specific treponemal test, which your obstetrician will arrange."
+      }
+    ],
+    "relatedParameterSlug": ""
+  },
+  {
+    "canonical": "Double / Triple / Quadruple Marker",
+    "slug": "double-triple-quadruple-marker",
+    "layTerm": "antenatal maternal blood marker test",
+    "trimesters": [1, 2],
+    "whenInSchedule": "Double marker (PAPP-A and free beta-hCG) is done between 11 and 13+6 weeks; triple marker (AFP, hCG, uE3) and quadruple marker (adds inhibin A) are done between 15 and 20 weeks.",
+    "whatItIs": "These are blood tests that measure specific proteins and hormones produced by the placenta and fetus; the results are combined with the mother's age, weight, and gestational age to produce a statistical risk estimate.",
+    "whyInPregnancy": "These tests form part of a combined risk assessment for certain chromosomal conditions; the result is a probability figure, not a definitive answer, and is used to guide further decisions in consultation with the obstetrician.",
+    "trimesterRanges": [],
+    "noRangeNote": "Marker levels are reported as multiples of the median (MoM) relative to a reference population at the same gestational age, not as fixed reference ranges; interpretation requires specialised software, the mother's age and clinical details, and specialist or obstetrician review — raw numbers without this context are not meaningful.",
+    "discussWithObstetrician": "Ask your obstetrician what your risk estimate means in the context of your age and full clinical picture, what options are available if the risk is above a threshold, and whether further assessment such as a detailed ultrasound or invasive testing is being recommended.",
+    "primarySource": {
+      "body": "ACOG",
+      "detail": "ACOG Practice Bulletin No. 226: Screening for Fetal Chromosomal Abnormalities",
+      "year": "2020"
+    },
+    "extraSources": [
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Good Clinical Practice Recommendations: Antenatal Chromosomal Anomaly Screening",
+        "year": "2021"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "Is a high-risk result on a marker test a diagnosis?",
+        "a": "No — a high-risk result is a statistical risk estimate indicating that further assessment is advisable; it is not a diagnosis of any condition, and the majority of pregnancies with a high-risk screening result have unaffected babies."
+      },
+      {
+        "q": "What is the difference between the double, triple, and quadruple marker tests?",
+        "a": "The double marker measures two substances (PAPP-A and free beta-hCG) in the first trimester; the triple marker adds alpha-fetoprotein (AFP) and unconjugated estriol (uE3) in the second trimester; the quadruple marker adds inhibin A for potentially improved accuracy — all are combined with ultrasound findings and maternal factors to generate a risk estimate."
+      },
+      {
+        "q": "What does 'high risk' on a marker test mean in practice?",
+        "a": "A high-risk result typically means the calculated probability of certain chromosomal conditions is above a defined threshold (commonly 1 in 250 or 1 in 270, depending on the laboratory and guideline); your obstetrician will discuss what options are available for further information."
+      },
+      {
+        "q": "What does 'low risk' on a marker test mean?",
+        "a": "A low-risk result means the calculated probability is below the threshold used by the laboratory, which is reassuring; it does not entirely exclude the possibility of a chromosomal condition, and your obstetrician can explain what it means for your pregnancy."
+      },
+      {
+        "q": "Can marker test results vary with the baby's position or gestational age dating?",
+        "a": "Yes — accurate gestational age dating (typically by an early ultrasound) is essential for correct interpretation, as all MoM calculations are gestational-age dependent; incorrect dating can shift risk estimates, which is why your obstetrician may want to confirm dates before interpreting the results."
+      }
+    ],
+    "relatedParameterSlug": ""
+  },
+  {
+    "canonical": "NT Scan Bloodwork (PAPP-A, free beta-hCG)",
+    "slug": "nt-scan-bloodwork-papp-a-free-beta-hcg",
+    "layTerm": "first-trimester combined risk assessment blood test",
+    "trimesters": [1],
+    "whenInSchedule": "Blood is taken between 10 and 13+6 weeks, paired with the nuchal translucency ultrasound measurement done at 11–13+6 weeks.",
+    "whatItIs": "PAPP-A (pregnancy-associated plasma protein A) and free beta-hCG are proteins produced by the placenta; their levels in the first trimester are combined with the NT ultrasound measurement and maternal age to calculate a risk estimate.",
+    "whyInPregnancy": "The first-trimester combined test (blood markers plus NT scan) is one of the most accurate non-invasive risk assessment tools available in early pregnancy, allowing early information and, if needed, early options for further assessment.",
+    "trimesterRanges": [],
+    "noRangeNote": "PAPP-A and free beta-hCG are not interpreted against fixed numeric reference ranges; they are expressed as multiples of the median (MoM) for the specific gestational age and used within validated risk-calculation software alongside NT measurement and maternal characteristics — raw values without this software and clinical context are not independently meaningful.",
+    "discussWithObstetrician": "Ask your obstetrician for the combined risk figure (not just the raw blood values), what it means for your pregnancy, whether any further assessment such as cell-free DNA testing or diagnostic testing is being recommended, and what the next steps involve.",
+    "primarySource": {
+      "body": "Fetal Medicine Foundation (FMF)",
+      "detail": "FMF Guidelines: First Trimester Combined Screening for Chromosomal Abnormalities",
+      "year": "2022"
+    },
+    "extraSources": [
+      {
+        "body": "ACOG",
+        "detail": "ACOG Practice Bulletin No. 226: Screening for Fetal Chromosomal Abnormalities",
+        "year": "2020"
+      },
+      {
+        "body": "FOGSI",
+        "detail": "FOGSI Good Clinical Practice Recommendations: First Trimester Screening",
+        "year": "2021"
+      }
+    ],
+    "faqs": [
+      {
+        "q": "What does a low PAPP-A level mean?",
+        "a": "Low PAPP-A (typically below 0.4 MoM) has been associated with an increased risk estimate for certain chromosomal conditions and also with certain placental complications later in pregnancy; your obstetrician will interpret this in the context of the full combined risk calculation and may recommend additional monitoring."
+      },
+      {
+        "q": "What does a high free beta-hCG level mean?",
+        "a": "An elevated free beta-hCG (typically above 2.0–2.5 MoM) shifts the combined risk estimate upward for certain chromosomal conditions; it does not independently constitute a finding but is one input into the overall risk calculation reviewed by your obstetrician."
+      },
+      {
+        "q": "Can I have the NT scan without the blood test?",
+        "a": "The NT scan alone provides some information, but the combined test (blood markers plus NT measurement plus maternal age) has substantially better performance than NT alone; your obstetrician or sonologist can advise on what is available at your facility."
+      },
+      {
+        "q": "What is the difference between this combined test and cell-free DNA (NIPT) testing?",
+        "a": "The first-trimester combined test is a risk estimate using indirect markers; cell-free DNA (NIPT) testing analyses fragments of placental DNA in the mother's blood and has higher sensitivity and specificity for common chromosomal conditions, though it is more expensive and still a risk assessment rather than a diagnosis — your obstetrician can help you decide which approach is appropriate."
+      },
+      {
+        "q": "If the combined risk is high, does that mean something is definitely wrong?",
+        "a": "No — a high-risk result means the probability estimate is above a threshold and warrants further discussion; the majority of pregnancies with a high-risk result are unaffected, and further assessment options such as NIPT or invasive testing can provide more information."
+      }
+    ],
+    "relatedParameterSlug": ""
+  }
+]

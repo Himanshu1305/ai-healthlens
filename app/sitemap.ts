@@ -3,6 +3,7 @@ import { brand } from "@/lib/brand";
 import { PARAMETER_PAGES, PANELS } from "@/content/parameters/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
+import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -47,6 +48,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({
       url: `${base}/parameters/${p.slug}`,
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
+  // Pregnancy cluster (pillar + trimester views + per-test).
+  entries.push({ url: `${base}/pregnancy`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });
+  for (const n of [1, 2, 3]) {
+    entries.push({ url: `${base}/pregnancy/trimester/${n}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  }
+  for (const test of PREGNANCY_TESTS) {
+    entries.push({
+      url: `${base}/pregnancy/${test.slug}`,
+      lastModified: test.lastReviewed ? new Date(test.lastReviewed) : now,
       changeFrequency: "weekly",
       priority: 0.8,
     });
