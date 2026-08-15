@@ -1,0 +1,122 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import sitemap from "@/app/sitemap";
+import {
+  PARAMETER_PAGES,
+  PANELS,
+  getPanelPillar,
+} from "@/content/parameters/data";
+import { PREGNANCY_TESTS, trimesterMetaDescription } from "@/content/pregnancy/data";
+import { getAllArticles } from "@/content/learn/articles";
+import { CATEGORIES } from "@/content/learn/categories";
+import { PRIVACY_META } from "@/content/privacy/privacy-first";
+
+const root = process.cwd();
+
+describe("phase 7 — sitemap", () => {
+  const entries = sitemap();
+  it("has no duplicate URLs", () => {
+    const urls = entries.map((e) => e.url);
+    expect(new Set(urls).size).toBe(urls.length);
+  });
+
+  it("entry count equals the number of public pages", () => {
+    const expected =
+      1 + // home
+      2 + // how-it-works, privacy-first
+      2 + // pricing, security
+      1 + // upload
+      2 + // login, signup
+      1 + // /parameters
+      PANELS.length +
+      PARAMETER_PAGES.length +
+      1 + // /pregnancy
+      3 + // trimesters
+      PREGNANCY_TESTS.length +
+      1 + // /learn
+      Object.keys(CATEGORIES).length +
+      getAllArticles().length +
+      5; // legal
+    expect(entries.length).toBe(expected);
+  });
+
+  it("uses sensible priorities (home 1.0, pillars 0.9, params 0.8, legal 0.3)", () => {
+    const byUrl = (suffix: string) => entries.find((e) => e.url.endsWith(suffix));
+    expect(byUrl("/")?.priority).toBe(1.0);
+    expect(byUrl("/privacy-first")?.priority).toBe(0.9);
+    expect(byUrl("/pregnancy")?.priority).toBe(0.9);
+    expect(byUrl("/parameters/panels/lipid")?.priority).toBe(0.9);
+    expect(byUrl("/parameters/hemoglobin")?.priority).toBe(0.8);
+    expect(byUrl("/legal/privacy")?.priority).toBe(0.3);
+  });
+});
+
+describe("phase 7 — llms.txt", () => {
+  const llms = readFileSync(join(root, "public", "llms.txt"), "utf8");
+
+  it("has the honest privacy summary (states the internet + no absolutes)", () => {
+    expect(llms).toContain("Document AI");
+    expect(llms).toContain("Gemini");
+    expect(llms.toLowerCase()).toContain("no absolute security claims");
+    // must NOT contain any banned absolute
+    for (const phrase of [
+      "never leaves your device",
+      "fully offline",
+      "zero-knowledge",
+      "end-to-end encrypted",
+      "100% secure",
+      "completely safe",
+    ]) {
+      expect(llms.toLowerCase()).not.toContain(phrase);
+    }
+  });
+
+  it("lists every section: panels, parameters, pregnancy, learn, key pages", () => {
+    for (const panel of PANELS) expect(llms).toContain(`/parameters/panels/${panel.slug}`);
+    for (const p of PARAMETER_PAGES) expect(llms).toContain(`/parameters/${p.slug}`);
+    for (const t of PREGNANCY_TESTS) expect(llms).toContain(`/pregnancy/${t.slug}`);
+    for (const a of getAllArticles()) expect(llms).toContain(`/learn/${a.category}/${a.slug}`);
+    expect(llms).toContain("/privacy-first");
+  });
+});
+
+describe("phase 7 — meta descriptions are all in the 120–155 window", () => {
+  it("panels", () => {
+    for (const panel of PANELS) {
+      const len = getPanelPillar(panel.slug)!.metaDescription.length;
+      expect(len, panel.slug).toBeGreaterThanOrEqual(120);
+      expect(len, panel.slug).toBeLessThanOrEqual(155);
+    }
+  });
+  it("pregnancy tests + trimesters + privacy", () => {
+    for (const t of PREGNANCY_TESTS) {
+      expect(t.metaDescription.length, t.slug).toBeGreaterThanOrEqual(120);
+      expect(t.metaDescription.length, t.slug).toBeLessThanOrEqual(155);
+    }
+    for (const n of [1, 2, 3] as const) {
+      const len = trimesterMetaDescription(n).length;
+      expect(len).toBeGreaterThanOrEqual(120);
+      expect(len).toBeLessThanOrEqual(155);
+    }
+    expect(PRIVACY_META.length).toBeGreaterThanOrEqual(120);
+    expect(PRIVACY_META.length).toBeLessThanOrEqual(155);
+  });
+});
+
+describe("phase 7 — content pages are server-rendered (no client-only body)", () => {
+  const contentPages = [
+    "app/parameters/[slug]/page.tsx",
+    "app/parameters/panels/[slug]/page.tsx",
+    "app/pregnancy/page.tsx",
+    "app/pregnancy/[slug]/page.tsx",
+    "app/pregnancy/trimester/[n]/page.tsx",
+    "app/privacy-first/page.tsx",
+  ];
+  it("none begin with 'use client'", () => {
+    for (const rel of contentPages) {
+      const src = readFileSync(join(root, rel), "utf8");
+      expect(src.trimStart().startsWith('"use client"'), rel).toBe(false);
+    }
+  });
+});

@@ -6,6 +6,7 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import {
   PRIVACY_H1,
+  PRIVACY_META,
   PRIVACY_LEDE,
   DATA_FLOW,
   COMPARISON,
@@ -25,8 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const base = baseUrl();
   return {
     title: `${PRIVACY_H1} | ${brand.name}`,
-    description:
-      "Your lab report is sent over the internet to be read and explained — here is exactly where, why your name never reaches the AI, and how this differs from a chatbot.",
+    description: PRIVACY_META,
     alternates: { canonical: `${base}/privacy-first` },
     openGraph: {
       title: PRIVACY_H1,
@@ -192,6 +192,14 @@ export default async function PrivacyFirstPage() {
           ))}
         </dl>
       </section>
+
+      {/* Internal links (cluster) */}
+      <nav className="mt-12 flex flex-wrap gap-x-4 gap-y-2 text-sm" data-testid="privacy-links" aria-label="Related">
+        <Link href="/how-it-works" className="text-brand hover:underline">How it works</Link>
+        <Link href="/security" className="text-brand hover:underline">Security</Link>
+        <Link href="/parameters" className="text-brand hover:underline">Lab parameters</Link>
+        <Link href="/pregnancy" className="text-brand hover:underline">Pregnancy tests</Link>
+      </nav>
 
       <section
         data-testid="privacy-cta"

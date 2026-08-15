@@ -9,6 +9,8 @@ import {
   PREGNANCY_TESTS,
   OBSTETRICIAN_LINE,
   PREGNANCY_PILLAR_INTRO,
+  PREGNANCY_PILLAR_META,
+  PREGNANCY_PILLAR_FAQS,
   TRIMESTER_LABELS,
 } from "@/content/pregnancy/data";
 import {
@@ -20,32 +22,12 @@ import {
 
 const LAST_REVIEWED = "2026-08-16";
 
-const PILLAR_FAQS = [
-  {
-    q: "Which blood tests are done during pregnancy?",
-    a: "Antenatal care includes a fixed schedule of tests such as hemoglobin, blood group and Rh, thyroid (TSH), glucose/OGTT for gestational diabetes, iron studies, urine routine, and routine infection screening — the exact set and timing are decided by your obstetrician [WHO, 2016].",
-  },
-  {
-    q: "Do pregnancy blood tests use different reference ranges?",
-    a: "Some do. Values such as TSH and thyroid hormones are read against trimester-specific ranges, and glucose thresholds in pregnancy differ from those outside pregnancy [ATA, 2017]. Each test page shows the named source where trimester-specific data exists.",
-  },
-  {
-    q: "Are anaemia and gestational diabetes in pregnancy serious?",
-    a: "They are common and manageable, and catching them early is exactly what antenatal testing is designed to do. Your obstetrician will guide what happens next — that is why these results are always discussed with them rather than acted on alone.",
-  },
-  {
-    q: "When in pregnancy are these tests done?",
-    a: "Testing follows the antenatal schedule, from a first-trimester booking panel through second-trimester glucose testing to third-trimester checks. Use the trimester views below to see what typically happens when.",
-  },
-];
-
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pregnancy");
   const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
   return {
     title: `${t("pillarTitle")} | ${brand.name}`,
-    description:
-      "Which pregnancy blood tests happen in each trimester, what they check, the ranges where published, and what to discuss with your obstetrician.",
+    description: PREGNANCY_PILLAR_META,
     alternates: { canonical: `${base}/pregnancy` },
     openGraph: { images: [`${base}/og-default.svg`] },
   };
@@ -65,7 +47,7 @@ export default async function PregnancyPillarPage() {
       aboutType: "MedicalTest",
       lastReviewed: LAST_REVIEWED,
     }),
-    faqPage(PILLAR_FAQS),
+    faqPage(PREGNANCY_PILLAR_FAQS),
     breadcrumbList([
       { name: t("breadcrumbHome"), url: `${base}/` },
       { name: t("breadcrumbPregnancy"), url },
@@ -138,7 +120,7 @@ export default async function PregnancyPillarPage() {
       <section className="mt-8" data-testid="faq-block">
         <h2 className="font-serif text-xl font-semibold text-ink">{t("faqTitle")}</h2>
         <dl className="mt-3 space-y-4">
-          {PILLAR_FAQS.map((f) => (
+          {PREGNANCY_PILLAR_FAQS.map((f) => (
             <div key={f.q}>
               <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
               <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>

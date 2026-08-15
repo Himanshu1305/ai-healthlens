@@ -8,6 +8,8 @@ import { DraftBanner } from "@/components/DraftBanner";
 import { ObstetricianNotice } from "@/components/ObstetricianNotice";
 import {
   getTestsByTrimester,
+  buildTrimesterFaqs,
+  trimesterMetaDescription,
   OBSTETRICIAN_LINE,
   TRIMESTER_LABELS,
   type Trimester,
@@ -47,7 +49,7 @@ export async function generateMetadata({
   const url = `${baseUrl()}/pregnancy/trimester/${tri}`;
   return {
     title: `${label} pregnancy blood tests | ${brand.name}`,
-    description: `The blood tests typically done in the ${label.toLowerCase()} of pregnancy, what each checks, and what to discuss with your obstetrician.`,
+    description: trimesterMetaDescription(tri),
     alternates: { canonical: url },
     openGraph: { images: [`${baseUrl()}/og-default.svg`] },
   };
@@ -68,27 +70,7 @@ export default async function TrimesterPage({
   const url = `${base}/pregnancy/trimester/${tri}`;
   const tests = getTestsByTrimester(tri);
 
-  const faqs = [
-    {
-      q: `Which blood tests happen in the ${label.toLowerCase()}?`,
-      a: `In the ${label.toLowerCase()}, antenatal care commonly includes ${tests
-        .slice(0, 6)
-        .map((x) => x.canonical)
-        .join(", ")}${tests.length > 6 ? ", among others" : ""}. The exact tests and timing are decided by your obstetrician [WHO, 2016].`,
-    },
-    {
-      q: `Are the reference ranges different in the ${label.toLowerCase()}?`,
-      a: `For some tests, yes — thyroid and glucose in particular are read against pregnancy- or trimester-specific ranges [ATA, 2017]. Each test page names its source where trimester-specific data exists.`,
-    },
-    {
-      q: `What should I do with a result in the ${label.toLowerCase()}?`,
-      a: `Bring the full report to your obstetrician, who interprets each value for your specific pregnancy. Antenatal results are always discussed with them rather than acted on alone.`,
-    },
-    {
-      q: `Why are anaemia and gestational diabetes checked in pregnancy?`,
-      a: `They are common and manageable, and antenatal testing is designed to catch them early so your obstetrician can guide next steps.`,
-    },
-  ];
+  const faqs = buildTrimesterFaqs(tri);
 
   const jsonLd = jsonLdString(
     medicalWebPage({

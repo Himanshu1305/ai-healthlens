@@ -119,6 +119,11 @@ export default async function PanelPage({
           {t("testsTitle")}
         </h2>
         <p className="mt-1 text-sm text-muted">{t("sourcesNote")}</p>
+        {pillar.sourceBodies.length > 0 && (
+          <p className="mt-1 text-xs text-muted" data-testid="panel-citations">
+            Sources: {pillar.sourceBodies.map((b) => `[${b}]`).join(" ")}
+          </p>
+        )}
         <ul className="mt-3 grid gap-2 sm:grid-cols-2" data-testid="panel-members">
           {pillar.members.map((m) => (
             <li key={m.slug}>

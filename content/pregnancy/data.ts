@@ -142,8 +142,77 @@ export function getTestsByTrimester(n: Trimester): PregnancyTest[] {
   return PREGNANCY_TESTS.filter((t) => t.trimesters.includes(n));
 }
 
+/** Sibling antenatal tests sharing at least one trimester (cluster links). */
+export function getRelatedTests(slug: string, limit = 4): PregnancyTest[] {
+  const self = BY_SLUG.get(slug);
+  if (!self) return [];
+  return PREGNANCY_TESTS.filter(
+    (t) => t.slug !== slug && t.trimesters.some((n) => self.trimesters.includes(n)),
+  ).slice(0, limit);
+}
+
+/** The primary named citation for a test (from its first source). */
+export function pregnancyCitation(test: PregnancyTest): string {
+  const s = test.sources[0];
+  return s ? `[${s.body}${s.year ? `, ${s.year}` : ""}]` : "";
+}
+
 export const TRIMESTER_LABELS: Record<Trimester, string> = {
   1: "First trimester",
   2: "Second trimester",
   3: "Third trimester",
 };
+
+export const PREGNANCY_PILLAR_FAQS: Faq[] = [
+  {
+    q: "Which blood tests are done during pregnancy?",
+    a: "Antenatal care includes a fixed schedule of tests such as hemoglobin, blood group and Rh, thyroid (TSH), glucose/OGTT for gestational diabetes, iron studies, urine routine, and routine infection screening — the exact set and timing are decided by your obstetrician [WHO, 2016].",
+  },
+  {
+    q: "Do pregnancy blood tests use different reference ranges?",
+    a: "Some do. Values such as TSH and thyroid hormones are read against trimester-specific ranges, and glucose thresholds in pregnancy differ from those outside pregnancy [ATA, 2017]. Each test page shows the named source where trimester-specific data exists.",
+  },
+  {
+    q: "Are anaemia and gestational diabetes in pregnancy serious?",
+    a: "They are common and manageable, and catching them early is exactly what antenatal testing is designed to do. Your obstetrician will guide what happens next — that is why these results are always discussed with them rather than acted on alone.",
+  },
+  {
+    q: "When in pregnancy are these tests done?",
+    a: "Testing follows the antenatal schedule, from a first-trimester booking panel through second-trimester glucose testing to third-trimester checks. Use the trimester views to see what typically happens when.",
+  },
+];
+
+export function buildTrimesterFaqs(n: Trimester): Faq[] {
+  const label = TRIMESTER_LABELS[n].toLowerCase();
+  const tests = getTestsByTrimester(n);
+  return [
+    {
+      q: `Which blood tests happen in the ${label}?`,
+      a: `In the ${label}, antenatal care commonly includes ${tests
+        .slice(0, 6)
+        .map((x) => x.canonical)
+        .join(", ")}${tests.length > 6 ? ", among others" : ""}. The exact tests and timing are decided by your obstetrician [WHO, 2016].`,
+    },
+    {
+      q: `Are the reference ranges different in the ${label}?`,
+      a: `For some tests, yes — thyroid and glucose in particular are read against pregnancy- or trimester-specific ranges [ATA, 2017]. Each test page names its source where trimester-specific data exists.`,
+    },
+    {
+      q: `What should I do with a result in the ${label}?`,
+      a: `Bring the full report to your obstetrician, who interprets each value for your specific pregnancy. Antenatal results are always discussed with them rather than acted on alone.`,
+    },
+    {
+      q: `Why are anaemia and gestational diabetes checked in pregnancy?`,
+      a: `They are common and manageable, and antenatal testing is designed to catch them early so your obstetrician can guide next steps.`,
+    },
+  ];
+}
+
+/** Pillar + trimester meta descriptions (kept in the 120–155 char SEO window). */
+export const PREGNANCY_PILLAR_META =
+  "Which pregnancy blood tests happen in each trimester, what they check, the ranges where published, and what to discuss with your obstetrician.";
+
+export function trimesterMetaDescription(n: Trimester): string {
+  const label = TRIMESTER_LABELS[n].toLowerCase();
+  return `The blood tests typically done in the ${label} of pregnancy, what each one checks, and what to discuss with your obstetrician early.`;
+}

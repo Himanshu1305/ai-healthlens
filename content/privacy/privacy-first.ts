@@ -32,6 +32,10 @@ export interface Faq {
 export const PRIVACY_H1 =
   "What happens to your lab report when you upload it";
 
+/** Answer-first meta description (kept in the 120–155 char SEO window). */
+export const PRIVACY_META =
+  "Your lab report is sent over the internet to be read and explained. See exactly where your data goes, and why that differs from pasting it into ChatGPT.";
+
 export const PRIVACY_LEDE =
   "We remove your identity before anything is analysed, delete the original within seconds, and use AI providers whose business terms prohibit training on your data. Your report is sent over the internet to two Google services to be read and explained — here is exactly how, step by step.";
 

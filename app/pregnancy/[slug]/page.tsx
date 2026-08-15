@@ -10,6 +10,7 @@ import { RelatedContent } from "@/components/RelatedContent";
 import {
   PREGNANCY_TESTS,
   getPregnancyTest,
+  getRelatedTests,
   OBSTETRICIAN_LINE,
   TRIMESTER_LABELS,
 } from "@/content/pregnancy/data";
@@ -187,21 +188,30 @@ export default async function PregnancyTestPage({
         groups={[
           {
             title: t("relatedParamTitle"),
-            links: relatedParam
-              ? [
-                  {
-                    label: t("relatedParamLink", { name: relatedParam.canonical }),
-                    href: `/parameters/${relatedParam.slug}`,
-                  },
-                ]
-              : [],
+            links: [
+              ...(relatedParam
+                ? [
+                    {
+                      label: t("relatedParamLink", { name: relatedParam.canonical }),
+                      href: `/parameters/${relatedParam.slug}`,
+                    },
+                  ]
+                : []),
+              { label: t("breadcrumbPregnancy"), href: "/pregnancy" },
+            ],
           },
           {
             title: t("breadcrumbPregnancy"),
-            links: test.trimesters.map((n) => ({
-              label: TRIMESTER_LABELS[n],
-              href: `/pregnancy/trimester/${n}`,
-            })),
+            links: [
+              ...test.trimesters.map((n) => ({
+                label: TRIMESTER_LABELS[n],
+                href: `/pregnancy/trimester/${n}`,
+              })),
+              ...getRelatedTests(test.slug, 4).map((rt) => ({
+                label: rt.canonical,
+                href: `/pregnancy/${rt.slug}`,
+              })),
+            ],
           },
         ]}
       />

@@ -217,6 +217,8 @@ export interface PanelPillar {
   faqs: Faq[];
   metaDescription: string;
   lastReviewed: string;
+  /** Distinct named standards bodies behind the member ranges (citations). */
+  sourceBodies: string[];
 }
 
 const PANEL_BY_SLUG = new Map(PANELS.map((p) => [p.slug, p]));
@@ -232,6 +234,10 @@ export function getPanelPillar(slug: string): PanelPillar | null {
     { q: `How should the ${def.name} be read as a whole?`, a: `No single value tells the full story — the results are read together, and each value is compared against the reference range printed on your own report, which can vary by lab, method and equipment.` },
     { q: `Do the reference ranges in the ${def.name} vary between labs?`, a: `Yes. Ranges depend on the laboratory's equipment and method, so the range printed on your own report is the one that applies to your result. Each test page names the standards body behind its range.` },
   ];
+  const sourceBodies = Array.from(
+    new Set(members.flatMap((m) => m.sources.map((s) => s.body))),
+  ).slice(0, 8);
+
   return {
     def,
     members,
@@ -240,6 +246,7 @@ export function getPanelPillar(slug: string): PanelPillar | null {
       `${def.name}: ${def.blurb} See what each test measures, normal ranges, and what high or low values may mean.`,
     ),
     lastReviewed: LAST_REVIEWED,
+    sourceBodies,
   };
 }
 
