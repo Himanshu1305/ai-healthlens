@@ -1,0 +1,573 @@
+[
+  {
+    "canonical": "Total Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["TC", "Serum Cholesterol", "Cholesterol Total", "Blood Cholesterol"],
+    "layTerm": "total cholesterol test",
+    "whatItIs": "A measure of all cholesterol-carrying particles combined in the bloodstream.",
+    "whyTested": "Clinicians use it to assess overall cardiovascular risk as part of a routine lipid evaluation.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [
+      {
+        "body": "AHA/ACC",
+        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "A higher value may suggest that more cholesterol-carrying particles are circulating, which can reflect increased cardiovascular risk.",
+    "lowMeans": "A lower value can reflect favorable lipid status, though very low levels may sometimes be associated with other health considerations.",
+    "factors": [
+      "Dietary saturated and trans fat intake",
+      "Genetic predisposition (familial hypercholesterolemia)",
+      "Physical activity level",
+      "Thyroid function",
+      "Age and sex"
+    ],
+    "indiaContext": "South Asians, including Indians, tend to develop cardiovascular disease at younger ages and lower cholesterol levels compared to Western populations, a pattern noted in multiple epidemiological studies."
+  },
+  {
+    "canonical": "LDL Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["LDL-C", "LDL", "Low-Density Lipoprotein Cholesterol", "Bad Cholesterol", "LDL Chol"],
+    "layTerm": "bad cholesterol",
+    "whatItIs": "The cholesterol carried by low-density lipoprotein particles, often considered a primary driver of plaque build-up in arteries.",
+    "whyTested": "It is used to evaluate cardiovascular risk and to guide decisions about lifestyle and medical management.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Optimal: <100 mg/dL; Near optimal: 100–129 mg/dL; Borderline High: 130–159 mg/dL; High: 160–189 mg/dL; Very High: ≥190 mg/dL",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [
+      {
+        "body": "AHA/ACC",
+        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "Higher LDL levels may reflect a greater tendency for cholesterol to accumulate in artery walls, which can be associated with increased cardiovascular risk.",
+    "lowMeans": "Lower LDL levels are generally associated with reduced cardiovascular risk, particularly in individuals with existing heart disease.",
+    "factors": [
+      "Saturated and trans fat consumption",
+      "Soluble fiber intake",
+      "Genetic factors including familial hypercholesterolemia",
+      "Body weight and physical activity",
+      "Diabetes and insulin resistance"
+    ],
+    "indiaContext": "South Asians may have a higher proportion of small, dense LDL particles, which some research suggests may confer greater cardiovascular risk at any given LDL level."
+  },
+  {
+    "canonical": "HDL Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["HDL-C", "HDL", "High-Density Lipoprotein Cholesterol", "Good Cholesterol", "HDL Chol"],
+    "layTerm": "good cholesterol",
+    "whatItIs": "The cholesterol carried by high-density lipoprotein particles, which help transport cholesterol away from artery walls.",
+    "whyTested": "It is checked as part of cardiovascular risk assessment because lower levels are associated with higher risk.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Low (higher risk): <40 mg/dL (men), <50 mg/dL (women); Desirable: ≥60 mg/dL",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [
+      {
+        "body": "AHA/ACC",
+        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "Higher HDL levels are generally associated with a more favorable cardiovascular risk profile.",
+    "lowMeans": "Low HDL may reflect reduced reverse cholesterol transport capacity and can be associated with increased cardiovascular risk.",
+    "factors": [
+      "Regular aerobic physical activity",
+      "Smoking (lowers HDL)",
+      "Body weight and abdominal obesity",
+      "Alcohol intake (moderate amounts may raise HDL)",
+      "Genetic factors"
+    ],
+    "indiaContext": "Studies have found that Indians often have lower HDL levels on average compared to European populations, which may contribute to elevated cardiovascular risk independent of LDL."
+  },
+  {
+    "canonical": "VLDL Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["VLDL-C", "VLDL", "Very Low-Density Lipoprotein Cholesterol", "VLDL Chol"],
+    "layTerm": "triglyceride-rich cholesterol",
+    "whatItIs": "The cholesterol fraction carried by very low-density lipoprotein particles, which are primarily responsible for transporting triglycerides.",
+    "whyTested": "It is assessed to understand the triglyceride-carrying particle load and overall lipid particle profile.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 2–30 mg/dL (commonly estimated as triglycerides ÷ 5)",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [],
+    "highMeans": "Elevated VLDL can reflect increased triglyceride-rich particle levels, which may be associated with metabolic conditions and cardiovascular risk.",
+    "lowMeans": "Low VLDL generally reflects lower triglyceride levels in the bloodstream.",
+    "factors": [
+      "Dietary carbohydrate and sugar intake",
+      "Alcohol consumption",
+      "Insulin resistance and type 2 diabetes",
+      "Obesity",
+      "Genetic lipid disorders"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Triglycerides",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["TG", "Trigs", "Serum Triglycerides", "TAG", "Triacylglycerols"],
+    "layTerm": "blood fat test",
+    "whatItIs": "The most common type of fat in the blood, stored in fat cells and used for energy between meals.",
+    "whyTested": "Clinicians use it to assess metabolic health and cardiovascular risk, particularly in the context of a full lipid profile.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: <150 mg/dL; Borderline High: 150–199 mg/dL; High: 200–499 mg/dL; Very High: ≥500 mg/dL",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [
+      {
+        "body": "American Heart Association",
+        "detail": "Triglycerides and Cardiovascular Disease: A Scientific Statement from the AHA",
+        "year": "2011"
+      }
+    ],
+    "highMeans": "Elevated triglycerides may reflect excess calorie intake, insulin resistance, or metabolic syndrome, and are associated with cardiovascular risk.",
+    "lowMeans": "Low triglyceride levels generally reflect a healthy metabolic state, though very low levels may occasionally be seen with malnutrition.",
+    "factors": [
+      "High intake of refined carbohydrates and added sugars",
+      "Alcohol consumption",
+      "Physical inactivity",
+      "Poorly controlled diabetes",
+      "Genetic hyperlipidemias"
+    ],
+    "indiaContext": "High carbohydrate diets common in some Indian dietary patterns may contribute to elevated triglyceride levels, and hypertriglyceridemia is frequently observed alongside low HDL in South Asians."
+  },
+  {
+    "canonical": "Non-HDL Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Non-HDL-C", "Non-HDL Chol", "Atherogenic Cholesterol"],
+    "layTerm": "atherogenic cholesterol",
+    "whatItIs": "The total cholesterol carried by all potentially harmful lipoprotein particles, calculated as total cholesterol minus HDL cholesterol.",
+    "whyTested": "It is used as a broader marker of cardiovascular risk that captures LDL, VLDL, and other atherogenic particles in a single value.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Desirable: <130 mg/dL; High Risk: ≥160 mg/dL (NCEP ATP III targets set 30 mg/dL above LDL goal)",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [
+      {
+        "body": "AHA/ACC",
+        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "A higher Non-HDL value may indicate a greater overall burden of cholesterol-carrying particles linked to arterial plaque development.",
+    "lowMeans": "A lower Non-HDL value is associated with a more favorable cardiovascular risk profile.",
+    "factors": [
+      "Elevated LDL or VLDL levels",
+      "Metabolic syndrome",
+      "Poor diet quality",
+      "Physical inactivity",
+      "Genetic lipid disorders"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "TC/HDL Ratio",
+    "panel": "lipid",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": ["Total Cholesterol/HDL Ratio", "Cholesterol Ratio", "TC:HDL", "Cardiac Risk Ratio"],
+    "layTerm": "cholesterol risk ratio",
+    "whatItIs": "A calculated value dividing total cholesterol by HDL cholesterol to provide a single number reflecting lipid balance.",
+    "whyTested": "It is used as a composite indicator of cardiovascular risk that accounts for both harmful and protective cholesterol fractions.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Optimal: <3.5; Acceptable: <5.0; High risk: ≥5.0",
+    "primarySource": {
+      "body": "American Heart Association",
+      "detail": "AHA guidance on cholesterol ratio as cardiovascular risk indicator",
+      "year": "2020"
+    },
+    "extraSources": [],
+    "highMeans": "A higher ratio may suggest that the balance between harmful and protective cholesterol particles is less favorable for cardiovascular health.",
+    "lowMeans": "A lower ratio is generally considered more favorable and associated with lower cardiovascular risk.",
+    "factors": [
+      "Diet quality and fat type",
+      "Physical activity level",
+      "Body composition",
+      "Smoking status",
+      "Hormonal status and age"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Lipoprotein(a)",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Lp(a)", "Lipoprotein a", "LP Little a"],
+    "layTerm": "sticky cholesterol particle",
+    "whatItIs": "A lipoprotein particle similar to LDL but with an additional protein (apolipoprotein(a)) attached, largely determined by genetics.",
+    "whyTested": "It is assessed to identify individuals who may carry a genetically elevated cardiovascular risk that is not reflected by standard lipid tests.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Desirable: <30 mg/dL (<75 nmol/L); Elevated risk: ≥50 mg/dL (≥125 nmol/L)",
+    "primarySource": {
+      "body": "European Atherosclerosis Society",
+      "detail": "EAS Consensus Panel Statement on Lipoprotein(a) as a Cardiovascular Risk Factor",
+      "year": "2022"
+    },
+    "extraSources": [
+      {
+        "body": "AHA/ACC",
+        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol — mention of Lp(a) as risk-enhancing factor",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "Elevated Lp(a) levels may reflect a higher inherited risk for cardiovascular events, as the particle can promote clot formation and arterial plaque.",
+    "lowMeans": "Low Lp(a) levels are generally considered favorable and are not typically associated with increased cardiovascular risk.",
+    "factors": [
+      "Genetics (>90% of Lp(a) level is inherited)",
+      "Ethnicity (South Asians and Africans tend to have higher levels)",
+      "Kidney disease (can raise Lp(a))",
+      "Menopause (levels may rise after menopause)",
+      "Hypothyroidism"
+    ],
+    "indiaContext": "Population studies suggest South Asians have higher median Lp(a) levels than European populations, which may contribute to their elevated cardiovascular risk at younger ages."
+  },
+  {
+    "canonical": "Apolipoprotein B",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["ApoB", "Apo B-100", "Apolipoprotein B-100", "ApoB100"],
+    "layTerm": "harmful particle count marker",
+    "whatItIs": "A protein found on every LDL, VLDL, and other atherogenic lipoprotein particle, making it a direct count of potentially harmful particles.",
+    "whyTested": "It is used to assess cardiovascular risk, especially when standard LDL may underestimate risk in people with high triglycerides or metabolic syndrome.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Optimal: <80 mg/dL; Near optimal: 80–89 mg/dL; Borderline high: 90–99 mg/dL; High: ≥100 mg/dL",
+    "primarySource": {
+      "body": "AHA/ACC",
+      "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol — ApoB as secondary risk marker",
+      "year": "2018"
+    },
+    "extraSources": [
+      {
+        "body": "European Atherosclerosis Society",
+        "detail": "EAS Consensus Statement on the use of Apolipoprotein B as a cardiovascular risk marker",
+        "year": "2021"
+      }
+    ],
+    "highMeans": "A higher ApoB level can reflect a larger number of atherogenic particles circulating in the blood, which is associated with greater cardiovascular risk.",
+    "lowMeans": "Lower ApoB suggests fewer atherogenic particles and is generally associated with a more favorable risk profile.",
+    "factors": [
+      "LDL and VLDL levels",
+      "Insulin resistance and type 2 diabetes",
+      "Diet quality",
+      "Genetic disorders such as familial hypercholesterolemia",
+      "Kidney disease"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Apolipoprotein A1",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["ApoA1", "Apo A-I", "Apolipoprotein A-I", "ApoA-I"],
+    "layTerm": "protective particle protein",
+    "whatItIs": "The main structural protein of HDL particles, reflecting the capacity to transport cholesterol away from tissues.",
+    "whyTested": "It is assessed as a marker of the protective HDL particle system and overall cardiovascular risk.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 120–160 mg/dL (men); 140–180 mg/dL (women); values below 110 mg/dL may indicate increased risk",
+    "primarySource": {
+      "body": "European Atherosclerosis Society",
+      "detail": "EAS Consensus Statement on Apolipoproteins as cardiovascular biomarkers",
+      "year": "2021"
+    },
+    "extraSources": [],
+    "highMeans": "Higher ApoA1 levels generally reflect greater HDL particle concentration and a more favorable cardiovascular risk profile.",
+    "lowMeans": "Low ApoA1 may reflect reduced HDL particle function or quantity and can be associated with elevated cardiovascular risk.",
+    "factors": [
+      "Physical activity (raises ApoA1)",
+      "Smoking (lowers ApoA1)",
+      "Alcohol intake",
+      "Genetic factors",
+      "Obesity and insulin resistance"
+    ],
+    "indiaContext": "Studies in Indian populations have observed relatively lower ApoA1 levels, which aligns with the commonly reported low HDL pattern seen in South Asians."
+  },
+  {
+    "canonical": "ApoB/ApoA1 Ratio",
+    "panel": "lipid",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": ["ApoB:ApoA1 Ratio", "Apolipoprotein B/A1 Ratio", "ApoB to ApoA1 Ratio"],
+    "layTerm": "harmful to protective particle balance",
+    "whatItIs": "A calculated ratio of harmful to protective lipoprotein particles, offering an integrated view of lipid-related cardiovascular risk.",
+    "whyTested": "It is used as a composite cardiovascular risk marker because it captures both the atherogenic and protective lipoprotein systems simultaneously.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Low risk: <0.6 (men), <0.5 (women); High risk: >0.9 (men), >0.8 (women) — thresholds vary by guideline",
+    "primarySource": {
+      "body": "INTERHEART Study",
+      "detail": "Yusuf et al., Lancet — ApoB/ApoA1 ratio as global cardiovascular risk predictor",
+      "year": "2004"
+    },
+    "extraSources": [
+      {
+        "body": "European Atherosclerosis Society",
+        "detail": "EAS Consensus Statement on Apolipoproteins as cardiovascular biomarkers",
+        "year": "2021"
+      }
+    ],
+    "highMeans": "A higher ratio may indicate that harmful particles substantially outnumber protective ones, which is associated with increased cardiovascular risk.",
+    "lowMeans": "A lower ratio suggests a more balanced or favorable lipid particle profile.",
+    "factors": [
+      "Diet composition and quality",
+      "Physical activity",
+      "Metabolic syndrome or insulin resistance",
+      "Genetic lipid disorders",
+      "Smoking"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Serum Iron",
+    "panel": "iron",
+    "unit": "µg/dL",
+    "sampleType": "blood",
+    "aka": ["Fe", "Blood Iron", "Plasma Iron", "Iron Level", "SI"],
+    "layTerm": "iron level test",
+    "whatItIs": "A measure of the iron currently circulating in the bloodstream bound to the carrier protein transferrin.",
+    "whyTested": "It is checked to help assess iron balance and is typically interpreted alongside TIBC and ferritin for a complete picture.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Adults: 60–170 µg/dL (men); 50–170 µg/dL (women) — reference intervals vary by laboratory",
+    "primarySource": {
+      "body": "WHO",
+      "detail": "WHO: Serum Ferritin Concentrations for the Assessment of Iron Status and Iron Deficiency in Populations",
+      "year": "2011"
+    },
+    "extraSources": [
+      {
+        "body": "American Board of Internal Medicine",
+        "detail": "ABIM Laboratory Test Reference Ranges",
+        "year": "2023"
+      }
+    ],
+    "highMeans": "Elevated serum iron can reflect excess iron intake, reduced iron utilization, or conditions affecting iron storage and release.",
+    "lowMeans": "Low serum iron may suggest insufficient dietary iron, poor absorption, or increased iron losses, and can be seen alongside other iron markers when iron stores are depleted.",
+    "factors": [
+      "Dietary iron intake (heme vs. non-heme sources)",
+      "Vitamin C intake (enhances iron absorption)",
+      "Time of day (iron levels fluctuate diurnally)",
+      "Recent illness or inflammation (can lower serum iron)",
+      "Menstrual blood loss in women"
+    ],
+    "indiaContext": "Iron deficiency anemia is highly prevalent in India, particularly among women of reproductive age and children, making iron panel testing especially relevant in Indian clinical practice."
+  },
+  {
+    "canonical": "Ferritin",
+    "panel": "iron",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Serum Ferritin", "Ferritin Level", "SF", "Ferritin Serum"],
+    "layTerm": "iron store test",
+    "whatItIs": "A protein that stores iron inside cells; its blood level reflects the size of the body's total iron reserves.",
+    "whyTested": "It is used to assess whether iron stores are adequate, depleted, or elevated, and is often the earliest marker to change when iron balance shifts.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Adults: 12–300 ng/mL (men); 12–150 ng/mL (women); <12 ng/mL may indicate depleted stores; >300 ng/mL may indicate excess",
+    "primarySource": {
+      "body": "WHO",
+      "detail": "WHO: Serum Ferritin Concentrations for the Assessment of Iron Status and Iron Deficiency in Populations",
+      "year": "2011"
+    },
+    "extraSources": [
+      {
+        "body": "British Society for Haematology",
+        "detail": "BSH Guidelines for the Management of Iron Deficiency in Adults",
+        "year": "2021"
+      }
+    ],
+    "highMeans": "High ferritin can reflect excess iron storage, but it is also an acute-phase reactant that may rise during inflammation, infection, or liver conditions.",
+    "lowMeans": "Low ferritin strongly suggests depleted iron stores and may be seen alongside fatigue, reduced exercise tolerance, and pallor.",
+    "factors": [
+      "Dietary iron intake",
+      "Chronic blood loss (menstrual, gastrointestinal)",
+      "Inflammation and infection (raises ferritin independently of iron status)",
+      "Liver health (ferritin is synthesized in the liver)",
+      "Genetic iron storage conditions"
+    ],
+    "indiaContext": "Given the high prevalence of iron deficiency in India, ferritin is frequently used in population surveys to assess iron adequacy, especially in women and young children."
+  },
+  {
+    "canonical": "TIBC",
+    "panel": "iron",
+    "unit": "µg/dL",
+    "sampleType": "blood",
+    "aka": ["Total Iron-Binding Capacity", "Total Iron Binding Capacity", "Iron Binding Capacity", "TIBC Test"],
+    "layTerm": "iron transport capacity test",
+    "whatItIs": "A measure of the blood's maximum ability to bind and carry iron, largely reflecting the amount of transferrin available.",
+    "whyTested": "It is assessed alongside serum iron and ferritin to help characterize the nature and cause of iron imbalance.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 250–370 µg/dL — reference intervals vary by laboratory",
+    "primarySource": {
+      "body": "American Board of Internal Medicine",
+      "detail": "ABIM Laboratory Test Reference Ranges",
+      "year": "2023"
+    },
+    "extraSources": [
+      {
+        "body": "WHO",
+        "detail": "WHO: Assessing the Iron Status of Populations — indicators of iron status",
+        "year": "2007"
+      }
+    ],
+    "highMeans": "Elevated TIBC can reflect that transferrin is relatively unsaturated, which is often seen when the body is attempting to capture more iron in states of iron deficiency.",
+    "lowMeans": "Low TIBC may be seen when transferrin production is reduced, such as in chronic disease, malnutrition, or iron overload conditions.",
+    "factors": [
+      "Iron stores (inverse relationship: low iron tends to raise TIBC)",
+      "Nutritional status and protein intake",
+      "Liver function (transferrin is made in the liver)",
+      "Inflammatory states (suppress TIBC)",
+      "Pregnancy (can raise TIBC)"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "UIBC",
+    "panel": "iron",
+    "unit": "µg/dL",
+    "sampleType": "blood",
+    "aka": ["Unsaturated Iron-Binding Capacity", "Unbound Iron-Binding Capacity", "Latent Iron-Binding Capacity", "LIBC"],
+    "layTerm": "spare iron-carrying capacity",
+    "whatItIs": "The amount of transferrin in the blood that is not yet carrying iron, representing the remaining iron-transport reserve.",
+    "whyTested": "It is used alongside serum iron to calculate transferrin saturation and to help characterize iron status without directly measuring TIBC.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 111–343 µg/dL — calculated as TIBC minus serum iron; reference intervals vary by laboratory",
+    "primarySource": {
+      "body": "American Board of Internal Medicine",
+      "detail": "ABIM Laboratory Test Reference Ranges",
+      "year": "2023"
+    },
+    "extraSources": [],
+    "highMeans": "A high UIBC may indicate that transferrin has considerable spare capacity to bind iron, which can be seen when body iron stores are low.",
+    "lowMeans": "A low UIBC can suggest that transferrin is nearly fully occupied with iron, which may occur in iron overload or hemochromatosis.",
+    "factors": [
+      "Serum iron concentration",
+      "Transferrin production by the liver",
+      "Iron stores (low stores raise UIBC)",
+      "Inflammatory conditions",
+      "Nutritional protein status"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Transferrin Saturation",
+    "panel": "iron",
+    "unit": "%",
+    "sampleType": "blood",
+    "aka": ["TSAT", "Transferrin Sat", "Iron Saturation", "% Saturation", "Percent Transferrin Saturation"],
+    "layTerm": "iron transport fill percentage",
+    "whatItIs": "The percentage of transferrin binding sites that are currently occupied by iron, calculated as serum iron divided by TIBC, multiplied by 100.",
+    "whyTested": "It is used to assess how well iron is being supplied to tissues and to help distinguish different types of iron imbalance.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 20–50%; Low (<20%) may suggest iron deficiency; High (>50%) may suggest iron overload",
+    "primarySource": {
+      "body": "WHO",
+      "detail": "WHO: Assessing the Iron Status of Populations — indicators of iron status",
+      "year": "2007"
+    },
+    "extraSources": [
+      {
+        "body": "American Association for the Study of Liver Diseases",
+        "detail": "AASLD Practice Guidelines on Hereditary Hemochromatosis — transferrin saturation as screening marker",
+        "year": "2011"
+      }
+    ],
+    "highMeans": "A high transferrin saturation can reflect that more iron than usual is circulating, which may be seen in hereditary hemochromatosis or excessive iron intake.",
+    "lowMeans": "A low transferrin saturation may indicate that iron supply to tissues is insufficient, which can accompany iron deficiency or chronic inflammation.",
+    "factors": [
+      "Iron stores and dietary intake",
+      "Inflammatory status (affects serum iron)",
+      "Genetic iron-loading conditions",
+      "Liver function",
+      "Recent blood transfusion or iron supplementation"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Transferrin",
+    "panel": "iron",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Serum Transferrin", "Siderophilin", "Iron Transport Protein", "Tf"],
+    "layTerm": "iron transport protein",
+    "whatItIs": "The main blood protein responsible for binding and safely transporting iron from absorption sites to cells that need it.",
+    "whyTested": "It is assessed to evaluate the body's iron transport capacity and to provide context for interpreting serum iron and TIBC values.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 200–360 mg/dL — reference intervals vary by laboratory",
+    "primarySource": {
+      "body": "American Board of Internal Medicine",
+      "detail": "ABIM Laboratory Test Reference Ranges",
+      "year": "2023"
+    },
+    "extraSources": [
+      {
+        "body": "British Society for Haematology",
+        "detail": "BSH Guidelines for the Management of Iron Deficiency in Adults",
+        "year": "2021"
+      }
+    ],
+    "highMeans": "Elevated transferrin levels often reflect the body's attempt to increase iron-carrying capacity in response to low iron stores.",
+    "lowMeans": "Low transferrin can be seen in chronic inflammation, liver disease, or malnutrition, all of which reduce the liver's ability to produce this protein.",
+    "factors": [
+      "Iron stores (low iron raises transferrin production)",
+      "Liver synthetic function",
+      "Nutritional protein status",
+      "Chronic inflammatory disease",
+      "Pregnancy (can raise transferrin)"
+    ],
+    "indiaContext": ""
+  }
+]

@@ -13,12 +13,19 @@
     "account": "Account",
     "settings": "Settings",
     "signOut": "Sign out",
-    "analyzeCta": "Analyze a report (free)"
+    "analyzeCta": "Analyze a report (free)",
+    "learn": "Learn",
+    "allArticles": "All articles",
+    "parameters": "Parameters",
+    "pregnancyTests": "Pregnancy tests",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",
     "product": "Product",
     "legal": "Legal",
+    "learn": "Learn",
     "linkHowItWorks": "How it works",
     "linkPricing": "Pricing",
     "linkSecurity": "Security",
@@ -27,7 +34,26 @@
     "linkDisclaimer": "Disclaimer",
     "linkCookies": "Cookies",
     "linkRefunds": "Refunds",
+    "linkPrivacyFirst": "Privacy & ChatGPT",
+    "linkAllArticles": "All articles",
+    "linkParameters": "Parameters",
+    "linkPanels": "Panels",
+    "linkPregnancy": "Pregnancy tests",
     "rightsReserved": "All rights reserved."
+  },
+  "search": {
+    "placeholder": "Search tests, e.g. Hb, sugar, TSH…",
+    "label": "Search lab tests and articles",
+    "open": "Search",
+    "noResults": "No matches. Try a test name or abbreviation.",
+    "popular": "Popular tests",
+    "resultsFor": "Results for “{q}”",
+    "prompt": "Search for a lab test, panel, or article.",
+    "allParameters": "Browse all parameters",
+    "groupParameters": "Parameters",
+    "groupPanels": "Panels",
+    "groupArticles": "Articles",
+    "groupPages": "Pages"
   },
   "disclaimer": {
     "inline": "Informational only — not medical advice.",

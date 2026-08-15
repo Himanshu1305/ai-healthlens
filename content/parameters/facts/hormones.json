@@ -1,0 +1,478 @@
+[
+  {
+    "canonical": "Total Testosterone",
+    "panel": "hormones",
+    "unit": "ng/dL",
+    "sampleType": "blood",
+    "aka": ["Testosterone total", "T", "Serum testosterone", "Total T"],
+    "layTerm": "Total testosterone level",
+    "whatItIs": "Total testosterone measures the combined amount of testosterone bound to proteins and the small free fraction circulating in the blood.",
+    "whyTested": "It is measured to evaluate symptoms such as changes in energy, muscle mass, libido, or reproductive function in both men and women.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Men: 300–1000 ng/dL; Women: 15–70 ng/dL (varies by age and lab)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Testosterone Therapy in Men with Hypogonadism: An Endocrine Society Clinical Practice Guideline",
+      "year": 2018
+    },
+    "extraSources": [
+      { "body": "AACE", "detail": "American Association of Clinical Endocrinologists guidelines on male hypogonadism", "year": 2016 }
+    ],
+    "highMeans": "Levels above the typical reference range may be associated with certain adrenal or gonadal conditions, or use of exogenous androgens.",
+    "lowMeans": "Levels below the typical reference range may be associated with fatigue, reduced libido, or changes in muscle and bone density.",
+    "factors": ["Age (declines with age in men)", "Time of day (highest in early morning)", "Acute illness or stress", "Body weight and adiposity", "Medications such as opioids or corticosteroids"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Free Testosterone",
+    "panel": "hormones",
+    "unit": "pg/mL",
+    "sampleType": "blood",
+    "aka": ["Free T", "Unbound testosterone", "Direct free testosterone", "FT"],
+    "layTerm": "Active testosterone level",
+    "whatItIs": "Free testosterone is the small fraction of testosterone not bound to proteins and therefore biologically active at the cellular level.",
+    "whyTested": "It is measured when total testosterone results do not fully explain symptoms, particularly in people with altered protein-binding conditions.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Men: 5–21 pg/mL; Women: 0.1–6.4 pg/mL (age-dependent; calculated or equilibrium dialysis methods vary)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Testosterone Therapy in Men with Hypogonadism: An Endocrine Society Clinical Practice Guideline",
+      "year": 2018
+    },
+    "extraSources": [],
+    "highMeans": "Elevated free testosterone may be associated with excess androgen production or reduced protein-binding capacity.",
+    "lowMeans": "Low free testosterone, even with normal total levels, may be associated with androgen-deficiency symptoms in some individuals.",
+    "factors": ["SHBG concentration (inversely affects free fraction)", "Age", "Body mass index", "Assay method used (calculated vs. dialysis)", "Time of day of blood draw"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Estradiol (E2)",
+    "panel": "hormones",
+    "unit": "pg/mL",
+    "sampleType": "blood",
+    "aka": ["E2", "17-beta estradiol", "Oestradiol", "Estradiol"],
+    "layTerm": "Primary estrogen level",
+    "whatItIs": "Estradiol is the most potent naturally occurring estrogen, produced mainly by the ovaries in women and in smaller amounts by the testes and adrenal glands.",
+    "whyTested": "It is measured to evaluate ovarian function, menstrual irregularities, menopausal status, and fertility potential.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women (follicular): 12–166 pg/mL; Women (mid-cycle peak): up to ~400 pg/mL; Women (luteal): 43–211 pg/mL; Postmenopausal women: <10–20 pg/mL; Men: 10–40 pg/mL",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Menopause Hormone Therapy Position Statement and related clinical guidelines",
+      "year": 2015
+    },
+    "extraSources": [
+      { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists Committee Opinion on Hormone Replacement", "year": 2022 }
+    ],
+    "highMeans": "Elevated estradiol may be associated with ovarian cysts, certain tumors, or exogenous estrogen use.",
+    "lowMeans": "Low estradiol may be associated with menopause, premature ovarian insufficiency, or hypothalamic suppression.",
+    "factors": ["Menstrual cycle phase", "Menopausal status", "Exogenous hormone use", "Body weight", "Liver function affecting estrogen metabolism"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Progesterone",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["P4", "Serum progesterone", "Progestogen", "17-alpha hydroxyprogesterone precursor"],
+    "layTerm": "Pregnancy-support hormone level",
+    "whatItIs": "Progesterone is a steroid hormone produced mainly by the corpus luteum after ovulation and by the placenta during pregnancy.",
+    "whyTested": "It is measured to confirm ovulation, evaluate luteal phase adequacy, and monitor early pregnancy.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Follicular phase: 0.1–0.9 ng/mL; Luteal phase: 1.8–24 ng/mL; Pregnancy (first trimester): 11–90 ng/mL; Postmenopausal: <0.1–0.3 ng/mL; Men: 0.3–1.2 ng/mL",
+    "primarySource": {
+      "body": "American Society for Reproductive Medicine",
+      "detail": "ASRM Practice Committee Opinion on evaluation of the luteal phase",
+      "year": 2021
+    },
+    "extraSources": [],
+    "highMeans": "Elevated progesterone outside of expected phases may be associated with certain adrenal conditions or luteal cysts.",
+    "lowMeans": "Low progesterone in the luteal phase may be associated with insufficient ovulation or difficulty sustaining early pregnancy.",
+    "factors": ["Menstrual cycle phase (critical)", "Pregnancy status", "Time of day", "Exogenous progestogen use", "Adrenal function"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "LH",
+    "panel": "hormones",
+    "unit": "mIU/mL",
+    "sampleType": "blood",
+    "aka": ["Luteinizing hormone", "Lutropin", "Interstitial cell-stimulating hormone", "ICSH"],
+    "layTerm": "Ovulation trigger hormone",
+    "whatItIs": "Luteinizing hormone is a pituitary glycoprotein that triggers ovulation in women and stimulates testosterone production in men.",
+    "whyTested": "It is measured to evaluate pituitary-gonadal axis function, menstrual irregularities, fertility potential, and timing of ovulation.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women (follicular): 1.9–12.5 mIU/mL; Women (mid-cycle peak): 8.7–76.3 mIU/mL; Women (luteal): 0.5–16.9 mIU/mL; Postmenopausal women: 10–54 mIU/mL; Men: 1.5–9.3 mIU/mL",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Guidelines on evaluation of female infertility and reproductive endocrinology",
+      "year": 2017
+    },
+    "extraSources": [],
+    "highMeans": "Elevated LH may be associated with primary gonadal insufficiency, polycystic ovary syndrome, or menopause.",
+    "lowMeans": "Low LH may be associated with pituitary or hypothalamic dysfunction affecting reproductive signaling.",
+    "factors": ["Menstrual cycle phase (surges at mid-cycle)", "Age and menopausal status", "Pulsatile secretion (single sample may not reflect mean)", "Exogenous hormone use", "Stress and nutritional status"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "FSH",
+    "panel": "hormones",
+    "unit": "mIU/mL",
+    "sampleType": "blood",
+    "aka": ["Follicle-stimulating hormone", "Follitropin", "FSH"],
+    "layTerm": "Egg-development hormone",
+    "whatItIs": "Follicle-stimulating hormone is a pituitary glycoprotein that stimulates follicle development in the ovaries and sperm production in the testes.",
+    "whyTested": "It is measured to evaluate ovarian reserve, fertility potential, pituitary function, and menopausal transition.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women (early follicular, day 2–3): 3.5–12.5 mIU/mL; Women (mid-cycle): 4.7–22.5 mIU/mL; Postmenopausal women: 25–135 mIU/mL; Men: 1.5–12.4 mIU/mL",
+    "primarySource": {
+      "body": "American Society for Reproductive Medicine",
+      "detail": "ASRM Practice Committee Opinion on ovarian reserve testing",
+      "year": 2020
+    },
+    "extraSources": [
+      { "body": "Endocrine Society", "detail": "Clinical practice guideline on primary ovarian insufficiency", "year": 2016 }
+    ],
+    "highMeans": "Elevated FSH, especially on cycle day 3, may be associated with diminished ovarian reserve or primary gonadal failure.",
+    "lowMeans": "Low FSH may be associated with pituitary or hypothalamic conditions that reduce gonadotropin secretion.",
+    "factors": ["Menstrual cycle phase (must specify day for women)", "Age", "Exogenous hormone use (including oral contraceptives)", "Nutritional status", "Pituitary function"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Prolactin",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["PRL", "Lactotropin", "Luteotropic hormone", "LTH"],
+    "layTerm": "Milk-production hormone",
+    "whatItIs": "Prolactin is a pituitary hormone that stimulates milk production after childbirth and also plays roles in immune function and metabolism.",
+    "whyTested": "It is measured to evaluate galactorrhea, menstrual irregularities, infertility, and potential pituitary conditions.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Non-pregnant women: 2–29 ng/mL; Men: 2–18 ng/mL; Pregnancy: up to 300 ng/mL (increases through gestation)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Diagnosis and treatment of hyperprolactinemia: An Endocrine Society Clinical Practice Guideline",
+      "year": 2011
+    },
+    "extraSources": [],
+    "highMeans": "Elevated prolactin may be associated with pituitary adenomas, certain medications, hypothyroidism, or physiological triggers such as stress and recent feeding.",
+    "lowMeans": "Low prolactin is generally not clinically significant but may be seen after certain pituitary conditions.",
+    "factors": ["Time of day (highest during sleep)", "Recent nipple stimulation or sexual activity", "Psychological stress at time of blood draw", "Medications (antipsychotics, antiemetics, antidepressants)", "Pregnancy and breastfeeding status"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Cortisol",
+    "panel": "hormones",
+    "unit": "µg/dL",
+    "sampleType": "blood",
+    "aka": ["Hydrocortisone", "Serum cortisol", "Total cortisol", "Stress hormone"],
+    "layTerm": "Stress hormone level",
+    "whatItIs": "Cortisol is a glucocorticoid produced by the adrenal cortex that regulates metabolism, immune response, blood pressure, and the body's stress reaction.",
+    "whyTested": "It is measured to evaluate adrenal gland function and to investigate symptoms related to excess or insufficient cortisol production.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Morning (8 AM): 6–23 µg/dL; Afternoon (4 PM): 2–12 µg/dL; Evening: 1–8 µg/dL (strong diurnal variation)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "The Diagnosis of Cushing's Syndrome: An Endocrine Society Clinical Practice Guideline",
+      "year": 2008
+    },
+    "extraSources": [
+      { "body": "AACE", "detail": "AACE Adrenal Incidentaloma Disease State Clinical Review", "year": 2017 }
+    ],
+    "highMeans": "Elevated cortisol may be associated with excess adrenal activity, physical or emotional stress, or exogenous glucocorticoid use.",
+    "lowMeans": "Low cortisol may be associated with adrenal insufficiency or suppression of the hypothalamic-pituitary-adrenal axis.",
+    "factors": ["Time of day (critical: must note morning vs. afternoon draw)", "Acute stress, illness, or surgery", "Exogenous corticosteroid use", "Sleep deprivation", "Obesity"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "DHEA-S",
+    "panel": "hormones",
+    "unit": "µg/dL",
+    "sampleType": "blood",
+    "aka": ["Dehydroepiandrosterone sulfate", "DHEAS", "Adrenal androgen", "DHEA sulfate"],
+    "layTerm": "Adrenal androgen level",
+    "whatItIs": "DHEA-S is the sulfated form of DHEA, an androgen precursor produced almost exclusively by the adrenal cortex.",
+    "whyTested": "It is measured to assess adrenal androgen output and investigate excess androgen symptoms such as hirsutism or acne.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women (18–29 yrs): 44–332 µg/dL; Women (30–39 yrs): 31–228 µg/dL; Men (18–29 yrs): 280–640 µg/dL; Men (30–39 yrs): 120–520 µg/dL; declines significantly with age",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Endocrine Society clinical reference ranges for adrenal androgens",
+      "year": 2019
+    },
+    "extraSources": [],
+    "highMeans": "Elevated DHEA-S may be associated with adrenal overactivity, certain adrenal tumors, or congenital adrenal hyperplasia.",
+    "lowMeans": "Low DHEA-S is common with aging (adrenopause) and may be seen with adrenal insufficiency or hypopituitarism.",
+    "factors": ["Age (peaks in early adulthood, declines thereafter)", "Sex", "Adrenal gland function", "Exogenous corticosteroid use", "Insulin resistance"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "PSA",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Prostate-specific antigen", "Total PSA", "tPSA", "Serum PSA"],
+    "layTerm": "Prostate protein marker",
+    "whatItIs": "PSA is a protein produced by prostate gland cells and is normally present at low levels in blood; it can be elevated by various prostate conditions.",
+    "whyTested": "It is measured when there are concerns about prostate health and is discussed with a doctor alongside symptoms and other assessments.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "General reference (men): <4.0 ng/mL; age-adjusted references also used (e.g., men 40–49 yrs: <2.5 ng/mL; men 70–79 yrs: <6.5 ng/mL)",
+    "primarySource": {
+      "body": "American Urological Association",
+      "detail": "AUA PSA Testing Best Practice Statement and Early Detection of Prostate Cancer Guidelines",
+      "year": 2023
+    },
+    "extraSources": [
+      { "body": "European Association of Urology", "detail": "EAU Guidelines on Prostate Cancer", "year": 2023 }
+    ],
+    "highMeans": "PSA can be elevated due to benign prostate enlargement, prostatitis, recent physical activity, or other prostate conditions, and the result is discussed with a doctor.",
+    "lowMeans": "PSA within or below the reference range reflects typical prostate protein secretion, though interpretation depends on individual context.",
+    "factors": ["Age (PSA tends to rise with age)", "Prostate size", "Recent ejaculation (within 48 hours)", "Urinary tract infection or prostatitis", "Certain medications including 5-alpha reductase inhibitors (lower PSA)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "AMH",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Anti-Müllerian hormone", "Müllerian-inhibiting substance", "MIS", "Anti-Mullerian hormone"],
+    "layTerm": "Ovarian reserve marker",
+    "whatItIs": "AMH is a glycoprotein produced by small ovarian follicles and is used as an indirect indicator of the remaining pool of eggs.",
+    "whyTested": "It is measured to estimate ovarian reserve, assess fertility potential, and guide decisions in assisted reproductive technology.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women (25–34 yrs): 1.0–6.8 ng/mL; Women (35–40 yrs): 0.5–4.5 ng/mL; Women (>40 yrs): <1.0 ng/mL (varies by assay and lab); Men: 0.7–19 ng/mL (age-dependent)",
+    "primarySource": {
+      "body": "American Society for Reproductive Medicine",
+      "detail": "ASRM Practice Committee Opinion on ovarian reserve testing to predict response in assisted reproduction",
+      "year": 2020
+    },
+    "extraSources": [],
+    "highMeans": "Elevated AMH may be associated with polycystic ovary syndrome or a larger-than-typical follicle pool.",
+    "lowMeans": "Low AMH may be associated with diminished ovarian reserve, though it does not definitively predict fertility outcomes.",
+    "factors": ["Age (declines with age)", "Oral contraceptive use (can transiently lower values)", "Assay method (generation of assay affects absolute values)", "Ethnicity (some data suggest variation)", "Chemotherapy or ovarian surgery history"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Beta-hCG",
+    "panel": "hormones",
+    "unit": "mIU/mL",
+    "sampleType": "blood",
+    "aka": ["Beta human chorionic gonadotropin", "β-hCG", "Quantitative hCG", "Serum hCG", "Pregnancy hormone"],
+    "layTerm": "Pregnancy hormone level",
+    "whatItIs": "Beta-hCG is the beta subunit of human chorionic gonadotropin, a hormone produced by placental cells shortly after fertilization.",
+    "whyTested": "It is measured to evaluate pregnancy status, monitor pregnancy progression, and investigate certain germ cell conditions.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Non-pregnant women/men: <5 mIU/mL; Early pregnancy: rises rapidly from ~5 mIU/mL at implantation to 100,000+ mIU/mL by 10 weeks; first trimester peak: 20,000–200,000 mIU/mL",
+    "primarySource": {
+      "body": "ACOG",
+      "detail": "American College of Obstetricians and Gynecologists Practice Bulletin on early pregnancy loss",
+      "year": 2018
+    },
+    "extraSources": [],
+    "highMeans": "Very high beta-hCG can be associated with multiple gestation, molar pregnancy, or certain germ cell conditions.",
+    "lowMeans": "Lower-than-expected beta-hCG for gestational age may be associated with abnormal pregnancy location or early pregnancy complications.",
+    "factors": ["Gestational age in pregnancy (doubles approximately every 48–72 hours in early pregnancy)", "Multiple gestation", "Timing of blood draw relative to last menstrual period", "Laboratory assay methodology", "Certain germ cell tumors (can elevate in non-pregnant individuals)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "SHBG",
+    "panel": "hormones",
+    "unit": "nmol/L",
+    "sampleType": "blood",
+    "aka": ["Sex hormone-binding globulin", "Sex steroid-binding globulin", "Testosterone-estrogen binding globulin", "TEBG"],
+    "layTerm": "Sex hormone carrier protein",
+    "whatItIs": "SHBG is a glycoprotein produced mainly by the liver that binds testosterone and estradiol, regulating their availability to tissues.",
+    "whyTested": "It is measured to help interpret testosterone and estrogen levels, particularly when clinical symptoms do not match total hormone results.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women: 18–144 nmol/L; Men: 10–57 nmol/L (ranges are age-dependent and vary by lab)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Endocrine Society Clinical Practice Guideline on androgen measurement and SHBG",
+      "year": 2018
+    },
+    "extraSources": [],
+    "highMeans": "Elevated SHBG binds more sex hormones, potentially reducing the active free fraction available to tissues.",
+    "lowMeans": "Low SHBG results in a higher free fraction of sex hormones and is associated with obesity, insulin resistance, and hypothyroidism.",
+    "factors": ["Oral estrogen use (raises SHBG)", "Obesity and insulin resistance (lower SHBG)", "Thyroid status", "Liver function (primary production site)", "Aging (SHBG tends to rise with age in men)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "17-OH Progesterone",
+    "panel": "hormones",
+    "unit": "ng/dL",
+    "sampleType": "blood",
+    "aka": ["17-Hydroxyprogesterone", "17-OHP", "17-alpha hydroxyprogesterone", "17OHP"],
+    "layTerm": "Adrenal steroid precursor level",
+    "whatItIs": "17-OH Progesterone is an intermediate steroid produced in the adrenal glands and gonads during cortisol synthesis.",
+    "whyTested": "It is measured to investigate excess androgen symptoms and to evaluate adrenal steroidogenesis enzyme pathways.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Women (follicular): 15–70 ng/dL; Women (luteal): 35–290 ng/dL; Men: 27–199 ng/dL; Children (prepubertal): <100 ng/dL (varies by sex and Tanner stage)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Congenital Adrenal Hyperplasia Due to Steroid 21-Hydroxylase Deficiency: An Endocrine Society Clinical Practice Guideline",
+      "year": 2018
+    },
+    "extraSources": [],
+    "highMeans": "Elevated 17-OH progesterone may be associated with reduced activity of adrenal enzymes involved in cortisol synthesis.",
+    "lowMeans": "Low values are generally within the expected reference range and do not typically carry clinical significance.",
+    "factors": ["Menstrual cycle phase in women", "Time of day (morning levels are highest)", "Age and pubertal stage", "Congenital enzyme variants", "Acute illness or stress (ACTH stimulation raises levels)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Aldosterone",
+    "panel": "hormones",
+    "unit": "ng/dL",
+    "sampleType": "blood",
+    "aka": ["Serum aldosterone", "Plasma aldosterone", "Mineralocorticoid", "Electrocortin"],
+    "layTerm": "Salt-balance hormone level",
+    "whatItIs": "Aldosterone is a mineralocorticoid hormone produced by the adrenal cortex that regulates sodium and potassium balance and blood pressure.",
+    "whyTested": "It is measured alongside renin to evaluate blood pressure dysregulation and adrenal gland function.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Upright position: 7–30 ng/dL; Supine position: 3–16 ng/dL (varies significantly with posture, salt intake, and lab)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "The Management of Primary Aldosteronism: Case Detection, Diagnosis, and Treatment: An Endocrine Society Clinical Practice Guideline",
+      "year": 2016
+    },
+    "extraSources": [],
+    "highMeans": "Elevated aldosterone may be associated with excess adrenal mineralocorticoid production affecting sodium retention and potassium excretion.",
+    "lowMeans": "Low aldosterone may be associated with adrenal insufficiency or hypoaldosteronism affecting electrolyte balance.",
+    "factors": ["Body posture at time of draw (upright vs. supine)", "Dietary sodium intake", "Potassium levels", "Medications (ACE inhibitors, diuretics, NSAIDs)", "Time of day"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Renin",
+    "panel": "hormones",
+    "unit": "ng/mL/hr",
+    "sampleType": "blood",
+    "aka": ["Plasma renin activity", "PRA", "Direct renin concentration", "DRC"],
+    "layTerm": "Blood pressure enzyme level",
+    "whatItIs": "Renin is an enzyme released by the kidneys that initiates the renin-angiotensin-aldosterone cascade, playing a central role in blood pressure regulation.",
+    "whyTested": "It is measured alongside aldosterone to evaluate the cause of blood pressure abnormalities and to assess the aldosterone-to-renin ratio.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Plasma renin activity upright: 0.5–4.0 ng/mL/hr; Supine: 0.2–1.6 ng/mL/hr (varies by sodium status, posture, and lab)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "The Management of Primary Aldosteronism: An Endocrine Society Clinical Practice Guideline",
+      "year": 2016
+    },
+    "extraSources": [],
+    "highMeans": "Elevated renin may be associated with reduced kidney perfusion, dehydration, or certain conditions affecting blood pressure regulation.",
+    "lowMeans": "Suppressed renin, particularly when combined with elevated aldosterone, may be associated with primary adrenal overproduction of mineralocorticoids.",
+    "factors": ["Body posture (upright raises renin)", "Dietary sodium intake", "Medications (beta-blockers suppress renin; diuretics raise it)", "Time of day", "Renal function"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "ACTH",
+    "panel": "hormones",
+    "unit": "pg/mL",
+    "sampleType": "blood",
+    "aka": ["Adrenocorticotropic hormone", "Corticotropin", "Adrenocorticotropin", "Corticotrophin"],
+    "layTerm": "Adrenal-stimulating hormone level",
+    "whatItIs": "ACTH is a pituitary hormone that stimulates the adrenal cortex to produce cortisol and other glucocorticoids.",
+    "whyTested": "It is measured alongside cortisol to differentiate pituitary from adrenal sources of cortisol dysregulation.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Morning (8 AM): 7–63 pg/mL (varies by lab; afternoon values are lower due to diurnal rhythm)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Diagnosis of Adrenal Insufficiency: Endocrine Society Clinical Practice Guideline",
+      "year": 2016
+    },
+    "extraSources": [],
+    "highMeans": "Elevated ACTH may be associated with primary adrenal insufficiency or ectopic ACTH-producing sources.",
+    "lowMeans": "Suppressed ACTH with elevated cortisol may be associated with adrenal autonomous cortisol production or exogenous glucocorticoid use.",
+    "factors": ["Time of day (peaks in early morning)", "Acute physical or emotional stress", "Exogenous corticosteroid use (suppresses ACTH)", "Sample handling (ACTH degrades rapidly; requires cold transport)", "Sleep-wake cycle"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Growth Hormone",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["GH", "Somatotropin", "Human growth hormone", "hGH"],
+    "layTerm": "Growth hormone level",
+    "whatItIs": "Growth hormone is a pituitary peptide that promotes tissue growth, protein synthesis, fat metabolism, and glucose regulation throughout life.",
+    "whyTested": "It is measured to evaluate pituitary function and to investigate symptoms of excess or deficiency of growth hormone.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Basal random levels: <1 ng/mL in adults (GH is pulsatile; stimulation or suppression tests are preferred for clinical evaluation); Children have higher random levels",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Evaluation and Treatment of Adult Growth Hormone Deficiency: An Endocrine Society Clinical Practice Guideline",
+      "year": 2011
+    },
+    "extraSources": [
+      { "body": "Growth Hormone Research Society", "detail": "Consensus statement on the diagnosis and treatment of adults with GH deficiency", "year": 2018 }
+    ],
+    "highMeans": "Elevated growth hormone may be associated with excess pituitary secretion or certain non-pituitary GH-secreting conditions.",
+    "lowMeans": "Low or undetectable random GH is common in healthy adults due to pulsatile secretion and does not alone indicate deficiency.",
+    "factors": ["Pulsatile secretion (single random measurement has limited value)", "Sleep stage (peaks during slow-wave sleep)", "Exercise (raises GH acutely)", "Blood glucose level (suppresses GH)", "Age and sex (women typically have higher random levels)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "IGF-1",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Insulin-like growth factor 1", "Somatomedin C", "IGF1", "SM-C"],
+    "layTerm": "Growth factor level",
+    "whatItIs": "IGF-1 is a liver-derived peptide whose production is stimulated by growth hormone and mediates many of GH's growth-promoting effects.",
+    "whyTested": "It is measured as a stable surrogate for growth hormone secretion, since IGF-1 has minimal diurnal variation compared to GH.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Strongly age- and sex-dependent; Adults (20–30 yrs): approximately 115–355 ng/mL; Adults (>60 yrs): approximately 55–205 ng/mL; children's ranges vary by pubertal stage",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Acromegaly: An Endocrine Society Clinical Practice Guideline",
+      "year": 2014
+    },
+    "extraSources": [
+      { "body": "Growth Hormone Research Society", "detail": "Consensus guidelines for the diagnosis and treatment of growth hormone deficiency", "year": 2018 }
+    ],
+    "highMeans": "Elevated IGF-1 may be associated with excess growth hormone production and its metabolic consequences.",
+    "lowMeans": "Low IGF-1 may be associated with growth hormone deficiency, malnutrition, liver disease, or hypothyroidism.",
+    "factors": ["Age (peaks in adolescence, declines with age)", "Nutritional status (falls with malnutrition)", "Liver function (liver is primary production site)", "Thyroid status", "Exogenous GH or IGF-1 administration"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Parathyroid Hormone (PTH)",
+    "panel": "hormones",
+    "unit": "pg/mL",
+    "sampleType": "blood",
+    "aka": ["PTH", "Intact PTH", "iPTH", "Parathormone", "Parathyrin"],
+    "layTerm": "Calcium-regulating hormone level",
+    "whatItIs": "PTH is a hormone secreted by the parathyroid glands that raises blood calcium by acting on bone, kidneys, and indirectly on the intestine.",
+    "whyTested": "It is measured alongside calcium to evaluate calcium and phosphate balance and parathyroid gland function.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Intact PTH (adults): 15–65 pg/mL (reference ranges vary by laboratory and assay generation)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Guidelines for the Management of Asymptomatic Primary Hyperparathyroidism",
+      "year": 2022
+    },
+    "extraSources": [
+      { "body": "AACE", "detail": "AACE/ACE Disease State Clinical Review on Hyperparathyroidism", "year": 2016 }
+    ],
+    "highMeans": "Elevated PTH may be associated with excess parathyroid activity, vitamin D deficiency, or chronic kidney disease affecting calcium regulation.",
+    "lowMeans": "Low PTH in the setting of high calcium may indicate autonomous calcium sensing, while low PTH with low calcium may suggest parathyroid insufficiency.",
+    "factors": ["Serum calcium level (inverse relationship; low calcium raises PTH)", "Vitamin D status", "Kidney function", "Magnesium levels", "Time of day (mild diurnal variation)"],
+    "indiaContext": ""
+  }
+]

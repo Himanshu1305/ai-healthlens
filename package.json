@@ -4,6 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "search:index": "tsx scripts/build-search-index.ts",
+    "prebuild": "tsx scripts/build-search-index.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
@@ -12,9 +14,10 @@
     "test:e2e": "playwright test",
     "verify:pii": "tsx scripts/verify-pii.ts",
     "verify:content": "tsx scripts/verify-content.ts",
+    "verify:seo": "tsx scripts/verify-seo.ts",
     "verify:rls": "tsx scripts/verify-rls.ts",
     "seed:dictionary": "tsx scripts/seed-dictionary.ts",
-    "cf:build": "opennextjs-cloudflare build",
+    "cf:build": "tsx scripts/build-search-index.ts && opennextjs-cloudflare build",
     "cf:deploy": "opennextjs-cloudflare deploy"
   },
   "dependencies": {

@@ -1,0 +1,484 @@
+[
+  {
+    "canonical": "Total Bilirubin",
+    "panel": "liver",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["T. Bili", "TBil", "Total Bili", "Serum Total Bilirubin"],
+    "layTerm": "liver pigment test",
+    "whatItIs": "Total bilirubin is the combined measure of all bilirubin in the blood, a yellow pigment produced when red blood cells break down.",
+    "whyTested": "It is checked to assess how well the liver is processing and clearing bilirubin from the bloodstream.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.2–1.2 mg/dL",
+    "primarySource": {
+      "body": "American Association for the Study of Liver Diseases (AASLD)",
+      "detail": "Practice Guidelines on Evaluation of Liver Chemistry Tests",
+      "year": 2023
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory", "year": 2010 }
+    ],
+    "highMeans": "Elevated total bilirubin may suggest the liver is not clearing bilirubin efficiently or that red blood cell breakdown is increased.",
+    "lowMeans": "Very low total bilirubin is generally not considered clinically significant.",
+    "factors": ["Red blood cell turnover rate", "Liver processing capacity", "Bile duct patency", "Hydration status", "Fasting before sample collection"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Direct Bilirubin",
+    "panel": "liver",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Conjugated Bilirubin", "D. Bili", "Direct Bili", "DBil"],
+    "layTerm": "processed liver pigment",
+    "whatItIs": "Direct bilirubin is the water-soluble form of bilirubin that has been processed (conjugated) by the liver and is ready for excretion into bile.",
+    "whyTested": "It is checked to help distinguish whether elevated bilirubin originates from a liver or bile duct issue.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.0–0.3 mg/dL",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidelines on Evaluation of Liver Chemistry Tests",
+      "year": 2023
+    },
+    "extraSources": [],
+    "highMeans": "A raised direct bilirubin level may reflect a problem with bile flow out of the liver or bile ducts.",
+    "lowMeans": "Low direct bilirubin is typical and generally not a concern.",
+    "factors": ["Bile duct patency", "Liver cell function", "Certain medications", "Fasting duration before the test", "Hemolysis during sample collection"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Indirect Bilirubin",
+    "panel": "liver",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Unconjugated Bilirubin", "I. Bili", "Indirect Bili", "IBil"],
+    "layTerm": "unprocessed liver pigment",
+    "whatItIs": "Indirect bilirubin is the unprocessed form of bilirubin circulating in the blood before the liver converts it into the water-soluble form.",
+    "whyTested": "It is assessed to look for increased red blood cell breakdown or reduced liver uptake of bilirubin.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.1–1.0 mg/dL",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidelines on Evaluation of Liver Chemistry Tests",
+      "year": 2023
+    },
+    "extraSources": [],
+    "highMeans": "Elevated indirect bilirubin may suggest increased red blood cell destruction or a reduced ability of the liver to take up bilirubin.",
+    "lowMeans": "Low indirect bilirubin is generally considered unremarkable.",
+    "factors": ["Rate of red blood cell breakdown", "Genetic variants affecting bilirubin metabolism (e.g. Gilbert syndrome)", "Liver cell uptake efficiency", "Certain medications", "Prolonged fasting"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "ALT (SGPT)",
+    "panel": "liver",
+    "unit": "U/L",
+    "sampleType": "blood",
+    "aka": ["SGPT", "Alanine Aminotransferase", "ALT/SGPT", "Alanine Transaminase", "GPT"],
+    "layTerm": "liver enzyme test",
+    "whatItIs": "ALT is an enzyme found primarily in liver cells that enters the bloodstream when liver cells are damaged.",
+    "whyTested": "It is checked to assess liver cell health and look for possible liver cell injury.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "7–56 U/L (males); 7–45 U/L (females)",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+      "year": 2023
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "A high ALT level may reflect injury or inflammation in liver cells.",
+    "lowMeans": "Very low ALT is usually not a concern and may be seen in normal healthy individuals.",
+    "factors": ["Body mass index", "Alcohol intake", "Strenuous physical exercise", "Certain medications and supplements", "Time of day of sample collection"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "AST (SGOT)",
+    "panel": "liver",
+    "unit": "U/L",
+    "sampleType": "blood",
+    "aka": ["SGOT", "Aspartate Aminotransferase", "AST/SGOT", "Aspartate Transaminase", "GOT"],
+    "layTerm": "liver and heart enzyme test",
+    "whatItIs": "AST is an enzyme present in liver, heart, muscle, and kidney cells that is released into the bloodstream when these tissues are damaged.",
+    "whyTested": "It is checked alongside ALT to assess liver health and look for possible cell damage in the liver or other tissues.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "10–40 U/L",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+      "year": 2023
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "Elevated AST may reflect injury to liver cells, heart muscle, or skeletal muscle.",
+    "lowMeans": "Low AST is generally not clinically significant.",
+    "factors": ["Recent strenuous exercise", "Alcohol consumption", "Certain medications", "Muscle injury or surgery", "Hemolysis in the blood sample"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Alkaline Phosphatase (ALP)",
+    "panel": "liver",
+    "unit": "U/L",
+    "sampleType": "blood",
+    "aka": ["ALP", "Alk Phos", "Alkaline Phosphatase", "ALKP"],
+    "layTerm": "bone and liver enzyme test",
+    "whatItIs": "Alkaline phosphatase is an enzyme found in the liver, bile ducts, bone, and other tissues; its blood level reflects the activity of these tissues.",
+    "whyTested": "It is assessed to look for possible bile duct issues or conditions affecting the liver or bones.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "44–147 U/L (adults)",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+      "year": 2023
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "A high ALP may reflect bile duct obstruction, liver inflammation, or increased bone cell activity.",
+    "lowMeans": "Low ALP can sometimes be associated with certain nutritional deficiencies or thyroid conditions.",
+    "factors": ["Age and growth phase (naturally higher in children and adolescents)", "Pregnancy", "Recent meal before the test", "Bone metabolism status", "Certain medications"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "GGT",
+    "panel": "liver",
+    "unit": "U/L",
+    "sampleType": "blood",
+    "aka": ["Gamma-Glutamyl Transferase", "Gamma-GT", "Gamma-Glutamyl Transpeptidase", "GGTP", "gGT"],
+    "layTerm": "liver enzyme test",
+    "whatItIs": "GGT is an enzyme found mainly in the liver and bile ducts whose blood level rises when these structures are under stress.",
+    "whyTested": "It is checked to assess liver and bile duct function and to interpret elevated ALP results.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "9–48 U/L (males); 9–32 U/L (females)",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+      "year": 2023
+    },
+    "extraSources": [],
+    "highMeans": "Elevated GGT may reflect liver cell stress, bile duct irritation, or alcohol use.",
+    "lowMeans": "Low GGT is generally not a concern.",
+    "factors": ["Alcohol consumption", "Certain medications (e.g. anticonvulsants, statins)", "Smoking", "Obesity", "Sex (men generally have higher values)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Total Protein",
+    "panel": "liver",
+    "unit": "g/dL",
+    "sampleType": "blood",
+    "aka": ["TP", "Serum Total Protein", "Total Serum Protein"],
+    "layTerm": "blood protein level",
+    "whatItIs": "Total protein measures the combined amount of albumin and globulin proteins circulating in the blood.",
+    "whyTested": "It is checked to assess overall nutritional status and how well the liver is producing proteins.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "6.0–8.3 g/dL",
+    "primarySource": {
+      "body": "CLSI",
+      "detail": "EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+      "year": 2010
+    },
+    "extraSources": [
+      { "body": "AASLD", "detail": "Practice Guidance on Evaluation of Hepatic Function Tests", "year": 2023 }
+    ],
+    "highMeans": "High total protein can reflect increased globulin production or dehydration.",
+    "lowMeans": "Low total protein may suggest reduced liver production of proteins or inadequate protein intake.",
+    "factors": ["Nutritional status", "Hydration level", "Liver synthetic function", "Immune system activity", "Posture at the time of blood draw"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Albumin",
+    "panel": "liver",
+    "unit": "g/dL",
+    "sampleType": "blood",
+    "aka": ["Serum Albumin", "Alb", "S. Albumin"],
+    "layTerm": "main blood protein test",
+    "whatItIs": "Albumin is the most abundant protein in the blood, made exclusively by the liver, and helps maintain fluid balance and transport substances.",
+    "whyTested": "It is assessed to look for reduced liver protein-making capacity or poor nutritional protein status.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "3.5–5.0 g/dL",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+      "year": 2023
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "High albumin is most often associated with dehydration rather than a disease process.",
+    "lowMeans": "Low albumin may reflect reduced liver synthesis, poor nutritional protein intake, or significant protein loss from the body.",
+    "factors": ["Dietary protein intake", "Liver synthetic capacity", "Hydration level", "Inflammatory states (CRP can suppress albumin)", "Age"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Globulin",
+    "panel": "liver",
+    "unit": "g/dL",
+    "sampleType": "blood",
+    "aka": ["Serum Globulin", "Total Globulin", "Glob"],
+    "layTerm": "immune protein level",
+    "whatItIs": "Globulin is a group of proteins including antibodies and transport proteins, calculated as total protein minus albumin.",
+    "whyTested": "It is checked to assess immune protein levels and help interpret the albumin-to-globulin ratio.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "2.0–3.5 g/dL",
+    "primarySource": {
+      "body": "CLSI",
+      "detail": "EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+      "year": 2010
+    },
+    "extraSources": [],
+    "highMeans": "Elevated globulin may reflect increased immune activity or antibody production.",
+    "lowMeans": "Low globulin can sometimes be associated with reduced immune protein production.",
+    "factors": ["Immune system activity", "Inflammatory states", "Liver function", "Nutritional status", "Age"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "A/G Ratio",
+    "panel": "liver",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": ["Albumin/Globulin Ratio", "Albumin to Globulin Ratio", "A:G Ratio"],
+    "layTerm": "protein balance ratio",
+    "whatItIs": "The A/G ratio is the mathematical comparison of albumin to globulin levels and can reflect the relative balance between liver-made and immune proteins.",
+    "whyTested": "It is reviewed to assess the relationship between liver-produced and immune system-produced proteins.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "1.1–2.5",
+    "primarySource": {
+      "body": "CLSI",
+      "detail": "EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+      "year": 2010
+    },
+    "extraSources": [],
+    "highMeans": "A high A/G ratio is often not clinically significant on its own but may reflect low globulin.",
+    "lowMeans": "A low A/G ratio may reflect reduced albumin production or elevated globulin levels.",
+    "factors": ["Albumin level", "Globulin level", "Liver synthetic function", "Immune system activity", "Hydration status"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "AST/ALT Ratio",
+    "panel": "liver",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": ["De Ritis Ratio", "AST:ALT Ratio", "SGOT/SGPT Ratio"],
+    "layTerm": "liver enzyme ratio",
+    "whatItIs": "The AST/ALT ratio compares two liver enzymes and can help characterize the pattern of liver enzyme elevation.",
+    "whyTested": "It is assessed alongside individual enzyme levels to help characterize the possible source of liver enzyme elevation.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.8–1.0 (typical in healthy adults)",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+      "year": 2023
+    },
+    "extraSources": [],
+    "highMeans": "A ratio above 2 may be associated with alcohol-related liver stress or other patterns of liver cell injury.",
+    "lowMeans": "A lower ratio may reflect a different pattern of liver involvement, often seen in non-alcoholic liver conditions.",
+    "factors": ["Degree and type of liver cell injury", "Alcohol intake", "Muscle involvement", "Vitamin B6 status (can affect AST measurement)", "Degree of hepatic fibrosis"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Ammonia",
+    "panel": "liver",
+    "unit": "µmol/L",
+    "sampleType": "blood",
+    "aka": ["Blood Ammonia", "Serum Ammonia", "NH3", "Plasma Ammonia"],
+    "layTerm": "waste nitrogen level",
+    "whatItIs": "Ammonia is a nitrogen-containing waste product from protein metabolism that the liver normally converts into urea for excretion.",
+    "whyTested": "It is checked to assess how well the liver is clearing protein breakdown waste from the blood.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "11–51 µmol/L (adults)",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "Practice Guidance: Hepatic Encephalopathy in Chronic Liver Disease",
+      "year": 2022
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "Elevated ammonia in blood may reflect reduced liver capacity to convert ammonia or increased protein breakdown.",
+    "lowMeans": "Low ammonia is generally not a concern.",
+    "factors": ["Dietary protein intake", "Liver detoxification capacity", "Gut bacterial activity", "Sample handling (must be kept on ice)", "Tourniquet use during blood draw"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Creatinine",
+    "panel": "kidney",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Serum Creatinine", "SCr", "Creat", "S. Creatinine"],
+    "layTerm": "kidney waste filter test",
+    "whatItIs": "Creatinine is a waste product from muscle energy use that the kidneys filter out; its blood level reflects kidney filtering capacity.",
+    "whyTested": "It is checked to assess how effectively the kidneys are filtering waste from the blood.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.7–1.3 mg/dL (males); 0.6–1.1 mg/dL (females)",
+    "primarySource": {
+      "body": "KDIGO",
+      "detail": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "Elevated creatinine may reflect reduced kidney filtering ability or increased muscle breakdown.",
+    "lowMeans": "Low creatinine can reflect reduced muscle mass rather than a kidney problem.",
+    "factors": ["Muscle mass", "Dietary meat intake (especially red meat before the test)", "Age", "Sex", "Hydration status"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Urea",
+    "panel": "kidney",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Blood Urea", "Serum Urea", "BU", "Urea Nitrogen (as urea)"],
+    "layTerm": "protein waste test",
+    "whatItIs": "Urea is a waste product formed in the liver from protein breakdown and is excreted by the kidneys; it reflects both protein metabolism and kidney clearance.",
+    "whyTested": "It is checked to assess kidney waste-clearing function and protein breakdown rate.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "15–40 mg/dL",
+    "primarySource": {
+      "body": "KDIGO",
+      "detail": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "year": 2024
+    },
+    "extraSources": [],
+    "highMeans": "High urea may reflect reduced kidney clearance, high dietary protein intake, or increased body protein breakdown.",
+    "lowMeans": "Low urea can be associated with low protein intake or reduced liver urea production.",
+    "factors": ["Dietary protein intake", "Kidney clearance capacity", "Hydration level", "Liver function", "Catabolic states (fever, injury)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Uric Acid",
+    "panel": "kidney",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Serum Uric Acid", "SUA", "Urate", "Hyperuricemia marker"],
+    "layTerm": "uric acid level",
+    "whatItIs": "Uric acid is a breakdown product of purines (found in certain foods and body cells) that is filtered and excreted by the kidneys.",
+    "whyTested": "It is assessed to look for elevated uric acid levels that may be associated with joint or kidney issues.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "3.5–7.2 mg/dL (males); 2.6–6.0 mg/dL (females)",
+    "primarySource": {
+      "body": "American College of Rheumatology (ACR)",
+      "detail": "ACR Guidelines for Management of Gout 2020",
+      "year": 2020
+    },
+    "extraSources": [
+      { "body": "KDIGO", "detail": "KDIGO 2024 CKD Clinical Practice Guideline", "year": 2024 }
+    ],
+    "highMeans": "Elevated uric acid may reflect reduced kidney excretion of uric acid or increased purine intake or cell breakdown.",
+    "lowMeans": "Very low uric acid is uncommon and may be associated with certain enzyme deficiencies.",
+    "factors": ["Dietary intake of purine-rich foods (red meat, shellfish, alcohol)", "Kidney excretion capacity", "Body weight", "Certain medications (diuretics)", "Sex and age"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "eGFR",
+    "panel": "kidney",
+    "unit": "mL/min/1.73m²",
+    "sampleType": "blood",
+    "aka": ["Estimated Glomerular Filtration Rate", "GFR", "eGFR CKD-EPI", "Kidney Filtration Rate"],
+    "layTerm": "kidney filtering rate",
+    "whatItIs": "eGFR is an estimated measure of how much blood the kidneys filter per minute, calculated using creatinine, age, and sex.",
+    "whyTested": "It is checked to assess overall kidney filtering capacity and to monitor kidney health over time.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "≥60 mL/min/1.73m² (normal kidney function in adults)",
+    "primarySource": {
+      "body": "KDIGO",
+      "detail": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "National Kidney Foundation (NKF)", "detail": "KDOQI Clinical Practice Guidelines for CKD Evaluation and Classification", "year": 2022 }
+    ],
+    "highMeans": "eGFR above 90 typically reflects well-functioning kidneys.",
+    "lowMeans": "A lower eGFR may suggest reduced kidney filtering capacity.",
+    "factors": ["Serum creatinine level", "Age", "Sex", "Muscle mass", "Race-based adjustments (some equations include ancestry coefficients)"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Cystatin C",
+    "panel": "kidney",
+    "unit": "mg/L",
+    "sampleType": "blood",
+    "aka": ["Cys C", "Serum Cystatin C", "CystC", "CST3 protein marker"],
+    "layTerm": "alternative kidney filter marker",
+    "whatItIs": "Cystatin C is a small protein produced by all cells at a constant rate and filtered by the kidneys, used as an alternative marker of kidney filtering capacity.",
+    "whyTested": "It is assessed as an additional or alternative measure of kidney filtering rate, particularly when creatinine-based estimates may be less accurate.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.53–0.95 mg/L (adults)",
+    "primarySource": {
+      "body": "KDIGO",
+      "detail": "KDIGO 2024 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      "year": 2024
+    },
+    "extraSources": [],
+    "highMeans": "Elevated cystatin C may reflect reduced kidney filtering capacity and may detect early changes that creatinine alone does not capture.",
+    "lowMeans": "Very low cystatin C is generally not a clinical concern.",
+    "factors": ["Kidney filtering capacity", "Thyroid function (thyroid hormone affects production rate)", "Corticosteroid use", "Age", "Inflammation"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "BUN/Creatinine Ratio",
+    "panel": "kidney",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": ["BUN:Creatinine Ratio", "Blood Urea Nitrogen to Creatinine Ratio", "B/C Ratio", "Urea/Creatinine Ratio"],
+    "layTerm": "kidney stress pattern ratio",
+    "whatItIs": "The BUN/creatinine ratio compares blood urea nitrogen (a proxy calculated from urea) to creatinine to help characterize the pattern of kidney stress.",
+    "whyTested": "It is checked to help identify whether elevated kidney markers may reflect a fluid/flow problem versus an intrinsic kidney issue.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "10:1–20:1",
+    "primarySource": {
+      "body": "KDIGO",
+      "detail": "KDIGO 2024 Clinical Practice Guideline for Acute Kidney Injury",
+      "year": 2024
+    },
+    "extraSources": [],
+    "highMeans": "A high ratio may reflect reduced blood flow to the kidneys, high protein breakdown, or gastrointestinal bleeding affecting urea production.",
+    "lowMeans": "A low ratio may be associated with low protein intake, liver disease reducing urea production, or muscle breakdown raising creatinine.",
+    "factors": ["Dietary protein intake", "Hydration status", "Kidney perfusion", "Liver urea production capacity", "Muscle mass"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Beta-2 Microglobulin",
+    "panel": "kidney",
+    "unit": "mg/L",
+    "sampleType": "blood",
+    "aka": ["B2M", "β2-Microglobulin", "Beta2 Microglobulin", "B2-MG"],
+    "layTerm": "cell protein kidney marker",
+    "whatItIs": "Beta-2 microglobulin is a small protein found on the surface of most cells; it is filtered by the kidneys and can accumulate in the blood when kidney filtering declines.",
+    "whyTested": "It is assessed to look for reduced kidney tubular function and is also used in certain hematological contexts.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.8–2.2 mg/L",
+    "primarySource": {
+      "body": "National Kidney Foundation (NKF)",
+      "detail": "KDOQI Clinical Practice Guidelines for CKD: Evaluation, Classification and Stratification",
+      "year": 2022
+    },
+    "extraSources": [
+      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+    ],
+    "highMeans": "Elevated beta-2 microglobulin may reflect reduced kidney tubular reabsorption, increased cell turnover, or heightened immune activity.",
+    "lowMeans": "Low beta-2 microglobulin levels are generally not considered clinically significant.",
+    "factors": ["Kidney tubular function", "Immune and inflammatory activity", "Certain blood or lymph conditions", "Age", "Dialysis status"],
+    "indiaContext": ""
+  }
+]

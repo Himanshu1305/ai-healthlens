@@ -19,17 +19,37 @@ export async function SiteFooter() {
     { href: "/legal/cookies", label: t("linkCookies") },
     { href: "/legal/refunds", label: t("linkRefunds") },
   ];
+  const learn = [
+    { href: "/learn", label: t("linkAllArticles") },
+    { href: "/parameters", label: t("linkParameters") },
+    { href: "/parameters/panels/cbc", label: t("linkPanels") },
+    { href: "/pregnancy", label: t("linkPregnancy") },
+    { href: "/privacy-first", label: t("linkPrivacyFirst") },
+    { href: "/how-it-works", label: t("linkHowItWorks") },
+  ];
 
   return (
     <footer className="border-t border-hairline">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
         <p className="max-w-md font-serif text-base text-ink">{t("tagline")}</p>
 
-        <div className="mt-6 grid grid-cols-2 gap-6 text-sm sm:grid-cols-3">
+        <div className="mt-6 grid grid-cols-2 gap-6 text-sm sm:grid-cols-4">
           <div>
             <p className="mb-2 font-medium text-ink">{t("product")}</p>
             <ul className="space-y-1 text-muted">
               {product.map((l) => (
+                <li key={l.href}>
+                  <Link href={l.href} className="hover:text-ink">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <p className="mb-2 font-medium text-ink">{t("learn")}</p>
+            <ul className="space-y-1 text-muted" data-testid="footer-learn">
+              {learn.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-ink">
                     {l.label}

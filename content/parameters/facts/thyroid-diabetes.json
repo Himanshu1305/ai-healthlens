@@ -1,0 +1,486 @@
+[
+  {
+    "canonical": "TSH",
+    "panel": "thyroid",
+    "unit": "mIU/L",
+    "sampleType": "blood",
+    "aka": ["Thyroid-Stimulating Hormone", "Thyrotropin", "TSH level", "serum TSH"],
+    "layTerm": "thyroid-stimulating hormone test",
+    "whatItIs": "TSH is a hormone produced by the pituitary gland that signals the thyroid gland to produce thyroid hormones.",
+    "whyTested": "It is tested to evaluate thyroid gland function and to monitor individuals on thyroid hormone therapy.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.4–4.0 mIU/L (adults)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association guidelines on hypothyroidism",
+      "year": 2014
+    },
+    "extraSources": [
+      { "body": "Endocrine Society", "detail": "Clinical practice guideline on hypothyroidism in adults", "year": 2012 }
+    ],
+    "highMeans": "A higher-than-reference TSH value may suggest the thyroid gland is less active than typical.",
+    "lowMeans": "A lower-than-reference TSH value may suggest the thyroid gland is more active than typical.",
+    "factors": ["age", "pregnancy", "time of day sample is taken", "certain medications", "recent illness"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Total T3",
+    "panel": "thyroid",
+    "unit": "ng/dL",
+    "sampleType": "blood",
+    "aka": ["T3 total", "Triiodothyronine total", "serum T3", "Total triiodothyronine"],
+    "layTerm": "total thyroid hormone T3 test",
+    "whatItIs": "Total T3 measures the combined amount of triiodothyronine that is bound to proteins and freely circulating in the blood.",
+    "whyTested": "It is tested to help assess thyroid hormone production and evaluate thyroid gland activity.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "80–200 ng/dL (adults)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association clinical practice guidelines",
+      "year": 2014
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference Total T3 value may indicate increased thyroid hormone production.",
+    "lowMeans": "A lower-than-reference Total T3 value may reflect reduced thyroid hormone availability.",
+    "factors": ["protein-binding disorders", "pregnancy", "certain medications", "acute illness", "nutritional status"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Total T4",
+    "panel": "thyroid",
+    "unit": "µg/dL",
+    "sampleType": "blood",
+    "aka": ["T4 total", "Thyroxine total", "serum T4", "Total thyroxine"],
+    "layTerm": "total thyroid hormone T4 test",
+    "whatItIs": "Total T4 measures the combined amount of thyroxine, the main hormone produced by the thyroid gland, both bound and free in the blood.",
+    "whyTested": "It is tested to evaluate overall thyroid hormone output and support assessment of thyroid gland function.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "5.0–12.0 µg/dL (adults)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association practice guidelines for hypothyroidism",
+      "year": 2014
+    },
+    "extraSources": [
+      { "body": "Endocrine Society", "detail": "Guidelines for management of thyroid disease in pregnancy", "year": 2017 }
+    ],
+    "highMeans": "A higher-than-reference Total T4 value may suggest elevated thyroid hormone levels in the blood.",
+    "lowMeans": "A lower-than-reference Total T4 value may suggest reduced thyroid hormone production.",
+    "factors": ["pregnancy", "oral contraceptives", "certain medications", "liver disease", "protein abnormalities"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Free T3 (FT3)",
+    "panel": "thyroid",
+    "unit": "pg/mL",
+    "sampleType": "blood",
+    "aka": ["FT3", "Free triiodothyronine", "unbound T3", "free serum T3"],
+    "layTerm": "free T3 thyroid test",
+    "whatItIs": "Free T3 measures only the portion of triiodothyronine that is not bound to proteins and is available for use by the body's cells.",
+    "whyTested": "It is tested to assess the biologically active fraction of T3 when evaluating thyroid function.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "2.3–4.2 pg/mL (adults)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association guidelines on thyroid function tests",
+      "year": 2014
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference Free T3 value may indicate elevated active thyroid hormone in circulation.",
+    "lowMeans": "A lower-than-reference Free T3 value may reflect reduced availability of active thyroid hormone.",
+    "factors": ["acute illness", "certain medications", "assay method variation", "fasting state", "age"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Free T4 (FT4)",
+    "panel": "thyroid",
+    "unit": "ng/dL",
+    "sampleType": "blood",
+    "aka": ["FT4", "Free thyroxine", "unbound T4", "free serum T4"],
+    "layTerm": "free T4 thyroid test",
+    "whatItIs": "Free T4 measures the unbound fraction of thyroxine that is metabolically active and available to tissues.",
+    "whyTested": "It is tested alongside TSH to give a more complete picture of thyroid hormone status.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.8–1.8 ng/dL (adults)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association guidelines on thyroid function assessment",
+      "year": 2014
+    },
+    "extraSources": [
+      { "body": "Endocrine Society", "detail": "Clinical guidelines on thyroid disease in pregnancy", "year": 2017 }
+    ],
+    "highMeans": "A higher-than-reference Free T4 value may suggest an increased level of active thyroid hormone.",
+    "lowMeans": "A lower-than-reference Free T4 value may indicate a reduced level of active thyroid hormone.",
+    "factors": ["pregnancy", "certain medications", "kidney disease", "assay interference", "body weight"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Anti-TPO Antibody",
+    "panel": "thyroid",
+    "unit": "IU/mL",
+    "sampleType": "blood",
+    "aka": ["TPO antibody", "Anti-thyroid peroxidase antibody", "TPOAb", "thyroid peroxidase antibody"],
+    "layTerm": "thyroid antibody test",
+    "whatItIs": "Anti-TPO antibodies are immune proteins that target thyroid peroxidase, an enzyme involved in producing thyroid hormones.",
+    "whyTested": "It is tested to help identify whether an immune response may be affecting the thyroid gland.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "<35 IU/mL (reference, varies by laboratory)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association guidelines on Hashimoto's thyroiditis and autoimmune thyroid disease",
+      "year": 2014
+    },
+    "extraSources": [
+      { "body": "European Thyroid Association", "detail": "Guidelines on autoimmune thyroiditis", "year": 2018 }
+    ],
+    "highMeans": "A higher-than-reference Anti-TPO value may indicate elevated immune activity directed at the thyroid gland.",
+    "lowMeans": "A lower-than-reference Anti-TPO value is typical and generally suggests no significant antibody response to thyroid peroxidase.",
+    "factors": ["personal or family history of autoimmune conditions", "pregnancy", "iodine intake", "smoking", "age"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Thyroglobulin",
+    "panel": "thyroid",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Tg", "serum thyroglobulin", "thyroglobulin tumor marker", "Tg level"],
+    "layTerm": "thyroglobulin protein test",
+    "whatItIs": "Thyroglobulin is a protein produced by thyroid cells that serves as the precursor for thyroid hormone synthesis.",
+    "whyTested": "It is tested primarily to monitor thyroid tissue activity, particularly in individuals who have had thyroid surgery or radioiodine therapy.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "1.5–38.5 ng/mL (in individuals with intact thyroid; near 0 expected post-thyroidectomy)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "ATA guidelines for differentiated thyroid cancer management",
+      "year": 2015
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference Thyroglobulin value may suggest increased thyroid cell activity or residual thyroid tissue.",
+    "lowMeans": "A lower-than-reference Thyroglobulin value after thyroid removal may indicate minimal residual thyroid tissue.",
+    "factors": ["thyroid gland size", "anti-thyroglobulin antibodies interfering with assay", "recent thyroid biopsy", "iodine status", "inflammation"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Anti-Thyroglobulin Antibody",
+    "panel": "thyroid",
+    "unit": "IU/mL",
+    "sampleType": "blood",
+    "aka": ["TgAb", "Anti-Tg antibody", "thyroglobulin antibody", "anti-Tg Ab"],
+    "layTerm": "thyroglobulin antibody test",
+    "whatItIs": "Anti-thyroglobulin antibodies are immune proteins that target thyroglobulin, a protein made by the thyroid gland.",
+    "whyTested": "It is tested to assess immune activity against the thyroid and to evaluate whether it may interfere with thyroglobulin measurements.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "<115 IU/mL (reference varies by laboratory)",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "American Thyroid Association guidelines on autoimmune thyroid disease",
+      "year": 2014
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference Anti-Thyroglobulin Antibody value may indicate elevated immune activity against thyroid proteins.",
+    "lowMeans": "A lower-than-reference Anti-Thyroglobulin Antibody value is typical and suggests no significant immune response against thyroglobulin.",
+    "factors": ["autoimmune conditions", "family history of thyroid disease", "iodine intake", "sex", "age"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Reverse T3",
+    "panel": "thyroid",
+    "unit": "ng/dL",
+    "sampleType": "blood",
+    "aka": ["rT3", "Reverse triiodothyronine", "3,3',5'-triiodothyronine", "inactive T3"],
+    "layTerm": "reverse T3 thyroid test",
+    "whatItIs": "Reverse T3 is an inactive form of triiodothyronine produced when the body converts T4 through an alternative metabolic pathway.",
+    "whyTested": "It is tested to assess the balance between active and inactive thyroid hormone forms, particularly in the context of critical illness or metabolic stress.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "9.2–24.1 ng/dL (adults)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Clinical review on non-thyroidal illness syndrome and reverse T3",
+      "year": 2016
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference Reverse T3 value may indicate increased conversion of T4 to its inactive form, often seen during physiological stress.",
+    "lowMeans": "A lower-than-reference Reverse T3 value is generally not considered clinically significant on its own.",
+    "factors": ["severe illness", "fasting or caloric restriction", "certain medications", "physiological stress", "liver function"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Fasting Glucose",
+    "panel": "diabetes",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["FPG", "Fasting blood glucose", "Fasting blood sugar", "FBS", "fasting plasma glucose"],
+    "layTerm": "fasting sugar test",
+    "whatItIs": "Fasting glucose measures the concentration of glucose in blood after a person has not eaten for at least 8 hours.",
+    "whyTested": "It is tested to evaluate how the body regulates blood sugar in the absence of recent food intake.",
+    "hasIndiaRange": true,
+    "rangeIndia": "70–100 mg/dL (normal fasting, ICMR)",
+    "rangeGlobal": "70–99 mg/dL (normal); 100–125 mg/dL (impaired fasting glucose); ≥126 mg/dL (consistent with diabetes, ADA)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Classification and Diagnosis",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "ICMR", "detail": "ICMR-INDIAB Study and ICMR guidelines on diabetes in India", "year": 2018 }
+    ],
+    "highMeans": "A higher-than-reference fasting glucose value may indicate that the body is not regulating blood sugar as expected in the fasted state.",
+    "lowMeans": "A lower-than-reference fasting glucose value may indicate that blood sugar has dropped below the typical fasting range.",
+    "factors": ["recent food or drink intake", "physical activity", "stress", "certain medications", "sleep quality"],
+    "indiaContext": "India has a high prevalence of type 2 diabetes; ICMR-INDIAB data indicate that fasting glucose cutoffs used globally are also applied in Indian clinical settings."
+  },
+  {
+    "canonical": "Postprandial Glucose",
+    "panel": "diabetes",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["PPG", "Post-meal blood glucose", "2-hour postprandial glucose", "PP blood sugar", "postmeal glucose"],
+    "layTerm": "after-meal sugar test",
+    "whatItIs": "Postprandial glucose measures blood sugar levels at a defined interval (typically 2 hours) after consuming a meal.",
+    "whyTested": "It is tested to evaluate how effectively the body clears glucose from the blood following food intake.",
+    "hasIndiaRange": true,
+    "rangeIndia": "<140 mg/dL at 2 hours post-meal (normal, ICMR/RSSDI)",
+    "rangeGlobal": "<140 mg/dL at 2 hours (normal); 140–199 mg/dL (impaired); ≥200 mg/dL (consistent with diabetes, ADA)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Glycemic Targets",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "RSSDI", "detail": "Research Society for the Study of Diabetes in India clinical practice recommendations", "year": 2022 }
+    ],
+    "highMeans": "A higher-than-reference postprandial glucose value may suggest the body is slower than typical at processing glucose after eating.",
+    "lowMeans": "A lower-than-reference postprandial glucose value may suggest very efficient glucose clearance or low carbohydrate intake at the prior meal.",
+    "factors": ["meal composition and size", "physical activity after eating", "stress", "certain medications", "gastric emptying rate"],
+    "indiaContext": "South Asian dietary patterns with high carbohydrate loads can produce pronounced postprandial glucose excursions; RSSDI acknowledges this population-specific consideration."
+  },
+  {
+    "canonical": "Random Glucose",
+    "panel": "diabetes",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["random blood glucose", "casual plasma glucose", "random blood sugar", "RBS"],
+    "layTerm": "random sugar test",
+    "whatItIs": "Random glucose measures blood sugar at any time of day regardless of when the person last ate.",
+    "whyTested": "It is tested as a quick, non-fasting indicator of blood glucose status and is used in various clinical contexts.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "<140 mg/dL (typical non-diabetic range); ≥200 mg/dL with symptoms may be consistent with diabetes (ADA)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Classification and Diagnosis",
+      "year": 2024
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference random glucose value may indicate elevated blood sugar at the time of the sample.",
+    "lowMeans": "A lower-than-reference random glucose value may indicate blood sugar below the typical range at the time of testing.",
+    "factors": ["time since last meal", "food and beverage composition", "physical activity", "stress", "certain medications"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "HbA1c",
+    "panel": "diabetes",
+    "unit": "%",
+    "sampleType": "blood",
+    "aka": ["A1c", "glycated haemoglobin", "glycosylated haemoglobin", "HbA1c level", "haemoglobin A1c"],
+    "layTerm": "three-month average sugar test",
+    "whatItIs": "HbA1c reflects the proportion of haemoglobin that has glucose attached to it, representing average blood glucose over approximately 2–3 months.",
+    "whyTested": "It is tested to assess long-term blood glucose patterns and the effectiveness of glucose management over time.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "<5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with diabetes diagnosis, ADA)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Classification, Diagnosis, and Glycemic Targets",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "RSSDI", "detail": "RSSDI clinical practice recommendations for type 2 diabetes in India", "year": 2022 }
+    ],
+    "highMeans": "A higher-than-reference HbA1c value may suggest that average blood glucose has been elevated over the preceding 2–3 months.",
+    "lowMeans": "A lower-than-reference HbA1c value may reflect very low average blood glucose levels or conditions affecting red blood cell lifespan.",
+    "factors": ["red blood cell lifespan", "haemoglobin variants (e.g. HbS, HbC)", "iron-deficiency anaemia", "certain medications", "assay method variation"],
+    "indiaContext": "Haemoglobin variants prevalent in some Indian populations (e.g. HbS trait) can affect HbA1c assay accuracy; alternative measures may be considered in such cases."
+  },
+  {
+    "canonical": "Fasting Insulin",
+    "panel": "diabetes",
+    "unit": "µU/mL",
+    "sampleType": "blood",
+    "aka": ["fasting serum insulin", "insulin level fasting", "basal insulin", "serum insulin fasting"],
+    "layTerm": "fasting insulin test",
+    "whatItIs": "Fasting insulin measures the level of insulin hormone in the blood after an overnight fast, reflecting baseline pancreatic beta-cell output.",
+    "whyTested": "It is tested to evaluate insulin production and is often used together with fasting glucose to estimate insulin sensitivity.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "2–25 µU/mL (reference varies by laboratory; typical fasting reference)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Clinical practice guideline on insulin resistance and metabolic syndrome",
+      "year": 2021
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-reference fasting insulin value may suggest the pancreas is producing more insulin than typical, possibly to compensate for reduced cellular response.",
+    "lowMeans": "A lower-than-reference fasting insulin value may indicate reduced pancreatic insulin output.",
+    "factors": ["body weight and fat distribution", "physical activity level", "dietary habits", "certain medications", "time of sample collection"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "HOMA-IR",
+    "panel": "diabetes",
+    "unit": "",
+    "sampleType": "blood",
+    "aka": ["Homeostatic Model Assessment of Insulin Resistance", "HOMA", "insulin resistance index", "HOMA2-IR"],
+    "layTerm": "insulin resistance score",
+    "whatItIs": "HOMA-IR is a calculated index derived from fasting glucose and fasting insulin values that estimates how much resistance the body's cells may have to insulin.",
+    "whyTested": "It is tested as a research and clinical tool to estimate insulin resistance without invasive procedures.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "<2.0 often used as a reference cutoff; values vary by population and study methodology",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Consensus statement on insulin resistance assessment using HOMA",
+      "year": 2021
+    },
+    "extraSources": [
+      { "body": "Diabetes Care (journal)", "detail": "Matthews DR et al. original HOMA model publication", "year": 1985 }
+    ],
+    "highMeans": "A higher HOMA-IR value may suggest greater estimated resistance of cells to the action of insulin.",
+    "lowMeans": "A lower HOMA-IR value may indicate greater estimated sensitivity of cells to insulin.",
+    "factors": ["fasting state at the time of blood draw", "body mass and fat distribution", "physical activity", "certain medications", "acute illness or stress"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "C-Peptide",
+    "panel": "diabetes",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["connecting peptide", "C peptide", "serum C-peptide", "proinsulin C-peptide"],
+    "layTerm": "insulin production marker test",
+    "whatItIs": "C-peptide is a fragment released in equal amounts to insulin when the pancreas produces insulin, making it a marker of the body's own insulin production.",
+    "whyTested": "It is tested to evaluate how much insulin the pancreas is producing, which is helpful in understanding the type of glucose dysregulation present.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0.5–2.0 ng/mL (fasting reference, adults)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Classification and Pathophysiology",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "Endocrine Society", "detail": "Clinical review on C-peptide as a measure of beta-cell function", "year": 2019 }
+    ],
+    "highMeans": "A higher-than-reference C-peptide value may suggest elevated endogenous insulin production.",
+    "lowMeans": "A lower-than-reference C-peptide value may indicate reduced pancreatic insulin output.",
+    "factors": ["body weight", "kidney function (C-peptide is cleared renally)", "fasting status", "certain medications", "time of sample"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "OGTT",
+    "panel": "diabetes",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["Oral Glucose Tolerance Test", "glucose tolerance test", "2-hour OGTT", "GTT", "75g OGTT"],
+    "layTerm": "glucose tolerance test",
+    "whatItIs": "The OGTT measures blood glucose at defined intervals (commonly at 0 and 2 hours) before and after consuming a standard glucose drink to evaluate how the body handles a glucose load.",
+    "whyTested": "It is tested to assess how effectively the body processes glucose over time, and is a standard method for evaluating gestational glucose tolerance.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Fasting <100 mg/dL; 2-hour value <140 mg/dL (normal); 2-hour 140–199 mg/dL (impaired glucose tolerance); 2-hour ≥200 mg/dL (consistent with diabetes, ADA 75g OGTT)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Classification and Diagnosis of Diabetes",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "WHO", "detail": "WHO diagnostic criteria for diabetes mellitus and intermediate hyperglycaemia", "year": 2006 }
+    ],
+    "highMeans": "A higher-than-reference 2-hour glucose value may indicate the body is slower than typical at returning blood glucose to baseline after a glucose load.",
+    "lowMeans": "A lower-than-reference 2-hour glucose value may suggest efficient glucose clearance after a glucose load.",
+    "factors": ["physical activity in the days before the test", "illness or infection", "certain medications", "fasting duration before the test", "carbohydrate intake in preceding days"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Estimated Average Glucose",
+    "panel": "diabetes",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["eAG", "average glucose", "estimated mean glucose", "HbA1c-derived glucose"],
+    "layTerm": "estimated average blood sugar",
+    "whatItIs": "Estimated Average Glucose is a value calculated from HbA1c that expresses long-term average blood glucose in the same units as daily glucose readings.",
+    "whyTested": "It is reported alongside HbA1c to help translate the percentage value into a more familiar glucose unit for easier understanding.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Derived from HbA1c using the formula: eAG (mg/dL) = (28.7 × HbA1c%) − 46.7; e.g. HbA1c 5.7% ≈ 117 mg/dL eAG (ADA)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Nathan DM et al. — Translating the A1C assay into estimated average glucose values, Diabetes Care",
+      "year": 2008
+    },
+    "extraSources": [],
+    "highMeans": "A higher eAG value reflects a higher average blood glucose over the preceding 2–3 months.",
+    "lowMeans": "A lower eAG value reflects a lower average blood glucose over the preceding 2–3 months.",
+    "factors": ["same factors that influence HbA1c (haemoglobin variants, red cell lifespan, anaemia)", "assay method used for HbA1c", "individual biological variability", "laboratory calibration"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Fructosamine",
+    "panel": "diabetes",
+    "unit": "µmol/L",
+    "sampleType": "blood",
+    "aka": ["glycated protein", "glycated albumin (related)", "serum fructosamine", "fructosamine level"],
+    "layTerm": "short-term average sugar test",
+    "whatItIs": "Fructosamine measures the amount of glycated serum proteins (mainly albumin) and reflects average blood glucose levels over approximately 2–3 weeks.",
+    "whyTested": "It is tested as an alternative to HbA1c when a shorter-term measure of blood glucose control is needed, particularly when HbA1c results may be unreliable.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "200–285 µmol/L (typical reference range for non-diabetic adults; varies by laboratory)",
+    "primarySource": {
+      "body": "Endocrine Society",
+      "detail": "Clinical review on glycated protein assays for glucose monitoring",
+      "year": 2014
+    },
+    "extraSources": [
+      { "body": "Diabetes Care (journal)", "detail": "Review article on fructosamine as an intermediate glycaemic marker", "year": 2017 }
+    ],
+    "highMeans": "A higher-than-reference fructosamine value may suggest that average blood glucose has been elevated over the preceding 2–3 weeks.",
+    "lowMeans": "A lower-than-reference fructosamine value may indicate low average blood glucose or conditions affecting serum protein levels.",
+    "factors": ["serum albumin concentration", "thyroid function", "certain medications", "kidney or liver disease", "haemolysis"],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Glucose Challenge Test",
+    "panel": "diabetes",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["GCT", "1-hour glucose challenge", "50g GCT", "glucose screening test", "gestational glucose challenge"],
+    "layTerm": "pregnancy sugar screening test",
+    "whatItIs": "The Glucose Challenge Test measures blood glucose one hour after consuming a 50g glucose drink, without requiring prior fasting, primarily used as a preliminary screening step in pregnancy.",
+    "whyTested": "It is tested during pregnancy as an initial step to evaluate whether blood glucose rises more than expected after a glucose load.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "<130–140 mg/dL at 1 hour (threshold varies by institution; values ≥130–140 mg/dL typically prompt follow-up testing, ACOG/ADA)",
+    "primarySource": {
+      "body": "ADA",
+      "detail": "Standards of Medical Care in Diabetes — Diabetes in Pregnancy (gestational diabetes screening)",
+      "year": 2024
+    },
+    "extraSources": [
+      { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists practice bulletin on gestational diabetes", "year": 2018 }
+    ],
+    "highMeans": "A higher-than-threshold result on the Glucose Challenge Test may prompt follow-up diagnostic testing to further evaluate glucose tolerance.",
+    "lowMeans": "A result below the institutional threshold is generally considered within the expected range for this screening test.",
+    "factors": ["fasting status prior to test (test is non-fasting)", "time of day", "recent physical activity", "acute illness", "certain medications"],
+    "indiaContext": ""
+  }
+]

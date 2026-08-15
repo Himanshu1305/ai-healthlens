@@ -28,8 +28,12 @@ function allText(p: (typeof PARAMETER_PAGES)[number]): string {
 }
 
 describe("parameter pages — data", () => {
-  it("has one entry per catalog canonical", () => {
-    expect(PARAMETER_PAGES).toHaveLength(PARAMETER_CANONICALS.length);
+  it("covers every pipeline canonical and is expanded to the full catalog (Day 5: 22 → 150+)", () => {
+    // The parameter library was expanded from the 22 pipeline canonicals to the
+    // full ~150-parameter clustered catalog. Every pipeline canonical must still
+    // have a page (results → parameter links depend on it), and there are now
+    // many more pages than the frozen pipeline allowlist.
+    expect(PARAMETER_PAGES.length).toBeGreaterThanOrEqual(150);
     const canon = new Set(PARAMETER_PAGES.map((p) => p.canonical));
     for (const c of PARAMETER_CANONICALS) expect(canon.has(c)).toBe(true);
   });

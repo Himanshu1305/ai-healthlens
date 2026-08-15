@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/lib/brand";
-import { PARAMETER_SLUGS } from "@/lib/parameters/catalog";
+import { PARAMETER_PAGES, PANELS } from "@/content/parameters/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 
@@ -20,8 +20,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 1.0,
   });
 
-  for (const path of ["/pricing", "/security", "/how-it-works"]) {
+  for (const path of ["/how-it-works", "/privacy-first"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });
+  }
+  for (const path of ["/pricing", "/security"]) {
+    entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   }
 
   // Public tool / auth entry points (login + signup are noindex but discoverable).
@@ -30,10 +33,23 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "monthly", priority: 0.4 });
   }
 
-  // Parameters
+  // Parameters index + panel pillar pages + every parameter (cluster).
   entries.push({ url: `${base}/parameters`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
-  for (const slug of PARAMETER_SLUGS) {
-    entries.push({ url: `${base}/parameters/${slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  for (const panel of PANELS) {
+    entries.push({
+      url: `${base}/parameters/panels/${panel.slug}`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.9,
+    });
+  }
+  for (const p of PARAMETER_PAGES) {
+    entries.push({
+      url: `${base}/parameters/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
   }
 
   // Learn
