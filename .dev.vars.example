@@ -12,6 +12,11 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 NEXT_PUBLIC_APP_URL=
 
+# Publish gating (Day 8). `staging` locally = render staging-only content
+# (e.g. cancer-marker pages awaiting review). Production sets this to
+# `production` via wrangler.toml [vars], which hides staging-only content.
+NEXT_PUBLIC_PUBLISH_ENV=staging
+
 # Google OAuth (Supabase Auth provider)
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=

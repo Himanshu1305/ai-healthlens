@@ -29,6 +29,9 @@ export interface PregnancyTest {
   metaDescription: string;
   keywords: string[];
   trimesters: Trimester[];
+  /** Day 8 (Phase 0.6): SEO keyword targeting. */
+  primaryKeyword: string;
+  secondaryKeywords: string[];
   whenInSchedule: string;
   whatItIs: string;
   whyInPregnancy: string;
@@ -138,6 +141,12 @@ function expand(f: PregnancyFact): PregnancyTest {
       `${f.layTerm} pregnancy`,
       `${f.canonical} in pregnancy`,
       `${f.canonical} antenatal test`,
+    ],
+    primaryKeyword: `${f.canonical} in pregnancy`,
+    secondaryKeywords: [
+      `${f.layTerm} pregnancy`,
+      `${f.canonical} antenatal test`,
+      `${f.canonical} pregnancy normal range`,
     ],
     trimesters: (f.trimesters as Trimester[]).slice().sort(),
     whenInSchedule: f.whenInSchedule,

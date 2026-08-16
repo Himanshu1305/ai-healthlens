@@ -12,7 +12,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "./_env";
-import { PARAMETER_PAGES, PANELS } from "@/content/parameters/data";
+import { publishedParameterPages, PANELS } from "@/content/parameters/data";
 import { getAllArticles } from "@/content/learn/articles";
 import type { SearchEntry } from "@/lib/search/filter";
 
@@ -38,7 +38,7 @@ function build(): SearchEntry[] {
   const tokens = allowlistTokens();
   const entries: SearchEntry[] = [];
 
-  for (const p of PARAMETER_PAGES) {
+  for (const p of publishedParameterPages()) {
     const syn = new Set<string>([
       ...(p.alsoKnownAs ?? []),
       ...(tokens.get(p.canonical) ?? []),

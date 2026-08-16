@@ -1,0 +1,176 @@
+/**
+ * lib/content/citations.ts — the recognised citation bodies (T4) and the drug
+ * detection lists shared by verify-content and the Day-8 tests.
+ *
+ * TRUTH RULE T3: every number must name a real source. TRUTH RULE T4: use the
+ * correct body per domain, never attribute a range to a body that doesn't cover
+ * it. The four bodies added this session (RSSDI, NIN, FOGSI, ACOG) are marked.
+ */
+
+/**
+ * Recognised citation bodies. A citation "resolves" if any approved token is a
+ * substring of it (case-insensitive), so both the short form ("ADA") and the
+ * spelled-out form ("American Diabetes Association (ADA)") pass.
+ */
+export const APPROVED_CITATION_BODIES: string[] = [
+  // Day-5/7 bodies already in use across content.
+  "WHO",
+  "ADA",
+  "ATA",
+  "American Thyroid Association",
+  "NCEP ATP III",
+  "AHA/ACC",
+  "AHA/CDC",
+  "American Heart Association",
+  "KDIGO",
+  "CLSI",
+  "ICMR",
+  "Endocrine Society",
+  "Lipid Association of India",
+  "Indian Journal of Endocrinology and Metabolism",
+  "Indian J Endocrinol Metab",
+  "AACE",
+  "AASLD",
+  "American Association for the Study of Liver Diseases",
+  "American Board of Internal Medicine",
+  "American Society for Reproductive Medicine",
+  "American Urological Association",
+  "American College of Rheumatology",
+  "ACR",
+  "EULAR",
+  "British Society for Haematology",
+  "Diabetes Care",
+  "ESC",
+  "ESCMID",
+  "European Association of Urology",
+  "European Atherosclerosis Society",
+  "European Heart Journal",
+  "European Thyroid Association",
+  "Fetal Medicine Foundation",
+  "Growth Hormone Research Society",
+  "ICSH",
+  "IDSA",
+  "IFCC",
+  "Infectious Diseases Society of America",
+  "Institute of Medicine",
+  "INTERHEART",
+  "ISSHP",
+  "NACB",
+  "NACO",
+  "National Kidney Foundation",
+  "NICE",
+  "RCOG",
+  "IADPSG",
+  "DIPSI",
+  // --- NEW THIS SESSION (Day 8) ---------------------------------------------
+  "RSSDI", // Research Society for the Study of Diabetes in India
+  "NIN", // National Institute of Nutrition, India
+  "ICMR-NIN",
+  "FOGSI", // Federation of Obstetric and Gynaecological Societies of India
+  "ACOG", // American College of Obstetricians and Gynecologists
+];
+
+const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
+
+/** True if a source body resolves to one of the approved bodies. */
+export function isApprovedBody(body: string): boolean {
+  const b = body.toLowerCase();
+  return APPROVED_LOWER.some((a) => b.includes(a) || a.includes(b));
+}
+
+/**
+ * Body → domains it is permitted to govern (T4). Used by value-band + direction
+ * tests so a body is never cited for a domain it doesn't cover (e.g. ATA for
+ * lipids). Domains map to the parameter panel keys plus a few cross-cutting tags.
+ */
+export const BODY_DOMAINS: Record<string, string[]> = {
+  ADA: ["diabetes"],
+  RSSDI: ["diabetes"],
+  "Diabetes Care": ["diabetes"],
+  IADPSG: ["diabetes", "pregnancy"],
+  DIPSI: ["diabetes", "pregnancy"],
+  WHO: ["cbc", "iron", "vitamins", "diabetes", "pregnancy", "inflammation"],
+  ATA: ["thyroid"],
+  "American Thyroid Association": ["thyroid"],
+  "European Thyroid Association": ["thyroid"],
+  "NCEP ATP III": ["lipid"],
+  "AHA/ACC": ["lipid", "cardiac"],
+  "AHA/CDC": ["cardiac", "inflammation"],
+  "American Heart Association": ["lipid", "cardiac"],
+  "European Atherosclerosis Society": ["lipid"],
+  "Lipid Association of India": ["lipid"],
+  KDIGO: ["kidney"],
+  "National Kidney Foundation": ["kidney"],
+  "Endocrine Society": ["vitamins", "minerals", "hormones"],
+  "Institute of Medicine": ["vitamins", "minerals"],
+  ICMR: ["vitamins", "iron", "diabetes", "minerals", "cbc"],
+  "ICMR-NIN": ["vitamins", "iron", "minerals"],
+  NIN: ["vitamins", "iron", "minerals"],
+  CLSI: [
+    "cbc",
+    "lipid",
+    "liver",
+    "kidney",
+    "thyroid",
+    "diabetes",
+    "vitamins",
+    "minerals",
+    "electrolytes",
+    "iron",
+    "cardiac",
+    "inflammation",
+    "urine",
+    "hormones",
+  ],
+  AASLD: ["liver"],
+  "American Association for the Study of Liver Diseases": ["liver"],
+  "British Society for Haematology": ["cbc", "iron"],
+  ICSH: ["cbc"],
+  FOGSI: ["pregnancy"],
+  ACOG: ["pregnancy"],
+  RCOG: ["pregnancy"],
+  ISSHP: ["pregnancy"],
+  "Fetal Medicine Foundation": ["pregnancy"],
+};
+
+/**
+ * Specific prescription drug generic names (diabetes / lipid / thyroid / gout).
+ * T7: our content stops at "discuss with your doctor" — it never names a
+ * medication. Word-boundary matched, so "Cystatin" is unaffected by "statin".
+ */
+export const BANNED_DRUG_NAMES: string[] = [
+  // diabetes
+  "metformin",
+  "sitagliptin",
+  "vildagliptin",
+  "saxagliptin",
+  "linagliptin",
+  "teneligliptin",
+  "glimepiride",
+  "gliclazide",
+  "glibenclamide",
+  "glipizide",
+  "pioglitazone",
+  "empagliflozin",
+  "dapagliflozin",
+  "canagliflozin",
+  "acarbose",
+  "repaglinide",
+  // lipid
+  "atorvastatin",
+  "rosuvastatin",
+  "simvastatin",
+  "pravastatin",
+  "ezetimibe",
+  "fenofibrate",
+  "gemfibrozil",
+  "bempedoic",
+  // thyroid
+  "levothyroxine",
+  "carbimazole",
+  "methimazole",
+  "propylthiouracil",
+  // gout / other
+  "allopurinol",
+  "febuxostat",
+];

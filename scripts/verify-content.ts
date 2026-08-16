@@ -30,6 +30,7 @@ import {
   MAX_SENTENCE_WORDS,
 } from "@/lib/content/plain-language";
 import { QUESTION_GROUP_ORDER } from "@/lib/types";
+import { BANNED_DRUG_NAMES } from "@/lib/content/citations";
 
 // Day-5 ABSOLUTE CONTENT TRUTH RULES (T1–T6). A hit is a launch-blocking
 // failure. These govern every word of public copy. Grouped by rule for clarity.
@@ -164,6 +165,108 @@ function scanHex(): Hit[] {
   return hits;
 }
 
+// --- Day 8 (T7): medication names + dosage forms must never appear. -----------
+// (a) explicit generic drug names, word-boundary matched (so "Cystatin" is safe);
+// (b) a "capitalised drug-like token + dose" pattern (Metformin 500 mg); and
+// (c) a "<number> <dose-unit> <frequency>" pattern (500 mg daily). The dose
+// patterns use a slash lookahead so lab concentrations (140 mg/dL) never fire
+// (Lesson #18), and a stoplist so sentence-initial capitals (Under 100 mg/dL)
+// are not mistaken for a drug token.
+const DRUG_NAME_RE = new RegExp(
+  "\\b(" + BANNED_DRUG_NAMES.map((d) => d.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")\\b",
+  "gi",
+);
+const DOSE_UNIT = "(?:mg|mcg|µg|iu|units)";
+const DOSE_STOPWORDS = new Set([
+  "under","below","above","about","around","roughly","nearly","over","value","less",
+  "some","the","this","that","when","your","each","only","near","only","between","from",
+  "typically","usually","often","generally","a","an","and","or","of","to","up","at",
+]);
+const DRUG_DOSE_RE = new RegExp(
+  "\\b([A-Z][a-z]{3,})\\s+\\d+(?:\\.\\d+)?\\s?" + DOSE_UNIT + "\\b(?![/a-z])",
+  "g",
+);
+const DOSE_FREQ_RE = new RegExp(
+  "\\b\\d+(?:\\.\\d+)?\\s?" + DOSE_UNIT +
+    "\\s+(?:daily|per day|once|twice|thrice|nightly|weekly|bd|od|tds|qid|a day|every day|every night)\\b",
+  "gi",
+);
+
+function scanDrugsAndDosages(): Hit[] {
+  const hits: Hit[] = [];
+  for (const root of BANNED_ROOTS) {
+    for (const file of walk(join(REPO_ROOT, root))) {
+      const lines = readFileSync(file, "utf8").split("\n");
+      lines.forEach((line, i) => {
+        DRUG_NAME_RE.lastIndex = 0;
+        let m: RegExpExecArray | null;
+        while ((m = DRUG_NAME_RE.exec(line)) !== null)
+          hits.push({ file, line: i + 1, detail: `medication name "${m[1]}" (T7)` });
+        DRUG_DOSE_RE.lastIndex = 0;
+        while ((m = DRUG_DOSE_RE.exec(line)) !== null) {
+          if (DOSE_STOPWORDS.has(m[1].toLowerCase())) continue;
+          hits.push({ file, line: i + 1, detail: `drug+dose "${m[0].trim()}" (T7)` });
+        }
+        DOSE_FREQ_RE.lastIndex = 0;
+        while ((m = DOSE_FREQ_RE.exec(line)) !== null)
+          hits.push({ file, line: i + 1, detail: `dosage form "${m[0].trim()}" (T7)` });
+      });
+    }
+  }
+  return hits;
+}
+
+// --- Day 8 (T8): symptom content is allowed ONLY as doctor-conversation prep.
+// Flag "symptoms of <disease>" (self-diagnosis framing); the "symptoms people
+// discuss with their doctor" framing has no "symptoms of" and passes.
+const SYMPTOMS_OF_RE =
+  /\bsymptoms of\s+(?:a\s+|an\s+|the\s+)?(diabetes|prediabetes|hypothyroid\w*|hyperthyroid\w*|thyroid disease|an[ae]mia|cancer|kidney disease|liver disease|heart disease|an? infection|deficiency disease)\b/gi;
+
+function scanSymptomsFraming(): Hit[] {
+  const hits: Hit[] = [];
+  for (const root of BANNED_ROOTS) {
+    for (const file of walk(join(REPO_ROOT, root))) {
+      const lines = readFileSync(file, "utf8").split("\n");
+      lines.forEach((line, i) => {
+        SYMPTOMS_OF_RE.lastIndex = 0;
+        let m: RegExpExecArray | null;
+        while ((m = SYMPTOMS_OF_RE.exec(line)) !== null)
+          hits.push({
+            file,
+            line: i + 1,
+            detail: `self-diagnosis framing "symptoms of ${m[1]}" (T8) — use doctor-discussion framing`,
+          });
+      });
+    }
+  }
+  return hits;
+}
+
+// --- Day 8 (T3): anti-hallucination adjacency. Every numeric THRESHOLD in the
+// new value-band prose must carry a [Source] marker in the same paragraph. The
+// legacy per-parameter range/factor FAQ answers are cited via the separate
+// citation field (data readouts), so this is scoped to the Day-8 band prose.
+const THRESHOLD_RE =
+  /\b\d+(?:\.\d+)?\s?(?:%|mg\/dL|mg\/dl|mmol\/L|g\/dL|g\/dl|ng\/mL|pg\/mL|mIU\/L|µIU\/mL|IU\/L|U\/L|mL\/min)\b/;
+const CITATION_MARKER_RE = /\[[^\]]+\]/;
+
+function scanCitationAdjacency(): Hit[] {
+  const hits: Hit[] = [];
+  for (const p of PARAMETER_PAGES) {
+    for (const set of p.valueBandSets ?? []) {
+      for (const band of set.bands) {
+        if (THRESHOLD_RE.test(band.whatItMeans) && !CITATION_MARKER_RE.test(band.whatItMeans))
+          hits.push({
+            file: `parameter:${p.slug}`,
+            line: 0,
+            detail: `band "${band.label}" states a threshold with no [Source] in the same prose`,
+          });
+      }
+    }
+  }
+  return hits;
+}
+
 // --- Day 7 Plain-Language Standard (S1–S8), measurable enforcement. -----------
 function stripHtml(html: string): string {
   return html
@@ -285,14 +388,20 @@ function main() {
   const banned = scanBanned();
   const hex = scanHex();
   const plain = scanPlainLanguage();
+  const drugs = scanDrugsAndDosages();
+  const symptoms = scanSymptomsFraming();
+  const adjacency = scanCitationAdjacency();
 
   console.log("CONTENT GUARDRAILS");
   console.log("==================");
   console.log(`banned-term hits: ${banned.length}`);
   console.log(`off-palette hex hits: ${hex.length}`);
   console.log(`plain-language (S1–S8) hits: ${plain.length}`);
+  console.log(`drug/dosage (T7) hits: ${drugs.length}`);
+  console.log(`symptoms-of framing (T8) hits: ${symptoms.length}`);
+  console.log(`citation-adjacency (T3) hits: ${adjacency.length}`);
 
-  const all = [...banned, ...hex, ...plain];
+  const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
   if (all.length) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);

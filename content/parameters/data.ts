@@ -19,6 +19,7 @@ import {
 } from "@/content/parameters/types";
 import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
+import { filterPublished } from "@/lib/publish";
 
 import cbc from "./facts/cbc.json";
 import lipidIron from "./facts/lipid-iron.json";
@@ -192,6 +193,35 @@ function normYear(y?: string | number): string | undefined {
   return String(y);
 }
 
+/**
+ * Day 8 (Phase 0.6): SEO keyword targeting. The PRIMARY keyword is the canonical
+ * name — it is what the page's title, H1, meta description and answer-first
+ * opening all genuinely contain, so it survives the plain-language rewrites and
+ * the verify-seo presence checks. Layman long-tails go in secondaryKeywords.
+ */
+function buildKeywordFields(f: ParameterFact): {
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+} {
+  const primary = f.primaryKeyword ?? f.canonical;
+  const secondary =
+    f.secondaryKeywords && f.secondaryKeywords.length
+      ? f.secondaryKeywords
+      : Array.from(
+          new Set(
+            [
+              `${f.layTerm}`,
+              `${f.canonical} normal range`,
+              `high ${f.canonical} meaning`,
+              `low ${f.canonical} meaning`,
+              `${f.canonical} test India`,
+              ...(f.aka ?? []).slice(0, 2),
+            ].filter((s) => s && s.trim().length > 0),
+          ),
+        );
+  return { primaryKeyword: primary, secondaryKeywords: secondary };
+}
+
 function normSource(s: Source): Source {
   return { body: s.body, detail: s.detail, year: normYear(s.year) };
 }
@@ -207,6 +237,14 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     new Set([...layArticles, DEFAULT_ARTICLE]),
   );
   const related = relatedInPanel(f, all);
+  const { primaryKeyword, secondaryKeywords } = buildKeywordFields(f);
+
+  // Phase 3: where a named body genuinely governs the thresholds, name it in the
+  // title, H1 and meta. Only where TRUE (opt-in per fact) — never fabricated.
+  const sit = f.sourceInTitle;
+  const title = sit
+    ? `${f.canonical} Normal Range — ${sit.bodies.join(" & ")} Thresholds`
+    : `${f.canonical} — What It Means in Your ${sampleWord(f.sampleType)} Test`;
 
   return {
     canonical: f.canonical,
@@ -217,8 +255,13 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     sampleType: f.sampleType,
     unit: f.unit,
     layTerm: f.layTerm,
-    title: `${f.canonical} — What It Means in Your ${sampleWord(f.sampleType)} Test`,
+    title,
     metaDescription: buildMeta(f),
+    primaryKeyword,
+    secondaryKeywords,
+    publishEnv: f.publishEnv,
+    valueBandSets: f.valueBandSets,
+    sourceInTitle: f.sourceInTitle,
     keywords: [
       `${f.layTerm}`,
       `${f.canonical} normal range`,
@@ -279,6 +322,19 @@ export function getParametersByPanel(panel: PanelKey): ParameterPageContent[] {
   return PARAMETER_PAGES.filter((p) => p.panels.includes(panel));
 }
 
+// --- Day 8 publish gating: consumers that generate routes / listings / indexes
+// use the *published* views so staging-only content (e.g. cancer markers) is
+// absent from the production build. Tests keep using the raw arrays above.
+export function publishedParameterPages(): ParameterPageContent[] {
+  return filterPublished(PARAMETER_PAGES);
+}
+
+export function publishedParametersByPanel(
+  panel: PanelKey,
+): ParameterPageContent[] {
+  return filterPublished(getParametersByPanel(panel));
+}
+
 /** Ordered display groups for the index page (only panels that have members). */
 export const PARAMETER_GROUPS: string[] = PANELS.filter((panel) =>
   PARAMETER_PAGES.some((p) => p.panel === panel.key),
@@ -294,6 +350,9 @@ export interface PanelPillar {
   sourceBodies: string[];
   /** Day 7: grouped, uncapped doctor questions for the panel as a whole. */
   questionGroups: QuestionGroup[];
+  /** Day 8 (Phase 0.6): SEO keyword targeting. */
+  primaryKeyword: string;
+  secondaryKeywords: string[];
 }
 
 function buildPanelQuestionGroups(def: PanelDef): QuestionGroup[] {
@@ -329,7 +388,7 @@ const PANEL_BY_SLUG = new Map(PANELS.map((p) => [p.slug, p]));
 export function getPanelPillar(slug: string): PanelPillar | null {
   const def = PANEL_BY_SLUG.get(slug);
   if (!def) return null;
-  const members = getParametersByPanel(def.key);
+  const members = publishedParametersByPanel(def.key);
   const names = members.map((m) => m.canonical);
   const faqs: Faq[] = [
     { q: `What is included in the ${def.name}?`, a: `${def.whatItMeasures} It typically reports ${names.length} results: ${names.slice(0, 8).join(", ")}${names.length > 8 ? ", and more" : ""}.` },
@@ -351,6 +410,13 @@ export function getPanelPillar(slug: string): PanelPillar | null {
     lastReviewed: LAST_REVIEWED,
     sourceBodies,
     questionGroups: buildPanelQuestionGroups(def),
+    primaryKeyword: def.name,
+    secondaryKeywords: [
+      def.layTitle,
+      `${def.name} test`,
+      `${def.name} normal range`,
+      `${def.name} report`,
+    ],
   };
 }
 

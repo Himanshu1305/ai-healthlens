@@ -7,7 +7,7 @@ import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "./_env";
 import { brand } from "@/lib/brand";
-import { PARAMETER_PAGES, PANELS, getParametersByPanel } from "@/content/parameters/data";
+import { publishedParameterPages, PANELS, publishedParametersByPanel } from "@/content/parameters/data";
 import { PREGNANCY_TESTS, TRIMESTER_LABELS } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
 
@@ -37,9 +37,9 @@ function build(): string {
   }
   L.push("");
 
-  L.push(`## Parameters (${PARAMETER_PAGES.length} pages), by panel`);
+  L.push(`## Parameters (${publishedParameterPages().length} pages), by panel`);
   for (const panel of PANELS) {
-    const members = getParametersByPanel(panel.key);
+    const members = publishedParametersByPanel(panel.key);
     if (!members.length) continue;
     L.push(`### ${panel.name}`);
     for (const m of members) {

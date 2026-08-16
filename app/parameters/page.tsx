@@ -4,8 +4,8 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import {
   PANELS,
-  PARAMETER_PAGES,
-  getParametersByPanel,
+  publishedParameterPages,
+  publishedParametersByPanel,
 } from "@/content/parameters/data";
 import {
   ParametersBrowser,
@@ -31,7 +31,7 @@ export default async function ParametersIndexPage() {
     key: panel.key,
     name: panel.name,
     slug: panel.slug,
-    params: getParametersByPanel(panel.key).map((p) => ({
+    params: publishedParametersByPanel(panel.key).map((p) => ({
       canonical: p.canonical,
       slug: p.slug,
       aka: p.alsoKnownAs,
@@ -46,7 +46,7 @@ export default async function ParametersIndexPage() {
       <p className="mt-2 text-lg text-muted">{t("indexSubtitle")}</p>
 
       <p className="mt-4 text-sm text-muted">
-        {PARAMETER_PAGES.length} tests across{" "}
+        {publishedParameterPages().length} tests across{" "}
         <Link href="/parameters/panels/cbc" className="text-brand hover:underline">
           {groups.length} panels
         </Link>

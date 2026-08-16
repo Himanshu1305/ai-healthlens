@@ -34,6 +34,43 @@ export interface Source {
   year?: string;
 }
 
+/** A citation reference is a named body (+ detail/year). Alias for clarity. */
+export type CitationRef = Source;
+
+/**
+ * Day 8 — one exact-value band for a parameter (e.g. "Prediabetes range").
+ * Bands are authored ONLY where a real, citable banding exists; parameters
+ * without an authoritative banding render an honest fallback instead. Every
+ * band MUST name the body that defines it (T3 — every number is cited).
+ */
+export interface ValueBand {
+  label: string; // "Prediabetes range", "Mild low", "At target"
+  low: number | null; // null = open-ended below
+  high: number | null; // null = open-ended above
+  unit: string;
+  /** The exact numbers users search, all inside [low, high]. */
+  commonValues: string[];
+  /** Informational only — no diagnosis, no drug names, no dosages. */
+  whatItMeans: string;
+  /** Uncapped, ordered-by-importance questions (Day-7 rule). */
+  discussWithDoctor: string[];
+  /** REQUIRED — the body defining this band. */
+  source: CitationRef;
+  sex?: "male" | "female" | "any";
+  ageBand?: string;
+  /** True only for a genuine critical/panic band (allows red styling). */
+  critical?: boolean;
+}
+
+/** A named set of bands (sex/age-scoped) rendered as one table. */
+export interface ValueBandSet {
+  /** Optional heading, e.g. "Women", "Men", "Adults". */
+  scopeLabel?: string;
+  sex?: "male" | "female" | "any";
+  ageBand?: string;
+  bands: ValueBand[];
+}
+
 /** Raw authored fact for one parameter (shape of the facts/*.json objects). */
 export interface ParameterFact {
   canonical: string;
@@ -68,6 +105,16 @@ export interface ParameterFact {
   questionGroups?: QuestionGroup[];
   relatedParameterCanonicals?: string[];
   relatedArticleSlugs?: string[];
+  // --- Day 8 additions (all optional on the raw fact) ----------------------
+  /** Publish gating; default 'production'. 'staging' hides from prod build. */
+  publishEnv?: "staging" | "production";
+  /** Exact-value bands (Phase 1) — authored only where a citable banding exists. */
+  valueBandSets?: ValueBandSet[];
+  /** SEO keyword targeting (Phase 0.6). Defaults derived from canonical. */
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  /** Phase 3 — the governing body named in the title/H1/meta, e.g. "ADA". */
+  sourceInTitle?: { bodies: string[] };
 }
 
 export interface Faq {
@@ -111,6 +158,14 @@ export interface ParameterPageContent {
   citation: string;
   lastReviewed: string;
   reviewed: boolean;
+  // --- Day 8 -----------------------------------------------------------------
+  publishEnv?: "staging" | "production";
+  /** Exact-value bands (Phase 1). Undefined = render the honest fallback. */
+  valueBandSets?: ValueBandSet[];
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  /** Phase 3 — bodies named in the title when one genuinely governs thresholds. */
+  sourceInTitle?: { bodies: string[] };
 }
 
 export interface PanelDef {

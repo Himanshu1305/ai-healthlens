@@ -15,6 +15,11 @@ export interface Article {
   title: string;
   description: string; // 120-155 chars for meta
   keywords: string[]; // primary keyword first
+  /** Day 8 (Phase 0.6): SEO keyword targeting (optional; defaults from keywords). */
+  primaryKeyword?: string;
+  secondaryKeywords?: string[];
+  /** Day 8: publish gating; default 'production'. */
+  publishEnv?: "staging" | "production";
   reviewed: boolean; // false until founder reviews
   publishedAt: string; // ISO date
   relatedParameters: string[]; // canonical parameter names from the catalog
@@ -237,8 +242,17 @@ export const ARTICLES: Article[] = [
   },
 ];
 
+/** Day 8: every article carries populated keyword fields (default from keywords[]). */
+function withKeywordFields(a: Article): Article {
+  return {
+    ...a,
+    primaryKeyword: a.primaryKeyword ?? a.keywords[0],
+    secondaryKeywords: a.secondaryKeywords ?? a.keywords.slice(1),
+  };
+}
+
 export function getAllArticles(): Article[] {
-  return ARTICLES;
+  return ARTICLES.map(withKeywordFields);
 }
 
 export function getArticleBySlug(

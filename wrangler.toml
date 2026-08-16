@@ -25,6 +25,9 @@ enabled = true
 [vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://cpgopirrlqivkbtyupkl.supabase.co"
 NEXT_PUBLIC_APP_URL = "https://aihealthlens.usdvisionai.workers.dev"
+# Day 8 publish gating: production excludes staging-only content (e.g. cancer
+# markers awaiting a qualified reviewer). Local dev uses `staging` (.dev.vars).
+NEXT_PUBLIC_PUBLISH_ENV = "production"
 # NEXT_PUBLIC_SUPABASE_ANON_KEY — set via: wrangler secret put NEXT_PUBLIC_SUPABASE_ANON_KEY
 
 # --- Placeholder bindings (provision + uncomment later) ---------------------

@@ -115,7 +115,7 @@
       },
       {
         "q": "Do I need to test TSH if I am already on thyroid medication?",
-        "a": "Yes. Thyroid needs often rise during pregnancy. So TSH is usually checked more often if you already take levothyroxine (thyroid hormone tablets). This makes sure the dose stays right."
+        "a": "Yes. Thyroid needs often rise during pregnancy. So TSH is usually checked more often if you already take thyroid hormone tablets. This makes sure the dose stays right."
       }
     ],
     "relatedParameterSlug": "tsh"

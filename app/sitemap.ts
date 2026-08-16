@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/lib/brand";
-import { PARAMETER_PAGES, PANELS } from "@/content/parameters/data";
+import { publishedParameterPages, PANELS } from "@/content/parameters/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
@@ -44,7 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     });
   }
-  for (const p of PARAMETER_PAGES) {
+  for (const p of publishedParameterPages()) {
     entries.push({
       url: `${base}/parameters/${p.slug}`,
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,

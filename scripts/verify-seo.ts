@@ -36,6 +36,9 @@ import {
   medicalWebPage,
   type Crumb,
 } from "@/lib/seo/jsonld";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { REPO_ROOT } from "./_env";
 
 const BASE = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 const CITATION_RE = /\[[^\]]+,?\s*\d{0,4}\]/; // [WHO, 2011] or [WHO]
@@ -57,6 +60,72 @@ interface SeoPage {
   // to plain language must not drop the keyword from the first 150 words.
   opening?: string;
   keywordTokens?: string[];
+  // Day 8 (Phase 0.4/0.6): declared primary keyword + a body-text sample so we
+  // can assert presence (title/h1/meta) and density (< 2.5%). Density is only
+  // enforced on pages whose full copy is authored/deepened this session
+  // (value-band pages + new page types); the Day-7 keywordTokens check already
+  // guarantees a keyword token in the opening for legacy pages.
+  primaryKeyword?: string;
+  bodyText?: string;
+  enforceDensity?: boolean;
+}
+
+/** Significant tokens (len ≥ 3, non-stopword) of any keyword phrase. */
+function significantTokens(phrase: string): string[] {
+  return Array.from(
+    new Set(
+      normalizeKeywordText(phrase)
+        .split(" ")
+        .filter((w) => w.length >= 3 && !["the", "and", "test", "your", "for"].includes(w)),
+    ),
+  );
+}
+
+/** Density of the (normalized) primary keyword phrase within body tokens. */
+function keywordDensity(primary: string, body: string): number {
+  const bodyTokens = normalizeKeywordText(body).split(" ").filter(Boolean);
+  if (bodyTokens.length === 0) return 0;
+  const kw = normalizeKeywordText(primary).split(" ").filter(Boolean);
+  if (kw.length === 0) return 0;
+  let count = 0;
+  for (let i = 0; i + kw.length <= bodyTokens.length; i++) {
+    let hit = true;
+    for (let j = 0; j < kw.length; j++)
+      if (bodyTokens[i + j] !== kw[j]) { hit = false; break; }
+    if (hit) count++;
+  }
+  return (count * kw.length) / bodyTokens.length;
+}
+
+/** JSON-LD must parse and carry the required fields for its @type. */
+function jsonLdIssues(objs: Array<Record<string, unknown>>): string[] {
+  const issues: string[] = [];
+  for (const o of objs) {
+    try {
+      JSON.parse(JSON.stringify(o));
+    } catch {
+      issues.push("JSON-LD does not serialise");
+      continue;
+    }
+    if (o["@context"] !== "https://schema.org") issues.push("JSON-LD missing @context");
+    const type = o["@type"];
+    if (typeof type !== "string") { issues.push("JSON-LD missing @type"); continue; }
+    if (type === "BreadcrumbList") {
+      if (!Array.isArray(o["itemListElement"]) || (o["itemListElement"] as unknown[]).length === 0)
+        issues.push("BreadcrumbList missing itemListElement");
+    } else if (type === "FAQPage") {
+      if (!Array.isArray(o["mainEntity"]) || (o["mainEntity"] as unknown[]).length === 0)
+        issues.push("FAQPage missing mainEntity");
+    } else if (type === "Article") {
+      if (!o["headline"]) issues.push("Article missing headline");
+      if (!o["description"]) issues.push("Article missing description");
+    } else {
+      // MedicalWebPage and others: name + description.
+      if (!o["name"]) issues.push(`${type} missing name`);
+      if (!o["description"]) issues.push(`${type} missing description`);
+    }
+  }
+  return issues;
 }
 
 function normalizeKeywordText(text: string): string {
@@ -105,6 +174,18 @@ function pages(): SeoPage[] {
       requireMedicalWebPage: true,
       opening: [p.inPlainWords, p.whatItIs, p.whyTested].filter(Boolean).join(" "),
       keywordTokens: keywordTokensOf(p.canonical, p.layTerm),
+      primaryKeyword: p.primaryKeyword,
+      // Density is measured over BODY PROSE (answers, not the keyword-heavy FAQ
+      // questions/headings) — matching how the 2.5% rule is intended.
+      bodyText: [
+        p.inPlainWords, p.whatItIs, p.whyTested, p.highMeans, p.lowMeans,
+        p.directionExplanation, p.indiaContext ?? "",
+        ...p.factorsAffecting, ...p.faqs.map((f) => f.a),
+        ...(p.valueBandSets ?? []).flatMap((s) =>
+          s.bands.flatMap((b) => [b.whatItMeans, ...b.discussWithDoctor]),
+        ),
+      ].join(" "),
+      enforceDensity: (p.valueBandSets?.length ?? 0) > 0,
     });
   }
 
@@ -228,6 +309,29 @@ function pages(): SeoPage[] {
   return out;
 }
 
+/**
+ * Day 8 orphan check. Reachable roots = every href in the header nav + footer,
+ * plus the three section roots the Learn dropdown builds dynamically. Every
+ * content route is reachable within two clicks iff its section root (or the
+ * route itself) is a reachable root — the index pages list every child from the
+ * same data arrays the routes render from.
+ */
+function findOrphans(pagesList: SeoPage[]): string[] {
+  const nav = readFileSync(join(REPO_ROOT, "components/HeaderNav.tsx"), "utf8");
+  const footer = readFileSync(join(REPO_ROOT, "components/SiteFooter.tsx"), "utf8");
+  const roots = new Set<string>(["/parameters", "/learn", "/pregnancy"]);
+  // Match both JSX attribute (href="/x") and object-literal (href: "/x") forms.
+  for (const src of [nav, footer])
+    for (const m of src.matchAll(/href[=:]\s*["'`](\/[^"'`{}\s]+)["'`]/g)) roots.add(m[1]);
+  const orphans: string[] = [];
+  for (const pg of pagesList) {
+    const path = pg.url.replace(BASE, "") || "/";
+    const sectionRoot = "/" + path.split("/").filter(Boolean)[0];
+    if (!roots.has(path) && !roots.has(sectionRoot)) orphans.push(path);
+  }
+  return orphans;
+}
+
 function typesOf(jsonld: Array<Record<string, unknown>>): Set<string> {
   const s = new Set<string>();
   for (const o of jsonld) {
@@ -249,8 +353,8 @@ function main() {
     if (!p.h1 || p.h1.trim().length === 0) fail("missing H1");
     h1s.set(p.h1, (h1s.get(p.h1) ?? 0) + 1);
 
-    if (!p.faqQuestions.some((q) => q.trim().endsWith("?")))
-      fail("no question-form heading");
+    const questionForm = p.faqQuestions.filter((q) => q.trim().endsWith("?")).length;
+    if (questionForm < 2) fail(`only ${questionForm} question-form heading(s) (<2)`);
     if (p.faqQuestions.length < 4) fail(`FAQ has ${p.faqQuestions.length} (<4)`);
 
     if (p.meta.length < 120 || p.meta.length > 155)
@@ -279,12 +383,34 @@ function main() {
         );
     }
 
+    // Day 8: declared primary keyword must appear in title/H1, meta, and (where
+    // an opening exists) the first 150 words — and never be stuffed (< 2.5%).
+    if (p.primaryKeyword) {
+      const toks = significantTokens(p.primaryKeyword);
+      const inH1 = normalizeKeywordText(p.h1);
+      const inMeta = normalizeKeywordText(p.meta);
+      const missingH1 = toks.filter((t) => !inH1.includes(t));
+      const missingMeta = toks.filter((t) => !inMeta.includes(t));
+      if (missingH1.length) fail(`primary keyword "${p.primaryKeyword}" absent from H1 (${missingH1.join(",")})`);
+      if (missingMeta.length) fail(`primary keyword "${p.primaryKeyword}" absent from meta (${missingMeta.join(",")})`);
+      if (p.enforceDensity && p.bodyText) {
+        const density = keywordDensity(p.primaryKeyword, p.bodyText);
+        if (density >= 0.025) fail(`primary-keyword density ${(density * 100).toFixed(1)}% ≥ 2.5% (stuffed)`);
+      }
+    }
+
     const types = typesOf(p.jsonld);
     if (!types.has("FAQPage")) fail("missing FAQPage JSON-LD");
     if (!types.has("BreadcrumbList")) fail("missing BreadcrumbList JSON-LD");
     if (p.requireMedicalWebPage && !types.has("MedicalWebPage"))
       fail("missing MedicalWebPage JSON-LD");
+    for (const issue of jsonLdIssues(p.jsonld)) fail(issue);
   }
+
+  // Day 8: orphan-page link graph. Build the reachable set from the header nav +
+  // footer (section roots) + the index pages that list every child from the same
+  // data arrays, then assert every content route is reachable within two clicks.
+  for (const orphan of findOrphans(all)) failures.push(`orphan (unreachable): ${orphan}`);
 
   for (const [h1, n] of h1s) {
     if (n > 1) failures.push(`duplicate H1 (${n}×): "${h1}"`);

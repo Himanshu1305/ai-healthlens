@@ -10,11 +10,12 @@ import { Disclosure } from "@/components/Disclosure";
 import { DirectionChip } from "@/components/DirectionChip";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import {
-  PARAMETER_PAGES,
+  publishedParameterPages,
   getParameterPage,
   getParameterPageByCanonical,
   PANEL_BY_KEY,
 } from "@/content/parameters/data";
+import { isPublished } from "@/lib/publish";
 import { findArticleBySlug } from "@/content/learn/articles";
 import {
   breadcrumbList,
@@ -23,8 +24,10 @@ import {
   jsonLdString,
 } from "@/lib/seo/jsonld";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
-  return PARAMETER_PAGES.map((p) => ({ slug: p.slug }));
+  return publishedParameterPages().map((p) => ({ slug: p.slug }));
 }
 
 function baseUrl(): string {
@@ -61,7 +64,7 @@ export default async function ParameterPage({
 }) {
   const { slug } = await params;
   const p = getParameterPage(slug);
-  if (!p) notFound();
+  if (!p || !isPublished(p)) notFound();
 
   const t = await getTranslations("parameters");
   const base = baseUrl();
