@@ -20,6 +20,7 @@ import {
 import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 import { filterPublished } from "@/lib/publish";
+import { VALUE_BANDS } from "@/content/parameters/value-bands";
 
 import cbc from "./facts/cbc.json";
 import lipidIron from "./facts/lipid-iron.json";
@@ -260,7 +261,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     primaryKeyword,
     secondaryKeywords,
     publishEnv: f.publishEnv,
-    valueBandSets: f.valueBandSets,
+    valueBandSets: f.valueBandSets ?? VALUE_BANDS[f.canonical],
     sourceInTitle: f.sourceInTitle,
     keywords: [
       `${f.layTerm}`,

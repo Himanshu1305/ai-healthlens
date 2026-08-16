@@ -42,6 +42,10 @@ function build(): SearchEntry[] {
     const syn = new Set<string>([
       ...(p.alsoKnownAs ?? []),
       ...(tokens.get(p.canonical) ?? []),
+      // Day 8: the exact band values ARE the search queries ("6.9" → HbA1c).
+      ...(p.valueBandSets ?? []).flatMap((s) =>
+        s.bands.flatMap((b) => b.commonValues),
+      ),
     ]);
     entries.push({
       title: p.canonical,

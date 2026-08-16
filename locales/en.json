@@ -463,7 +463,20 @@
     "panelPillarTitle": "Part of the {panel}",
     "panelPillarLink": "See the full {panel} guide",
     "relatedReadingTitle": "Related reading",
-    "breadcrumbPanels": "Panels"
+    "breadcrumbPanels": "Panels",
+    "valuesHeading": "What does a {name} of {value} mean?",
+    "valuesLede": "Find your {name} result in the table below, then read the band it falls into. Each band names the guideline body it comes from. Always compare against the range printed on your own report.",
+    "onThisPage": "On this page",
+    "bandColResult": "If your result is",
+    "bandColBand": "Band",
+    "bandColSource": "Source",
+    "bandTableCaption": "{name} value bands and what each one means",
+    "ifResultIs": "If your result is {values} or anywhere in this band:",
+    "bandDiscussTitle": "Worth asking your doctor",
+    "noBandsTitle": "What does your {name} value mean?",
+    "noBandsBody": "There is no widely-accepted set of value bands for this parameter. Compare your result with the reference range printed on your own report, and discuss it with your doctor.",
+    "newToReports": "New to reading lab reports?",
+    "newToReportsLink": "Start with our guide to reading a blood test report"
   },
   "assistant": {
     "title": "Ask about your results",

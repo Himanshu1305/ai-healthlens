@@ -9,6 +9,7 @@ import { RelatedContent } from "@/components/RelatedContent";
 import { Disclosure } from "@/components/Disclosure";
 import { DirectionChip } from "@/components/DirectionChip";
 import { QuestionGroups } from "@/components/QuestionGroups";
+import { ValueBands } from "@/components/ValueBands";
 import {
   publishedParameterPages,
   getParameterPage,
@@ -32,6 +33,17 @@ export function generateStaticParams() {
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+}
+
+/** A representative searched value for the bands heading (prefers a mid band). */
+function valueBandExample(
+  sets: NonNullable<
+    import("@/content/parameters/types").ParameterPageContent["valueBandSets"]
+  >,
+): string {
+  const bands = sets[0]?.bands ?? [];
+  const pick = bands[1] ?? bands[0];
+  return pick?.commonValues[0] ?? "";
 }
 
 export async function generateMetadata({
@@ -196,6 +208,27 @@ export default async function ParameterPage({
           {t("citation")}: {p.citation}
         </p>
       </section>
+
+      {/* Exact-value bands (Day 8) — or the honest fallback where no
+          authoritative banding exists. */}
+      {p.valueBandSets && p.valueBandSets.length > 0 ? (
+        <div className="mt-10">
+          <ValueBands
+            sets={p.valueBandSets}
+            canonical={p.canonical}
+            primaryExample={valueBandExample(p.valueBandSets)}
+          />
+        </div>
+      ) : (
+        <section className="mt-10" data-testid="no-bands-fallback">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("noBandsTitle", { name: p.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">
+            {t("noBandsBody", { name: p.canonical })}
+          </p>
+        </section>
+      )}
 
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">

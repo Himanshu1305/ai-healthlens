@@ -344,6 +344,21 @@ function scanPlainLanguage(): Hit[] {
       push(id, `avg words/sentence ${avg.toFixed(1)} > ${MAX_AVG_WORDS_PER_SENTENCE}`);
     for (const j of unglossedJargon(paragraphs.join(" ")))
       push(id, `unglossed jargon "${j}"`);
+
+    // Day 8 (1.2b): value-band prose meets S1–S8; band questions stay safe.
+    for (const set of p.valueBandSets ?? []) {
+      for (const band of set.bands) {
+        for (const s of longSentences(band.whatItMeans))
+          push(id, `band "${band.label}" sentence >${MAX_SENTENCE_WORDS} words: "${s.slice(0, 60)}…"`);
+        if (paragraphSentenceCount(band.whatItMeans) > MAX_PARAGRAPH_SENTENCES)
+          push(id, `band "${band.label}" paragraph >${MAX_PARAGRAPH_SENTENCES} sentences`);
+        for (const j of unglossedJargon(band.whatItMeans))
+          push(id, `band "${band.label}" unglossed jargon "${j}"`);
+        for (const q of band.discussWithDoctor)
+          for (const v of questionViolations(q))
+            push(id, `band "${band.label}" question ${v}: "${q.slice(0, 50)}"`);
+      }
+    }
   }
 
   // ---- Pregnancy tests: S1/paragraph/jargon over prose. ----
