@@ -500,6 +500,16 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
 
 ## Open items
 
+- **Cancer markers gated to staging (Day 8, Phase 7).** PSA, Beta-hCG and
+  Thyroglobulin carry `publishEnv: 'staging'`. They are **built and not deleted**
+  — they render in dev/staging but are excluded from the production build (no
+  route, absent from sitemap/robots-disallowed/absent from llms.txt + search index
+  + the /parameters index, and return 404 when requested with
+  `NEXT_PUBLIC_PUBLISH_ENV=production`). They **await a qualified medical reviewer**
+  before production publication. Gate proven end-to-end (vitest `day6-gating`,
+  local production build + curl, and the deployed-site check). Anti-Thyroglobulin
+  Antibody is a distinct autoimmune test and is NOT gated.
+
 - **Day 7 DONE:** plain-language rewrite of 100% of content (S1–S8), the direction
   field (136 balance / 15 cited non-balance), uncapped grouped questions, the
   report-derived question engine, analysis-v2, and mobile density. Full sweep green

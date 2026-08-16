@@ -153,6 +153,7 @@
   },
   {
     "canonical": "Thyroglobulin",
+    "publishEnv": "staging",
     "panel": "thyroid",
     "unit": "ng/mL",
     "sampleType": "blood",

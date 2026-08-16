@@ -225,6 +225,7 @@
   },
   {
     "canonical": "PSA",
+    "publishEnv": "staging",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
@@ -275,6 +276,7 @@
   },
   {
     "canonical": "Beta-hCG",
+    "publishEnv": "staging",
     "panel": "hormones",
     "unit": "mIU/mL",
     "sampleType": "blood",
