@@ -122,30 +122,59 @@ function buildFaqs(f: ParameterFact): Faq[] {
  * Phase 3). Otherwise a deterministic default is built from the fact — grouped
  * and ordered, never fewer than the pre-Day-7 three questions.
  */
-function buildQuestionGroups(f: ParameterFact): QuestionGroup[] {
+function buildQuestionGroups(f: ParameterFact, related: string[]): QuestionGroup[] {
   if (f.questionGroups && f.questionGroups.length) {
     return f.questionGroups.filter((g) => g.questions.length > 0);
   }
-  const lay = f.layTerm.replace(/\s*(test|blood test|count).*$/i, "").trim() || f.canonical;
+  const name = f.canonical;
+  const lay =
+    f.layTerm
+      .replace(/\s*(blood )?test.*$/i, "")
+      .replace(/\s*count.*$/i, "")
+      .trim() || name;
+  const dir = DIRECTION_OVERRIDES[name]?.direction;
+
+  const aboutThis = [
+    `What does my ${name} result mean for me specifically, given my age and health?`,
+  ];
+  if (dir === "higher_is_better")
+    aboutThis.push(
+      `For ${name}, higher is generally considered better — where does my result sit, and is that reassuring?`,
+    );
+  else if (dir === "lower_is_better")
+    aboutThis.push(
+      `For ${name}, lower is generally considered better — is my result where you would want it to be?`,
+    );
+  else
+    aboutThis.push(
+      `Is my ${name} in the range that is right for me, not just the lab's general range?`,
+    );
+
+  const next = [
+    `Could anything I eat, do, or take have affected my ${lay} result?`,
+    `Is there anything I should do about my ${name}, or is it fine to leave as it is?`,
+  ];
+
+  const retest = [`Does my ${name} need to be repeated, and if so, when?`];
+  if (!f.hasIndiaRange)
+    retest.push(
+      `The typical range for ${name} can vary between labs — should I compare my result against my own lab's printed range?`,
+    );
+
+  const bigger: string[] = [];
+  if (related.length)
+    bigger.push(
+      `Should my ${name} be looked at together with my ${related.slice(0, 2).join(" and ")} result?`,
+    );
+  bigger.push(
+    `Does my ${name} connect to any condition I already have, or to anything I have noticed in how I feel?`,
+  );
+
   const groups: QuestionGroup[] = [
-    {
-      group: "about_this_result",
-      questions: [
-        `What does my ${f.canonical} result mean for me specifically, given my age and health?`,
-      ],
-    },
-    {
-      group: "what_to_do_next",
-      questions: [
-        `Could anything I eat, do, or take have affected my ${lay} result?`,
-      ],
-    },
-    {
-      group: "about_retesting",
-      questions: [
-        `Does my ${f.canonical} need to be repeated, and if so, when?`,
-      ],
-    },
+    { group: "about_this_result", questions: aboutThis },
+    { group: "what_to_do_next", questions: next },
+    { group: "about_retesting", questions: retest },
+    { group: "about_the_bigger_picture", questions: bigger },
   ];
   return groups.filter((g) => g.questions.length > 0);
 }
@@ -169,6 +198,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
   const relatedArticleSlugs = Array.from(
     new Set([...layArticles, DEFAULT_ARTICLE]),
   );
+  const related = relatedInPanel(f, all);
 
   return {
     canonical: f.canonical,
@@ -208,10 +238,10 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     lowMeans: f.lowMeans,
     factorsAffecting: f.factors ?? [],
     indiaContext: f.indiaContext && f.indiaContext.trim() ? f.indiaContext : undefined,
-    questionGroups: buildQuestionGroups(f),
+    questionGroups: buildQuestionGroups(f, related),
     faqs: buildFaqs(f),
     relatedArticleSlugs,
-    relatedParameterCanonicals: relatedInPanel(f, all),
+    relatedParameterCanonicals: related,
     sources,
     citation,
     lastReviewed: LAST_REVIEWED,
@@ -254,6 +284,36 @@ export interface PanelPillar {
   lastReviewed: string;
   /** Distinct named standards bodies behind the member ranges (citations). */
   sourceBodies: string[];
+  /** Day 7: grouped, uncapped doctor questions for the panel as a whole. */
+  questionGroups: QuestionGroup[];
+}
+
+function buildPanelQuestionGroups(def: PanelDef): QuestionGroup[] {
+  return [
+    {
+      group: "about_this_result",
+      questions: [
+        `What do my ${def.name} results mean when you read them together, rather than one value at a time?`,
+        `Which results in my ${def.name} matter most for someone like me?`,
+      ],
+    },
+    {
+      group: "what_to_do_next",
+      questions: [
+        `Based on my ${def.name}, is there anything you would suggest I do or change?`,
+      ],
+    },
+    {
+      group: "about_retesting",
+      questions: [`Should any part of my ${def.name} be repeated, and if so, when?`],
+    },
+    {
+      group: "about_the_bigger_picture",
+      questions: [
+        `Does my ${def.name} connect to any condition I already have, or to how I have been feeling?`,
+      ],
+    },
+  ];
 }
 
 const PANEL_BY_SLUG = new Map(PANELS.map((p) => [p.slug, p]));
@@ -282,6 +342,7 @@ export function getPanelPillar(slug: string): PanelPillar | null {
     ),
     lastReviewed: LAST_REVIEWED,
     sourceBodies,
+    questionGroups: buildPanelQuestionGroups(def),
   };
 }
 

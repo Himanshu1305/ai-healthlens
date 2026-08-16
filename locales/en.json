@@ -517,6 +517,7 @@
     "rangesTitle": "Trimester-specific ranges",
     "noRangeTitle": "About the reference range",
     "discussTitle": "What to discuss with your obstetrician",
+    "questionsTitle": "Questions to ask your obstetrician",
     "faqTitle": "Frequently asked questions",
     "sourcesTitle": "Sources",
     "draftBanner": "Draft — pending review",
@@ -533,6 +534,7 @@
   },
   "panels": {
     "indexTitle": "Test panels",
+    "questionsTitle": "Questions to ask your doctor",
     "breadcrumbHome": "Home",
     "breadcrumbParameters": "Parameters",
     "whatMeasures": "What does the {name} measure?",

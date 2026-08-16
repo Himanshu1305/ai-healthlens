@@ -15,13 +15,20 @@ export function Disclosure({
   children,
   testId,
   defaultOpen = false,
+  level = 2,
 }: {
   title: string;
   children: ReactNode;
   testId?: string;
   defaultOpen?: boolean;
+  level?: 2 | 3;
 }) {
   const [open, setOpen] = useState(defaultOpen);
+  const Heading = level === 3 ? "h3" : "h2";
+  const titleCls =
+    level === 3
+      ? "font-serif text-base font-semibold text-ink"
+      : "font-serif text-xl font-semibold text-ink";
 
   return (
     <section className="mb-section" data-testid={testId} data-disclosure>
@@ -32,7 +39,7 @@ export function Disclosure({
         aria-expanded={open}
         className="flex min-h-11 w-full items-center justify-between gap-2 text-left sm:hidden"
       >
-        <span className="font-serif text-xl font-semibold text-ink">{title}</span>
+        <span className={titleCls}>{title}</span>
         <ChevronDown
           aria-hidden
           className={`size-5 shrink-0 text-muted transition-transform ${open ? "rotate-180" : ""}`}
@@ -40,7 +47,7 @@ export function Disclosure({
       </button>
 
       {/* Desktop: a plain heading, always expanded. */}
-      <h2 className="hidden font-serif text-xl font-semibold text-ink sm:block">{title}</h2>
+      <Heading className={`hidden sm:block ${titleCls}`}>{title}</Heading>
 
       {/* Body: always in the HTML; only its visibility toggles on mobile. */}
       <div

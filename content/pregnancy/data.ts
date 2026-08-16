@@ -11,6 +11,7 @@
  */
 import facts from "./facts.json";
 import type { Source, Faq } from "@/content/parameters/types";
+import type { QuestionGroup } from "@/lib/types";
 
 export type Trimester = 1 | 2 | 3;
 
@@ -37,6 +38,8 @@ export interface PregnancyTest {
   faqs: Faq[];
   sources: Source[];
   relatedParameterSlug: string;
+  /** Day 7: grouped, uncapped questions for the obstetrician. */
+  questionGroups: QuestionGroup[];
   lastReviewed: string;
   reviewed: boolean;
 }
@@ -86,6 +89,37 @@ function normYear(y?: string | number): string | undefined {
   return y === undefined || y === null ? undefined : String(y);
 }
 
+/** Obstetrician-directed grouped questions for one antenatal test. */
+function buildPregnancyQuestionGroups(f: PregnancyFact): QuestionGroup[] {
+  return [
+    {
+      group: "about_this_result",
+      questions: [
+        `What does my ${f.canonical} result mean for me and my baby at this stage of pregnancy?`,
+        `Is my ${f.canonical} being read against a pregnancy-specific range?`,
+      ],
+    },
+    {
+      group: "what_to_do_next",
+      questions: [
+        `Based on my ${f.canonical}, is there anything you would suggest I do or change during this pregnancy?`,
+      ],
+    },
+    {
+      group: "about_retesting",
+      questions: [
+        `Will my ${f.canonical} be checked again later in the pregnancy, and if so, when?`,
+      ],
+    },
+    {
+      group: "about_the_bigger_picture",
+      questions: [
+        `How does my ${f.canonical} fit with the rest of my antenatal checks?`,
+      ],
+    },
+  ];
+}
+
 function expand(f: PregnancyFact): PregnancyTest {
   const sources = [f.primarySource, ...(f.extraSources ?? [])].map((s) => ({
     body: s.body,
@@ -123,6 +157,7 @@ function expand(f: PregnancyFact): PregnancyTest {
     faqs: f.faqs,
     sources,
     relatedParameterSlug: f.relatedParameterSlug,
+    questionGroups: buildPregnancyQuestionGroups(f),
     lastReviewed: LAST_REVIEWED,
     reviewed: false,
   };

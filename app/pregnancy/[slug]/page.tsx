@@ -7,6 +7,7 @@ import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
 import { ObstetricianNotice } from "@/components/ObstetricianNotice";
 import { RelatedContent } from "@/components/RelatedContent";
+import { QuestionGroups } from "@/components/QuestionGroups";
 import {
   PREGNANCY_TESTS,
   getPregnancyTest,
@@ -156,6 +157,14 @@ export default async function PregnancyTestPage({
         <h2 className="font-serif text-xl font-semibold text-ink">{t("discussTitle")}</h2>
         <p className="mt-2 leading-relaxed text-muted">{test.discussWithObstetrician}</p>
       </section>
+
+      <div className="mt-8">
+        <QuestionGroups
+          groups={test.questionGroups}
+          title={t("questionsTitle")}
+          testId="doctor-questions"
+        />
+      </div>
 
       <section className="mt-8" data-testid="faq-block">
         <h2 className="font-serif text-xl font-semibold text-ink">{t("faqTitle")}</h2>

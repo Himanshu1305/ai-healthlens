@@ -8,6 +8,7 @@ import { DraftBanner } from "@/components/DraftBanner";
 import { RelatedContent } from "@/components/RelatedContent";
 import { Disclosure } from "@/components/Disclosure";
 import { DirectionChip } from "@/components/DirectionChip";
+import { QuestionGroups } from "@/components/QuestionGroups";
 import {
   PARAMETER_PAGES,
   getParameterPage,
@@ -218,21 +219,13 @@ export default async function ParameterPage({
         </section>
       )}
 
-      <section className="mt-8">
-        <h2 className="font-serif text-xl font-semibold text-ink">
-          {t("questionsTitle")}
-        </h2>
-        <ul className="mt-3 space-y-2">
-          {p.questionGroups.flatMap((g) => g.questions).map((q) => (
-            <li
-              key={q}
-              className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
-            >
-              {q}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="mt-8">
+        <QuestionGroups
+          groups={p.questionGroups}
+          title={t("questionsTitle")}
+          testId="doctor-questions"
+        />
+      </div>
 
       {/* FAQ block (FAQPage schema above). D3: collapsed on mobile, expanded on
           desktop; content is always in the HTML for crawlers/AI engines. */}

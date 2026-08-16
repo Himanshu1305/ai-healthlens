@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
+import { QuestionGroups } from "@/components/QuestionGroups";
 import { PANELS, getPanelPillar } from "@/content/parameters/data";
 import {
   breadcrumbList,
@@ -138,6 +139,14 @@ export default async function PanelPage({
           ))}
         </ul>
       </section>
+
+      <div className="mt-8">
+        <QuestionGroups
+          groups={pillar.questionGroups}
+          title={t("questionsTitle")}
+          testId="doctor-questions"
+        />
+      </div>
 
       <section className="mt-8" data-testid="faq-block">
         <h2 className="font-serif text-xl font-semibold text-ink">{t("faqTitle")}</h2>
