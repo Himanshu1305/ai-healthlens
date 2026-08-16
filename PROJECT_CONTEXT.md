@@ -299,6 +299,49 @@ _Day 5 content, discovery & SEO/AEO/GEO (2026-08-16):_
     content map + honest privacy summary). Sitemap covers every param/panel/
     pregnancy/article with priorities + `lastModified` from `lastReviewed`.
 
+_Day 7 plain language, report-derived questions & mobile density (2026-08-16):_
+
+47. **Enforcement before content.** `lib/content/plain-language.ts` holds the
+    S1–S8 rules as PURE predicates (sentence length, avg words/sentence, paragraph
+    length, jargon-gloss, `inPlainWords` constraints, question safety), unit-tested
+    directly. `verify-content` runs them over all content and produced a 942-item
+    work list on day-open — the rewrite then drove it to 0/0. The sentence-length
+    rule is scoped to PROSE: the auto-generated range/factors FAQ answers are data
+    readouts (length driven by immutable range numbers) and are excluded; the
+    rendered answer-first lede is still length-checked.
+48. **Direction is derived centrally, not authored per fact.**
+    `content/parameters/directions.ts` maps 15 canonicals to a cited non-balance
+    direction (NCEP/AHA-ACC/KDIGO/ADA/AHA-CDC/AHA); everything else defaults to
+    `balance` with a misconception-correcting sentence. The generator reads the
+    map — no per-fact direction fields to maintain. `DirectionChip` is colour +
+    icon + text, never red, and NEVER replaces the flag chip. HARD RULE (tested):
+    direction never mutates the computed flag (a high HDL still shows `high`).
+49. **Questions are `QuestionGroup[]`, uncapped.** `questionsForDoctor: string[]`
+    was replaced by `questionGroups` on parameters/panels/pregnancy; the generator
+    emits 7–8 ordered, specific questions across four buckets. `components/
+    QuestionGroups.tsx` shows the first group and collapses the rest into
+    `Disclosure` accordions on mobile (content stays in the HTML).
+50. **Report-derived question engine (`lib/questions/*`).** `combinations.ts` is a
+    cited rules table of parameter pairings read together; `generate.ts` builds
+    value-specific / cross-parameter / trend / coverage questions DETERMINISTICALLY
+    — the numbers come from the report data, never a model (anti-hallucination
+    asserted). Wired into the results page; the analysis-v2 model may only rephrase
+    these, never add a number.
+51. **analysis-v2 (`prompts/analysis-v2.ts` + `validateAnalysisV2`).** Live
+    analysis now meets S1–S8: required per-parameter `inPlainWords`, direction
+    echoed (never contradicting the flag), the 25-word sentence rule enforced on
+    model prose (reject → one retry), grouped questions with no banned content and
+    NO invented numbers. `prompt_version` bumped to `v2`. The dosage scan was
+    fixed to ignore lab concentration units (`mg/dL`) so a value-specific question
+    is not mistaken for a medication dose.
+52. **Mobile density.** `@theme` gained responsive spacing tokens
+    (`--space-section/block/card`, ~60–70% of desktop at 390px). The results card
+    is a 3-row layout with the plain-language line shown ONLY when flagged (normal
+    values are shorter). A `margin-bottom`-only convention was swept across ALL of
+    `components/` (0 `mt-` utilities). `e2e/mobile-density.spec.ts` enforces D6
+    page-height budgets at 390px as regression tests (parameter ≤9000, results-14
+    ≤6000, dashboard-3 ≤3500).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -377,6 +420,23 @@ _Day 5 content, discovery & SEO/AEO/GEO (2026-08-16):_
     mobile hamburger broke existing tests that asserted them at the default
     390px Playwright viewport. The links moved to the desktop nav, so those tests
     assert at a desktop width — same assertions, correct surface.
+18. **A word-level dosage regex flags lab values.** `\b\d+\s?(mg|mcg|iu|...)\b`
+    matches "140 mg/dL" (a concentration) as if it were a "140 mg" dose, because
+    `/` is a word boundary. A medication dose is NOT followed by `/`; a lab
+    concentration is. Add a negative lookahead `(?![/a-zA-Z])` so a dose still
+    fires ("500 mg daily") but a lab value ("140 mg/dL", "18 ng/mL") does not.
+    This bit BOTH the plain-language question check and the analysis banned-scan.
+19. **"treat" and "treats" differ under `\btreat\b`.** After a plain-language
+    rewrite, "many guidelines treat X as low" tripped the banned-verb guard
+    (bare "treat" in the regard-as sense), but "the ICMR treats folate as a
+    priority" did NOT (trailing "s" removes the word boundary). Reword bare "treat"
+    (→ "regard/consider") when it means "consider", not medicate.
+20. **Scope a prose rule to prose.** The 25-word sentence rule must exclude
+    generated DATA readouts — a reference-range enumeration ("Fasting <100 mg/dL;
+    2-hour <140 mg/dL…") or a joined factor list is not a sentence of prose and its
+    length is driven by immutable range data. Check the authored prose fields + the
+    rendered lede; exclude the range/factors FAQ answers, or the verifier can never
+    reach 0 without editing frozen range numbers.
 
 ## Runbook
 
@@ -440,6 +500,21 @@ cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
 
 ## Open items
 
+- **Day 7 DONE:** plain-language rewrite of 100% of content (S1–S8), the direction
+  field (136 balance / 15 cited non-balance), uncapped grouped questions, the
+  report-derived question engine, analysis-v2, and mobile density. Full sweep green
+  (lint · tsc · vitest 955 · verify:pii 22/22+canary · verify:content 0/0 ·
+  verify:seo 186/186 · verify:rls 7/7 · Playwright 119 · build). Before→after
+  mobile heights: parameter 4785→3961, results-14 4107→3448, dashboard 1165 (D5).
+  See DAY7_REPORT.md.
+- **Founder review queue (Day 7):** the Day-7 rewrite is mechanically verified but
+  NOT clinically reviewed — all 151 params, 14 panels, 16 pregnancy tests + 3
+  trimesters + pillar, and 5 articles remain `reviewed: false` (amber banner).
+- **Coverage-aware questions** are built + tested in the engine but not wired live:
+  the 151-parameter catalog is larger than a typical ordered panel, so "X of Y
+  tested" would mislead. Deferred until real ordered-panel membership exists.
+- **Trend questions** compare only against the owner's single most recent prior
+  report; multi-report trends + dated labels are a future enhancement.
 - **Day 5 DONE:** nav + client search, 151 parameters + 14 panels, pregnancy
   cluster (16 tests + trimesters), `/privacy-first`, ethical engagement libs +
   surfaces, bounded assistant, `verify-seo` + llms.txt. Full sweep green (lint ·

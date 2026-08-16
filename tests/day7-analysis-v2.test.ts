@@ -178,14 +178,16 @@ function match(canonicalName: string, flag: Flag, value: number, refLow: number,
 
 /** A model that echoes the provided questions back (rephrase-only, numbers kept). */
 const echoModel: CallModel = vi.fn(async (_system, user) => {
-  const names = (user.match(/^\d+\.\s([^:]+):/gm) ?? []).map((l) =>
+  const names = (user.match(/^\d+\.\s([^:]+):/gm) ?? []).map((l: string) =>
     l.replace(/^\d+\.\s/, "").replace(/:$/, "").trim(),
   );
-  const provided = (user.match(/^ {2}- (.+)$/gm) ?? []).map((l) => l.replace(/^ {2}- /, ""));
+  const provided = (user.match(/^ {2}- (.+)$/gm) ?? []).map((l: string) =>
+    l.replace(/^ {2}- /, ""),
+  );
   const text = JSON.stringify({
     summary: "Here is a calm summary of your results.",
     urgentCare: false,
-    parameters: names.map((n) => ({
+    parameters: names.map((n: string) => ({
       canonicalName: n,
       inPlainWords: "This measures something simple in your blood.",
       whatItMeasures: "It reflects your blood.",
