@@ -31,6 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   // Public tool / auth entry points (login + signup are noindex but discoverable).
+  entries.push({ url: `${base}/analyze`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   entries.push({ url: `${base}/upload`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   for (const path of ["/login", "/signup"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "monthly", priority: 0.4 });

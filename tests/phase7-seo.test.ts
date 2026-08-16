@@ -28,6 +28,7 @@ describe("phase 7 — sitemap", () => {
       1 + // home
       2 + // how-it-works, privacy-first
       2 + // pricing, security
+      1 + // analyze (Day 8)
       1 + // upload
       2 + // login, signup
       1 + // /parameters

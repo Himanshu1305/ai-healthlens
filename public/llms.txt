@@ -236,6 +236,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Reports With Method and Flag Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/method-and-flag-columns
 
 ## Key pages
+- Analyse a lab report online (free): https://aihealthlens.usdvisionai.workers.dev/analyze
 - Privacy & why not just use ChatGPT: https://aihealthlens.usdvisionai.workers.dev/privacy-first
 - How it works: https://aihealthlens.usdvisionai.workers.dev/how-it-works
 - All parameters: https://aihealthlens.usdvisionai.workers.dev/parameters

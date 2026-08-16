@@ -81,6 +81,14 @@ function build(): SearchEntry[] {
 
   const staticPages: SearchEntry[] = [
     {
+      title: "Analyse a lab report online (free)",
+      slug: "/analyze",
+      type: "page",
+      keywords: ["blood test report analyzer", "check lab report online", "analyse lab report", "thyroid report check online"],
+      synonyms: ["report analyzer", "report analyser", "lab report checker"],
+      excerpt: "Upload a blood test report and get a plain-language explanation of every value, free.",
+    },
+    {
       title: "How it works",
       slug: "/how-it-works",
       type: "page",

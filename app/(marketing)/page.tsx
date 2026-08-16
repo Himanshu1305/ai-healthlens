@@ -80,6 +80,12 @@ export default async function LandingPage() {
             </li>
           ))}
         </ul>
+        {/* Day 8: the /privacy-first link the Day-5 trust strip was missing. */}
+        <p className="mt-4 text-sm text-muted" data-testid="privacy-first-link">
+          <Link href="/privacy-first" className="text-brand hover:underline">
+            {t("privacyFirstLink")}
+          </Link>
+        </p>
       </section>
 
       {/* How it works */}
@@ -103,6 +109,28 @@ export default async function LandingPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* Report-analyzer intent (Day 8) — natural phrasing + the existing CTA. */}
+      <section
+        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
+        data-testid="analyze-section"
+      >
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("analyzeTitle")}
+        </h2>
+        <p className="mt-2 max-w-xl text-muted">{t("analyzeBody")}</p>
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+          <Link
+            href="/upload"
+            className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
+          >
+            {t("analyzeCta")}
+          </Link>
+          <Link href="/analyze" className="text-sm text-brand hover:underline">
+            {t("analyzeLearnMore")}
+          </Link>
+        </div>
       </section>
 
       {/* Sample result preview — overall picture first, one amber card, NO red */}

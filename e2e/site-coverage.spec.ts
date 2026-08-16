@@ -135,6 +135,8 @@ const SAMPLES = [
   "/parameters/panels/cbc",
   "/pregnancy",
   "/learn",
+  "/learn/reading-your-report",
+  "/analyze",
   "/privacy-first",
   "/how-it-works",
 ];

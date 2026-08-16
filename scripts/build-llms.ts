@@ -79,6 +79,7 @@ function build(): string {
 
   L.push("## Key pages");
   for (const [label, path] of [
+    ["Analyse a lab report online (free)", "/analyze"],
     ["Privacy & why not just use ChatGPT", "/privacy-first"],
     ["How it works", "/how-it-works"],
     ["All parameters", "/parameters"],

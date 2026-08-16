@@ -160,6 +160,24 @@ export default async function PanelPage({
         </dl>
       </section>
 
+      {/* Day 8: report-analyzer intent for the panel (natural phrasing + CTA). */}
+      <section
+        data-testid="panel-analyze"
+        className="mt-8 rounded-xl border border-hairline bg-surface p-5"
+      >
+        <h2 className="font-serif text-lg font-semibold text-ink">
+          {t("analyzeTitle", { name: def.name })}
+        </h2>
+        <p className="mt-1 text-sm text-muted">{t("analyzeBody", { name: def.name })}</p>
+        <Link
+          href="/upload"
+          data-testid="panel-analyze-cta"
+          className="mt-4 inline-flex rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          {t("analyzeCta")}
+        </Link>
+      </section>
+
       <section
         data-testid="parameter-cta"
         className="mt-10 rounded-xl border border-hairline bg-surface p-5"
