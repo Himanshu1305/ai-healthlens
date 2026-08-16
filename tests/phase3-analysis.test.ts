@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { buildUserPrompt } from "@/prompts/analysis-v1";
 import { validateAnalysis, scanBannedPatterns } from "@/lib/ai/validate";
+import { directionFor } from "@/content/parameters/directions";
 import {
   analyzeReport,
   AnalysisFailedError,
@@ -43,19 +44,25 @@ function match(
   };
 }
 
+// Day 7: v2-shaped model output — inPlainWords + echoed direction per parameter,
+// and grouped questions (no numbers, so the rephrase-only rule holds trivially).
 function validResponse(names: string[], urgent: boolean, extra: Record<string, unknown> = {}): string {
   return JSON.stringify({
-    summary: "Your results look mostly reassuring; a couple are worth a calm chat with your doctor.",
+    summary: "Your results look mostly reassuring. A couple are worth a calm chat with your doctor.",
     urgentCare: urgent,
     parameters: names.map((n) => ({
       canonicalName: n,
+      inPlainWords: "This is a simple measure of something in your blood.",
       whatItMeasures: "It reflects something measured in your blood.",
       whatYourValueMeans: "Your value sits in a reasonable band given the printed range.",
+      direction: directionFor(n),
       lifestyle: { diet: ["balanced meals"], exercise: ["daily walk"], sleep: ["7-8 hours"], other: [] },
-      questionsForDoctor: ["Should I retest this in a few months?"],
     })),
     overallLifestyle: { diet: ["more vegetables"], exercise: ["30 minutes"], sleep: ["a consistent schedule"] },
-    doctorDiscussionPoints: ["What do these results mean together?"],
+    questionGroups: [
+      { group: "about_this_result", questions: ["What do these results mean for me specifically?"] },
+      { group: "what_to_do_next", questions: ["Is there anything you would suggest I change?"] },
+    ],
     ...extra,
   });
 }
@@ -132,7 +139,7 @@ describe("analyzeReport — model orchestration", () => {
     expect(res.output.urgentCare).toBe(false);
     expect(res.meta.model_used).toBe("gemini-flash");
     expect(res.meta.cost_usd).toBeGreaterThan(0);
-    expect(res.promptVersion).toBe("v1");
+    expect(res.promptVersion).toBe("v2");
   });
 
   it("urgentCare true when a critical_high parameter is present", async () => {

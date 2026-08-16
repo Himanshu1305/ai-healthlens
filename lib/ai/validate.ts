@@ -9,7 +9,13 @@
  * The deterministic flag/range/urgent decision ALWAYS wins — the model only
  * supplies explanatory prose.
  */
-import type { AnalysisOutput } from "@/lib/types";
+import type { AnalysisOutput, QuestionGroup, QuestionGroupKey } from "@/lib/types";
+import { QUESTION_GROUP_ORDER } from "@/lib/types";
+import {
+  longSentences,
+  inPlainWordsViolations,
+  questionViolations,
+} from "@/lib/content/plain-language";
 
 // Diagnosis assertions: "you have <disease>", "you are suffering from", etc.
 const DISEASE =
@@ -22,8 +28,10 @@ const DIAGNOSIS_PATTERNS: RegExp[] = [
   /\byou (?:are|'re) (?:diabetic|hypertensive|an?emic)\b/i,
 ];
 
-// Medication / dosage recommendations.
-const DOSAGE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?)\b/i;
+// Medication / dosage recommendations. A dose ("500 mg", "5000 IU") — but NOT a
+// lab concentration unit like "190 mg/dL" or "18 ng/mL" (a unit followed by "/",
+// i.e. per-volume). The negative lookahead distinguishes a dose from a lab value.
+const DOSAGE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?)(?![/a-zA-Z])/i;
 const DRUGS =
   /\b(metformin|atorvastatin|rosuvastatin|simvastatin|insulin|levothyroxine|thyroxine|amlodipine|losartan|aspirin|ibuprofen|paracetamol|acetaminophen|omeprazole|prednisone)\b/i;
 
@@ -57,6 +65,8 @@ export interface RawGeminiResponse {
   parameters?: unknown;
   overallLifestyle?: { diet?: unknown; exercise?: unknown; sleep?: unknown };
   doctorDiscussionPoints?: unknown;
+  // Day 7 (v2)
+  questionGroups?: unknown;
 }
 
 export type ValidationResult =
@@ -173,6 +183,151 @@ export function validateAnalysis(
       parameters: outParams,
       overallLifestyle,
       doctorDiscussionPoints,
+      language: "en",
+    },
+  };
+}
+
+// --- Day 7 (analysis-v2) validation. ----------------------------------------
+function escapeRe(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/** Digit tokens in a text, after stripping parameter names (which embed digits
+ *  like B12 / T4 / HbA1c). Used to enforce "no invented numbers" in questions. */
+function numbersIn(text: string, names: string[]): string[] {
+  let s = text;
+  for (const n of names) if (n) s = s.replace(new RegExp(escapeRe(n), "gi"), " ");
+  return s.match(/\d+(?:\.\d+)?/g) ?? [];
+}
+
+export interface ValidateV2Input {
+  expectedNames: string[];
+  expectUrgent: boolean;
+  flagByName: Record<string, string>;
+  directionByName: Record<string, string>;
+  /** The deterministic Phase-5 questions the model may only rephrase. */
+  providedQuestions: string[];
+}
+
+/**
+ * Validate analysis-v2 output. Adds, over v1: a required per-parameter
+ * inPlainWords (plain-word constraints), a direction that must echo the input
+ * (never contradicting the flag), the 25-word sentence rule enforced on model
+ * prose (reject → the caller retries once), grouped questions with no banned
+ * content and NO invented numbers (rephrase-only).
+ */
+export function validateAnalysisV2(
+  parsed: RawGeminiResponse | string | null,
+  input: ValidateV2Input,
+): ValidationResult {
+  const { expectedNames, expectUrgent, flagByName, directionByName, providedQuestions } = input;
+  const obj = typeof parsed === "string" ? parseModelJson(parsed) : parsed;
+  if (!obj || typeof obj !== "object") return { ok: false, reason: "invalid_json" };
+
+  if (typeof obj.summary !== "string" || !obj.summary.trim())
+    return { ok: false, reason: "missing_summary" };
+  if (typeof obj.urgentCare !== "boolean")
+    return { ok: false, reason: "missing_urgentCare" };
+  if (!Array.isArray(obj.parameters))
+    return { ok: false, reason: "missing_parameters" };
+
+  const allowed = new Set(expectedNames);
+  const outParams: AnalysisOutput["parameters"] = [];
+  const scanBuckets: string[] = [obj.summary];
+  const prose: string[] = [obj.summary];
+
+  for (const rawP of obj.parameters as (RawGeminiParam & {
+    inPlainWords?: unknown;
+    direction?: unknown;
+  })[]) {
+    const name = typeof rawP?.canonicalName === "string" ? rawP.canonicalName : "";
+    if (!name) return { ok: false, reason: "parameter_missing_name" };
+    if (!allowed.has(name)) return { ok: false, reason: `invented_parameter:${name}` };
+
+    const inPlainWords = typeof rawP.inPlainWords === "string" ? rawP.inPlainWords : "";
+    if (inPlainWordsViolations(inPlainWords).length)
+      return { ok: false, reason: `plain_words_invalid:${name}` };
+
+    const direction = typeof rawP.direction === "string" ? rawP.direction : "";
+    const expectedDir = directionByName[name];
+    if (expectedDir && direction !== expectedDir)
+      return { ok: false, reason: `direction_mismatch:${name}` };
+
+    const whatItMeasures =
+      typeof rawP.whatItMeasures === "string" ? rawP.whatItMeasures : "";
+    const whatYourValueMeans =
+      typeof rawP.whatYourValueMeans === "string" ? rawP.whatYourValueMeans : "";
+    const lifestyle = {
+      diet: strArr(rawP.lifestyle?.diet),
+      exercise: strArr(rawP.lifestyle?.exercise),
+      other: strArr(rawP.lifestyle?.other),
+      sleep: strArr(rawP.lifestyle?.sleep),
+    };
+
+    prose.push(inPlainWords, whatItMeasures, whatYourValueMeans);
+    scanBuckets.push(inPlainWords, whatItMeasures, whatYourValueMeans);
+
+    outParams.push({
+      canonicalName: name,
+      flagContext: flagByName[name] ?? "",
+      explanation: whatYourValueMeans || whatItMeasures,
+      whatItMeasures,
+      whatYourValueMeans,
+      inPlainWords,
+      direction: (direction || expectedDir || "balance") as AnalysisOutput["parameters"][number]["direction"],
+      lifestyle,
+    });
+  }
+
+  // Sentence-length rule on model prose (reject → caller retries once).
+  for (const p of prose)
+    if (longSentences(p).length) return { ok: false, reason: "sentence_too_long" };
+
+  // Grouped questions: present, valid keys, no banned content, no invented numbers.
+  if (!Array.isArray(obj.questionGroups) || obj.questionGroups.length === 0)
+    return { ok: false, reason: "missing_questionGroups" };
+  const providedNums = new Set(
+    providedQuestions.flatMap((q) => numbersIn(q, expectedNames)),
+  );
+  const outGroups: QuestionGroup[] = [];
+  for (const g of obj.questionGroups as { group?: unknown; questions?: unknown }[]) {
+    const key = typeof g.group === "string" ? g.group : "";
+    if (!QUESTION_GROUP_ORDER.includes(key as QuestionGroupKey))
+      return { ok: false, reason: `invalid_question_group:${key}` };
+    const questions = strArr(g.questions);
+    if (questions.length === 0) return { ok: false, reason: "empty_question_group" };
+    for (const q of questions) {
+      if (questionViolations(q).length) return { ok: false, reason: "banned_question" };
+      for (const num of numbersIn(q, expectedNames))
+        if (!providedNums.has(num)) return { ok: false, reason: "invented_number" };
+      scanBuckets.push(q);
+    }
+    outGroups.push({ group: key as QuestionGroupKey, questions });
+  }
+
+  const overallLifestyle = {
+    diet: strArr(obj.overallLifestyle?.diet),
+    exercise: strArr(obj.overallLifestyle?.exercise),
+    yoga: [] as string[],
+    sleep: strArr(obj.overallLifestyle?.sleep),
+  };
+  scanBuckets.push(...overallLifestyle.diet, ...overallLifestyle.exercise, ...overallLifestyle.sleep);
+
+  const banned = scanBannedPatterns(scanBuckets.join("\n"));
+  if (banned) return { ok: false, reason: `banned_${banned}` };
+
+  if (obj.urgentCare !== expectUrgent) return { ok: false, reason: "urgent_mismatch" };
+
+  return {
+    ok: true,
+    output: {
+      summary: obj.summary,
+      urgentCare: expectUrgent,
+      parameters: outParams,
+      overallLifestyle,
+      doctorDiscussionPoints: outGroups.flatMap((g) => g.questions),
+      questionGroups: outGroups,
       language: "en",
     },
   };

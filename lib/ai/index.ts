@@ -15,15 +15,17 @@ import { routeModel, type ModelTier } from "@/lib/ai/router";
 import { callGeminiWithSystem } from "@/lib/ai/providers/gemini";
 import { callOpenAI } from "@/lib/ai/providers/openai";
 import {
-  validateAnalysis,
+  validateAnalysisV2,
   type ValidationResult,
 } from "@/lib/ai/validate";
 import {
   ANALYSIS_SYSTEM_PROMPT,
   ANALYSIS_PROMPT_VERSION,
   buildUserPrompt,
-  type UserPromptParam,
-} from "@/prompts/analysis-v1";
+  type UserPromptParamV2,
+} from "@/prompts/analysis-v2";
+import { directionFor } from "@/content/parameters/directions";
+import { generateReportQuestions, type EngineParam } from "@/lib/questions/generate";
 
 export interface AnalysisMeta {
   model_used: string;
@@ -104,22 +106,36 @@ export async function analyzeReport(
 
   // Build the prompt params from the TRUSTED matches, gated by the allowlist.
   const flagByName: Record<string, string> = {};
-  const promptParams: UserPromptParam[] = [];
+  const directionByName: Record<string, string> = {};
+  const promptParams: UserPromptParamV2[] = [];
+  const engineParams: EngineParam[] = [];
   for (const m of matches) {
     if (!m.canonicalName || !allowedNames.has(m.canonicalName)) continue;
     const value = m.canonicalValue ?? parseNumeric(m.rawValue);
     if (value === null) continue;
+    const direction = directionFor(m.canonicalName);
     flagByName[m.canonicalName] = m.flag;
+    directionByName[m.canonicalName] = direction;
+    const unit = m.canonicalUnit || m.unit || "";
     promptParams.push({
       canonicalName: m.canonicalName,
       value,
-      unit: m.canonicalUnit || m.unit || "",
+      unit,
       refLow: m.refLow,
       refHigh: m.refHigh,
       refSource: m.refSource,
       flag: m.flag,
+      direction,
       criticalLow: m.criticalLow,
       criticalHigh: m.criticalHigh,
+    });
+    engineParams.push({
+      canonical: m.canonicalName,
+      value,
+      unit,
+      flag: m.flag,
+      refLow: m.refLow,
+      refHigh: m.refHigh,
     });
   }
 
@@ -129,12 +145,18 @@ export async function analyzeReport(
   );
   const expectedNames = promptParams.map((p) => p.canonicalName);
 
+  // Phase 5: deterministic questions (numbers from data). The model may only
+  // rephrase these — it must not add numbers of its own.
+  const providedQuestionGroups = generateReportQuestions(engineParams);
+  const providedQuestions = providedQuestionGroups.flatMap((g) => g.questions);
+
   const userPrompt = buildUserPrompt({
     ageRange: sanitized.ageRange,
     sex: sanitized.sex,
     knownConditions: sanitized.knownConditions,
     region: region === "IN" ? "IN" : "GLOBAL",
     parameters: promptParams,
+    providedQuestions: providedQuestionGroups,
   });
 
   // 2. Route + call, escalating on model failure.
@@ -162,7 +184,14 @@ export async function analyzeReport(
   }
 
   // 3. Validate; one corrective retry on the SAME model before failing.
-  let result: ValidationResult = validateAnalysis(text, expectedNames, expectUrgent, flagByName);
+  const v2Input = {
+    expectedNames,
+    expectUrgent,
+    flagByName,
+    directionByName,
+    providedQuestions,
+  };
+  let result: ValidationResult = validateAnalysisV2(text, v2Input);
   if (!result.ok) {
     const corrective =
       userPrompt +
@@ -172,7 +201,7 @@ export async function analyzeReport(
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
-      result = validateAnalysis(text, expectedNames, expectUrgent, flagByName);
+      result = validateAnalysisV2(text, v2Input);
     } catch (err) {
       console.warn(`[analyze] retry model call failed: ${(err as Error)?.message}`);
     }
