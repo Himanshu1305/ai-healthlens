@@ -9,6 +9,8 @@ import {
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { DirectionChip } from "@/components/DirectionChip";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { AssistantSection } from "@/components/AssistantSection";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
@@ -242,6 +244,11 @@ export default async function ResultsPage({
             const explanation = explanationFor(analysisByName[p.canonical]);
             const line = explanation || (tone !== "critical" ? t(blurbKey(p.flag) as "blurb_normal") : "");
             const url = flagged ? getParameterPageUrl(p.canonical) : null;
+            // Educational direction — shown on flagged cards where interpreting
+            // the number matters. Never replaces the flag chip above.
+            const direction = flagged
+              ? getParameterPageByCanonical(p.canonical)?.direction
+              : undefined;
             return (
               <div
                 key={`${p.canonical}-${i}`}
@@ -272,8 +279,11 @@ export default async function ResultsPage({
                 </div>
                 {/* Row 3: plain-language line + learn link — flagged values only.
                     Normal values need no sentence, which halves their height. */}
-                {flagged && (line || url) && (
+                {flagged && (line || url || direction) && (
                   <div className="flex flex-col gap-2">
+                    {direction && (
+                      <DirectionChip direction={direction} className="self-start" />
+                    )}
                     {line && (
                       <p
                         className="text-sm text-ink/80"

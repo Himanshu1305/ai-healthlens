@@ -18,6 +18,7 @@ import {
   type Faq,
 } from "@/content/parameters/types";
 import type { QuestionGroup } from "@/lib/types";
+import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 
 import cbc from "./facts/cbc.json";
 import lipidIron from "./facts/lipid-iron.json";
@@ -191,9 +192,12 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     whatItIs: f.whatItIs,
     whyItMatters: f.whyTested,
     whyTested: f.whyTested,
-    direction: f.direction,
-    directionExplanation: f.directionExplanation,
-    directionSource: f.directionSource ? normSource(f.directionSource) : undefined,
+    direction: DIRECTION_OVERRIDES[f.canonical]?.direction ?? "balance",
+    directionExplanation:
+      DIRECTION_OVERRIDES[f.canonical]?.explanation ?? balanceExplanation(),
+    directionSource: DIRECTION_OVERRIDES[f.canonical]?.source
+      ? normSource(DIRECTION_OVERRIDES[f.canonical]!.source)
+      : undefined,
     normalRange: {
       india: f.hasIndiaRange ? f.rangeIndia : NO_INDIA_RANGE,
       global: f.rangeGlobal,

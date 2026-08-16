@@ -7,6 +7,7 @@ import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
 import { RelatedContent } from "@/components/RelatedContent";
 import { Disclosure } from "@/components/Disclosure";
+import { DirectionChip } from "@/components/DirectionChip";
 import {
   PARAMETER_PAGES,
   getParameterPage,
@@ -125,6 +126,15 @@ export default async function ParameterPage({
           {p.alsoKnownAs.join(", ")}
         </p>
       )}
+
+      {/* Direction chip — always visible (never in an accordion), never red,
+          never a substitute for the flag chip a result gets. */}
+      <div className="mt-4" data-testid="direction">
+        <DirectionChip direction={p.direction} />
+        <p className="mt-2 text-sm leading-relaxed text-muted">
+          {p.directionExplanation}
+        </p>
+      </div>
 
       {!p.reviewed && <DraftBanner label={t("draftBanner")} />}
       <p className="mt-2 text-xs text-muted" data-testid="last-reviewed">

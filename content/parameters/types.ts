@@ -50,10 +50,10 @@ export interface ParameterFact {
   inPlainWords: string;
   whatItIs: string;
   whyTested: string;
-  /** Day 7: educational direction. DEFAULT "balance"; only set with a citation. */
-  direction: Direction;
-  directionExplanation: string;
-  /** REQUIRED when direction is not "balance". */
+  /** Day 7: direction is derived centrally from content/parameters/directions.ts
+   *  (DEFAULT "balance"), so these are optional on the raw fact. */
+  direction?: Direction;
+  directionExplanation?: string;
   directionSource?: Source;
   hasIndiaRange: boolean;
   rangeIndia: string;
