@@ -142,7 +142,11 @@ export function inPlainWordsViolations(s: string): string[] {
 export const DRUG_RE =
   /\b(metformin|atorvastatin|rosuvastatin|simvastatin|levothyroxine|eltroxin|glimepiride|amlodipine|telmisartan|losartan|clopidogrel|warfarin|omeprazole|pantoprazole|methotrexate|prednisolone|allopurinol|febuxostat)\b/i;
 
-export const DOSAGE_RE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?|ml|g)\b/i;
+// A medication DOSE ("500 mg", "5000 IU") — but NOT a lab concentration unit
+// like "140 mg/dL" or "18 ng/mL" (a unit followed by "/", i.e. per-volume). The
+// negative lookahead for "/" (and a trailing letter) distinguishes a dose from a
+// concentration so we don't flag the user's own lab values as dosages.
+export const DOSAGE_RE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?)(?![/a-zA-Z])/i;
 
 /** Self-diagnosis phrasing a question must never use. */
 export const SELF_DIAGNOSIS_RE =

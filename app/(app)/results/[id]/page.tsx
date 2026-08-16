@@ -10,7 +10,13 @@ import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DirectionChip } from "@/components/DirectionChip";
+import { QuestionGroups } from "@/components/QuestionGroups";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import {
+  generateReportQuestions,
+  type EngineParam,
+  type PriorReport,
+} from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { AssistantSection } from "@/components/AssistantSection";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
@@ -148,9 +154,61 @@ export default async function ResultsPage({
     (paramRows ?? []) as unknown as DbReportParameter[],
     analysis,
   );
-  const { summary, analysisByName, doctorQuestions } = view;
+  const { summary, analysisByName } = view;
   const ordered = view.params;
   const urgent = view.urgent;
+
+  // Day 7: report-derived doctor questions. Deterministic — the numbers come
+  // from the report data, never from a model. Trend questions use the owner's
+  // most recent previous report (authenticated owners only).
+  let priorReports: PriorReport[] = [];
+  if (report.owner_id) {
+    const { data: prev } = await service
+      .from("reports")
+      .select("id")
+      .eq("owner_id", report.owner_id)
+      .eq("status", "complete")
+      .neq("id", id)
+      .order("created_at", { ascending: false })
+      .limit(1);
+    if (prev && prev.length) {
+      const { data: prevParams } = await service
+        .from("report_parameters")
+        .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
+        .eq("report_id", prev[0].id);
+      priorReports = [
+        {
+          label: "your previous report",
+          params: (prevParams ?? [])
+            .map((r) => {
+              const rr = r as unknown as {
+                raw_name: string | null;
+                value: number | null;
+                canonical_value: number | null;
+                unit: string | null;
+                parameters?: { display_name?: string | null; canonical_unit?: string | null } | null;
+              };
+              return {
+                canonical: rr.parameters?.display_name || rr.raw_name || "",
+                value: rr.canonical_value ?? rr.value ?? 0,
+                unit: rr.parameters?.canonical_unit || rr.unit || "",
+              };
+            })
+            .filter((p) => p.canonical),
+        },
+      ];
+    }
+  }
+
+  const engineParams: EngineParam[] = ordered.map((p) => ({
+    canonical: p.canonical,
+    value: p.value,
+    unit: p.unit,
+    flag: p.flag,
+    refLow: p.refLow,
+    refHigh: p.refHigh,
+  }));
+  const generatedQuestions = generateReportQuestions(engineParams, { priorReports });
 
   // Bounded assistant is gated on ai_chat consent (authenticated users only).
   const aiChatConsent = user ? await hasAiChatConsent(supabase, user.id) : false;
@@ -330,24 +388,17 @@ export default async function ResultsPage({
         </section>
       )}
 
-      {/* Agency ending — questions for the doctor (from the AI analysis) */}
-      {doctorQuestions.length > 0 && (
-        <section data-testid="doctor-questions" className="mt-10">
-          <h2 className="font-serif text-2xl font-semibold text-ink">
-            {t("questionsTitle")}
-          </h2>
-          <p className="mt-1 text-muted">{t("questionsIntro")}</p>
-          <ul className="mt-4 space-y-2">
-            {doctorQuestions.map((q) => (
-              <li
-                key={q}
-                className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
-              >
-                {q}
-              </li>
-            ))}
-          </ul>
-        </section>
+      {/* Agency ending — report-derived questions for the doctor. Grouped and
+          ordered; numbers come from the report data, never from a model. */}
+      {generatedQuestions.length > 0 && (
+        <div className="mt-10">
+          <QuestionGroups
+            groups={generatedQuestions}
+            title={t("questionsTitle")}
+            intro={t("questionsIntro")}
+            testId="doctor-questions"
+          />
+        </div>
       )}
 
       {user && (
