@@ -212,7 +212,7 @@ export default async function ParameterPage({
           {t("questionsTitle")}
         </h2>
         <ul className="mt-3 space-y-2">
-          {p.questionsForDoctor.map((q) => (
+          {p.questionGroups.flatMap((g) => g.questions).map((q) => (
             <li
               key={q}
               className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"

@@ -10,6 +10,8 @@
  *   - lastReviewed date + reviewed:false (draft banner until founder review)
  */
 
+import type { Direction, QuestionGroup } from "@/lib/types";
+
 export type PanelKey =
   | "cbc"
   | "lipid"
@@ -41,8 +43,18 @@ export interface ParameterFact {
   sampleType: "blood" | "urine";
   aka: string[];
   layTerm: string;
+  /**
+   * Day 7 (S2): one plain sentence, no numbers, no parentheses, ≤20 words,
+   * stating what this thing does in the body. Opens every parameter page.
+   */
+  inPlainWords: string;
   whatItIs: string;
   whyTested: string;
+  /** Day 7: educational direction. DEFAULT "balance"; only set with a citation. */
+  direction: Direction;
+  directionExplanation: string;
+  /** REQUIRED when direction is not "balance". */
+  directionSource?: Source;
   hasIndiaRange: boolean;
   rangeIndia: string;
   rangeGlobal: string;
@@ -52,6 +64,8 @@ export interface ParameterFact {
   lowMeans: string;
   factors: string[];
   indiaContext?: string;
+  /** Day 7: authored, grouped, uncapped doctor questions (optional override). */
+  questionGroups?: QuestionGroup[];
   relatedParameterCanonicals?: string[];
   relatedArticleSlugs?: string[];
 }
@@ -75,16 +89,21 @@ export interface ParameterPageContent {
   metaDescription: string;
   keywords: string[];
   alsoKnownAs: string[];
+  inPlainWords: string;
   whatItIs: string;
   whyItMatters: string;
   whyTested: string;
+  direction: Direction;
+  directionExplanation: string;
+  directionSource?: Source;
   normalRange: { india: string; global: string; note: string };
   hasIndiaRange: boolean;
   highMeans: string;
   lowMeans: string;
   factorsAffecting: string[];
   indiaContext?: string;
-  questionsForDoctor: string[];
+  /** Day 7: grouped, uncapped doctor questions (replaces questionsForDoctor). */
+  questionGroups: QuestionGroup[];
   faqs: Faq[];
   relatedArticleSlugs: string[];
   relatedParameterCanonicals: string[];

@@ -13,6 +13,58 @@ doctor. It is **informational only — not diagnosis**. Identity never reaches t
 AI; originals are deleted within seconds unless the user opts into an encrypted
 vault.
 
+## Standing content standards (permanent — Day 7)
+
+These are **permanent rules for ALL content** (existing, future, AND the live AI
+analysis output). Enforced by `verify-content` over `lib/content/plain-language.ts`.
+
+**The Plain-Language Standard (S1–S8).** The test for every sentence: would
+someone who left school at 16, is worried, and reading on a phone understand it
+on first read?
+
+- **S1.** One idea per sentence. **Max 25 words.** No stacked subordinate clauses.
+- **S2.** Every parameter opens with an **`inPlainWords`** line — one sentence, no
+  numbers, no parentheses, no jargon, ≤20 words, stating what the thing does in
+  the body. e.g. *"Haemoglobin is what carries oxygen from your lungs to the rest
+  of your body."*
+- **S3.** Ground abstractions in lived experience (say what a person might
+  notice) — but only where clinically honest; never invent a symptom.
+- **S4.** Prefer the everyday word (blood sugar not glycaemia; kidney not renal).
+  Where the clinical term matters, introduce it once in brackets: *"blood sugar
+  (glucose)"*.
+- **S5.** No unexplained abbreviations — first use spells it out.
+- **S6.** Active voice, second person.
+- **S7.** Numbers are always contextualised — never a bare figure.
+- **S8.** Calm register. Escalation phrase is **"Worth discussing with your
+  doctor."** No "dangerous/alarming/severe" for a user's likely result. Critical
+  values are the sole exception (existing §7a urgent-care wording).
+
+Measurable (verify-content): no sentence >25 words; every parameter has a valid
+`inPlainWords` (non-empty, no digits, no parens, ≤20 words); banned jargon
+(renal, hepatic, glycaemia, oedema, idiopathic, aetiology, …) never appears
+without an adjacent plain-word gloss; average words/sentence per page ≤18; no
+paragraph >4 sentences.
+
+**Direction field (good / bad / balance).** Every parameter carries
+`direction: 'higher_is_better' | 'lower_is_better' | 'balance'` +
+`directionExplanation` (one plain sentence, required) + `directionSource`
+(**required whenever direction ≠ balance**). **DEFAULT IS `balance`** — only set
+a direction where a named body genuinely supports it; never guess.
+**HARD RULE:** the direction label NEVER overrides or contradicts the computed
+flag. A very high HDL still shows whatever flag the lab's range produces —
+direction is educational context, not a verdict. UI: a labelled chip (colour +
+icon + text), **never red**, never replacing the flag chip.
+
+**Doctor questions — no cap, grouped, report-derived.** The old hard cap of 3 is
+removed. Questions are `QuestionGroup[]` over four ordered buckets
+(`about_this_result`, `what_to_do_next`, `about_retesting`,
+`about_the_bigger_picture`), ordered most-important-first, specific (name the
+real value), never a drug name/dosage (T7), never self-diagnosis phrasing. On the
+results page they are **generated from the user's actual report** — the
+deterministic parts (which values, which combinations, what changed) are computed
+in code; the model may only rephrase. Every number in a generated question must
+exist in the report data.
+
 ## Architecture decisions (log)
 
 _Night 1 (2026-08-12):_

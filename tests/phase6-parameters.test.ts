@@ -23,7 +23,7 @@ function allText(p: (typeof PARAMETER_PAGES)[number]): string {
     p.normalRange.note,
     p.highMeans,
     p.lowMeans,
-    ...p.questionsForDoctor,
+    ...p.questionGroups.flatMap((g) => g.questions),
   ].join(" ");
 }
 
@@ -63,8 +63,12 @@ describe("parameter pages — data", () => {
 
 describe("parameter pages — content quality", () => {
   for (const p of PARAMETER_PAGES) {
-    it(`${p.slug}: has 3 doctor questions + a range citation`, () => {
-      expect(p.questionsForDoctor).toHaveLength(3);
+    it(`${p.slug}: has grouped doctor questions + a range citation`, () => {
+      // Day 7: the hard cap of 3 is removed; questions are grouped and uncapped.
+      // Every page must still carry at least the migrated baseline (≥3), grouped.
+      const flat = p.questionGroups.flatMap((g) => g.questions);
+      expect(flat.length).toBeGreaterThanOrEqual(3);
+      expect(p.questionGroups.every((g) => g.questions.length > 0)).toBe(true);
       expect(CITATION_RE.test(p.citation)).toBe(true);
     });
     it(`${p.slug}: no diagnostic language, no hardcoded brand`, () => {

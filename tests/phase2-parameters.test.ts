@@ -27,7 +27,7 @@ function pageText(p: (typeof PARAMETER_PAGES)[number]): string {
     p.normalRange.global,
     p.indiaContext ?? "",
     ...p.factorsAffecting,
-    ...p.questionsForDoctor,
+    ...p.questionGroups.flatMap((g) => g.questions),
     ...p.faqs.flatMap((f) => [f.q, f.a]),
   ].join(" ");
 }

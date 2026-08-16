@@ -13,6 +13,23 @@
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 import { REPO_ROOT } from "./_env";
+import { PARAMETER_PAGES } from "@/content/parameters/data";
+import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
+import { ARTICLES } from "@/content/learn/articles";
+import {
+  longSentences,
+  avgWordsPerSentence,
+  paragraphSentenceCount,
+  unglossedJargon,
+  inPlainWordsViolations,
+  questionViolations,
+  DIRECTIONS,
+  QUESTION_GROUP_KEYS,
+  MAX_AVG_WORDS_PER_SENTENCE,
+  MAX_PARAGRAPH_SENTENCES,
+  MAX_SENTENCE_WORDS,
+} from "@/lib/content/plain-language";
+import { QUESTION_GROUP_ORDER } from "@/lib/types";
 
 // Day-5 ABSOLUTE CONTENT TRUTH RULES (T1–T6). A hit is a launch-blocking
 // failure. These govern every word of public copy. Grouped by rule for clarity.
@@ -147,17 +164,130 @@ function scanHex(): Hit[] {
   return hits;
 }
 
+// --- Day 7 Plain-Language Standard (S1–S8), measurable enforcement. -----------
+function stripHtml(html: string): string {
+  return html
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z]+;/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function scanPlainLanguage(): Hit[] {
+  const hits: Hit[] = [];
+  const push = (id: string, detail: string) =>
+    hits.push({ file: id, line: 0, detail });
+
+  // ---- Parameters (151): full S1–S8 + direction + grouped questions. ----
+  for (const p of PARAMETER_PAGES) {
+    const id = `parameter:${p.slug}`;
+
+    // S2 — inPlainWords required + constrained.
+    for (const v of inPlainWordsViolations(p.inPlainWords))
+      push(id, `inPlainWords ${v}`);
+
+    // Direction field required + citation discipline.
+    if (!DIRECTIONS.includes(p.direction as never))
+      push(id, `direction missing/invalid ("${p.direction}")`);
+    if (!p.directionExplanation || p.directionExplanation.trim().length === 0)
+      push(id, "directionExplanation empty");
+    if (p.direction && p.direction !== "balance" && !p.directionSource?.body)
+      push(id, `direction "${p.direction}" has no directionSource citation`);
+
+    // Grouped questions: non-empty, ordered, valid keys, safe.
+    if (!p.questionGroups || p.questionGroups.length === 0) {
+      push(id, "no questionGroups");
+    } else {
+      let lastOrder = -1;
+      for (const g of p.questionGroups) {
+        if (!QUESTION_GROUP_KEYS.includes(g.group as never))
+          push(id, `invalid question group "${g.group}"`);
+        if (!g.questions || g.questions.length === 0)
+          push(id, `empty question group "${g.group}"`);
+        const order = QUESTION_GROUP_ORDER.indexOf(g.group);
+        if (order < lastOrder) push(id, `question groups out of order at "${g.group}"`);
+        lastOrder = order;
+        for (const q of g.questions ?? [])
+          for (const v of questionViolations(q))
+            push(id, `question ${v}: "${q.slice(0, 60)}"`);
+      }
+    }
+
+    // S1/S-paragraph/S-jargon over body prose.
+    const paragraphs = [
+      p.inPlainWords,
+      p.whatItIs,
+      p.whyTested,
+      p.highMeans,
+      p.lowMeans,
+      p.directionExplanation,
+      p.indiaContext ?? "",
+      ...p.faqs.map((f) => f.a),
+    ].filter((s) => s && s.trim().length > 0);
+
+    for (const para of paragraphs) {
+      for (const s of longSentences(para))
+        push(id, `sentence >${MAX_SENTENCE_WORDS} words: "${s.slice(0, 70)}…"`);
+      if (paragraphSentenceCount(para) > MAX_PARAGRAPH_SENTENCES)
+        push(id, `paragraph >${MAX_PARAGRAPH_SENTENCES} sentences: "${para.slice(0, 50)}…"`);
+    }
+    const avg = avgWordsPerSentence(paragraphs);
+    if (avg > MAX_AVG_WORDS_PER_SENTENCE)
+      push(id, `avg words/sentence ${avg.toFixed(1)} > ${MAX_AVG_WORDS_PER_SENTENCE}`);
+    for (const j of unglossedJargon(paragraphs.join(" ")))
+      push(id, `unglossed jargon "${j}"`);
+  }
+
+  // ---- Pregnancy tests: S1/paragraph/jargon over prose. ----
+  for (const test of PREGNANCY_TESTS) {
+    const id = `pregnancy:${test.slug}`;
+    const paragraphs = [
+      test.whatItIs,
+      test.whyInPregnancy,
+      test.whenInSchedule,
+      test.noRangeNote,
+      test.discussWithObstetrician,
+      ...test.faqs.map((f) => f.a),
+    ].filter((s) => s && s.trim().length > 0);
+    for (const para of paragraphs) {
+      for (const s of longSentences(para))
+        push(id, `sentence >${MAX_SENTENCE_WORDS} words: "${s.slice(0, 70)}…"`);
+      if (paragraphSentenceCount(para) > MAX_PARAGRAPH_SENTENCES)
+        push(id, `paragraph >${MAX_PARAGRAPH_SENTENCES} sentences`);
+    }
+    const avg = avgWordsPerSentence(paragraphs);
+    if (avg > MAX_AVG_WORDS_PER_SENTENCE)
+      push(id, `avg words/sentence ${avg.toFixed(1)} > ${MAX_AVG_WORDS_PER_SENTENCE}`);
+    for (const j of unglossedJargon(paragraphs.join(" ")))
+      push(id, `unglossed jargon "${j}"`);
+  }
+
+  // ---- Learn articles: S1/paragraph/jargon over stripped HTML. ----
+  for (const a of ARTICLES) {
+    const id = `article:${a.slug}`;
+    const body = stripHtml(a.content);
+    for (const s of longSentences(body))
+      push(id, `sentence >${MAX_SENTENCE_WORDS} words: "${s.slice(0, 70)}…"`);
+    for (const j of unglossedJargon(body))
+      push(id, `unglossed jargon "${j}"`);
+  }
+
+  return hits;
+}
+
 function main() {
   const rel = (f: string) => f.replace(REPO_ROOT + "/", "");
   const banned = scanBanned();
   const hex = scanHex();
+  const plain = scanPlainLanguage();
 
   console.log("CONTENT GUARDRAILS");
   console.log("==================");
   console.log(`banned-term hits: ${banned.length}`);
   console.log(`off-palette hex hits: ${hex.length}`);
+  console.log(`plain-language (S1–S8) hits: ${plain.length}`);
 
-  const all = [...banned, ...hex];
+  const all = [...banned, ...hex, ...plain];
   if (all.length) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);

@@ -24,6 +24,35 @@ export type Flag =
   | "critical_low"
   | "critical_high";
 
+// --- Day 7: clinical direction + grouped doctor questions. -------------------
+/**
+ * Whether higher/lower is generally better for a parameter, or whether the body
+ * keeps it in a balance. DEFAULT is "balance" — only set a direction where a
+ * named body genuinely supports it. Direction is EDUCATIONAL CONTEXT: it never
+ * overrides or contradicts the computed flag.
+ */
+export type Direction = "higher_is_better" | "lower_is_better" | "balance";
+
+/** The four buckets doctor questions are grouped into (ordered as listed). */
+export type QuestionGroupKey =
+  | "about_this_result"
+  | "what_to_do_next"
+  | "about_retesting"
+  | "about_the_bigger_picture";
+
+export const QUESTION_GROUP_ORDER: QuestionGroupKey[] = [
+  "about_this_result",
+  "what_to_do_next",
+  "about_retesting",
+  "about_the_bigger_picture",
+];
+
+export interface QuestionGroup {
+  group: QuestionGroupKey;
+  /** Ordered most-important-first. Never empty. */
+  questions: string[];
+}
+
 export interface CandidateRow {
   rawName: string;
   rawValue: string;
@@ -113,6 +142,10 @@ export interface AnalysisOutput {
     whatItMeasures?: string;
     whatYourValueMeans?: string;
     questionsForDoctor?: string[];
+    // Day 7 (analysis-v2): one plain-language sentence per parameter (no numbers,
+    // no jargon) + the parameter's educational direction reflected honestly.
+    inPlainWords?: string;
+    direction?: Direction;
   }>;
   overallLifestyle: {
     diet: string[];
@@ -121,5 +154,8 @@ export interface AnalysisOutput {
     sleep: string[];
   };
   doctorDiscussionPoints: string[];
+  // Day 7 (analysis-v2): unlimited grouped doctor questions, ordered by
+  // importance. Optional so pre-Day-7 fixtures/consumers remain valid.
+  questionGroups?: QuestionGroup[];
   language: "en" | "hi";
 }

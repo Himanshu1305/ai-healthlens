@@ -17,6 +17,7 @@ import {
   type Source,
   type Faq,
 } from "@/content/parameters/types";
+import type { QuestionGroup } from "@/lib/types";
 
 import cbc from "./facts/cbc.json";
 import lipidIron from "./facts/lipid-iron.json";
@@ -114,12 +115,38 @@ function buildFaqs(f: ParameterFact): Faq[] {
   ];
 }
 
-function buildDoctorQuestions(f: ParameterFact): string[] {
-  return [
-    `What does my ${f.canonical} result mean for me specifically?`,
-    `Does my ${f.canonical} need to be repeated, and when?`,
-    `Could anything I eat, do, or take have affected my ${f.canonical}?`,
+/**
+ * Day 7: grouped, uncapped doctor questions. If a fact authors its own
+ * questionGroups, they win (used for the richer, parameter-specific sets from
+ * Phase 3). Otherwise a deterministic default is built from the fact — grouped
+ * and ordered, never fewer than the pre-Day-7 three questions.
+ */
+function buildQuestionGroups(f: ParameterFact): QuestionGroup[] {
+  if (f.questionGroups && f.questionGroups.length) {
+    return f.questionGroups.filter((g) => g.questions.length > 0);
+  }
+  const lay = f.layTerm.replace(/\s*(test|blood test|count).*$/i, "").trim() || f.canonical;
+  const groups: QuestionGroup[] = [
+    {
+      group: "about_this_result",
+      questions: [
+        `What does my ${f.canonical} result mean for me specifically, given my age and health?`,
+      ],
+    },
+    {
+      group: "what_to_do_next",
+      questions: [
+        `Could anything I eat, do, or take have affected my ${lay} result?`,
+      ],
+    },
+    {
+      group: "about_retesting",
+      questions: [
+        `Does my ${f.canonical} need to be repeated, and if so, when?`,
+      ],
+    },
   ];
+  return groups.filter((g) => g.questions.length > 0);
 }
 
 function normYear(y?: string | number): string | undefined {
@@ -160,9 +187,13 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
       `${f.canonical} test India`,
     ],
     alsoKnownAs: f.aka ?? [],
+    inPlainWords: f.inPlainWords ?? "",
     whatItIs: f.whatItIs,
     whyItMatters: f.whyTested,
     whyTested: f.whyTested,
+    direction: f.direction,
+    directionExplanation: f.directionExplanation,
+    directionSource: f.directionSource ? normSource(f.directionSource) : undefined,
     normalRange: {
       india: f.hasIndiaRange ? f.rangeIndia : NO_INDIA_RANGE,
       global: f.rangeGlobal,
@@ -173,7 +204,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     lowMeans: f.lowMeans,
     factorsAffecting: f.factors ?? [],
     indiaContext: f.indiaContext && f.indiaContext.trim() ? f.indiaContext : undefined,
-    questionsForDoctor: buildDoctorQuestions(f),
+    questionGroups: buildQuestionGroups(f),
     faqs: buildFaqs(f),
     relatedArticleSlugs,
     relatedParameterCanonicals: relatedInPanel(f, all),

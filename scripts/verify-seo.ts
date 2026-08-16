@@ -53,6 +53,27 @@ interface SeoPage {
   requireCitation: boolean;
   requireLastReviewed: boolean;
   requireMedicalWebPage: boolean;
+  // Day 7: the answer-first opening + its primary-keyword tokens. Rewriting copy
+  // to plain language must not drop the keyword from the first 150 words.
+  opening?: string;
+  keywordTokens?: string[];
+}
+
+function normalizeKeywordText(text: string): string {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+}
+
+/** Significant keyword tokens (len ≥ 3) from the canonical name + lay term. */
+function keywordTokensOf(canonical: string, layTerm: string): string[] {
+  const tokens = normalizeKeywordText(`${canonical} ${layTerm}`)
+    .split(" ")
+    .filter((w) => w.length >= 3 && !["the", "and", "test", "blood", "count", "your"].includes(w));
+  return Array.from(new Set(tokens));
+}
+
+/** First 150 words of the opening, keyword-normalized for robust matching. */
+function first150Normalized(text: string): string {
+  return normalizeKeywordText(text.split(/\s+/).slice(0, 150).join(" "));
 }
 
 function pages(): SeoPage[] {
@@ -82,6 +103,8 @@ function pages(): SeoPage[] {
       requireCitation: true,
       requireLastReviewed: true,
       requireMedicalWebPage: true,
+      opening: [p.inPlainWords, p.whatItIs, p.whyTested].filter(Boolean).join(" "),
+      keywordTokens: keywordTokensOf(p.canonical, p.layTerm),
     });
   }
 
@@ -245,6 +268,16 @@ function main() {
     }
 
     if (p.requireLastReviewed && !p.lastReviewed) fail("no Last reviewed date");
+
+    // Day 7: keyword-in-first-150-words (naive plain-language rewrites can drop it).
+    // At least one significant keyword token must survive in the opening.
+    if (p.opening && p.keywordTokens && p.keywordTokens.length > 0) {
+      const head = first150Normalized(p.opening);
+      if (!p.keywordTokens.some((tok) => head.includes(tok)))
+        fail(
+          `no primary keyword (${p.keywordTokens.slice(0, 3).join("/")}) in first 150 words of opening`,
+        );
+    }
 
     const types = typesOf(p.jsonld);
     if (!types.has("FAQPage")) fail("missing FAQPage JSON-LD");
