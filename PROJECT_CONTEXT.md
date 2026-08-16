@@ -342,6 +342,55 @@ _Day 7 plain language, report-derived questions & mobile density (2026-08-16):_
     page-height budgets at 390px as regression tests (parameter ≤9000, results-14
     ≤6000, dashboard-3 ≤3500).
 
+_Day 8 exact values, units, report mechanics & publish gating (2026-08-16):_
+
+53. **Publish gating via `NEXT_PUBLIC_PUBLISH_ENV`.** `lib/publish.ts`
+    (`isPublished`/`filterPublished`, read live so tests flip it) gates content by
+    env. Local dev/`.dev.vars` = `staging` (renders everything); `wrangler.toml`
+    `[vars]` = `production` (hides `publishEnv:'staging'` content). Threaded through
+    `generateStaticParams`, sitemap, robots, `llms.txt`, the search index, and the
+    `/parameters` index via `publishedParameterPages()`/`publishedParametersByPanel()`.
+54. **Exact-value bands are the highest-ROI SEO work.** `content/parameters/
+    value-bands.ts` — cited bands for 10 parameters ONLY where a real body defines
+    them (HbA1c/Fasting Glucose = ADA; LDL/HDL/Triglycerides/Total Cholesterol =
+    NCEP ATP III; Hemoglobin/Ferritin = WHO, Hb + HDL sex-specific; eGFR = KDIGO;
+    Vitamin D = Endocrine Society). Bands use `[low, high)` semantics so a decimal
+    boundary belongs to exactly one band. **One rich page names the searched values
+    in prose — NOT a page per value** (that is a doorway-page pattern). The other
+    141 params render an honest fallback; no bands were invented. `ValueBands.tsx`
+    is server-rendered (real `<table>`, colour+icon+label, red only for `critical`).
+    Coverage map in DAY6_REPORT.md.
+55. **Unit conversion is a display layer** (`lib/units.ts`, cited CLSI/IFCC
+    factors, `SI = value*factor + intercept`, round-trip exact, null-safe). The
+    canonical value never changes. `UnitConverterCard` toggles the primary unit via
+    a `UnitProvider` context mounted in `app/parameters/layout.tsx`, so the choice
+    survives client-side navigation WITHOUT localStorage (banned). Server tables
+    stay in conventional units for SEO; the card is the interactive SI view.
+56. **Source-in-title only where a body governs.** `SOURCE_IN_TITLE` gives banded
+    params a "… Normal Range — <BODY> Thresholds" title/H1/meta, cross-checked
+    against the page's actual sources (`sitValid`) so authority is never fabricated.
+    The generator also folds distinct band-citation bodies into each page's Sources.
+    New bodies recognised: RSSDI, NIN, FOGSI, ACOG (`lib/content/citations.ts`).
+57. **Report-mechanics cluster** (`content/learn/report-mechanics.ts`): a pillar +
+    7 sub-pages explaining how to physically read an Indian report, plus format
+    guides (`report-formats.ts`) describing layout conventions only (non-affiliation
+    disclaimer, no lab brands — `BANNED_LAB_BRANDS`). Synthetic `DummyReport` with
+    text callouts (accessible, never a real report). Linked from nav/footer/params/
+    upload/llms. Article JSON-LD; the MechanicsPage shape is reused by format guides.
+58. **Report-analyzer intent** targets high-commercial-intent queries on the pages
+    that convert: surgical homepage additions (`/privacy-first` trust link + an
+    "Analyse your lab report online, free" section), panel-page analyse CTAs, and a
+    dedicated `/analyze` landing (3-step flow, honest privacy summary, FAQ).
+59. **Verifiers extended before content (Day-8).** `verify-content` gained T7
+    drug-name + drug+dose + dosage-frequency detection (slash lookahead + stoplist),
+    T8 `symptoms of <disease>` framing, and T3 citation-adjacency over band prose;
+    a few `metformin`/`levothyroxine`/`statin` mentions were reworded out.
+    `verify-seo` gained primary-keyword presence + density (< 2.5%, on authored
+    pages), JSON-LD required-field checks, ≥2 question-form H2s, a `<title>` ≤60
+    check for new page types, and a machine orphan link-graph check. New sitewide
+    `e2e/site-coverage.spec.ts` enumerates the sitemap and asserts 200 + one H1 +
+    meta + JSON-LD + zero orphans + a browser pass per page type.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -431,6 +480,18 @@ _Day 7 plain language, report-derived questions & mobile density (2026-08-16):_
     (bare "treat" in the regard-as sense), but "the ICMR treats folate as a
     priority" did NOT (trailing "s" removes the word boundary). Reword bare "treat"
     (→ "regard/consider") when it means "consider", not medicate.
+21. **`dynamicParams = false` 404s prerendered dynamic routes on OpenNext/
+    Cloudflare Workers.** Adding `export const dynamicParams = false` to
+    `parameters/[slug]` (and the new mechanics/format `[slug]`s) worked under
+    `next start` (valid slug → 200, unknown → 404) but every `/parameters/<slug>`
+    returned **404 on the deployed Worker**, while sibling routes that DON'T set it
+    (`pregnancy/[slug]`, `panels/[slug]`) served fine. OpenNext's edge routing
+    doesn't match fully-static prerendered dynamic segments. Fix: **remove
+    `dynamicParams = false`** and rely on the in-page guard (`if (!p ||
+    !isPublished(p)) notFound()` for params; `notFound()` for unknown mechanics/
+    format slugs). Valid slugs are still prerendered; unknown/gated slugs render
+    on-demand and the guard returns 404 — the correct behaviour on Workers. When a
+    deploy 404s a whole dynamic route class, suspect `dynamicParams`, not the data.
 20. **Scope a prose rule to prose.** The 25-word sentence rule must exclude
     generated DATA readouts — a reference-range enumeration ("Fasting <100 mg/dL;
     2-hour <140 mg/dL…") or a joined factor list is not a sentence of prose and its
@@ -498,7 +559,34 @@ have duplicates) with `NEXT_PUBLIC_APP_URL` = the workers.dev URL, then
 `npm run cf:build && npm run cf:deploy` (wrangler = usdvisionai@gmail.com). Edge
 cache can serve stale responses for a minute post-deploy; cache-bust to confirm.
 
+**Publish gating (Day 8).** `NEXT_PUBLIC_PUBLISH_ENV` (in `.dev.vars` = `staging`,
+`wrangler.toml` `[vars]` = `production`) hides `publishEnv:'staging'` content in
+production. **Production deploy MUST export it:**
+`NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build && npm run cf:deploy`
+(alongside the single-value `NEXT_PUBLIC_*` exports). It is inlined at build time
+(client bundle) AND set as a Worker `[vars]` (server routes). Verify post-deploy:
+a real parameter (`/parameters/hba1c`) is 200 with bands; a gated cancer marker
+(`/parameters/psa`) is 404; `/sitemap.xml` excludes gated slugs; `robots.txt`
+disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
+404s on Workers (lesson #21).
+
 ## Open items
+
+- **Day 8 DONE:** publish gating (`NEXT_PUBLIC_PUBLISH_ENV`), exact-value bands
+  for 10 params (rest → honest fallback), unit conversion display, source-in-title
+  + 4 new citation bodies, the report-mechanics cluster (pillar + 7) + 4 format
+  guides + synthetic dummy report, report-analyzer intent (`/analyze` + homepage +
+  panel CTAs), and cancer-marker staging gate. Full sweep green (lint · tsc ·
+  vitest 1037 · verify:pii 22/22+canary · verify:content 0/0 · verify:seo 198 ·
+  verify:rls 7/7 · Playwright 187 · cf:build) and **deployed to production**
+  (`NEXT_PUBLIC_PUBLISH_ENV=production`), verified on the live site: bands +
+  source-in-title render, gated markers 404, mechanics/formats/analyze render,
+  sitemap/robots exclude gated. Navigation coverage: 222 sitemap routes, 0 orphans.
+  See DAY6_REPORT.md.
+- **Founder review queue (Day 8):** all new content ships `reviewed: false` (amber
+  draft banner) — the 10 banded parameter sections, the report-mechanics pillar +
+  7 sub-pages, the 4 format guides, and `/analyze`. Mechanically verified, not
+  clinically reviewed.
 
 - **Cancer markers gated to staging (Day 8, Phase 7).** PSA, Beta-hCG and
   Thyroglobulin carry `publishEnv: 'staging'`. They are **built and not deleted**

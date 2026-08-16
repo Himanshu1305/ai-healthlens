@@ -27,8 +27,10 @@ import {
   jsonLdString,
 } from "@/lib/seo/jsonld";
 
-export const dynamicParams = false;
-
+// NOTE: no `dynamicParams = false`. On OpenNext/Cloudflare Workers a fully-static
+// dynamic segment 404s prerendered params at the edge; leaving dynamicParams at
+// its default lets unlisted slugs render on-demand, where the isPublished()/
+// notFound() guard below returns 404 for gated (staging-only) params in production.
 export function generateStaticParams() {
   return publishedParameterPages().map((p) => ({ slug: p.slug }));
 }

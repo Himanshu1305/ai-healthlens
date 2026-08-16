@@ -18,8 +18,8 @@ function baseUrl(): string {
 
 const FORMATS_PATH = "/learn/reading-your-report/formats";
 
-export const dynamicParams = false;
-
+// No `dynamicParams = false` (OpenNext edge 404s prerendered dynamic segments).
+// Unknown slugs render on-demand and hit notFound() below.
 export function generateStaticParams() {
   return REPORT_FORMATS.map((f) => ({ slug: f.slug }));
 }

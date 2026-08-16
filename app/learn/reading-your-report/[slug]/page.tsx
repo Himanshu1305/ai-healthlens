@@ -19,8 +19,8 @@ function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
 
-export const dynamicParams = false;
-
+// No `dynamicParams = false` (OpenNext edge 404s prerendered dynamic segments).
+// Unknown slugs render on-demand and hit notFound() below.
 export function generateStaticParams() {
   return REPORT_MECHANICS_PAGES.map((p) => ({ slug: p.slug }));
 }
