@@ -6,6 +6,7 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
 import { RelatedContent } from "@/components/RelatedContent";
+import { Disclosure } from "@/components/Disclosure";
 import {
   PARAMETER_PAGES,
   getParameterPage,
@@ -223,34 +224,37 @@ export default async function ParameterPage({
         </ul>
       </section>
 
-      {/* FAQ block (FAQPage schema above) */}
-      <section className="mt-8" data-testid="faq-block">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("faqTitle")}</h2>
-        <dl className="mt-3 space-y-4">
-          {p.faqs.map((f) => (
-            <div key={f.q}>
-              <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
-              <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {/* FAQ block (FAQPage schema above). D3: collapsed on mobile, expanded on
+          desktop; content is always in the HTML for crawlers/AI engines. */}
+      <div className="mt-8">
+        <Disclosure title={t("faqTitle")} testId="faq-block">
+          <dl className="space-y-4 pt-2">
+            {p.faqs.map((f) => (
+              <div key={f.q}>
+                <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
+                <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Disclosure>
+      </div>
 
       {/* Sources */}
-      <section className="mt-8" data-testid="sources">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("sourcesTitle")}</h2>
-        <ul className="mt-3 space-y-1.5 text-sm text-muted">
-          {p.sources.map((s) => (
-            <li key={s.body + s.detail}>
-              <span className="font-medium text-ink">
-                {s.body}
-                {s.year ? ` (${s.year})` : ""}
-              </span>
-              {s.detail ? ` — ${s.detail}` : ""}
-            </li>
-          ))}
-        </ul>
-      </section>
+      <div className="mt-8">
+        <Disclosure title={t("sourcesTitle")} testId="sources">
+          <ul className="space-y-1.5 pt-2 text-sm text-muted">
+            {p.sources.map((s) => (
+              <li key={s.body + s.detail}>
+                <span className="font-medium text-ink">
+                  {s.body}
+                  {s.year ? ` (${s.year})` : ""}
+                </span>
+                {s.detail ? ` — ${s.detail}` : ""}
+              </li>
+            ))}
+          </ul>
+        </Disclosure>
+      </div>
 
       {/* Cluster links: panel pillar + related parameters + related reading */}
       <RelatedContent

@@ -47,36 +47,36 @@ export function SettingsSections({
     <div className="space-y-10">
       {/* Profile */}
       <section>
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("profileTitle")}</h2>
-        <form action={profileAction} className="mt-4 space-y-4">
+        <h2 className="mb-4 font-serif text-xl font-semibold text-ink">{t("profileTitle")}</h2>
+        <form action={profileAction} className="space-y-4">
           <div>
-            <label htmlFor="display_name" className="block text-sm font-medium text-ink">
+            <label htmlFor="display_name" className="mb-1 block text-sm font-medium text-ink">
               {t("displayName")}
             </label>
             <input
               id="display_name"
               name="display_name"
               defaultValue={displayName}
-              className="mt-1 w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
+              className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-ink">{t("email")}</label>
+            <label className="mb-1 block text-sm font-medium text-ink">{t("email")}</label>
             <input
               value={email}
               readOnly
-              className="mt-1 w-full cursor-not-allowed rounded-md border border-hairline bg-paper px-3 py-2 text-muted"
+              className="w-full cursor-not-allowed rounded-md border border-hairline bg-paper px-3 py-2 text-muted"
             />
           </div>
           <div>
-            <label htmlFor="language" className="block text-sm font-medium text-ink">
+            <label htmlFor="language" className="mb-1 block text-sm font-medium text-ink">
               {t("language")}
             </label>
             <select
               id="language"
               name="language"
               defaultValue={language}
-              className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
+              className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
             >
               <option value="en">{t("languageEnglish")}</option>
             </select>
@@ -96,8 +96,8 @@ export function SettingsSections({
 
       {/* Privacy choices */}
       <section>
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("privacyTitle")}</h2>
-        <ul className="mt-4 space-y-3">
+        <h2 className="mb-4 font-serif text-xl font-semibold text-ink">{t("privacyTitle")}</h2>
+        <ul className="space-y-3">
           {PURPOSES.map((p) => {
             const granted = consents[p];
             return (
@@ -115,9 +115,9 @@ export function SettingsSections({
 
                 {granted ? (
                   confirmWithdraw === p ? (
-                    <div className="mt-3">
-                      <p className="text-sm text-muted">{t("withdrawConfirm")}</p>
-                      <div className="mt-2 flex items-center gap-2">
+                    <div className="pt-3">
+                      <p className="mb-2 text-sm text-muted">{t("withdrawConfirm")}</p>
+                      <div className="flex items-center gap-2">
                         <form action={setConsentAction}>
                           <input type="hidden" name="purpose" value={p} />
                           <input type="hidden" name="granted" value="false" />
@@ -135,16 +135,18 @@ export function SettingsSections({
                       </div>
                     </div>
                   ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmWithdraw(p)}
-                      className="mt-2 text-sm text-muted underline-offset-2 hover:text-ink hover:underline"
-                    >
-                      {t("withdraw")}
-                    </button>
+                    <div className="pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setConfirmWithdraw(p)}
+                        className="text-sm text-muted underline-offset-2 hover:text-ink hover:underline"
+                      >
+                        {t("withdraw")}
+                      </button>
+                    </div>
                   )
                 ) : (
-                  <form action={setConsentAction} className="mt-2">
+                  <form action={setConsentAction} className="pt-2">
                     <input type="hidden" name="purpose" value={p} />
                     <input type="hidden" name="granted" value="true" />
                     <button className="text-sm text-brand hover:underline">{t("enable")}</button>
@@ -158,10 +160,10 @@ export function SettingsSections({
 
       {/* Retest reminders — opt-in, gated on email consent */}
       <section data-testid="reminder-settings">
-        <h2 className="font-serif text-xl font-semibold text-ink">{tr("title")}</h2>
-        <p className="mt-2 text-sm text-muted">{tr("body")}</p>
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{tr("title")}</h2>
+        <p className="mb-4 text-sm text-muted">{tr("body")}</p>
         {consents.email ? (
-          <form action={setReminderPreferenceAction} className="mt-4 flex items-center gap-3">
+          <form action={setReminderPreferenceAction} className="flex items-center gap-3">
             <input type="hidden" name="enabled" value={reminderEnabled ? "false" : "true"} />
             <span className="text-sm text-ink">{tr("toggleLabel")}</span>
             <button
@@ -183,15 +185,15 @@ export function SettingsSections({
             </span>
           </form>
         ) : (
-          <p className="mt-4 text-sm text-status-warn">{tr("needsEmailConsent")}</p>
+          <p className="text-sm text-status-warn">{tr("needsEmailConsent")}</p>
         )}
       </section>
 
       {/* Results assistant — optional, opt-in ai_chat consent */}
       <section data-testid="assistant-settings">
-        <h2 className="font-serif text-xl font-semibold text-ink">{ta("title")}</h2>
-        <p className="mt-2 text-sm text-muted">{ta("body")}</p>
-        <form action={setAiChatConsentAction} className="mt-4 flex items-center gap-3">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{ta("title")}</h2>
+        <p className="mb-4 text-sm text-muted">{ta("body")}</p>
+        <form action={setAiChatConsentAction} className="flex items-center gap-3">
           <input type="hidden" name="granted" value={aiChatEnabled ? "false" : "true"} />
           <span className="text-sm text-ink">{ta("toggleLabel")}</span>
           <button
@@ -217,11 +219,11 @@ export function SettingsSections({
       {/* Delete account — the one place red is a UI action, not a health flag */}
       <section>
         <div className="rounded-lg border border-status-critical/40 bg-status-critical/5 p-5">
-          <h2 className="font-serif text-xl font-semibold text-status-critical">
+          <h2 className="mb-2 font-serif text-xl font-semibold text-status-critical">
             {t("deleteTitle")}
           </h2>
-          <p className="mt-2 text-sm text-ink">{t("deleteWarning")}</p>
-          <form action={deleteAction} className="mt-4 space-y-3">
+          <p className="mb-4 text-sm text-ink">{t("deleteWarning")}</p>
+          <form action={deleteAction} className="space-y-3">
             <input
               name="confirm"
               placeholder={t("deletePrompt")}

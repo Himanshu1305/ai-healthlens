@@ -17,13 +17,13 @@ export function ResetForm() {
   if (state.sent) {
     return (
       <div data-testid="reset-check-email" className="text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+        <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
           <Mail className="size-6" aria-hidden />
         </span>
-        <h2 className="mt-4 font-serif text-xl font-semibold text-ink">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">
           {t("checkEmailTitle")}
         </h2>
-        <p className="mt-2 text-muted">
+        <p className="text-muted">
           {t("checkEmailBody", { email: state.email ?? email })}
         </p>
       </div>
@@ -39,7 +39,7 @@ export function ResetForm() {
         </p>
       )}
       <div>
-        <label htmlFor="reset-email" className="block text-sm font-medium text-ink">
+        <label htmlFor="reset-email" className="mb-1 block text-sm font-medium text-ink">
           {t("emailLabel")}
         </label>
         <input
@@ -50,7 +50,7 @@ export function ResetForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("emailPlaceholder")}
-          className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
       <button

@@ -32,9 +32,9 @@ export async function SiteFooter() {
   return (
     <footer className="border-t border-hairline">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <p className="max-w-md font-serif text-base text-ink">{t("tagline")}</p>
+        <p className="mb-6 max-w-md font-serif text-base text-ink">{t("tagline")}</p>
 
-        <div className="mt-6 grid grid-cols-2 gap-6 text-sm sm:grid-cols-4">
+        <div className="mb-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-4">
           <div>
             <p className="mb-2 font-medium text-ink">{t("product")}</p>
             <ul className="space-y-1 text-muted">
@@ -73,11 +73,11 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-8">
+        <div className="mb-6">
           <MedicalDisclaimer variant="inline" />
         </div>
 
-        <p className="mt-6 text-xs text-muted">
+        <p className="text-xs text-muted">
           © {brand.name}. {t("rightsReserved")}
         </p>
       </div>

@@ -62,7 +62,7 @@ export function HeaderNav() {
           {learnOpen && (
             <div
               role="menu"
-              className="absolute left-0 z-30 mt-2 w-56 rounded-xl border border-hairline bg-surface py-2 shadow-sm"
+              className="absolute left-0 z-30 w-56 translate-y-2 rounded-xl border border-hairline bg-surface py-2 shadow-sm"
             >
               {learnMenu.map((l) => (
                 <Link

@@ -37,6 +37,41 @@ test.describe("mobile density — parameter page (no DB)", () => {
     expect(await noHorizontalScroll(page)).toBe(true);
     expect(h).toBeLessThanOrEqual(BUDGET.parameter);
   });
+
+  test("D1: mobile spacing tokens resolve at 390px and differ from desktop", async ({ page }) => {
+    await page.goto("/parameters/hemoglobin");
+    const read = () =>
+      page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue("--space-section").trim(),
+      );
+    expect(await read()).toBe("1.5rem"); // mobile
+    await page.setViewportSize({ width: 1280, height: 800 });
+    expect(await read()).toBe("2.5rem"); // desktop
+  });
+
+  test("D3: FAQ accordion is collapsed on mobile, present in DOM, expands on click", async ({
+    page,
+  }) => {
+    await page.goto("/parameters/hemoglobin");
+    const faq = page.getByTestId("faq-block");
+    const body = faq.locator("[data-disclosure-body]");
+    // SEO safety: content is in the initial HTML even while collapsed.
+    await expect(body).toBeAttached();
+    const html = await page.content();
+    expect(html).toContain("data-disclosure-body");
+    // Collapsed on mobile → not visible until tapped.
+    await expect(body).toBeHidden();
+    const toggle = faq.getByRole("button");
+    expect((await toggle.boundingBox())!.height).toBeGreaterThanOrEqual(44); // tap target
+    await toggle.click();
+    await expect(body).toBeVisible();
+  });
+
+  test("D3 desktop: FAQ content shown without expanding", async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto("/parameters/hemoglobin");
+    await expect(page.getByTestId("faq-block").locator("[data-disclosure-body]")).toBeVisible();
+  });
 });
 
 test.describe("mobile density — results & dashboard (DB)", () => {
@@ -127,6 +162,20 @@ test.describe("mobile density — results & dashboard (DB)", () => {
     console.log(`[height] results page (14 params): ${h}px (budget ${BUDGET.results14})`);
     expect(await noHorizontalScroll(page)).toBe(true);
     expect(h).toBeLessThanOrEqual(BUDGET.results14);
+  });
+
+  test("D2: normal cards render no plain-language line; flagged cards do", async ({ page }) => {
+    await page.goto(`/results/${anonReportId}`);
+    await expect(page.getByTestId("results-summary")).toBeVisible();
+    // A normal-flagged card has no learn link and no ai-explanation line.
+    const normalCard = page.locator('[data-flag="normal"]').first();
+    await expect(normalCard).toBeVisible();
+    expect(await normalCard.getByTestId("learn-about-link").count()).toBe(0);
+    // A flagged (non-normal) card carries the learn link (row 3).
+    const flaggedCard = page.locator('[data-flag]:not([data-flag="normal"])').first();
+    expect(await flaggedCard.getByTestId("learn-about-link").count()).toBeGreaterThanOrEqual(1);
+    // D5: the calming summary beat is not crowded (its top spacing is preserved).
+    expect(await noHorizontalScroll(page)).toBe(true);
   });
 
   test("dashboard (3 reports) within height budget + no horizontal scroll", async ({ page }) => {

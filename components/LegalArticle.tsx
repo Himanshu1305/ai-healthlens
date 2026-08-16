@@ -21,16 +21,16 @@ export async function LegalArticle({
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-      <p className="text-xs font-medium uppercase tracking-wide text-muted">
+      <p className="mb-3 text-xs font-medium uppercase tracking-wide text-muted">
         {t("versionBanner")}
       </p>
-      <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h1 className="mb-6 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t(titleKey)}
       </h1>
 
-      <MedicalDisclaimer className="mt-6" />
+      <MedicalDisclaimer className="mb-4" />
 
-      <div className="mt-4">{renderMarkdown(md)}</div>
+      <div>{renderMarkdown(md)}</div>
     </article>
   );
 }

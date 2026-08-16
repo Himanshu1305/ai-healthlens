@@ -37,7 +37,7 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
   }, [groups, q]);
 
   return (
-    <div>
+    <div className="pt-6">
       <input
         type="text"
         value={q}
@@ -45,23 +45,23 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
         placeholder={t("indexFilterPlaceholder")}
         aria-label={t("indexFilterLabel")}
         data-testid="parameters-filter"
-        className="mt-6 w-full rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-brand/50"
+        className="mb-8 w-full rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-brand/50"
       />
 
       {filtered.length === 0 ? (
-        <p className="mt-8 text-muted" data-testid="parameters-nomatch">
+        <p className="text-muted" data-testid="parameters-nomatch">
           {t("indexNoMatch")}
         </p>
       ) : (
-        <div className="mt-8 space-y-8">
+        <div className="space-y-8">
           {filtered.map((g) => (
             <section key={g.key}>
-              <h2 className="font-serif text-xl font-semibold text-ink">
+              <h2 className="mb-3 font-serif text-xl font-semibold text-ink">
                 <Link href={`/parameters/panels/${g.slug}`} className="hover:text-brand">
                   {g.name}
                 </Link>
               </h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+              <ul className="grid gap-2 sm:grid-cols-2">
                 {g.params.map((p) => (
                   <li key={p.slug}>
                     <Link

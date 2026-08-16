@@ -72,7 +72,7 @@ export function UploadForm() {
   return (
     <div data-testid="upload-form">
       {/* Tabs */}
-      <div className="flex gap-2 rounded-lg border border-hairline bg-surface p-1">
+      <div className="mb-4 flex gap-2 rounded-lg border border-hairline bg-surface p-1">
         <button
           type="button"
           onClick={() => setTab("file")}
@@ -97,7 +97,7 @@ export function UploadForm() {
         </button>
       </div>
 
-      <div className="mt-4">
+      <div className="mb-3">
         {tab === "file" ? (
           <button
             type="button"
@@ -143,43 +143,45 @@ export function UploadForm() {
         />
       </div>
 
-      {/* Trust microcopy — right at the moment of hesitation */}
-      <p
-        data-testid="upload-trust"
-        className="mt-3 flex items-center gap-2 text-sm text-muted"
-      >
-        <ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden />
-        {t("trust")}
-      </p>
+      <div className="mb-6 space-y-4">
+        {/* Trust microcopy — right at the moment of hesitation */}
+        <p
+          data-testid="upload-trust"
+          className="flex items-center gap-2 text-sm text-muted"
+        >
+          <ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden />
+          {t("trust")}
+        </p>
 
-      {/* Selected / error feedback */}
-      {file && !err && (
-        <p
-          data-testid="file-selected"
-          className="mt-4 flex items-center gap-2 text-sm font-medium text-status-good"
-        >
-          <Check className="size-4 shrink-0" aria-hidden />
-          {t("selected")}: {file.name} ({formatBytes(file.size)})
-        </p>
-      )}
-      {err && (
-        <p
-          data-testid="upload-error"
-          className="mt-4 flex items-center gap-2 text-sm text-status-warn"
-        >
-          <TriangleAlert className="size-4 shrink-0" aria-hidden />
-          {errorMessage}
-          {err === "upload" && (
-            <button
-              type="button"
-              onClick={onSubmit}
-              className="underline"
-            >
-              {t("retry")}
-            </button>
-          )}
-        </p>
-      )}
+        {/* Selected / error feedback */}
+        {file && !err && (
+          <p
+            data-testid="file-selected"
+            className="flex items-center gap-2 text-sm font-medium text-status-good"
+          >
+            <Check className="size-4 shrink-0" aria-hidden />
+            {t("selected")}: {file.name} ({formatBytes(file.size)})
+          </p>
+        )}
+        {err && (
+          <p
+            data-testid="upload-error"
+            className="flex items-center gap-2 text-sm text-status-warn"
+          >
+            <TriangleAlert className="size-4 shrink-0" aria-hidden />
+            {errorMessage}
+            {err === "upload" && (
+              <button
+                type="button"
+                onClick={onSubmit}
+                className="underline"
+              >
+                {t("retry")}
+              </button>
+            )}
+          </p>
+        )}
+      </div>
 
       <button
         type="button"
@@ -187,7 +189,7 @@ export function UploadForm() {
         onClick={onSubmit}
         disabled={!file || submitting}
         aria-disabled={!file || submitting}
-        className="mt-6 w-full rounded-md bg-brand px-5 py-3 text-base font-medium text-brand-foreground hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+        className="w-full rounded-md bg-brand px-5 py-3 text-base font-medium text-brand-foreground hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {t("submit")}
       </button>

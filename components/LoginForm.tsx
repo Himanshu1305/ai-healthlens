@@ -35,7 +35,7 @@ export function LoginForm({
         <div>
           <label
             htmlFor="login-email"
-            className="block text-sm font-medium text-ink"
+            className="mb-1 block text-sm font-medium text-ink"
           >
             {t("emailLabel")}
           </label>
@@ -45,13 +45,13 @@ export function LoginForm({
             type="email"
             required
             placeholder={t("emailPlaceholder")}
-            className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+            className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
           />
         </div>
         <div>
           <label
             htmlFor="login-password"
-            className="block text-sm font-medium text-ink"
+            className="mb-1 block text-sm font-medium text-ink"
           >
             {t("passwordLabel")}
           </label>
@@ -60,7 +60,7 @@ export function LoginForm({
             name="password"
             type="password"
             required
-            className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+            className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
           />
         </div>
         {pwState.error && (

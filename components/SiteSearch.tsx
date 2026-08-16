@@ -132,7 +132,7 @@ export function SiteSearch() {
           aria-controls="site-search-listbox"
           className="fixed inset-x-0 top-0 z-50 border-b border-hairline bg-surface p-4 shadow-sm sm:absolute sm:inset-auto sm:right-0 sm:top-11 sm:w-96 sm:rounded-xl sm:border"
         >
-          <div className="flex items-center gap-2">
+          <div className="mb-3 flex items-center gap-2">
             <Search className="size-4 shrink-0 text-muted" aria-hidden />
             <input
               ref={inputRef}
@@ -160,7 +160,7 @@ export function SiteSearch() {
           <div
             id="site-search-listbox"
             role="listbox"
-            className="mt-3 max-h-[70vh] overflow-y-auto"
+            className="max-h-[70vh] overflow-y-auto"
           >
             {failed && (
               <p className="text-sm text-muted" data-testid="search-degraded">

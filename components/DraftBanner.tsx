@@ -5,12 +5,14 @@
  */
 export function DraftBanner({ label }: { label: string }) {
   return (
-    <p
-      data-testid="draft-banner"
-      className="mt-4 inline-flex items-center gap-2 rounded-md border border-status-warn/40 bg-status-warn/10 px-3 py-1.5 text-xs font-medium text-status-warn"
-    >
-      <span aria-hidden>●</span>
-      {label}
-    </p>
+    <div className="pt-4">
+      <p
+        data-testid="draft-banner"
+        className="inline-flex items-center gap-2 rounded-md border border-status-warn/40 bg-status-warn/10 px-3 py-1.5 text-xs font-medium text-status-warn"
+      >
+        <span aria-hidden>●</span>
+        {label}
+      </p>
+    </div>
   );
 }

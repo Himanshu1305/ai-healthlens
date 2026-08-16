@@ -5,14 +5,16 @@
  */
 export function ObstetricianNotice({ text }: { text: string }) {
   return (
-    <p
-      data-testid="obstetrician-line"
-      className="mt-6 flex items-start gap-2 rounded-lg border border-status-warn/40 bg-status-warn/10 px-4 py-3 text-sm text-status-warn"
-    >
-      <span aria-hidden className="mt-0.5">
-        ⚑
-      </span>
-      <span>{text}</span>
-    </p>
+    <div className="pt-6">
+      <p
+        data-testid="obstetrician-line"
+        className="flex items-start gap-2 rounded-lg border border-status-warn/40 bg-status-warn/10 px-4 py-3 text-sm text-status-warn"
+      >
+        <span aria-hidden className="translate-y-0.5">
+          ⚑
+        </span>
+        <span>{text}</span>
+      </p>
+    </div>
   );
 }

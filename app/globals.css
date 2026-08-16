@@ -29,6 +29,21 @@
   --status-critical: #b91c1c; /* critical values ONLY */
 
   --radius: 0.75rem;
+
+  /* Day 7 mobile density scale (D1). Mobile is the primary device: section gaps
+   * and card padding start at ~60–70% of the desktop values below; the media
+   * query restores desktop air at ≥640px. Same design language, less scroll. */
+  --space-section: 1.5rem; /* between major page sections (desktop 2.5rem) */
+  --space-block: 1rem; /* between blocks within a section (desktop 1.5rem) */
+  --space-card: 0.875rem; /* card padding (desktop 1.25rem) */
+}
+
+@media (min-width: 640px) {
+  :root {
+    --space-section: 2.5rem;
+    --space-block: 1.5rem;
+    --space-card: 1.25rem;
+  }
 }
 
 @theme inline {
@@ -55,6 +70,13 @@
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 0.25rem);
   --radius-sm: calc(var(--radius) - 0.5rem);
+
+  /* Day 7 (D1): responsive density spacing exposed as Tailwind spacing keys, so
+   * `mb-section`, `p-card`, `gap-block`, `space-y-block` resolve to the mobile
+   * value at 390px and the desktop value at ≥640px automatically. */
+  --spacing-section: var(--space-section);
+  --spacing-block: var(--space-block);
+  --spacing-card: var(--space-card);
 }
 
 @layer base {

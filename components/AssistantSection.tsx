@@ -51,15 +51,17 @@ export function AssistantSection({
 
   if (!available) {
     return (
-      <section className="mt-10 rounded-xl border border-hairline bg-surface p-5" data-testid="assistant-unavailable">
-        <h2 className="font-serif text-xl font-semibold text-ink">{t("title")}</h2>
-        <p className="mt-2 text-sm text-muted">
-          {t("consentNeeded")}{" "}
-          <Link href="/settings" className="text-brand hover:underline">
-            {t("enableInSettings")}
-          </Link>
-        </p>
-      </section>
+      <div className="pt-10">
+        <section className="rounded-xl border border-hairline bg-surface p-5" data-testid="assistant-unavailable">
+          <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("title")}</h2>
+          <p className="text-sm text-muted">
+            {t("consentNeeded")}{" "}
+            <Link href="/settings" className="text-brand hover:underline">
+              {t("enableInSettings")}
+            </Link>
+          </p>
+        </section>
+      </div>
     );
   }
 
@@ -71,18 +73,19 @@ export function AssistantSection({
     })[intent];
 
   return (
-    <section className="mt-10 rounded-xl border border-hairline bg-surface p-5" data-testid="assistant-panel">
-      <h2 className="font-serif text-xl font-semibold text-ink">{t("title")}</h2>
-      <p className="mt-1 text-sm text-muted">{t("intro")}</p>
+    <div className="pt-10">
+    <section className="rounded-xl border border-hairline bg-surface p-5" data-testid="assistant-panel">
+      <h2 className="mb-1 font-serif text-xl font-semibold text-ink">{t("title")}</h2>
+      <p className="mb-4 text-sm text-muted">{t("intro")}</p>
 
       {parameters.length > 0 && (
-        <label className="mt-4 block text-sm">
-          <span className="text-muted">{t("targetLabel")}</span>
+        <label className="mb-4 block text-sm">
+          <span className="mb-1 block text-muted">{t("targetLabel")}</span>
           <select
             value={target}
             onChange={(e) => setTarget(e.target.value)}
             data-testid="assistant-target"
-            className="mt-1 w-full rounded-md border border-hairline bg-paper px-3 py-2 text-ink"
+            className="w-full rounded-md border border-hairline bg-paper px-3 py-2 text-ink"
           >
             {parameters.map((p) => (
               <option key={p} value={p}>
@@ -93,7 +96,7 @@ export function AssistantSection({
         </label>
       )}
 
-      <div className="mt-4 flex flex-wrap gap-2">
+      <div className="mb-4 flex flex-wrap gap-2">
         {SUGGESTED_PROMPTS.map((sp) => (
           <button
             key={sp.intent}
@@ -109,7 +112,7 @@ export function AssistantSection({
       </div>
 
       <form
-        className="mt-4 flex gap-2"
+        className="flex gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           if (freeText.trim().length >= 2) ask(undefined, freeText.trim());
@@ -132,15 +135,18 @@ export function AssistantSection({
         </button>
       </form>
 
-      {loading && <p className="mt-4 text-sm text-muted">{t("thinking")}</p>}
+      {loading && <p className="pt-4 text-sm text-muted">{t("thinking")}</p>}
       {message && (
-        <div
-          data-testid="assistant-response"
-          className="mt-4 whitespace-pre-line rounded-lg border border-hairline bg-paper p-4 text-sm text-ink"
-        >
-          {message}
+        <div className="pt-4">
+          <div
+            data-testid="assistant-response"
+            className="whitespace-pre-line rounded-lg border border-hairline bg-paper p-4 text-sm text-ink"
+          >
+            {message}
+          </div>
         </div>
       )}
     </section>
+    </div>
   );
 }

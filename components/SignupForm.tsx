@@ -22,13 +22,13 @@ export function SignupForm() {
   if (state.sent) {
     return (
       <div data-testid="signup-check-email" className="text-center">
-        <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+        <span className="mx-auto mb-4 flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
           <Mail className="size-6" aria-hidden />
         </span>
-        <h2 className="mt-4 font-serif text-xl font-semibold text-ink">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">
           {t("checkEmailTitle")}
         </h2>
-        <p className="mt-2 text-muted">
+        <p className="text-muted">
           {t("checkEmailBody", { email: state.email ?? email })}
         </p>
       </div>
@@ -61,7 +61,7 @@ export function SignupForm() {
         </p>
       )}
       <div>
-        <label htmlFor="signup-email" className="block text-sm font-medium text-ink">
+        <label htmlFor="signup-email" className="mb-1 block text-sm font-medium text-ink">
           {t("emailLabel")}
         </label>
         <input
@@ -72,11 +72,11 @@ export function SignupForm() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder={t("emailPlaceholder")}
-          className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
       <div>
-        <label htmlFor="signup-password" className="block text-sm font-medium text-ink">
+        <label htmlFor="signup-password" className="mb-1 block text-sm font-medium text-ink">
           {t("passwordLabel")}
         </label>
         <input
@@ -86,25 +86,27 @@ export function SignupForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
       <div>
-        <label htmlFor="signup-confirm" className="block text-sm font-medium text-ink">
+        <label htmlFor="signup-confirm" className="mb-1 block text-sm font-medium text-ink">
           {t("confirmLabel")}
         </label>
-        <input
-          id="signup-confirm"
-          name="confirm"
-          type="password"
-          required
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
-        />
-        {confirm.length > 0 && password !== confirm && (
-          <p className="mt-1 text-xs text-status-warn">{t("errorMismatch")}</p>
-        )}
+        <div className="space-y-1">
+          <input
+            id="signup-confirm"
+            name="confirm"
+            type="password"
+            required
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+          />
+          {confirm.length > 0 && password !== confirm && (
+            <p className="text-xs text-status-warn">{t("errorMismatch")}</p>
+          )}
+        </div>
       </div>
       <button
         type="submit"

@@ -231,58 +231,68 @@ export default async function ResultsPage({
           <p className="mt-1 text-muted">{t("emptyBody")}</p>
         </div>
       ) : (
-        <section className="mt-8 space-y-3" data-testid="result-cards">
+        <section className="mt-8 space-y-block" data-testid="result-cards">
           {ordered.map((p, i) => {
             const tone = statusTone(p.flag);
             const c = TONE[tone];
             const Icon = c.Icon;
+            const flagged = p.flag !== "normal";
+            // D2 row 3: one plain-language line, ONLY when the value is flagged.
+            // Prefer the AI explanation; fall back to the calm flag blurb.
+            const explanation = explanationFor(analysisByName[p.canonical]);
+            const line = explanation || (tone !== "critical" ? t(blurbKey(p.flag) as "blurb_normal") : "");
+            const url = flagged ? getParameterPageUrl(p.canonical) : null;
             return (
               <div
                 key={`${p.canonical}-${i}`}
                 data-flag={p.flag}
-                className={`rounded-lg border p-4 ${c.border} ${c.bg}`}
+                className={`flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
               >
-                <div className="flex items-start justify-between gap-3">
+                {/* Row 1: name + value */}
+                <div className="flex items-baseline justify-between gap-3">
                   <h3 className="font-medium text-ink">{p.canonical}</h3>
-                  <span className="tabular-nums font-semibold text-ink" data-numeric>
+                  <span
+                    className="whitespace-nowrap tabular-nums font-semibold text-ink"
+                    data-numeric
+                  >
                     {p.value} {p.unit}
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-muted tabular-nums">
-                  {t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit })}
-                </p>
-                <p className={`mt-2 inline-flex items-center gap-1.5 text-sm font-medium ${c.text}`}>
-                  <Icon className="size-4" aria-hidden />
-                  {t(statusKey(p.flag) as "status_normal")}
-                </p>
-                {tone !== "critical" && (
-                  <p className="mt-2 text-sm text-muted">
-                    {t(blurbKey(p.flag) as "blurb_normal")}
-                  </p>
-                )}
-                {(() => {
-                  // AI-generated prose (never a flag/range). Deterministic flag
-                  // above always wins; this only explains.
-                  const text = explanationFor(analysisByName[p.canonical]);
-                  return text ? (
-                    <p className="mt-2 text-sm text-ink/80" data-testid="ai-explanation">
-                      {text}
-                    </p>
-                  ) : null;
-                })()}
-                {p.flag !== "normal" &&
-                  (() => {
-                    const url = getParameterPageUrl(p.canonical);
-                    return url ? (
+                {/* Row 2: lab range + status chip */}
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-sm text-muted tabular-nums">
+                    {t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit })}
+                  </span>
+                  <span
+                    className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-medium ${c.text}`}
+                  >
+                    <Icon className="size-4 shrink-0" aria-hidden />
+                    {t(statusKey(p.flag) as "status_normal")}
+                  </span>
+                </div>
+                {/* Row 3: plain-language line + learn link — flagged values only.
+                    Normal values need no sentence, which halves their height. */}
+                {flagged && (line || url) && (
+                  <div className="flex flex-col gap-2">
+                    {line && (
+                      <p
+                        className="text-sm text-ink/80"
+                        data-testid={explanation ? "ai-explanation" : undefined}
+                      >
+                        {line}
+                      </p>
+                    )}
+                    {url && (
                       <Link
                         href={url}
                         data-testid="learn-about-link"
-                        className="mt-3 inline-flex text-sm font-medium text-brand hover:underline"
+                        className="inline-flex text-sm font-medium text-brand hover:underline"
                       >
                         {t("learnAbout", { name: p.canonical })} →
                       </Link>
-                    ) : null;
-                  })()}
+                    )}
+                  </div>
+                )}
               </div>
             );
           })}

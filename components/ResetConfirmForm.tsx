@@ -35,7 +35,7 @@ export function ResetConfirmForm() {
         </p>
       )}
       <div>
-        <label htmlFor="new-password" className="block text-sm font-medium text-ink">
+        <label htmlFor="new-password" className="mb-1 block text-sm font-medium text-ink">
           {t("passwordLabel")}
         </label>
         <input
@@ -45,25 +45,27 @@ export function ResetConfirmForm() {
           required
           value={password}
           onChange={(e) => setPassword(e.target.value)}
-          className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
         />
       </div>
       <div>
-        <label htmlFor="new-confirm" className="block text-sm font-medium text-ink">
+        <label htmlFor="new-confirm" className="mb-1 block text-sm font-medium text-ink">
           {t("confirmLabel")}
         </label>
-        <input
-          id="new-confirm"
-          name="confirm"
-          type="password"
-          required
-          value={confirm}
-          onChange={(e) => setConfirm(e.target.value)}
-          className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
-        />
-        {confirm.length > 0 && password !== confirm && (
-          <p className="mt-1 text-xs text-status-warn">{t("errorMismatch")}</p>
-        )}
+        <div className="space-y-1">
+          <input
+            id="new-confirm"
+            name="confirm"
+            type="password"
+            required
+            value={confirm}
+            onChange={(e) => setConfirm(e.target.value)}
+            className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+          />
+          {confirm.length > 0 && password !== confirm && (
+            <p className="text-xs text-status-warn">{t("errorMismatch")}</p>
+          )}
+        </div>
       </div>
       <button
         type="submit"

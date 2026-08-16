@@ -40,9 +40,9 @@ export function FamilyManager({
   return (
     <div>
       {members.length === 0 ? (
-        <p className="text-muted">{t("emptyBody")}</p>
+        <p className="mb-8 text-muted">{t("emptyBody")}</p>
       ) : (
-        <ul className="space-y-2" data-testid="family-list">
+        <ul className="mb-8 space-y-2" data-testid="family-list">
           {members.map((m) => (
             <li
               key={m.id}
@@ -86,28 +86,30 @@ export function FamilyManager({
         </ul>
       )}
 
-      <form action={action} className="mt-8 space-y-4 rounded-lg border border-hairline bg-surface p-5">
+      <form action={action} className="space-y-4 rounded-lg border border-hairline bg-surface p-5">
         <h2 className="font-serif text-lg font-semibold text-ink">{t("addTitle")}</h2>
 
         <div>
-          <label htmlFor="fm-label" className="block text-sm font-medium text-ink">
+          <label htmlFor="fm-label" className="mb-1 block text-sm font-medium text-ink">
             {t("labelField")}
           </label>
-          <input
-            id="fm-label"
-            name="label"
-            required
-            placeholder={t("labelPlaceholder")}
-            className="mt-1 w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
-          />
-          {state.error === "label" && (
-            <p className="mt-1 text-sm text-status-warn">{t("labelError")}</p>
-          )}
+          <div className="space-y-1">
+            <input
+              id="fm-label"
+              name="label"
+              required
+              placeholder={t("labelPlaceholder")}
+              className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
+            />
+            {state.error === "label" && (
+              <p className="text-sm text-status-warn">{t("labelError")}</p>
+            )}
+          </div>
         </div>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
-            <label htmlFor="fm-yob" className="block text-sm font-medium text-ink">
+            <label htmlFor="fm-yob" className="mb-1 block text-sm font-medium text-ink">
               {t("yobField")}
             </label>
             <input
@@ -118,17 +120,17 @@ export function FamilyManager({
               value={year}
               onChange={(e) => setYear(e.target.value)}
               placeholder={t("yobPlaceholder")}
-              className="mt-1 w-full rounded-md border border-hairline px-3 py-2 text-ink tabular-nums outline-none focus:ring-2 focus:ring-brand"
+              className="w-full rounded-md border border-hairline px-3 py-2 text-ink tabular-nums outline-none focus:ring-2 focus:ring-brand"
             />
           </div>
           <div>
-            <label htmlFor="fm-sex" className="block text-sm font-medium text-ink">
+            <label htmlFor="fm-sex" className="mb-1 block text-sm font-medium text-ink">
               {t("sexField")}
             </label>
             <select
               id="fm-sex"
               name="sex"
-              className="mt-1 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
+              className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
             >
               <option value="male">{t("sexMale")}</option>
               <option value="female">{t("sexFemale")}</option>
@@ -138,8 +140,8 @@ export function FamilyManager({
         </div>
 
         <fieldset>
-          <legend className="text-sm font-medium text-ink">{t("conditionsField")}</legend>
-          <div className="mt-2 grid grid-cols-2 gap-1 sm:grid-cols-3">
+          <legend className="mb-2 text-sm font-medium text-ink">{t("conditionsField")}</legend>
+          <div className="grid grid-cols-2 gap-1 sm:grid-cols-3">
             {CONDITION_ALLOWLIST.map((c) => (
               <label key={c} className="flex items-center gap-2 text-sm text-muted">
                 <input type="checkbox" name="conditions" value={c} className="size-4 accent-[var(--brand)]" />
@@ -151,7 +153,7 @@ export function FamilyManager({
 
         {minor && (
           <label className="flex items-start gap-2 rounded-md border border-status-warn/30 bg-status-warn/5 p-3 text-sm text-ink">
-            <input type="checkbox" name="minorConsent" data-testid="minor-consent" className="mt-0.5 size-4 accent-[var(--brand)]" />
+            <input type="checkbox" name="minorConsent" data-testid="minor-consent" className="size-4 translate-y-0.5 accent-[var(--brand)]" />
             <span>{t("minorConsent")}</span>
           </label>
         )}

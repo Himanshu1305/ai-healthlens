@@ -12,11 +12,11 @@ export function WaitlistForm({ plan }: { plan: string }) {
   );
 
   if (state.ok) {
-    return <p className="mt-3 text-sm text-status-good">{t("joined")}</p>;
+    return <p className="pt-3 text-sm text-status-good">{t("joined")}</p>;
   }
 
   return (
-    <form action={action} className="mt-3 space-y-2">
+    <form action={action} className="pt-3 space-y-2">
       <p className="text-xs text-muted">{t("comingSoon")}</p>
       <input type="hidden" name="plan" value={plan} />
       <input

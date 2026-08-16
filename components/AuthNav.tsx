@@ -80,7 +80,7 @@ export function AuthNav() {
         <ChevronDown className="size-4" aria-hidden />
       </button>
       {open && (
-        <div className="absolute right-0 z-20 mt-2 w-40 rounded-md border border-hairline bg-surface py-1 shadow-sm">
+        <div className="absolute right-0 z-20 w-40 translate-y-2 rounded-md border border-hairline bg-surface py-1 shadow-sm">
           <Link
             href="/settings"
             className="block px-3 py-2 text-sm text-ink hover:bg-paper"

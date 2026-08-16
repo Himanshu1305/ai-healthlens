@@ -37,7 +37,7 @@ export function SearchResultsList({ q }: { q: string }) {
 
   if (!q || q.trim().length < MIN_QUERY_LEN) {
     return (
-      <p className="mt-6 text-muted" data-testid="search-prompt">
+      <p className="pt-6 text-muted" data-testid="search-prompt">
         {t("prompt")}{" "}
         <Link href="/parameters" className="text-brand hover:underline">
           {t("allParameters")}
@@ -48,7 +48,7 @@ export function SearchResultsList({ q }: { q: string }) {
 
   if (failed) {
     return (
-      <p className="mt-6 text-muted" data-testid="search-degraded">
+      <p className="pt-6 text-muted" data-testid="search-degraded">
         Search is unavailable.{" "}
         <Link href="/parameters" className="text-brand hover:underline">
           {t("allParameters")}
@@ -59,7 +59,7 @@ export function SearchResultsList({ q }: { q: string }) {
 
   if (entries && groups.length === 0) {
     return (
-      <p className="mt-6 text-muted" data-testid="search-empty">
+      <p className="pt-6 text-muted" data-testid="search-empty">
         {t("noResults")}{" "}
         <Link href="/parameters" className="text-brand hover:underline">
           {t("allParameters")}
@@ -69,13 +69,13 @@ export function SearchResultsList({ q }: { q: string }) {
   }
 
   return (
-    <div className="mt-6 space-y-8">
+    <div className="pt-6 space-y-8">
       {groups.map((group) => (
         <section key={group.type}>
-          <h2 className="font-serif text-lg font-semibold text-ink">
+          <h2 className="mb-2 font-serif text-lg font-semibold text-ink">
             {group.label}
           </h2>
-          <ul className="mt-2 space-y-2">
+          <ul className="space-y-2">
             {group.items.map((item) => (
               <li key={item.slug}>
                 <Link

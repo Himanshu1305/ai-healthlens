@@ -22,11 +22,11 @@ function CheckboxRow({ name, label, description, checked, onChange }: CheckboxRo
         name={name}
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-1 size-4 shrink-0 accent-[var(--brand)]"
+        className="size-4 shrink-0 translate-y-1 accent-[var(--brand)]"
       />
       <span>
-        <span className="block font-medium text-ink">{label}</span>
-        <span className="mt-1 block text-sm text-muted">{description}</span>
+        <span className="mb-1 block font-medium text-ink">{label}</span>
+        <span className="block text-sm text-muted">{description}</span>
       </span>
     </label>
   );
