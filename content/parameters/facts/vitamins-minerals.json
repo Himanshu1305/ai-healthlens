@@ -6,8 +6,9 @@
     "sampleType": "blood",
     "aka": ["25-hydroxyvitamin D", "25(OH)D", "calcidiol", "vitamin D test", "25-OHD"],
     "layTerm": "sunshine vitamin level",
-    "whatItIs": "25-hydroxyvitamin D is the main circulating form of vitamin D produced when the liver processes vitamin D from sun exposure, food, and supplements.",
-    "whyTested": "This test is used to assess whether a person's vitamin D stores are adequate, low, or excessive.",
+    "inPlainWords": "Vitamin D helps your body absorb calcium and keep your bones and muscles strong.",
+    "whatItIs": "25-hydroxyvitamin D is the main form of vitamin D in your blood. Your liver makes it from the vitamin D you get from sunlight, food, and supplements, and this test measures that form.",
+    "whyTested": "This test checks whether your vitamin D stores are enough, low, or too high. Your doctor may order it if you feel tired, have bone or muscle aches, or get little sunlight.",
     "hasIndiaRange": true,
     "rangeIndia": "Deficiency <12 ng/mL, Insufficiency 12–20 ng/mL, Sufficiency >20 ng/mL (ICMR 2020 cutoffs)",
     "rangeGlobal": "Deficiency <20 ng/mL, Insufficiency 20–29 ng/mL, Sufficiency 30–100 ng/mL (Endocrine Society 2011)",
@@ -19,10 +20,10 @@
     "extraSources": [
       { "body": "Endocrine Society", "detail": "Clinical Practice Guideline: Evaluation, Treatment, and Prevention of Vitamin D Deficiency", "year": 2011 }
     ],
-    "highMeans": "Very high levels may reflect excessive supplementation intake and can be associated with elevated calcium in the blood.",
-    "lowMeans": "Low levels are associated with reduced calcium absorption, and may be related to limited sun exposure, dietary intake, or certain health conditions.",
-    "factors": ["Sun exposure duration and latitude", "Skin pigmentation", "Dietary intake of fortified foods and fatty fish", "Age and body weight", "Kidney and liver function"],
-    "indiaContext": "Vitamin D deficiency is highly prevalent across India including in sunny regions, affecting an estimated 70–90% of the population, as documented in Indian Journal of Endocrinology and Metabolism studies."
+    "highMeans": "A very high level usually comes from taking too much in supplements. It can raise the calcium in your blood, which is worth discussing with your doctor.",
+    "lowMeans": "A low level means your body absorbs less calcium. It is often linked to limited sun, low intake from food, or some health conditions. Tiredness and aching bones or muscles are common.",
+    "factors": ["Sun exposure and location", "Skin tone", "Fortified foods and oily fish", "Age and weight", "Kidney and liver function"],
+    "indiaContext": "Vitamin D shortage is very common across India, even in sunny areas. Studies in the Indian Journal of Endocrinology and Metabolism suggest it affects most people, roughly 70–90%."
   },
   {
     "canonical": "Vitamin B12",
@@ -31,8 +32,9 @@
     "sampleType": "blood",
     "aka": ["cobalamin", "cyanocobalamin", "serum B12", "vitamin B-12", "cobalamine"],
     "layTerm": "nerve and blood vitamin",
-    "whatItIs": "Vitamin B12 is a water-soluble vitamin essential for red blood cell formation, DNA synthesis, and normal nerve function.",
-    "whyTested": "This test is used to evaluate B12 stores when symptoms such as fatigue, nerve changes, or abnormal blood counts are present.",
+    "inPlainWords": "This vitamin helps your body make healthy red blood cells and keep your nerves working well.",
+    "whatItIs": "Vitamin B12 is a vitamin that dissolves in water. Your body needs it to build red blood cells, make DNA, keep your nerves healthy, and this test measures your level.",
+    "whyTested": "This test checks your B12 stores. Your doctor may order it if you feel very tired, notice numbness or tingling, or your blood count looks unusual.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 200–900 pg/mL; Deficiency: <200 pg/mL (WHO/ICMR reference values)",
@@ -44,10 +46,10 @@
     "extraSources": [
       { "body": "Indian Journal of Endocrinology and Metabolism", "detail": "Vitamin B12 deficiency — an underestimated problem in India", "year": 2014 }
     ],
-    "highMeans": "Elevated B12 levels are uncommon with diet alone and may reflect recent supplementation or certain liver or blood conditions.",
-    "lowMeans": "Low B12 is associated with fatigue, numbness or tingling in hands and feet, and changes in red blood cell size.",
-    "factors": ["Dietary intake of animal products (meat, dairy, eggs)", "Vegetarian or vegan diet", "Stomach acid production and intrinsic factor", "Age", "Certain medications such as metformin or proton pump inhibitors"],
-    "indiaContext": "B12 deficiency is common in India, particularly among vegetarians, with studies in Indian Journal of Endocrinology and Metabolism reporting prevalence exceeding 40% in some population groups."
+    "highMeans": "A high level is unusual from food alone. It often follows recent supplements, and sometimes reflects a liver or blood condition worth discussing with your doctor.",
+    "lowMeans": "A low level can leave you tired, with numbness or tingling in your hands and feet. It can also make your red blood cells larger than usual.",
+    "factors": ["Meat, dairy, and eggs", "Vegetarian or vegan diet", "Stomach acid and absorption", "Age", "Some medicines like metformin"],
+    "indiaContext": "Low B12 is common in India, especially among vegetarians. Studies in the Indian Journal of Endocrinology and Metabolism report it in more than 40% of some groups."
   },
   {
     "canonical": "Folate",
@@ -56,8 +58,9 @@
     "sampleType": "blood",
     "aka": ["folic acid", "folacin", "vitamin B9", "serum folate", "pteroylglutamic acid"],
     "layTerm": "cell-building B vitamin",
-    "whatItIs": "Folate is a B vitamin necessary for DNA replication, cell division, and the formation of red blood cells.",
-    "whyTested": "This test is used to evaluate folate nutritional status, particularly when anemia or risk of neural tube concerns is being assessed.",
+    "inPlainWords": "Folate helps your body build new cells and make healthy red blood cells, and it matters most in early pregnancy.",
+    "whatItIs": "Folate is a B vitamin. Your body needs it to copy DNA, divide cells, and make red blood cells, and this test measures how much is in your blood.",
+    "whyTested": "This test checks your folate levels. Your doctor may order it when looking into anaemia (low red blood cells) or when planning for pregnancy.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal serum folate: >3.0 ng/mL; Deficiency: <2.0 ng/mL (WHO 2015)",
@@ -67,10 +70,10 @@
       "year": 2015
     },
     "extraSources": [],
-    "highMeans": "High folate levels are generally not considered harmful but may occur with supplementation above dietary needs.",
-    "lowMeans": "Low folate is associated with a type of large-cell anemia, fatigue, and in early pregnancy, an increased risk of certain birth conditions.",
-    "factors": ["Dietary intake of leafy greens, legumes, and fortified grains", "Alcohol consumption", "Pregnancy and lactation", "Certain medications including methotrexate", "Malabsorption conditions"],
-    "indiaContext": "Folate deficiency in India is often compounded by diets low in green vegetables, and ICMR has highlighted supplementation in pregnancy as a public health priority."
+    "highMeans": "A high level is usually not a problem. It often just means you take more folate in supplements than your body needs from food.",
+    "lowMeans": "A low level can cause a type of anaemia with larger red blood cells, and leave you tired. In early pregnancy it can raise the risk of certain birth problems.",
+    "factors": ["Leafy greens and beans", "Alcohol", "Pregnancy and breastfeeding", "Some medicines like methotrexate", "Gut absorption problems"],
+    "indiaContext": "In India, diets low in green vegetables can make folate shortage more likely. The ICMR treats folate supplements in pregnancy as a public health priority."
   },
   {
     "canonical": "Vitamin B6",
@@ -79,8 +82,9 @@
     "sampleType": "blood",
     "aka": ["pyridoxine", "pyridoxal-5-phosphate", "P5P", "PLP", "pyridoxal phosphate"],
     "layTerm": "protein metabolism vitamin",
-    "whatItIs": "Vitamin B6 is a water-soluble vitamin that acts as a cofactor in over 100 enzyme reactions, including amino acid metabolism and neurotransmitter production.",
-    "whyTested": "This test is used to evaluate B6 status when symptoms of deficiency or toxicity, or conditions affecting nutrient absorption, are being investigated.",
+    "inPlainWords": "This vitamin helps your body use protein for energy and make chemicals your brain and nerves need.",
+    "whatItIs": "Vitamin B6 is a vitamin that dissolves in water. It helps many body reactions, including how you use protein and how your nerves send signals. This test measures your level.",
+    "whyTested": "Your doctor may order this test when looking into signs of too little or too much B6, or conditions that affect how you absorb nutrients.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal (as pyridoxal phosphate): 5–50 ng/mL (Institute of Medicine / NIH reference)",
@@ -90,9 +94,9 @@
       "year": 1998
     },
     "extraSources": [],
-    "highMeans": "Consistently very high B6 levels from supplementation have been associated with nerve-related symptoms including tingling or numbness.",
-    "lowMeans": "Low B6 may be associated with skin changes, nerve symptoms, and a form of anemia.",
-    "factors": ["Dietary intake of poultry, fish, potatoes, and fortified cereals", "Age", "Kidney function", "Chronic alcohol use", "Certain autoimmune or gastrointestinal conditions"],
+    "highMeans": "A very high level, usually from high-dose supplements over time, is linked to nerve symptoms. These can include tingling or numbness worth discussing with your doctor.",
+    "lowMeans": "A low level can cause skin changes, nerve symptoms, and a form of anaemia (low red blood cells).",
+    "factors": ["Poultry, fish, and potatoes", "Age", "Kidney function", "Long-term heavy drinking", "Some immune or gut conditions"],
     "indiaContext": ""
   },
   {
@@ -102,8 +106,9 @@
     "sampleType": "blood",
     "aka": ["retinol", "serum retinol", "retinoic acid", "retinyl ester", "carotene"],
     "layTerm": "vision and immune vitamin",
-    "whatItIs": "Vitamin A (retinol) is a fat-soluble vitamin essential for vision, immune function, cell growth, and skin integrity.",
-    "whyTested": "This test is used to evaluate whether vitamin A stores are adequate or deficient, particularly in individuals with malabsorption or restricted diets.",
+    "inPlainWords": "Vitamin A helps you see in dim light and supports your skin, immune system, and growth.",
+    "whatItIs": "Vitamin A, also called retinol, is a vitamin stored in body fat. You need it for eyesight, a strong immune system, cell growth, and healthy skin, and this test measures how much is in your blood.",
+    "whyTested": "This test checks whether your vitamin A stores are enough or low. Your doctor may order it if you have a restricted diet or trouble absorbing fat.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 20–60 µg/dL (WHO reference; deficiency <20 µg/dL)",
@@ -115,10 +120,10 @@
     "extraSources": [
       { "body": "ICMR", "detail": "ICMR-NIN Nutrient Requirements and Recommended Dietary Allowances for Indians", "year": 2020 }
     ],
-    "highMeans": "Very high vitamin A levels may be associated with toxicity symptoms including headache, bone pain, and liver changes, usually from excess supplementation.",
-    "lowMeans": "Low vitamin A is associated with night blindness, dry skin, and increased susceptibility to infections.",
-    "factors": ["Dietary intake of liver, dairy, eggs, and orange/yellow vegetables", "Fat absorption capacity", "Zinc status (required for transport)", "Liver function", "Chronic illness or infection"],
-    "indiaContext": "Vitamin A deficiency remains a public health concern in certain Indian states, particularly among young children, and is monitored under national nutrition programs by ICMR and NIN."
+    "highMeans": "A very high level usually comes from too much in supplements. It can bring headache, bone pain, and liver changes worth discussing with your doctor.",
+    "lowMeans": "A low level can make it hard to see in dim light and cause dry skin. It can also leave you catching infections more easily.",
+    "factors": ["Liver, dairy, and eggs", "Fat absorption", "Zinc levels", "Liver function", "Ongoing illness or infection"],
+    "indiaContext": "Vitamin A shortage is still a concern in some Indian states, mainly among young children. The ICMR and NIN track it through national nutrition programmes."
   },
   {
     "canonical": "Vitamin E",
@@ -127,8 +132,9 @@
     "sampleType": "blood",
     "aka": ["alpha-tocopherol", "tocopherol", "serum tocopherol", "α-tocopherol", "RRR-alpha-tocopherol"],
     "layTerm": "antioxidant vitamin",
-    "whatItIs": "Vitamin E is a fat-soluble antioxidant vitamin that protects cell membranes from oxidative damage and supports immune function.",
-    "whyTested": "This test is used to assess vitamin E nutritional status, particularly in individuals with fat malabsorption or neurological symptoms.",
+    "inPlainWords": "Vitamin E protects your cells from damage and helps support your immune system.",
+    "whatItIs": "Vitamin E is a vitamin stored in body fat. It acts as an antioxidant, shielding your cells from damage and supporting your immune system, and this test measures how much is in your blood.",
+    "whyTested": "This test checks your vitamin E levels. Your doctor may order it if you have trouble absorbing fat or notice nerve symptoms.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 0.5–1.8 mg/dL (Institute of Medicine / NIH; deficiency <0.5 mg/dL)",
@@ -138,9 +144,9 @@
       "year": 2000
     },
     "extraSources": [],
-    "highMeans": "Very high vitamin E levels from supplementation may interfere with blood clotting and vitamin K activity.",
-    "lowMeans": "Low vitamin E is associated with nerve and muscle symptoms, and in severe cases with hemolytic anemia, especially in premature infants.",
-    "factors": ["Dietary intake of nuts, seeds, vegetable oils, and green leafy vegetables", "Fat absorption capacity", "Genetic lipid transport variants", "Premature birth status in infants", "Chronic gastrointestinal conditions"],
+    "highMeans": "A very high level, usually from supplements, can make your blood slower to clot. This is worth discussing with your doctor.",
+    "lowMeans": "A low level can cause nerve and muscle symptoms. In severe cases it can break down red blood cells, mainly in babies born early.",
+    "factors": ["Nuts, seeds, and oils", "Fat absorption", "Inherited fat-carrying differences", "Being born early", "Long-term gut conditions"],
     "indiaContext": ""
   },
   {
@@ -150,8 +156,9 @@
     "sampleType": "blood",
     "aka": ["phylloquinone", "phytonadione", "vitamin K1", "menaquinone", "vitamin K2"],
     "layTerm": "blood clotting vitamin",
-    "whatItIs": "Vitamin K is a fat-soluble vitamin essential for producing clotting factors that allow blood to coagulate normally, and for bone protein activation.",
-    "whyTested": "This test is used to evaluate vitamin K status in individuals with unexplained bleeding tendencies or malabsorption conditions.",
+    "inPlainWords": "Vitamin K helps your blood clot so cuts stop bleeding, and it also supports your bones.",
+    "whatItIs": "Vitamin K is a vitamin stored in body fat. Your body needs it to make the proteins that let your blood clot and to keep your bones healthy. This test measures your level.",
+    "whyTested": "Your doctor may order this test if you bruise or bleed easily without a clear reason, or if you have trouble absorbing fat.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal (phylloquinone): 0.13–1.19 ng/mL (NIH / CLSI reference ranges)",
@@ -161,9 +168,9 @@
       "year": 2001
     },
     "extraSources": [],
-    "highMeans": "High vitamin K levels are uncommon but may occur with very high dietary intake or supplementation, and can affect anticoagulant therapy outcomes.",
-    "lowMeans": "Low vitamin K is associated with prolonged clotting time, easy bruising, and in newborns an increased risk of bleeding.",
-    "factors": ["Dietary intake of leafy green vegetables (spinach, kale, broccoli)", "Use of anticoagulant medications", "Fat malabsorption disorders", "Antibiotic use affecting gut bacteria", "Newborn status (limited transfer through placenta)"],
+    "highMeans": "A high level is uncommon and usually follows heavy intake from food or supplements. If you take blood-thinning medicine, this is worth discussing with your doctor.",
+    "lowMeans": "A low level can make your blood slower to clot, so you bruise easily. In newborns it can raise the risk of bleeding.",
+    "factors": ["Leafy green vegetables", "Blood-thinning medicines", "Fat absorption problems", "Antibiotics affecting gut bacteria", "Being a newborn"],
     "indiaContext": ""
   },
   {
@@ -173,8 +180,9 @@
     "sampleType": "blood",
     "aka": ["ascorbic acid", "ascorbate", "L-ascorbic acid", "serum ascorbate", "ascorbyl"],
     "layTerm": "immune and healing vitamin",
-    "whatItIs": "Vitamin C is a water-soluble antioxidant vitamin that supports collagen synthesis, immune function, and enhances iron absorption.",
-    "whyTested": "This test is used to evaluate vitamin C status when scurvy symptoms or severe malnutrition are suspected.",
+    "inPlainWords": "Vitamin C helps your body heal wounds, keep skin and gums healthy, and absorb iron.",
+    "whatItIs": "Vitamin C is a vitamin that dissolves in water. It helps your body make collagen for skin and gums, supports your immune system, and helps you absorb iron. This test measures your level.",
+    "whyTested": "Your doctor may order this test if scurvy (a vitamin C shortage) or poor nutrition is a concern.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 0.4–2.0 mg/dL; Deficiency (scurvy risk): <0.2 mg/dL (NIH Office of Dietary Supplements 2021)",
@@ -184,9 +192,9 @@
       "year": 2000
     },
     "extraSources": [],
-    "highMeans": "High vitamin C from supplementation is generally excreted in urine but very large doses may be associated with kidney stone risk in susceptible individuals.",
-    "lowMeans": "Low vitamin C is associated with fatigue, gum problems, slow wound healing, and in severe cases, scurvy.",
-    "factors": ["Dietary intake of citrus fruits, berries, and vegetables", "Smoking (increases utilization)", "Physical stress or illness", "Cooking methods (heat destroys vitamin C)", "Absorption and kidney excretion"],
+    "highMeans": "Extra vitamin C from supplements usually leaves your body in urine. Very large doses may raise the risk of kidney stones in some people, worth discussing with your doctor.",
+    "lowMeans": "A low level can leave you tired, with bleeding gums and wounds that heal slowly. A severe shortage causes scurvy.",
+    "factors": ["Citrus fruits and berries", "Smoking", "Physical stress or illness", "Cooking with heat", "Absorption and kidney clearance"],
     "indiaContext": ""
   },
   {
@@ -196,8 +204,9 @@
     "sampleType": "blood",
     "aka": ["thiamine", "thiamin", "vitamin B1", "aneurine", "thiamine pyrophosphate"],
     "layTerm": "energy metabolism vitamin",
-    "whatItIs": "Thiamine (vitamin B1) is a water-soluble B vitamin that is essential for converting carbohydrates into energy and for normal nerve and heart function.",
-    "whyTested": "This test is used to evaluate thiamine status in individuals with risk factors for deficiency such as chronic alcohol use or malnutrition.",
+    "inPlainWords": "Thiamine helps your body turn food into energy and keeps your nerves and heart working well.",
+    "whatItIs": "Thiamine, also called vitamin B1, is a vitamin that dissolves in water. Your body needs it to turn carbohydrates into energy and to keep your nerves and heart working. This test measures your level.",
+    "whyTested": "Your doctor may order this test if you drink heavily or have poor nutrition, which both raise the risk of a shortage.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal (whole blood thiamine): 70–180 ng/mL (CLSI-aligned laboratory reference)",
@@ -207,10 +216,10 @@
       "year": 1998
     },
     "extraSources": [],
-    "highMeans": "Elevated thiamine is rarely seen from diet alone and typically reflects supplementation; it is not generally associated with adverse effects.",
-    "lowMeans": "Low thiamine is associated with fatigue, nerve damage, and in severe cases conditions such as beriberi affecting the heart and nervous system.",
-    "factors": ["Dietary intake of whole grains, legumes, and pork", "Chronic alcohol consumption", "Prolonged cooking of thiamine-rich foods", "Dialysis or diuretic use", "Reliance on polished white rice as staple"],
-    "indiaContext": "In India, populations with high reliance on polished rice face risk of thiamine deficiency; ICMR dietary guidelines highlight whole grain consumption to reduce this risk."
+    "highMeans": "A high level is rare from food and usually reflects supplements. It is not generally linked to any harm.",
+    "lowMeans": "A low level can leave you tired and, over time, damage your nerves. A severe shortage can affect your heart and nervous system, a condition called beriberi.",
+    "factors": ["Whole grains and beans", "Long-term heavy drinking", "Long cooking times", "Dialysis or water pills", "Relying on polished rice"],
+    "indiaContext": "In India, relying heavily on polished rice can raise the risk of a thiamine shortage. ICMR diet guidelines suggest whole grains to lower this risk."
   },
   {
     "canonical": "Vitamin B2 (Riboflavin)",
@@ -219,8 +228,9 @@
     "sampleType": "blood",
     "aka": ["riboflavin", "vitamin B2", "flavin", "riboflavine", "lactoflavin"],
     "layTerm": "energy-release vitamin",
-    "whatItIs": "Riboflavin (vitamin B2) is a water-soluble vitamin that plays a key role in energy production, fat metabolism, and acts as a precursor to coenzymes FAD and FMN.",
-    "whyTested": "This test is used to assess riboflavin nutritional status when symptoms such as sore throat, cracked lips, or eye sensitivity are present.",
+    "inPlainWords": "Riboflavin helps your body release energy from food and keeps your skin and eyes healthy.",
+    "whatItIs": "Riboflavin, also called vitamin B2, is a vitamin that dissolves in water. It helps your body make energy and use fat, and it supports healthy skin and eyes. This test measures your level.",
+    "whyTested": "Your doctor may order this test if you have a sore throat, cracked lips, or eyes that are sensitive to light.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal serum riboflavin: 4–24 ng/mL (NIH / Institute of Medicine reference)",
@@ -230,9 +240,9 @@
       "year": 1998
     },
     "extraSources": [],
-    "highMeans": "Excess riboflavin from diet or supplements is excreted in urine (which may appear bright yellow) and is not generally associated with toxicity.",
-    "lowMeans": "Low riboflavin is associated with cracked lips, sore throat, inflamed tongue, and skin changes around the nose and mouth.",
-    "factors": ["Dietary intake of dairy products, eggs, lean meats, and fortified cereals", "Vegetarian or vegan diet", "Chronic alcohol use", "Physical activity level", "Thyroid hormone levels"],
+    "highMeans": "Extra riboflavin from food or supplements leaves your body in urine, which may look bright yellow. It is not generally linked to any harm.",
+    "lowMeans": "A low level can cause cracked lips, a sore throat, a sore tongue, and skin changes around your nose and mouth.",
+    "factors": ["Dairy, eggs, and meat", "Vegetarian or vegan diet", "Long-term heavy drinking", "Activity level", "Thyroid hormone levels"],
     "indiaContext": ""
   },
   {
@@ -242,8 +252,9 @@
     "sampleType": "blood",
     "aka": ["serum calcium", "total calcium", "Ca", "serum Ca", "total serum calcium"],
     "layTerm": "bone and muscle mineral",
-    "whatItIs": "Calcium is the most abundant mineral in the body, stored primarily in bones and teeth, and is also critical for muscle contraction, nerve signaling, and blood clotting.",
-    "whyTested": "This test is used to evaluate calcium balance and is often included in routine metabolic panels to check for abnormalities related to bones, kidneys, or parathyroid glands.",
+    "inPlainWords": "Calcium keeps your bones and teeth strong and helps your muscles, nerves, and blood work well.",
+    "whatItIs": "Calcium is the most common mineral in your body, and most of it sits in your bones and teeth. It also helps your muscles move, your nerves send signals, and your blood clot, and this test measures the calcium in your blood.",
+    "whyTested": "This test checks your calcium balance and is often part of a routine panel. It can flag issues linked to your bones, kidneys, or parathyroid glands (small neck glands that control calcium).",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 8.5–10.5 mg/dL (CLSI / Endocrine Society reference)",
@@ -255,10 +266,10 @@
     "extraSources": [
       { "body": "CLSI", "detail": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory", "year": 2010 }
     ],
-    "highMeans": "High calcium may be associated with excessive parathyroid hormone activity, excess vitamin D, certain bone conditions, or other metabolic states.",
-    "lowMeans": "Low calcium may be associated with muscle cramps, tingling sensations, and in severe cases with abnormal heart rhythms.",
-    "factors": ["Dietary calcium intake from dairy, leafy greens, and fortified foods", "Vitamin D status", "Parathyroid hormone levels", "Kidney function", "Age and hormonal status"],
-    "indiaContext": "Dietary calcium intake in India is frequently below recommended levels, particularly among vegetarians who avoid dairy, as highlighted in ICMR-NIN nutritional surveys."
+    "highMeans": "A high level can come from overactive parathyroid glands, too much vitamin D, or certain bone conditions. It is worth discussing with your doctor.",
+    "lowMeans": "A low level can cause muscle cramps and tingling. If it drops far, it can affect your heart rhythm, which is worth discussing with your doctor.",
+    "factors": ["Dairy and leafy greens", "Vitamin D levels", "Parathyroid hormone", "Kidney function", "Age and hormones"],
+    "indiaContext": "Calcium intake in India is often below the recommended amount. This is more common among vegetarians who avoid dairy, as ICMR-NIN nutrition surveys show."
   },
   {
     "canonical": "Ionised Calcium",
@@ -267,8 +278,9 @@
     "sampleType": "blood",
     "aka": ["ionized calcium", "free calcium", "Ca2+", "iCa", "unbound calcium"],
     "layTerm": "active free calcium",
-    "whatItIs": "Ionised calcium is the biologically active fraction of total blood calcium that is not bound to proteins and directly participates in nerve, muscle, and cellular signaling.",
-    "whyTested": "This test provides a more accurate measure of physiologically active calcium, especially when protein levels are abnormal or in critical care settings.",
+    "inPlainWords": "This is the free, active part of your calcium that your muscles, nerves, and cells use directly.",
+    "whatItIs": "Ionised calcium is the free, active part of your blood calcium. It is not stuck to proteins, so it does the work in your nerves, muscles, and cells, and this test measures that active part.",
+    "whyTested": "This test gives a more accurate reading of active calcium. It is useful when your protein levels are off, or in intensive care.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 4.65–5.28 mg/dL (1.16–1.32 mmol/L) (CLSI reference)",
@@ -278,9 +290,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "Elevated ionised calcium may be associated with excess parathyroid hormone, certain vitamin D states, or bone-related conditions.",
-    "lowMeans": "Low ionised calcium is associated with muscle spasms, tingling, and in severe cases, irregular heart rhythm or seizure-like activity.",
-    "factors": ["pH of the blood (alkalosis decreases ionised fraction)", "Albumin levels", "Parathyroid hormone activity", "Magnesium levels", "Vitamin D status"],
+    "highMeans": "A high level can come from overactive parathyroid glands, certain vitamin D states, or bone conditions. It is worth discussing with your doctor.",
+    "lowMeans": "A low level can cause muscle spasms and tingling. If it drops far, it can affect your heart rhythm, which is worth discussing with your doctor.",
+    "factors": ["Blood acid level", "Albumin (a blood protein)", "Parathyroid hormone", "Magnesium levels", "Vitamin D levels"],
     "indiaContext": ""
   },
   {
@@ -290,8 +302,9 @@
     "sampleType": "blood",
     "aka": ["serum magnesium", "Mg", "serum Mg", "magnesium level", "Mg2+"],
     "layTerm": "muscle and nerve mineral",
-    "whatItIs": "Magnesium is an essential mineral involved in over 300 enzymatic reactions, including energy production, protein synthesis, muscle function, and DNA repair.",
-    "whyTested": "This test is used to evaluate magnesium levels in individuals with muscle cramps, irregular heartbeat, or conditions affecting the kidneys or gastrointestinal tract.",
+    "inPlainWords": "Magnesium helps your muscles and nerves work, supports your energy, and keeps your heartbeat steady.",
+    "whatItIs": "Magnesium is a mineral your body uses in hundreds of tasks. These include making energy, building protein, moving your muscles, and repairing DNA, and this test measures how much is in your blood.",
+    "whyTested": "This test checks your magnesium levels. Your doctor may order it if you have muscle cramps, an uneven heartbeat, or a condition affecting your kidneys or gut.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 1.7–2.2 mg/dL (0.70–0.95 mmol/L) (CLSI / NIH reference)",
@@ -301,9 +314,9 @@
       "year": 1997
     },
     "extraSources": [],
-    "highMeans": "High magnesium levels are uncommon but can occur with excess supplementation or kidney dysfunction, and may be associated with low blood pressure and muscle weakness.",
-    "lowMeans": "Low magnesium is associated with muscle cramps, fatigue, irregular heartbeat, and low calcium or potassium levels.",
-    "factors": ["Dietary intake of nuts, seeds, whole grains, and leafy greens", "Alcohol consumption", "Kidney excretion", "Certain medications including diuretics and proton pump inhibitors", "Gastrointestinal absorption conditions"],
+    "highMeans": "A high level is uncommon. It can follow too many supplements or reduced kidney function, and may bring low blood pressure and muscle weakness worth discussing with your doctor.",
+    "lowMeans": "A low level can cause muscle cramps, tiredness, and an uneven heartbeat. It can also pull down your calcium and potassium.",
+    "factors": ["Nuts, seeds, and greens", "Alcohol", "Kidney clearance", "Water pills or acid-lowering drugs", "Gut absorption problems"],
     "indiaContext": ""
   },
   {
@@ -313,8 +326,9 @@
     "sampleType": "blood",
     "aka": ["serum phosphorus", "inorganic phosphate", "phosphate", "PO4", "serum phosphate"],
     "layTerm": "bone and energy mineral",
-    "whatItIs": "Phosphorus, measured as inorganic phosphate in blood, is a mineral essential for bone structure, energy storage (ATP), and cell membrane composition.",
-    "whyTested": "This test is used to evaluate phosphorus balance, particularly in individuals with kidney conditions, bone-related issues, or endocrine disorders.",
+    "inPlainWords": "Phosphorus works with calcium to build strong bones and helps your cells store and use energy.",
+    "whatItIs": "Phosphorus is a mineral, measured in blood as phosphate. Your body needs it for strong bones, for storing energy, and for building the walls of your cells. This test measures your level.",
+    "whyTested": "Your doctor may order this test if you have a kidney condition, bone issues, or a hormone disorder.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal (adults): 2.5–4.5 mg/dL (CLSI reference)",
@@ -326,9 +340,9 @@
     "extraSources": [
       { "body": "Institute of Medicine", "detail": "Dietary Reference Intakes for Calcium, Phosphorus, Magnesium, Vitamin D, and Fluoride", "year": 1997 }
     ],
-    "highMeans": "High phosphorus is often associated with reduced kidney clearance and can affect calcium balance and bone health over time.",
-    "lowMeans": "Low phosphorus may be associated with muscle weakness, bone pain, and in severe cases, impaired breathing and confusion.",
-    "factors": ["Dietary intake of dairy, meat, fish, and processed foods", "Parathyroid hormone activity", "Kidney function", "Vitamin D status", "Use of antacids containing aluminum or magnesium"],
+    "highMeans": "A high level often means your kidneys are clearing less of it. Over time this can upset your calcium balance and affect your bones, which is worth discussing with your doctor.",
+    "lowMeans": "A low level can cause muscle weakness and bone pain. If it drops far, it can affect your breathing and thinking, which is worth discussing with your doctor.",
+    "factors": ["Dairy, meat, and fish", "Parathyroid hormone", "Kidney function", "Vitamin D levels", "Some antacids"],
     "indiaContext": ""
   },
   {
@@ -338,8 +352,9 @@
     "sampleType": "blood",
     "aka": ["serum zinc", "plasma zinc", "Zn", "serum Zn", "zinc level"],
     "layTerm": "immune and healing mineral",
-    "whatItIs": "Zinc is an essential trace mineral involved in immune function, wound healing, cell division, protein synthesis, and taste and smell perception.",
-    "whyTested": "This test is used to assess zinc nutritional status in individuals with growth concerns, immune issues, skin conditions, or poor dietary intake.",
+    "inPlainWords": "Zinc helps your body fight infection, heal wounds, grow, and keep your sense of taste and smell.",
+    "whatItIs": "Zinc is a mineral your body needs in small amounts. It supports your immune system, helps wounds heal, aids growth, and keeps your taste and smell working. This test measures your level.",
+    "whyTested": "Your doctor may order this test if you have growth concerns, frequent infections, skin problems, or a low-zinc diet.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 60–120 µg/dL (International Zinc Nutrition Consultative Group / WHO reference)",
@@ -349,10 +364,10 @@
       "year": 2007
     },
     "extraSources": [],
-    "highMeans": "Very high zinc from supplementation may interfere with copper absorption and immune function.",
-    "lowMeans": "Low zinc is associated with delayed wound healing, reduced taste and smell, hair thinning, and impaired immune responses.",
-    "factors": ["Dietary intake of red meat, shellfish, legumes, and seeds", "Phytate content in plant-based diets (reduces absorption)", "Vegetarian or vegan diet", "Age and growth phase", "Gastrointestinal absorption conditions"],
-    "indiaContext": "Zinc deficiency is prevalent in India partly due to high phytate content in cereal- and legume-based diets, as documented in ICMR-NIN nutritional surveys."
+    "highMeans": "A very high level, usually from supplements, can lower how much copper you absorb and weaken your immune response. This is worth discussing with your doctor.",
+    "lowMeans": "A low level can slow wound healing, dull your taste and smell, thin your hair, and weaken how you fight infection.",
+    "factors": ["Red meat and shellfish", "Plant compounds that block it", "Vegetarian or vegan diet", "Growth stage", "Gut absorption problems"],
+    "indiaContext": "Zinc shortage is common in India. Cereal- and legume-based diets are high in compounds that block zinc absorption, as ICMR-NIN nutrition surveys show."
   },
   {
     "canonical": "Copper",
@@ -361,8 +376,9 @@
     "sampleType": "blood",
     "aka": ["serum copper", "Cu", "serum Cu", "plasma copper", "copper level"],
     "layTerm": "iron-helper trace mineral",
-    "whatItIs": "Copper is an essential trace mineral that assists in iron metabolism, red blood cell formation, nerve function, and connective tissue synthesis.",
-    "whyTested": "This test is used to evaluate copper status in individuals with unexplained anemia, nerve symptoms, or suspected copper excess from genetic or dietary causes.",
+    "inPlainWords": "Copper helps your body use iron, make red blood cells, and keep your nerves and tissues healthy.",
+    "whatItIs": "Copper is a mineral your body needs in small amounts. It helps you use iron, make red blood cells, keep your nerves healthy, and build connective tissue. This test measures your level.",
+    "whyTested": "Your doctor may order this test if you have anaemia with no clear cause, nerve symptoms, or a suspected copper build-up.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 70–140 µg/dL (CLSI / NIH reference)",
@@ -372,9 +388,9 @@
       "year": 2001
     },
     "extraSources": [],
-    "highMeans": "High copper may be associated with liver damage or certain genetic conditions affecting copper metabolism, such as Wilson disease.",
-    "lowMeans": "Low copper may be associated with anemia that does not respond to iron, nerve problems, and bone changes.",
-    "factors": ["Dietary intake of organ meats, shellfish, nuts, and seeds", "Zinc supplement use (high zinc competes with copper absorption)", "Genetic copper metabolism disorders", "Gastrointestinal absorption conditions", "Ceruloplasmin levels"],
+    "highMeans": "A high level can point to a liver problem or an inherited condition that lets copper build up, such as Wilson disease. It is worth discussing with your doctor.",
+    "lowMeans": "A low level can cause anaemia that does not improve with iron, along with nerve problems and bone changes.",
+    "factors": ["Organ meat and shellfish", "Zinc supplements", "Inherited copper conditions", "Gut absorption problems", "A copper-carrying blood protein"],
     "indiaContext": ""
   },
   {
@@ -384,8 +400,9 @@
     "sampleType": "blood",
     "aka": ["serum selenium", "Se", "plasma selenium", "selenium level", "selenoprotein"],
     "layTerm": "antioxidant trace mineral",
-    "whatItIs": "Selenium is an essential trace mineral that is a component of antioxidant enzymes (selenoproteins), supports thyroid hormone metabolism, and plays a role in immune function.",
-    "whyTested": "This test is used to evaluate selenium status in individuals with suspected deficiency from geographical or dietary factors, or signs of thyroid dysfunction.",
+    "inPlainWords": "Selenium protects your cells from damage, supports your thyroid, and helps your immune system.",
+    "whatItIs": "Selenium is a mineral your body needs in small amounts. It is part of proteins that protect your cells, support your thyroid, and help your immune system. This test measures your level.",
+    "whyTested": "Your doctor may order this test if a shortage is likely from your diet or local soil, or if your thyroid is not working well.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 7–25 µg/dL (70–250 µg/L) (NIH Office of Dietary Supplements 2021)",
@@ -395,9 +412,9 @@
       "year": 2000
     },
     "extraSources": [],
-    "highMeans": "Excess selenium from supplements or high-selenium soils is associated with brittle hair and nails, garlic breath odor, and nerve effects.",
-    "lowMeans": "Low selenium is associated with muscle pain, thyroid function changes, and impaired antioxidant defense.",
-    "factors": ["Selenium content of soil where food is grown", "Dietary intake of seafood, organ meats, and Brazil nuts", "Kidney function", "Gastrointestinal absorption conditions", "Geographic region of food source"],
+    "highMeans": "A high level, from supplements or selenium-rich soil, can cause brittle hair and nails, a garlic-like breath, and nerve effects worth discussing with your doctor.",
+    "lowMeans": "A low level can cause muscle pain, changes in how your thyroid works, and weaker protection for your cells.",
+    "factors": ["Selenium in local soil", "Seafood and Brazil nuts", "Kidney function", "Gut absorption problems", "Where your food is grown"],
     "indiaContext": ""
   },
   {
@@ -407,8 +424,9 @@
     "sampleType": "blood",
     "aka": ["serum sodium", "Na", "serum Na", "plasma sodium", "Na+"],
     "layTerm": "fluid balance salt",
-    "whatItIs": "Sodium is the primary electrolyte in blood and extracellular fluid, regulating fluid balance, blood pressure, and nerve and muscle function.",
-    "whyTested": "This test is routinely included in metabolic panels to evaluate hydration status, kidney function, and the cause of symptoms such as confusion or swelling.",
+    "inPlainWords": "Sodium helps control the water balance in your body and supports your blood pressure, nerves, and muscles.",
+    "whatItIs": "Sodium is the main salt in your blood and body fluids. It controls your water balance, helps set your blood pressure, and keeps your nerves and muscles working. This test measures your level.",
+    "whyTested": "Part of routine panels, this test helps check your hydration and kidneys, and can explain symptoms like confusion or swelling.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 136–145 mEq/L (CLSI / clinical reference)",
@@ -418,9 +436,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "High sodium (hypernatremia) is generally associated with dehydration or water loss exceeding salt loss, and can cause thirst, confusion, and in severe cases neurological changes.",
-    "lowMeans": "Low sodium (hyponatremia) may be associated with excess water retention, certain hormone imbalances, or excessive fluid intake, causing nausea, headache, or in severe cases confusion.",
-    "factors": ["Fluid and water intake", "Kidney regulation via aldosterone and ADH", "Dietary salt intake", "Vomiting, diarrhea, or sweating", "Certain medications including diuretics"],
+    "highMeans": "A high level usually means you have lost more water than salt, often from dehydration. It can cause thirst and confusion worth discussing with your doctor.",
+    "lowMeans": "A low level can come from holding too much water, some hormone imbalances, or drinking too much fluid. It can cause nausea, headache, or confusion worth discussing with your doctor.",
+    "factors": ["Fluid and water intake", "Kidney and hormone control", "Salt intake", "Vomiting, diarrhoea, or sweating", "Water pills"],
     "indiaContext": ""
   },
   {
@@ -430,8 +448,9 @@
     "sampleType": "blood",
     "aka": ["serum potassium", "K", "serum K", "plasma potassium", "K+"],
     "layTerm": "heart rhythm mineral",
-    "whatItIs": "Potassium is the main electrolyte inside cells and is essential for maintaining normal heart rhythm, muscle contraction, and nerve impulse transmission.",
-    "whyTested": "This test is routinely checked as part of metabolic panels and is particularly important when evaluating heart rhythm abnormalities or kidney function.",
+    "inPlainWords": "Potassium keeps your heartbeat steady and helps your muscles and nerves work as they should.",
+    "whatItIs": "Potassium is the main mineral inside your cells. Your body needs it to keep a steady heartbeat, move your muscles, and pass nerve signals. This test measures your level.",
+    "whyTested": "A routine part of many panels, this test matters most when checking your heart rhythm or how well your kidneys work.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 3.5–5.1 mEq/L (CLSI / clinical reference)",
@@ -441,9 +460,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "High potassium (hyperkalemia) can affect heart rhythm and is often associated with kidney conditions, certain medications, or tissue breakdown.",
-    "lowMeans": "Low potassium (hypokalemia) may be associated with muscle weakness, cramps, fatigue, and can affect heart rhythm.",
-    "factors": ["Dietary intake of fruits, vegetables, and legumes", "Kidney excretion and regulation", "Use of diuretics or certain blood pressure medications", "Vomiting, diarrhea, or excessive sweating", "Insulin levels and acid-base status"],
+    "highMeans": "A high level can affect your heart rhythm. It is often linked to kidney conditions, some medicines, or tissue breakdown, and is worth discussing with your doctor.",
+    "lowMeans": "A low level can cause muscle weakness, cramps, and tiredness. It can also affect your heart rhythm, which is worth discussing with your doctor.",
+    "factors": ["Fruits, vegetables, and beans", "Kidney control", "Water or blood pressure pills", "Vomiting or diarrhoea", "Insulin and acid balance"],
     "indiaContext": ""
   },
   {
@@ -453,8 +472,9 @@
     "sampleType": "blood",
     "aka": ["serum chloride", "Cl", "serum Cl", "plasma chloride", "Cl-"],
     "layTerm": "fluid and acid balance electrolyte",
-    "whatItIs": "Chloride is the major negatively charged electrolyte in blood that works with sodium to maintain fluid balance, blood pressure, and acid-base status.",
-    "whyTested": "This test is used to help evaluate fluid balance and acid-base status, and is typically reported as part of a basic or comprehensive metabolic panel.",
+    "inPlainWords": "Chloride works with sodium to control your body water and helps keep the acid balance right.",
+    "whatItIs": "Chloride is a salt that carries a negative charge in your blood. It works with sodium to control your water balance and blood pressure and to keep your acid balance steady. This test measures your level.",
+    "whyTested": "This test helps check your water balance and acid balance, and is usually reported as part of a basic or full metabolic panel.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 98–106 mEq/L (CLSI reference)",
@@ -464,9 +484,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "High chloride (hyperchloremia) is often associated with dehydration, kidney issues, or certain acid-base disturbances such as metabolic acidosis.",
-    "lowMeans": "Low chloride (hypochloremia) can be associated with prolonged vomiting, certain kidney conditions, or metabolic alkalosis.",
-    "factors": ["Dietary salt intake", "Kidney regulation", "Acid-base balance", "Vomiting or nasogastric suction", "Sweating and fluid loss"],
+    "highMeans": "A high level is often linked to dehydration, kidney issues, or a shift toward too much acid in your blood. It is worth discussing with your doctor.",
+    "lowMeans": "A low level can follow long spells of vomiting, some kidney conditions, or a shift toward too little acid in your blood.",
+    "factors": ["Salt intake", "Kidney control", "Blood acid balance", "Vomiting or stomach fluid loss", "Sweating and fluid loss"],
     "indiaContext": ""
   },
   {
@@ -476,8 +496,9 @@
     "sampleType": "blood",
     "aka": ["serum bicarbonate", "HCO3", "HCO3-", "total CO2", "TCO2"],
     "layTerm": "acid-base buffer",
-    "whatItIs": "Bicarbonate is the main buffer in the blood that helps maintain acid-base balance by neutralizing excess acid and working in concert with the lungs and kidneys.",
-    "whyTested": "This test is used to evaluate the acid-base balance of the blood and kidney function, and is typically included in metabolic panels.",
+    "inPlainWords": "Bicarbonate is a buffer that keeps your blood from becoming too acidic, working with your lungs and kidneys.",
+    "whatItIs": "Bicarbonate is the main buffer in your blood. It soaks up extra acid to keep your blood balance steady and works alongside your lungs and kidneys. This test measures your level.",
+    "whyTested": "This test checks the acid balance of your blood and how well your kidneys work, and is usually part of a metabolic panel.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 22–29 mEq/L (CLSI reference)",
@@ -487,9 +508,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "High bicarbonate may be associated with metabolic alkalosis, which can result from prolonged vomiting, diuretic use, or excessive antacid intake.",
-    "lowMeans": "Low bicarbonate may be associated with metabolic acidosis, which can occur with kidney conditions, uncontrolled diabetes, or severe diarrhea.",
-    "factors": ["Kidney regulation of bicarbonate reabsorption", "Lung function and CO2 elimination", "Acid production from metabolism", "Vomiting or diarrhea", "Certain medications"],
+    "highMeans": "A high level means your blood leans toward too little acid. It can follow long spells of vomiting, water pills, or heavy antacid use, and is worth discussing with your doctor.",
+    "lowMeans": "A low level means your blood leans toward too much acid. It can come with kidney conditions, poorly controlled diabetes, or severe diarrhoea, and is worth discussing with your doctor.",
+    "factors": ["Kidney handling of bicarbonate", "Lung clearance of carbon dioxide", "Acid made by the body", "Vomiting or diarrhoea", "Medicines"],
     "indiaContext": ""
   },
   {
@@ -499,8 +520,9 @@
     "sampleType": "blood",
     "aka": ["AG", "serum anion gap", "calculated anion gap", "AG (unmeasured anions)", "delta gap"],
     "layTerm": "acid imbalance calculator",
-    "whatItIs": "The anion gap is a calculated value derived from sodium, chloride, and bicarbonate levels that reflects the presence of unmeasured negatively charged ions in the blood.",
-    "whyTested": "This calculated measure is used to help categorize the cause of metabolic acidosis by distinguishing between different types of acid-base disturbances.",
+    "inPlainWords": "This is a number worked out from your salts that helps your doctor find the cause of an acid imbalance.",
+    "whatItIs": "The anion gap is a number worked out from your sodium, chloride, and bicarbonate results. It hints at other charged particles in your blood that are not measured directly.",
+    "whyTested": "This number helps your doctor sort out the cause of too much acid in your blood. It separates one type of acid imbalance from another.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 8–12 mEq/L (without albumin correction); albumin-corrected normal 6–14 mEq/L (CLSI / clinical chemistry reference)",
@@ -510,9 +532,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "A high anion gap indicates accumulation of unmeasured acids and can be associated with conditions such as uncontrolled diabetes, starvation, kidney failure, or certain toxic ingestions.",
-    "lowMeans": "A low anion gap is uncommon and may be associated with low albumin levels, certain protein conditions, or laboratory measurement issues.",
-    "factors": ["Albumin concentration (lowers gap when low)", "Unmeasured organic acids (lactate, ketones)", "Kidney clearance of acids", "Respiratory compensation", "Medication and toxic substance exposure"],
+    "highMeans": "A high gap means extra acids have built up. It can point to poorly controlled diabetes, starvation, kidney failure, or certain poisonings worth discussing with your doctor.",
+    "lowMeans": "A low gap is uncommon. It can follow a low level of albumin (a blood protein), some protein conditions, or a lab measurement issue.",
+    "factors": ["Albumin (a blood protein)", "Acids like lactate or ketones", "Kidney acid clearance", "How breathing adjusts", "Medicines and poisons"],
     "indiaContext": ""
   },
   {
@@ -522,8 +544,9 @@
     "sampleType": "blood",
     "aka": ["serum osmolality", "plasma osmolality", "serum osmolarity", "Osm", "calculated osmolality"],
     "layTerm": "blood concentration measure",
-    "whatItIs": "Serum osmolality measures the concentration of dissolved particles (primarily sodium, glucose, and urea) in the blood and reflects overall fluid balance.",
-    "whyTested": "This test is used to evaluate hydration status, investigate causes of low sodium, or assess for the presence of unmeasured osmotically active substances.",
+    "inPlainWords": "This measures how concentrated your blood is, which reflects your body water balance.",
+    "whatItIs": "Serum osmolality measures how concentrated your blood is. It reflects the particles dissolved in it, mainly sodium, sugar, and urea, and it shows your overall body water balance.",
+    "whyTested": "This test checks your hydration. It also helps your doctor look into low sodium or unusual substances in your blood.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 275–295 mOsm/kg (CLSI / clinical reference)",
@@ -533,9 +556,9 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "High serum osmolality indicates a concentrated blood state typically associated with dehydration, hyperglycemia, or elevated blood urea, causing thirst and in severe cases confusion.",
-    "lowMeans": "Low serum osmolality suggests a diluted blood state, often associated with excessive water intake or certain hormone-related conditions causing low sodium.",
-    "factors": ["Fluid intake and hydration status", "Blood glucose level", "Blood urea nitrogen (BUN)", "Sodium concentration", "Presence of alcohol or other osmotically active substances"],
+    "highMeans": "A high level means your blood is concentrated, often from dehydration, high blood sugar, or high urea. It can cause thirst and confusion worth discussing with your doctor.",
+    "lowMeans": "A low level means your blood is diluted. This often follows drinking too much water or hormone conditions that lower your sodium.",
+    "factors": ["Fluid intake", "Blood sugar level", "Blood urea level", "Sodium level", "Alcohol or other active substances"],
     "indiaContext": ""
   }
 ]

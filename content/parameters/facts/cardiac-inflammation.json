@@ -12,8 +12,9 @@
       "cardiac CRP"
     ],
     "layTerm": "high-sensitivity heart inflammation marker",
-    "whatItIs": "hs-CRP is a highly sensitive measurement of C-reactive protein, an acute-phase protein produced by the liver in response to inflammatory stimuli, measured at concentrations relevant to cardiovascular risk assessment.",
-    "whyTested": "It is measured to provide additional information about inflammatory burden in the cardiovascular system alongside traditional lipid measurements.",
+    "inPlainWords": "This is a marker that rises in your blood when there is inflammation in the body.",
+    "whatItIs": "hs-CRP is a very sensitive way to measure C-reactive protein, which your liver makes when there is inflammation. This test reads it at the low levels that matter for heart health.",
+    "whyTested": "You may have this test to look at inflammation linked to your heart. It adds to what a cholesterol test shows.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Low risk: <1.0 mg/L; Average risk: 1.0–3.0 mg/L; High risk: >3.0 mg/L (AHA/CDC)",
@@ -29,16 +30,16 @@
         "year": 2021
       }
     ],
-    "highMeans": "Elevated hs-CRP levels have been associated with greater inflammatory activity, which researchers link to a higher likelihood of cardiovascular events in population studies.",
-    "lowMeans": "Low hs-CRP is generally considered favorable and is not clinically concerning.",
+    "highMeans": "A higher hs-CRP points to more inflammation in the body. Studies have linked this to a greater chance of heart problems over time. It is worth discussing with your doctor.",
+    "lowMeans": "A lower hs-CRP is usually seen as a good sign. It is not something that needs concern.",
     "factors": [
-      "Recent infection or illness can transiently raise hs-CRP",
-      "Obesity and metabolic syndrome are associated with chronically elevated levels",
-      "Statin medications have been observed to lower hs-CRP",
-      "Smoking is associated with higher hs-CRP values",
-      "Results should be interpreted on two separate occasions to avoid transient elevations"
+      "A recent infection or illness can briefly raise hs-CRP",
+      "Extra body weight and metabolic syndrome can keep levels higher",
+      "Statin medicines can lower hs-CRP",
+      "Smoking is linked to higher hs-CRP values",
+      "Reading it on two separate days avoids a short-lived spike"
     ],
-    "indiaContext": "Large Indian cohort studies such as the INTERHEART South Asia sub-study have reported elevated hs-CRP levels in urban Indian populations, possibly reflecting higher metabolic and dietary inflammatory burden."
+    "indiaContext": "Large Indian studies have reported higher hs-CRP in city populations. This may reflect diet and metabolic patterns. It is worth discussing with your doctor."
   },
   {
     "canonical": "Homocysteine",
@@ -53,8 +54,9 @@
       "homocystine"
     ],
     "layTerm": "amino acid heart risk marker",
-    "whatItIs": "Homocysteine is a sulfur-containing amino acid formed during methionine metabolism, whose circulating levels are influenced by B-vitamin status and genetic factors.",
-    "whyTested": "It is measured because elevated plasma homocysteine has been associated with endothelial dysfunction and is considered a potential cardiovascular risk factor.",
+    "inPlainWords": "This is a building block your body makes and clears with help from certain vitamins.",
+    "whatItIs": "Homocysteine is an amino acid, a building block your body makes when it processes protein. Your level depends on your B-vitamins and your genes.",
+    "whyTested": "You may have this test because a higher level has been linked to strain on blood vessel walls. Some see it as a heart risk factor.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 5–15 µmol/L; Mild hyperhomocysteinemia: 15–30 µmol/L; Moderate: 30–100 µmol/L; Severe: >100 µmol/L",
@@ -70,16 +72,16 @@
         "year": 2002
       }
     ],
-    "highMeans": "Higher homocysteine concentrations have been associated with increased arterial stiffness and endothelial injury in observational research.",
-    "lowMeans": "Low homocysteine levels are generally considered favorable and are not clinically concerning.",
+    "highMeans": "A higher homocysteine has been linked to stiffer arteries and stress on vessel walls in studies. It is worth discussing with your doctor.",
+    "lowMeans": "A lower homocysteine is usually seen as a good sign. It is not something that needs concern.",
     "factors": [
-      "Deficiencies in folate, vitamin B6, and vitamin B12 are the most common causes of elevated levels",
-      "Renal impairment reduces homocysteine clearance and raises plasma levels",
-      "Genetic variants in the MTHFR gene can increase homocysteine",
-      "Smoking and high dietary methionine (red meat) intake are associated with higher levels",
-      "Advancing age is associated with modestly higher homocysteine concentrations"
+      "Low folate, vitamin B6, or vitamin B12 is the most common cause of a high level",
+      "Reduced kidney (renal) clearance lets homocysteine build up",
+      "Some inherited MTHFR gene forms can raise it",
+      "Smoking and lots of red meat are linked to higher levels",
+      "Levels tend to rise a little with age"
     ],
-    "indiaContext": "Indian vegetarian diets low in B12 (found mainly in animal products) may contribute to higher homocysteine levels; subclinical B12 deficiency is prevalent in several Indian population surveys."
+    "indiaContext": "Indian vegetarian diets can be low in B12, which comes mainly from animal foods. This may raise homocysteine. Low B12 is common in Indian surveys."
   },
   {
     "canonical": "Troponin I",
@@ -93,8 +95,9 @@
       "cardiac TnI"
     ],
     "layTerm": "heart muscle stress marker",
-    "whatItIs": "Troponin I is a regulatory protein specific to cardiac muscle that is released into the bloodstream when myocardial cells are injured or under stress.",
-    "whyTested": "It is measured because cardiac troponin I levels that rise above the 99th-percentile reference limit are assessed alongside clinical presentation in the evaluation of possible cardiac events.",
+    "inPlainWords": "This is a protein that leaks into your blood when heart muscle is under strain or hurt.",
+    "whatItIs": "Troponin I is a protein found only in heart muscle. It leaks into the blood when heart muscle cells are stressed or hurt.",
+    "whyTested": "You may have this test when a heart problem is being looked into. A level above the lab's cut-off is read alongside your symptoms.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Upper reference limit (99th percentile): assay-dependent; typically <0.04 ng/mL for conventional assays (confirm with laboratory-specific reference interval)",
@@ -110,14 +113,14 @@
         "year": 2012
       }
     ],
-    "highMeans": "A rise in troponin I above the 99th-percentile reference limit, in the clinical context of symptoms, can indicate that cardiac muscle cells have been stressed or injured.",
-    "lowMeans": "A troponin I value within the normal reference range is generally reassuring that significant myocardial injury is not present at the time of sampling.",
+    "highMeans": "A troponin I above the lab's cut-off, along with symptoms, can mean heart muscle cells have been stressed or hurt. It is read with the full clinical picture.",
+    "lowMeans": "A troponin I within the normal range is usually reassuring. It suggests no major heart muscle injury at the time of the test.",
     "factors": [
-      "Timing of sample collection relative to symptom onset significantly affects the measured value",
-      "Kidney disease can impair clearance of troponin and raise measured levels",
-      "Strenuous exercise can transiently elevate troponin in some individuals",
-      "Sepsis and other critical illnesses can cause troponin elevation independent of primary cardiac causes",
-      "Each assay platform has its own reference interval; results are not interchangeable across platforms"
+      "When the sample is taken after symptoms start strongly affects the result",
+      "Kidney (renal) disease can slow clearance and raise the level",
+      "Hard exercise can briefly raise troponin in some people",
+      "Serious illness such as sepsis can raise it apart from the heart",
+      "Each lab machine has its own cut-off, so results do not match across machines"
     ],
     "indiaContext": ""
   },
@@ -135,8 +138,9 @@
       "total creatine kinase"
     ],
     "layTerm": "muscle enzyme test",
-    "whatItIs": "Creatine kinase (CK) is an enzyme found in skeletal muscle, cardiac muscle, and brain tissue that catalyzes the reversible phosphorylation of creatine, and is released into blood when muscle cells are damaged.",
-    "whyTested": "It is measured to assess the degree of muscle cell injury and, in conjunction with its isoenzymes, provides information about the source of injury.",
+    "inPlainWords": "This is an enzyme that leaks into your blood when muscle cells are damaged.",
+    "whatItIs": "Creatine kinase (CK) is an enzyme found in your muscles, heart, and brain. It leaks into the blood when muscle cells are damaged.",
+    "whyTested": "You may have this test to gauge muscle cell injury. Its sub-types can also hint at where the injury comes from.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Males: 39–308 U/L; Females: 26–192 U/L (ranges vary by laboratory and method)",
@@ -146,14 +150,14 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "Elevated total CK can reflect injury to skeletal muscle, cardiac muscle, or occasionally brain tissue, and the pattern of elevation along with clinical context helps identify the likely source.",
-    "lowMeans": "Low CK is generally not clinically significant; very low values are occasionally seen in individuals with reduced muscle mass.",
+    "highMeans": "A higher total CK can reflect injury to muscle, the heart, or rarely the brain. The pattern and your symptoms help point to the source. It is worth discussing with your doctor.",
+    "lowMeans": "A low CK is usually not important. Very low values sometimes go with less muscle mass.",
     "factors": [
-      "Intense physical exercise is one of the most common causes of transient CK elevation",
-      "Intramuscular injections can raise CK in the days following the injection",
-      "Hypothyroidism is associated with persistently elevated CK levels",
-      "Certain medications such as statins can cause CK to rise",
-      "Biological sex and muscle mass influence the reference range"
+      "Hard physical exercise is one of the most common causes of a brief rise",
+      "Injections into muscle can raise CK for a few days after",
+      "An underactive thyroid can keep CK higher",
+      "Some medicines, such as statins, can raise CK",
+      "Sex and muscle mass shift the normal range"
     ],
     "indiaContext": ""
   },
@@ -170,8 +174,9 @@
       "cardiac CK"
     ],
     "layTerm": "heart-specific muscle enzyme",
-    "whatItIs": "CK-MB is the cardiac isoform of creatine kinase, predominantly found in myocardial tissue, that can be measured as an activity or mass concentration to help differentiate cardiac from skeletal muscle injury.",
-    "whyTested": "It is measured as a marker that can rise with myocardial injury, and it was a primary cardiac biomarker before the widespread availability of troponin assays.",
+    "inPlainWords": "This is a form of a muscle enzyme found mostly in the heart.",
+    "whatItIs": "CK-MB is the heart form of creatine kinase, found mainly in heart muscle. It helps tell heart muscle injury apart from other muscle injury.",
+    "whyTested": "You may have this test because it can rise when heart muscle is hurt. It was a main heart marker before troponin tests became common.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Activity: <25 U/L; CK-MB as percentage of total CK: <6% (laboratory-specific ranges apply)",
@@ -181,14 +186,14 @@
       "year": 2012
     },
     "extraSources": [],
-    "highMeans": "An elevated CK-MB, particularly when it constitutes more than 6% of total CK, suggests that the source of muscle injury involves cardiac tissue.",
-    "lowMeans": "A normal CK-MB level suggests that significant cardiac muscle injury is unlikely at the time of testing, though serial measurements and clinical context are important.",
+    "highMeans": "A higher CK-MB, especially when it is more than 6% of total CK, suggests the heart is part of the muscle injury. It is worth discussing with your doctor.",
+    "lowMeans": "A normal CK-MB suggests major heart muscle injury is unlikely at the time of the test. Repeat tests and your symptoms still matter.",
     "factors": [
-      "Timing of blood draw relative to any cardiac event is critical, as CK-MB peaks and then declines over time",
-      "CK-MB can also rise with extensive skeletal muscle damage",
-      "Renal failure may delay clearance of CK-MB",
-      "Serial measurements over time are more informative than a single result",
-      "It has largely been supplemented by troponin assays in contemporary clinical practice"
+      "When the blood is drawn matters, since CK-MB peaks and then falls over time",
+      "CK-MB can also rise with large amounts of other muscle damage",
+      "Kidney (renal) failure can slow how fast CK-MB clears",
+      "Repeat tests over time tell more than a single result",
+      "Troponin tests have largely taken its place in current practice"
     ],
     "indiaContext": ""
   },
@@ -204,8 +209,9 @@
       "LDH total"
     ],
     "layTerm": "tissue damage enzyme",
-    "whatItIs": "Lactate dehydrogenase is an intracellular enzyme present in nearly all tissues that catalyzes the interconversion of lactate and pyruvate and is released into blood following cell damage.",
-    "whyTested": "It is measured as a non-specific marker of tissue injury across the heart, liver, kidneys, red blood cells, and skeletal muscle.",
+    "inPlainWords": "This is an enzyme that leaks out of cells across the body when they are damaged.",
+    "whatItIs": "Lactate dehydrogenase is an enzyme found inside almost all cells. It leaks into the blood after cells are damaged.",
+    "whyTested": "You may have this test as a broad marker of cell injury. It can rise from the heart, liver, kidneys, red blood cells, or muscle.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Adults: 140–280 U/L (ranges vary considerably by laboratory method and temperature)",
@@ -215,14 +221,14 @@
       "year": 2002
     },
     "extraSources": [],
-    "highMeans": "Elevated LDH indicates cell damage or death somewhere in the body, and the specific isoenzyme pattern or clinical context helps point toward the affected tissue.",
-    "lowMeans": "Low LDH is not clinically significant and is generally not interpreted.",
+    "highMeans": "A higher LDH points to cell damage somewhere in the body. The sub-type pattern and your symptoms help show which tissue is involved. It is worth discussing with your doctor.",
+    "lowMeans": "A low LDH is not important and is usually not read into.",
     "factors": [
-      "Hemolysis in the blood sample (red blood cell damage during collection) can falsely elevate LDH",
-      "Liver disease, muscle injury, and haematological conditions are common non-cardiac causes of elevation",
-      "LDH persists in blood longer than CK-MB or troponin, so it can remain elevated days after an event",
-      "Strenuous exercise can transiently raise LDH",
-      "Certain cancers and haematological disorders are associated with markedly elevated LDH"
+      "Red blood cells breaking during collection can falsely raise LDH",
+      "Liver problems, muscle injury, and blood conditions are common non-heart causes",
+      "LDH stays in the blood longer than CK-MB or troponin, so it lingers after an event",
+      "Hard exercise can briefly raise LDH",
+      "Some cancers and blood disorders go with a markedly high LDH"
     ],
     "indiaContext": ""
   },
@@ -238,8 +244,9 @@
       "proBNP N-terminal fragment"
     ],
     "layTerm": "heart stretch hormone fragment",
-    "whatItIs": "NT-proBNP is the biologically inactive N-terminal fragment cleaved from the precursor molecule proBNP when the ventricles are under increased wall stress or volume overload.",
-    "whyTested": "It is measured because levels rise proportionally to the degree of cardiac wall stress, providing information about ventricular function and fluid burden.",
+    "inPlainWords": "This is a piece released into your blood when the heart is stretched or working harder.",
+    "whatItIs": "NT-proBNP is an inactive piece released when the heart's pumping chambers are stretched. This happens with extra wall stress or fluid load.",
+    "whyTested": "You may have this test because the level goes up as heart wall stress rises. It gives a sense of pumping strength and fluid load.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Age-stratified cut-offs vary; commonly used rule-out threshold: <125 pg/mL for non-acute setting in adults under 75 years (ESC 2021); age-specific values essential",
@@ -255,16 +262,16 @@
         "year": 2022
       }
     ],
-    "highMeans": "Higher NT-proBNP values are associated with greater degrees of cardiac wall stress and are observed in conditions that increase ventricular filling pressure or wall tension.",
-    "lowMeans": "A low NT-proBNP level is considered useful for making conditions of significant cardiac volume overload less likely in appropriate clinical contexts.",
+    "highMeans": "A higher NT-proBNP goes with more heart wall stress. It is seen when the pumping chambers face higher filling pressure or tension. It is worth discussing with your doctor.",
+    "lowMeans": "A low NT-proBNP helps make major heart fluid overload less likely. This holds in the right clinical setting.",
     "factors": [
-      "Age significantly raises NT-proBNP even in healthy individuals, requiring age-adjusted reference values",
-      "Kidney disease reduces NT-proBNP clearance and inflates measured values",
-      "Obesity can lower NT-proBNP, occasionally obscuring the expected rise",
-      "Atrial fibrillation can raise NT-proBNP independent of ventricular function",
-      "Values should be interpreted alongside clinical assessment and imaging findings"
+      "Age raises NT-proBNP even in healthy people, so age-adjusted values are used",
+      "Kidney (renal) disease slows clearance and pushes the value up",
+      "Extra body weight can lower NT-proBNP and hide an expected rise",
+      "An irregular heartbeat can raise it apart from pumping strength",
+      "Read the value alongside the exam and any scans"
     ],
-    "indiaContext": "India has a high burden of rheumatic heart disease and hypertensive cardiomyopathy, particularly in younger adults; NT-proBNP assessment is increasingly used in Indian tertiary centres in this population."
+    "indiaContext": "India has a high load of rheumatic heart disease and blood-pressure-related heart strain, often in younger adults. Indian hospitals now use NT-proBNP more in this group."
   },
   {
     "canonical": "BNP",
@@ -278,8 +285,9 @@
       "BNP-32"
     ],
     "layTerm": "heart stretch hormone",
-    "whatItIs": "BNP is a natriuretic peptide hormone secreted primarily by ventricular cardiomyocytes in response to increased wall stress, promoting natriuresis and vasodilation.",
-    "whyTested": "It is measured because its blood level reflects the degree of ventricular wall stress and provides complementary information about cardiac volume and pressure status.",
+    "inPlainWords": "This is a hormone your heart releases when its pumping chambers are stretched.",
+    "whatItIs": "BNP is a hormone released mainly by the heart's pumping chambers when they are stretched. It helps the body shed salt and relax blood vessels.",
+    "whyTested": "You may have this test because its blood level tracks heart wall stress. It adds to the picture of fluid and pressure in the heart.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<100 pg/mL considered below the threshold commonly used to make significant ventricular dysfunction less likely; values between 100–400 pg/mL are indeterminate; >400 pg/mL associated with higher wall stress (AHA/ACC 2022)",
@@ -295,14 +303,14 @@
         "year": 2021
       }
     ],
-    "highMeans": "Elevated BNP levels are associated with increased ventricular filling pressures and are observed in states where the heart is working against higher load.",
-    "lowMeans": "A low BNP value is considered reassuring and is associated with a lower likelihood of significant ventricular wall stress in appropriate clinical contexts.",
+    "highMeans": "A higher BNP goes with higher filling pressure in the heart. It is seen when the heart works against a heavier load. It is worth discussing with your doctor.",
+    "lowMeans": "A low BNP is reassuring. It goes with a lower chance of major heart wall stress in the right clinical setting.",
     "factors": [
-      "Kidney disease impairs BNP clearance, causing higher circulating levels",
-      "Obesity is associated with lower BNP values even when cardiac load is elevated",
-      "BNP has a shorter half-life than NT-proBNP and responds more quickly to treatment changes",
-      "Atrial fibrillation and pulmonary hypertension can elevate BNP independent of left ventricular function",
-      "BNP and NT-proBNP are not interchangeable; specific cut-offs apply to each assay"
+      "Kidney (renal) disease slows BNP clearance, so levels run higher",
+      "Extra body weight goes with lower BNP even when the heart load is up",
+      "BNP clears faster than NT-proBNP and reacts sooner to treatment changes",
+      "An irregular heartbeat or lung pressure can raise BNP apart from the main pump",
+      "BNP and NT-proBNP are not the same test; each has its own cut-offs"
     ],
     "indiaContext": ""
   },
@@ -318,8 +326,9 @@
       "muscle myoglobin"
     ],
     "layTerm": "early muscle injury protein",
-    "whatItIs": "Myoglobin is an oxygen-binding protein found in both cardiac and skeletal muscle cells that is released rapidly into circulation following muscle cell injury.",
-    "whyTested": "It is measured as an early-rising biomarker that can appear in blood within one to three hours of muscle injury, though it lacks cardiac specificity.",
+    "inPlainWords": "This is a protein from muscle that appears in your blood soon after a muscle is hurt.",
+    "whatItIs": "Myoglobin is a protein that holds oxygen in heart and other muscle cells. It is released quickly into the blood after muscle is hurt.",
+    "whyTested": "You may have this test because it rises early, often within a few hours of muscle injury. It cannot tell heart from other muscle on its own.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Males: <90 ng/mL; Females: <75 ng/mL (values vary by laboratory)",
@@ -329,14 +338,14 @@
       "year": 2007
     },
     "extraSources": [],
-    "highMeans": "Elevated myoglobin can reflect injury to skeletal muscle or cardiac muscle and rises earlier than troponin, but because it is not cardiac-specific it must be interpreted alongside more specific markers.",
-    "lowMeans": "A normal myoglobin level early after an acute event may be useful for ruling out significant muscle injury, but a normal result does not exclude later-rising markers.",
+    "highMeans": "A higher myoglobin can reflect injury to muscle or the heart, and it rises before troponin. Because it is not heart-specific, it is read with more specific markers.",
+    "lowMeans": "A normal myoglobin soon after an event can help rule out major muscle injury. A normal result does not rule out later-rising markers.",
     "factors": [
-      "Skeletal muscle injury, including strenuous exercise, is the most frequent cause of elevated myoglobin",
-      "Myoglobin rises very rapidly (within 1–3 hours) but also clears quickly from blood",
-      "Kidney disease impairs myoglobin clearance and can raise baseline levels",
-      "Its use has declined as high-sensitivity troponin assays have become widely available",
-      "Very high myoglobin levels can be harmful to the kidneys (myoglobinuria)"
+      "Muscle injury, including hard exercise, is the most common cause of a rise",
+      "Myoglobin rises very fast but also clears from the blood quickly",
+      "Kidney (renal) disease slows its clearance and can raise the baseline",
+      "Its use has faded as sensitive troponin tests have spread",
+      "Very high myoglobin can be hard on the kidneys"
     ],
     "indiaContext": ""
   },
@@ -353,8 +362,9 @@
       "sensitive troponin T"
     ],
     "layTerm": "ultra-sensitive heart stress marker",
-    "whatItIs": "High-sensitivity troponin T is a refined measurement of cardiac troponin T using assays capable of detecting concentrations several times lower than conventional assays, allowing earlier and more precise assessment of myocardial injury.",
-    "whyTested": "It is measured because its high analytical sensitivity allows assessment of very small rises or falls in troponin concentration, aiding rapid evaluation protocols in acute care settings.",
+    "inPlainWords": "This is a very sensitive test for a heart protein that appears when heart muscle is strained.",
+    "whatItIs": "High-sensitivity troponin T measures a heart protein called troponin T. It reads much lower levels than older tests, so small changes show up earlier.",
+    "whyTested": "You may have this test because it can spot very small rises or falls. This helps quick check-ups in urgent care.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "99th-percentile upper reference limit: approximately 19 ng/L (Roche Elecsys assay; laboratory- and assay-specific values must be used)",
@@ -370,14 +380,14 @@
         "year": 2022
       }
     ],
-    "highMeans": "A rising or falling pattern of hs-TnT above the 99th-percentile reference limit, assessed in serial samples, is associated with acute myocardial injury and is interpreted within the clinical context.",
-    "lowMeans": "A very low hs-TnT value, particularly below the limit of detection of the assay, is associated with a low probability of significant myocardial injury at that time.",
+    "highMeans": "A rising or falling hs-TnT above the lab's cut-off, seen across repeat samples, goes with fresh heart muscle strain. It is read within the full clinical picture.",
+    "lowMeans": "A very low hs-TnT, especially below what the test can detect, goes with a low chance of major heart muscle injury at that time.",
     "factors": [
-      "Serial sampling (e.g., at 0 and 1 or 3 hours) is more informative than a single measurement",
-      "Kidney disease raises baseline hs-TnT even in the absence of primary cardiac disease",
-      "Age, sex, and body mass index influence the 99th-percentile reference limit",
-      "Chronic cardiac conditions such as left ventricular hypertrophy can sustain mildly elevated hs-TnT",
-      "Assay-specific reference intervals must be applied; results from different platforms are not interchangeable"
+      "Repeat samples, such as at 0 and 1 or 3 hours, tell more than one reading",
+      "Kidney (renal) disease raises the baseline even without a primary heart problem",
+      "Age, sex, and body size shift the cut-off used",
+      "Long-standing heart conditions can keep hs-TnT mildly raised",
+      "Each machine has its own cut-off, so results do not match across machines"
     ],
     "indiaContext": ""
   },
@@ -393,8 +403,9 @@
       "serum CRP"
     ],
     "layTerm": "general inflammation blood test",
-    "whatItIs": "CRP is an acute-phase protein synthesized by the liver in response to cytokine signals, particularly interleukin-6, and its concentration rises rapidly and substantially during systemic inflammation or infection.",
-    "whyTested": "It is measured as a broad indicator of inflammatory or infectious processes in the body, helping monitor the degree and course of inflammation.",
+    "inPlainWords": "This is a protein that rises in your blood when there is inflammation or infection.",
+    "whatItIs": "CRP is a protein your liver makes when the body signals inflammation. Its level climbs fast and high during widespread inflammation or infection.",
+    "whyTested": "You may have this test as a broad sign of inflammation or infection. It helps track how much there is and how it changes.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<10 mg/L generally considered within the normal range for conventional CRP assays; values >10 mg/L suggest significant inflammation or infection",
@@ -410,16 +421,16 @@
         "year": 2021
       }
     ],
-    "highMeans": "A high CRP value indicates that the body is mounting an acute-phase inflammatory response, which can arise from infection, autoimmune activity, tissue injury, or other inflammatory conditions.",
-    "lowMeans": "Low or undetectable CRP suggests that a significant acute systemic inflammatory response is not present at the time of testing.",
+    "highMeans": "A higher CRP means the body is mounting an inflammatory response. This can come from infection, autoimmune activity, injury, or other causes. It is worth discussing with your doctor.",
+    "lowMeans": "A low or undetectable CRP suggests no major body-wide inflammation at the time of the test.",
     "factors": [
-      "Bacterial infections typically cause a larger CRP rise than viral infections",
-      "CRP rises within 6–8 hours of an inflammatory stimulus and peaks at 24–48 hours",
-      "Obesity and metabolic syndrome are associated with mildly elevated baseline CRP",
-      "Immunosuppressive medications can blunt the CRP response even during active inflammation",
-      "CRP is a non-specific marker and must be interpreted alongside clinical findings and other tests"
+      "Bacterial infections usually raise CRP more than viral ones",
+      "CRP rises within about 6 to 8 hours and peaks around a day or two",
+      "Extra body weight and metabolic syndrome can nudge the baseline up",
+      "Medicines that lower the immune response can blunt the CRP rise",
+      "CRP is broad, so read it with your symptoms and other tests"
     ],
-    "indiaContext": "CRP is widely used across Indian healthcare settings as an affordable acute-phase marker for monitoring fever of unknown origin, rheumatic fever, and post-surgical infection."
+    "indiaContext": "CRP is widely used across Indian care settings as an affordable inflammation marker. It helps track fever, rheumatic fever, and infection after surgery."
   },
   {
     "canonical": "Procalcitonin",
@@ -432,8 +443,9 @@
       "plasma procalcitonin"
     ],
     "layTerm": "bacterial infection severity marker",
-    "whatItIs": "Procalcitonin is a precursor peptide of calcitonin produced by extra-thyroidal cells in response to bacterial endotoxins and pro-inflammatory cytokines, with minimal rise in pure viral infections.",
-    "whyTested": "It is measured to provide information about the likelihood and severity of systemic bacterial infection and to guide antibiotic stewardship decisions.",
+    "inPlainWords": "This is a marker that rises mainly with bacterial infection, and much less with viral illness.",
+    "whatItIs": "Procalcitonin is a substance the body makes in response to bacterial infection. It rises with bacteria but barely moves with plain viral illness.",
+    "whyTested": "You may have this test to gauge how likely and how serious a bacterial infection is. It can also guide sensible antibiotic use.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<0.1 ng/mL: bacterial infection unlikely; 0.1–0.25 ng/mL: indeterminate; >0.25 ng/mL: bacterial infection more likely; >2 ng/mL: high risk of severe systemic infection (ESCMID/IDSA thresholds)",
@@ -449,16 +461,16 @@
         "year": 2021
       }
     ],
-    "highMeans": "Elevated procalcitonin, especially at higher concentrations, is associated with a greater likelihood of systemic bacterial infection and more severe inflammatory response.",
-    "lowMeans": "A low or undetectable procalcitonin level is associated with a reduced likelihood of significant bacterial infection, particularly systemic sepsis.",
+    "highMeans": "A higher procalcitonin, especially at larger values, goes with a greater chance of body-wide bacterial infection. It is worth discussing with your doctor.",
+    "lowMeans": "A low or undetectable procalcitonin goes with a lower chance of a major bacterial infection, especially body-wide sepsis.",
     "factors": [
-      "Procalcitonin rises less with viral infections than with bacterial ones, making this distinction clinically useful",
-      "Severe renal impairment can raise procalcitonin independent of infection",
-      "PCT levels typically fall within 24–48 hours if the infectious source is controlled",
-      "Medullary thyroid carcinoma can cause persistently elevated procalcitonin",
-      "Serial measurements over time are more informative than a single value"
+      "Procalcitonin rises less with viral infections than bacterial ones, which makes the split useful",
+      "Serious kidney (renal) problems can raise it apart from infection",
+      "Levels usually fall within a day or two once the source is controlled",
+      "A rare thyroid cancer can keep procalcitonin high",
+      "Repeat tests over time tell more than a single value"
     ],
-    "indiaContext": "Procalcitonin is increasingly used in Indian intensive care units to guide antibiotic therapy and monitor patients with suspected sepsis, given the high prevalence of antibiotic-resistant organisms."
+    "indiaContext": "Indian intensive care units use procalcitonin more and more to guide antibiotics and watch for sepsis. This matters where drug-resistant germs are common."
   },
   {
     "canonical": "Rheumatoid Factor",
@@ -473,8 +485,9 @@
       "rheumatoid factor IgM"
     ],
     "layTerm": "joint inflammation antibody test",
-    "whatItIs": "Rheumatoid factor is an antibody, usually of the IgM class, directed against the Fc portion of IgG immunoglobulins, and is found in elevated concentrations in several autoimmune and inflammatory conditions.",
-    "whyTested": "It is measured as part of the assessment of inflammatory joint disease and autoimmune conditions, where its presence provides supporting information alongside clinical and other laboratory findings.",
+    "inPlainWords": "This is an antibody that can show up when the immune system acts against the body's own tissue.",
+    "whatItIs": "Rheumatoid factor is an antibody that targets part of the body's own antibodies. It is often higher in some autoimmune and inflammatory conditions.",
+    "whyTested": "You may have this test when inflammatory joint or autoimmune disease is being looked into. It adds support alongside the exam and other tests.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative: <14 IU/mL; weakly positive: 14–50 IU/mL; positive: >50 IU/mL (cut-offs vary by assay and laboratory)",
@@ -484,16 +497,16 @@
       "year": 2010
     },
     "extraSources": [],
-    "highMeans": "A positive RF is associated with certain autoimmune inflammatory conditions and, when present at higher titers, is linked to more systemic involvement in some diseases.",
-    "lowMeans": "A negative RF does not rule out inflammatory joint disease, as seronegative forms of rheumatoid arthritis and other inflammatory arthritides exist.",
+    "highMeans": "A positive RF goes with some autoimmune inflammatory conditions. At higher levels it can point to more body-wide involvement in certain diseases. It is worth discussing with your doctor.",
+    "lowMeans": "A negative RF does not rule out inflammatory joint disease. Some forms of rheumatoid arthritis and other joint conditions show no RF.",
     "factors": [
-      "RF can be positive in healthy older individuals at low titers without associated disease",
-      "Chronic infections such as hepatitis C and tuberculosis can cause RF positivity",
-      "The specificity of RF is limited; anti-CCP antibodies are generally considered more specific for rheumatoid arthritis",
-      "Higher RF titers are more likely to be clinically meaningful than low-positive results",
-      "Sjögren syndrome, mixed connective tissue disease, and other autoimmune conditions can also yield positive RF"
+      "RF can be positive at low levels in healthy older people with no disease",
+      "Long-lasting infections such as hepatitis C and tuberculosis can turn RF positive",
+      "RF is not very specific; anti-CCP is usually seen as more specific for rheumatoid arthritis",
+      "Higher RF levels are more likely to matter than low-positive ones",
+      "Other autoimmune conditions, such as Sjögren syndrome, can also make RF positive"
     ],
-    "indiaContext": "India has a significant burden of rheumatoid arthritis and other autoimmune conditions; RF testing is widely available and used in primary care settings across the country."
+    "indiaContext": "India has a notable load of rheumatoid arthritis and other autoimmune conditions. RF testing is widely available and used in primary care across the country."
   },
   {
     "canonical": "ANA",
@@ -509,8 +522,9 @@
       "ANF"
     ],
     "layTerm": "autoimmune antibody screen",
-    "whatItIs": "ANA are a group of autoantibodies that target components within the cell nucleus, and their presence and pattern of staining on immunofluorescence can provide information about the type of autoimmune process.",
-    "whyTested": "It is measured as a broad initial check for systemic autoimmune conditions, particularly when clinical features suggest connective tissue disease.",
+    "inPlainWords": "This is a test for antibodies that act against parts of your own cells.",
+    "whatItIs": "ANA are antibodies that target parts inside the cell nucleus. Their presence and staining pattern can hint at the kind of autoimmune process.",
+    "whyTested": "You may have this test as a broad first check for body-wide autoimmune conditions. It is used when signs suggest connective tissue disease.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative: <1:40 titer; low positive: 1:40–1:80; significant positive: ≥1:160 (HEp-2 cell substrate, indirect immunofluorescence; laboratory-specific cut-offs apply)",
@@ -526,15 +540,15 @@
         "year": 2020
       }
     ],
-    "highMeans": "A positive ANA at a significant titer, particularly with a specific staining pattern, is associated with a higher likelihood of underlying systemic autoimmune disease and warrants further specific antibody testing.",
-    "lowMeans": "A negative ANA makes many systemic autoimmune connective tissue diseases less likely, though rare exceptions exist depending on clinical presentation.",
+    "highMeans": "A positive ANA at a meaningful level, with a certain staining pattern, raises the chance of a body-wide autoimmune condition. It calls for more specific tests.",
+    "lowMeans": "A negative ANA makes many body-wide autoimmune connective tissue diseases less likely. Rare exceptions depend on the clinical picture.",
     "factors": [
-      "Low-titer ANA positivity (1:40 to 1:80) can be found in healthy individuals and increases with age",
-      "Certain medications including hydralazine and procainamide can induce ANA positivity",
-      "The ANA staining pattern (homogeneous, speckled, nucleolar) guides further specific antibody testing",
-      "Substrate and detection method significantly influence sensitivity and specificity across laboratories",
-      "A positive ANA must be interpreted carefully within the clinical context; it is not diagnostic on its own"
+      "Low-level ANA can be found in healthy people and becomes more common with age",
+      "Some medicines, such as hydralazine and procainamide, can bring on a positive ANA",
+      "The staining pattern guides which specific antibody tests come next",
+      "The lab method strongly shifts how sensitive and specific the result is",
+      "A positive ANA must be read within the clinical picture; it does not stand alone"
     ],
-    "indiaContext": "Systemic lupus erythematosus and other connective tissue diseases are being increasingly recognized in Indian populations; ANA testing is now available at most tertiary and many secondary-level laboratories in India."
+    "indiaContext": "Lupus and other connective tissue diseases are being recognised more in Indian populations. ANA testing is now available at most larger Indian labs."
   }
 ]

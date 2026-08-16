@@ -6,8 +6,9 @@
     "sampleType": "urine",
     "aka": ["Urinary pH", "Urine acidity", "Urine alkalinity", "pH (urine)"],
     "layTerm": "urine acidity level",
-    "whatItIs": "A measure of how acidic or alkaline the urine is on a scale from 4.5 to 8.5.",
-    "whyTested": "Checked as part of a routine urinalysis to assess kidney acid-base handling and help look for conditions affecting urinary chemistry.",
+    "inPlainWords": "This looks at how acidic or alkaline your urine is, which can shift with what you eat and drink.",
+    "whatItIs": "Urine pH measures how acidic or alkaline your urine is. It is scored on a simple scale, part of a routine urine test.",
+    "whyTested": "It is checked in a routine urine test. It helps show how your kidneys handle acid, and can point to changes in your urine chemistry.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "4.5–8.0",
@@ -15,9 +16,9 @@
     "extraSources": [
       { "body": "WHO", "detail": "WHO Basic Laboratory Procedures in Clinical Bacteriology, 2nd ed.", "year": 2003 }
     ],
-    "highMeans": "A persistently high (alkaline) pH may reflect a diet rich in vegetables, certain kidney tubule conditions, or urinary tract involvement by urea-splitting organisms.",
-    "lowMeans": "A persistently low (acidic) pH may reflect a high-protein diet, strenuous exercise, or conditions that increase acid production in the body.",
-    "factors": ["Diet (vegetarian diets raise pH; high-protein diets lower it)", "Time of collection (first morning urine is typically more acidic)", "Prolonged sample standing before analysis", "Certain medications such as acetazolamide or ammonium chloride", "Hydration status"],
+    "highMeans": "A steadily alkaline (less acidic) result can come from a vegetable-rich diet. It may also follow certain kidney tube conditions or a urine infection worth discussing with your doctor.",
+    "lowMeans": "A steadily acidic result can follow a high-protein diet or hard exercise. It can also happen when your body makes more acid than usual.",
+    "factors": ["Diet (veg raises it, high-protein lowers it)", "First morning urine", "Delay before testing", "Some medicines", "Hydration"],
     "indiaContext": ""
   },
   {
@@ -27,16 +28,17 @@
     "sampleType": "urine",
     "aka": ["USG", "SG (urine)", "Urinary specific gravity", "Urine concentration"],
     "layTerm": "urine concentration",
-    "whatItIs": "A measure of the concentration of dissolved substances in urine compared with pure water, reflecting the kidneys' ability to concentrate or dilute urine.",
-    "whyTested": "Assessed to check how well the kidneys are concentrating urine and to evaluate hydration status.",
+    "inPlainWords": "This shows how watered-down or concentrated your urine is, which reflects how well your kidneys balance fluid.",
+    "whatItIs": "Urine specific gravity measures how concentrated your urine is compared with plain water. It reflects how well your kidneys concentrate or dilute urine.",
+    "whyTested": "It is checked to see how well your kidneys concentrate urine. It also gives a rough sense of whether you are well hydrated.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "1.005–1.030",
     "primarySource": { "body": "CLSI", "detail": "CLSI GP16-A3 Urinalysis; Approved Guideline", "year": 2009 },
     "extraSources": [],
-    "highMeans": "A high specific gravity (above 1.030) may reflect dehydration, or conditions causing the kidneys to retain more water than usual.",
-    "lowMeans": "A low specific gravity (below 1.005) may reflect excessive fluid intake, or impaired ability of the kidneys to concentrate urine.",
-    "factors": ["Hydration status (the most important factor)", "Recent fluid intake", "Diuretic medications", "Contrast dye from recent imaging studies", "Presence of glucose or protein in urine, which can artificially raise readings"],
+    "highMeans": "A high result often just means you were dehydrated when the sample was taken. Sometimes it reflects the kidneys holding on to more water than usual.",
+    "lowMeans": "A low result often means you had drunk a lot of fluid. Sometimes it suggests the kidneys are not concentrating urine as well, which is worth discussing with your doctor.",
+    "factors": ["Hydration", "Recent fluid intake", "Water tablets (diuretics)", "Dye from a scan", "Sugar or protein in urine"],
     "indiaContext": ""
   },
   {
@@ -46,8 +48,9 @@
     "sampleType": "urine",
     "aka": ["Proteinuria (dipstick)", "Urine protein dipstick", "Albuminuria (qualitative)", "Protein (urine)"],
     "layTerm": "protein in urine",
-    "whatItIs": "A dipstick assessment of the amount of protein (primarily albumin) present in a urine sample.",
-    "whyTested": "Checked to look for protein leaking into the urine, which may reflect changes in kidney filtration.",
+    "inPlainWords": "This checks whether protein is leaking into your urine, which can be a sign your kidneys need a look.",
+    "whatItIs": "Urine protein is a dipstick check of how much protein, mostly albumin, is in your urine sample. A dipstick is a chemically treated test strip.",
+    "whyTested": "It is checked to look for protein leaking into your urine. That can be an early sign that your kidney filter is under strain.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative",
@@ -55,9 +58,9 @@
     "extraSources": [
       { "body": "KDIGO", "detail": "KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", "year": 2013 }
     ],
-    "highMeans": "A positive or elevated result may reflect increased leakage of protein through the kidney filter, which can be seen with kidney stress, high blood pressure, or other conditions.",
-    "lowMeans": "A negative result is the usual normal finding, suggesting protein is not leaking significantly into the urine.",
-    "factors": ["Vigorous exercise within 24 hours", "Fever or acute illness", "Prolonged standing before sample collection (orthostatic proteinuria)", "Highly concentrated or dilute urine affecting dipstick sensitivity", "Certain medications including non-steroidal anti-inflammatory drugs"],
+    "highMeans": "A positive result means more protein than usual is passing through your kidney filter. This can go with kidney strain, high blood pressure, or other conditions worth discussing with your doctor.",
+    "lowMeans": "A negative result is the usual normal finding. It suggests protein is not leaking into your urine in any meaningful amount.",
+    "factors": ["Recent hard exercise", "Fever or illness", "Long standing beforehand", "Very concentrated or dilute urine", "Some painkillers"],
     "indiaContext": ""
   },
   {
@@ -67,8 +70,9 @@
     "sampleType": "urine",
     "aka": ["Glucosuria", "Glycosuria", "Urine sugar", "Glucose (urine)"],
     "layTerm": "sugar in urine",
-    "whatItIs": "A dipstick test that checks whether glucose (sugar) is present in the urine.",
-    "whyTested": "Assessed to look for glucose spilling into the urine, which may occur when blood glucose levels exceed the kidney's reabsorption threshold.",
+    "inPlainWords": "This checks whether sugar is spilling into your urine, which can happen when blood sugar runs high.",
+    "whatItIs": "Urine glucose is a dipstick check for sugar in your urine. A dipstick is a chemically treated test strip you dip into the sample.",
+    "whyTested": "It is checked to look for sugar spilling into your urine. This can happen when blood sugar rises above what the kidneys can hold back.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative",
@@ -76,10 +80,10 @@
     "extraSources": [
       { "body": "ADA", "detail": "American Diabetes Association Standards of Medical Care in Diabetes", "year": 2024 }
     ],
-    "highMeans": "A positive result may suggest that blood glucose levels have been high enough to exceed the kidney's reabsorption capacity, or that the kidney's glucose reabsorption threshold is reduced.",
-    "lowMeans": "A negative result is the usual normal finding, indicating glucose is being fully reabsorbed by the kidneys.",
-    "factors": ["Recent carbohydrate-heavy meal (timing of sample collection matters)", "Hydration status affecting urine concentration", "Certain medications such as SGLT2 inhibitors intentionally cause glucosuria", "Ascorbic acid (vitamin C) supplementation can interfere with dipstick accuracy", "Pregnancy (lower renal glucose threshold is common)"],
-    "indiaContext": "India has one of the largest populations living with diabetes; urine glucose is widely checked in routine health camps but urine glucose alone is not sufficient to assess blood sugar control."
+    "highMeans": "A positive result may mean your blood sugar rose high enough to spill into the urine. Sometimes the kidneys let sugar through at a lower level than usual.",
+    "lowMeans": "A negative result is the usual normal finding. It means your kidneys are holding on to sugar as they should.",
+    "factors": ["A carb-heavy meal beforehand", "How concentrated the urine is", "Some diabetes medicines", "Vitamin C supplements", "Pregnancy"],
+    "indiaContext": "India has one of the world's largest populations living with diabetes. Urine sugar is often checked at health camps. On its own, though, it is not enough to judge blood sugar control."
   },
   {
     "canonical": "Urine Ketones",
@@ -88,16 +92,17 @@
     "sampleType": "urine",
     "aka": ["Ketonuria", "Ketone bodies (urine)", "Acetoacetate (urine)", "Urine acetone"],
     "layTerm": "ketones in urine",
-    "whatItIs": "A dipstick test that checks for ketone bodies (byproducts of fat breakdown) in the urine.",
-    "whyTested": "Checked to look for increased fat breakdown, which can occur during low carbohydrate intake, prolonged fasting, or certain metabolic states.",
+    "inPlainWords": "This checks for ketones, which are made when your body burns fat instead of sugar for energy.",
+    "whatItIs": "Urine ketones is a dipstick check for ketones in your urine. Ketones are made when your body breaks down fat for energy.",
+    "whyTested": "It is checked to look for extra fat breakdown. That can happen with low food intake, long gaps without eating, or some changes in how your body uses energy.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative",
     "primarySource": { "body": "CLSI", "detail": "CLSI GP16-A3 Urinalysis; Approved Guideline", "year": 2009 },
     "extraSources": [],
-    "highMeans": "A positive result may reflect increased fat metabolism due to low carbohydrate availability, prolonged fasting, or a metabolic condition that impairs glucose utilization.",
-    "lowMeans": "A negative result is the usual normal finding, suggesting the body is not producing excess ketones.",
-    "factors": ["Fasting or very low-carbohydrate diet", "Prolonged strenuous exercise", "Vomiting or reduced oral intake", "First morning urine often shows higher ketone concentrations", "Certain medications and high doses of ascorbic acid can affect dipstick readings"],
+    "highMeans": "A positive result usually means your body is burning more fat, often from low food or a low-carb diet. Sometimes it points to a change in how your body uses sugar, worth discussing with your doctor.",
+    "lowMeans": "A negative result is the usual normal finding. It suggests your body is not making extra ketones.",
+    "factors": ["Fasting or a low-carb diet", "Long, hard exercise", "Vomiting or eating little", "First morning urine", "Some medicines"],
     "indiaContext": ""
   },
   {
@@ -107,8 +112,9 @@
     "sampleType": "urine",
     "aka": ["Hematuria (dipstick)", "Blood (urine)", "Hemoglobinuria", "Myoglobinuria", "Occult blood (urine)"],
     "layTerm": "blood in urine",
-    "whatItIs": "A dipstick test that checks for the presence of red blood cells, free hemoglobin, or myoglobin in the urine.",
-    "whyTested": "Assessed to look for blood in the urine, which may reflect conditions affecting the kidneys, urinary tract, or red blood cells.",
+    "inPlainWords": "This checks for blood in your urine, even amounts too small to see, which is worth discussing with your doctor.",
+    "whatItIs": "Urine blood is a dipstick check for red blood cells, or the pigments they carry, in your urine. A dipstick is a treated test strip.",
+    "whyTested": "It is checked to look for blood in your urine. This can point to something affecting your kidneys, urinary tract, or red blood cells.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative",
@@ -116,9 +122,9 @@
     "extraSources": [
       { "body": "American Urological Association", "detail": "AUA/SUFU Guideline on Microhematuria", "year": 2020 }
     ],
-    "highMeans": "A positive result may reflect the presence of red blood cells, free hemoglobin from broken red cells, or muscle protein (myoglobin) in the urine, any of which warrants further assessment.",
-    "lowMeans": "A negative result is the usual normal finding, suggesting no significant blood or hemoglobin is present in the urine.",
-    "factors": ["Menstrual contamination in female samples", "Vigorous exercise (particularly long-distance running) within 24 hours", "Sample collection technique and catheterization trauma", "Certain foods (beets, berries) can discolor urine but do not affect dipstick", "Oxidizing contaminants and bleach on the collection container can cause false positives"],
+    "highMeans": "A positive result means red cells or their pigments are showing up in your urine. This is worth discussing with your doctor so the cause can be looked into.",
+    "lowMeans": "A negative result is the usual normal finding. It suggests no meaningful blood is present in your urine.",
+    "factors": ["Menstrual blood in the sample", "Long-distance running", "Collection method", "Beetroot or berries (colour only)", "Bleach in the container"],
     "indiaContext": ""
   },
   {
@@ -128,8 +134,9 @@
     "sampleType": "urine",
     "aka": ["LE", "Pus cells (esterase)", "WBC esterase", "Leukocyte esterase dipstick"],
     "layTerm": "white blood cell activity in urine",
-    "whatItIs": "A dipstick test that detects an enzyme (esterase) released by white blood cells present in urine, indicating possible inflammatory activity.",
-    "whyTested": "Checked as a rapid indicator of white blood cells in the urine, which may suggest urinary tract inflammation or infection.",
+    "inPlainWords": "This looks for signs of white blood cells in your urine, which can point to inflammation or a possible infection.",
+    "whatItIs": "Leukocyte esterase is a dipstick check for an enzyme released by white blood cells. Its presence suggests white cells are active in your urine.",
+    "whyTested": "It is checked as a quick pointer to white blood cells in your urine. These can suggest inflammation or a possible urine infection.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative",
@@ -137,9 +144,9 @@
     "extraSources": [
       { "body": "Infectious Diseases Society of America", "detail": "IDSA Guidelines on Uncomplicated Urinary Tract Infections", "year": 2011 }
     ],
-    "highMeans": "A positive result may suggest the presence of white blood cells in the urine, which can reflect urinary tract inflammation or infection.",
-    "lowMeans": "A negative result is the usual normal finding, suggesting no significant white blood cell activity was detected in the urine.",
-    "factors": ["Sample contamination from genital secretions or improper midstream collection", "Concentrated or dilute urine affecting dipstick sensitivity", "Certain medications (nitrofurantoin, tetracycline) may reduce sensitivity", "Presence of glucose or high specific gravity can suppress the reaction", "Prolonged sample standing before analysis can cause cell lysis and false negatives on microscopy but can still be detected by dipstick"],
+    "highMeans": "A positive result suggests white blood cells are present in your urine. That can go with inflammation or a possible urine infection. Burning or a frequent urge to go is worth mentioning to your doctor.",
+    "lowMeans": "A negative result is the usual normal finding. It suggests little white blood cell activity was picked up in your urine.",
+    "factors": ["Genital secretions in the sample", "Concentrated or dilute urine", "Some antibiotics", "High sugar in urine", "Delay before testing"],
     "indiaContext": ""
   },
   {
@@ -149,8 +156,9 @@
     "sampleType": "urine",
     "aka": ["Urine nitrite", "Bacterial nitrite", "Nitrite (urine dipstick)"],
     "layTerm": "bacterial marker in urine",
-    "whatItIs": "A dipstick test that detects nitrite produced when certain bacteria convert dietary nitrates in the urine.",
-    "whyTested": "Assessed as a rapid indicator that nitrate-reducing bacteria may be present in the urine.",
+    "inPlainWords": "This looks for a marker that some germs leave in your urine, which can hint at a possible infection.",
+    "whatItIs": "Nitrite is a dipstick check for a substance that certain bacteria make in your urine. They form it from nitrates that come from your food.",
+    "whyTested": "It is checked as a quick pointer that certain bacteria may be present in your urine.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative",
@@ -158,9 +166,9 @@
     "extraSources": [
       { "body": "Infectious Diseases Society of America", "detail": "IDSA Guidelines on Uncomplicated Urinary Tract Infections", "year": 2011 }
     ],
-    "highMeans": "A positive result may suggest the presence of nitrate-reducing bacteria in the urine, often prompting urine culture for further assessment.",
-    "lowMeans": "A negative result does not rule out a urinary tract infection, as many bacteria do not produce nitrite.",
-    "factors": ["Sample must have adequate bladder dwell time (at least 4 hours) for conversion to occur; dilute first-void may be needed", "Low dietary nitrate intake reduces substrate availability", "Bacteria that do not reduce nitrate will not produce a positive result", "Ascorbic acid (vitamin C) supplementation can cause false-negative results", "Rapid sample processing is important as nitrite can degrade at room temperature"],
+    "highMeans": "A positive result suggests certain bacteria may be present in your urine. Your doctor may send the sample for a culture to look into it further.",
+    "lowMeans": "A negative result does not rule out a urine infection. Many bacteria do not make this marker, so infection can still be present.",
+    "factors": ["Short time in the bladder", "A low-nitrate diet", "Bacteria that lack it", "Vitamin C", "Delay before testing"],
     "indiaContext": ""
   },
   {
@@ -170,16 +178,17 @@
     "sampleType": "urine",
     "aka": ["Urine urobilinogen", "UBG", "Urobilin precursor (urine)"],
     "layTerm": "bile pigment breakdown product in urine",
-    "whatItIs": "A dipstick test measuring urobilinogen, a product of bilirubin breakdown in the gut that is normally present in small amounts in urine.",
-    "whyTested": "Checked to look for changes in bile metabolism, which can reflect conditions affecting the liver or red blood cell breakdown.",
+    "inPlainWords": "This looks at a product of how your body recycles old red blood cells, which links to your liver.",
+    "whatItIs": "Urobilinogen is a dipstick check for a breakdown product of bile in your urine. A small amount is normally there.",
+    "whyTested": "It is checked to look for changes in how your body handles bile. These can reflect the liver or the breakdown of red blood cells.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.1–1.0 EU/dL (trace to normal)",
     "primarySource": { "body": "CLSI", "detail": "CLSI GP16-A3 Urinalysis; Approved Guideline", "year": 2009 },
     "extraSources": [],
-    "highMeans": "Elevated urobilinogen may reflect increased red blood cell breakdown or impaired liver processing of urobilinogen from the gut.",
-    "lowMeans": "Absent urobilinogen (rather than trace amounts) may reflect obstruction of bile flow into the intestine, since gut bacteria cannot produce urobilinogen without bile.",
-    "factors": ["Sample must be fresh and protected from light, as urobilinogen degrades rapidly", "Time of collection (afternoon samples tend to show higher levels)", "Certain antibiotics that alter gut bacteria reduce urobilinogen production", "High fluid intake dilutes the sample, potentially lowering readings", "Some medications can cause false-positive or false-negative dipstick results"],
+    "highMeans": "A raised result can go with faster red blood cell breakdown. It can also mean the liver is not handling this product as smoothly, which is worth discussing with your doctor.",
+    "lowMeans": "A result showing none at all, rather than a trace, can mean bile is not flowing into the gut as it should. This is worth discussing with your doctor.",
+    "factors": ["A stale or light-exposed sample", "Afternoon samples read higher", "Some antibiotics", "High fluid intake", "Some medicines"],
     "indiaContext": ""
   },
   {
@@ -189,8 +198,9 @@
     "sampleType": "urine",
     "aka": ["Urine microalbumin", "Microalbuminuria", "MAU", "Urinary albumin (low-level)"],
     "layTerm": "small amounts of protein (albumin) in urine",
-    "whatItIs": "A quantitative measurement of low-level albumin excretion in the urine that is below the detection threshold of a standard dipstick.",
-    "whyTested": "Assessed to look for early changes in kidney filtration that can occur with diabetes or high blood pressure before standard protein tests become positive.",
+    "inPlainWords": "This looks for tiny traces of protein in your urine, an early clue about how your kidneys are doing.",
+    "whatItIs": "Microalbumin is a precise measure of small amounts of albumin, a protein, in your urine. These traces are too small for a standard dipstick to catch.",
+    "whyTested": "It is checked to catch early changes in your kidney filter, before a standard protein test turns positive. These changes can begin with diabetes or high blood pressure.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<30 mg/L (spot urine); <30 mg per 24 hours (timed collection)",
@@ -198,10 +208,10 @@
     "extraSources": [
       { "body": "ADA", "detail": "American Diabetes Association Standards of Medical Care in Diabetes", "year": 2024 }
     ],
-    "highMeans": "Levels above the normal range may reflect early changes in kidney filtration barrier function, often associated with longstanding high blood glucose or elevated blood pressure.",
-    "lowMeans": "Levels within the normal range suggest that albumin is not leaking significantly into the urine at detectable low levels.",
-    "factors": ["Vigorous exercise within 24 hours can transiently raise levels", "Fever, acute illness, or urinary tract inflammation", "Poorly timed sample (first morning void preferred for spot testing)", "Blood pressure fluctuations and hydration status", "Menstrual contamination in female samples"],
-    "indiaContext": "India has a high burden of type 2 diabetes and hypertension; routine microalbumin checks are recommended in those with these conditions to monitor kidney health over time."
+    "highMeans": "A result above the normal range can be an early sign of change in your kidney filter. It often goes with long-standing high blood sugar or high blood pressure, and is worth discussing with your doctor.",
+    "lowMeans": "A result within the normal range suggests albumin is not leaking into your urine at these low levels.",
+    "factors": ["Recent hard exercise", "Fever or a urine infection", "A poorly timed sample", "Blood pressure swings", "Menstrual blood"],
+    "indiaContext": "India carries a heavy load of type 2 diabetes and high blood pressure. If you live with either, regular microalbumin checks are advised. They help keep an eye on your kidney health over time."
   },
   {
     "canonical": "Albumin-Creatinine Ratio (ACR)",
@@ -210,8 +220,9 @@
     "sampleType": "urine",
     "aka": ["ACR", "Urine ACR", "Albumin-to-creatinine ratio", "UACR", "Spot urine ACR"],
     "layTerm": "kidney protein leak ratio",
-    "whatItIs": "A ratio of albumin to creatinine in a spot urine sample that corrects for urine concentration, providing a more reliable estimate of albumin excretion than a single albumin measurement.",
-    "whyTested": "Checked to assess kidney filtration by looking for albumin leakage relative to creatinine, particularly in people with diabetes or high blood pressure.",
+    "inPlainWords": "This compares protein and a waste product in your urine to give a fair read on kidney filtering.",
+    "whatItIs": "Albumin-Creatinine Ratio (ACR) compares albumin, a protein, with creatinine, a waste product, in one urine sample. The comparison adjusts for how concentrated your urine is.",
+    "whyTested": "It is checked to gauge your kidney filter. Measuring albumin against creatinine gives a steadier read, especially with diabetes or high blood pressure.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<30 mg/g",
@@ -219,10 +230,10 @@
     "extraSources": [
       { "body": "ADA", "detail": "American Diabetes Association Standards of Medical Care in Diabetes", "year": 2024 }
     ],
-    "highMeans": "An ACR of 30 mg/g or above may reflect increased albumin leakage through the kidney filter, which can be associated with kidney stress from high blood glucose or blood pressure.",
-    "lowMeans": "An ACR below 30 mg/g is considered normal, suggesting albumin is not leaking significantly relative to creatinine in the urine.",
-    "factors": ["Time of collection (first morning void preferred; avoids exercise effect)", "Vigorous exercise within 24 hours", "Acute illness or fever", "Menstrual contamination", "Muscle mass influences creatinine excretion, affecting the ratio (lower creatinine in those with low muscle mass can raise apparent ACR)"],
-    "indiaContext": "ACR is recommended at least annually for people with diabetes or hypertension in Indian clinical guidelines; the first morning void is particularly emphasized for accurate results."
+    "highMeans": "A higher ratio can mean more albumin is passing through your kidney filter. This can go with strain from high blood sugar or blood pressure, and is worth discussing with your doctor.",
+    "lowMeans": "A ratio in the normal range is reassuring. It suggests albumin is not leaking much compared with creatinine in your urine.",
+    "factors": ["Time of the sample", "Recent hard exercise", "Illness or fever", "Menstrual blood in the sample", "Low muscle mass"],
+    "indiaContext": "Indian guidelines advise an ACR check at least once a year if you have diabetes or high blood pressure. A first morning sample is preferred for the most reliable result."
   },
   {
     "canonical": "Urine RBC",
@@ -231,8 +242,9 @@
     "sampleType": "urine",
     "aka": ["Red blood cells (urine)", "Erythrocytes (urine)", "RBC (urinalysis)", "Microscopic hematuria"],
     "layTerm": "red blood cells in urine",
-    "whatItIs": "A microscopic count of red blood cells seen per high-power field in a centrifuged urine sample.",
-    "whyTested": "Assessed to look for blood in the urine at a microscopic level, which may reflect conditions affecting the kidneys or urinary tract.",
+    "inPlainWords": "This counts red blood cells seen in your urine under a microscope, even amounts too small to notice.",
+    "whatItIs": "Urine RBC is a microscope count of red blood cells in your urine. The lab reports how many are seen in each view under the lens.",
+    "whyTested": "It is checked to look for blood in your urine that is too slight to see. This can point to something affecting your kidneys or urinary tract.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0–4 per HPF",
@@ -240,9 +252,9 @@
     "extraSources": [
       { "body": "American Urological Association", "detail": "AUA/SUFU Guideline on Microhematuria", "year": 2020 }
     ],
-    "highMeans": "Counts above 4 per HPF may reflect bleeding or inflammation along the urinary tract, or may result from menstrual contamination; the shape of the red cells (crenated vs. dysmorphic) can help distinguish their origin.",
-    "lowMeans": "Zero to 4 red blood cells per HPF is considered within normal limits, as small numbers can occasionally be present without clinical significance.",
-    "factors": ["Menstrual contamination (most common cause of elevated RBC in females)", "Vigorous exercise, particularly long-distance running", "Sample collection technique (clean-catch midstream vs. catheter vs. suprapubic)", "Prolonged standing of the sample before centrifugation (cells lyse)", "Anticoagulant medications can increase RBC presence"],
+    "highMeans": "A count above the normal range can mean bleeding or inflammation in the urinary tract. It may also be menstrual blood in the sample. The shape of the cells can help show where they came from.",
+    "lowMeans": "A count within the normal range is expected. A few red cells can be present now and then without meaning anything is wrong.",
+    "factors": ["Menstrual blood (most common cause)", "Long-distance running", "Collection method", "Delay before spinning the sample", "Blood-thinning medicines"],
     "indiaContext": ""
   },
   {
@@ -252,8 +264,9 @@
     "sampleType": "urine",
     "aka": ["White blood cells (urine)", "Leukocytes (urine)", "Pus cells (microscopy)", "WBC (urinalysis)", "Pyuria"],
     "layTerm": "white blood cells (pus cells) in urine",
-    "whatItIs": "A microscopic count of white blood cells per high-power field in a centrifuged urine sample, indicating inflammatory activity in the urinary tract.",
-    "whyTested": "Checked to look for inflammation or possible infection along the urinary system.",
+    "inPlainWords": "This counts white blood cells in your urine under a microscope, which can point to inflammation or infection.",
+    "whatItIs": "Urine WBC is a microscope count of white blood cells in your urine. Raised numbers point to inflammation in the urinary tract.",
+    "whyTested": "It is checked to look for inflammation or a possible infection along your urinary system.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0–4 per HPF",
@@ -261,9 +274,9 @@
     "extraSources": [
       { "body": "Infectious Diseases Society of America", "detail": "IDSA Guidelines on Uncomplicated Urinary Tract Infections", "year": 2011 }
     ],
-    "highMeans": "Counts above 4–5 per HPF (pyuria) may reflect inflammation or infection along the urinary tract and typically prompt urine culture for further assessment.",
-    "lowMeans": "Zero to 4 white blood cells per HPF is considered within normal limits and suggests no significant inflammatory activity in the urine.",
-    "factors": ["Genital secretion contamination during collection", "Improper clean-catch technique", "Sample left at room temperature for more than one hour before analysis (cells degrade)", "Certain kidney conditions can cause white cells without active infection (sterile pyuria)", "Vigorous catheterization can introduce cells"],
+    "highMeans": "A raised count can mean inflammation or infection in the urinary tract. Your doctor may send the sample for a culture. Burning or a frequent urge to go is worth mentioning.",
+    "lowMeans": "A count within the normal range is expected. It suggests little inflammatory activity in your urine.",
+    "factors": ["Genital secretions", "Poor mid-stream technique", "Delay before testing", "Some kidney conditions (no infection)", "Rough catheter use"],
     "indiaContext": ""
   },
   {
@@ -273,16 +286,17 @@
     "sampleType": "urine",
     "aka": ["Squamous epithelial cells (urine)", "Transitional cells (urine)", "Renal tubular epithelial cells", "EC (urinalysis)"],
     "layTerm": "skin-like lining cells in urine",
-    "whatItIs": "Microscopic cells shed from the lining of the urinary tract (bladder, urethra) or skin found in a urine sample; classified by type (squamous, transitional, or renal tubular).",
-    "whyTested": "Assessed as part of routine microscopy; high numbers of squamous cells suggest sample contamination, while renal tubular cells may reflect changes in kidney tubules.",
+    "inPlainWords": "This looks at lining cells that shed into your urine, which often just reflect how the sample was collected.",
+    "whatItIs": "Epithelial cells are lining cells shed from your urinary tract or skin into the sample. The lab sorts them by type under the microscope.",
+    "whyTested": "It is checked as part of routine microscopy. Many surface cells usually mean skin-cell mixing, while deeper lining cells can reflect the bladder or kidney tubes.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Squamous: few (up to 5 per HPF acceptable; higher suggests contamination); Transitional: 0–2 per HPF; Renal tubular: rare/none",
     "primarySource": { "body": "CLSI", "detail": "CLSI GP16-A3 Urinalysis; Approved Guideline", "year": 2009 },
     "extraSources": [],
-    "highMeans": "Many squamous epithelial cells suggest contamination from the genital area and may mean the sample should be repeated with better technique; elevated transitional or renal tubular cells may reflect conditions affecting the bladder or kidney tubules.",
-    "lowMeans": "A low count of epithelial cells is expected and does not indicate any concern; a completely cell-free sample is also normal.",
-    "factors": ["Clean-catch midstream technique significantly reduces squamous cell contamination", "Female anatomy makes squamous contamination more common", "Sample collection method (catheterized vs. midstream vs. suprapubic)", "Time of collection and patient hygiene", "Recent urinary tract procedures can increase transitional cell shedding"],
+    "highMeans": "Many surface (skin) cells usually mean the sample got mixed with skin cells, so it may need repeating with better technique. Raised deeper lining cells can reflect the bladder or kidney tubes.",
+    "lowMeans": "A low count is expected and is no cause for concern. A sample with no such cells at all is also normal.",
+    "factors": ["A clean mid-stream sample", "More common in women", "Collection method", "Timing and hygiene", "Recent urinary procedures"],
     "indiaContext": ""
   },
   {
@@ -292,8 +306,9 @@
     "sampleType": "urine",
     "aka": ["Casts (urine)", "Hyaline casts", "Granular casts", "RBC casts", "WBC casts", "Cylindruria"],
     "layTerm": "microscopic protein molds from the kidney tubules",
-    "whatItIs": "Cylindrical protein structures formed in the kidney tubules that may or may not contain cells; their type (hyaline, granular, red cell, white cell, waxy) provides information about kidney tubule conditions.",
-    "whyTested": "Checked microscopically to look for evidence of kidney tubule involvement, as different cast types may reflect different processes occurring within the kidney.",
+    "inPlainWords": "This looks for tiny tube-shaped clumps that form in your kidneys, which can carry clues about them.",
+    "whatItIs": "Urinary casts are tiny tube-shaped clumps of protein formed in your kidney tubes, and they may hold cells inside. Their type gives clues about what is happening in the kidney.",
+    "whyTested": "It is checked under the microscope to look for signs from your kidney tubes. Different cast types can reflect different things going on inside the kidney.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Hyaline casts: 0–2 per HPF (may be normal); all other casts: none expected",
@@ -301,9 +316,9 @@
     "extraSources": [
       { "body": "KDIGO", "detail": "KDIGO 2012 Clinical Practice Guideline for Acute Kidney Injury", "year": 2012 }
     ],
-    "highMeans": "The presence of cellular casts (red cell, white cell, granular, or waxy) may reflect conditions affecting the kidney tubules or glomeruli and typically warrants further kidney assessment.",
-    "lowMeans": "A few hyaline casts are considered normal; absence of cellular casts is the expected normal finding.",
-    "factors": ["Vigorous exercise can transiently produce hyaline and granular casts in otherwise healthy individuals", "Very concentrated or acidic urine promotes cast formation", "Prolonged sample storage causes cast degradation", "Proper centrifugation speed and technique are essential for accurate identification", "Hydration status affects the likelihood of observing casts"],
+    "highMeans": "Casts that carry cells inside can reflect something affecting your kidney tubes or filters. This usually calls for a closer look at your kidneys, worth discussing with your doctor.",
+    "lowMeans": "A few plain (hyaline) casts are considered normal. Having no cell-carrying casts is the expected finding.",
+    "factors": ["Hard exercise (a few plain casts)", "Concentrated or acidic urine", "Long storage", "Correct spinning of the sample", "Hydration"],
     "indiaContext": ""
   },
   {
@@ -313,8 +328,9 @@
     "sampleType": "urine",
     "aka": ["Crystalluria", "Crystals (urinalysis)", "Urine crystal microscopy", "Urinary crystals"],
     "layTerm": "mineral crystals in urine",
-    "whatItIs": "Microscopic solid particles formed from minerals and salts that precipitate out of urine; identified by shape and are classified by type (e.g., calcium oxalate, uric acid, struvite, cystine).",
-    "whyTested": "Assessed as part of urine microscopy; some crystal types can reflect dietary patterns, metabolic conditions, or urine pH changes, and may be associated with stone formation risk.",
+    "inPlainWords": "This looks for tiny mineral crystals in your urine, which can reflect your diet or your stone risk.",
+    "whatItIs": "Urine crystals are tiny solid bits of minerals and salts that settle out of your urine. The lab names each type by its shape under the microscope.",
+    "whyTested": "It is checked as part of urine microscopy. Some crystal types can reflect your diet, your urine chemistry, or a leaning toward kidney stones.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Occasional calcium oxalate or urate crystals may be normal; cystine and struvite crystals are always considered significant",
@@ -322,9 +338,9 @@
     "extraSources": [
       { "body": "American Urological Association", "detail": "AUA Medical Student Curriculum: Nephrolithiasis", "year": 2021 }
     ],
-    "highMeans": "Large numbers of crystals or the presence of certain crystal types (cystine, struvite) may reflect metabolic tendencies or urine chemistry that can be associated with kidney stone risk.",
-    "lowMeans": "Occasional common crystals (such as calcium oxalate or amorphous urates) in an otherwise normal urinalysis can be a benign, incidental finding.",
-    "factors": ["Diet strongly influences crystal type (high oxalate foods, purine-rich foods, salt intake)", "Urine pH affects which crystals precipitate (acidic urine favors uric acid; alkaline urine favors calcium phosphate and struvite)", "Hydration status: concentrated urine promotes crystallization", "Sample temperature during analysis (refrigerated samples precipitate more crystals that may dissolve at body temperature)", "Certain medications including diuretics and some antibiotics can cause drug crystals"],
-    "indiaContext": "Kidney stones are common in India, particularly in northern and western regions; calcium oxalate is the most frequent crystal type and is associated with low fluid intake and high dietary oxalate."
+    "highMeans": "Many crystals, or certain types, can reflect your urine chemistry or diet. Some point to a higher chance of kidney stones, which is worth discussing with your doctor.",
+    "lowMeans": "A few common crystals in an otherwise normal urine test can be a harmless, chance finding.",
+    "factors": ["Diet (oxalate-rich or purine-rich foods)", "Urine acidity", "Concentrated urine from low fluid", "Sample temperature", "Some medicines"],
+    "indiaContext": "Kidney stones are common in India, especially in the north and west. Calcium oxalate is the most frequent type. It is linked to drinking too little fluid and to oxalate-rich food."
   }
 ]

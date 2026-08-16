@@ -6,8 +6,9 @@
     "sampleType": "blood",
     "aka": ["Hb", "HGB", "Haemoglobin", "Hgb"],
     "layTerm": "hemoglobin test",
-    "whatItIs": "Hemoglobin is the iron-containing protein in red blood cells that carries oxygen from the lungs to the rest of the body.",
-    "whyTested": "Doctors order it to assess whether the blood is carrying adequate oxygen and to look for possible anemia or related conditions.",
+    "inPlainWords": "Haemoglobin is what carries oxygen from your lungs to the rest of your body.",
+    "whatItIs": "Hemoglobin is the iron-rich protein inside your red blood cells. It picks up oxygen in your lungs and carries it around your body.",
+    "whyTested": "Your doctor checks it to see if your blood is carrying enough oxygen. It also helps them look for anaemia, when your blood is low on healthy red cells.",
     "hasIndiaRange": true,
     "rangeIndia": "Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL (ICMR-NIN 2020)",
     "rangeGlobal": "Men: 13.5–17.5 g/dL; Women: 12.0–15.5 g/dL",
@@ -23,10 +24,10 @@
         "year": "2011"
       }
     ],
-    "highMeans": "A higher-than-usual hemoglobin level may reflect dehydration, high altitude living, or certain bone marrow conditions.",
-    "lowMeans": "A lower-than-usual hemoglobin level may suggest the body has fewer or smaller red blood cells than typical, sometimes associated with nutritional deficiencies.",
-    "factors": ["Iron intake", "Altitude of residence", "Hydration status", "Menstrual blood loss", "Chronic illness"],
-    "indiaContext": "ICMR surveys consistently show a higher prevalence of low hemoglobin levels among Indian women and children compared to global averages, linked to dietary iron and folate gaps."
+    "highMeans": "A higher-than-usual level can happen if you are dehydrated or live at high altitude. Sometimes the bone marrow makes extra red cells. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual level often means your body has fewer or smaller red cells than normal. This is often why people feel tired or breathless on stairs. It can be linked to low iron or other nutrients.",
+    "factors": ["Iron intake", "Altitude of residence", "Hydration", "Menstrual blood loss", "Chronic illness"],
+    "indiaContext": "Indian surveys keep showing that low hemoglobin is more common in women and children here than in many other countries. Gaps in dietary iron and folate are a big reason."
   },
   {
     "canonical": "RBC",
@@ -35,8 +36,9 @@
     "sampleType": "blood",
     "aka": ["Red Blood Cell Count", "Erythrocyte Count", "RCC", "Red Cell Count"],
     "layTerm": "red blood cell count",
-    "whatItIs": "RBC is the total number of red blood cells present in a microliter of blood.",
-    "whyTested": "Doctors order it to help assess the oxygen-carrying capacity of blood and to look into possible anemia or polycythemia.",
+    "inPlainWords": "Red blood cells are the tiny cells that carry oxygen through your body.",
+    "whatItIs": "RBC is the number of red blood cells in a small drop of your blood. These cells carry oxygen to your organs and muscles.",
+    "whyTested": "Your doctor checks it to see how well your blood can carry oxygen. It helps them look for anaemia, when red cells are low, or having too many red cells.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Men: 4.5–5.9 million/µL; Women: 4.0–5.2 million/µL",
@@ -46,9 +48,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "An elevated RBC count may reflect dehydration, high altitude adaptation, or increased red cell production.",
-    "lowMeans": "A lower RBC count may reflect reduced red cell production, increased destruction, or blood loss.",
-    "factors": ["Altitude", "Hydration status", "Bone marrow health", "Nutritional status", "Sex and age"],
+    "highMeans": "A higher-than-usual count can happen if you are dehydrated or live at high altitude. Your body may also be making extra red cells. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count may mean your body is making fewer red cells, losing them, or breaking them down faster. When it is low, that is often why people feel tired.",
+    "factors": ["Altitude", "Hydration", "Bone marrow health", "Nutrition", "Sex and age"],
     "indiaContext": ""
   },
   {
@@ -58,8 +60,9 @@
     "sampleType": "blood",
     "aka": ["White Blood Cell Count", "Leukocyte Count", "TLC", "Total Leukocyte Count", "WCC"],
     "layTerm": "white blood cell count",
-    "whatItIs": "WBC is the total number of white blood cells, which are key components of the immune system, in a given volume of blood.",
-    "whyTested": "Doctors order it to assess immune system activity and to look for signs of infection, inflammation, or bone marrow concerns.",
+    "inPlainWords": "White blood cells are your body's defence team that fights off infections.",
+    "whatItIs": "WBC is the number of white blood cells in a small amount of your blood. These cells are the main part of your immune system, which fights germs.",
+    "whyTested": "Your doctor checks it to see how busy your immune system is. It helps them look for signs of infection, inflammation, or bone marrow problems.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "4,000–11,000 /µL",
@@ -69,9 +72,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual WBC count may reflect the body mounting an immune response to infection, inflammation, or stress.",
-    "lowMeans": "A lower-than-usual WBC count may suggest reduced immune cell production or increased destruction.",
-    "factors": ["Acute infection", "Medications (steroids, chemotherapy)", "Stress", "Bone marrow function", "Smoking"],
+    "highMeans": "A higher-than-usual count often means your body is fighting an infection or inflammation. Stress can also raise it. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count may mean your body is making fewer immune cells or using them up. This can leave you more open to infection.",
+    "factors": ["Sudden infection", "Medicines like steroids or chemotherapy", "Stress", "Bone marrow function", "Smoking"],
     "indiaContext": ""
   },
   {
@@ -81,8 +84,9 @@
     "sampleType": "blood",
     "aka": ["PLT", "Thrombocyte Count", "Platelet", "PC"],
     "layTerm": "platelet count blood test",
-    "whatItIs": "Platelet Count is the number of tiny blood cells (platelets) in a microliter of blood that help form clots to stop bleeding.",
-    "whyTested": "Doctors order it to assess the blood's ability to clot and to look for possible bleeding disorders or bone marrow concerns.",
+    "inPlainWords": "Platelets are tiny cells that clump together to stop you bleeding when you get cut.",
+    "whatItIs": "Platelet Count is the number of platelets in a small drop of your blood. Platelets are tiny cells that stick together to help your blood clot and stop bleeding.",
+    "whyTested": "Your doctor checks it to see how well your blood can clot. It helps them look for bleeding problems or bone marrow concerns.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "150,000–400,000 /µL",
@@ -98,10 +102,10 @@
         "year": "2012"
       }
     ],
-    "highMeans": "A higher-than-usual platelet count may reflect reactive changes following infection, iron deficiency, or inflammation.",
-    "lowMeans": "A lower-than-usual platelet count may suggest increased platelet destruction, reduced production, or certain infections such as dengue.",
-    "factors": ["Viral infections (e.g., dengue)", "Nutritional deficiencies", "Medications", "Bone marrow activity", "Spleen size"],
-    "indiaContext": "Dengue fever, which is endemic in several Indian regions, is a common cause of transiently low platelet counts observed in Indian lab reports."
+    "highMeans": "A higher-than-usual count can follow an infection, low iron, or inflammation. It is often a short-term reaction. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count may mean platelets are being used up, broken down, or made in smaller numbers. Some infections like dengue can cause this. You may bruise or bleed more easily.",
+    "factors": ["Viral infections such as dengue", "Nutrient shortages", "Medicines", "Bone marrow activity", "Spleen size"],
+    "indiaContext": "Dengue fever is common in many parts of India. It is a frequent reason for a short-term drop in platelet count seen on Indian lab reports."
   },
   {
     "canonical": "Hematocrit (PCV)",
@@ -110,8 +114,9 @@
     "sampleType": "blood",
     "aka": ["HCT", "PCV", "Packed Cell Volume", "Crit", "Haematocrit"],
     "layTerm": "hematocrit blood test",
-    "whatItIs": "Hematocrit (PCV) is the percentage of total blood volume made up by red blood cells.",
-    "whyTested": "Doctors order it alongside hemoglobin to help assess red blood cell volume and hydration status.",
+    "inPlainWords": "This shows how much of your blood is made up of red cells rather than fluid.",
+    "whatItIs": "Hematocrit (PCV) is the share of your blood that is made up of red blood cells. It is shown as a percentage of your total blood.",
+    "whyTested": "Your doctor checks it along with hemoglobin. Together they help show your red cell levels and whether you may be dehydrated.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Men: 41–53%; Women: 36–46%",
@@ -121,9 +126,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual hematocrit may indicate dehydration or an increase in red blood cell mass.",
-    "lowMeans": "A lower-than-usual hematocrit may suggest anemia, blood loss, or fluid overload.",
-    "factors": ["Hydration status", "Altitude", "Sex and age", "Bone marrow function", "Nutritional status"],
+    "highMeans": "A higher-than-usual level can mean you are dehydrated or have more red cells than usual. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual level may point to anaemia, blood loss, or too much fluid in the body. When it is low, you may feel tired.",
+    "factors": ["Hydration", "Altitude", "Sex and age", "Bone marrow function", "Nutrition"],
     "indiaContext": ""
   },
   {
@@ -133,8 +138,9 @@
     "sampleType": "blood",
     "aka": ["Mean Corpuscular Volume", "Mean Cell Volume"],
     "layTerm": "MCV blood test red cell size",
-    "whatItIs": "MCV is the average size (volume) of a single red blood cell, measured in femtoliters.",
-    "whyTested": "Doctors order it to help classify the type of anemia by checking whether red blood cells are smaller, larger, or normal sized.",
+    "inPlainWords": "This tells you the average size of your red blood cells.",
+    "whatItIs": "MCV is the average size of a single red blood cell. It tells your doctor whether your red cells are small, large, or a normal size.",
+    "whyTested": "Your doctor checks it to help work out the type of anaemia you may have. The size of your red cells gives a useful clue.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "80–100 fL",
@@ -144,10 +150,10 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual MCV can reflect larger red cells, which may be associated with vitamin B12 or folate issues.",
-    "lowMeans": "A lower-than-usual MCV can reflect smaller red cells, which may be associated with iron deficiency or thalassemia trait.",
-    "factors": ["Iron status", "Vitamin B12 levels", "Folate levels", "Thalassemia trait", "Alcohol intake"],
-    "indiaContext": "Thalassemia trait, which is common in certain Indian communities, is a frequent cause of low MCV values seen in Indian lab reports."
+    "highMeans": "A higher-than-usual value means your red cells are larger than normal. This can be linked to low vitamin B12 or folate. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value means your red cells are smaller than normal. This can be linked to low iron or a thalassemia trait, an inherited blood condition.",
+    "factors": ["Iron levels", "Vitamin B12 levels", "Folate levels", "Thalassemia trait", "Alcohol intake"],
+    "indiaContext": "A thalassemia trait, an inherited blood condition, is common in some Indian communities. It is a frequent reason for a low MCV value on Indian lab reports."
   },
   {
     "canonical": "MCH",
@@ -156,8 +162,9 @@
     "sampleType": "blood",
     "aka": ["Mean Corpuscular Hemoglobin", "Mean Cell Hemoglobin"],
     "layTerm": "MCH blood test hemoglobin per cell",
-    "whatItIs": "MCH is the average amount of hemoglobin contained in a single red blood cell, measured in picograms.",
-    "whyTested": "Doctors order it to help assess how much oxygen-carrying protein each red blood cell contains on average.",
+    "inPlainWords": "This shows the average amount of oxygen-carrying protein inside each red blood cell.",
+    "whatItIs": "MCH is the average amount of hemoglobin inside one red blood cell. Hemoglobin is the protein that carries oxygen around your body.",
+    "whyTested": "Your doctor checks it to see how much oxygen-carrying protein each red cell holds on average. This helps make sense of anaemia.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "27–33 pg",
@@ -167,9 +174,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual MCH may be seen when red blood cells are larger than typical, as with certain B12 or folate-related conditions.",
-    "lowMeans": "A lower-than-usual MCH may reflect reduced hemoglobin per cell, which can be associated with iron deficiency.",
-    "factors": ["Iron status", "Vitamin B12 and folate levels", "Thalassemia trait", "Liver function", "Hydration"],
+    "highMeans": "A higher-than-usual value often goes with larger red cells. This can be linked to low vitamin B12 or folate. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value means each red cell holds less hemoglobin than normal. This is often linked to low iron.",
+    "factors": ["Iron levels", "Vitamin B12 and folate levels", "Thalassemia trait", "Liver function", "Hydration"],
     "indiaContext": ""
   },
   {
@@ -179,8 +186,9 @@
     "sampleType": "blood",
     "aka": ["Mean Corpuscular Hemoglobin Concentration", "Mean Cell Hemoglobin Concentration"],
     "layTerm": "MCHC blood test hemoglobin concentration",
-    "whatItIs": "MCHC is the average concentration of hemoglobin within a given volume of red blood cells.",
-    "whyTested": "Doctors order it to check the density of hemoglobin in red cells and to help assess certain types of anemia.",
+    "inPlainWords": "This shows how tightly packed with oxygen-carrying protein your red blood cells are.",
+    "whatItIs": "MCHC is the average concentration of hemoglobin packed inside your red blood cells. It shows how densely the oxygen-carrying protein is stored.",
+    "whyTested": "Your doctor checks it to see how densely hemoglobin fills your red cells. This helps them make sense of certain types of anaemia.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "32–36 g/dL",
@@ -190,9 +198,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual MCHC may reflect hereditary spherocytosis or severe dehydration of red blood cells.",
-    "lowMeans": "A lower-than-usual MCHC may reflect iron deficiency or thalassemia, where cells are less densely packed with hemoglobin.",
-    "factors": ["Iron status", "Red cell membrane disorders", "Hydration", "Thalassemia trait", "Chronic blood loss"],
+    "highMeans": "A higher-than-usual value can be seen in some inherited red cell conditions or with strong dehydration. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value can be linked to low iron or a thalassemia trait. It means the cells are less densely filled with hemoglobin.",
+    "factors": ["Iron levels", "Red cell membrane conditions", "Hydration", "Thalassemia trait", "Ongoing blood loss"],
     "indiaContext": ""
   },
   {
@@ -202,8 +210,9 @@
     "sampleType": "blood",
     "aka": ["Red Cell Distribution Width", "RDW-CV", "RDW-SD"],
     "layTerm": "RDW blood test red cell size variation",
-    "whatItIs": "RDW measures the variation in size among red blood cells in a blood sample.",
-    "whyTested": "Doctors order it to help distinguish between different causes of anemia by looking at how uniform the red cell sizes are.",
+    "inPlainWords": "This shows how much your red blood cells vary in size from one another.",
+    "whatItIs": "RDW measures how much your red blood cells differ in size from each other. Some are bigger and some are smaller.",
+    "whyTested": "Your doctor checks it to help tell apart different causes of anaemia. How even your red cell sizes are gives a useful clue.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "11.5–14.5%",
@@ -213,9 +222,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual RDW indicates greater size variation among red blood cells, which may reflect mixed nutritional deficiencies or early anemia.",
-    "lowMeans": "A lower-than-usual RDW is generally not clinically significant and may reflect very uniform red blood cells.",
-    "factors": ["Iron deficiency", "Vitamin B12 and folate status", "Recent blood transfusion", "Thalassemia", "Chronic illness"],
+    "highMeans": "A higher-than-usual value means your red cells vary more in size. This can point to mixed nutrient shortages or early anaemia. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value means your red cells are very even in size. This is usually nothing to worry about.",
+    "factors": ["Low iron", "Vitamin B12 and folate levels", "Recent blood transfusion", "Thalassemia", "Chronic illness"],
     "indiaContext": ""
   },
   {
@@ -225,8 +234,9 @@
     "sampleType": "blood",
     "aka": ["Neutrophil %", "Segs", "Polymorphonuclear Cells", "PMN", "Polys", "Granulocytes"],
     "layTerm": "neutrophil count differential",
-    "whatItIs": "Neutrophils are the most abundant white blood cells and serve as a first-line defense against bacterial and fungal infections.",
-    "whyTested": "Doctors order it as part of the differential count to assess the relative proportion of infection-fighting white cells.",
+    "inPlainWords": "Neutrophils are the white blood cells that rush in first to fight infections.",
+    "whatItIs": "Neutrophils are the most common type of white blood cell. They are your body's first line of defence against bacteria and fungi.",
+    "whyTested": "Your doctor checks it as part of the white cell breakdown. It shows the share of these infection-fighting cells in your blood.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "50–70%",
@@ -236,9 +246,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual neutrophil percentage may reflect an active bacterial infection, physical stress, or corticosteroid use.",
-    "lowMeans": "A lower-than-usual neutrophil percentage may suggest viral illness, certain medications, or reduced bone marrow output.",
-    "factors": ["Bacterial infection", "Steroid medications", "Stress or strenuous exercise", "Bone marrow suppression", "Viral illness"],
+    "highMeans": "A higher-than-usual share often means your body is fighting a bacterial infection. Physical stress or steroid medicines can also raise it. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual share may point to a viral illness, some medicines, or lower output from your bone marrow. It is worth discussing with your doctor.",
+    "factors": ["Bacterial infection", "Steroid medicines", "Stress or hard exercise", "Bone marrow suppression", "Viral illness"],
     "indiaContext": ""
   },
   {
@@ -248,8 +258,9 @@
     "sampleType": "blood",
     "aka": ["Lymphocyte %", "Lymphs", "LYM"],
     "layTerm": "lymphocyte count blood test",
-    "whatItIs": "Lymphocytes are white blood cells that play a central role in the adaptive immune response, including producing antibodies.",
-    "whyTested": "Doctors order it as part of the differential count to assess immune response, especially in suspected viral infections.",
+    "inPlainWords": "Lymphocytes are white blood cells that make antibodies and target specific germs.",
+    "whatItIs": "Lymphocytes are a type of white blood cell. They are central to your body's targeted defence, including making antibodies that remember germs.",
+    "whyTested": "Your doctor checks it as part of the white cell breakdown. It helps show your immune response, especially when a viral infection is suspected.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "20–40%",
@@ -259,9 +270,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual lymphocyte percentage may reflect a viral infection or a reactive immune response.",
-    "lowMeans": "A lower-than-usual lymphocyte percentage may reflect severe infection, immunosuppressive therapy, or nutritional deficiency.",
-    "factors": ["Viral infection", "Immunosuppressive medications", "Nutritional status", "Age", "Chronic illness"],
+    "highMeans": "A higher-than-usual share often means your body is fighting a viral infection. It can also be a normal immune reaction. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual share may point to a strong infection, some medicines that lower immunity, or poor nutrition. It is worth discussing with your doctor.",
+    "factors": ["Viral infection", "Medicines that lower immunity", "Nutrition", "Age", "Chronic illness"],
     "indiaContext": ""
   },
   {
@@ -271,8 +282,9 @@
     "sampleType": "blood",
     "aka": ["Monocyte %", "Mono", "MON"],
     "layTerm": "monocyte count blood test",
-    "whatItIs": "Monocytes are large white blood cells that can ingest foreign particles and help regulate inflammation.",
-    "whyTested": "Doctors order it as part of the differential count to check for certain chronic infections or inflammatory conditions.",
+    "inPlainWords": "Monocytes are large white blood cells that swallow germs and help calm inflammation.",
+    "whatItIs": "Monocytes are large white blood cells. They can swallow up germs and waste, and they help control inflammation in your body.",
+    "whyTested": "Your doctor checks it as part of the white cell breakdown. It can point to some long-lasting infections or inflammatory conditions.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "2–8%",
@@ -282,9 +294,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual monocyte percentage may reflect chronic infection, inflammation, or certain recovery phases after acute illness.",
-    "lowMeans": "A lower-than-usual monocyte percentage is less common and may be associated with bone marrow suppression.",
-    "factors": ["Chronic infection", "Inflammatory conditions", "Medications", "Bone marrow activity", "Recovery from acute illness"],
+    "highMeans": "A higher-than-usual share can point to a long-lasting infection or inflammation. It can also appear while you recover from an illness. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual share is less common. It can be linked to lower output from your bone marrow. It is worth discussing with your doctor.",
+    "factors": ["Long-lasting infection", "Inflammatory conditions", "Medicines", "Bone marrow activity", "Recovery from illness"],
     "indiaContext": ""
   },
   {
@@ -294,8 +306,9 @@
     "sampleType": "blood",
     "aka": ["Eosinophil %", "Eos", "EOS"],
     "layTerm": "eosinophil count blood test allergy",
-    "whatItIs": "Eosinophils are white blood cells involved in allergic responses and defense against certain parasitic infections.",
-    "whyTested": "Doctors order it to look for possible allergic conditions or parasitic infections, which are common in tropical environments.",
+    "inPlainWords": "Eosinophils are white blood cells active in allergies and in fighting certain parasites.",
+    "whatItIs": "Eosinophils are a type of white blood cell. They take part in allergic reactions and help defend against certain parasites.",
+    "whyTested": "Your doctor checks it to look for allergies or parasite infections. Parasites are more common in warm, tropical places.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "1–4%",
@@ -305,10 +318,10 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual eosinophil percentage may reflect allergic conditions, asthma, or parasitic infection.",
-    "lowMeans": "A lower-than-usual eosinophil percentage is generally not considered clinically concerning.",
-    "factors": ["Allergic conditions", "Parasitic infections", "Medications (aspirin, antibiotics)", "Asthma", "Skin conditions"],
-    "indiaContext": "Parasitic infections such as soil-transmitted helminths remain prevalent in certain parts of India and are a recognized cause of elevated eosinophil counts."
+    "highMeans": "A higher-than-usual share can point to allergies, asthma, or a parasite infection. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual share is usually nothing to worry about.",
+    "factors": ["Allergies", "Parasite infections", "Medicines like aspirin or antibiotics", "Asthma", "Skin conditions"],
+    "indiaContext": "Parasite infections spread through soil are still common in parts of India. They are a known reason for a raised eosinophil count."
   },
   {
     "canonical": "Basophils",
@@ -317,8 +330,9 @@
     "sampleType": "blood",
     "aka": ["Basophil %", "Baso", "BAS"],
     "layTerm": "basophil count blood test",
-    "whatItIs": "Basophils are the least common white blood cells and are involved in inflammatory and allergic reactions.",
-    "whyTested": "Doctors order it as part of the full white cell differential to look for unusual immune activity.",
+    "inPlainWords": "Basophils are the rarest white blood cells and take part in allergies and inflammation.",
+    "whatItIs": "Basophils are the rarest type of white blood cell. They take part in allergic reactions and in inflammation.",
+    "whyTested": "Your doctor checks it as part of the full white cell breakdown. It helps them spot unusual immune activity.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0–1%",
@@ -328,9 +342,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual basophil percentage may be seen in certain allergic reactions or inflammatory conditions.",
-    "lowMeans": "A lower-than-usual basophil count is typically not clinically significant given that basophils are normally very scarce.",
-    "factors": ["Allergic reactions", "Inflammatory conditions", "Thyroid disorders", "Medications", "Infection"],
+    "highMeans": "A higher-than-usual share can appear with some allergic reactions or inflammatory conditions. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value is usually nothing to worry about. Basophils are normally very few to begin with.",
+    "factors": ["Allergic reactions", "Inflammatory conditions", "Thyroid conditions", "Medicines", "Infection"],
     "indiaContext": ""
   },
   {
@@ -341,8 +355,9 @@
     "sampleType": "blood",
     "aka": ["Erythrocyte Sedimentation Rate", "Sed Rate", "Westergren ESR", "ESR (Westergren)"],
     "layTerm": "ESR blood test inflammation",
-    "whatItIs": "ESR measures how quickly red blood cells settle to the bottom of a tube in one hour, which can reflect the level of certain proteins in the blood.",
-    "whyTested": "Doctors order it to help assess for the presence of inflammation, infection, or conditions that alter blood protein levels.",
+    "inPlainWords": "This is a simple test that hints at whether there is inflammation somewhere in your body.",
+    "whatItIs": "ESR measures how fast your red blood cells sink to the bottom of a tube in one hour. Faster settling can reflect certain proteins in your blood.",
+    "whyTested": "Your doctor checks it to look for signs of inflammation or infection. It also picks up on changes in blood protein levels.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Men: 0–15 mm/hr; Women: 0–20 mm/hr (Westergren method); values rise gradually with age",
@@ -358,10 +373,10 @@
         "year": "2011"
       }
     ],
-    "highMeans": "A higher-than-usual ESR may reflect elevated inflammatory proteins in the blood, which can be seen during infection, inflammation, or anemia.",
-    "lowMeans": "A lower-than-usual ESR is rarely concerning and may be seen in certain blood disorders affecting red cell shape.",
-    "factors": ["Age", "Sex (higher in women)", "Anemia", "Pregnancy", "Chronic infection or inflammation"],
-    "indiaContext": "ESR is widely used in Indian clinical practice as a low-cost indicator to monitor conditions such as tuberculosis, which has a high burden in India."
+    "highMeans": "A higher-than-usual value can mean raised inflammatory proteins in your blood. This can happen with infection, inflammation, or anaemia. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value is rarely a concern. It can appear with certain conditions that change the shape of red cells.",
+    "factors": ["Age", "Sex, higher in women", "Anaemia", "Pregnancy", "Long-lasting infection or inflammation"],
+    "indiaContext": "ESR is widely used in India as a low-cost test. It helps track conditions such as tuberculosis, which is a heavy health burden here."
   },
   {
     "canonical": "MPV",
@@ -370,8 +385,9 @@
     "sampleType": "blood",
     "aka": ["Mean Platelet Volume", "Mean Platelet Vol"],
     "layTerm": "MPV blood test platelet size",
-    "whatItIs": "MPV is the average size of platelets in the blood, which can reflect platelet production activity in the bone marrow.",
-    "whyTested": "Doctors order it alongside platelet count to help assess platelet activity and production.",
+    "inPlainWords": "This tells you the average size of your platelets, the cells that help blood clot.",
+    "whatItIs": "MPV is the average size of your platelets, the tiny cells that help your blood clot. Their size can hint at how actively they are being made.",
+    "whyTested": "Your doctor checks it along with your platelet count. Together they help show how your platelets are working and being produced.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "7.5–12.5 fL",
@@ -381,9 +397,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual MPV may reflect increased platelet production or activation, which can be seen in some inflammatory or cardiovascular contexts.",
-    "lowMeans": "A lower-than-usual MPV may reflect reduced bone marrow platelet production or certain nutritional deficiencies.",
-    "factors": ["Bone marrow activity", "Platelet turnover rate", "Inflammatory conditions", "Nutritional status", "Anticoagulant medications"],
+    "highMeans": "A higher-than-usual value can mean your body is making or activating more platelets. This is seen in some inflammatory or heart-related settings. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value may mean your bone marrow is making fewer platelets. It can also link to some nutrient shortages. It is worth discussing with your doctor.",
+    "factors": ["Bone marrow activity", "How fast platelets turn over", "Inflammatory conditions", "Nutrition", "Blood-thinning medicines"],
     "indiaContext": ""
   },
   {
@@ -393,8 +409,9 @@
     "sampleType": "blood",
     "aka": ["Platelet Distribution Width", "Platelet Dist Width"],
     "layTerm": "PDW blood test platelet size variation",
-    "whatItIs": "PDW measures the variation in size among platelets in a blood sample.",
-    "whyTested": "Doctors order it alongside MPV to help assess whether platelets are being produced uniformly.",
+    "inPlainWords": "This shows how much your platelets vary in size from one another.",
+    "whatItIs": "PDW measures how much your platelets differ in size from each other. Some are bigger and some are smaller.",
+    "whyTested": "Your doctor checks it along with MPV. Together they help show whether your platelets are being made in an even way.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "9–17%",
@@ -404,9 +421,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual PDW indicates greater variation in platelet sizes, which may accompany certain inflammatory or blood conditions.",
-    "lowMeans": "A lower-than-usual PDW suggests platelets are very uniform in size, which is generally not clinically concerning.",
-    "factors": ["Platelet production rate", "Inflammatory conditions", "Bone marrow function", "Infections", "Nutritional status"],
+    "highMeans": "A higher-than-usual value means your platelets vary more in size. This can go along with some inflammatory or blood conditions. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual value means your platelets are very even in size. This is usually nothing to worry about.",
+    "factors": ["How fast platelets are made", "Inflammatory conditions", "Bone marrow function", "Infections", "Nutrition"],
     "indiaContext": ""
   },
   {
@@ -416,8 +433,9 @@
     "sampleType": "blood",
     "aka": ["ANC", "Absolute Neutrophil Count", "Neutrophil Absolute"],
     "layTerm": "ANC absolute neutrophil count",
-    "whatItIs": "Absolute Neutrophil Count is the actual number of neutrophils per microliter of blood, calculated from the total WBC count and neutrophil percentage.",
-    "whyTested": "Doctors order it to assess infection risk, particularly in patients receiving chemotherapy or those with immune concerns.",
+    "inPlainWords": "This is the actual number of your main infection-fighting white blood cells.",
+    "whatItIs": "Absolute Neutrophil Count is the real number of neutrophils in a small amount of your blood. It is worked out from your white cell count and neutrophil share.",
+    "whyTested": "Your doctor checks it to judge your risk of infection. It matters most for people having chemotherapy or with weak immune systems.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "1,800–7,700 /µL",
@@ -427,9 +445,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual ANC may reflect an active bacterial infection, stress response, or corticosteroid use.",
-    "lowMeans": "A lower-than-usual ANC may reflect increased vulnerability to bacterial infections and can be associated with chemotherapy or certain medications.",
-    "factors": ["Chemotherapy", "Bacterial infection", "Steroid medications", "Bone marrow suppression", "Viral illness"],
+    "highMeans": "A higher-than-usual count often means your body is fighting a bacterial infection. Stress or steroid medicines can also raise it. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count can leave you more open to bacterial infections. It is often linked to chemotherapy or certain medicines. It is worth discussing with your doctor.",
+    "factors": ["Chemotherapy", "Bacterial infection", "Steroid medicines", "Bone marrow suppression", "Viral illness"],
     "indiaContext": ""
   },
   {
@@ -439,8 +457,9 @@
     "sampleType": "blood",
     "aka": ["ALC", "Lymphocyte Absolute", "Absolute Lymphocyte Count"],
     "layTerm": "ALC absolute lymphocyte count",
-    "whatItIs": "Absolute Lymphocyte Count is the actual number of lymphocytes per microliter of blood, calculated from the total WBC count and lymphocyte percentage.",
-    "whyTested": "Doctors order it to assess immune function, especially in the context of viral infections or immunosuppressive treatment.",
+    "inPlainWords": "This is the actual number of the white blood cells that make antibodies.",
+    "whatItIs": "Absolute Lymphocyte Count is the real number of lymphocytes in a small amount of your blood. It is worked out from your white cell count and lymphocyte share.",
+    "whyTested": "Your doctor checks it to see how your immune defence is doing. It is useful with viral infections or treatments that lower immunity.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "1,000–4,800 /µL",
@@ -450,9 +469,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual ALC may reflect a viral infection or reactive immune response.",
-    "lowMeans": "A lower-than-usual ALC may reflect immunosuppression, malnutrition, or certain chronic illnesses.",
-    "factors": ["Viral infections", "Immunosuppressive therapy", "Nutritional status", "Age", "Chronic illness"],
+    "highMeans": "A higher-than-usual count often means your body is fighting a viral infection. It can also be a normal immune reaction. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count may point to lowered immunity, poor nutrition, or some long-term illnesses. It is worth discussing with your doctor.",
+    "factors": ["Viral infections", "Treatments that lower immunity", "Nutrition", "Age", "Chronic illness"],
     "indiaContext": ""
   },
   {
@@ -462,8 +481,9 @@
     "sampleType": "blood",
     "aka": ["Retic Count", "Reticulocytes", "Retic %", "Reticulocyte %"],
     "layTerm": "reticulocyte count bone marrow activity",
-    "whatItIs": "Reticulocyte Count is the percentage of newly released immature red blood cells in the bloodstream, reflecting how actively the bone marrow is producing red cells.",
-    "whyTested": "Doctors order it to check whether the bone marrow is responding adequately to a low red blood cell count.",
+    "inPlainWords": "This shows how many brand-new red blood cells your body is making right now.",
+    "whatItIs": "Reticulocyte Count is the share of brand-new, young red blood cells in your bloodstream. It shows how hard your bone marrow is working to make red cells.",
+    "whyTested": "Your doctor checks it to see if your bone marrow is keeping up. It matters most when your red cell count is low.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.5–2.5%",
@@ -473,9 +493,9 @@
       "year": "2004"
     },
     "extraSources": [],
-    "highMeans": "A higher-than-usual reticulocyte count may suggest the bone marrow is actively producing more red cells, as seen after blood loss or following treatment for nutritional anemia.",
-    "lowMeans": "A lower-than-usual reticulocyte count may reflect reduced bone marrow activity, which can be associated with nutritional deficiencies or bone marrow suppression.",
-    "factors": ["Iron, B12, and folate status", "Recent blood loss or hemolysis", "Bone marrow function", "Treatment response", "Medications"],
+    "highMeans": "A higher-than-usual count means your bone marrow is busy making new red cells. This can follow blood loss or treatment for an anaemia caused by low nutrients. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count may mean your bone marrow is making fewer red cells. This can link to nutrient shortages or lowered marrow activity. It is worth discussing with your doctor.",
+    "factors": ["Iron and vitamin levels", "Recent blood loss", "Bone marrow function", "Response to treatment", "Medicines"],
     "indiaContext": ""
   },
   {
@@ -485,8 +505,9 @@
     "sampleType": "blood",
     "aka": ["NRBC", "Nucleated Red Blood Cells", "Normoblasts", "Erythroblasts"],
     "layTerm": "nucleated red blood cells NRBC test",
-    "whatItIs": "Nucleated RBCs are immature red blood cells that still contain a nucleus, which is normally absent in mature circulating red cells.",
-    "whyTested": "Doctors order it because the presence of nucleated RBCs in adult blood may prompt further assessment of bone marrow or red cell production.",
+    "inPlainWords": "These are very young red blood cells that are not usually found in adult blood.",
+    "whatItIs": "Nucleated RBCs are very young red blood cells that still hold a centre part called a nucleus. Mature red cells in your blood have already lost this part.",
+    "whyTested": "Your doctor checks it because finding these young cells in adult blood is unusual. It may lead them to look more closely at your bone marrow.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0 /µL (absent in healthy adults; normal in newborns)",
@@ -496,9 +517,9 @@
       "year": "2010"
     },
     "extraSources": [],
-    "highMeans": "The presence of nucleated RBCs in an adult blood sample may reflect stress on the bone marrow or accelerated red cell release, and usually warrants further evaluation.",
-    "lowMeans": "Absence of nucleated RBCs in adult blood is the normal finding and requires no action.",
-    "factors": ["Bone marrow stress", "Severe anemia", "Oxygen deprivation", "Newborn physiology (normal)", "Certain blood disorders"],
+    "highMeans": "Finding these young cells in adult blood can mean the bone marrow is under strain or releasing red cells early. It usually calls for a closer look. It is worth discussing with your doctor.",
+    "lowMeans": "Not having any of these young cells in adult blood is the normal result. No action is needed.",
+    "factors": ["Bone marrow strain", "Marked anaemia", "Low oxygen", "Newborn body, which is normal", "Certain blood conditions"],
     "indiaContext": ""
   }
 ]

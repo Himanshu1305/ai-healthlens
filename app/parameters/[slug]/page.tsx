@@ -116,8 +116,19 @@ export default async function ParameterPage({
         {p.title}
       </h1>
 
+      {/* In plain words (S2) — the single-sentence, jargon-free opener, always
+          above the fold. */}
+      {p.inPlainWords && (
+        <p
+          className="mt-4 text-lg font-medium leading-relaxed text-ink"
+          data-testid="in-plain-words"
+        >
+          {p.inPlainWords}
+        </p>
+      )}
+
       {/* Answer-first opening (AI engines quote this) */}
-      <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="answer-lede">
+      <p className="mt-3 leading-relaxed text-muted" data-testid="answer-lede">
         {p.whatItIs} {p.whyTested}
       </p>
 

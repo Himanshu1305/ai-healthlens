@@ -85,7 +85,15 @@ function clampMeta(s: string): string {
 
 function buildMeta(f: ParameterFact): string {
   const base = `${f.canonical}: ${f.whatItIs} Normal ranges, what high and low may mean, and questions for your doctor.`;
-  return clampMeta(base);
+  let out = clampMeta(base);
+  // Day 7: plain-language rewrites can shorten whatItIs; keep meta ≥120 chars
+  // (verify-seo floor) by appending a stable clause when it comes out short.
+  if (out.length < 120) {
+    out = clampMeta(
+      `${base} Understand your ${f.layTerm} result in plain language and what to ask your doctor.`,
+    );
+  }
+  return out;
 }
 
 function relatedInPanel(f: ParameterFact, all: ParameterFact[]): string[] {

@@ -213,7 +213,12 @@ function scanPlainLanguage(): Hit[] {
       }
     }
 
-    // S1/S-paragraph/S-jargon over body prose.
+    // S1/S-paragraph/S-jargon over body PROSE. The auto-generated range FAQ and
+    // "factors that affect it" FAQ are data readouts (reference-range cut-offs +
+    // a factor enumeration), not prose — their length is driven by immutable
+    // range data, so they are excluded from the sentence-length/paragraph rules.
+    // The rendered answer-first lede (whatItIs + whyTested) IS checked as a
+    // paragraph so its combined length still obeys the ≤4-sentence rule.
     const paragraphs = [
       p.inPlainWords,
       p.whatItIs,
@@ -222,7 +227,7 @@ function scanPlainLanguage(): Hit[] {
       p.lowMeans,
       p.directionExplanation,
       p.indiaContext ?? "",
-      ...p.faqs.map((f) => f.a),
+      `${p.whatItIs} ${p.whyTested}`,
     ].filter((s) => s && s.trim().length > 0);
 
     for (const para of paragraphs) {

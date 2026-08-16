@@ -6,8 +6,9 @@
     "sampleType": "blood",
     "aka": ["Testosterone total", "T", "Serum testosterone", "Total T"],
     "layTerm": "Total testosterone level",
-    "whatItIs": "Total testosterone measures the combined amount of testosterone bound to proteins and the small free fraction circulating in the blood.",
-    "whyTested": "It is measured to evaluate symptoms such as changes in energy, muscle mass, libido, or reproductive function in both men and women.",
+    "inPlainWords": "Testosterone is a hormone that shapes sex traits, muscle, and drive in both men and women.",
+    "whatItIs": "Total testosterone measures all the testosterone in your blood. This includes the part bound to proteins and the small free part.",
+    "whyTested": "You may have this test if you notice changes in energy, muscle, sex drive, or fertility. It applies to both men and women.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Men: 300–1000 ng/dL; Women: 15–70 ng/dL (varies by age and lab)",
@@ -19,9 +20,9 @@
     "extraSources": [
       { "body": "AACE", "detail": "American Association of Clinical Endocrinologists guidelines on male hypogonadism", "year": 2016 }
     ],
-    "highMeans": "Levels above the typical reference range may be associated with certain adrenal or gonadal conditions, or use of exogenous androgens.",
-    "lowMeans": "Levels below the typical reference range may be associated with fatigue, reduced libido, or changes in muscle and bone density.",
-    "factors": ["Age (declines with age in men)", "Time of day (highest in early morning)", "Acute illness or stress", "Body weight and adiposity", "Medications such as opioids or corticosteroids"],
+    "highMeans": "A result above the usual range can link to certain adrenal or gonadal conditions. It can also follow taking testosterone from an outside source. This is worth discussing with your doctor.",
+    "lowMeans": "A result below the usual range can go with tiredness, lower sex drive, or changes in muscle and bone. Your doctor can help you make sense of it.",
+    "factors": ["Age (declines with age in men)", "Time of day (highest in early morning)", "Recent illness or stress", "Body weight and body fat", "Some medicines, such as opioids or steroids"],
     "indiaContext": ""
   },
   {
@@ -31,8 +32,9 @@
     "sampleType": "blood",
     "aka": ["Free T", "Unbound testosterone", "Direct free testosterone", "FT"],
     "layTerm": "Active testosterone level",
-    "whatItIs": "Free testosterone is the small fraction of testosterone not bound to proteins and therefore biologically active at the cellular level.",
-    "whyTested": "It is measured when total testosterone results do not fully explain symptoms, particularly in people with altered protein-binding conditions.",
+    "inPlainWords": "Free testosterone is the ready-to-use share of testosterone that your body can act on right away.",
+    "whatItIs": "Free testosterone is the small share of testosterone not bound to proteins. Because it is unbound, your cells can use it directly.",
+    "whyTested": "You may have this test when total testosterone does not fully explain how you feel. It helps most when protein-binding is altered.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Men: 5–21 pg/mL; Women: 0.1–6.4 pg/mL (age-dependent; calculated or equilibrium dialysis methods vary)",
@@ -42,9 +44,9 @@
       "year": 2018
     },
     "extraSources": [],
-    "highMeans": "Elevated free testosterone may be associated with excess androgen production or reduced protein-binding capacity.",
-    "lowMeans": "Low free testosterone, even with normal total levels, may be associated with androgen-deficiency symptoms in some individuals.",
-    "factors": ["SHBG concentration (inversely affects free fraction)", "Age", "Body mass index", "Assay method used (calculated vs. dialysis)", "Time of day of blood draw"],
+    "highMeans": "A high result can link to extra androgen (male-type hormone) production. It can also happen when less protein is available to bind the hormone. Your doctor can help interpret it.",
+    "lowMeans": "A low result, even with a normal total level, can go with low-androgen symptoms in some people. This is worth discussing with your doctor.",
+    "factors": ["SHBG level (a carrier protein that lowers the free share)", "Age", "Body mass index", "The lab method used (calculated or dialysis)", "Time of day of the blood draw"],
     "indiaContext": ""
   },
   {
@@ -54,8 +56,9 @@
     "sampleType": "blood",
     "aka": ["E2", "17-beta estradiol", "Oestradiol", "Estradiol"],
     "layTerm": "Primary estrogen level",
-    "whatItIs": "Estradiol is the most potent naturally occurring estrogen, produced mainly by the ovaries in women and in smaller amounts by the testes and adrenal glands.",
-    "whyTested": "It is measured to evaluate ovarian function, menstrual irregularities, menopausal status, and fertility potential.",
+    "inPlainWords": "Estradiol is the main form of estrogen and guides the menstrual cycle, fertility, and bone health.",
+    "whatItIs": "Estradiol is the strongest natural estrogen. In women it comes mainly from the ovaries, with smaller amounts from the testes and adrenal glands.",
+    "whyTested": "You may have this test to check ovary function, cycle changes, or fertility. It also shows where you are in the menopause transition.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women (follicular): 12–166 pg/mL; Women (mid-cycle peak): up to ~400 pg/mL; Women (luteal): 43–211 pg/mL; Postmenopausal women: <10–20 pg/mL; Men: 10–40 pg/mL",
@@ -67,9 +70,9 @@
     "extraSources": [
       { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists Committee Opinion on Hormone Replacement", "year": 2022 }
     ],
-    "highMeans": "Elevated estradiol may be associated with ovarian cysts, certain tumors, or exogenous estrogen use.",
-    "lowMeans": "Low estradiol may be associated with menopause, premature ovarian insufficiency, or hypothalamic suppression.",
-    "factors": ["Menstrual cycle phase", "Menopausal status", "Exogenous hormone use", "Body weight", "Liver function affecting estrogen metabolism"],
+    "highMeans": "A high result can link to ovarian cysts, certain growths, or estrogen taken from an outside source. Your doctor can help interpret it in your context.",
+    "lowMeans": "A low result can go with menopause, ovaries that stop working early, or signals from the brain being turned down. This is worth discussing with your doctor.",
+    "factors": ["Phase of the menstrual cycle", "Menopause status", "Hormones taken from an outside source", "Body weight", "Liver function, which helps process estrogen"],
     "indiaContext": ""
   },
   {
@@ -79,8 +82,9 @@
     "sampleType": "blood",
     "aka": ["P4", "Serum progesterone", "Progestogen", "17-alpha hydroxyprogesterone precursor"],
     "layTerm": "Pregnancy-support hormone level",
-    "whatItIs": "Progesterone is a steroid hormone produced mainly by the corpus luteum after ovulation and by the placenta during pregnancy.",
-    "whyTested": "It is measured to confirm ovulation, evaluate luteal phase adequacy, and monitor early pregnancy.",
+    "inPlainWords": "Progesterone is a hormone that prepares the womb for pregnancy and helps support it early on.",
+    "whatItIs": "Progesterone is a steroid hormone. After you release an egg the ovary makes it, and during pregnancy the placenta takes over.",
+    "whyTested": "You may have this test to confirm that you released an egg. It also helps check the second half of your cycle and early pregnancy.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Follicular phase: 0.1–0.9 ng/mL; Luteal phase: 1.8–24 ng/mL; Pregnancy (first trimester): 11–90 ng/mL; Postmenopausal: <0.1–0.3 ng/mL; Men: 0.3–1.2 ng/mL",
@@ -90,9 +94,9 @@
       "year": 2021
     },
     "extraSources": [],
-    "highMeans": "Elevated progesterone outside of expected phases may be associated with certain adrenal conditions or luteal cysts.",
-    "lowMeans": "Low progesterone in the luteal phase may be associated with insufficient ovulation or difficulty sustaining early pregnancy.",
-    "factors": ["Menstrual cycle phase (critical)", "Pregnancy status", "Time of day", "Exogenous progestogen use", "Adrenal function"],
+    "highMeans": "A high result outside the expected cycle phase can link to certain adrenal conditions or ovarian cysts. Your doctor can help interpret it.",
+    "lowMeans": "A low result in the second half of the cycle can suggest a weaker egg release. It may also make early pregnancy harder to sustain. This is worth discussing with your doctor.",
+    "factors": ["Phase of the menstrual cycle (very important)", "Pregnancy status", "Time of day", "Progesterone taken from an outside source", "Adrenal gland function"],
     "indiaContext": ""
   },
   {
@@ -102,8 +106,9 @@
     "sampleType": "blood",
     "aka": ["Luteinizing hormone", "Lutropin", "Interstitial cell-stimulating hormone", "ICSH"],
     "layTerm": "Ovulation trigger hormone",
-    "whatItIs": "Luteinizing hormone is a pituitary glycoprotein that triggers ovulation in women and stimulates testosterone production in men.",
-    "whyTested": "It is measured to evaluate pituitary-gonadal axis function, menstrual irregularities, fertility potential, and timing of ovulation.",
+    "inPlainWords": "This hormone triggers the release of an egg in women and helps make testosterone in men.",
+    "whatItIs": "Luteinizing hormone comes from the pituitary, a small gland at the base of the brain. It triggers egg release in women and testosterone in men.",
+    "whyTested": "You may have this test to check the link between the brain and the ovaries or testes. It helps with cycle changes, fertility, and timing egg release.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women (follicular): 1.9–12.5 mIU/mL; Women (mid-cycle peak): 8.7–76.3 mIU/mL; Women (luteal): 0.5–16.9 mIU/mL; Postmenopausal women: 10–54 mIU/mL; Men: 1.5–9.3 mIU/mL",
@@ -113,9 +118,9 @@
       "year": 2017
     },
     "extraSources": [],
-    "highMeans": "Elevated LH may be associated with primary gonadal insufficiency, polycystic ovary syndrome, or menopause.",
-    "lowMeans": "Low LH may be associated with pituitary or hypothalamic dysfunction affecting reproductive signaling.",
-    "factors": ["Menstrual cycle phase (surges at mid-cycle)", "Age and menopausal status", "Pulsatile secretion (single sample may not reflect mean)", "Exogenous hormone use", "Stress and nutritional status"],
+    "highMeans": "A high result can link to ovaries or testes that are underworking, polycystic ovary syndrome, or menopause. Your doctor can help interpret it.",
+    "lowMeans": "A low result can go with a pituitary or brain signal that is turned down. This affects reproductive messaging and is worth discussing with your doctor.",
+    "factors": ["Phase of the cycle (it surges mid-cycle)", "Age and menopause status", "It is released in bursts, so one sample may not reflect the average", "Hormones taken from an outside source", "Stress and nutrition"],
     "indiaContext": ""
   },
   {
@@ -125,8 +130,9 @@
     "sampleType": "blood",
     "aka": ["Follicle-stimulating hormone", "Follitropin", "FSH"],
     "layTerm": "Egg-development hormone",
-    "whatItIs": "Follicle-stimulating hormone is a pituitary glycoprotein that stimulates follicle development in the ovaries and sperm production in the testes.",
-    "whyTested": "It is measured to evaluate ovarian reserve, fertility potential, pituitary function, and menopausal transition.",
+    "inPlainWords": "This hormone helps eggs grow in the ovaries and helps the testes make sperm.",
+    "whatItIs": "Follicle-stimulating hormone comes from the pituitary, a small gland at the base of the brain. It helps eggs mature and supports sperm production.",
+    "whyTested": "You may have this test to gauge your egg supply and fertility. It also helps check pituitary function and the move toward menopause.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women (early follicular, day 2–3): 3.5–12.5 mIU/mL; Women (mid-cycle): 4.7–22.5 mIU/mL; Postmenopausal women: 25–135 mIU/mL; Men: 1.5–12.4 mIU/mL",
@@ -138,9 +144,9 @@
     "extraSources": [
       { "body": "Endocrine Society", "detail": "Clinical practice guideline on primary ovarian insufficiency", "year": 2016 }
     ],
-    "highMeans": "Elevated FSH, especially on cycle day 3, may be associated with diminished ovarian reserve or primary gonadal failure.",
-    "lowMeans": "Low FSH may be associated with pituitary or hypothalamic conditions that reduce gonadotropin secretion.",
-    "factors": ["Menstrual cycle phase (must specify day for women)", "Age", "Exogenous hormone use (including oral contraceptives)", "Nutritional status", "Pituitary function"],
+    "highMeans": "A high result, especially on cycle day three, can suggest a smaller egg supply. It can also point to ovaries or testes that are underworking. This is worth discussing with your doctor.",
+    "lowMeans": "A low result can go with pituitary or brain conditions that lower these signals. Your doctor can help make sense of it.",
+    "factors": ["Phase of the cycle (note the cycle day for women)", "Age", "Hormones taken from an outside source, such as birth control pills", "Nutrition", "Pituitary function"],
     "indiaContext": ""
   },
   {
@@ -150,8 +156,9 @@
     "sampleType": "blood",
     "aka": ["PRL", "Lactotropin", "Luteotropic hormone", "LTH"],
     "layTerm": "Milk-production hormone",
-    "whatItIs": "Prolactin is a pituitary hormone that stimulates milk production after childbirth and also plays roles in immune function and metabolism.",
-    "whyTested": "It is measured to evaluate galactorrhea, menstrual irregularities, infertility, and potential pituitary conditions.",
+    "inPlainWords": "Prolactin is a hormone that mainly helps the body make breast milk.",
+    "whatItIs": "Prolactin comes from the pituitary, a small gland at the base of the brain. It drives milk production after birth and also helps immune and metabolic roles.",
+    "whyTested": "You may have this test to look into milk leakage that is unexpected, cycle changes, or trouble conceiving. It can also flag some pituitary conditions.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Non-pregnant women: 2–29 ng/mL; Men: 2–18 ng/mL; Pregnancy: up to 300 ng/mL (increases through gestation)",
@@ -161,9 +168,9 @@
       "year": 2011
     },
     "extraSources": [],
-    "highMeans": "Elevated prolactin may be associated with pituitary adenomas, certain medications, hypothyroidism, or physiological triggers such as stress and recent feeding.",
-    "lowMeans": "Low prolactin is generally not clinically significant but may be seen after certain pituitary conditions.",
-    "factors": ["Time of day (highest during sleep)", "Recent nipple stimulation or sexual activity", "Psychological stress at time of blood draw", "Medications (antipsychotics, antiemetics, antidepressants)", "Pregnancy and breastfeeding status"],
+    "highMeans": "A high result can link to a benign pituitary growth, some medicines, or an underactive thyroid. Everyday triggers like stress or recent feeding also raise it. Your doctor can help interpret it.",
+    "lowMeans": "A low result is usually not a concern. It may sometimes follow certain pituitary conditions and can be discussed with your doctor.",
+    "factors": ["Time of day (highest during sleep)", "Recent nipple stimulation or sexual activity", "Feeling stressed at the time of the draw", "Some medicines (for mood, nausea, or mental health)", "Pregnancy and breastfeeding"],
     "indiaContext": ""
   },
   {
@@ -173,8 +180,9 @@
     "sampleType": "blood",
     "aka": ["Hydrocortisone", "Serum cortisol", "Total cortisol", "Stress hormone"],
     "layTerm": "Stress hormone level",
-    "whatItIs": "Cortisol is a glucocorticoid produced by the adrenal cortex that regulates metabolism, immune response, blood pressure, and the body's stress reaction.",
-    "whyTested": "It is measured to evaluate adrenal gland function and to investigate symptoms related to excess or insufficient cortisol production.",
+    "inPlainWords": "Cortisol is a hormone that helps your body handle stress and manage energy through the day.",
+    "whatItIs": "Cortisol is a steroid hormone from the adrenal glands, which sit above the kidneys. It helps manage energy, immune response, blood pressure, and stress.",
+    "whyTested": "You may have this test to check how well the adrenal glands work. It also helps look into signs of too much or too little cortisol.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Morning (8 AM): 6–23 µg/dL; Afternoon (4 PM): 2–12 µg/dL; Evening: 1–8 µg/dL (strong diurnal variation)",
@@ -186,9 +194,9 @@
     "extraSources": [
       { "body": "AACE", "detail": "AACE Adrenal Incidentaloma Disease State Clinical Review", "year": 2017 }
     ],
-    "highMeans": "Elevated cortisol may be associated with excess adrenal activity, physical or emotional stress, or exogenous glucocorticoid use.",
-    "lowMeans": "Low cortisol may be associated with adrenal insufficiency or suppression of the hypothalamic-pituitary-adrenal axis.",
-    "factors": ["Time of day (critical: must note morning vs. afternoon draw)", "Acute stress, illness, or surgery", "Exogenous corticosteroid use", "Sleep deprivation", "Obesity"],
+    "highMeans": "A high result can link to overactive adrenal glands, physical or emotional stress, or steroids taken from an outside source. Your doctor can help interpret it.",
+    "lowMeans": "A low result can go with adrenal glands that make too little cortisol. It can also follow turned-down brain signals and is worth discussing with your doctor.",
+    "factors": ["Time of day (note a morning or afternoon draw)", "Recent stress, illness, or surgery", "Steroids taken from an outside source", "Poor sleep", "Higher body weight"],
     "indiaContext": ""
   },
   {
@@ -198,8 +206,9 @@
     "sampleType": "blood",
     "aka": ["Dehydroepiandrosterone sulfate", "DHEAS", "Adrenal androgen", "DHEA sulfate"],
     "layTerm": "Adrenal androgen level",
-    "whatItIs": "DHEA-S is the sulfated form of DHEA, an androgen precursor produced almost exclusively by the adrenal cortex.",
-    "whyTested": "It is measured to assess adrenal androgen output and investigate excess androgen symptoms such as hirsutism or acne.",
+    "inPlainWords": "This is a building-block hormone from the adrenal glands that the body turns into sex hormones.",
+    "whatItIs": "DHEA-S is a stored form of DHEA and an early building block for sex hormones. The adrenal glands, above the kidneys, make almost all of it.",
+    "whyTested": "You may have this test to check how much androgen (male-type hormone) the adrenal glands make. It helps look into acne or extra body hair.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women (18–29 yrs): 44–332 µg/dL; Women (30–39 yrs): 31–228 µg/dL; Men (18–29 yrs): 280–640 µg/dL; Men (30–39 yrs): 120–520 µg/dL; declines significantly with age",
@@ -209,9 +218,9 @@
       "year": 2019
     },
     "extraSources": [],
-    "highMeans": "Elevated DHEA-S may be associated with adrenal overactivity, certain adrenal tumors, or congenital adrenal hyperplasia.",
-    "lowMeans": "Low DHEA-S is common with aging (adrenopause) and may be seen with adrenal insufficiency or hypopituitarism.",
-    "factors": ["Age (peaks in early adulthood, declines thereafter)", "Sex", "Adrenal gland function", "Exogenous corticosteroid use", "Insulin resistance"],
+    "highMeans": "A high result can link to overactive adrenal glands, certain adrenal growths, or an inherited adrenal condition. Your doctor can help interpret it.",
+    "lowMeans": "A low result is common as you age. It can also go with adrenal glands or the pituitary making too little and is worth discussing with your doctor.",
+    "factors": ["Age (peaks in early adulthood, then falls)", "Sex", "Adrenal gland function", "Steroids taken from an outside source", "Insulin resistance"],
     "indiaContext": ""
   },
   {
@@ -221,8 +230,9 @@
     "sampleType": "blood",
     "aka": ["Prostate-specific antigen", "Total PSA", "tPSA", "Serum PSA"],
     "layTerm": "Prostate protein marker",
-    "whatItIs": "PSA is a protein produced by prostate gland cells and is normally present at low levels in blood; it can be elevated by various prostate conditions.",
-    "whyTested": "It is measured when there are concerns about prostate health and is discussed with a doctor alongside symptoms and other assessments.",
+    "inPlainWords": "This is a protein from the prostate that shows up in the blood and can rise with prostate changes.",
+    "whatItIs": "PSA is a protein made by cells of the prostate gland. It is normally present at low levels in blood, and several prostate conditions can raise it.",
+    "whyTested": "You may have this test when there are questions about prostate health. Your doctor reviews it alongside your symptoms and other checks.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "General reference (men): <4.0 ng/mL; age-adjusted references also used (e.g., men 40–49 yrs: <2.5 ng/mL; men 70–79 yrs: <6.5 ng/mL)",
@@ -234,9 +244,9 @@
     "extraSources": [
       { "body": "European Association of Urology", "detail": "EAU Guidelines on Prostate Cancer", "year": 2023 }
     ],
-    "highMeans": "PSA can be elevated due to benign prostate enlargement, prostatitis, recent physical activity, or other prostate conditions, and the result is discussed with a doctor.",
-    "lowMeans": "PSA within or below the reference range reflects typical prostate protein secretion, though interpretation depends on individual context.",
-    "factors": ["Age (PSA tends to rise with age)", "Prostate size", "Recent ejaculation (within 48 hours)", "Urinary tract infection or prostatitis", "Certain medications including 5-alpha reductase inhibitors (lower PSA)"],
+    "highMeans": "A high result can come from a larger prostate, prostate inflammation, recent activity, or other prostate changes. Your doctor reviews the result with you in context.",
+    "lowMeans": "A result within or below the range reflects usual prostate protein output. What it means still depends on your own situation, so discuss it with your doctor.",
+    "factors": ["Age (PSA tends to rise with age)", "Prostate size", "Recent ejaculation (within the last two days)", "A urinary or prostate infection", "Some medicines for prostate enlargement (they lower PSA)"],
     "indiaContext": ""
   },
   {
@@ -246,8 +256,9 @@
     "sampleType": "blood",
     "aka": ["Anti-Müllerian hormone", "Müllerian-inhibiting substance", "MIS", "Anti-Mullerian hormone"],
     "layTerm": "Ovarian reserve marker",
-    "whatItIs": "AMH is a glycoprotein produced by small ovarian follicles and is used as an indirect indicator of the remaining pool of eggs.",
-    "whyTested": "It is measured to estimate ovarian reserve, assess fertility potential, and guide decisions in assisted reproductive technology.",
+    "inPlainWords": "This hormone gives a rough sense of how many eggs the ovaries still hold.",
+    "whatItIs": "AMH is a protein made by small follicles in the ovaries. Doctors use it as an indirect clue to how many eggs remain.",
+    "whyTested": "You may have this test to estimate your egg supply and fertility. It also helps guide choices in fertility treatment.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women (25–34 yrs): 1.0–6.8 ng/mL; Women (35–40 yrs): 0.5–4.5 ng/mL; Women (>40 yrs): <1.0 ng/mL (varies by assay and lab); Men: 0.7–19 ng/mL (age-dependent)",
@@ -257,9 +268,9 @@
       "year": 2020
     },
     "extraSources": [],
-    "highMeans": "Elevated AMH may be associated with polycystic ovary syndrome or a larger-than-typical follicle pool.",
-    "lowMeans": "Low AMH may be associated with diminished ovarian reserve, though it does not definitively predict fertility outcomes.",
-    "factors": ["Age (declines with age)", "Oral contraceptive use (can transiently lower values)", "Assay method (generation of assay affects absolute values)", "Ethnicity (some data suggest variation)", "Chemotherapy or ovarian surgery history"],
+    "highMeans": "A high result can link to polycystic ovary syndrome or a larger pool of follicles than usual. Your doctor can help interpret it.",
+    "lowMeans": "A low result can suggest a smaller egg supply. On its own it does not firmly predict whether you can conceive, so discuss it with your doctor.",
+    "factors": ["Age (falls with age)", "Birth control pill use (can lower it for a while)", "The lab method used (test type affects the numbers)", "Ethnicity (some data suggest small differences)", "A history of chemotherapy or ovarian surgery"],
     "indiaContext": ""
   },
   {
@@ -269,8 +280,9 @@
     "sampleType": "blood",
     "aka": ["Beta human chorionic gonadotropin", "β-hCG", "Quantitative hCG", "Serum hCG", "Pregnancy hormone"],
     "layTerm": "Pregnancy hormone level",
-    "whatItIs": "Beta-hCG is the beta subunit of human chorionic gonadotropin, a hormone produced by placental cells shortly after fertilization.",
-    "whyTested": "It is measured to evaluate pregnancy status, monitor pregnancy progression, and investigate certain germ cell conditions.",
+    "inPlainWords": "This is the pregnancy hormone that rises soon after a fertilized egg settles in the womb.",
+    "whatItIs": "Beta-hCG is part of a hormone made by early placental cells. These cells begin making it soon after an egg is fertilized.",
+    "whyTested": "You may have this test to check for pregnancy and follow how it is progressing. It can also help look into certain rare growths.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Non-pregnant women/men: <5 mIU/mL; Early pregnancy: rises rapidly from ~5 mIU/mL at implantation to 100,000+ mIU/mL by 10 weeks; first trimester peak: 20,000–200,000 mIU/mL",
@@ -280,9 +292,9 @@
       "year": 2018
     },
     "extraSources": [],
-    "highMeans": "Very high beta-hCG can be associated with multiple gestation, molar pregnancy, or certain germ cell conditions.",
-    "lowMeans": "Lower-than-expected beta-hCG for gestational age may be associated with abnormal pregnancy location or early pregnancy complications.",
-    "factors": ["Gestational age in pregnancy (doubles approximately every 48–72 hours in early pregnancy)", "Multiple gestation", "Timing of blood draw relative to last menstrual period", "Laboratory assay methodology", "Certain germ cell tumors (can elevate in non-pregnant individuals)"],
+    "highMeans": "A very high result can go with twins, a molar pregnancy, or certain rare growths. Your doctor can help interpret it in your context.",
+    "lowMeans": "A result lower than expected for the stage of pregnancy can point to a pregnancy outside the womb or an early complication. This is worth discussing with your doctor.",
+    "factors": ["Stage of pregnancy (it roughly doubles every two to three days early on)", "Twins or more", "Timing of the draw relative to your last period", "The lab method used", "Certain rare growths, which can raise it outside pregnancy"],
     "indiaContext": ""
   },
   {
@@ -292,8 +304,9 @@
     "sampleType": "blood",
     "aka": ["Sex hormone-binding globulin", "Sex steroid-binding globulin", "Testosterone-estrogen binding globulin", "TEBG"],
     "layTerm": "Sex hormone carrier protein",
-    "whatItIs": "SHBG is a glycoprotein produced mainly by the liver that binds testosterone and estradiol, regulating their availability to tissues.",
-    "whyTested": "It is measured to help interpret testosterone and estrogen levels, particularly when clinical symptoms do not match total hormone results.",
+    "inPlainWords": "This is a carrier protein that holds sex hormones and controls how much your body can use.",
+    "whatItIs": "SHBG is a protein made mainly by the liver. It binds testosterone and estradiol, and this controls how much reaches your tissues.",
+    "whyTested": "You may have this test to help make sense of testosterone and estrogen results. It helps most when your symptoms do not match the totals.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women: 18–144 nmol/L; Men: 10–57 nmol/L (ranges are age-dependent and vary by lab)",
@@ -303,9 +316,9 @@
       "year": 2018
     },
     "extraSources": [],
-    "highMeans": "Elevated SHBG binds more sex hormones, potentially reducing the active free fraction available to tissues.",
-    "lowMeans": "Low SHBG results in a higher free fraction of sex hormones and is associated with obesity, insulin resistance, and hypothyroidism.",
-    "factors": ["Oral estrogen use (raises SHBG)", "Obesity and insulin resistance (lower SHBG)", "Thyroid status", "Liver function (primary production site)", "Aging (SHBG tends to rise with age in men)"],
+    "highMeans": "A high result means more sex hormones are held by this protein. That can leave a smaller usable share for your tissues, which your doctor can interpret.",
+    "lowMeans": "A low result leaves a larger usable share of sex hormones. It often goes with higher body weight, insulin resistance, or an underactive thyroid. This is worth discussing with your doctor.",
+    "factors": ["Estrogen pills (raise it)", "Higher body weight and insulin resistance (lower it)", "Thyroid status", "Liver function (the main place it is made)", "Aging (it tends to rise with age in men)"],
     "indiaContext": ""
   },
   {
@@ -315,8 +328,9 @@
     "sampleType": "blood",
     "aka": ["17-Hydroxyprogesterone", "17-OHP", "17-alpha hydroxyprogesterone", "17OHP"],
     "layTerm": "Adrenal steroid precursor level",
-    "whatItIs": "17-OH Progesterone is an intermediate steroid produced in the adrenal glands and gonads during cortisol synthesis.",
-    "whyTested": "It is measured to investigate excess androgen symptoms and to evaluate adrenal steroidogenesis enzyme pathways.",
+    "inPlainWords": "This is a building-block hormone the body uses on the way to making other adrenal hormones.",
+    "whatItIs": "17-OH Progesterone is a step along the way to making cortisol. The adrenal glands and the gonads produce it during this process.",
+    "whyTested": "You may have this test to look into signs of extra androgen (male-type hormone). It also checks how well the adrenal building steps work.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Women (follicular): 15–70 ng/dL; Women (luteal): 35–290 ng/dL; Men: 27–199 ng/dL; Children (prepubertal): <100 ng/dL (varies by sex and Tanner stage)",
@@ -326,9 +340,9 @@
       "year": 2018
     },
     "extraSources": [],
-    "highMeans": "Elevated 17-OH progesterone may be associated with reduced activity of adrenal enzymes involved in cortisol synthesis.",
-    "lowMeans": "Low values are generally within the expected reference range and do not typically carry clinical significance.",
-    "factors": ["Menstrual cycle phase in women", "Time of day (morning levels are highest)", "Age and pubertal stage", "Congenital enzyme variants", "Acute illness or stress (ACTH stimulation raises levels)"],
+    "highMeans": "A high result can suggest that an adrenal step for making cortisol is working less well. Your doctor can help interpret it in your context.",
+    "lowMeans": "A low result usually sits within the expected range. It does not typically carry meaning on its own.",
+    "factors": ["Phase of the cycle in women", "Time of day (morning levels are highest)", "Age and stage of puberty", "Inherited enzyme differences", "Recent illness or stress (a stress signal raises it)"],
     "indiaContext": ""
   },
   {
@@ -338,8 +352,9 @@
     "sampleType": "blood",
     "aka": ["Serum aldosterone", "Plasma aldosterone", "Mineralocorticoid", "Electrocortin"],
     "layTerm": "Salt-balance hormone level",
-    "whatItIs": "Aldosterone is a mineralocorticoid hormone produced by the adrenal cortex that regulates sodium and potassium balance and blood pressure.",
-    "whyTested": "It is measured alongside renin to evaluate blood pressure dysregulation and adrenal gland function.",
+    "inPlainWords": "This hormone helps balance salt and water in the body and supports steady blood pressure.",
+    "whatItIs": "Aldosterone is a hormone from the adrenal glands, which sit above the kidneys. It balances sodium and potassium and helps steady blood pressure.",
+    "whyTested": "You may have this test, often with renin, to look into blood pressure that is hard to control. It also checks adrenal gland function.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Upright position: 7–30 ng/dL; Supine position: 3–16 ng/dL (varies significantly with posture, salt intake, and lab)",
@@ -349,9 +364,9 @@
       "year": 2016
     },
     "extraSources": [],
-    "highMeans": "Elevated aldosterone may be associated with excess adrenal mineralocorticoid production affecting sodium retention and potassium excretion.",
-    "lowMeans": "Low aldosterone may be associated with adrenal insufficiency or hypoaldosteronism affecting electrolyte balance.",
-    "factors": ["Body posture at time of draw (upright vs. supine)", "Dietary sodium intake", "Potassium levels", "Medications (ACE inhibitors, diuretics, NSAIDs)", "Time of day"],
+    "highMeans": "A high result can link to adrenal glands making extra salt-balancing hormone. This affects how the body holds sodium and releases potassium, which your doctor can interpret.",
+    "lowMeans": "A low result can go with adrenal glands making too little of this hormone. This can shift your salt balance and is worth discussing with your doctor.",
+    "factors": ["Body position at the draw (sitting up or lying down)", "How much salt you eat", "Potassium levels", "Some blood pressure and pain medicines", "Time of day"],
     "indiaContext": ""
   },
   {
@@ -361,8 +376,9 @@
     "sampleType": "blood",
     "aka": ["Plasma renin activity", "PRA", "Direct renin concentration", "DRC"],
     "layTerm": "Blood pressure enzyme level",
-    "whatItIs": "Renin is an enzyme released by the kidneys that initiates the renin-angiotensin-aldosterone cascade, playing a central role in blood pressure regulation.",
-    "whyTested": "It is measured alongside aldosterone to evaluate the cause of blood pressure abnormalities and to assess the aldosterone-to-renin ratio.",
+    "inPlainWords": "This is a kidney signal that starts a chain of steps helping control blood pressure.",
+    "whatItIs": "Renin is a substance released by the kidneys. It starts a chain of steps that controls salt balance and helps set your blood pressure.",
+    "whyTested": "You may have this test, often with aldosterone, to look into blood pressure problems. Together they help check the balance between the two.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Plasma renin activity upright: 0.5–4.0 ng/mL/hr; Supine: 0.2–1.6 ng/mL/hr (varies by sodium status, posture, and lab)",
@@ -372,9 +388,9 @@
       "year": 2016
     },
     "extraSources": [],
-    "highMeans": "Elevated renin may be associated with reduced kidney perfusion, dehydration, or certain conditions affecting blood pressure regulation.",
-    "lowMeans": "Suppressed renin, particularly when combined with elevated aldosterone, may be associated with primary adrenal overproduction of mineralocorticoids.",
-    "factors": ["Body posture (upright raises renin)", "Dietary sodium intake", "Medications (beta-blockers suppress renin; diuretics raise it)", "Time of day", "Renal function"],
+    "highMeans": "A high result can go with less blood flow to the kidneys, low body fluids, or other blood pressure conditions. Your doctor can help interpret it.",
+    "lowMeans": "A low result, especially with a high aldosterone, can point to adrenal glands making extra salt-balancing hormone. This is worth discussing with your doctor.",
+    "factors": ["Body position (sitting up raises it)", "How much salt you eat", "Some blood pressure medicines (some lower it, some raise it)", "Time of day", "Kidney function"],
     "indiaContext": ""
   },
   {
@@ -384,8 +400,9 @@
     "sampleType": "blood",
     "aka": ["Adrenocorticotropic hormone", "Corticotropin", "Adrenocorticotropin", "Corticotrophin"],
     "layTerm": "Adrenal-stimulating hormone level",
-    "whatItIs": "ACTH is a pituitary hormone that stimulates the adrenal cortex to produce cortisol and other glucocorticoids.",
-    "whyTested": "It is measured alongside cortisol to differentiate pituitary from adrenal sources of cortisol dysregulation.",
+    "inPlainWords": "This hormone tells the adrenal glands to make cortisol, the main stress hormone.",
+    "whatItIs": "ACTH comes from the pituitary, a small gland at the base of the brain. It tells the adrenal glands to make cortisol and related hormones.",
+    "whyTested": "You may have this test, usually with cortisol, to find the source of a cortisol problem. It helps tell a pituitary cause from an adrenal one.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Morning (8 AM): 7–63 pg/mL (varies by lab; afternoon values are lower due to diurnal rhythm)",
@@ -395,9 +412,9 @@
       "year": 2016
     },
     "extraSources": [],
-    "highMeans": "Elevated ACTH may be associated with primary adrenal insufficiency or ectopic ACTH-producing sources.",
-    "lowMeans": "Suppressed ACTH with elevated cortisol may be associated with adrenal autonomous cortisol production or exogenous glucocorticoid use.",
-    "factors": ["Time of day (peaks in early morning)", "Acute physical or emotional stress", "Exogenous corticosteroid use (suppresses ACTH)", "Sample handling (ACTH degrades rapidly; requires cold transport)", "Sleep-wake cycle"],
+    "highMeans": "A high result can link to adrenal glands that make too little cortisol, or to a source outside the pituitary making ACTH. Your doctor can help interpret it.",
+    "lowMeans": "A low result with a high cortisol can point to adrenal glands making cortisol on their own. It can also follow steroids taken from an outside source. This is worth discussing with your doctor.",
+    "factors": ["Time of day (peaks in the early morning)", "Recent physical or emotional stress", "Steroids taken from an outside source (they lower it)", "Sample handling (it breaks down fast and needs cold transport)", "Your sleep and wake pattern"],
     "indiaContext": ""
   },
   {
@@ -407,8 +424,9 @@
     "sampleType": "blood",
     "aka": ["GH", "Somatotropin", "Human growth hormone", "hGH"],
     "layTerm": "Growth hormone level",
-    "whatItIs": "Growth hormone is a pituitary peptide that promotes tissue growth, protein synthesis, fat metabolism, and glucose regulation throughout life.",
-    "whyTested": "It is measured to evaluate pituitary function and to investigate symptoms of excess or deficiency of growth hormone.",
+    "inPlainWords": "This hormone supports growth and helps the body build tissue and use fat and sugar.",
+    "whatItIs": "Growth hormone comes from the pituitary, a small gland at the base of the brain. It supports growth and helps manage protein, fat, and sugar.",
+    "whyTested": "You may have this test to check pituitary function. It also helps look into signs of too much or too little growth hormone.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Basal random levels: <1 ng/mL in adults (GH is pulsatile; stimulation or suppression tests are preferred for clinical evaluation); Children have higher random levels",
@@ -420,9 +438,9 @@
     "extraSources": [
       { "body": "Growth Hormone Research Society", "detail": "Consensus statement on the diagnosis and treatment of adults with GH deficiency", "year": 2018 }
     ],
-    "highMeans": "Elevated growth hormone may be associated with excess pituitary secretion or certain non-pituitary GH-secreting conditions.",
-    "lowMeans": "Low or undetectable random GH is common in healthy adults due to pulsatile secretion and does not alone indicate deficiency.",
-    "factors": ["Pulsatile secretion (single random measurement has limited value)", "Sleep stage (peaks during slow-wave sleep)", "Exercise (raises GH acutely)", "Blood glucose level (suppresses GH)", "Age and sex (women typically have higher random levels)"],
+    "highMeans": "A high result can link to the pituitary making too much. It can also come from other sources that make growth hormone. Your doctor can help interpret it.",
+    "lowMeans": "A low or undetectable single result is common in healthy adults. The hormone comes in bursts, so one value alone does not show a shortage.",
+    "factors": ["It comes in bursts, so one random result tells you little", "Sleep stage (peaks in deep sleep)", "Exercise (raises it briefly)", "Blood sugar level (lowers it)", "Age and sex (women often have higher random levels)"],
     "indiaContext": ""
   },
   {
@@ -432,8 +450,9 @@
     "sampleType": "blood",
     "aka": ["Insulin-like growth factor 1", "Somatomedin C", "IGF1", "SM-C"],
     "layTerm": "Growth factor level",
-    "whatItIs": "IGF-1 is a liver-derived peptide whose production is stimulated by growth hormone and mediates many of GH's growth-promoting effects.",
-    "whyTested": "It is measured as a stable surrogate for growth hormone secretion, since IGF-1 has minimal diurnal variation compared to GH.",
+    "inPlainWords": "This is a growth signal the liver makes that carries out many of growth hormone's effects.",
+    "whatItIs": "IGF-1 is a protein made mainly by the liver. Growth hormone drives its production, and it carries out many of the hormone's growth effects.",
+    "whyTested": "You may have this test as a steadier stand-in for growth hormone. Its level changes little through the day, so a single draw is more reliable.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Strongly age- and sex-dependent; Adults (20–30 yrs): approximately 115–355 ng/mL; Adults (>60 yrs): approximately 55–205 ng/mL; children's ranges vary by pubertal stage",
@@ -445,9 +464,9 @@
     "extraSources": [
       { "body": "Growth Hormone Research Society", "detail": "Consensus guidelines for the diagnosis and treatment of growth hormone deficiency", "year": 2018 }
     ],
-    "highMeans": "Elevated IGF-1 may be associated with excess growth hormone production and its metabolic consequences.",
-    "lowMeans": "Low IGF-1 may be associated with growth hormone deficiency, malnutrition, liver disease, or hypothyroidism.",
-    "factors": ["Age (peaks in adolescence, declines with age)", "Nutritional status (falls with malnutrition)", "Liver function (liver is primary production site)", "Thyroid status", "Exogenous GH or IGF-1 administration"],
+    "highMeans": "A high result can link to too much growth hormone and its effects on the body. Your doctor can help interpret it in your context.",
+    "lowMeans": "A low result can go with low growth hormone, poor nutrition, liver problems, or an underactive thyroid. This is worth discussing with your doctor.",
+    "factors": ["Age (peaks in the teens, then falls)", "Nutrition (drops when nutrition is poor)", "Liver function (the main place it is made)", "Thyroid status", "Growth hormone or IGF-1 taken from an outside source"],
     "indiaContext": ""
   },
   {
@@ -457,8 +476,9 @@
     "sampleType": "blood",
     "aka": ["PTH", "Intact PTH", "iPTH", "Parathormone", "Parathyrin"],
     "layTerm": "Calcium-regulating hormone level",
-    "whatItIs": "PTH is a hormone secreted by the parathyroid glands that raises blood calcium by acting on bone, kidneys, and indirectly on the intestine.",
-    "whyTested": "It is measured alongside calcium to evaluate calcium and phosphate balance and parathyroid gland function.",
+    "inPlainWords": "This hormone keeps the calcium in your blood at a steady, healthy level.",
+    "whatItIs": "PTH comes from the parathyroid glands in your neck. It raises blood calcium by acting on bone and kidneys, and indirectly on the gut.",
+    "whyTested": "You may have this test, usually with calcium, to check your calcium and phosphate balance. It also checks how the parathyroid glands work.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Intact PTH (adults): 15–65 pg/mL (reference ranges vary by laboratory and assay generation)",
@@ -470,9 +490,9 @@
     "extraSources": [
       { "body": "AACE", "detail": "AACE/ACE Disease State Clinical Review on Hyperparathyroidism", "year": 2016 }
     ],
-    "highMeans": "Elevated PTH may be associated with excess parathyroid activity, vitamin D deficiency, or chronic kidney disease affecting calcium regulation.",
-    "lowMeans": "Low PTH in the setting of high calcium may indicate autonomous calcium sensing, while low PTH with low calcium may suggest parathyroid insufficiency.",
-    "factors": ["Serum calcium level (inverse relationship; low calcium raises PTH)", "Vitamin D status", "Kidney function", "Magnesium levels", "Time of day (mild diurnal variation)"],
+    "highMeans": "A high result can link to overactive parathyroid glands, low vitamin D, or long-term kidney disease. Your doctor can help interpret it with your calcium.",
+    "lowMeans": "A low result with high calcium can mean the body senses enough calcium. A low result with low calcium can point to underactive glands. This is worth discussing with your doctor.",
+    "factors": ["Blood calcium level (low calcium raises PTH)", "Vitamin D status", "Kidney function", "Magnesium levels", "Time of day (mild daily variation)"],
     "indiaContext": ""
   }
 ]

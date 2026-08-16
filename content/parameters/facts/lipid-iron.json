@@ -6,8 +6,9 @@
     "sampleType": "blood",
     "aka": ["TC", "Serum Cholesterol", "Cholesterol Total", "Blood Cholesterol"],
     "layTerm": "total cholesterol test",
-    "whatItIs": "A measure of all cholesterol-carrying particles combined in the bloodstream.",
-    "whyTested": "Clinicians use it to assess overall cardiovascular risk as part of a routine lipid evaluation.",
+    "inPlainWords": "Total cholesterol adds up all the cholesterol your blood is carrying at one time.",
+    "whatItIs": "Total Cholesterol adds up all the cholesterol-carrying particles in your blood into one number. It includes both the harmful and the protective types together.",
+    "whyTested": "Your doctor uses it to get a first sense of your heart risk. It is a routine part of a lipid (blood fats) check.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL",
@@ -23,16 +24,16 @@
         "year": "2018"
       }
     ],
-    "highMeans": "A higher value may suggest that more cholesterol-carrying particles are circulating, which can reflect increased cardiovascular risk.",
-    "lowMeans": "A lower value can reflect favorable lipid status, though very low levels may sometimes be associated with other health considerations.",
+    "highMeans": "A higher value means more cholesterol is moving through your blood. This can point to a raised heart risk and is worth discussing with your doctor.",
+    "lowMeans": "A lower value often reflects a healthy balance of blood fats. Very low levels are occasionally linked to other health matters worth checking.",
     "factors": [
-      "Dietary saturated and trans fat intake",
-      "Genetic predisposition (familial hypercholesterolemia)",
+      "Saturated and trans fat in food",
+      "Family history",
       "Physical activity level",
       "Thyroid function",
       "Age and sex"
     ],
-    "indiaContext": "South Asians, including Indians, tend to develop cardiovascular disease at younger ages and lower cholesterol levels compared to Western populations, a pattern noted in multiple epidemiological studies."
+    "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern."
   },
   {
     "canonical": "LDL Cholesterol",
@@ -41,8 +42,9 @@
     "sampleType": "blood",
     "aka": ["LDL-C", "LDL", "Low-Density Lipoprotein Cholesterol", "Bad Cholesterol", "LDL Chol"],
     "layTerm": "bad cholesterol",
-    "whatItIs": "The cholesterol carried by low-density lipoprotein particles, often considered a primary driver of plaque build-up in arteries.",
-    "whyTested": "It is used to evaluate cardiovascular risk and to guide decisions about lifestyle and medical management.",
+    "inPlainWords": "LDL is the type of cholesterol that can build up inside your blood vessels over time.",
+    "whatItIs": "LDL Cholesterol is the cholesterol carried by low-density particles. It is often called the harmful type because it can collect in the walls of your arteries.",
+    "whyTested": "Your doctor uses it to judge your heart risk. It also helps guide choices about diet, lifestyle, and any treatment.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Optimal: <100 mg/dL; Near optimal: 100–129 mg/dL; Borderline High: 130–159 mg/dL; High: 160–189 mg/dL; Very High: ≥190 mg/dL",
@@ -58,16 +60,16 @@
         "year": "2018"
       }
     ],
-    "highMeans": "Higher LDL levels may reflect a greater tendency for cholesterol to accumulate in artery walls, which can be associated with increased cardiovascular risk.",
-    "lowMeans": "Lower LDL levels are generally associated with reduced cardiovascular risk, particularly in individuals with existing heart disease.",
+    "highMeans": "A higher LDL means more cholesterol is likely settling into your artery walls. This can raise heart risk and is worth discussing with your doctor.",
+    "lowMeans": "A lower LDL is generally reassuring and linked to lower heart risk. This matters most for people who already have heart disease.",
     "factors": [
-      "Saturated and trans fat consumption",
-      "Soluble fiber intake",
-      "Genetic factors including familial hypercholesterolemia",
-      "Body weight and physical activity",
-      "Diabetes and insulin resistance"
+      "Saturated and trans fat",
+      "Fibre in food",
+      "Family history",
+      "Weight and activity",
+      "Diabetes"
     ],
-    "indiaContext": "South Asians may have a higher proportion of small, dense LDL particles, which some research suggests may confer greater cardiovascular risk at any given LDL level."
+    "indiaContext": "South Asians may carry more small, dense LDL particles. Some research suggests these can raise heart risk even when the LDL number looks similar."
   },
   {
     "canonical": "HDL Cholesterol",
@@ -76,8 +78,9 @@
     "sampleType": "blood",
     "aka": ["HDL-C", "HDL", "High-Density Lipoprotein Cholesterol", "Good Cholesterol", "HDL Chol"],
     "layTerm": "good cholesterol",
-    "whatItIs": "The cholesterol carried by high-density lipoprotein particles, which help transport cholesterol away from artery walls.",
-    "whyTested": "It is checked as part of cardiovascular risk assessment because lower levels are associated with higher risk.",
+    "inPlainWords": "HDL is the helpful cholesterol that carries other cholesterol away from your blood vessels.",
+    "whatItIs": "HDL Cholesterol is the cholesterol carried by high-density particles. It is often called the helpful type because it moves cholesterol away from your artery walls.",
+    "whyTested": "Your doctor checks it as part of your heart risk picture. Lower HDL tends to go with higher risk.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Low (higher risk): <40 mg/dL (men), <50 mg/dL (women); Desirable: ≥60 mg/dL",
@@ -93,16 +96,16 @@
         "year": "2018"
       }
     ],
-    "highMeans": "Higher HDL levels are generally associated with a more favorable cardiovascular risk profile.",
-    "lowMeans": "Low HDL may reflect reduced reverse cholesterol transport capacity and can be associated with increased cardiovascular risk.",
+    "highMeans": "A higher HDL is generally seen as helpful for your heart. It usually points to a more favourable overall picture.",
+    "lowMeans": "A low HDL means less of this protective cholesterol is doing its clean-up work. This can go with higher heart risk and is worth discussing with your doctor.",
     "factors": [
-      "Regular aerobic physical activity",
-      "Smoking (lowers HDL)",
-      "Body weight and abdominal obesity",
-      "Alcohol intake (moderate amounts may raise HDL)",
-      "Genetic factors"
+      "Regular aerobic exercise",
+      "Smoking lowers it",
+      "Weight and waist size",
+      "Alcohol intake",
+      "Family history"
     ],
-    "indiaContext": "Studies have found that Indians often have lower HDL levels on average compared to European populations, which may contribute to elevated cardiovascular risk independent of LDL."
+    "indiaContext": "Studies find Indians often have lower HDL on average than European groups. This may add to heart risk on its own, apart from LDL."
   },
   {
     "canonical": "VLDL Cholesterol",
@@ -111,8 +114,9 @@
     "sampleType": "blood",
     "aka": ["VLDL-C", "VLDL", "Very Low-Density Lipoprotein Cholesterol", "VLDL Chol"],
     "layTerm": "triglyceride-rich cholesterol",
-    "whatItIs": "The cholesterol fraction carried by very low-density lipoprotein particles, which are primarily responsible for transporting triglycerides.",
-    "whyTested": "It is assessed to understand the triglyceride-carrying particle load and overall lipid particle profile.",
+    "inPlainWords": "VLDL is a cholesterol particle that mainly carries fat around your blood for energy.",
+    "whatItIs": "VLDL Cholesterol is the cholesterol carried by very low-density particles. These particles mainly move triglycerides, a type of blood fat, around your body.",
+    "whyTested": "Your doctor uses it to gauge how many fat-carrying particles are in your blood. It adds detail to your overall lipid (blood fats) picture.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 2–30 mg/dL (commonly estimated as triglycerides ÷ 5)",
@@ -122,14 +126,14 @@
       "year": "2002"
     },
     "extraSources": [],
-    "highMeans": "Elevated VLDL can reflect increased triglyceride-rich particle levels, which may be associated with metabolic conditions and cardiovascular risk.",
-    "lowMeans": "Low VLDL generally reflects lower triglyceride levels in the bloodstream.",
+    "highMeans": "A higher VLDL usually reflects more fat-carrying particles in your blood. This can go with metabolic issues and raised heart risk, worth discussing with your doctor.",
+    "lowMeans": "A lower VLDL generally reflects lower fat (triglyceride) levels in your blood. This is usually a reassuring sign.",
     "factors": [
-      "Dietary carbohydrate and sugar intake",
-      "Alcohol consumption",
-      "Insulin resistance and type 2 diabetes",
-      "Obesity",
-      "Genetic lipid disorders"
+      "Carbohydrate and sugar intake",
+      "Alcohol intake",
+      "Insulin resistance and diabetes",
+      "Body weight",
+      "Family history"
     ],
     "indiaContext": ""
   },
@@ -140,8 +144,9 @@
     "sampleType": "blood",
     "aka": ["TG", "Trigs", "Serum Triglycerides", "TAG", "Triacylglycerols"],
     "layTerm": "blood fat test",
-    "whatItIs": "The most common type of fat in the blood, stored in fat cells and used for energy between meals.",
-    "whyTested": "Clinicians use it to assess metabolic health and cardiovascular risk, particularly in the context of a full lipid profile.",
+    "inPlainWords": "Triglycerides are the main type of fat in your blood, used for energy between meals.",
+    "whatItIs": "Triglycerides are the most common type of fat in your blood. Your body stores them in fat cells and burns them for energy between meals.",
+    "whyTested": "Your doctor uses them to check your metabolic and heart health. They are read as part of a full lipid (blood fats) check.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: <150 mg/dL; Borderline High: 150–199 mg/dL; High: 200–499 mg/dL; Very High: ≥500 mg/dL",
@@ -157,16 +162,16 @@
         "year": "2011"
       }
     ],
-    "highMeans": "Elevated triglycerides may reflect excess calorie intake, insulin resistance, or metabolic syndrome, and are associated with cardiovascular risk.",
-    "lowMeans": "Low triglyceride levels generally reflect a healthy metabolic state, though very low levels may occasionally be seen with malnutrition.",
+    "highMeans": "A high level can reflect extra calories, insulin resistance, or a mix of metabolic changes. It is linked to heart risk and worth discussing with your doctor.",
+    "lowMeans": "A low level usually reflects healthy handling of fats. Very low levels are occasionally seen with poor nutrition.",
     "factors": [
-      "High intake of refined carbohydrates and added sugars",
-      "Alcohol consumption",
+      "Refined carbs and sugar",
+      "Alcohol intake",
       "Physical inactivity",
-      "Poorly controlled diabetes",
-      "Genetic hyperlipidemias"
+      "Uncontrolled diabetes",
+      "Family history"
     ],
-    "indiaContext": "High carbohydrate diets common in some Indian dietary patterns may contribute to elevated triglyceride levels, and hypertriglyceridemia is frequently observed alongside low HDL in South Asians."
+    "indiaContext": "High-carbohydrate meals are common in some Indian diets and can raise triglycerides. High triglycerides often appear together with low HDL in South Asians."
   },
   {
     "canonical": "Non-HDL Cholesterol",
@@ -175,8 +180,9 @@
     "sampleType": "blood",
     "aka": ["Non-HDL-C", "Non-HDL Chol", "Atherogenic Cholesterol"],
     "layTerm": "atherogenic cholesterol",
-    "whatItIs": "The total cholesterol carried by all potentially harmful lipoprotein particles, calculated as total cholesterol minus HDL cholesterol.",
-    "whyTested": "It is used as a broader marker of cardiovascular risk that captures LDL, VLDL, and other atherogenic particles in a single value.",
+    "inPlainWords": "Non-HDL cholesterol groups together all the cholesterol types that can harm your blood vessels.",
+    "whatItIs": "Non-HDL Cholesterol is all the cholesterol in the harmful particle types combined. It is worked out by taking your total cholesterol and removing the helpful HDL.",
+    "whyTested": "Your doctor uses it as a wider marker of heart risk. It captures LDL, VLDL, and other harmful particles in one number.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Desirable: <130 mg/dL; High Risk: ≥160 mg/dL (NCEP ATP III targets set 30 mg/dL above LDL goal)",
@@ -192,14 +198,14 @@
         "year": "2018"
       }
     ],
-    "highMeans": "A higher Non-HDL value may indicate a greater overall burden of cholesterol-carrying particles linked to arterial plaque development.",
-    "lowMeans": "A lower Non-HDL value is associated with a more favorable cardiovascular risk profile.",
+    "highMeans": "A higher value means more of the harmful cholesterol particles that can build up in artery walls. This is worth discussing with your doctor.",
+    "lowMeans": "A lower value points to fewer harmful particles in your blood. It is generally linked to a more favourable heart picture.",
     "factors": [
-      "Elevated LDL or VLDL levels",
+      "High LDL or VLDL",
       "Metabolic syndrome",
-      "Poor diet quality",
+      "Diet quality",
       "Physical inactivity",
-      "Genetic lipid disorders"
+      "Family history"
     ],
     "indiaContext": ""
   },
@@ -210,8 +216,9 @@
     "sampleType": "blood",
     "aka": ["Total Cholesterol/HDL Ratio", "Cholesterol Ratio", "TC:HDL", "Cardiac Risk Ratio"],
     "layTerm": "cholesterol risk ratio",
-    "whatItIs": "A calculated value dividing total cholesterol by HDL cholesterol to provide a single number reflecting lipid balance.",
-    "whyTested": "It is used as a composite indicator of cardiovascular risk that accounts for both harmful and protective cholesterol fractions.",
+    "inPlainWords": "This ratio compares your total cholesterol against the helpful kind to show your overall balance.",
+    "whatItIs": "TC/HDL Ratio is your total cholesterol divided by your helpful HDL cholesterol. It gives one number that reflects the balance between the two.",
+    "whyTested": "Your doctor uses it as a quick summary of heart risk. It weighs both the harmful and the protective cholesterol together.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Optimal: <3.5; Acceptable: <5.0; High risk: ≥5.0",
@@ -221,14 +228,14 @@
       "year": "2020"
     },
     "extraSources": [],
-    "highMeans": "A higher ratio may suggest that the balance between harmful and protective cholesterol particles is less favorable for cardiovascular health.",
-    "lowMeans": "A lower ratio is generally considered more favorable and associated with lower cardiovascular risk.",
+    "highMeans": "A higher ratio suggests the balance is tipped towards the harmful side. This is generally less favourable and worth discussing with your doctor.",
+    "lowMeans": "A lower ratio suggests a healthier balance between harmful and protective cholesterol. It is generally linked to lower heart risk.",
     "factors": [
       "Diet quality and fat type",
       "Physical activity level",
       "Body composition",
       "Smoking status",
-      "Hormonal status and age"
+      "Age and hormones"
     ],
     "indiaContext": ""
   },
@@ -239,8 +246,9 @@
     "sampleType": "blood",
     "aka": ["Lp(a)", "Lipoprotein a", "LP Little a"],
     "layTerm": "sticky cholesterol particle",
-    "whatItIs": "A lipoprotein particle similar to LDL but with an additional protein (apolipoprotein(a)) attached, largely determined by genetics.",
-    "whyTested": "It is assessed to identify individuals who may carry a genetically elevated cardiovascular risk that is not reflected by standard lipid tests.",
+    "inPlainWords": "Lipoprotein little a is an inherited cholesterol particle that can make your blood vessels more prone to clots.",
+    "whatItIs": "Lipoprotein(a) is a particle much like LDL but with an extra protein attached. The level you have is set mostly by your genes.",
+    "whyTested": "Your doctor uses it to spot inherited heart risk that standard cholesterol tests can miss. It usually stays steady through life.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Desirable: <30 mg/dL (<75 nmol/L); Elevated risk: ≥50 mg/dL (≥125 nmol/L)",
@@ -256,16 +264,16 @@
         "year": "2018"
       }
     ],
-    "highMeans": "Elevated Lp(a) levels may reflect a higher inherited risk for cardiovascular events, as the particle can promote clot formation and arterial plaque.",
-    "lowMeans": "Low Lp(a) levels are generally considered favorable and are not typically associated with increased cardiovascular risk.",
+    "highMeans": "A higher level can mean more inherited heart risk. This particle can help clots form and plaque build up, so it is worth discussing with your doctor.",
+    "lowMeans": "A low level is generally reassuring. It is not usually linked to added heart risk.",
     "factors": [
-      "Genetics (>90% of Lp(a) level is inherited)",
-      "Ethnicity (South Asians and Africans tend to have higher levels)",
-      "Kidney disease (can raise Lp(a))",
-      "Menopause (levels may rise after menopause)",
-      "Hypothyroidism"
+      "Genes set most of it",
+      "Ancestry",
+      "Kidney health",
+      "Menopause",
+      "Low thyroid activity"
     ],
-    "indiaContext": "Population studies suggest South Asians have higher median Lp(a) levels than European populations, which may contribute to their elevated cardiovascular risk at younger ages."
+    "indiaContext": "Studies suggest South Asians have higher median Lipoprotein(a) than European groups. This may add to their heart risk at younger ages."
   },
   {
     "canonical": "Apolipoprotein B",
@@ -274,8 +282,9 @@
     "sampleType": "blood",
     "aka": ["ApoB", "Apo B-100", "Apolipoprotein B-100", "ApoB100"],
     "layTerm": "harmful particle count marker",
-    "whatItIs": "A protein found on every LDL, VLDL, and other atherogenic lipoprotein particle, making it a direct count of potentially harmful particles.",
-    "whyTested": "It is used to assess cardiovascular risk, especially when standard LDL may underestimate risk in people with high triglycerides or metabolic syndrome.",
+    "inPlainWords": "Apolipoprotein B counts the number of harmful cholesterol particles circulating in your blood.",
+    "whatItIs": "Apolipoprotein B is a protein sitting on every harmful cholesterol particle, one per particle. Measuring it gives a direct count of those particles.",
+    "whyTested": "Your doctor uses it to judge heart risk more precisely. It helps when LDL alone may understate risk, such as with high triglycerides.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Optimal: <80 mg/dL; Near optimal: 80–89 mg/dL; Borderline high: 90–99 mg/dL; High: ≥100 mg/dL",
@@ -291,14 +300,14 @@
         "year": "2021"
       }
     ],
-    "highMeans": "A higher ApoB level can reflect a larger number of atherogenic particles circulating in the blood, which is associated with greater cardiovascular risk.",
-    "lowMeans": "Lower ApoB suggests fewer atherogenic particles and is generally associated with a more favorable risk profile.",
+    "highMeans": "A higher level means more harmful particles are circulating. This is linked to greater heart risk and is worth discussing with your doctor.",
+    "lowMeans": "A lower level means fewer harmful particles in your blood. It is generally linked to a more favourable heart picture.",
     "factors": [
       "LDL and VLDL levels",
-      "Insulin resistance and type 2 diabetes",
+      "Insulin resistance and diabetes",
       "Diet quality",
-      "Genetic disorders such as familial hypercholesterolemia",
-      "Kidney disease"
+      "Family history",
+      "Kidney health"
     ],
     "indiaContext": ""
   },
@@ -309,8 +318,9 @@
     "sampleType": "blood",
     "aka": ["ApoA1", "Apo A-I", "Apolipoprotein A-I", "ApoA-I"],
     "layTerm": "protective particle protein",
-    "whatItIs": "The main structural protein of HDL particles, reflecting the capacity to transport cholesterol away from tissues.",
-    "whyTested": "It is assessed as a marker of the protective HDL particle system and overall cardiovascular risk.",
+    "inPlainWords": "Apolipoprotein A one is the main protein in your helpful cholesterol that clears fats from the body.",
+    "whatItIs": "Apolipoprotein A1 is the main protein that builds your helpful HDL particles. It reflects how well those particles can carry cholesterol away from tissues.",
+    "whyTested": "Your doctor uses it as a marker of your protective HDL system. It adds to the overall heart risk picture.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 120–160 mg/dL (men); 140–180 mg/dL (women); values below 110 mg/dL may indicate increased risk",
@@ -320,16 +330,16 @@
       "year": "2021"
     },
     "extraSources": [],
-    "highMeans": "Higher ApoA1 levels generally reflect greater HDL particle concentration and a more favorable cardiovascular risk profile.",
-    "lowMeans": "Low ApoA1 may reflect reduced HDL particle function or quantity and can be associated with elevated cardiovascular risk.",
+    "highMeans": "A higher level usually means more protective HDL particles. It generally points to a more favourable heart picture.",
+    "lowMeans": "A lower level may mean fewer or weaker protective particles. This can go with higher heart risk and is worth discussing with your doctor.",
     "factors": [
-      "Physical activity (raises ApoA1)",
-      "Smoking (lowers ApoA1)",
+      "Physical activity raises it",
+      "Smoking lowers it",
       "Alcohol intake",
-      "Genetic factors",
-      "Obesity and insulin resistance"
+      "Family history",
+      "Weight and insulin resistance"
     ],
-    "indiaContext": "Studies in Indian populations have observed relatively lower ApoA1 levels, which aligns with the commonly reported low HDL pattern seen in South Asians."
+    "indiaContext": "Studies in Indian groups often find lower Apolipoprotein A1. This fits the low HDL pattern commonly seen in South Asians."
   },
   {
     "canonical": "ApoB/ApoA1 Ratio",
@@ -338,8 +348,9 @@
     "sampleType": "blood",
     "aka": ["ApoB:ApoA1 Ratio", "Apolipoprotein B/A1 Ratio", "ApoB to ApoA1 Ratio"],
     "layTerm": "harmful to protective particle balance",
-    "whatItIs": "A calculated ratio of harmful to protective lipoprotein particles, offering an integrated view of lipid-related cardiovascular risk.",
-    "whyTested": "It is used as a composite cardiovascular risk marker because it captures both the atherogenic and protective lipoprotein systems simultaneously.",
+    "inPlainWords": "This ratio weighs your harmful cholesterol particles against your protective ones to show the overall balance.",
+    "whatItIs": "ApoB/ApoA1 Ratio compares your harmful particle count with your protective particle count. It gives one number for your lipid (blood fats) balance.",
+    "whyTested": "Your doctor uses it as a combined heart risk marker. It reflects both the harmful and the protective particle systems at once.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Low risk: <0.6 (men), <0.5 (women); High risk: >0.9 (men), >0.8 (women) — thresholds vary by guideline",
@@ -355,13 +366,13 @@
         "year": "2021"
       }
     ],
-    "highMeans": "A higher ratio may indicate that harmful particles substantially outnumber protective ones, which is associated with increased cardiovascular risk.",
-    "lowMeans": "A lower ratio suggests a more balanced or favorable lipid particle profile.",
+    "highMeans": "A higher ratio means harmful particles outnumber protective ones by more. This is linked to greater heart risk and worth discussing with your doctor.",
+    "lowMeans": "A lower ratio points to a healthier balance between the two particle types. It is generally more reassuring.",
     "factors": [
-      "Diet composition and quality",
+      "Diet quality",
       "Physical activity",
-      "Metabolic syndrome or insulin resistance",
-      "Genetic lipid disorders",
+      "Insulin resistance",
+      "Family history",
       "Smoking"
     ],
     "indiaContext": ""
@@ -373,8 +384,9 @@
     "sampleType": "blood",
     "aka": ["Fe", "Blood Iron", "Plasma Iron", "Iron Level", "SI"],
     "layTerm": "iron level test",
-    "whatItIs": "A measure of the iron currently circulating in the bloodstream bound to the carrier protein transferrin.",
-    "whyTested": "It is checked to help assess iron balance and is typically interpreted alongside TIBC and ferritin for a complete picture.",
+    "inPlainWords": "Serum iron shows how much iron is moving through your blood right now.",
+    "whatItIs": "Serum Iron measures the iron travelling in your blood at that moment. This iron is carried by a protein called transferrin.",
+    "whyTested": "Your doctor uses it to help check your iron balance. It is best read alongside TIBC and ferritin for a full picture.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Adults: 60–170 µg/dL (men); 50–170 µg/dL (women) — reference intervals vary by laboratory",
@@ -390,16 +402,16 @@
         "year": "2023"
       }
     ],
-    "highMeans": "Elevated serum iron can reflect excess iron intake, reduced iron utilization, or conditions affecting iron storage and release.",
-    "lowMeans": "Low serum iron may suggest insufficient dietary iron, poor absorption, or increased iron losses, and can be seen alongside other iron markers when iron stores are depleted.",
+    "highMeans": "A high level can reflect extra iron intake, less iron being used, or issues with how iron is stored and released. It is worth discussing with your doctor.",
+    "lowMeans": "A low level may mean too little iron in your diet, poor absorption, or extra iron loss. It can go with low iron stores, so other iron tests help confirm.",
     "factors": [
-      "Dietary iron intake (heme vs. non-heme sources)",
-      "Vitamin C intake (enhances iron absorption)",
-      "Time of day (iron levels fluctuate diurnally)",
-      "Recent illness or inflammation (can lower serum iron)",
-      "Menstrual blood loss in women"
+      "Iron in your diet",
+      "Vitamin C intake",
+      "Time of day",
+      "Recent illness",
+      "Menstrual blood loss"
     ],
-    "indiaContext": "Iron deficiency anemia is highly prevalent in India, particularly among women of reproductive age and children, making iron panel testing especially relevant in Indian clinical practice."
+    "indiaContext": "Iron deficiency is very common in India, especially in women of childbearing age and children. This makes iron testing especially useful in Indian practice."
   },
   {
     "canonical": "Ferritin",
@@ -408,8 +420,9 @@
     "sampleType": "blood",
     "aka": ["Serum Ferritin", "Ferritin Level", "SF", "Ferritin Serum"],
     "layTerm": "iron store test",
-    "whatItIs": "A protein that stores iron inside cells; its blood level reflects the size of the body's total iron reserves.",
-    "whyTested": "It is used to assess whether iron stores are adequate, depleted, or elevated, and is often the earliest marker to change when iron balance shifts.",
+    "inPlainWords": "Ferritin shows how much iron your body has tucked away in storage.",
+    "whatItIs": "Ferritin is a protein that stores iron inside your cells. Its blood level mirrors the size of your body's iron reserves.",
+    "whyTested": "Your doctor uses it to see whether your iron stores are low, healthy, or high. It is often the first marker to change when iron shifts.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Adults: 12–300 ng/mL (men); 12–150 ng/mL (women); <12 ng/mL may indicate depleted stores; >300 ng/mL may indicate excess",
@@ -425,16 +438,16 @@
         "year": "2021"
       }
     ],
-    "highMeans": "High ferritin can reflect excess iron storage, but it is also an acute-phase reactant that may rise during inflammation, infection, or liver conditions.",
-    "lowMeans": "Low ferritin strongly suggests depleted iron stores and may be seen alongside fatigue, reduced exercise tolerance, and pallor.",
+    "highMeans": "A high level can mean stored iron is high. It can also rise with inflammation, infection, or liver strain, so your doctor reads it in context.",
+    "lowMeans": "A low level strongly suggests your iron stores are running down. People may notice tiredness, less stamina, or looking pale.",
     "factors": [
-      "Dietary iron intake",
-      "Chronic blood loss (menstrual, gastrointestinal)",
-      "Inflammation and infection (raises ferritin independently of iron status)",
-      "Liver health (ferritin is synthesized in the liver)",
-      "Genetic iron storage conditions"
+      "Iron in your diet",
+      "Ongoing blood loss",
+      "Inflammation or infection",
+      "Liver health",
+      "Family history"
     ],
-    "indiaContext": "Given the high prevalence of iron deficiency in India, ferritin is frequently used in population surveys to assess iron adequacy, especially in women and young children."
+    "indiaContext": "Because iron deficiency is common in India, ferritin is widely used in health surveys. It helps check iron levels, especially in women and young children."
   },
   {
     "canonical": "TIBC",
@@ -443,8 +456,9 @@
     "sampleType": "blood",
     "aka": ["Total Iron-Binding Capacity", "Total Iron Binding Capacity", "Iron Binding Capacity", "TIBC Test"],
     "layTerm": "iron transport capacity test",
-    "whatItIs": "A measure of the blood's maximum ability to bind and carry iron, largely reflecting the amount of transferrin available.",
-    "whyTested": "It is assessed alongside serum iron and ferritin to help characterize the nature and cause of iron imbalance.",
+    "inPlainWords": "TIBC shows how much room your blood has to pick up and carry iron.",
+    "whatItIs": "TIBC (total iron-binding capacity) measures the most iron your blood could carry. It mainly reflects how much of the carrier protein transferrin you have.",
+    "whyTested": "Your doctor reads it with serum iron and ferritin. Together they help show the type and cause of an iron imbalance.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 250–370 µg/dL — reference intervals vary by laboratory",
@@ -460,14 +474,14 @@
         "year": "2007"
       }
     ],
-    "highMeans": "Elevated TIBC can reflect that transferrin is relatively unsaturated, which is often seen when the body is attempting to capture more iron in states of iron deficiency.",
-    "lowMeans": "Low TIBC may be seen when transferrin production is reduced, such as in chronic disease, malnutrition, or iron overload conditions.",
+    "highMeans": "A high TIBC often means your carrier protein has lots of spare room. The body raises it when iron is low and it wants to grab more.",
+    "lowMeans": "A low TIBC can appear when the carrier protein is reduced. This is seen in long-term illness, poor nutrition, or too much stored iron.",
     "factors": [
-      "Iron stores (inverse relationship: low iron tends to raise TIBC)",
-      "Nutritional status and protein intake",
-      "Liver function (transferrin is made in the liver)",
-      "Inflammatory states (suppress TIBC)",
-      "Pregnancy (can raise TIBC)"
+      "Your iron stores",
+      "Nutrition and protein",
+      "Liver health",
+      "Inflammation",
+      "Pregnancy"
     ],
     "indiaContext": ""
   },
@@ -478,8 +492,9 @@
     "sampleType": "blood",
     "aka": ["Unsaturated Iron-Binding Capacity", "Unbound Iron-Binding Capacity", "Latent Iron-Binding Capacity", "LIBC"],
     "layTerm": "spare iron-carrying capacity",
-    "whatItIs": "The amount of transferrin in the blood that is not yet carrying iron, representing the remaining iron-transport reserve.",
-    "whyTested": "It is used alongside serum iron to calculate transferrin saturation and to help characterize iron status without directly measuring TIBC.",
+    "inPlainWords": "UIBC shows how much spare room is left in your blood to carry more iron.",
+    "whatItIs": "UIBC (unsaturated iron-binding capacity) measures the carrier protein in your blood that is not yet holding iron. It reflects the spare room left for iron.",
+    "whyTested": "Your doctor uses it with serum iron to work out transferrin saturation. It helps show your iron status without measuring TIBC directly.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 111–343 µg/dL — calculated as TIBC minus serum iron; reference intervals vary by laboratory",
@@ -489,14 +504,14 @@
       "year": "2023"
     },
     "extraSources": [],
-    "highMeans": "A high UIBC may indicate that transferrin has considerable spare capacity to bind iron, which can be seen when body iron stores are low.",
-    "lowMeans": "A low UIBC can suggest that transferrin is nearly fully occupied with iron, which may occur in iron overload or hemochromatosis.",
+    "highMeans": "A high UIBC means the carrier protein has plenty of spare room to bind iron. This can appear when your iron stores are low.",
+    "lowMeans": "A low UIBC means the carrier protein is nearly full of iron. This can happen with iron overload, where the body holds too much iron.",
     "factors": [
-      "Serum iron concentration",
-      "Transferrin production by the liver",
-      "Iron stores (low stores raise UIBC)",
-      "Inflammatory conditions",
-      "Nutritional protein status"
+      "Your serum iron level",
+      "Transferrin from the liver",
+      "Your iron stores",
+      "Inflammation",
+      "Protein in your diet"
     ],
     "indiaContext": ""
   },
@@ -507,8 +522,9 @@
     "sampleType": "blood",
     "aka": ["TSAT", "Transferrin Sat", "Iron Saturation", "% Saturation", "Percent Transferrin Saturation"],
     "layTerm": "iron transport fill percentage",
-    "whatItIs": "The percentage of transferrin binding sites that are currently occupied by iron, calculated as serum iron divided by TIBC, multiplied by 100.",
-    "whyTested": "It is used to assess how well iron is being supplied to tissues and to help distinguish different types of iron imbalance.",
+    "inPlainWords": "Transferrin saturation shows what share of your iron-carrying protein is actually carrying iron.",
+    "whatItIs": "Transferrin Saturation is the share of your iron-carrier protein that is holding iron. It is worked out from your serum iron and your TIBC.",
+    "whyTested": "Your doctor uses it to see how well iron is reaching your tissues. It also helps tell apart different kinds of iron imbalance.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 20–50%; Low (<20%) may suggest iron deficiency; High (>50%) may suggest iron overload",
@@ -524,14 +540,14 @@
         "year": "2011"
       }
     ],
-    "highMeans": "A high transferrin saturation can reflect that more iron than usual is circulating, which may be seen in hereditary hemochromatosis or excessive iron intake.",
-    "lowMeans": "A low transferrin saturation may indicate that iron supply to tissues is insufficient, which can accompany iron deficiency or chronic inflammation.",
+    "highMeans": "A high value means more iron than usual is circulating. This can appear with iron overload or too much iron intake, worth discussing with your doctor.",
+    "lowMeans": "A low value suggests too little iron is reaching your tissues. This can go with low iron or long-term inflammation.",
     "factors": [
-      "Iron stores and dietary intake",
-      "Inflammatory status (affects serum iron)",
-      "Genetic iron-loading conditions",
-      "Liver function",
-      "Recent blood transfusion or iron supplementation"
+      "Iron stores and diet",
+      "Inflammation",
+      "Inherited iron conditions",
+      "Liver health",
+      "Recent iron or transfusion"
     ],
     "indiaContext": ""
   },
@@ -542,8 +558,9 @@
     "sampleType": "blood",
     "aka": ["Serum Transferrin", "Siderophilin", "Iron Transport Protein", "Tf"],
     "layTerm": "iron transport protein",
-    "whatItIs": "The main blood protein responsible for binding and safely transporting iron from absorption sites to cells that need it.",
-    "whyTested": "It is assessed to evaluate the body's iron transport capacity and to provide context for interpreting serum iron and TIBC values.",
+    "inPlainWords": "Transferrin is the protein that carries iron safely through your blood to where it is needed.",
+    "whatItIs": "Transferrin is the main blood protein that binds iron and moves it safely. It carries iron from where you absorb it to the cells that need it.",
+    "whyTested": "Your doctor uses it to check how well your blood can transport iron. It adds context when reading serum iron and TIBC.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 200–360 mg/dL — reference intervals vary by laboratory",
@@ -559,14 +576,14 @@
         "year": "2021"
       }
     ],
-    "highMeans": "Elevated transferrin levels often reflect the body's attempt to increase iron-carrying capacity in response to low iron stores.",
-    "lowMeans": "Low transferrin can be seen in chronic inflammation, liver disease, or malnutrition, all of which reduce the liver's ability to produce this protein.",
+    "highMeans": "A high level often means your body is making more carrier protein to grab iron. This usually happens when iron stores are low.",
+    "lowMeans": "A low level can appear with long-term inflammation, liver strain, or poor nutrition. Each of these lowers how much of this protein the liver can make.",
     "factors": [
-      "Iron stores (low iron raises transferrin production)",
-      "Liver synthetic function",
-      "Nutritional protein status",
-      "Chronic inflammatory disease",
-      "Pregnancy (can raise transferrin)"
+      "Your iron stores",
+      "Liver health",
+      "Protein in your diet",
+      "Long-term inflammation",
+      "Pregnancy"
     ],
     "indiaContext": ""
   }

@@ -6,8 +6,9 @@
     "sampleType": "blood",
     "aka": ["Thyroid-Stimulating Hormone", "Thyrotropin", "TSH level", "serum TSH"],
     "layTerm": "thyroid-stimulating hormone test",
-    "whatItIs": "TSH is a hormone produced by the pituitary gland that signals the thyroid gland to produce thyroid hormones.",
-    "whyTested": "It is tested to evaluate thyroid gland function and to monitor individuals on thyroid hormone therapy.",
+    "inPlainWords": "TSH is the brain's signal that tells your thyroid gland how much hormone to make.",
+    "whatItIs": "TSH is a hormone made by a small gland at the base of your brain, the pituitary. It acts as a signal that tells your thyroid how much hormone to produce. When thyroid hormone runs low, this signal usually rises to push the gland harder.",
+    "whyTested": "This test checks how well your thyroid is working, and helps track people already on thyroid hormone medicine.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.4–4.0 mIU/L (adults)",
@@ -19,9 +20,9 @@
     "extraSources": [
       { "body": "Endocrine Society", "detail": "Clinical practice guideline on hypothyroidism in adults", "year": 2012 }
     ],
-    "highMeans": "A higher-than-reference TSH value may suggest the thyroid gland is less active than typical.",
-    "lowMeans": "A lower-than-reference TSH value may suggest the thyroid gland is more active than typical.",
-    "factors": ["age", "pregnancy", "time of day sample is taken", "certain medications", "recent illness"],
+    "highMeans": "A higher TSH often means your thyroid is working slower than usual. Some people notice tiredness, feeling cold, or gradual weight gain. It is worth discussing with your doctor.",
+    "lowMeans": "A lower TSH often means your thyroid is more active than usual. This can go with a fast heartbeat, feeling warm, or weight loss. Your doctor can explain what it means for you.",
+    "factors": ["age", "pregnancy", "time of day the sample is taken", "some medicines", "a recent illness"],
     "indiaContext": ""
   },
   {
@@ -31,8 +32,9 @@
     "sampleType": "blood",
     "aka": ["T3 total", "Triiodothyronine total", "serum T3", "Total triiodothyronine"],
     "layTerm": "total thyroid hormone T3 test",
-    "whatItIs": "Total T3 measures the combined amount of triiodothyronine that is bound to proteins and freely circulating in the blood.",
-    "whyTested": "It is tested to help assess thyroid hormone production and evaluate thyroid gland activity.",
+    "inPlainWords": "This is one of the main thyroid hormones that helps set how fast your body works.",
+    "whatItIs": "Total T3 measures triiodothyronine (T3), one of the two main thyroid hormones. It counts both the part carried by proteins in your blood and the part that is free. Together this shows the overall amount of T3 in circulation.",
+    "whyTested": "This test helps your doctor see how much thyroid hormone your gland is making, and how active it is.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "80–200 ng/dL (adults)",
@@ -42,9 +44,9 @@
       "year": 2014
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference Total T3 value may indicate increased thyroid hormone production.",
-    "lowMeans": "A lower-than-reference Total T3 value may reflect reduced thyroid hormone availability.",
-    "factors": ["protein-binding disorders", "pregnancy", "certain medications", "acute illness", "nutritional status"],
+    "highMeans": "A higher Total T3 can mean your thyroid is making more hormone than usual. Some people feel restless, warm, or notice a fast heartbeat. It is worth discussing with your doctor.",
+    "lowMeans": "A lower Total T3 can mean less thyroid hormone is available to your body. This sometimes goes with tiredness or feeling sluggish. Your doctor can look at it alongside your other results.",
+    "factors": ["conditions that change blood proteins", "pregnancy", "some medicines", "a sudden illness", "how well you are nourished"],
     "indiaContext": ""
   },
   {
@@ -54,8 +56,9 @@
     "sampleType": "blood",
     "aka": ["T4 total", "Thyroxine total", "serum T4", "Total thyroxine"],
     "layTerm": "total thyroid hormone T4 test",
-    "whatItIs": "Total T4 measures the combined amount of thyroxine, the main hormone produced by the thyroid gland, both bound and free in the blood.",
-    "whyTested": "It is tested to evaluate overall thyroid hormone output and support assessment of thyroid gland function.",
+    "inPlainWords": "This is the main hormone your thyroid makes, and your body turns it into the active form.",
+    "whatItIs": "Total T4 measures thyroxine (T4), the main hormone made by your thyroid. It counts both the part carried by proteins in your blood and the part that is free. This gives the overall amount of T4 you have.",
+    "whyTested": "This test shows how much hormone your thyroid is putting out, helping your doctor judge how well it works.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "5.0–12.0 µg/dL (adults)",
@@ -67,9 +70,9 @@
     "extraSources": [
       { "body": "Endocrine Society", "detail": "Guidelines for management of thyroid disease in pregnancy", "year": 2017 }
     ],
-    "highMeans": "A higher-than-reference Total T4 value may suggest elevated thyroid hormone levels in the blood.",
-    "lowMeans": "A lower-than-reference Total T4 value may suggest reduced thyroid hormone production.",
-    "factors": ["pregnancy", "oral contraceptives", "certain medications", "liver disease", "protein abnormalities"],
+    "highMeans": "A higher Total T4 can mean there is more thyroid hormone in your blood than usual. Some people feel warm, anxious, or notice weight loss. It is worth discussing with your doctor.",
+    "lowMeans": "A lower Total T4 can mean your thyroid is making less hormone than usual. This sometimes goes with tiredness, feeling cold, or dry skin. Your doctor can explain what it means for you.",
+    "factors": ["pregnancy", "the contraceptive pill", "some medicines", "liver problems", "changes in blood proteins"],
     "indiaContext": ""
   },
   {
@@ -79,8 +82,9 @@
     "sampleType": "blood",
     "aka": ["FT3", "Free triiodothyronine", "unbound T3", "free serum T3"],
     "layTerm": "free T3 thyroid test",
-    "whatItIs": "Free T3 measures only the portion of triiodothyronine that is not bound to proteins and is available for use by the body's cells.",
-    "whyTested": "It is tested to assess the biologically active fraction of T3 when evaluating thyroid function.",
+    "inPlainWords": "This is the active, ready-to-use part of one of your main thyroid hormones.",
+    "whatItIs": "Free T3 measures only the part of triiodothyronine (T3) that is not attached to proteins. This free part is the portion your cells can actually use. It reflects the active thyroid hormone available to your body.",
+    "whyTested": "This test looks at the active form of T3 that your body can put to work as it judges your thyroid.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "2.3–4.2 pg/mL (adults)",
@@ -90,9 +94,9 @@
       "year": 2014
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference Free T3 value may indicate elevated active thyroid hormone in circulation.",
-    "lowMeans": "A lower-than-reference Free T3 value may reflect reduced availability of active thyroid hormone.",
-    "factors": ["acute illness", "certain medications", "assay method variation", "fasting state", "age"],
+    "highMeans": "A higher Free T3 can mean more active thyroid hormone is circulating than usual. Some people feel warm, jittery, or notice a fast heartbeat. It is worth discussing with your doctor.",
+    "lowMeans": "A lower Free T3 can mean less active thyroid hormone is available to your body. This sometimes goes with tiredness or feeling sluggish. Your doctor can look at it with your other results.",
+    "factors": ["a sudden illness", "some medicines", "differences between lab methods", "whether you have fasted", "age"],
     "indiaContext": ""
   },
   {
@@ -102,8 +106,9 @@
     "sampleType": "blood",
     "aka": ["FT4", "Free thyroxine", "unbound T4", "free serum T4"],
     "layTerm": "free T4 thyroid test",
-    "whatItIs": "Free T4 measures the unbound fraction of thyroxine that is metabolically active and available to tissues.",
-    "whyTested": "It is tested alongside TSH to give a more complete picture of thyroid hormone status.",
+    "inPlainWords": "This is the active, ready-to-use part of the main hormone your thyroid makes.",
+    "whatItIs": "Free T4 measures only the part of thyroxine (T4) that is not attached to proteins. This free part is the portion your tissues can use. It reflects the active thyroid hormone available to your body.",
+    "whyTested": "This test is often done together with TSH, giving a fuller picture of how your thyroid is working.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.8–1.8 ng/dL (adults)",
@@ -115,9 +120,9 @@
     "extraSources": [
       { "body": "Endocrine Society", "detail": "Clinical guidelines on thyroid disease in pregnancy", "year": 2017 }
     ],
-    "highMeans": "A higher-than-reference Free T4 value may suggest an increased level of active thyroid hormone.",
-    "lowMeans": "A lower-than-reference Free T4 value may indicate a reduced level of active thyroid hormone.",
-    "factors": ["pregnancy", "certain medications", "kidney disease", "assay interference", "body weight"],
+    "highMeans": "A higher Free T4 can mean more active thyroid hormone than usual. Some people feel warm, anxious, or notice weight loss. It is worth discussing with your doctor.",
+    "lowMeans": "A lower Free T4 can mean less active thyroid hormone than usual. This sometimes goes with tiredness, feeling cold, or low mood. Your doctor can explain what it means for you.",
+    "factors": ["pregnancy", "some medicines", "kidney problems", "interference with the lab test", "body weight"],
     "indiaContext": ""
   },
   {
@@ -127,8 +132,9 @@
     "sampleType": "blood",
     "aka": ["TPO antibody", "Anti-thyroid peroxidase antibody", "TPOAb", "thyroid peroxidase antibody"],
     "layTerm": "thyroid antibody test",
-    "whatItIs": "Anti-TPO antibodies are immune proteins that target thyroid peroxidase, an enzyme involved in producing thyroid hormones.",
-    "whyTested": "It is tested to help identify whether an immune response may be affecting the thyroid gland.",
+    "inPlainWords": "This test looks for immune proteins that can act against your own thyroid gland.",
+    "whatItIs": "Anti-TPO antibodies are immune proteins that act against thyroid peroxidase. Thyroid peroxidase is an enzyme, a helper your thyroid uses to make its hormones. When these antibodies are present, your immune system may be acting on your thyroid.",
+    "whyTested": "This test helps your doctor see whether your immune system may be affecting your thyroid.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<35 IU/mL (reference, varies by laboratory)",
@@ -140,9 +146,9 @@
     "extraSources": [
       { "body": "European Thyroid Association", "detail": "Guidelines on autoimmune thyroiditis", "year": 2018 }
     ],
-    "highMeans": "A higher-than-reference Anti-TPO value may indicate elevated immune activity directed at the thyroid gland.",
-    "lowMeans": "A lower-than-reference Anti-TPO value is typical and generally suggests no significant antibody response to thyroid peroxidase.",
-    "factors": ["personal or family history of autoimmune conditions", "pregnancy", "iodine intake", "smoking", "age"],
+    "highMeans": "A higher Anti-TPO level can mean your immune system is acting on your thyroid. It is often seen in ongoing thyroid conditions. It is worth discussing with your doctor.",
+    "lowMeans": "A lower or negative Anti-TPO level is common and usually reassuring. It suggests little immune activity against this thyroid enzyme.",
+    "factors": ["a personal or family history of immune conditions", "pregnancy", "how much iodine you get", "smoking", "age"],
     "indiaContext": ""
   },
   {
@@ -152,8 +158,9 @@
     "sampleType": "blood",
     "aka": ["Tg", "serum thyroglobulin", "thyroglobulin tumor marker", "Tg level"],
     "layTerm": "thyroglobulin protein test",
-    "whatItIs": "Thyroglobulin is a protein produced by thyroid cells that serves as the precursor for thyroid hormone synthesis.",
-    "whyTested": "It is tested primarily to monitor thyroid tissue activity, particularly in individuals who have had thyroid surgery or radioiodine therapy.",
+    "inPlainWords": "Thyroglobulin is a protein your thyroid uses as a building block to make its hormones.",
+    "whatItIs": "Thyroglobulin is a protein made by thyroid cells. Your thyroid uses it as a building block to make its hormones. Because only thyroid tissue makes it, the level reflects how much thyroid tissue you have.",
+    "whyTested": "This test is mainly used after thyroid surgery or radioiodine treatment, to track how much thyroid tissue remains.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "1.5–38.5 ng/mL (in individuals with intact thyroid; near 0 expected post-thyroidectomy)",
@@ -163,9 +170,9 @@
       "year": 2015
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference Thyroglobulin value may suggest increased thyroid cell activity or residual thyroid tissue.",
-    "lowMeans": "A lower-than-reference Thyroglobulin value after thyroid removal may indicate minimal residual thyroid tissue.",
-    "factors": ["thyroid gland size", "anti-thyroglobulin antibodies interfering with assay", "recent thyroid biopsy", "iodine status", "inflammation"],
+    "highMeans": "A higher thyroglobulin can mean there is more active thyroid tissue than expected. Your doctor reads it against your history and treatment. It is worth discussing with your doctor.",
+    "lowMeans": "A low thyroglobulin after thyroid removal usually means little thyroid tissue is left. Your doctor uses this to track your progress.",
+    "factors": ["thyroid size", "antibodies", "a recent biopsy", "iodine intake", "inflammation"],
     "indiaContext": ""
   },
   {
@@ -175,8 +182,9 @@
     "sampleType": "blood",
     "aka": ["TgAb", "Anti-Tg antibody", "thyroglobulin antibody", "anti-Tg Ab"],
     "layTerm": "thyroglobulin antibody test",
-    "whatItIs": "Anti-thyroglobulin antibodies are immune proteins that target thyroglobulin, a protein made by the thyroid gland.",
-    "whyTested": "It is tested to assess immune activity against the thyroid and to evaluate whether it may interfere with thyroglobulin measurements.",
+    "inPlainWords": "This test looks for immune proteins that can act against a protein made by your thyroid.",
+    "whatItIs": "Anti-thyroglobulin antibodies are immune proteins that act against thyroglobulin. Thyroglobulin is a protein made by your thyroid. When these antibodies are present, your immune system may be acting on your thyroid.",
+    "whyTested": "This test checks for immune activity against your thyroid, and whether it might affect a thyroglobulin result.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<115 IU/mL (reference varies by laboratory)",
@@ -186,9 +194,9 @@
       "year": 2014
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference Anti-Thyroglobulin Antibody value may indicate elevated immune activity against thyroid proteins.",
-    "lowMeans": "A lower-than-reference Anti-Thyroglobulin Antibody value is typical and suggests no significant immune response against thyroglobulin.",
-    "factors": ["autoimmune conditions", "family history of thyroid disease", "iodine intake", "sex", "age"],
+    "highMeans": "A higher level can mean your immune system is acting on thyroid proteins. Your doctor reads it with your other thyroid results. It is worth discussing with your doctor.",
+    "lowMeans": "A lower or negative level is common and usually reassuring. It suggests little immune activity against this thyroid protein.",
+    "factors": ["immune conditions", "a family history of thyroid problems", "how much iodine you get", "sex", "age"],
     "indiaContext": ""
   },
   {
@@ -198,8 +206,9 @@
     "sampleType": "blood",
     "aka": ["rT3", "Reverse triiodothyronine", "3,3',5'-triiodothyronine", "inactive T3"],
     "layTerm": "reverse T3 thyroid test",
-    "whatItIs": "Reverse T3 is an inactive form of triiodothyronine produced when the body converts T4 through an alternative metabolic pathway.",
-    "whyTested": "It is tested to assess the balance between active and inactive thyroid hormone forms, particularly in the context of critical illness or metabolic stress.",
+    "inPlainWords": "This is an inactive version of a thyroid hormone that your body cannot really use.",
+    "whatItIs": "Reverse T3 is an inactive form of triiodothyronine (T3). Your body makes it when it turns T4 down a different path. Unlike normal T3, this form does little work in your cells.",
+    "whyTested": "This test weighs active against inactive thyroid hormone, mainly during serious illness or heavy stress on the body.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "9.2–24.1 ng/dL (adults)",
@@ -209,9 +218,9 @@
       "year": 2016
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference Reverse T3 value may indicate increased conversion of T4 to its inactive form, often seen during physiological stress.",
-    "lowMeans": "A lower-than-reference Reverse T3 value is generally not considered clinically significant on its own.",
-    "factors": ["severe illness", "fasting or caloric restriction", "certain medications", "physiological stress", "liver function"],
+    "highMeans": "A higher reverse T3 can mean your body is shifting hormone to the inactive form. This is often seen during illness or physical stress. It is worth discussing with your doctor.",
+    "lowMeans": "A lower reverse T3 on its own is usually not a concern. Your doctor reads it alongside your other thyroid results.",
+    "factors": ["serious illness", "fasting", "some medicines", "physical stress", "liver function"],
     "indiaContext": ""
   },
   {
@@ -221,8 +230,9 @@
     "sampleType": "blood",
     "aka": ["FPG", "Fasting blood glucose", "Fasting blood sugar", "FBS", "fasting plasma glucose"],
     "layTerm": "fasting sugar test",
-    "whatItIs": "Fasting glucose measures the concentration of glucose in blood after a person has not eaten for at least 8 hours.",
-    "whyTested": "It is tested to evaluate how the body regulates blood sugar in the absence of recent food intake.",
+    "inPlainWords": "This measures the sugar in your blood after a night without food, when levels should be low and steady.",
+    "whatItIs": "Fasting glucose measures the blood sugar (glucose) in your blood after you have not eaten. You usually fast for at least eight hours first. It shows your baseline sugar level when no recent food is involved.",
+    "whyTested": "This test shows how well your body keeps blood sugar steady between meals, a common sugar check.",
     "hasIndiaRange": true,
     "rangeIndia": "70–100 mg/dL (normal fasting, ICMR)",
     "rangeGlobal": "70–99 mg/dL (normal); 100–125 mg/dL (impaired fasting glucose); ≥126 mg/dL (consistent with diabetes, ADA)",
@@ -234,10 +244,10 @@
     "extraSources": [
       { "body": "ICMR", "detail": "ICMR-INDIAB Study and ICMR guidelines on diabetes in India", "year": 2018 }
     ],
-    "highMeans": "A higher-than-reference fasting glucose value may indicate that the body is not regulating blood sugar as expected in the fasted state.",
-    "lowMeans": "A lower-than-reference fasting glucose value may indicate that blood sugar has dropped below the typical fasting range.",
-    "factors": ["recent food or drink intake", "physical activity", "stress", "certain medications", "sleep quality"],
-    "indiaContext": "India has a high prevalence of type 2 diabetes; ICMR-INDIAB data indicate that fasting glucose cutoffs used globally are also applied in Indian clinical settings."
+    "highMeans": "A higher fasting sugar can mean your body is not keeping blood sugar steady while fasting. It is worth discussing with your doctor. They can look at it with your other results.",
+    "lowMeans": "A lower fasting sugar means your blood sugar has dropped below the usual fasting range. Some people feel shaky, sweaty, or lightheaded. Your doctor can explain what it means for you.",
+    "factors": ["food or drink taken recently", "physical activity", "stress", "some medicines", "how well you slept"],
+    "indiaContext": "Type 2 diabetes is common in India. ICMR-INDIAB data show that the same fasting sugar cut-offs used worldwide are also used in Indian clinics."
   },
   {
     "canonical": "Postprandial Glucose",
@@ -246,8 +256,9 @@
     "sampleType": "blood",
     "aka": ["PPG", "Post-meal blood glucose", "2-hour postprandial glucose", "PP blood sugar", "postmeal glucose"],
     "layTerm": "after-meal sugar test",
-    "whatItIs": "Postprandial glucose measures blood sugar levels at a defined interval (typically 2 hours) after consuming a meal.",
-    "whyTested": "It is tested to evaluate how effectively the body clears glucose from the blood following food intake.",
+    "inPlainWords": "This measures your blood sugar a couple of hours after eating, to see how your body handles a meal.",
+    "whatItIs": "Postprandial glucose measures your blood sugar (glucose) after a meal. The sample is usually taken about two hours after you eat. It shows how your body handles the sugar from food.",
+    "whyTested": "This test shows how well your body clears sugar after eating, often paired with a fasting sugar test.",
     "hasIndiaRange": true,
     "rangeIndia": "<140 mg/dL at 2 hours post-meal (normal, ICMR/RSSDI)",
     "rangeGlobal": "<140 mg/dL at 2 hours (normal); 140–199 mg/dL (impaired); ≥200 mg/dL (consistent with diabetes, ADA)",
@@ -259,10 +270,10 @@
     "extraSources": [
       { "body": "RSSDI", "detail": "Research Society for the Study of Diabetes in India clinical practice recommendations", "year": 2022 }
     ],
-    "highMeans": "A higher-than-reference postprandial glucose value may suggest the body is slower than typical at processing glucose after eating.",
-    "lowMeans": "A lower-than-reference postprandial glucose value may suggest very efficient glucose clearance or low carbohydrate intake at the prior meal.",
-    "factors": ["meal composition and size", "physical activity after eating", "stress", "certain medications", "gastric emptying rate"],
-    "indiaContext": "South Asian dietary patterns with high carbohydrate loads can produce pronounced postprandial glucose excursions; RSSDI acknowledges this population-specific consideration."
+    "highMeans": "A higher after-meal sugar can mean your body is slower than usual at clearing sugar after eating. It is worth discussing with your doctor. They can read it with your other results.",
+    "lowMeans": "A lower after-meal sugar can mean your body cleared the sugar quickly. It may also follow a meal that was low in carbohydrates. Your doctor can explain what it means for you.",
+    "factors": ["what and how much you ate", "moving around after eating", "stress", "some medicines", "how fast your stomach empties"],
+    "indiaContext": "Many South Asian meals are high in carbohydrates. RSSDI notes that these meals can push after-meal sugar higher, so this is a useful thing to watch."
   },
   {
     "canonical": "Random Glucose",
@@ -271,8 +282,9 @@
     "sampleType": "blood",
     "aka": ["random blood glucose", "casual plasma glucose", "random blood sugar", "RBS"],
     "layTerm": "random sugar test",
-    "whatItIs": "Random glucose measures blood sugar at any time of day regardless of when the person last ate.",
-    "whyTested": "It is tested as a quick, non-fasting indicator of blood glucose status and is used in various clinical contexts.",
+    "inPlainWords": "This measures your blood sugar at any moment, no matter when you last ate.",
+    "whatItIs": "Random glucose measures the blood sugar (glucose) in your blood at any time of day. It does not matter when you last ate. It gives a quick snapshot of your sugar right then.",
+    "whyTested": "This test is a fast, no-fasting way to check your blood sugar in many everyday situations.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<140 mg/dL (typical non-diabetic range); ≥200 mg/dL with symptoms may be consistent with diabetes (ADA)",
@@ -282,9 +294,9 @@
       "year": 2024
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference random glucose value may indicate elevated blood sugar at the time of the sample.",
-    "lowMeans": "A lower-than-reference random glucose value may indicate blood sugar below the typical range at the time of testing.",
-    "factors": ["time since last meal", "food and beverage composition", "physical activity", "stress", "certain medications"],
+    "highMeans": "A higher random sugar means your blood sugar was raised at that moment. Because timing and food matter, your doctor may repeat the test. It is worth discussing with your doctor.",
+    "lowMeans": "A lower random sugar means your blood sugar was below the usual range at that moment. Some people feel shaky or lightheaded. Your doctor can explain what it means for you.",
+    "factors": ["how long since you last ate", "what you ate or drank", "physical activity", "stress", "some medicines"],
     "indiaContext": ""
   },
   {
@@ -294,8 +306,9 @@
     "sampleType": "blood",
     "aka": ["A1c", "glycated haemoglobin", "glycosylated haemoglobin", "HbA1c level", "haemoglobin A1c"],
     "layTerm": "three-month average sugar test",
-    "whatItIs": "HbA1c reflects the proportion of haemoglobin that has glucose attached to it, representing average blood glucose over approximately 2–3 months.",
-    "whyTested": "It is tested to assess long-term blood glucose patterns and the effectiveness of glucose management over time.",
+    "inPlainWords": "This gives a picture of your average blood sugar over the past few months, not just today.",
+    "whatItIs": "HbA1c looks at haemoglobin, the part of red blood cells that carries oxygen. It measures how much blood sugar (glucose) has stuck to it. Because red cells live a while, this reflects your average sugar over about two to three months.",
+    "whyTested": "This test shows your blood sugar pattern over months, helping your doctor see how well it is managed.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with diabetes diagnosis, ADA)",
@@ -307,10 +320,10 @@
     "extraSources": [
       { "body": "RSSDI", "detail": "RSSDI clinical practice recommendations for type 2 diabetes in India", "year": 2022 }
     ],
-    "highMeans": "A higher-than-reference HbA1c value may suggest that average blood glucose has been elevated over the preceding 2–3 months.",
-    "lowMeans": "A lower-than-reference HbA1c value may reflect very low average blood glucose levels or conditions affecting red blood cell lifespan.",
-    "factors": ["red blood cell lifespan", "haemoglobin variants (e.g. HbS, HbC)", "iron-deficiency anaemia", "certain medications", "assay method variation"],
-    "indiaContext": "Haemoglobin variants prevalent in some Indian populations (e.g. HbS trait) can affect HbA1c assay accuracy; alternative measures may be considered in such cases."
+    "highMeans": "A higher HbA1c can mean your average blood sugar has been raised over recent months. Lower values are generally the goal here. It is worth discussing with your doctor.",
+    "lowMeans": "A lower HbA1c usually reflects lower average blood sugar. Very low values can also point to conditions that shorten how long red cells live. Your doctor can explain what it means for you.",
+    "factors": ["red blood cell lifespan", "unusual haemoglobin types", "iron-deficiency anaemia (low iron)", "some medicines", "the lab method"],
+    "indiaContext": "Some Indian populations carry unusual haemoglobin types, such as HbS trait. These can make the HbA1c test less accurate, so your doctor may use another measure instead."
   },
   {
     "canonical": "Fasting Insulin",
@@ -319,8 +332,9 @@
     "sampleType": "blood",
     "aka": ["fasting serum insulin", "insulin level fasting", "basal insulin", "serum insulin fasting"],
     "layTerm": "fasting insulin test",
-    "whatItIs": "Fasting insulin measures the level of insulin hormone in the blood after an overnight fast, reflecting baseline pancreatic beta-cell output.",
-    "whyTested": "It is tested to evaluate insulin production and is often used together with fasting glucose to estimate insulin sensitivity.",
+    "inPlainWords": "Insulin is the hormone that helps move sugar out of your blood and into your cells.",
+    "whatItIs": "Fasting insulin measures the insulin in your blood after an overnight fast. Insulin is the hormone that helps move blood sugar into your cells. This test shows how much your pancreas puts out at rest.",
+    "whyTested": "This test looks at how much insulin your body makes, and helps estimate how well your cells respond.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "2–25 µU/mL (reference varies by laboratory; typical fasting reference)",
@@ -330,9 +344,9 @@
       "year": 2021
     },
     "extraSources": [],
-    "highMeans": "A higher-than-reference fasting insulin value may suggest the pancreas is producing more insulin than typical, possibly to compensate for reduced cellular response.",
-    "lowMeans": "A lower-than-reference fasting insulin value may indicate reduced pancreatic insulin output.",
-    "factors": ["body weight and fat distribution", "physical activity level", "dietary habits", "certain medications", "time of sample collection"],
+    "highMeans": "A higher fasting insulin can mean your pancreas is making extra insulin. This sometimes happens when cells respond to it less well. It is worth discussing with your doctor.",
+    "lowMeans": "A lower fasting insulin can mean your pancreas is making less insulin than usual. Your doctor can read it with your sugar results.",
+    "factors": ["your weight", "where you carry fat", "how active you are", "your diet", "some medicines"],
     "indiaContext": ""
   },
   {
@@ -342,8 +356,9 @@
     "sampleType": "blood",
     "aka": ["Homeostatic Model Assessment of Insulin Resistance", "HOMA", "insulin resistance index", "HOMA2-IR"],
     "layTerm": "insulin resistance score",
-    "whatItIs": "HOMA-IR is a calculated index derived from fasting glucose and fasting insulin values that estimates how much resistance the body's cells may have to insulin.",
-    "whyTested": "It is tested as a research and clinical tool to estimate insulin resistance without invasive procedures.",
+    "inPlainWords": "This score estimates how well your cells are listening to insulin, the hormone that manages blood sugar.",
+    "whatItIs": "HOMA-IR is a score worked out from your fasting sugar and fasting insulin. It estimates how well your cells respond to insulin. A higher score suggests your cells may be listening to insulin less well.",
+    "whyTested": "This score estimates insulin resistance from two blood values you may already have, with no extra procedure.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<2.0 often used as a reference cutoff; values vary by population and study methodology",
@@ -355,9 +370,9 @@
     "extraSources": [
       { "body": "Diabetes Care (journal)", "detail": "Matthews DR et al. original HOMA model publication", "year": 1985 }
     ],
-    "highMeans": "A higher HOMA-IR value may suggest greater estimated resistance of cells to the action of insulin.",
-    "lowMeans": "A lower HOMA-IR value may indicate greater estimated sensitivity of cells to insulin.",
-    "factors": ["fasting state at the time of blood draw", "body mass and fat distribution", "physical activity", "certain medications", "acute illness or stress"],
+    "highMeans": "A higher score suggests your cells may be responding to insulin less well. Your doctor reads it with your weight and other results. It is worth discussing with your doctor.",
+    "lowMeans": "A lower score suggests your cells are responding to insulin well. This is generally the more reassuring direction.",
+    "factors": ["whether you had fasted", "your weight", "where you carry fat", "some medicines", "a sudden illness"],
     "indiaContext": ""
   },
   {
@@ -367,8 +382,9 @@
     "sampleType": "blood",
     "aka": ["connecting peptide", "C peptide", "serum C-peptide", "proinsulin C-peptide"],
     "layTerm": "insulin production marker test",
-    "whatItIs": "C-peptide is a fragment released in equal amounts to insulin when the pancreas produces insulin, making it a marker of the body's own insulin production.",
-    "whyTested": "It is tested to evaluate how much insulin the pancreas is producing, which is helpful in understanding the type of glucose dysregulation present.",
+    "inPlainWords": "This shows how much insulin your body is making on its own.",
+    "whatItIs": "C-peptide is a small piece released whenever your pancreas makes insulin. Your body puts out one piece of C-peptide for each unit of insulin. So its level shows how much insulin your own body is making.",
+    "whyTested": "This test shows how much insulin your pancreas makes, helping your doctor understand a blood sugar problem.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.5–2.0 ng/mL (fasting reference, adults)",
@@ -380,9 +396,9 @@
     "extraSources": [
       { "body": "Endocrine Society", "detail": "Clinical review on C-peptide as a measure of beta-cell function", "year": 2019 }
     ],
-    "highMeans": "A higher-than-reference C-peptide value may suggest elevated endogenous insulin production.",
-    "lowMeans": "A lower-than-reference C-peptide value may indicate reduced pancreatic insulin output.",
-    "factors": ["body weight", "kidney function (C-peptide is cleared renally)", "fasting status", "certain medications", "time of sample"],
+    "highMeans": "A higher C-peptide can mean your body is making plenty of its own insulin. Your doctor reads it with your sugar results. It is worth discussing with your doctor.",
+    "lowMeans": "A lower C-peptide can mean your pancreas is making less insulin than usual. Your doctor can explain what it means for you.",
+    "factors": ["your weight", "kidney function", "whether you had fasted", "some medicines", "the sample timing"],
     "indiaContext": ""
   },
   {
@@ -392,8 +408,9 @@
     "sampleType": "blood",
     "aka": ["Oral Glucose Tolerance Test", "glucose tolerance test", "2-hour OGTT", "GTT", "75g OGTT"],
     "layTerm": "glucose tolerance test",
-    "whatItIs": "The OGTT measures blood glucose at defined intervals (commonly at 0 and 2 hours) before and after consuming a standard glucose drink to evaluate how the body handles a glucose load.",
-    "whyTested": "It is tested to assess how effectively the body processes glucose over time, and is a standard method for evaluating gestational glucose tolerance.",
+    "inPlainWords": "This checks how your body handles a sweet drink by measuring your blood sugar before and after.",
+    "whatItIs": "The OGTT checks how your body handles a sugar load. Your blood sugar (glucose) is measured before a sweet drink and again about two hours after. This shows how well your body brings sugar back down.",
+    "whyTested": "This test shows how well your body processes sugar, and is a standard check in pregnancy.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Fasting <100 mg/dL; 2-hour value <140 mg/dL (normal); 2-hour 140–199 mg/dL (impaired glucose tolerance); 2-hour ≥200 mg/dL (consistent with diabetes, ADA 75g OGTT)",
@@ -405,9 +422,9 @@
     "extraSources": [
       { "body": "WHO", "detail": "WHO diagnostic criteria for diabetes mellitus and intermediate hyperglycaemia", "year": 2006 }
     ],
-    "highMeans": "A higher-than-reference 2-hour glucose value may indicate the body is slower than typical at returning blood glucose to baseline after a glucose load.",
-    "lowMeans": "A lower-than-reference 2-hour glucose value may suggest efficient glucose clearance after a glucose load.",
-    "factors": ["physical activity in the days before the test", "illness or infection", "certain medications", "fasting duration before the test", "carbohydrate intake in preceding days"],
+    "highMeans": "A higher two-hour value can mean your body is slower than usual at bringing sugar back down. It is worth discussing with your doctor. They can read it with your other results.",
+    "lowMeans": "A lower two-hour value can mean your body brought the sugar down quickly. Your doctor can explain what it means for you.",
+    "factors": ["recent activity", "any illness or infection", "some medicines", "how long you fasted", "your recent diet"],
     "indiaContext": ""
   },
   {
@@ -417,8 +434,9 @@
     "sampleType": "blood",
     "aka": ["eAG", "average glucose", "estimated mean glucose", "HbA1c-derived glucose"],
     "layTerm": "estimated average blood sugar",
-    "whatItIs": "Estimated Average Glucose is a value calculated from HbA1c that expresses long-term average blood glucose in the same units as daily glucose readings.",
-    "whyTested": "It is reported alongside HbA1c to help translate the percentage value into a more familiar glucose unit for easier understanding.",
+    "inPlainWords": "This turns your long-term average sugar into the same everyday number you see on a home meter.",
+    "whatItIs": "Estimated Average Glucose (eAG) is worked out from your HbA1c. It expresses your long-term average blood sugar in everyday units. These are the same units you see on a home glucose meter.",
+    "whyTested": "This value is shown next to your HbA1c, turning the percentage into a familiar, easier-to-picture sugar number.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Derived from HbA1c using the formula: eAG (mg/dL) = (28.7 × HbA1c%) − 46.7; e.g. HbA1c 5.7% ≈ 117 mg/dL eAG (ADA)",
@@ -428,9 +446,9 @@
       "year": 2008
     },
     "extraSources": [],
-    "highMeans": "A higher eAG value reflects a higher average blood glucose over the preceding 2–3 months.",
-    "lowMeans": "A lower eAG value reflects a lower average blood glucose over the preceding 2–3 months.",
-    "factors": ["same factors that influence HbA1c (haemoglobin variants, red cell lifespan, anaemia)", "assay method used for HbA1c", "individual biological variability", "laboratory calibration"],
+    "highMeans": "A higher eAG reflects a higher average blood sugar over recent months. Your doctor reads it with your HbA1c. It is worth discussing with your doctor.",
+    "lowMeans": "A lower eAG reflects a lower average blood sugar over recent months. Your doctor can explain what it means for you.",
+    "factors": ["unusual haemoglobin types", "red blood cell lifespan", "anaemia (low blood)", "the HbA1c method", "lab calibration"],
     "indiaContext": ""
   },
   {
@@ -440,8 +458,9 @@
     "sampleType": "blood",
     "aka": ["glycated protein", "glycated albumin (related)", "serum fructosamine", "fructosamine level"],
     "layTerm": "short-term average sugar test",
-    "whatItIs": "Fructosamine measures the amount of glycated serum proteins (mainly albumin) and reflects average blood glucose levels over approximately 2–3 weeks.",
-    "whyTested": "It is tested as an alternative to HbA1c when a shorter-term measure of blood glucose control is needed, particularly when HbA1c results may be unreliable.",
+    "inPlainWords": "This shows your average blood sugar over the past few weeks, a shorter window than the usual long-term test.",
+    "whatItIs": "Fructosamine measures blood sugar (glucose) that has stuck to proteins in your blood, mainly albumin. Because these proteins turn over quickly, it reflects a shorter window. It shows your average sugar over about two to three weeks.",
+    "whyTested": "This test is used when a shorter view of your sugar helps, or when HbA1c may be unreliable.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "200–285 µmol/L (typical reference range for non-diabetic adults; varies by laboratory)",
@@ -453,9 +472,9 @@
     "extraSources": [
       { "body": "Diabetes Care (journal)", "detail": "Review article on fructosamine as an intermediate glycaemic marker", "year": 2017 }
     ],
-    "highMeans": "A higher-than-reference fructosamine value may suggest that average blood glucose has been elevated over the preceding 2–3 weeks.",
-    "lowMeans": "A lower-than-reference fructosamine value may indicate low average blood glucose or conditions affecting serum protein levels.",
-    "factors": ["serum albumin concentration", "thyroid function", "certain medications", "kidney or liver disease", "haemolysis"],
+    "highMeans": "A higher fructosamine can mean your average blood sugar has been raised over recent weeks. It is worth discussing with your doctor. They can read it with your other results.",
+    "lowMeans": "A lower fructosamine can mean lower average blood sugar. It can also reflect low blood protein levels. Your doctor can explain what it means for you.",
+    "factors": ["your blood albumin level", "thyroid function", "some medicines", "kidney or liver problems", "red blood cell breakdown"],
     "indiaContext": ""
   },
   {
@@ -465,8 +484,9 @@
     "sampleType": "blood",
     "aka": ["GCT", "1-hour glucose challenge", "50g GCT", "glucose screening test", "gestational glucose challenge"],
     "layTerm": "pregnancy sugar screening test",
-    "whatItIs": "The Glucose Challenge Test measures blood glucose one hour after consuming a 50g glucose drink, without requiring prior fasting, primarily used as a preliminary screening step in pregnancy.",
-    "whyTested": "It is tested during pregnancy as an initial step to evaluate whether blood glucose rises more than expected after a glucose load.",
+    "inPlainWords": "In pregnancy, this checks how your blood sugar responds to a sweet drink as a first, simple step.",
+    "whatItIs": "The Glucose Challenge Test measures your blood sugar (glucose) one hour after a sweet drink. You do not need to fast beforehand. In pregnancy, it is used as a first, simple step.",
+    "whyTested": "This test is an early pregnancy check, showing whether your blood sugar rises more than expected.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<130–140 mg/dL at 1 hour (threshold varies by institution; values ≥130–140 mg/dL typically prompt follow-up testing, ACOG/ADA)",
@@ -478,9 +498,9 @@
     "extraSources": [
       { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists practice bulletin on gestational diabetes", "year": 2018 }
     ],
-    "highMeans": "A higher-than-threshold result on the Glucose Challenge Test may prompt follow-up diagnostic testing to further evaluate glucose tolerance.",
-    "lowMeans": "A result below the institutional threshold is generally considered within the expected range for this screening test.",
-    "factors": ["fasting status prior to test (test is non-fasting)", "time of day", "recent physical activity", "acute illness", "certain medications"],
+    "highMeans": "A result above the threshold usually leads to a further test. That follow-up gives a clearer picture of how you handle sugar. It is worth discussing with your doctor.",
+    "lowMeans": "A result below the threshold is generally within the expected range for this early check. Your doctor can explain what it means for you.",
+    "factors": ["whether you had eaten", "the time of day", "recent activity", "any sudden illness", "some medicines"],
     "indiaContext": ""
   }
 ]
