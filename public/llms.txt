@@ -229,6 +229,11 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Why Do Reference Ranges Differ Between Labs?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/why-ranges-differ-between-labs
 - What Does Sample Type Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/sample-type
 - Why Are Previous Results Shown in Columns?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/previous-results-columns
+- Lab report format guides: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats
+- Reports With a Reference Range Column: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/reference-range-column
+- Reports Showing Previous Visits in Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/previous-visit-columns
+- Panel-Grouped Multi-Page Reports: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/panel-grouped-multipage
+- Reports With Method and Flag Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/method-and-flag-columns
 
 ## Key pages
 - Privacy & why not just use ChatGPT: https://aihealthlens.usdvisionai.workers.dev/privacy-first

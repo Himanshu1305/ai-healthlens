@@ -1,0 +1,86 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { brand } from "@/lib/brand";
+import { REPORT_FORMATS } from "@/content/learn/report-formats";
+import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+
+function baseUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+}
+
+const PATH = "/learn/reading-your-report/formats";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("mechanics");
+  const url = `${baseUrl()}${PATH}`;
+  return {
+    title: `${t("formatsTitle")} | ${brand.name}`,
+    description:
+      "Independent guides to common Indian lab report layouts: reference-range columns, previous-visit columns, panel-grouped multi-page reports, and method or flag columns.",
+    alternates: { canonical: url },
+    openGraph: { images: [`${baseUrl()}/og-default.svg`] },
+  };
+}
+
+export default async function FormatsIndex() {
+  const t = await getTranslations("mechanics");
+  const base = baseUrl();
+
+  const jsonLd = jsonLdString(
+    breadcrumbList([
+      { name: t("breadcrumbHome"), url: `${base}/` },
+      { name: t("breadcrumbLearn"), url: `${base}/learn` },
+      { name: t("pillarShort"), url: `${base}/learn/reading-your-report` },
+      { name: t("formatsTitle"), url: `${base}${PATH}` },
+    ]),
+  );
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+
+      <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-ink">{t("breadcrumbHome")}</Link>
+        <span className="px-1.5">/</span>
+        <Link href="/learn" className="hover:text-ink">{t("breadcrumbLearn")}</Link>
+        <span className="px-1.5">/</span>
+        <Link href="/learn/reading-your-report" className="hover:text-ink">{t("pillarShort")}</Link>
+      </nav>
+
+      <h1 className="mb-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t("formatsIndexH1")}
+      </h1>
+      <p className="mb-4 text-lg leading-relaxed text-ink">{t("formatsIntro")}</p>
+
+      {/* Non-affiliation disclaimer — visible, never behind an accordion. */}
+      <p
+        className="mb-8 rounded-lg border border-status-warn/30 bg-status-warn/5 p-4 text-sm text-ink"
+        data-testid="format-disclaimer"
+      >
+        {t("formatDisclaimer")}
+      </p>
+
+      <h2 className="mb-3 font-serif text-xl font-semibold text-ink">{t("formatsListTitle")}</h2>
+      <ul className="space-y-2" data-testid="formats-list">
+        {REPORT_FORMATS.map((f) => (
+          <li key={f.slug}>
+            <Link
+              href={`${PATH}/${f.slug}`}
+              className="block rounded-lg border border-hairline bg-surface p-4 hover:border-brand/50"
+            >
+              <span className="font-medium text-ink">{f.h1}</span>
+              <span className="mt-1 block text-sm text-muted">{f.metaDescription}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <p className="mt-8 text-sm">
+        <Link href="/learn/reading-your-report" className="text-brand hover:underline">
+          ← {t("backToPillar")}
+        </Link>
+      </p>
+    </div>
+  );
+}

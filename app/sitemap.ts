@@ -5,6 +5,7 @@ import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
+import { REPORT_FORMATS } from "@/content/learn/report-formats";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -78,6 +79,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: m.lastReviewed ? new Date(m.lastReviewed) : now,
       changeFrequency: "weekly",
       priority: m.isPillar ? 0.9 : 0.8,
+    });
+  }
+  // Lab-format guides (index + guides).
+  entries.push({
+    url: `${base}/learn/reading-your-report/formats`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.7,
+  });
+  for (const f of REPORT_FORMATS) {
+    entries.push({
+      url: `${base}/learn/reading-your-report/formats/${f.slug}`,
+      lastModified: f.lastReviewed ? new Date(f.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.7,
     });
   }
   for (const slug of Object.keys(CATEGORIES)) {

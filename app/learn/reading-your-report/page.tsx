@@ -84,6 +84,15 @@ export default async function ReportMechanicsPillar() {
                 </Link>
               </li>
             ))}
+            <li>
+              <Link
+                href={`${PATH}/formats`}
+                className="font-medium text-brand hover:underline"
+                data-testid="pillar-formats-link"
+              >
+                {t("formatsLinkFromPillar")}
+              </Link>
+            </li>
           </ul>
         </nav>
       </MechanicsArticle>

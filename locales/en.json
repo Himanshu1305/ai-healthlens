@@ -509,7 +509,14 @@
     "calloutUnit": "Unit — the scale of the value, such as grams per decilitre.",
     "calloutInterval": "Biological reference interval — the usual range for that lab.",
     "calloutMethod": "Method — the technique the lab used to measure the test.",
-    "calloutFlag": "Flag — H for high or L for low, when the value is outside the range."
+    "calloutFlag": "Flag — H for high or L for low, when the value is outside the range.",
+    "formatsTitle": "Lab report format guides",
+    "formatsIndexH1": "Lab report format guides",
+    "formatsIntro": "These guides describe common report layouts, so you can find your way around whichever format you have. They explain the layout only.",
+    "formatDisclaimer": "This is an independent guide to report layouts. It is not affiliated with, endorsed by, or partnered with any laboratory. It describes layout conventions only.",
+    "formatsListTitle": "Choose the layout that looks like yours",
+    "backToFormats": "All format guides",
+    "formatsLinkFromPillar": "See guides to common report layouts"
   },
   "assistant": {
     "title": "Ask about your results",

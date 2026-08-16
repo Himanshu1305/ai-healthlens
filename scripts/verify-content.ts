@@ -17,6 +17,7 @@ import { PARAMETER_PAGES } from "@/content/parameters/data";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ARTICLES } from "@/content/learn/articles";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
+import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import {
   longSentences,
   avgWordsPerSentence,
@@ -386,8 +387,8 @@ function scanPlainLanguage(): Hit[] {
       push(id, `unglossed jargon "${j}"`);
   }
 
-  // ---- Report-mechanics cluster (Day 8): S1/paragraph/jargon over prose. ----
-  for (const m of ALL_MECHANICS_PAGES) {
+  // ---- Report-mechanics + format guides (Day 8): S1/paragraph/jargon. ----
+  for (const m of [...ALL_MECHANICS_PAGES, ...REPORT_FORMATS]) {
     const id = `mechanics:${m.slug}`;
     const paragraphs = [
       m.answer,

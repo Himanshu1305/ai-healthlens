@@ -34,6 +34,7 @@ import {
   ALL_MECHANICS_PAGES,
   REPORT_MECHANICS_PAGES,
 } from "@/content/learn/report-mechanics";
+import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import {
   breadcrumbList,
   faqPage,
@@ -319,6 +320,38 @@ function pages(): SeoPage[] {
         m.answer,
         ...m.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]),
         ...m.faqs.map((f) => f.a),
+      ].join(" "),
+      enforceDensity: true,
+    });
+  }
+
+  // Lab-format guides (Article pages; new this session → full checks).
+  for (const f of REPORT_FORMATS) {
+    const url = `${BASE}/learn/reading-your-report/formats/${f.slug}`;
+    out.push({
+      url,
+      kind: "format",
+      h1: f.h1,
+      titleTag: f.title,
+      meta: f.metaDescription,
+      faqQuestions: [...f.sections.map((s) => s.h2), ...f.faqs.map((x) => x.q)],
+      citations: f.sources.map((s) => s.body),
+      internalLinks: 4, // pillar + formats index + upload cta + breadcrumb
+      lastReviewed: f.lastReviewed,
+      jsonld: [
+        articleLd({ headline: f.h1, description: f.metaDescription, url }),
+        faqPage(f.faqs),
+        bc([{ name: "Home", url: `${BASE}/` }, { name: f.h1, url }]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: false,
+      primaryKeyword: f.primaryKeyword,
+      opening: f.answer,
+      bodyText: [
+        f.answer,
+        ...f.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]),
+        ...f.faqs.map((x) => x.a),
       ].join(" "),
       enforceDensity: true,
     });
