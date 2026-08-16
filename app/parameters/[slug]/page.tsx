@@ -10,6 +10,8 @@ import { Disclosure } from "@/components/Disclosure";
 import { DirectionChip } from "@/components/DirectionChip";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { ValueBands } from "@/components/ValueBands";
+import { UnitConverterCard } from "@/components/UnitConverterCard";
+import { hasConversion, sampleValues } from "@/lib/units";
 import {
   publishedParameterPages,
   getParameterPage,
@@ -82,6 +84,18 @@ export default async function ParameterPage({
   const base = baseUrl();
   const url = `${base}/parameters/${p.slug}`;
   const panel = PANEL_BY_KEY[p.panel];
+
+  // Day 8: unit converter samples — prefer the exact band values where present.
+  const bandValues = Array.from(
+    new Set(
+      (p.valueBandSets ?? [])
+        .flatMap((s) => s.bands.flatMap((b) => b.commonValues.map(Number)))
+        .filter((n) => Number.isFinite(n)),
+    ),
+  ).sort((a, b) => a - b);
+  const converterSamples = hasConversion(p.canonical)
+    ? (bandValues.length > 0 ? bandValues.slice(0, 6) : sampleValues(p.canonical))
+    : [];
 
   const relatedParams = p.relatedParameterCanonicals
     .map((c) => getParameterPageByCanonical(c))
@@ -228,6 +242,13 @@ export default async function ParameterPage({
             {t("noBandsBody", { name: p.canonical })}
           </p>
         </section>
+      )}
+
+      {/* Unit conversion (Day 8) — only for parameters with an SI conversion. */}
+      {converterSamples.length > 0 && (
+        <div className="mt-8">
+          <UnitConverterCard canonical={p.canonical} samples={converterSamples} />
+        </div>
       )}
 
       <section className="mt-8">

@@ -476,7 +476,12 @@
     "noBandsTitle": "What does your {name} value mean?",
     "noBandsBody": "There is no widely-accepted set of value bands for this parameter. Compare your result with the reference range printed on your own report, and discuss it with your doctor.",
     "newToReports": "New to reading lab reports?",
-    "newToReportsLink": "Start with our guide to reading a blood test report"
+    "newToReportsLink": "Start with our guide to reading a blood test report",
+    "unitConverterTitle": "{name} in mg/dL and SI units",
+    "unitToggleTo": "Show in {unit}",
+    "unitShowing": "Showing values in {unit}. This is display only — your report's own value does not change.",
+    "unitColPrimary": "Value ({unit})",
+    "unitColSecondary": "Same value ({unit})"
   },
   "assistant": {
     "title": "Ask about your results",
