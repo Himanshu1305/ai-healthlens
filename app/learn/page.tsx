@@ -27,6 +27,18 @@ export default async function LearnHubPage() {
       </h1>
       <p className="mt-2 text-lg text-muted">{t("hubSubtitle")}</p>
 
+      {/* Day 8: report-mechanics cluster, featured at the top of the hub. */}
+      <Link
+        href="/learn/reading-your-report"
+        data-testid="learn-mechanics-link"
+        className="mt-8 block rounded-xl border border-hairline bg-surface p-5 hover:border-brand/50"
+      >
+        <span className="font-serif text-lg font-semibold text-ink">
+          {t("mechanicsCardTitle")}
+        </span>
+        <span className="mt-1 block text-sm text-muted">{t("mechanicsCardBody")}</span>
+      </Link>
+
       <div className="mt-10 space-y-10">
         {Object.values(CATEGORIES).map((cat) => {
           const articles = getArticlesByCategory(cat.slug);

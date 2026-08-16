@@ -4,6 +4,7 @@ import { publishedParameterPages, PANELS } from "@/content/parameters/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
+import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -69,6 +70,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Learn
   entries.push({ url: `${base}/learn`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  // Report-mechanics cluster (pillar + sub-pages).
+  for (const m of ALL_MECHANICS_PAGES) {
+    entries.push({
+      url:
+        `${base}/learn/reading-your-report` + (m.isPillar ? "" : `/${m.slug}`),
+      lastModified: m.lastReviewed ? new Date(m.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: m.isPillar ? 0.9 : 0.8,
+    });
+  }
   for (const slug of Object.keys(CATEGORIES)) {
     entries.push({ url: `${base}/learn/${slug}`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   }

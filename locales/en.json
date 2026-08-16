@@ -17,6 +17,7 @@
     "learn": "Learn",
     "allArticles": "All articles",
     "parameters": "Parameters",
+    "readingYourReport": "Reading your report",
     "pregnancyTests": "Pregnancy tests",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
@@ -38,6 +39,7 @@
     "linkAllArticles": "All articles",
     "linkParameters": "Parameters",
     "linkPanels": "Panels",
+    "linkReadingReport": "Reading your report",
     "linkPregnancy": "Pregnancy tests",
     "rightsReserved": "All rights reserved."
   },
@@ -422,7 +424,9 @@
     "ctaBody": "Upload your report to see these values explained for you.",
     "ctaButton": "Upload your report",
     "backToLearn": "All articles",
-    "emptyCategory": "Articles for this section are coming soon."
+    "emptyCategory": "Articles for this section are coming soon.",
+    "mechanicsCardTitle": "How to read a blood test report",
+    "mechanicsCardBody": "A plain-language guide to every column on your report — the reference interval, H and L flags, red values, the method column, and more."
   },
   "parameters": {
     "indexTitle": "Lab parameters explained",
@@ -482,6 +486,30 @@
     "unitShowing": "Showing values in {unit}. This is display only — your report's own value does not change.",
     "unitColPrimary": "Value ({unit})",
     "unitColSecondary": "Same value ({unit})"
+  },
+  "mechanics": {
+    "breadcrumbHome": "Home",
+    "breadcrumbLearn": "Learn",
+    "pillarShort": "Reading your report",
+    "backToPillar": "Back to reading your report",
+    "clusterTitle": "Understand each part of your report",
+    "faqTitle": "Frequently asked questions",
+    "sourcesTitle": "Sources",
+    "draftBanner": "Draft — pending review",
+    "lastReviewed": "Last reviewed: {date}",
+    "ctaTitle": "Ready to understand your own report?",
+    "ctaBody": "Upload your report to see each value explained in plain language.",
+    "ctaButton": "Upload your report",
+    "dummyReportAria": "An example lab report, for illustration only",
+    "dummyReportCaption": "Illustration only — not a real report or a real laboratory",
+    "dummyReportLabName": "Example Diagnostic Laboratory (illustration)",
+    "dummyReportTableCaption": "Example report showing the test, result, unit, reference interval, method and flag columns",
+    "calloutTest": "Test — the name of what was measured, one per row.",
+    "calloutResult": "Result — your measured value for that test.",
+    "calloutUnit": "Unit — the scale of the value, such as grams per decilitre.",
+    "calloutInterval": "Biological reference interval — the usual range for that lab.",
+    "calloutMethod": "Method — the technique the lab used to measure the test.",
+    "calloutFlag": "Flag — H for high or L for low, when the value is outside the range."
   },
   "assistant": {
     "title": "Ask about your results",

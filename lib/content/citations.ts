@@ -174,3 +174,26 @@ export const BANNED_DRUG_NAMES: string[] = [
   "allopurinol",
   "febuxostat",
 ];
+
+/**
+ * Real Indian laboratory brand names. The synthetic dummy report and the format
+ * guides (Phase 4/5) must never use a real lab's name or imply affiliation.
+ */
+export const BANNED_LAB_BRANDS: string[] = [
+  "Dr Lal",
+  "Dr. Lal",
+  "Lal PathLabs",
+  "Metropolis",
+  "Thyrocare",
+  "SRL",
+  "Apollo",
+  "Redcliffe",
+  "Agilus",
+  "Vijaya Diagnostic",
+  "Suburban Diagnostics",
+  "Neuberg",
+  "PathKind",
+  "Healthians",
+  "Tata 1mg",
+  "Max Lab",
+];

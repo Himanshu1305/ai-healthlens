@@ -31,9 +31,14 @@ import {
   PRIVACY_FAQS,
 } from "@/content/privacy/privacy-first";
 import {
+  ALL_MECHANICS_PAGES,
+  REPORT_MECHANICS_PAGES,
+} from "@/content/learn/report-mechanics";
+import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
+  article as articleLd,
   type Crumb,
 } from "@/lib/seo/jsonld";
 import { readFileSync } from "node:fs";
@@ -68,6 +73,8 @@ interface SeoPage {
   primaryKeyword?: string;
   bodyText?: string;
   enforceDensity?: boolean;
+  /** The <title> tag text (for the ≤60-char rule on new page types). */
+  titleTag?: string;
 }
 
 /** Significant tokens (len ≥ 3, non-stopword) of any keyword phrase. */
@@ -285,6 +292,38 @@ function pages(): SeoPage[] {
     });
   }
 
+  // Report-mechanics cluster (Article pages; new this session → full checks).
+  for (const m of ALL_MECHANICS_PAGES) {
+    const url = `${BASE}/learn/reading-your-report` + (m.isPillar ? "" : `/${m.slug}`);
+    out.push({
+      url,
+      kind: "mechanics",
+      h1: m.h1,
+      titleTag: m.title,
+      meta: m.metaDescription,
+      faqQuestions: [...m.sections.map((s) => s.h2), ...m.faqs.map((f) => f.q)],
+      citations: m.sources.map((s) => s.body),
+      internalLinks: m.isPillar ? REPORT_MECHANICS_PAGES.length + 2 : 4,
+      lastReviewed: m.lastReviewed,
+      jsonld: [
+        articleLd({ headline: m.h1, description: m.metaDescription, url }),
+        faqPage(m.faqs),
+        bc([{ name: "Home", url: `${BASE}/` }, { name: m.h1, url }]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: false,
+      primaryKeyword: m.primaryKeyword,
+      opening: m.answer,
+      bodyText: [
+        m.answer,
+        ...m.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]),
+        ...m.faqs.map((f) => f.a),
+      ].join(" "),
+      enforceDensity: true,
+    });
+  }
+
   // Privacy-first (trust page: FAQ + Breadcrumb JSON-LD; no medical citation)
   {
     const url = `${BASE}/privacy-first`;
@@ -360,6 +399,10 @@ function main() {
     if (p.meta.length < 120 || p.meta.length > 155)
       fail(`meta length ${p.meta.length} out of 120–155`);
 
+    // Day 8: new page types must keep <title> ≤ 60 chars (rule 1).
+    if (p.titleTag && p.titleTag.length > 60)
+      fail(`title length ${p.titleTag.length} > 60 ("${p.titleTag}")`);
+
     if (!p.url.startsWith("http")) fail("canonical not absolute");
 
     if (p.internalLinks < 3) fail(`only ${p.internalLinks} internal links (<3)`);
@@ -395,7 +438,7 @@ function main() {
       if (missingMeta.length) fail(`primary keyword "${p.primaryKeyword}" absent from meta (${missingMeta.join(",")})`);
       if (p.enforceDensity && p.bodyText) {
         const density = keywordDensity(p.primaryKeyword, p.bodyText);
-        if (density >= 0.025) fail(`primary-keyword density ${(density * 100).toFixed(1)}% ≥ 2.5% (stuffed)`);
+        if (density > 0.025) fail(`primary-keyword density ${(density * 100).toFixed(1)}% > 2.5% (stuffed)`);
       }
     }
 

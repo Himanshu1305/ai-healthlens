@@ -39,6 +39,7 @@ export function HeaderNav() {
 
   const learnMenu = [
     ...LEARN_LINKS,
+    { href: "/learn/reading-your-report", label: t("readingYourReport") },
     { href: "/pregnancy", label: t("pregnancyTests") },
     { href: "/learn", label: t("allArticles") },
   ];

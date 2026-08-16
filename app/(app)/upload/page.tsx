@@ -28,6 +28,13 @@ export default async function UploadPage() {
         </Link>
         .
       </p>
+      <p className="mt-2 text-xs text-muted" data-testid="upload-mechanics-link">
+        New to lab reports?{" "}
+        <Link href="/learn/reading-your-report" className="text-brand hover:underline">
+          Learn how to read a blood test report
+        </Link>
+        .
+      </p>
       <div className="mt-10">
         <MedicalDisclaimer variant="inline" />
       </div>

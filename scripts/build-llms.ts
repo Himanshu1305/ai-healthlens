@@ -10,6 +10,7 @@ import { brand } from "@/lib/brand";
 import { publishedParameterPages, PANELS, publishedParametersByPanel } from "@/content/parameters/data";
 import { PREGNANCY_TESTS, TRIMESTER_LABELS } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
+import { REPORT_MECHANICS_PILLAR, REPORT_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 
 function build(): string {
   const base = brand.deployedUrl;
@@ -61,6 +62,13 @@ function build(): string {
   L.push("## Learn (articles)");
   for (const a of getAllArticles()) {
     L.push(`- ${a.title}: ${base}/learn/${a.category}/${a.slug}`);
+  }
+  L.push("");
+
+  L.push("## Reading your report (how to read a lab report)");
+  L.push(`- ${REPORT_MECHANICS_PILLAR.title}: ${base}/learn/reading-your-report`);
+  for (const m of REPORT_MECHANICS_PAGES) {
+    L.push(`- ${m.title}: ${base}/learn/reading-your-report/${m.slug}`);
   }
   L.push("");
 

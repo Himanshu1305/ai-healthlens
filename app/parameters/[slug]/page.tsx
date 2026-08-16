@@ -145,6 +145,14 @@ export default async function ParameterPage({
         {p.title}
       </h1>
 
+      {/* New to reading lab reports? Link to the report-mechanics pillar. */}
+      <p className="mt-3 text-sm" data-testid="reading-report-link">
+        <span className="text-muted">{t("newToReports")} </span>
+        <Link href="/learn/reading-your-report" className="text-brand hover:underline">
+          {t("newToReportsLink")}
+        </Link>
+      </p>
+
       {/* In plain words (S2) — the single-sentence, jargon-free opener, always
           above the fold. */}
       {p.inPlainWords && (

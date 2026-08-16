@@ -10,6 +10,7 @@ import {
 import { PREGNANCY_TESTS, trimesterMetaDescription } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
+import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
 const root = process.cwd();
@@ -37,6 +38,7 @@ describe("phase 7 — sitemap", () => {
       1 + // /learn
       Object.keys(CATEGORIES).length +
       getAllArticles().length +
+      ALL_MECHANICS_PAGES.length + // Day 8: report-mechanics pillar + 7 sub-pages
       5; // legal
     expect(entries.length).toBe(expected);
   });
