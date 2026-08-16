@@ -22,6 +22,24 @@ const WHO_FERR: CitationRef = { body: "WHO", detail: "Serum ferritin concentrati
 const KDIGO: CitationRef = { body: "KDIGO", detail: "KDIGO CKD classification (GFR categories G1–G5)", year: "2012" };
 const ENDO_D: CitationRef = { body: "Endocrine Society", detail: "Evaluation, treatment and prevention of vitamin D deficiency", year: "2011" };
 
+/**
+ * Phase 3 — source-in-title. Only where a named body GENUINELY governs the
+ * parameter's thresholds (all of these bodies are already in each page's sources
+ * / band citations). Never fabricated authority.
+ */
+export const SOURCE_IN_TITLE: Record<string, { bodies: string[] }> = {
+  HbA1c: { bodies: ["ADA", "RSSDI"] },
+  "Fasting Glucose": { bodies: ["ADA"] },
+  "LDL Cholesterol": { bodies: ["NCEP ATP III"] },
+  "Total Cholesterol": { bodies: ["NCEP ATP III"] },
+  Triglycerides: { bodies: ["NCEP ATP III"] },
+  "HDL Cholesterol": { bodies: ["NCEP ATP III"] },
+  eGFR: { bodies: ["KDIGO"] },
+  Hemoglobin: { bodies: ["WHO"] },
+  Ferritin: { bodies: ["WHO"] },
+  "Vitamin D (25-OH)": { bodies: ["Endocrine Society", "ICMR"] },
+};
+
 export const VALUE_BANDS: Record<string, ValueBandSet[]> = {
   HbA1c: [
     {

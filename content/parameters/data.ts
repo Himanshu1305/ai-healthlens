@@ -20,7 +20,7 @@ import {
 import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 import { filterPublished } from "@/lib/publish";
-import { VALUE_BANDS } from "@/content/parameters/value-bands";
+import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 
 import cbc from "./facts/cbc.json";
 import lipidIron from "./facts/lipid-iron.json";
@@ -85,8 +85,11 @@ function clampMeta(s: string): string {
   return out;
 }
 
-function buildMeta(f: ParameterFact): string {
-  const base = `${f.canonical}: ${f.whatItIs} Normal ranges, what high and low may mean, and questions for your doctor.`;
+function buildMeta(f: ParameterFact, sit?: { bodies: string[] }): string {
+  // Phase 3: when a body governs the thresholds, name it in the meta too.
+  const base = sit
+    ? `${f.canonical}: ${f.whatItIs} ${sit.bodies.join(" and ")} thresholds, what high and low may mean, and questions for your doctor.`
+    : `${f.canonical}: ${f.whatItIs} Normal ranges, what high and low may mean, and questions for your doctor.`;
   let out = clampMeta(base);
   // Day 7: plain-language rewrites can shorten whatItIs; keep meta ≥120 chars
   // (verify-seo floor) by appending a stable clause when it comes out short.
@@ -229,7 +232,19 @@ function normSource(s: Source): Source {
 
 function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent {
   const panels: PanelKey[] = [f.panel, ...(f.extraPanels ?? [])];
-  const sources = [f.primarySource, ...(f.extraSources ?? [])].map(normSource);
+  const bandSets = f.valueBandSets ?? VALUE_BANDS[f.canonical];
+  // Phase 3: fold the distinct band-citation bodies into the page's Sources so
+  // every threshold shown on the page is named in the Sources section (T3), and
+  // so a source-in-title body is guaranteed to be listed.
+  const authored = [f.primarySource, ...(f.extraSources ?? [])].map(normSource);
+  const bandSources = (bandSets ?? [])
+    .flatMap((s) => s.bands.map((b) => normSource(b.source)))
+    .filter((bs) => !authored.some((a) => a.body === bs.body));
+  const seenBand = new Set<string>();
+  const dedupBand = bandSources.filter((bs) =>
+    seenBand.has(bs.body) ? false : (seenBand.add(bs.body), true),
+  );
+  const sources = [...authored, ...dedupBand];
   const primary = sources[0];
   const citation = `[${primary.body}${primary.year ? `, ${primary.year}` : ""}]`;
 
@@ -241,10 +256,13 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
   const { primaryKeyword, secondaryKeywords } = buildKeywordFields(f);
 
   // Phase 3: where a named body genuinely governs the thresholds, name it in the
-  // title, H1 and meta. Only where TRUE (opt-in per fact) — never fabricated.
-  const sit = f.sourceInTitle;
-  const title = sit
-    ? `${f.canonical} Normal Range — ${sit.bodies.join(" & ")} Thresholds`
+  // title, H1 and meta. Only where TRUE — from the fact or the SOURCE_IN_TITLE
+  // map, and always cross-checked against the page's actual sources below.
+  const sit = f.sourceInTitle ?? SOURCE_IN_TITLE[f.canonical];
+  const sitValid =
+    sit && sit.bodies.every((b) => sources.some((s) => s.body === b)) ? sit : undefined;
+  const title = sitValid
+    ? `${f.canonical} Normal Range — ${sitValid.bodies.join(" & ")} Thresholds`
     : `${f.canonical} — What It Means in Your ${sampleWord(f.sampleType)} Test`;
 
   return {
@@ -257,12 +275,12 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     unit: f.unit,
     layTerm: f.layTerm,
     title,
-    metaDescription: buildMeta(f),
+    metaDescription: buildMeta(f, sitValid),
     primaryKeyword,
     secondaryKeywords,
     publishEnv: f.publishEnv,
-    valueBandSets: f.valueBandSets ?? VALUE_BANDS[f.canonical],
-    sourceInTitle: f.sourceInTitle,
+    valueBandSets: bandSets,
+    sourceInTitle: sitValid,
     keywords: [
       `${f.layTerm}`,
       `${f.canonical} normal range`,
