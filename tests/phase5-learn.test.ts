@@ -11,8 +11,9 @@ import sitemap from "@/app/sitemap";
 const CITATION_RE = /\[[^\]]+,\s*\d{4}\]/;
 
 describe("learn articles — data", () => {
-  it("has the 5 launch articles with valid categories", () => {
-    expect(ARTICLES).toHaveLength(5);
+  it("has the launch articles plus the how-to-read-a-lab-report article, all with valid categories", () => {
+    // 5 Day-3 launch articles + the Day-8 "how to read a lab report" article.
+    expect(ARTICLES).toHaveLength(6);
     for (const a of ARTICLES) {
       expect(a.category in CATEGORIES).toBe(true);
     }

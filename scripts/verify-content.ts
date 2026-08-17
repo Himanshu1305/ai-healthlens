@@ -270,8 +270,15 @@ function scanCitationAdjacency(): Hit[] {
 }
 
 // --- Day 7 Plain-Language Standard (S1–S8), measurable enforcement. -----------
+// stripHtml inserts a sentence boundary at block/table element edges so that
+// data readouts (table cells, list items, headings) are NOT merged into run-on
+// prose "sentences" (lesson #20: scope the prose rule to prose). This only
+// SPLITS text into shorter fragments — a genuine long sentence inside a single
+// <p> is still fully checked; a table's cells can no longer masquerade as one.
 function stripHtml(html: string): string {
   return html
+    .replace(/<\/(p|h[1-6]|li|td|th|tr|caption|div|thead|tbody|table|ul|ol|dt|dd)>/gi, ". ")
+    .replace(/<br\s*\/?>/gi, ". ")
     .replace(/<[^>]+>/g, " ")
     .replace(/&[a-z]+;/gi, " ")
     .replace(/\s+/g, " ")
