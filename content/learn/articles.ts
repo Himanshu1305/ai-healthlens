@@ -788,6 +788,174 @@ export const ARTICLES: Article[] = [
 <p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
 `,
 },
+{
+  slug: "fasting-vs-after-food-blood-sugar-icmr-ada-ranges",
+  category: "understanding-results",
+  title: "Fasting vs After-Food Blood Sugar: ICMR and ADA Normal Ranges Compared",
+  description:
+    "Compare fasting and post-prandial blood sugar normal ranges from ICMR, RSSDI, and ADA. Understand what impaired fasting glucose means on your report.",
+  keywords: [
+    "fasting blood sugar normal range India",
+    "pp blood sugar normal range after food",
+    "fasting glucose normal range ICMR",
+    "random blood sugar normal range",
+    "blood sugar 2 hours after eating normal",
+    "impaired fasting glucose meaning",
+  ],
+  primaryKeyword: "fasting blood sugar normal range India",
+  secondaryKeywords: [
+    "pp blood sugar normal range after food",
+    "fasting glucose normal range ICMR",
+    "random blood sugar normal range",
+    "impaired fasting glucose meaning",
+    "blood sugar 2 hours after eating normal",
+  ],
+  reviewed: false,
+  publishedAt: "2026-08-18",
+  relatedParameters: ["Fasting Glucose", "HbA1c"],
+  content: `
+<p><strong>Fasting blood sugar measures your baseline glucose after 8 to 12 hours without food [ADA, 2024]. Post-prandial blood sugar measures glucose 2 hours after a meal [RSSDI, 2022]. Indian guidelines from ICMR and RSSDI align closely with ADA thresholds, with some adjustments for South Asian metabolism [RSSDI, 2022].</strong></p>
+
+<h2>What is the difference between fasting and post-prandial blood sugar?</h2>
+<p>Fasting blood sugar reflects your baseline glucose level. You fast for 8 to 12 hours before the test [ADA, 2024]. Drinking plain water during this time is allowed and encouraged [ADA, 2024].</p>
+<p>Post-prandial (PP) blood sugar measures how your body handles glucose after eating [RSSDI, 2022]. The test is done exactly 2 hours after the start of a meal [RSSDI, 2022]. It shows how efficiently your body clears glucose from the blood after food.</p>
+<p>Random blood sugar can be measured at any time, regardless of when you last ate [ADA, 2024]. It is used when other tests are not practical.</p>
+
+<div class="upload-cta-inline"><a href="/upload">See what your own blood sugar readings mean — upload your report free here</a></div>
+
+<h2>What are the normal blood sugar ranges — ICMR, RSSDI, and ADA compared?</h2>
+<p>The table below compares thresholds from the American Diabetes Association [ADA, 2024] and Indian guidelines from ICMR and RSSDI [ICMR, 2018; RSSDI, 2022]. Both mg/dL and mmol/L are shown.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Test</th>
+      <th>Normal</th>
+      <th>Impaired / Prediabetes</th>
+      <th>Diabetes threshold</th>
+      <th>ADA source</th>
+      <th>ICMR / RSSDI source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fasting Plasma Glucose (FPG)</td>
+      <td>Below 100 mg/dL (5.6 mmol/L)</td>
+      <td>100-125 mg/dL (5.6-6.9 mmol/L)</td>
+      <td>126 mg/dL (7.0 mmol/L) or above</td>
+      <td>ADA, 2024</td>
+      <td>ICMR, 2018; RSSDI, 2022</td>
+    </tr>
+    <tr>
+      <td>2-Hour Post-Prandial (2h-PP after 75g OGTT)</td>
+      <td>Below 140 mg/dL (7.8 mmol/L)</td>
+      <td>140-199 mg/dL (7.8-11.0 mmol/L)</td>
+      <td>200 mg/dL (11.1 mmol/L) or above</td>
+      <td>ADA, 2024</td>
+      <td>RSSDI, 2022</td>
+    </tr>
+    <tr>
+      <td>Random Plasma Glucose</td>
+      <td>Below 140 mg/dL (7.8 mmol/L)</td>
+      <td>Not used for prediabetes classification</td>
+      <td>200 mg/dL (11.1 mmol/L) or above with symptoms</td>
+      <td>ADA, 2024</td>
+      <td>ICMR, 2018</td>
+    </tr>
+  </tbody>
+</table>
+<p><em>Always compare your result against the reference range printed on your own lab report. Ranges may vary between labs [CLSI, C28-A3].</em></p>
+
+<h2>Why do Indian guidelines differ from international ones?</h2>
+<p>RSSDI notes that South Asians often develop metabolic changes at lower body weight than Western populations [RSSDI, 2022]. Traditional South Asian meals can cause higher post-meal glucose spikes [RSSDI, 2022].</p>
+<p>This is why post-prandial testing is particularly important in India. A fasting result alone may appear normal while the post-meal response is elevated [RSSDI, 2022]. Discuss both results with your doctor for a complete picture.</p>
+
+<h2>What does impaired fasting glucose mean on a lab report?</h2>
+<p>Impaired fasting glucose (IFG) is a label for fasting results above the normal range but below the diabetes threshold [ADA, 2024]. It is informational — not a diagnosis on its own.</p>
+<p>If your fasting result is any value from 100 to 115 mg/dL, it falls in the impaired fasting glucose range [ADA, 2024]. The full range runs from 100 to 125 mg/dL [ADA, 2024]. A result in this band is worth discussing with your doctor at your next visit.</p>
+
+<h2>How do you prepare for each blood sugar test?</h2>
+<p>Correct preparation ensures your reading reflects your body's actual state [CLSI, 2010]. The table below summarises what each test requires.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Test type</th>
+      <th>When to do it</th>
+      <th>Fasting required?</th>
+      <th>What it shows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Fasting glucose (FPG)</td>
+      <td>Morning, after overnight fast</td>
+      <td>Yes — 8 to 12 hours, water allowed</td>
+      <td>Baseline glucose level</td>
+    </tr>
+    <tr>
+      <td>Post-prandial glucose (2h-PP)</td>
+      <td>2 hours after the start of a meal</td>
+      <td>No — eat a normal meal first</td>
+      <td>How your body clears glucose after eating</td>
+    </tr>
+    <tr>
+      <td>Random glucose</td>
+      <td>Any time of day</td>
+      <td>No</td>
+      <td>Glucose at a single moment</td>
+    </tr>
+    <tr>
+      <td>HbA1c</td>
+      <td>Any time of day</td>
+      <td>No</td>
+      <td>Average glucose over the past 2 to 3 months</td>
+    </tr>
+    <tr>
+      <td>OGTT (Oral Glucose Tolerance Test)</td>
+      <td>Morning clinic visit</td>
+      <td>Yes — 8 hours before; glucose drink given at the lab</td>
+      <td>How your body handles a known glucose load over time</td>
+    </tr>
+  </tbody>
+</table>
+
+<h2>Why is a single reading different from a trend?</h2>
+<p>A single blood sugar reading shows glucose at one moment in time [ADA, 2024]. It can be affected by stress, poor sleep, or recent activity [RSSDI, 2022]. One reading alone does not tell the whole story.</p>
+<p>Tracking results across multiple tests shows how your glucose behaves over time [ADA, 2024]. Your doctor uses patterns to understand your glucose control [ADA, 2024; RSSDI, 2022].</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What is the fasting blood sugar normal range in India?</h3>
+<p>The normal fasting blood sugar range is below 100 mg/dL (5.6 mmol/L) [ICMR, 2018; RSSDI, 2022]. This aligns with ADA guidance [ADA, 2024].</p>
+
+<h3>What is the normal post-prandial blood sugar range after food?</h3>
+<p>A normal post-prandial reading is below 140 mg/dL (7.8 mmol/L) measured 2 hours after the start of a meal [ADA, 2024; RSSDI, 2022].</p>
+
+<h3>What does impaired fasting glucose mean on a lab test?</h3>
+<p>Impaired fasting glucose means your fasting level sits between 100 and 125 mg/dL [ADA, 2024]. It is above the normal range but below the diabetes threshold. It is informational — discuss it with your doctor.</p>
+
+<h3>Can I drink water before a fasting blood sugar test?</h3>
+<p>Yes. Drinking plain water is permitted and encouraged during an overnight fast [ADA, 2024]. Avoid any food, juice, tea, or coffee until after the blood draw.</p>
+
+<h3>What is a normal random blood sugar reading?</h3>
+<p>A normal random blood sugar is generally below 140 mg/dL (7.8 mmol/L) [ADA, 2024; ICMR, 2018]. A random reading of 200 mg/dL or above alongside symptoms is a threshold used by doctors [ADA, 2024].</p>
+
+<h3>Do I need both fasting and post-prandial tests?</h3>
+<p>Your doctor decides based on your situation. RSSDI recommends post-prandial testing alongside fasting for South Asian patients [RSSDI, 2022]. Ask your doctor which tests are right for you.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li>American Diabetes Association (ADA). Standards of Care in Diabetes, 2024.</li>
+  <li>Clinical and Laboratory Standards Institute (CLSI). Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory — Third Edition (C28-A3), 2010.</li>
+  <li>Indian Council of Medical Research (ICMR). Guidelines for Management of Type 2 Diabetes, 2018.</li>
+  <li>Research Society for the Study of Diabetes in India (RSSDI). Clinical Practice Recommendations for Management of Type 2 Diabetes, 2022.</li>
+  <li>World Health Organization (WHO). Definition and Diagnosis of Diabetes Mellitus and Intermediate Hyperglycaemia, 2006.</li>
+</ul>
+
+<p><em>Last reviewed: August 2026</em></p>
+<p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
+`,
+},
   {
     slug: "what-does-ldl-cholesterol-mean",
     category: "understanding-results",
