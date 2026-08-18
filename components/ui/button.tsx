@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 /**
- * shadcn/ui Button, retuned to the AI HealthLens palette (deep botanical green
+ * shadcn/ui Button, retuned to the ReadMyReport palette (deep botanical green
  * brand; NO default shadcn purple). Focus ring uses the brand accent.
  *
  * `buttonVariants` is exported so links can adopt button styling
