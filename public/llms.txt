@@ -216,6 +216,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 ## Learn (articles)
 - How to Read a Lab Report: What Every Column Means: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/how-to-read-a-lab-report
 - CBC Blood Test Abbreviations: What MCV, MCH, MCHC, RDW and Every Term Means: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/cbc-blood-test-abbreviations
+- HbA1c to Average Blood Sugar Conversion: Complete Chart and Formula: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/hba1c-to-average-blood-sugar-conversion
 - What does LDL cholesterol mean in your blood test?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-ldl-cholesterol-mean
 - Why is Vitamin D low in so many Indians?: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/why-is-vitamin-d-low-in-indians
 - Understanding your thyroid test (TSH): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-thyroid-test-tsh

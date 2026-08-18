@@ -470,6 +470,154 @@ export const ARTICLES: Article[] = [
 <p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
 `,
 },
+{
+  slug: "hba1c-to-average-blood-sugar-conversion",
+  category: "understanding-results",
+  title: "HbA1c to Average Blood Sugar Conversion: Complete Chart and Formula",
+  description:
+    "Convert your HbA1c to average blood sugar (mg/dL and mmol/L) with the ADA formula. Full conversion chart from 5.0% to 13.0%, plus ADA and RSSDI bands.",
+  keywords: [
+    "HbA1c to average blood sugar conversion",
+    "hba1c 6.5 eAG",
+    "convert hba1c to average sugar mg/dL",
+    "hba1c percentage chart",
+    "hba1c 5.7 means",
+    "hba1c 6.9 meaning",
+  ],
+  primaryKeyword: "HbA1c to average blood sugar conversion",
+  secondaryKeywords: [
+    "hba1c 6.5 eAG",
+    "convert hba1c to average sugar",
+    "hba1c percentage chart",
+    "hba1c 5.7 means",
+    "hba1c 6.9 meaning",
+    "hba1c normal range India",
+  ],
+  reviewed: false,
+  publishedAt: "2026-08-18",
+  relatedParameters: ["HbA1c", "Fasting Glucose"],
+  content: `
+<p><strong>An HbA1c to average blood sugar conversion translates your three-month glycated haemoglobin percentage into an estimated average glucose (eAG) level [ADA, 2008]. This calculation uses a standardised formula to show glucose concentrations in mg/dL or mmol/L [ADA, 2008].</strong></p>
+
+<h2>How do you convert HbA1c to average blood sugar?</h2>
+<p>Your laboratory report shows your HbA1c result as a percentage [ADA, 2008]. An estimated average glucose (eAG) level translates this percentage into daily blood sugar terms [ADA, 2008].</p>
+<p>The American Diabetes Association established this standard conversion formula [ADA, 2008]:</p>
+<p><strong>eAG (mg/dL) = 28.7 × HbA1c% − 46.7</strong></p>
+<p>To calculate average glucose in millimoles per litre, use this formula [ADA, 2008]:</p>
+<p><strong>eAG (mmol/L) = 1.59 × HbA1c% − 2.59</strong></p>
+<p>For example, an HbA1c of 6.5% converts to an eAG of 140 mg/dL or 7.8 mmol/L [ADA, 2008].</p>
+
+<div class="upload-cta-inline"><a href="/upload">See what your own HbA1c means — upload your report free here</a></div>
+
+<h2>What does the HbA1c to average blood sugar conversion chart show?</h2>
+<p>The table below shows estimated average glucose values for every HbA1c level from 5.0% to 13.0% in 0.5% steps [ADA, 2008]. Both mg/dL and mmol/L are shown so you can read your result in whichever unit your report uses.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>HbA1c (%)</th>
+      <th>eAG (mg/dL)</th>
+      <th>eAG (mmol/L)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>5.0%</td><td>97</td><td>5.4</td></tr>
+    <tr><td>5.5%</td><td>111</td><td>6.2</td></tr>
+    <tr><td>6.0%</td><td>125</td><td>6.9</td></tr>
+    <tr><td>6.5%</td><td>140</td><td>7.8</td></tr>
+    <tr><td>7.0%</td><td>154</td><td>8.5</td></tr>
+    <tr><td>7.5%</td><td>169</td><td>9.4</td></tr>
+    <tr><td>8.0%</td><td>183</td><td>10.2</td></tr>
+    <tr><td>8.5%</td><td>197</td><td>10.9</td></tr>
+    <tr><td>9.0%</td><td>212</td><td>11.8</td></tr>
+    <tr><td>9.5%</td><td>226</td><td>12.5</td></tr>
+    <tr><td>10.0%</td><td>240</td><td>13.3</td></tr>
+    <tr><td>10.5%</td><td>255</td><td>14.2</td></tr>
+    <tr><td>11.0%</td><td>269</td><td>14.9</td></tr>
+    <tr><td>11.5%</td><td>283</td><td>15.7</td></tr>
+    <tr><td>12.0%</td><td>298</td><td>16.5</td></tr>
+    <tr><td>12.5%</td><td>312</td><td>17.3</td></tr>
+    <tr><td>13.0%</td><td>326</td><td>18.1</td></tr>
+  </tbody>
+</table>
+<p><em>Formula: eAG (mg/dL) = 28.7 × HbA1c% − 46.7 [ADA, 2008]. To convert mg/dL to mmol/L, divide by 18.018.</em></p>
+
+<h2>What does an HbA1c result in the prediabetes range mean?</h2>
+<p>An HbA1c between 5.7% and 6.4% indicates prediabetes under ADA guidelines [ADA, 2024]. RSSDI uses the same threshold for Indian adults [RSSDI, 2022].</p>
+<p>If your result is 5.7%, 5.8%, or 5.9%, your estimated average sugar sits between 117 mg/dL and 123 mg/dL [ADA, 2008]. These values fall at the lower end of the prediabetes range.</p>
+<p>If your result is 6.0%, 6.1%, 6.2%, 6.3%, or 6.4%, your average sugar ranges from 125 mg/dL to 137 mg/dL [ADA, 2008]. These values sit in the upper part of the prediabetes range. An HbA1c in this band is worth discussing with your doctor.</p>
+
+<h2>How do ADA and RSSDI classify HbA1c thresholds?</h2>
+<p>Both the American Diabetes Association and the Research Society for the Study of Diabetes in India publish aligned classification thresholds [ADA, 2024; RSSDI, 2022].</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Category</th>
+      <th>HbA1c range</th>
+      <th>ADA source</th>
+      <th>RSSDI source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Normal</td>
+      <td>Below 5.7%</td>
+      <td>ADA, 2024</td>
+      <td>RSSDI, 2022</td>
+    </tr>
+    <tr>
+      <td>Prediabetes</td>
+      <td>5.7% to 6.4%</td>
+      <td>ADA, 2024</td>
+      <td>RSSDI, 2022</td>
+    </tr>
+    <tr>
+      <td>Diabetes threshold</td>
+      <td>6.5% and above</td>
+      <td>ADA, 2024</td>
+      <td>RSSDI, 2022</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>An HbA1c of 6.9% equals an estimated average glucose of 151 mg/dL [ADA, 2008]. This falls above the diabetes threshold in both guidelines [ADA, 2024; RSSDI, 2022]. A result in this range is worth discussing with your doctor alongside your fasting and post-meal glucose readings.</p>
+
+<h2>What is the difference between HbA1c and fasting blood sugar?</h2>
+<p>Fasting blood sugar measures glucose at a single moment in time. HbA1c reflects average glucose across the preceding two to three months [ADA, 2024; ICMR, 2023]. Both tests give different but complementary information. Your doctor may use both together to get a fuller picture.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What does an HbA1c of 6.5% convert to in average blood sugar?</h3>
+<p>An HbA1c of 6.5% equals an estimated average glucose of 140 mg/dL or 7.8 mmol/L [ADA, 2008]. This sits at the diabetes threshold under ADA and RSSDI guidelines [ADA, 2024; RSSDI, 2022].</p>
+
+<h3>What does an HbA1c of 5.7% mean on a report?</h3>
+<p>An HbA1c of 5.7% marks the lower boundary of the prediabetes range [ADA, 2024]. It corresponds to an estimated average glucose of 117 mg/dL [ADA, 2008]. It is worth discussing with your doctor at your next visit.</p>
+
+<h3>What does an HbA1c of 6.9% mean?</h3>
+<p>An HbA1c of 6.9% reflects an estimated average glucose of 151 mg/dL [ADA, 2008]. This value sits above the diabetes threshold under both ADA [ADA, 2024] and RSSDI guidelines [RSSDI, 2022]. Discuss this result with your doctor.</p>
+
+<h3>How often does HbA1c reflect average glucose changes?</h3>
+<p>HbA1c reflects average blood glucose levels over the preceding two to three months [ADA, 2024; ICMR, 2023]. A test done today reflects how your blood sugar has behaved since roughly the same time last quarter.</p>
+
+<h3>Can fasting blood sugar replace an HbA1c test?</h3>
+<p>No — they measure different things. Fasting blood sugar captures one moment; HbA1c captures the average over 90 days [ADA, 2024; ICMR, 2023]. Doctors often use both together for a complete picture.</p>
+
+<h3>Why do Indian labs sometimes use different HbA1c thresholds?</h3>
+<p>Most Indian labs follow RSSDI or ADA thresholds, which are aligned [RSSDI, 2022; ADA, 2024]. Always compare your result against the range printed on your own report — lab methods and population calibrations vary [CLSI, C28-A3].</p>
+
+<h2>Sources</h2>
+<ul>
+  <li>American Diabetes Association (ADA). Translating the A1C Assay Into Estimated Average Glucose Values, 2008.</li>
+  <li>American Diabetes Association (ADA). Standards of Care in Diabetes, 2024.</li>
+  <li>Indian Council of Medical Research (ICMR). Guidelines for Management of Type 2 Diabetes, 2023.</li>
+  <li>Research Society for the Study of Diabetes in India (RSSDI). Clinical Practice Recommendations for Management of Type 2 Diabetes, 2022.</li>
+  <li>Clinical and Laboratory Standards Institute (CLSI). Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory — Third Edition (C28-A3).</li>
+</ul>
+
+<p><em>Last reviewed: August 2026</em></p>
+<p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
+`,
+},
   {
     slug: "what-does-ldl-cholesterol-mean",
     category: "understanding-results",
