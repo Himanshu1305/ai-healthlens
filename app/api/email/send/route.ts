@@ -65,7 +65,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Rate limited" }, { status: 429 });
   }
 
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? brand.url;
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
   const merged: Record<string, unknown> = {
     ...(data ?? {}),
     brand: brand.name, // brand always from lib/brand

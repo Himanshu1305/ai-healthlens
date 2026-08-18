@@ -8,7 +8,7 @@ describe("smoke", () => {
   });
 
   it("resolves the @/ alias and brand identity", () => {
-    expect(brand.name).toBe("AI HealthLens");
-    expect(brand.codename).toBe("aihealthlens");
+    expect(brand.name).toBe("ReadMyReport");
+    expect(brand.codename).toBe("readmyreport");
   });
 });
