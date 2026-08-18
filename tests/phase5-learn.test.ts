@@ -14,8 +14,9 @@ describe("learn articles — data", () => {
   it("has the launch articles plus the how-to-read-a-lab-report article, all with valid categories", () => {
     // 5 Day-3 launch articles + the Day-8 "how to read a lab report" article
     // + the "CBC blood test abbreviations" article (Article 2 of 10)
-    // + the "HbA1c to average blood sugar conversion" article (Article 3 of 10).
-    expect(ARTICLES).toHaveLength(8);
+    // + the "HbA1c to average blood sugar conversion" article (Article 3 of 10)
+    // + the "why blood test results vary" article (Article 4 of 10).
+    expect(ARTICLES).toHaveLength(9);
     for (const a of ARTICLES) {
       expect(a.category in CATEGORIES).toBe(true);
     }

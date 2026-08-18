@@ -618,6 +618,176 @@ export const ARTICLES: Article[] = [
 <p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
 `,
 },
+{
+  slug: "why-blood-test-results-vary-between-tests",
+  category: "understanding-results",
+  title: "Why Your Blood Test Results Change: Same Lab, Different Numbers",
+  description:
+    "Why do blood test results vary? Biological variation, timing, hydration, exercise, and lab equipment all shift the numbers. See which tests are stable.",
+  keywords: [
+    "why blood test results vary between tests",
+    "blood test results different every time",
+    "lab result fluctuation reasons",
+    "why did my blood test change",
+    "same test different results",
+  ],
+  primaryKeyword: "why blood test results vary between tests",
+  secondaryKeywords: [
+    "blood test results different every time",
+    "lab result fluctuation reasons",
+    "why did my blood test change",
+    "same test different results",
+    "reference change value explained",
+  ],
+  reviewed: false,
+  publishedAt: "2026-08-18",
+  relatedParameters: ["Hemoglobin", "ALT (SGPT)", "TSH", "Fasting Glucose", "Total Cholesterol"],
+  content: `
+<p><strong>Blood test results can differ between tests for several everyday reasons [CLSI, 2010]. Your body has normal biological variation, and labs use different equipment [CLSI, 2010]. Factors like hydration, exercise, and timing also shift the numbers [CLSI, 2010]. A small change in your numbers does not always mean your health has changed.</strong></p>
+
+<h2>Why do blood test results differ between labs?</h2>
+<p>Different laboratories use different testing machines, chemical reagents, and calibration standards [CLSI, 2010]. These equipment differences produce slightly different numbers even from the same blood sample.</p>
+<p>For example, your fasting glucose might read 92 mg/dL at one lab and 97 mg/dL at another [ADA, 2024]. Both values fall inside the healthy reference interval [ADA, 2024]. The difference comes from equipment calibration, not from a change in your health.</p>
+<p>This is why the Clinical and Laboratory Standards Institute gives clear advice [CLSI, C28-A3]. Compare your result against the reference interval printed on your own report, not a range from a different lab [CLSI, C28-A3].</p>
+
+<div class="upload-cta-inline"><a href="/upload">See how your results compare — upload your report free here</a></div>
+
+<h2>What is biological variation and why does it matter?</h2>
+<p>Your body experiences continuous natural shifts throughout the day [CLSI, 2010]. This is called within-person biological variation. It happens even when nothing is wrong with your health.</p>
+<p>For example, total cholesterol naturally fluctuates by up to 10 mg/dL across normal weeks [Australian Prescriber, 2019]. A move from 190 mg/dL to 200 mg/dL may reflect normal internal variance rather than a real change [Australian Prescriber, 2019].</p>
+<p>Pathology experts use a metric called the Reference Change Value (RCV) to decide whether a shift is meaningful [CLSI, 2010]. The RCV sets the minimum change needed to represent a real clinical difference rather than normal noise [CLSI, 2010]. Minor changes below the RCV threshold are expected and do not indicate a problem [CLSI, 2010].</p>
+
+<h2>Which daily habits and timing factors shift blood test results?</h2>
+<p>Simple daily activities can alter your lab results significantly [Australian Prescriber, 2019]. The table below shows the most common pre-analytical factors — conditions before your sample is taken — that explain why results vary.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Test</th>
+      <th>What affects it</th>
+      <th>How much it can shift</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/parameters/alt-sgpt">ALT / AST</a></td>
+      <td>Intense exercise in the 48 hours before; alcohol</td>
+      <td>Up to 3x above the upper limit after heavy exercise</td>
+      <td>Australian Prescriber, 2019</td>
+    </tr>
+    <tr>
+      <td>CK / Creatinine kinase</td>
+      <td>Strenuous exercise; muscle injury</td>
+      <td>Can rise 10-20x after extreme exertion</td>
+      <td>Australian Prescriber, 2019</td>
+    </tr>
+    <tr>
+      <td><a href="/parameters/tsh">TSH</a></td>
+      <td>Time of day (peaks overnight); biotin supplements</td>
+      <td>TSH can vary 50% across the day; biotin can falsely suppress TSH</td>
+      <td>FDA, 2017; Journal of Clinical Endocrinology, 2016</td>
+    </tr>
+    <tr>
+      <td><a href="/parameters/fasting-glucose">Fasting glucose</a></td>
+      <td>Fasting status; stress; recent illness</td>
+      <td>A non-fasting sample can read 20-30 mg/dL higher</td>
+      <td>ADA, 2024</td>
+    </tr>
+    <tr>
+      <td><a href="/parameters/hemoglobin">Haemoglobin</a></td>
+      <td>Hydration; posture during blood draw</td>
+      <td>Dehydration can raise Hb by 0.5-1.0 g/dL</td>
+      <td>WHO, 2011</td>
+    </tr>
+    <tr>
+      <td>Total Cholesterol / LDL</td>
+      <td>Fasting status; recent high-fat meal; posture</td>
+      <td>Non-fasting LDL can read 10-20 mg/dL higher</td>
+      <td>Australian Prescriber, 2019</td>
+    </tr>
+    <tr>
+      <td>Cortisol / Testosterone</td>
+      <td>Time of day (circadian rhythm)</td>
+      <td>Cortisol is highest at 8 AM and can be 50% lower by afternoon</td>
+      <td>Journal of Clinical Endocrinology, 2016</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>The FDA issued a specific safety warning about biotin supplements in 2017 [FDA, 2017]. High-dose biotin — found in many hair and nail supplements — can distort thyroid panel and cardiac biomarker readings. The FDA recommends telling your doctor if you take biotin before any lab test [FDA, 2017].</p>
+
+<h2>Which blood tests are most and least stable?</h2>
+<p>Some tests give consistent results regardless of preparation. Others are highly sensitive to the conditions before the draw [CLSI, 2010]. The table below compares stable and variable tests.</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>More stable tests</th>
+      <th>More variable tests</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>HbA1c (reflects 90-day average)</td>
+      <td>Fasting glucose (affected by fasting status, stress, illness)</td>
+    </tr>
+    <tr>
+      <td>Creatinine (stable day to day in healthy adults)</td>
+      <td>ALT / AST (affected by exercise, alcohol, medication)</td>
+    </tr>
+    <tr>
+      <td>Sodium / Potassium (tightly regulated by kidneys)</td>
+      <td>TSH (varies by time of day and biotin supplements)</td>
+    </tr>
+    <tr>
+      <td>HbA1c</td>
+      <td>Cortisol / Testosterone (strong circadian pattern)</td>
+    </tr>
+    <tr>
+      <td>Thyroid antibodies (Anti-TPO)</td>
+      <td>Triglycerides (highly sensitive to recent meals)</td>
+    </tr>
+  </tbody>
+</table>
+<p><em>Source: CLSI, 2010; Australian Prescriber, 2019.</em></p>
+
+<h2>What questions should you ask your doctor about a changed result?</h2>
+<p>When a result looks different from your last test, a few specific questions help clarify whether it is meaningful. Your doctor can tell you whether the change exceeds the Reference Change Value for that test [CLSI, 2010]. They can also review whether any pre-analytical factors — timing, exercise, supplements — might explain the shift [Australian Prescriber, 2019].</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Why are blood test results different every time?</h3>
+<p>Results vary due to normal biological shifts, hydration levels, timing, diet, exercise, and minor differences between lab machines [CLSI, 2010]. A small change does not always mean your health has changed.</p>
+
+<h3>Can biotin affect blood test results?</h3>
+<p>Yes. High-dose biotin supplements can interfere with immunoassay tests, particularly thyroid and hormone panels [FDA, 2017]. Tell your doctor if you take biotin before any lab test.</p>
+
+<h3>How much can blood test results normally fluctuate?</h3>
+<p>It depends on the test. Cholesterol can naturally shift by up to 10 mg/dL week to week [Australian Prescriber, 2019]. The Reference Change Value for each test defines what shift is clinically meaningful [CLSI, 2010].</p>
+
+<h3>Does time of day change blood test results?</h3>
+<p>Yes, for some tests. Cortisol, TSH, and testosterone follow daily rhythms and peak at specific times [Journal of Clinical Endocrinology, 2016]. This is why some tests specify a morning draw time.</p>
+
+<h3>Why do different labs give different reference ranges?</h3>
+<p>Labs set reference intervals based on their specific machines, reagents, and population data [CLSI, 2010]. Always compare your result against the range printed on your own report — not a range from a different lab.</p>
+
+<h3>Should I be worried if my result changed since last time?</h3>
+<p>Not automatically. Check whether the change exceeds the Reference Change Value for that test [CLSI, 2010]. Small changes within normal variation are expected. Bring both results to your doctor and ask whether the difference is clinically meaningful.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li>American Diabetes Association (ADA). Standards of Care in Diabetes, 2024.</li>
+  <li>Australian Prescriber. Understanding Laboratory Test Variability, 2019.</li>
+  <li>Clinical and Laboratory Standards Institute (CLSI). Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory — Third Edition (C28-A3), 2010.</li>
+  <li>Journal of Clinical Endocrinology and Metabolism. Circadian Rhythms and Endocrine Testing Guidelines, 2016.</li>
+  <li>U.S. Food and Drug Administration (FDA). Safety Communication: Biotin Interference with Lab Tests, 2017.</li>
+  <li>World Health Organization (WHO). Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity. Geneva, 2011.</li>
+</ul>
+
+<p><em>Last reviewed: August 2026</em></p>
+<p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
+`,
+},
   {
     slug: "what-does-ldl-cholesterol-mean",
     category: "understanding-results",
