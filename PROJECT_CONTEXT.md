@@ -578,6 +578,36 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **Rebrand AI HealthLens → ReadMyReport: DONE & DEPLOYED (2026-08-18).**
+  `lib/brand.ts` is the single source of truth (name `ReadMyReport`, tagline,
+  `productionUrl` https://readmyreport.com, `stagingUrl` the workers.dev URL,
+  `deployedUrl` getter = `NEXT_PUBLIC_APP_URL || stagingUrl`, emails on
+  `readmyreport.com`). Pages/components/emails/locales already read from brand +
+  `{brand}` interpolation, so no user-visible string hardcodes the old name
+  (final sweep: only test negative-assertion guards remain). Full sweep green
+  (lint · tsc · vitest 1071 · verify:pii 22/22+canary · verify:content 0/0 ·
+  verify:seo 198 · verify:rls 7/7 · Playwright 207 incl. `e2e/rebrand.spec.ts`
+  at 390+1280 and site-coverage 0 orphans · build) and **deployed to production**
+  (`NEXT_PUBLIC_PUBLISH_ENV=production`). Live-verified on
+  aihealthlens.usdvisionai.workers.dev: `<title>ReadMyReport</title>`, no old
+  brand on `/` or `/login`, llms.txt `# ReadMyReport` (148 prod-gated params),
+  PSA 404 / hba1c 200. Worker name in `wrangler.toml` + historical `*_REPORT.md`
+  + `prompts/*.md` intentionally keep the old name (internal identifiers).
+
+  **Rebrand backlog (tracked, for when readmyreport.com DNS is live):**
+  1. Update `NEXT_PUBLIC_APP_URL` in `wrangler.toml [vars]` to
+     `https://readmyreport.com` once DNS propagates.
+  2. Run `wrangler secret put NEXT_PUBLIC_APP_URL` with `https://readmyreport.com`.
+  3. Update article CTA hrefs from the staging URL to `readmyreport.com/upload`
+     (see the BACKLOG comment above `ARTICLES` in `content/learn/articles.ts`).
+  4. Add readmyreport.com to the Resend dashboard and verify the domain.
+  5. Update Google OAuth authorized redirect URIs to add
+     `https://readmyreport.com/auth/callback`.
+  6. Update Supabase Auth → URL Configuration to add readmyreport.com as a
+     redirect URL.
+  7. Re-run `cf:deploy` after DNS propagation.
+  8. Submit `https://readmyreport.com/sitemap.xml` to Google Search Console.
+
 - **Day 8 DONE:** publish gating (`NEXT_PUBLIC_PUBLISH_ENV`), exact-value bands
   for 10 params (rest → honest fallback), unit conversion display, source-in-title
   + 4 new citation bodies, the report-mechanics cluster (pillar + 7) + 4 format
