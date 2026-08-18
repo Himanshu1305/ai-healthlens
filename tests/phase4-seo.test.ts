@@ -73,7 +73,8 @@ describe("robots", () => {
 describe("llms.txt", () => {
   it("exists with the expected content", () => {
     const txt = readFileSync(join(process.cwd(), "public", "llms.txt"), "utf8");
-    expect(txt).toContain("AI HealthLens");
+    expect(txt).toContain("ReadMyReport");
+    expect(txt).not.toContain("AI HealthLens");
     expect(txt).toContain("informational only");
     expect(txt).toContain("## Allowed");
     expect(txt).toContain("## Disallowed");

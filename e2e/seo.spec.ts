@@ -24,7 +24,8 @@ test.describe("SEO routes", () => {
     const res = await request.get("/llms.txt");
     expect(res.status()).toBe(200);
     const body = await res.text();
-    expect(body).toContain("AI HealthLens");
+    expect(body).toContain("ReadMyReport");
+    expect(body).not.toContain("AI HealthLens");
   });
 
   test("login page is noindex", async ({ page }) => {

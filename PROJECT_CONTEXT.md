@@ -1,4 +1,10 @@
-# PROJECT_CONTEXT.md — AI HealthLens
+# PROJECT_CONTEXT.md — ReadMyReport
+
+> **Rebrand to ReadMyReport completed 2026-08-18.** Production domain:
+> readmyreport.com (DNS pending). Staging:
+> aihealthlens.usdvisionai.workers.dev. Use `brand.deployedUrl` for all URL
+> generation. `lib/brand.ts` is the single source of truth for the name/URLs.
+> (Formerly "AI HealthLens".)
 
 > **Standing rules.** Read this before any diagnosis, or any prompt that touches
 > documented architecture. Update it after every session and after every
@@ -6,7 +12,7 @@
 
 ## Product summary
 
-AI HealthLens helps people **understand their lab reports** without a medical
+ReadMyReport helps people **understand their lab reports** without a medical
 degree: it reads a report, checks each value against the lab's own reference
 range, and returns a plain-language explanation plus questions to bring to a
 doctor. It is **informational only — not diagnosis**. Identity never reaches the

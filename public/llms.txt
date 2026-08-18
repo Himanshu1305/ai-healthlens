@@ -1,5 +1,5 @@
-# AI HealthLens
-AI HealthLens helps people understand their lab reports in plain language: it reads a report, checks each value against the reference range printed on that report, and explains it. This site is informational only — not medical advice.
+# ReadMyReport
+ReadMyReport helps people understand their lab reports in plain language: it reads a report, checks each value against the reference range printed on that report, and explains it. This site is informational only — not medical advice.
 
 ## Allowed
 All public content: /, /learn/*, /parameters/*, /parameters/panels/*, /pregnancy/*, /privacy-first, /how-it-works, /pricing, /security, /legal/*

@@ -23,8 +23,8 @@ export async function send({ to, subject, html, template }: SendArgs): Promise<S
   }
   try {
     const resend = new Resend(key);
-    // Placeholder sending domain; brand name from lib/brand (never hardcoded).
-    const from = `${brand.name} <noreply@aihealthlens.com>`;
+    // Sender identity comes from lib/brand (single source of truth; never hardcoded).
+    const from = brand.emailSender;
     const { error } = await resend.emails.send({ from, to, subject, html });
     if (error) {
       console.error(`[email] failed template=${template} domain=${recipientDomain(to)}`);

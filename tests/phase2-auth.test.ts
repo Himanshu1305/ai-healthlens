@@ -116,7 +116,7 @@ describe("reset password actions", () => {
 describe("password-reset email template", () => {
   it("does NOT contain the medical disclaimer (security email)", () => {
     const { html, subject } = passwordReset.render({
-      brand: "AI HealthLens",
+      brand: "ReadMyReport",
       appUrl: "https://app.example.com",
       resetUrl: "https://app.example.com/reset-password/callback?code=x",
       name: "Sam",

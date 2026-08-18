@@ -26,6 +26,10 @@ export interface Article {
   content: string; // full article as an HTML string
 }
 
+// BACKLOG: Update article CTA links and href="/upload" references to
+// https://readmyreport.com/upload once DNS is live and
+// NEXT_PUBLIC_APP_URL is updated in wrangler.toml.
+// Tracked: "Update article CTA links to production domain"
 export const ARTICLES: Article[] = [
 {
   slug: "how-to-read-a-lab-report",
