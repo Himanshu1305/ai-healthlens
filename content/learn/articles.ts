@@ -242,6 +242,234 @@ export const ARTICLES: Article[] = [
 <p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
 `,
 },
+{
+  slug: "cbc-blood-test-abbreviations",
+  category: "understanding-results",
+  title: "CBC Blood Test Abbreviations: What MCV, MCH, MCHC, RDW and Every Term Means",
+  description:
+    "A plain-language guide to every CBC blood test abbreviation — MCV, MCH, MCHC, RDW, WBC, platelets and more — with what each means and its reference range.",
+  keywords: [
+    "CBC abbreviations meaning",
+    "MCV blood test meaning",
+    "MCH normal range",
+    "MCHC low meaning",
+    "RDW CV normal range",
+    "CBC full form list",
+  ],
+  primaryKeyword: "CBC abbreviations meaning",
+  secondaryKeywords: [
+    "MCV blood test meaning",
+    "MCH normal range",
+    "MCHC low meaning",
+    "RDW CV normal range",
+    "CBC full form list",
+    "complete blood count abbreviations",
+  ],
+  reviewed: false,
+  publishedAt: "2026-08-18",
+  relatedParameters: [
+    "Hemoglobin",
+    "WBC",
+    "Platelets",
+    "MCV",
+    "MCH",
+    "MCHC",
+    "RDW",
+    "Neutrophils",
+    "Lymphocytes",
+  ],
+  content: `
+<p><strong>A Complete Blood Count (CBC) uses standardised abbreviations to report red blood cells, white blood cells, and platelets. MCV, MCH, MCHC, and RDW describe the size and haemoglobin content of your red cells. WBC subtype percentages show how your immune system is distributed. Every number on your report sits next to the lab's own reference range for comparison.</strong></p>
+
+<h2>What is a Complete Blood Count (CBC) report?</h2>
+<p>A CBC measures the main cellular components in your blood. Laboratories use standardised international abbreviations to shorten complex medical terms [CLSI, 2010]. These abbreviations fall into three groups: red blood cell measurements, white blood cell measurements, and platelet measurements. Your printed report shows your measured value alongside the lab's reference interval for each one.</p>
+
+<figure>
+  <svg viewBox="0 0 600 150" xmlns="http://www.w3.org/2000/svg" role="img"
+    aria-label="Diagram showing three groups of CBC measurements: red blood cells (Hb, RBC, HCT, MCV, MCH, MCHC, RDW), white blood cells (WBC, Neutrophils, Lymphocytes, Monocytes, Eosinophils, Basophils), and platelets (PLT, MPV). Every abbreviation is listed in full in the table below.">
+    <rect x="0" y="0" width="600" height="150" fill="#FAF7F2" rx="8"/>
+    <rect x="10" y="10" width="180" height="130" fill="#EAF4EE" rx="6"/>
+    <text x="100" y="80" text-anchor="middle" font-weight="bold" font-size="14" fill="#1C2B3A">Red Blood Cells</text>
+    <rect x="210" y="10" width="180" height="130" fill="#EAF4EE" rx="6"/>
+    <text x="300" y="80" text-anchor="middle" font-weight="bold" font-size="14" fill="#1C2B3A">White Blood Cells</text>
+    <rect x="410" y="10" width="180" height="130" fill="#EAF4EE" rx="6"/>
+    <text x="500" y="80" text-anchor="middle" font-weight="bold" font-size="14" fill="#1C2B3A">Platelets</text>
+  </svg>
+  <figcaption>The three groups of measurements on a CBC report.</figcaption>
+</figure>
+
+<h2>What does every CBC abbreviation mean?</h2>
+<p>The table below lists every common CBC abbreviation, its full name, the unit used, and the typical adult reference interval. Always compare your result against the range printed on your own report — ranges vary between labs based on equipment and method [CLSI, 2010].</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Abbreviation</th>
+      <th>Full name</th>
+      <th>Unit</th>
+      <th>Typical adult range</th>
+      <th>Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><a href="/parameters/hemoglobin">Hb / Haemoglobin</a></td>
+      <td>Haemoglobin</td>
+      <td>g/dL</td>
+      <td>Men: 13.0–17.0 · Women: 12.0–15.0</td>
+      <td>WHO, 2011</td>
+    </tr>
+    <tr>
+      <td>RBC</td>
+      <td>Red Blood Cell count</td>
+      <td>million/µL</td>
+      <td>Men: 4.5–5.9 · Women: 4.0–5.2</td>
+      <td>CLSI, 2010</td>
+    </tr>
+    <tr>
+      <td>HCT / PCV</td>
+      <td>Haematocrit / Packed Cell Volume</td>
+      <td>%</td>
+      <td>Men: 40–52 · Women: 36–48</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td><a href="/parameters/mcv">MCV</a></td>
+      <td>Mean Corpuscular Volume</td>
+      <td>fL</td>
+      <td>80–100 fL</td>
+      <td>WHO, 2011</td>
+    </tr>
+    <tr>
+      <td>MCH</td>
+      <td>Mean Corpuscular Haemoglobin</td>
+      <td>pg</td>
+      <td>27–33 pg</td>
+      <td>CLSI, 2010</td>
+    </tr>
+    <tr>
+      <td>MCHC</td>
+      <td>Mean Corpuscular Haemoglobin Concentration</td>
+      <td>g/dL</td>
+      <td>31.5–36.0 g/dL</td>
+      <td>CLSI, 2010</td>
+    </tr>
+    <tr>
+      <td>RDW-CV</td>
+      <td>Red cell Distribution Width — Coefficient of Variation</td>
+      <td>%</td>
+      <td>11.5–14.5%</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td>RDW-SD</td>
+      <td>Red cell Distribution Width — Standard Deviation</td>
+      <td>fL</td>
+      <td>35–56 fL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td><a href="/parameters/wbc">WBC</a></td>
+      <td>White Blood Cell count (total)</td>
+      <td>thousand/µL</td>
+      <td>4.0–11.0 thousand/µL</td>
+      <td>CLSI, 2010</td>
+    </tr>
+    <tr>
+      <td>Neutrophils</td>
+      <td>Neutrophils (% or absolute)</td>
+      <td>% or thousand/µL</td>
+      <td>40–75% · 1.8–7.7 thousand/µL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td>Lymphocytes</td>
+      <td>Lymphocytes (% or absolute)</td>
+      <td>% or thousand/µL</td>
+      <td>20–45% · 1.0–4.8 thousand/µL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td>Monocytes</td>
+      <td>Monocytes (% or absolute)</td>
+      <td>% or thousand/µL</td>
+      <td>2–10% · 0.2–1.0 thousand/µL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td>Eosinophils</td>
+      <td>Eosinophils (% or absolute)</td>
+      <td>% or thousand/µL</td>
+      <td>1–6% · 0.02–0.5 thousand/µL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td>Basophils</td>
+      <td>Basophils (% or absolute)</td>
+      <td>% or thousand/µL</td>
+      <td>0–1% · 0.0–0.1 thousand/µL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+    <tr>
+      <td><a href="/parameters/platelets">PLT / Platelets</a></td>
+      <td>Platelet count</td>
+      <td>thousand/µL</td>
+      <td>150–400 thousand/µL</td>
+      <td>WHO, 2011</td>
+    </tr>
+    <tr>
+      <td>MPV</td>
+      <td>Mean Platelet Volume</td>
+      <td>fL</td>
+      <td>7.5–12.5 fL</td>
+      <td>British Journal of Haematology, 2017</td>
+    </tr>
+  </tbody>
+</table>
+
+<div class="upload-cta-inline"><a href="/upload">Analyse your own CBC report — upload it free here</a></div>
+
+<h2>What do red blood cell indices like MCV, MCH, and MCHC mean?</h2>
+<p>Red blood cell indices describe the physical size and haemoglobin content of your red cells. MCV measures the average size of each red cell [WHO, 2011]. A low MCV means cells are smaller than usual. A high MCV means they are larger than usual.</p>
+<p>MCH measures the average weight of haemoglobin inside each cell [CLSI, 2010]. MCHC measures how concentrated haemoglobin is relative to the cell volume [CLSI, 2010]. RDW measures how much the sizes vary across your red cells [British Journal of Haematology, 2017].</p>
+
+<h2>What does the white blood cell differential mean?</h2>
+<p>The WBC differential breaks your total white cell count into five subtypes. Each subtype plays a different role in your immune system. Neutrophils and lymphocytes are the two largest groups [British Journal of Haematology, 2017]. Monocytes, eosinophils, and basophils make up smaller fractions.</p>
+<p>Your report may show these as percentages or as absolute numbers per microlitre. Both are normal ways to report the same information [CLSI, 2010].</p>
+
+<h2>What do platelet measurements mean?</h2>
+<p>Platelets are the cell fragments that help your blood clot after an injury. The platelet count (PLT) measures how many platelets are in your blood [WHO, 2011]. The mean platelet volume (MPV) measures their average size. Larger platelets are usually newer and more active [British Journal of Haematology, 2017].</p>
+
+<h2>Frequently asked questions</h2>
+<h3>What does MCV stand for on a blood test?</h3>
+<p>MCV stands for Mean Corpuscular Volume. It measures the average physical size of your red blood cells in femtoliters (fL) [WHO, 2011]. The typical adult range is 80–100 fL.</p>
+
+<h3>What does a low MCHC mean on a CBC?</h3>
+<p>MCHC stands for Mean Corpuscular Haemoglobin Concentration. A lower value means haemoglobin is less concentrated inside your red blood cells [CLSI, 2010]. It is worth discussing with your doctor alongside your other red cell indices.</p>
+
+<h3>What is the difference between RDW-CV and RDW-SD?</h3>
+<p>Both measure how much your red cells vary in size. RDW-CV expresses this as a percentage [British Journal of Haematology, 2017]. RDW-SD expresses it as an absolute measurement in femtoliters. Most labs report one or both.</p>
+
+<h3>What does HCT or PCV mean on a CBC?</h3>
+<p>HCT stands for Haematocrit. PCV stands for Packed Cell Volume. Both measure the percentage of your total blood volume made up of red blood cells [British Journal of Haematology, 2017]. The terms are interchangeable.</p>
+
+<h3>Why are white blood cell results shown as percentages and numbers?</h3>
+<p>Percentages show the relative proportion of each white cell type out of the total count [CLSI, 2010]. Absolute counts show the exact number of cells per microlitre. Both are valid and your lab may show one or both formats.</p>
+
+<h3>Why does my CBC reference range differ from what I see online?</h3>
+<p>Reference ranges depend on the specific testing machine and reagents used by each laboratory [CLSI, 2010]. Online ranges are general estimates. Always compare your result against the range printed on your own report.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li>British Journal of Haematology. Guidelines for the Laboratory Investigation of Complete Blood Count, 2017.</li>
+  <li>Clinical and Laboratory Standards Institute (CLSI). Hematology and Hemostasis (blood clotting) Standard Guidelines, 2010.</li>
+  <li>World Health Organization (WHO). Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity. Geneva, 2011.</li>
+</ul>
+
+<p><em>Last reviewed: August 2026</em></p>
+<p>Upload your report to ReadMyReport.com to see what your own numbers mean.</p>
+`,
+},
   {
     slug: "what-does-ldl-cholesterol-mean",
     category: "understanding-results",

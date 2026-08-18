@@ -50,7 +50,9 @@ describe("interlinking — edge", () => {
     expect(links.length).toBeGreaterThanOrEqual(1);
   });
   it("a parameter with no related articles → empty, but still has a parameter page", () => {
-    expect(getArticlesForParameter("Hemoglobin", "low")).toEqual([]);
-    expect(getParameterPageUrl("Hemoglobin")).toBe("/parameters/hemoglobin");
+    // Creatinine is not referenced by any article's relatedParameters
+    // (Hemoglobin now links to the CBC-abbreviations article).
+    expect(getArticlesForParameter("Creatinine", "low")).toEqual([]);
+    expect(getParameterPageUrl("Creatinine")).toBe("/parameters/creatinine");
   });
 });

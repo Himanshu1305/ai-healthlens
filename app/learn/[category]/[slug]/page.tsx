@@ -39,7 +39,7 @@ export async function generateMetadata({
 }
 
 const CONTENT_CLASSES =
-  "mt-8 text-ink [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:mt-5 [&_h3]:font-semibold [&_h3]:text-ink [&_p]:mt-3 [&_p]:leading-relaxed [&_p]:text-muted [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:text-muted [&_li]:mt-1 [&_strong]:font-semibold [&_strong]:text-ink";
+  "mt-8 text-ink [&_h2]:mt-8 [&_h2]:font-serif [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-ink [&_h3]:mt-5 [&_h3]:font-semibold [&_h3]:text-ink [&_p]:mt-3 [&_p]:leading-relaxed [&_p]:text-muted [&_ul]:mt-3 [&_ul]:list-disc [&_ul]:pl-5 [&_ul]:text-muted [&_li]:mt-1 [&_strong]:font-semibold [&_strong]:text-ink [&_a]:text-brand [&_a]:underline [&_figure]:my-6 [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-full [&_figcaption]:mt-2 [&_figcaption]:text-sm [&_figcaption]:text-muted [&_table]:my-4 [&_table]:block [&_table]:w-full [&_table]:overflow-x-auto [&_table]:text-sm [&_th]:p-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-ink [&_td]:border-t [&_td]:border-hairline [&_td]:p-2 [&_td]:align-top [&_td]:text-muted";
 
 export default async function ArticlePage({
   params,
