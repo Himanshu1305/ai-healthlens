@@ -44,7 +44,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ skipped: true, status: report.status });
   }
 
-  void runPipeline(reportId, {
+  const pipeline = runPipeline(reportId, {
     // Fire-and-forget post-completion emails (never affects the pipeline result).
     onComplete: (supabase, report, info) =>
       sendCompletionEmails(supabase, report, info.matches),
@@ -52,5 +52,23 @@ export async function POST(request: NextRequest) {
     console.error(`[process] pipeline error report=${reportId}: ${(err as Error)?.message}`),
   );
 
+  // Cloudflare Workers CANCEL any promise still pending once the response is
+  // returned — a bare fire-and-forget never runs on the Worker, so the report
+  // would sit at 'queued' forever (exactly the reported symptom). Register the
+  // pipeline with waitUntil so the runtime keeps it alive after we respond. In
+  // Node / next dev / unit tests there is no Cloudflare context and the event
+  // loop keeps the promise running, so the guard is a harmless no-op there.
+  await keepAlive(pipeline);
+
   return NextResponse.json({ status: "processing" }, { status: 202 });
+}
+
+/** Keep a post-response promise alive on Cloudflare Workers via waitUntil. */
+async function keepAlive(promise: Promise<unknown>): Promise<void> {
+  try {
+    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
+    getCloudflareContext().ctx.waitUntil(promise);
+  } catch {
+    // Not running on Workers (local Node / dev / tests) — nothing to keep alive.
+  }
 }

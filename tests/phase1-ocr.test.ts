@@ -62,11 +62,15 @@ describe("parseCredentials — negative", () => {
       /client_email/i,
     );
   });
-  it("makeDocAiClient throws when GOOGLE_APPLICATION_CREDENTIALS_JSON missing", () => {
+  it("makeDocAiClient rejects when GOOGLE_APPLICATION_CREDENTIALS_JSON missing", async () => {
+    // makeDocAiClient is async (it lazy-imports the Workers-incompatible
+    // @google-cloud/documentai client), so a missing-credentials failure
+    // surfaces as a rejected promise, not a synchronous throw. Credentials are
+    // still validated before the dynamic import runs.
     const saved = process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON;
     delete process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON;
     try {
-      expect(() => makeDocAiClient()).toThrow(/service account|empty|required/i);
+      await expect(makeDocAiClient()).rejects.toThrow(/service account|empty|required/i);
     } finally {
       if (saved !== undefined)
         process.env.GOOGLE_APPLICATION_CREDENTIALS_JSON = saved;

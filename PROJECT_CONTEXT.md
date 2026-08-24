@@ -504,6 +504,38 @@ _Day 8 exact values, units, report mechanics & publish gating (2026-08-16):_
     length is driven by immutable range data. Check the authored prose fields + the
     rendered lede; exclude the range/factors FAQ answers, or the verifier can never
     reach 0 without editing frozen range numbers.
+22. **A top-level import of a Workers-incompatible Node package breaks the whole
+    route's handler under OpenNext ("handlerNN is not a function").** The deployed
+    `POST /api/reports/process` 500'd with `TypeError: handler32 is not a function`
+    and reports stayed stuck at `queued`. The export shape was already correct
+    (direct `export async function POST`); the real cause was **`lib/pipeline/ocr.ts`
+    value-importing `@google-cloud/documentai` at the top level**. That heavy gRPC
+    client is pulled into the route's module-evaluation graph (route → `runPipeline`
+    → `runOcr` → ocr.ts), and it cannot initialise on the Workers runtime, so the
+    bundled route module fails to evaluate and its `POST` export resolves to
+    `undefined` → OpenNext's generated `handlerNN` is not a function. The sibling
+    `/api/reports` route worked precisely because it never imports the pipeline.
+    **Fix:** make it a **type-only** import (`import type { … }`, erased at compile
+    time) and **lazy-load the client with `await import("@google-cloud/documentai")`
+    inside `makeDocAiClient()`** so the package only loads at real OCR-call time,
+    never in the route's eval graph. Also pass **`fallback: true`** to the client:
+    gRPC does not run on Workers, so the REST/HTTP transport is required. Lesson:
+    when a single route 500s with "handlerNN is not a function" but its export is a
+    plain named function, suspect a Workers-hostile package pulled in *transitively*
+    at module top level — defer it behind a dynamic `import()`. Guarded by
+    `tests/process-route.test.ts` (asserts POST is a named async export AND that
+    ocr.ts has no top-level value import of the package).
+23. **Document AI sync `processDocument` caps at 15 pages/shard on this processor
+    version.** After the handler32 fix the pipeline runs and OCR is attempted, but a
+    real 18-page report fails at the OCR stage: first `PAGE_LIMIT_EXCEEDED` ("15 got
+    18, try imageless mode → limit 30"), and with **`imagelessMode: true`** added
+    (correct anyway — we only consume text/tables/form-fields, never page images) it
+    gets past that gate but then hits "**this processor version only supports up to
+    15 pages per document shard … use the batch prediction API**". So sync OCR of
+    >15-page docs is blocked by the processor version itself, independent of the
+    handler32 bug. Reaching `complete` for such reports needs `batchProcessDocuments`
+    (async, GCS in/out) or client-side PDF sharding into ≤15-page chunks — tracked
+    as an open item. ≤15-page reports process fine via sync.
 
 ## Runbook
 
@@ -577,6 +609,21 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 404s on Workers (lesson #21).
 
 ## Open items
+
+- **Process-route `handler32` bundling bug: FIXED & DEPLOYED (2026-08-24).**
+  `POST /api/reports/process` was 500ing on the Worker with "handler32 is not a
+  function" (pipeline never started; reports stuck at `queued`). Root cause was a
+  top-level value import of `@google-cloud/documentai` in `lib/pipeline/ocr.ts`
+  (see lesson #22), NOT the export shape. Fixed via type-only import + lazy
+  `import()` in `makeDocAiClient()` + `fallback: true` (REST transport). Proven:
+  route now returns 202, the pipeline starts, and OCR is actually attempted.
+- **OCR for >15-page reports is blocked by the Document AI sync page limit
+  (open).** The configured processor version caps sync `processDocument` at 15
+  pages/shard, so an 18-page report fails at OCR even with `imagelessMode: true`
+  (lesson #23). Follow-up: switch OCR to `batchProcessDocuments` (async, needs a
+  GCS in/out bucket) OR split the PDF into ≤15-page shards client-side and merge
+  the `OcrResult`s. Until then, only ≤15-page reports complete. The specific test
+  report `3f63f5f9-…` (18 pages) fails `failure_stage='ocr'` for this reason.
 
 - **Rebrand AI HealthLens → ReadMyReport: DONE & DEPLOYED (2026-08-18).**
   `lib/brand.ts` is the single source of truth (name `ReadMyReport`, tagline,

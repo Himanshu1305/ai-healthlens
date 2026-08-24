@@ -14,8 +14,15 @@
  * stores an encrypted snapshot of the raw text for a bounded reproducibility
  * window.
  */
-import { DocumentProcessorServiceClient } from "@google-cloud/documentai";
-import type { protos } from "@google-cloud/documentai";
+// IMPORTANT: `@google-cloud/documentai` is a heavy Node gRPC client that is NOT
+// compatible with the Cloudflare Workers runtime, and a *value* (top-level)
+// import of it pulls the whole package into the module-evaluation graph of any
+// route that transitively imports this file (e.g. /api/reports/process via
+// runPipeline → runOcr). Under OpenNext that breaks the route bundle and the
+// handler export resolves to undefined at runtime ("handlerNN is not a
+// function"). Keep this a TYPE-ONLY import (erased at compile time) and load
+// the client lazily inside makeDocAiClient(). See PROJECT_CONTEXT lesson.
+import type { DocumentProcessorServiceClient, protos } from "@google-cloud/documentai";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { encrypt } from "@/lib/crypto/fields";
 import type {
@@ -85,8 +92,16 @@ function processorName(): string {
   return `projects/${project}/locations/${location}/processors/${processor}`;
 }
 
-/** Build a client using the in-memory credentials (never a key file path). */
-export function makeDocAiClient(): DocumentProcessorServiceClient {
+/**
+ * Build a client using the in-memory credentials (never a key file path).
+ *
+ * ASYNC + lazy `import()`: the `@google-cloud/documentai` package is only pulled
+ * in here, at actual OCR-call time, so it never enters the top-level evaluation
+ * graph of the route module (which would break OpenNext/Workers bundling — see
+ * the top-of-file note). Credentials are still validated synchronously first so
+ * a misconfiguration rejects before the dynamic import runs.
+ */
+export async function makeDocAiClient(): Promise<DocumentProcessorServiceClient> {
   const creds = getCredentials();
   const location = process.env.DOCAI_PROCESSOR_LOCATION ?? "us";
   // Regional endpoint: non-"us" processors require a location-scoped apiEndpoint.
@@ -94,6 +109,7 @@ export function makeDocAiClient(): DocumentProcessorServiceClient {
     location === "us"
       ? "us-documentai.googleapis.com"
       : `${location}-documentai.googleapis.com`;
+  const { DocumentProcessorServiceClient } = await import("@google-cloud/documentai");
   return new DocumentProcessorServiceClient({
     credentials: {
       client_email: creds.client_email,
@@ -101,6 +117,8 @@ export function makeDocAiClient(): DocumentProcessorServiceClient {
     },
     projectId: creds.project_id ?? process.env.GOOGLE_CLOUD_PROJECT_ID,
     apiEndpoint,
+    // gRPC does not run on the Workers runtime — force the REST/HTTP transport.
+    fallback: true,
   });
 }
 
@@ -214,7 +232,7 @@ export interface RunOcrParams {
 export async function runOcr(params: RunOcrParams): Promise<OcrResult> {
   const { fileBuffer, mimeType, reportId } = params;
   const name = processorName();
-  const client = params.client ?? makeDocAiClient();
+  const client = params.client ?? (await makeDocAiClient());
 
   try {
     const [result] = await client.processDocument({
@@ -223,6 +241,10 @@ export async function runOcr(params: RunOcrParams): Promise<OcrResult> {
         content: fileBuffer.toString("base64"),
         mimeType,
       },
+      // Imageless mode: we only consume text/tables/form-fields/tokens (never
+      // page image bytes), and it raises the synchronous page limit from 15 to
+      // 30 — real multi-page lab reports (e.g. 18 pages) exceed the default.
+      imagelessMode: true,
     });
     const doc = result.document;
     if (!doc) {
