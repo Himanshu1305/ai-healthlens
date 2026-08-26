@@ -79,6 +79,35 @@ const FLAGGED = new Set([
   "critical_high",
 ]);
 
+/**
+ * Batch 2, Phase 4 — clinical reading order for the Lipid group. Within the
+ * lipid panel, parameters are shown most-clinically-actionable first (LDL, HDL,
+ * Triglycerides, …) rather than in report first-appearance order. Matched by
+ * canonical name; anything not listed keeps its first-appearance order after the
+ * ordered set (via a stable sort with an Infinity key).
+ */
+export const LIPID_CLINICAL_ORDER: string[] = [
+  "LDL Cholesterol",
+  "HDL Cholesterol",
+  "Triglycerides",
+  "Total Cholesterol",
+  "Non-HDL Cholesterol",
+  "VLDL Cholesterol",
+  "TC/HDL Ratio",
+  "Lipoprotein(a)",
+  "Apolipoprotein B",
+  "Apolipoprotein A1",
+  "ApoB/ApoA1 Ratio",
+];
+const LIPID_ORDER_INDEX = new Map(LIPID_CLINICAL_ORDER.map((n, i) => [n, i]));
+
+/** Sort key placing known lipid params in clinical order, others left as-is. */
+function lipidOrderKey(canonical: string): number {
+  return LIPID_ORDER_INDEX.has(canonical)
+    ? LIPID_ORDER_INDEX.get(canonical)!
+    : Number.POSITIVE_INFINITY;
+}
+
 export type CellTone = "good" | "warn" | "critical" | "muted";
 
 /** Cell tone from a flag. RED is reserved for critical only. */
@@ -205,8 +234,14 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
   }
   const groups: CompareGroup[] = groupOrder.map((key) => {
     const groupRows = grouped.get(key)!;
-    const expanded = groupRows.some((r) => r.anyFlagged);
-    return { key, label: panelLabel(key), rows: groupRows, expanded };
+    // Phase 4: within the Lipid group, present parameters in clinical order
+    // (LDL first). Stable sort keeps non-lipid/unknown rows in their original
+    // first-appearance order; other groups are unaffected.
+    const orderedRows = [...groupRows].sort(
+      (a, b) => lipidOrderKey(a.canonical) - lipidOrderKey(b.canonical),
+    );
+    const expanded = orderedRows.some((r) => r.anyFlagged);
+    return { key, label: panelLabel(key), rows: orderedRows, expanded };
   });
 
   return { columns, groups, enough, reportCount: reports.length };

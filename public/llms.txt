@@ -47,12 +47,12 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Reticulocyte Count: http://localhost:3000/parameters/reticulocyte-count
 - Nucleated RBC: http://localhost:3000/parameters/nucleated-rbc
 ### Lipid Profile
-- Total Cholesterol: http://localhost:3000/parameters/total-cholesterol
 - LDL Cholesterol: http://localhost:3000/parameters/ldl-cholesterol
 - HDL Cholesterol: http://localhost:3000/parameters/hdl-cholesterol
-- VLDL Cholesterol: http://localhost:3000/parameters/vldl-cholesterol
 - Triglycerides: http://localhost:3000/parameters/triglycerides
+- Total Cholesterol: http://localhost:3000/parameters/total-cholesterol
 - Non-HDL Cholesterol: http://localhost:3000/parameters/non-hdl-cholesterol
+- VLDL Cholesterol: http://localhost:3000/parameters/vldl-cholesterol
 - TC/HDL Ratio: http://localhost:3000/parameters/tc-hdl-ratio
 - Lipoprotein(a): http://localhost:3000/parameters/lipoprotein-a
 - Apolipoprotein B: http://localhost:3000/parameters/apolipoprotein-b

@@ -1,41 +1,5 @@
 [
   {
-    "canonical": "Total Cholesterol",
-    "panel": "lipid",
-    "unit": "mg/dL",
-    "sampleType": "blood",
-    "aka": ["TC", "Serum Cholesterol", "Cholesterol Total", "Blood Cholesterol"],
-    "layTerm": "total cholesterol test",
-    "inPlainWords": "Total cholesterol adds up all the cholesterol your blood is carrying at one time.",
-    "whatItIs": "This sums the cholesterol carried inside every lipoprotein particle (fat-and-protein bundles) travelling in your sample. It rolls the harmful and protective carriers into a single figure.",
-    "whyTested": "Your doctor uses it to get a first sense of your heart risk. It is a routine part of a lipid (blood fats) check.",
-    "hasIndiaRange": false,
-    "rangeIndia": "",
-    "rangeGlobal": "Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL",
-    "primarySource": {
-      "body": "NCEP ATP III",
-      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
-      "year": "2002"
-    },
-    "extraSources": [
-      {
-        "body": "AHA/ACC",
-        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
-        "year": "2018"
-      }
-    ],
-    "highMeans": "A higher value means more cholesterol is moving through your blood. This can point to a raised heart risk and is worth discussing with your doctor.",
-    "lowMeans": "A lower value often reflects a healthy balance of blood fats. Very low levels are occasionally linked to other health matters worth checking.",
-    "factors": [
-      "Saturated and trans fat in food",
-      "Family history",
-      "Physical activity level",
-      "Thyroid function",
-      "Age and sex"
-    ],
-    "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern."
-  },
-  {
     "canonical": "LDL Cholesterol",
     "panel": "lipid",
     "unit": "mg/dL",
@@ -108,36 +72,6 @@
     "indiaContext": "Studies find Indians often have lower HDL on average than European groups. This may add to heart risk on its own, apart from LDL."
   },
   {
-    "canonical": "VLDL Cholesterol",
-    "panel": "lipid",
-    "unit": "mg/dL",
-    "sampleType": "blood",
-    "aka": ["VLDL-C", "VLDL", "Very Low-Density Lipoprotein Cholesterol", "VLDL Chol"],
-    "layTerm": "triglyceride-rich cholesterol",
-    "inPlainWords": "VLDL is a cholesterol particle that mainly carries fat around your blood for energy.",
-    "whatItIs": "VLDL Cholesterol is the cholesterol carried by very low-density particles. These particles mainly move triglycerides, a type of blood fat, around your body.",
-    "whyTested": "Your doctor uses it to gauge how many fat-carrying particles are in your blood. It adds detail to your overall lipid (blood fats) picture.",
-    "hasIndiaRange": false,
-    "rangeIndia": "",
-    "rangeGlobal": "Normal: 2–30 mg/dL (commonly estimated as triglycerides ÷ 5)",
-    "primarySource": {
-      "body": "NCEP ATP III",
-      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
-      "year": "2002"
-    },
-    "extraSources": [],
-    "highMeans": "A higher VLDL usually reflects more fat-carrying particles in your blood. This can go with metabolic issues and raised heart risk, worth discussing with your doctor.",
-    "lowMeans": "A lower VLDL generally reflects lower fat (triglyceride) levels in your blood. This is usually a reassuring sign.",
-    "factors": [
-      "Carbohydrate and sugar intake",
-      "Alcohol intake",
-      "Insulin resistance and diabetes",
-      "Body weight",
-      "Family history"
-    ],
-    "indiaContext": ""
-  },
-  {
     "canonical": "Triglycerides",
     "panel": "lipid",
     "unit": "mg/dL",
@@ -174,6 +108,42 @@
     "indiaContext": "High-carbohydrate meals are common in some Indian diets and can raise triglycerides. High triglycerides often appear together with low HDL in South Asians."
   },
   {
+    "canonical": "Total Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["TC", "Serum Cholesterol", "Cholesterol Total", "Blood Cholesterol"],
+    "layTerm": "total cholesterol test",
+    "inPlainWords": "Total cholesterol adds up all the cholesterol your blood is carrying at one time.",
+    "whatItIs": "This sums the cholesterol carried inside every lipoprotein particle (fat-and-protein bundles) travelling in your sample. It rolls the harmful and protective carriers into a single figure.",
+    "whyTested": "Your doctor uses it to get a first sense of your heart risk. It is a routine part of a lipid (blood fats) check.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [
+      {
+        "body": "AHA/ACC",
+        "detail": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "A higher value means more cholesterol is moving through your blood. This can point to a raised heart risk and is worth discussing with your doctor.",
+    "lowMeans": "A lower value often reflects a healthy balance of blood fats. Very low levels are occasionally linked to other health matters worth checking.",
+    "factors": [
+      "Saturated and trans fat in food",
+      "Family history",
+      "Physical activity level",
+      "Thyroid function",
+      "Age and sex"
+    ],
+    "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern."
+  },
+  {
     "canonical": "Non-HDL Cholesterol",
     "panel": "lipid",
     "unit": "mg/dL",
@@ -205,6 +175,36 @@
       "Metabolic syndrome",
       "Diet quality",
       "Physical inactivity",
+      "Family history"
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "VLDL Cholesterol",
+    "panel": "lipid",
+    "unit": "mg/dL",
+    "sampleType": "blood",
+    "aka": ["VLDL-C", "VLDL", "Very Low-Density Lipoprotein Cholesterol", "VLDL Chol"],
+    "layTerm": "triglyceride-rich cholesterol",
+    "inPlainWords": "VLDL is a cholesterol particle that mainly carries fat around your blood for energy.",
+    "whatItIs": "VLDL Cholesterol is the cholesterol carried by very low-density particles. These particles mainly move triglycerides, a type of blood fat, around your body.",
+    "whyTested": "Your doctor uses it to gauge how many fat-carrying particles are in your blood. It adds detail to your overall lipid (blood fats) picture.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal: 2–30 mg/dL (commonly estimated as triglycerides ÷ 5)",
+    "primarySource": {
+      "body": "NCEP ATP III",
+      "detail": "Third Report of the National Cholesterol Education Program Expert Panel on Detection, Evaluation, and Treatment of High Blood Cholesterol in Adults",
+      "year": "2002"
+    },
+    "extraSources": [],
+    "highMeans": "A higher VLDL usually reflects more fat-carrying particles in your blood. This can go with metabolic issues and raised heart risk, worth discussing with your doctor.",
+    "lowMeans": "A lower VLDL generally reflects lower fat (triglyceride) levels in your blood. This is usually a reassuring sign.",
+    "factors": [
+      "Carbohydrate and sugar intake",
+      "Alcohol intake",
+      "Insulin resistance and diabetes",
+      "Body weight",
       "Family history"
     ],
     "indiaContext": ""
