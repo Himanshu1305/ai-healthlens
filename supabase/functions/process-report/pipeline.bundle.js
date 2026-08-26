@@ -425,6 +425,22 @@ function num(v) {
   const n = typeof v === "number" ? v : Number.parseFloat(String(v));
   return Number.isFinite(n) ? n : null;
 }
+function flagFromBounds(value, refLow, refHigh, criticalLow = null, criticalHigh = null) {
+  if (value === null || !Number.isFinite(value)) return "unparsed";
+  const hasLow = refLow !== null && Number.isFinite(refLow);
+  const hasHigh = refHigh !== null && Number.isFinite(refHigh);
+  if (!hasLow && !hasHigh) return "unparsed";
+  if ((refLow ?? 0) === 0 && (refHigh ?? 0) === 0) return "unparsed";
+  const lo = hasLow ? refLow : Math.min(value, refHigh);
+  const hi = hasHigh ? refHigh : Math.max(value, refLow);
+  return computeFlag(
+    value,
+    lo,
+    hi,
+    criticalLow ?? void 0,
+    criticalHigh ?? void 0
+  );
+}
 function pickRange(ranges, region) {
   if (!ranges.length) return null;
   const order = region === "IN" ? ["icmr", "who", "us", "printed_range"] : ["who", "us", "icmr", "printed_range"];
@@ -529,7 +545,7 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
         criticalLow: null,
         criticalHigh: null,
         refSource: printedLow !== null || printedHigh !== null ? "printed_range" : "none",
-        flag: "unparsed",
+        flag: flagFromBounds(printedValue, printedLow, printedHigh),
         matchMethod: "unmatched"
       });
       continue;
@@ -568,12 +584,12 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
       refHigh = null;
       refSource = "none";
     }
-    const flag = computeFlag(
-      canonicalValue ?? Number.NaN,
-      refLow ?? Number.NaN,
-      refHigh ?? Number.NaN,
-      criticalLow ?? void 0,
-      criticalHigh ?? void 0
+    const flag = flagFromBounds(
+      canonicalValue,
+      refLow,
+      refHigh,
+      criticalLow,
+      criticalHigh
     );
     matches.push({
       ...row,

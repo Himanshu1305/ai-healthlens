@@ -36,6 +36,54 @@ function num(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
+/**
+ * Compute a flag from a numeric value and a (possibly one-sided) reference range.
+ *
+ * THE PRODUCT PRINCIPLE: the lab's own printed range is the authoritative
+ * comparison. A flag MUST be computed whenever the value is numeric AND at least
+ * one usable bound exists — dictionary matching is enrichment, NEVER a
+ * precondition for flagging.
+ *
+ * This wrapper reimplements NONE of the threshold/borderline/critical logic — the
+ * FROZEN `computeFlag` does all comparison. It only (a) decides whether a usable
+ * range exists and (b) adapts a one-sided range so `computeFlag` (which requires
+ * two finite bounds) can consume it, by filling the absent bound with a finite
+ * sentinel the value can never fall outside of. That sentinel only makes the
+ * absent side un-triggerable; the printed side is evaluated by `computeFlag`
+ * exactly as authored, borderline margins and all.
+ *
+ * `unparsed` is reserved for exactly two cases:
+ *   1. the value is not a finite number, or
+ *   2. no usable range exists — both bounds null, OR the `0/0` parsing artefact.
+ */
+export function flagFromBounds(
+  value: number | null,
+  refLow: number | null,
+  refHigh: number | null,
+  criticalLow: number | null = null,
+  criticalHigh: number | null = null,
+): Flag {
+  if (value === null || !Number.isFinite(value)) return "unparsed";
+  const hasLow = refLow !== null && Number.isFinite(refLow);
+  const hasHigh = refHigh !== null && Number.isFinite(refHigh);
+  // No usable range at all → cannot compare against anything.
+  if (!hasLow && !hasHigh) return "unparsed";
+  // The `0/0` parsing artefact (both bounds zero) is not a real range — a lower
+  // and upper bound of zero can never bracket a lab value meaningfully.
+  if ((refLow ?? 0) === 0 && (refHigh ?? 0) === 0) return "unparsed";
+  // Fill an absent bound with a finite value the reading can never be outside of,
+  // so `computeFlag` evaluates ONLY the bound the lab actually printed.
+  const lo = hasLow ? (refLow as number) : Math.min(value, refHigh as number);
+  const hi = hasHigh ? (refHigh as number) : Math.max(value, refLow as number);
+  return computeFlag(
+    value,
+    lo,
+    hi,
+    criticalLow ?? undefined,
+    criticalHigh ?? undefined,
+  );
+}
+
 interface DictParam {
   id: string;
   canonicalName: string; // display_name
@@ -194,7 +242,10 @@ export async function canonicalizeRows(
       : null;
 
     if (!paramId) {
-      // Unmatched: keep the raw name + the lab's own printed range; no trusted flag.
+      // Unmatched: keep the raw name + the lab's own printed range. The flag is
+      // STILL computed from that printed range — dictionary matching is enrichment
+      // (parameter page, direction chip, related tests), never a precondition for
+      // flagging. Only enrichment is unavailable here, not the flag.
       matches.push({
         ...row,
         parameterId: null,
@@ -208,7 +259,7 @@ export async function canonicalizeRows(
         criticalLow: null,
         criticalHigh: null,
         refSource: printedLow !== null || printedHigh !== null ? "printed_range" : "none",
-        flag: "unparsed",
+        flag: flagFromBounds(printedValue, printedLow, printedHigh),
         matchMethod: "unmatched",
       });
       continue;
@@ -253,12 +304,15 @@ export async function canonicalizeRows(
       refSource = "none";
     }
 
-    const flag: Flag = computeFlag(
-      canonicalValue ?? Number.NaN,
-      refLow ?? Number.NaN,
-      refHigh ?? Number.NaN,
-      criticalLow ?? undefined,
-      criticalHigh ?? undefined,
+    // Same rule as the unmatched branch: flag from whatever usable range we have
+    // (dictionary-sourced or printed), including one-sided ranges. Identical
+    // inputs produce an identical flag whether or not the row matched the dict.
+    const flag: Flag = flagFromBounds(
+      canonicalValue,
+      refLow,
+      refHigh,
+      criticalLow,
+      criticalHigh,
     );
 
     matches.push({
