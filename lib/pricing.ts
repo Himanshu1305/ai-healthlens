@@ -58,6 +58,52 @@ export const PRICING_TIERS: PricingTier[] = [
   },
 ];
 
+/**
+ * Report-count limits per plan (Batch 2, Phase 1).
+ *
+ * The free tier is capped; paid tiers scale up; `unlimited` (and the internal
+ * `admin` plan) BYPASS the monthly report-count limit entirely — `null` means
+ * "no cap". This is the single place the bypass condition lives, so the founder
+ * account (plan = 'unlimited') can upload as many reports as needed for testing.
+ * `admin` is a valid plan value (widened via scripts/allow-admin-plan.sql) and
+ * also bypasses, so the admin account is never blocked by a quota.
+ */
+export type PlanId = "free" | "pro" | "unlimited" | "admin";
+
+/** Monthly report allowance per plan. `null` = unlimited (bypasses the limit). */
+export const REPORT_LIMITS: Record<PlanId, number | null> = {
+  free: 1,
+  pro: 10,
+  unlimited: null,
+  admin: null,
+};
+
+/**
+ * Does this plan bypass the monthly report-count limit entirely?
+ * True only for plans with no cap (`unlimited`, `admin`). An unknown/invalid
+ * plan value is treated as the most restrictive case (no bypass).
+ */
+export function planBypassesReportLimit(
+  plan: string | null | undefined,
+): boolean {
+  return REPORT_LIMITS[(plan ?? "free") as PlanId] === null;
+}
+
+/**
+ * May a user on `plan` who has already used `usedThisMonth` reports this month
+ * submit another? Unlimited/admin plans always may (they bypass the cap); an
+ * unknown plan is treated as having no allowance (fails closed).
+ */
+export function isWithinReportLimit(
+  plan: string | null | undefined,
+  usedThisMonth: number,
+): boolean {
+  const limit = REPORT_LIMITS[(plan ?? "free") as PlanId];
+  if (limit === null) return true; // unlimited / admin — bypass
+  if (limit === undefined) return false; // unknown plan — fail closed
+  return usedThisMonth < limit;
+}
+
 export function formatINR(amount: number): string {
   return amount === 0 ? "Free" : `₹${amount}`;
 }
