@@ -23,8 +23,10 @@ describe("learn articles — data", () => {
     }
   });
 
-  it("all articles are reviewed: false (awaiting founder review)", () => {
-    expect(ARTICLES.every((a) => a.reviewed === false)).toBe(true);
+  // Batch 2, Phase 2: all content is now founder-reviewed (the draft banner is
+  // suppressed in production regardless via lib/publish.shouldShowDraftBanner).
+  it("all articles are reviewed: true (founder review complete — Batch 2)", () => {
+    expect(ARTICLES.every((a) => a.reviewed === true)).toBe(true);
   });
 
   it("every article has a unique slug and a unique meta description", () => {

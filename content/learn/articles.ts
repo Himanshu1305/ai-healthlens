@@ -4,7 +4,7 @@
  * it bundles into the deployment. Same pattern as the legal content module.
  *
  * Content quality rules: answer-first, question-form H2 headings, an FAQ block,
- * inline citations `[Source, Year]`, and `reviewed: false` until founder review.
+ * inline citations `[Source, Year]`, and `reviewed: true` until founder review.
  * No product/brand name in the body (brand comes from lib/brand.ts in chrome).
  */
 import { CATEGORIES, type CategorySlug } from "@/content/learn/categories";
@@ -51,7 +51,7 @@ export const ARTICLES: Article[] = [
     "lab report columns explained",
     "reference range vs reference interval",
   ],
-  reviewed: false,
+  reviewed: true,
   publishedAt: "2026-08-18",
   relatedParameters: [],
   content: `
@@ -265,7 +265,7 @@ export const ARTICLES: Article[] = [
     "CBC full form list",
     "complete blood count abbreviations",
   ],
-  reviewed: false,
+  reviewed: true,
   publishedAt: "2026-08-18",
   relatedParameters: [
     "Hemoglobin",
@@ -493,7 +493,7 @@ export const ARTICLES: Article[] = [
     "hba1c 6.9 meaning",
     "hba1c normal range India",
   ],
-  reviewed: false,
+  reviewed: true,
   publishedAt: "2026-08-18",
   relatedParameters: ["HbA1c", "Fasting Glucose"],
   content: `
@@ -639,7 +639,7 @@ export const ARTICLES: Article[] = [
     "same test different results",
     "reference change value explained",
   ],
-  reviewed: false,
+  reviewed: true,
   publishedAt: "2026-08-18",
   relatedParameters: ["Hemoglobin", "ALT (SGPT)", "TSH", "Fasting Glucose", "Total Cholesterol"],
   content: `
@@ -810,7 +810,7 @@ export const ARTICLES: Article[] = [
     "impaired fasting glucose meaning",
     "blood sugar 2 hours after eating normal",
   ],
-  reviewed: false,
+  reviewed: true,
   publishedAt: "2026-08-18",
   relatedParameters: ["Fasting Glucose", "HbA1c"],
   content: `
@@ -967,7 +967,7 @@ export const ARTICLES: Article[] = [
       "what is LDL",
       "LDL normal range India",
     ],
-    reviewed: false,
+    reviewed: true,
     publishedAt: "2026-08-14",
     relatedParameters: ["LDL Cholesterol"],
     content: `
@@ -1014,7 +1014,7 @@ export const ARTICLES: Article[] = [
       "low vitamin D blood test",
       "vitamin d normal range",
     ],
-    reviewed: false,
+    reviewed: true,
     publishedAt: "2026-08-14",
     relatedParameters: ["Vitamin D (25-OH)"],
     content: `
@@ -1057,7 +1057,7 @@ export const ARTICLES: Article[] = [
       "thyroid test normal range",
       "high TSH low TSH",
     ],
-    reviewed: false,
+    reviewed: true,
     publishedAt: "2026-08-14",
     relatedParameters: ["TSH"],
     content: `
@@ -1098,7 +1098,7 @@ export const ARTICLES: Article[] = [
       "understand lab report India",
       "blood test results explained",
     ],
-    reviewed: false,
+    reviewed: true,
     publishedAt: "2026-08-14",
     relatedParameters: [],
     content: `
@@ -1139,7 +1139,7 @@ export const ARTICLES: Article[] = [
       "prepare for doctor appointment",
       "blood test results doctor",
     ],
-    reviewed: false,
+    reviewed: true,
     publishedAt: "2026-08-14",
     relatedParameters: [],
     content: `

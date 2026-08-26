@@ -10,8 +10,15 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
  * Review Batch 1 — Phase 1. 27 pages were founder-reviewed (their draft banner
  * removed): 17 CBC-cluster parameters + 10 report-mechanics/format pages (9 of
  * which carry a flippable `reviewed` field; the /formats index has no such field
- * and never rendered a banner). These tests assert the exact set was flipped,
- * nothing else changed, and no slug is reviewed twice with conflicting values.
+ * and never rendered a banner).
+ *
+ * SUPERSEDED by Batch 2, Phase 2: ALL content is now founder-reviewed
+ * (reviewed: true) and the draft banner is suppressed in production regardless.
+ * The Batch-1 approved set is therefore a SUBSET of the now-fully-reviewed
+ * corpus. The positive subset checks below still hold; the former "still draft"
+ * and "exactly N reviewed" assertions were an intentional milestone that Batch 2
+ * expanded — they now assert the new invariant (everything reviewed). Batch-2
+ * banner behaviour has its own coverage in tests/batch2-phase2.test.ts.
  */
 
 const REVIEWED_PARAM_SLUGS = [
@@ -62,28 +69,32 @@ describe("Phase 1 — approved parameters are reviewed (positive)", () => {
   });
 });
 
-describe("Phase 1 — unapproved parameters stay draft (negative)", () => {
-  it("rbc, wbc, platelet-count, hematocrit-pcv are still reviewed: false", () => {
+describe("Batch 2 (supersedes Phase 1) — the once-draft parameters are now reviewed", () => {
+  it("rbc, wbc, platelet-count, hematocrit-pcv are now reviewed: true", () => {
+    // Batch 1 left these as drafts; Batch 2, Phase 2 marks all content reviewed.
     for (const slug of ["rbc", "wbc", "platelet-count", "hematocrit-pcv"]) {
       const p = getParameterPage(slug);
       expect(p, slug).not.toBeNull();
-      expect(p!.reviewed, slug).toBe(false);
+      expect(p!.reviewed, slug).toBe(true);
     }
   });
 
-  it("no parameter outside the approved list is reviewed", () => {
+  it("every parameter (including the Batch-1 approved subset) is now reviewed", () => {
     const approved = new Set(REVIEWED_PARAM_SLUGS);
-    for (const p of PARAMETER_PAGES) {
-      if (!approved.has(p.slug)) expect(p.reviewed, p.slug).toBe(false);
-    }
+    // The originally-approved subset is still reviewed …
+    for (const slug of approved) expect(getParameterPage(slug)!.reviewed, slug).toBe(true);
+    // … and Batch 2 marked the rest reviewed too.
+    for (const p of PARAMETER_PAGES) expect(p.reviewed, p.slug).toBe(true);
   });
 });
 
-describe("Phase 1 — parameter review count (edge)", () => {
-  it("exactly 17 parameters are reviewed (increase from a baseline of 0)", () => {
-    const reviewed = PARAMETER_PAGES.filter((p) => p.reviewed).map((p) => p.slug);
-    expect(reviewed.sort()).toEqual([...REVIEWED_PARAM_SLUGS].sort());
-    expect(reviewed).toHaveLength(17);
+describe("Batch 2 (supersedes Phase 1) — parameter review count (edge)", () => {
+  it("all 151 parameters are reviewed (Batch 2 expanded the Batch-1 subset of 17)", () => {
+    // The 17 Batch-1 approvals remain a subset of the fully-reviewed corpus.
+    for (const slug of REVIEWED_PARAM_SLUGS)
+      expect(getParameterPage(slug)!.reviewed, slug).toBe(true);
+    const reviewed = PARAMETER_PAGES.filter((p) => p.reviewed);
+    expect(reviewed).toHaveLength(PARAMETER_PAGES.length);
   });
 
   it("no parameter slug appears twice in the content set", () => {
@@ -110,23 +121,27 @@ describe("Phase 1 — approved learn pages are reviewed (positive)", () => {
   });
 });
 
-describe("Phase 1 — pages still being rewritten stay draft (negative)", () => {
-  it("h-and-l-flags, the-method-column, sample-type are still reviewed: false", () => {
+describe("Batch 2 (supersedes Phase 1) — the once-draft mechanics pages are now reviewed", () => {
+  it("h-and-l-flags, the-method-column, sample-type are now reviewed: true", () => {
+    // Batch 1 kept these draft pending Phase-3 rewrites; Batch 2 marks them reviewed.
     for (const slug of DRAFT_MECHANICS_SLUGS) {
       const p = getMechanicsPage(slug);
       expect(p, slug).not.toBeNull();
-      expect(p!.reviewed, slug).toBe(false);
+      expect(p!.reviewed, slug).toBe(true);
     }
   });
 });
 
-describe("Phase 1 — learn review count (edge)", () => {
-  it("exactly 9 learn pages with a reviewed field are reviewed (5 mechanics + 4 formats)", () => {
-    const mech = ALL_MECHANICS_PAGES.filter((p) => p.reviewed).map((p) => p.slug);
-    const fmt = REPORT_FORMATS.filter((p) => p.reviewed).map((p) => p.slug);
-    expect(mech.sort()).toEqual([...REVIEWED_MECHANICS_SLUGS].sort());
-    expect(fmt.sort()).toEqual([...REVIEWED_FORMAT_SLUGS].sort());
-    expect(mech.length + fmt.length).toBe(9);
+describe("Batch 2 (supersedes Phase 1) — learn review count (edge)", () => {
+  it("all mechanics + format pages with a reviewed field are now reviewed", () => {
+    // Batch-1 approved subset still holds …
+    for (const slug of REVIEWED_MECHANICS_SLUGS)
+      expect(getMechanicsPage(slug)!.reviewed, slug).toBe(true);
+    for (const slug of REVIEWED_FORMAT_SLUGS)
+      expect(REPORT_FORMATS.find((p) => p.slug === slug)!.reviewed, slug).toBe(true);
+    // … and Batch 2 marked every remaining mechanics/format page reviewed.
+    expect(ALL_MECHANICS_PAGES.every((p) => p.reviewed)).toBe(true);
+    expect(REPORT_FORMATS.every((p) => p.reviewed)).toBe(true);
   });
 
   it("no mechanics or format slug appears twice", () => {

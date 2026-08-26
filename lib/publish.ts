@@ -38,3 +38,21 @@ export function filterPublished<T extends { publishEnv?: string }>(
 ): T[] {
   return items.filter(isPublished);
 }
+
+/**
+ * Batch 2, Phase 2 — should the amber "Draft — pending review" banner render for
+ * a content item?
+ *
+ * - Production (IS_PRODUCTION_BUILD): NEVER — regardless of the `reviewed` field.
+ *   The public site never shows a draft banner.
+ * - Dev/staging: only when the item is NOT yet founder-reviewed (reviewed:false),
+ *   exactly as before, so the internal review workflow still surfaces drafts.
+ *
+ * The `reviewed` field is retained for internal tracking; production suppression
+ * is layered on top of it, not a replacement for it. Read live (isProductionNow)
+ * so tests can flip NEXT_PUBLIC_PUBLISH_ENV per case.
+ */
+export function shouldShowDraftBanner(reviewed: boolean | undefined): boolean {
+  if (isProductionNow()) return false;
+  return !reviewed;
+}

@@ -168,7 +168,7 @@ function expand(f: PregnancyFact): PregnancyTest {
     relatedParameterSlug: f.relatedParameterSlug,
     questionGroups: buildPregnancyQuestionGroups(f),
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   };
 }
 

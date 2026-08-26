@@ -240,7 +240,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "values-printed-in-red",
@@ -330,7 +330,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
       { body: "ATA", detail: "American Thyroid Association guidelines on thyroid function testing and assay variation", year: "2012" },
     ],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "why-ranges-differ-between-labs",
@@ -418,7 +418,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "previous-results-columns",

@@ -7,6 +7,7 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { getAllArticles, getArticleBySlug } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
+import { shouldShowDraftBanner } from "@/lib/publish";
 import { slugFromCanonical } from "@/lib/parameters/catalog";
 
 export function generateStaticParams() {
@@ -103,7 +104,7 @@ export default async function ArticlePage({
         })}
       </p>
 
-      {!article.reviewed && (
+      {shouldShowDraftBanner(article.reviewed) && (
         <div
           data-testid="draft-banner"
           className="mt-4 flex items-start gap-2 rounded-md border border-status-warn/30 bg-status-warn/5 p-3 text-sm text-status-warn"

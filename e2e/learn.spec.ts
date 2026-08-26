@@ -11,9 +11,11 @@ test.describe("learn pages", () => {
     }
   });
 
-  test("article has draft banner, disclaimer, and an upload CTA", async ({ page }) => {
+  test("article has no draft banner (reviewed — Batch 2), plus disclaimer and an upload CTA", async ({ page }) => {
     await page.goto(ARTICLE);
-    await expect(page.getByTestId("draft-banner")).toBeVisible();
+    // Batch 2, Phase 2: the article is founder-reviewed, so no draft banner
+    // shows in staging; production suppresses it regardless.
+    await expect(page.getByTestId("draft-banner")).toHaveCount(0);
     await expect(page.getByTestId("medical-disclaimer").first()).toBeVisible();
     const cta = page.getByTestId("learn-cta").getByRole("link");
     await expect(cta).toBeVisible();

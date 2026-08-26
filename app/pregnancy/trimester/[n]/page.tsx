@@ -5,8 +5,10 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
+import { shouldShowDraftBanner } from "@/lib/publish";
 import { ObstetricianNotice } from "@/components/ObstetricianNotice";
 import {
+  PREGNANCY_TESTS,
   getTestsByTrimester,
   buildTrimesterFaqs,
   trimesterMetaDescription,
@@ -108,7 +110,9 @@ export default async function TrimesterPage({
         {t("trimesterSubtitle", { label })}
       </p>
 
-      {<DraftBanner label={t("draftBanner")} />}
+      {shouldShowDraftBanner(PREGNANCY_TESTS.every((t) => t.reviewed)) && (
+        <DraftBanner label={t("draftBanner")} />
+      )}
       <p className="mt-2 text-xs text-muted" data-testid="last-reviewed">
         {t("lastReviewed", { date: LAST_REVIEWED })}
       </p>

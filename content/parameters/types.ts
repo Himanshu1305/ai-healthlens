@@ -122,6 +122,12 @@ export interface ParameterFact {
   secondaryKeywords?: string[];
   /** Phase 3 — the governing body named in the title/H1/meta, e.g. "ADA". */
   sourceInTitle?: { bodies: string[] };
+  /**
+   * Batch 2, Phase 2 — founder review state. Defaults to true in the generator
+   * (all current parameters are reviewed); a future fact may set false to ship
+   * as a draft (banner shows in staging, still suppressed in production).
+   */
+  reviewed?: boolean;
 }
 
 export interface Faq {

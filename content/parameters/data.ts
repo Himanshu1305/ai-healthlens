@@ -36,32 +36,6 @@ export { PANELS, PANEL_BY_KEY } from "@/content/parameters/types";
 
 const LAST_REVIEWED = "2026-08-16";
 
-/**
- * Founder-reviewed parameter slugs (Review Batch 1). These pages have been read
- * and signed off, so their draft banner is removed (reviewed: true). Every other
- * parameter still ships reviewed: false until it is reviewed. Slugs only — the
- * generator flips the flag by slug so the change stays surgical and per-page.
- */
-const REVIEWED_SLUGS = new Set<string>([
-  "hemoglobin",
-  "mcv",
-  "mch",
-  "mchc",
-  "rdw",
-  "neutrophils",
-  "lymphocytes",
-  "monocytes",
-  "eosinophils",
-  "basophils",
-  "esr",
-  "mpv",
-  "pdw",
-  "absolute-neutrophil-count",
-  "absolute-lymphocyte-count",
-  "reticulocyte-count",
-  "nucleated-rbc",
-]);
-
 const RANGE_NOTE =
   "Ranges vary by lab, method and equipment — the range printed on your own report is the one that applies to your result.";
 
@@ -342,7 +316,11 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     sources,
     citation,
     lastReviewed: LAST_REVIEWED,
-    reviewed: REVIEWED_SLUGS.has(slugifyParameter(f.canonical)),
+    // Batch 2, Phase 2: all parameters are founder-reviewed. The draft banner is
+    // suppressed in production regardless (lib/publish.shouldShowDraftBanner); the
+    // `reviewed` field is retained for internal tracking and stays overridable so
+    // a future fact can ship reviewed:false and still surface a draft in staging.
+    reviewed: f.reviewed ?? true,
   };
 }
 
@@ -392,6 +370,12 @@ export interface PanelPillar {
   faqs: Faq[];
   metaDescription: string;
   lastReviewed: string;
+  /**
+   * Batch 2, Phase 2/4.3 — founder review state for the panel pillar page. True
+   * when every published member parameter is reviewed. Drives the draft banner
+   * (suppressed in production regardless).
+   */
+  reviewed: boolean;
   /** Distinct named standards bodies behind the member ranges (citations). */
   sourceBodies: string[];
   /** Day 7: grouped, uncapped doctor questions for the panel as a whole. */
@@ -454,6 +438,7 @@ export function getPanelPillar(slug: string): PanelPillar | null {
       `${def.name}: ${def.blurb} See what each test measures, normal ranges, and what high or low values may mean.`,
     ),
     lastReviewed: LAST_REVIEWED,
+    reviewed: members.length > 0 && members.every((m) => m.reviewed),
     sourceBodies,
     questionGroups: buildPanelQuestionGroups(def),
     primaryKeyword: def.name,

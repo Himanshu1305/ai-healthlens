@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
+import { shouldShowDraftBanner } from "@/lib/publish";
 import { Disclosure } from "@/components/Disclosure";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import type { MechanicsPage } from "@/content/learn/report-mechanics";
@@ -57,7 +58,7 @@ export async function MechanicsArticle({
         </p>
       )}
 
-      {!page.reviewed && <DraftBanner label={t("draftBanner")} />}
+      {shouldShowDraftBanner(page.reviewed) && <DraftBanner label={t("draftBanner")} />}
       <p className="mb-6 text-xs text-muted" data-testid="last-reviewed">
         {t("lastReviewed", { date: page.lastReviewed })}
       </p>

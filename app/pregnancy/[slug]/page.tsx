@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
+import { shouldShowDraftBanner } from "@/lib/publish";
 import { ObstetricianNotice } from "@/components/ObstetricianNotice";
 import { RelatedContent } from "@/components/RelatedContent";
 import { QuestionGroups } from "@/components/QuestionGroups";
@@ -111,7 +112,7 @@ export default async function PregnancyTestPage({
         {test.trimesters.map((n) => TRIMESTER_LABELS[n]).join(" · ")}
       </p>
 
-      {<DraftBanner label={t("draftBanner")} />}
+      {shouldShowDraftBanner(test.reviewed) && <DraftBanner label={t("draftBanner")} />}
       <p className="mt-2 text-xs text-muted" data-testid="last-reviewed">
         {t("lastReviewed", { date: test.lastReviewed })}
       </p>

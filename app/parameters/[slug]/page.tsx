@@ -18,7 +18,7 @@ import {
   getParameterPageByCanonical,
   PANEL_BY_KEY,
 } from "@/content/parameters/data";
-import { isPublished } from "@/lib/publish";
+import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { findArticleBySlug } from "@/content/learn/articles";
 import {
   breadcrumbList,
@@ -187,7 +187,7 @@ export default async function ParameterPage({
         </p>
       </div>
 
-      {!p.reviewed && <DraftBanner label={t("draftBanner")} />}
+      {shouldShowDraftBanner(p.reviewed) && <DraftBanner label={t("draftBanner")} />}
       <p className="mt-2 text-xs text-muted" data-testid="last-reviewed">
         {t("lastReviewed", { date: p.lastReviewed })}
       </p>

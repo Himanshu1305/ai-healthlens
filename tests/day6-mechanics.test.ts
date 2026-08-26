@@ -40,18 +40,12 @@ describe("Phase 4 — report-mechanics structure (positive)", () => {
     }
   });
 
-  // Review Batch 1 — five mechanics pages were founder-reviewed; the three still
-  // being rewritten (h-and-l-flags, the-method-column, sample-type) stay draft.
-  it("only the founder-reviewed mechanics pages have reviewed: true", () => {
-    const REVIEWED = new Set([
-      "reading-your-report",
-      "biological-reference-interval",
-      "values-printed-in-red",
-      "why-ranges-differ-between-labs",
-      "previous-results-columns",
-    ]);
+  // Review Batch 1 founder-reviewed five mechanics pages and left three draft
+  // (h-and-l-flags, the-method-column, sample-type). Batch 2, Phase 2 marks ALL
+  // content reviewed; the draft banner is suppressed in production regardless.
+  it("every mechanics page is now reviewed: true (Batch 2)", () => {
     for (const p of ALL_MECHANICS_PAGES) {
-      expect(p.reviewed, p.slug).toBe(REVIEWED.has(p.slug));
+      expect(p.reviewed, p.slug).toBe(true);
     }
   });
 

@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
+import { shouldShowDraftBanner } from "@/lib/publish";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { PANELS, getPanelPillar } from "@/content/parameters/data";
 import {
@@ -96,7 +97,7 @@ export default async function PanelPage({
         {def.blurb}
       </p>
 
-      {<DraftBanner label={t("draftBanner")} />}
+      {shouldShowDraftBanner(pillar.reviewed) && <DraftBanner label={t("draftBanner")} />}
       <p className="mt-2 text-xs text-muted" data-testid="last-reviewed">
         {t("lastReviewed", { date: pillar.lastReviewed })}
       </p>
