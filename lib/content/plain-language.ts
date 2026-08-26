@@ -169,3 +169,47 @@ export const QUESTION_GROUP_KEYS = [
   "about_retesting",
   "about_the_bigger_picture",
 ] as const;
+
+// --- Batch 2, Phase 3: REPETITION rule (permanent verifier constraint). -------
+// `inPlainWords` (orientation) and the first FAQ answer (mechanism) must carry
+// DISTINCT information — after normalisation their longest shared run of
+// CONSECUTIVE words must be ≤ 3. Exported so verify-content and the tests share
+// one implementation (no drift).
+
+/** Normalise: lowercase, strip punctuation, collapse whitespace → word array. */
+export function normalizeToWords(text: string): string[] {
+  return text
+    .toLowerCase()
+    .replace(/[^a-z0-9\s]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .split(" ")
+    .filter(Boolean);
+}
+
+/** Longest run of consecutive words common to both word arrays. */
+export function longestCommonWordRun(a: string[], b: string[]): string[] {
+  let best: string[] = [];
+  if (!a.length || !b.length) return best;
+  const dp = new Array(b.length + 1).fill(0);
+  for (let i = 1; i <= a.length; i++) {
+    let prev = 0;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = dp[j];
+      if (a[i - 1] === b[j - 1]) {
+        dp[j] = prev + 1;
+        if (dp[j] > best.length) best = a.slice(i - dp[j], i);
+      } else {
+        dp[j] = 0;
+      }
+      prev = tmp;
+    }
+  }
+  return best;
+}
+
+/** Length of the longest shared consecutive-word run between two texts. */
+export function sharedConsecutiveWordRun(a: string, b: string): string[] {
+  if (!a.trim() || !b.trim()) return [];
+  return longestCommonWordRun(normalizeToWords(a), normalizeToWords(b));
+}

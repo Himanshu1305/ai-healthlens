@@ -7,7 +7,7 @@
     "aka": ["Thyroid-Stimulating Hormone", "Thyrotropin", "TSH level", "serum TSH"],
     "layTerm": "thyroid-stimulating hormone test",
     "inPlainWords": "TSH is the brain's signal that tells your thyroid gland how much hormone to make.",
-    "whatItIs": "TSH is a hormone made by a small gland at the base of your brain, the pituitary. It acts as a signal that tells your thyroid how much hormone to produce. When thyroid hormone runs low, this signal usually rises to push the gland harder.",
+    "whatItIs": "The pituitary, a pea-sized gland under your brain, releases this hormone to drive thyroid output. When thyroid hormone in your blood drops, the pituitary sends more of it to push the gland harder.",
     "whyTested": "This test checks how well your thyroid is working, and helps track people already on thyroid hormone medicine.",
     "hasIndiaRange": false,
     "rangeIndia": "",
@@ -160,7 +160,7 @@
     "aka": ["Tg", "serum thyroglobulin", "thyroglobulin tumor marker", "Tg level"],
     "layTerm": "thyroglobulin protein test",
     "inPlainWords": "Thyroglobulin is a protein your thyroid uses as a building block to make its hormones.",
-    "whatItIs": "Thyroglobulin is a protein made by thyroid cells. Your thyroid uses it as a building block to make its hormones. Because only thyroid tissue makes it, the level reflects how much thyroid tissue you have.",
+    "whatItIs": "Thyroid cells produce this protein and store it inside the gland, then trim pieces off it to release thyroid hormone. Because no other tissue makes it, the amount in blood mirrors how much thyroid tissue remains.",
     "whyTested": "This test is mainly used after thyroid surgery or radioiodine treatment, to track how much thyroid tissue remains.",
     "hasIndiaRange": false,
     "rangeIndia": "",
@@ -184,7 +184,7 @@
     "aka": ["TgAb", "Anti-Tg antibody", "thyroglobulin antibody", "anti-Tg Ab"],
     "layTerm": "thyroglobulin antibody test",
     "inPlainWords": "This test looks for immune proteins that can act against a protein made by your thyroid.",
-    "whatItIs": "Anti-thyroglobulin antibodies are immune proteins that act against thyroglobulin. Thyroglobulin is a protein made by your thyroid. When these antibodies are present, your immune system may be acting on your thyroid.",
+    "whatItIs": "These are antibodies (defence proteins) aimed at thyroglobulin, a substance the thyroid stores to build its hormones. Their presence signals that your immune system has begun targeting your own thyroid.",
     "whyTested": "This test checks for immune activity against your thyroid, and whether it might affect a thyroglobulin result.",
     "hasIndiaRange": false,
     "rangeIndia": "",
@@ -232,7 +232,7 @@
     "aka": ["FPG", "Fasting blood glucose", "Fasting blood sugar", "FBS", "fasting plasma glucose"],
     "layTerm": "fasting sugar test",
     "inPlainWords": "This measures the sugar in your blood after a night without food, when levels should be low and steady.",
-    "whatItIs": "Fasting glucose measures the blood sugar (glucose) in your blood after you have not eaten. You usually fast for at least eight hours first. It shows your baseline sugar level when no recent food is involved.",
+    "whatItIs": "After roughly eight hours without eating, your body runs on stored fuel and no meal is pushing sugar into the blood. This reading captures that resting level, which reflects how tightly your body holds sugar in check.",
     "whyTested": "This test shows how well your body keeps blood sugar steady between meals, a common sugar check.",
     "hasIndiaRange": true,
     "rangeIndia": "70–100 mg/dL (normal fasting, ICMR)",
@@ -258,7 +258,7 @@
     "aka": ["PPG", "Post-meal blood glucose", "2-hour postprandial glucose", "PP blood sugar", "postmeal glucose"],
     "layTerm": "after-meal sugar test",
     "inPlainWords": "This measures your blood sugar a couple of hours after eating, to see how your body handles a meal.",
-    "whatItIs": "Postprandial glucose measures your blood sugar (glucose) after a meal. The sample is usually taken about two hours after you eat. It shows how your body handles the sugar from food.",
+    "whatItIs": "Roughly two hours after a meal, the sugar absorbed from food should be moving out of the bloodstream and into your cells. This reading captures that point, showing how quickly the rise from food settles back down.",
     "whyTested": "This test shows how well your body clears sugar after eating, often paired with a fasting sugar test.",
     "hasIndiaRange": true,
     "rangeIndia": "<140 mg/dL at 2 hours post-meal (normal, ICMR/RSSDI)",
@@ -284,7 +284,7 @@
     "aka": ["random blood glucose", "casual plasma glucose", "random blood sugar", "RBS"],
     "layTerm": "random sugar test",
     "inPlainWords": "This measures your blood sugar at any moment, no matter when you last ate.",
-    "whatItIs": "Random glucose measures the blood sugar (glucose) in your blood at any time of day. It does not matter when you last ate. It gives a quick snapshot of your sugar right then.",
+    "whatItIs": "This reading captures the sugar circulating in your bloodstream at a single moment, with no fasting or meal timing arranged. It offers a rough snapshot rather than a controlled measurement.",
     "whyTested": "This test is a fast, no-fasting way to check your blood sugar in many everyday situations.",
     "hasIndiaRange": false,
     "rangeIndia": "",
@@ -310,6 +310,29 @@
     "inPlainWords": "This gives a picture of your average blood sugar over the past few months, not just today.",
     "whatItIs": "HbA1c looks at haemoglobin, the part of red blood cells that carries oxygen. It measures how much blood sugar (glucose) has stuck to it. Because red cells live a while, this reflects your average sugar over about two to three months.",
     "whyTested": "This test shows your blood sugar pattern over months, helping your doctor see how well it is managed.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What does my HbA1c percentage say about my average blood sugar over the last few months?",
+          "Could any condition of mine, such as a haemoglobin variant, make my HbA1c reading less reliable?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Based on my HbA1c, would changes to food, activity or weight be enough, or should we look further?",
+          "Should my HbA1c be read alongside a fasting or after-meal sugar to get the full picture?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "How soon should I repeat my HbA1c to see whether it is steady, rising or improving?",
+          "What HbA1c figure would you want me to aim for at my next test, given my age and health?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with diabetes diagnosis, ADA)",
@@ -334,7 +357,7 @@
     "aka": ["fasting serum insulin", "insulin level fasting", "basal insulin", "serum insulin fasting"],
     "layTerm": "fasting insulin test",
     "inPlainWords": "Insulin is the hormone that helps move sugar out of your blood and into your cells.",
-    "whatItIs": "Fasting insulin measures the insulin in your blood after an overnight fast. Insulin is the hormone that helps move blood sugar into your cells. This test shows how much your pancreas puts out at rest.",
+    "whatItIs": "Your pancreas releases insulin to usher sugar from the bloodstream into cells. Measured after an overnight fast, this reading reflects the steady background amount the pancreas puts out when no meal is being handled.",
     "whyTested": "This test looks at how much insulin your body makes, and helps estimate how well your cells respond.",
     "hasIndiaRange": false,
     "rangeIndia": "",
@@ -358,8 +381,31 @@
     "aka": ["Homeostatic Model Assessment of Insulin Resistance", "HOMA", "insulin resistance index", "HOMA2-IR"],
     "layTerm": "insulin resistance score",
     "inPlainWords": "This score estimates how well your cells are listening to insulin, the hormone that manages blood sugar.",
-    "whatItIs": "HOMA-IR is a score worked out from your fasting sugar and fasting insulin. It estimates how well your cells respond to insulin. A higher score suggests your cells may be listening to insulin less well.",
+    "whatItIs": "This score combines your fasting sugar and fasting insulin into a single figure. When cells respond poorly, the pancreas pumps out extra insulin to hold sugar down, and that mismatch pushes the score up.",
     "whyTested": "This score estimates insulin resistance from two blood values you may already have, with no extra procedure.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What does my HOMA-IR score suggest about how well my cells are responding to insulin?",
+          "Given how common insulin resistance is in Indians even at a lower weight, is my score a concern for me?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Would changes to my diet, activity or waist size be likely to improve my HOMA-IR?",
+          "Should my HOMA-IR be looked at together with my fasting sugar, weight and lipid results?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "How long should I make changes before repeating the fasting sugar and insulin behind this score?",
+          "What change in my HOMA-IR would you regard as a real improvement rather than day-to-day variation?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<2.0 often used as a reference cutoff; values vary by population and study methodology",
@@ -369,12 +415,13 @@
       "year": 2021
     },
     "extraSources": [
-      { "body": "Diabetes Care (journal)", "detail": "Matthews DR et al. original HOMA model publication", "year": 1985 }
+      { "body": "Diabetes Care (journal)", "detail": "Matthews DR et al. original HOMA model publication", "year": 1985 },
+      { "body": "ICMR", "detail": "ICMR-INDIAB national study of diabetes and insulin resistance", "year": "2017" }
     ],
     "highMeans": "A higher score suggests your cells may be responding to insulin less well. Your doctor reads it with your weight and other results. It is worth discussing with your doctor.",
     "lowMeans": "A lower score suggests your cells are responding to insulin well. This is generally the more reassuring direction.",
     "factors": ["whether you had fasted", "your weight", "where you carry fat", "some medicines", "a sudden illness"],
-    "indiaContext": ""
+    "indiaContext": "Indian studies such as ICMR-INDIAB have found that insulin resistance often appears at a lower body weight in Indians than in many other groups [ICMR]."
   },
   {
     "canonical": "C-Peptide",
@@ -384,8 +431,31 @@
     "aka": ["connecting peptide", "C peptide", "serum C-peptide", "proinsulin C-peptide"],
     "layTerm": "insulin production marker test",
     "inPlainWords": "This shows how much insulin your body is making on its own.",
-    "whatItIs": "C-peptide is a small piece released whenever your pancreas makes insulin. Your body puts out one piece of C-peptide for each unit of insulin. So its level shows how much insulin your own body is making.",
-    "whyTested": "This test shows how much insulin your pancreas makes, helping your doctor understand a blood sugar problem.",
+    "whatItIs": "When your pancreas builds insulin, it snips off this fragment and releases it alongside, one piece for every insulin unit. Measuring it therefore reveals the pancreas's own output, separate from any injected insulin.",
+    "whyTested": "This test reveals how much of its own insulin your pancreas produces, helping your doctor understand a blood sugar problem.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What does my C-Peptide level say about how much insulin my own pancreas is still making?",
+          "Does my C-peptide help show which type of diabetes I have, or how far it has progressed?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Given my C-peptide result, does my treatment plan need to change in any way?",
+          "Should my C-peptide be read together with my blood sugar and HbA1c to guide decisions?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "Would repeating C-peptide later help track whether my own insulin output is changing?",
+          "Is there a particular time or condition, such as fasting, when this test should be repeated?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.5–2.0 ng/mL (fasting reference, adults)",
@@ -395,12 +465,13 @@
       "year": 2024
     },
     "extraSources": [
-      { "body": "Endocrine Society", "detail": "Clinical review on C-peptide as a measure of beta-cell function", "year": 2019 }
+      { "body": "Endocrine Society", "detail": "Clinical review on C-peptide as a measure of beta-cell function", "year": 2019 },
+      { "body": "RSSDI", "detail": "Research Society for the Study of Diabetes in India — clinical practice recommendations", "year": "2022" }
     ],
     "highMeans": "A higher C-peptide can mean your body is making plenty of its own insulin. Your doctor reads it with your sugar results. It is worth discussing with your doctor.",
     "lowMeans": "A lower C-peptide can mean your pancreas is making less insulin than usual. Your doctor can explain what it means for you.",
     "factors": ["your weight", "kidney function", "whether you had fasted", "some medicines", "the sample timing"],
-    "indiaContext": ""
+    "indiaContext": "Indian diabetes guidance from the RSSDI uses C-peptide to help tell apart the types of diabetes when the right treatment is unclear [RSSDI]."
   },
   {
     "canonical": "OGTT",
@@ -410,8 +481,31 @@
     "aka": ["Oral Glucose Tolerance Test", "glucose tolerance test", "2-hour OGTT", "GTT", "75g OGTT"],
     "layTerm": "glucose tolerance test",
     "inPlainWords": "This checks how your body handles a sweet drink by measuring your blood sugar before and after.",
-    "whatItIs": "The OGTT checks how your body handles a sugar load. Your blood sugar (glucose) is measured before a sweet drink and again about two hours after. This shows how well your body brings sugar back down.",
+    "whatItIs": "You swallow a measured glucose (sugar) drink, then blood is drawn before and about two hours after. Comparing the two readings shows how fast your body pulls that sugar load out of the bloodstream.",
     "whyTested": "This test shows how well your body processes sugar, and is a standard check in pregnancy.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What do my before-and-after glucose readings say about how my body handles sugar?",
+          "If I am pregnant, what does my OGTT result mean for me and my baby?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Based on my OGTT, would changes to food and activity help, or do we need to do more?",
+          "Should my OGTT be read alongside my HbA1c or fasting sugar before we decide anything?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "If this OGTT is borderline, when should it be repeated to confirm the result?",
+          "In pregnancy, how often should glucose testing be repeated after this OGTT?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Fasting <100 mg/dL; 2-hour value <140 mg/dL (normal); 2-hour 140–199 mg/dL (impaired glucose tolerance); 2-hour ≥200 mg/dL (consistent with diabetes, ADA 75g OGTT)",
@@ -421,12 +515,13 @@
       "year": 2024
     },
     "extraSources": [
-      { "body": "WHO", "detail": "WHO diagnostic criteria for diabetes mellitus and intermediate hyperglycaemia", "year": 2006 }
+      { "body": "WHO", "detail": "WHO diagnostic criteria for diabetes mellitus and intermediate hyperglycaemia", "year": 2006 },
+      { "body": "DIPSI", "detail": "Diabetes in Pregnancy Study Group India — single-step testing guidance", "year": "2014" }
     ],
     "highMeans": "A higher two-hour value can mean your body is slower than usual at bringing sugar back down. It is worth discussing with your doctor. They can read it with your other results.",
     "lowMeans": "A lower two-hour value can mean your body brought the sugar down quickly. Your doctor can explain what it means for you.",
     "factors": ["recent activity", "any illness or infection", "some medicines", "how long you fasted", "your recent diet"],
-    "indiaContext": ""
+    "indiaContext": "In India, the DIPSI approach supports a single non-fasting 75g glucose test in pregnancy, because fasting before the test is often hard to arrange [DIPSI]."
   },
   {
     "canonical": "Estimated Average Glucose",
@@ -436,8 +531,31 @@
     "aka": ["eAG", "average glucose", "estimated mean glucose", "HbA1c-derived glucose"],
     "layTerm": "estimated average blood sugar",
     "inPlainWords": "This turns your long-term average sugar into the same everyday number you see on a home meter.",
-    "whatItIs": "Estimated Average Glucose (eAG) is worked out from your HbA1c. It expresses your long-term average blood sugar in everyday units. These are the same units you see on a home glucose meter.",
+    "whatItIs": "This figure is calculated directly from your HbA1c, which reflects months of sugar exposure. The formula converts that percentage into milligrams or millimoles, the readout a home glucose meter shows.",
     "whyTested": "This value is shown next to your HbA1c, turning the percentage into a familiar, easier-to-picture sugar number.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What does my Estimated Average Glucose tell me that my HbA1c percentage does not?",
+          "How close is my eAG to the readings I see on a home glucose meter?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Given my eAG, what everyday average would you like me to work towards?",
+          "Should I compare my eAG with my own meter readings to spot patterns across the day?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "Since eAG comes from HbA1c, will it update whenever my HbA1c is repeated?",
+          "How soon should my HbA1c, and so my eAG, be checked again?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Derived from HbA1c using the formula: eAG (mg/dL) = (28.7 × HbA1c%) − 46.7; e.g. HbA1c 5.7% ≈ 117 mg/dL eAG (ADA)",
@@ -446,11 +564,13 @@
       "detail": "Nathan DM et al. — Translating the A1C assay into estimated average glucose values, Diabetes Care",
       "year": 2008
     },
-    "extraSources": [],
+    "extraSources": [
+      { "body": "RSSDI", "detail": "Research Society for the Study of Diabetes in India — clinical practice recommendations", "year": "2022" }
+    ],
     "highMeans": "A higher eAG reflects a higher average blood sugar over recent months. Your doctor reads it with your HbA1c. It is worth discussing with your doctor.",
     "lowMeans": "A lower eAG reflects a lower average blood sugar over recent months. Your doctor can explain what it means for you.",
     "factors": ["unusual haemoglobin types", "red blood cell lifespan", "anaemia (low blood)", "the HbA1c method", "lab calibration"],
-    "indiaContext": ""
+    "indiaContext": "Indian diabetes care, in line with RSSDI guidance, often shows eAG next to HbA1c [RSSDI]. That makes your average sugar easier to picture day to day."
   },
   {
     "canonical": "Fructosamine",
@@ -462,6 +582,29 @@
     "inPlainWords": "This shows your average blood sugar over the past few weeks, a shorter window than the usual long-term test.",
     "whatItIs": "Fructosamine measures blood sugar (glucose) that has stuck to proteins in your blood, mainly albumin. Because these proteins turn over quickly, it reflects a shorter window. It shows your average sugar over about two to three weeks.",
     "whyTested": "This test is used when a shorter view of your sugar helps, or when HbA1c may be unreliable.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What does my Fructosamine level say about my average blood sugar over the past few weeks?",
+          "Was fructosamine used because my HbA1c might be unreliable for me, and if so why?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Given my fructosamine result, does my current plan for managing blood sugar need adjusting?",
+          "Should my fructosamine be read together with my home readings or an HbA1c where possible?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "Because fructosamine reflects a few weeks, how soon would you repeat it to track change?",
+          "What change in my fructosamine would you see as a meaningful improvement?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "200–285 µmol/L (typical reference range for non-diabetic adults; varies by laboratory)",
@@ -471,12 +614,13 @@
       "year": 2014
     },
     "extraSources": [
-      { "body": "Diabetes Care (journal)", "detail": "Review article on fructosamine as an intermediate glycaemic marker", "year": 2017 }
+      { "body": "Diabetes Care (journal)", "detail": "Review article on fructosamine as an intermediate glycaemic marker", "year": 2017 },
+      { "body": "RSSDI", "detail": "Research Society for the Study of Diabetes in India — clinical practice recommendations", "year": "2022" }
     ],
     "highMeans": "A higher fructosamine can mean your average blood sugar has been raised over recent weeks. It is worth discussing with your doctor. They can read it with your other results.",
     "lowMeans": "A lower fructosamine can mean lower average blood sugar. It can also reflect low blood protein levels. Your doctor can explain what it means for you.",
     "factors": ["your blood albumin level", "thyroid function", "some medicines", "kidney or liver problems", "red blood cell breakdown"],
-    "indiaContext": ""
+    "indiaContext": "The RSSDI notes that fructosamine can help when HbA1c is unreliable, such as with the haemoglobin variants seen in parts of India [RSSDI]."
   },
   {
     "canonical": "Glucose Challenge Test",
@@ -486,8 +630,31 @@
     "aka": ["GCT", "1-hour glucose challenge", "50g GCT", "glucose screening test", "gestational glucose challenge"],
     "layTerm": "pregnancy sugar screening test",
     "inPlainWords": "In pregnancy, this checks how your blood sugar responds to a sweet drink as a first, simple step.",
-    "whatItIs": "The Glucose Challenge Test measures your blood sugar (glucose) one hour after a sweet drink. You do not need to fast beforehand. In pregnancy, it is used as a first, simple step.",
+    "whatItIs": "You drink a fixed dose of sugar, no fasting needed, and blood is drawn one hour later. That single reading shows how far the sugar load pushes your blood sugar up.",
     "whyTested": "This test is an early pregnancy check, showing whether your blood sugar rises more than expected.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "What does my one-hour glucose reading say about how my blood sugar responded to the drink?",
+          "Does my Glucose Challenge Test result mean I need the longer glucose tolerance test to confirm anything?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "If my glucose challenge is raised, what are the next steps for me and my pregnancy?",
+          "Should changes to food and activity start now, or after a confirming test?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "When in my pregnancy should glucose testing be repeated after this challenge test?",
+          "If this screen is borderline, how soon should the follow-up test be done?"
+        ]
+      }
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<130–140 mg/dL at 1 hour (threshold varies by institution; values ≥130–140 mg/dL typically prompt follow-up testing, ACOG/ADA)",
@@ -497,11 +664,12 @@
       "year": 2024
     },
     "extraSources": [
-      { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists practice bulletin on gestational diabetes", "year": 2018 }
+      { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists practice bulletin on gestational diabetes", "year": 2018 },
+      { "body": "DIPSI", "detail": "Diabetes in Pregnancy Study Group India — single-step testing guidance", "year": "2014" }
     ],
     "highMeans": "A result above the threshold usually leads to a further test. That follow-up gives a clearer picture of how you handle sugar. It is worth discussing with your doctor.",
     "lowMeans": "A result below the threshold is generally within the expected range for this early check. Your doctor can explain what it means for you.",
     "factors": ["whether you had eaten", "the time of day", "recent activity", "any sudden illness", "some medicines"],
-    "indiaContext": ""
+    "indiaContext": "In India, FOGSI and the DIPSI approach describe the glucose challenge as an early, convenient pregnancy screen that needs no fasting [DIPSI]."
   }
 ]

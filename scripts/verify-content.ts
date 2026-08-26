@@ -25,6 +25,7 @@ import {
   unglossedJargon,
   inPlainWordsViolations,
   questionViolations,
+  sharedConsecutiveWordRun,
   DIRECTIONS,
   QUESTION_GROUP_KEYS,
   MAX_AVG_WORDS_PER_SENTENCE,
@@ -269,6 +270,40 @@ function scanCitationAdjacency(): Hit[] {
   return hits;
 }
 
+// --- Batch 2, Phase 3: REPETITION RULE. -------------------------------------
+// The `inPlainWords` line (orientation — what it is in one everyday sentence)
+// and the FIRST FAQ answer (mechanism — how it works, one level deeper) must
+// carry DISTINCT information, not the same definition rephrased. Concretely:
+// after normalisation their longest shared run of CONSECUTIVE words must be ≤ 3.
+// The detection logic lives in lib/content/plain-language (shared with tests).
+interface RepetitionHit {
+  slug: string;
+  inPlainWords: string;
+  firstFaq: string;
+  shared: string;
+}
+
+function scanRepetition(): RepetitionHit[] {
+  const hits: RepetitionHit[] = [];
+  for (const p of PARAMETER_PAGES) {
+    const ipw = p.inPlainWords ?? "";
+    // The first FAQ answer is the generator's `${whatItIs} ${whyTested}`.
+    const faq = p.faqs?.[0]?.a ?? "";
+    // Handle a parameter with no inPlainWords or no FAQ gracefully (no crash).
+    if (!ipw.trim() || !faq.trim()) continue;
+    const run = sharedConsecutiveWordRun(ipw, faq);
+    if (run.length > 3) {
+      hits.push({
+        slug: p.slug,
+        inPlainWords: ipw,
+        firstFaq: faq,
+        shared: run.join(" "),
+      });
+    }
+  }
+  return hits;
+}
+
 // --- Day 7 Plain-Language Standard (S1–S8), measurable enforcement. -----------
 // stripHtml inserts a sentence boundary at block/table element edges so that
 // data readouts (table cells, list items, headings) are NOT merged into run-on
@@ -453,6 +488,7 @@ function main() {
   const drugs = scanDrugsAndDosages();
   const symptoms = scanSymptomsFraming();
   const adjacency = scanCitationAdjacency();
+  const repetition = scanRepetition();
 
   console.log("CONTENT GUARDRAILS");
   console.log("==================");
@@ -462,11 +498,18 @@ function main() {
   console.log(`drug/dosage (T7) hits: ${drugs.length}`);
   console.log(`symptoms-of framing (T8) hits: ${symptoms.length}`);
   console.log(`citation-adjacency (T3) hits: ${adjacency.length}`);
+  console.log(`repetition (inPlainWords vs first FAQ) hits: ${repetition.length}`);
 
   const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
-  if (all.length) {
+  if (all.length || repetition.length) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);
+    for (const r of repetition) {
+      console.log(`[REPETITION] ${r.slug}`);
+      console.log(`    inPlainWords: ${r.inPlainWords}`);
+      console.log(`    first FAQ:   ${r.firstFaq}`);
+      console.log(`    shared:      ${r.shared}`);
+    }
     console.log("==================");
     console.log("RESULT: FAIL ❌");
     process.exitCode = 1;
