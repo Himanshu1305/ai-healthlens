@@ -402,6 +402,18 @@ export default async function ResultsPage({
       )}
 
       {user && (
+        <div className="mt-10">
+          <Link
+            href="/dashboard/compare"
+            data-testid="compare-link"
+            className="inline-flex text-sm font-medium text-brand hover:underline"
+          >
+            Compare with your last 3 reports →
+          </Link>
+        </div>
+      )}
+
+      {user && (
         <AssistantSection
           reportId={id}
           parameters={ordered.map((p) => p.canonical)}

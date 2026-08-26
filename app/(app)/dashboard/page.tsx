@@ -213,6 +213,15 @@ export default async function DashboardPage() {
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+        {reports.length >= 2 && (
+          <Link
+            href="/dashboard/compare"
+            className="font-medium text-brand hover:underline"
+            data-testid="compare-link"
+          >
+            Compare last 3 reports
+          </Link>
+        )}
         {family.total > 0 && <span data-testid="family-completeness">{family.label}</span>}
         <Link href="/annual-review" className="text-brand hover:underline">
           {t("annualReviewLink")}
