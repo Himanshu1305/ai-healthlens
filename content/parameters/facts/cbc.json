@@ -36,9 +36,9 @@
     "sampleType": "blood",
     "aka": ["Red Blood Cell Count", "Erythrocyte Count", "RCC", "Red Cell Count"],
     "layTerm": "red blood cell count",
-    "inPlainWords": "Red blood cells are the tiny cells that carry oxygen through your body.",
-    "whatItIs": "RBC is the number of red blood cells in a small drop of your blood. These cells carry oxygen to your organs and muscles.",
-    "whyTested": "Your doctor checks it to see how well your blood can carry oxygen. It helps them look for anaemia, when red cells are low, or having too many red cells.",
+    "inPlainWords": "RBC counts the red blood cells that carry oxygen from your lungs to the rest of your body.",
+    "whatItIs": "RBC stands for Red Blood Cell count — the number of red blood cells in one microlitre of your blood. These cells carry a protein called haemoglobin (Hb) that picks up oxygen in your lungs and delivers it around your body [WHO, 2011].",
+    "whyTested": "Your doctor reads the RBC count together with haemoglobin to see how well your blood carries oxygen [British Journal of Haematology, 2017]. It helps spot anaemia, when red cells are too few, or too many red cells, called polycythaemia.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Men: 4.5–5.9 million/µL; Women: 4.0–5.2 million/µL",
@@ -47,11 +47,38 @@
       "detail": "Clinical and Laboratory Standards Institute EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
       "year": "2010"
     },
-    "extraSources": [],
+    "extraSources": [
+      { "body": "WHO", "detail": "WHO — haemoglobin and red cells in oxygen transport", "year": "2011" },
+      { "body": "British Journal of Haematology", "detail": "British Journal of Haematology — interpreting the full blood count", "year": "2017" },
+      { "body": "ICMR", "detail": "Indian Council of Medical Research — anaemia prevalence in India", "year": "2017" }
+    ],
     "highMeans": "A higher-than-usual count can happen if you are dehydrated or live at high altitude. Your body may also be making extra red cells. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count may mean your body is making fewer red cells, losing them, or breaking them down faster. When it is low, that is often why people feel tired.",
     "factors": ["Altitude", "Hydration", "Bone marrow health", "Nutrition", "Sex and age"],
-    "indiaContext": ""
+    "indiaContext": "Anaemia means the RBC count or haemoglobin is low. It is among the most common findings on Indian blood tests, especially in women, children, and people with little iron in their diet [ICMR, 2017].",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My RBC count is on the low side — is it low enough to explain why I feel tired?",
+          "Should my haemoglobin, MCV and MCH be looked at together with my RBC to see the full picture?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "What is the most likely reason for my RBC being outside the usual range, given my other results?",
+          "Do I need any further tests, such as iron studies, to understand my RBC result?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "How soon would you want to repeat my RBC count to see if this is steady or changing?",
+          "What change in my RBC would you see as meaningful at my next test?"
+        ]
+      }
+    ]
   },
   {
     "canonical": "WBC",
@@ -60,9 +87,9 @@
     "sampleType": "blood",
     "aka": ["White Blood Cell Count", "Leukocyte Count", "TLC", "Total Leukocyte Count", "WCC"],
     "layTerm": "white blood cell count",
-    "inPlainWords": "White blood cells are your body's defence team that fights off infections.",
-    "whatItIs": "WBC is the number of white blood cells in a small amount of your blood. These cells are the main part of your immune system, which fights germs.",
-    "whyTested": "Your doctor checks it to see how busy your immune system is. It helps them look for signs of infection, inflammation, or bone marrow problems.",
+    "inPlainWords": "WBC counts your immune cells — the defenders your body sends out when it detects an infection or threat.",
+    "whatItIs": "WBC stands for White Blood Cell count — the number of white blood cells in one microlitre of your blood. These cells are your body's defence system, and they find and destroy bacteria, viruses and other threats [British Journal of Haematology, 2017].",
+    "whyTested": "Your doctor uses the WBC count to see how your immune system is responding [British Journal of Haematology, 2017]. It is rarely read alone — the five subtypes, called the differential (neutrophils, lymphocytes, monocytes, eosinophils, basophils), tell a more specific story [CLSI, 2010].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "4,000–11,000 /µL",
@@ -71,11 +98,36 @@
       "detail": "Clinical and Laboratory Standards Institute EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
       "year": "2010"
     },
-    "extraSources": [],
+    "extraSources": [
+      { "body": "British Journal of Haematology", "detail": "British Journal of Haematology — interpreting the white cell count and differential", "year": "2017" }
+    ],
     "highMeans": "A higher-than-usual count often means your body is fighting an infection or inflammation. Stress can also raise it. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count may mean your body is making fewer immune cells or using them up. This can leave you more open to infection.",
     "factors": ["Sudden infection", "Medicines like steroids or chemotherapy", "Stress", "Bone marrow function", "Smoking"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My WBC count is outside the usual range — what is the most likely explanation given my other results?",
+          "Should the WBC differential, the five subtypes, be checked alongside this count?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Is my WBC high or low enough to need investigation now, or is it worth repeating first?",
+          "What infections or conditions could explain my current WBC level?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "How soon would you want to repeat my WBC count?",
+          "At what WBC level would you consider this urgent?"
+        ]
+      }
+    ]
   },
   {
     "canonical": "Platelet Count",

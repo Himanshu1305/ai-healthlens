@@ -10,6 +10,7 @@
  * question-form H2s, an FAQ block, inline [Body] citations, and a Sources list.
  */
 import type { Source, Faq } from "@/content/parameters/types";
+import type { QuestionGroup } from "@/lib/types";
 
 export interface MechanicsSection {
   /** Question-form where possible (SEO/AEO). */
@@ -35,6 +36,15 @@ export interface MechanicsPage {
   sources: Source[];
   lastReviewed: string;
   reviewed: boolean;
+  // --- Review Batch 1 (Phase 3) optional enrichments ------------------------
+  /** Small styled letter chips (e.g. the actual "H" and "L" a lab prints). */
+  letterChips?: string[];
+  /** A prominent "What the science says" note, rendered above the sections. */
+  scienceNote?: string;
+  /** A real, responsive HTML table (rendered inside an overflow-x-auto wrapper). */
+  tableHtml?: string;
+  /** Grouped, specific doctor questions (same model as parameter pages). */
+  questionGroups?: QuestionGroup[];
 }
 
 const LAST_REVIEWED = "2026-08-16";
@@ -165,42 +175,68 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
   },
   {
     slug: "h-and-l-flags",
-    title: "What Do H and L Flags Mean on a Report?",
-    h1: "What does an H or L flag mean on a lab report?",
+    title: "What Do H and L Markers Mean on a Report?",
+    h1: "What do the H and L markers mean on a lab report?",
     metaDescription:
-      "An H flag on a lab report means your result is above the reference range, and an L flag means below it. A flag is worth a closer look, not a warning.",
-    primaryKeyword: "lab report flag",
-    secondaryKeywords: ["what does H mean on blood test", "L flag blood test", "high low flag meaning"],
+      "The H and L markers on a lab report mark a result above or below the reference range. They are worth a closer look, not a warning about your health.",
+    primaryKeyword: "H and L markers",
+    secondaryKeywords: ["what does H mean on blood test", "L marker blood test", "high low marker meaning"],
     answer:
-      "An H flag means your result is above the lab's reference range. An L flag means it is below it. A flag simply marks a value that sits outside the range, so it is worth a closer look. It does not mean something is wrong.",
+      "An H marker means your result sits above the lab's reference range, and an L marker means it sits below. These markers are the actual letters H and L that the lab prints next to a value outside its range. A marker is worth a closer look, and it does not mean something is wrong.",
+    letterChips: ["H", "L"],
+    scienceNote:
+      "What the science says: the CLSI defines a reference interval as the central 95% of healthy people. This means about 5% of perfectly healthy people fall outside the range by chance alone [CLSI, C28-A3].",
     sections: [
       {
-        h2: "How does the lab decide to add a flag?",
+        h2: "How does the lab decide to add an H or L marker?",
         paragraphs: [
-          "The machine compares your result with the reference interval for that test. If the value is above the top, it adds H. If it is below the bottom, it adds L [CLSI, 2010].",
-          "Some reports use other letters too, such as HH or LL for a very high or very low result.",
+          "A machine makes this decision automatically. It compares your result with the reference interval for that test [CLSI, 2010].",
+          "This is a purely mathematical comparison, not a human judgement. If your value is above the top of the range, it prints H. If it is below the bottom, it prints L.",
+          "These are simply the H and L letters the lab prints, not a warning symbol. Some reports add HH or LL, which means the value is far outside the range, not just slightly outside.",
         ],
       },
       {
-        h2: "Does a flag mean I am unwell?",
+        h2: "Does an H or L marker mean I am unwell?",
         paragraphs: [
-          "Not by itself. Many flags are mild and expected, especially just outside the range.",
-          "A flag is a prompt to read the value in context, with your symptoms, history and other results.",
+          "Not by itself. Many markers are mild and expected, especially just outside the range.",
+          "A marker is a prompt to read the value in context, with your symptoms, history and other results.",
         ],
       },
       {
-        h2: "What should I do about a flagged value?",
+        h2: "What should I do about a marked value?",
         paragraphs: [
-          "Note the flagged tests and how far they sit outside the range. Then discuss the full report with your doctor.",
-          "Ask which flags matter for you and which are minor. This turns the report into a clear plan.",
+          "Note the marked tests and how far they sit outside the range. Then discuss the full report with your doctor.",
+          "Ask which markers matter for you and which are minor. This turns the report into a clear plan.",
         ],
       },
     ],
     faqs: [
-      { q: "Is an H flag worse than an L flag?", a: "Neither is automatically worse. Whether high or low matters depends on the test and your overall picture." },
-      { q: "Why do I have several flags?", a: "Related tests often move together, so one change can flag a few values at once. Your doctor reads them as a group." },
-      { q: "Can a flag appear by mistake?", a: "Occasionally a sample problem can shift a value. If a flag is unexpected, your doctor may repeat the test." },
-      { q: "Do all labs use H and L?", a: "Most do, though the exact letters vary. The idea is the same: the value sits outside that lab's range." },
+      { q: "Is an H marker worse than an L marker?", a: "Neither is automatically worse. Whether high or low matters depends on the test and your overall picture." },
+      { q: "Why do I have several markers?", a: "Related tests often move together, so one change can mark a few values at once. Your doctor reads them as a group." },
+      { q: "Can an H or L marker appear when nothing is wrong?", a: "Yes. Pre-analytical factors — the conditions before your sample was taken — can push a value outside the range with no change in your health. For example, being dehydrated can raise your haemoglobin, and intense exercise can raise a liver enzyme called ALT [CLSI, 2010]. Our guide on why ranges differ between labs explains this in more detail." },
+      { q: "Do all labs use H and L?", a: "Most do, though the exact letters vary. The idea is the same: your value sits outside that lab's range." },
+    ],
+    questionGroups: [
+      {
+        group: "about_this_result",
+        questions: [
+          "My result shows an H marker — is this likely a pre-analytical variation or does it need a closer look?",
+          "My result shows an L marker just below the range — how far outside is far enough to matter for me?",
+        ],
+      },
+      {
+        group: "what_to_do_next",
+        questions: [
+          "Given that about 5% of healthy people fall outside the range by chance, does my single H marker need any action now?",
+          "Could being dehydrated or exercising hard before my test explain this H marker, and should I retest under normal conditions?",
+        ],
+      },
+      {
+        group: "about_retesting",
+        questions: [
+          "If this marker may be pre-analytical, when should I repeat the test to confirm the value?",
+        ],
+      },
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
@@ -258,27 +294,28 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     primaryKeyword: "method column",
     secondaryKeywords: ["HPLC ELISA enzymatic meaning", "lab test method", "test methodology column"],
     answer:
-      "The method column names the technique the lab used to measure a test, such as HPLC, ELISA or an enzymatic method. It matters because different methods can give slightly different numbers for the same sample [CLSI, 2010]. That is one reason each lab prints its own range.",
+      "The method column names the technique the lab used, such as HPLC, ELISA or an enzymatic method. The number your lab reports depends on which method its machine uses, so compare your result against your own lab's range [CLSI, C28-A3]. That is one reason each lab prints its own range.",
     sections: [
       {
-        h2: "What do method names like HPLC and ELISA mean?",
+        h2: "Why does the method change my number?",
         paragraphs: [
-          "HPLC stands for high-performance liquid chromatography, a way of separating and measuring substances. ELISA stands for enzyme-linked immunosorbent assay, which uses antibodies to detect a substance.",
-          "An enzymatic method uses a chemical reaction to measure a value. You do not need the detail; the point is that the technique is named.",
+          "Different methods measure the same substance in different ways. So the number on your report depends on which method the lab used [CLSI, C28-A3].",
+          "This is why the reference range is set for that method. Compare your result against your lab's range, not one from a different source.",
         ],
       },
       {
-        h2: "Why does the method affect my result?",
+        h2: "What do HPLC, ELISA and enzymatic methods mean for my result?",
         paragraphs: [
-          "Different methods can read the same sample a little differently. So a value from one method may not line up exactly with another [CLSI, 2010].",
-          "This is why comparing results across labs works best when the method is the same.",
+          "HPLC is used for HbA1c, a sugar-control test. Different HPLC machines can give slightly different HbA1c values [CLSI, 2010]. The same blood sample sent to two labs might read 6.8% at one and 7.0% at another.",
+          "ELISA is used for hormone tests like TSH and Vitamin D. Different ELISA kits use different antibodies. That is why TSH reference ranges vary between 3.5 and 5.0 mIU/L across labs [ATA, 2012].",
+          "Enzymatic methods are used for cholesterol and glucose. Results from enzymatic methods are highly consistent across labs [CLSI, 2010].",
         ],
       },
       {
-        h2: "Do I need to worry about the method?",
+        h2: "What should I do about the method column?",
         paragraphs: [
-          "Usually not. It is background detail that helps your doctor compare results correctly.",
-          "It is most useful when you track a test over time and want to compare like with like.",
+          "If you always test at the same lab, your trend comparisons are reliable. The method stays the same, so a change in your number is more likely to be real.",
+          "If you switch labs, tell your doctor. They may want to read any change cautiously, because the method may differ [CLSI, 2010].",
         ],
       },
     ],
@@ -288,7 +325,10 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
       { q: "Why does HbA1c list a method?", a: "HbA1c can be measured a few ways. Naming the method helps compare results, especially across different labs [CLSI, 2010]." },
       { q: "Does the method change my reference range?", a: "It can. Because methods differ, each lab sets its range to match its own method, which is why you read the printed range." },
     ],
-    sources: [CLSI],
+    sources: [
+      CLSI,
+      { body: "ATA", detail: "American Thyroid Association guidelines on thyroid function testing and assay variation", year: "2012" },
+    ],
     lastReviewed: LAST_REVIEWED,
     reviewed: false,
   },
@@ -344,27 +384,29 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     primaryKeyword: "sample type",
     secondaryKeywords: ["EDTA whole blood serum plasma", "specimen type meaning", "blood sample type"],
     answer:
-      "Sample type tells you what was tested, such as EDTA whole blood, serum or plasma. It matters because some tests only work on the right sample [CLSI, 2010]. The lab picks the correct sample for each test, so this column is mostly background detail.",
+      "Sample type tells you how your blood or urine was prepared for testing. Different tests need blood prepared in different ways, like needing different ingredients for different recipes. The lab picks the right sample for each test, so seeing this column is a good sign [CLSI, 2010].",
+    tableHtml:
+      "<table><thead><tr><th scope=\"col\">Sample type</th><th scope=\"col\">How it is prepared</th><th scope=\"col\">Common tests that use it</th></tr></thead><tbody><tr><td>EDTA whole blood</td><td>An additive prevents clotting</td><td>Blood count (CBC), HbA1c</td></tr><tr><td>Serum</td><td>Clotting allowed, then the fluid is separated</td><td>Cholesterol, liver tests</td></tr><tr><td>Plasma</td><td>An additive prevents clotting, then the fluid is separated</td><td>Coagulation tests</td></tr><tr><td>Urine</td><td>A midstream catch</td><td>Urine routine, microalbumin</td></tr></tbody></table>",
     sections: [
       {
-        h2: "What do EDTA, serum and plasma mean?",
+        h2: "What do EDTA, serum and plasma actually mean?",
         paragraphs: [
-          "EDTA whole blood is blood collected in a tube with a chemical that stops it clotting, often used for a blood count.",
-          "Serum is the liquid left after blood clots. Plasma is the liquid when clotting is prevented. Many chemistry tests use serum or plasma [CLSI, 2010].",
+          "EDTA whole blood is collected in a tube with an additive that stops it clotting. It is used for a blood count.",
+          "Serum is the liquid left after blood clots. Plasma is the liquid kept when clotting is prevented. Many chemistry tests use serum or plasma [CLSI, 2010].",
         ],
       },
       {
-        h2: "Why does the sample type matter?",
+        h2: "Why does the sample type matter for my result?",
         paragraphs: [
-          "Some substances differ between whole blood, serum and plasma. Using the wrong sample can change the result.",
-          "The lab matches each test to the correct sample, so you do not have to.",
+          "Some substances differ between whole blood, serum and plasma. If the wrong tube is used, the result can be affected [CLSI, 2010].",
+          "Your lab's collection staff know which tube each test needs. This column confirms they used the right one.",
         ],
       },
       {
-        h2: "Do I need to check the sample type?",
+        h2: "Is seeing the sample type a good sign?",
         paragraphs: [
-          "Usually not. It is there for the lab's quality checks and for your doctor.",
-          "It can explain why a repeat test used a different tube or why a sample had to be taken again.",
+          "Yes. Showing the sample type is a quality signal. It means the lab is being open about how your test was run.",
+          "You do not need to act on this column. It is there for the lab's checks and for your doctor.",
         ],
       },
     ],

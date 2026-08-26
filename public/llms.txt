@@ -228,7 +228,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 ## Reading your report (how to read a lab report)
 - How to Read a Blood Test Report: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report
 - Biological Reference Interval Explained: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/biological-reference-interval
-- What Do H and L Flags Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/h-and-l-flags
+- What Do H and L Markers Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/h-and-l-flags
 - Why Are Some Values Printed in Red?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/values-printed-in-red
 - What Does the Method Column Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/the-method-column
 - Why Do Reference Ranges Differ Between Labs?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/why-ranges-differ-between-labs

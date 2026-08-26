@@ -17,7 +17,7 @@ import { PARAMETER_PAGES } from "@/content/parameters/data";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ARTICLES } from "@/content/learn/articles";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
-import { REPORT_FORMATS } from "@/content/learn/report-formats";
+import { REPORT_FORMATS, REPORT_FORMATS_PILLAR } from "@/content/learn/report-formats";
 import {
   longSentences,
   avgWordsPerSentence,
@@ -396,10 +396,11 @@ function scanPlainLanguage(): Hit[] {
   }
 
   // ---- Report-mechanics + format guides (Day 8): S1/paragraph/jargon. ----
-  for (const m of [...ALL_MECHANICS_PAGES, ...REPORT_FORMATS]) {
+  for (const m of [...ALL_MECHANICS_PAGES, ...REPORT_FORMATS, REPORT_FORMATS_PILLAR]) {
     const id = `mechanics:${m.slug}`;
     const paragraphs = [
       m.answer,
+      m.scienceNote ?? "",
       ...m.sections.flatMap((s) => [...s.paragraphs, ...(s.bullets ?? [])]),
       ...m.faqs.map((f) => f.a),
     ].filter((s) => s && s.trim().length > 0);
@@ -414,6 +415,21 @@ function scanPlainLanguage(): Hit[] {
       push(id, `avg words/sentence ${avg.toFixed(1)} > ${MAX_AVG_WORDS_PER_SENTENCE}`);
     for (const j of unglossedJargon(paragraphs.join(" ")))
       push(id, `unglossed jargon "${j}"`);
+    // A table is a data readout, not a prose paragraph: check its cells for long
+    // sentences + jargon (stripHtml splits at cell edges), but not the
+    // paragraph-sentence-count or avg rules that only make sense for prose.
+    if (m.tableHtml) {
+      const tableText = stripHtml(m.tableHtml);
+      for (const s of longSentences(tableText))
+        push(id, `table cell sentence >${MAX_SENTENCE_WORDS} words: "${s.slice(0, 70)}…"`);
+      for (const j of unglossedJargon(tableText))
+        push(id, `table unglossed jargon "${j}"`);
+    }
+    // Phase 3: mechanics/format doctor questions are held to the same safety
+    // rules as parameter questions (no drug, dose or self-diagnosis phrasing).
+    for (const g of m.questionGroups ?? [])
+      for (const q of g.questions)
+        for (const v of questionViolations(q)) push(id, `question ${v}: "${q.slice(0, 60)}"`);
   }
 
   // ---- Learn articles: S1/paragraph/jargon over stripped HTML. ----

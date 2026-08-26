@@ -68,6 +68,10 @@ export const APPROVED_CITATION_BODIES: string[] = [
   "ICMR-NIN",
   "FOGSI", // Federation of Obstetric and Gynaecological Societies of India
   "ACOG", // American College of Obstetricians and Gynecologists
+  // --- NEW THIS SESSION (Review Batch 1, Phase 3) --------------------------
+  "NABL", // National Accreditation Board for Testing and Calibration Laboratories (India)
+  "National Accreditation Board for Testing and Calibration Laboratories",
+  "British Journal of Haematology",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());

@@ -110,3 +110,26 @@
     background-color: color-mix(in srgb, var(--brand) 18%, transparent);
   }
 }
+
+/* Review Batch 1 (Phase 3, C3) — styling for server-rendered content tables
+   (e.g. the sample-type guide). Uses design tokens only; no new colours. */
+.mechanics-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+.mechanics-table th,
+.mechanics-table td {
+  border: 1px solid var(--hairline);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+.mechanics-table thead th {
+  background-color: var(--surface);
+  color: var(--ink);
+  font-weight: 600;
+}
+.mechanics-table td {
+  color: var(--muted);
+}

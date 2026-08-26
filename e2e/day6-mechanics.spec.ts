@@ -76,7 +76,7 @@ test.describe("report mechanics — reachable by clicking", () => {
       .locator('[data-testid="mechanics-cluster"] a[href="/learn/reading-your-report/h-and-l-flags"]')
       .click();
     await expect(page).toHaveURL(/h-and-l-flags$/);
-    await expect(page.locator("h1")).toContainText("H or L flag");
+    await expect(page.locator("h1")).toContainText("H and L markers");
   });
 
   test("parameter page → mechanics pillar link works", async ({ page }) => {

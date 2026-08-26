@@ -193,6 +193,86 @@ export const REPORT_FORMATS: MechanicsPage[] = [
   },
 ];
 
+const NABL: Source = {
+  body: "NABL",
+  detail:
+    "National Accreditation Board for Testing and Calibration Laboratories (India) — report content requirements",
+};
+
+/**
+ * Review Batch 1 (Phase 3, C4) — the formats PILLAR page. Previously the formats
+ * index gave almost no value of its own; it now explains why Indian report
+ * layouts vary, what every accredited report has in common, how to read any
+ * unfamiliar format, and carries its own doctor questions and sources. Rendered
+ * by MechanicsArticle, with the four sub-page links passed as children.
+ */
+export const REPORT_FORMATS_PILLAR: MechanicsPage = {
+  slug: "formats",
+  isPillar: true,
+  title: "Indian Lab Report Formats Explained",
+  h1: "Indian lab report formats, explained",
+  metaDescription:
+    "Indian lab report formats vary because each lab designs its own template. Every accredited report still shows your result, its range, the unit and the method.",
+  primaryKeyword: "lab report formats",
+  secondaryKeywords: ["Indian lab report layout", "report format guide", "lab report template"],
+  answer:
+    "Indian lab report formats vary because each lab designs its own template, and there is no single national layout. What does not change are the four things every accredited report must show: your result, its reference range, the unit, and the method [NABL guidelines].",
+  sections: [
+    {
+      h2: "Why do Indian lab report formats vary?",
+      paragraphs: [
+        "Each lab designs its own report template, so layouts differ from one lab to the next. There is no single national standard for how a report must look.",
+        "NABL accreditation governs the accuracy of the testing, not the page layout [NABL guidelines]. So two accredited labs can present the same results in very different ways.",
+      ],
+    },
+    {
+      h2: "What do all lab report formats have in common?",
+      paragraphs: [
+        "Every NABL-accredited report must include four things: your result, the reference interval for that result, the unit, and the method used [NABL guidelines].",
+        "The layout differs, but these four elements are always present. Once you can find them, you can read any format.",
+      ],
+    },
+    {
+      h2: "How do I read any unfamiliar format?",
+      paragraphs: [
+        "Find the column of numbers that holds your results. Then find the nearby column with two numbers separated by a dash, which is the range.",
+        "Compare your result with that range. This simple method works on every format [CLSI, 2010].",
+      ],
+    },
+  ],
+  faqs: [
+    { q: "Why does my new lab's report look so different?", a: "Each lab designs its own template, so the layout changes even when the tests are the same. The result, range, unit and method are still there." },
+    { q: "Does a fancier layout mean a better lab?", a: "No. Layout is a design choice. Accreditation covers the accuracy of the testing, not how the page looks [NABL guidelines]." },
+    { q: "Which format is the correct one?", a: "There is no single correct format. Any accredited report is valid as long as it shows your result, its range, the unit and the method." },
+    { q: "Do all these formats show a reference range?", a: "Yes. Every accredited report shows a reference range next to each result, though where it sits on the page can vary." },
+  ],
+  questionGroups: [
+    {
+      group: "about_this_result",
+      questions: [
+        "My results are spread across several pages — which panel does each set of values belong to?",
+        "My report shows a method column — does the method affect how I should read any of my values?",
+      ],
+    },
+    {
+      group: "what_to_do_next",
+      questions: [
+        "I switched labs and the format changed — are my old and new results still comparable?",
+        "Which columns on this format should I focus on to understand my results?",
+      ],
+    },
+    {
+      group: "about_retesting",
+      questions: [
+        "If I retest at a different lab with a different format, what should I bring so you can compare?",
+      ],
+    },
+  ],
+  sources: [NABL, CLSI],
+  lastReviewed: LAST_REVIEWED,
+  reviewed: true,
+};
+
 export function getFormatGuide(slug: string): MechanicsPage | null {
   return REPORT_FORMATS.find((f) => f.slug === slug) ?? null;
 }

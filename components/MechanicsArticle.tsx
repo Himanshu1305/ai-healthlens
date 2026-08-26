@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DraftBanner } from "@/components/DraftBanner";
 import { Disclosure } from "@/components/Disclosure";
+import { QuestionGroups } from "@/components/QuestionGroups";
 import type { MechanicsPage } from "@/content/learn/report-mechanics";
 
 /**
@@ -31,6 +32,31 @@ export async function MechanicsArticle({
         {page.answer}
       </p>
 
+      {/* Phase 3 (C1) — the actual letters the lab prints, as styled chips
+          (never a flag symbol). */}
+      {page.letterChips && page.letterChips.length > 0 && (
+        <div className="mb-4 flex gap-2" data-testid="letter-chips" aria-hidden>
+          {page.letterChips.map((c) => (
+            <span
+              key={c}
+              className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-brand/40 bg-brand/10 font-serif text-base font-semibold text-brand"
+            >
+              {c}
+            </span>
+          ))}
+        </div>
+      )}
+
+      {/* Phase 3 — prominent "What the science says" note. */}
+      {page.scienceNote && (
+        <p
+          className="mb-6 rounded-lg border border-brand/30 bg-brand/5 p-4 leading-relaxed text-ink"
+          data-testid="science-note"
+        >
+          {page.scienceNote}
+        </p>
+      )}
+
       {!page.reviewed && <DraftBanner label={t("draftBanner")} />}
       <p className="mb-6 text-xs text-muted" data-testid="last-reviewed">
         {t("lastReviewed", { date: page.lastReviewed })}
@@ -55,6 +81,31 @@ export async function MechanicsArticle({
           )}
         </section>
       ))}
+
+      {/* Phase 3 (C3) — a real, responsive HTML table. The overflow-x-auto
+          wrapper keeps wide tables from causing horizontal scroll at 390px. */}
+      {page.tableHtml && (
+        <div
+          className="mb-8 overflow-x-auto"
+          data-testid="mechanics-table"
+        >
+          <div
+            className="mechanics-table min-w-full"
+            dangerouslySetInnerHTML={{ __html: page.tableHtml }}
+          />
+        </div>
+      )}
+
+      {/* Phase 3 — grouped, specific doctor questions. */}
+      {page.questionGroups && page.questionGroups.length > 0 && (
+        <div className="mb-8">
+          <QuestionGroups
+            groups={page.questionGroups}
+            title={t("questionsTitle")}
+            testId="doctor-questions"
+          />
+        </div>
+      )}
 
       {/* FAQ (FAQPage schema on the page). Content always in the HTML. */}
       <div className="mb-8">
