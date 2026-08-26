@@ -333,6 +333,7 @@ function scanPlainLanguage(): Hit[] {
     // paragraph so its combined length still obeys the ≤4-sentence rule.
     const paragraphs = [
       p.inPlainWords,
+      p.openingNote ?? "",
       p.whatItIs,
       p.whyTested,
       p.highMeans,

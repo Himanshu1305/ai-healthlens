@@ -192,6 +192,16 @@ export default async function ParameterPage({
         {t("lastReviewed", { date: p.lastReviewed })}
       </p>
 
+      {/* Phase 2 — warm acknowledgment before the first H2 (why you are here). */}
+      {p.openingNote && (
+        <p
+          className="mt-6 leading-relaxed text-ink"
+          data-testid="opening-note"
+        >
+          {p.openingNote}
+        </p>
+      )}
+
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">
           {t("qWhatIs", { name: p.canonical })}

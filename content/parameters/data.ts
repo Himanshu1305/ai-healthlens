@@ -315,6 +315,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     ],
     alsoKnownAs: f.aka ?? [],
     inPlainWords: f.inPlainWords ?? "",
+    openingNote: f.openingNote && f.openingNote.trim() ? f.openingNote : undefined,
     whatItIs: f.whatItIs,
     whyItMatters: f.whyTested,
     whyTested: f.whyTested,

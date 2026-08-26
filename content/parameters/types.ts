@@ -85,6 +85,13 @@ export interface ParameterFact {
    * stating what this thing does in the body. Opens every parameter page.
    */
   inPlainWords: string;
+  /**
+   * Review Batch 1 (Phase 2): an optional warm, one-or-two-sentence
+   * acknowledgment shown before the first H2 — it names why the reader is here
+   * ("That column of numbers can look confusing…") without gushing. Held to the
+   * S1–S8 plain-language standard like every other prose field.
+   */
+  openingNote?: string;
   whatItIs: string;
   whyTested: string;
   /** Day 7: direction is derived centrally from content/parameters/directions.ts
@@ -137,6 +144,8 @@ export interface ParameterPageContent {
   keywords: string[];
   alsoKnownAs: string[];
   inPlainWords: string;
+  /** Phase 2 — optional warm acknowledgment rendered before the first H2. */
+  openingNote?: string;
   whatItIs: string;
   whyItMatters: string;
   whyTested: string;

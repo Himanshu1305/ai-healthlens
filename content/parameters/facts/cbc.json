@@ -85,6 +85,7 @@
     "aka": ["PLT", "Thrombocyte Count", "Platelet", "PC"],
     "layTerm": "platelet count blood test",
     "inPlainWords": "Platelets are tiny cells that clump together to stop you bleeding when you get cut.",
+    "openingNote": "A single platelet number can look worrying on its own. Here is what it actually tells you, in plain terms.",
     "whatItIs": "Platelet Count is the number of platelets in a small drop of your blood. Platelets are tiny cells that stick together to help your blood clot and stop bleeding.",
     "whyTested": "Your doctor checks it to see how well your blood can clot. It helps them look for bleeding problems or bone marrow concerns.",
     "hasIndiaRange": false,
@@ -103,9 +104,32 @@
       }
     ],
     "highMeans": "A higher-than-usual count can follow an infection, low iron, or inflammation. It is often a short-term reaction. It is worth discussing with your doctor.",
-    "lowMeans": "A lower-than-usual count may mean platelets are being used up, broken down, or made in smaller numbers. Some infections like dengue can cause this. You may bruise or bleed more easily.",
+    "lowMeans": "A lower-than-usual count may mean platelets are being used up, broken down, or made in smaller numbers. Some infections like dengue can cause this. When platelets are low, you may bruise easily or notice cuts that are slow to stop bleeding.",
     "factors": ["Viral infections such as dengue", "Nutrient shortages", "Medicines", "Bone marrow activity", "Spleen size"],
-    "indiaContext": "Dengue fever is common in many parts of India. It is a frequent reason for a short-term drop in platelet count seen on Indian lab reports."
+    "indiaContext": "Dengue fever is common in many parts of India. It is a frequent reason for a short-term drop in platelet count seen on Indian lab reports.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My Platelet Count is below the 150,000 /µL mark — is this low enough to explain the easy bruising I have noticed?",
+          "My platelet count is above 400,000 /µL — could a recent infection, low iron, or inflammation be the reason?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Given my platelet count and the dengue season here, is there anything I should watch for or do now?",
+          "With my platelet count low, should I be careful with activities where I might cut or bruise myself?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "How soon should my platelet count be repeated to tell a short-term dip from a lasting change?",
+          "What platelet count would you want to see at the repeat test before you are reassured?"
+        ]
+      }
+    ]
   },
   {
     "canonical": "Hematocrit (PCV)",
@@ -114,7 +138,8 @@
     "sampleType": "blood",
     "aka": ["HCT", "PCV", "Packed Cell Volume", "Crit", "Haematocrit"],
     "layTerm": "hematocrit blood test",
-    "inPlainWords": "This shows how much of your blood is made up of red cells rather than fluid.",
+    "inPlainWords": "Your hematocrit is the share of blood made of red cells, like almonds in a jar of nuts.",
+    "openingNote": "That percentage on your report can feel abstract. Here is a simpler way to picture what it means for your blood.",
     "whatItIs": "Hematocrit (PCV) is the share of your blood that is made up of red blood cells. It is shown as a percentage of your total blood.",
     "whyTested": "Your doctor checks it along with hemoglobin. Together they help show your red cell levels and whether you may be dehydrated.",
     "hasIndiaRange": false,
@@ -127,9 +152,32 @@
     },
     "extraSources": [],
     "highMeans": "A higher-than-usual level can mean you are dehydrated or have more red cells than usual. It is worth discussing with your doctor.",
-    "lowMeans": "A lower-than-usual level may point to anaemia, blood loss, or too much fluid in the body. When it is low, you may feel tired.",
+    "lowMeans": "A lower-than-usual level may point to anaemia, blood loss, or too much fluid in the body. When it is low, you may feel tired or short of breath.",
     "factors": ["Hydration", "Altitude", "Sex and age", "Bone marrow function", "Nutrition"],
-    "indiaContext": ""
+    "indiaContext": "Anaemia is very common in India, especially among women of reproductive age [ICMR, 2017]. A low hematocrit is one way it can show up on a report.",
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My Hematocrit (PCV) is below the usual range for women of 36 to 46% — could this explain why I feel so tired?",
+          "My hematocrit is above the usual range — could being dehydrated on the day of the test have raised it?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should my hematocrit be read together with my haemoglobin and iron results before we decide anything?",
+          "With my low hematocrit and how common anaemia is here, would an iron or diet check make sense?"
+        ]
+      },
+      {
+        "group": "about_retesting",
+        "questions": [
+          "If being dehydrated may have raised my hematocrit, should I repeat the test well hydrated to confirm?",
+          "How soon would you want to recheck my hematocrit to see if the low reading is holding?"
+        ]
+      }
+    ]
   },
   {
     "canonical": "MCV",
