@@ -456,6 +456,59 @@ _Day 9 pipeline re-architecture + dashboard/comparison (2026-08-26):_
     5-minute hard client-side stop was added to the processing screen so a genuinely
     stuck report stops polling.
 
+_Flagging / dedup / dictionary fix (2026-08-26):_
+
+68. **Flagging must NEVER depend on a dictionary match — the lab's printed range is
+    the authoritative comparison.** A real report produced 32 parameters but only 7
+    correct flags: `lib/pipeline/canonicalize.ts` hardcoded `flag:'unparsed'` for
+    every UNMATCHED row even when `canonical_value`, `ref_low` and `ref_high` were
+    all present. The frozen `flagging.ts` was NOT the bug (it is a pure numeric
+    function with no `parameter_id` awareness). Fix: a new caller-side
+    `flagFromBounds()` in canonicalize.ts computes the flag from whatever usable
+    range exists — for BOTH matched and unmatched rows — and delegates ALL
+    comparison to the FROZEN `computeFlag` (no threshold/borderline/critical logic
+    reimplemented). It only decides whether a usable range exists and adapts a
+    one-sided range by filling the absent bound with a non-triggering finite
+    sentinel. `flagging.ts` and its `_shared` copy stay byte-identical (frozen-parity
+    green). `unparsed` now means exactly: non-numeric value, OR no usable range
+    (both bounds null, or the `0/0` parsing artefact). Dictionary matching is
+    enrichment (parameter page, direction chip, related tests) only.
+    - **Borderline note:** the frozen 5%-of-bound band means a value just outside a
+      bound is `borderline_low`/`borderline_high`, not `low`/`high`. Two of the
+      report's rows land there — Calcium 8.5 (range 8.8–10.6 → borderline_low) and
+      LDL 102 (range 0–100 → borderline_high). This is the correct frozen behaviour;
+      the fix's job was to stop them being `unparsed`, which it does.
+69. **Extraction reads the same parameter twice (page-1 summary table + detailed
+    panel page) — deduplicate BEFORE storage, in the pipeline, not the display
+    layer.** `lib/pipeline/dedupe.ts` (`dedupeMatches`, wired into
+    `_shared/pipeline.ts` after `keepQualityMatch`) collapses rows sharing the same
+    identity (parameterId when matched, else normalised rawName) AND the same
+    canonical value. The more complete copy wins (unit > range > confidence >
+    earlier source) and fields MERGE (unit from one + range from the other); the
+    flag is recomputed from the merged range. Pure, order-preserving, idempotent.
+    Genuine repeats (fasting vs post-prandial glucose; HDL vs LDL) are never merged
+    because their value or identity differs.
+70. **The DB dictionary was under-seeded (10 of 151 params), so Indian-lab raw
+    names didn't match.** `lib/parameters/dictionary-seed.ts` now DERIVES the seed
+    from the site's own parameter content (every page + its `aka`) so the dictionary
+    and the pages are one source of truth, augmented with the raw names Indian labs
+    print (`Cholesterol - HDL/LDL`, `Total Leucocyte Count`, `RBC Count`,
+    `Calcium - Serum`, `Creatinine - Serum`, `Hematocrit`, `RDW-CV`, `Hemoglobin
+    A1c`, `Vit B12`, …). The originally-seeded 10 keep their `canonical_name` (via an
+    override map) so re-seed UPSERTS them (ids stable for reference_ranges /
+    existing report_parameters). Global synonym uniqueness is enforced
+    (first-param-wins) so no synonym maps to two canonicals (`TG` → Triglycerides,
+    not Thyroglobulin). Live DB after seeding: **154 params, 647 synonyms**; the
+    failing report's 32 raw names now match **32/32**.
+71. **Existing stored reports carry the old wrong flags — backfill flag-only.**
+    `scripts/backfill-flags.ts` (+ pure `lib/pipeline/backfill.ts::planBackfill`)
+    recomputes `flag` for wrongly-`unparsed` rows via the same frozen path,
+    DEFAULTS TO DRY-RUN, writes only with `--apply`, touches ONLY the `flag` column,
+    and is idempotent. Ran live: 27 unparsed → 26 recomputed, 1 left unparsed
+    (Creatinine, no range); 0 non-flag columns changed. NOTE: the backfill does NOT
+    remove historical DUPLICATES (that is only fixed by re-processing) — it is
+    scoped to flags, as required.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -763,6 +816,13 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **Three "Absolute count" parameters have no content page yet (2026-08-26).**
+  `Absolute Monocyte Count`, `Absolute Eosinophil Count`, `Absolute Basophil Count`
+  are seeded DB-only (`lib/parameters/dictionary-seed.ts::PAGELESS_EXTRA_PARAMS`) so
+  they FLAG correctly (printed range + `flagFromBounds`) but render without
+  enrichment (no direction chip / "Learn about" link). Deliberately no thin pages
+  were created. Future content work: add real fact files for these three under
+  `content/parameters/facts/` (CBC panel) if we want parameter pages for them.
 - **Content Batch 2: DONE & DEPLOYED (2026-08-26).** Sitewide repetition fix, all
   content marked reviewed, draft banner suppressed in production, lipid clinical
   ordering, founder unlimited access.
