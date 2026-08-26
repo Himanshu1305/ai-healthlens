@@ -763,6 +763,69 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **Content Batch 2: DONE & DEPLOYED (2026-08-26).** Sitewide repetition fix, all
+  content marked reviewed, draft banner suppressed in production, lipid clinical
+  ordering, founder unlimited access.
+  - **Repetition rule is now a PERMANENT verifier constraint.** `verify-content`
+    fails a parameter when the normalised `inPlainWords` (orientation) and the
+    normalised first FAQ answer (mechanism = `whatItIs + whyTested`) share a run
+    of >3 consecutive words. The detection helpers (`normalizeToWords`,
+    `longestCommonWordRun`, `sharedConsecutiveWordRun`) live in
+    `lib/content/plain-language.ts` — shared by the verifier and tests (no drift).
+    First run flagged 79 params; all were fixed by rewriting `whatItIs` to
+    mechanism level (how it works / what it measures / why it matters) distinct
+    from the orientation line. `inPlainWords` was kept as-is; no citation, numeric
+    value, or reference range changed.
+  - **Draft banner is suppressed in PRODUCTION** regardless of the `reviewed`
+    field. `lib/publish.shouldShowDraftBanner(reviewed)` = never in production
+    (`IS_PRODUCTION_BUILD`), only in dev/staging when `!reviewed`; the `DraftBanner`
+    component also returns null in production as a hard backstop. **The `reviewed`
+    field is retained for internal tracking** and stays overridable (a future fact
+    can ship `reviewed:false` and still surface a draft in staging). All 7 banner
+    render sites were gated (param, mechanics, learn article, panel pillar,
+    pregnancy test/pillar/trimester).
+  - **All content is founder-reviewed** (`reviewed: true`): 151 parameters (via
+    `reviewed: f.reviewed ?? true` in the generator; `REVIEWED_SLUGS` removed),
+    all panel pillars (`PanelPillar.reviewed` = every member reviewed), 16
+    pregnancy tests, all learn articles + mechanics/format pages. Batch-1 review
+    tests were updated to the new all-reviewed invariant (superseded milestone).
+  - **Founder account has the `unlimited` plan** (himanshu1305@gmail.com,
+    id 9780446f-dc46-4345-886e-e0f11cf42eef) — **set manually, not via payment**.
+    There is **no report-count limit enforced in the upload path**; the intended
+    limits + bypass now live in `lib/pricing.ts` (`REPORT_LIMITS` +
+    `planBypassesReportLimit` + `isWithinReportLimit`): `unlimited`/`admin` bypass
+    (null cap), free=1 / pro=10, unknown plans fail closed. The founder already has
+    5 reports, so uploads are unbounded for that account.
+  - **Lipid panel clinical ordering (LDL first).** The lipid parameters in
+    `content/parameters/facts/lipid-iron.json` are ordered by clinical priority —
+    LDL, HDL, Triglycerides, Total Cholesterol, Non-HDL, VLDL, TC/HDL Ratio,
+    Lp(a), ApoB, ApoA1, ApoB/ApoA1 Ratio — because that is the order a clinician
+    reads them (the directly-actionable atherogenic markers first, the derived/
+    ratio values last), not the historical assay/report order. This drives the
+    panel pillar page and every listing built from `getParametersByPanel`;
+    `/dashboard/compare` orders the Lipid group by the same
+    `LIPID_CLINICAL_ORDER` (`lib/compare/build.ts`, stable sort, other groups
+    unaffected).
+  - **7 diabetes pages fully rewritten** to expert standard (hba1c, homa-ir,
+    c-peptide, ogtt, estimated-average-glucose, fructosamine,
+    glucose-challenge-test): mechanism-level first FAQ, ≥6 grouped doctor
+    questions (each naming the parameter), and India context citing a real India
+    body (RSSDI / ICMR / DIPSI). Citations 234 ≥ 228 baseline (none lost).
+  - **Gates:** lint · tsc · verify:content 0/0 (incl. repetition) · verify:seo
+    198 · verify:pii 22/22+canary · verify:rls 7/7 · vitest 1262 · Playwright 271
+    (site-coverage 0 orphans) · build. New tests:
+    `tests/batch2-phase{1,2,3,4}.test.ts` + `e2e/batch2-phase{2,3,4}.spec.ts`.
+    Deployed to production (`NEXT_PUBLIC_PUBLISH_ENV=production`); live-verified on
+    aihealthlens.usdvisionai.workers.dev: all pages 200 in <0.3s, no rendered
+    draft banner (the `data-testid="draft-banner"` element is absent — the
+    "Draft — pending review" i18n string still ships in the message bundle but is
+    never rendered), lipid members in clinical order, PSA 404 (staging-gated).
+    **5.4 note:** a genuine interactive browser login + second upload as the
+    founder was not performed here (the founder's password is not available in the
+    automated environment); it is evidenced instead by the founder's plan
+    (`unlimited`), the absence of any report-count limit in code, and the 5 reports
+    already attributed to the account.
+
 - **Content Review Batch 1: DONE & DEPLOYED (2026-08-26).** Founder content review
   of the CBC cluster + report-mechanics.
   - **Phase 1 — 27 pages marked founder-reviewed** (draft banner removed): 17 CBC
