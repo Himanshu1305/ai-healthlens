@@ -763,6 +763,44 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **Content Review Batch 1: DONE & DEPLOYED (2026-08-26).** Founder content review
+  of the CBC cluster + report-mechanics.
+  - **Phase 1 — 27 pages marked founder-reviewed** (draft banner removed): 17 CBC
+    parameters (hemoglobin, mcv, mch, mchc, rdw, neutrophils, lymphocytes,
+    monocytes, eosinophils, basophils, esr, mpv, pdw, absolute-neutrophil-count,
+    absolute-lymphocyte-count, reticulocyte-count, nucleated-rbc) via a
+    `REVIEWED_SLUGS` set in `content/parameters/data.ts`, plus 9 learn pages with a
+    flippable `reviewed` field (5 mechanics: reading-your-report pillar,
+    biological-reference-interval, values-printed-in-red,
+    why-ranges-differ-between-labs, previous-results-columns; 4 format sub-pages).
+    The `/formats` index has no `reviewed` field (never rendered a banner). rbc,
+    wbc, platelet-count, hematocrit-pcv stay draft; h-and-l-flags,
+    the-method-column, sample-type stayed draft in P1 (rewritten in P3, still draft).
+  - **Phase 2 — tone fixes (B):** platelet-count + hematocrit-pcv gained an
+    `openingNote` warm acknowledgment (new optional field on ParameterFact/Page,
+    rendered before the first H2, S1–S8-verified), lived-experience grounding, and
+    ≥4 grouped specific doctor questions. hematocrit-pcv `inPlainWords` swaps
+    "percentage" for a jar/almonds analogy; ICMR-2017 anaemia context added.
+  - **Phase 3 — rewrites (C):** h-and-l-flags renamed "flag"→"H and L markers/
+    letters" (banned as a prose noun; slug unchanged) with a CLSI-95% science note,
+    H/L letter chips, pre-analytical FAQ; the-method-column rewritten meaning-first
+    (HPLC/HbA1c, ELISA/TSH [ATA 2012], enzymatic) + what-to-do; sample-type gained a
+    responsive HTML table (EDTA/serum/plasma/urine) + quality-signal framing; the
+    `/formats` pillar became a real MechanicsPage (`REPORT_FORMATS_PILLAR`: why
+    formats vary, NABL common elements, how-to-read-any-format, questions); rbc + wbc
+    got expert rewrites (WHO/British Journal of Haematology/ICMR/CLSI citations, 6
+    grouped questions each). MechanicsPage gained optional `scienceNote`/`tableHtml`/
+    `questionGroups`/`letterChips`; `verify-content` extended to hold all of them +
+    the formats pillar to S1–S8 + question-safety. NABL + British Journal of
+    Haematology added to `APPROVED_CITATION_BODIES`.
+  - **Gates:** lint · tsc · verify:content 0/0 · verify:seo 198 · verify:pii
+    22/22+canary · vitest 1215 · Playwright 257 (site-coverage 0 orphans) · build.
+    New tests: `tests/review-batch1-phase{1,2,3}.test.ts` + `e2e/review-phase{1,2,3}.spec.ts`.
+    Deployed to production (`NEXT_PUBLIC_PUBLISH_ENV=production`); live-verified on
+    aihealthlens.usdvisionai.workers.dev: all pages 200 in <0.65s, hemoglobin draft
+    banner gone, hematocrit-pcv still draft, h-and-l "H and L markers" (no "flag"
+    prose), formats NABL sections, sample-type table, rbc/wbc new content.
+
 - **Day 9 re-architecture: DONE & DEPLOYED (2026-08-26).** The report pipeline
   moved out of Cloudflare Workers into a Supabase Edge Function; Google Document
   AI is removed (local PDF text extraction); a pg_net DB webhook auto-triggers on
