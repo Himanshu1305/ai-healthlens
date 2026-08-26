@@ -1,0 +1,35 @@
+{
+  "imports": {
+    "unpdf": "npm:unpdf@1.8.1",
+    "@supabase/supabase-js": "npm:@supabase/supabase-js@2.112.3",
+    "@google/generative-ai": "npm:@google/generative-ai@0.24.1",
+    "fastest-levenshtein": "npm:fastest-levenshtein@1.0.16",
+
+    "@/lib/pipeline/pii-strip": "./_shared/pii-strip.ts",
+    "@/lib/pipeline/flagging": "./_shared/flagging.ts",
+
+    "@/supabase/functions/_shared/pdf-text": "./_shared/pdf-text.ts",
+    "@/supabase/functions/_shared/report-meta": "./_shared/report-meta.ts",
+    "@/supabase/functions/_shared/pipeline": "./_shared/pipeline.ts",
+
+    "@/lib/pipeline/notify": "../../lib/pipeline/notify.ts",
+
+    "@/lib/types": "../../lib/types.ts",
+    "@/lib/pipeline/extract": "../../lib/pipeline/extract.ts",
+    "@/lib/pipeline/canonicalize": "../../lib/pipeline/canonicalize.ts",
+    "@/lib/pipeline/store": "../../lib/pipeline/store.ts",
+    "@/lib/crypto/fields": "../../lib/crypto/fields.ts",
+    "@/lib/ai/index": "../../lib/ai/index.ts",
+    "@/lib/ai/router": "../../lib/ai/router.ts",
+    "@/lib/ai/validate": "../../lib/ai/validate.ts",
+    "@/lib/ai/assistant": "../../lib/ai/assistant.ts",
+    "@/lib/ai/providers/gemini": "../../lib/ai/providers/gemini.ts",
+    "@/lib/ai/providers/openai": "../../lib/ai/providers/openai.ts",
+    "@/lib/questions/generate": "../../lib/questions/generate.ts",
+    "@/lib/questions/combinations": "../../lib/questions/combinations.ts",
+    "@/lib/content/plain-language": "../../lib/content/plain-language.ts",
+    "@/prompts/analysis-v2": "../../prompts/analysis-v2.ts",
+    "@/content/parameters/directions": "../../content/parameters/directions.ts",
+    "@/content/parameters/types": "../../content/parameters/types.ts"
+  }
+}

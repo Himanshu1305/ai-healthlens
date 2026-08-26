@@ -171,8 +171,12 @@ export function extractLabName(rawText: string): string | null {
     if (!LAB_KEYWORDS.test(line)) continue;
     // A real lab-name line is short and title-ish; reject obvious non-names.
     if (/patient|name\s*:|age|sex|dob|reg\.?\s*no|uhid/i.test(line)) continue;
-    // Trim trailing separators / addresses after a comma.
-    const cleaned = line.split(/[|,]/)[0].replace(/\s{2,}/g, " ").trim();
+    // Trim a trailing tagline / address after a comma, pipe or dash separator
+    // ("SUNRISE DIAGNOSTICS — Comprehensive Health Panel" → "SUNRISE DIAGNOSTICS").
+    const cleaned = line
+      .split(/\s[—–-]\s|[|,]/)[0]
+      .replace(/\s{2,}/g, " ")
+      .trim();
     if (cleaned.length >= 3 && LAB_KEYWORDS.test(cleaned)) {
       return titleCaseIfShouty(cleaned);
     }

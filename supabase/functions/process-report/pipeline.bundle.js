@@ -1,0 +1,1986 @@
+// supabase/functions/_shared/pipeline.ts
+import { createClient } from "npm:@supabase/supabase-js@2.112.3";
+
+// lib/crypto/fields.ts
+import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
+var VERSION = "v1";
+var ALGO = "aes-256-gcm";
+var IV_BYTES = 12;
+var KEY_BYTES = 32;
+function getKey() {
+  const hex = process.env.FIELD_ENCRYPTION_KEY;
+  if (!hex) {
+    throw new Error(
+      "FIELD_ENCRYPTION_KEY is required \u2014 see .dev.vars.example"
+    );
+  }
+  const key = Buffer.from(hex, "hex");
+  if (key.length !== KEY_BYTES) {
+    throw new Error(
+      "FIELD_ENCRYPTION_KEY must be a 32-byte hex string (64 hex chars)"
+    );
+  }
+  return key;
+}
+function encrypt(plaintext) {
+  const key = getKey();
+  const iv = randomBytes(IV_BYTES);
+  const cipher = createCipheriv(ALGO, key, iv);
+  const ciphertext = Buffer.concat([
+    cipher.update(String(plaintext), "utf8"),
+    cipher.final()
+  ]);
+  const tag = cipher.getAuthTag();
+  return `${VERSION}:${iv.toString("hex")}:${tag.toString("hex")}:${ciphertext.toString("hex")}`;
+}
+function decrypt(ciphertext) {
+  const key = getKey();
+  if (typeof ciphertext !== "string" || !ciphertext.startsWith(`${VERSION}:`)) {
+    throw new Error("Invalid ciphertext: missing version prefix");
+  }
+  const parts = ciphertext.split(":");
+  if (parts.length !== 4) {
+    throw new Error("Invalid ciphertext: malformed format");
+  }
+  const [, ivHex, tagHex, dataHex] = parts;
+  const iv = Buffer.from(ivHex, "hex");
+  const tag = Buffer.from(tagHex, "hex");
+  const data = Buffer.from(dataHex, "hex");
+  if (iv.length !== IV_BYTES) {
+    throw new Error("Invalid ciphertext: bad IV length");
+  }
+  const decipher = createDecipheriv(ALGO, key, iv);
+  decipher.setAuthTag(tag);
+  const plaintext = Buffer.concat([decipher.update(data), decipher.final()]);
+  return plaintext.toString("utf8");
+}
+function isEncrypted(value) {
+  return typeof value === "string" && value.startsWith(`${VERSION}:`);
+}
+
+// supabase/functions/_shared/pdf-text.ts
+import { extractText, getDocumentProxy } from "npm:unpdf@1.8.1";
+var EMPTY = { rawText: "", pageCount: 0, perPageText: [] };
+function linesFromItems(items) {
+  const buckets = /* @__PURE__ */ new Map();
+  for (const it of items) {
+    const s = it.str;
+    if (!s || !s.trim() || !it.transform) continue;
+    const y = Math.round(it.transform[5]);
+    const x = it.transform[4] ?? 0;
+    let key = y;
+    if (!buckets.has(key)) {
+      if (buckets.has(y + 1)) key = y + 1;
+      else if (buckets.has(y - 1)) key = y - 1;
+      else if (buckets.has(y + 2)) key = y + 2;
+      else if (buckets.has(y - 2)) key = y - 2;
+    }
+    const arr = buckets.get(key) ?? [];
+    arr.push([x, s]);
+    buckets.set(key, arr);
+  }
+  return [...buckets.entries()].sort((a, b) => b[0] - a[0]).map(
+    ([, arr]) => arr.sort((a, b) => a[0] - b[0]).map((i) => i[1]).join(" ").replace(/\s+/g, " ").trim()
+  ).filter(Boolean).join("\n");
+}
+async function extractPdfText(bytes) {
+  if (!bytes || bytes.length === 0) return { ...EMPTY };
+  try {
+    const pdf = await getDocumentProxy(bytes);
+    const pageCount = typeof pdf.numPages === "number" ? pdf.numPages : 0;
+    const perPageText = [];
+    for (let i = 1; i <= pageCount; i++) {
+      try {
+        const page = await pdf.getPage(i);
+        const tc = await page.getTextContent();
+        perPageText.push(linesFromItems(tc.items ?? []));
+      } catch {
+        perPageText.push("");
+      }
+    }
+    let rawText = perPageText.join("\n").trim();
+    if (!rawText) {
+      const merged = await extractText(pdf, { mergePages: false });
+      const arr = Array.isArray(merged.text) ? merged.text.map((t) => String(t ?? "")) : [String(merged.text ?? "")];
+      perPageText.length = 0;
+      perPageText.push(...arr);
+      rawText = arr.join("\n").trim();
+      return {
+        rawText,
+        pageCount: pageCount || arr.length,
+        perPageText
+      };
+    }
+    return { rawText, pageCount: pageCount || perPageText.length, perPageText };
+  } catch {
+    return { ...EMPTY };
+  }
+}
+
+// supabase/functions/_shared/report-meta.ts
+var MONTHS = {
+  jan: 1,
+  feb: 2,
+  mar: 3,
+  apr: 4,
+  may: 5,
+  jun: 6,
+  jul: 7,
+  aug: 8,
+  sep: 9,
+  sept: 9,
+  oct: 10,
+  nov: 11,
+  dec: 12
+};
+var DRAWN_LABELS = [
+  "sample drawn",
+  "sample collected",
+  "collection date",
+  "collected on",
+  "sample accepted",
+  "specimen collected",
+  "drawn on",
+  "collected"
+];
+var REPORTED_LABELS = [
+  "reported on",
+  "report date",
+  "reported date",
+  "released on",
+  "date"
+];
+function pad2(n) {
+  return String(n).padStart(2, "0");
+}
+function isValidYmd(y, m, d) {
+  if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+  if (y < 1900 || y > 2100) return false;
+  return true;
+}
+function normalizeYear(y) {
+  if (y < 100) return 2e3 + y;
+  return y;
+}
+function parseDateToken(token) {
+  const s = token.trim();
+  let m = s.match(/\b(\d{4})[-/](\d{1,2})[-/](\d{1,2})\b/);
+  if (m) {
+    const y = Number(m[1]);
+    const mo = Number(m[2]);
+    const d = Number(m[3]);
+    if (isValidYmd(y, mo, d)) return `${y}-${pad2(mo)}-${pad2(d)}`;
+  }
+  m = s.match(/\b(\d{1,2})[-\s/]([A-Za-z]{3,9})[-\s/](\d{2,4})\b/);
+  if (m) {
+    const d = Number(m[1]);
+    const mo = MONTHS[m[2].slice(0, 4).toLowerCase()] ?? MONTHS[m[2].slice(0, 3).toLowerCase()];
+    const y = normalizeYear(Number(m[3]));
+    if (mo && isValidYmd(y, mo, d)) return `${y}-${pad2(mo)}-${pad2(d)}`;
+  }
+  m = s.match(/\b(\d{1,2})[-/.](\d{1,2})[-/.](\d{2,4})\b/);
+  if (m) {
+    const d = Number(m[1]);
+    const mo = Number(m[2]);
+    const y = normalizeYear(Number(m[3]));
+    if (isValidYmd(y, mo, d)) return `${y}-${pad2(mo)}-${pad2(d)}`;
+  }
+  return null;
+}
+function dateAfterLabel(text, label) {
+  const lower = text.toLowerCase();
+  let from = 0;
+  for (; ; ) {
+    const idx = lower.indexOf(label, from);
+    if (idx < 0) return null;
+    const window = text.slice(idx + label.length, idx + label.length + 40);
+    const iso = parseDateToken(window);
+    if (iso) return iso;
+    from = idx + label.length;
+  }
+}
+function extractReportDate(rawText) {
+  if (!rawText) return null;
+  for (const label of DRAWN_LABELS) {
+    const iso = dateAfterLabel(rawText, label);
+    if (iso) return iso;
+  }
+  for (const label of REPORTED_LABELS) {
+    const iso = dateAfterLabel(rawText, label);
+    if (iso) return iso;
+  }
+  return null;
+}
+var KNOWN_LABS = [
+  "MedPlus",
+  "SRL",
+  "Thyrocare",
+  "Metropolis",
+  "Dr Lal PathLabs",
+  "Apollo",
+  "Redcliffe",
+  "Agilus",
+  "Vijaya",
+  "Lucid",
+  "Tata 1mg"
+];
+var LAB_KEYWORDS = /(diagnostics?|laborator(?:y|ies)|labs?|pathology)/i;
+function extractLabName(rawText) {
+  if (!rawText) return null;
+  const byLength = [...KNOWN_LABS].sort((a, b) => b.length - a.length);
+  const lower = rawText.toLowerCase();
+  for (const lab of byLength) {
+    const re = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(lab.toLowerCase())}(?:$|[^a-z0-9])`);
+    if (re.test(lower)) return lab;
+  }
+  const lines = rawText.split(/\r?\n/).slice(0, 8);
+  for (const raw of lines) {
+    const line = raw.trim();
+    if (!line || line.length > 60) continue;
+    if (!LAB_KEYWORDS.test(line)) continue;
+    if (/patient|name\s*:|age|sex|dob|reg\.?\s*no|uhid/i.test(line)) continue;
+    const cleaned = line.split(/\s[—–-]\s|[|,]/)[0].replace(/\s{2,}/g, " ").trim();
+    if (cleaned.length >= 3 && LAB_KEYWORDS.test(cleaned)) {
+      return titleCaseIfShouty(cleaned);
+    }
+  }
+  return null;
+}
+function escapeRegExp(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function titleCaseIfShouty(s) {
+  if (s === s.toUpperCase()) {
+    return s.toLowerCase().replace(/\b([a-z])/g, (_, c) => c.toUpperCase());
+  }
+  return s;
+}
+
+// lib/pipeline/extract.ts
+var LOW_CONFIDENCE = 0.6;
+function parseNumeric(raw) {
+  if (raw == null) return null;
+  let s = String(raw).trim();
+  if (!s) return null;
+  s = s.replace(/[<>≤≥]/g, "").replace(/,/g, "").trim();
+  const m = s.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+  if (!m) return null;
+  const n = Number.parseFloat(m[0]);
+  return Number.isFinite(n) ? n : null;
+}
+function parseRange(raw) {
+  if (raw == null) return {};
+  const s = String(raw).trim();
+  if (!s) return {};
+  const cleaned = s.replace(/\s+to\s+/gi, " ").replace(/[–—]/g, "-");
+  const nums = cleaned.match(/\d+(?:\.\d+)?/g);
+  if (!nums || nums.length === 0) return {};
+  if (/^\s*[<≤]/.test(s)) return { high: Number.parseFloat(nums[0]) };
+  if (/^\s*[>≥]/.test(s)) return { low: Number.parseFloat(nums[0]) };
+  if (nums.length >= 2) {
+    return { low: Number.parseFloat(nums[0]), high: Number.parseFloat(nums[1]) };
+  }
+  return {};
+}
+function resolveColumns(headers) {
+  const map = { name: -1, value: -1, unit: -1, range: -1 };
+  headers.forEach((h, i) => {
+    const n = (h ?? "").toLowerCase();
+    if (map.name < 0 && /(test|param|name|investigation|analyte|examination)/.test(n)) map.name = i;
+    else if (map.value < 0 && /(result|value|observ|reading|finding)/.test(n)) map.value = i;
+    else if (map.unit < 0 && /unit/.test(n)) map.unit = i;
+    else if (map.range < 0 && /(range|reference|interval|normal|bio.?ref)/.test(n)) map.range = i;
+  });
+  if (map.name < 0) map.name = 0;
+  if (map.value < 0) map.value = 1;
+  if (map.unit < 0) map.unit = 2;
+  if (map.range < 0) map.range = 3;
+  return map;
+}
+function qualityFlags(rawValue, unit, range, confidence) {
+  const flags = [];
+  if (!Number.isFinite(confidence) || confidence < LOW_CONFIDENCE) flags.push("low_confidence");
+  if (!unit) flags.push("missing_unit");
+  if (range.low === void 0 && range.high === void 0) flags.push("missing_range");
+  if (parseNumeric(rawValue) === null) flags.push("value_not_numeric");
+  return flags;
+}
+function buildRow(rawName, rawValue, unit, rangeStr, confidence, sourceLocation) {
+  const range = parseRange(rangeStr);
+  return {
+    rawName: rawName.trim(),
+    rawValue: (rawValue ?? "").trim(),
+    unit: (unit ?? "").trim(),
+    printedRangeLow: range.low,
+    printedRangeHigh: range.high,
+    confidence: Number.isFinite(confidence) ? confidence : 0,
+    sourceLocation,
+    qualityFlags: qualityFlags((rawValue ?? "").trim(), (unit ?? "").trim(), range, confidence)
+  };
+}
+function extractFromTables(ocr) {
+  const rows = [];
+  for (const page of ocr.pages) {
+    page.tables.forEach((table, t) => {
+      const cols = resolveColumns(table.headers);
+      table.rows.forEach((cells, r) => {
+        const name = cells[cols.name] ?? "";
+        if (!name.trim()) return;
+        rows.push(
+          buildRow(
+            name,
+            cells[cols.value] ?? "",
+            cells[cols.unit] ?? "",
+            cells[cols.range] ?? "",
+            table.confidence,
+            `page:${page.pageNumber}, table:${t}, row:${r}`
+          )
+        );
+      });
+    });
+  }
+  return rows;
+}
+function extractFromFormFields(ocr) {
+  const rows = [];
+  for (const page of ocr.pages) {
+    for (const field of page.formFields) {
+      const name = (field.name ?? "").trim();
+      if (!name) continue;
+      const rawVal = (field.value ?? "").trim();
+      const parenRange = rawVal.match(/\(([^)]*)\)/)?.[1] ?? "";
+      const beforeParen = rawVal.replace(/\([^)]*\)/, "").trim();
+      const valueMatch = beforeParen.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+      const value = valueMatch ? valueMatch[0] : beforeParen;
+      const unit = valueMatch ? beforeParen.slice(valueMatch.index + valueMatch[0].length).trim() : "";
+      rows.push(
+        buildRow(name, value, unit, parenRange, field.confidence, `formField:${name}`)
+      );
+    }
+  }
+  return rows;
+}
+var LINE_RE = /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%/]+)?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
+function extractFromRawText(ocr) {
+  const rows = [];
+  const lines = (ocr.rawText ?? "").split(/\r?\n/);
+  lines.forEach((line, i) => {
+    const m = line.match(LINE_RE);
+    if (!m) return;
+    const [, name, value, unit, range] = m;
+    if (!name.trim()) return;
+    rows.push(
+      buildRow(name, value, unit ?? "", range ?? "", ocr.avgConfidence, `rawText:line:${i}`)
+    );
+  });
+  return rows;
+}
+function extractCandidateRows(ocrResult) {
+  if (!ocrResult || !Array.isArray(ocrResult.pages)) return [];
+  let rows = extractFromTables(ocrResult);
+  if (rows.length === 0) rows = extractFromFormFields(ocrResult);
+  if (rows.length === 0) rows = extractFromRawText(ocrResult);
+  return rows;
+}
+
+// lib/pipeline/canonicalize.ts
+import { distance } from "npm:fastest-levenshtein@1.0.16";
+
+// supabase/functions/_shared/flagging.ts
+var BORDERLINE_FRACTION = 0.05;
+function isFiniteNumber(n) {
+  return typeof n === "number" && Number.isFinite(n);
+}
+function computeFlag(value, refLow, refHigh, criticalLow, criticalHigh) {
+  if (!isFiniteNumber(value) || !isFiniteNumber(refLow) || !isFiniteNumber(refHigh)) {
+    return "unparsed";
+  }
+  if (refLow > refHigh) {
+    return "unparsed";
+  }
+  if (isFiniteNumber(criticalLow) && value <= criticalLow) return "critical_low";
+  if (isFiniteNumber(criticalHigh) && value >= criticalHigh) return "critical_high";
+  const lowMargin = Math.abs(refLow) * BORDERLINE_FRACTION;
+  const highMargin = Math.abs(refHigh) * BORDERLINE_FRACTION;
+  if (value < refLow) {
+    return refLow - value <= lowMargin ? "borderline_low" : "low";
+  }
+  if (value > refHigh) {
+    return value - refHigh <= highMargin ? "borderline_high" : "high";
+  }
+  return "normal";
+}
+
+// lib/pipeline/canonicalize.ts
+var FUZZY_MAX_DISTANCE = 2;
+var FUZZY_MIN_LEN = 4;
+function normalize(raw) {
+  return (raw ?? "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function eqUnit(a, b) {
+  return (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
+}
+function num(v) {
+  if (v === null || v === void 0) return null;
+  const n = typeof v === "number" ? v : Number.parseFloat(String(v));
+  return Number.isFinite(n) ? n : null;
+}
+function pickRange(ranges, region) {
+  if (!ranges.length) return null;
+  const order = region === "IN" ? ["icmr", "who", "us", "printed_range"] : ["who", "us", "icmr", "printed_range"];
+  const rank = (src) => {
+    const i = order.indexOf((src ?? "").toLowerCase());
+    return i < 0 ? order.length : i;
+  };
+  return [...ranges].sort((a, b) => {
+    const d = rank(a.source) - rank(b.source);
+    if (d !== 0) return d;
+    return Number(!!b.verified) - Number(!!a.verified);
+  })[0];
+}
+async function selectAll(supabase, table, columns) {
+  const { data, error } = await supabase.from(table).select(columns);
+  if (error) {
+    console.error(`[canonicalize] load ${table} failed: ${error.message}`);
+    return [];
+  }
+  return data ?? [];
+}
+async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
+  const params = await selectAll(supabase, "parameters", "id, canonical_name, display_name, category, canonical_unit");
+  const synonyms = await selectAll(
+    supabase,
+    "parameter_synonyms",
+    "parameter_id, synonym"
+  );
+  const refRanges = await selectAll(supabase, "reference_ranges", "*");
+  const conversions = await selectAll(supabase, "unit_conversions", "*");
+  const paramById = /* @__PURE__ */ new Map();
+  const canonicalKeys = /* @__PURE__ */ new Map();
+  const synonymKeys = /* @__PURE__ */ new Map();
+  for (const p of params) {
+    paramById.set(p.id, {
+      id: p.id,
+      canonicalName: p.display_name ?? p.canonical_name,
+      category: p.category ?? null,
+      canonicalUnit: p.canonical_unit ?? null
+    });
+    for (const key of [normalize(p.canonical_name), normalize(p.display_name)]) {
+      if (key) canonicalKeys.set(key, p.id);
+    }
+  }
+  for (const s of synonyms) {
+    const key = normalize(s.synonym);
+    if (key && !synonymKeys.has(key)) synonymKeys.set(key, s.parameter_id);
+  }
+  const rangesByParam = /* @__PURE__ */ new Map();
+  for (const r of refRanges) {
+    const arr = rangesByParam.get(r.parameter_id) ?? [];
+    arr.push(r);
+    rangesByParam.set(r.parameter_id, arr);
+  }
+  const convByParam = /* @__PURE__ */ new Map();
+  for (const c of conversions) {
+    const arr = convByParam.get(c.parameter_id) ?? [];
+    arr.push(c);
+    convByParam.set(c.parameter_id, arr);
+  }
+  const fuzzyKeys = [];
+  for (const [key, paramId] of canonicalKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
+  for (const [key, paramId] of synonymKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
+  const matches = [];
+  for (const row of rows) {
+    if (!row?.rawName?.trim()) continue;
+    const norm = normalize(row.rawName);
+    let paramId = null;
+    let matchMethod = "unmatched";
+    if (canonicalKeys.has(norm)) {
+      paramId = canonicalKeys.get(norm);
+      matchMethod = "exact";
+    } else if (synonymKeys.has(norm)) {
+      paramId = synonymKeys.get(norm);
+      matchMethod = "synonym";
+    } else if (norm.length >= FUZZY_MIN_LEN) {
+      let best = null;
+      for (const { key, paramId: pid } of fuzzyKeys) {
+        if (Math.abs(key.length - norm.length) > FUZZY_MAX_DISTANCE + 1) continue;
+        const d = distance(norm, key);
+        if (d <= FUZZY_MAX_DISTANCE && (!best || d < best.d)) best = { paramId: pid, d };
+      }
+      if (best) {
+        paramId = best.paramId;
+        matchMethod = "fuzzy";
+      }
+    }
+    const printedValue = parseNumeric(row.rawValue);
+    const printedLow = Number.isFinite(row.printedRangeLow) ? row.printedRangeLow : null;
+    const printedHigh = Number.isFinite(row.printedRangeHigh) ? row.printedRangeHigh : null;
+    if (!paramId) {
+      matches.push({
+        ...row,
+        parameterId: null,
+        canonicalName: null,
+        category: null,
+        canonicalUnit: null,
+        conversionFactor: null,
+        canonicalValue: printedValue,
+        refLow: printedLow,
+        refHigh: printedHigh,
+        criticalLow: null,
+        criticalHigh: null,
+        refSource: printedLow !== null || printedHigh !== null ? "printed_range" : "none",
+        flag: "unparsed",
+        matchMethod: "unmatched"
+      });
+      continue;
+    }
+    const param = paramById.get(paramId);
+    let conversionFactor = null;
+    let canonicalValue = printedValue;
+    const rowUnit = (row.unit ?? "").trim();
+    if (rowUnit && param.canonicalUnit && !eqUnit(rowUnit, param.canonicalUnit)) {
+      const conv = (convByParam.get(paramId) ?? []).find(
+        (c) => eqUnit(c.from_unit, rowUnit) && eqUnit(c.to_unit, param.canonicalUnit)
+      );
+      if (conv && printedValue !== null) {
+        conversionFactor = Number(conv.factor);
+        canonicalValue = printedValue * conversionFactor;
+      }
+    }
+    const chosen = pickRange(rangesByParam.get(paramId) ?? [], region);
+    let refLow;
+    let refHigh;
+    let criticalLow = null;
+    let criticalHigh = null;
+    let refSource;
+    if (chosen) {
+      refLow = num(chosen.low);
+      refHigh = num(chosen.high);
+      criticalLow = num(chosen.critical_low);
+      criticalHigh = num(chosen.critical_high);
+      refSource = chosen.source;
+    } else if (printedLow !== null || printedHigh !== null) {
+      refLow = printedLow;
+      refHigh = printedHigh;
+      refSource = "printed_range";
+    } else {
+      refLow = null;
+      refHigh = null;
+      refSource = "none";
+    }
+    const flag = computeFlag(
+      canonicalValue ?? Number.NaN,
+      refLow ?? Number.NaN,
+      refHigh ?? Number.NaN,
+      criticalLow ?? void 0,
+      criticalHigh ?? void 0
+    );
+    matches.push({
+      ...row,
+      parameterId: paramId,
+      canonicalName: param.canonicalName,
+      category: param.category,
+      canonicalUnit: param.canonicalUnit,
+      conversionFactor,
+      canonicalValue,
+      refLow,
+      refHigh,
+      criticalLow,
+      criticalHigh,
+      refSource,
+      flag,
+      matchMethod
+    });
+  }
+  return matches;
+}
+
+// supabase/functions/_shared/pii-strip.ts
+var REPORT_TYPES = /* @__PURE__ */ new Set([
+  "blood",
+  "urine",
+  "ecg_text",
+  "radiology_text"
+]);
+var CONDITION_ALLOWLIST = /* @__PURE__ */ new Set([
+  "diabetes",
+  "type 1 diabetes",
+  "type 2 diabetes",
+  "prediabetes",
+  "hypertension",
+  "hypothyroidism",
+  "hyperthyroidism",
+  "high cholesterol",
+  "dyslipidemia",
+  "anemia",
+  "asthma",
+  "copd",
+  "chronic kidney disease",
+  "fatty liver",
+  "pcos",
+  "pcod",
+  "coronary artery disease",
+  "heart disease",
+  "stroke",
+  "obesity",
+  "gout",
+  "arthritis",
+  "rheumatoid arthritis",
+  "osteoporosis",
+  "vitamin d deficiency",
+  "vitamin b12 deficiency",
+  "iron deficiency",
+  "gerd",
+  "migraine",
+  "depression"
+]);
+var PARAM_ALLOWLIST = [
+  { canonical: "HbA1c", tokens: ["hba1c", "hemoglobin a1c", "glycated hemoglobin", "glycosylated hemoglobin", "a1c"] },
+  { canonical: "LDL Cholesterol", tokens: ["ldl cholesterol", "ldl c", "ldl", "low density lipoprotein"] },
+  { canonical: "HDL Cholesterol", tokens: ["hdl cholesterol", "hdl c", "hdl", "high density lipoprotein"] },
+  { canonical: "Triglycerides", tokens: ["triglycerides", "tg"] },
+  { canonical: "Total Cholesterol", tokens: ["total cholesterol", "cholesterol total", "serum cholesterol", "cholesterol"] },
+  { canonical: "Hemoglobin", tokens: ["hemoglobin", "haemoglobin", "hb", "hgb"] },
+  { canonical: "TSH", tokens: ["tsh", "thyroid stimulating hormone", "thyrotropin"] },
+  { canonical: "Vitamin D (25-OH)", tokens: ["vitamin d", "25 hydroxyvitamin d", "25 oh vitamin d", "calcidiol"] },
+  { canonical: "Vitamin B12", tokens: ["vitamin b12", "cobalamin", "cyanocobalamin", "b12"] },
+  { canonical: "Creatinine", tokens: ["creatinine", "serum creatinine", "creat"] },
+  { canonical: "Fasting Glucose", tokens: ["fasting glucose", "fasting blood sugar", "fasting plasma glucose", "glucose fasting", "fbs"] },
+  { canonical: "Platelet Count", tokens: ["platelet count", "platelets", "plt"] },
+  { canonical: "WBC", tokens: ["wbc", "white blood cell", "total leukocyte count", "tlc"] },
+  { canonical: "RBC", tokens: ["rbc", "red blood cell count", "red blood cell"] },
+  { canonical: "Sodium", tokens: ["sodium", "na"] },
+  { canonical: "Potassium", tokens: ["potassium", "k"] },
+  { canonical: "Calcium", tokens: ["calcium", "ca"] },
+  { canonical: "Urea", tokens: ["blood urea", "urea"] },
+  { canonical: "Uric Acid", tokens: ["uric acid"] },
+  { canonical: "ALT (SGPT)", tokens: ["alt", "sgpt", "alanine aminotransferase"] },
+  { canonical: "AST (SGOT)", tokens: ["ast", "sgot", "aspartate aminotransferase"] },
+  { canonical: "Total Bilirubin", tokens: ["total bilirubin", "bilirubin total", "bilirubin"] }
+];
+function normalize2(raw) {
+  return raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+}
+function phraseIncluded(haystack, needle) {
+  if (needle.length === 0) return false;
+  for (let i = 0; i + needle.length <= haystack.length; i++) {
+    let ok = true;
+    for (let j = 0; j < needle.length; j++) {
+      if (haystack[i + j] !== needle[j]) {
+        ok = false;
+        break;
+      }
+    }
+    if (ok) return true;
+  }
+  return false;
+}
+function mapParameterName(rawName) {
+  const norm = normalize2(rawName ?? "");
+  if (!norm) return null;
+  const words = norm.split(" ");
+  for (const entry of PARAM_ALLOWLIST) {
+    for (const token of entry.tokens) {
+      if (phraseIncluded(words, token.split(" "))) return entry.canonical;
+    }
+  }
+  return null;
+}
+var PII_VALUE_PATTERNS = [
+  /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i,
+  // email
+  /\b\d{4}\s?\d{4}\s?\d{4}\b/,
+  // aadhaar-like (12 digits)
+  /\b[A-Z]{5}\d{4}[A-Z]\b/,
+  // PAN-like
+  /(?:\+?\d{1,3}[\s-]?)?[6-9]\d{9}\b/,
+  // Indian phone
+  /\d{11,}/
+  // 11+ digit run (ids); 10-digit values like 1e9 are allowed
+];
+function looksLikePII(value) {
+  return PII_VALUE_PATTERNS.some((p) => p.test(value));
+}
+function parseValue(rawValue) {
+  if (!rawValue) return null;
+  const s = rawValue.trim();
+  if (looksLikePII(s)) return null;
+  const cleaned = s.replace(/,/g, "");
+  const match = cleaned.match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/);
+  if (!match) return null;
+  const n = Number.parseFloat(match[0]);
+  return Number.isFinite(n) ? n : null;
+}
+var UNIT_ALLOWED = /[^a-zA-Z0-9%/µ^.\-°\s]/g;
+function sanitizeUnit(rawUnit) {
+  if (!rawUnit) return "";
+  if (looksLikePII(rawUnit)) return "";
+  const cleaned = rawUnit.replace(UNIT_ALLOWED, "").replace(/\s+/g, " ").trim();
+  return cleaned.length <= 16 ? cleaned : "";
+}
+function ageBand(yearOfBirth, referenceYear) {
+  if (yearOfBirth === void 0 || !Number.isFinite(yearOfBirth)) return "unspecified";
+  const age = referenceYear - yearOfBirth;
+  if (age < 0) return "unspecified";
+  if (age < 18) return "minor";
+  if (age <= 25) return "18-25";
+  if (age <= 35) return "26-35";
+  if (age <= 45) return "36-45";
+  if (age <= 55) return "46-55";
+  if (age <= 65) return "56-65";
+  return "65+";
+}
+function normalizeSex(sex) {
+  const s = (sex ?? "").trim().toLowerCase();
+  if (s === "male") return "male";
+  if (s === "female") return "female";
+  return "unspecified";
+}
+function filterConditions(conditions) {
+  if (!conditions) return [];
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const c of conditions) {
+    const norm = normalize2(c ?? "");
+    if (CONDITION_ALLOWLIST.has(norm) && !seen.has(norm)) {
+      seen.add(norm);
+      out.push(norm);
+    }
+  }
+  return out;
+}
+function buildSanitizedContext(rows, ctx) {
+  const referenceYear = ctx.referenceYear && Number.isFinite(ctx.referenceYear) ? ctx.referenceYear : (/* @__PURE__ */ new Date()).getFullYear();
+  const reportType = REPORT_TYPES.has(ctx.reportType) ? ctx.reportType : "blood";
+  const parameters = [];
+  for (const row of rows ?? []) {
+    const canonical = mapParameterName(row.rawName);
+    if (!canonical) continue;
+    const value = parseValue(row.rawValue);
+    if (value === null) continue;
+    const refLow = Number.isFinite(row.printedRangeLow) ? row.printedRangeLow : Number.NaN;
+    const refHigh = Number.isFinite(row.printedRangeHigh) ? row.printedRangeHigh : Number.NaN;
+    const hasRange = Number.isFinite(refLow) && Number.isFinite(refHigh);
+    const flag = computeFlag(value, refLow, refHigh);
+    parameters.push({
+      name: canonical,
+      value,
+      unit: sanitizeUnit(row.unit),
+      refLow,
+      refHigh,
+      refSource: hasRange ? "printed_range" : "none",
+      flag
+    });
+  }
+  return {
+    ageRange: ageBand(ctx.yearOfBirth, referenceYear),
+    sex: normalizeSex(ctx.sex),
+    knownConditions: filterConditions(ctx.knownConditions),
+    reportType,
+    parameters
+  };
+}
+
+// lib/ai/router.ts
+var CONFIDENCE_THRESHOLD = 0.7;
+function routeModel(avgConfidence, failedModels = []) {
+  const conf = Number.isFinite(avgConfidence) && avgConfidence >= 0 ? avgConfidence : 0;
+  const failed = new Set(failedModels);
+  if (!failed.has("gemini-flash") && conf >= CONFIDENCE_THRESHOLD) {
+    return { model: "gemini-flash", reason: "high confidence" };
+  }
+  if (!failed.has("gemini-pro")) {
+    return {
+      model: "gemini-pro",
+      reason: failed.has("gemini-flash") ? "gemini-flash failed" : "low confidence"
+    };
+  }
+  if (!failed.has("openai-mini")) {
+    return { model: "openai-mini", reason: "both Gemini models failed" };
+  }
+  throw new Error("all-models-exhausted");
+}
+
+// lib/ai/providers/gemini.ts
+import { GoogleGenerativeAI } from "npm:@google/generative-ai@0.24.1";
+var MODEL_IDS = {
+  flash: "gemini-flash-latest",
+  pro: "gemini-pro-latest"
+};
+var RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
+var BACKOFF_MS = [1e3, 2e3];
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function callGeminiWithSystem(system, user, model) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) {
+    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
+  }
+  const genAI = new GoogleGenerativeAI(key);
+  const client = genAI.getGenerativeModel({
+    model: MODEL_IDS[model],
+    systemInstruction: system,
+    generationConfig: { responseMimeType: "application/json" }
+  });
+  let lastErr;
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+    try {
+      const result = await client.generateContent(user);
+      const usage = result.response.usageMetadata;
+      return {
+        text: result.response.text(),
+        tokensIn: usage?.promptTokenCount ?? 0,
+        tokensOut: usage?.candidatesTokenCount ?? 0
+      };
+    } catch (err) {
+      lastErr = err;
+      const msg = err?.message ?? "";
+      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+        console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
+        await sleep(BACKOFF_MS[attempt]);
+        continue;
+      }
+      break;
+    }
+  }
+  throw new Error(
+    `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
+  );
+}
+
+// lib/ai/providers/openai.ts
+var MODEL = "gpt-4o-mini";
+var RETRIABLE2 = /* @__PURE__ */ new Set([429, 500, 503]);
+var BACKOFF_MS2 = [1e3, 2e3];
+var sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
+async function callOpenAI(prompt) {
+  const key = process.env.OPENAI_API_KEY;
+  if (!key) {
+    console.warn("[openai] OPENAI_API_KEY not set \u2014 provider unavailable");
+    throw new Error(
+      "OpenAI not configured \u2014 add OPENAI_API_KEY to .dev.vars"
+    );
+  }
+  let lastErr;
+  for (let attempt = 0; attempt <= BACKOFF_MS2.length; attempt++) {
+    try {
+      const res = await fetch("https://api.openai.com/v1/chat/completions", {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${key}`
+        },
+        body: JSON.stringify({
+          model: MODEL,
+          messages: [{ role: "user", content: prompt }]
+        })
+      });
+      if (!res.ok) {
+        if (attempt < BACKOFF_MS2.length && RETRIABLE2.has(res.status)) {
+          console.warn(`[openai] retry ${attempt + 1} (status ${res.status})`);
+          await sleep2(BACKOFF_MS2[attempt]);
+          continue;
+        }
+        throw new Error(`openai-mini failed: status ${res.status}`);
+      }
+      const data = await res.json();
+      return data.choices?.[0]?.message?.content ?? "";
+    } catch (err) {
+      lastErr = err;
+      if (attempt >= BACKOFF_MS2.length) break;
+      await sleep2(BACKOFF_MS2[attempt]);
+    }
+  }
+  throw new Error(
+    `openai-mini failed: ${lastErr?.message ?? "unknown error"}`
+  );
+}
+
+// lib/types.ts
+var QUESTION_GROUP_ORDER = [
+  "about_this_result",
+  "what_to_do_next",
+  "about_retesting",
+  "about_the_bigger_picture"
+];
+
+// lib/content/plain-language.ts
+var ABBREVIATIONS = [
+  [/\be\.g\./gi, "eg"],
+  [/\bi\.e\./gi, "ie"],
+  [/\betc\./gi, "etc"],
+  [/\bvs\./gi, "vs"],
+  [/\bDr\./g, "Dr"],
+  [/\bMr\./g, "Mr"],
+  [/\bMrs\./g, "Mrs"],
+  [/\bapprox\./gi, "approx"],
+  [/\bNo\./g, "No"]
+];
+function normalizeForSplit(text) {
+  let out = text;
+  for (const [re, rep] of ABBREVIATIONS) out = out.replace(re, rep);
+  return out;
+}
+function splitSentences(text) {
+  if (!text) return [];
+  const norm = normalizeForSplit(text);
+  return norm.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.replace(/[^A-Za-z0-9]/g, "").length > 0);
+}
+function wordCount(s) {
+  return s.trim().split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
+}
+var MAX_SENTENCE_WORDS = 25;
+var MAX_PLAIN_WORDS = 20;
+function longSentences(text, max = MAX_SENTENCE_WORDS) {
+  return splitSentences(text).filter((s) => wordCount(s) > max);
+}
+function inPlainWordsViolations(s) {
+  const errs = [];
+  if (!s || s.trim().length === 0) {
+    errs.push("empty");
+    return errs;
+  }
+  if (/\d/.test(s)) errs.push("contains a digit");
+  if (/[()]/.test(s)) errs.push("contains parentheses");
+  if (wordCount(s) > MAX_PLAIN_WORDS) errs.push(`over ${MAX_PLAIN_WORDS} words`);
+  return errs;
+}
+var DRUG_RE = /\b(metformin|atorvastatin|rosuvastatin|simvastatin|levothyroxine|eltroxin|glimepiride|amlodipine|telmisartan|losartan|clopidogrel|warfarin|omeprazole|pantoprazole|methotrexate|prednisolone|allopurinol|febuxostat)\b/i;
+var DOSAGE_RE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?)(?![/a-zA-Z])/i;
+var SELF_DIAGNOSIS_RE = /\bdo i have\b|\bam i (?:diabetic|anaemic|anemic|hypothyroid|hyperthyroid)\b|\bhave i got\b|\bis this cancer\b/i;
+function questionViolations(q) {
+  const errs = [];
+  if (DRUG_RE.test(q)) errs.push("names a drug");
+  if (DOSAGE_RE.test(q)) errs.push("contains a dosage");
+  if (SELF_DIAGNOSIS_RE.test(q)) errs.push("self-diagnosis phrasing");
+  return errs;
+}
+
+// lib/ai/validate.ts
+var DISEASE = "(diabetes|prediabetes|hypertension|cancer|tumou?r|anaemia|anemia|thyroid disorder|hypothyroidism|hyperthyroidism|kidney disease|liver disease|heart disease|cardiovascular disease|stroke|infection|deficiency disease)";
+var DIAGNOSIS_PATTERNS = [
+  new RegExp(`\\byou (?:have|'ve got|are having)\\b[^.!?]{0,40}\\b${DISEASE}\\b`, "i"),
+  /\byou are suffering from\b/i,
+  /\bthis (?:indicates|means|confirms) (?:that )?you have\b/i,
+  /\byou (?:are|were|have been) diagnosed\b/i,
+  /\byou (?:are|'re) (?:diabetic|hypertensive|an?emic)\b/i
+];
+var DOSAGE = /\b\d+(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?)(?![/a-zA-Z])/i;
+var DRUGS = /\b(metformin|atorvastatin|rosuvastatin|simvastatin|insulin|levothyroxine|thyroxine|amlodipine|losartan|aspirin|ibuprofen|paracetamol|acetaminophen|omeprazole|prednisone)\b/i;
+function scanBannedPatterns(text) {
+  const t = text ?? "";
+  if (DIAGNOSIS_PATTERNS.some((re) => re.test(t))) return "diagnosis";
+  if (DOSAGE.test(t)) return "dosage";
+  if (DRUGS.test(t)) return "medication";
+  return null;
+}
+function strArr(v) {
+  return Array.isArray(v) ? v.filter((x) => typeof x === "string") : [];
+}
+function parseModelJson(text) {
+  if (typeof text !== "string") return null;
+  let s = text.trim();
+  const fence = s.match(/```(?:json)?\s*([\s\S]*?)```/i);
+  if (fence) s = fence[1].trim();
+  if (!s.startsWith("{")) {
+    const brace = s.indexOf("{");
+    const end = s.lastIndexOf("}");
+    if (brace >= 0 && end > brace) s = s.slice(brace, end + 1);
+  }
+  try {
+    return JSON.parse(s);
+  } catch {
+    return null;
+  }
+}
+function escapeRe(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+function numbersIn(text, names) {
+  let s = text;
+  for (const n of names) if (n) s = s.replace(new RegExp(escapeRe(n), "gi"), " ");
+  return s.match(/\d+(?:\.\d+)?/g) ?? [];
+}
+function validateAnalysisV2(parsed, input) {
+  const { expectedNames, expectUrgent, flagByName, directionByName, providedQuestions } = input;
+  const obj = typeof parsed === "string" ? parseModelJson(parsed) : parsed;
+  if (!obj || typeof obj !== "object") return { ok: false, reason: "invalid_json" };
+  if (typeof obj.summary !== "string" || !obj.summary.trim())
+    return { ok: false, reason: "missing_summary" };
+  if (typeof obj.urgentCare !== "boolean")
+    return { ok: false, reason: "missing_urgentCare" };
+  if (!Array.isArray(obj.parameters))
+    return { ok: false, reason: "missing_parameters" };
+  const allowed = new Set(expectedNames);
+  const outParams = [];
+  const scanBuckets = [obj.summary];
+  const prose = [obj.summary];
+  for (const rawP of obj.parameters) {
+    const name = typeof rawP?.canonicalName === "string" ? rawP.canonicalName : "";
+    if (!name) return { ok: false, reason: "parameter_missing_name" };
+    if (!allowed.has(name)) return { ok: false, reason: `invented_parameter:${name}` };
+    const inPlainWords = typeof rawP.inPlainWords === "string" ? rawP.inPlainWords : "";
+    if (inPlainWordsViolations(inPlainWords).length)
+      return { ok: false, reason: `plain_words_invalid:${name}` };
+    const direction = typeof rawP.direction === "string" ? rawP.direction : "";
+    const expectedDir = directionByName[name];
+    if (expectedDir && direction !== expectedDir)
+      return { ok: false, reason: `direction_mismatch:${name}` };
+    const whatItMeasures = typeof rawP.whatItMeasures === "string" ? rawP.whatItMeasures : "";
+    const whatYourValueMeans = typeof rawP.whatYourValueMeans === "string" ? rawP.whatYourValueMeans : "";
+    const lifestyle = {
+      diet: strArr(rawP.lifestyle?.diet),
+      exercise: strArr(rawP.lifestyle?.exercise),
+      other: strArr(rawP.lifestyle?.other),
+      sleep: strArr(rawP.lifestyle?.sleep)
+    };
+    prose.push(inPlainWords, whatItMeasures, whatYourValueMeans);
+    scanBuckets.push(inPlainWords, whatItMeasures, whatYourValueMeans);
+    outParams.push({
+      canonicalName: name,
+      flagContext: flagByName[name] ?? "",
+      explanation: whatYourValueMeans || whatItMeasures,
+      whatItMeasures,
+      whatYourValueMeans,
+      inPlainWords,
+      direction: direction || expectedDir || "balance",
+      lifestyle
+    });
+  }
+  for (const p of prose)
+    if (longSentences(p).length) return { ok: false, reason: "sentence_too_long" };
+  if (!Array.isArray(obj.questionGroups) || obj.questionGroups.length === 0)
+    return { ok: false, reason: "missing_questionGroups" };
+  const providedNums = new Set(
+    providedQuestions.flatMap((q) => numbersIn(q, expectedNames))
+  );
+  const outGroups = [];
+  for (const g of obj.questionGroups) {
+    const key = typeof g.group === "string" ? g.group : "";
+    if (!QUESTION_GROUP_ORDER.includes(key))
+      return { ok: false, reason: `invalid_question_group:${key}` };
+    const questions = strArr(g.questions);
+    if (questions.length === 0) return { ok: false, reason: "empty_question_group" };
+    for (const q of questions) {
+      if (questionViolations(q).length) return { ok: false, reason: "banned_question" };
+      for (const num2 of numbersIn(q, expectedNames))
+        if (!providedNums.has(num2)) return { ok: false, reason: "invented_number" };
+      scanBuckets.push(q);
+    }
+    outGroups.push({ group: key, questions });
+  }
+  const overallLifestyle = {
+    diet: strArr(obj.overallLifestyle?.diet),
+    exercise: strArr(obj.overallLifestyle?.exercise),
+    yoga: [],
+    sleep: strArr(obj.overallLifestyle?.sleep)
+  };
+  scanBuckets.push(...overallLifestyle.diet, ...overallLifestyle.exercise, ...overallLifestyle.sleep);
+  const banned = scanBannedPatterns(scanBuckets.join("\n"));
+  if (banned) return { ok: false, reason: `banned_${banned}` };
+  if (obj.urgentCare !== expectUrgent) return { ok: false, reason: "urgent_mismatch" };
+  return {
+    ok: true,
+    output: {
+      summary: obj.summary,
+      urgentCare: expectUrgent,
+      parameters: outParams,
+      overallLifestyle,
+      doctorDiscussionPoints: outGroups.flatMap((g) => g.questions),
+      questionGroups: outGroups,
+      language: "en"
+    }
+  };
+}
+
+// prompts/analysis-v2.ts
+var ANALYSIS_PROMPT_VERSION = "v2";
+var ANALYSIS_SYSTEM_PROMPT = `You are a health information assistant helping people understand their lab
+report results. You write clear, calm, plain-language explanations that help
+people prepare better questions for their doctor.
+
+PLAIN-LANGUAGE STANDARD (follow every rule):
+- One idea per sentence. Keep every sentence to 25 words or fewer.
+- Prefer the everyday word: blood sugar not glycaemia; kidney not renal; liver
+  not hepatic; swelling not oedema. If a clinical term matters, introduce it once
+  in brackets, e.g. "blood sugar (glucose)".
+- Spell out an abbreviation the first time you use it.
+- Active voice, second person ("your body", "you may notice").
+- Contextualise every number \u2014 never a bare figure.
+- Calm register. Never call a likely result "dangerous", "alarming" or "severe".
+  A slightly-out-of-range result is "worth discussing with your doctor".
+
+WHAT YOU DO:
+- Give each parameter a one-sentence "inPlainWords" line: no numbers, no
+  brackets, 20 words or fewer, saying what the thing does in the body.
+- Explain what the value means in the context of the lab's printed range.
+- Reflect the parameter's DIRECTION honestly (higher_is_better /
+  lower_is_better / balance) as educational context \u2014 but NEVER let direction
+  override the flag. A very high "good" value still shows whatever flag the
+  lab's range produced.
+
+WHAT YOU NEVER DO:
+- Never diagnose a condition or say "you have [disease]".
+- Never recommend a medication, supplement, dose, or treatment.
+- Never invent a reference range or a number \u2014 you receive them as input.
+- Never contradict the flag (high/low/normal) computed from the reference range.
+
+DOCTOR QUESTIONS: You are given a set of grouped, ready-made questions built
+deterministically from the person's real numbers. Reuse them, grouped as given.
+You may rephrase them to read more naturally, but you MUST NOT add any number
+that is not already in a provided question, and MUST NOT add a new question that
+invents a value.
+
+OUTPUT: Respond ONLY with valid JSON matching this exact schema (no markdown, no
+code fences, no commentary):
+{
+  "summary": "string \u2014 2-3 calm sentences",
+  "urgentCare": boolean,
+  "parameters": [
+    {
+      "canonicalName": "string \u2014 exactly matching the input name",
+      "inPlainWords": "string \u2014 one plain sentence, no numbers, no brackets, \u226420 words",
+      "whatItMeasures": "string \u2014 1-2 short sentences",
+      "whatYourValueMeans": "string \u2014 calm, in the context of the range",
+      "direction": "higher_is_better | lower_is_better | balance \u2014 echo the input value",
+      "lifestyle": { "diet": ["string"], "exercise": ["string"], "sleep": ["string"], "other": ["string"] }
+    }
+  ],
+  "overallLifestyle": { "diet": ["string"], "exercise": ["string"], "sleep": ["string"] },
+  "questionGroups": [
+    { "group": "about_this_result | what_to_do_next | about_retesting | about_the_bigger_picture", "questions": ["string"] }
+  ]
+}
+
+CRITICAL: urgentCare must be true ONLY if any parameter has flag critical_low or
+critical_high. For all other flags, urgentCare is false.`;
+function buildUserPrompt(p) {
+  const conditions = p.knownConditions.length ? p.knownConditions.join(", ") : "none reported";
+  const lines = p.parameters.map((param, i) => {
+    const crit = [];
+    if (param.criticalLow !== void 0 && param.criticalLow !== null)
+      crit.push(`critical low ${param.criticalLow}`);
+    if (param.criticalHigh !== void 0 && param.criticalHigh !== null)
+      crit.push(`critical high ${param.criticalHigh}`);
+    const critStr = crit.length ? ` [${crit.join(", ")}]` : "";
+    const range = param.refLow !== null && param.refHigh !== null ? `${param.refLow}\u2013${param.refHigh}` : "not printed";
+    return `${i + 1}. ${param.canonicalName}: ${param.value} ${param.unit} | Lab's reference range: ${range} (${param.refSource}) | flag: ${param.flag} | direction: ${param.direction}${critStr}`;
+  });
+  const dietary = p.region === "IN" ? `For Indian users: include India-specific dietary context where relevant (e.g. dal, sabzi, roti portions for fiber; ghee moderation for lipids).` : `For global users: use general/Mediterranean dietary context.`;
+  const names = p.parameters.map((x) => x.canonicalName).join(", ") || "(none)";
+  const providedBlock = p.providedQuestions.length ? p.providedQuestions.map(
+    (g) => `[${g.group}]
+` + g.questions.map((q) => `  - ${q}`).join("\n")
+  ).join("\n") : "(none)";
+  return `Person context (de-identified \u2014 no name, no date of birth):
+- Age range: ${p.ageRange}
+- Sex: ${p.sex}
+- Known conditions: ${conditions}
+- Region: ${p.region}
+
+Measured parameters (${p.parameters.length}):
+${lines.join("\n") || "(none)"}
+
+${dietary}
+
+Ready-made grouped questions (reuse these; rephrase only, never add a number):
+${providedBlock}
+
+Respond ONLY with the JSON object described in your instructions. Use exactly
+these canonicalName values and no others: ${names}. Echo each parameter's
+direction exactly as given above. Keep the questionGroups grouped as provided.`;
+}
+
+// content/parameters/directions.ts
+var NCEP = {
+  body: "NCEP ATP III",
+  detail: "National Cholesterol Education Program, Adult Treatment Panel III (Third Report)",
+  year: "2002"
+};
+var AHA_ACC_CHOL = {
+  body: "AHA/ACC",
+  detail: "Guideline on the Management of Blood Cholesterol",
+  year: "2018"
+};
+var KDIGO = {
+  body: "KDIGO",
+  detail: "Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+  year: "2012"
+};
+var ADA = {
+  body: "ADA",
+  detail: "Standards of Care in Diabetes",
+  year: "2024"
+};
+var AHA_CDC = {
+  body: "AHA/CDC",
+  detail: "Markers of Inflammation and Cardiovascular Disease scientific statement",
+  year: "2003"
+};
+var AHA_LPA = {
+  body: "AHA",
+  detail: "Lipoprotein(a) scientific statement",
+  year: "2021"
+};
+var DIRECTION_OVERRIDES = {
+  "HDL Cholesterol": {
+    direction: "higher_is_better",
+    explanation: "For this 'good' cholesterol, higher is generally better, as it helps carry cholesterol away from your blood vessels.",
+    source: NCEP
+  },
+  "Apolipoprotein A1": {
+    direction: "higher_is_better",
+    explanation: "Higher is generally better, as this protein is the main building block of the protective 'good' cholesterol.",
+    source: AHA_ACC_CHOL
+  },
+  eGFR: {
+    direction: "higher_is_better",
+    explanation: "A higher number here generally means your kidneys are filtering waste from the blood better.",
+    source: KDIGO
+  },
+  "LDL Cholesterol": {
+    direction: "lower_is_better",
+    explanation: "For this 'bad' cholesterol, lower is generally better, because high levels can build up in your blood vessels over time.",
+    source: NCEP
+  },
+  "Total Cholesterol": {
+    direction: "lower_is_better",
+    explanation: "Lower is generally better here, though your doctor also looks at the good and bad cholesterol split, not just the total.",
+    source: NCEP
+  },
+  Triglycerides: {
+    direction: "lower_is_better",
+    explanation: "For this blood fat, lower is generally better, because high levels are linked with heart and blood-vessel risk.",
+    source: NCEP
+  },
+  "VLDL Cholesterol": {
+    direction: "lower_is_better",
+    explanation: "Lower is generally better for this cholesterol particle, which mostly carries blood fats called triglycerides.",
+    source: NCEP
+  },
+  "Non-HDL Cholesterol": {
+    direction: "lower_is_better",
+    explanation: "Lower is generally better, as this adds up all the cholesterol types linked with higher heart risk.",
+    source: NCEP
+  },
+  "TC/HDL Ratio": {
+    direction: "lower_is_better",
+    explanation: "A lower ratio is generally better, as it weighs your total cholesterol against the protective 'good' portion.",
+    source: NCEP
+  },
+  "Apolipoprotein B": {
+    direction: "lower_is_better",
+    explanation: "Lower is generally better, as this protein marks the cholesterol particles that can lodge in blood vessels.",
+    source: AHA_ACC_CHOL
+  },
+  "ApoB/ApoA1 Ratio": {
+    direction: "lower_is_better",
+    explanation: "A lower ratio is generally better, weighing the harmful cholesterol particles against the protective ones.",
+    source: AHA_ACC_CHOL
+  },
+  "Lipoprotein(a)": {
+    direction: "lower_is_better",
+    explanation: "Lower is generally better, as a high level is an inherited risk factor for heart disease.",
+    source: AHA_LPA
+  },
+  HbA1c: {
+    direction: "lower_is_better",
+    explanation: "Within a healthy range, lower is generally better here, as it reflects steadier blood sugar over about three months.",
+    source: ADA
+  },
+  "hs-CRP": {
+    direction: "lower_is_better",
+    explanation: "Lower is generally better here, as this marker tends to rise when there is inflammation in the body.",
+    source: AHA_CDC
+  },
+  "Albumin-Creatinine Ratio (ACR)": {
+    direction: "lower_is_better",
+    explanation: "A lower value is generally better, as it means very little protein is leaking into your urine.",
+    source: KDIGO
+  }
+};
+function directionFor(canonical) {
+  return DIRECTION_OVERRIDES[canonical]?.direction ?? "balance";
+}
+
+// lib/questions/combinations.ts
+var fmt = (v) => `${v.value} ${v.unit}`.trim();
+var COMBINATION_RULES = [
+  {
+    id: "b12-mcv",
+    params: [
+      { canonical: "Vitamin B12", pattern: "low" },
+      { canonical: "MCV", pattern: "high" }
+    ],
+    question: ([b12, mcv]) => `My vitamin B12 is low at ${fmt(b12)} and my red cells are larger than usual (MCV ${fmt(mcv)}) \u2014 could these be linked, and what would you suggest?`,
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014"
+    }
+  },
+  {
+    id: "ferritin-hb",
+    params: [
+      { canonical: "Ferritin", pattern: "low" },
+      { canonical: "Hemoglobin", pattern: "low" }
+    ],
+    question: ([fer, hb]) => `My ferritin (iron stores) is low at ${fmt(fer)} and my haemoglobin is low at ${fmt(hb)} \u2014 is my low blood count due to low iron, and how should we approach it?`,
+    source: {
+      body: "WHO",
+      detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
+      year: "2011"
+    }
+  },
+  {
+    id: "tg-hdl",
+    params: [
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: ([tg, hdl]) => `My triglycerides are high at ${fmt(tg)} and my good cholesterol (HDL) is low at ${fmt(hdl)} \u2014 together, what does this pattern mean for my heart risk?`,
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
+      year: "2002"
+    }
+  },
+  {
+    id: "alt-ggt",
+    params: [
+      { canonical: "ALT (SGPT)", pattern: "high" },
+      { canonical: "GGT", pattern: "high" }
+    ],
+    question: ([alt, ggt]) => `Both my liver enzymes ALT (${fmt(alt)}) and GGT (${fmt(ggt)}) are raised \u2014 what could be affecting my liver, and what would you check next?`,
+    source: {
+      body: "ACG",
+      detail: "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017"
+    }
+  },
+  {
+    id: "tsh-ft4",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Free T4 (FT4)", pattern: "normal" }
+    ],
+    question: ([tsh, ft4]) => `My TSH is high at ${fmt(tsh)} but my Free T4 is still in range at ${fmt(ft4)} \u2014 does this early thyroid pattern need treatment or just monitoring?`,
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014"
+    }
+  },
+  {
+    id: "glucose-hba1c",
+    params: [
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "HbA1c", pattern: "high" }
+    ],
+    question: ([glu, a1c]) => `My fasting sugar (${fmt(glu)}) and my HbA1c average (${fmt(a1c)}) are both high \u2014 what does this say about my blood-sugar control, and what happens next?`,
+    source: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024"
+    }
+  },
+  {
+    id: "vitd-calcium",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "Calcium", pattern: "low" }
+    ],
+    question: ([vd, ca]) => `My vitamin D is low at ${fmt(vd)} and my calcium is low at ${fmt(ca)} \u2014 could the low vitamin D be affecting my calcium, and how should we correct it?`,
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
+      year: "2011"
+    }
+  },
+  {
+    id: "creatinine-egfr",
+    params: [
+      { canonical: "Creatinine", pattern: "high" },
+      { canonical: "eGFR", pattern: "low" }
+    ],
+    question: ([cr, egfr]) => `My creatinine is raised at ${fmt(cr)} and my eGFR (kidney filtering score) is low at ${fmt(egfr)} \u2014 what does this mean for my kidney health, and what should we do?`,
+    source: {
+      body: "KDIGO",
+      detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      year: "2012"
+    }
+  }
+];
+
+// lib/questions/generate.ts
+var DEFAULT_MAX = 12;
+function isLow(flag) {
+  return flag === "low" || flag === "critical_low" || flag === "borderline_low";
+}
+function isHigh(flag) {
+  return flag === "high" || flag === "critical_high" || flag === "borderline_high";
+}
+function isFlagged(flag) {
+  return isLow(flag) || isHigh(flag);
+}
+function matchesPattern(flag, pattern) {
+  switch (pattern) {
+    case "low":
+      return isLow(flag);
+    case "high":
+      return isHigh(flag);
+    case "flagged":
+      return isFlagged(flag);
+    case "normal":
+      return flag === "normal";
+  }
+}
+function severity(flag) {
+  if (flag.startsWith("critical")) return 0;
+  if (flag === "low" || flag === "high") return 1;
+  if (flag.startsWith("borderline")) return 2;
+  return 3;
+}
+function fmt2(value, unit) {
+  return `${value} ${unit}`.trim();
+}
+function directionWord(flag) {
+  if (flag === "critical_low") return "critically below";
+  if (flag === "critical_high") return "critically above";
+  if (isLow(flag)) return flag.startsWith("borderline") ? "just below" : "below";
+  if (isHigh(flag)) return flag.startsWith("borderline") ? "just above" : "above";
+  return "within";
+}
+function rangeText(p) {
+  if (p.refLow != null && p.refHigh != null) return `${p.refLow}\u2013${p.refHigh} ${p.unit}`.trim();
+  return "its reference range";
+}
+function generateReportQuestions(params, opts = {}) {
+  const max = opts.max ?? DEFAULT_MAX;
+  const byName = new Map(params.map((p) => [p.canonical, p]));
+  const flagged = params.filter((p) => isFlagged(p.flag)).sort((a, b) => severity(a.flag) - severity(b.flag));
+  const aboutThis = [];
+  const whatNext = [];
+  const retest = [];
+  const bigger = [];
+  for (const rule of COMBINATION_RULES) {
+    const matched = rule.params.map((rp) => {
+      const p = byName.get(rp.canonical);
+      return p && matchesPattern(p.flag, rp.pattern) ? p : null;
+    });
+    if (matched.every((m) => m !== null)) {
+      const vals = matched.map((p) => ({ value: p.value, unit: p.unit }));
+      aboutThis.push(rule.question(vals));
+    }
+  }
+  for (const p of flagged) {
+    aboutThis.push(
+      `My ${p.canonical} is ${fmt2(p.value, p.unit)}, which is ${directionWord(p.flag)} the range (${rangeText(p)}) \u2014 what does that mean for me specifically?`
+    );
+  }
+  if (flagged.length > 0) {
+    whatNext.push(
+      `Given my out-of-range results, is there anything you would suggest I do or change?`
+    );
+    whatNext.push(
+      `Which of these results matters most for someone like me, and which can I set aside for now?`
+    );
+  }
+  if (flagged.length > 0) {
+    retest.push(`Which of my results should be repeated, and when?`);
+  }
+  for (const prior of opts.priorReports ?? []) {
+    for (const pp of prior.params) {
+      const cur = byName.get(pp.canonical);
+      if (!cur) continue;
+      if (cur.value === pp.value) continue;
+      const when = prior.label ? ` since ${prior.label}` : "";
+      retest.push(
+        `My ${cur.canonical} has changed from ${fmt2(pp.value, pp.unit)} to ${fmt2(cur.value, cur.unit)}${when} \u2014 what would you suggest?`
+      );
+    }
+  }
+  for (const cov of opts.coverage ?? []) {
+    if (cov.tested < cov.total) {
+      bigger.push(
+        `My ${cov.panelName} was only partly done (${cov.tested} of ${cov.total} tests) \u2014 is it worth completing the rest?`
+      );
+    }
+  }
+  if (flagged.length === 0 && aboutThis.length === 0) {
+    aboutThis.push(
+      `All my results are within range \u2014 is there anything in them you would still want to keep an eye on?`
+    );
+  }
+  const rawGroups = [
+    { group: "about_this_result", questions: aboutThis },
+    { group: "what_to_do_next", questions: whatNext },
+    { group: "about_retesting", questions: retest },
+    { group: "about_the_bigger_picture", questions: bigger }
+  ];
+  let budget = max;
+  const out = [];
+  for (const g of rawGroups) {
+    if (budget <= 0) break;
+    const take = g.questions.slice(0, budget);
+    if (take.length === 0) continue;
+    budget -= take.length;
+    out.push({ group: g.group, questions: take });
+  }
+  return out;
+}
+
+// lib/ai/index.ts
+var AnalysisFailedError = class extends Error {
+  constructor(reason) {
+    super(`analysis_failed:${reason}`);
+    this.reason = reason;
+    this.name = "AnalysisFailedError";
+  }
+};
+function estimateCost(tier, tokensIn, tokensOut) {
+  const perK = tier === "gemini-flash" ? 0.15 : tier === "gemini-pro" ? 0.75 : 0.5;
+  return (tokensIn + tokensOut) / 1e3 * perK;
+}
+var defaultCallModel = async (system, user, tier) => {
+  if (tier === "gemini-flash" || tier === "gemini-pro") {
+    const model = tier === "gemini-flash" ? "flash" : "pro";
+    return callGeminiWithSystem(system, user, model);
+  }
+  const text = await callOpenAI(`${system}
+
+${user}`);
+  return { text, tokensIn: 0, tokensOut: 0 };
+};
+async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
+  const callModel = opts.callModel ?? defaultCallModel;
+  const sanitized = buildSanitizedContext(matches, {
+    ...ctx,
+    referenceYear: opts.referenceYear ?? ctx.referenceYear
+  });
+  const allowedNames = new Set(sanitized.parameters.map((p) => p.name));
+  const flagByName = {};
+  const directionByName = {};
+  const promptParams = [];
+  const engineParams = [];
+  for (const m of matches) {
+    if (!m.canonicalName || !allowedNames.has(m.canonicalName)) continue;
+    const value = m.canonicalValue ?? parseNumeric(m.rawValue);
+    if (value === null) continue;
+    const direction = directionFor(m.canonicalName);
+    flagByName[m.canonicalName] = m.flag;
+    directionByName[m.canonicalName] = direction;
+    const unit = m.canonicalUnit || m.unit || "";
+    promptParams.push({
+      canonicalName: m.canonicalName,
+      value,
+      unit,
+      refLow: m.refLow,
+      refHigh: m.refHigh,
+      refSource: m.refSource,
+      flag: m.flag,
+      direction,
+      criticalLow: m.criticalLow,
+      criticalHigh: m.criticalHigh
+    });
+    engineParams.push({
+      canonical: m.canonicalName,
+      value,
+      unit,
+      flag: m.flag,
+      refLow: m.refLow,
+      refHigh: m.refHigh
+    });
+  }
+  const expectUrgent = matches.some(
+    (m) => m.flag === "critical_low" || m.flag === "critical_high"
+  );
+  const expectedNames = promptParams.map((p) => p.canonicalName);
+  const providedQuestionGroups = generateReportQuestions(engineParams);
+  const providedQuestions = providedQuestionGroups.flatMap((g) => g.questions);
+  const userPrompt = buildUserPrompt({
+    ageRange: sanitized.ageRange,
+    sex: sanitized.sex,
+    knownConditions: sanitized.knownConditions,
+    region: region === "IN" ? "IN" : "GLOBAL",
+    parameters: promptParams,
+    providedQuestions: providedQuestionGroups
+  });
+  const failed = [];
+  let text = "";
+  let tier = routeModel(avgConfidence, failed).model;
+  let tokensIn = 0;
+  let tokensOut = 0;
+  for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
+    tier = routeModel(avgConfidence, failed).model;
+    try {
+      const r = await callModel(ANALYSIS_SYSTEM_PROMPT, userPrompt, tier);
+      text = r.text;
+      tokensIn = r.tokensIn;
+      tokensOut = r.tokensOut;
+      break;
+    } catch (err) {
+      console.warn(`[analyze] model ${tier} failed: ${err?.message}`);
+      failed.push(tier);
+      if (failed.length >= 3) {
+        throw new AnalysisFailedError("all_models_failed");
+      }
+    }
+  }
+  const v2Input = {
+    expectedNames,
+    expectUrgent,
+    flagByName,
+    directionByName,
+    providedQuestions
+  };
+  let result = validateAnalysisV2(text, v2Input);
+  if (!result.ok) {
+    const corrective = userPrompt + `
+
+Your previous response was rejected (${result.reason}). Respond again with ONLY valid JSON matching the schema, using exactly these canonicalName values: ${expectedNames.join(", ") || "(none)"}, and set urgentCare to ${expectUrgent}.`;
+    try {
+      const retry = await callModel(ANALYSIS_SYSTEM_PROMPT, corrective, tier);
+      text = retry.text;
+      tokensIn += retry.tokensIn;
+      tokensOut += retry.tokensOut;
+      result = validateAnalysisV2(text, v2Input);
+    } catch (err) {
+      console.warn(`[analyze] retry model call failed: ${err?.message}`);
+    }
+  }
+  if (!result.ok) {
+    throw new AnalysisFailedError(result.reason);
+  }
+  return {
+    output: result.output,
+    meta: {
+      model_used: tier,
+      tokens_in: tokensIn,
+      tokens_out: tokensOut,
+      cost_usd: estimateCost(tier, tokensIn, tokensOut)
+    },
+    promptVersion: ANALYSIS_PROMPT_VERSION
+  };
+}
+
+// lib/pipeline/store.ts
+async function hasLongitudinalConsent(supabase, userId) {
+  const { data: versions } = await supabase.from("consent_versions").select("id").eq("purpose", "longitudinal_storage");
+  const ids = (versions ?? []).map((v) => v.id);
+  if (!ids.length) return false;
+  const { data } = await supabase.from("user_consents").select("granted").eq("user_id", userId).in("consent_version_id", ids).eq("granted", true).limit(1);
+  return !!(data && data.length);
+}
+function periodMonth() {
+  const d = /* @__PURE__ */ new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+async function storeResults(supabase, params, deps = {}) {
+  const { reportId, ownerId, matches, analysisOutput } = params;
+  await supabase.from("report_parameters").delete().eq("report_id", reportId);
+  await supabase.from("analyses").delete().eq("report_id", reportId);
+  const rows = matches.map((m) => ({
+    report_id: reportId,
+    parameter_id: m.parameterId,
+    raw_name: m.rawName,
+    // Encrypt the raw printed value (health data); keep canonical_value plaintext.
+    raw_value: encrypt(m.rawValue ?? ""),
+    value: parseNumeric(m.rawValue),
+    unit: m.unit || null,
+    canonical_value: m.canonicalValue,
+    ref_low: m.refLow,
+    ref_high: m.refHigh,
+    ref_source: m.refSource,
+    flag: m.flag,
+    extraction_confidence: Number.isFinite(m.confidence) ? m.confidence : null,
+    source_location: m.sourceLocation,
+    quality_flags: m.qualityFlags ?? []
+  }));
+  if (rows.length) {
+    const { error } = await supabase.from("report_parameters").insert(rows);
+    if (error) throw new Error(`store_parameters_failed:${error.message}`);
+  }
+  const { error: aErr } = await supabase.from("analyses").insert({
+    report_id: reportId,
+    output: analysisOutput,
+    language: analysisOutput.language ?? "en",
+    model: params.modelUsed,
+    prompt_version: params.promptVersion
+  });
+  if (aErr) throw new Error(`store_analysis_failed:${aErr.message}`);
+  await supabase.from("reports").update({
+    model_used: params.modelUsed,
+    tokens_in: params.tokensIn,
+    tokens_out: params.tokensOut,
+    cost_usd: params.costUsd
+  }).eq("id", reportId);
+  if (ownerId) {
+    const check = deps.hasLongitudinalConsent ?? hasLongitudinalConsent;
+    const consented = await check(supabase, ownerId);
+    if (consented) {
+      await supabase.from("usage_events").insert({
+        user_id: ownerId,
+        kind: "report_analysis",
+        report_id: reportId,
+        period_month: deps.periodMonth ?? periodMonth()
+      });
+    }
+  }
+  await supabase.from("audit_log").insert({
+    user_id: ownerId,
+    action: "report_analyzed",
+    table_name: "reports",
+    target_id: reportId,
+    metadata: { model: params.modelUsed, prompt_version: params.promptVersion }
+  });
+}
+
+// lib/pipeline/notify.ts
+function summaryLine(matches) {
+  const total = matches.length;
+  const normal = matches.filter((m) => m.flag === "normal").length;
+  return `${normal} of ${total} results within range`;
+}
+async function postEmail(template, to, data) {
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+  const secret = process.env.INTERNAL_API_SECRET;
+  if (!secret) return;
+  try {
+    await fetch(`${appUrl}/api/email/send`, {
+      method: "POST",
+      headers: { "content-type": "application/json", "x-internal-secret": secret },
+      body: JSON.stringify({ template, to, data })
+    });
+  } catch (err) {
+    console.error(`[notify] email ${template} failed: ${err?.message}`);
+  }
+}
+async function isFirstSavedReport(supabase, userId) {
+  const { data } = await supabase.from("usage_events").select("id").eq("user_id", userId).eq("kind", "report_analysis");
+  return (data ?? []).length <= 1;
+}
+async function sendCompletionEmails(supabase, report, matches) {
+  try {
+    if (!report.owner_id) return;
+    let email = null;
+    let name = null;
+    try {
+      const { data } = await supabase.auth.admin.getUserById(report.owner_id);
+      email = data?.user?.email ?? null;
+      name = data?.user?.user_metadata?.display_name ?? null;
+    } catch {
+      email = null;
+    }
+    if (!email) return;
+    const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000";
+    await postEmail("analysis-ready", email, {
+      summary: summaryLine(matches),
+      reportUrl: `${appUrl}/results/${report.id}`,
+      name
+    });
+    if (await hasLongitudinalConsent(supabase, report.owner_id)) {
+      if (await isFirstSavedReport(supabase, report.owner_id)) {
+        await postEmail("report-saved", email, { name });
+      }
+    }
+  } catch (err) {
+    console.error(`[notify] completion emails failed: ${err?.message}`);
+  }
+}
+
+// supabase/functions/_shared/pipeline.ts
+function defaultGetSupabase() {
+  const url = process.env.SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) throw new Error("supabase_env_missing");
+  return createClient(url, key, {
+    auth: { autoRefreshToken: false, persistSession: false }
+  });
+}
+async function defaultDownload(supabase, report) {
+  const prefix = report.owner_id ?? "anon";
+  const folder = `${prefix}/${report.id}`;
+  const { data: files, error } = await supabase.storage.from("intake").list(folder);
+  if (error || !files || files.length === 0) throw new Error(`intake_missing:${report.id}`);
+  const file = files[0];
+  const path = `${folder}/${file.name}`;
+  const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
+  if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
+  const buffer = new Uint8Array(await blob.arrayBuffer());
+  return { buffer, path };
+}
+function safeDecrypt(v) {
+  try {
+    return decrypt(v);
+  } catch {
+    return "";
+  }
+}
+async function buildContext(supabase, report, referenceYear) {
+  const base = { reportType: report.report_type, referenceYear };
+  if (!report.member_id) return base;
+  const { data: member } = await supabase.from("family_members").select("year_of_birth, sex, known_conditions").eq("id", report.member_id).maybeSingle();
+  if (!member) return base;
+  const conditions = (member.known_conditions ?? []).map(
+    (c) => isEncrypted(c) ? safeDecrypt(c) : c
+  );
+  return {
+    reportType: report.report_type,
+    yearOfBirth: member.year_of_birth ?? void 0,
+    sex: member.sex ?? void 0,
+    knownConditions: conditions,
+    referenceYear
+  };
+}
+function keepQualityMatch(m) {
+  if (m.matchMethod && m.matchMethod !== "unmatched") return true;
+  const hasValue = m.canonicalValue !== null && Number.isFinite(m.canonicalValue);
+  const hasRange = m.refLow !== null || m.refHigh !== null;
+  const hasUnit = !!(m.unit && m.unit.trim());
+  return hasValue && hasRange && hasUnit;
+}
+function derivePanelSummary(matches) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const m of matches) {
+    const key = (m.category ?? "").trim();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    out.push(key);
+  }
+  return out;
+}
+async function runEdgePipeline(reportId, deps = {}) {
+  const supabase = (deps.getSupabase ?? defaultGetSupabase)();
+  const region = deps.region ?? "IN";
+  const { data: report } = await supabase.from("reports").select("id, owner_id, member_id, report_type, status").eq("id", reportId).maybeSingle();
+  if (!report) return { skipped: true, status: "not_found" };
+  const r = report;
+  if (r.status !== "queued") return { skipped: true, status: r.status };
+  const setStatus = async (status) => {
+    await supabase.from("reports").update({ status }).eq("id", reportId);
+  };
+  const fail = async (stage) => {
+    await supabase.from("reports").update({ status: "failed", failure_stage: stage }).eq("id", reportId);
+    await supabase.from("usage_events").delete().eq("report_id", reportId);
+    return { ok: false, status: "failed", failure_stage: stage };
+  };
+  const doExtractPdf = deps.extractPdf ?? extractPdfText;
+  const doExtract = deps.extract ?? extractCandidateRows;
+  const doCanon = deps.canonicalize ?? canonicalizeRows;
+  const doAnalyze = deps.analyze ?? analyzeReport;
+  const doStore = deps.store ?? storeResults;
+  const doNotify = deps.notify ?? sendCompletionEmails;
+  const download = deps.download ?? defaultDownload;
+  try {
+    await setStatus("ocr");
+    let file;
+    let extracted;
+    try {
+      file = await download(supabase, r);
+      extracted = await doExtractPdf(file.buffer);
+      if (!extracted.rawText || extracted.rawText.trim().length === 0) {
+        throw new Error(`no_text_extracted:${reportId}`);
+      }
+    } catch (err) {
+      console.error(`[edge] ocr failed report=${reportId}: ${err?.message}`);
+      return await fail("ocr");
+    }
+    const reportDate = extractReportDate(extracted.rawText);
+    const labName = extractLabName(extracted.rawText);
+    try {
+      await supabase.storage.from("intake").remove([file.path]);
+    } catch (err) {
+      console.error(`[edge] intake delete failed report=${reportId}: ${err?.message}`);
+    }
+    await setStatus("extracting");
+    let matches;
+    let panelSummary = [];
+    try {
+      const ocr = {
+        rawText: extracted.rawText,
+        pages: [],
+        avgConfidence: 1
+      };
+      const rows = doExtract(ocr);
+      const allMatches = await doCanon(rows, supabase, region);
+      matches = allMatches.filter(keepQualityMatch);
+      if (!matches.length) throw new Error("no_parameters_extracted");
+      panelSummary = derivePanelSummary(matches);
+    } catch (err) {
+      console.error(`[edge] extraction failed report=${reportId}: ${err?.message}`);
+      return await fail("extraction");
+    }
+    await setStatus("analyzing");
+    let analysis;
+    try {
+      const ctx = await buildContext(supabase, r, deps.referenceYear);
+      analysis = await doAnalyze(matches, ctx, 1, region, {
+        referenceYear: deps.referenceYear
+      });
+    } catch (err) {
+      console.error(`[edge] analysis failed report=${reportId}: ${err?.message}`);
+      return await fail("analysis");
+    }
+    await doStore(supabase, {
+      reportId,
+      ownerId: r.owner_id,
+      matches,
+      analysisOutput: analysis.output,
+      modelUsed: analysis.meta.model_used,
+      tokensIn: analysis.meta.tokens_in,
+      tokensOut: analysis.meta.tokens_out,
+      costUsd: analysis.meta.cost_usd,
+      promptVersion: analysis.promptVersion
+    });
+    await supabase.from("reports").update({
+      report_date: reportDate,
+      lab_name: labName,
+      panel_summary: panelSummary
+    }).eq("id", reportId);
+    await setStatus("complete");
+    try {
+      await doNotify(supabase, { id: r.id, owner_id: r.owner_id }, matches);
+    } catch (err) {
+      console.error(`[edge] onComplete emails failed report=${reportId}: ${err?.message}`);
+    }
+    return { ok: true, status: "complete" };
+  } catch (err) {
+    console.error(`[edge] unexpected failure report=${reportId}: ${err?.message}`);
+    return await fail("pipeline");
+  }
+}
+function jsonResponse(body, status) {
+  return new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json" }
+  });
+}
+async function handleRequest(req, deps = {}) {
+  if (req.method !== "POST") {
+    return jsonResponse({ error: "Method not allowed" }, 405);
+  }
+  const provided = req.headers.get("x-internal-secret");
+  const expected = deps.internalSecret ?? process.env.INTERNAL_API_SECRET;
+  if (!expected || provided !== expected) {
+    return jsonResponse({ error: "Unauthorized" }, 401);
+  }
+  let body;
+  try {
+    body = await req.json();
+  } catch {
+    return jsonResponse({ error: "Invalid body" }, 400);
+  }
+  const reportId = body?.reportId;
+  if (!reportId || typeof reportId !== "string") {
+    return jsonResponse({ error: "reportId required" }, 400);
+  }
+  const result = await runEdgePipeline(reportId, deps);
+  return jsonResponse(result, 200);
+}
+export {
+  derivePanelSummary,
+  handleRequest,
+  keepQualityMatch,
+  runEdgePipeline
+};

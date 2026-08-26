@@ -19,7 +19,9 @@
     "verify:rls": "tsx scripts/verify-rls.ts",
     "seed:dictionary": "tsx scripts/seed-dictionary.ts",
     "cf:build": "tsx scripts/build-search-index.ts && tsx scripts/build-llms.ts && opennextjs-cloudflare build",
-    "cf:deploy": "opennextjs-cloudflare deploy"
+    "cf:deploy": "opennextjs-cloudflare deploy",
+    "build:edge": "node scripts/build-edge-function.mjs",
+    "deploy:edge": "node scripts/build-edge-function.mjs && supabase functions deploy process-report --project-ref cpgopirrlqivkbtyupkl --no-verify-jwt"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.116.0",
