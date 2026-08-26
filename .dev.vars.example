@@ -24,13 +24,9 @@ GOOGLE_CLIENT_SECRET=
 # AI providers
 GEMINI_API_KEY=
 OPENAI_API_KEY=
-
-# Google Document AI (OCR pipeline)
-# Service-account JSON as a single-line string (never written to disk on Workers)
-GOOGLE_APPLICATION_CREDENTIALS_JSON=
-DOCAI_PROCESSOR_ID=
-DOCAI_PROCESSOR_LOCATION=
-GOOGLE_CLOUD_PROJECT_ID=
+# NOTE (Day 9): Google Document AI is removed. PDF text is extracted locally in
+# the Supabase Edge Function (no OCR API, no cost). The GOOGLE_APPLICATION_
+# CREDENTIALS_JSON / DOCAI_* / GOOGLE_CLOUD_PROJECT_ID vars are no longer used.
 
 # Email (Resend)
 RESEND_API_KEY=
