@@ -1,17 +1,18 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createServiceClient } from "@/lib/supabase/server";
-import { runPipeline } from "@/lib/pipeline/run";
-import { sendCompletionEmails } from "@/lib/pipeline/notify";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 /**
- * POST — trigger the report pipeline. Called by the Queue consumer, or directly
- * (self-call) for local testing without a provisioned Cloudflare Queue.
+ * POST — MANUAL re-trigger for a stuck report ("reset and retry"). Day 9: the
+ * pipeline moved to a Supabase Edge Function and normally auto-runs via the DB
+ * webhook (0011_process_report_webhook.sql) on INSERT. This route no longer runs
+ * ANY pipeline work itself. It resets a non-complete report to 'queued' and asks
+ * the Edge Function to process it, then returns immediately.
  *
- * Guarded by INTERNAL_API_SECRET. Runs the pipeline fire-and-forget so the
- * caller returns immediately; status is observed via the polling / realtime UI.
+ * Guarded by INTERNAL_API_SECRET (the same shared secret the Edge Function and
+ * the DB webhook use).
  */
 export async function POST(request: NextRequest) {
   const secret = request.headers.get("x-internal-secret");
@@ -39,36 +40,42 @@ export async function POST(request: NextRequest) {
   if (!report) {
     return NextResponse.json({ error: "Not found" }, { status: 404 });
   }
-  // Idempotent: only 'queued' reports are (re)processed.
-  if (report.status !== "queued") {
-    return NextResponse.json({ skipped: true, status: report.status });
+  // Never reprocess a completed report from this tool.
+  if (report.status === "complete") {
+    return NextResponse.json({ skipped: true, status: "complete" });
   }
 
-  const pipeline = runPipeline(reportId, {
-    // Fire-and-forget post-completion emails (never affects the pipeline result).
-    onComplete: (supabase, report, info) =>
-      sendCompletionEmails(supabase, report, info.matches),
-  }).catch((err) =>
-    console.error(`[process] pipeline error report=${reportId}: ${(err as Error)?.message}`),
-  );
+  // Reset to queued so the Edge Function's idempotency guard admits it.
+  await service
+    .from("reports")
+    .update({ status: "queued", failure_stage: null })
+    .eq("id", reportId);
 
-  // Cloudflare Workers CANCEL any promise still pending once the response is
-  // returned — a bare fire-and-forget never runs on the Worker, so the report
-  // would sit at 'queued' forever (exactly the reported symptom). Register the
-  // pipeline with waitUntil so the runtime keeps it alive after we respond. In
-  // Node / next dev / unit tests there is no Cloudflare context and the event
-  // loop keeps the promise running, so the guard is a harmless no-op there.
-  await keepAlive(pipeline);
+  // Ask the Edge Function to process it (fire-and-forget). The DB webhook does
+  // NOT fire on this UPDATE (it is INSERT-only), so this is the sole trigger.
+  const edgeUrl = edgeFunctionUrl();
+  if (edgeUrl) {
+    void fetch(edgeUrl, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "",
+      },
+      body: JSON.stringify({ reportId }),
+    }).catch((err) =>
+      console.error(`[process] edge re-trigger failed report=${reportId}: ${(err as Error)?.message}`),
+    );
+  } else {
+    console.error("[process] edge function URL not configured");
+  }
 
   return NextResponse.json({ status: "processing" }, { status: 202 });
 }
 
-/** Keep a post-response promise alive on Cloudflare Workers via waitUntil. */
-async function keepAlive(promise: Promise<unknown>): Promise<void> {
-  try {
-    const { getCloudflareContext } = await import("@opennextjs/cloudflare");
-    getCloudflareContext().ctx.waitUntil(promise);
-  } catch {
-    // Not running on Workers (local Node / dev / tests) — nothing to keep alive.
-  }
+/** Derive the Edge Function URL from the Supabase project URL. */
+function edgeFunctionUrl(): string | null {
+  const base =
+    process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  if (!base) return null;
+  return `${base.replace(/\/$/, "")}/functions/v1/process-report`;
 }
