@@ -60,7 +60,7 @@ export const REPORT_FORMATS: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "previous-visit-columns",
@@ -103,7 +103,7 @@ export const REPORT_FORMATS: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "panel-grouped-multipage",
@@ -146,7 +146,7 @@ export const REPORT_FORMATS: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "method-and-flag-columns",
@@ -189,7 +189,7 @@ export const REPORT_FORMATS: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
 ];
 

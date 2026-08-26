@@ -36,7 +36,22 @@ describe("Phase 4 — report-mechanics structure (positive)", () => {
       expect(p.faqs.length, p.slug).toBeGreaterThanOrEqual(4);
       expect(p.sources.length, p.slug).toBeGreaterThan(0);
       expect(p.lastReviewed, p.slug).toBeTruthy();
-      expect(p.reviewed, p.slug).toBe(false);
+      expect(typeof p.reviewed, p.slug).toBe("boolean");
+    }
+  });
+
+  // Review Batch 1 — five mechanics pages were founder-reviewed; the three still
+  // being rewritten (h-and-l-flags, the-method-column, sample-type) stay draft.
+  it("only the founder-reviewed mechanics pages have reviewed: true", () => {
+    const REVIEWED = new Set([
+      "reading-your-report",
+      "biological-reference-interval",
+      "values-printed-in-red",
+      "why-ranges-differ-between-labs",
+      "previous-results-columns",
+    ]);
+    for (const p of ALL_MECHANICS_PAGES) {
+      expect(p.reviewed, p.slug).toBe(REVIEWED.has(p.slug));
     }
   });
 

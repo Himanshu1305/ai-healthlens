@@ -112,7 +112,7 @@ export const REPORT_MECHANICS_PILLAR: MechanicsPage = {
   ],
   sources: [CLSI, WHO],
   lastReviewed: LAST_REVIEWED,
-  reviewed: false,
+  reviewed: true,
 };
 
 export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
@@ -161,7 +161,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "h-and-l-flags",
@@ -247,7 +247,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "the-method-column",
@@ -333,7 +333,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
   {
     slug: "sample-type",
@@ -419,7 +419,7 @@ export const REPORT_MECHANICS_PAGES: MechanicsPage[] = [
     ],
     sources: [CLSI],
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: true,
   },
 ];
 

@@ -36,6 +36,32 @@ export { PANELS, PANEL_BY_KEY } from "@/content/parameters/types";
 
 const LAST_REVIEWED = "2026-08-16";
 
+/**
+ * Founder-reviewed parameter slugs (Review Batch 1). These pages have been read
+ * and signed off, so their draft banner is removed (reviewed: true). Every other
+ * parameter still ships reviewed: false until it is reviewed. Slugs only — the
+ * generator flips the flag by slug so the change stays surgical and per-page.
+ */
+const REVIEWED_SLUGS = new Set<string>([
+  "hemoglobin",
+  "mcv",
+  "mch",
+  "mchc",
+  "rdw",
+  "neutrophils",
+  "lymphocytes",
+  "monocytes",
+  "eosinophils",
+  "basophils",
+  "esr",
+  "mpv",
+  "pdw",
+  "absolute-neutrophil-count",
+  "absolute-lymphocyte-count",
+  "reticulocyte-count",
+  "nucleated-rbc",
+]);
+
 const RANGE_NOTE =
   "Ranges vary by lab, method and equipment — the range printed on your own report is the one that applies to your result.";
 
@@ -315,7 +341,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     sources,
     citation,
     lastReviewed: LAST_REVIEWED,
-    reviewed: false,
+    reviewed: REVIEWED_SLUGS.has(slugifyParameter(f.canonical)),
   };
 }
 
