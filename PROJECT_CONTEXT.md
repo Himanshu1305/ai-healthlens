@@ -626,6 +626,34 @@ _Day 9 pipeline re-architecture + dashboard/comparison (2026-08-26):_
     `NEXT_PUBLIC_PUBLISH_ENV=staging npm run gen:llms && npm run search:index`
     before committing after any local build. Production deploy generates the gated
     version at `cf:build` time — that's correct for the deploy, wrong for the repo.
+28. **Error 1102 "Exceeded CPU Limit" on prerendered pages = the OpenNext
+    incremental cache defaulting to `"dummy"`, NOT a missing `ASSETS` binding
+    (Day 9).** `wrangler tail` showed `Exceeded CPU Limit` on every parameter/
+    learn page, including every `?_rsc=` client navigation. The `ASSETS` binding
+    was already present in `wrangler.toml`; that was a red herring. The real cause:
+    `open-next.config.ts` was `defineCloudflareConfig()` with **no arguments**, so
+    `incrementalCache` resolved to `"dummy"` (see `resolveIncrementalCache(value =
+    "dummy")`) and `enableCacheInterception` was `false`. With no readable cache,
+    the Worker RE-RENDERS each SSG page through React on every request. A ~96 KB
+    page (`parameters/rbc`, big value-band tables) exceeds the 10 ms free-plan CPU
+    limit. **These pages are NOT emitted as `.rsc`/`.html` into `.open-next/assets`
+    at all** — OpenNext stores prerendered output as `.cache` files in
+    `.open-next/cache/<buildId>/…`. Fix: wire
+    `incrementalCache: staticAssetsIncrementalCache` (import from
+    `@opennextjs/cloudflare/overrides/incremental-cache/static-assets-incremental-cache`)
+    + `enableCacheInterception: true`. The build stays the same; `cf:deploy`
+    (via `populateCache`) copies `.open-next/cache/` → `.open-next/assets/cdn-cgi/
+    _next_cache/` so the `ASSETS` binding serves the prerendered HTML+RSC straight
+    from the CDN — a cheap I/O read, no re-render, no paid resource. Correct ONLY
+    because the whole content site is pure SSG with no ISR/`revalidate` (the
+    static-assets cache is read-only). Evidence after fix: all pages HTTP 200 in
+    <0.6 s, RSC nav returns `text/x-component`, `wrangler tail` shows 0 CPU errors
+    across 12 requests. The read-only cache logs a harmless
+    "Failed to set to read-only cache" on on-demand 404s (e.g. an unknown slug) —
+    `set()` logs and returns, never throws. Guarded by
+    `tests/day9-asset-routing.test.ts` + `e2e/asset-routing.spec.ts`. When a whole
+    prerendered route class burns CPU on Workers, check the OpenNext cache config
+    BEFORE the wrangler asset config.
 
 ## Runbook
 
@@ -755,6 +783,20 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
     params seeded, `reference_ranges` empty → matched params use the report's
     printed range).
 
+- **Error 1102 "Exceeded CPU Limit" on parameter/learn pages: FIXED & DEPLOYED
+  (Day 9, 2026-08-26).** `wrangler tail` showed `Exceeded CPU Limit` on every
+  parameter/panel/learn page and every `?_rsc=` navigation. NOT the `ASSETS`
+  binding (already present) — the cause was `open-next.config.ts` calling
+  `defineCloudflareConfig()` with no args, so the incremental cache defaulted to
+  `"dummy"` and the Worker re-rendered every SSG page through React per request
+  (>10 ms CPU on the free plan for large value-band pages). Fix: wire
+  `staticAssetsIncrementalCache` + `enableCacheInterception: true` so prerendered
+  HTML/RSC is served from the `ASSETS` CDN (populated into
+  `.open-next/assets/cdn-cgi/_next_cache/` by `cf:deploy`'s `populateCache`), no
+  re-render, no paid resource. Deployed; live-verified: all pages HTTP 200 in
+  <0.6 s, RSC nav returns `text/x-component`, `wrangler tail` 0 CPU errors across
+  12 requests. See lesson #28. Guarded by `tests/day9-asset-routing.test.ts` +
+  `e2e/asset-routing.spec.ts`.
 - **Process-route `handler32` bundling bug: FIXED & DEPLOYED (2026-08-24).**
   `POST /api/reports/process` was 500ing on the Worker with "handler32 is not a
   function" (pipeline never started; reports stuck at `queued`). Root cause was a
