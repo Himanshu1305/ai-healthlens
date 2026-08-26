@@ -24,6 +24,34 @@ export type Flag =
   | "critical_low"
   | "critical_high";
 
+/**
+ * A `reports` table row (the fields the app reads). Day 9 added the three
+ * locally-derived metadata fields below — all nullable:
+ *   report_date   — the sample-drawn date parsed from the report (NOT the upload
+ *                   time, which is created_at). Null when the report prints no
+ *                   date — we never invent one.
+ *   lab_name      — the laboratory's business name (plain text; not personal
+ *                   data). Null when no recognised lab name is found.
+ *   panel_summary — the panel keys present in the report (e.g. ['cbc','lipid']),
+ *                   derived in code from matched parameter IDs — never by AI.
+ */
+export interface ReportRecord {
+  id: string;
+  owner_id: string | null;
+  member_id: string | null;
+  report_type: string;
+  status: ReportStatus;
+  failure_stage: string | null;
+  created_at: string;
+  report_date: string | null;
+  lab_name: string | null;
+  panel_summary: string[] | null;
+  model_used?: string | null;
+  tokens_in?: number | null;
+  tokens_out?: number | null;
+  cost_usd?: number | null;
+}
+
 // --- Day 7: clinical direction + grouped doctor questions. -------------------
 /**
  * Whether higher/lower is generally better for a parameter, or whether the body
