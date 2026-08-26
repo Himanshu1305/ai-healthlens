@@ -26,6 +26,7 @@ import { extractPdfText } from "@/supabase/functions/_shared/pdf-text";
 import { extractReportDate, extractLabName } from "@/supabase/functions/_shared/report-meta";
 import { extractCandidateRows } from "@/lib/pipeline/extract";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
+import { dedupeMatches } from "@/lib/pipeline/dedupe";
 import { analyzeReport } from "@/lib/ai/index";
 import { storeResults } from "@/lib/pipeline/store";
 import { sendCompletionEmails } from "@/lib/pipeline/notify";
@@ -249,7 +250,9 @@ export async function runEdgePipeline(
       const rows = doExtract(ocr);
       const allMatches = await doCanon(rows, supabase, region);
       // Drop header/footer/legend noise; keep dictionary matches + real labs.
-      matches = allMatches.filter(keepQualityMatch);
+      // Then deduplicate: the same parameter is often read twice (page-1 summary
+      // table + detailed panel page). The DB must hold one row per parameter.
+      matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");
       panelSummary = derivePanelSummary(matches);
     } catch (err) {

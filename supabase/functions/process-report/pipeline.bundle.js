@@ -611,6 +611,82 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
   return matches;
 }
 
+// lib/pipeline/dedupe.ts
+function normIdentityName(raw) {
+  return (raw ?? "").toLowerCase().replace(/[^a-z0-9]+/g, " ").replace(/\s+/g, " ").trim();
+}
+function identityKey(m) {
+  if (m.parameterId) return `pid:${m.parameterId}`;
+  return `raw:${normIdentityName(m.rawName)}`;
+}
+function valueKey(v) {
+  return v !== null && Number.isFinite(v) ? v.toFixed(6) : "null";
+}
+function hasUnit(m) {
+  return !!(m.unit && String(m.unit).trim());
+}
+function hasRange(m) {
+  return m.refLow !== null || m.refHigh !== null;
+}
+function conf(m) {
+  return Number.isFinite(m.confidence) ? m.confidence : Number.NEGATIVE_INFINITY;
+}
+function morePreferred(cand, best) {
+  if (hasUnit(cand) !== hasUnit(best)) return hasUnit(cand);
+  if (hasRange(cand) !== hasRange(best)) return hasRange(cand);
+  if (conf(cand) !== conf(best)) return conf(cand) > conf(best);
+  const cs = cand.sourceLocation ?? "";
+  const bs = best.sourceLocation ?? "";
+  if (cs !== bs) return cs < bs;
+  return false;
+}
+function mergeInto(winner, other) {
+  const m = { ...winner };
+  if (!hasUnit(m) && hasUnit(other)) {
+    m.unit = other.unit;
+    if (!m.canonicalUnit && other.canonicalUnit) m.canonicalUnit = other.canonicalUnit;
+    if (m.conversionFactor === null && other.conversionFactor !== null) {
+      m.conversionFactor = other.conversionFactor;
+    }
+  }
+  if (!hasRange(m) && hasRange(other)) {
+    m.refLow = other.refLow;
+    m.refHigh = other.refHigh;
+    m.criticalLow = other.criticalLow;
+    m.criticalHigh = other.criticalHigh;
+    m.refSource = other.refSource;
+  }
+  if (conf(other) > conf(m)) m.confidence = other.confidence;
+  if (Array.isArray(m.qualityFlags) && m.qualityFlags.length) {
+    m.qualityFlags = m.qualityFlags.filter(
+      (q) => !(q === "missing_unit" && hasUnit(m)) && !(q === "missing_range" && hasRange(m))
+    );
+  }
+  return m;
+}
+function dedupeMatches(matches) {
+  const order = [];
+  const buckets = /* @__PURE__ */ new Map();
+  for (const row of matches ?? []) {
+    if (!row) continue;
+    const key = `${identityKey(row)}|${valueKey(row.canonicalValue)}`;
+    const existing = buckets.get(key);
+    if (!existing) {
+      order.push(key);
+      buckets.set(key, { ...row });
+      continue;
+    }
+    const winner = morePreferred(row, existing) ? { ...row } : existing;
+    const loser = winner === existing ? row : existing;
+    buckets.set(key, mergeInto(winner, loser));
+  }
+  return order.map((key) => {
+    const m = buckets.get(key);
+    m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
+    return m;
+  });
+}
+
 // supabase/functions/_shared/pii-strip.ts
 var REPORT_TYPES = /* @__PURE__ */ new Set([
   "blood",
@@ -776,7 +852,7 @@ function buildSanitizedContext(rows, ctx) {
     if (value === null) continue;
     const refLow = Number.isFinite(row.printedRangeLow) ? row.printedRangeLow : Number.NaN;
     const refHigh = Number.isFinite(row.printedRangeHigh) ? row.printedRangeHigh : Number.NaN;
-    const hasRange = Number.isFinite(refLow) && Number.isFinite(refHigh);
+    const hasRange2 = Number.isFinite(refLow) && Number.isFinite(refHigh);
     const flag = computeFlag(value, refLow, refHigh);
     parameters.push({
       name: canonical,
@@ -784,7 +860,7 @@ function buildSanitizedContext(rows, ctx) {
       unit: sanitizeUnit(row.unit),
       refLow,
       refHigh,
-      refSource: hasRange ? "printed_range" : "none",
+      refSource: hasRange2 ? "printed_range" : "none",
       flag
     });
   }
@@ -800,9 +876,9 @@ function buildSanitizedContext(rows, ctx) {
 // lib/ai/router.ts
 var CONFIDENCE_THRESHOLD = 0.7;
 function routeModel(avgConfidence, failedModels = []) {
-  const conf = Number.isFinite(avgConfidence) && avgConfidence >= 0 ? avgConfidence : 0;
+  const conf2 = Number.isFinite(avgConfidence) && avgConfidence >= 0 ? avgConfidence : 0;
   const failed = new Set(failedModels);
-  if (!failed.has("gemini-flash") && conf >= CONFIDENCE_THRESHOLD) {
+  if (!failed.has("gemini-flash") && conf2 >= CONFIDENCE_THRESHOLD) {
     return { model: "gemini-flash", reason: "high confidence" };
   }
   if (!failed.has("gemini-pro")) {
@@ -1861,9 +1937,9 @@ async function buildContext(supabase, report, referenceYear) {
 function keepQualityMatch(m) {
   if (m.matchMethod && m.matchMethod !== "unmatched") return true;
   const hasValue = m.canonicalValue !== null && Number.isFinite(m.canonicalValue);
-  const hasRange = m.refLow !== null || m.refHigh !== null;
-  const hasUnit = !!(m.unit && m.unit.trim());
-  return hasValue && hasRange && hasUnit;
+  const hasRange2 = m.refLow !== null || m.refHigh !== null;
+  const hasUnit2 = !!(m.unit && m.unit.trim());
+  return hasValue && hasRange2 && hasUnit2;
 }
 function derivePanelSummary(matches) {
   const out = [];
@@ -1930,7 +2006,7 @@ async function runEdgePipeline(reportId, deps = {}) {
       };
       const rows = doExtract(ocr);
       const allMatches = await doCanon(rows, supabase, region);
-      matches = allMatches.filter(keepQualityMatch);
+      matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");
       panelSummary = derivePanelSummary(matches);
     } catch (err) {
