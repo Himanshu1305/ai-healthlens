@@ -58,10 +58,16 @@ test.describe("day7 direction chip — results card", () => {
       .single();
     if (error) throw error;
     reportId = data.id;
+    // Resolve real dictionary ids so matched rows enrich (the direction chip +
+    // "Learn about" link are gated on parameter_id — Phase 4.4).
+    const { data: dictParams } = await admin.from("parameters").select("id, display_name");
+    const idByName = new Map(
+      (dictParams ?? []).map((p: { id: string; display_name: string }) => [p.display_name, p.id]),
+    );
     await admin.from("report_parameters").insert(
       MOCK_REPORT_PARAMETERS.map((p) => ({
         report_id: reportId,
-        parameter_id: null,
+        parameter_id: idByName.get(p.canonical) ?? null,
         raw_name: p.canonical,
         value: p.value,
         canonical_value: p.value,
