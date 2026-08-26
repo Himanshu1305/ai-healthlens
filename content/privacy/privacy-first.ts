@@ -4,11 +4,15 @@
  * verify:content.
  *
  * TRUTH DISCIPLINE: this page's persuasive power is transparency, not absolutes.
- * It states plainly that the report IS sent over the internet (to Google
- * Document AI and Gemini) and never uses any of the banned absolute claims about
- * offline processing, secrecy, or perfect security — not even in the
- * "what we will never say" section, which paraphrases those claims to disavow
- * them rather than quoting them (the content verifier scans this file too).
+ * It states plainly that the anonymous numbers ARE sent over the internet (to
+ * Google Gemini) and never uses any of the banned absolute claims about offline
+ * processing, secrecy, or perfect security — not even in the "what we will never
+ * say" section, which paraphrases those claims to disavow them rather than
+ * quoting them (the content verifier scans this file too).
+ *
+ * Day 9: the report's text is now extracted on our OWN server (a Supabase Edge
+ * Function), so the document itself is no longer sent to a third-party reader.
+ * Only the de-identified numbers go to Gemini — a stronger posture than before.
  */
 export interface DataFlowStep {
   n: number;
@@ -34,10 +38,10 @@ export const PRIVACY_H1 =
 
 /** Answer-first meta description (kept in the 120–155 char SEO window). */
 export const PRIVACY_META =
-  "Your lab report is sent over the internet to be read and explained. See exactly where your data goes, and why that differs from pasting it into ChatGPT.";
+  "We read your lab report on our own server and send only anonymous numbers to the AI. See exactly where your data goes, and why it beats ChatGPT.";
 
 export const PRIVACY_LEDE =
-  "We remove your identity before anything is analysed, delete the original within seconds, and use AI providers whose business terms prohibit training on your data. Your report is sent over the internet to two Google services to be read and explained — here is exactly how, step by step.";
+  "We read your report on our own server, remove your identity before anything is explained, and delete the original within seconds. Only anonymous numbers are sent over the internet to the AI, under business terms that prohibit training on your data — here is exactly how, step by step.";
 
 export const DATA_FLOW: DataFlowStep[] = [
   {
@@ -48,7 +52,7 @@ export const DATA_FLOW: DataFlowStep[] = [
   {
     n: 2,
     title: "Reading",
-    body: "The file is sent to Google Document AI to extract the text and tables. This is an internet API call under business terms — it is what turns a scanned report into machine-readable values.",
+    body: "Your report's text is extracted on our own server, with no third-party reading service involved. This is what turns the PDF into machine-readable values — and it means the document itself, with the name and contact details printed on it, is never sent to an outside reader.",
   },
   {
     n: 3,
@@ -143,7 +147,7 @@ export const COMPARISON: ComparisonRow[] = [
  * and pass the content verifier).
  */
 export const NEVER_SAY: string[] = [
-  "We won't tell you your report stays only on your device — it is sent to two Google services, and that is exactly what makes the analysis possible.",
+  "We won't tell you your report stays only on your device — its anonymous numbers are sent to Google Gemini to be explained, and that is exactly what makes the analysis possible.",
   "We won't claim we cannot see your data — our servers process it to produce your results.",
   "We won't claim certifications we do not hold; the certified infrastructure belongs to our providers, not to us.",
   "We won't promise security that no online service can honestly guarantee — no online service can promise perfect security.",
@@ -167,7 +171,7 @@ export const PROMISES: string[] = [
 export const PRIVACY_FAQS: Faq[] = [
   {
     q: "Does my report go to the internet?",
-    a: "Yes — and here is exactly where. It is sent over an encrypted connection to Google Document AI to read the text, and the anonymous numbers are then sent to Google Gemini to be explained. That internet step is what makes the analysis possible.",
+    a: "The anonymous numbers do. Your report's text is read on our own server, with no outside reading service, so the document itself is never sent to a third party. Then only an age band, sex and the values with their ranges are sent over an encrypted connection to Google Gemini to be explained.",
   },
   {
     q: "Can your staff read my results?",

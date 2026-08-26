@@ -47,9 +47,13 @@ describe("phase 4 — privacy-first content", () => {
     expect(DATA_FLOW.map((s) => s.n)).toEqual([1, 2, 3, 4, 5, 6, 7]);
   });
 
-  it("states plainly that the report is sent to the internet (Document AI + Gemini)", () => {
+  it("states plainly the new flow: read on our own server, only numbers to Gemini (Day 9)", () => {
     const text = allText();
-    expect(text).toContain("document ai");
+    // Day 9: Document AI is gone — no third-party reading service is named.
+    expect(text).not.toContain("document ai");
+    // Text extraction is now on our own server; the AI is Gemini; and it stays
+    // honest that the anonymous numbers go over the internet.
+    expect(text).toContain("our own server");
     expect(text).toContain("gemini");
     expect(text).toContain("internet");
   });

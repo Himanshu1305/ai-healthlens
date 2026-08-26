@@ -10,6 +10,10 @@ export const STAGE_COUNT = 4;
 export const STAGE_MS = 4000;
 export const TIMEOUT_MS = 90000;
 export const POLL_INTERVAL_MS = 3000;
+// Hard client-side stop: after 5 minutes we stop polling entirely and show the
+// "check back later" state, so a genuinely failed/stuck report never polls
+// forever. (The Edge Function typically completes in well under 90s.)
+export const HARD_STOP_MS = 300000;
 
 /** 0..3 — advances one stage every STAGE_MS, then holds (progress-bar shimmer). */
 export function computeStageIndex(elapsedMs: number): number {
@@ -17,12 +21,15 @@ export function computeStageIndex(elapsedMs: number): number {
   return Math.min(STAGE_COUNT - 1, Math.floor(elapsedMs / STAGE_MS));
 }
 
-export type PollDecision = "complete" | "failed" | "timeout" | "polling";
+export type PollDecision = "complete" | "failed" | "stopped" | "timeout" | "polling";
 
 /** Decide what the processing screen should do given the real status + elapsed. */
 export function decidePoll(status: string, elapsedMs: number): PollDecision {
   if (status === "complete") return "complete";
   if (status === "failed") return "failed";
+  // Hard stop first (it implies we are already past the 90s "slow" threshold):
+  // stop polling and show the check-back-later state.
+  if (elapsedMs >= HARD_STOP_MS) return "stopped";
   if (elapsedMs >= TIMEOUT_MS) return "timeout";
   return "polling";
 }

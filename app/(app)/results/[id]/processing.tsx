@@ -11,6 +11,7 @@ import {
   statusStageKey,
   failureKey,
   TIMEOUT_MS,
+  HARD_STOP_MS,
   POLL_INTERVAL_MS,
 } from "@/lib/results/processing";
 
@@ -39,6 +40,10 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
         router.replace(`/results/${reportId}`);
       } else if (decision === "failed") {
         setView("failed");
+      } else if (decision === "stopped") {
+        // Hard 5-minute stop: cease polling and show the check-back-later state.
+        stopped = true;
+        setView("slow");
       } else if (decision === "timeout") {
         setView("slow");
       }
@@ -73,6 +78,14 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
     const tick = setInterval(() => {
       if (stopped) return;
       const ms = Date.now() - start;
+      // Hard 5-minute stop: stop polling entirely and show check-back-later,
+      // even if the last poll never returned.
+      if (ms >= HARD_STOP_MS) {
+        stopped = true;
+        setView("slow");
+        clearInterval(tick);
+        return;
+      }
       if (ms >= TIMEOUT_MS) setView((v) => (v === "processing" ? "slow" : v));
       if (ms % POLL_INTERVAL_MS < 1000) void poll();
     }, 1000);

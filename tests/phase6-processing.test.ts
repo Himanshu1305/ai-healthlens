@@ -89,4 +89,17 @@ describe("processing — timeout", () => {
     expect(TIMEOUT_MS).toBe(90000);
     expect(en.processing.slowBody).toBeTruthy();
   });
+
+  it("hard 5-minute stop stops polling (Day 9)", async () => {
+    const { HARD_STOP_MS } = await import("@/lib/results/processing");
+    expect(HARD_STOP_MS).toBe(300000);
+    // Past the hard stop → 'stopped' (not endless 'timeout' polling).
+    expect(decidePoll("queued", HARD_STOP_MS)).toBe("stopped");
+    expect(decidePoll("analyzing", HARD_STOP_MS + 1000)).toBe("stopped");
+    // A completed/failed report is still terminal before the hard stop kicks in.
+    expect(decidePoll("complete", HARD_STOP_MS)).toBe("complete");
+    expect(decidePoll("failed", HARD_STOP_MS)).toBe("failed");
+    // Between 90s and 5min it is still the 'slow' (timeout) polling state.
+    expect(decidePoll("queued", TIMEOUT_MS + 1000)).toBe("timeout");
+  });
 });

@@ -185,6 +185,38 @@ describe("notify — summary + fire-and-forget", () => {
     expect(fetchSpy).not.toHaveBeenCalled();
   });
 
+  it("no email consent → no email attempted (Day 9, DPDP)", async () => {
+    const fetchSpy = vi.fn();
+    vi.stubGlobal("fetch", fetchSpy);
+    await sendCompletionEmails(
+      {} as never,
+      { id: "r1", owner_id: "u1" },
+      MATCHES,
+      { hasEmailConsent: async () => false },
+    );
+    expect(fetchSpy).not.toHaveBeenCalled();
+  });
+
+  it("email consent granted → analysis-ready is sent", async () => {
+    const fetchSpy = vi.fn().mockResolvedValue({ ok: true });
+    vi.stubGlobal("fetch", fetchSpy);
+    const supabase = {
+      auth: { admin: { getUserById: async () => ({ data: { user: { email: "u@example.com", user_metadata: {} } } }) } },
+      from: () => ({
+        select: () => ({ eq: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }) }),
+      }),
+    };
+    process.env.INTERNAL_API_SECRET = "s";
+    await sendCompletionEmails(
+      supabase as never,
+      { id: "r1", owner_id: "u1" },
+      MATCHES,
+      { hasEmailConsent: async () => true, hasLongitudinalConsent: async () => false },
+    );
+    expect(fetchSpy).toHaveBeenCalledOnce();
+    expect(String(fetchSpy.mock.calls[0][0])).toContain("/api/email/send");
+  });
+
   it("email failure does not throw (fire-and-forget)", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("network down")));
     const supabase = {
@@ -194,7 +226,12 @@ describe("notify — summary + fire-and-forget", () => {
       }),
     };
     await expect(
-      sendCompletionEmails(supabase as never, { id: "r1", owner_id: "u1" }, MATCHES),
+      sendCompletionEmails(
+        supabase as never,
+        { id: "r1", owner_id: "u1" },
+        MATCHES,
+        { hasEmailConsent: async () => true },
+      ),
     ).resolves.toBeUndefined();
   });
 });

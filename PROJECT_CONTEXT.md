@@ -397,6 +397,65 @@ _Day 8 exact values, units, report mechanics & publish gating (2026-08-16):_
     `e2e/site-coverage.spec.ts` enumerates the sitemap and asserts 200 + one H1 +
     meta + JSON-LD + zero orphans + a browser pass per page type.
 
+_Day 9 pipeline re-architecture + dashboard/comparison (2026-08-26):_
+
+60. **THE PIPELINE MOVED OUT OF CLOUDFLARE WORKERS INTO A SUPABASE EDGE FUNCTION.**
+    Root cause of "reports never complete on the deployed Worker": a Worker isolate
+    is torn down ~3s after the handler returns, and **`ctx.waitUntil()` does NOT
+    extend the isolate lifetime**, so the pending OCR/analysis promise is cancelled.
+    Evidence: Cloudflare Observability on `POST /api/reports/process` showed CPU
+    84–137ms / wall 89ms–2.79s while the work needs ~29s. This is a platform
+    constraint, not our bug. The whole pipeline now runs in
+    `supabase/functions/process-report` (Deno), which stays alive long enough —
+    **proven live: the previously-stuck report completes in ~9–15s.**
+61. **Local PDF text extraction replaces Google Document AI.** `unpdf` (serverless
+    pdf.js) extracts text with **positional line reconstruction** (group text
+    items by baseline y, order by x) — this recovers the "Parameter Value Unit
+    Range" table layout far better than a linear merge, which is what the ported
+    regex extractor needs. No OCR API, no per-page cost, and a **stronger privacy
+    posture**: the raw document (with the patient's name/contact) is never sent to
+    a third-party reader. `_shared/report-meta.ts` parses the report DATE and LAB
+    NAME in code (never AI). A `keepQualityMatch` gate drops header/footer/legend
+    noise (keeps dictionary matches + real labs that print a range).
+62. **Gemini is now the ONLY external AI service.** The privacy sequence inside the
+    Edge Function: download PDF → extract text locally → parse rows → canonicalize
+    + **compute flags in code (T8)** → build the AI payload via the FROZEN
+    `pii-strip.ts` allowlist (T9: only age band, sex, allowlisted conditions, and
+    `{canonicalName,value,unit,refLow,refHigh,flag}`) → Gemini for prose →
+    validate → store → delete the PDF.
+63. **One source of truth across two runtimes via a byte-identical copy +
+    frozen-parity test.** `pii-strip.ts` and `flagging.ts` are copied verbatim into
+    `supabase/functions/_shared/`; `tests/day9-frozen-parity.test.ts` asserts the
+    copies are byte-for-byte identical to the originals (the drift tripwire). The
+    rest of the pipeline reuses the app's `lib/*` unchanged.
+64. **The Deno function is a pre-built self-contained bundle.** The Supabase deploy
+    bundler cannot follow our `@/` alias or reach files outside `supabase/functions`,
+    so `scripts/build-edge-function.mjs` (esbuild) bundles `_shared/pipeline.ts` +
+    its whole `@/` graph into `process-report/pipeline.bundle.js` — npm deps
+    rewritten to `npm:` specifiers, `node:*` external, the two frozen files mapped
+    to the `_shared` copies. `pipeline.ts` is written to run in BOTH Deno and Node
+    (vitest) with `@/` imports, so it type-checks and unit-tests cleanly; the thin
+    `index.ts` (`Deno.serve`) is excluded from tsc/eslint.
+65. **DB webhook auto-trigger (pg_net), not a self-call.**
+    `0011_process_report_webhook.sql` fires the Edge Function on a report INSERT
+    with `status='queued'`, async via `net.http_post`. Because the webhook fires on
+    INSERT, the upload route now **uploads the file BEFORE inserting the row** (id
+    pre-generated) so the function never races the upload. The URL + shared secret
+    live in a locked-down `private.pipeline_config` table (not exposed to PostgREST),
+    set out-of-band. `app/api/reports/process` is reduced to a thin manual
+    re-trigger (reset a stuck report to queued + call the function, 202).
+66. **Dashboard + comparison.** The dashboard is now report-history cards (test
+    date / lab / panels / flag count / one headline value), all built in
+    `lib/dashboard/report-card.ts`. `/dashboard/compare` is a parameter-centric
+    side-by-side of the last 3 reports (`lib/compare/build.ts` + a client
+    `CompareTable`): exact values, uncoloured trend arrows, red only for critical,
+    grouped/collapsible, sticky parameter column. Authenticated → `noindex`, absent
+    from sitemap/llms.txt, reachable from the dashboard (0 orphans).
+67. **Post-analysis emails now gate on the `email` consent purpose** (DPDP) and fire
+    from the Edge Function; a send failure never changes the report status. The
+    5-minute hard client-side stop was added to the processing screen so a genuinely
+    stuck report stops polling.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -535,7 +594,38 @@ _Day 8 exact values, units, report mechanics & publish gating (2026-08-16):_
     >15-page docs is blocked by the processor version itself, independent of the
     handler32 bug. Reaching `complete` for such reports needs `batchProcessDocuments`
     (async, GCS in/out) or client-side PDF sharding into ≤15-page chunks — tracked
-    as an open item. ≤15-page reports process fine via sync.
+    as an open item. ≤15-page reports process fine via sync. **SUPERSEDED (Day 9):
+    Document AI is removed entirely; local extraction has no page limit and the
+    real report processes end-to-end.**
+24. **`ctx.waitUntil()` does not extend a Worker isolate's life (Day 9).** A
+    fire-and-forget async job registered with `waitUntil` after responding 202 is
+    still cancelled when the free-plan isolate is torn down (~3s), so a ~29s job
+    never finishes. Long-running work does not belong in a Worker request — move it
+    to a runtime that stays alive (a Supabase Edge Function here). When "the handler
+    returns fine but the background work never completes on the deployed Worker,"
+    suspect isolate teardown, not your code.
+25. **A DB webhook that fires on INSERT races a later file upload.** The webhook
+    fires the instant the report row is inserted; if the app inserts the row THEN
+    uploads the PDF, the Edge Function downloads before the file exists and fails at
+    ocr. Fix: pre-generate the id, **upload first, insert last**. (Trigger is
+    AFTER INSERT only, so you cannot "insert then update to queued" — an UPDATE does
+    not fire it.)
+26. **The Supabase deploy bundler won't follow a tsconfig path alias or escape
+    `supabase/functions`.** Deploying an Edge Function whose entry imports
+    `@/lib/...` fails ("Relative import path @/... not prefixed with ./"). deno.json
+    import maps weren't applied either. Fix: pre-bundle with esbuild into ONE
+    self-contained file under the function dir, rewriting npm deps to `npm:`
+    specifiers and keeping `node:*` external. Keeps a single source of truth (the
+    bundle is generated from the real `lib/`).
+27. **`build-llms` / `build-search-index` default to PRODUCTION gating when
+    `NEXT_PUBLIC_PUBLISH_ENV` is unset.** A plain local `npm run build` (which runs
+    the prebuild) regenerates `public/llms.txt` WITHOUT the staging-gated cancer
+    markers, and `git add -A` then commits that production artifact — breaking
+    `phase7-seo`/`day5` tests that expect the staging map. The committed repo copy
+    must be the **staging** version. Regenerate with
+    `NEXT_PUBLIC_PUBLISH_ENV=staging npm run gen:llms && npm run search:index`
+    before committing after any local build. Production deploy generates the gated
+    version at `cf:build` time — that's correct for the deploy, wrong for the repo.
 
 ## Runbook
 
@@ -579,9 +669,8 @@ _Day 8 exact values, units, report mechanics & publish gating (2026-08-16):_
 | `tsx scripts/apply-sql.ts <f>` | Apply a post-migration SQL file      |
 | `tsx scripts/create-buckets.ts` | Create the intake Storage bucket    |
 | `tsx scripts/gemini-check.ts`  | Prove Gemini connectivity            |
-| `tsx scripts/test-ocr.ts <pdf>` | Run one PDF through real Document AI |
+| `tsx scripts/test-ocr.ts <pdf>` | Run one PDF through the LOCAL extractor (Day 9) |
 | `tsx scripts/gen-sample-report.ts` | Generate a sample lab PDF (puppeteer) |
-| `tsx scripts/e2e-pipeline.ts`  | Full pipeline smoke (real DB+Gemini, OCR stubbed) |
 
 **Deploy (Cloudflare):**
 
@@ -608,7 +697,63 @@ a real parameter (`/parameters/hba1c`) is 200 with bands; a gated cancer marker
 disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 404s on Workers (lesson #21).
 
+**The report pipeline — Supabase Edge Function (Day 9).** The pipeline runs in
+`supabase/functions/process-report` (Deno), NOT the Worker.
+
+| Command             | Purpose                                            |
+| ------------------- | -------------------------------------------------- |
+| `npm run build:edge` | esbuild-bundle the pipeline → `pipeline.bundle.js` |
+| `npm run deploy:edge`| build the bundle + `supabase functions deploy`     |
+| `tsx scripts/test-ocr.ts <pdf>` | run a PDF through the local extractor   |
+| `tsx scripts/gen-day9-fixtures.ts` | regenerate the multi-page/Devanagari test PDFs |
+
+- **Deploy:** `npm run deploy:edge` (= `node scripts/build-edge-function.mjs &&
+  supabase functions deploy process-report --project-ref cpgopirrlqivkbtyupkl
+  --no-verify-jwt`). Always rebuild the bundle before deploying — it is a
+  generated artifact.
+- **Edge Function secrets** (set via `supabase secrets set … --project-ref
+  cpgopirrlqivkbtyupkl`, never printed): `GEMINI_API_KEY`, `INTERNAL_API_SECRET`,
+  `FIELD_ENCRYPTION_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_APP_URL`. `SUPABASE_URL`
+  and `SUPABASE_SERVICE_ROLE_KEY` are auto-injected by the platform (the
+  `SUPABASE_` prefix is reserved and cannot be set manually).
+- **DB webhook config (one-time):** the trigger reads the Edge Function URL +
+  shared secret from `private.pipeline_config`. Set it (secret not committed):
+  `insert into private.pipeline_config (id, edge_function_url, internal_secret)
+  values (1, 'https://cpgopirrlqivkbtyupkl.supabase.co/functions/v1/process-report',
+  '<INTERNAL_API_SECRET>') on conflict (id) do update set …;`
+- **Re-trigger a stuck report:** `POST /api/reports/process` with the
+  `x-internal-secret` header (resets to queued + calls the function), OR reset in
+  SQL (`update reports set status='queued', failure_stage=null where id=…`) and
+  the webhook fires — see Phase 9.3 in `prompts/DAY9.md`.
+- **Document AI Cloudflare secrets can be deleted manually** (the founder decides
+  when — the code no longer references them; do NOT run these automatically):
+  `wrangler secret delete GOOGLE_APPLICATION_CREDENTIALS_JSON`,
+  `wrangler secret delete DOCAI_PROCESSOR_ID`,
+  `wrangler secret delete DOCAI_PROCESSOR_LOCATION`,
+  `wrangler secret delete GOOGLE_CLOUD_PROJECT_ID`. The Google Cloud Document AI
+  processor can also be deleted once the new pipeline has run for some days.
+
 ## Open items
+
+- **Day 9 re-architecture: DONE & DEPLOYED (2026-08-26).** The report pipeline
+  moved out of Cloudflare Workers into a Supabase Edge Function; Google Document
+  AI is removed (local PDF text extraction); a pg_net DB webhook auto-triggers on
+  INSERT; dashboard is now report-history cards; `/dashboard/compare` compares the
+  last 3 reports. Proven live: the previously-stuck report and a fresh upload both
+  complete end-to-end (~9–15s) with correct values. Full sweep green (see
+  DAY9_REPORT.md). **This SUPERSEDES the two Document-AI OCR open items below** (the
+  >15-page sync-page-limit blocker and the processor-IAM blocker) — there is no
+  longer any Document AI in the pipeline, and there is no page limit on local
+  extraction.
+  - **Note:** the original stuck report's intake PDF (`0db36264…`) was consumed
+    (deleted on success) during Phase-3 live validation; correctness was re-proven
+    by uploading the known sample report through the deployed function.
+  - **Deferred:** the DB categories in `panel_summary` (e.g. `hematology`,
+    `renal`) don't match the `PANELS` slugs (`cbc`, `kidney`); `panelLabel()` maps
+    both, but seeding the dictionary with matching slugs would be cleaner. The
+    full parameter dictionary + cited reference ranges remains deferred (only 10
+    params seeded, `reference_ranges` empty → matched params use the report's
+    printed range).
 
 - **Process-route `handler32` bundling bug: FIXED & DEPLOYED (2026-08-24).**
   `POST /api/reports/process` was 500ing on the Worker with "handler32 is not a

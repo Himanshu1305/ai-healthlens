@@ -1755,13 +1755,22 @@ async function postEmail(template, to, data) {
     console.error(`[notify] email ${template} failed: ${err?.message}`);
   }
 }
+async function hasEmailConsent(supabase, userId) {
+  const { data: versions } = await supabase.from("consent_versions").select("id").eq("purpose", "email");
+  const ids = (versions ?? []).map((v) => v.id);
+  if (!ids.length) return false;
+  const { data } = await supabase.from("user_consents").select("granted").eq("user_id", userId).in("consent_version_id", ids).eq("granted", true).limit(1);
+  return !!(data && data.length);
+}
 async function isFirstSavedReport(supabase, userId) {
   const { data } = await supabase.from("usage_events").select("id").eq("user_id", userId).eq("kind", "report_analysis");
   return (data ?? []).length <= 1;
 }
-async function sendCompletionEmails(supabase, report, matches) {
+async function sendCompletionEmails(supabase, report, matches, deps = {}) {
   try {
     if (!report.owner_id) return;
+    const emailConsent = deps.hasEmailConsent ?? hasEmailConsent;
+    if (!await emailConsent(supabase, report.owner_id)) return;
     let email = null;
     let name = null;
     try {
@@ -1778,7 +1787,8 @@ async function sendCompletionEmails(supabase, report, matches) {
       reportUrl: `${appUrl}/results/${report.id}`,
       name
     });
-    if (await hasLongitudinalConsent(supabase, report.owner_id)) {
+    const longitudinal = deps.hasLongitudinalConsent ?? hasLongitudinalConsent;
+    if (await longitudinal(supabase, report.owner_id)) {
       if (await isFirstSavedReport(supabase, report.owner_id)) {
         await postEmail("report-saved", email, { name });
       }

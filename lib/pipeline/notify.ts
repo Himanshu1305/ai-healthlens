@@ -41,6 +41,30 @@ async function postEmail(
   }
 }
 
+/**
+ * Does the user currently grant the `email` consent purpose? Post-analysis
+ * emails are sent ONLY when this is true (DPDP: no email without consent).
+ */
+export async function hasEmailConsent(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<boolean> {
+  const { data: versions } = await supabase
+    .from("consent_versions")
+    .select("id")
+    .eq("purpose", "email");
+  const ids = (versions ?? []).map((v: { id: string }) => v.id);
+  if (!ids.length) return false;
+  const { data } = await supabase
+    .from("user_consents")
+    .select("granted")
+    .eq("user_id", userId)
+    .in("consent_version_id", ids)
+    .eq("granted", true)
+    .limit(1);
+  return !!(data && data.length);
+}
+
 /** Is this the user's first saved (metered) report? */
 async function isFirstSavedReport(
   supabase: SupabaseClient,
@@ -54,19 +78,30 @@ async function isFirstSavedReport(
   return (data ?? []).length <= 1;
 }
 
+export interface NotifyDeps {
+  hasEmailConsent?: (supabase: SupabaseClient, userId: string) => Promise<boolean>;
+  hasLongitudinalConsent?: (supabase: SupabaseClient, userId: string) => Promise<boolean>;
+}
+
 /**
- * Send completion emails for an authenticated user:
- *  - always: `analysis-ready`
+ * Send completion emails for an authenticated user WHO HAS GRANTED email consent:
+ *  - `analysis-ready` (gated on the `email` consent purpose)
  *  - if longitudinal_storage consent AND first saved report: `report-saved`
- * Anonymous (session-only) reports get no email. Never throws.
+ * Anonymous (session-only) reports, and users without email consent, get no
+ * email. Never throws (fire-and-forget).
  */
 export async function sendCompletionEmails(
   supabase: SupabaseClient,
   report: CompletionReport,
   matches: ParameterMatch[],
+  deps: NotifyDeps = {},
 ): Promise<void> {
   try {
     if (!report.owner_id) return; // anon → no email
+
+    // DPDP: never email without the user's `email` consent.
+    const emailConsent = deps.hasEmailConsent ?? hasEmailConsent;
+    if (!(await emailConsent(supabase, report.owner_id))) return;
 
     // Look up the user's email (auth.users; not in profiles).
     let email: string | null = null;
@@ -87,7 +122,8 @@ export async function sendCompletionEmails(
       name,
     });
 
-    if (await hasLongitudinalConsent(supabase, report.owner_id)) {
+    const longitudinal = deps.hasLongitudinalConsent ?? hasLongitudinalConsent;
+    if (await longitudinal(supabase, report.owner_id)) {
       if (await isFirstSavedReport(supabase, report.owner_id)) {
         await postEmail("report-saved", email, { name });
       }
