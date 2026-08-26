@@ -229,6 +229,7 @@ export default async function ResultsPage({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
+      <h1 className="sr-only">Your report results</h1>
       <MedicalDisclaimer />
 
       <div className="mt-4">
@@ -250,16 +251,29 @@ export default async function ResultsPage({
 
       {/* Overall picture first */}
       <section data-testid="results-summary" className="mt-6">
-        <p className="flex items-center gap-3">
-          <span className="flex size-10 items-center justify-center rounded-full bg-status-good/10 text-status-good">
-            <Check className="size-6" aria-hidden />
-          </span>
-          <span className="font-serif text-xl font-semibold text-ink tabular-nums">
-            {allWithinRange(summary)
+        {(() => {
+          const allUncomparable =
+            summary.total > 0 && summary.uncomparable === summary.total;
+          const HeadIcon = allUncomparable ? HelpCircle : Check;
+          const headTone = allUncomparable
+            ? "bg-muted/10 text-muted"
+            : "bg-status-good/10 text-status-good";
+          const headText = allUncomparable
+            ? t("summaryNoneComparable", { total: summary.total })
+            : allWithinRange(summary)
               ? t("summaryAllWithin", { total: summary.total })
-              : t("summaryWithin", { normal: summary.normal, total: summary.total })}
-          </span>
-        </p>
+              : t("summaryWithin", { normal: summary.normal, total: summary.total });
+          return (
+            <p className="flex items-center gap-3">
+              <span className={`flex size-10 items-center justify-center rounded-full ${headTone}`}>
+                <HeadIcon className="size-6" aria-hidden />
+              </span>
+              <span className="font-serif text-xl font-semibold text-ink tabular-nums">
+                {headText}
+              </span>
+            </p>
+          );
+        })()}
         <ul className="mt-3 space-y-1 text-sm">
           {summary.slightlyOutside > 0 && (
             <li className="flex items-center gap-2 text-status-warn">
@@ -279,6 +293,12 @@ export default async function ResultsPage({
               {t("summaryHigh", { count: summary.high })}
             </li>
           )}
+          {summary.uncomparable > 0 && (
+            <li className="flex items-center gap-2 text-muted">
+              <HelpCircle className="size-4" aria-hidden />
+              {t("summaryUncomparable", { count: summary.uncomparable })}
+            </li>
+          )}
         </ul>
       </section>
 
@@ -296,15 +316,38 @@ export default async function ResultsPage({
             const tone = statusTone(p.flag);
             const c = TONE[tone];
             const Icon = c.Icon;
-            const flagged = p.flag !== "normal";
-            // D2 row 3: one plain-language line, ONLY when the value is flagged.
-            // Prefer the AI explanation; fall back to the calm flag blurb.
-            const explanation = explanationFor(analysisByName[p.canonical]);
-            const line = explanation || (tone !== "critical" ? t(blurbKey(p.flag) as "blurb_normal") : "");
-            const url = flagged ? getParameterPageUrl(p.canonical) : null;
-            // Educational direction — shown on flagged cards where interpreting
-            // the number matters. Never replaces the flag chip above.
-            const direction = flagged
+            const isUnparsed = p.flag === "unparsed";
+            // A "real" flag is an out-of-range verdict (low/high/borderline/
+            // critical) — NOT "unparsed", which means we could not compare at all.
+            const realFlagged = p.flag !== "normal" && !isUnparsed;
+            // Enrichment (direction chip + "Learn about") only when the row both
+            // matched the dictionary AND carries a real flag. A null-parameter
+            // row therefore renders no chip and no link (Phase 4.4).
+            const enrich = realFlagged && p.matched;
+
+            // Status chip text. The two "unparsed" reasons get DISTINCT copy so a
+            // card never says "couldn't read" alongside "within range" (BUG 5).
+            const statusText = isUnparsed
+              ? t((p.unparsedReason === "no_range" ? "status_no_range" : "status_unparsed") as "status_normal")
+              : t(statusKey(p.flag) as "status_normal");
+
+            // Row-3 plain-language line:
+            //  - no_range unparsed → the honest "no reference range printed" note
+            //  - unreadable unparsed → NOTHING (the chip already says it); never
+            //    the within-range blurb
+            //  - real flag → AI explanation, else the calm flag blurb
+            //  - normal → nothing
+            const explanation = enrich ? explanationFor(analysisByName[p.canonical]) : "";
+            let line = "";
+            if (isUnparsed) {
+              line = p.unparsedReason === "no_range" ? t("blurb_no_range" as "blurb_normal") : "";
+            } else if (realFlagged) {
+              line = explanation || (tone !== "critical" ? t(blurbKey(p.flag) as "blurb_normal") : "");
+            }
+            const url = enrich ? getParameterPageUrl(p.canonical) : null;
+            // Educational direction — shown on flagged, matched cards only. Never
+            // replaces the flag chip above.
+            const direction = enrich
               ? getParameterPageByCanonical(p.canonical)?.direction
               : undefined;
             return (
@@ -323,21 +366,24 @@ export default async function ResultsPage({
                     {p.value} {p.unit}
                   </span>
                 </div>
-                {/* Row 2: lab range + status chip */}
+                {/* Row 2: lab range + status chip. The range is shown only when a
+                    usable one exists — never a misleading "0 – 0". */}
                 <div className="flex items-center justify-between gap-3">
                   <span className="text-sm text-muted tabular-nums">
-                    {t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit })}
+                    {p.hasRange
+                      ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit })
+                      : t("noRangePrinted")}
                   </span>
                   <span
                     className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-medium ${c.text}`}
                   >
                     <Icon className="size-4 shrink-0" aria-hidden />
-                    {t(statusKey(p.flag) as "status_normal")}
+                    {statusText}
                   </span>
                 </div>
-                {/* Row 3: plain-language line + learn link — flagged values only.
-                    Normal values need no sentence, which halves their height. */}
-                {flagged && (line || url || direction) && (
+                {/* Row 3: plain-language line + learn link. Shown for a real flag
+                    or the no-range note; never for a normal or unreadable value. */}
+                {(line || url || direction) && (
                   <div className="flex flex-col gap-2">
                     {direction && (
                       <DirectionChip direction={direction} className="self-start" />

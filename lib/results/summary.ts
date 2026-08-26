@@ -21,12 +21,22 @@ export interface Summary {
   low: number;
   high: number;
   critical: number;
+  /** Values with no usable range or that couldn't be read — not comparable. */
+  uncomparable: number;
 }
 
 export type Tone = "good" | "warn" | "critical" | "muted";
 
 export function computeSummary(params: readonly ParamLike[]): Summary {
-  const s: Summary = { total: params.length, normal: 0, slightlyOutside: 0, low: 0, high: 0, critical: 0 };
+  const s: Summary = {
+    total: params.length,
+    normal: 0,
+    slightlyOutside: 0,
+    low: 0,
+    high: 0,
+    critical: 0,
+    uncomparable: 0,
+  };
   for (const p of params) {
     switch (p.flag) {
       case "normal":
@@ -47,10 +57,24 @@ export function computeSummary(params: readonly ParamLike[]): Summary {
         s.critical++;
         break;
       default:
-        break; // unparsed — not counted in the headline buckets
+        // "unparsed" and any unknown flag — the value could not be compared to a
+        // range. Counted so EVERY parameter is accounted for in the summary.
+        s.uncomparable++;
+        break;
     }
   }
   return s;
+}
+
+/**
+ * The accounting invariant: every parameter lands in exactly one bucket, so the
+ * buckets sum to the total. Used by the results page and asserted in tests.
+ */
+export function summaryAccountsForAll(s: Summary): boolean {
+  return (
+    s.normal + s.slightlyOutside + s.low + s.high + s.critical + s.uncomparable ===
+    s.total
+  );
 }
 
 export function flagPriority(flag: string): number {

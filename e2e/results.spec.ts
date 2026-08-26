@@ -30,9 +30,17 @@ test.describe("results page (mobile 390x844)", () => {
 
     // Day 4: the results page reads REAL DB data (no more mock import). Seed the
     // complete report's parameters + analysis so the page renders like before.
+    // Resolve real dictionary ids so matched rows enrich (direction chip +
+    // "Learn about" link) — enrichment is gated on parameter_id (Phase 4.4).
+    const { data: dictParams } = await admin
+      .from("parameters")
+      .select("id, display_name");
+    const idByName = new Map(
+      (dictParams ?? []).map((p: { id: string; display_name: string }) => [p.display_name, p.id]),
+    );
     const rows = MOCK_REPORT_PARAMETERS.map((p) => ({
       report_id: ids.complete,
-      parameter_id: null,
+      parameter_id: idByName.get(p.canonical) ?? null,
       raw_name: p.canonical,
       value: p.value,
       canonical_value: p.value,

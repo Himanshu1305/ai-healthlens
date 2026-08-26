@@ -31,10 +31,31 @@ export interface DbReportParameter {
   parameters?: { display_name?: string | null; canonical_unit?: string | null } | null;
 }
 
+/**
+ * Why a value has flag "unparsed", so the card shows the RIGHT message and never
+ * pairs "couldn't read this value" with "within your lab's range":
+ *   - "no_range": the value was read fine, but the lab printed no usable range.
+ *   - "unreadable": the value itself could not be parsed as a number.
+ * `null` when the flag was computed (normal/low/high/borderline/critical).
+ */
+export type UnparsedReason = "no_range" | "unreadable" | null;
+
 export interface DisplayParam extends ParamLike {
   rawName: string;
   refSource: string;
   matched: boolean;
+  /** Does a usable reference range exist (drives whether we show the range row)? */
+  hasRange: boolean;
+  unparsedReason: UnparsedReason;
+}
+
+/** Mirror of the pipeline's usable-range test (see flagFromBounds). */
+function hasUsableRange(low: number | null, high: number | null): boolean {
+  const hasLow = low !== null && Number.isFinite(low);
+  const hasHigh = high !== null && Number.isFinite(high);
+  if (!hasLow && !hasHigh) return false;
+  if ((low ?? 0) === 0 && (high ?? 0) === 0) return false; // 0/0 artefact
+  return true;
 }
 
 export type AnalysisParam = AnalysisOutput["parameters"][number];
@@ -52,17 +73,30 @@ function toDisplay(row: DbReportParameter): DisplayParam {
   const canonical =
     row.parameters?.display_name || row.raw_name || "Unknown parameter";
   const unit = (matched ? row.parameters?.canonical_unit : null) || row.unit || "";
-  const value = row.canonical_value ?? row.value ?? 0;
+  const rawVal = row.canonical_value ?? row.value;
+  const valueNumeric = rawVal !== null && rawVal !== undefined && Number.isFinite(rawVal);
+  const flag = row.flag ?? "unparsed";
+  const hasRange = hasUsableRange(row.ref_low ?? null, row.ref_high ?? null);
+
+  // Distinguish the two "unparsed" situations so the card can show the correct,
+  // non-contradictory message (Phase 4 / BUG 5).
+  let unparsedReason: UnparsedReason = null;
+  if (flag === "unparsed") {
+    unparsedReason = valueNumeric && !hasRange ? "no_range" : "unreadable";
+  }
+
   return {
     canonical,
-    value: Number.isFinite(value as number) ? (value as number) : 0,
+    value: valueNumeric ? (rawVal as number) : 0,
     unit,
     refLow: row.ref_low ?? 0,
     refHigh: row.ref_high ?? 0,
-    flag: row.flag ?? "unparsed",
+    flag,
     rawName: row.raw_name ?? canonical,
     refSource: row.ref_source ?? "none",
     matched,
+    hasRange,
+    unparsedReason,
   };
 }
 
