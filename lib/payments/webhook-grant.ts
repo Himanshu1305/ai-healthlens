@@ -92,6 +92,7 @@ export async function buildWebhookGrantPayload(
     sgst: b.sgst,
     igst: b.igst,
     fx_rate: fx?.rate ?? null,
+    fx_is_fallback: !!fx?.isFallback,
     line_items: [
       {
         description: product === "lifetime" ? "ReadMyReport Founding Lifetime" : "ReadMyReport Pro",

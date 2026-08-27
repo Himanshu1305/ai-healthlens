@@ -7,6 +7,7 @@ import { getReminderPreference } from "@/lib/engagement/preferences";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { decryptName } from "@/lib/profile/name";
+import { InvoicesSection, type InvoiceListItem } from "@/components/InvoicesSection";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -44,6 +45,12 @@ export default async function SettingsPage() {
   const aiChatEnabled = await hasAiChatConsent(supabase, user.id);
   const entitlements = await getUserEntitlements(supabase, user.id);
 
+  const { data: invoiceRows } = await supabase
+    .from("invoices")
+    .select("invoice_no, created_at, gross_amount, currency, tax_mode")
+    .eq("user_id", user.id)
+    .order("created_at", { ascending: false });
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
@@ -58,6 +65,9 @@ export default async function SettingsPage() {
           aiChatEnabled={aiChatEnabled}
           retestEntitled={entitlements.retestReminders}
         />
+      </div>
+      <div className="mt-8">
+        <InvoicesSection invoices={(invoiceRows ?? []) as InvoiceListItem[]} />
       </div>
     </div>
   );

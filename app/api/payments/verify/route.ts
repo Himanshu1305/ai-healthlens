@@ -58,6 +58,7 @@ export async function POST(request: NextRequest) {
           sgst: input.sgst,
           igst: input.igst,
           fx_rate: input.fxRate,
+          fx_is_fallback: input.fxIsFallback,
           line_items: input.lineItems,
         },
       });

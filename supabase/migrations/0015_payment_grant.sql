@@ -91,6 +91,13 @@ begin
     nullif(p->>'buyer_gstin',''), coalesce(p->'line_items','[]'::jsonb)
   );
 
+  -- Record whether the fx_rate was a labelled fallback (export invoices) so the
+  -- PDF can state it plainly. A no-op UPDATE on the just-issued row; harmless on
+  -- a replay because we returned early above before reaching here.
+  if (p->>'fx_is_fallback')::boolean is true then
+    update public.invoices set fx_is_fallback = true where payment_id = v_payment_id;
+  end if;
+
   -- 5. Meter + audit, exactly once (only reached on first processing).
   if v_user_id is not null then
     insert into public.usage_events (user_id, kind, period_month)

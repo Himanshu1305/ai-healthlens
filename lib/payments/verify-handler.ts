@@ -46,6 +46,7 @@ export interface GrantInput {
   sgst: number;
   igst: number;
   fxRate: number | null;
+  fxIsFallback: boolean;
   lineItems: unknown;
 }
 
@@ -199,6 +200,7 @@ export async function handleVerifyPayment(
     sgst: breakdown.sgst,
     igst: breakdown.igst,
     fxRate: fx?.rate ?? null,
+    fxIsFallback: !!fx?.isFallback,
     lineItems: [
       {
         description: product === "lifetime" ? "ReadMyReport Founding Lifetime" : "ReadMyReport Pro",

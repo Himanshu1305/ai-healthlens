@@ -47,6 +47,7 @@ create table if not exists public.invoices (
   buyer_state      text,
   buyer_state_code text,
   buyer_gstin      text,
+  fx_is_fallback   boolean not null default false,
   line_items       jsonb not null,
   created_at       timestamptz not null default now(),
   unique (series, seq),
@@ -57,6 +58,12 @@ create table if not exists public.invoices (
     check (tax_mode <> 'EXPORT'
            or (cgst = 0 and sgst = 0 and igst = 0 and fx_rate is not null))
 );
+
+-- Additive for an already-created invoices table (the CREATE above is a no-op
+-- once the table exists). Records whether the stored fx_rate was a live rate or
+-- a labelled fallback, so the PDF can state that plainly (BornClock bug #5).
+alter table public.invoices
+  add column if not exists fx_is_fallback boolean not null default false;
 
 create index if not exists invoices_user_idx on public.invoices (user_id);
 
