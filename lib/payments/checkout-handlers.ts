@@ -80,9 +80,10 @@ function persistedFrom(region: DeclaredRegion): PersistedRegion {
   };
 }
 
-function notesFrom(region: DeclaredRegion, taxMode: string, product: string): RzpNotes {
+function notesFrom(region: DeclaredRegion, taxMode: string, product: string, userId: string): RzpNotes {
   const persisted = persistedFrom(region);
   return {
+    userId,
     buyer_country: persisted.buyer_country,
     buyer_state: persisted.buyer_state ?? "",
     buyer_state_code: persisted.buyer_state_code ?? "",
@@ -117,7 +118,7 @@ export async function buildSubscriptionCheckout(
   const sub = await deps.rzp.createSubscription({
     planId: plan.planId,
     userId,
-    notes: notesFrom(region, plan.taxMode, "subscription"),
+    notes: notesFrom(region, plan.taxMode, "subscription", userId),
   });
 
   return {
@@ -157,7 +158,7 @@ export async function buildLifetimeCheckout(
   const order = await deps.rzp.createOrder({
     amount: plan.amount,
     currency: plan.currency,
-    notes: notesFrom(region, plan.taxMode, "lifetime"),
+    notes: notesFrom(region, plan.taxMode, "lifetime", userId),
   });
 
   return {

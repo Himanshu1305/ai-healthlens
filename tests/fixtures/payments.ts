@@ -76,6 +76,7 @@ export interface FakeRzp extends RazorpayClient {
   };
   fetchPaymentResult?: Record<string, unknown>;
   fetchSubscriptionResult?: Record<string, unknown>;
+  fetchOrderResult?: Record<string, unknown>;
 }
 
 export function fakeRzp(overrides: Partial<FakeRzp> = {}): FakeRzp {
@@ -95,6 +96,9 @@ export function fakeRzp(overrides: Partial<FakeRzp> = {}): FakeRzp {
     },
     async fetchPayment() {
       return overrides.fetchPaymentResult ?? {};
+    },
+    async fetchOrder() {
+      return overrides.fetchOrderResult ?? {};
     },
     async cancelSubscription(id, opts) {
       calls.cancel.push({ id, cancelAtCycleEnd: opts?.cancelAtCycleEnd });

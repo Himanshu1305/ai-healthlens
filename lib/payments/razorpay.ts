@@ -46,6 +46,7 @@ export interface RazorpayClient {
   }): Promise<{ id: string; status: string; amount: number; currency: string }>;
   fetchSubscription(id: string): Promise<Record<string, unknown>>;
   fetchPayment(id: string): Promise<Record<string, unknown>>;
+  fetchOrder(id: string): Promise<Record<string, unknown>>;
   cancelSubscription(
     id: string,
     opts?: { cancelAtCycleEnd?: boolean },
@@ -122,6 +123,9 @@ export function createRazorpayClient(
     },
     fetchPayment(id) {
       return req("GET", `/payments/${encodeURIComponent(id)}`);
+    },
+    fetchOrder(id) {
+      return req("GET", `/orders/${encodeURIComponent(id)}`);
     },
     cancelSubscription(id, opts) {
       return req("POST", `/subscriptions/${encodeURIComponent(id)}/cancel`, {
