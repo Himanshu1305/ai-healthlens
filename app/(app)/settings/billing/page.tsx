@@ -3,7 +3,15 @@ import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { PRICING_TIERS, formatINR, formatUSD } from "@/lib/pricing";
 import { WaitlistForm } from "@/components/WaitlistForm";
+import { CancelSubscription } from "@/components/CancelSubscription";
+import { cancellationSurface } from "@/lib/payments/cancellation";
 import { cn } from "@/lib/utils";
+
+function fmtDate(iso: string | null): string {
+  if (!iso) return "—";
+  const p = iso.slice(0, 10).split("-");
+  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
+}
 
 export default async function BillingPage() {
   const supabase = await createClient();
@@ -15,10 +23,17 @@ export default async function BillingPage() {
   const t = await getTranslations("billing");
   const { data: profile } = await supabase
     .from("profiles")
-    .select("plan")
+    .select("plan, subscription_id, subscription_status, subscription_current_period_end")
     .eq("id", user.id)
     .maybeSingle();
   const currentPlan = profile?.plan ?? "free";
+
+  const surface = cancellationSurface({
+    plan: profile?.plan,
+    subscriptionId: profile?.subscription_id,
+    subscriptionStatus: profile?.subscription_status,
+    currentPeriodEnd: profile?.subscription_current_period_end,
+  });
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
@@ -32,6 +47,34 @@ export default async function BillingPage() {
           {currentPlan}
         </span>
       </p>
+
+      {/* Current subscription state: plan, renewal/end date, and cancellation. */}
+      {(surface.canCancel || surface.alreadyCancelled || surface.isLifetime) && (
+        <div
+          className="mt-6 rounded-xl border border-hairline bg-surface p-6"
+          data-testid="subscription-status"
+        >
+          {surface.isLifetime ? (
+            <p className="text-sm text-ink">
+              You have <strong>lifetime</strong> access — there&apos;s nothing to renew
+              and nothing to cancel. Thank you for being a founding member.
+            </p>
+          ) : surface.alreadyCancelled ? (
+            <p className="text-sm text-ink" data-testid="already-cancelled">
+              Your subscription is cancelled. You keep Pro access until{" "}
+              <strong>{fmtDate(surface.renewalDate)}</strong>, then your account returns
+              to the free plan. Nothing you&apos;ve saved is deleted.
+            </p>
+          ) : (
+            <>
+              <p className="mb-4 text-sm text-ink">
+                Your plan renews on <strong>{fmtDate(surface.renewalDate)}</strong>.
+              </p>
+              <CancelSubscription renewalDate={surface.renewalDate} />
+            </>
+          )}
+        </div>
+      )}
 
       <div className="mt-8 grid gap-6 md:grid-cols-3">
         {PRICING_TIERS.map((tier) => {
