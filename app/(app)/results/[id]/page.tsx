@@ -21,6 +21,7 @@ import {
   type PriorReport,
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
+import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
 import { AssistantSection } from "@/components/AssistantSection";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
@@ -493,6 +494,24 @@ export default async function ResultsPage({
               intro={g("questionsBody")}
               testId="comparison-questions"
             />
+          </LockedSection>
+        </div>
+      )}
+
+      {/* Doctor-visit summary PDF — a Pro feature. Free users see the unlock
+          panel; the safety data above is always fully visible regardless. */}
+      {user && (
+        <div className="mt-10">
+          <LockedSection
+            locked={!entitlements.doctorVisitPdf}
+            heading={g("pdfHeading")}
+            body={g("pdfBody")}
+            benefits={[g("benefitPdf"), g("benefitTrends")]}
+            ctaLabel={g("cta")}
+            placeholderLines={2}
+            testId="doctor-pdf-lock"
+          >
+            <DoctorSummaryButton reportId={id} />
           </LockedSection>
         </div>
       )}

@@ -1,0 +1,362 @@
+/**
+ * lib/pdf/doctor-summary.ts — the doctor-visit summary document (pure HTML).
+ *
+ * This is the artefact a person carries into a consultation, so it must be
+ * genuinely useful on paper. The generator is pure and self-contained (no I/O),
+ * so it is fully unit-testable and the route stays thin.
+ *
+ * Print constraints (Session B, Phase 4.3):
+ *  - status is COLOUR + ICON + WORD, never colour alone (greyscale printers)
+ *  - system fonts only (Browser Rendering has no access to our webfonts)
+ *  - A4 with sensible margins
+ *  - table headers repeat across pages (thead display: table-header-group)
+ *  - no background-dependent legibility (the word always carries the meaning)
+ *
+ * SAFETY: no diagnosis, no medication name, no dosage, no treatment protocol
+ * (S-4). The footer carries the same disclaimer as the results page (S-6).
+ */
+import { brand } from "@/lib/brand";
+
+export interface DoctorSummaryParam {
+  name: string;
+  value: number;
+  unit: string;
+  refLow: number | null;
+  refHigh: number | null;
+  hasRange: boolean;
+  flag: string;
+  /** One-line plain explanation (already validated banned-free); optional. */
+  explanation?: string;
+}
+
+export interface DoctorSummaryChange {
+  name: string;
+  previous: number;
+  current: number;
+  unit: string;
+  direction: "up" | "down" | "same";
+}
+
+export interface DoctorSummaryQuestionGroup {
+  title: string;
+  questions: string[];
+}
+
+export interface DoctorSummaryData {
+  /** The sample-drawn date parsed from the report, or null (→ upload date). */
+  reportDate: string | null;
+  /** The upload date, shown (clearly labelled) when reportDate is null. */
+  uploadDate: string;
+  labName: string | null;
+  /** A family member's label, when the report is for one; else null. */
+  personName: string | null;
+  /** ALL parameters (Section 4). */
+  params: DoctorSummaryParam[];
+  /** Cross-report changes (Section 2); empty when there is no previous report. */
+  changes: DoctorSummaryChange[];
+  /** Grouped, ordered questions (Section 3). */
+  questionGroups: DoctorSummaryQuestionGroup[];
+  /** The date the document was generated (footer). */
+  generatedOn: string;
+}
+
+const ESCALATION = "Worth discussing with your doctor.";
+
+const DISCLAIMER = `${brand.name} helps you understand your lab results and prepare questions for your doctor. It is informational only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified clinician about your health. If you think you may have a medical emergency, contact your doctor or local emergency services.`;
+
+function esc(s: string): string {
+  return s
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function isFlagged(flag: string): boolean {
+  return (
+    flag === "low" ||
+    flag === "high" ||
+    flag === "borderline_low" ||
+    flag === "borderline_high" ||
+    flag === "critical_low" ||
+    flag === "critical_high"
+  );
+}
+
+/** Human status WORD — never colour alone. Greyscale-safe. */
+export function statusWord(flag: string): string {
+  switch (flag) {
+    case "critical_high":
+      return "Critical – high";
+    case "critical_low":
+      return "Critical – low";
+    case "high":
+      return "High";
+    case "low":
+      return "Low";
+    case "borderline_high":
+      return "Borderline high";
+    case "borderline_low":
+      return "Borderline low";
+    case "normal":
+      return "Within range";
+    default:
+      return "Not compared";
+  }
+}
+
+/** A greyscale-legible icon glyph paired with the word (never colour alone). */
+function statusIcon(flag: string): string {
+  if (flag === "critical_high" || flag === "high" || flag === "borderline_high")
+    return "▲";
+  if (flag === "critical_low" || flag === "low" || flag === "borderline_low")
+    return "▼";
+  if (flag === "normal") return "●";
+  return "–";
+}
+
+function statusColor(flag: string): string {
+  if (flag.startsWith("critical")) return "#b91c1c";
+  if (flag === "high" || flag === "low") return "#b45309";
+  if (flag.startsWith("borderline")) return "#b45309";
+  if (flag === "normal") return "#2e7d52";
+  return "#5b6673";
+}
+
+function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
+  if (!p.hasRange || p.refLow === null || p.refHigh === null) return "No range printed";
+  return `${p.refLow}–${p.refHigh} ${p.unit}`.trim();
+}
+
+function statusCell(flag: string): string {
+  return `<span style="color:${statusColor(flag)};white-space:nowrap"><span aria-hidden="true">${statusIcon(flag)}</span> ${esc(statusWord(flag))}</span>`;
+}
+
+function directionWord(d: DoctorSummaryChange["direction"]): string {
+  return d === "up" ? "Up ▲" : d === "down" ? "Down ▼" : "No change –";
+}
+
+/** Build the full doctor-summary HTML document. */
+export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
+  const flagged = data.params.filter((p) => isFlagged(p.flag));
+  const dateLabel = data.reportDate
+    ? `Report date: ${esc(data.reportDate)}`
+    : `Uploaded: ${esc(data.uploadDate)} (report printed no date)`;
+
+  const headerMeta = [
+    dateLabel,
+    data.labName ? `Lab: ${esc(data.labName)}` : "",
+    data.personName ? `Person: ${esc(data.personName)}` : "",
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  // Section 1 — Values needing discussion (flagged only).
+  const section1 =
+    flagged.length > 0
+      ? `<section>
+      <h2>Values worth discussing</h2>
+      <table>
+        <thead><tr><th>Test</th><th>Your value</th><th>Your lab's range</th><th>Status</th></tr></thead>
+        <tbody>
+        ${flagged
+          .map(
+            (p) => `<tr>
+              <td><strong>${esc(p.name)}</strong>${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
+              <td class="num">${esc(String(p.value))} ${esc(p.unit)}</td>
+              <td class="num">${esc(rangeText(p))}</td>
+              <td>${statusCell(p.flag)}</td>
+            </tr>`,
+          )
+          .join("")}
+        </tbody>
+      </table>
+    </section>`
+      : `<section><h2>Values worth discussing</h2><p>All of your results are within your lab's reference ranges.</p></section>`;
+
+  // Section 2 — What has changed (only when a previous report exists).
+  const section2 =
+    data.changes.length > 0
+      ? `<section>
+      <h2>What has changed since your previous report</h2>
+      <table>
+        <thead><tr><th>Test</th><th>Previous</th><th>Current</th><th>Direction</th></tr></thead>
+        <tbody>
+        ${data.changes
+          .map(
+            (c) => `<tr>
+              <td>${esc(c.name)}</td>
+              <td class="num">${esc(String(c.previous))} ${esc(c.unit)}</td>
+              <td class="num">${esc(String(c.current))} ${esc(c.unit)}</td>
+              <td>${esc(directionWord(c.direction))}</td>
+            </tr>`,
+          )
+          .join("")}
+        </tbody>
+      </table>
+    </section>`
+      : "";
+
+  // Section 3 — Questions to ask.
+  const section3 =
+    data.questionGroups.length > 0
+      ? `<section>
+      <h2>Questions to ask your doctor</h2>
+      ${data.questionGroups
+        .map(
+          (g) => `<h3>${esc(g.title)}</h3><ol>${g.questions
+            .map((q) => `<li>${esc(q)}</li>`)
+            .join("")}</ol>`,
+        )
+        .join("")}
+    </section>`
+      : "";
+
+  // Section 4 — All results (every parameter).
+  const section4 = `<section>
+    <h2>All results</h2>
+    <table>
+      <thead><tr><th>Test</th><th>Value</th><th>Unit</th><th>Range</th><th>Status</th></tr></thead>
+      <tbody>
+      ${data.params
+        .map(
+          (p) => `<tr data-param="1">
+            <td>${esc(p.name)}</td>
+            <td class="num">${esc(String(p.value))}</td>
+            <td>${esc(p.unit)}</td>
+            <td class="num">${esc(rangeText(p))}</td>
+            <td>${statusCell(p.flag)}</td>
+          </tr>`,
+        )
+        .join("")}
+      </tbody>
+    </table>
+  </section>`;
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Doctor visit summary — ${brand.name}</title>
+<style>
+  @page { size: A4; margin: 16mm 14mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: #1c2b3a; font-size: 11pt; line-height: 1.45; margin: 0;
+  }
+  header { border-bottom: 2px solid #1f6b4a; padding-bottom: 8px; margin-bottom: 14px; }
+  .brand { font-size: 15pt; font-weight: 700; color: #1f6b4a; }
+  .meta { color: #5b6673; font-size: 9.5pt; margin-top: 3px; }
+  h2 { font-size: 12.5pt; margin: 16px 0 6px; }
+  h3 { font-size: 10.5pt; margin: 10px 0 4px; color: #5b6673; }
+  table { width: 100%; border-collapse: collapse; margin-top: 4px; }
+  thead { display: table-header-group; }
+  th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #e7e0d6; vertical-align: top; }
+  th { font-size: 9pt; text-transform: uppercase; letter-spacing: .03em; color: #5b6673; }
+  td.num { white-space: nowrap; }
+  .note { color: #5b6673; font-size: 9pt; margin-top: 2px; }
+  ol { margin: 4px 0 4px 18px; padding: 0; }
+  li { margin-bottom: 3px; }
+  footer { margin-top: 18px; padding-top: 8px; border-top: 1px solid #e7e0d6; color: #5b6673; font-size: 8.5pt; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">${brand.name}</div>
+    <div class="meta">Doctor visit summary${data.personName ? ` · ${esc(data.personName)}` : ""}</div>
+    <div class="meta">${headerMeta}</div>
+  </header>
+
+  ${section1}
+  ${section2}
+  ${section3}
+  ${section4}
+
+  <footer>
+    <p>${esc(DISCLAIMER)}</p>
+    <p>The reference ranges shown come from your own lab report. Generated on ${esc(data.generatedOn)}.</p>
+  </footer>
+</body>
+</html>`;
+}
+
+const GROUP_TITLES: Record<string, string> = {
+  about_this_result: "About this result",
+  what_to_do_next: "What to do next",
+  about_retesting: "About retesting",
+  about_the_bigger_picture: "The bigger picture",
+};
+
+export interface DoctorSummaryParamInput {
+  canonical: string;
+  value: number;
+  unit: string;
+  refLow: number | null;
+  refHigh: number | null;
+  hasRange: boolean;
+  flag: string;
+  explanation?: string;
+}
+
+/**
+ * Shape the loaded report data into a DoctorSummaryData. Pure — the route passes
+ * DB-derived values, and this computes the flagged set, the cross-report changes
+ * (exact numbers only, no percentages, no invented deltas) and the titled
+ * question groups.
+ */
+export function buildDoctorSummaryData(input: {
+  params: DoctorSummaryParamInput[];
+  priorParams: { canonical: string; value: number; unit: string }[];
+  questionGroups: { group: string; questions: string[] }[];
+  reportDate: string | null;
+  uploadDate: string;
+  labName: string | null;
+  personName: string | null;
+  generatedOn: string;
+}): DoctorSummaryData {
+  const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
+  const changes: DoctorSummaryChange[] = [];
+  for (const p of input.params) {
+    const prior = priorByName.get(p.canonical);
+    if (!prior || prior.value === p.value) continue;
+    changes.push({
+      name: p.canonical,
+      previous: prior.value,
+      current: p.value,
+      unit: p.unit || prior.unit,
+      direction: p.value > prior.value ? "up" : "down",
+    });
+  }
+
+  return {
+    reportDate: input.reportDate,
+    uploadDate: input.uploadDate,
+    labName: input.labName,
+    personName: input.personName,
+    generatedOn: input.generatedOn,
+    params: input.params.map((p) => ({
+      name: p.canonical,
+      value: p.value,
+      unit: p.unit,
+      refLow: p.refLow,
+      refHigh: p.refHigh,
+      hasRange: p.hasRange,
+      flag: p.flag,
+      explanation: p.explanation,
+    })),
+    changes,
+    questionGroups: input.questionGroups
+      .filter((g) => g.questions.length > 0)
+      .map((g) => ({
+        title: GROUP_TITLES[g.group] ?? "Questions",
+        questions: g.questions,
+      })),
+  };
+}
+
+/** A sensible download filename that includes the report date. */
+export function doctorSummaryFilename(data: DoctorSummaryData): string {
+  const date = (data.reportDate || data.uploadDate || "report").replace(/[^0-9A-Za-z-]/g, "-");
+  return `doctor-summary-${date}.pdf`;
+}

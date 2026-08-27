@@ -27,7 +27,10 @@
     "remindersHeading": "Retest reminders",
     "remindersBody": "Pro reminds you when it may be time to retest, based on your reports.",
     "pdfHeading": "A summary for your doctor",
-    "pdfBody": "Pro creates a print-ready summary of your flagged values, changes and questions."
+    "pdfBody": "Pro creates a print-ready summary of your flagged values, changes and questions.",
+    "pdfCta": "Download for your doctor",
+    "pdfBuilding": "Preparing your PDF…",
+    "pdfError": "We couldn't make the PDF just now. Please try again."
   },
   "nav": {
     "home": "Home",

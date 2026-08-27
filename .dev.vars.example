@@ -36,3 +36,8 @@ INTERNAL_API_SECRET=
 
 # Field-level encryption for sensitive DB columns (32-byte hex; node crypto)
 FIELD_ENCRYPTION_KEY=
+
+# Session B — Cloudflare Browser Rendering (doctor-visit summary PDF).
+# The PDF route degrades to a clear error if these are unset.
+CF_ACCOUNT_ID=
+BROWSER_RENDERING_TOKEN=

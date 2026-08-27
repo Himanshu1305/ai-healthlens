@@ -1,10 +1,14 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { CompareTable } from "@/components/CompareTable";
+import { LockedSection } from "@/components/LockedSection";
+import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { getUserEntitlements } from "@/lib/plans/current";
 import {
   buildComparison,
   type CompareParamInput,
@@ -100,6 +104,9 @@ export default async function ComparePage() {
   }));
 
   const comparison = buildComparison(compareInput);
+  const entitlements = await getUserEntitlements(supabase, user.id);
+  const g = await getTranslations("gating");
+  const newestReportId = reports[0].id;
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
@@ -123,6 +130,22 @@ export default async function ComparePage() {
 
       <div className="mt-6">
         <CompareTable comparison={comparison} />
+      </div>
+
+      {/* Doctor-visit summary PDF — a Pro feature. The comparison numbers above
+          are always fully visible; only the PDF tool is gated. */}
+      <div className="mt-8">
+        <LockedSection
+          locked={!entitlements.doctorVisitPdf}
+          heading={g("pdfHeading")}
+          body={g("pdfBody")}
+          benefits={[g("benefitPdf"), g("benefitTrends")]}
+          ctaLabel={g("cta")}
+          placeholderLines={2}
+          testId="doctor-pdf-lock"
+        >
+          <DoctorSummaryButton reportId={newestReportId} />
+        </LockedSection>
       </div>
 
       <div className="mt-10">
