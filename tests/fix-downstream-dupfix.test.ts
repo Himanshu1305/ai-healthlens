@@ -59,7 +59,7 @@ describe("dupfix downstream (positive)", () => {
       "unparsed",
     ];
     const params: CardParam[] = flags.map((flag, i) => ({
-      canonical: `P${i}`, category: null, value: 1, unit: "x", flag,
+      canonical: `P${i}`, value: 1, unit: "x", flag, refLow: 0, refHigh: 100,
     }));
     const vm = buildReportCard(
       { id: "R", status: "complete", created_at: "2026-08-26", report_date: null, lab_name: null, panel_summary: [] },
