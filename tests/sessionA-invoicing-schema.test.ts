@@ -7,7 +7,7 @@
  * at next_value=1 and the manual Phase-9 proof still gets invoice 0001. The
  * genuine-concurrency test uses a disposable series it cleans up afterwards.
  */
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, afterAll } from "vitest";
 import postgres from "postgres";
 import { createClient } from "@supabase/supabase-js";
 import { computeGst, seriesFor } from "@/lib/invoices/gst";
