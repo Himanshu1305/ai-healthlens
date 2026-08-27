@@ -38,7 +38,7 @@ export function identityKey(m: ParameterMatch): string {
 }
 
 /** Value bucket key — rounded to absorb float noise; nulls never collapse. */
-function valueKey(v: number | null): string {
+export function valueKey(v: number | null): string {
   return v !== null && Number.isFinite(v) ? v.toFixed(6) : "null";
 }
 
