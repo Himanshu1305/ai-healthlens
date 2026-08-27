@@ -1,17 +1,26 @@
-# Cloudflare Workers config for AI HealthLens (via @opennextjs/cloudflare).
+# Cloudflare Workers config for ReadMyReport (via @opennextjs/cloudflare).
 #
 # The worker entry + assets are produced by `opennextjs-cloudflare build`.
 # nodejs_compat is required by the OpenNext runtime.
 #
 # The KV / R2 / Queue bindings below are PLACEHOLDERS. They are left commented
-# so the base worker deploys cleanly tonight; uncomment and fill real resource
-# ids once the namespaces/buckets/queues are provisioned (KV is free; R2 and
-# Queues require the paid Workers plan). See PROJECT_CONTEXT.md → Open items.
+# so the base worker deploys cleanly; uncomment and fill real resource ids once
+# the namespaces/buckets/queues are provisioned (KV is free; R2 and Queues
+# require the paid Workers plan). See PROJECT_CONTEXT.md → Open items.
 
 name = "aihealthlens"
 main = ".open-next/worker.js"
 compatibility_date = "2025-03-25"
 compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+# Custom domain routes. custom_domain = true tells Cloudflare to create the DNS
+# record and provision the TLS certificate automatically. The workers.dev URL
+# stays active as a fallback.
+routes = [
+  { pattern = "readmyreport.com", custom_domain = true },
+  { pattern = "www.readmyreport.com", custom_domain = true },
+]
 
 [assets]
 binding = "ASSETS"
@@ -24,7 +33,7 @@ enabled = true
 # they don't come from .dev.vars, so they must be declared here.
 [vars]
 NEXT_PUBLIC_SUPABASE_URL = "https://cpgopirrlqivkbtyupkl.supabase.co"
-NEXT_PUBLIC_APP_URL = "https://aihealthlens.usdvisionai.workers.dev"
+NEXT_PUBLIC_APP_URL = "https://readmyreport.com"
 # Day 8 publish gating: production excludes staging-only content (e.g. cancer
 # markers awaiting a qualified reviewer). Local dev uses `staging` (.dev.vars).
 NEXT_PUBLIC_PUBLISH_ENV = "production"
