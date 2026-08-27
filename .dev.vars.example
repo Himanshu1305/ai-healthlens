@@ -41,3 +41,11 @@ FIELD_ENCRYPTION_KEY=
 # The PDF route degrades to a clear error if these are unset.
 CF_ACCOUNT_ID=
 BROWSER_RENDERING_TOKEN=
+
+# Session A — Razorpay payments (TEST MODE ONLY). rzp_test_* key id + secret +
+# the webhook signing secret. Set as Worker secrets by the founder (pending) —
+# never commit real values. The server verifies every callback's HMAC before it
+# grants a plan; the key secret must never reach the browser.
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
