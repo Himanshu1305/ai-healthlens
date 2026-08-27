@@ -137,6 +137,8 @@ test.describe("sessionB remaining gates — assistant, family, reminders", () =>
 
   test("a free user's assistant API call is refused with 402 (no model call)", async ({ page }) => {
     await login(page, free.email, "/dashboard");
+    // Ensure the session cookie is established before the API call (else 401).
+    await expect(page).toHaveURL(/\/dashboard/);
     const res = await page.request.post("/api/assistant", {
       data: { reportId: free.reportId, question: "explain this", intent: "explain_simpler" },
     });

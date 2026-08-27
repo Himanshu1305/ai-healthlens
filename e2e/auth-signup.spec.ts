@@ -9,6 +9,8 @@ test.describe("signup page", () => {
     const submit = page.getByTestId("signup-submit");
     await expect(submit).toBeDisabled();
 
+    // Session B: a name is now required for a valid form.
+    await page.locator("#signup-name").fill("Asha");
     await page.locator("#signup-email").fill("newuser@example.com");
     await page.locator("#signup-password").fill("password123");
     await page.locator("#signup-confirm").fill("password123");

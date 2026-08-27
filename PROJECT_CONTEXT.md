@@ -546,6 +546,70 @@ _Duplication fix (2026-08-27):_
     (total 54 → 51); the three affected parameters now have exactly one row each with
     a non-null unit.
 
+_Session B — paid product layer: gating, blur/unlock, doctor PDF (2026-08-27):_
+
+75. **Entitlements are the single source of truth for gating.** `lib/entitlements.ts`
+    (`entitlementsFor`/`isPaid`/`canUploadReport`) is the ONLY place the free/pro
+    line lives — no component checks `plan === 'pro'` inline; pages read via
+    `lib/plans/current.ts` (`getUserEntitlements`). An UNKNOWN plan value FAILS
+    CLOSED to `free` entitlements. `lib/pricing.ts` `REPORT_LIMITS` is now DERIVED
+    from entitlements (not a duplicated literal). Plans: `free`
+    (maxReports 2, all else off), `pro`/`unlimited`/`admin` (maxReports null, all
+    tools on, 4 family members).
+76. **The gating line: data always visible, interpretation gated, safety never
+    gated.** Every value/unit/range/flag/trend-arrow and every critical/urgent-care
+    message is ALWAYS free and unblurred (asserted). Only interpretation + tools are
+    gated: trend summary (dashboard improvement surface), comparison-derived
+    cross-report questions (results), doctor PDF, assistant, family, retest
+    reminders, report 3+. Per-parameter single-report questions stay FREE
+    (`generateReportQuestions` without priorReports); the cross-report set is
+    `generateComparisonQuestions`.
+77. **`LockedSection` never puts gated text in the DOM.** When locked it does NOT
+    render children — it renders inert placeholder shapes + a calm unlock overlay
+    (`components/UpgradePrompt`, no urgency/scarcity, never red). CSS blur is
+    trivially removed; if the real text is in the DOM it is not gated. Every gated
+    area uses this one component.
+78. **Free tier is 2 reports EVER (was 1/month).** Enforced at upload in
+    `app/api/reports/route.ts` (count own non-failed reports → structured **402**
+    `{error:"report_limit_reached",limit,plan}`, never a 500) and pre-checked on the
+    upload PAGE so the gated state shows before the file picker. Grandfathering:
+    the limit governs NEW uploads only — existing reports are never hidden/deleted.
+    Guests are metered per-browser via an httpOnly cookie (a "try it" gate, not a
+    security boundary; real enforcement is per-account). Failed reports don't count.
+79. **Doctor-visit PDF via Cloudflare Browser Rendering.** `lib/pdf/doctor-summary.ts`
+    (pure, print-safe HTML: A4, system fonts, `thead {display:table-header-group}`,
+    status = colour+ICON+WORD for greyscale, S-6 disclaimer, ranges-from-your-own-lab
+    line) → `lib/pdf/browser-rendering.ts` (REST `.../browser-rendering/pdf`, Bearer
+    `BROWSER_RENDERING_TOKEN`, `CF_ACCOUNT_ID`, 10s timeout, **verifies `%PDF-` magic**).
+    IMPROVEMENT ON BORNCLOCK: on failure return a clear typed error, NEVER HTML
+    masquerading as a PDF. Metered once per report+month in `usage_events`
+    (kind `doctor_pdf`, migration 0013 widened the CHECK + a partial unique index)
+    + one `audit_log` entry; a failed render writes nothing (idempotent).
+80. **Country detection is header-only.** `lib/region.ts` `countryFromRequest`
+    reads Cloudflare's `cf-ipcountry` (`XX`/`T1` → unknown); `currencyForCountry`
+    maps `IN`→INR, else USD. NO external geolocation service (ipapi.co etc.). The
+    detected country is a DEFAULT, overridable at registration + in settings.
+81. **Pricing page stays static + cacheable despite per-country currency.** Both
+    currencies live in the DOM; the visitor's currency + the truthful founding-seat
+    count are resolved client-side from `/api/pricing-context` (`force-dynamic`,
+    `no-store`). This is why one visitor's country never sets the currency for
+    everyone (the Phase 6.0 edge-caching trap). Seats: a real number only when
+    readable, else the offer without a number; `claimed >= cap` shows a calm
+    sold-out state and hides the buy action. `lifetime_seats` (migration 0012, RLS
+    public-read / service-write) is the counter Session A will increment.
+82. **The name is PII: encrypted at rest, never in the AI payload.** Registration
+    now requires a name + country. The name is stored ENCRYPTED
+    (`lib/profile/name.ts` over `lib/crypto/fields`; reads are defensive for legacy
+    plaintext) and never reaches the AI (the frozen `pii-strip.ts` allowlist
+    constructs the AI context from enumerated fields only — a name is not one).
+    Country is the ISO code (`lib/countries.ts`), prefilled from `cf-ipcountry`.
+83. **The seam to Session A is exactly `profiles.plan`.** Payments are NOT built
+    here. Session A will wire Razorpay and flip `profiles.plan` ∈
+    `free|pro|unlimited|admin` (and increment `lifetime_seats.claimed`); everything
+    in this session gates on that single field, read fresh each request (so a
+    free→pro change lifts every gate immediately, no re-login). Pricing "buy"
+    buttons link to `/signup?plan=…` placeholders Session A wires.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish

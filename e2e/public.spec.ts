@@ -59,9 +59,10 @@ test("landing uses no critical-red token", async ({ page }) => {
   expect(count).toBe(0);
 });
 
-test("pricing shows all three tiers", async ({ page }) => {
+test("pricing shows all three plans", async ({ page }) => {
   await page.goto("/pricing");
-  for (const name of ["Free", "Pro", "Unlimited"]) {
+  // Session B pricing: Free, Pro, and the Founding lifetime offer.
+  for (const name of ["Free", "Pro", "Founding lifetime"]) {
     await expect(
       page.getByRole("heading", { name, exact: true }),
     ).toBeVisible();

@@ -139,7 +139,9 @@ test.describe("sessionB gating — data always visible, interpretation gated, sa
       await expect(urgent).toBeVisible();
       await expect(page.locator('[data-testid="urgent-callout"] [data-locked="true"]')).toHaveCount(0);
       // The critical number itself is on the page (never blurred).
-      await expect(page.getByText("6.9", { exact: false })).toBeVisible();
+      await expect(
+        page.getByTestId("result-cards").getByText("6.9 mmol/L"),
+      ).toBeVisible();
 
       // DATA: values are rendered (never gated).
       expect(await page.locator("[data-numeric]").count()).toBeGreaterThan(0);
