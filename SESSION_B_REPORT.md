@@ -87,6 +87,26 @@ to Session A is exactly `profiles.plan ∈ free | pro | unlimited | admin`.
   "pricing tiers", that encoded the old form/pricing). All four spec files fixed
   and re-run: **34 passed**. site-coverage: **0 orphans**.
 
+## Deploy (Phase 7.4) + live checks
+
+Deployed to production (`NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build &&
+npm run cf:deploy`) — worker `aihealthlens`, version `8f4ca18b`, on
+https://aihealthlens.usdvisionai.workers.dev. Live-verified:
+
+- `/pricing` → HTTP 200 in ~0.54s; contains the `<h1>`, the free-vs-pro
+  `<table>`, BOTH currencies (₹299 and $7.99), the Founding-lifetime offer and the
+  "never behind a paywall" line.
+- `/api/pricing-context` returns the visitor's real edge country + `lifetime_seats`
+  (cap 100, remaining 100). NOTE: a client-supplied `cf-ipcountry` header cannot be
+  spoofed over the real edge — Cloudflare overwrites it with the requester's true
+  country — so both curl requests returned the egress country (IN/INR). The
+  two-country currency mapping is proven by the unit test (which sets the header
+  before CF), and this stripping is the correct, secure behaviour.
+- `/signup` renders the name + country fields; homepage and a parameter page load
+  in <0.3s (no CPU errors).
+- The committed staging SEO artefacts (`public/llms.txt`, `public/search-index.json`)
+  were restored after the production `cf:build` per lesson #27.
+
 ## Live verification (Phase 7.5) — limitations
 
 The automated environment has neither the founder account password nor the
