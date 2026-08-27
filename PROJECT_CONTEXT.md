@@ -610,6 +610,78 @@ _Session B — paid product layer: gating, blur/unlock, doctor PDF (2026-08-27):
     free→pro change lifts every gate immediately, no re-login). Pricing "buy"
     buttons link to `/signup?plan=…` placeholders Session A wires.
 
+_Session A — payments, subscriptions, invoicing, emails (2026-08-27):_
+
+84. **The money layer, and the seam is exactly `profiles.plan`.** Razorpay
+    subscriptions + one-time lifetime Orders, server-side HMAC verification, an
+    idempotent webhook, GST invoices → PDF, transactional emails, cancellation,
+    and GST credit notes. The whole downstream (Session B) already reads
+    `profiles.plan`; Session A only sets it. Subscriptions grant `pro` (with a
+    `subscription_id`, downgradable at period end); founding lifetime grants
+    `unlimited` (no subscription — permanent, never swept). TEST MODE ONLY — all
+    plan IDs/keys are `rzp_test_*`; going live is a deliberate founder step.
+85. **Plan IDs live in exactly one file** (`lib/payments/plans.ts`), the single
+    source of truth. `planIdFor`/`amountFor` pick founding vs standard by the IST
+    founding-window boundary `2026-09-30T23:59:59+05:30` (inclusive), compared as
+    ABSOLUTE INSTANTS so a UTC-supplied date can't cause the off-by-one. Amounts
+    are in the smallest unit (paise/cents). The two ignored plan IDs appear
+    nowhere (asserted by grep).
+86. **Invoicing is an APPLIED migration** (`0014_invoicing.sql`), verified against
+    the live DB — the BornClock bug that must not recur. `invoice_counters` is a
+    plain table, NOT a SEQUENCE, so a rolled-back insert never burns a number.
+    `issue_invoice` is SECURITY DEFINER, atomic, idempotent by `payment_id`, and
+    allocates under a row lock; it burns the number ONLY after a successful
+    insert. Caught + fixed the `lpad('10000',4)`→`'1000'` truncation with
+    `greatest(4, char_length())`. `invoices` has `invoices_foots` +
+    `invoices_export_shape` CHECKs. Series: `RMR/26-27` (domestic),
+    `RMR/EXP/26-27` (export), `RMR/CN/26-27` (credit notes).
+87. **`grant_payment(jsonb)` is the ONE atomic grant transaction**
+    (`0015_payment_grant.sql`). Idempotency guard = the `payments` row on
+    `razorpay_payment_id` (a replay re-grants nothing, no 2nd invoice/usage/audit).
+    Grants on `profiles.id` (correct key column, asserted). Lifetime seat claim is
+    atomic + cap-respecting (`WHERE claimed < cap`); over-cap sets
+    `lifetime_capped` (no auto refund). Calls `issue_invoice` + writes
+    `usage_events` + `audit_log` in the same txn. The verify route calls this ONLY
+    after HMAC verification + reading the authoritative amount from Razorpay.
+88. **Tax logic.** Buyer state `36` (Telangana, supplier's own) → CGST 9%+SGST 9%;
+    other Indian state → IGST 18%; USD + no Indian state → EXPORT (zero-rated under
+    LUT ARN AD360726011878N, `fx_rate` required); INR + no state → IGST. GST is
+    back-calculated from the inclusive gross; SGST is the plug so the invoice foots
+    to the paise. `lib/invoices/gst.ts` is the pure source; the invoice TEMPLATE
+    renders only stored values and NEVER recomputes tax.
+89. **Currency integrity.** Currency + plan are derived SERVER-SIDE from the region
+    the user DECLARES in `CheckoutRegionModal` (place of supply, needed for a
+    correct tax invoice) — never from a client currency param. The declared region
+    wins; the modal re-renders the price before Checkout opens; the invoice
+    currency always equals the payment currency. The browser only ever receives
+    the subscription/order id + the PUBLIC key id — the key secret never leaves the
+    server (asserted).
+90. **Idempotent webhook** (`/api/razorpay-webhook`). Signature verified over the
+    RAW body (never re-serialised JSON). `webhook_events` (reused from 0008,
+    `event_id` UNIQUE) is the dedup guard: 23505 → 200 `{duplicate}`; ANY other
+    record error → 5xx (retry) and the event is NOT processed. `charged`/reconcile
+    reuse the same idempotent `grant_payment`, so a charge arriving via verify AND
+    webhook grants exactly once. `cancelled` sets status but keeps access until the
+    period end; the sweep downgrades later.
+91. **The BornClock FX + PDF fixes.** No hardcoded FX (`lib/invoices/fx.ts` fetches
+    live USD→INR, stores the rate on the invoice, and `fx_is_fallback` makes the
+    PDF state plainly when a labelled fallback was used). PDF via the SAME Browser
+    Rendering path as the doctor PDF; retry once then fail loudly; NEVER HTML
+    masquerading as a PDF (verifies `%PDF-`). Invoice download is authenticated +
+    owner-only (`/api/invoices/[...invoiceNo]`, catch-all so `RMR/26-27/0001` lives
+    in the path).
+92. **Refunds are operator-only** (`scripts/issue-refund.ts`, dry-run by default) —
+    NO self-serve refund button (abuse vector, and the policy says requests are
+    reviewed). Under GST a refund needs a CREDIT NOTE (`0016_credit_notes.sql`):
+    own series `RMR/CN/26-27`, references the original invoice, `issue_credit_note`
+    is idempotent by `payment_id` and can never exceed the original.
+93. **Downgrade sweep protects manual grants** (`lib/plans/downgrade.ts`,
+    `scripts/downgrade-sweep.ts`, dry-run default). Never downgrades
+    `unlimited`/`admin`; a NULL plan is `free` (never `pro`); a `pro` with no
+    `subscription_id` is a manual grant left alone + flagged for review; a
+    cancelled subscription is downgraded ONLY after
+    `subscription_current_period_end`. Data is NEVER deleted on downgrade.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -826,6 +898,24 @@ _Session B — paid product layer: gating, blur/unlock, doctor PDF (2026-08-27):
     required a separate, idempotent, dry-run-by-default repair
     (`scripts/dedupe-stored-reports.ts`, decision #74) that deletes rows rather than
     editing a column. Don't expect a column backfill to fix row-count/shape bugs.
+31. **Postgres `lpad(x, 4, '0')` TRUNCATES a longer string** — `lpad('10000',4)`
+    returns `'1000'`, silently corrupting an invoice number at seq ≥ 10000. Pad to
+    a MINIMUM width without truncating: `lpad(x, greatest(4, char_length(x)), '0')`.
+    Caught by the Phase-2 "9999→10000" edge test (2026-08-27).
+32. **A SECURITY-DEFINER function that RETURNS a composite row must be selected with
+    `select * from func(...)`, not `select func(...) as r`.** The latter yields the
+    tuple as one opaque text value, so field access returns NaN/undefined. A
+    function returning `jsonb` (e.g. `grant_payment`) is fine via `select func()`;
+    one returning a table row (e.g. `issue_credit_note` → `credit_notes`) needs
+    `select *`. (2026-08-27.)
+33. **Test money-critical DB writes inside a ROLLED-BACK transaction so live
+    counters stay pristine.** The invoicing/verify/refund tests call the real RPCs
+    over the `postgres` client wrapped in `sql.begin(… throw Rollback)`, then assert
+    OUTSIDE the block — so the real `RMR/26-27` counter never leaves `next_value=1`
+    and the manual proof still gets invoice `0001`. Never wrap assertions inside the
+    rolled-back callback (a failing assertion would be swallowed by the rollback).
+    Genuine-concurrency and cap tests that must commit use a DISPOSABLE series/row
+    they delete afterwards. (2026-08-27.)
 
 ## Runbook
 
@@ -934,6 +1024,27 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **Session A — payments layer: BUILT & GATED (2026-08-27).** Migrations 0014–0016
+  applied + live-verified; full sweep green (lint · tsc · vitest 1616 · verify:pii
+  22/22+canary · verify:content 0/0 · verify:seo 198 · verify:rls 7/7 · Playwright
+  325, site-coverage 0 orphans · production cf:build). See `SESSION_A_REPORT.md`.
+  **Pending founder actions (not automatable here):**
+  1. Set the three Razorpay TEST secrets (`wrangler secret put RAZORPAY_KEY_ID /
+     _KEY_SECRET / _WEBHOOK_SECRET`). Until set, checkout routes return a clean
+     `503 payments_unconfigured` (nothing breaks; no payment can start).
+  2. **Deploy is NOT auto-run** — it changes the live readmyreport.com payment
+     surface (the pricing CTA opens the checkout modal, which needs the secrets
+     above to complete). Run AFTER step 1:
+     `NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build && npm run cf:deploy`.
+     Production build already proven locally; rollback tag `pre-sessionA`.
+  3. Verify the Resend domain `readmyreport.com` (emails wired but not claimed
+     working until then — DNS records in `SESSION_A_REPORT.md`).
+  4. Confirm with Razorpay support that the UPI Autopay pre-debit notice fires for
+     UPI mandates (their FAQ documents it for cards); their rail is expected to
+     send it — nothing is built merchant-side.
+  5. Going fully live later: enable LIVE plans, swap the three secrets for
+     `rzp_live_*`, replace the eight TEST plan IDs in `lib/payments/plans.ts`.
 
 - **Three "Absolute count" parameters have no content page yet (2026-08-26).**
   `Absolute Monocyte Count`, `Absolute Eosinophil Count`, `Absolute Basophil Count`
@@ -1219,7 +1330,11 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   (or point `DOCAI_PROCESSOR_ID`/`GOOGLE_CLOUD_PROJECT_ID` at an accessible one),
   then `tsx scripts/test-ocr.ts fixtures/samples/sample-report.pdf` should extract
   the table. Everything downstream of OCR is verified live; only real OCR is gated.
-- **Payments:** Razorpay + merchant-of-record (billing waitlist is the stub).
+- **Payments:** ~~Razorpay + merchant-of-record (billing waitlist is the stub).~~
+  DONE in Session A (2026-08-27) — Razorpay subscriptions + lifetime Orders,
+  server-side verification, idempotent webhook, GST invoices/credit notes, emails,
+  cancellation. See the Session-A open item above + `SESSION_A_REPORT.md`. The old
+  `WaitlistForm`/`lib/billing/waitlist.ts` is superseded by the checkout modal.
 - **Later:** `OPENAI_API_KEY` for the fallback provider; add Playwright to CI.
 - **Deferred (frozen-file conflict):** the `/?deleted=1` landing confirmation banner
   (5.3) was not added — `app/(marketing)/page.tsx` is frozen. Deletion redirects to
