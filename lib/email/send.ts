@@ -8,14 +8,21 @@ export interface SendResult {
   error?: string;
 }
 
+export interface EmailAttachment {
+  filename: string;
+  /** Raw bytes; base64-encoded for Resend. */
+  content: Uint8Array;
+}
+
 export interface SendArgs {
   to: string;
   subject: string;
   html: string;
   template: string; // for logging only
+  attachments?: EmailAttachment[];
 }
 
-export async function send({ to, subject, html, template }: SendArgs): Promise<SendResult> {
+export async function send({ to, subject, html, template, attachments }: SendArgs): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.warn(`[email] RESEND_API_KEY missing — skipping template=${template}`);
@@ -25,7 +32,20 @@ export async function send({ to, subject, html, template }: SendArgs): Promise<S
     const resend = new Resend(key);
     // Sender identity comes from lib/brand (single source of truth; never hardcoded).
     const from = brand.emailSender;
-    const { error } = await resend.emails.send({ from, to, subject, html });
+    const { error } = await resend.emails.send({
+      from,
+      to,
+      subject,
+      html,
+      ...(attachments && attachments.length
+        ? {
+            attachments: attachments.map((a) => ({
+              filename: a.filename,
+              content: Buffer.from(a.content).toString("base64"),
+            })),
+          }
+        : {}),
+    });
     if (error) {
       console.error(`[email] failed template=${template} domain=${recipientDomain(to)}`);
       return { success: false, error: "send_failed" };
