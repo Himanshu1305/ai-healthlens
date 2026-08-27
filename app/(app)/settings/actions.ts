@@ -7,6 +7,9 @@ import { setConsent, type ConsentPurpose } from "@/lib/consent/write";
 import { isDeleteConfirmed, deleteAccount } from "@/lib/settings/account";
 import { hasEmailConsent, setReminderPreference } from "@/lib/engagement/preferences";
 import { setAiChatConsent } from "@/lib/ai/assistant-consent";
+import { encryptName } from "@/lib/profile/name";
+import { isKnownCountry } from "@/lib/countries";
+import { isValidName } from "@/lib/auth/validate";
 
 export interface ProfileState {
   ok?: boolean;
@@ -25,9 +28,19 @@ export async function updateProfileAction(
 
   const display_name = String(formData.get("display_name") ?? "").trim();
   const language = String(formData.get("language") ?? "en");
+  const countryRaw = String(formData.get("country") ?? "").trim().toUpperCase();
+  const country_code = isKnownCountry(countryRaw) ? countryRaw : null;
+
+  // Name is required and stored ENCRYPTED (PII — never reaches the AI).
+  if (!isValidName(display_name)) return { error: "name" };
+
   const { error } = await supabase
     .from("profiles")
-    .update({ display_name, language })
+    .update({
+      display_name: encryptName(display_name),
+      country_code,
+      language,
+    })
     .eq("id", user.id);
   if (error) return { error: "update_failed" };
   revalidatePath("/settings");

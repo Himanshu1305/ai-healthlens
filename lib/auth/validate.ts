@@ -12,14 +12,21 @@ export function isStrongPassword(password: string): boolean {
   return typeof password === "string" && password.length >= MIN_PASSWORD_LENGTH;
 }
 
-export type ValidationError = "email" | "password" | "mismatch";
+export type ValidationError = "email" | "password" | "mismatch" | "name";
 export type ValidationResult = { ok: true } | { ok: false; error: ValidationError };
+
+/** A name is required at registration (PII, stored encrypted). */
+export function isValidName(name: string | null | undefined): boolean {
+  return (name ?? "").trim().length >= 1;
+}
 
 export function validateSignup(input: {
   email: string;
   password: string;
   confirm: string;
+  name?: string;
 }): ValidationResult {
+  if (!isValidName(input.name)) return { ok: false, error: "name" };
   if (!isValidEmail(input.email)) return { ok: false, error: "email" };
   if (!isStrongPassword(input.password)) return { ok: false, error: "password" };
   if (input.password !== input.confirm) return { ok: false, error: "mismatch" };

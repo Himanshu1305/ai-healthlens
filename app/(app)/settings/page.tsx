@@ -6,6 +6,7 @@ import type { ConsentPurpose } from "@/lib/consent/write";
 import { getReminderPreference } from "@/lib/engagement/preferences";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
+import { decryptName } from "@/lib/profile/name";
 
 export default async function SettingsPage() {
   const supabase = await createClient();
@@ -17,7 +18,7 @@ export default async function SettingsPage() {
   const t = await getTranslations("settings");
   const { data: profile } = await supabase
     .from("profiles")
-    .select("display_name, language")
+    .select("display_name, language, country_code")
     .eq("id", user.id)
     .maybeSingle();
 
@@ -48,7 +49,8 @@ export default async function SettingsPage() {
       <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
       <div className="mt-8">
         <SettingsSections
-          displayName={profile?.display_name ?? ""}
+          displayName={decryptName(profile?.display_name)}
+          country={profile?.country_code ?? ""}
           email={user.email ?? ""}
           language={profile?.language ?? "en"}
           consents={consents}

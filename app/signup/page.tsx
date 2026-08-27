@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { headers } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { SignupForm } from "@/components/SignupForm";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { countryFromRequest } from "@/lib/region";
 
 export const metadata: Metadata = {
   title: `Sign up | ${brand.name}`,
@@ -15,6 +17,11 @@ export const metadata: Metadata = {
 export default async function SignupPage() {
   const t = await getTranslations("signup");
   const tl = await getTranslations("login");
+  // Prefill the country from the Cloudflare edge header — a DEFAULT, overridable.
+  const hdrs = await headers();
+  const detected = countryFromRequest(
+    new Request("https://x", { headers: { "cf-ipcountry": hdrs.get("cf-ipcountry") ?? "" } }),
+  );
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
@@ -30,7 +37,7 @@ export default async function SignupPage() {
       </h1>
 
       <div className="mt-8">
-        <SignupForm />
+        <SignupForm defaultCountry={detected ?? ""} />
       </div>
 
       <p className="mt-6 text-sm text-muted">

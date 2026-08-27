@@ -41,12 +41,14 @@ beforeEach(() => {
 
 describe("validation (pure)", () => {
   it("validateSignup accepts valid input", () => {
-    expect(validateSignup({ email: "a@b.com", password: "password1", confirm: "password1" })).toEqual({ ok: true });
+    // Session B: a name is now required at registration.
+    expect(validateSignup({ name: "Asha", email: "a@b.com", password: "password1", confirm: "password1" })).toEqual({ ok: true });
   });
-  it("validateSignup rejects mismatch / short / bad email", () => {
-    expect(validateSignup({ email: "a@b.com", password: "password1", confirm: "nope" })).toEqual({ ok: false, error: "mismatch" });
-    expect(validateSignup({ email: "a@b.com", password: "short", confirm: "short" })).toEqual({ ok: false, error: "password" });
-    expect(validateSignup({ email: "nope", password: "password1", confirm: "password1" })).toEqual({ ok: false, error: "email" });
+  it("validateSignup rejects mismatch / short / bad email / missing name", () => {
+    expect(validateSignup({ name: "Asha", email: "a@b.com", password: "password1", confirm: "nope" })).toEqual({ ok: false, error: "mismatch" });
+    expect(validateSignup({ name: "Asha", email: "a@b.com", password: "short", confirm: "short" })).toEqual({ ok: false, error: "password" });
+    expect(validateSignup({ name: "Asha", email: "nope", password: "password1", confirm: "password1" })).toEqual({ ok: false, error: "email" });
+    expect(validateSignup({ name: "  ", email: "a@b.com", password: "password1", confirm: "password1" })).toEqual({ ok: false, error: "name" });
   });
   it("validatePasswordUpdate", () => {
     expect(validatePasswordUpdate({ password: "password1", confirm: "password1" })).toEqual({ ok: true });
@@ -57,29 +59,34 @@ describe("validation (pure)", () => {
 
 describe("signUp action", () => {
   it("valid input → Supabase signUp called, returns sent", async () => {
-    authMock.signUp.mockResolvedValue({ error: null });
-    const r = await signUp({}, fd({ email: "a@b.com", password: "password1", confirm: "password1" }));
+    authMock.signUp.mockResolvedValue({ data: { user: null }, error: null });
+    const r = await signUp({}, fd({ name: "Asha", email: "a@b.com", password: "password1", confirm: "password1" }));
     expect(authMock.signUp).toHaveBeenCalledOnce();
     expect(r).toMatchObject({ sent: true });
   });
+  it("missing name → error, no Supabase call (Session B: name required)", async () => {
+    const r = await signUp({}, fd({ email: "a@b.com", password: "password1", confirm: "password1" }));
+    expect(r).toEqual({ error: "name" });
+    expect(authMock.signUp).not.toHaveBeenCalled();
+  });
   it("mismatched passwords → inline error, no Supabase call", async () => {
-    const r = await signUp({}, fd({ email: "a@b.com", password: "password1", confirm: "different" }));
+    const r = await signUp({}, fd({ name: "Asha", email: "a@b.com", password: "password1", confirm: "different" }));
     expect(r).toEqual({ error: "mismatch" });
     expect(authMock.signUp).not.toHaveBeenCalled();
   });
   it("short password → error, no call", async () => {
-    const r = await signUp({}, fd({ email: "a@b.com", password: "short", confirm: "short" }));
+    const r = await signUp({}, fd({ name: "Asha", email: "a@b.com", password: "short", confirm: "short" }));
     expect(r).toEqual({ error: "password" });
     expect(authMock.signUp).not.toHaveBeenCalled();
   });
   it("invalid email → error, no call", async () => {
-    const r = await signUp({}, fd({ email: "nope", password: "password1", confirm: "password1" }));
+    const r = await signUp({}, fd({ name: "Asha", email: "nope", password: "password1", confirm: "password1" }));
     expect(r).toEqual({ error: "email" });
     expect(authMock.signUp).not.toHaveBeenCalled();
   });
   it("already-registered email → exists error, no crash", async () => {
-    authMock.signUp.mockResolvedValue({ error: { message: "User already registered" } });
-    const r = await signUp({}, fd({ email: "a@b.com", password: "password1", confirm: "password1" }));
+    authMock.signUp.mockResolvedValue({ data: { user: null }, error: { message: "User already registered" } });
+    const r = await signUp({}, fd({ name: "Asha", email: "a@b.com", password: "password1", confirm: "password1" }));
     expect(r).toEqual({ error: "exists" });
   });
 });

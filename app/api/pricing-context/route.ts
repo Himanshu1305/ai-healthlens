@@ -1,0 +1,46 @@
+import { NextResponse, type NextRequest } from "next/server";
+import { createServiceClient } from "@/lib/supabase/server";
+import { countryFromRequest, currencyForCountry } from "@/lib/region";
+
+/**
+ * GET /api/pricing-context — the small dynamic endpoint the (static, cacheable)
+ * pricing page calls to resolve the visitor's currency + the truthful remaining
+ * founding-lifetime seats.
+ *
+ * CACHING (Session B, Phase 6.0): this MUST NOT be cached — it varies by
+ * `cf-ipcountry`, and the seat count is live. The pricing PAGE stays static and
+ * country-independent (both currencies are in its HTML); only this endpoint is
+ * per-request. That is what prevents one visitor's country from setting the
+ * currency for everyone.
+ */
+export const dynamic = "force-dynamic";
+
+export async function GET(req: NextRequest) {
+  const country = countryFromRequest(req);
+  const currency = currencyForCountry(country);
+
+  // Truthful seats or null — never a fabricated number.
+  let seats: { cap: number; claimed: number; remaining: number } | null = null;
+  try {
+    const service = createServiceClient();
+    const { data } = await service
+      .from("lifetime_seats")
+      .select("cap, claimed")
+      .eq("id", "founding")
+      .maybeSingle();
+    if (data && typeof data.cap === "number" && typeof data.claimed === "number") {
+      seats = {
+        cap: data.cap,
+        claimed: data.claimed,
+        remaining: Math.max(0, data.cap - data.claimed),
+      };
+    }
+  } catch {
+    seats = null; // unreadable → the page shows the offer without a number
+  }
+
+  return NextResponse.json(
+    { country, currency, seats },
+    { headers: { "Cache-Control": "no-store" } },
+  );
+}

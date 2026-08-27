@@ -13,11 +13,13 @@ import {
 } from "@/app/(app)/settings/actions";
 import type { ConsentPurpose } from "@/lib/consent/write";
 import { UpgradePrompt } from "@/components/UpgradePrompt";
+import { countryOptions } from "@/lib/countries";
 
 const PURPOSES: ConsentPurpose[] = ["analysis", "longitudinal_storage", "email"];
 
 export function SettingsSections({
   displayName,
+  country = "",
   email,
   language,
   consents,
@@ -26,6 +28,7 @@ export function SettingsSections({
   retestEntitled = true,
 }: {
   displayName: string;
+  country?: string;
   email: string;
   language: string;
   consents: Record<ConsentPurpose, boolean>;
@@ -61,8 +64,31 @@ export function SettingsSections({
               id="display_name"
               name="display_name"
               defaultValue={displayName}
+              required
               className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
             />
+            {profileState.error === "name" && (
+              <p className="pt-1 text-sm text-status-warn">{t("nameError")}</p>
+            )}
+          </div>
+          <div>
+            <label htmlFor="settings-country" className="mb-1 block text-sm font-medium text-ink">
+              {t("country")}
+            </label>
+            <select
+              id="settings-country"
+              name="country"
+              defaultValue={country}
+              data-testid="settings-country"
+              className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
+            >
+              <option value="">{t("countryPlaceholder")}</option>
+              {countryOptions(country || null).map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
           </div>
           <div>
             <label className="mb-1 block text-sm font-medium text-ink">{t("email")}</label>

@@ -4,10 +4,13 @@ import { useActionState, useState } from "react";
 import { TriangleAlert, Mail } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { signUp, type SignupState } from "@/app/signup/actions";
-import { isValidEmail, isStrongPassword } from "@/lib/auth/validate";
+import { isValidEmail, isStrongPassword, isValidName } from "@/lib/auth/validate";
+import { countryOptions } from "@/lib/countries";
 
-export function SignupForm() {
+export function SignupForm({ defaultCountry = "" }: { defaultCountry?: string }) {
   const t = useTranslations("signup");
+  const [name, setName] = useState("");
+  const [country, setCountry] = useState(defaultCountry);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -16,8 +19,12 @@ export function SignupForm() {
     {},
   );
 
+  const options = countryOptions(defaultCountry || null);
   const valid =
-    isValidEmail(email) && isStrongPassword(password) && password === confirm;
+    isValidName(name) &&
+    isValidEmail(email) &&
+    isStrongPassword(password) &&
+    password === confirm;
 
   if (state.sent) {
     return (
@@ -37,15 +44,17 @@ export function SignupForm() {
 
   const errorMessage = state.error
     ? t(
-        state.error === "email"
-          ? "errorEmail"
-          : state.error === "password"
-            ? "errorPassword"
-            : state.error === "mismatch"
-              ? "errorMismatch"
-              : state.error === "exists"
-                ? "errorExists"
-                : "errorUnknown",
+        state.error === "name"
+          ? "errorName"
+          : state.error === "email"
+            ? "errorEmail"
+            : state.error === "password"
+              ? "errorPassword"
+              : state.error === "mismatch"
+                ? "errorMismatch"
+                : state.error === "exists"
+                  ? "errorExists"
+                  : "errorUnknown",
       )
     : null;
 
@@ -60,6 +69,42 @@ export function SignupForm() {
           {errorMessage}
         </p>
       )}
+      <div>
+        <label htmlFor="signup-name" className="mb-1 block text-sm font-medium text-ink">
+          {t("nameLabel")}
+        </label>
+        <input
+          id="signup-name"
+          name="name"
+          type="text"
+          required
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder={t("namePlaceholder")}
+          autoComplete="name"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+        />
+      </div>
+      <div>
+        <label htmlFor="signup-country" className="mb-1 block text-sm font-medium text-ink">
+          {t("countryLabel")}
+        </label>
+        <select
+          id="signup-country"
+          name="country"
+          value={country}
+          onChange={(e) => setCountry(e.target.value)}
+          data-testid="signup-country"
+          className="w-full rounded-md border border-hairline bg-surface px-3 py-2.5 text-ink outline-none focus:ring-2 focus:ring-brand"
+        >
+          <option value="">{t("countryPlaceholder")}</option>
+          {options.map((c) => (
+            <option key={c.code} value={c.code}>
+              {c.name}
+            </option>
+          ))}
+        </select>
+      </div>
       <div>
         <label htmlFor="signup-email" className="mb-1 block text-sm font-medium text-ink">
           {t("emailLabel")}

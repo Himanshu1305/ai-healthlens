@@ -1,7 +1,9 @@
 "use server";
 
-import { createClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { validateSignup, type ValidationError } from "@/lib/auth/validate";
+import { encryptName } from "@/lib/profile/name";
+import { isKnownCountry } from "@/lib/countries";
 
 export interface SignupState {
   error?: ValidationError | "exists" | "unknown";
@@ -20,12 +22,15 @@ export async function signUp(
   const email = String(formData.get("email") ?? "").trim();
   const password = String(formData.get("password") ?? "");
   const confirm = String(formData.get("confirm") ?? "");
+  const name = String(formData.get("name") ?? "").trim();
+  const countryRaw = String(formData.get("country") ?? "").trim().toUpperCase();
+  const country = isKnownCountry(countryRaw) ? countryRaw : null;
 
-  const v = validateSignup({ email, password, confirm });
+  const v = validateSignup({ name, email, password, confirm });
   if (!v.ok) return { error: v.error };
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signUp({
+  const { data, error } = await supabase.auth.signUp({
     email,
     password,
     options: {
@@ -37,6 +42,21 @@ export async function signUp(
   if (error) {
     const exists = /registered|already/i.test(error.message);
     return { error: exists ? "exists" : "unknown" };
+  }
+
+  // Persist the name (ENCRYPTED — it is PII, and never reaches the AI) and the
+  // ISO country on the profile the handle_new_user trigger just created. We do
+  // NOT put the name in auth user_metadata (that would store it in plaintext).
+  if (data?.user) {
+    try {
+      const service = createServiceClient();
+      await service
+        .from("profiles")
+        .update({ display_name: encryptName(name), country_code: country })
+        .eq("id", data.user.id);
+    } catch {
+      /* the account exists; a profile-field write failure is non-fatal */
+    }
   }
 
   return { sent: true, email };
