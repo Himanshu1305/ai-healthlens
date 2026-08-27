@@ -10,6 +10,10 @@ import {
   annualSavingsPercent,
   type Currency,
 } from "@/lib/pricing";
+import {
+  CheckoutRegionModal,
+  type CheckoutProduct,
+} from "@/components/CheckoutRegionModal";
 
 interface Seats {
   cap: number;
@@ -32,6 +36,8 @@ export function PricingPlans() {
   const [currency, setCurrency] = useState<Currency>("USD");
   // undefined = still loading; null = unreadable (show no fabricated number).
   const [seats, setSeats] = useState<Seats | null | undefined>(undefined);
+  const [country, setCountry] = useState<string | null>(null);
+  const [checkout, setCheckout] = useState<CheckoutProduct | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -40,6 +46,7 @@ export function PricingPlans() {
       .then((d) => {
         if (!active) return;
         if (d.currency === "INR" || d.currency === "USD") setCurrency(d.currency);
+        if (typeof d.country === "string") setCountry(d.country);
         setSeats((d.seats as Seats | null) ?? null);
       })
       .catch(() => {
@@ -121,13 +128,14 @@ export function PricingPlans() {
             {formatMinor(currency, PRICE_MINOR[currency].annual)} {t("perYear")} — {t("annualSave", { percent: save })}
           </p>
           <div className="flex-1" />
-          <Link
-            href="/signup?plan=pro"
+          <button
+            type="button"
+            onClick={() => setCheckout({ kind: "subscription", label: "ReadMyReport Pro" })}
             data-testid="buy-pro"
             className="inline-flex items-center justify-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
           >
             {t("cta")}
-          </Link>
+          </button>
         </div>
 
         {/* Founding lifetime */}
@@ -160,19 +168,28 @@ export function PricingPlans() {
 
           <div className="flex-1" />
           {(!seats || seats.remaining > 0) && (
-            <Link
-              href="/signup?plan=lifetime"
+            <button
+              type="button"
+              onClick={() => setCheckout({ kind: "lifetime", label: "ReadMyReport Founding Lifetime" })}
               data-testid="buy-lifetime"
               className="inline-flex items-center justify-center rounded-md border border-brand px-5 py-3 text-sm font-medium text-brand hover:bg-brand/5"
             >
               {t("cta")}
-            </Link>
+            </button>
           )}
         </div>
       </div>
 
       <p className="pt-4 text-xs text-muted">{t("indicative")}</p>
       <p className="sr-only">Founding lifetime is capped at {LIFETIME_SEAT_CAP} seats.</p>
+
+      {checkout && (
+        <CheckoutRegionModal
+          product={checkout}
+          initialCountry={country}
+          onClose={() => setCheckout(null)}
+        />
+      )}
     </div>
   );
 }
