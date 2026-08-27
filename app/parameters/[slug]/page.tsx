@@ -166,9 +166,11 @@ export default async function ParameterPage({
         </p>
       )}
 
-      {/* Answer-first opening (AI engines quote this) */}
+      {/* Answer-first opening (AI engines quote this). DISTINCT from the
+          "What is X?" / "Why is X tested?" sections below — see
+          content/parameters/answer-ledes.ts. */}
       <p className="mt-3 leading-relaxed text-muted" data-testid="answer-lede">
-        {p.whatItIs} {p.whyTested}
+        {p.answerLede}
       </p>
 
       {p.alsoKnownAs.length > 0 && (

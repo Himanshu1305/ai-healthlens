@@ -304,6 +304,52 @@ function scanRepetition(): RepetitionHit[] {
   return hits;
 }
 
+// --- Duplication fix: PAGE DUPLICATION RULE. --------------------------------
+// The page renders four related prose fields — inPlainWords (orientation),
+// answerLede (the answer-first opening), whatItIs ("What is X?" section) and
+// whyTested ("Why is X tested?" section). Historically the lede was
+// `whatItIs + whyTested`, so every page showed the same sentences twice. This
+// rule holds all FOUR apart: no two may share more than 3 consecutive words
+// (normalised), and answerLede must be non-empty. Uses the same
+// sharedConsecutiveWordRun helper as the repetition rule (no drift).
+interface PageDupHit {
+  slug: string;
+  detail: string;
+}
+
+const PAGE_DUP_FIELDS = ["inPlainWords", "answerLede", "whatItIs", "whyTested"] as const;
+
+function scanPageDuplication(): PageDupHit[] {
+  const hits: PageDupHit[] = [];
+  for (const p of PARAMETER_PAGES) {
+    const fields: Record<string, string> = {
+      inPlainWords: p.inPlainWords ?? "",
+      answerLede: p.answerLede ?? "",
+      whatItIs: p.whatItIs ?? "",
+      whyTested: p.whyTested ?? "",
+    };
+    if (!fields.answerLede.trim()) {
+      hits.push({ slug: p.slug, detail: "answerLede is empty" });
+      // Still run the pairwise checks on the non-empty fields below.
+    }
+    for (let i = 0; i < PAGE_DUP_FIELDS.length; i++) {
+      for (let j = i + 1; j < PAGE_DUP_FIELDS.length; j++) {
+        const a = PAGE_DUP_FIELDS[i];
+        const b = PAGE_DUP_FIELDS[j];
+        if (!fields[a].trim() || !fields[b].trim()) continue;
+        const run = sharedConsecutiveWordRun(fields[a], fields[b]);
+        if (run.length > 3) {
+          hits.push({
+            slug: p.slug,
+            detail: `${a} ↔ ${b} shared: ${run.join(" ")}`,
+          });
+        }
+      }
+    }
+  }
+  return hits;
+}
+
 // --- Day 7 Plain-Language Standard (S1–S8), measurable enforcement. -----------
 // stripHtml inserts a sentence boundary at block/table element edges so that
 // data readouts (table cells, list items, headings) are NOT merged into run-on
@@ -369,13 +415,14 @@ function scanPlainLanguage(): Hit[] {
     const paragraphs = [
       p.inPlainWords,
       p.openingNote ?? "",
+      // The rendered answer-first lede is now answerLede (not whatItIs+whyTested).
+      p.answerLede,
       p.whatItIs,
       p.whyTested,
       p.highMeans,
       p.lowMeans,
       p.directionExplanation,
       p.indiaContext ?? "",
-      `${p.whatItIs} ${p.whyTested}`,
     ].filter((s) => s && s.trim().length > 0);
 
     for (const para of paragraphs) {
@@ -489,6 +536,7 @@ function main() {
   const symptoms = scanSymptomsFraming();
   const adjacency = scanCitationAdjacency();
   const repetition = scanRepetition();
+  const pageDup = scanPageDuplication();
 
   console.log("CONTENT GUARDRAILS");
   console.log("==================");
@@ -499,9 +547,10 @@ function main() {
   console.log(`symptoms-of framing (T8) hits: ${symptoms.length}`);
   console.log(`citation-adjacency (T3) hits: ${adjacency.length}`);
   console.log(`repetition (inPlainWords vs first FAQ) hits: ${repetition.length}`);
+  console.log(`page-duplication (lede vs sections) hits: ${pageDup.length}`);
 
   const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
-  if (all.length || repetition.length) {
+  if (all.length || repetition.length || pageDup.length) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);
     for (const r of repetition) {
@@ -510,6 +559,7 @@ function main() {
       console.log(`    first FAQ:   ${r.firstFaq}`);
       console.log(`    shared:      ${r.shared}`);
     }
+    for (const d of pageDup) console.log(`[PAGE-DUP] ${d.slug} ${d.detail}`);
     console.log("==================");
     console.log("RESULT: FAIL ❌");
     process.exitCode = 1;

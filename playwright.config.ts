@@ -52,7 +52,9 @@ export default defineConfig({
     command: "npm run build && npm run start",
     url: "http://localhost:3000",
     timeout: 240_000,
-    // Always build + start a fresh server; never reuse a possibly-stale one.
-    reuseExistingServer: false,
+    // Always build + start a fresh server; never reuse a possibly-stale one
+    // (lesson #2). Opt-in override PW_REUSE_SERVER=1 reuses a server the caller
+    // has JUST built + started, to iterate on a single spec without rebuilding.
+    reuseExistingServer: !!process.env.PW_REUSE_SERVER,
   },
 });

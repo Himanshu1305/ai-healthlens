@@ -94,6 +94,14 @@ export interface ParameterFact {
   openingNote?: string;
   whatItIs: string;
   whyTested: string;
+  /**
+   * Duplication fix: an answer-first opening rendered as the page lede. It MUST
+   * be distinct from inPlainWords, whatItIs AND whyTested (≤3 shared consecutive
+   * words each) so the lede never repeats the "What is…"/"Why is… tested?"
+   * sections below it. Authored centrally in content/parameters/answer-ledes.ts
+   * (keyed by canonical); optional on the raw fact for a per-fact override.
+   */
+  answerLede?: string;
   /** Day 7: direction is derived centrally from content/parameters/directions.ts
    *  (DEFAULT "balance"), so these are optional on the raw fact. */
   direction?: Direction;
@@ -152,6 +160,8 @@ export interface ParameterPageContent {
   inPlainWords: string;
   /** Phase 2 — optional warm acknowledgment rendered before the first H2. */
   openingNote?: string;
+  /** Answer-first page lede — distinct from inPlainWords/whatItIs/whyTested. */
+  answerLede: string;
   whatItIs: string;
   whyItMatters: string;
   whyTested: string;

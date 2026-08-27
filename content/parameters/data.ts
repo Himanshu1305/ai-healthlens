@@ -19,6 +19,7 @@ import {
 } from "@/content/parameters/types";
 import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
+import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 
@@ -290,6 +291,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     alsoKnownAs: f.aka ?? [],
     inPlainWords: f.inPlainWords ?? "",
     openingNote: f.openingNote && f.openingNote.trim() ? f.openingNote : undefined,
+    answerLede: (f.answerLede ?? ANSWER_LEDES[f.canonical] ?? "").trim(),
     whatItIs: f.whatItIs,
     whyItMatters: f.whyTested,
     whyTested: f.whyTested,
