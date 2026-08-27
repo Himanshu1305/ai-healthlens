@@ -509,6 +509,43 @@ _Flagging / dedup / dictionary fix (2026-08-26):_
     remove historical DUPLICATES (that is only fixed by re-processing) — it is
     scoped to flags, as required.
 
+_Duplication fix (2026-08-27):_
+
+72. **Page-lede duplication fixed with a dedicated `answerLede` field + a permanent
+    verifier rule.** The parameter page lede rendered `whatItIs + whyTested` — the
+    exact two fields the "What is X?" / "Why is X tested?" sections render below — so
+    all 151 pages showed the same sentences twice, always-visible, a few hundred
+    pixels apart. Fix: a distinct `answerLede` per parameter
+    (`content/parameters/answer-ledes.ts`, keyed by canonical), rendered as the lede;
+    the sections keep whatItIs/whyTested. **New PERMANENT `verify-content` PAGE-DUP
+    rule:** no two of `{inPlainWords, answerLede, whatItIs, whyTested}` may share > 3
+    consecutive words (normalised), and `answerLede` must be non-empty. Six
+    pre-existing `whatItIs↔whyTested` overlaps (WBC, Reticulocyte Count, GGT,
+    A/G Ratio, Anti-TPO Antibody, Thyroglobulin) were reworded (whyTested only; no
+    citation/value/range changed). `verify-seo` was unaffected because its
+    keyword-in-first-150 check reconstructs the opening from
+    `inPlainWords+whatItIs+whyTested`, not the rendered lede.
+73. **`rangeContext` — cited "the range means different things for different people"
+    note.** Optional field (`content/parameters/range-context.ts`) shown beneath the
+    reference range on BOTH the results card and the parameter page, via
+    `components/RangeContextNote.tsx` (muted text + info icon, NEVER red). Applied
+    ONLY where a real, citable divergence exists: **HbA1c** [ADA/RSSDI],
+    **Fasting Glucose** [ADA], **LDL Cholesterol** [Lipid Association of India],
+    **TSH** [ATA]; undefined everywhere else (no note invented). States factual
+    context only — never diagnoses, never "you have", never a medication, never the
+    reader's target; every note ends by pointing to the doctor. Held to S1–S8 by
+    `verify-content`.
+74. **Stored duplicate rows are removed by their own repair script, not a backfill.**
+    Reports processed before `lib/pipeline/dedupe.ts` existed still carried duplicate
+    `report_parameters` rows. `scripts/dedupe-stored-reports.ts` (pure planner in
+    `lib/pipeline/stored-dedup.ts`, reusing the LIVE dedup rule —
+    `dedupe.identityKey`/`valueKey`/`dedupeMatches`, adapting the DB row shape at the
+    boundary) removes them: defaults to `--dry-run`, keeps the more-complete row,
+    merges the loser's fields first, deletes only from `report_parameters`, appends
+    one `audit_log` entry, idempotent. Ran live: report `0700951d` 32 → 29 rows
+    (total 54 → 51); the three affected parameters now have exactly one row each with
+    a non-null unit.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -707,6 +744,24 @@ _Flagging / dedup / dictionary fix (2026-08-26):_
     `tests/day9-asset-routing.test.ts` + `e2e/asset-routing.spec.ts`. When a whole
     prerendered route class burns CPU on Workers, check the OpenNext cache config
     BEFORE the wrangler asset config.
+29. **A content rule must match what the USER SEES on the rendered page, not just
+    what the data model suggests (2026-08-27).** The Batch-2 "repetition" rule
+    compared `inPlainWords` against the FIRST FAQ answer (`whatItIs + whyTested`) —
+    a real pairing — and drove 79 rewrites. But the duplication the user actually
+    reported came from the LEDE, which concatenated `whatItIs + whyTested` and was
+    then rendered AGAIN as the "What is X?" / "Why is X tested?" sections a few
+    hundred pixels below. The rule was measuring the wrong pair. When adding a
+    content/anti-duplication rule, verify it against the rendered DOM (what appears
+    on screen), then encode it over the fields those elements actually read. Fixed
+    by a dedicated `answerLede` + a PAGE-DUP rule over all four rendered prose
+    fields (decision #72).
+30. **A backfill that repairs a FIELD does not repair a STRUCTURAL problem like
+    duplicate rows — that needs its own migration/repair script (2026-08-27).**
+    `scripts/backfill-flags.ts` recomputed the `flag` column on wrongly-`unparsed`
+    rows but, by design, left historical DUPLICATE rows in place. Removing them
+    required a separate, idempotent, dry-run-by-default repair
+    (`scripts/dedupe-stored-reports.ts`, decision #74) that deletes rows rather than
+    editing a column. Don't expect a column backfill to fix row-count/shape bugs.
 
 ## Runbook
 
