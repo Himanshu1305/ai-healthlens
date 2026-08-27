@@ -78,11 +78,14 @@ create index if not exists payments_user_idx on public.payments (user_id);
 
 -- ── profiles: place-of-supply + subscription columns ────────────────────────
 alter table public.profiles
-  add column if not exists buyer_country       text,
-  add column if not exists buyer_state         text,
-  add column if not exists buyer_state_code    text,
-  add column if not exists subscription_id     text,
-  add column if not exists subscription_status text;
+  add column if not exists buyer_country                 text,
+  add column if not exists buyer_state                   text,
+  add column if not exists buyer_state_code              text,
+  add column if not exists subscription_id               text,
+  add column if not exists subscription_status           text,
+  -- The end of the period the user has PAID for. A cancelled subscription keeps
+  -- access until this instant; the downgrade sweep only acts after it passes.
+  add column if not exists subscription_current_period_end timestamptz;
 
 -- ── usage_events: record subscription/lifetime events (idempotently) ────────
 alter table public.usage_events drop constraint if exists usage_events_kind_check;
