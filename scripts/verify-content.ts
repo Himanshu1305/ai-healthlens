@@ -423,6 +423,8 @@ function scanPlainLanguage(): Hit[] {
       p.lowMeans,
       p.directionExplanation,
       p.indiaContext ?? "",
+      // Range-context note (e.g. HbA1c) is rendered prose — hold it to S1–S8.
+      p.rangeContext?.note ?? "",
     ].filter((s) => s && s.trim().length > 0);
 
     for (const para of paragraphs) {

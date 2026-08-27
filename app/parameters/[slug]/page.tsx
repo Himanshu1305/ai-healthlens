@@ -8,6 +8,7 @@ import { DraftBanner } from "@/components/DraftBanner";
 import { RelatedContent } from "@/components/RelatedContent";
 import { Disclosure } from "@/components/Disclosure";
 import { DirectionChip } from "@/components/DirectionChip";
+import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { ValueBands } from "@/components/ValueBands";
 import { UnitConverterCard } from "@/components/UnitConverterCard";
@@ -243,6 +244,11 @@ export default async function ParameterPage({
         <p className="mt-2 text-xs text-muted">
           {t("citation")}: {p.citation}
         </p>
+        {/* Range-context note: for parameters whose printed range means different
+            things for different people (e.g. HbA1c). Calm, cited, never red. */}
+        {p.rangeContext && (
+          <RangeContextNote note={p.rangeContext.note} className="mt-3" />
+        )}
       </section>
 
       {/* Exact-value bands (Day 8) — or the honest fallback where no

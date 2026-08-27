@@ -10,6 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DirectionChip } from "@/components/DirectionChip";
+import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import {
@@ -350,6 +351,10 @@ export default async function ResultsPage({
             const direction = enrich
               ? getParameterPageByCanonical(p.canonical)?.direction
               : undefined;
+            // Range-context note (e.g. HbA1c): shown beneath the range whenever
+            // the matched parameter carries one, regardless of the flag. Calm,
+            // cited, never red — context, never the reader's target.
+            const rangeContext = getParameterPageByCanonical(p.canonical)?.rangeContext;
             return (
               <div
                 key={`${p.canonical}-${i}`}
@@ -381,6 +386,10 @@ export default async function ResultsPage({
                     {statusText}
                   </span>
                 </div>
+                {/* Range-context note beneath the range line (e.g. HbA1c). */}
+                {rangeContext && (
+                  <RangeContextNote note={rangeContext.note} />
+                )}
                 {/* Row 3: plain-language line + learn link. Shown for a real flag
                     or the no-range note; never for a normal or unreadable value. */}
                 {(line || url || direction) && (

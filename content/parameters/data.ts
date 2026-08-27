@@ -20,6 +20,7 @@ import {
 import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
+import { RANGE_CONTEXT } from "@/content/parameters/range-context";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 
@@ -306,6 +307,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
       global: f.rangeGlobal,
       note: RANGE_NOTE,
     },
+    rangeContext: f.rangeContext ?? RANGE_CONTEXT[f.canonical],
     hasIndiaRange: f.hasIndiaRange,
     highMeans: f.highMeans,
     lowMeans: f.lowMeans,

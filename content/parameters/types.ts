@@ -38,6 +38,22 @@ export interface Source {
 export type CitationRef = Source;
 
 /**
+ * A calm, cited note shown beneath the reference range on the results card AND
+ * the parameter page, for parameters where the printed range means DIFFERENT
+ * things for different people (e.g. HbA1c: the printed interval is the
+ * non-diabetic reference, but a person already living with diabetes has an
+ * individual target the doctor sets). It states factual context ONLY — never a
+ * diagnosis, never the reader's target. Rendered as muted text with an info
+ * icon; never red.
+ */
+export interface RangeContext {
+  /** Plain-language, S1–S8, ≤4 sentences. May carry inline [Body, year] markers. */
+  note: string;
+  /** The bodies behind the note (≥1). */
+  sources: Source[];
+}
+
+/**
  * Day 8 — one exact-value band for a parameter (e.g. "Prediabetes range").
  * Bands are authored ONLY where a real, citable banding exists; parameters
  * without an authoritative banding render an honest fallback instead. Every
@@ -118,6 +134,12 @@ export interface ParameterFact {
   indiaContext?: string;
   /** Day 7: authored, grouped, uncapped doctor questions (optional override). */
   questionGroups?: QuestionGroup[];
+  /**
+   * Optional cited note for parameters whose reference range means different
+   * things for different people (see RangeContext). Authored centrally in
+   * content/parameters/range-context.ts; optional per-fact override here.
+   */
+  rangeContext?: RangeContext;
   relatedParameterCanonicals?: string[];
   relatedArticleSlugs?: string[];
   // --- Day 8 additions (all optional on the raw fact) ----------------------
@@ -169,6 +191,8 @@ export interface ParameterPageContent {
   directionExplanation: string;
   directionSource?: Source;
   normalRange: { india: string; global: string; note: string };
+  /** Optional cited context shown beneath the range (see RangeContext). */
+  rangeContext?: RangeContext;
   hasIndiaRange: boolean;
   highMeans: string;
   lowMeans: string;
