@@ -6,6 +6,8 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { loadEngagementData } from "@/lib/engagement/load";
 import { detectImprovement, buildImprovementCopy } from "@/lib/engagement/trends";
 import { familyCompleteness } from "@/lib/engagement/family";
+import { LockedSection } from "@/components/LockedSection";
+import { getUserEntitlements } from "@/lib/plans/current";
 import {
   buildReportCard,
   sortReports,
@@ -113,6 +115,8 @@ export default async function DashboardPage() {
   if (!user) redirect("/login?next=%2Fdashboard");
 
   const t = await getTranslations("dashboard");
+  const g = await getTranslations("gating");
+  const entitlements = await getUserEntitlements(supabase, user.id);
   const { data } = await supabase
     .from("reports")
     .select("id, created_at, report_date, lab_name, panel_summary, status")
@@ -198,18 +202,34 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
+      {/* Trend summary — "what the pattern across reports means". Interpretation,
+          so gated behind Pro. The raw numbers + arrows stay fully free on the
+          report cards below and on /dashboard/compare. */}
       {improvements.length > 0 && (
-        <section
-          data-testid="improvement-surface"
-          className="mt-6 rounded-xl border border-status-good/30 bg-status-good/10 p-4"
-        >
-          <h2 className="text-sm font-medium text-status-good">{t("improvementTitle")}</h2>
-          <ul className="mt-2 space-y-1 text-sm text-ink tabular-nums">
-            {improvements.map((line) => (
-              <li key={line}>{line}</li>
-            ))}
-          </ul>
-        </section>
+        <div className="mt-6">
+          <LockedSection
+            locked={!entitlements.trendInsights}
+            heading={g("trendHeading")}
+            body={g("trendBody")}
+            benefits={[g("benefitTrends"), g("benefitPdf")]}
+            ctaLabel={g("cta")}
+            testId="trend-summary-lock"
+          >
+            <section
+              data-testid="improvement-surface"
+              className="rounded-xl border border-status-good/30 bg-status-good/10 p-4"
+            >
+              <h2 className="text-sm font-medium text-status-good">
+                {t("improvementTitle")}
+              </h2>
+              <ul className="mt-2 space-y-1 text-sm text-ink tabular-nums">
+                {improvements.map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            </section>
+          </LockedSection>
+        </div>
       )}
 
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">

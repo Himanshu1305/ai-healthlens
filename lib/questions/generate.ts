@@ -93,8 +93,42 @@ function rangeText(p: EngineParam): string {
 }
 
 /**
+ * Comparison-derived, CROSS-REPORT doctor questions (Session B, Phase 3.3).
+ *
+ * These are the ONLY questions gated behind Pro — derived from comparing the
+ * current report against a previous one (what changed over time). Per-parameter,
+ * single-report questions (from `generateReportQuestions`) are part of the core
+ * promise and remain FREE. Every number here exists in the input.
+ */
+export function generateComparisonQuestions(
+  params: EngineParam[],
+  priorReports: PriorReport[],
+): QuestionGroup[] {
+  const byName = new Map(params.map((p) => [p.canonical, p]));
+  const changed: string[] = [];
+  for (const prior of priorReports) {
+    for (const pp of prior.params) {
+      const cur = byName.get(pp.canonical);
+      if (!cur) continue;
+      if (cur.value === pp.value) continue; // identical → no "changed" question
+      const when = prior.label ? ` since ${prior.label}` : "";
+      changed.push(
+        `My ${cur.canonical} has changed from ${fmt(pp.value, pp.unit)} to ${fmt(cur.value, cur.unit)}${when} — what would you suggest?`,
+      );
+    }
+  }
+  if (changed.length === 0) return [];
+  return [{ group: "about_retesting", questions: changed }];
+}
+
+/**
  * Build grouped, ordered, report-derived questions. Ordered most-important-first
  * so if the user asks only two, they ask the right two.
+ *
+ * NOTE (Session B, Phase 3.3): passing `opts.priorReports` folds the gated,
+ * cross-report "changed since your previous report" questions into the result.
+ * Callers that must keep the FREE single-report set separate should call this
+ * WITHOUT `priorReports` and use `generateComparisonQuestions` for the gated set.
  */
 export function generateReportQuestions(
   params: EngineParam[],

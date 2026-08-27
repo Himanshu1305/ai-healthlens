@@ -12,15 +12,19 @@ import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
+import { LockedSection } from "@/components/LockedSection";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import {
   generateReportQuestions,
+  generateComparisonQuestions,
   type EngineParam,
   type PriorReport,
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { AssistantSection } from "@/components/AssistantSection";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
+import { getUserEntitlements } from "@/lib/plans/current";
+import { entitlementsFor } from "@/lib/entitlements";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
@@ -209,10 +213,24 @@ export default async function ResultsPage({
     refLow: p.refLow,
     refHigh: p.refHigh,
   }));
-  const generatedQuestions = generateReportQuestions(engineParams, { priorReports });
+  // Session B, Phase 3.3: single-report, per-parameter questions are FREE (the
+  // core promise). The cross-report "what changed" questions are comparison-
+  // derived and gated behind Pro.
+  const singleReportQuestions = generateReportQuestions(engineParams);
+  const comparisonQuestions = generateComparisonQuestions(
+    engineParams,
+    priorReports,
+  );
 
   // Bounded assistant is gated on ai_chat consent (authenticated users only).
   const aiChatConsent = user ? await hasAiChatConsent(supabase, user.id) : false;
+
+  // Entitlements — the gating line. Data (values/ranges/flags/critical) is always
+  // visible; only interpretation (the comparison questions here) is gated.
+  const entitlements = user
+    ? await getUserEntitlements(supabase, user.id)
+    : entitlementsFor("free");
+  const g = await getTranslations("gating");
 
   // Related reading — up to 3 articles for non-normal parameters. Carries no
   // user/report identifiers, just article URLs.
@@ -443,16 +461,39 @@ export default async function ResultsPage({
         </section>
       )}
 
-      {/* Agency ending — report-derived questions for the doctor. Grouped and
-          ordered; numbers come from the report data, never from a model. */}
-      {generatedQuestions.length > 0 && (
+      {/* Agency ending — per-parameter, single-report questions. Always FREE
+          (the core promise). Numbers come from the report data, never a model. */}
+      {singleReportQuestions.length > 0 && (
         <div className="mt-10">
           <QuestionGroups
-            groups={generatedQuestions}
+            groups={singleReportQuestions}
             title={t("questionsTitle")}
             intro={t("questionsIntro")}
             testId="doctor-questions"
           />
+        </div>
+      )}
+
+      {/* Comparison-derived, cross-report questions — gated behind Pro. The
+          real questions are absent from the DOM for a free user (LockedSection
+          renders placeholders + an unlock panel instead). */}
+      {comparisonQuestions.length > 0 && (
+        <div className="mt-8">
+          <LockedSection
+            locked={!entitlements.comparisonQuestions}
+            heading={g("questionsHeading")}
+            body={g("questionsBody")}
+            benefits={[g("benefitTrends"), g("benefitPdf")]}
+            ctaLabel={g("cta")}
+            testId="comparison-questions-lock"
+          >
+            <QuestionGroups
+              groups={comparisonQuestions}
+              title={g("questionsHeading")}
+              intro={g("questionsBody")}
+              testId="comparison-questions"
+            />
+          </LockedSection>
         </div>
       )}
 
