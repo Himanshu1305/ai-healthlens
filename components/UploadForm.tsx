@@ -11,7 +11,7 @@ function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))}KB`;
 }
 
-type ErrKind = "type" | "size" | "upload" | null;
+type ErrKind = "type" | "size" | "upload" | "limit" | null;
 
 export function UploadForm() {
   const t = useTranslations("upload");
@@ -47,6 +47,13 @@ export function UploadForm() {
       const body = new FormData();
       body.append("file", file);
       const res = await fetch("/api/reports", { method: "POST", body });
+      if (res.status === 402) {
+        // Report-limit reached (a guest at the free limit, or a race). Show a
+        // calm message pointing to plans — never a generic failure.
+        setErr("limit");
+        setSubmitting(false);
+        return;
+      }
       if (!res.ok) {
         setErr("upload");
         setSubmitting(false);
@@ -67,7 +74,9 @@ export function UploadForm() {
         ? t("errorSize", { size: errDetail })
         : err === "upload"
           ? t("errorUpload")
-          : "";
+          : err === "limit"
+            ? t("errorLimit")
+            : "";
 
   return (
     <div data-testid="upload-form">
@@ -178,6 +187,11 @@ export function UploadForm() {
               >
                 {t("retry")}
               </button>
+            )}
+            {err === "limit" && (
+              <a href="/pricing" className="underline">
+                {t("seePlans")}
+              </a>
             )}
           </p>
         )}

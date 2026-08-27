@@ -4,6 +4,31 @@
     "loading": "Loading…",
     "learnMore": "Learn more"
   },
+  "gating": {
+    "cta": "See plans",
+    "unlockButton": "Unlock with Pro",
+    "safety": "Safety information is never behind a paywall.",
+    "lockedLabel": "Pro feature",
+    "uploadHeading": "You've analysed your 2 free reports",
+    "uploadBody": "Upgrade to keep adding reports and tracking how your results change.",
+    "benefitReports": "Unlimited reports",
+    "benefitTrends": "Trend summary across your reports",
+    "benefitPdf": "Doctor-visit summary PDF",
+    "benefitAssistant": "Grounded results assistant",
+    "benefitFamily": "Family profiles for up to 4 people",
+    "trendHeading": "See what the pattern means",
+    "trendBody": "Pro reads across your reports and explains the trend in plain words.",
+    "questionsHeading": "Cross-report questions for your doctor",
+    "questionsBody": "Pro turns the changes across your reports into questions to ask.",
+    "assistantHeading": "Ask about your results",
+    "assistantBody": "Pro answers grounded questions about your own numbers, in plain words.",
+    "familyHeading": "Add your family",
+    "familyBody": "Pro lets you keep reports for up to 4 people in one place.",
+    "remindersHeading": "Retest reminders",
+    "remindersBody": "Pro reminds you when it may be time to retest, based on your reports.",
+    "pdfHeading": "A summary for your doctor",
+    "pdfBody": "Pro creates a print-ready summary of your flagged values, changes and questions."
+  },
   "nav": {
     "home": "Home",
     "pricing": "Pricing",
@@ -134,7 +159,9 @@
     "retry": "Try again",
     "errorType": "Please upload a PDF, JPEG, or PNG.",
     "errorSize": "That file is {size} — the limit is 15MB.",
-    "errorUpload": "Upload failed — please try again."
+    "errorUpload": "Upload failed — please try again.",
+    "errorLimit": "You've reached your free report limit.",
+    "seePlans": "See plans"
   },
   "processing": {
     "stage1": "Reading your report…",

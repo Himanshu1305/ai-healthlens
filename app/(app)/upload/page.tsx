@@ -3,38 +3,91 @@ import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { UploadForm } from "@/components/UploadForm";
+import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { canUploadReport } from "@/lib/entitlements";
 
 export const metadata: Metadata = {
   title: `Upload your report | ${brand.name}`,
   robots: { index: false, follow: false },
 };
 
+/**
+ * Decide the gated state on the SERVER before the file picker is shown — a user
+ * at the limit should see the upgrade prompt up front, not after selecting and
+ * uploading a file. Only authenticated users are gated here (guests are metered
+ * at POST time and get to try the flow).
+ */
+async function atReportLimit(): Promise<boolean> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return false;
+
+  const service = createServiceClient();
+  const { data: profile } = await service
+    .from("profiles")
+    .select("plan")
+    .eq("id", user.id)
+    .single();
+  const { count } = await service
+    .from("reports")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_id", user.id)
+    .neq("status", "failed");
+
+  return !canUploadReport(profile?.plan ?? "free", count ?? 0);
+}
+
 export default async function UploadPage() {
   const t = await getTranslations("upload");
+  const g = await getTranslations("gating");
+  const gated = await atReportLimit();
+
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink">
         {t("title")}
       </h1>
-      <div className="mt-8">
-        <UploadForm />
-      </div>
-      <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
-        Your name is removed before analysis and the original is deleted within
-        seconds.{" "}
-        <Link href="/privacy-first" className="text-brand hover:underline">
-          See exactly where your data goes
-        </Link>
-        .
-      </p>
-      <p className="mt-2 text-xs text-muted" data-testid="upload-mechanics-link">
-        New to lab reports?{" "}
-        <Link href="/learn/reading-your-report" className="text-brand hover:underline">
-          Learn how to read a blood test report
-        </Link>
-        .
-      </p>
+
+      {gated ? (
+        <div className="mt-8" data-testid="upload-gated">
+          <UpgradePrompt
+            heading={g("uploadHeading")}
+            body={g("uploadBody")}
+            benefits={[g("benefitReports"), g("benefitTrends"), g("benefitPdf")]}
+            ctaLabel={g("cta")}
+            safetyNote={g("safety")}
+          />
+        </div>
+      ) : (
+        <>
+          <div className="mt-8">
+            <UploadForm />
+          </div>
+          <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
+            Your name is removed before analysis and the original is deleted
+            within seconds.{" "}
+            <Link href="/privacy-first" className="text-brand hover:underline">
+              See exactly where your data goes
+            </Link>
+            .
+          </p>
+          <p className="mt-2 text-xs text-muted" data-testid="upload-mechanics-link">
+            New to lab reports?{" "}
+            <Link
+              href="/learn/reading-your-report"
+              className="text-brand hover:underline"
+            >
+              Learn how to read a blood test report
+            </Link>
+            .
+          </p>
+        </>
+      )}
+
       <div className="mt-10">
         <MedicalDisclaimer variant="inline" />
       </div>
