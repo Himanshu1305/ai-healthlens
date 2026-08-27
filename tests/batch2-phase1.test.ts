@@ -54,26 +54,34 @@ describe("batch2 phase1: report-limit bypass logic (pure)", () => {
   });
 
   // --- Negative ---
-  it("plan 'free' is still subject to the report count limit", () => {
+  // Session B changed the commercial model: the free tier is now 2 reports EVER
+  // (was 1/month) and pro is UNLIMITED reports (was 10/month) — "report 3 and
+  // beyond" is what Pro unlocks. Limits are derived from lib/entitlements.ts.
+  it("plan 'free' is still subject to the report count limit (now 2)", () => {
     expect(planBypassesReportLimit("free")).toBe(false);
-    expect(REPORT_LIMITS.free).toBe(1);
-    // The 1st report is allowed; a 2nd within the same month is not.
+    expect(REPORT_LIMITS.free).toBe(2);
+    // The 1st and 2nd reports are allowed; a 3rd is not.
     expect(isWithinReportLimit("free", 0)).toBe(true);
-    expect(isWithinReportLimit("free", 1)).toBe(false);
+    expect(isWithinReportLimit("free", 1)).toBe(true);
+    expect(isWithinReportLimit("free", 2)).toBe(false);
   });
 
-  it("plan 'pro' is limited (does not bypass) but has a higher cap", () => {
-    expect(planBypassesReportLimit("pro")).toBe(false);
+  it("plan 'pro' now bypasses the report count limit (unlimited reports)", () => {
+    expect(planBypassesReportLimit("pro")).toBe(true);
+    expect(REPORT_LIMITS.pro).toBeNull();
     expect(isWithinReportLimit("pro", 9)).toBe(true);
-    expect(isWithinReportLimit("pro", 10)).toBe(false);
+    expect(isWithinReportLimit("pro", 10)).toBe(true);
   });
 
   it("an invalid plan value 'superadmin' is rejected by the constraint and never bypasses", () => {
     // The constraint SQL does NOT permit 'superadmin'.
     expect(SQL).not.toMatch(/'superadmin'/);
-    // And an unknown plan fails closed in code (no bypass, no allowance).
+    // Session B: an unknown plan FAILS CLOSED to *free* entitlements — it never
+    // bypasses the limit, and it is held to the free cap (2 reports ever), never
+    // more. So it may store its first free reports but not exceed the free cap.
     expect(planBypassesReportLimit("superadmin")).toBe(false);
-    expect(isWithinReportLimit("superadmin", 0)).toBe(false);
+    expect(isWithinReportLimit("superadmin", 0)).toBe(true); // free's first report
+    expect(isWithinReportLimit("superadmin", 2)).toBe(false); // held to the free cap
   });
 
   // --- Edge ---
@@ -86,7 +94,8 @@ describe("batch2 phase1: report-limit bypass logic (pure)", () => {
     expect(planBypassesReportLimit(null)).toBe(false);
     expect(planBypassesReportLimit(undefined)).toBe(false);
     expect(isWithinReportLimit(undefined, 0)).toBe(true); // free's first report
-    expect(isWithinReportLimit(undefined, 1)).toBe(false);
+    expect(isWithinReportLimit(undefined, 1)).toBe(true); // free's second report
+    expect(isWithinReportLimit(undefined, 2)).toBe(false); // at the free limit
   });
 });
 

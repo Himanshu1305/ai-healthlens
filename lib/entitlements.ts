@@ -1,0 +1,109 @@
+/**
+ * lib/entitlements.ts — the single source of truth for what each plan unlocks.
+ *
+ * Every gate in the app reads from here. No component may check `plan === 'pro'`
+ * inline — call `entitlementsFor(plan)` (or a helper below) instead, so the
+ * gating line lives in exactly one place.
+ *
+ * The commercial model (Session B):
+ *   - free       — 2 reports EVER; interpretation + tools locked.
+ *   - pro        — unlimited reports; everything unlocked; up to 4 family members.
+ *   - unlimited  — same entitlements as pro (the price differs, not the access).
+ *   - admin      — same as unlimited (internal).
+ *
+ * SAFETY: entitlements NEVER gate a user's own numbers, units, ranges, flags,
+ * trend arrows, or any critical/urgent-care message. Those are always visible.
+ * Only interpretation and tools are gated. See PROJECT_CONTEXT / Session B.
+ *
+ * An UNKNOWN plan value FAILS CLOSED to `free` entitlements — a typo or a future
+ * plan string never accidentally unlocks a paid feature.
+ */
+
+export type Plan = "free" | "pro" | "unlimited" | "admin";
+
+export interface Entitlements {
+  /** Maximum reports the user may EVER store. `null` = unlimited. */
+  maxReports: number | null;
+  /** The cross-report trend summary — "what this pattern means". */
+  trendInsights: boolean;
+  /** Comparison-derived, cross-report doctor questions. */
+  comparisonQuestions: boolean;
+  /** The downloadable/printable doctor-visit summary PDF. */
+  doctorVisitPdf: boolean;
+  /** The grounded results assistant. */
+  assistant: boolean;
+  /** How many family members may be added. `0` = feature not available. */
+  familyMembers: number;
+  /** Retest reminder emails. */
+  retestReminders: boolean;
+}
+
+const FREE_ENTITLEMENTS: Entitlements = {
+  maxReports: 2,
+  trendInsights: false,
+  comparisonQuestions: false,
+  doctorVisitPdf: false,
+  assistant: false,
+  familyMembers: 0,
+  retestReminders: false,
+};
+
+/** pro / unlimited / admin all share the full entitlement set. */
+const PAID_ENTITLEMENTS: Entitlements = {
+  maxReports: null,
+  trendInsights: true,
+  comparisonQuestions: true,
+  doctorVisitPdf: true,
+  assistant: true,
+  familyMembers: 4,
+  retestReminders: true,
+};
+
+const ENTITLEMENTS: Record<Plan, Entitlements> = {
+  free: FREE_ENTITLEMENTS,
+  pro: PAID_ENTITLEMENTS,
+  unlimited: PAID_ENTITLEMENTS,
+  admin: PAID_ENTITLEMENTS,
+};
+
+const KNOWN_PLANS: ReadonlySet<string> = new Set<Plan>([
+  "free",
+  "pro",
+  "unlimited",
+  "admin",
+]);
+
+const PAID_PLANS: ReadonlySet<string> = new Set<Plan>([
+  "pro",
+  "unlimited",
+  "admin",
+]);
+
+/**
+ * The entitlements for a plan. An unknown/null/undefined plan value fails closed
+ * to `free` — it never unlocks a paid feature. Returns a frozen shared object;
+ * callers must not mutate it.
+ */
+export function entitlementsFor(plan: string | null | undefined): Entitlements {
+  const key = plan ?? "free";
+  return KNOWN_PLANS.has(key) ? ENTITLEMENTS[key as Plan] : FREE_ENTITLEMENTS;
+}
+
+/** Is this a paying plan? Fails closed: unknown/null → not paid. */
+export function isPaid(plan: string | null | undefined): boolean {
+  return PAID_PLANS.has(plan ?? "free");
+}
+
+/**
+ * May a user on `plan` who already stores `currentCount` reports upload another?
+ * `null` maxReports (paid) always may. The limit is INCLUSIVE of stored reports:
+ * a free user with 2 reports is AT the limit and may not upload a 3rd.
+ */
+export function canUploadReport(
+  plan: string | null | undefined,
+  currentCount: number,
+): boolean {
+  const max = entitlementsFor(plan).maxReports;
+  if (max === null) return true;
+  return currentCount < max;
+}
