@@ -7,11 +7,13 @@ import {
   addFamilyMember,
   softDeleteFamilyMember,
   validateFamilyMember,
+  canAddFamilyMember,
   type FamilyInput,
 } from "@/lib/family/logic";
+import { getUserEntitlements } from "@/lib/plans/current";
 
 export interface FamilyState {
-  error?: "label" | "minor_consent";
+  error?: "label" | "minor_consent" | "locked" | "cap";
   ok?: boolean;
 }
 
@@ -37,6 +39,19 @@ export async function addMemberAction(
   const currentYear = new Date().getFullYear();
   const v = validateFamilyMember(input, currentYear);
   if (!v.ok) return { error: v.error };
+
+  // Entitlement + cap enforcement (Session B, Phase 5.2). Free (cap 0) can never
+  // add; pro is capped at 4. A block is a clear message, never a crash.
+  const entitlements = await getUserEntitlements(supabase, user.id);
+  if (entitlements.familyMembers <= 0) return { error: "locked" };
+  const { count } = await supabase
+    .from("family_members")
+    .select("id", { count: "exact", head: true })
+    .eq("owner_id", user.id)
+    .is("deleted_at", null);
+  if (!canAddFamilyMember(count ?? 0, entitlements.familyMembers)) {
+    return { error: "cap" };
+  }
 
   await addFamilyMember(supabase, user.id, input, currentYear);
   revalidatePath("/family");

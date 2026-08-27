@@ -12,6 +12,7 @@ import {
   type DeleteState,
 } from "@/app/(app)/settings/actions";
 import type { ConsentPurpose } from "@/lib/consent/write";
+import { UpgradePrompt } from "@/components/UpgradePrompt";
 
 const PURPOSES: ConsentPurpose[] = ["analysis", "longitudinal_storage", "email"];
 
@@ -22,6 +23,7 @@ export function SettingsSections({
   consents,
   reminderEnabled = false,
   aiChatEnabled = false,
+  retestEntitled = true,
 }: {
   displayName: string;
   email: string;
@@ -29,10 +31,12 @@ export function SettingsSections({
   consents: Record<ConsentPurpose, boolean>;
   reminderEnabled?: boolean;
   aiChatEnabled?: boolean;
+  retestEntitled?: boolean;
 }) {
   const t = useTranslations("settings");
   const tr = useTranslations("settingsReminders");
   const ta = useTranslations("settingsAssistant");
+  const g = useTranslations("gating");
   const [profileState, profileAction, profilePending] = useActionState<ProfileState, FormData>(
     updateProfileAction,
     {},
@@ -158,11 +162,20 @@ export function SettingsSections({
         </ul>
       </section>
 
-      {/* Retest reminders — opt-in, gated on email consent */}
+      {/* Retest reminders — a Pro feature, opt-in and also gated on email consent */}
       <section data-testid="reminder-settings">
         <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{tr("title")}</h2>
         <p className="mb-4 text-sm text-muted">{tr("body")}</p>
-        {consents.email ? (
+        {!retestEntitled ? (
+          <div data-testid="reminder-locked">
+            <UpgradePrompt
+              heading={g("remindersHeading")}
+              body={g("remindersBody")}
+              ctaLabel={g("cta")}
+              compact
+            />
+          </div>
+        ) : consents.email ? (
           <form action={setReminderPreferenceAction} className="flex items-center gap-3">
             <input type="hidden" name="enabled" value={reminderEnabled ? "false" : "true"} />
             <span className="text-sm text-ink">{tr("toggleLabel")}</span>

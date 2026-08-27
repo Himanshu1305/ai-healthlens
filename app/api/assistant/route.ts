@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
+import { getUserEntitlements, getUserPlan } from "@/lib/plans/current";
+import { effectivePlanLabel } from "@/lib/upload/gate";
 import { loadAssistantContext } from "@/lib/ai/assistant-context";
 import {
   runAssistant,
@@ -24,7 +26,19 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "unauthorized" }, { status: 401 });
   }
 
-  // Gate: authenticated users with ai_chat consent only.
+  // Gate 1 (Session B): the assistant is a Pro feature. Check the ENTITLEMENT
+  // BEFORE anything else — a free user must get a 402 with NO model call.
+  const entitlements = await getUserEntitlements(supabase, user.id);
+  if (!entitlements.assistant) {
+    const plan = await getUserPlan(supabase, user.id);
+    return NextResponse.json(
+      { error: "assistant_locked", plan: effectivePlanLabel(plan) },
+      { status: 402 },
+    );
+  }
+
+  // Gate 2: ai_chat consent applies ON TOP of the entitlement — being paid does
+  // NOT bypass consent. Still no model call without consent.
   const consent = await hasAiChatConsent(supabase, user.id);
   if (!assistantAvailable(consent)) {
     return NextResponse.json({ error: "consent_required" }, { status: 403 });

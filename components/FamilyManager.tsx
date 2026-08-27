@@ -4,7 +4,8 @@ import { useActionState, useEffect, useState } from "react";
 import { TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { CONDITION_ALLOWLIST, conditionLabel } from "@/lib/conditions";
-import { isMinor } from "@/lib/family/logic";
+import { isMinor, canAddFamilyMember } from "@/lib/family/logic";
+import { UpgradePrompt } from "@/components/UpgradePrompt";
 import {
   addMemberAction,
   deleteMemberAction,
@@ -19,14 +20,79 @@ export interface Member {
   known_conditions: string[];
 }
 
+/** A read-only list of members — used on the free/downgrade path (data preserved). */
+function MemberList({
+  members,
+  t,
+  readOnly,
+  confirmId,
+  setConfirmId,
+}: {
+  members: Member[];
+  t: ReturnType<typeof useTranslations>;
+  readOnly: boolean;
+  confirmId: string | null;
+  setConfirmId: (id: string | null) => void;
+}) {
+  return (
+    <ul className="mb-8 space-y-2" data-testid="family-list">
+      {members.map((m) => (
+        <li
+          key={m.id}
+          className="flex items-center justify-between rounded-lg border border-hairline bg-surface p-4"
+        >
+          <span>
+            <span className="block font-medium text-ink">{m.label}</span>
+            {m.year_of_birth && (
+              <span className="text-sm text-muted tabular-nums">
+                {t("yearShort", { year: m.year_of_birth })}
+              </span>
+            )}
+          </span>
+          {readOnly ? null : confirmId === m.id ? (
+            <span className="flex items-center gap-2">
+              <form action={deleteMemberAction}>
+                <input type="hidden" name="id" value={m.id} />
+                <button className="rounded-md bg-status-critical px-3 py-1.5 text-xs font-medium text-white">
+                  {t("confirmYes")}
+                </button>
+              </form>
+              <button
+                type="button"
+                onClick={() => setConfirmId(null)}
+                className="text-xs text-muted hover:text-ink"
+              >
+                {t("confirmNo")}
+              </button>
+            </span>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setConfirmId(m.id)}
+              className="text-sm text-muted hover:text-ink"
+            >
+              {t("remove")}
+            </button>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 export function FamilyManager({
   members,
   currentYear,
+  entitled = true,
+  maxMembers = 4,
 }: {
   members: Member[];
   currentYear: number;
+  entitled?: boolean;
+  maxMembers?: number;
 }) {
   const t = useTranslations("family");
+  const g = useTranslations("gating");
   const [state, action] = useActionState<FamilyState, FormData>(addMemberAction, {});
   const [year, setYear] = useState("");
   const [confirmId, setConfirmId] = useState<string | null>(null);
@@ -36,6 +102,36 @@ export function FamilyManager({
   }, [state.ok]);
 
   const minor = year !== "" && isMinor(Number(year), currentYear);
+  const atCap = !canAddFamilyMember(members.length, maxMembers);
+
+  // Free / downgrade path: NEVER destroy existing data. Show any saved members
+  // read-only, then a calm unlock prompt. No add form, no remove.
+  if (!entitled) {
+    return (
+      <div data-testid="family-gated">
+        {members.length > 0 && (
+          <>
+            <p className="mb-3 text-sm text-muted" data-testid="family-readonly-note">
+              {t("readOnlyNote")}
+            </p>
+            <MemberList
+              members={members}
+              t={t}
+              readOnly
+              confirmId={null}
+              setConfirmId={() => {}}
+            />
+          </>
+        )}
+        <UpgradePrompt
+          heading={g("familyHeading")}
+          body={g("familyBody")}
+          benefits={[g("benefitFamily")]}
+          ctaLabel={g("cta")}
+        />
+      </div>
+    );
+  }
 
   return (
     <div>
@@ -86,8 +182,22 @@ export function FamilyManager({
         </ul>
       )}
 
+      {/* At the 4-member cap: a clear, calm message instead of the add form. */}
+      {atCap ? (
+        <p
+          data-testid="family-cap-note"
+          className="rounded-lg border border-hairline bg-surface p-5 text-sm text-muted"
+        >
+          {t("capNote", { max: maxMembers })}
+        </p>
+      ) : (
       <form action={action} className="space-y-4 rounded-lg border border-hairline bg-surface p-5">
         <h2 className="font-serif text-lg font-semibold text-ink">{t("addTitle")}</h2>
+        {state.error === "cap" && (
+          <p className="text-sm text-status-warn" data-testid="family-cap-error">
+            {t("capError", { max: maxMembers })}
+          </p>
+        )}
 
         <div>
           <label htmlFor="fm-label" className="mb-1 block text-sm font-medium text-ink">
@@ -171,6 +281,7 @@ export function FamilyManager({
           {t("add")}
         </button>
       </form>
+      )}
     </div>
   );
 }

@@ -6,6 +6,19 @@ export function isMinor(yearOfBirth: number, currentYear: number): boolean {
   return currentYear - yearOfBirth < 18;
 }
 
+/**
+ * May a user on a plan whose family cap is `maxMembers` add another member,
+ * given they already have `currentCount`? A cap of 0 (free) can never add.
+ * The gate is INCLUSIVE — at the cap, no more may be added.
+ */
+export function canAddFamilyMember(
+  currentCount: number,
+  maxMembers: number,
+): boolean {
+  if (maxMembers <= 0) return false;
+  return currentCount < maxMembers;
+}
+
 export interface FamilyInput {
   label: string;
   yearOfBirth?: number | null;

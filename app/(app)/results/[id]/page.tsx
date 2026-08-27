@@ -528,12 +528,26 @@ export default async function ResultsPage({
         </div>
       )}
 
+      {/* Results assistant — a Pro feature. ai_chat consent still applies ON TOP
+          of the entitlement (payment never bypasses consent). Free users see the
+          lock; entitled users see the panel (which itself handles consent). */}
       {user && (
-        <AssistantSection
-          reportId={id}
-          parameters={ordered.map((p) => p.canonical)}
-          available={aiChatConsent}
-        />
+        <div className="mt-10">
+          <LockedSection
+            locked={!entitlements.assistant}
+            heading={g("assistantHeading")}
+            body={g("assistantBody")}
+            benefits={[g("benefitAssistant")]}
+            ctaLabel={g("cta")}
+            testId="assistant-lock"
+          >
+            <AssistantSection
+              reportId={id}
+              parameters={ordered.map((p) => p.canonical)}
+              available={aiChatConsent}
+            />
+          </LockedSection>
+        </div>
       )}
 
       <div className="mt-10">

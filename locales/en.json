@@ -292,7 +292,10 @@
     "remove": "Remove",
     "confirmYes": "Yes, remove",
     "confirmNo": "Cancel",
-    "yearShort": "b. {year}"
+    "yearShort": "b. {year}",
+    "capNote": "You've added the maximum of {max} family members.",
+    "capError": "You've added the maximum of {max} family members.",
+    "readOnlyNote": "Your saved family members stay here. Upgrade to add or edit them."
   },
   "settings": {
     "title": "Settings",

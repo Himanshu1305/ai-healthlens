@@ -10,6 +10,7 @@
  * Pure: `now` is injected. Intervals are typical guidance only — only a doctor
  * can decide what is right for an individual.
  */
+import { entitlementsFor } from "@/lib/entitlements";
 
 /** Sensible typical retest intervals in MONTHS, by canonical parameter. */
 export const RETEST_INTERVAL_MONTHS: Record<string, number> = {
@@ -68,6 +69,29 @@ export function shouldQueueRetestReminder(input: RetestReminderInput): boolean {
   if (input.remindedReportIds.includes(input.reportId)) return false;
   const interval = getRetestIntervalMonths(input.parameterCanonical);
   return monthsBetween(input.lastReportISO, input.nowISO) >= interval;
+}
+
+/**
+ * Retest reminders are a Pro feature (Session B, Phase 5.3). The reminder JOB
+ * must SKIP free users entirely — never send a paid-feature email to a free
+ * user. This is the plan gate the dispatcher applies before anything else.
+ */
+export function planAllowsRetestReminders(
+  plan: string | null | undefined,
+): boolean {
+  return entitlementsFor(plan).retestReminders;
+}
+
+/**
+ * The full job decision: the plan gate FIRST (free users are skipped), then the
+ * existing consent/interval/idempotency conditions. Use this in the dispatcher
+ * so a free user is never emailed.
+ */
+export function shouldSendRetestReminder(
+  input: RetestReminderInput & { plan: string | null | undefined },
+): boolean {
+  if (!planAllowsRetestReminders(input.plan)) return false;
+  return shouldQueueRetestReminder(input);
 }
 
 /** Calm reminder copy — invites, never alarms. */
