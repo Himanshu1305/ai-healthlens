@@ -32,9 +32,38 @@ export interface Source {
   body: string;
   detail: string;
   year?: string;
+  /**
+   * Content V2 (Phase 5): the full document title. Historically `detail` already
+   * carried the document title/description, so `document` is optional here for
+   * backward compatibility with the ~200 existing Source objects; the renderer
+   * prefers `document` when present and falls back to `detail`. For the NEW
+   * content-V2 citation fields (foodSources / groupRanges / comparedWith / the
+   * purpose sources) a non-empty `document` is REQUIRED and enforced by
+   * verify-content.ts — see the CitationRef note below.
+   */
+  document?: string;
+  /**
+   * Content V2 (Phase 5): a VERIFIED absolute https URL. Present ONLY when the
+   * link has been fetched and confirmed to resolve to the cited document. A
+   * fabricated URL is worse than none — verify-content.ts asserts any url here is
+   * a well-formed absolute https URL, and the citation phase fetches a sample.
+   */
+  url?: string;
 }
 
-/** A citation reference is a named body (+ detail/year). Alias for clarity. */
+/**
+ * A citation reference for Content-V2 authored fields. Structurally it is a
+ * `Source`, but by contract (enforced in verify-content.ts) every CitationRef
+ * used on a foodSources / groupRanges / comparedWith / purpose citation MUST
+ * carry a non-empty `document` (the full document title) and, where a `url` is
+ * given, it MUST be a verified absolute https URL.
+ *
+ * Kept as an alias of `Source` (rather than a stricter standalone interface) so
+ * the existing CitationRef consumers — content/parameters/value-bands.ts and
+ * lib/units.ts, which author `{ body, detail, year }` band/unit sources — keep
+ * compiling unchanged. The document-required guarantee is a verifier contract on
+ * the new fields, not a compile-time constraint on every legacy band source.
+ */
 export type CitationRef = Source;
 
 /**
@@ -158,11 +187,56 @@ export interface ParameterFact {
    * as a draft (banner shows in staging, still suppressed in production).
    */
   reviewed?: boolean;
+
+  // --- Content V2 (Phase 2–6): the "so what?" layer -------------------------
+  /**
+   * Phase 2 — why this matters to the reader (the "so what?" answer). 2–4
+   * sentences: what it DOES in the body, WHY a doctor orders it, and what it
+   * connects to that a person cares about. MUST be distinct from inPlainWords,
+   * answerLede, whatItIs and whyTested (≤3 shared consecutive words each) and
+   * carry ≥1 inline [Body, year] citation. Required — enforced by verify-content.
+   */
+  purpose?: string;
+  /** Phase 2 — one simple, literal analogy. Omit if none is honest. */
+  analogy?: string;
+  /** Phase 3 — mechanism only, never prediction. Omit if not citable. */
+  consequencesHigh?: string;
+  consequencesLow?: string;
+  /** Phase 4 — food sources, India and international. Omit where not meaningful. */
+  foodSources?: FoodSources;
+  /** Phase 6 — age/sex-specific ranges. Omit unless citable. */
+  groupRanges?: GroupRange[];
+  /** Phase 2 — confusable counterpart, e.g. hs-CRP for CRP. */
+  comparedWith?: ComparedWith;
 }
 
 export interface Faq {
   q: string;
   a: string;
+}
+
+// --- Content V2 authored structures (Phase 2–6) -----------------------------
+
+/** Food sources for a nutrient — India and international, each cited (Phase 4). */
+export interface FoodSources {
+  /** Indian foods a reader here recognises, cited to ICMR-NIN IFCT. Foods only. */
+  indian?: { foods: string; source: CitationRef };
+  /** International foods, cited to USDA FoodData Central / EFSA. Foods only. */
+  international?: { foods: string; source: CitationRef };
+}
+
+/** One age/sex/life-stage-specific reference range, cited (Phase 6). */
+export interface GroupRange {
+  group: string; // "Children 1–18", "Pregnancy", "Adults 65+", "Men", "Women"
+  range: string;
+  source: CitationRef;
+}
+
+/** A confusable counterpart page + the plain-language difference, cited (Phase 2). */
+export interface ComparedWith {
+  slug: string; // slug of the counterpart parameter (e.g. "hs-crp" for "CRP")
+  difference: string;
+  source: CitationRef;
 }
 
 /** Fully-expanded page content consumed by the route + tests. */
@@ -215,6 +289,15 @@ export interface ParameterPageContent {
   secondaryKeywords: string[];
   /** Phase 3 — bodies named in the title when one genuinely governs thresholds. */
   sourceInTitle?: { bodies: string[] };
+  // --- Content V2 (Phase 2–6) ------------------------------------------------
+  /** Phase 2 — the "so what?" answer. Always present on a generated page. */
+  purpose: string;
+  analogy?: string;
+  consequencesHigh?: string;
+  consequencesLow?: string;
+  foodSources?: FoodSources;
+  groupRanges?: GroupRange[];
+  comparedWith?: ComparedWith;
 }
 
 export interface PanelDef {

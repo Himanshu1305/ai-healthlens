@@ -23,7 +23,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Urine (Urinalysis): https://aihealthlens.usdvisionai.workers.dev/parameters/panels/urine
 - Hormones: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/hormones
 
-## Parameters (148 pages), by panel
+## Parameters (151 pages), by panel
 ### Complete Blood Count (CBC)
 - Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/hemoglobin
 - RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/rbc
@@ -87,6 +87,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Free T3 (FT3): https://aihealthlens.usdvisionai.workers.dev/parameters/free-t3-ft3
 - Free T4 (FT4): https://aihealthlens.usdvisionai.workers.dev/parameters/free-t4-ft4
 - Anti-TPO Antibody: https://aihealthlens.usdvisionai.workers.dev/parameters/anti-tpo-antibody
+- Thyroglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/thyroglobulin
 - Anti-Thyroglobulin Antibody: https://aihealthlens.usdvisionai.workers.dev/parameters/anti-thyroglobulin-antibody
 - Reverse T3: https://aihealthlens.usdvisionai.workers.dev/parameters/reverse-t3
 ### Diabetes
@@ -178,7 +179,9 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Prolactin: https://aihealthlens.usdvisionai.workers.dev/parameters/prolactin
 - Cortisol: https://aihealthlens.usdvisionai.workers.dev/parameters/cortisol
 - DHEA-S: https://aihealthlens.usdvisionai.workers.dev/parameters/dhea-s
+- PSA: https://aihealthlens.usdvisionai.workers.dev/parameters/psa
 - AMH: https://aihealthlens.usdvisionai.workers.dev/parameters/amh
+- Beta-hCG: https://aihealthlens.usdvisionai.workers.dev/parameters/beta-hcg
 - SHBG: https://aihealthlens.usdvisionai.workers.dev/parameters/shbg
 - 17-OH Progesterone: https://aihealthlens.usdvisionai.workers.dev/parameters/17-oh-progesterone
 - Aldosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/aldosterone

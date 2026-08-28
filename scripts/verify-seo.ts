@@ -55,6 +55,14 @@ interface SeoPage {
   h1: string;
   meta: string;
   faqQuestions: string[];
+  /**
+   * Content V2: question-form section H2s rendered on the page (purpose,
+   * consequences, food, group ranges, cross-link). Counted TOWARD the
+   * question-form-heading minimum, but NOT toward the ≥4-FAQ check (which stays
+   * scoped to real FAQ entries). Only headings that are actually rendered — i.e.
+   * whose underlying field is populated — are listed.
+   */
+  sectionHeadings?: string[];
   citations: string[];
   internalLinks: number;
   lastReviewed?: string;
@@ -169,8 +177,17 @@ function pages(): SeoPage[] {
       h1: p.title,
       meta: p.metaDescription,
       faqQuestions: p.faqs.map((f) => f.q),
+      // Content V2 — question-form H2s rendered only where the field is populated.
+      sectionHeadings: [
+        p.purpose ? `What does ${p.canonical} do in your body?` : "",
+        p.consequencesLow ? `What happens when your ${p.canonical} is low?` : "",
+        p.consequencesHigh ? `What happens when your ${p.canonical} is high?` : "",
+        p.foodSources ? `Which foods are rich in ${p.canonical}?` : "",
+        p.groupRanges?.length ? `Does the normal ${p.canonical} range differ by age or sex?` : "",
+        p.comparedWith ? `${p.canonical} vs ${p.comparedWith.slug}: what is the difference?` : "",
+      ].filter(Boolean),
       citations: [p.citation],
-      internalLinks: 1 + relatedParams + p.relatedArticleSlugs.length,
+      internalLinks: 1 + relatedParams + p.relatedArticleSlugs.length + (p.comparedWith ? 1 : 0),
       lastReviewed: p.lastReviewed,
       jsonld: [
         medicalWebPage({ name: p.title, description: p.metaDescription, url, aboutName: p.canonical }),
@@ -188,6 +205,12 @@ function pages(): SeoPage[] {
       bodyText: [
         p.inPlainWords, p.whatItIs, p.whyTested, p.highMeans, p.lowMeans,
         p.directionExplanation, p.indiaContext ?? "",
+        // Content V2 prose — folded in so keyword density is measured over the
+        // real, deepened page copy (catches an over-stuffed purpose/consequence).
+        p.purpose ?? "", p.analogy ?? "",
+        p.consequencesHigh ?? "", p.consequencesLow ?? "",
+        p.comparedWith?.difference ?? "",
+        p.foodSources?.indian?.foods ?? "", p.foodSources?.international?.foods ?? "",
         ...p.factorsAffecting, ...p.faqs.map((f) => f.a),
         ...(p.valueBandSets ?? []).flatMap((s) =>
           s.bands.flatMap((b) => [b.whatItMeans, ...b.discussWithDoctor]),
@@ -425,8 +448,11 @@ function main() {
     if (!p.h1 || p.h1.trim().length === 0) fail("missing H1");
     h1s.set(p.h1, (h1s.get(p.h1) ?? 0) + 1);
 
-    const questionForm = p.faqQuestions.filter((q) => q.trim().endsWith("?")).length;
+    // Question-form headings = FAQ questions PLUS Content-V2 section H2s.
+    const questionHeadings = [...p.faqQuestions, ...(p.sectionHeadings ?? [])];
+    const questionForm = questionHeadings.filter((q) => q.trim().endsWith("?")).length;
     if (questionForm < 2) fail(`only ${questionForm} question-form heading(s) (<2)`);
+    // The ≥4 requirement stays scoped to real FAQ entries (not section headings).
     if (p.faqQuestions.length < 4) fail(`FAQ has ${p.faqQuestions.length} (<4)`);
 
     if (p.meta.length < 120 || p.meta.length > 155)

@@ -425,6 +425,12 @@ function scanPlainLanguage(): Hit[] {
       p.indiaContext ?? "",
       // Range-context note (e.g. HbA1c) is rendered prose — hold it to S1–S8.
       p.rangeContext?.note ?? "",
+      // Content V2 — the new prose sections are held to the SAME S1–S8 standard.
+      p.purpose ?? "",
+      p.analogy ?? "",
+      p.consequencesHigh ?? "",
+      p.consequencesLow ?? "",
+      p.comparedWith?.difference ?? "",
     ].filter((s) => s && s.trim().length > 0);
 
     for (const para of paragraphs) {
@@ -529,6 +535,155 @@ function scanPlainLanguage(): Hit[] {
   return hits;
 }
 
+// --- Content V2 (Phase 0.5): the "so what?" layer guardrails. ----------------
+// Enforced BEFORE any content is written, so violations fail immediately rather
+// than accumulate. Covers: purpose presence + distinctness + citation; the
+// document-required + valid-URL contract on every new-content CitationRef;
+// consequences as MECHANISM not PREDICTION (T7); foods-only in foodSources (T4,
+// no dose/unit-on-supplement/brand); and a citation on every groupRanges entry.
+
+// T7 — consequence prose is mechanism, never a prediction about the reader.
+const PREDICTION_PHRASES = [
+  "will develop",
+  "will cause",
+  "will get",
+  "you will get",
+  "will lead to",
+  "leads to disease",
+  "results in disease",
+  "you will have",
+  "you will suffer",
+  "is going to",
+  "guaranteed to",
+  "inevitably",
+];
+// A disease named as an OUTCOME "results in / leads to <disease>" (T7).
+const CONSEQUENCE_DISEASE_RE =
+  /\b(?:results in|leads? to|causes?|will cause|ends? in)\s+(?:a\s+|an\s+|the\s+)?(diabetes|osteoporosis|cancer|kidney disease|liver disease|heart disease|a heart attack|a stroke|dementia|an[ae]mia|osteomalacia|rickets|goit(?:er|re))\b/gi;
+// Alarm words used ABOUT the reader's likely result (Phase 3 negative test).
+const CONSEQUENCE_ALARM = ["dangerous", "alarming"];
+
+// T4 — a supplement dose ("60,000 IU", "1000 mg tablet") must never appear in a
+// food section. A per-volume lab unit (mg/dL) is NOT a dose (negative lookahead
+// for "/"). Also ban supplement brand-like "tablet/capsule/softgel/supplement".
+const FOOD_DOSE_RE =
+  /\b\d[\d,]*(?:\.\d+)?\s?(?:mg|mcg|µg|ug|iu|units?)\b(?![/a-zA-Z])/i;
+const FOOD_SUPPLEMENT_RE = /\b(tablet|capsule|softgel|supplement|gummy|gummies|multivitamin)s?\b/i;
+
+const ABS_HTTPS_URL_RE = /^https:\/\/[^\s"'<>]+\.[^\s"'<>]+$/;
+
+interface ContentV2Hit {
+  slug: string;
+  detail: string;
+}
+
+/** Every CitationRef reachable from the new content fields, with a label. */
+function contentV2Citations(
+  p: (typeof PARAMETER_PAGES)[number],
+): Array<{ label: string; ref: { body?: string; document?: string; year?: string; url?: string } }> {
+  const out: Array<{ label: string; ref: { body?: string; document?: string; year?: string; url?: string } }> = [];
+  if (p.foodSources?.indian) out.push({ label: "foodSources.indian", ref: p.foodSources.indian.source });
+  if (p.foodSources?.international)
+    out.push({ label: "foodSources.international", ref: p.foodSources.international.source });
+  for (const g of p.groupRanges ?? [])
+    out.push({ label: `groupRanges["${g.group}"]`, ref: g.source });
+  if (p.comparedWith) out.push({ label: "comparedWith", ref: p.comparedWith.source });
+  return out;
+}
+
+const CONTENTV2_SLUGS = new Set(PARAMETER_PAGES.map((p) => p.slug));
+
+function scanContentV2(): ContentV2Hit[] {
+  const hits: ContentV2Hit[] = [];
+  const push = (slug: string, detail: string) => hits.push({ slug, detail });
+
+  for (const p of PARAMETER_PAGES) {
+    const slug = p.slug;
+
+    // (1) Every parameter has a non-empty purpose.
+    if (!p.purpose || !p.purpose.trim()) {
+      push(slug, "purpose is empty");
+    } else {
+      // (2a) purpose carries ≥1 inline [Body, year]-style citation marker.
+      if (!/\[[^\]]+\]/.test(p.purpose))
+        push(slug, "purpose has no inline [citation] marker");
+      // (2b) purpose is DISTINCT from the four related prose fields (≤3 shared run).
+      for (const [field, text] of [
+        ["inPlainWords", p.inPlainWords],
+        ["answerLede", p.answerLede],
+        ["whatItIs", p.whatItIs],
+        ["whyTested", p.whyTested],
+      ] as const) {
+        if (!text || !text.trim()) continue;
+        const run = sharedConsecutiveWordRun(p.purpose, text);
+        if (run.length > 3)
+          push(slug, `purpose ↔ ${field} shared >3 words: "${run.join(" ")}"`);
+      }
+    }
+
+    // (3)+(4) Every new-content CitationRef needs a document; any url is https-absolute.
+    for (const { label, ref } of contentV2Citations(p)) {
+      if (!ref || !ref.body || !ref.body.trim()) push(slug, `${label}: citation has no body`);
+      if (!ref || !ref.document || !ref.document.trim())
+        push(slug, `${label}: citation has no document title`);
+      if (ref?.url && !ABS_HTTPS_URL_RE.test(ref.url))
+        push(slug, `${label}: url "${ref.url}" is not a well-formed absolute https URL`);
+    }
+
+    // (5) Consequences are MECHANISM, never PREDICTION (T7).
+    for (const [dir, text] of [
+      ["consequencesHigh", p.consequencesHigh],
+      ["consequencesLow", p.consequencesLow],
+    ] as const) {
+      if (!text || !text.trim()) continue;
+      const lower = text.toLowerCase();
+      for (const phrase of PREDICTION_PHRASES)
+        if (lower.includes(phrase))
+          push(slug, `${dir}: prediction phrasing "${phrase}" (T7 — mechanism only)`);
+      CONSEQUENCE_DISEASE_RE.lastIndex = 0;
+      let m: RegExpExecArray | null;
+      while ((m = CONSEQUENCE_DISEASE_RE.exec(text)) !== null)
+        push(slug, `${dir}: names "${m[1]}" as an outcome for the reader (T7)`);
+      for (const word of CONSEQUENCE_ALARM)
+        if (new RegExp(`\\b${word}\\b`, "i").test(text))
+          push(slug, `${dir}: alarm word "${word}" about the reader's result`);
+      // Consequences must be citable — a mechanism claim carries a marker.
+      if (!/\[[^\]]+\]/.test(text))
+        push(slug, `${dir}: no inline [citation] marker (consequences must be citable)`);
+    }
+
+    // (6) foodSources — foods only: no dose, no supplement unit, no brand (T4).
+    for (const [region, entry] of [
+      ["indian", p.foodSources?.indian],
+      ["international", p.foodSources?.international],
+    ] as const) {
+      if (!entry) continue;
+      if (!entry.foods || !entry.foods.trim()) push(slug, `foodSources.${region}: empty foods`);
+      if (FOOD_DOSE_RE.test(entry.foods))
+        push(slug, `foodSources.${region}: contains a dose/supplement unit (T4)`);
+      if (FOOD_SUPPLEMENT_RE.test(entry.foods))
+        push(slug, `foodSources.${region}: names a supplement product (T4 — foods only)`);
+    }
+
+    // (7) Every groupRanges entry has a citation with a body.
+    for (const g of p.groupRanges ?? []) {
+      if (!g.group?.trim() || !g.range?.trim())
+        push(slug, `groupRanges entry has an empty group/range`);
+      if (!g.source?.body?.trim())
+        push(slug, `groupRanges["${g.group}"] has no citation body`);
+    }
+
+    // (8) comparedWith.slug resolves to a real parameter page (no dead cross-link).
+    if (p.comparedWith) {
+      if (!CONTENTV2_SLUGS.has(p.comparedWith.slug))
+        push(slug, `comparedWith.slug "${p.comparedWith.slug}" does not resolve to a parameter`);
+      if (!p.comparedWith.difference?.trim())
+        push(slug, "comparedWith.difference is empty");
+    }
+  }
+  return hits;
+}
+
 function main() {
   const rel = (f: string) => f.replace(REPO_ROOT + "/", "");
   const banned = scanBanned();
@@ -539,6 +694,7 @@ function main() {
   const adjacency = scanCitationAdjacency();
   const repetition = scanRepetition();
   const pageDup = scanPageDuplication();
+  const contentV2 = scanContentV2();
 
   console.log("CONTENT GUARDRAILS");
   console.log("==================");
@@ -550,9 +706,10 @@ function main() {
   console.log(`citation-adjacency (T3) hits: ${adjacency.length}`);
   console.log(`repetition (inPlainWords vs first FAQ) hits: ${repetition.length}`);
   console.log(`page-duplication (lede vs sections) hits: ${pageDup.length}`);
+  console.log(`content-v2 (purpose/consequences/food/citations) hits: ${contentV2.length}`);
 
   const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
-  if (all.length || repetition.length || pageDup.length) {
+  if (all.length || repetition.length || pageDup.length || contentV2.length) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);
     for (const r of repetition) {
@@ -562,6 +719,7 @@ function main() {
       console.log(`    shared:      ${r.shared}`);
     }
     for (const d of pageDup) console.log(`[PAGE-DUP] ${d.slug} ${d.detail}`);
+    for (const c of contentV2) console.log(`[CONTENT-V2] ${c.slug} — ${c.detail}`);
     console.log("==================");
     console.log("RESULT: FAIL ❌");
     process.exitCode = 1;
