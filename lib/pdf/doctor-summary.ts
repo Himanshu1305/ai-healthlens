@@ -16,6 +16,11 @@
  * (S-4). The footer carries the same disclaimer as the results page (S-6).
  */
 import { brand } from "@/lib/brand";
+import {
+  buildReportSummary,
+  type ReportSummary,
+  type SynthParam,
+} from "@/lib/results/synthesis";
 
 export interface DoctorSummaryParam {
   name: string;
@@ -58,6 +63,11 @@ export interface DoctorSummaryData {
   questionGroups: DoctorSummaryQuestionGroup[];
   /** The date the document was generated (footer). */
   generatedOn: string;
+  /**
+   * The report-level summary (Phase 8.1) — the most useful thing to hand a
+   * doctor. Deterministic (Part A/B/C, cited), same source as the results page.
+   */
+  summary: ReportSummary;
 }
 
 const ESCALATION = "Worth discussing with your doctor.";
@@ -150,6 +160,27 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   ]
     .filter(Boolean)
     .join(" · ");
+
+  // Section 0 — the report-level reading (Phase 8.1). The most useful thing to
+  // hand a doctor: what stands out, what is read together (cited), what is steady.
+  const s = data.summary;
+  const showStandOut = s.partA.length > 0;
+  const section0 = s.hasContent
+    ? `<section>
+      <h2>Reading of your report</h2>
+      ${
+        showStandOut
+          ? `<p><strong>What stands out</strong></p><ul>${s.partA.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`
+          : ""
+      }
+      ${
+        s.partB.length > 0
+          ? `<p><strong>What is read together</strong></p><ul>${s.partB.map((b) => `<li>${esc(b.text)}</li>`).join("")}</ul>`
+          : ""
+      }
+      ${s.partC.trim() ? `<p>${esc(s.partC)}</p>` : ""}
+    </section>`
+    : "";
 
   // Section 1 — Values needing discussion (flagged only).
   const section1 =
@@ -268,6 +299,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     <div class="meta">${headerMeta}</div>
   </header>
 
+  ${section0}
   ${section1}
   ${section2}
   ${section3}
@@ -329,12 +361,23 @@ export function buildDoctorSummaryData(input: {
     });
   }
 
+  // Deterministic report summary (Phase 8.1) — same builder as the results page.
+  const synthParams: SynthParam[] = input.params.map((p) => ({
+    canonical: p.canonical,
+    value: p.value,
+    unit: p.unit,
+    flag: p.flag,
+    refLow: p.hasRange ? p.refLow : null,
+    refHigh: p.hasRange ? p.refHigh : null,
+  }));
+
   return {
     reportDate: input.reportDate,
     uploadDate: input.uploadDate,
     labName: input.labName,
     personName: input.personName,
     generatedOn: input.generatedOn,
+    summary: buildReportSummary(synthParams),
     params: input.params.map((p) => ({
       name: p.canonical,
       value: p.value,
