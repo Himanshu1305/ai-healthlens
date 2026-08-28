@@ -41,7 +41,7 @@ export const PRIVACY_META =
   "We read your lab report on our own server and send only anonymous numbers to the AI. See exactly where your data goes, and why it beats ChatGPT.";
 
 export const PRIVACY_LEDE =
-  "We read your report on our own server, remove your identity before anything is explained, and delete the original within seconds. Only anonymous numbers are sent over the internet to the AI, under business terms that prohibit training on your data — here is exactly how, step by step.";
+  "How we read your lab report depends on what you upload. A PDF is read on our own server. A photo is sent to Google's Gemini to read the numbers off the page, then deleted. Either way, your identity is removed before anything is explained, and only anonymous numbers are used for the analysis — here is exactly how, step by step.";
 
 export const DATA_FLOW: DataFlowStep[] = [
   {
@@ -51,13 +51,13 @@ export const DATA_FLOW: DataFlowStep[] = [
   },
   {
     n: 2,
-    title: "Reading",
-    body: "Your report's text is extracted on our own server, with no third-party reading service involved. This is what turns the PDF into machine-readable values — and it means the document itself, with the name and contact details printed on it, is never sent to an outside reader.",
+    title: "Reading — this depends on what you uploaded",
+    body: "If you upload a PDF, its text is read on our own server, with no outside reading service. The document itself, with the name and contact details printed on it, is never sent to anyone. If you upload a photo, a PDF has no text layer to read, so the image is sent to Google's Gemini to read the numbers off the page. It goes under a business API whose terms prohibit training on the content, it is used only to transcribe the values, and the identifying details on it are removed before any of your results are explained.",
   },
   {
     n: 3,
     title: "Deletion of the original",
-    body: "The original file is deleted within seconds of extraction, unless you have explicitly opted into the encrypted vault to keep it.",
+    body: "The original file — a PDF or a photo — is deleted within seconds of being read, unless you have explicitly opted into the encrypted vault to keep it.",
   },
   {
     n: 4,
@@ -171,7 +171,11 @@ export const PROMISES: string[] = [
 export const PRIVACY_FAQS: Faq[] = [
   {
     q: "Does my report go to the internet?",
-    a: "The anonymous numbers do. Your report's text is read on our own server, with no outside reading service, so the document itself is never sent to a third party. Then only an age band, sex and the values with their ranges are sent over an encrypted connection to Google Gemini to be explained.",
+    a: "It depends on what you upload. A PDF is read on our own server, so the document itself is never sent to a third party. A photo has no text layer, so the image is sent to Google Gemini to read the numbers off it, then deleted. In both cases, only an age band, sex and the values with their ranges are used for the explanation — your name and contact details are never part of the analysis.",
+  },
+  {
+    q: "What happens if I photograph my report instead of uploading a PDF?",
+    a: "A photo has no text to read on our own server, so the image is sent to Google Gemini under a business API that prohibits training on it, solely to transcribe the numbers. That photo is deleted immediately afterwards, and your name and other identifying details are removed before any of your results are explained. It is a strong position — but it is a different path from a PDF, and we would rather tell you than hide it.",
   },
   {
     q: "Can your staff read my results?",

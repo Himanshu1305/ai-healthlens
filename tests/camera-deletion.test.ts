@@ -4,7 +4,7 @@
  * orphan audit (Phase 6.2 negative: the existing cascade still leaves zero
  * personal-data orphans).
  */
-import { describe, it, expect, beforeAll, afterAll } from "vitest";
+import { describe, it, expect, beforeAll } from "vitest";
 import { createClient as createSb, type SupabaseClient } from "@supabase/supabase-js";
 import { canDeleteReport, deleteReport } from "@/lib/settings/reports";
 import {
