@@ -682,6 +682,51 @@ _Session A — payments, subscriptions, invoicing, emails (2026-08-27):_
     cancelled subscription is downgraded ONLY after
     `subscription_current_period_end`. Data is NEVER deleted on downgrade.
 
+_DB migration — free staging → paid production Supabase (2026-08-28):_
+
+94. **Production Supabase is now the PAID project `ayoqespnnkoqkxdahihv`**
+    (`https://ayoqespnnkoqkxdahihv.supabase.co`, region ap-south-1). The old FREE
+    project `cpgopirrlqivkbtyupkl` (`staging-ai-healthlens`) is **retained as the
+    rollback** and must NOT be deleted/paused/modified until the new one has run
+    cleanly for some days. Rollback tag: `pre-dbmigrate`. Reverting = point env
+    back at the free ref + re-set the 3 Supabase Worker secrets + redeploy. This
+    was a **SCHEMA-ONLY, fresh-start** migration — no users/reports/rows copied
+    (auth ids don't transfer; encrypted fields need the matching
+    `FIELD_ENCRYPTION_KEY`, which was kept identical). All 16 migrations + the 5
+    post-migration `scripts/*.sql` were applied; dictionary seeded (154 params /
+    **630** synonyms — 630 is the current `DICTIONARY_SEED` truth; the free
+    project's 647 was a stale earlier-code figure); `lifetime_seats` founding +
+    3 `invoice_counters` series present; `verify:rls` 7/7 against the new project.
+    **Proven end-to-end live:** a real PDF POSTed to production `/api/reports`
+    reached `status=complete` with 11 params + 1 analysis, correct frozen flags
+    (LDL 148 → high); test row cleaned up (0 reports — clean start preserved).
+95. **Everything that points at Supabase (the migration inventory).** So a future
+    move is not archaeology: (1) `wrangler.toml [vars] NEXT_PUBLIC_SUPABASE_URL`;
+    (2–5) Worker secrets `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`,
+    `SUPABASE_URL`, `SUPABASE_DB_URL` (via `wrangler secret put`); (6) local
+    `.dev.vars` (gitignored); (7) Edge Function secrets (`supabase secrets set` —
+    NOT `SUPABASE_*`, those are auto-injected); (8) DB webhook `private.pipeline_config`
+    row (edge function URL + `INTERNAL_API_SECRET`); (9) Storage `intake` bucket +
+    policies (`scripts/create-buckets.ts`); (10) Auth URL config (Site URL +
+    redirect allow-list); (11) Auth custom SMTP (Resend); (12) parameter dictionary
+    (`scripts/seed-dictionary.ts`); (13) `lifetime_seats` seed (migration 0012);
+    (14) `invoice_counters` seeds (0014/0016); (15) Realtime — `reports` added to
+    the `supabase_realtime` publication (+ `replica identity full`); (16) scheduled
+    jobs — **none are actually cron'd** (downgrade sweep + retest reminders are
+    manual `tsx` scripts, no project ref); (17) Razorpay dashboard webhook →
+    points at `readmyreport.com`, not Supabase (no change); (18) PITR — paid-tier,
+    off by default (**founder must enable**); `package.json deploy:edge` + the
+    Supabase CLI linked-project also carried the ref.
+96. **Auth config on the new project (founder dashboard — pending).** Site URL must
+    be `https://readmyreport.com` (the free project's `localhost` Site URL is a live
+    bug — reset/confirm links resolve to localhost). Redirect allow-list:
+    `https://readmyreport.com/**`, `https://www.readmyreport.com/**`,
+    `https://aihealthlens.usdvisionai.workers.dev/**`, `http://localhost:3000/**`.
+    Custom SMTP → Resend: host `smtp.resend.com`, port 465, user `resend`, pass =
+    Resend API key, sender `hello@readmyreport.com`, name `ReadMyReport`. SMTP
+    changes the SENDER only — Supabase's own email TEMPLATES still supply content
+    (branding them is separate, under Authentication → Email Templates).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -916,6 +961,26 @@ _Session A — payments, subscriptions, invoicing, emails (2026-08-27):_
     rolled-back callback (a failing assertion would be swallowed by the rollback).
     Genuine-concurrency and cap tests that must commit use a DISPOSABLE series/row
     they delete afterwards. (2026-08-27.)
+34. **The `SUPABASE_` secret prefix is RESERVED on Edge Functions.** `supabase
+    secrets set SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=…` errors — the platform
+    auto-injects both (plus `SUPABASE_ANON_KEY`, `SUPABASE_DB_URL`, `SUPABASE_JWKS`,
+    …) into every function. Set ONLY the non-reserved secrets (`GEMINI_API_KEY`,
+    `INTERNAL_API_SECRET`, `FIELD_ENCRYPTION_KEY`, `RESEND_API_KEY`,
+    `NEXT_PUBLIC_APP_URL`). Worker (Cloudflare) secrets are the opposite — there you
+    DO set `SUPABASE_URL`/`SUPABASE_SERVICE_ROLE_KEY`/`SUPABASE_DB_URL` yourself.
+    (2026-08-28, DB migration.)
+35. **Live-DB tests must not hardcode project-specific data.** `tests/batch2-phase1.
+    test.ts` pins the old founder id `9780446f-…` and asserts `plan='unlimited'`;
+    on the fresh-start paid project (0 profiles) all 3 live-DB assertions fail while
+    every pure-logic assertion passes. A `describe.runIf(hasDb)` block that presumes
+    seeded rows breaks the moment the DB changes. Fix after the founder re-registers:
+    update `FOUNDER_ID` to the new id (or make the block self-contained with a
+    throwaway user like `verify-rls`). Logged in Open items. (2026-08-28.)
+36. **Prove the pipeline webhook FIRES — never assume.** After a DB move, inserting
+    a `status='queued'` report and watching `net._http_response` (pg_net) return 200
+    + the row advance past `queued` is the honest check. A misconfigured
+    `private.pipeline_config` (wrong project URL) or a missing `pg_net` extension
+    leaves reports stuck at `queued` forever, silently. (2026-08-28.)
 
 ## Runbook
 
@@ -998,18 +1063,18 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 | `tsx scripts/gen-day9-fixtures.ts` | regenerate the multi-page/Devanagari test PDFs |
 
 - **Deploy:** `npm run deploy:edge` (= `node scripts/build-edge-function.mjs &&
-  supabase functions deploy process-report --project-ref cpgopirrlqivkbtyupkl
+  supabase functions deploy process-report --project-ref ayoqespnnkoqkxdahihv
   --no-verify-jwt`). Always rebuild the bundle before deploying — it is a
-  generated artifact.
+  generated artifact. (Old free project ref was `cpgopirrlqivkbtyupkl`.)
 - **Edge Function secrets** (set via `supabase secrets set … --project-ref
-  cpgopirrlqivkbtyupkl`, never printed): `GEMINI_API_KEY`, `INTERNAL_API_SECRET`,
+  ayoqespnnkoqkxdahihv`, never printed): `GEMINI_API_KEY`, `INTERNAL_API_SECRET`,
   `FIELD_ENCRYPTION_KEY`, `RESEND_API_KEY`, `NEXT_PUBLIC_APP_URL`. `SUPABASE_URL`
   and `SUPABASE_SERVICE_ROLE_KEY` are auto-injected by the platform (the
   `SUPABASE_` prefix is reserved and cannot be set manually).
 - **DB webhook config (one-time):** the trigger reads the Edge Function URL +
   shared secret from `private.pipeline_config`. Set it (secret not committed):
   `insert into private.pipeline_config (id, edge_function_url, internal_secret)
-  values (1, 'https://cpgopirrlqivkbtyupkl.supabase.co/functions/v1/process-report',
+  values (1, 'https://ayoqespnnkoqkxdahihv.supabase.co/functions/v1/process-report',
   '<INTERNAL_API_SECRET>') on conflict (id) do update set …;`
 - **Re-trigger a stuck report:** `POST /api/reports/process` with the
   `x-internal-secret` header (resets to queued + calls the function), OR reset in
