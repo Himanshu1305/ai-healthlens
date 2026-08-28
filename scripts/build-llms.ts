@@ -24,7 +24,7 @@ function build(): string {
   L.push("");
   L.push("## Allowed");
   L.push(
-    "All public content: /, /learn/*, /parameters/*, /parameters/panels/*, /pregnancy/*, /privacy-first, /how-it-works, /pricing, /security, /legal/*",
+    "All public content: /, /learn/*, /parameters/*, /parameters/panels/*, /pregnancy/*, /glossary, /compare, /privacy-first, /how-it-works, /pricing, /security, /legal/*",
   );
   L.push("");
   L.push("## Privacy (honest summary)");
@@ -80,6 +80,8 @@ function build(): string {
   L.push("## Key pages");
   for (const [label, path] of [
     ["Analyse a lab report online (free)", "/analyze"],
+    ["Lab report glossary (plain-language medical terms)", "/glossary"],
+    ["Free vs Pro comparison", "/compare"],
     ["Privacy & why not just use ChatGPT", "/privacy-first"],
     ["How it works", "/how-it-works"],
     ["All parameters", "/parameters"],

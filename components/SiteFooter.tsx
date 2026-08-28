@@ -27,6 +27,7 @@ export async function SiteFooter() {
     { href: "/parameters", label: t("linkParameters") },
     { href: "/parameters/panels/cbc", label: t("linkPanels") },
     { href: "/learn/reading-your-report", label: t("linkReadingReport") },
+    { href: "/glossary", label: t("linkGlossary") },
     { href: "/pregnancy", label: t("linkPregnancy") },
     { href: "/privacy-first", label: t("linkPrivacyFirst") },
   ];

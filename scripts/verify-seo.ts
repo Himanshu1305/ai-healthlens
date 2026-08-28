@@ -30,6 +30,7 @@ import {
   PRIVACY_META,
   PRIVACY_FAQS,
 } from "@/content/privacy/privacy-first";
+import { GLOSSARY, GLOSSARY_PAGE, glossaryFaqs } from "@/content/glossary/data";
 import {
   ALL_MECHANICS_PAGES,
   REPORT_MECHANICS_PAGES,
@@ -377,6 +378,40 @@ function pages(): SeoPage[] {
         ...f.faqs.map((x) => x.a),
       ].join(" "),
       enforceDensity: true,
+    });
+  }
+
+  // Glossary (Synthesis session): indexed reference page — full checks.
+  {
+    const url = `${BASE}/glossary`;
+    out.push({
+      url,
+      kind: "glossary",
+      h1: GLOSSARY_PAGE.h1,
+      titleTag: GLOSSARY_PAGE.title,
+      meta: GLOSSARY_PAGE.metaDescription,
+      // Each glossary term is a question-form H2 AND a FAQ entry.
+      faqQuestions: GLOSSARY.map((e) => e.question),
+      citations: GLOSSARY.map((e) => e.source?.body ?? "").filter(Boolean),
+      internalLinks: 4, // related nav: parameters, reading-your-report, pregnancy, how-it-works
+      lastReviewed: GLOSSARY_PAGE.lastReviewed,
+      jsonld: [
+        medicalWebPage({
+          name: GLOSSARY_PAGE.h1,
+          description: GLOSSARY_PAGE.metaDescription,
+          url,
+          aboutName: "Lab report terms",
+          lastReviewed: GLOSSARY_PAGE.lastReviewed,
+        }),
+        faqPage(glossaryFaqs()),
+        bc([{ name: "Home", url: `${BASE}/` }, { name: "Glossary", url }]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: true,
+      primaryKeyword: GLOSSARY_PAGE.primaryKeyword,
+      opening: GLOSSARY_PAGE.intro,
+      keywordTokens: significantTokens(GLOSSARY_PAGE.primaryKeyword),
     });
   }
 

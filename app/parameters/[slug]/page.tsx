@@ -12,6 +12,7 @@ import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { ValueBands } from "@/components/ValueBands";
 import { UnitConverterCard } from "@/components/UnitConverterCard";
+import { createGlossaryLinker } from "@/components/GlossaryText";
 import { hasConversion, sampleValues } from "@/lib/units";
 import {
   publishedParameterPages,
@@ -102,6 +103,11 @@ export default async function ParameterPage({
 
   // Content V2 — the confusable counterpart (e.g. hs-CRP for CRP), if any.
   const comparedPage = p.comparedWith ? getParameterPage(p.comparedWith.slug) : null;
+
+  // Phase 3: inline glossary links. Page-scoped so each term links once (first
+  // appearance), applied to the prose sections in reading order. The page's own
+  // subject is excluded so a term never links to itself.
+  const gloss = createGlossaryLinker([p.canonical, p.layTerm]);
 
   const relatedParams = p.relatedParameterCanonicals
     .map((c) => getParameterPageByCanonical(c))
@@ -225,7 +231,7 @@ export default async function ParameterPage({
           <h2 className="font-serif text-xl font-semibold text-ink">
             {t("qPurpose", { name: p.canonical })}
           </h2>
-          <p className="mt-2 leading-relaxed text-muted">{p.purpose}</p>
+          <p className="mt-2 leading-relaxed text-muted">{gloss.render(p.purpose, "purpose")}</p>
           {p.analogy && (
             <p
               className="mt-3 border-l-2 border-brand/30 pl-3 leading-relaxed text-ink"
@@ -241,14 +247,14 @@ export default async function ParameterPage({
         <h2 className="font-serif text-xl font-semibold text-ink">
           {t("qWhatIs", { name: p.canonical })}
         </h2>
-        <p className="mt-2 leading-relaxed text-muted">{p.whatItIs}</p>
+        <p className="mt-2 leading-relaxed text-muted">{gloss.render(p.whatItIs, "whatItIs")}</p>
       </section>
 
       <section className="mt-6">
         <h2 className="font-serif text-xl font-semibold text-ink">
           {t("qWhyTested", { name: p.canonical })}
         </h2>
-        <p className="mt-2 leading-relaxed text-muted">{p.whyTested}</p>
+        <p className="mt-2 leading-relaxed text-muted">{gloss.render(p.whyTested, "whyTested")}</p>
       </section>
 
       {/* Content V2 — confusable-pair cross-link (e.g. CRP vs hs-CRP). Explains

@@ -26,6 +26,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const path of ["/how-it-works", "/privacy-first"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });
   }
+  entries.push({ url: `${base}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   for (const path of ["/pricing", "/security"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   }
