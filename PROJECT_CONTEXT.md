@@ -981,6 +981,34 @@ _DB migration — free staging → paid production Supabase (2026-08-28):_
     + the row advance past `queued` is the honest check. A misconfigured
     `private.pipeline_config` (wrong project URL) or a missing `pg_net` extension
     leaves reports stuck at `queued` forever, silently. (2026-08-28.)
+37. **Content V2 — the "so what?" layer + writing stance.** Parameter pages carry
+    a `purpose` (all 151), `analogy` (49, honest-only), `consequencesHigh/Low`
+    (67, mechanism-only), `foodSources` (19, India+international), `groupRanges`
+    (7, real `<table>`), and `comparedWith` (9 confusable pairs). The stance is
+    **warmth without softness**: address the specific confused reader, no "don't
+    worry", no exclamation, calm — WITHOUT raising the reading level (S1–S8 still
+    holds; short sentences help anxious readers). See CONTENT_V2_REPORT.md.
+38. **Mechanism, never prediction (T7).** A consequence states what a level DOES
+    in the body ("low iron means fewer red cells, so blood carries less oxygen"),
+    never what WILL happen to the reader. Banned in `verify-content`: "will
+    develop/cause", "leads to <disease>", disease-as-outcome, "dangerous/alarming".
+    This is the line between health information and medical advice.
+39. **Citations: document title required, never invent a URL.** Every Content-V2
+    citation carries a full document title (verifier-enforced). A URL is attached
+    ONLY after it is fetched and confirmed to resolve — a fabricated/404 URL is
+    worse than no link. Unverifiable docs (paywalled, bot-blocked) get the full
+    citation with NO link. Never construct a URL from a pattern or adapt one from
+    a different document. Spot-check honestly (state sample size + result).
+40. **Anti-padding + dual-region food.** Food/group-range sections are added ONLY
+    where meaningful and citable — creatinine/eGFR/MCV/RDW/ratios get none, and
+    the report states which parameters got each section and which did not. Food
+    always shows BOTH an Indian entry (ICMR-NIN IFCT) and an international entry
+    (USDA FoodData Central) — a reader in Hyderabad and one in Toronto both find
+    their food, both cited. Foods only: no doses, no supplement products, no brands.
+41. **Direction chip label lives in `lib/content/direction.ts` (pure .ts).** The
+    Next.js tsconfig sets `jsx:"preserve"`, so vitest cannot import a `.tsx`
+    component. Keep shared UI CONSTANTS in a pure `.ts` module that both the
+    component and the test import; assert rendered HTML in Playwright, not vitest.
 
 ## Runbook
 
@@ -1090,6 +1118,16 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **Content V2 downstream gaps (2026-08-28) — recorded, not actioned.** (1) The
+  Gemini analysis prompt (`prompts/analysis-v2.ts`) is calm/plain but does not yet
+  answer "so what?" with the body-role stance the pages now use; rewriting it
+  requires updating the golden-set fixtures in the same change, so it is deferred.
+  (2) The results assistant `explain_simpler` (`lib/ai/assistant.ts`) is bounded
+  and safety-validated but does not draw on the new `purpose`; recommend grounding
+  it there. (3) The pregnancy cluster (`content/pregnancy/data.ts`, 16 tests) lags
+  the parameter pages on the whole V2 layer (purpose/consequences/food/cross-links
+  + the new citation standard) — a separate "Pregnancy Content V2" scope with
+  stricter safety framing. See CONTENT_V2_REPORT.md → Open items.
 - **DB migration to paid project — `tests/batch2-phase1.test.ts` 3 live-DB
   failures (2026-08-28).** File: `tests/batch2-phase1.test.ts`, the
   `describe.runIf(hasDb)` "founder plan + constraint (live DB)" block. Exact
