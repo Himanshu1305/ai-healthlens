@@ -27,6 +27,7 @@ import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { entitlementsFor } from "@/lib/entitlements";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
+import { decideResultsView } from "@/lib/results/access";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
   buildResultsView,
@@ -73,10 +74,13 @@ function blurbKey(flag: string): string {
 
 export default async function ResultsPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>;
+  searchParams: Promise<{ processing?: string }>;
 }) {
   const { id } = await params;
+  const { processing } = await searchParams;
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
@@ -84,21 +88,32 @@ export default async function ResultsPage({
     .eq("id", id)
     .maybeSingle();
 
-  if (!report) notFound();
-
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
 
-  if (report.owner_id && (!user || user.id !== report.owner_id)) {
+  // Decide what to render BEFORE gating on ownership. A still-processing report
+  // shows the processing screen without requiring the session read to have
+  // resolved — that read can race a beat behind a just-completed upload/sign-in
+  // and used to throw a false "couldn't load this report" (BUG 3). Real errors
+  // are preserved: a missing report still 404s and a failed one still fails.
+  const access = decideResultsView({
+    reportExists: !!report,
+    status: report?.status ?? null,
+    isOwnedReport: !!report?.owner_id,
+    isOwner: !!(report?.owner_id && user && user.id === report.owner_id),
+    processingHint: processing === "true",
+  });
+
+  if (access === "not_found") notFound();
+  if (access === "processing") return <ProcessingScreen reportId={id} />;
+  if (access === "forbidden") {
     // Not the owner — surfaced by results/[id]/error.tsx.
     throw new Error("forbidden");
   }
-
-  if (report.status !== "complete" && report.status !== "failed") {
-    return <ProcessingScreen reportId={id} />;
-  }
+  // From here `report` is present and terminal (complete or failed).
+  const rep = report!;
 
   const t = await getTranslations("results");
   const tp = await getTranslations("parameters");
@@ -108,14 +123,14 @@ export default async function ResultsPage({
     balance: tp("directionBalance"),
   } as const;
 
-  if (report.status === "failed") {
+  if (rep.status === "failed") {
     // User-safe message derived from the failure stage (no internal errors).
     const stageKey =
-      report.failure_stage === "ocr"
+      rep.failure_stage === "ocr"
         ? "failedOcr"
-        : report.failure_stage === "extraction"
+        : rep.failure_stage === "extraction"
           ? "failedExtraction"
-          : report.failure_stage === "analysis"
+          : rep.failure_stage === "analysis"
             ? "failedAnalysis"
             : "failedBody";
     return (
@@ -174,11 +189,11 @@ export default async function ResultsPage({
   // from the report data, never from a model. Trend questions use the owner's
   // most recent previous report (authenticated owners only).
   let priorReports: PriorReport[] = [];
-  if (report.owner_id) {
+  if (rep.owner_id) {
     const { data: prev } = await service
       .from("reports")
       .select("id")
-      .eq("owner_id", report.owner_id)
+      .eq("owner_id", rep.owner_id)
       .eq("status", "complete")
       .neq("id", id)
       .order("created_at", { ascending: false })

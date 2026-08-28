@@ -101,7 +101,8 @@
     "forgotPassword": "Forgot your password?",
     "noAccount": "Don't have an account?",
     "signUpLink": "Sign up",
-    "resetSuccess": "Password updated — please sign in."
+    "resetSuccess": "Password updated — please sign in.",
+    "emailConfirmed": "Your email is confirmed. Please sign in to continue."
   },
   "signup": {
     "title": "Create your {brand} account",

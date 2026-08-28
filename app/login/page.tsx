@@ -22,6 +22,7 @@ export default async function LoginPage({
   const next = sanitizeNext(sp.next, "/dashboard");
   const hasError = sp.error === "auth_failed";
   const resetSuccess = sp.message === "password_reset_success";
+  const emailConfirmed = sp.message === "email_confirmed";
 
   return (
     <div className="mx-auto flex min-h-[70vh] max-w-md flex-col justify-center px-4 py-12 sm:px-6">
@@ -43,6 +44,16 @@ export default async function LoginPage({
         >
           <Check className="size-4 shrink-0" aria-hidden />
           {t("resetSuccess")}
+        </p>
+      )}
+
+      {emailConfirmed && (
+        <p
+          data-testid="email-confirmed"
+          className="mt-4 flex items-center gap-2 rounded-md border border-status-good/30 bg-status-good/5 p-3 text-sm text-status-good"
+        >
+          <Check className="size-4 shrink-0" aria-hidden />
+          {t("emailConfirmed")}
         </p>
       )}
 
