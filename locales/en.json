@@ -172,8 +172,9 @@
     "submit": "Analyze this report",
     "selected": "Selected",
     "retry": "Try again",
-    "errorType": "Please upload a PDF, JPEG, or PNG.",
-    "errorSize": "That file is {size} — the limit is 15MB.",
+    "errorType": "Please upload a PDF, JPEG, PNG, or WebP.",
+    "errorSize": "That file is {size}. Please upload a photo under 10MB, or a PDF under 15MB.",
+    "errorHeic": "That looks like an iPhone HEIC photo. Please upload a JPEG or PNG, or take a screenshot of your report and upload that.",
     "errorUpload": "Upload failed — please try again.",
     "errorLimit": "You've reached your free report limit.",
     "seePlans": "See plans"

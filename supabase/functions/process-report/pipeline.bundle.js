@@ -249,6 +249,56 @@ function extractLabName(rawText) {
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+var NAME_STOP = /\b(age|sex|gender|dob|d\.o\.b|date|ref(?:erence|erring|\.)?|reg|uhid|mrn|mr\.?\s*no|id\b|lab\b|sample|collected|reported|received|phone|mobile|contact|e-?mail|address|year|yrs|male|female|visit|bill|barcode|patient)\b/i;
+var HONORIFIC = /^\s*(mr|mrs|ms|miss|mast(?:er)?|dr|smt|shri|sri|kum|baby of|b\/o|w\/o|s\/o|d\/o|c\/o)\.?\s+/i;
+var NAME_SHAPE = /^[A-Za-zÀ-ɏऀ-ॿ][A-Za-z.'\-À-ɏऀ-ॿ\s]{1,47}$/;
+function cleanName(rawValue) {
+  let s = (rawValue ?? "").replace(/^[\s:\-–—|]+/, "").trim();
+  const stop = NAME_STOP.exec(s);
+  if (stop && stop.index > 0) s = s.slice(0, stop.index).trim();
+  else if (stop && stop.index === 0) return null;
+  for (let i = 0; i < 3; i++) {
+    const before = s;
+    s = s.replace(HONORIFIC, "").trim();
+    if (s === before) break;
+  }
+  s = s.replace(/[\s.]+$/, "").replace(/\s{2,}/g, " ").trim();
+  if (s.length < 2 || s.length > 48) return null;
+  if (!NAME_SHAPE.test(s)) return null;
+  const words = s.split(/\s+/);
+  if (words.length > 5) return null;
+  if (LAB_KEYWORDS.test(s)) return null;
+  if (KNOWN_LABS.some((l) => s.toLowerCase() === l.toLowerCase())) return null;
+  return titleCaseIfShouty(s);
+}
+function valueAfterLabel(line, label) {
+  const m = label.exec(line);
+  if (!m) return null;
+  return line.slice(m.index + m[0].length);
+}
+var PATIENT_LABEL = /patient(?:'s|s)?\s*name|name\s*of\s*(?:the\s*)?patient|\bpt\.?\s*name\b/i;
+var BARE_NAME_LABEL = /\bname\b/i;
+var NON_PATIENT_LINE = /doctor|referring|ref\.?\s*by|consultant|physician|husband|father|guardian|spouse|lab\b|laborator|diagnostic|pathology/i;
+function extractPatientName(rawText) {
+  if (!rawText) return null;
+  const lines = rawText.split(/\r?\n/);
+  for (const line of lines) {
+    const value = valueAfterLabel(line, PATIENT_LABEL);
+    if (value !== null) {
+      const name = cleanName(value);
+      if (name) return name;
+    }
+  }
+  for (const line of lines.slice(0, 15)) {
+    if (NON_PATIENT_LINE.test(line)) continue;
+    const value = valueAfterLabel(line, BARE_NAME_LABEL);
+    if (value !== null) {
+      const name = cleanName(value);
+      if (name) return name;
+    }
+  }
+  return null;
+}
 function titleCaseIfShouty(s) {
   if (s === s.toUpperCase()) {
     return s.toLowerCase().replace(/\b([a-z])/g, (_, c) => c.toUpperCase());
@@ -385,6 +435,230 @@ function extractCandidateRows(ocrResult) {
   if (rows.length === 0) rows = extractFromFormFields(ocrResult);
   if (rows.length === 0) rows = extractFromRawText(ocrResult);
   return rows;
+}
+
+// lib/ai/providers/gemini.ts
+import { GoogleGenerativeAI } from "npm:@google/generative-ai@0.24.1";
+var MODEL_IDS = {
+  flash: "gemini-flash-latest",
+  pro: "gemini-pro-latest"
+};
+var RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
+var BACKOFF_MS = [1e3, 2e3];
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function callGeminiWithSystem(system, user, model) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) {
+    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
+  }
+  const genAI = new GoogleGenerativeAI(key);
+  const client = genAI.getGenerativeModel({
+    model: MODEL_IDS[model],
+    systemInstruction: system,
+    generationConfig: { responseMimeType: "application/json" }
+  });
+  let lastErr;
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+    try {
+      const result = await client.generateContent(user);
+      const usage = result.response.usageMetadata;
+      return {
+        text: result.response.text(),
+        tokensIn: usage?.promptTokenCount ?? 0,
+        tokensOut: usage?.candidatesTokenCount ?? 0
+      };
+    } catch (err) {
+      lastErr = err;
+      const msg = err?.message ?? "";
+      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+        console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
+        await sleep(BACKOFF_MS[attempt]);
+        continue;
+      }
+      break;
+    }
+  }
+  throw new Error(
+    `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
+  );
+}
+async function callGeminiVision(system, imageBytes, mimeType, model) {
+  const key = process.env.GEMINI_API_KEY;
+  if (!key) {
+    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
+  }
+  const genAI = new GoogleGenerativeAI(key);
+  const client = genAI.getGenerativeModel({
+    model: MODEL_IDS[model],
+    systemInstruction: system,
+    generationConfig: { responseMimeType: "application/json" }
+  });
+  const base64 = Buffer.from(imageBytes).toString("base64");
+  const parts = [
+    { inlineData: { data: base64, mimeType } },
+    { text: "Transcribe this lab report as JSON per your instructions." }
+  ];
+  let lastErr;
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+    try {
+      const result = await client.generateContent(parts);
+      const usage = result.response.usageMetadata;
+      return {
+        text: result.response.text(),
+        tokensIn: usage?.promptTokenCount ?? 0,
+        tokensOut: usage?.candidatesTokenCount ?? 0
+      };
+    } catch (err) {
+      lastErr = err;
+      const msg = err?.message ?? "";
+      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+        console.warn(`[gemini] vision retry ${attempt + 1} for model=${model}`);
+        await sleep(BACKOFF_MS[attempt]);
+        continue;
+      }
+      break;
+    }
+  }
+  throw new Error(
+    `gemini-${model} vision failed: ${lastErr?.message ?? "unknown error"}`
+  );
+}
+
+// supabase/functions/_shared/vision-extract.ts
+var VisionExtractError = class extends Error {
+  constructor(reason) {
+    super(`vision_extract_failed:${reason}`);
+    this.reason = reason;
+    this.name = "VisionExtractError";
+  }
+};
+var VISION_SYSTEM_PROMPT = `You are a precise OCR transcriber for a printed medical lab report. You TRANSCRIBE the numbers exactly as printed. You NEVER interpret them.
+
+Return ONLY a JSON object of this exact shape:
+{
+  "rows": [
+    { "name": string, "value": string, "unit": string|null, "reference_range": string|null, "unreadable": boolean }
+  ],
+  "report_date": string|null,
+  "lab_name": string|null,
+  "patient_name": string|null
+}
+
+Rules:
+- Transcribe every result value EXACTLY as printed. Never round, never convert to another unit, never infer a missing digit. Keep any "<" or ">" prefix exactly as printed.
+- If you cannot read a value confidently, set "unreadable": true for that row and leave "value" as your best partial reading or an empty string. NEVER guess a value.
+- Transcribe the printed reference range exactly as printed (e.g. "13.0-17.0", "< 5.7"), or null if none is printed.
+- Read the CURRENT-VISIT result column ONLY. If the report has previous-visit or historical columns (older dates), IGNORE them. If it is ambiguous which column is current, OMIT that value rather than attributing an old one to today.
+- "report_date" is the sample-drawn/collection date if printed, else the report date, else null.
+- "lab_name" is the laboratory's business name, or null.
+- "patient_name" is the person the report is for, or null if not printed.
+- NEVER say whether a value is high, low, normal or abnormal. NEVER add commentary, analysis, notes or interpretation of any kind. Output the JSON object and nothing else.`;
+var INTERPRETATION_RE = /\bthis (value |result )?is\b|\bis (high|low|elevated|raised|decreased|increased|normal|abnormal|deficient)\b|\b(above|below|within|outside|out of|beyond)\s+(the\s+)?(normal|reference|range)\b|\b(suggest|indicat|consistent with|points to|deficien|elevated|abnormal)/i;
+function stripFence(text) {
+  return text.trim().replace(/^```(?:json)?\s*/i, "").replace(/\s*```$/i, "").trim();
+}
+function asStringOrNull(v) {
+  if (typeof v !== "string") return null;
+  const t = v.trim();
+  return t.length ? t : null;
+}
+function parseVisionResponse(text) {
+  let raw;
+  try {
+    raw = JSON.parse(stripFence(text ?? ""));
+  } catch {
+    return { ok: false, reason: "malformed_json" };
+  }
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    return { ok: false, reason: "not_an_object" };
+  }
+  const obj = raw;
+  if (!Array.isArray(obj.rows)) {
+    return { ok: false, reason: "missing_rows" };
+  }
+  const rows = [];
+  let readableCount = 0;
+  for (const r of obj.rows) {
+    if (!r || typeof r !== "object") continue;
+    const name = asStringOrNull(r.name);
+    const value = typeof r.value === "string" ? r.value.trim() : r.value == null ? "" : String(r.value);
+    const unit = asStringOrNull(r.unit);
+    const rangeStr = asStringOrNull(r.reference_range);
+    const unreadable = r.unreadable === true;
+    if (!name && value) return { ok: false, reason: "value_without_name" };
+    if (!name) continue;
+    const scan = `${name} ${value} ${unit ?? ""} ${rangeStr ?? ""}`;
+    if (INTERPRETATION_RE.test(scan)) {
+      return { ok: false, reason: "interpretation_detected" };
+    }
+    if (!unreadable) {
+      if (parseNumeric(value) === null) {
+        return { ok: false, reason: "non_numeric_value" };
+      }
+      readableCount++;
+    }
+    const range = parseRange(rangeStr);
+    rows.push({
+      rawName: name,
+      rawValue: value,
+      unit,
+      printedRangeLow: range.low ?? null,
+      printedRangeHigh: range.high ?? null,
+      unreadable
+    });
+  }
+  if (rows.length === 0 || readableCount === 0) {
+    return { ok: false, reason: "empty_extraction" };
+  }
+  return {
+    ok: true,
+    value: {
+      rows,
+      reportDate: asStringOrNull(obj.report_date),
+      labName: asStringOrNull(obj.lab_name),
+      patientName: asStringOrNull(obj.patient_name)
+    }
+  };
+}
+var defaultVisionCall = async (system, bytes, mimeType) => {
+  try {
+    const r = await callGeminiVision(system, bytes, mimeType, "flash");
+    return { ...r, model: "gemini-flash" };
+  } catch {
+    const r = await callGeminiVision(system, bytes, mimeType, "pro");
+    return { ...r, model: "gemini-pro" };
+  }
+};
+async function extractFromImage(bytes, mimeType, opts = {}) {
+  const call = opts.call ?? defaultVisionCall;
+  let tokensIn = 0;
+  let tokensOut = 0;
+  let modelUsed = "";
+  let lastReason = "unknown";
+  for (let attempt = 0; attempt < 2; attempt++) {
+    const system = attempt === 0 ? VISION_SYSTEM_PROMPT : `${VISION_SYSTEM_PROMPT}
+
+Your previous response was rejected (${lastReason}). Respond again with ONLY the JSON object described. Transcribe values exactly as printed, flag anything unreadable with "unreadable": true, and add NO interpretation.`;
+    let text;
+    try {
+      const r = await call(system, bytes, mimeType);
+      text = r.text;
+      tokensIn += r.tokensIn;
+      tokensOut += r.tokensOut;
+      modelUsed = r.model;
+    } catch (err) {
+      throw new VisionExtractError(`model_error:${err?.message ?? "unknown"}`);
+    }
+    const parsed = parseVisionResponse(text);
+    if (parsed.ok) {
+      return {
+        ...parsed.value,
+        usage: { tokensIn, tokensOut, model: modelUsed }
+      };
+    }
+    lastReason = parsed.reason;
+  }
+  throw new VisionExtractError(lastReason);
 }
 
 // lib/pipeline/canonicalize.ts
@@ -895,52 +1169,6 @@ function routeModel(avgConfidence, failedModels = []) {
     return { model: "openai-mini", reason: "both Gemini models failed" };
   }
   throw new Error("all-models-exhausted");
-}
-
-// lib/ai/providers/gemini.ts
-import { GoogleGenerativeAI } from "npm:@google/generative-ai@0.24.1";
-var MODEL_IDS = {
-  flash: "gemini-flash-latest",
-  pro: "gemini-pro-latest"
-};
-var RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
-var BACKOFF_MS = [1e3, 2e3];
-var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function callGeminiWithSystem(system, user, model) {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
-  }
-  const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS[model],
-    systemInstruction: system,
-    generationConfig: { responseMimeType: "application/json" }
-  });
-  let lastErr;
-  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
-    try {
-      const result = await client.generateContent(user);
-      const usage = result.response.usageMetadata;
-      return {
-        text: result.response.text(),
-        tokensIn: usage?.promptTokenCount ?? 0,
-        tokensOut: usage?.candidatesTokenCount ?? 0
-      };
-    } catch (err) {
-      lastErr = err;
-      const msg = err?.message ?? "";
-      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
-        console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
-        await sleep(BACKOFF_MS[attempt]);
-        continue;
-      }
-      break;
-    }
-  }
-  throw new Error(
-    `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
-  );
 }
 
 // lib/ai/providers/openai.ts
@@ -2225,7 +2453,45 @@ async function sendCompletionEmails(supabase, report, matches, deps = {}) {
   }
 }
 
+// lib/upload/validation.ts
+var MAX_FILE_BYTES = 15 * 1024 * 1024;
+var MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+
 // supabase/functions/_shared/pipeline.ts
+var IMAGE_MIME = /* @__PURE__ */ new Set(["image/jpeg", "image/png", "image/webp"]);
+function classifyInput(mimeType, filename) {
+  const mt = (mimeType ?? "").toLowerCase().split(";")[0].trim();
+  const name = (filename ?? "").toLowerCase();
+  if (mt === "application/pdf" || /\.pdf$/.test(name)) return "pdf";
+  if (IMAGE_MIME.has(mt) || /\.(jpe?g|png|webp)$/.test(name)) return "image";
+  return "unsupported";
+}
+function visionRowsToCandidates(rows) {
+  const out = [];
+  rows.forEach((r, i) => {
+    if (r.unreadable) return;
+    const name = (r.rawName ?? "").trim();
+    if (!name) return;
+    const unit = normalizeUnit(r.unit ?? "");
+    const low = r.printedRangeLow;
+    const high = r.printedRangeHigh;
+    const qualityFlags2 = [];
+    if (!unit) qualityFlags2.push("missing_unit");
+    if (low == null && high == null) qualityFlags2.push("missing_range");
+    if (parseNumeric(r.rawValue) === null) qualityFlags2.push("value_not_numeric");
+    out.push({
+      rawName: name,
+      rawValue: (r.rawValue ?? "").trim(),
+      unit,
+      printedRangeLow: low == null ? void 0 : low,
+      printedRangeHigh: high == null ? void 0 : high,
+      confidence: 1,
+      sourceLocation: `vision:${i}`,
+      qualityFlags: qualityFlags2
+    });
+  });
+  return out;
+}
 function defaultGetSupabase() {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -2244,7 +2510,8 @@ async function defaultDownload(supabase, report) {
   const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
   if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
   const buffer = new Uint8Array(await blob.arrayBuffer());
-  return { buffer, path };
+  const mimeType = typeof blob.type === "string" && blob.type || file.metadata?.mimetype || "";
+  return { buffer, path, mimeType, filename: file.name };
 }
 function safeDecrypt(v) {
   try {
@@ -2303,43 +2570,66 @@ async function runEdgePipeline(reportId, deps = {}) {
     return { ok: false, status: "failed", failure_stage: stage };
   };
   const doExtractPdf = deps.extractPdf ?? extractPdfText;
+  const doVision = deps.vision ?? extractFromImage;
   const doExtract = deps.extract ?? extractCandidateRows;
   const doCanon = deps.canonicalize ?? canonicalizeRows;
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
   const doNotify = deps.notify ?? sendCompletionEmails;
   const download = deps.download ?? defaultDownload;
+  const deleteIntake = async (path) => {
+    try {
+      await supabase.storage.from("intake").remove([path]);
+    } catch (err) {
+      console.error(`[edge] intake delete failed report=${reportId}: ${err?.message}`);
+    }
+  };
   try {
     await setStatus("ocr");
-    let file;
-    let extracted;
+    let rows;
+    let reportDate = null;
+    let labName = null;
+    let patientName = null;
+    let inputKind = "pdf";
+    let visionUsage;
     try {
-      file = await download(supabase, r);
-      extracted = await doExtractPdf(file.buffer);
-      if (!extracted.rawText || extracted.rawText.trim().length === 0) {
-        throw new Error(`no_text_extracted:${reportId}`);
+      const file = await download(supabase, r);
+      const kind = classifyInput(file.mimeType, file.filename);
+      if (kind === "pdf") {
+        inputKind = "pdf";
+        const extracted = await doExtractPdf(file.buffer);
+        if (!extracted.rawText || extracted.rawText.trim().length === 0) {
+          throw new Error(`no_text_extracted:${reportId}`);
+        }
+        reportDate = extractReportDate(extracted.rawText);
+        labName = extractLabName(extracted.rawText);
+        patientName = extractPatientName(extracted.rawText);
+        await deleteIntake(file.path);
+        const ocr = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
+        rows = doExtract(ocr);
+      } else if (kind === "image") {
+        inputKind = "image";
+        if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
+          throw new Error(`image_too_large:${file.buffer.byteLength}`);
+        }
+        const extraction = await doVision(file.buffer, file.mimeType);
+        await deleteIntake(file.path);
+        reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
+        labName = extraction.labName;
+        patientName = extraction.patientName;
+        visionUsage = extraction.usage;
+        rows = visionRowsToCandidates(extraction.rows);
+      } else {
+        throw new Error(`unsupported_input:${file.mimeType || file.filename}`);
       }
     } catch (err) {
       console.error(`[edge] ocr failed report=${reportId}: ${err?.message}`);
       return await fail("ocr");
     }
-    const reportDate = extractReportDate(extracted.rawText);
-    const labName = extractLabName(extracted.rawText);
-    try {
-      await supabase.storage.from("intake").remove([file.path]);
-    } catch (err) {
-      console.error(`[edge] intake delete failed report=${reportId}: ${err?.message}`);
-    }
     await setStatus("extracting");
     let matches;
     let panelSummary = [];
     try {
-      const ocr = {
-        rawText: extracted.rawText,
-        pages: [],
-        avgConfidence: 1
-      };
-      const rows = doExtract(ocr);
       const allMatches = await doCanon(rows, supabase, region);
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");
@@ -2370,10 +2660,18 @@ async function runEdgePipeline(reportId, deps = {}) {
       costUsd: analysis.meta.cost_usd,
       promptVersion: analysis.promptVersion
     });
+    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
+    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
+    const visionCost = visionUsage ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut) : 0;
     await supabase.from("reports").update({
       report_date: reportDate,
       lab_name: labName,
-      panel_summary: panelSummary
+      panel_summary: panelSummary,
+      patient_name: patientName ? encrypt(patientName) : null,
+      input_kind: inputKind,
+      tokens_in: totalTokensIn,
+      tokens_out: totalTokensOut,
+      cost_usd: analysis.meta.cost_usd + visionCost
     }).eq("id", reportId);
     await setStatus("complete");
     try {
@@ -2416,8 +2714,10 @@ async function handleRequest(req, deps = {}) {
   return jsonResponse(result, 200);
 }
 export {
+  classifyInput,
   derivePanelSummary,
   handleRequest,
   keepQualityMatch,
-  runEdgePipeline
+  runEdgePipeline,
+  visionRowsToCandidates
 };

@@ -189,6 +189,98 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// --- Patient name extraction -------------------------------------------------
+//
+// Extract the patient's NAME from PDF report text, IN CODE (never by AI), so a
+// person managing reports for family members can tell whose report is whose.
+// The name is PERSONAL DATA — it is encrypted before storage and NEVER sent to
+// the AI. This function is deliberately CONSERVATIVE: a wrong name is worse than
+// no name (T5), so it returns null whenever it is unsure, and it never returns a
+// lab name or a doctor's name.
+
+// Tokens that mark the END of a name value on a positionally-reconstructed line
+// ("Patient Name : Kamlesh Dixit  Age/Sex : 45 Y / M" → cut at "age").
+const NAME_STOP =
+  /\b(age|sex|gender|dob|d\.o\.b|date|ref(?:erence|erring|\.)?|reg|uhid|mrn|mr\.?\s*no|id\b|lab\b|sample|collected|reported|received|phone|mobile|contact|e-?mail|address|year|yrs|male|female|visit|bill|barcode|patient)\b/i;
+
+// Honorifics / relationship prefixes stripped from the front of a name value.
+const HONORIFIC =
+  /^\s*(mr|mrs|ms|miss|mast(?:er)?|dr|smt|shri|sri|kum|baby of|b\/o|w\/o|s\/o|d\/o|c\/o)\.?\s+/i;
+
+// A plausible human name: letters (incl. accented + Devanagari), spaces, dots,
+// hyphens, apostrophes — NO digits — 1–5 words, 2–48 chars.
+const NAME_SHAPE =
+  /^[A-Za-zÀ-ɏऀ-ॿ][A-Za-z.'\-À-ɏऀ-ॿ\s]{1,47}$/;
+
+function cleanName(rawValue: string): string | null {
+  let s = (rawValue ?? "").replace(/^[\s:\-–—|]+/, "").trim();
+  // Cut at the first stop token (the next labelled field on the same line).
+  const stop = NAME_STOP.exec(s);
+  if (stop && stop.index > 0) s = s.slice(0, stop.index).trim();
+  else if (stop && stop.index === 0) return null; // value starts with a label word
+  // Strip leading honorifics / relationship prefixes (possibly stacked).
+  for (let i = 0; i < 3; i++) {
+    const before = s;
+    s = s.replace(HONORIFIC, "").trim();
+    if (s === before) break;
+  }
+  s = s.replace(/[\s.]+$/, "").replace(/\s{2,}/g, " ").trim();
+  if (s.length < 2 || s.length > 48) return null;
+  if (!NAME_SHAPE.test(s)) return null;
+  const words = s.split(/\s+/);
+  if (words.length > 5) return null;
+  // Never return a lab name.
+  if (LAB_KEYWORDS.test(s)) return null;
+  if (KNOWN_LABS.some((l) => s.toLowerCase() === l.toLowerCase())) return null;
+  return titleCaseIfShouty(s);
+}
+
+/** Return the substring of `line` after the FIRST match of `label`, or null. */
+function valueAfterLabel(line: string, label: RegExp): string | null {
+  const m = label.exec(line);
+  if (!m) return null;
+  return line.slice(m.index + m[0].length);
+}
+
+// Explicit patient-name labels (high confidence).
+const PATIENT_LABEL = /patient(?:'s|s)?\s*name|name\s*of\s*(?:the\s*)?patient|\bpt\.?\s*name\b/i;
+// A bare "Name" label — only trusted when the line is clearly NOT a doctor/lab line.
+const BARE_NAME_LABEL = /\bname\b/i;
+const NON_PATIENT_LINE =
+  /doctor|referring|ref\.?\s*by|consultant|physician|husband|father|guardian|spouse|lab\b|laborator|diagnostic|pathology/i;
+
+/**
+ * Extract the patient's name from report text. Prefers an explicit
+ * "Patient Name" label; falls back to a bare "Name:" label only on a line that is
+ * clearly not a doctor/lab line and near the top of the report. Returns null when
+ * unsure — it must NEVER return a lab name or a doctor's name.
+ */
+export function extractPatientName(rawText: string): string | null {
+  if (!rawText) return null;
+  const lines = rawText.split(/\r?\n/);
+
+  // Pass 1: explicit patient-name labels, anywhere in the document.
+  for (const line of lines) {
+    const value = valueAfterLabel(line, PATIENT_LABEL);
+    if (value !== null) {
+      const name = cleanName(value);
+      if (name) return name;
+    }
+  }
+
+  // Pass 2: a bare "Name:" label near the top, guarded against doctor/lab lines.
+  for (const line of lines.slice(0, 15)) {
+    if (NON_PATIENT_LINE.test(line)) continue;
+    const value = valueAfterLabel(line, BARE_NAME_LABEL);
+    if (value !== null) {
+      const name = cleanName(value);
+      if (name) return name;
+    }
+  }
+
+  return null;
+}
+
 /** Normalise ALL-CAPS lab names to Title Case; leave mixed case as-is. */
 function titleCaseIfShouty(s: string): string {
   if (s === s.toUpperCase()) {

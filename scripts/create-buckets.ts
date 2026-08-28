@@ -34,21 +34,32 @@ async function main() {
     auth: { autoRefreshToken: false, persistSession: false },
   });
 
+  // The camera path adds WebP; HEIC is rejected client-side (not accepted here).
+  const ALLOWED = ["application/pdf", "image/jpeg", "image/png", "image/webp"];
+
   const { data: existing } = await admin.storage.getBucket("intake");
   if (existing) {
-    console.log("bucket 'intake' already exists");
+    // Keep the existing bucket's mime allow-list in sync (idempotent) so photo
+    // formats (WebP) are accepted server-side too.
+    const { error } = await admin.storage.updateBucket("intake", {
+      public: false,
+      fileSizeLimit: 15 * 1024 * 1024,
+      allowedMimeTypes: ALLOWED,
+    });
+    if (error) console.warn("⚠️ updateBucket warning:", error.message);
+    else console.log("bucket 'intake' exists — mime allow-list synced (pdf/jpeg/png/webp)");
   } else {
     const { error } = await admin.storage.createBucket("intake", {
       public: false,
       fileSizeLimit: 15 * 1024 * 1024,
-      allowedMimeTypes: ["application/pdf", "image/jpeg", "image/png"],
+      allowedMimeTypes: ALLOWED,
     });
     if (error) {
       console.error("createBucket failed:", error.message);
       process.exitCode = 1;
       return;
     }
-    console.log("✅ created private bucket 'intake' (15MB, pdf/jpeg/png)");
+    console.log("✅ created private bucket 'intake' (15MB, pdf/jpeg/png/webp)");
   }
 
   const sql = postgres(DB_URL, { max: 1, ssl: "require", onnotice: () => {} });

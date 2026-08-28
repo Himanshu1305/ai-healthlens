@@ -20,19 +20,88 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@supabase/supabase-js";
-import type { ReportStatus, ParameterMatch, OcrResult, AnalysisOutput } from "@/lib/types";
-import { decrypt, isEncrypted } from "@/lib/crypto/fields";
+import type {
+  ReportStatus,
+  ParameterMatch,
+  OcrResult,
+  AnalysisOutput,
+  CandidateRow,
+} from "@/lib/types";
+import { decrypt, encrypt, isEncrypted } from "@/lib/crypto/fields";
 import { extractPdfText } from "@/supabase/functions/_shared/pdf-text";
-import { extractReportDate, extractLabName } from "@/supabase/functions/_shared/report-meta";
-import { extractCandidateRows } from "@/lib/pipeline/extract";
+import {
+  extractReportDate,
+  extractLabName,
+  extractPatientName,
+  parseDateToken,
+} from "@/supabase/functions/_shared/report-meta";
+import {
+  extractFromImage,
+  type VisionExtraction,
+} from "@/supabase/functions/_shared/vision-extract";
+import { extractCandidateRows, normalizeUnit, parseNumeric } from "@/lib/pipeline/extract";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { dedupeMatches } from "@/lib/pipeline/dedupe";
-import { analyzeReport } from "@/lib/ai/index";
+import { analyzeReport, estimateCost } from "@/lib/ai/index";
 import { storeResults } from "@/lib/pipeline/store";
 import { sendCompletionEmails } from "@/lib/pipeline/notify";
 import type { SanitizeInput } from "@/lib/pipeline/pii-strip";
+import { MAX_IMAGE_BYTES } from "@/lib/upload/validation";
 
 export type FailureStage = "ocr" | "extraction" | "analysis" | "pipeline";
+
+export type InputKind = "pdf" | "image" | "unsupported";
+
+const IMAGE_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+/**
+ * Classify an uploaded file by mime type (preferred) with a filename-extension
+ * fallback (some clients send an empty or octet-stream mime). HEIC/HEIF and any
+ * other type are `unsupported` — the pipeline fails them cleanly rather than
+ * feeding an unreadable file into either path.
+ */
+export function classifyInput(mimeType: string | null | undefined, filename?: string): InputKind {
+  const mt = (mimeType ?? "").toLowerCase().split(";")[0].trim();
+  const name = (filename ?? "").toLowerCase();
+  if (mt === "application/pdf" || /\.pdf$/.test(name)) return "pdf";
+  if (IMAGE_MIME.has(mt) || /\.(jpe?g|png|webp)$/.test(name)) return "image";
+  // heic/heif (and everything else) → unsupported.
+  return "unsupported";
+}
+
+/**
+ * Convert Gemini vision rows into the pipeline's CandidateRow shape — the point
+ * where the image path CONVERGES with the PDF path. Unreadable rows carry no
+ * usable value and are DROPPED (never guessed, T5); everything downstream
+ * (canonicalisation, code-computed flags, dedupe, PII stripping, analysis) is
+ * then identical to the PDF path.
+ */
+export function visionRowsToCandidates(rows: VisionExtraction["rows"]): CandidateRow[] {
+  const out: CandidateRow[] = [];
+  rows.forEach((r, i) => {
+    if (r.unreadable) return; // never attribute a guessed value
+    const name = (r.rawName ?? "").trim();
+    if (!name) return;
+    const unit = normalizeUnit(r.unit ?? "");
+    const low = r.printedRangeLow;
+    const high = r.printedRangeHigh;
+    const qualityFlags: string[] = [];
+    if (!unit) qualityFlags.push("missing_unit");
+    if (low == null && high == null) qualityFlags.push("missing_range");
+    if (parseNumeric(r.rawValue) === null) qualityFlags.push("value_not_numeric");
+    out.push({
+      rawName: name,
+      rawValue: (r.rawValue ?? "").trim(),
+      unit,
+      printedRangeLow: low == null ? undefined : low,
+      printedRangeHigh: high == null ? undefined : high,
+      confidence: 1,
+      sourceLocation: `vision:${i}`,
+      qualityFlags,
+    });
+  });
+  return out;
+}
 
 interface ReportRow {
   id: string;
@@ -45,12 +114,15 @@ interface ReportRow {
 interface DownloadedFile {
   buffer: Uint8Array;
   path: string;
+  mimeType: string;
+  filename: string;
 }
 
 export interface PipelineDeps {
   getSupabase?: () => SupabaseClient;
   download?: (supabase: SupabaseClient, report: ReportRow) => Promise<DownloadedFile>;
   extractPdf?: typeof extractPdfText;
+  vision?: typeof extractFromImage;
   extract?: typeof extractCandidateRows;
   canonicalize?: typeof canonicalizeRows;
   analyze?: typeof analyzeReport;
@@ -78,7 +150,7 @@ function defaultGetSupabase(): SupabaseClient {
   });
 }
 
-/** Locate + download the intake PDF for a report from the intake bucket. */
+/** Locate + download the intake file for a report from the intake bucket. */
 async function defaultDownload(
   supabase: SupabaseClient,
   report: ReportRow,
@@ -92,7 +164,12 @@ async function defaultDownload(
   const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
   if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
   const buffer = new Uint8Array(await blob.arrayBuffer());
-  return { buffer, path };
+  // Prefer the stored contentType (blob.type / list metadata), else the filename.
+  const mimeType =
+    (typeof (blob as { type?: string }).type === "string" && (blob as { type?: string }).type) ||
+    (file as { metadata?: { mimetype?: string } }).metadata?.mimetype ||
+    "";
+  return { buffer, path, mimeType, filename: file.name };
 }
 
 function safeDecrypt(v: string): string {
@@ -201,6 +278,7 @@ export async function runEdgePipeline(
   };
 
   const doExtractPdf = deps.extractPdf ?? extractPdfText;
+  const doVision = deps.vision ?? extractFromImage;
   const doExtract = deps.extract ?? extractCandidateRows;
   const doCanon = deps.canonicalize ?? canonicalizeRows;
   const doAnalyze = deps.analyze ?? analyzeReport;
@@ -208,50 +286,83 @@ export async function runEdgePipeline(
   const doNotify = deps.notify ?? sendCompletionEmails;
   const download = deps.download ?? defaultDownload;
 
-  try {
-    // --- OCR (now: local PDF text extraction, no external API) ---
-    await setStatus("ocr");
-    let file: DownloadedFile;
-    let extracted;
+  // Delete the intake file — belt-and-suspenders with the bucket TTL. A deletion
+  // failure never fails the pipeline.
+  const deleteIntake = async (path: string) => {
     try {
-      file = await download(supabase, r);
-      extracted = await doExtractPdf(file.buffer);
-      if (!extracted.rawText || extracted.rawText.trim().length === 0) {
-        // A scanned/imaged PDF yields no text — fail cleanly with a real reason.
-        throw new Error(`no_text_extracted:${reportId}`);
+      await supabase.storage.from("intake").remove([path]);
+    } catch (err) {
+      console.error(`[edge] intake delete failed report=${reportId}: ${(err as Error)?.message}`);
+    }
+  };
+
+  try {
+    // --- OCR: local PDF text extraction OR Gemini vision, chosen by mime type.
+    // The image path (call 1) is the ONLY place PII (name/phone/doctor) is seen;
+    // it is transcription only. After we have CandidateRows, the two paths
+    // CONVERGE and everything downstream is identical.
+    await setStatus("ocr");
+    let rows: CandidateRow[];
+    let reportDate: string | null = null;
+    let labName: string | null = null;
+    let patientName: string | null = null;
+    let inputKind: "pdf" | "image" = "pdf";
+    let visionUsage: VisionExtraction["usage"] | undefined;
+
+    try {
+      const file = await download(supabase, r);
+      const kind = classifyInput(file.mimeType, file.filename);
+
+      if (kind === "pdf") {
+        inputKind = "pdf";
+        const extracted = await doExtractPdf(file.buffer);
+        if (!extracted.rawText || extracted.rawText.trim().length === 0) {
+          // A scanned/imaged PDF yields no text — fail cleanly with a real reason.
+          throw new Error(`no_text_extracted:${reportId}`);
+        }
+        // Metadata parsed IN CODE (never by AI). Phase 3.8: name from PDFs too.
+        reportDate = extractReportDate(extracted.rawText);
+        labName = extractLabName(extracted.rawText);
+        patientName = extractPatientName(extracted.rawText);
+        await deleteIntake(file.path);
+        const ocr: OcrResult = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
+        rows = doExtract(ocr);
+      } else if (kind === "image") {
+        inputKind = "image";
+        // Hard size ceiling (Phase 3.7): a very large photo costs more tokens and
+        // is likelier to time out. Fail cleanly rather than burn credits.
+        if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
+          throw new Error(`image_too_large:${file.buffer.byteLength}`);
+        }
+        // CALL 1 — Gemini vision, TRANSCRIPTION ONLY (this input contains PII).
+        const extraction = await doVision(file.buffer, file.mimeType);
+        // Delete the original image IMMEDIATELY after extraction, BEFORE
+        // canonicalisation — same rule as PDFs, no exception because it is an
+        // image (T4).
+        await deleteIntake(file.path);
+        // Metadata from the transcription (normalise the date to ISO in code).
+        reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
+        labName = extraction.labName;
+        patientName = extraction.patientName;
+        visionUsage = extraction.usage;
+        rows = visionRowsToCandidates(extraction.rows);
+      } else {
+        // HEIC/HEIF or anything else — fail cleanly (the client also blocks these).
+        throw new Error(`unsupported_input:${file.mimeType || file.filename}`);
       }
     } catch (err) {
       console.error(`[edge] ocr failed report=${reportId}: ${(err as Error)?.message}`);
       return await fail("ocr");
     }
 
-    // Metadata parsed IN CODE (never by AI).
-    const reportDate = extractReportDate(extracted.rawText);
-    const labName = extractLabName(extracted.rawText);
-
-    // Delete the original PDF as soon as text is extracted (belt-and-suspenders
-    // with the bucket TTL). A deletion failure never fails the pipeline.
-    try {
-      await supabase.storage.from("intake").remove([file.path]);
-    } catch (err) {
-      console.error(`[edge] intake delete failed report=${reportId}: ${(err as Error)?.message}`);
-    }
-
-    // --- Extraction + canonicalization (+ code-computed flags, T8) ---
+    // --- Extraction convergence + canonicalization (+ code-computed flags, T8).
+    // Identical for both paths: canonicalise → drop noise → dedupe (a photo of a
+    // multi-column report is MORE likely to yield duplicates) → code flags.
     await setStatus("extracting");
     let matches: ParameterMatch[];
     let panelSummary: string[] = [];
     try {
-      const ocr: OcrResult = {
-        rawText: extracted.rawText,
-        pages: [],
-        avgConfidence: 1,
-      };
-      const rows = doExtract(ocr);
       const allMatches = await doCanon(rows, supabase, region);
-      // Drop header/footer/legend noise; keep dictionary matches + real labs.
-      // Then deduplicate: the same parameter is often read twice (page-1 summary
-      // table + detailed panel page). The DB must hold one row per parameter.
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");
       panelSummary = derivePanelSummary(matches);
@@ -260,7 +371,10 @@ export async function runEdgePipeline(
       return await fail("extraction");
     }
 
-    // --- Analysis (PII-safe payload built by the frozen allowlist, T9) ---
+    // --- Analysis (PII-safe payload built by the frozen allowlist, T9/T1).
+    // The patient name is NOT in `matches` or `ctx`; the frozen allowlist builds
+    // the outbound payload from enumerated fields only, so the name can NEVER
+    // reach the AI. It is stored encrypted below, for display only.
     await setStatus("analyzing");
     let analysis;
     try {
@@ -286,14 +400,25 @@ export async function runEdgePipeline(
       promptVersion: analysis.promptVersion,
     });
 
-    // Store the locally-derived metadata (lab_name is a business name, plain
-    // text; lab_name_hash is left untouched for backward compatibility).
+    // Store the locally-derived metadata + the ENCRYPTED patient name + the input
+    // modality. tokens/cost fold in the vision call so an image report's higher
+    // cost is attributable (usage_events still holds ONE row per report).
+    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
+    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
+    const visionCost = visionUsage
+      ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut)
+      : 0;
     await supabase
       .from("reports")
       .update({
         report_date: reportDate,
         lab_name: labName,
         panel_summary: panelSummary,
+        patient_name: patientName ? encrypt(patientName) : null,
+        input_kind: inputKind,
+        tokens_in: totalTokensIn,
+        tokens_out: totalTokensOut,
+        cost_usd: analysis.meta.cost_usd + visionCost,
       })
       .eq("id", reportId);
 

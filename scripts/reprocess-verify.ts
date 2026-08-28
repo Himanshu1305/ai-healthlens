@@ -111,7 +111,7 @@ async function main() {
   const result = await runEdgePipeline(reportId, {
     getSupabase: () => sb,
     region: "IN",
-    download: async () => ({ buffer: new Uint8Array([1]), path: "x" }),
+    download: async () => ({ buffer: new Uint8Array([1]), path: "x", mimeType: "application/pdf", filename: "x.pdf" }),
     extractPdf: async () => ({ rawText: "stub", pages: [] }) as never,
     extract: () => rows,
     analyze: async () => stubAnalysis as never,

@@ -11,7 +11,7 @@ function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))}KB`;
 }
 
-type ErrKind = "type" | "size" | "upload" | "limit" | null;
+type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | null;
 
 export function UploadForm() {
   const t = useTranslations("upload");
@@ -30,7 +30,11 @@ export function UploadForm() {
     setFile(null);
     if (!selected) return;
 
-    const v = validateUpload({ type: selected.type, size: selected.size });
+    const v = validateUpload({
+      type: selected.type,
+      size: selected.size,
+      name: selected.name,
+    });
     if (!v.ok) {
       if (v.reason === "size") setErrDetail(formatBytes(selected.size));
       setErr(v.reason === "missing" ? "type" : v.reason);
@@ -72,11 +76,13 @@ export function UploadForm() {
       ? t("errorType")
       : err === "size"
         ? t("errorSize", { size: errDetail })
-        : err === "upload"
-          ? t("errorUpload")
-          : err === "limit"
-            ? t("errorLimit")
-            : "";
+        : err === "heic"
+          ? t("errorHeic")
+          : err === "upload"
+            ? t("errorUpload")
+            : err === "limit"
+              ? t("errorLimit")
+              : "";
 
   return (
     <div data-testid="upload-form">
@@ -137,7 +143,7 @@ export function UploadForm() {
           ref={fileInput}
           data-testid="file-input"
           type="file"
-          accept=".pdf,image/jpeg,image/png"
+          accept=".pdf,image/jpeg,image/png,image/webp"
           className="hidden"
           onChange={(e) => void onSelect(e.target.files?.[0] ?? null)}
         />
