@@ -291,22 +291,34 @@ export default async function ResultsPage({
         </div>
       )}
 
-      {/* Overall picture first */}
+      {/* Overall picture first — lead with what a worried reader needs: how many
+          results are OUTSIDE the range, then the breakdown (BUG 7). */}
       <section data-testid="results-summary" className="mt-6">
         {(() => {
           const allUncomparable =
             summary.total > 0 && summary.uncomparable === summary.total;
-          const HeadIcon = allUncomparable ? HelpCircle : Check;
-          const headTone = allUncomparable
-            ? "bg-muted/10 text-muted"
-            : "bg-status-good/10 text-status-good";
-          const headText = allUncomparable
-            ? t("summaryNoneComparable", { total: summary.total })
-            : allWithinRange(summary)
-              ? t("summaryAllWithin", { total: summary.total })
-              : t("summaryWithin", { normal: summary.normal, total: summary.total });
+          const hasOutside = summary.outside > 0;
+          // Headline: outside count when anything is out of range; otherwise the
+          // reassuring all-within (or none-comparable) line.
+          const HeadIcon = hasOutside
+            ? TriangleAlert
+            : allUncomparable
+              ? HelpCircle
+              : Check;
+          const headTone = hasOutside
+            ? "bg-status-warn/10 text-status-warn"
+            : allUncomparable
+              ? "bg-muted/10 text-muted"
+              : "bg-status-good/10 text-status-good";
+          const headText = hasOutside
+            ? t("summaryOutside", { outside: summary.outside, total: summary.total })
+            : allUncomparable
+              ? t("summaryNoneComparable", { total: summary.total })
+              : allWithinRange(summary)
+                ? t("summaryAllWithin", { total: summary.total })
+                : t("summaryWithin", { normal: summary.normal, total: summary.total });
           return (
-            <p className="flex items-center gap-3">
+            <p className="flex items-center gap-3" data-testid="summary-headline">
               <span className={`flex size-10 items-center justify-center rounded-full ${headTone}`}>
                 <HeadIcon className="size-6" aria-hidden />
               </span>
@@ -316,29 +328,32 @@ export default async function ResultsPage({
             </p>
           );
         })()}
-        <ul className="mt-3 space-y-1 text-sm">
-          {summary.slightlyOutside > 0 && (
+        {/* Breakdown beneath: above, below, uncomparable, then within. Borderline
+            and critical values are folded into above/below; the borderline
+            distinction still appears on the individual cards below. */}
+        <ul className="mt-3 space-y-1 text-sm" data-testid="summary-breakdown">
+          {summary.above > 0 && (
             <li className="flex items-center gap-2 text-status-warn">
               <TriangleAlert className="size-4" aria-hidden />
-              {t("summarySlightly", { count: summary.slightlyOutside })}
+              {t("summaryAbove", { count: summary.above })}
             </li>
           )}
-          {summary.low > 0 && (
-            <li className="flex items-center gap-2 text-muted">
-              <HelpCircle className="size-4" aria-hidden />
-              {t("summaryLow", { count: summary.low })}
-            </li>
-          )}
-          {summary.high > 0 && (
-            <li className="flex items-center gap-2 text-muted">
-              <HelpCircle className="size-4" aria-hidden />
-              {t("summaryHigh", { count: summary.high })}
+          {summary.below > 0 && (
+            <li className="flex items-center gap-2 text-status-warn">
+              <TriangleAlert className="size-4" aria-hidden />
+              {t("summaryBelow", { count: summary.below })}
             </li>
           )}
           {summary.uncomparable > 0 && (
             <li className="flex items-center gap-2 text-muted">
               <HelpCircle className="size-4" aria-hidden />
               {t("summaryUncomparable", { count: summary.uncomparable })}
+            </li>
+          )}
+          {summary.outside > 0 && summary.normal > 0 && (
+            <li className="flex items-center gap-2 text-status-good">
+              <Check className="size-4" aria-hidden />
+              {t("summaryWithinCount", { count: summary.normal })}
             </li>
           )}
         </ul>

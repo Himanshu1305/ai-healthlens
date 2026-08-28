@@ -23,6 +23,18 @@ export interface Summary {
   critical: number;
   /** Values with no usable range or that couldn't be read — not comparable. */
   uncomparable: number;
+  /**
+   * Directional roll-ups for the headline (BUG 7). "Outside the range" is what a
+   * worried reader needs first, so borderline AND critical fold into the
+   * above/below counts rather than being split into separate lines:
+   *   above = borderline_high + high + critical_high
+   *   below = borderline_low  + low  + critical_low
+   *   outside = above + below  (every flagged value)
+   * The borderline/critical DISTINCTION still shows on the individual cards.
+   */
+  above: number;
+  below: number;
+  outside: number;
 }
 
 export type Tone = "good" | "warn" | "critical" | "muted";
@@ -36,6 +48,9 @@ export function computeSummary(params: readonly ParamLike[]): Summary {
     high: 0,
     critical: 0,
     uncomparable: 0,
+    above: 0,
+    below: 0,
+    outside: 0,
   };
   for (const p of params) {
     switch (p.flag) {
@@ -43,18 +58,28 @@ export function computeSummary(params: readonly ParamLike[]): Summary {
         s.normal++;
         break;
       case "borderline_low":
+        s.slightlyOutside++;
+        s.below++;
+        break;
       case "borderline_high":
         s.slightlyOutside++;
+        s.above++;
         break;
       case "low":
         s.low++;
+        s.below++;
         break;
       case "high":
         s.high++;
+        s.above++;
         break;
       case "critical_low":
+        s.critical++;
+        s.below++;
+        break;
       case "critical_high":
         s.critical++;
+        s.above++;
         break;
       default:
         // "unparsed" and any unknown flag — the value could not be compared to a
@@ -63,6 +88,7 @@ export function computeSummary(params: readonly ParamLike[]): Summary {
         break;
     }
   }
+  s.outside = s.above + s.below;
   return s;
 }
 
@@ -71,10 +97,15 @@ export function computeSummary(params: readonly ParamLike[]): Summary {
  * buckets sum to the total. Used by the results page and asserted in tests.
  */
 export function summaryAccountsForAll(s: Summary): boolean {
-  return (
+  const bucketsSum =
     s.normal + s.slightlyOutside + s.low + s.high + s.critical + s.uncomparable ===
-    s.total
-  );
+    s.total;
+  // The headline arithmetic (BUG 7): outside + within + uncomparable == total,
+  // and outside splits exactly into above + below (no value double-counted).
+  const headlineSum =
+    s.outside + s.normal + s.uncomparable === s.total &&
+    s.above + s.below === s.outside;
+  return bucketsSum && headlineSum;
 }
 
 export function flagPriority(flag: string): number {

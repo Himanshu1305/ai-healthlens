@@ -86,7 +86,10 @@ test.describe("results page (mobile 390x844)", () => {
 
     const summary = page.getByTestId("results-summary");
     await expect(summary).toBeVisible();
-    await expect(summary).toContainText("11 of 14");
+    // BUG 7: the headline leads with how many are OUTSIDE the range. The mock has
+    // 3 outside of 14 (LDL above; B12 borderline + 1 low = 2 below).
+    await expect(page.getByTestId("summary-headline")).toContainText("3 of 14");
+    await expect(page.getByTestId("summary-headline")).toContainText("outside");
 
     await expect(page.getByTestId("doctor-questions")).toBeVisible();
     await expect(
