@@ -34,6 +34,11 @@ export type Flag =
  *                   data). Null when no recognised lab name is found.
  *   panel_summary — the panel keys present in the report (e.g. ['cbc','lipid']),
  *                   derived in code from matched parameter IDs — never by AI.
+ *   patient_name  — the person the report is FOR, extracted from the report
+ *                   (Gemini vision for images, report-meta for PDFs). STORED
+ *                   ENCRYPTED (lib/crypto/fields.ts). Displayed to the user and on
+ *                   the doctor PDF; NEVER sent to the AI analysis. Null when the
+ *                   report prints no readable name — we never invent one.
  */
 export interface ReportRecord {
   id: string;
@@ -46,6 +51,7 @@ export interface ReportRecord {
   report_date: string | null;
   lab_name: string | null;
   panel_summary: string[] | null;
+  patient_name: string | null;
   model_used?: string | null;
   tokens_in?: number | null;
   tokens_out?: number | null;
