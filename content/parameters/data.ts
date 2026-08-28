@@ -229,7 +229,29 @@ function buildKeywordFields(f: ParameterFact): {
 }
 
 function normSource(s: Source): Source {
-  return { body: s.body, detail: s.detail, year: normYear(s.year) };
+  return {
+    body: s.body,
+    detail: s.detail,
+    year: normYear(s.year),
+    ...(s.document ? { document: s.document } : {}),
+    ...(s.url ? { url: s.url } : {}),
+  };
+}
+
+/**
+ * Content V2: a new-content CitationRef → Source for the page Sources list. The
+ * document title becomes the rendered detail (falling back to any legacy detail),
+ * and a verified url is preserved. Only refs with a body are kept.
+ */
+function refToSource(ref?: Source): Source | null {
+  if (!ref || !ref.body) return null;
+  return {
+    body: ref.body,
+    detail: ref.document ?? ref.detail ?? "",
+    year: normYear(ref.year),
+    ...(ref.document ? { document: ref.document } : {}),
+    ...(ref.url ? { url: ref.url } : {}),
+  };
 }
 
 function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent {
@@ -246,7 +268,23 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
   const dedupBand = bandSources.filter((bs) =>
     seenBand.has(bs.body) ? false : (seenBand.add(bs.body), true),
   );
-  const sources = [...authored, ...dedupBand];
+  // Content V2: fold the structured new-content citations (food / group ranges /
+  // compared-with) into the Sources list so every cited body on the page resolves
+  // to a full Sources entry. Deduped by body + document.
+  const contentV2Refs = [
+    f.foodSources?.indian?.source,
+    f.foodSources?.international?.source,
+    ...(f.groupRanges ?? []).map((g) => g.source),
+    f.comparedWith?.source,
+  ]
+    .map(refToSource)
+    .filter((s): s is Source => s !== null);
+  const baseSources = [...authored, ...dedupBand];
+  const seenV2 = new Set(baseSources.map((s) => `${s.body}|${s.detail}`));
+  const dedupV2 = contentV2Refs.filter((s) =>
+    seenV2.has(`${s.body}|${s.detail}`) ? false : (seenV2.add(`${s.body}|${s.detail}`), true),
+  );
+  const sources = [...baseSources, ...dedupV2];
   const primary = sources[0];
   const citation = `[${primary.body}${primary.year ? `, ${primary.year}` : ""}]`;
 

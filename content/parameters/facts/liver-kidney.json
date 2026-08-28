@@ -4,11 +4,17 @@
     "panel": "liver",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["T. Bili", "TBil", "Total Bili", "Serum Total Bilirubin"],
+    "aka": [
+      "T. Bili",
+      "TBil",
+      "Total Bili",
+      "Serum Total Bilirubin"
+    ],
     "layTerm": "liver pigment test",
     "inPlainWords": "Bilirubin is a yellow pigment your liver clears from your blood, so it shows how well your liver is working.",
     "whatItIs": "This measures the total amount of a yellow pigment that forms when old red blood cells are broken down. The liver takes up this pigment, chemically alters it, and sends it out in bile.",
     "whyTested": "You have this test to check how efficiently your liver handles and clears bilirubin from the blood.",
+    "purpose": "This number matters because a build-up of the yellow pigment is what tints skin and eyes yellow. Tracking it tells you whether the recycling of aged blood cells and the flow of bile are keeping pace. Your doctor uses it to weigh liver and bile pathways together [AASLD, 2023].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.2–1.2 mg/dL",
@@ -18,11 +24,21 @@
       "year": 2023
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+        "year": 2010
+      }
     ],
     "highMeans": "A raised level can mean your liver is not clearing bilirubin well, or your body is breaking down red blood cells faster than usual. It is worth discussing with your doctor.",
     "lowMeans": "A very low level is usually not something to worry about.",
-    "factors": ["Red blood cell breakdown", "Liver processing", "Bile flow", "Hydration", "Fasting before the test"],
+    "factors": [
+      "Red blood cell breakdown",
+      "Liver processing",
+      "Bile flow",
+      "Hydration",
+      "Fasting before the test"
+    ],
     "indiaContext": ""
   },
   {
@@ -30,11 +46,17 @@
     "panel": "liver",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Conjugated Bilirubin", "D. Bili", "Direct Bili", "DBil"],
+    "aka": [
+      "Conjugated Bilirubin",
+      "D. Bili",
+      "Direct Bili",
+      "DBil"
+    ],
     "layTerm": "processed liver pigment",
     "inPlainWords": "Direct bilirubin is the form your liver has already prepared to leave the body in bile.",
     "whatItIs": "This is the water-soluble form (conjugated) that the liver has chemically changed by attaching a sugar group. Once altered, it can be excreted through the bile ducts into the gut.",
     "whyTested": "You have this test to help show whether raised bilirubin comes from your liver or from your bile ducts.",
+    "purpose": "This portion has already cleared the processing step and is packaged for exit through bile. When it rises, it points to a drainage hold-up rather than trouble making the pigment ready. Your doctor reads it to sort out where along the route a jam sits [AASLD, 2023].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.0–0.3 mg/dL",
@@ -46,7 +68,13 @@
     "extraSources": [],
     "highMeans": "A raised level can mean bile is not flowing well out of your liver or bile ducts. It is worth discussing with your doctor.",
     "lowMeans": "A low level is normal and usually not a concern.",
-    "factors": ["Bile flow", "Liver cell function", "Some medicines", "Fasting before the test", "Blood cells breaking in the sample"],
+    "factors": [
+      "Bile flow",
+      "Liver cell function",
+      "Some medicines",
+      "Fasting before the test",
+      "Blood cells breaking in the sample"
+    ],
     "indiaContext": ""
   },
   {
@@ -54,11 +82,17 @@
     "panel": "liver",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Unconjugated Bilirubin", "I. Bili", "Indirect Bili", "IBil"],
+    "aka": [
+      "Unconjugated Bilirubin",
+      "I. Bili",
+      "Indirect Bili",
+      "IBil"
+    ],
     "layTerm": "unprocessed liver pigment",
     "inPlainWords": "Indirect bilirubin is the form still waiting for your liver to process it.",
     "whatItIs": "This is the unconjugated fraction, carried in the blood attached to albumin because it does not dissolve in water. The liver later attaches a sugar group so it can be excreted.",
     "whyTested": "You have this test to look for faster red blood cell breakdown, or for your liver taking up bilirubin more slowly.",
+    "purpose": "This portion is the raw pigment before any chemical make-ready has happened. Its level rises when supply outruns the liver's grab-and-package step, so it separates a blood-cell cause from a drainage one. Many healthy people carry a slightly higher level from an inherited quirk [AASLD, 2023].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.1–1.0 mg/dL",
@@ -70,7 +104,13 @@
     "extraSources": [],
     "highMeans": "A raised level can mean more red blood cells are breaking down, or your liver is taking up bilirubin more slowly. It is worth discussing with your doctor.",
     "lowMeans": "A low level is normal and usually not a concern.",
-    "factors": ["Red blood cell breakdown", "Inherited traits (such as Gilbert syndrome)", "Liver uptake of bilirubin", "Some medicines", "Long fasting"],
+    "factors": [
+      "Red blood cell breakdown",
+      "Inherited traits (such as Gilbert syndrome)",
+      "Liver uptake of bilirubin",
+      "Some medicines",
+      "Long fasting"
+    ],
     "indiaContext": ""
   },
   {
@@ -78,11 +118,19 @@
     "panel": "liver",
     "unit": "U/L",
     "sampleType": "blood",
-    "aka": ["SGPT", "Alanine Aminotransferase", "ALT/SGPT", "Alanine Transaminase", "GPT"],
+    "aka": [
+      "SGPT",
+      "Alanine Aminotransferase",
+      "ALT/SGPT",
+      "Alanine Transaminase",
+      "GPT"
+    ],
     "layTerm": "liver enzyme test",
     "inPlainWords": "ALT is an enzyme that leaks from your liver cells into your blood when they are stressed or hurt.",
     "whatItIs": "This enzyme sits inside liver cells and helps them process amino acids for energy. Damage to the cell membrane releases the enzyme into the bloodstream, raising the measured level.",
     "whyTested": "You have this test to check the health of your liver cells and to look for possible injury to them.",
+    "purpose": "Because this marker sits mostly inside one organ, a rise points fairly squarely at the liver. That focus makes it a useful early read on whether those cells are settled or strained, well before you would notice anything yourself [AASLD, 2023]. Everyday things like weight or alcohol can nudge it too.",
+    "analogy": "ALT is like a smoke alarm wired mainly to your liver: it goes off when those cells are in distress.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "7–56 U/L (males); 7–45 U/L (females)",
@@ -92,11 +140,21 @@
       "year": 2023
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can mean your liver cells are inflamed or hurt. It is worth discussing with your doctor.",
     "lowMeans": "A very low level is usually not a concern and is common in healthy people.",
-    "factors": ["Body weight", "Alcohol", "Hard physical exercise", "Some medicines and supplements", "Time of day of the test"],
+    "factors": [
+      "Body weight",
+      "Alcohol",
+      "Hard physical exercise",
+      "Some medicines and supplements",
+      "Time of day of the test"
+    ],
     "indiaContext": ""
   },
   {
@@ -104,11 +162,18 @@
     "panel": "liver",
     "unit": "U/L",
     "sampleType": "blood",
-    "aka": ["SGOT", "Aspartate Aminotransferase", "AST/SGOT", "Aspartate Transaminase", "GOT"],
+    "aka": [
+      "SGOT",
+      "Aspartate Aminotransferase",
+      "AST/SGOT",
+      "Aspartate Transaminase",
+      "GOT"
+    ],
     "layTerm": "liver and heart enzyme test",
     "inPlainWords": "AST is an enzyme that leaks into your blood when your liver, heart, or muscle cells are stressed or hurt.",
     "whatItIs": "This enzyme helps cells convert amino acids for energy and is present in liver, heart, muscle, and kidney tissue. When any of those cells are damaged, the enzyme spills into the bloodstream.",
     "whyTested": "You have this test alongside ALT to check liver health and look for possible cell damage in your liver or other tissues.",
+    "purpose": "Since this marker lives in several organs at once, a rise casts a wider net than a liver-only reading. That is why your care team pairs it with ALT: the two together hint at where the strain sits. On its own it can also reflect heart or muscle activity, even a recent hard workout [AASLD, 2023].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "10–40 U/L",
@@ -118,11 +183,21 @@
       "year": 2023
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can mean injury to your liver cells, heart muscle, or the muscles you move with. It is worth discussing with your doctor.",
     "lowMeans": "A low level is usually not a concern.",
-    "factors": ["Recent hard exercise", "Alcohol", "Some medicines", "Muscle injury or surgery", "Blood cells breaking in the sample"],
+    "factors": [
+      "Recent hard exercise",
+      "Alcohol",
+      "Some medicines",
+      "Muscle injury or surgery",
+      "Blood cells breaking in the sample"
+    ],
     "indiaContext": ""
   },
   {
@@ -130,11 +205,17 @@
     "panel": "liver",
     "unit": "U/L",
     "sampleType": "blood",
-    "aka": ["ALP", "Alk Phos", "Alkaline Phosphatase", "ALKP"],
+    "aka": [
+      "ALP",
+      "Alk Phos",
+      "Alkaline Phosphatase",
+      "ALKP"
+    ],
     "layTerm": "bone and liver enzyme test",
     "inPlainWords": "Alkaline phosphatase is an enzyme from your liver, bile ducts, and bones that reflects how active those tissues are.",
     "whatItIs": "This enzyme sits on cell surfaces in the bile ducts, bone-building cells, and other tissues, where it removes phosphate groups. Its blood level rises when those tissues are more active or blocked.",
     "whyTested": "You have this test to look for a possible bile duct problem, or for changes in your liver or bones.",
+    "purpose": "This marker climbs most when bile struggles to drain, which is why it flags a possible backup in the pipes carrying bile out. Since bone-building cells share it, growing children and pregnancy raise it for harmless reasons [AASLD, 2023]. Your care team often pairs it with GGT to tell a bile source from a bone one.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "44–147 U/L (adults)",
@@ -144,11 +225,21 @@
       "year": 2023
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can mean a blocked bile duct, liver inflammation, or busier bone cells. It is worth discussing with your doctor.",
     "lowMeans": "A low level is sometimes linked with certain nutrition gaps or thyroid conditions.",
-    "factors": ["Age and growth stage (higher in children)", "Pregnancy", "A recent meal", "Bone activity", "Some medicines"],
+    "factors": [
+      "Age and growth stage (higher in children)",
+      "Pregnancy",
+      "A recent meal",
+      "Bone activity",
+      "Some medicines"
+    ],
     "indiaContext": ""
   },
   {
@@ -156,11 +247,18 @@
     "panel": "liver",
     "unit": "U/L",
     "sampleType": "blood",
-    "aka": ["Gamma-Glutamyl Transferase", "Gamma-GT", "Gamma-Glutamyl Transpeptidase", "GGTP", "gGT"],
+    "aka": [
+      "Gamma-Glutamyl Transferase",
+      "Gamma-GT",
+      "Gamma-Glutamyl Transpeptidase",
+      "GGTP",
+      "gGT"
+    ],
     "layTerm": "liver enzyme test",
     "inPlainWords": "GGT is an enzyme from your liver and bile ducts that rises when they are under strain.",
     "whatItIs": "This enzyme lines the cells of the bile ducts and helps move certain molecules across cell membranes. Blockage or irritation of these ducts pushes more of the enzyme into the blood.",
     "whyTested": "You have this test to check the liver and its bile ducts, and to help make sense of a raised ALP result.",
+    "purpose": "This one is prized for telling a bile-related cause apart from a bone one when ALP is up. A rise here points the finger toward drainage trouble, not the skeleton. It also tends to reflect regular alcohol, so your care team reads it with the rest of the panel [AASLD, 2023].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "9–48 U/L (males); 9–32 U/L (females)",
@@ -172,7 +270,13 @@
     "extraSources": [],
     "highMeans": "A high level can mean your liver cells are under strain, your bile ducts are irritated, or you drink alcohol. It is worth discussing with your doctor.",
     "lowMeans": "A low level is usually not a concern.",
-    "factors": ["Alcohol", "Some long-term medicines", "Smoking", "Extra body weight", "Sex"],
+    "factors": [
+      "Alcohol",
+      "Some long-term medicines",
+      "Smoking",
+      "Extra body weight",
+      "Sex"
+    ],
     "indiaContext": ""
   },
   {
@@ -180,11 +284,16 @@
     "panel": "liver",
     "unit": "g/dL",
     "sampleType": "blood",
-    "aka": ["TP", "Serum Total Protein", "Total Serum Protein"],
+    "aka": [
+      "TP",
+      "Serum Total Protein",
+      "Total Serum Protein"
+    ],
     "layTerm": "blood protein level",
     "inPlainWords": "Total protein measures the main proteins in your blood and helps show your nutrition and liver health.",
     "whatItIs": "This adds up albumin and globulin, the two protein groups circulating in your blood. Albumin is made by the liver, while globulins include antibodies and transport proteins.",
     "whyTested": "You have this test to check your overall nutrition and how well your liver makes proteins.",
+    "purpose": "This is a running total of the building and defence proteins you carry. That combined figure gives a broad read on how well you are fed and how steadily your liver supplies its share. A shift is a prompt to look closer at the two groups on their own. Hydration and even your posture at the draw can sway it [CLSI, 2010].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "6.0–8.3 g/dL",
@@ -194,11 +303,21 @@
       "year": 2010
     },
     "extraSources": [
-      { "body": "AASLD", "detail": "Practice Guidance on Evaluation of Hepatic Function Tests", "year": 2023 }
+      {
+        "body": "AASLD",
+        "detail": "Practice Guidance on Evaluation of Hepatic Function Tests",
+        "year": 2023
+      }
     ],
     "highMeans": "A high level can reflect more globulin proteins or too little body fluid. It is worth discussing with your doctor.",
     "lowMeans": "A low level can mean your liver is making fewer proteins, or you are not getting enough protein in food.",
-    "factors": ["Nutrition", "Hydration", "Liver protein making", "Immune activity", "Your posture during the blood draw"],
+    "factors": [
+      "Nutrition",
+      "Hydration",
+      "Liver protein making",
+      "Immune activity",
+      "Your posture during the blood draw"
+    ],
     "indiaContext": ""
   },
   {
@@ -206,11 +325,17 @@
     "panel": "liver",
     "unit": "g/dL",
     "sampleType": "blood",
-    "aka": ["Serum Albumin", "Alb", "S. Albumin"],
+    "aka": [
+      "Serum Albumin",
+      "Alb",
+      "S. Albumin"
+    ],
     "layTerm": "main blood protein test",
     "inPlainWords": "Albumin is the main protein your liver makes to keep fluid in balance and carry things around your body.",
     "whatItIs": "Made by the liver, this is the most abundant blood protein. It holds water inside blood vessels through osmotic pressure and ferries hormones, minerals, and medicines through the circulation.",
     "whyTested": "You have this test to look for a drop in how much of this protein the liver produces, or for poor protein nutrition.",
+    "purpose": "You care about this because it helps keep water where it belongs. A low reading can go with puffiness in the ankles or face. As the liver's flagship product, it also mirrors both steady output and good protein feeding. A long-lasting drop is worth talking through with your care team [AASLD, 2023].",
+    "analogy": "Albumin works like a sponge in your blood vessels, holding water inside instead of letting it seep into the tissues.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "3.5–5.0 g/dL",
@@ -220,11 +345,21 @@
       "year": 2023
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level is most often just too little body fluid rather than a health problem.",
     "lowMeans": "A low level can mean your liver makes less albumin, you get too little protein in food, or your body loses protein. It is worth discussing with your doctor.",
-    "factors": ["Protein in your diet", "How well your liver builds proteins", "Hydration", "Inflammation in the body", "Age"],
+    "factors": [
+      "Protein in your diet",
+      "How well your liver builds proteins",
+      "Hydration",
+      "Inflammation in the body",
+      "Age"
+    ],
     "indiaContext": ""
   },
   {
@@ -232,11 +367,16 @@
     "panel": "liver",
     "unit": "g/dL",
     "sampleType": "blood",
-    "aka": ["Serum Globulin", "Total Globulin", "Glob"],
+    "aka": [
+      "Serum Globulin",
+      "Total Globulin",
+      "Glob"
+    ],
     "layTerm": "immune protein level",
     "inPlainWords": "Globulins are blood proteins that include your antibodies and help carry things around your body.",
     "whatItIs": "Globulin is a group of blood proteins that includes antibodies and carrier proteins. It is worked out by subtracting albumin from total protein.",
     "whyTested": "You have this test to check your immune proteins and to help make sense of the albumin-to-globulin ratio.",
+    "purpose": "This cluster holds the proteins your defences use to fight infection, so its level hints at how busy that system has been. It rounds out the wider protein picture, since the total number alone cannot show this side. A shift is a cue to read it beside inflammation and liver findings [CLSI, 2010].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "2.0–3.5 g/dL",
@@ -248,7 +388,13 @@
     "extraSources": [],
     "highMeans": "A high level can reflect a more active immune system or more antibody making. It is worth discussing with your doctor.",
     "lowMeans": "A low level can sometimes mean your body is making fewer immune proteins.",
-    "factors": ["How active your immune system is", "Inflammation in the body", "Liver function", "Nutrition", "Age"],
+    "factors": [
+      "How active your immune system is",
+      "Inflammation in the body",
+      "Liver function",
+      "Nutrition",
+      "Age"
+    ],
     "indiaContext": ""
   },
   {
@@ -256,11 +402,16 @@
     "panel": "liver",
     "unit": "ratio",
     "sampleType": "blood",
-    "aka": ["Albumin/Globulin Ratio", "Albumin to Globulin Ratio", "A:G Ratio"],
+    "aka": [
+      "Albumin/Globulin Ratio",
+      "Albumin to Globulin Ratio",
+      "A:G Ratio"
+    ],
     "layTerm": "protein balance ratio",
     "inPlainWords": "This ratio compares your two main blood proteins to show how they balance against each other.",
     "whatItIs": "The A/G ratio compares albumin with globulin. It shows the balance between the protein your liver makes and your immune proteins.",
     "whyTested": "You have this test to compare albumin, which the liver makes, with globulin from your immune system.",
+    "purpose": "This figure weighs the liver's flagship builder next to your defence proteins, catching shifts that either number alone might hide. It is a quick sense-check on whether the two sit in step. On its own it settles little, so your care team reads it beside the separate levels [CLSI, 2010].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "1.1–2.5",
@@ -272,7 +423,13 @@
     "extraSources": [],
     "highMeans": "A high ratio is often not meaningful on its own, but it can reflect low globulin.",
     "lowMeans": "A low ratio can mean less albumin or more globulin. It is worth discussing with your doctor.",
-    "factors": ["Albumin level", "Globulin level", "How well your liver builds proteins", "How active your immune system is", "Hydration"],
+    "factors": [
+      "Albumin level",
+      "Globulin level",
+      "How well your liver builds proteins",
+      "How active your immune system is",
+      "Hydration"
+    ],
     "indiaContext": ""
   },
   {
@@ -280,11 +437,16 @@
     "panel": "liver",
     "unit": "ratio",
     "sampleType": "blood",
-    "aka": ["De Ritis Ratio", "AST:ALT Ratio", "SGOT/SGPT Ratio"],
+    "aka": [
+      "De Ritis Ratio",
+      "AST:ALT Ratio",
+      "SGOT/SGPT Ratio"
+    ],
     "layTerm": "liver enzyme ratio",
     "inPlainWords": "This ratio compares two liver enzymes to help show the pattern behind a raised enzyme result.",
     "whatItIs": "This divides the AST level by the ALT level to give a proportion rather than a single number. Because each enzyme sits in different amounts across tissues, their proportion hints at the source of injury.",
     "whyTested": "You have this test alongside the single enzyme levels to help show what may be raising your liver enzymes.",
+    "purpose": "The value here is the pattern, not the size. How the two enzymes sit relative to each other can hint at the kind of strain behind a rise. That shape helps your care team narrow the story rather than name it. It reads best next to the two enzyme numbers and your wider picture [AASLD, 2023].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.8–1.0 (typical in healthy adults)",
@@ -296,7 +458,13 @@
     "extraSources": [],
     "highMeans": "A higher ratio can go with alcohol-related liver strain or other patterns of liver cell injury. It is worth discussing with your doctor.",
     "lowMeans": "A lower ratio can reflect a different pattern of liver involvement, often seen with liver conditions not linked to alcohol.",
-    "factors": ["Type of liver cell injury", "Alcohol", "Muscle involvement", "Vitamin B6 levels", "Liver scarring"],
+    "factors": [
+      "Type of liver cell injury",
+      "Alcohol",
+      "Muscle involvement",
+      "Vitamin B6 levels",
+      "Liver scarring"
+    ],
     "indiaContext": ""
   },
   {
@@ -304,11 +472,18 @@
     "panel": "liver",
     "unit": "µmol/L",
     "sampleType": "blood",
-    "aka": ["Blood Ammonia", "Serum Ammonia", "NH3", "Plasma Ammonia"],
+    "aka": [
+      "Blood Ammonia",
+      "Serum Ammonia",
+      "NH3",
+      "Plasma Ammonia"
+    ],
     "layTerm": "waste nitrogen level",
     "inPlainWords": "Ammonia is a waste your body makes from protein, which your liver clears so it does not build up.",
     "whatItIs": "This nitrogen waste forms when gut bacteria and body tissues break down protein. The liver converts it into urea, a less toxic compound the kidneys can remove.",
     "whyTested": "You have this test to check how well your liver is clearing this protein waste from your blood.",
+    "purpose": "You care about this one because the liver is meant to neutralise this waste before it reaches the brain, where a build-up can cloud thinking. The level reveals whether the liver is disposing of it fast enough for the amount of protein being broken down. Handling matters: samples usually go on ice quickly so the reading stays true [AASLD, 2022].",
+    "analogy": "Ammonia is like the toxic exhaust from breaking down protein, which the liver is built to convert into a safer form for disposal.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "11–51 µmol/L (adults)",
@@ -318,11 +493,21 @@
       "year": 2022
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can mean your liver is clearing ammonia less well, or your body is breaking down more protein. It is worth discussing with your doctor.",
     "lowMeans": "A low level is usually not a concern.",
-    "factors": ["Protein in your diet", "Liver waste clearing", "Gut bacteria", "Sample kept on ice", "Tourniquet use"],
+    "factors": [
+      "Protein in your diet",
+      "Liver waste clearing",
+      "Gut bacteria",
+      "Sample kept on ice",
+      "Tourniquet use"
+    ],
     "indiaContext": ""
   },
   {
@@ -330,11 +515,18 @@
     "panel": "kidney",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Serum Creatinine", "SCr", "Creat", "S. Creatinine"],
+    "aka": [
+      "Serum Creatinine",
+      "SCr",
+      "Creat",
+      "S. Creatinine"
+    ],
     "layTerm": "kidney waste filter test",
     "inPlainWords": "Creatinine is a waste product your kidneys clear from your blood, so it shows how well they are working.",
     "whatItIs": "Muscles produce this waste at a fairly steady daily rate as they burn energy. The kidneys filter it out into urine, so its blood level mirrors how well filtering is happening.",
     "whyTested": "You have this test to check how well your kidneys are filtering waste from your blood.",
+    "purpose": "Since your body releases this leftover so predictably, its blood level becomes a trustworthy stand-in for how briskly the kidneys are clearing it. A climb hints that less is leaving than before, which is why this sits at the heart of any kidney check [KDIGO, 2024]. Muscle size, a big meat meal, and how much you drink can shift it.",
+    "analogy": "Creatinine is the routine rubbish your kidneys are meant to sweep out; when it piles up in the blood, the sweeping may be slowing.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.7–1.3 mg/dL (males); 0.6–1.1 mg/dL (females)",
@@ -344,23 +536,48 @@
       "year": 2024
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can mean your kidneys filter less well, or you have more muscle breakdown. It is worth discussing with your doctor.",
     "lowMeans": "A low level often reflects less muscle rather than any kidney problem.",
-    "factors": ["Muscle mass", "Meat in your diet (especially red meat before the test)", "Age", "Sex", "Hydration"],
-    "indiaContext": ""
+    "factors": [
+      "Muscle mass",
+      "Meat in your diet (especially red meat before the test)",
+      "Age",
+      "Sex",
+      "Hydration"
+    ],
+    "indiaContext": "",
+    "comparedWith": {
+      "slug": "urea",
+      "source": {
+        "body": "KDIGO",
+        "document": "KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+        "year": "2012"
+      },
+      "difference": "Creatinine is a steady marker of how well your kidneys filter. Urea shifts more with hydration, diet and other factors. Reading both helps separate a lasting kidney change from a passing one [KDIGO, 2012]."
+    }
   },
   {
     "canonical": "Urea",
     "panel": "kidney",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Blood Urea", "Serum Urea", "BU", "Urea Nitrogen (as urea)"],
+    "aka": [
+      "Blood Urea",
+      "Serum Urea",
+      "BU",
+      "Urea Nitrogen (as urea)"
+    ],
     "layTerm": "protein waste test",
     "inPlainWords": "Urea is a waste from protein that your liver makes and your kidneys clear from your blood.",
     "whatItIs": "The liver forms this compound to package the nitrogen left over from breaking down protein. The kidneys then filter it into urine, so the level reflects both processes.",
     "whyTested": "You have this test to check how well your kidneys clear waste and how fast your body breaks down protein.",
+    "purpose": "This marker sits at a crossroads: the liver forms it to wrap up leftover nitrogen, then the kidneys sweep it out. So its level reflects two jobs at once. That is why it moves with how much protein you eat and how much you drink [KDIGO, 2024]. Reading it beside creatinine helps separate the two.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "15–40 mg/dL",
@@ -372,19 +589,40 @@
     "extraSources": [],
     "highMeans": "A high level can mean your kidneys clear less well, you eat a lot of protein, or your body breaks down more protein. It is worth discussing with your doctor.",
     "lowMeans": "A low level can go with low protein intake or your liver making less urea.",
-    "factors": ["Protein in your diet", "Kidney waste clearing", "Hydration", "Liver function", "Fever or injury raising protein breakdown"],
-    "indiaContext": ""
+    "factors": [
+      "Protein in your diet",
+      "Kidney waste clearing",
+      "Hydration",
+      "Liver function",
+      "Fever or injury raising protein breakdown"
+    ],
+    "indiaContext": "",
+    "comparedWith": {
+      "slug": "creatinine",
+      "source": {
+        "body": "KDIGO",
+        "document": "KDIGO 2012 Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+        "year": "2012"
+      },
+      "difference": "Both are waste products your kidneys clear. Urea also rises with dehydration, a high-protein meal or bleeding in the gut. Creatinine tracks kidney filtering more steadily, so the two are read together [KDIGO, 2012]."
+    }
   },
   {
     "canonical": "Uric Acid",
     "panel": "kidney",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Serum Uric Acid", "SUA", "Urate", "Hyperuricemia marker"],
+    "aka": [
+      "Serum Uric Acid",
+      "SUA",
+      "Urate",
+      "Hyperuricemia marker"
+    ],
     "layTerm": "uric acid level",
     "inPlainWords": "Uric acid is a waste product your kidneys clear, which can build up and affect your joints or kidneys.",
     "whatItIs": "This forms when the body breaks down purines, building blocks found in some foods and in dying cells. The kidneys filter most of it out, and any excess can form sharp crystals.",
     "whyTested": "You have this test to look for a raised uric acid level, which can go with joint or kidney trouble.",
+    "purpose": "You care about this because the leftover the kidneys cannot clear can harden into gritty specks that lodge in a joint or the kidneys themselves. So the level reflects both how well clearing is going and how much is being made. Rich foods, extra weight, and some water pills can push it up [KDIGO, 2024].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "3.5–7.2 mg/dL (males); 2.6–6.0 mg/dL (females)",
@@ -394,11 +632,21 @@
       "year": 2020
     },
     "extraSources": [
-      { "body": "KDIGO", "detail": "KDIGO 2024 CKD Clinical Practice Guideline", "year": 2024 }
+      {
+        "body": "KDIGO",
+        "detail": "KDIGO 2024 CKD Clinical Practice Guideline",
+        "year": 2024
+      }
     ],
     "highMeans": "A high level can mean your kidneys clear less uric acid, or you take in more purines, or more cells are breaking down. It is worth discussing with your doctor.",
     "lowMeans": "A very low level is uncommon and can go with certain enzyme differences.",
-    "factors": ["Purine-rich foods (red meat, shellfish)", "Kidney clearing", "Body weight", "Some medicines (water pills)", "Sex and age"],
+    "factors": [
+      "Purine-rich foods (red meat, shellfish)",
+      "Kidney clearing",
+      "Body weight",
+      "Some medicines (water pills)",
+      "Sex and age"
+    ],
     "indiaContext": ""
   },
   {
@@ -406,11 +654,17 @@
     "panel": "kidney",
     "unit": "mL/min/1.73m²",
     "sampleType": "blood",
-    "aka": ["Estimated Glomerular Filtration Rate", "GFR", "eGFR CKD-EPI", "Kidney Filtration Rate"],
+    "aka": [
+      "Estimated Glomerular Filtration Rate",
+      "GFR",
+      "eGFR CKD-EPI",
+      "Kidney Filtration Rate"
+    ],
     "layTerm": "kidney filtering rate",
     "inPlainWords": "This is an estimate of how much blood your kidneys clean each minute, so a higher number is usually better.",
     "whatItIs": "This is a calculated estimate of the volume of blood the kidneys filter each minute. A formula combines your creatinine level with your age and sex to produce the figure.",
     "whyTested": "You have this test to check your overall kidney filtering and to follow your kidney health over time.",
+    "purpose": "This gives you one plain score for how briskly your kidneys are cleaning your blood. Because the same score can be followed from visit to visit, it is your care team's main tracking tool over the long run [KDIGO, 2024]. With this measure, a higher figure usually points to better filtering.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "≥60 mL/min/1.73m² (normal kidney function in adults)",
@@ -420,11 +674,21 @@
       "year": 2024
     },
     "extraSources": [
-      { "body": "National Kidney Foundation (NKF)", "detail": "KDOQI Clinical Practice Guidelines for CKD Evaluation and Classification", "year": 2022 }
+      {
+        "body": "National Kidney Foundation (NKF)",
+        "detail": "KDOQI Clinical Practice Guidelines for CKD Evaluation and Classification",
+        "year": 2022
+      }
     ],
     "highMeans": "A higher eGFR usually reflects well-working kidneys. With this test, higher is generally better.",
     "lowMeans": "A lower eGFR can mean your kidneys are filtering less well. It is worth discussing with your doctor.",
-    "factors": ["Your creatinine level", "Age", "Sex", "Muscle mass", "Ancestry, which some older equations adjust for"],
+    "factors": [
+      "Your creatinine level",
+      "Age",
+      "Sex",
+      "Muscle mass",
+      "Ancestry, which some older equations adjust for"
+    ],
     "indiaContext": ""
   },
   {
@@ -432,11 +696,17 @@
     "panel": "kidney",
     "unit": "mg/L",
     "sampleType": "blood",
-    "aka": ["Cys C", "Serum Cystatin C", "CystC", "CST3 protein marker"],
+    "aka": [
+      "Cys C",
+      "Serum Cystatin C",
+      "CystC",
+      "CST3 protein marker"
+    ],
     "layTerm": "alternative kidney filter marker",
     "inPlainWords": "Cystatin C is a small protein your kidneys clear, used as another way to check how well they filter.",
     "whatItIs": "Nearly all body cells release this small protein at a constant pace. The kidneys filter it and break it down, so its blood level tracks filtering without depending on muscle mass.",
     "whyTested": "You have this test as a further check on kidney filtering, especially when creatinine-based estimates may be less exact.",
+    "purpose": "The strength here is that muscle size does not sway it. So it can give a steadier read for people whose build makes creatinine harder to trust. It can also flag early filtering changes that creatinine alone may miss, sharpening the kidney picture [KDIGO, 2024].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.53–0.95 mg/L (adults)",
@@ -448,7 +718,13 @@
     "extraSources": [],
     "highMeans": "A high level can mean your kidneys filter less well, and it may pick up early changes that creatinine alone can miss. It is worth discussing with your doctor.",
     "lowMeans": "A very low level is usually not a concern.",
-    "factors": ["How well your kidneys filter", "Thyroid function", "Steroid medicines", "Age", "Inflammation in the body"],
+    "factors": [
+      "How well your kidneys filter",
+      "Thyroid function",
+      "Steroid medicines",
+      "Age",
+      "Inflammation in the body"
+    ],
     "indiaContext": ""
   },
   {
@@ -456,11 +732,17 @@
     "panel": "kidney",
     "unit": "ratio",
     "sampleType": "blood",
-    "aka": ["BUN:Creatinine Ratio", "Blood Urea Nitrogen to Creatinine Ratio", "B/C Ratio", "Urea/Creatinine Ratio"],
+    "aka": [
+      "BUN:Creatinine Ratio",
+      "Blood Urea Nitrogen to Creatinine Ratio",
+      "B/C Ratio",
+      "Urea/Creatinine Ratio"
+    ],
     "layTerm": "kidney stress pattern ratio",
     "inPlainWords": "This ratio compares two kidney waste markers to help show what pattern of kidney strain you may have.",
     "whatItIs": "The BUN/creatinine ratio compares blood urea nitrogen, a value based on urea, with creatinine. It helps show the pattern behind kidney strain.",
     "whyTested": "You have this test to help show whether raised kidney markers point to a fluid or blood flow issue. It helps tell that apart from a problem in the kidneys themselves.",
+    "purpose": "Setting two waste markers side by side lets their relationship, not just their size, come through. That pattern can hint at whether too little fluid or blood reaching the kidneys is at play, rather than the kidneys alone. It is a pointer your care team weighs beside the separate values [KDIGO, 2024].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "10:1–20:1",
@@ -472,7 +754,13 @@
     "extraSources": [],
     "highMeans": "A high ratio can mean less blood reaching your kidneys, more protein breakdown, or bleeding in the gut. It is worth discussing with your doctor.",
     "lowMeans": "A low ratio can go with low protein intake, liver disease making less urea, or muscle breakdown raising creatinine.",
-    "factors": ["Protein in your diet", "Hydration", "Blood flow to your kidneys", "Liver urea making", "Muscle mass"],
+    "factors": [
+      "Protein in your diet",
+      "Hydration",
+      "Blood flow to your kidneys",
+      "Liver urea making",
+      "Muscle mass"
+    ],
     "indiaContext": ""
   },
   {
@@ -480,11 +768,17 @@
     "panel": "kidney",
     "unit": "mg/L",
     "sampleType": "blood",
-    "aka": ["B2M", "β2-Microglobulin", "Beta2 Microglobulin", "B2-MG"],
+    "aka": [
+      "B2M",
+      "β2-Microglobulin",
+      "Beta2 Microglobulin",
+      "B2-MG"
+    ],
     "layTerm": "cell protein kidney marker",
     "inPlainWords": "This is a small protein your kidneys clear, which can build up when their filtering slows down.",
     "whatItIs": "Nearly every cell in your body carries this tiny protein on its surface and sheds it into the blood. It passes into the fine filtering tubes of the kidney, so the level tracks how well those tubes clear it.",
     "whyTested": "You have this test to look for reduced function in the fine tubes of your kidneys, and it also helps in some blood conditions.",
+    "purpose": "This marker is handy because it tracks the fine tubes deep in the kidney rather than overall filtering. So it can flag trouble in that specific spot. When clearing there slows, the protein gathers in the blood. Immune activity and certain blood conditions can also lift it, so it is read in context [National Kidney Foundation, 2022].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "0.8–2.2 mg/L",
@@ -494,11 +788,21 @@
       "year": 2022
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "EP28-A3c Reference Interval Guidelines", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "EP28-A3c Reference Interval Guidelines",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can mean the fine tubes of your kidneys reabsorb less, or there is more cell turnover or immune activity. It is worth discussing with your doctor.",
     "lowMeans": "A low level is usually not a concern.",
-    "factors": ["Kidney tubule function", "Immune and inflammatory activity", "Certain blood or lymph conditions", "Age", "Dialysis"],
+    "factors": [
+      "Kidney tubule function",
+      "Immune and inflammatory activity",
+      "Certain blood or lymph conditions",
+      "Age",
+      "Dialysis"
+    ],
     "indiaContext": ""
   }
 ]

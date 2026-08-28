@@ -15,6 +15,8 @@
     "inPlainWords": "This is a marker that rises in your blood when there is inflammation in the body.",
     "whatItIs": "hs-CRP is a high-sensitivity measurement of C-reactive protein, a substance the liver releases into blood during inflammation. The sensitive method detects the very small amounts that relate to blood-vessel health.",
     "whyTested": "You may have this test to look at inflammation linked to your heart. It adds to what a cholesterol test shows.",
+    "purpose": "This finely tuned reading tracks quiet, low-grade inflammation in the walls of your blood vessels [AHA/CDC, 2003]. Even small amounts matter for long-term vessel wellbeing, so the result gives you a sense of that background state. Your care team reads it alongside cholesterol to build a fuller view of your heart health over the years ahead.",
+    "analogy": "hs-CRP is like a sensitive smoke detector, picking up faint traces of inflammation the ordinary test would miss.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Low risk: <1.0 mg/L; Average risk: 1.0–3.0 mg/L; High risk: >3.0 mg/L (AHA/CDC)",
@@ -39,7 +41,16 @@
       "Smoking is linked to higher hs-CRP values",
       "Reading it on two separate days avoids a short-lived spike"
     ],
-    "indiaContext": "Large Indian studies have reported higher hs-CRP in city populations. This may reflect diet and metabolic patterns. It is worth discussing with your doctor."
+    "indiaContext": "Large Indian studies have reported higher hs-CRP in city populations. This may reflect diet and metabolic patterns. It is worth discussing with your doctor.",
+    "comparedWith": {
+      "slug": "crp",
+      "source": {
+        "body": "AHA/CDC",
+        "document": "Markers of Inflammation and Cardiovascular Disease: Application to Clinical and Public Health Practice (AHA/CDC Scientific Statement)",
+        "year": "2003"
+      },
+      "difference": "hs-CRP and standard CRP measure the same protein. The high-sensitivity test reads very low levels, which helps gauge long-term heart risk. Standard CRP is used for the bigger rises seen with infection [AHA/CDC, 2003]."
+    }
   },
   {
     "canonical": "Homocysteine",
@@ -57,6 +68,7 @@
     "inPlainWords": "This is a building block your body makes and clears with help from certain vitamins.",
     "whatItIs": "Homocysteine is an amino acid formed as a by-product when cells break down the protein-derived compound methionine. Folate, vitamin B6, and B12 normally convert it onward, so your level reflects those vitamins and inherited enzymes.",
     "whyTested": "You may have this test because a higher level has been linked to strain on blood vessel walls. Some see it as a heart risk factor.",
+    "purpose": "This value shows how smoothly your body clears a by-product using folate and B vitamins [European Heart Journal, 2005]. When those vitamins run low, the level climbs, which is why the reading often reflects your diet and inherited enzymes. It gives you and your doctor one angle on vessel wellbeing that a plain cholesterol panel does not cover.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Normal: 5–15 µmol/L; Mild hyperhomocysteinemia: 15–30 µmol/L; Moderate: 30–100 µmol/L; Severe: >100 µmol/L",
@@ -98,6 +110,8 @@
     "inPlainWords": "This is a protein that leaks into your blood when heart muscle is under strain or hurt.",
     "whatItIs": "Troponin I is a regulatory protein embedded in the contracting fibres of cardiac muscle. When those muscle cells are injured, the protein spills into the bloodstream, and the test measures that release.",
     "whyTested": "You may have this test when a heart problem is being looked into. A level above the lab's cut-off is read alongside your symptoms.",
+    "purpose": "This protein sits inside the fibres that make your heart beat, and it spills out only when those cells are stressed [ESC, 2023]. Because it is so specific to cardiac muscle, the reading tells your care team whether the heart itself may be under strain. They weigh it with your history and the timing of the sample to understand what your body is signalling.",
+    "analogy": "Troponin I is like a fingerprint the heart muscle leaves in the blood when it is under stress.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Upper reference limit (99th percentile): assay-dependent; typically <0.04 ng/mL for conventional assays (confirm with laboratory-specific reference interval)",
@@ -141,6 +155,7 @@
     "inPlainWords": "This is an enzyme that leaks into your blood when muscle cells are damaged.",
     "whatItIs": "Creatine kinase, an enzyme, recharges energy inside muscle, heart, and brain cells. When those cells break down, it escapes into blood, and the test measures the total amount present.",
     "whyTested": "You may have this test to gauge muscle cell injury. Its sub-types can also hint at where the injury comes from.",
+    "purpose": "This enzyme powers energy within your muscle fibres, and injured fibres leak it into the bloodstream [AHA/ACC, 2012]. A high total reading tells you that muscle somewhere is under strain, though it does not pin down the exact spot. Your doctor uses it, and its sub-types, to judge how much muscle is affected and where to look next.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Males: 39–308 U/L; Females: 26–192 U/L (ranges vary by laboratory and method)",
@@ -177,6 +192,7 @@
     "inPlainWords": "This is a form of a muscle enzyme found mostly in the heart.",
     "whatItIs": "CK-MB is the heart form of creatine kinase, found mainly in heart muscle. It helps tell heart muscle injury apart from other muscle injury.",
     "whyTested": "You may have this test because it can rise when heart muscle is hurt. It was a main heart marker before troponin tests became common.",
+    "purpose": "This form of the enzyme lives mostly in cardiac tissue, so it rises when the heart muscle takes a hit [AHA/ACC, 2012]. Comparing it against the total helps separate heart strain from ordinary muscle strain elsewhere. Newer troponin readings now do much of this work, yet your care team may still weigh CK-MB within the wider picture.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Activity: <25 U/L; CK-MB as percentage of total CK: <6% (laboratory-specific ranges apply)",
@@ -212,6 +228,8 @@
     "inPlainWords": "This is an enzyme that leaks out of cells across the body when they are damaged.",
     "whatItIs": "Lactate dehydrogenase is an enzyme found inside almost all cells. It leaks into the blood after cells are damaged.",
     "whyTested": "You may have this test as a broad marker of cell injury. It can rise from the heart, liver, kidneys, red blood cells, or muscle.",
+    "purpose": "This enzyme sits inside nearly every cell, so it seeps into blood whenever cells anywhere break down [AHA/ACC, 2012]. A raised value tells you that some tissue is under strain, but it cannot say which one on its own. Your doctor pairs it with the sub-type pattern and other findings to trace where the signal is coming from.",
+    "analogy": "LDH is like a wide net that catches signals of cell damage from across the body, without saying where they started.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Adults: 140–280 U/L (ranges vary considerably by laboratory method and temperature)",
@@ -247,6 +265,8 @@
     "inPlainWords": "This is a piece released into your blood when the heart is stretched or working harder.",
     "whatItIs": "NT-proBNP is an inactive piece released when the heart's pumping chambers are stretched. This happens with extra wall stress or fluid load.",
     "whyTested": "You may have this test because the level goes up as heart wall stress rises. It gives a sense of pumping strength and fluid load.",
+    "purpose": "Your heart releases this fragment when its pumping chambers stretch under a heavier load of fluid or pressure [ESC, 2021]. The reading gives you a numeric sense of how hard the heart is working to keep up. Because age and kidney function also shift it, your care team reads the value against your age and the rest of your picture.",
+    "analogy": "NT-proBNP is like a pressure gauge that rises as the heart's chambers stretch under a heavier load.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Age-stratified cut-offs vary; commonly used rule-out threshold: <125 pg/mL for non-acute setting in adults under 75 years (ESC 2021); age-specific values essential",
@@ -288,6 +308,8 @@
     "inPlainWords": "This is a hormone your heart releases when its pumping chambers are stretched.",
     "whatItIs": "BNP is a hormone released mainly by the heart's pumping chambers when they are stretched. It helps the body shed salt and relax blood vessels.",
     "whyTested": "You may have this test because its blood level tracks heart wall stress. It adds to the picture of fluid and pressure in the heart.",
+    "purpose": "The pumping chambers make this hormone when they stretch, prompting your kidneys to release salt and easing vessel tension [AHA/ACC, 2022]. Its blood level rises as the heart works against a heavier load, so the reading mirrors that effort. Doctors weigh it against what your exam and any scans show about fluid and pressure.",
+    "analogy": "BNP is like a relief valve the heart opens when its chambers are stretched, and the reading shows how wide it has opened.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<100 pg/mL considered below the threshold commonly used to make significant ventricular dysfunction less likely; values between 100–400 pg/mL are indeterminate; >400 pg/mL associated with higher wall stress (AHA/ACC 2022)",
@@ -329,6 +351,8 @@
     "inPlainWords": "This is a protein from muscle that appears in your blood soon after a muscle is hurt.",
     "whatItIs": "Myoglobin is a protein that holds oxygen in heart and other muscle cells. It is released quickly into the blood after muscle is hurt.",
     "whyTested": "You may have this test because it rises early, often within a few hours of muscle injury. It cannot tell heart from other muscle on its own.",
+    "purpose": "This oxygen-holding protein fills your muscle cells, both cardiac and skeletal, and it spills into blood soon after any of them is strained [AHA/ACC, 2012]. Its early rise can give you and your care team a quick, first nudge that something is going on. Because the source stays unclear, more specific markers confirm the fuller story.",
+    "analogy": "Myoglobin is like an early tripwire, quick to signal muscle trouble but unable to say which muscle set it off.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Males: <90 ng/mL; Females: <75 ng/mL (values vary by laboratory)",
@@ -365,6 +389,8 @@
     "inPlainWords": "This is a very sensitive test for a heart protein that appears when heart muscle is strained.",
     "whatItIs": "This test measures a heart protein called troponin T. It reads much lower levels than older tests, so small changes show up earlier.",
     "whyTested": "You may have this test because it can spot very small rises or falls. This helps quick check-ups in urgent care.",
+    "purpose": "This reading catches even tiny traces of a cardiac protein released as the heart muscle comes under strain [ESC, 2023]. Because it senses such small shifts, the trend between two samples tells your care team more than any single number. That early, fine-grained view helps them judge how the organ is faring within your wider picture.",
+    "analogy": "High-Sensitivity Troponin T is like a very sensitive scale, reading heart-muscle traces far too faint for older tests to register.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "99th-percentile upper reference limit: approximately 19 ng/L (Roche Elecsys assay; laboratory- and assay-specific values must be used)",
@@ -406,6 +432,8 @@
     "inPlainWords": "This is a protein that rises in your blood when there is inflammation or infection.",
     "whatItIs": "CRP is a protein your liver makes when the body signals inflammation. Its level climbs fast and high during widespread inflammation or infection.",
     "whyTested": "You may have this test as a broad sign of inflammation or infection. It helps track how much there is and how it changes.",
+    "purpose": "When your body signals inflammation, the liver pours this protein into blood, and the level climbs fast [AHA/CDC, 2003]. A raised value tells you a response is underway, whether from infection, injury, or immune activity, though not its exact source. Tracking it over days lets you and your doctor watch whether that response is settling or building.",
+    "analogy": "CRP is a smoke alarm for inflammation, loud when something is stirring but silent about where the fire is.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<10 mg/L generally considered within the normal range for conventional CRP assays; values >10 mg/L suggest significant inflammation or infection",
@@ -430,7 +458,16 @@
       "Medicines that lower the immune response can blunt the CRP rise",
       "CRP is broad, so read it with your symptoms and other tests"
     ],
-    "indiaContext": "CRP is widely used across Indian care settings as an affordable inflammation marker. It helps track fever, rheumatic fever, and infection after surgery."
+    "indiaContext": "CRP is widely used across Indian care settings as an affordable inflammation marker. It helps track fever, rheumatic fever, and infection after surgery.",
+    "comparedWith": {
+      "slug": "hs-crp",
+      "source": {
+        "body": "AHA/CDC",
+        "document": "Markers of Inflammation and Cardiovascular Disease: Application to Clinical and Public Health Practice (AHA/CDC Scientific Statement)",
+        "year": "2003"
+      },
+      "difference": "Both measure the same protein, C-reactive protein. Standard CRP picks up the large rises from infection or a flare-up. The high-sensitivity version (hs-CRP) detects small changes used to weigh long-term heart risk [AHA/CDC, 2003]."
+    }
   },
   {
     "canonical": "Procalcitonin",
@@ -446,6 +483,7 @@
     "inPlainWords": "This is a marker that rises mainly with bacterial infection, and much less with viral illness.",
     "whatItIs": "Procalcitonin is a substance the body makes in response to bacterial infection. It rises with bacteria but barely moves with plain viral illness.",
     "whyTested": "You may have this test to gauge how likely and how serious a bacterial infection is. It can also guide sensible antibiotic use.",
+    "purpose": "Your body raises this substance sharply with bacteria yet barely stirs it for plain viral illness [AHA/CDC, 2003]. That split points to whether bacteria are the more probable driver, and how widespread the response has grown. Repeated over a day or two, the reading helps your team judge whether an infection is easing and steer antibiotics wisely.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<0.1 ng/mL: bacterial infection unlikely; 0.1–0.25 ng/mL: indeterminate; >0.25 ng/mL: bacterial infection more likely; >2 ng/mL: high risk of severe systemic infection (ESCMID/IDSA thresholds)",
@@ -488,6 +526,7 @@
     "inPlainWords": "This is an antibody that can show up when the immune system acts against the body's own tissue.",
     "whatItIs": "Rheumatoid factor is a self-directed antibody, mistakenly binding the tail end of other antibodies made by your immune system. This reaction appears more often in certain autoimmune and long-term inflammatory conditions.",
     "whyTested": "You may have this test when inflammatory joint or autoimmune disease is being looked into. It adds support alongside the exam and other tests.",
+    "purpose": "This antibody can appear when your immune system turns against your own defences [American College of Rheumatology, 2010]. A positive result offers one supporting clue about that behaviour, often linked to joint issues. Since it also shows up for other reasons, doctors weigh it against your exam and further tests.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative: <14 IU/mL; weakly positive: 14–50 IU/mL; positive: >50 IU/mL (cut-offs vary by assay and laboratory)",
@@ -525,6 +564,8 @@
     "inPlainWords": "This is a test for antibodies that act against parts of your own cells.",
     "whatItIs": "ANA are antibodies that target parts inside the cell nucleus. Their presence and staining pattern can hint at the kind of autoimmune process.",
     "whyTested": "You may have this test as a broad first check for body-wide autoimmune conditions. It is used when signs suggest connective tissue disease.",
+    "purpose": "This test hunts for antibodies aimed at parts inside your own cells [American College of Rheumatology, 2011]. Finding them hints that your defences may be turning inward on healthy tissue. A meaningful positive, with its staining pattern, opens the door to more specific follow-up tests rather than settling anything.",
+    "analogy": "ANA is like casting a wide net first, catching a hint of immune activity that finer tests then help identify.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative: <1:40 titer; low positive: 1:40–1:80; significant positive: ≥1:160 (HEp-2 cell substrate, indirect immunofluorescence; laboratory-specific cut-offs apply)",

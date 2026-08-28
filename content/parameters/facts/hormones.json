@@ -1,10 +1,16 @@
 [
   {
     "canonical": "Total Testosterone",
+    "purpose": "This androgen (male-type hormone) drives libido, builds bone and lean tissue, and supports mood and vitality across life. Women rely on smaller amounts for the same reasons. When your desire, stamina, or muscle feels off, this figure gives a clinician something concrete to weigh [Endocrine Society, 2018].",
     "panel": "hormones",
     "unit": "ng/dL",
     "sampleType": "blood",
-    "aka": ["Testosterone total", "T", "Serum testosterone", "Total T"],
+    "aka": [
+      "Testosterone total",
+      "T",
+      "Serum testosterone",
+      "Total T"
+    ],
     "layTerm": "Total testosterone level",
     "inPlainWords": "Testosterone is a hormone that shapes sex traits, muscle, and drive in both men and women.",
     "whatItIs": "Total testosterone is a sex hormone made mainly in the testicles and ovaries, with a smaller amount from the adrenal glands. The test adds together the portion bound to carrier proteins and the small unbound portion.",
@@ -18,19 +24,45 @@
       "year": 2018
     },
     "extraSources": [
-      { "body": "AACE", "detail": "American Association of Clinical Endocrinologists guidelines on male hypogonadism", "year": 2016 }
+      {
+        "body": "AACE",
+        "detail": "American Association of Clinical Endocrinologists guidelines on male hypogonadism",
+        "year": 2016
+      }
     ],
     "highMeans": "A result above the usual range can link to certain adrenal or gonadal conditions. It can also follow taking testosterone from an outside source. This is worth discussing with your doctor.",
     "lowMeans": "A result below the usual range can go with tiredness, lower sex drive, or changes in muscle and bone. Your doctor can help you make sense of it.",
-    "factors": ["Age (declines with age in men)", "Time of day (highest in early morning)", "Recent illness or stress", "Body weight and body fat", "Some medicines, such as opioids or steroids"],
-    "indiaContext": ""
+    "factors": [
+      "Age (declines with age in men)",
+      "Time of day (highest in early morning)",
+      "Recent illness or stress",
+      "Body weight and body fat",
+      "Some medicines, such as opioids or steroids"
+    ],
+    "indiaContext": "",
+    "comparedWith": {
+      "slug": "free-testosterone",
+      "source": {
+        "body": "Endocrine Society",
+        "document": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline",
+        "year": "2018"
+      },
+      "difference": "Total testosterone counts all of it, including the part bound to proteins. Free testosterone counts only the small unbound part your body can use. When carrier proteins change, the free measure can tell a different story [Endocrine Society, 2018]."
+    }
   },
   {
     "canonical": "Free Testosterone",
+    "purpose": "Only the unbound share can slip into cells and act on desire, mood, muscle, and bone. Carrier proteins lock up the rest and keep it in reserve. When binding proteins run high or low, this measure explains why your energy or drive may not match the total figure [Endocrine Society, 2018].",
+    "analogy": "Free testosterone is the cash in your pocket, while the bound rest sits locked in the bank.",
     "panel": "hormones",
     "unit": "pg/mL",
     "sampleType": "blood",
-    "aka": ["Free T", "Unbound testosterone", "Direct free testosterone", "FT"],
+    "aka": [
+      "Free T",
+      "Unbound testosterone",
+      "Direct free testosterone",
+      "FT"
+    ],
     "layTerm": "Active testosterone level",
     "inPlainWords": "Free testosterone is the ready-to-use share of testosterone that your body can act on right away.",
     "whatItIs": "This fraction circulates with no carrier protein attached to it. Because nothing holds it back, the unbound hormone can enter cells and switch on their receptors.",
@@ -46,15 +78,36 @@
     "extraSources": [],
     "highMeans": "A high result can link to extra androgen (male-type hormone) production. It can also happen when less protein is available to bind the hormone. Your doctor can help interpret it.",
     "lowMeans": "A low result, even with a normal total level, can go with low-androgen symptoms in some people. This is worth discussing with your doctor.",
-    "factors": ["SHBG level (a carrier protein that lowers the free share)", "Age", "Body mass index", "The lab method used (calculated or dialysis)", "Time of day of the blood draw"],
-    "indiaContext": ""
+    "factors": [
+      "SHBG level (a carrier protein that lowers the free share)",
+      "Age",
+      "Body mass index",
+      "The lab method used (calculated or dialysis)",
+      "Time of day of the blood draw"
+    ],
+    "indiaContext": "",
+    "comparedWith": {
+      "slug": "total-testosterone",
+      "source": {
+        "body": "Endocrine Society",
+        "document": "Testosterone Therapy in Men With Hypogonadism: An Endocrine Society Clinical Practice Guideline",
+        "year": "2018"
+      },
+      "difference": "Free testosterone is the active, unbound portion. Total testosterone includes the part held by carrier proteins. If those proteins are high or low, doctors look at the free value for a clearer read [Endocrine Society, 2018]."
+    }
   },
   {
     "canonical": "Estradiol (E2)",
+    "purpose": "This hormone builds the womb lining each month, ripens eggs, and keeps bones and mood steady in women. Men make a little too. It shapes your periods, your fertility, and your move through menopause, which is why a clinician looks at it [American Society for Reproductive Medicine, 2020].",
     "panel": "hormones",
     "unit": "pg/mL",
     "sampleType": "blood",
-    "aka": ["E2", "17-beta estradiol", "Oestradiol", "Estradiol"],
+    "aka": [
+      "E2",
+      "17-beta estradiol",
+      "Oestradiol",
+      "Estradiol"
+    ],
     "layTerm": "Primary estrogen level",
     "inPlainWords": "Estradiol is the main form of estrogen and guides the menstrual cycle, fertility, and bone health.",
     "whatItIs": "Estradiol is the strongest natural estrogen. In women it comes mainly from the ovaries, with smaller amounts from the testes and adrenal glands.",
@@ -68,19 +121,35 @@
       "year": 2015
     },
     "extraSources": [
-      { "body": "ACOG", "detail": "American College of Obstetricians and Gynecologists Committee Opinion on Hormone Replacement", "year": 2022 }
+      {
+        "body": "ACOG",
+        "detail": "American College of Obstetricians and Gynecologists Committee Opinion on Hormone Replacement",
+        "year": 2022
+      }
     ],
     "highMeans": "A high result can link to ovarian cysts, certain growths, or estrogen taken from an outside source. Your doctor can help interpret it in your context.",
     "lowMeans": "A low result can go with menopause, ovaries that stop working early, or signals from the brain being turned down. This is worth discussing with your doctor.",
-    "factors": ["Phase of the menstrual cycle", "Menopause status", "Hormones taken from an outside source", "Body weight", "Liver function, which helps process estrogen"],
+    "factors": [
+      "Phase of the menstrual cycle",
+      "Menopause status",
+      "Hormones taken from an outside source",
+      "Body weight",
+      "Liver function, which helps process estrogen"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Progesterone",
+    "purpose": "After ovulation this hormone thickens the womb lining and holds it ready, then rises further to nurture a pregnancy. If it falls short in the cycle's back half, an embryo may struggle to settle. Checking it helps a clinician learn whether ovulation happened and whether your luteal phase can support conception [American Society for Reproductive Medicine, 2021].",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["P4", "Serum progesterone", "Progestogen", "17-alpha hydroxyprogesterone precursor"],
+    "aka": [
+      "P4",
+      "Serum progesterone",
+      "Progestogen",
+      "17-alpha hydroxyprogesterone precursor"
+    ],
     "layTerm": "Pregnancy-support hormone level",
     "inPlainWords": "Progesterone is a hormone that prepares the womb for pregnancy and helps support it early on.",
     "whatItIs": "Progesterone is a steroid hormone. After you release an egg the ovary makes it, and during pregnancy the placenta takes over.",
@@ -96,15 +165,28 @@
     "extraSources": [],
     "highMeans": "A high result outside the expected cycle phase can link to certain adrenal conditions or ovarian cysts. Your doctor can help interpret it.",
     "lowMeans": "A low result in the second half of the cycle can suggest a weaker egg release. It may also make early pregnancy harder to sustain. This is worth discussing with your doctor.",
-    "factors": ["Phase of the menstrual cycle (very important)", "Pregnancy status", "Time of day", "Progesterone taken from an outside source", "Adrenal gland function"],
+    "factors": [
+      "Phase of the menstrual cycle (very important)",
+      "Pregnancy status",
+      "Time of day",
+      "Progesterone taken from an outside source",
+      "Adrenal gland function"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "LH",
+    "purpose": "A mid-cycle surge of this messenger prompts the ovary to let an egg go, and in men it keeps testosterone flowing. So it sits at the heart of fertility, periods, and drive. Reading it helps a clinician tell whether your reproductive organs and the pituitary are talking clearly [American Society for Reproductive Medicine, 2021].",
+    "analogy": "LH and FSH are the go-signals the brain sends down to the ovaries or testes.",
     "panel": "hormones",
     "unit": "mIU/mL",
     "sampleType": "blood",
-    "aka": ["Luteinizing hormone", "Lutropin", "Interstitial cell-stimulating hormone", "ICSH"],
+    "aka": [
+      "Luteinizing hormone",
+      "Lutropin",
+      "Interstitial cell-stimulating hormone",
+      "ICSH"
+    ],
     "layTerm": "Ovulation trigger hormone",
     "inPlainWords": "This hormone triggers the release of an egg in women and helps make testosterone in men.",
     "whatItIs": "Luteinizing hormone comes from the pituitary, a small gland at the base of the brain. It triggers egg release in women and testosterone in men.",
@@ -120,15 +202,26 @@
     "extraSources": [],
     "highMeans": "A high result can link to ovaries or testes that are underworking, polycystic ovary syndrome, or menopause. Your doctor can help interpret it.",
     "lowMeans": "A low result can go with a pituitary or brain signal that is turned down. This affects reproductive messaging and is worth discussing with your doctor.",
-    "factors": ["Phase of the cycle (it surges mid-cycle)", "Age and menopause status", "It is released in bursts, so one sample may not reflect the average", "Hormones taken from an outside source", "Stress and nutrition"],
+    "factors": [
+      "Phase of the cycle (it surges mid-cycle)",
+      "Age and menopause status",
+      "It is released in bursts, so one sample may not reflect the average",
+      "Hormones taken from an outside source",
+      "Stress and nutrition"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "FSH",
+    "purpose": "This messenger ripens eggs each cycle in women and drives sperm-making in men, so it sits close to your fertility. As the ovaries wind down, its level climbs. Reading it lets a clinician gauge your remaining egg supply and whether the pituitary is keeping pace [American Society for Reproductive Medicine, 2020].",
     "panel": "hormones",
     "unit": "mIU/mL",
     "sampleType": "blood",
-    "aka": ["Follicle-stimulating hormone", "Follitropin", "FSH"],
+    "aka": [
+      "Follicle-stimulating hormone",
+      "Follitropin",
+      "FSH"
+    ],
     "layTerm": "Egg-development hormone",
     "inPlainWords": "This hormone helps eggs grow in the ovaries and helps the testes make sperm.",
     "whatItIs": "Follicle-stimulating hormone comes from the pituitary, a small gland at the base of the brain. It helps eggs mature and supports sperm production.",
@@ -142,19 +235,35 @@
       "year": 2020
     },
     "extraSources": [
-      { "body": "Endocrine Society", "detail": "Clinical practice guideline on primary ovarian insufficiency", "year": 2016 }
+      {
+        "body": "Endocrine Society",
+        "detail": "Clinical practice guideline on primary ovarian insufficiency",
+        "year": 2016
+      }
     ],
     "highMeans": "A high result, especially on cycle day three, can suggest a smaller egg supply. It can also point to ovaries or testes that are underworking. This is worth discussing with your doctor.",
     "lowMeans": "A low result can go with pituitary or brain conditions that lower these signals. Your doctor can help make sense of it.",
-    "factors": ["Phase of the cycle (note the cycle day for women)", "Age", "Hormones taken from an outside source, such as birth control pills", "Nutrition", "Pituitary function"],
+    "factors": [
+      "Phase of the cycle (note the cycle day for women)",
+      "Age",
+      "Hormones taken from an outside source, such as birth control pills",
+      "Nutrition",
+      "Pituitary function"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Prolactin",
+    "purpose": "Its main job is to fill the breasts with milk after a baby arrives. Away from that, a high level can quiet periods and lower fertility in either sex. When cycles stop, milk appears unexpectedly, or conceiving proves hard, this figure helps a clinician find the reason [Endocrine Society, 2011].",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["PRL", "Lactotropin", "Luteotropic hormone", "LTH"],
+    "aka": [
+      "PRL",
+      "Lactotropin",
+      "Luteotropic hormone",
+      "LTH"
+    ],
     "layTerm": "Milk-production hormone",
     "inPlainWords": "Prolactin is a hormone that mainly helps the body make breast milk.",
     "whatItIs": "Prolactin comes from the pituitary, a small gland at the base of the brain. It drives milk production after birth and also helps immune and metabolic roles.",
@@ -170,15 +279,28 @@
     "extraSources": [],
     "highMeans": "A high result can link to a benign pituitary growth, some medicines, or an underactive thyroid. Everyday triggers like stress or recent feeding also raise it. Your doctor can help interpret it.",
     "lowMeans": "A low result is usually not a concern. It may sometimes follow certain pituitary conditions and can be discussed with your doctor.",
-    "factors": ["Time of day (highest during sleep)", "Recent nipple stimulation or sexual activity", "Feeling stressed at the time of the draw", "Some medicines (for mood, nausea, or mental health)", "Pregnancy and breastfeeding"],
+    "factors": [
+      "Time of day (highest during sleep)",
+      "Recent nipple stimulation or sexual activity",
+      "Feeling stressed at the time of the draw",
+      "Some medicines (for mood, nausea, or mental health)",
+      "Pregnancy and breastfeeding"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Cortisol",
+    "purpose": "This is what readies you to meet pressure: it lifts blood sugar, sharpens alertness, and steadies pressure and fluids. It rises at dawn to wake you and eases off by night. When lasting tiredness, weight shifts, or pressure changes worry you, this figure gives a clinician a real clue [Endocrine Society, 2008].",
+    "analogy": "Cortisol is your body's built-in alarm hormone.",
     "panel": "hormones",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["Hydrocortisone", "Serum cortisol", "Total cortisol", "Stress hormone"],
+    "aka": [
+      "Hydrocortisone",
+      "Serum cortisol",
+      "Total cortisol",
+      "Stress hormone"
+    ],
     "layTerm": "Stress hormone level",
     "inPlainWords": "Cortisol is a hormone that helps your body handle stress and manage energy through the day.",
     "whatItIs": "Cortisol is a steroid hormone from the adrenal glands, which sit above the kidneys. It helps manage energy, immune response, blood pressure, and stress.",
@@ -192,19 +314,35 @@
       "year": 2008
     },
     "extraSources": [
-      { "body": "AACE", "detail": "AACE Adrenal Incidentaloma Disease State Clinical Review", "year": 2017 }
+      {
+        "body": "AACE",
+        "detail": "AACE Adrenal Incidentaloma Disease State Clinical Review",
+        "year": 2017
+      }
     ],
     "highMeans": "A high result can link to overactive adrenal glands, physical or emotional stress, or steroids taken from an outside source. Your doctor can help interpret it.",
     "lowMeans": "A low result can go with adrenal glands that make too little cortisol. It can also follow turned-down brain signals and is worth discussing with your doctor.",
-    "factors": ["Time of day (note a morning or afternoon draw)", "Recent stress, illness, or surgery", "Steroids taken from an outside source", "Poor sleep", "Higher body weight"],
+    "factors": [
+      "Time of day (note a morning or afternoon draw)",
+      "Recent stress, illness, or surgery",
+      "Steroids taken from an outside source",
+      "Poor sleep",
+      "Higher body weight"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "DHEA-S",
+    "purpose": "Your body converts this raw material into testosterone and estrogen, so it feeds drive, energy, and mood in both sexes. Because it comes almost wholly from above the kidneys, it mirrors how those glands are working. When acne, unwanted hair, or cycle changes prompt questions, it points a clinician toward the source [Endocrine Society, 2019].",
     "panel": "hormones",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["Dehydroepiandrosterone sulfate", "DHEAS", "Adrenal androgen", "DHEA sulfate"],
+    "aka": [
+      "Dehydroepiandrosterone sulfate",
+      "DHEAS",
+      "Adrenal androgen",
+      "DHEA sulfate"
+    ],
     "layTerm": "Adrenal androgen level",
     "inPlainWords": "This is a building-block hormone from the adrenal glands that the body turns into sex hormones.",
     "whatItIs": "DHEA-S is a stored form of DHEA and an early building block for sex hormones. The adrenal glands, above the kidneys, make almost all of it.",
@@ -220,16 +358,28 @@
     "extraSources": [],
     "highMeans": "A high result can link to overactive adrenal glands, certain adrenal growths, or an inherited adrenal condition. Your doctor can help interpret it.",
     "lowMeans": "A low result is common as you age. It can also go with adrenal glands or the pituitary making too little and is worth discussing with your doctor.",
-    "factors": ["Age (peaks in early adulthood, then falls)", "Sex", "Adrenal gland function", "Steroids taken from an outside source", "Insulin resistance"],
+    "factors": [
+      "Age (peaks in early adulthood, then falls)",
+      "Sex",
+      "Adrenal gland function",
+      "Steroids taken from an outside source",
+      "Insulin resistance"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "PSA",
+    "purpose": "The gland it comes from sits below the bladder and helps carry semen, so this marker tracks how that organ is faring in men. Many everyday things nudge the number, from age to a recent bike ride. A clinician follows it over time, against your history, rather than trusting one reading [American Urological Association, 2023].",
     "publishEnv": "staging",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["Prostate-specific antigen", "Total PSA", "tPSA", "Serum PSA"],
+    "aka": [
+      "Prostate-specific antigen",
+      "Total PSA",
+      "tPSA",
+      "Serum PSA"
+    ],
     "layTerm": "Prostate protein marker",
     "inPlainWords": "This is a protein from the prostate that shows up in the blood and can rise with prostate changes.",
     "whatItIs": "PSA is a protein made by cells of the prostate gland. It is normally present at low levels in blood, and several prostate conditions can raise it.",
@@ -243,19 +393,36 @@
       "year": 2023
     },
     "extraSources": [
-      { "body": "European Association of Urology", "detail": "EAU Guidelines on Prostate Cancer", "year": 2023 }
+      {
+        "body": "European Association of Urology",
+        "detail": "EAU Guidelines on Prostate Cancer",
+        "year": 2023
+      }
     ],
     "highMeans": "A high result can come from a larger prostate, prostate inflammation, recent activity, or other prostate changes. Your doctor reviews the result with you in context.",
     "lowMeans": "A result within or below the range reflects usual prostate protein output. What it means still depends on your own situation, so discuss it with your doctor.",
-    "factors": ["Age (PSA tends to rise with age)", "Prostate size", "Recent ejaculation (within the last two days)", "A urinary or prostate infection", "Some medicines for prostate enlargement (they lower PSA)"],
+    "factors": [
+      "Age (PSA tends to rise with age)",
+      "Prostate size",
+      "Recent ejaculation (within the last two days)",
+      "A urinary or prostate infection",
+      "Some medicines for prostate enlargement (they lower PSA)"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "AMH",
+    "purpose": "Small resting egg-sacs release this protein, and their number falls steadily as you age, so it hints at your fertility window. It says little about egg quality or your chance of conceiving on its own. Fertility teams lean on it to plan care and set fair expectations [American Society for Reproductive Medicine, 2020].",
+    "analogy": "AMH is a rough headcount of the eggs still waiting in your ovaries.",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["Anti-Müllerian hormone", "Müllerian-inhibiting substance", "MIS", "Anti-Mullerian hormone"],
+    "aka": [
+      "Anti-Müllerian hormone",
+      "Müllerian-inhibiting substance",
+      "MIS",
+      "Anti-Mullerian hormone"
+    ],
     "layTerm": "Ovarian reserve marker",
     "inPlainWords": "This hormone gives a rough sense of how many eggs the ovaries still hold.",
     "whatItIs": "AMH is a protein made by small follicles in the ovaries. Doctors use it as an indirect clue to how many eggs remain.",
@@ -271,16 +438,29 @@
     "extraSources": [],
     "highMeans": "A high result can link to polycystic ovary syndrome or a larger pool of follicles than usual. Your doctor can help interpret it.",
     "lowMeans": "A low result can suggest a smaller egg supply. On its own it does not firmly predict whether you can conceive, so discuss it with your doctor.",
-    "factors": ["Age (falls with age)", "Birth control pill use (can lower it for a while)", "The lab method used (test type affects the numbers)", "Ethnicity (some data suggest small differences)", "A history of chemotherapy or ovarian surgery"],
+    "factors": [
+      "Age (falls with age)",
+      "Birth control pill use (can lower it for a while)",
+      "The lab method used (test type affects the numbers)",
+      "Ethnicity (some data suggest small differences)",
+      "A history of chemotherapy or ovarian surgery"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Beta-hCG",
+    "purpose": "Once a fertilized egg beds into the womb, the forming placenta pours out this hormone to keep the pregnancy going. Its level climbs fast in the first weeks. A clinician watches how the number moves over a few days to see whether a pregnancy is settling well [American Society for Reproductive Medicine, 2020].",
     "publishEnv": "staging",
     "panel": "hormones",
     "unit": "mIU/mL",
     "sampleType": "blood",
-    "aka": ["Beta human chorionic gonadotropin", "β-hCG", "Quantitative hCG", "Serum hCG", "Pregnancy hormone"],
+    "aka": [
+      "Beta human chorionic gonadotropin",
+      "β-hCG",
+      "Quantitative hCG",
+      "Serum hCG",
+      "Pregnancy hormone"
+    ],
     "layTerm": "Pregnancy hormone level",
     "inPlainWords": "This is the pregnancy hormone that rises soon after a fertilized egg settles in the womb.",
     "whatItIs": "Beta-hCG is part of a hormone made by early placental cells. These cells begin making it soon after an egg is fertilized.",
@@ -296,15 +476,28 @@
     "extraSources": [],
     "highMeans": "A very high result can go with twins, a molar pregnancy, or certain rare growths. Your doctor can help interpret it in your context.",
     "lowMeans": "A result lower than expected for the stage of pregnancy can point to a pregnancy outside the womb or an early complication. This is worth discussing with your doctor.",
-    "factors": ["Stage of pregnancy (it roughly doubles every two to three days early on)", "Twins or more", "Timing of the draw relative to your last period", "The lab method used", "Certain rare growths, which can raise it outside pregnancy"],
+    "factors": [
+      "Stage of pregnancy (it roughly doubles every two to three days early on)",
+      "Twins or more",
+      "Timing of the draw relative to your last period",
+      "The lab method used",
+      "Certain rare growths, which can raise it outside pregnancy"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "SHBG",
+    "purpose": "By gripping testosterone and estradiol, it decides how much stays in reserve and how much is free to fuel drive, mood, and muscle. Weight, thyroid, and liver all shift its level. A clinician uses it to explain why your feelings may not fit your total hormone numbers [Endocrine Society, 2018].",
+    "analogy": "SHBG is the shuttle bus that holds sex hormones and controls how many get off at your tissues.",
     "panel": "hormones",
     "unit": "nmol/L",
     "sampleType": "blood",
-    "aka": ["Sex hormone-binding globulin", "Sex steroid-binding globulin", "Testosterone-estrogen binding globulin", "TEBG"],
+    "aka": [
+      "Sex hormone-binding globulin",
+      "Sex steroid-binding globulin",
+      "Testosterone-estrogen binding globulin",
+      "TEBG"
+    ],
     "layTerm": "Sex hormone carrier protein",
     "inPlainWords": "This is a carrier protein that holds sex hormones and controls how much your body can use.",
     "whatItIs": "SHBG is a protein made mainly by the liver. It binds testosterone and estradiol, and this controls how much reaches your tissues.",
@@ -320,15 +513,27 @@
     "extraSources": [],
     "highMeans": "A high result means more sex hormones are held by this protein. That can leave a smaller usable share for your tissues, which your doctor can interpret.",
     "lowMeans": "A low result leaves a larger usable share of sex hormones. It often goes with higher body weight, insulin resistance, or an underactive thyroid. This is worth discussing with your doctor.",
-    "factors": ["Estrogen pills (raise it)", "Higher body weight and insulin resistance (lower it)", "Thyroid status", "Liver function (the main place it is made)", "Aging (it tends to rise with age in men)"],
+    "factors": [
+      "Estrogen pills (raise it)",
+      "Higher body weight and insulin resistance (lower it)",
+      "Thyroid status",
+      "Liver function (the main place it is made)",
+      "Aging (it tends to rise with age in men)"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "17-OH Progesterone",
+    "purpose": "The glands above your kidneys pass this compound through several steps as they craft cortisol. If one step lags, it backs up here and can spill into extra androgen. When acne, unwanted hair, or cycle shifts raise questions, this figure shows a clinician where that assembly line may be faltering [Endocrine Society, 2018].",
     "panel": "hormones",
     "unit": "ng/dL",
     "sampleType": "blood",
-    "aka": ["17-Hydroxyprogesterone", "17-OHP", "17-alpha hydroxyprogesterone", "17OHP"],
+    "aka": [
+      "17-Hydroxyprogesterone",
+      "17-OHP",
+      "17-alpha hydroxyprogesterone",
+      "17OHP"
+    ],
     "layTerm": "Adrenal steroid precursor level",
     "inPlainWords": "This is a building-block hormone the body uses on the way to making other adrenal hormones.",
     "whatItIs": "17-OH Progesterone is an intermediate compound in the chemical pathway that builds cortisol. The adrenal glands and gonads produce it partway through that manufacturing sequence.",
@@ -344,15 +549,28 @@
     "extraSources": [],
     "highMeans": "A high result can suggest that an adrenal step for making cortisol is working less well. Your doctor can help interpret it in your context.",
     "lowMeans": "A low result usually sits within the expected range. It does not typically carry meaning on its own.",
-    "factors": ["Phase of the cycle in women", "Time of day (morning levels are highest)", "Age and stage of puberty", "Inherited enzyme differences", "Recent illness or stress (a stress signal raises it)"],
+    "factors": [
+      "Phase of the cycle in women",
+      "Time of day (morning levels are highest)",
+      "Age and stage of puberty",
+      "Inherited enzyme differences",
+      "Recent illness or stress (a stress signal raises it)"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Aldosterone",
+    "purpose": "This hormone tells the kidneys how much sodium to keep and how much potassium to let go, which sets your fluid volume and pressure. Too much can push pressure up and drop potassium. When pressure stays hard to steady despite medicines, this figure helps a clinician trace why [Endocrine Society, 2016].",
+    "analogy": "Aldosterone is the body's salt-and-water dial for holding blood pressure steady.",
     "panel": "hormones",
     "unit": "ng/dL",
     "sampleType": "blood",
-    "aka": ["Serum aldosterone", "Plasma aldosterone", "Mineralocorticoid", "Electrocortin"],
+    "aka": [
+      "Serum aldosterone",
+      "Plasma aldosterone",
+      "Mineralocorticoid",
+      "Electrocortin"
+    ],
     "layTerm": "Salt-balance hormone level",
     "inPlainWords": "This hormone helps balance salt and water in the body and supports steady blood pressure.",
     "whatItIs": "Aldosterone is a hormone from the adrenal glands, which sit above the kidneys. It balances sodium and potassium and helps steady blood pressure.",
@@ -368,15 +586,27 @@
     "extraSources": [],
     "highMeans": "A high result can link to adrenal glands making extra salt-balancing hormone. This affects how the body holds sodium and releases potassium, which your doctor can interpret.",
     "lowMeans": "A low result can go with adrenal glands making too little of this hormone. This can shift your salt balance and is worth discussing with your doctor.",
-    "factors": ["Body position at the draw (sitting up or lying down)", "How much salt you eat", "Potassium levels", "Some blood pressure and pain medicines", "Time of day"],
+    "factors": [
+      "Body position at the draw (sitting up or lying down)",
+      "How much salt you eat",
+      "Potassium levels",
+      "Some blood pressure and pain medicines",
+      "Time of day"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Renin",
+    "purpose": "When your pressure or salt runs low, the kidneys let this out to tighten vessels and hold on to sodium, nudging pressure back up. Paired with aldosterone, its level shows whether that whole loop is in balance. A clinician leans on the two together when pressure behaves oddly [Endocrine Society, 2016].",
     "panel": "hormones",
     "unit": "ng/mL/hr",
     "sampleType": "blood",
-    "aka": ["Plasma renin activity", "PRA", "Direct renin concentration", "DRC"],
+    "aka": [
+      "Plasma renin activity",
+      "PRA",
+      "Direct renin concentration",
+      "DRC"
+    ],
     "layTerm": "Blood pressure enzyme level",
     "inPlainWords": "This is a kidney signal that starts a chain of steps helping control blood pressure.",
     "whatItIs": "Renin is an enzyme the kidneys secrete when blood pressure or salt levels drop. It triggers a cascade of reactions that tightens vessels and conserves sodium to raise pressure back up.",
@@ -392,15 +622,27 @@
     "extraSources": [],
     "highMeans": "A high result can go with less blood flow to the kidneys, low body fluids, or other blood pressure conditions. Your doctor can help interpret it.",
     "lowMeans": "A low result, especially with a high aldosterone, can point to adrenal glands making extra salt-balancing hormone. This is worth discussing with your doctor.",
-    "factors": ["Body position (sitting up raises it)", "How much salt you eat", "Some blood pressure medicines (some lower it, some raise it)", "Time of day", "Kidney function"],
+    "factors": [
+      "Body position (sitting up raises it)",
+      "How much salt you eat",
+      "Some blood pressure medicines (some lower it, some raise it)",
+      "Time of day",
+      "Kidney function"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "ACTH",
+    "purpose": "By setting cortisol output, it shapes how you handle stress, energy, and pressure day to day. Its value matters most next to cortisol: the pair shows whether a cortisol problem starts in the brain or lower down. That helps a clinician find the true source [Endocrine Society, 2016].",
     "panel": "hormones",
     "unit": "pg/mL",
     "sampleType": "blood",
-    "aka": ["Adrenocorticotropic hormone", "Corticotropin", "Adrenocorticotropin", "Corticotrophin"],
+    "aka": [
+      "Adrenocorticotropic hormone",
+      "Corticotropin",
+      "Adrenocorticotropin",
+      "Corticotrophin"
+    ],
     "layTerm": "Adrenal-stimulating hormone level",
     "inPlainWords": "This hormone tells the adrenal glands to make cortisol, the main stress hormone.",
     "whatItIs": "ACTH is released by the pituitary, a small gland under the brain. It travels through the blood to the adrenal glands and switches on cortisol production there.",
@@ -416,15 +658,27 @@
     "extraSources": [],
     "highMeans": "A high result can link to adrenal glands that make too little cortisol, or to a source outside the pituitary making ACTH. Your doctor can help interpret it.",
     "lowMeans": "A low result with a high cortisol can point to adrenal glands making cortisol on their own. It can also follow steroids taken from an outside source. This is worth discussing with your doctor.",
-    "factors": ["Time of day (peaks in the early morning)", "Recent physical or emotional stress", "Steroids taken from an outside source (they lower it)", "Sample handling (it breaks down fast and needs cold transport)", "Your sleep and wake pattern"],
+    "factors": [
+      "Time of day (peaks in the early morning)",
+      "Recent physical or emotional stress",
+      "Steroids taken from an outside source (they lower it)",
+      "Sample handling (it breaks down fast and needs cold transport)",
+      "Your sleep and wake pattern"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Growth Hormone",
+    "purpose": "In childhood this drives height, and lifelong it keeps muscle, bone, and the balance of fat and sugar in trim. Because it arrives in pulses, a single value says little on its own. To judge your true output, a clinician often turns to stimulation tests or IGF-1 [Growth Hormone Research Society, 2018].",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["GH", "Somatotropin", "Human growth hormone", "hGH"],
+    "aka": [
+      "GH",
+      "Somatotropin",
+      "Human growth hormone",
+      "hGH"
+    ],
     "layTerm": "Growth hormone level",
     "inPlainWords": "This hormone supports growth and helps the body build tissue and use fat and sugar.",
     "whatItIs": "The pituitary, a small gland beneath the brain, secretes this hormone in pulses. It signals cells to grow and shapes how the body handles protein, fat, and sugar.",
@@ -438,19 +692,36 @@
       "year": 2011
     },
     "extraSources": [
-      { "body": "Growth Hormone Research Society", "detail": "Consensus statement on the diagnosis and treatment of adults with GH deficiency", "year": 2018 }
+      {
+        "body": "Growth Hormone Research Society",
+        "detail": "Consensus statement on the diagnosis and treatment of adults with GH deficiency",
+        "year": 2018
+      }
     ],
     "highMeans": "A high result can link to the pituitary making too much. It can also come from other sources that make growth hormone. Your doctor can help interpret it.",
     "lowMeans": "A low or undetectable single result is common in healthy adults. The hormone comes in bursts, so one value alone does not show a shortage.",
-    "factors": ["It comes in bursts, so one random result tells you little", "Sleep stage (peaks in deep sleep)", "Exercise (raises it briefly)", "Blood sugar level (lowers it)", "Age and sex (women often have higher random levels)"],
+    "factors": [
+      "It comes in bursts, so one random result tells you little",
+      "Sleep stage (peaks in deep sleep)",
+      "Exercise (raises it briefly)",
+      "Blood sugar level (lowers it)",
+      "Age and sex (women often have higher random levels)"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "IGF-1",
+    "purpose": "Most of what growth hormone does to bone, muscle, and fuel use actually happens through this protein. Its calm, steady level makes it a dependable stand-in when a clinician wants to know whether growth signalling sits high or low. Your figure is read against your age [Growth Hormone Research Society, 2018].",
+    "analogy": "IGF-1 is the messenger that delivers growth hormone's instructions to your tissues.",
     "panel": "hormones",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["Insulin-like growth factor 1", "Somatomedin C", "IGF1", "SM-C"],
+    "aka": [
+      "Insulin-like growth factor 1",
+      "Somatomedin C",
+      "IGF1",
+      "SM-C"
+    ],
     "layTerm": "Growth factor level",
     "inPlainWords": "This is a growth signal the liver makes that carries out many of growth hormone's effects.",
     "whatItIs": "IGF-1 is a protein made mainly by the liver in response to growth hormone. It circulates in the blood and drives much of that hormone's effect on tissues.",
@@ -464,19 +735,37 @@
       "year": 2014
     },
     "extraSources": [
-      { "body": "Growth Hormone Research Society", "detail": "Consensus guidelines for the diagnosis and treatment of growth hormone deficiency", "year": 2018 }
+      {
+        "body": "Growth Hormone Research Society",
+        "detail": "Consensus guidelines for the diagnosis and treatment of growth hormone deficiency",
+        "year": 2018
+      }
     ],
     "highMeans": "A high result can link to too much growth hormone and its effects on the body. Your doctor can help interpret it in your context.",
     "lowMeans": "A low result can go with low growth hormone, poor nutrition, liver problems, or an underactive thyroid. This is worth discussing with your doctor.",
-    "factors": ["Age (peaks in the teens, then falls)", "Nutrition (drops when nutrition is poor)", "Liver function (the main place it is made)", "Thyroid status", "Growth hormone or IGF-1 taken from an outside source"],
+    "factors": [
+      "Age (peaks in the teens, then falls)",
+      "Nutrition (drops when nutrition is poor)",
+      "Liver function (the main place it is made)",
+      "Thyroid status",
+      "Growth hormone or IGF-1 taken from an outside source"
+    ],
     "indiaContext": ""
   },
   {
     "canonical": "Parathyroid Hormone (PTH)",
+    "purpose": "When calcium dips, this hormone frees it from bone, saves it at the kidneys, and helps the gut absorb more. That keeps nerves, muscles, and your skeleton working. Over years, too much can thin bone, so a clinician reads it beside your calcium result [Endocrine Society, 2022].",
+    "analogy": "PTH is the body's calcium thermostat, switching on when levels fall too low.",
     "panel": "hormones",
     "unit": "pg/mL",
     "sampleType": "blood",
-    "aka": ["PTH", "Intact PTH", "iPTH", "Parathormone", "Parathyrin"],
+    "aka": [
+      "PTH",
+      "Intact PTH",
+      "iPTH",
+      "Parathormone",
+      "Parathyrin"
+    ],
     "layTerm": "Calcium-regulating hormone level",
     "inPlainWords": "This hormone keeps the calcium in your blood at a steady, healthy level.",
     "whatItIs": "PTH comes from the parathyroid glands in your neck. It raises blood calcium by acting on bone and kidneys, and indirectly on the gut.",
@@ -490,11 +779,21 @@
       "year": 2022
     },
     "extraSources": [
-      { "body": "AACE", "detail": "AACE/ACE Disease State Clinical Review on Hyperparathyroidism", "year": 2016 }
+      {
+        "body": "AACE",
+        "detail": "AACE/ACE Disease State Clinical Review on Hyperparathyroidism",
+        "year": 2016
+      }
     ],
     "highMeans": "A high result can link to overactive parathyroid glands, low vitamin D, or long-term kidney disease. Your doctor can help interpret it with your calcium.",
     "lowMeans": "A low result with high calcium can mean the body senses enough calcium. A low result with low calcium can point to underactive glands. This is worth discussing with your doctor.",
-    "factors": ["Blood calcium level (low calcium raises PTH)", "Vitamin D status", "Kidney function", "Magnesium levels", "Time of day (mild daily variation)"],
+    "factors": [
+      "Blood calcium level (low calcium raises PTH)",
+      "Vitamin D status",
+      "Kidney function",
+      "Magnesium levels",
+      "Time of day (mild daily variation)"
+    ],
     "indiaContext": ""
   }
 ]

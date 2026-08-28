@@ -23,7 +23,9 @@
     "highMeans": "A very high level usually comes from taking too much in supplements. It can raise the calcium in your blood, which is worth discussing with your doctor.",
     "lowMeans": "A low level means your body absorbs less calcium. It is often linked to limited sun, low intake from food, or some health conditions. Tiredness and aching bones or muscles are common.",
     "factors": ["Sun exposure and location", "Skin tone", "Fortified foods and oily fish", "Age and weight", "Kidney and liver function"],
-    "indiaContext": "Vitamin D shortage is very common across India, even in sunny areas. Studies in the Indian Journal of Endocrinology and Metabolism suggest it affects most people, roughly 70–90%."
+    "indiaContext": "Vitamin D shortage is very common across India, even in sunny areas. Studies in the Indian Journal of Endocrinology and Metabolism suggest it affects most people, roughly 70–90%.",
+    "purpose": "Your body relies on this nutrient to pull calcium from food into your blood, and from there into your skeleton [Endocrine Society, 2011]. Enough of it keeps bones firm and muscles working, so you feel steadier and less prone to aches. A doctor checks the level to see if that supply chain is holding up.",
+    "analogy": "Vitamin D is the key that lets your gut unlock and absorb calcium."
   },
   {
     "canonical": "Vitamin B12",
@@ -49,7 +51,9 @@
     "highMeans": "A high level is unusual from food alone. It often follows recent supplements, and sometimes reflects a liver or blood condition worth discussing with your doctor.",
     "lowMeans": "A low level can leave you tired, with numbness or tingling in your hands and feet. It can also make your red blood cells larger than usual.",
     "factors": ["Meat, dairy, and eggs", "Vegetarian or vegan diet", "Stomach acid and absorption", "Age", "Some long-term medicines that affect absorption"],
-    "indiaContext": "Low B12 is common in India, especially among vegetarians. Studies in the Indian Journal of Endocrinology and Metabolism report it in more than 40% of some groups."
+    "indiaContext": "Low B12 is common in India, especially among vegetarians. Studies in the Indian Journal of Endocrinology and Metabolism report it in more than 40% of some groups.",
+    "purpose": "This nutrient lets your body form the oxygen-carrying cells in your blood and keeps the protective coating around nerves intact [ICMR, 2020]. Steady levels support your energy through the day and the feeling in your hands and feet. When someone feels drained or notices tingling, this reading helps show whether a shortfall is behind it.",
+    "analogy": "B12 is like the insulation that keeps your nerve wiring signalling cleanly."
   },
   {
     "canonical": "Folate",
@@ -73,7 +77,8 @@
     "highMeans": "A high level is usually not a problem. It often just means you take more folate in supplements than your body needs from food.",
     "lowMeans": "A low level can cause a type of anaemia with larger red blood cells, and leave you tired. In early pregnancy it can raise the risk of certain birth problems.",
     "factors": ["Leafy greens and beans", "Alcohol", "Pregnancy and breastfeeding", "Some medicines like methotrexate", "Gut absorption problems"],
-    "indiaContext": "In India, diets low in green vegetables can make folate shortage more likely. The ICMR treats folate supplements in pregnancy as a public health priority."
+    "indiaContext": "In India, diets low in green vegetables can make folate shortage more likely. The ICMR treats folate supplements in pregnancy as a public health priority.",
+    "purpose": "This nutrient drives the copying of genetic material every time a cell splits [ICMR, 2020]. Growing tissue and fresh blood cells lean on it heavily. A good store keeps your energy up and, around conception, protects a baby's early spine and brain. Doctors gauge whether that supply meets the demand."
   },
   {
     "canonical": "Vitamin B6",
@@ -97,7 +102,8 @@
     "highMeans": "A very high level, usually from high-dose supplements over time, is linked to nerve symptoms. These can include tingling or numbness worth discussing with your doctor.",
     "lowMeans": "A low level can cause skin changes, nerve symptoms, and a form of anaemia (low red blood cells).",
     "factors": ["Poultry, fish, and potatoes", "Age", "Kidney function", "Long-term heavy drinking", "Some immune or gut conditions"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This nutrient works behind hundreds of reactions that break down what you eat and pass messages between brain cells [Institute of Medicine, 1998]. A steady supply supports clear thinking, a calm mood, and healthy blood. The reading shows whether your amount sits in a comfortable range."
   },
   {
     "canonical": "Vitamin A",
@@ -123,7 +129,8 @@
     "highMeans": "A very high level usually comes from too much in supplements. It can bring headache, bone pain, and liver changes worth discussing with your doctor.",
     "lowMeans": "A low level can make it hard to see in dim light and cause dry skin. It can also leave you catching infections more easily.",
     "factors": ["Liver, dairy, and eggs", "Fat absorption", "Zinc levels", "Liver function", "Ongoing illness or infection"],
-    "indiaContext": "Vitamin A shortage is still a concern in some Indian states, mainly among young children. The ICMR and NIN track it through national nutrition programmes."
+    "indiaContext": "Vitamin A shortage is still a concern in some Indian states, mainly among young children. The ICMR and NIN track it through national nutrition programmes.",
+    "purpose": "Your eyes turn this nutrient into the pigment that lets you adjust to low light, and it also renews skin and lining tissue [ICMR, 2020]. A good store keeps night vision working and helps your body hold off everyday infections. The reading tells whether you comfortably meet those needs."
   },
   {
     "canonical": "Vitamin E",
@@ -147,7 +154,9 @@
     "highMeans": "A very high level, usually from supplements, can make your blood slower to clot. This is worth discussing with your doctor.",
     "lowMeans": "A low level can cause nerve and muscle symptoms. In severe cases it can break down red blood cells, mainly in babies born early.",
     "factors": ["Nuts, seeds, and oils", "Fat absorption", "Inherited fat-carrying differences", "Being born early", "Long-term gut conditions"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This nutrient neutralises harmful, unstable molecules before they can wear down the fatty walls wrapping every cell [Institute of Medicine, 2000]. By shielding those walls, it helps keep tissue and immune defences in good order. The level is measured when a shortage seems likely, such as trouble taking in fat.",
+    "analogy": "Vitamin E is like rust-proofing that guards your cell walls from everyday wear."
   },
   {
     "canonical": "Vitamin K",
@@ -171,7 +180,9 @@
     "highMeans": "A high level is uncommon and usually follows heavy intake from food or supplements. If you take blood-thinning medicine, this is worth discussing with your doctor.",
     "lowMeans": "A low level can make your blood slower to clot, so you bruise easily. In newborns it can raise the risk of bleeding.",
     "factors": ["Leafy green vegetables", "Blood-thinning medicines", "Fat absorption problems", "Antibiotics affecting gut bacteria", "Being a newborn"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "Your body uses this nutrient to switch on the clotting proteins that seal a wound and stop bleeding [Institute of Medicine, 2001]. The same nutrient also helps lay down healthy bone. A doctor looks at it when bruising or bleeding shows up without an obvious reason.",
+    "analogy": "Vitamin K is the on-switch your blood-clotting proteins need to seal a cut."
   },
   {
     "canonical": "Vitamin C",
@@ -195,7 +206,9 @@
     "highMeans": "Extra vitamin C from supplements usually leaves your body in urine. Very large doses may raise the risk of kidney stones in some people, worth discussing with your doctor.",
     "lowMeans": "A low level can leave you tired, with bleeding gums and wounds that heal slowly. A severe shortage causes scurvy.",
     "factors": ["Citrus fruits and berries", "Smoking", "Physical stress or illness", "Cooking with heat", "Absorption and kidney clearance"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This nutrient lets your body build collagen, the framework holding skin, gums, and blood vessels together [Institute of Medicine, 2000]. It also helps pull iron from plant foods. With enough on board, cuts knit and gums stay firm. Doctors check it when poor nutrition or slow healing raises a question.",
+    "analogy": "Vitamin C is the mortar your body uses to bind tissues like skin and gums together."
   },
   {
     "canonical": "Vitamin B1 (Thiamine)",
@@ -219,7 +232,9 @@
     "highMeans": "A high level is rare from food and usually reflects supplements. It is not generally linked to any harm.",
     "lowMeans": "A low level can leave you tired and, over time, damage your nerves. A severe shortage can affect your heart and nervous system, a condition called beriberi.",
     "factors": ["Whole grains and beans", "Long-term heavy drinking", "Long cooking times", "Dialysis or water pills", "Relying on polished rice"],
-    "indiaContext": "In India, relying heavily on polished rice can raise the risk of a thiamine shortage. ICMR diet guidelines suggest whole grains to lower this risk."
+    "indiaContext": "In India, relying heavily on polished rice can raise the risk of a thiamine shortage. ICMR diet guidelines suggest whole grains to lower this risk.",
+    "purpose": "This nutrient acts as a spark plug that helps your cells release usable fuel from carbohydrates [ICMR, 2020]. Heart and nerve tissue burn a lot of that fuel, so a steady supply keeps them running smoothly. A doctor checks it when heavy drinking or thin nutrition makes a shortfall likely.",
+    "analogy": "Thiamine is like a spark plug that helps your cells ignite fuel from carbohydrates."
   },
   {
     "canonical": "Vitamin B2 (Riboflavin)",
@@ -243,7 +258,8 @@
     "highMeans": "Extra riboflavin from food or supplements leaves your body in urine, which may look bright yellow. It is not generally linked to any harm.",
     "lowMeans": "A low level can cause cracked lips, a sore throat, a sore tongue, and skin changes around your nose and mouth.",
     "factors": ["Dairy, eggs, and meat", "Vegetarian or vegan diet", "Long-term heavy drinking", "Activity level", "Thyroid hormone levels"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This nutrient helps your cells free the fuel locked inside meals and process fat for later use [Institute of Medicine, 1998]. A good supply keeps your energy up and leaves lips, tongue, and vision comfortable. The level is measured when a shortfall seems likely."
   },
   {
     "canonical": "Calcium",
@@ -269,7 +285,9 @@
     "highMeans": "A high level can come from overactive parathyroid glands, too much vitamin D, or certain bone conditions. It is worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle cramps and tingling. If it drops far, it can affect your heart rhythm, which is worth discussing with your doctor.",
     "factors": ["Dairy and leafy greens", "Vitamin D levels", "Parathyroid hormone", "Kidney function", "Age and hormones"],
-    "indiaContext": "Calcium intake in India is often below the recommended amount. This is more common among vegetarians who avoid dairy, as ICMR-NIN nutrition surveys show."
+    "indiaContext": "Calcium intake in India is often below the recommended amount. This is more common among vegetarians who avoid dairy, as ICMR-NIN nutrition surveys show.",
+    "purpose": "Most of this mineral is locked in your skeleton as the hard material bones are built from [Endocrine Society, 2015]. A small circulating share fires muscles, carries nerve signals, and helps blood clot. Your body guards that circulating level tightly. Doctors read it to check the balance behind bone, kidney, and gland health.",
+    "analogy": "Calcium is the building material your bones and teeth are made of."
   },
   {
     "canonical": "Ionised Calcium",
@@ -293,7 +311,8 @@
     "highMeans": "A high level can come from overactive parathyroid glands, certain vitamin D states, or bone conditions. It is worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle spasms and tingling. If it drops far, it can affect your heart rhythm, which is worth discussing with your doctor.",
     "factors": ["Blood acid level", "Albumin (a blood protein)", "Parathyroid hormone", "Magnesium levels", "Vitamin D levels"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "Only the unbound share of your calcium can act [Endocrine Society, 2015]. This is the portion that actually fires muscles, carries nerve signals, and helps blood clot. Because it skips protein interference, it can reflect true calcium activity more faithfully. Doctors turn to it during critical care or when blood proteins run abnormal."
   },
   {
     "canonical": "Magnesium",
@@ -317,7 +336,8 @@
     "highMeans": "A high level is uncommon. It can follow too many supplements or reduced kidney function, and may bring low blood pressure and muscle weakness worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle cramps, tiredness, and an uneven heartbeat. It can also pull down your calcium and potassium.",
     "factors": ["Nuts, seeds, and greens", "Alcohol", "Kidney clearance", "Water pills or acid-lowering drugs", "Gut absorption problems"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This mineral takes part in hundreds of reactions that make energy, build protein, and let muscles relax after they tighten [Institute of Medicine, 1997]. A steady level supports your stamina and a calm, regular heartbeat. Doctors look at it when cramps, an uneven pulse, or a gut or kidney concern come up."
   },
   {
     "canonical": "Phosphorus",
@@ -343,7 +363,8 @@
     "highMeans": "A high level often means your kidneys are clearing less of it. Over time this can upset your calcium balance and affect your bones, which is worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle weakness and bone pain. If it drops far, it can affect your breathing and thinking, which is worth discussing with your doctor.",
     "factors": ["Dairy, meat, and fish", "Parathyroid hormone", "Kidney function", "Vitamin D levels", "Some antacids"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This mineral teams up with calcium to harden your skeleton [Institute of Medicine, 1997]. It also forms the energy-storage molecule your cells spend to get anything done, and it builds the membranes wrapping each cell. Doctors read it alongside kidney, bone, and hormone health."
   },
   {
     "canonical": "Zinc",
@@ -367,7 +388,8 @@
     "highMeans": "A very high level, usually from supplements, can lower how much copper you absorb and weaken your immune response. This is worth discussing with your doctor.",
     "lowMeans": "A low level can slow wound healing, dull your taste and smell, thin your hair, and weaken how you fight infection.",
     "factors": ["Red meat and shellfish", "Plant compounds that block it", "Vegetarian or vegan diet", "Growth stage", "Gut absorption problems"],
-    "indiaContext": "Zinc shortage is common in India. Cereal- and legume-based diets are high in compounds that block zinc absorption, as ICMR-NIN nutrition surveys show."
+    "indiaContext": "Zinc shortage is common in India. Cereal- and legume-based diets are high in compounds that block zinc absorption, as ICMR-NIN nutrition surveys show.",
+    "purpose": "This mineral sits inside many enzymes that repair injured tissue, arm your immune defences, and drive childhood growth [ICMR, 2020]. It also keeps the sensors behind flavour and scent sharp. Doctors check it when wounds close slowly, infections keep returning, or growth lags."
   },
   {
     "canonical": "Copper",
@@ -391,7 +413,8 @@
     "highMeans": "A high level can point to a liver problem or an inherited condition that lets copper build up, such as Wilson disease. It is worth discussing with your doctor.",
     "lowMeans": "A low level can cause anaemia that does not improve with iron, along with nerve problems and bone changes.",
     "factors": ["Organ meat and shellfish", "Zinc supplements", "Inherited copper conditions", "Gut absorption problems", "A copper-carrying blood protein"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This trace mineral sits inside enzymes that shuttle iron where it is needed [Institute of Medicine, 2001]. Those enzymes turn iron into the pigment your red cells carry oxygen with, shield the coating on nerves, and build connective tissue. Doctors read it when unexplained anaemia or nerve symptoms appear."
   },
   {
     "canonical": "Selenium",
@@ -415,7 +438,8 @@
     "highMeans": "A high level, from supplements or selenium-rich soil, can cause brittle hair and nails, a garlic-like breath, and nerve effects worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle pain, changes in how your thyroid works, and weaker protection for your cells.",
     "factors": ["Selenium in local soil", "Seafood and Brazil nuts", "Kidney function", "Gut absorption problems", "Where your food is grown"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This trace mineral becomes built into proteins that mop up harmful, unstable molecules wearing on your cells [Institute of Medicine, 2000]. The same proteins help your thyroid gland make its hormone. A good supply steadies your defences. Doctors read it when a shortfall seems likely from diet, soil, or thyroid trouble."
   },
   {
     "canonical": "Sodium",
@@ -439,7 +463,8 @@
     "highMeans": "A high level usually means you have lost more water than salt, often from dehydration. It can cause thirst and confusion worth discussing with your doctor.",
     "lowMeans": "A low level can come from holding too much water, some hormone imbalances, or drinking too much fluid. It can cause nausea, headache, or confusion worth discussing with your doctor.",
     "factors": ["Fluid and water intake", "Kidney and hormone control", "Salt intake", "Vomiting, diarrhoea, or sweating", "Water pills"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling."
   },
   {
     "canonical": "Potassium",
@@ -463,7 +488,9 @@
     "highMeans": "A high level can affect your heart rhythm. It is often linked to kidney conditions, some medicines, or tissue breakdown, and is worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle weakness, cramps, and tiredness. It can also affect your heart rhythm, which is worth discussing with your doctor.",
     "factors": ["Fruits, vegetables, and beans", "Kidney control", "Water or blood pressure pills", "Vomiting or diarrhoea", "Insulin and acid balance"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This mineral carries the electrical charge that lets your heart, muscles, and nerves fire on cue [KDIGO, 2012]. Even small shifts can throw off that rhythm, which is why your body keeps it in a tight band. Doctors watch it closely when checking your heartbeat or kidney filtering.",
+    "analogy": "Potassium and sodium are the charge that lets your nerves and heart fire."
   },
   {
     "canonical": "Chloride",
@@ -487,7 +514,8 @@
     "highMeans": "A high level is often linked to dehydration, kidney issues, or a shift toward too much acid in your blood. It is worth discussing with your doctor.",
     "lowMeans": "A low level can follow long spells of vomiting, some kidney conditions, or a shift toward too little acid in your blood.",
     "factors": ["Salt intake", "Kidney control", "Blood acid balance", "Vomiting or stomach fluid loss", "Sweating and fluid loss"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together."
   },
   {
     "canonical": "Bicarbonate",
@@ -511,7 +539,9 @@
     "highMeans": "A high level means your blood leans toward too little acid. It can follow long spells of vomiting, water pills, or heavy antacid use, and is worth discussing with your doctor.",
     "lowMeans": "A low level means your blood leans toward too much acid. It can come with kidney conditions, poorly controlled diabetes, or severe diarrhoea, and is worth discussing with your doctor.",
     "factors": ["Kidney handling of bicarbonate", "Lung clearance of carbon dioxide", "Acid made by the body", "Vomiting or diarrhoea", "Medicines"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This mineral soaks up spare acid so the acidity of your blood stays inside a narrow, safe band [KDIGO, 2012]. Your breathing tunes it as you exhale, while your kidneys hold or release it. Doctors read it to judge that acid balance and how the kidneys are coping.",
+    "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour."
   },
   {
     "canonical": "Anion Gap",
@@ -535,7 +565,8 @@
     "highMeans": "A high gap means extra acids have built up. It can point to poorly controlled diabetes, starvation, kidney failure, or certain poisonings worth discussing with your doctor.",
     "lowMeans": "A low gap is uncommon. It can follow a low level of albumin (a blood protein), some protein conditions, or a lab measurement issue.",
     "factors": ["Albumin (a blood protein)", "Acids like lactate or ketones", "Kidney acid clearance", "How breathing adjusts", "Medicines and poisons"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This figure estimates the charged particles a routine panel never measures, chiefly hidden acids, by weighing the negative salts against the positive ones [KDIGO, 2012]. The leftover difference stands in for those unseen acids. Doctors use it to pin down why acid has built up and which type of imbalance is present."
   },
   {
     "canonical": "Serum Osmolality",
@@ -559,6 +590,7 @@
     "highMeans": "A high level means your blood is concentrated, often from dehydration, high blood sugar, or high urea. It can cause thirst and confusion worth discussing with your doctor.",
     "lowMeans": "A low level means your blood is diluted. This often follows drinking too much water or hormone conditions that lower your sodium.",
     "factors": ["Fluid intake", "Blood sugar level", "Blood urea level", "Sodium level", "Alcohol or other active substances"],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This measure adds up every dissolved particle crammed into a set volume of blood, mostly salt, sugar, and a waste product called urea [CLSI, 2010]. That total tracks how your water stacks up against everything floating in it. Doctors read it to gauge hydration and to trace odd shifts in the blood."
   }
 ]

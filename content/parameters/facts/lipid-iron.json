@@ -4,7 +4,13 @@
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["LDL-C", "LDL", "Low-Density Lipoprotein Cholesterol", "Bad Cholesterol", "LDL Chol"],
+    "aka": [
+      "LDL-C",
+      "LDL",
+      "Low-Density Lipoprotein Cholesterol",
+      "Bad Cholesterol",
+      "LDL Chol"
+    ],
     "layTerm": "bad cholesterol",
     "inPlainWords": "LDL is the type of cholesterol that can build up inside your blood vessels over time.",
     "whatItIs": "LDL Cholesterol is the cholesterol carried by low-density particles. It is often called the harmful type because it can collect in the walls of your arteries.",
@@ -33,14 +39,31 @@
       "Weight and activity",
       "Diabetes"
     ],
-    "indiaContext": "South Asians may carry more small, dense LDL particles. Some research suggests these can raise heart risk even when the LDL number looks similar."
+    "indiaContext": "South Asians may carry more small, dense LDL particles. Some research suggests these can raise heart risk even when the LDL number looks similar.",
+    "purpose": "Every cell needs some cholesterol, and these particles deliver it around the body. When too many circulate, the extra lodges in vessel walls and slowly narrows blood flow to your heart [NCEP ATP III, 2002]. That narrowing is why a raised value gets attention.",
+    "analogy": "Picture LDL particles as delivery vans dropping off cholesterol. When there are too many vans, the leftover cargo piles up along the road.",
+    "comparedWith": {
+      "slug": "non-hdl-cholesterol",
+      "source": {
+        "body": "NCEP ATP III",
+        "document": "Third Report of the National Cholesterol Education Program (NCEP) Expert Panel (ATP III), Final Report",
+        "year": "2002"
+      },
+      "difference": "LDL is one harmful cholesterol fraction. Non-HDL adds up every harmful fraction by subtracting the protective HDL from your total. Non-HDL can flag risk that LDL alone misses, especially when triglycerides run high [NCEP ATP III, 2002]."
+    }
   },
   {
     "canonical": "HDL Cholesterol",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["HDL-C", "HDL", "High-Density Lipoprotein Cholesterol", "Good Cholesterol", "HDL Chol"],
+    "aka": [
+      "HDL-C",
+      "HDL",
+      "High-Density Lipoprotein Cholesterol",
+      "Good Cholesterol",
+      "HDL Chol"
+    ],
     "layTerm": "good cholesterol",
     "inPlainWords": "HDL is the helpful cholesterol that carries other cholesterol away from your blood vessels.",
     "whatItIs": "This measures cholesterol packed into high-density lipoprotein particles (dense fat-and-protein bundles). These particles collect excess cholesterol and ferry it back to the liver for disposal.",
@@ -69,14 +92,22 @@
       "Alcohol intake",
       "Family history"
     ],
-    "indiaContext": "Studies find Indians often have lower HDL on average than European groups. This may add to heart risk on its own, apart from LDL."
+    "indiaContext": "Studies find Indians often have lower HDL on average than European groups. This may add to heart risk on its own, apart from LDL.",
+    "purpose": "These particles gather up spare cholesterol from around the body and return it to be broken down. That recycling work keeps vessels a little cleaner, which is why more of it tends to sit alongside a steadier heart picture [AHA/ACC, 2018].",
+    "analogy": "HDL is the clean-up crew that picks up loose cholesterol and carries it back to the liver."
   },
   {
     "canonical": "Triglycerides",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["TG", "Trigs", "Serum Triglycerides", "TAG", "Triacylglycerols"],
+    "aka": [
+      "TG",
+      "Trigs",
+      "Serum Triglycerides",
+      "TAG",
+      "Triacylglycerols"
+    ],
     "layTerm": "blood fat test",
     "inPlainWords": "Triglycerides are the main type of fat in your blood, used for energy between meals.",
     "whatItIs": "These fat molecules pack surplus calories into a dense, storable form. After a meal your body loads them into fat tissue, then releases and burns them when fuel runs low.",
@@ -105,14 +136,21 @@
       "Uncontrolled diabetes",
       "Family history"
     ],
-    "indiaContext": "High-carbohydrate meals are common in some Indian diets and can raise triglycerides. High triglycerides often appear together with low HDL in South Asians."
+    "indiaContext": "High-carbohydrate meals are common in some Indian diets and can raise triglycerides. High triglycerides often appear together with low HDL in South Asians.",
+    "purpose": "When you eat more than you burn, spare calories get parked as these fats and kept in reserve for later fuel. Steadily high readings often travel with insulin trouble and extra weight, and that cluster is what nudges up heart risk [AHA/ACC, 2018].",
+    "analogy": "Triglycerides are the fuel tank your body fills when calories are spare and taps into once the next meal is far off."
   },
   {
     "canonical": "Total Cholesterol",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["TC", "Serum Cholesterol", "Cholesterol Total", "Blood Cholesterol"],
+    "aka": [
+      "TC",
+      "Serum Cholesterol",
+      "Cholesterol Total",
+      "Blood Cholesterol"
+    ],
     "layTerm": "total cholesterol test",
     "inPlainWords": "Total cholesterol adds up all the cholesterol your blood is carrying at one time.",
     "whatItIs": "This sums the cholesterol carried inside every lipoprotein particle (fat-and-protein bundles) travelling in your sample. It rolls the harmful and protective carriers into a single figure.",
@@ -141,14 +179,19 @@
       "Thyroid function",
       "Age and sex"
     ],
-    "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern."
+    "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern.",
+    "purpose": "This single figure lumps the helpful and the harmful carriers into one running tally. It can mislead, because a high reading might simply reflect plenty of protective HDL [NCEP ATP III, 2002]. The split behind the sum matters more than the sum itself."
   },
   {
     "canonical": "Non-HDL Cholesterol",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Non-HDL-C", "Non-HDL Chol", "Atherogenic Cholesterol"],
+    "aka": [
+      "Non-HDL-C",
+      "Non-HDL Chol",
+      "Atherogenic Cholesterol"
+    ],
     "layTerm": "atherogenic cholesterol",
     "inPlainWords": "Non-HDL cholesterol groups together all the cholesterol types that can harm your blood vessels.",
     "whatItIs": "Non-HDL Cholesterol is all the cholesterol in the harmful particle types combined. It is worked out by taking your total cholesterol and removing the helpful HDL.",
@@ -177,14 +220,29 @@
       "Physical inactivity",
       "Family history"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This value strips out the protective share and keeps only the carriers that can settle into vessel walls. Folding several risky particle types into one figure gives a fuller sense of the strain on your arteries than LDL alone [AHA/ACC, 2018].",
+    "comparedWith": {
+      "slug": "ldl-cholesterol",
+      "source": {
+        "body": "NCEP ATP III",
+        "document": "Third Report of the National Cholesterol Education Program (NCEP) Expert Panel (ATP III), Final Report",
+        "year": "2002"
+      },
+      "difference": "Non-HDL cholesterol totals all the harmful fractions at once. LDL is just the single largest one. When triglycerides are high, non-HDL often reflects your risk better than LDL on its own [NCEP ATP III, 2002]."
+    }
   },
   {
     "canonical": "VLDL Cholesterol",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["VLDL-C", "VLDL", "Very Low-Density Lipoprotein Cholesterol", "VLDL Chol"],
+    "aka": [
+      "VLDL-C",
+      "VLDL",
+      "Very Low-Density Lipoprotein Cholesterol",
+      "VLDL Chol"
+    ],
     "layTerm": "triglyceride-rich cholesterol",
     "inPlainWords": "VLDL is a cholesterol particle that mainly carries fat around your blood for energy.",
     "whatItIs": "VLDL Cholesterol is the cholesterol carried by very low-density particles. These particles mainly move triglycerides, a type of blood fat, around your body.",
@@ -207,14 +265,20 @@
       "Body weight",
       "Family history"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "Made in the liver, these particles ship fat out to your tissues for fuel, then shrink into the harmful LDL type as they unload. Because they trail behind your blood-fat levels, a raised reading usually points to a broader metabolic strain worth a closer look [NCEP ATP III, 2002]."
   },
   {
     "canonical": "TC/HDL Ratio",
     "panel": "lipid",
     "unit": "ratio",
     "sampleType": "blood",
-    "aka": ["Total Cholesterol/HDL Ratio", "Cholesterol Ratio", "TC:HDL", "Cardiac Risk Ratio"],
+    "aka": [
+      "Total Cholesterol/HDL Ratio",
+      "Cholesterol Ratio",
+      "TC:HDL",
+      "Cardiac Risk Ratio"
+    ],
     "layTerm": "cholesterol risk ratio",
     "inPlainWords": "This ratio compares your total cholesterol against the helpful kind to show your overall balance.",
     "whatItIs": "TC/HDL Ratio is your total cholesterol divided by your helpful HDL cholesterol. It gives one number that reflects the balance between the two.",
@@ -237,14 +301,19 @@
       "Smoking status",
       "Age and hormones"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "A lone cholesterol figure can hide whether the protective side is keeping up. Setting the whole against the guarding part shows if the mix leans toward vessel wear [AHA/ACC, 2018]. This balance tracks heart risk better than either number apart."
   },
   {
     "canonical": "Lipoprotein(a)",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Lp(a)", "Lipoprotein a", "LP Little a"],
+    "aka": [
+      "Lp(a)",
+      "Lipoprotein a",
+      "LP Little a"
+    ],
     "layTerm": "sticky cholesterol particle",
     "inPlainWords": "Lipoprotein little a is an inherited cholesterol particle that can make your blood vessels more prone to clots.",
     "whatItIs": "Lipoprotein(a) is a particle much like LDL but with an extra protein attached. The level you have is set mostly by your genes.",
@@ -273,14 +342,20 @@
       "Menopause",
       "Low thyroid activity"
     ],
-    "indiaContext": "Studies suggest South Asians have higher median Lipoprotein(a) than European groups. This may add to their heart risk at younger ages."
+    "indiaContext": "Studies suggest South Asians have higher median Lipoprotein(a) than European groups. This may add to their heart risk at younger ages.",
+    "purpose": "The extra protein wrapped around this particle makes it both settle in vessel walls and nudge blood toward clotting. Since the amount you carry is fixed largely at birth, one reading in adulthood usually tells the whole story for life [European Atherosclerosis Society, 2022]."
   },
   {
     "canonical": "Apolipoprotein B",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["ApoB", "Apo B-100", "Apolipoprotein B-100", "ApoB100"],
+    "aka": [
+      "ApoB",
+      "Apo B-100",
+      "Apolipoprotein B-100",
+      "ApoB100"
+    ],
     "layTerm": "harmful particle count marker",
     "inPlainWords": "Apolipoprotein B counts the number of harmful cholesterol particles circulating in your blood.",
     "whatItIs": "Apolipoprotein B is a protein sitting on every harmful cholesterol particle, one per particle. Measuring it gives a direct count of those particles.",
@@ -309,14 +384,21 @@
       "Family history",
       "Kidney health"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "Since each vessel-clogging particle wears exactly one of these proteins, tallying them counts the particles themselves rather than the cholesterol they hold. That head count can reveal risk hiding behind a normal LDL result. Doctors turn to it when other fat readings run high [European Atherosclerosis Society, 2021].",
+    "analogy": "Apolipoprotein B is like a license plate on every harmful particle, so counting the plates tells you how many are on the road."
   },
   {
     "canonical": "Apolipoprotein A1",
     "panel": "lipid",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["ApoA1", "Apo A-I", "Apolipoprotein A-I", "ApoA-I"],
+    "aka": [
+      "ApoA1",
+      "Apo A-I",
+      "Apolipoprotein A-I",
+      "ApoA-I"
+    ],
     "layTerm": "protective particle protein",
     "inPlainWords": "Apolipoprotein A one is the main protein in your helpful cholesterol that clears fats from the body.",
     "whatItIs": "This protein forms the structural backbone of every HDL particle and switches on the enzymes that load cholesterol onto it. Its level mirrors how many functional HDL particles you carry.",
@@ -339,14 +421,19 @@
       "Family history",
       "Weight and insulin resistance"
     ],
-    "indiaContext": "Studies in Indian groups often find lower Apolipoprotein A1. This fits the low HDL pattern commonly seen in South Asians."
+    "indiaContext": "Studies in Indian groups often find lower Apolipoprotein A1. This fits the low HDL pattern commonly seen in South Asians.",
+    "purpose": "This protein builds the frame of each protective particle and kicks off the enzyme that scoops up spare cholesterol. A fuller supply means your clean-up system has more working units. The reading reflects how well that protective side is running [European Atherosclerosis Society, 2021]."
   },
   {
     "canonical": "ApoB/ApoA1 Ratio",
     "panel": "lipid",
     "unit": "ratio",
     "sampleType": "blood",
-    "aka": ["ApoB:ApoA1 Ratio", "Apolipoprotein B/A1 Ratio", "ApoB to ApoA1 Ratio"],
+    "aka": [
+      "ApoB:ApoA1 Ratio",
+      "Apolipoprotein B/A1 Ratio",
+      "ApoB to ApoA1 Ratio"
+    ],
     "layTerm": "harmful to protective particle balance",
     "inPlainWords": "This ratio weighs your harmful cholesterol particles against your protective ones to show the overall balance.",
     "whatItIs": "ApoB/ApoA1 Ratio compares your harmful particle count with your protective particle count. It gives one number for your lipid (blood fats) balance.",
@@ -375,14 +462,21 @@
       "Family history",
       "Smoking"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This fraction pits the count of vessel-clogging particles against the count of protective ones, so it captures both sides of the balance at once. Large studies found this tug-of-war tracks heart risk tightly, which is why it can sharpen a plain cholesterol reading [European Atherosclerosis Society, 2021]."
   },
   {
     "canonical": "Serum Iron",
     "panel": "iron",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["Fe", "Blood Iron", "Plasma Iron", "Iron Level", "SI"],
+    "aka": [
+      "Fe",
+      "Blood Iron",
+      "Plasma Iron",
+      "Iron Level",
+      "SI"
+    ],
     "layTerm": "iron level test",
     "inPlainWords": "Serum iron shows how much iron is moving through your blood right now.",
     "whatItIs": "Serum Iron measures the iron travelling in your blood at that moment. This iron is carried by a protein called transferrin.",
@@ -411,14 +505,29 @@
       "Recent illness",
       "Menstrual blood loss"
     ],
-    "indiaContext": "Iron deficiency is very common in India, especially in women of childbearing age and children. This makes iron testing especially useful in Indian practice."
+    "indiaContext": "Iron deficiency is very common in India, especially in women of childbearing age and children. This makes iron testing especially useful in Indian practice.",
+    "purpose": "Iron sits at the heart of the pigment that lets red cells ferry oxygen to every tissue, so it underpins your energy and stamina. This reading swings with meals and the hour, so one figure means little until paired with stores and carrier tests [WHO, 2011].",
+    "comparedWith": {
+      "slug": "ferritin",
+      "source": {
+        "body": "WHO",
+        "document": "WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations",
+        "year": "2020"
+      },
+      "difference": "Serum iron is the iron travelling in your blood at the moment. Ferritin is the iron kept in storage. Because serum iron changes hour to hour, doctors often read ferritin alongside it for the fuller picture [WHO, 2020]."
+    }
   },
   {
     "canonical": "Ferritin",
     "panel": "iron",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["Serum Ferritin", "Ferritin Level", "SF", "Ferritin Serum"],
+    "aka": [
+      "Serum Ferritin",
+      "Ferritin Level",
+      "SF",
+      "Ferritin Serum"
+    ],
     "layTerm": "iron store test",
     "inPlainWords": "Ferritin shows how much iron your body has tucked away in storage.",
     "whatItIs": "Ferritin is a protein that stores iron inside your cells. Its blood level mirrors the size of your body's iron reserves.",
@@ -447,14 +556,30 @@
       "Liver health",
       "Family history"
     ],
-    "indiaContext": "Because iron deficiency is common in India, ferritin is widely used in health surveys. It helps check iron levels, especially in women and young children."
+    "indiaContext": "Because iron deficiency is common in India, ferritin is widely used in health surveys. It helps check iron levels, especially in women and young children.",
+    "purpose": "This protein locks spare iron away inside cells and releases it when the body runs short, so its level tracks the reserve you have banked. When that reserve drains, tiredness and pale skin can follow, which is why a low reading matters even before other markers move [WHO, 2011].",
+    "analogy": "Ferritin is your body's iron savings account, showing how much you have set aside for a rainy day.",
+    "comparedWith": {
+      "slug": "serum-iron",
+      "source": {
+        "body": "WHO",
+        "document": "WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations",
+        "year": "2020"
+      },
+      "difference": "Ferritin shows the iron your body has in storage. Serum iron shows the iron moving in your blood right now, which swings with meals and the time of day. Ferritin gives the steadier picture of your reserves [WHO, 2020]."
+    }
   },
   {
     "canonical": "TIBC",
     "panel": "iron",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["Total Iron-Binding Capacity", "Total Iron Binding Capacity", "Iron Binding Capacity", "TIBC Test"],
+    "aka": [
+      "Total Iron-Binding Capacity",
+      "Total Iron Binding Capacity",
+      "Iron Binding Capacity",
+      "TIBC Test"
+    ],
     "layTerm": "iron transport capacity test",
     "inPlainWords": "TIBC shows how much room your blood has to pick up and carry iron.",
     "whatItIs": "TIBC (total iron-binding capacity) measures the most iron your blood could carry. It mainly reflects how much of the carrier protein transferrin you have.",
@@ -483,14 +608,29 @@
       "Inflammation",
       "Pregnancy"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This reading gauges the total load of iron your bloodstream could hold if every carrier were full. The body ramps that capacity up when reserves fall, so a high figure often quietly hints that iron is running short [WHO, 2007].",
+    "comparedWith": {
+      "slug": "transferrin",
+      "source": {
+        "body": "British Journal of Haematology",
+        "document": "Guideline for the laboratory diagnosis of iron deficiency (British Society for Haematology)",
+        "year": "2021"
+      },
+      "difference": "TIBC measures your blood's total capacity to carry iron. Transferrin is the actual carrier protein behind that capacity. The two track each other closely and mean much the same thing [British Journal of Haematology, 2021]."
+    }
   },
   {
     "canonical": "UIBC",
     "panel": "iron",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["Unsaturated Iron-Binding Capacity", "Unbound Iron-Binding Capacity", "Latent Iron-Binding Capacity", "LIBC"],
+    "aka": [
+      "Unsaturated Iron-Binding Capacity",
+      "Unbound Iron-Binding Capacity",
+      "Latent Iron-Binding Capacity",
+      "LIBC"
+    ],
     "layTerm": "spare iron-carrying capacity",
     "inPlainWords": "UIBC shows how much spare room is left in your blood to carry more iron.",
     "whatItIs": "UIBC (unsaturated iron-binding capacity) measures the carrier protein in your blood that is not yet holding iron. It reflects the spare room left for iron.",
@@ -513,14 +653,21 @@
       "Inflammation",
       "Protein in your diet"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This figure counts the carriers still empty and waiting to pick up iron. Plenty of open seats often means the body is hungry for iron. Very few free seats can instead flag that too much is being held [British Journal of Haematology, 2021]."
   },
   {
     "canonical": "Transferrin Saturation",
     "panel": "iron",
     "unit": "%",
     "sampleType": "blood",
-    "aka": ["TSAT", "Transferrin Sat", "Iron Saturation", "% Saturation", "Percent Transferrin Saturation"],
+    "aka": [
+      "TSAT",
+      "Transferrin Sat",
+      "Iron Saturation",
+      "% Saturation",
+      "Percent Transferrin Saturation"
+    ],
     "layTerm": "iron transport fill percentage",
     "inPlainWords": "Transferrin saturation shows what share of your iron-carrying protein is actually carrying iron.",
     "whatItIs": "This figure divides the iron currently bound to transferrin (the blood's iron shuttle) by the shuttle's total capacity. It shows how full those carriers are running.",
@@ -549,14 +696,21 @@
       "Liver health",
       "Recent iron or transfusion"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This percentage tells you how many of your iron carriers are actually loaded versus riding empty. A low share means little iron is reaching hungry tissues. A very high one can warn the body is holding too much [WHO, 2007].",
+    "analogy": "Transferrin saturation is like checking how many seats on the iron bus are taken versus empty."
   },
   {
     "canonical": "Transferrin",
     "panel": "iron",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["Serum Transferrin", "Siderophilin", "Iron Transport Protein", "Tf"],
+    "aka": [
+      "Serum Transferrin",
+      "Siderophilin",
+      "Iron Transport Protein",
+      "Tf"
+    ],
     "layTerm": "iron transport protein",
     "inPlainWords": "Transferrin is the protein that carries iron safely through your blood to where it is needed.",
     "whatItIs": "Transferrin is the main blood protein that binds iron and moves it safely. It carries iron from where you absorb it to the cells that need it.",
@@ -585,6 +739,17 @@
       "Long-term inflammation",
       "Pregnancy"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "purpose": "This protein is the shuttle that grabs iron and ferries it through the blood to the organs that need it, keeping loose iron from harm. When stores fall, the liver makes more to scavenge harder, so a high reading often signals a shortfall [British Journal of Haematology, 2021].",
+    "analogy": "Transferrin is the courier that carries iron parcels through your blood and hands them off wherever they are needed.",
+    "comparedWith": {
+      "slug": "tibc",
+      "source": {
+        "body": "British Journal of Haematology",
+        "document": "Guideline for the laboratory diagnosis of iron deficiency (British Society for Haematology)",
+        "year": "2021"
+      },
+      "difference": "Transferrin is the protein that carries iron in your blood. TIBC measures how much iron that protein could carry in total. They move together, so labs often report one or the other [British Journal of Haematology, 2021]."
+    }
   }
 ]

@@ -100,6 +100,9 @@ export default async function ParameterPage({
     ? (bandValues.length > 0 ? bandValues.slice(0, 6) : sampleValues(p.canonical))
     : [];
 
+  // Content V2 — the confusable counterpart (e.g. hs-CRP for CRP), if any.
+  const comparedPage = p.comparedWith ? getParameterPage(p.comparedWith.slug) : null;
+
   const relatedParams = p.relatedParameterCanonicals
     .map((c) => getParameterPageByCanonical(c))
     .filter((x): x is NonNullable<typeof x> => x !== null)
@@ -212,6 +215,25 @@ export default async function ParameterPage({
         </p>
       )}
 
+      {/* Content V2 — Purpose: the "so what?" answer. First H2 after the opening,
+          before the ranges. Always visible (this is the key question a reader has). */}
+      {p.purpose && (
+        <section className="mt-8" data-testid="purpose">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("qPurpose", { name: p.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.purpose}</p>
+          {p.analogy && (
+            <p
+              className="mt-3 border-l-2 border-brand/30 pl-3 leading-relaxed text-ink"
+              data-testid="analogy"
+            >
+              {p.analogy}
+            </p>
+          )}
+        </section>
+      )}
+
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">
           {t("qWhatIs", { name: p.canonical })}
@@ -225,6 +247,27 @@ export default async function ParameterPage({
         </h2>
         <p className="mt-2 leading-relaxed text-muted">{p.whyTested}</p>
       </section>
+
+      {/* Content V2 — confusable-pair cross-link (e.g. CRP vs hs-CRP). Explains
+          the difference plainly and links to the counterpart page. */}
+      {p.comparedWith && comparedPage && (
+        <section className="mt-6" data-testid="compared-with">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("comparedWithTitle", {
+              name: p.canonical,
+              other: comparedPage.canonical,
+            })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.comparedWith.difference}</p>
+          <Link
+            href={`/parameters/${comparedPage.slug}`}
+            className="mt-2 inline-flex text-sm text-brand hover:underline"
+            data-testid="compared-with-link"
+          >
+            {t("comparedWithCta", { other: comparedPage.canonical })}
+          </Link>
+        </section>
+      )}
 
       {/* Reference ranges (region-aware, India + international both visible) */}
       <section className="mt-8 rounded-xl border border-hairline bg-surface p-5">
@@ -257,6 +300,54 @@ export default async function ParameterPage({
           <RangeContextNote note={p.rangeContext.note} className="mt-3" />
         )}
       </section>
+
+      {/* Content V2 — age/sex/life-stage ranges, where a citable source exists.
+          A real <table> (AI engines extract tables); scrolls inside its own
+          container at 390px so the page never scrolls horizontally. */}
+      {p.groupRanges && p.groupRanges.length > 0 && (
+        <section className="mt-8" data-testid="group-ranges">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("qGroups", { name: p.canonical })}
+          </h2>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full border-collapse text-sm">
+              <caption className="sr-only">
+                {t("qGroups", { name: p.canonical })}
+              </caption>
+              <thead>
+                <tr className="border-b border-hairline text-left">
+                  <th scope="col" className="py-2 pr-3 font-medium text-ink">
+                    {t("groupColGroup")}
+                  </th>
+                  <th scope="col" className="py-2 pr-3 font-medium text-ink">
+                    {t("groupColRange")}
+                  </th>
+                  <th scope="col" className="py-2 font-medium text-ink">
+                    {t("groupColSource")}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {p.groupRanges.map((g) => (
+                  <tr key={g.group} className="border-b border-hairline/60 align-top">
+                    <th
+                      scope="row"
+                      className="whitespace-nowrap py-2 pr-3 font-normal text-ink"
+                    >
+                      {g.group}
+                    </th>
+                    <td className="py-2 pr-3 tabular-nums text-muted">{g.range}</td>
+                    <td className="py-2 text-muted">
+                      {g.source.body}
+                      {g.source.year ? ` (${g.source.year})` : ""}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* Exact-value bands (Day 8) — or the honest fallback where no
           authoritative banding exists. */}
@@ -293,12 +384,80 @@ export default async function ParameterPage({
         <p className="mt-2 leading-relaxed text-muted">{p.highMeans}</p>
       </section>
 
+      {/* Content V2 — consequences of a HIGH result, as mechanism (never a
+          prediction about the reader). Rendered only where citable. */}
+      {p.consequencesHigh && (
+        <section className="mt-6" data-testid="consequences-high">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("qConsequencesHigh", { name: p.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.consequencesHigh}</p>
+        </section>
+      )}
+
       <section className="mt-6">
         <h2 className="font-serif text-xl font-semibold text-ink">
           {t("qLow", { name: p.canonical })}
         </h2>
         <p className="mt-2 leading-relaxed text-muted">{p.lowMeans}</p>
       </section>
+
+      {/* Content V2 — consequences of a LOW result, as mechanism. */}
+      {p.consequencesLow && (
+        <section className="mt-6" data-testid="consequences-low">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("qConsequencesLow", { name: p.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.consequencesLow}</p>
+        </section>
+      )}
+
+      {/* Content V2 — food sources, India and international, each cited. Foods
+          only (no doses, no brands). Rendered only where diet is meaningful. */}
+      {p.foodSources && (p.foodSources.indian || p.foodSources.international) && (
+        <section className="mt-6" data-testid="food-sources">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("qFood", { name: p.canonical })}
+          </h2>
+          <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+            {p.foodSources.indian && (
+              <div className="rounded-lg border border-hairline p-3" data-testid="food-india">
+                <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                  {t("foodIndiaLabel")}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-ink">
+                  {p.foodSources.indian.foods}
+                  <span className="mt-1 block text-xs text-muted">
+                    {p.foodSources.indian.source.body}
+                    {p.foodSources.indian.source.year
+                      ? ` (${p.foodSources.indian.source.year})`
+                      : ""}
+                  </span>
+                </dd>
+              </div>
+            )}
+            {p.foodSources.international && (
+              <div
+                className="rounded-lg border border-hairline p-3"
+                data-testid="food-international"
+              >
+                <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                  {t("foodInternationalLabel")}
+                </dt>
+                <dd className="mt-1 leading-relaxed text-ink">
+                  {p.foodSources.international.foods}
+                  <span className="mt-1 block text-xs text-muted">
+                    {p.foodSources.international.source.body}
+                    {p.foodSources.international.source.year
+                      ? ` (${p.foodSources.international.source.year})`
+                      : ""}
+                  </span>
+                </dd>
+              </div>
+            )}
+          </dl>
+        </section>
+      )}
 
       {p.factorsAffecting.length > 0 && (
         <section className="mt-6">
@@ -349,15 +508,31 @@ export default async function ParameterPage({
       <div className="mt-8">
         <Disclosure title={t("sourcesTitle")} testId="sources">
           <ul className="space-y-1.5 pt-2 text-sm text-muted">
-            {p.sources.map((s) => (
-              <li key={s.body + s.detail}>
-                <span className="font-medium text-ink">
-                  {s.body}
-                  {s.year ? ` (${s.year})` : ""}
-                </span>
-                {s.detail ? ` — ${s.detail}` : ""}
-              </li>
-            ))}
+            {p.sources.map((s) => {
+              const title = s.document ?? s.detail;
+              return (
+                <li key={s.body + (s.document ?? s.detail)}>
+                  <span className="font-medium text-ink">
+                    {s.body}
+                    {s.year ? ` (${s.year})` : ""}
+                  </span>
+                  {title ? ` — ${title}` : ""}
+                  {s.url && (
+                    <>
+                      {" "}
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-brand hover:underline"
+                      >
+                        Link
+                      </a>
+                    </>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </Disclosure>
       </div>
