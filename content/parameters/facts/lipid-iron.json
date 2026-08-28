@@ -623,7 +623,27 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "groupRanges": [
+      {
+        "group": "Men",
+        "range": "about 30–300 ng/mL",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      },
+      {
+        "group": "Women",
+        "range": "about 15–200 ng/mL",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      }
+    ]
   },
   {
     "canonical": "TIBC",

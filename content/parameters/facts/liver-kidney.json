@@ -564,7 +564,27 @@
         "year": "2012"
       },
       "difference": "Creatinine is a steady marker of how well your kidneys filter. Urea shifts more with hydration, diet and other factors. Reading both helps separate a lasting kidney change from a passing one [KDIGO, 2012]."
-    }
+    },
+    "groupRanges": [
+      {
+        "group": "Men",
+        "range": "about 0.7–1.3 mg/dL",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      },
+      {
+        "group": "Women",
+        "range": "about 0.6–1.1 mg/dL",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      }
+    ]
   },
   {
     "canonical": "Urea",
@@ -652,7 +672,27 @@
       "Some medicines (water pills)",
       "Sex and age"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "groupRanges": [
+      {
+        "group": "Men",
+        "range": "about 3.4–7.0 mg/dL",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      },
+      {
+        "group": "Women",
+        "range": "about 2.4–6.0 mg/dL",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      }
+    ]
   },
   {
     "canonical": "eGFR",

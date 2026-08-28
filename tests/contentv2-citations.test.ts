@@ -88,7 +88,10 @@ describe("contentv2 phase 5 — citations (negative)", () => {
       const body = c.ref.body as string;
       const allowed = BODY_DOMAINS[body];
       if (!allowed) continue; // unmapped body — cannot assert, skip
-      const ok = c.panels.some((pn) => allowed.includes(pn));
+      // A pregnancy-specific row (e.g. calcium in pregnancy) may cite a pregnancy
+      // body (ACOG) even when the parameter's base panel is not pregnancy.
+      const pregRow = /pregnan|trimester/i.test(c.label) && allowed.includes("pregnancy");
+      const ok = pregRow || c.panels.some((pn) => allowed.includes(pn));
       expect(ok, `${c.p} ${c.label}: ${body} not valid for panels ${c.panels.join(",")}`).toBe(true);
     }
   });

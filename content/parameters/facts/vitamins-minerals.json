@@ -674,7 +674,18 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "groupRanges": [
+      {
+        "group": "Pregnancy",
+        "range": "total calcium about 8.1–9.5 mg/dL",
+        "source": {
+          "body": "ACOG",
+          "document": "Pregnancy and Laboratory Studies: A Reference Table for Clinicians (Obstetrics & Gynecology)",
+          "year": "2009"
+        }
+      }
+    ]
   },
   {
     "canonical": "Ionised Calcium",

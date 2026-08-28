@@ -56,7 +56,39 @@
         "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
       },
       "difference": "Haemoglobin measures the oxygen-carrying protein in your blood. Haematocrit measures the proportion of your blood that is red cells. Doctors often read them side by side because they move together [WHO, 2011]."
-    }
+    },
+    "groupRanges": [
+      {
+        "group": "Men",
+        "range": "13.0 g/dL or above",
+        "source": {
+          "body": "WHO",
+          "document": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity (WHO/NMH/NHD/MNM/11.1)",
+          "year": "2011",
+          "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
+        }
+      },
+      {
+        "group": "Women (non-pregnant)",
+        "range": "12.0 g/dL or above",
+        "source": {
+          "body": "WHO",
+          "document": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity (WHO/NMH/NHD/MNM/11.1)",
+          "year": "2011",
+          "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
+        }
+      },
+      {
+        "group": "Pregnant women",
+        "range": "11.0 g/dL or above",
+        "source": {
+          "body": "WHO",
+          "document": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity (WHO/NMH/NHD/MNM/11.1)",
+          "year": "2011",
+          "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
+        }
+      }
+    ]
   },
   {
     "canonical": "RBC",
@@ -343,7 +375,27 @@
         "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
       },
       "difference": "Haematocrit is the share of your blood made up of red cells, given as a percentage. Haemoglobin is the amount of the oxygen-carrying protein, given as a concentration. The two usually rise and fall together [WHO, 2011]."
-    }
+    },
+    "groupRanges": [
+      {
+        "group": "Men",
+        "range": "about 40–52%",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      },
+      {
+        "group": "Women",
+        "range": "about 36–48%",
+        "source": {
+          "body": "CLSI",
+          "document": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+          "year": "2010"
+        }
+      }
+    ]
   },
   {
     "canonical": "MCV",

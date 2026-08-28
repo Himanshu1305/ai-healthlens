@@ -42,7 +42,49 @@
       "some medicines",
       "a recent illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "groupRanges": [
+      {
+        "group": "Non-pregnant adults",
+        "range": "about 0.4–4.0 mIU/L",
+        "source": {
+          "body": "ATA",
+          "document": "American Thyroid Association Guidelines for the Treatment of Hypothyroidism (Thyroid)",
+          "year": "2014",
+          "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
+        }
+      },
+      {
+        "group": "Pregnancy, 1st trimester",
+        "range": "about 0.1–2.5 mIU/L",
+        "source": {
+          "body": "ATA",
+          "document": "Guidelines of the American Thyroid Association for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+          "year": "2017",
+          "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
+        }
+      },
+      {
+        "group": "Pregnancy, 2nd trimester",
+        "range": "about 0.2–3.0 mIU/L",
+        "source": {
+          "body": "ATA",
+          "document": "Guidelines of the American Thyroid Association for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+          "year": "2017",
+          "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
+        }
+      },
+      {
+        "group": "Pregnancy, 3rd trimester",
+        "range": "about 0.3–3.0 mIU/L",
+        "source": {
+          "body": "ATA",
+          "document": "Guidelines of the American Thyroid Association for the Diagnosis and Management of Thyroid Disease During Pregnancy and the Postpartum",
+          "year": "2017",
+          "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
+        }
+      }
+    ]
   },
   {
     "canonical": "Total T3",
