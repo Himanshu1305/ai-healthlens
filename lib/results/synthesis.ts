@@ -234,6 +234,19 @@ export function buildReportSummary(params: readonly SynthParam[]): ReportSummary
 }
 
 /**
+ * The model-rephrased warm opening (analysis v3, `reportSummary`), read safely
+ * from an untyped analysis object. Older analyses (v2) have no such field, so
+ * this returns undefined and the page falls back to the deterministic Part A —
+ * an older report is never missing a summary, only its optional warm rephrase.
+ * Null-safe for a missing analysis row or a malformed shape (Phase 1B).
+ */
+export function reportSummaryOpening(analysis: unknown): string | undefined {
+  if (!analysis || typeof analysis !== "object") return undefined;
+  const v = (analysis as { reportSummary?: unknown }).reportSummary;
+  return typeof v === "string" && v.trim().length > 0 ? v : undefined;
+}
+
+/**
  * Self-check: assert the builder's own output never trips the T2/T3 lines. Pure;
  * returns the violations (empty = clean). Used in tests + as a build-time guard.
  */

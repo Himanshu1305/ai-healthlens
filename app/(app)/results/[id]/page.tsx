@@ -14,7 +14,11 @@ import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { LockedSection } from "@/components/LockedSection";
 import { ReportSummary } from "@/components/ReportSummary";
-import { buildReportSummary, type SynthParam } from "@/lib/results/synthesis";
+import {
+  buildReportSummary,
+  reportSummaryOpening,
+  type SynthParam,
+} from "@/lib/results/synthesis";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import {
   generateReportQuestions,
@@ -262,10 +266,9 @@ export default async function ResultsPage({
     refHigh: p.hasRange ? p.refHigh : null,
   }));
   const reportSummary = buildReportSummary(synthParams);
-  const summaryOpening =
-    typeof (analysis as { reportSummary?: unknown })?.reportSummary === "string"
-      ? ((analysis as { reportSummary?: string }).reportSummary as string)
-      : undefined;
+  // Older reports (analysis v2) have no rephrased opening — falls back to the
+  // deterministic Part A; the summary section is never empty (Phase 1B).
+  const summaryOpening = reportSummaryOpening(analysis);
   const summaryLabels = {
     heading: t("summaryReadingHeading"),
     standOut: t("summaryStandOut"),
