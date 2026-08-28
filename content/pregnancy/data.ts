@@ -10,7 +10,7 @@
  * Raw facts are authored in ./facts.json and expanded deterministically here.
  */
 import facts from "./facts.json";
-import type { Source, Faq } from "@/content/parameters/types";
+import type { Source, Faq, FoodSources } from "@/content/parameters/types";
 import type { QuestionGroup } from "@/lib/types";
 
 export type Trimester = 1 | 2 | 3;
@@ -45,6 +45,23 @@ export interface PregnancyTest {
   questionGroups: QuestionGroup[];
   lastReviewed: string;
   reviewed: boolean;
+
+  // --- Content V2 (Phase 6): the "so what?" layer, held to the SAME contract as
+  //     the parameter pages but under the STRICTER pregnancy safety framing. ----
+  /**
+   * Why this test matters in pregnancy (the "so what?" answer). 2–4 sentences,
+   * S1–S8, distinct from whatItIs/whyInPregnancy, with ≥1 inline [Body, year]
+   * citation. Required on every pregnancy page — enforced by verify-content.
+   */
+  purpose: string;
+  /** One simple, honest analogy. Omit where none is honest. */
+  analogy?: string;
+  /** Mechanism only, never prediction (T7). Omit where not citable/meaningful. */
+  consequencesHigh?: string;
+  consequencesLow?: string;
+  /** Food sources, India (ICMR-NIN) + international (USDA). Foods only, no doses.
+   *  Omitted where the section would need a supplement dose (T4). */
+  foodSources?: FoodSources;
 }
 
 interface PregnancyFact {
@@ -68,6 +85,12 @@ interface PregnancyFact {
   extraSources?: Source[];
   faqs: Faq[];
   relatedParameterSlug: string;
+  // --- Content V2 (Phase 6) — optional on the raw fact. ----------------------
+  purpose?: string;
+  analogy?: string;
+  consequencesHigh?: string;
+  consequencesLow?: string;
+  foodSources?: FoodSources;
 }
 
 const LAST_REVIEWED = "2026-08-16";
@@ -169,6 +192,18 @@ function expand(f: PregnancyFact): PregnancyTest {
     questionGroups: buildPregnancyQuestionGroups(f),
     lastReviewed: LAST_REVIEWED,
     reviewed: true,
+    // --- Content V2 (Phase 6) ------------------------------------------------
+    purpose: (f.purpose ?? "").trim(),
+    analogy: f.analogy && f.analogy.trim() ? f.analogy.trim() : undefined,
+    consequencesHigh:
+      f.consequencesHigh && f.consequencesHigh.trim()
+        ? f.consequencesHigh.trim()
+        : undefined,
+    consequencesLow:
+      f.consequencesLow && f.consequencesLow.trim()
+        ? f.consequencesLow.trim()
+        : undefined,
+    foodSources: f.foodSources,
   };
 }
 

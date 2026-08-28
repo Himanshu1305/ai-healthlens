@@ -7,6 +7,29 @@
     "whenInSchedule": "You have this at your first antenatal visit. It is checked again around 28 weeks and near your due date. You may have extra checks if anaemia (low blood count) is found.",
     "whatItIs": "Hemoglobin measures the protein in red blood cells that carries oxygen. It supplies oxygen to your body and to your baby.",
     "whyInPregnancy": "Iron-deficiency anaemia (low blood count from low iron) is very common in Indian pregnancies. Regular checks let your team act early. This can help before it affects you or your baby.",
+    "purpose": "This number tells your team how well your blood is carrying oxygen for two [WHO, 2011]. Your blood volume rises a lot in pregnancy, which can dilute the reading. Checking it at set points helps catch low iron before it tires you or limits oxygen to your baby [FOGSI, 2019].",
+    "analogy": "Think of hemoglobin as the delivery vans that carry oxygen around your body. In pregnancy you need more vans on the road, for you and your baby.",
+    "consequencesLow": "A low hemoglobin means fewer red cells are available to carry oxygen [WHO, 2011]. Your heart then works harder to move the oxygen you have, which can leave you tired or breathless. Low iron is the usual reason behind it in pregnancy [FOGSI, 2019].",
+    "foodSources": {
+      "indian": {
+        "foods": "Iron-rich Indian foods include spinach and other dark leafy greens, rajma and chana, jaggery, ragi, dates, and lean meat or liver. Pairing them with vitamin-C foods like lemon or amla helps your body absorb the iron.",
+        "source": {
+          "body": "ICMR-NIN",
+          "detail": "Indian Food Composition Tables — iron content of Indian foods",
+          "document": "Indian Food Composition Tables (IFCT), National Institute of Nutrition, ICMR",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "Iron-rich foods worldwide include red meat, liver, beans and lentils, tofu, pumpkin seeds, fortified breakfast cereals, and dark leafy greens such as spinach and kale.",
+        "source": {
+          "body": "USDA FoodData Central",
+          "detail": "Iron content of common foods",
+          "document": "USDA FoodData Central, U.S. Department of Agriculture",
+          "year": "2024"
+        }
+      }
+    },
     "trimesterRanges": [],
     "noRangeNote": "WHO and ICMR use one pregnancy cut-off, not separate ranges for each trimester. A hemoglobin below 11 g/dL counts as anaemia in pregnancy. How mild or serious it is, and how it is handled, depend on your full picture. So the lab's printed range and your obstetrician's view apply.",
     "discussWithObstetrician": "Ask your obstetrician about iron and folate supplements and food advice. Also ask how often your hemoglobin should be rechecked for your result.",
@@ -59,6 +82,10 @@
     "whenInSchedule": "You ideally have this at your first antenatal visit, before 10 weeks. It is repeated in the second trimester if the result is off. It is also repeated if you have known thyroid disease.",
     "whatItIs": "TSH (Thyroid-Stimulating Hormone) is a hormone from the pituitary gland in your brain. It controls how much thyroid hormone your thyroid gland makes.",
     "whyInPregnancy": "Thyroid hormones matter for your baby's brain growth. In the first trimester your baby has no thyroid yet. So your own thyroid is watched closely.",
+    "purpose": "TSH is the signal your brain sends to set your thyroid's output, and it shifts in normal pregnancy [ATA, 2017]. Reading it against a trimester range, ideally one your lab sets for its own pregnant patients, tells your obstetrician whether your thyroid is keeping pace with pregnancy's higher demand [FOGSI, 2019].",
+    "analogy": "TSH works like a thermostat calling for more heat. A high reading means the thermostat is calling hard because the room is cool; a low reading means it has eased off because the room is warm.",
+    "consequencesHigh": "A high TSH means your brain is signalling harder because thyroid hormone output is running low (an underactive thyroid) [ATA, 2017]. Because your baby relies on your thyroid hormone in early pregnancy, your obstetrician watches this closely and reads it with your Free T4.",
+    "consequencesLow": "A low TSH means your brain has eased its signal because thyroid hormone is running high, or because early-pregnancy hCG is nudging the thyroid [ATA, 2017]. A mildly low first-trimester TSH is often a normal hCG effect rather than an overactive thyroid.",
     "trimesterRanges": [
       {
         "trimester": 1,
@@ -128,6 +155,9 @@
     "whenInSchedule": "You usually have this alongside TSH at your first antenatal visit. It is also done when TSH falls outside your lab's trimester range.",
     "whatItIs": "Free T4 is the active, unbound form of thyroxine. Thyroxine is the main hormone your thyroid gland makes.",
     "whyInPregnancy": "Free T4 helps tell a true thyroid problem apart from normal pregnancy changes in carrier proteins. It is used with TSH to guide decisions.",
+    "purpose": "Pregnancy raises a carrier protein that lifts total thyroxine without changing the active amount [ATA, 2017]. Free T4 measures only the unbound, working hormone, so it gives a truer read of your thyroid than a total-hormone test. Your obstetrician uses it with TSH to sort a real thyroid problem from a normal pregnancy shift.",
+    "analogy": "Total T4 is like counting every taxi in the city, parked or busy. Free T4 counts only the taxis actually carrying a passenger, which is what matters.",
+    "consequencesLow": "A low Free T4 means less active thyroid hormone is available to your tissues (an underactive thyroid) [ATA, 2017]. Read alongside a high TSH, this pattern is why your obstetrician monitors thyroid function through pregnancy.",
     "trimesterRanges": [],
     "noRangeNote": "Published FT4 ranges for each trimester depend heavily on the test method. They vary a lot between labs and population groups. No single set of trimester values is accepted everywhere. So your lab's own printed range and your obstetrician's reading apply.",
     "discussWithObstetrician": "Ask your obstetrician what your lab's FT4 range is for the test method it uses. Also ask how it should be read alongside your TSH result.",
@@ -169,6 +199,9 @@
     "whenInSchedule": "You often have this at your first antenatal visit to set a baseline. It is done again around 24 to 28 weeks. That check is part of testing for pregnancy diabetes.",
     "whatItIs": "Fasting glucose measures the sugar in your blood. It is taken after an overnight fast of at least 8 hours.",
     "whyInPregnancy": "Pregnancy hormones make your body respond less well to insulin. Finding raised fasting sugar early lets your team act in good time. This supports a healthy pregnancy for you and your baby.",
+    "purpose": "A fasting reading shows your baseline blood sugar with no recent meal driving it up [WHO / IADPSG, 2013]. As pregnancy advances, placental hormones blunt insulin's action, so that baseline can drift higher. Catching the drift early lets your obstetrician plan monitoring in good time [DIPSI, 2018].",
+    "analogy": "A fasting sugar is like checking a car's engine at idle. With nothing pressing the pedal, it shows the resting level your body settles at.",
+    "consequencesHigh": "A high fasting sugar means your body is clearing glucose from the blood less easily, often because pregnancy hormones blunt insulin's effect [WHO / IADPSG, 2013]. This is the pattern antenatal glucose testing is designed to pick up early so your obstetrician can guide next steps.",
     "trimesterRanges": [
       {
         "trimester": 1,
@@ -231,6 +264,8 @@
     "whenInSchedule": "You usually have this between 24 and 28 weeks. It may be done earlier if you have risk factors for pregnancy diabetes.",
     "whatItIs": "The oral glucose tolerance test (OGTT) shows how your body handles a standard glucose drink. Your blood sugar is checked while fasting, then at 1 hour and 2 hours.",
     "whyInPregnancy": "Pregnancy hormones make your body respond less well to insulin. This peaks in the second trimester. So 24 to 28 weeks is the best window to find pregnancy diabetes (gestational diabetes mellitus, or GDM).",
+    "purpose": "The OGTT is a deliberate stress test: you drink a set glucose load and are sampled as your body handles it [WHO / IADPSG, 2013]. A single fasting number can look fine, yet the timed readings reveal whether you clear a sugar load well. That is why it is the standard check for gestational diabetes rather than one spot reading [ADA, 2023].",
+    "analogy": "It is like a treadmill test for your sugar control. At rest everything can look normal; the drink is the effort that shows how your body copes under load.",
     "trimesterRanges": [
       {
         "trimester": 2,
@@ -295,6 +330,9 @@
     "whenInSchedule": "You may have this at your first antenatal visit if you have diabetes already or strong risk factors. It has a limited role later in pregnancy.",
     "whatItIs": "HbA1c reflects your average blood sugar over roughly the past 8 to 12 weeks. It does this by measuring the share of hemoglobin with sugar attached.",
     "whyInPregnancy": "In early pregnancy, HbA1c can hint at your sugar control before you conceived and in the first trimester. This matters if you already have diabetes.",
+    "purpose": "HbA1c measures the share of your red-cell protein that has sugar stuck to it, which builds up over weeks [ADA, 2023]. So it reflects an average rather than one moment. In early pregnancy that average hints at your control around conception, but faster red-cell turnover later makes it unreliable, which is why the OGTT is used instead [NICE, 2023].",
+    "analogy": "HbA1c is like a car's odometer, not its speedometer. It sums up the journey over weeks rather than showing your speed at one instant.",
+    "consequencesHigh": "A higher HbA1c means your blood sugar has averaged higher over the preceding weeks, leaving more sugar attached to red cells [ADA, 2023]. In early pregnancy this points to control before conception, which your obstetrician reads with your history rather than as a stand-alone result.",
     "trimesterRanges": [],
     "noRangeNote": "There is no reliable HbA1c range set for each trimester in pregnancy. HbA1c is less reliable in the second and third trimesters, because faster red cell turnover shortens red cell life and can lower the value falsely. So the lab's printed range and your obstetrician's judgement apply. The OGTT stays the standard check for pregnancy diabetes.",
     "discussWithObstetrician": "Ask your obstetrician if HbA1c is useful in your case. Also ask what other blood sugar checks suit your stage and history.",
@@ -342,6 +380,8 @@
     "whenInSchedule": "You have this at your first antenatal visit, usually before 12 weeks. The result is recorded for your whole pregnancy.",
     "whatItIs": "This test finds your ABO blood group. It also shows if the Rhesus (Rh) factor protein sits on the surface of your red blood cells.",
     "whyInPregnancy": "Knowing your blood group is key for safe transfusion in an emergency. It also flags Rh-negative women. They may need anti-D injections. These help prevent a blood problem in the baby in future pregnancies.",
+    "purpose": "This is recorded once and used for your whole pregnancy for two reasons [RCOG, 2011]. It lets a hospital give matching blood quickly if you ever need a transfusion. It also identifies Rh-negative women, whose care includes steps to stop the immune system reacting to an Rh-positive baby [FOGSI, 2020].",
+    "analogy": "Your blood group is like a fixed label on your file, not a level that goes up or down. It is checked once so the right care is ready before it is ever needed.",
     "trimesterRanges": [],
     "noRangeNote": "Blood group and Rh type are fixed features of your body. They are not measured values with a reference range. So there is no trimester range to report.",
     "discussWithObstetrician": "If you are Rh-negative, ask your obstetrician about the timing and need for anti-D injections. Also ask if your partner's blood group should be tested.",
@@ -389,6 +429,29 @@
     "whenInSchedule": "You often have this at your first antenatal visit. It is used when your hemoglobin is low or your iron intake is a concern. It may be repeated if low iron is found.",
     "whatItIs": "Ferritin is a protein that stores iron in your cells and tissues. Its blood level reflects the total iron reserves in your body.",
     "whyInPregnancy": "Your iron needs rise a lot in pregnancy. Low iron stores (low ferritin) can come before anaemia. Finding low ferritin early lets you top up iron before your hemoglobin falls.",
+    "purpose": "Ferritin reflects the iron your body has banked, not the iron in circulation [WHO, 2012]. Those stores get drawn down first, so ferritin can drop well before your hemoglobin does. Measuring it gives your obstetrician an early view of iron reserves as pregnancy raises the demand [ICMR, 2020].",
+    "analogy": "If hemoglobin is the cash in your wallet, ferritin is the savings in the bank. The savings run low first, which is your early warning.",
+    "consequencesLow": "A low ferritin means your iron reserves are running down, so less iron is on hand to build new red cells [WHO, 2012]. Because stores empty before the blood count falls, a low ferritin is an early signal your obstetrician reads alongside your hemoglobin [ICMR, 2020].",
+    "foodSources": {
+      "indian": {
+        "foods": "Iron-rich Indian foods include dark leafy greens like spinach and methi, rajma, chana and other legumes, jaggery, ragi, dates, and lean meat or liver. Adding vitamin-C foods such as lemon, amla or tomato at the same meal improves iron absorption.",
+        "source": {
+          "body": "ICMR-NIN",
+          "detail": "Indian Food Composition Tables — iron content of Indian foods",
+          "document": "Indian Food Composition Tables (IFCT), National Institute of Nutrition, ICMR",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "Iron-rich foods worldwide include red meat and liver, beans and lentils, tofu, pumpkin and sesame seeds, fortified cereals, and dark leafy greens such as spinach and kale.",
+        "source": {
+          "body": "USDA FoodData Central",
+          "detail": "Iron content of common foods",
+          "document": "USDA FoodData Central, U.S. Department of Agriculture",
+          "year": "2024"
+        }
+      }
+    },
     "trimesterRanges": [],
     "noRangeNote": "Ferritin naturally falls in pregnancy as iron is used for your baby and placenta. No single trimester range is set everywhere for pregnant women. So your lab's own printed range and your obstetrician's reading apply.",
     "discussWithObstetrician": "Ask your obstetrician what your ferritin means alongside your hemoglobin and diet. Also ask if iron by mouth or into a vein is right for you.",
@@ -436,6 +499,29 @@
     "whenInSchedule": "You often have this at your first antenatal visit or in the second trimester. It is used when you have limited sun exposure, darker skin, or a restricted diet.",
     "whatItIs": "This is the vitamin D test. It measures 25-hydroxyvitamin D (25-OH Vitamin D) in your blood. This is the main form in your blood. It reflects your overall vitamin D stores.",
     "whyInPregnancy": "Enough vitamin D helps you absorb calcium and helps your baby's bones grow. It also supports your immune system. Low vitamin D is common in Indian pregnant women. This is due to diet and sun exposure patterns.",
+    "purpose": "Vitamin D is the switch that lets your gut take up calcium, the mineral your baby's growing bones draw on [FOGSI, 2021]. Your skin makes it from sunlight, but indoor routines, clothing and darker skin often leave levels low here. Measuring it shows whether your stores can meet pregnancy's calcium needs [ICMR, 2020].",
+    "analogy": "Vitamin D is like the key that unlocks the door for calcium to enter your body. Without enough of the key, calcium from food waits outside.",
+    "consequencesLow": "A low vitamin D means your gut absorbs calcium less well, so less is available for your bones and your baby's [FOGSI, 2021]. This is why antenatal care checks it where sun exposure or diet is limited, and your obstetrician reads it in context.",
+    "foodSources": {
+      "indian": {
+        "foods": "Few Indian foods are naturally rich in vitamin D. The main dietary sources are oily fish, egg yolk, and fortified items such as some milk, curd and edible oils. Regular safe sun exposure remains the largest natural source.",
+        "source": {
+          "body": "ICMR-NIN",
+          "detail": "Indian Food Composition Tables — vitamin D content of Indian foods",
+          "document": "Indian Food Composition Tables (IFCT), National Institute of Nutrition, ICMR",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "Vitamin-D-rich foods include oily fish such as salmon, mackerel and sardines, egg yolks, cod liver oil, some mushrooms exposed to light, and fortified foods like milk, plant milks and breakfast cereals.",
+        "source": {
+          "body": "USDA FoodData Central",
+          "detail": "Vitamin D content of common foods",
+          "document": "USDA FoodData Central, U.S. Department of Agriculture",
+          "year": "2024"
+        }
+      }
+    },
     "trimesterRanges": [],
     "noRangeNote": "No vitamin D ranges are set for each trimester in pregnancy. General sufficiency levels are used across pregnancy. Many bodies use 20 ng/mL or above (50 nmol/L or above), and some suggest 30 ng/mL or above. So your lab's printed range and your obstetrician's view apply.",
     "discussWithObstetrician": "Ask your obstetrician what vitamin D level is enough for your pregnancy. Also ask if supplements are advised and what dose suits your result.",
@@ -483,6 +569,29 @@
     "whenInSchedule": "You usually have this at your first antenatal visit. It matters for vegetarian or vegan women, and those with a restricted diet. B12 is found mainly in animal foods.",
     "whatItIs": "Vitamin B12 is a nutrient your body needs for nerves, red blood cells, and DNA. The vitamin B12 test measures its level in your blood.",
     "whyInPregnancy": "Enough B12 helps your baby's nerves grow. It also helps prevent one type of anaemia. Low B12 is more common in India. This is linked with the many vegetarian diets.",
+    "purpose": "B12 is the raw material your body needs to build healthy red cells and the coating that protects nerves [ICMR, 2020]. It comes almost entirely from animal foods, so mainly-vegetarian diets can run short, which is common in India. Measuring it shows whether your supply meets pregnancy's higher demand for you and your baby [FOGSI, 2020].",
+    "analogy": "B12 is like a specific building brick that only comes from certain suppliers. If those suppliers are rarely in your diet, the shelves slowly empty.",
+    "consequencesLow": "A low B12 means the body lacks a building block for red cells and for the protective sheath around nerves [ICMR, 2020]. Its blood picture can be masked by folate, which is why B12 is checked in its own right alongside your diet [FOGSI, 2020].",
+    "foodSources": {
+      "indian": {
+        "foods": "In an Indian diet, B12 comes mainly from dairy such as milk, curd and paneer, and from eggs, fish and meat for those who eat them. Purely plant foods carry little natural B12, so fortified foods matter for vegetarians.",
+        "source": {
+          "body": "ICMR-NIN",
+          "detail": "Indian Food Composition Tables — vitamin B12 content of Indian foods",
+          "document": "Indian Food Composition Tables (IFCT), National Institute of Nutrition, ICMR",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "B12-rich foods include meat, fish and shellfish, eggs, milk and dairy, and fortified foods such as some plant milks, nutritional yeast and breakfast cereals.",
+        "source": {
+          "body": "USDA FoodData Central",
+          "detail": "Vitamin B12 content of common foods",
+          "document": "USDA FoodData Central, U.S. Department of Agriculture",
+          "year": "2024"
+        }
+      }
+    },
     "trimesterRanges": [],
     "noRangeNote": "No vitamin B12 ranges are set for each trimester. The general adult range is used across pregnancy. This is often 200 to 900 pg/mL, though it varies by lab. So the lab's printed range and your obstetrician's reading apply.",
     "discussWithObstetrician": "Ask your obstetrician what your B12 level means alongside your diet. Also ask if B12 by mouth or by injection is advised for your pregnancy.",
@@ -530,6 +639,9 @@
     "whenInSchedule": "This is part of the complete blood count (CBC) at your first antenatal visit. It is often repeated in the third trimester. It is also repeated before delivery if a low count has been found.",
     "whatItIs": "Platelet count measures the number of tiny blood cells called platelets. Platelets help your blood clot and stop bleeding.",
     "whyInPregnancy": "Platelet counts often dip a little in the third trimester. This mild dip is common in pregnancy. But a low platelet count (thrombocytopenia) may point to other conditions. These may need checking before delivery.",
+    "purpose": "Platelets are the cells that plug a leak and start a clot when you bleed [RCOG, 2011]. A mild fall is common and expected as pregnancy goes on. Tracking the count matters most near delivery, when your team plans for safe pain relief and for handling any bleeding [FOGSI, 2019].",
+    "analogy": "Platelets are like the repair crew that patches a leak in a pipe. The count tells you roughly how many workers are on call if a leak happens.",
+    "consequencesLow": "A low platelet count means fewer cells are available to plug a bleed and start a clot [RCOG, 2011]. A mild dip is usually a normal pregnancy change, but a marked or fast fall is what your obstetrician checks further before delivery [FOGSI, 2019].",
     "trimesterRanges": [],
     "noRangeNote": "Platelets often fall a little as pregnancy goes on. But no single trimester range is validated everywhere. So your lab's own range and your obstetrician's assessment apply. This matters most when planning delivery.",
     "discussWithObstetrician": "Ask your obstetrician what platelet count is safe for your planned type of delivery. Also ask if more tests are needed and how often to recheck.",
@@ -577,6 +689,8 @@
     "whenInSchedule": "You have this at every antenatal visit through your pregnancy. It is a routine part of your care.",
     "whatItIs": "The urine routine examination checks a urine sample for protein, glucose, blood, white cells, and other parts. The protein check looks at whether your kidneys are leaking protein.",
     "whyInPregnancy": "A lot of protein in the urine, alongside high blood pressure, can be a sign of pre-eclampsia. Pre-eclampsia is a serious pregnancy condition. It needs prompt assessment.",
+    "purpose": "Healthy kidneys keep protein in the blood and let very little slip into urine [ISSHP, 2018]. Repeating this simple check at each visit lets your team spot a change over time. Protein appearing with raised blood pressure after 20 weeks is a pattern your obstetrician watches for, as it can point to pre-eclampsia [FOGSI, 2021].",
+    "analogy": "Your kidneys work like a fine sieve that holds protein back. Protein showing up in urine can mean the sieve is letting through what it normally keeps.",
     "trimesterRanges": [],
     "noRangeNote": "Urine protein is usually reported as absent or graded on a dipstick (+, ++, +++). It is not given as a trimester range. When needed, a 24-hour urine protein or a spot protein-creatinine ratio can measure it. Your obstetrician's reading in the clinical context applies.",
     "discussWithObstetrician": "Report any headaches, vision changes, or swelling of your face or hands to your obstetrician at once. Also report upper belly pain. These signs can go with protein in the urine in pre-eclampsia. They need urgent assessment.",
@@ -624,6 +738,8 @@
     "whenInSchedule": "You may be offered this at your first antenatal visit. It is used when you have no record of prior immunity or you have certain risk factors.",
     "whatItIs": "TORCH is a group of blood tests for antibodies to certain infections. These are Toxoplasma, Rubella, Cytomegalovirus (CMV), and Herpes Simplex Virus. These infections can affect your baby's growth if you catch them in pregnancy.",
     "whyInPregnancy": "These infections can cross the placenta and affect your baby's growth. The first trimester is a key time. Knowing your immune status helps guide advice on lowering risk and on monitoring.",
+    "purpose": "This panel reads the antibodies your immune system has made, which show whether you are already immune or still susceptible [RCOG, 2020]. Knowing that early lets your obstetrician give the right advice, such as steps to lower exposure if you are not immune. It is about your immune status, not a diagnosis on its own [FOGSI, 2019].",
+    "analogy": "Antibodies are like your immune system's memory notes on infections it has met. This panel reads those notes to see which infections you are already protected against.",
     "trimesterRanges": [],
     "noRangeNote": "TORCH results are reported as IgG and IgM antibody levels. These are read as immune, susceptible, or possible recent infection. They are not measured against a numeric trimester range. Reading them needs clinical context and your obstetrician's assessment.",
     "discussWithObstetrician": "Ask your obstetrician what your TORCH results mean for your pregnancy. Also ask if any follow-up or precautions are advised. And ask if a vaccine, such as for rubella, should be considered after delivery.",
@@ -671,6 +787,8 @@
     "whenInSchedule": "You are offered these at your first antenatal visit as part of routine care. Repeat testing in the third trimester may be advised in higher-risk situations.",
     "whatItIs": "These are three separate blood tests offered to all pregnant women. HIV tests for the human immunodeficiency virus. HBsAg tests for hepatitis B surface antigen, a sign of hepatitis B. VDRL tests for antibodies linked with syphilis.",
     "whyInPregnancy": "These tests are part of routine antenatal care. Each of these infections can pass from mother to baby during pregnancy or at delivery. Finding them in time allows steps that greatly lower the chance of passing them on.",
+    "purpose": "All three of these infections may reach a baby from the mother around birth [NACO, 2021]. When one is found in time, well-established steps can sharply cut the chance of it passing on. That is the whole point of offering these tests routinely and early, so any needed care can start [WHO, 2021].",
+    "analogy": "These are like routine safety checks done before a journey. Most come back clear, and doing them early means anything found can be handled in good time.",
     "trimesterRanges": [],
     "noRangeNote": "HIV, HBsAg, and VDRL are reported as reactive or non-reactive (positive or negative). They are not measured against a numeric reference range. Your obstetrician should read the result in the clinical context.",
     "discussWithObstetrician": "If any result is reactive, ask your obstetrician about the next steps. These include confirming tests and steps to protect your baby. Also ask where specialist care is available. Early information helps effective action.",
@@ -723,6 +841,8 @@
     "whenInSchedule": "The double marker (PAPP-A and free beta-hCG) is done between 11 and 13+6 weeks. The triple marker (AFP, hCG, uE3) is done between 15 and 20 weeks. The quadruple marker adds inhibin A and is done in the same 15 to 20 week window.",
     "whatItIs": "These are blood tests that measure certain proteins and hormones from the placenta and baby. The results are combined with your age, weight, and pregnancy stage. Together they give a risk estimate as a number.",
     "whyInPregnancy": "These tests are part of a combined risk check for certain chromosomal conditions. The result is a probability figure, not a firm answer. It is used to guide further decisions with your obstetrician.",
+    "purpose": "These markers feed into a calculation, not a yes-or-no answer [ACOG, 2020]. Software blends the levels with details like your age and how far along you are to estimate a probability. That figure helps you and your obstetrician decide whether further, more definite testing would be worthwhile [FOGSI, 2021].",
+    "analogy": "Think of it like a weather forecast giving a chance of rain, not a promise. A higher estimate means further checks are worth considering, not that anything is certain.",
     "trimesterRanges": [],
     "noRangeNote": "Marker levels are reported as multiples of the median (MoM), which compares you with a reference group at the same pregnancy stage. They are not fixed reference ranges. Reading them needs special software, plus your age and clinical details, and specialist or obstetrician review. Raw numbers on their own are not meaningful.",
     "discussWithObstetrician": "Ask your obstetrician what your risk estimate means for your age and full picture. Also ask what options exist if the risk is above a threshold. And ask if a detailed ultrasound or further testing is advised.",
@@ -770,6 +890,8 @@
     "whenInSchedule": "Blood is taken between 10 and 13+6 weeks. It is paired with the nuchal translucency ultrasound. That scan is done at 11 to 13+6 weeks.",
     "whatItIs": "PAPP-A (pregnancy-associated plasma protein A) and free beta-hCG are proteins from the placenta. Their first-trimester levels are combined with the NT scan and your age. Together they give a risk estimate.",
     "whyInPregnancy": "The first-trimester combined test pairs the blood markers with the NT scan. It is one of the most accurate risk checks available in early pregnancy that does not need a needle into the womb. It gives early information and, if needed, early options for further checks.",
+    "purpose": "These two placental markers are only useful when paired with the nuchal scan measurement and your age [FMF, 2022]. Together, run through validated software, they give an early risk estimate that avoids any needle near the uterus. The aim is early information so options can be discussed in good time, not a firm answer [ACOG, 2020].",
+    "analogy": "Each marker is one clue, not the verdict. Combined with the scan and your details, they build a risk estimate the way several clues build a picture.",
     "trimesterRanges": [],
     "noRangeNote": "PAPP-A and free beta-hCG are not read against fixed numeric ranges. They are given as multiples of the median (MoM) for your exact pregnancy stage. They are used within validated risk software, with the NT measurement and your details. Raw values without this software and context are not meaningful on their own.",
     "discussWithObstetrician": "Ask your obstetrician for the combined risk figure, not just the raw blood values. Also ask what it means for your pregnancy. And ask if further checks, such as cell-free DNA testing, are advised and what the next steps are.",

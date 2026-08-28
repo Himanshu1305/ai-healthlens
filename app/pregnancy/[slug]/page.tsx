@@ -117,6 +117,25 @@ export default async function PregnancyTestPage({
         {t("lastReviewed", { date: test.lastReviewed })}
       </p>
 
+      {/* Content V2 — Purpose: the "so what?" answer, held to the stricter
+          pregnancy framing. Always visible; the obstetrician line stays above. */}
+      {test.purpose && (
+        <section className="mt-8" data-testid="purpose">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("purposeTitle", { name: test.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{test.purpose}</p>
+          {test.analogy && (
+            <p
+              className="mt-3 border-l-2 border-brand/30 pl-3 leading-relaxed text-ink"
+              data-testid="analogy"
+            >
+              {test.analogy}
+            </p>
+          )}
+        </section>
+      )}
+
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">{t("whenTitle")}</h2>
         <p className="mt-2 leading-relaxed text-muted">{test.whenInSchedule}</p>
@@ -126,6 +145,78 @@ export default async function PregnancyTestPage({
         <h2 className="font-serif text-xl font-semibold text-ink">{t("whyTitle")}</h2>
         <p className="mt-2 leading-relaxed text-muted">{test.whyInPregnancy}</p>
       </section>
+
+      {/* Content V2 — consequences as MECHANISM (never prediction), rendered
+          only where citable. */}
+      {test.consequencesHigh && (
+        <section className="mt-6" data-testid="consequences-high">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("consequencesHighTitle", { name: test.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{test.consequencesHigh}</p>
+        </section>
+      )}
+
+      {test.consequencesLow && (
+        <section className="mt-6" data-testid="consequences-low">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {t("consequencesLowTitle", { name: test.canonical })}
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{test.consequencesLow}</p>
+        </section>
+      )}
+
+      {/* Content V2 — food sources, India + international, each cited. Foods
+          only (no doses, no supplements — folic-acid dosing is a treatment
+          protocol and stays banned). Rendered only where diet is meaningful. */}
+      {test.foodSources &&
+        (test.foodSources.indian || test.foodSources.international) && (
+          <section className="mt-6" data-testid="food-sources">
+            <h2 className="font-serif text-xl font-semibold text-ink">
+              {t("foodTitle", { name: test.canonical })}
+            </h2>
+            <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+              {test.foodSources.indian && (
+                <div
+                  className="rounded-lg border border-hairline p-3"
+                  data-testid="food-india"
+                >
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                    {t("foodIndiaLabel")}
+                  </dt>
+                  <dd className="mt-1 leading-relaxed text-ink">
+                    {test.foodSources.indian.foods}
+                    <span className="mt-1 block text-xs text-muted">
+                      {test.foodSources.indian.source.body}
+                      {test.foodSources.indian.source.year
+                        ? ` (${test.foodSources.indian.source.year})`
+                        : ""}
+                    </span>
+                  </dd>
+                </div>
+              )}
+              {test.foodSources.international && (
+                <div
+                  className="rounded-lg border border-hairline p-3"
+                  data-testid="food-international"
+                >
+                  <dt className="text-xs font-medium uppercase tracking-wide text-muted">
+                    {t("foodInternationalLabel")}
+                  </dt>
+                  <dd className="mt-1 leading-relaxed text-ink">
+                    {test.foodSources.international.foods}
+                    <span className="mt-1 block text-xs text-muted">
+                      {test.foodSources.international.source.body}
+                      {test.foodSources.international.source.year
+                        ? ` (${test.foodSources.international.source.year})`
+                        : ""}
+                    </span>
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </section>
+        )}
 
       {test.trimesterRanges.length > 0 ? (
         <section className="mt-8 rounded-xl border border-hairline bg-surface p-5">

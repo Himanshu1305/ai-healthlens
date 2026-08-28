@@ -695,6 +695,148 @@ function scanContentV2(): ContentV2Hit[] {
   return hits;
 }
 
+// --- Pregnancy Content V2 (Phase 6): parity with the parameter guardrails, ---
+// under the STRICTER pregnancy safety framing. Every pregnancy test carries a
+// purpose (distinct + cited); consequences are MECHANISM-only + cited; food
+// sections are foods-only (no dose/supplement/brand — T4); every new CitationRef
+// (food source) carries a document title and, where present, an https URL; and
+// the stricter pregnancy rules are asserted alongside (obstetrician line kept
+// prominent by the page template + tests, reassurance phrasing banned, no
+// trimester range without a citation).
+
+// Reassurance phrasing that could delay antenatal care stays BANNED (not relaxed).
+const PREGNANCY_REASSURANCE = [
+  "probably fine",
+  "nothing to worry about",
+  "don't worry",
+  "dont worry",
+  "no need to worry",
+  "no cause for concern",
+  "you'll be fine",
+  "youll be fine",
+];
+
+function scanPregnancyContentV2(): ContentV2Hit[] {
+  const hits: ContentV2Hit[] = [];
+  const push = (slug: string, detail: string) => hits.push({ slug, detail });
+
+  for (const test of PREGNANCY_TESTS) {
+    const slug = `pregnancy:${test.slug}`;
+
+    // (1) Every pregnancy test has a non-empty purpose.
+    if (!test.purpose || !test.purpose.trim()) {
+      push(slug, "purpose is empty");
+    } else {
+      // (2a) purpose carries ≥1 inline [Body, year]-style citation marker.
+      if (!/\[[^\]]+\]/.test(test.purpose))
+        push(slug, "purpose has no inline [citation] marker");
+      // (2b) purpose is DISTINCT from whatItIs and whyInPregnancy (≤3 shared run).
+      for (const [field, text] of [
+        ["whatItIs", test.whatItIs],
+        ["whyInPregnancy", test.whyInPregnancy],
+      ] as const) {
+        if (!text || !text.trim()) continue;
+        const run = sharedConsecutiveWordRun(test.purpose, text);
+        if (run.length > 3)
+          push(slug, `purpose ↔ ${field} shared >3 words: "${run.join(" ")}"`);
+      }
+    }
+
+    // (3)+(4) Every new-content CitationRef (food sources) needs a document; any
+    // url is https-absolute (lesson #39 — never invent a URL).
+    const foodRefs: Array<{ label: string; ref: CitationRefLike }> = [];
+    if (test.foodSources?.indian)
+      foodRefs.push({ label: "foodSources.indian", ref: test.foodSources.indian.source });
+    if (test.foodSources?.international)
+      foodRefs.push({ label: "foodSources.international", ref: test.foodSources.international.source });
+    for (const { label, ref } of foodRefs) {
+      if (!ref || !ref.body || !ref.body.trim()) push(slug, `${label}: citation has no body`);
+      if (!ref || !ref.document || !ref.document.trim())
+        push(slug, `${label}: citation has no document title`);
+      if (ref?.url && !ABS_HTTPS_URL_RE.test(ref.url))
+        push(slug, `${label}: url "${ref.url}" is not a well-formed absolute https URL`);
+    }
+
+    // (5) Consequences are MECHANISM, never PREDICTION (T7), and cited.
+    for (const [dir, text] of [
+      ["consequencesHigh", test.consequencesHigh],
+      ["consequencesLow", test.consequencesLow],
+    ] as const) {
+      if (!text || !text.trim()) continue;
+      const lower = text.toLowerCase();
+      for (const phrase of PREDICTION_PHRASES)
+        if (lower.includes(phrase))
+          push(slug, `${dir}: prediction phrasing "${phrase}" (T7 — mechanism only)`);
+      CONSEQUENCE_DISEASE_RE.lastIndex = 0;
+      let m: RegExpExecArray | null;
+      while ((m = CONSEQUENCE_DISEASE_RE.exec(text)) !== null)
+        push(slug, `${dir}: names "${m[1]}" as an outcome for the reader (T7)`);
+      for (const word of CONSEQUENCE_ALARM)
+        if (new RegExp(`\\b${word}\\b`, "i").test(text))
+          push(slug, `${dir}: alarm word "${word}" about the reader's result`);
+      if (!/\[[^\]]+\]/.test(text))
+        push(slug, `${dir}: no inline [citation] marker (consequences must be citable)`);
+    }
+
+    // (6) foodSources — foods only: no dose, no supplement unit, no brand (T4).
+    //     Folic-acid dosing is a treatment protocol and stays banned here.
+    for (const [region, entry] of [
+      ["indian", test.foodSources?.indian],
+      ["international", test.foodSources?.international],
+    ] as const) {
+      if (!entry) continue;
+      if (!entry.foods || !entry.foods.trim()) push(slug, `foodSources.${region}: empty foods`);
+      if (FOOD_DOSE_RE.test(entry.foods))
+        push(slug, `foodSources.${region}: contains a dose/supplement unit (T4)`);
+      if (FOOD_SUPPLEMENT_RE.test(entry.foods))
+        push(slug, `foodSources.${region}: names a supplement product (T4 — foods only)`);
+    }
+
+    // (7) STRICTER pregnancy rules — not relaxed by Content V2.
+    //   (7a) Reassurance phrasing that could delay care stays banned across ALL
+    //        pregnancy prose, including the new Content-V2 fields.
+    const allPregnancyProse = [
+      test.purpose,
+      test.analogy ?? "",
+      test.consequencesHigh ?? "",
+      test.consequencesLow ?? "",
+      test.foodSources?.indian?.foods ?? "",
+      test.foodSources?.international?.foods ?? "",
+      test.whatItIs,
+      test.whyInPregnancy,
+      test.noRangeNote,
+      test.discussWithObstetrician,
+      ...test.faqs.map((f) => f.a),
+    ]
+      .join(" ")
+      .toLowerCase();
+    for (const phrase of PREGNANCY_REASSURANCE)
+      if (allPregnancyProse.includes(phrase))
+        push(slug, `reassurance phrasing "${phrase}" (banned in pregnancy — could delay care)`);
+    //   (7b) The obstetrician-first line must be present + non-empty.
+    if (!test.discussWithObstetrician || !test.discussWithObstetrician.trim())
+      push(slug, "discussWithObstetrician (obstetrician-first line) is empty");
+    //   (7c) Every published trimester range carries a named source (no invented
+    //        range). A range without a source body is a fabricated range.
+    for (const r of test.trimesterRanges) {
+      if (!r.range?.trim()) push(slug, `trimester ${r.trimester} range is empty`);
+      if (!r.source?.body?.trim())
+        push(slug, `trimester ${r.trimester} range has no citation source (T7)`);
+    }
+    //   (7d) A test with no published trimester range must say so honestly.
+    if (test.trimesterRanges.length === 0 && (!test.noRangeNote || !test.noRangeNote.trim()))
+      push(slug, "no trimester range AND no honest no-range note");
+  }
+  return hits;
+}
+
+interface CitationRefLike {
+  body?: string;
+  document?: string;
+  year?: string;
+  url?: string;
+}
+
 // --- Synthesis layer (Phase 0.4): the T2 line + glossary integrity. ----------
 // The report-level summary (Part A/B/C) and the glossary are held to the safety
 // standard BEFORE any of it is written, so a diagnostic phrasing fails the gate
@@ -791,6 +933,7 @@ function main() {
   const repetition = scanRepetition();
   const pageDup = scanPageDuplication();
   const contentV2 = scanContentV2();
+  const pregnancyV2 = scanPregnancyContentV2();
   const synthesis = scanSynthesis();
 
   console.log("CONTENT GUARDRAILS");
@@ -804,10 +947,18 @@ function main() {
   console.log(`repetition (inPlainWords vs first FAQ) hits: ${repetition.length}`);
   console.log(`page-duplication (lede vs sections) hits: ${pageDup.length}`);
   console.log(`content-v2 (purpose/consequences/food/citations) hits: ${contentV2.length}`);
+  console.log(`pregnancy content-v2 (purpose/consequences/food, stricter safety) hits: ${pregnancyV2.length}`);
   console.log(`synthesis (T2 line / glossary integrity) hits: ${synthesis.length}`);
 
   const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
-  if (all.length || repetition.length || pageDup.length || contentV2.length || synthesis.length) {
+  if (
+    all.length ||
+    repetition.length ||
+    pageDup.length ||
+    contentV2.length ||
+    pregnancyV2.length ||
+    synthesis.length
+  ) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);
     for (const r of repetition) {
@@ -818,6 +969,7 @@ function main() {
     }
     for (const d of pageDup) console.log(`[PAGE-DUP] ${d.slug} ${d.detail}`);
     for (const c of contentV2) console.log(`[CONTENT-V2] ${c.slug} — ${c.detail}`);
+    for (const c of pregnancyV2) console.log(`[PREGNANCY-V2] ${c.slug} — ${c.detail}`);
     for (const s of synthesis) console.log(`[SYNTHESIS] ${s.where} — ${s.detail}`);
     console.log("==================");
     console.log("RESULT: FAIL ❌");
