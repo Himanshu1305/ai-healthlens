@@ -9,6 +9,7 @@ import {
   formatMinor,
   annualSavingsPercent,
   type Currency,
+  type BillingInterval,
 } from "@/lib/pricing";
 import {
   CheckoutRegionModal,
@@ -21,19 +22,24 @@ interface Seats {
   remaining: number;
 }
 
+const CURRENCIES: Currency[] = ["INR", "USD"];
+
 /**
- * PricingPlans — the price cards + currency toggle + truthful seat count.
+ * PricingPlans — the price cards + (admin-only) currency toggle + seat count.
  *
- * Both currencies are rendered in the DOM (the alternate is a muted secondary
- * line), so the static page is country-independent and SEO-indexable. On mount
- * we resolve the visitor's currency + live seat count from the small dynamic
- * /api/pricing-context endpoint; the currency is a DEFAULT the toggle overrides.
+ * BUG 4/5: BOTH currencies stay in the DOM so the page is static, country-
+ * independent and cacheable (Session B decision #81 avoids the edge-cache
+ * currency trap), but only ONE is VISIBLE — the other is `hidden`, not a
+ * visible "≈" line. The visible currency matches the detected country, resolved
+ * client-side from the no-store /api/pricing-context endpoint. Only an admin/
+ * unlimited user sees the switcher; everyone else sees only their currency.
  *
  * Spacing uses the margin-BOTTOM-only convention (no `mt-` utilities).
  */
 export function PricingPlans() {
   const t = useTranslations("pricing");
   const [currency, setCurrency] = useState<Currency>("USD");
+  const [canToggle, setCanToggle] = useState(false);
   // undefined = still loading; null = unreadable (show no fabricated number).
   const [seats, setSeats] = useState<Seats | null | undefined>(undefined);
   const [country, setCountry] = useState<string | null>(null);
@@ -47,6 +53,7 @@ export function PricingPlans() {
         if (!active) return;
         if (d.currency === "INR" || d.currency === "USD") setCurrency(d.currency);
         if (typeof d.country === "string") setCountry(d.country);
+        setCanToggle(d.canToggleCurrency === true);
         setSeats((d.seats as Seats | null) ?? null);
       })
       .catch(() => {
@@ -57,47 +64,68 @@ export function PricingPlans() {
     };
   }, []);
 
-  const other: Currency = currency === "INR" ? "USD" : "INR";
   const save = annualSavingsPercent(currency);
+
+  // Renders every currency's amount, with only the active one visible. Both stay
+  // in the DOM for cacheability; the inactive is `hidden` (display:none) so it is
+  // absent from the visible text — no "≈ other currency" line anywhere (BUG 5).
+  const Amount = ({
+    interval,
+    className,
+  }: {
+    interval: BillingInterval;
+    className?: string;
+  }) => (
+    <>
+      {CURRENCIES.map((c) => (
+        <span
+          key={c}
+          hidden={c !== currency}
+          data-testid={`amount-${c}`}
+          className={`tabular-nums ${className ?? ""}`}
+          data-numeric
+        >
+          {formatMinor(c, PRICE_MINOR[c][interval])}
+        </span>
+      ))}
+    </>
+  );
 
   const Price = ({ interval }: { interval: "monthly" | "annual" }) => (
     <span>
-      <span className="text-3xl font-semibold text-ink tabular-nums" data-numeric>
-        {formatMinor(currency, PRICE_MINOR[currency][interval])}
-      </span>{" "}
+      <Amount interval={interval} className="text-3xl font-semibold text-ink" />{" "}
       <span className="text-sm text-muted">
         {interval === "monthly" ? t("perMonth") : t("perYear")}
-      </span>
-      {/* The alternate currency stays in the DOM for SEO + honesty. */}
-      <span className="block text-xs text-muted tabular-nums" data-numeric>
-        ≈ {formatMinor(other, PRICE_MINOR[other][interval])}
       </span>
     </span>
   );
 
   return (
     <div>
-      {/* Currency toggle — the detected currency is a default, not a lock. */}
-      <div className="mb-8 flex items-center gap-2" data-testid="currency-toggle">
-        <span className="text-sm text-muted">{t("currencyLabel")}:</span>
-        {(["INR", "USD"] as Currency[]).map((c) => (
-          <button
-            key={c}
-            type="button"
-            onClick={() => setCurrency(c)}
-            aria-pressed={currency === c}
-            data-testid={`currency-${c}`}
-            className={
-              "rounded-full border px-3 py-1 text-sm " +
-              (currency === c
-                ? "border-brand bg-brand/10 text-brand"
-                : "border-hairline text-muted")
-            }
-          >
-            {c}
-          </button>
-        ))}
-      </div>
+      {/* Currency toggle — ADMIN/UNLIMITED ONLY. Everyone else sees only their
+          detected currency (BUG 4); the toggle is absent from their DOM. */}
+      {canToggle && (
+        <div className="mb-8 flex items-center gap-2" data-testid="currency-toggle">
+          <span className="text-sm text-muted">{t("currencyLabel")}:</span>
+          {CURRENCIES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              onClick={() => setCurrency(c)}
+              aria-pressed={currency === c}
+              data-testid={`currency-${c}`}
+              className={
+                "rounded-full border px-3 py-1 text-sm " +
+                (currency === c
+                  ? "border-brand bg-brand/10 text-brand"
+                  : "border-hairline text-muted")
+              }
+            >
+              {c}
+            </button>
+          ))}
+        </div>
+      )}
 
       <div className="grid gap-6 md:grid-cols-3">
         {/* Free */}
@@ -124,8 +152,8 @@ export function PricingPlans() {
           <div className="mb-1">
             <Price interval="monthly" />
           </div>
-          <p className="mb-6 text-sm text-ink tabular-nums" data-numeric>
-            {formatMinor(currency, PRICE_MINOR[currency].annual)} {t("perYear")} — {t("annualSave", { percent: save })}
+          <p className="mb-6 text-sm text-ink" data-numeric>
+            <Amount interval="annual" /> {t("perYear")} — {t("annualSave", { percent: save })}
           </p>
           <div className="flex-1" />
           <button
@@ -142,11 +170,8 @@ export function PricingPlans() {
         <div className="flex flex-col rounded-xl border border-hairline bg-surface p-6">
           <h3 className="mb-1 font-serif text-xl font-semibold text-ink">{t("lifetimeName")}</h3>
           <p className="mb-4 text-sm text-muted">{t("lifetimeTagline")}</p>
-          <span className="text-3xl font-semibold text-ink tabular-nums" data-numeric>
-            {formatMinor(currency, PRICE_MINOR[currency].lifetime)}
-          </span>
-          <span className="mb-3 block text-xs text-muted tabular-nums" data-numeric>
-            ≈ {formatMinor(other, PRICE_MINOR[other].lifetime)}
+          <span className="mb-3 block">
+            <Amount interval="lifetime" className="text-3xl font-semibold text-ink" />
           </span>
 
           {/* Truthful seats: number only when we can read it; sold-out hides buy. */}

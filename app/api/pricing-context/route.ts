@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { countryFromRequest, currencyForCountry } from "@/lib/region";
+import { canSeeCurrencyToggle } from "@/lib/pricing/currency-display";
 
 /**
  * GET /api/pricing-context — the small dynamic endpoint the (static, cacheable)
@@ -18,6 +19,27 @@ export const dynamic = "force-dynamic";
 export async function GET(req: NextRequest) {
   const country = countryFromRequest(req);
   const currency = currencyForCountry(country);
+
+  // Admin/unlimited users get a currency switcher; everyone else sees only their
+  // detected currency (BUG 4). Fails closed to false on any read error.
+  let canToggleCurrency = false;
+  try {
+    const supabase = await createClient();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+    if (user) {
+      const service = createServiceClient();
+      const { data: profile } = await service
+        .from("profiles")
+        .select("plan")
+        .eq("id", user.id)
+        .maybeSingle();
+      canToggleCurrency = canSeeCurrencyToggle(profile?.plan ?? null);
+    }
+  } catch {
+    canToggleCurrency = false;
+  }
 
   // Truthful seats or null — never a fabricated number.
   let seats: { cap: number; claimed: number; remaining: number } | null = null;
@@ -40,7 +62,7 @@ export async function GET(req: NextRequest) {
   }
 
   return NextResponse.json(
-    { country, currency, seats },
+    { country, currency, seats, canToggleCurrency },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

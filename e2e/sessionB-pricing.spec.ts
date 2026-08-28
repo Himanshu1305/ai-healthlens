@@ -7,7 +7,7 @@ const VIEWPORTS = [
 
 test.describe("sessionB pricing page", () => {
   for (const vp of VIEWPORTS) {
-    test(`renders plans, lifetime offer, comparison table; toggle works (${vp.name})`, async ({
+    test(`renders plans, lifetime offer, comparison table; single visible currency, no toggle for non-admin (${vp.name})`, async ({
       page,
     }) => {
       const errors: string[] = [];
@@ -30,11 +30,15 @@ test.describe("sessionB pricing page", () => {
       // Safety differentiator stated plainly.
       await expect(page.getByText(/never behind a paywall/i).first()).toBeVisible();
 
-      // Currency toggle switches the displayed currency.
-      await page.getByTestId("currency-INR").click();
-      await expect(page.getByText(/₹299/).first()).toBeVisible();
-      await page.getByTestId("currency-USD").click();
+      // BUG 4: a non-admin visitor sees NO currency toggle...
+      await expect(page.getByTestId("currency-toggle")).toHaveCount(0);
+      // ...and exactly the detected currency (USD by default on localhost — no
+      // cf-ipcountry header), never INR. Both are in the DOM (cacheability) but
+      // the INR amount is hidden (BUG 5: no visible "≈ other currency" line).
       await expect(page.getByText(/\$7\.99/).first()).toBeVisible();
+      await expect(page.getByText(/₹299/)).toHaveCount(0);
+      // The INR amounts are present in the DOM but not visible.
+      await expect(page.getByTestId("amount-INR").first()).toBeHidden();
 
       if (vp.width === 390) {
         const overflow = await page.evaluate(
