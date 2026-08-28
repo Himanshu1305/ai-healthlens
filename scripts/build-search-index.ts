@@ -47,11 +47,20 @@ function build(): SearchEntry[] {
         s.bands.flatMap((b) => b.commonValues),
       ),
     ]);
+    // Content V2: surface the new sections as long-tail search keywords so
+    // "what does vitamin D do in the body" / "foods rich in vitamin D" resolve.
+    const contentV2Keywords = [
+      p.purpose ? `what does ${p.canonical} do in your body` : "",
+      p.foodSources ? `foods rich in ${p.canonical}` : "",
+      p.foodSources ? `${p.canonical} rich foods in India` : "",
+      p.consequencesLow ? `what happens when ${p.canonical} is low` : "",
+      p.consequencesHigh ? `what happens when ${p.canonical} is high` : "",
+    ].filter(Boolean);
     entries.push({
       title: p.canonical,
       slug: `/parameters/${p.slug}`,
       type: "parameter",
-      keywords: p.keywords,
+      keywords: [...p.keywords, ...contentV2Keywords],
       synonyms: Array.from(syn),
       excerpt: p.whatItIs,
     });
