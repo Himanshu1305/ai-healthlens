@@ -89,7 +89,8 @@ export default async function ComparePage() {
     arr.push({
       canonical: row.parameters?.display_name || row.raw_name || "",
       category: row.parameters?.category ?? null,
-      value: row.canonical_value ?? row.value,
+      // BUG 6: the lab's PRINTED value pairs with its PRINTED unit (below).
+      value: row.value ?? row.canonical_value,
       unit: row.unit,
       flag: row.flag,
     });

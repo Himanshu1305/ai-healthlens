@@ -128,8 +128,9 @@ export async function GET(
             };
             return {
               canonical: rr.parameters?.display_name || rr.raw_name || "",
-              value: rr.canonical_value ?? rr.value ?? 0,
-              unit: rr.parameters?.canonical_unit || rr.unit || "",
+              // BUG 6: prefer the lab's PRINTED value + unit (never relabel).
+              value: rr.value ?? rr.canonical_value ?? 0,
+              unit: rr.unit || rr.parameters?.canonical_unit || "",
             };
           })
           .filter((p) => p.canonical),

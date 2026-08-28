@@ -96,6 +96,9 @@ describe("buildResultsView — positive", () => {
           ref_low: 5,
           ref_high: 25,
           ref_source: "printed_range",
+          // Unmatched → no conversion, so the printed value IS the canonical
+          // value. The display shows the lab's printed value (BUG 6).
+          value: 12,
           canonical_value: 12,
           unit: "U/L",
         }),

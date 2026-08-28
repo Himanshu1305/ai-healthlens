@@ -85,6 +85,22 @@ function qualityFlags(
   return flags;
 }
 
+/**
+ * Normalise a printed unit, repairing the whitespace that positional text
+ * reconstruction inserts inside a compound unit. Indian haematology units in
+ * particular ("Lakhs/cumm", "Millions/cumm", "cells/cumm") are frequently
+ * rendered as "Lakhs/ cumm" or "Lakhs / cumm" when "cumm" is a separately
+ * positioned token — collapsing whitespace AROUND the slash restores the unit
+ * the lab actually printed, without inventing or converting anything. Also
+ * collapses any doubled inner spaces. Never changes a single-token unit.
+ */
+export function normalizeUnit(unit: string | null | undefined): string {
+  return (unit ?? "")
+    .replace(/\s*\/\s*/g, "/") // "Lakhs/ cumm" | "Lakhs / cumm" → "Lakhs/cumm"
+    .replace(/\s{2,}/g, " ")
+    .trim();
+}
+
 function buildRow(
   rawName: string,
   rawValue: string,
@@ -94,15 +110,16 @@ function buildRow(
   sourceLocation: string,
 ): CandidateRow {
   const range = parseRange(rangeStr);
+  const cleanUnit = normalizeUnit(unit);
   return {
     rawName: rawName.trim(),
     rawValue: (rawValue ?? "").trim(),
-    unit: (unit ?? "").trim(),
+    unit: cleanUnit,
     printedRangeLow: range.low,
     printedRangeHigh: range.high,
     confidence: Number.isFinite(confidence) ? confidence : 0,
     sourceLocation,
-    qualityFlags: qualityFlags((rawValue ?? "").trim(), (unit ?? "").trim(), range, confidence),
+    qualityFlags: qualityFlags((rawValue ?? "").trim(), cleanUnit, range, confidence),
   };
 }
 
@@ -152,8 +169,13 @@ function extractFromFormFields(ocr: OcrResult): CandidateRow[] {
 }
 
 // Line shape: "Name .... 14.2 g/dL 13.0-17.0" or "Name: 14.2 g/dL".
+// The unit allows internal whitespace so a compound Indian unit split by text
+// reconstruction ("Lakhs/ cumm", "Millions / cumm") is captured WHOLE rather
+// than truncated to "Lakhs/". Each continuation token is letter/µ/%/slash-led,
+// so the unit never swallows the digit-led range that follows (BUG 6).
+// normalizeUnit() then collapses the whitespace back to "Lakhs/cumm".
 const LINE_RE =
-  /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%/]+)?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
+  /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*((?:[A-Za-zµ%/][A-Za-zµ%/.]*)(?:\s+[A-Za-zµ%/][A-Za-zµ%/.]*){0,2})?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
 
 function extractFromRawText(ocr: OcrResult): CandidateRow[] {
   const rows: CandidateRow[] = [];

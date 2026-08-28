@@ -167,7 +167,8 @@ export default async function DashboardPage() {
       const arr = paramsByReport.get(row.report_id) ?? [];
       arr.push({
         canonical: row.parameters?.display_name || row.raw_name || "",
-        value: row.canonical_value ?? row.value,
+        // BUG 6: the lab's PRINTED value pairs with its PRINTED unit.
+        value: row.value ?? row.canonical_value,
         unit: row.unit,
         flag: row.flag,
         refLow: row.ref_low,

@@ -72,8 +72,27 @@ function toDisplay(row: DbReportParameter): DisplayParam {
   const matched = row.parameter_id !== null && row.parameter_id !== undefined;
   const canonical =
     row.parameters?.display_name || row.raw_name || "Unknown parameter";
-  const unit = (matched ? row.parameters?.canonical_unit : null) || row.unit || "";
-  const rawVal = row.canonical_value ?? row.value;
+
+  // BUG 6 — the lab's PRINTED unit is authoritative; never relabel a value to a
+  // different unit. The old rule always showed the dictionary `canonical_unit`
+  // for a matched row, so a platelet count printed as "1.61 Lakhs/cumm" (no
+  // conversion factor, so canonical_value stayed 1.61) rendered as "1.61 /µL" —
+  // clinically absurd. We now display the value, unit AND range in ONE scale:
+  //   - if the reference range came from our canonical dictionary, show the
+  //     canonical value + canonical unit (consistent with that range);
+  //   - otherwise (printed range, or none) show exactly what the lab printed.
+  // This keeps value/range/unit/flag in agreement and honours the printed unit.
+  const rangeIsCanonical =
+    matched &&
+    row.ref_source != null &&
+    row.ref_source !== "printed_range" &&
+    row.ref_source !== "none";
+  const unit = rangeIsCanonical
+    ? row.parameters?.canonical_unit || row.unit || ""
+    : row.unit || (matched ? row.parameters?.canonical_unit : null) || "";
+  const rawVal = rangeIsCanonical
+    ? (row.canonical_value ?? row.value)
+    : (row.value ?? row.canonical_value);
   const valueNumeric = rawVal !== null && rawVal !== undefined && Number.isFinite(rawVal);
   const flag = row.flag ?? "unparsed";
   const hasRange = hasUsableRange(row.ref_low ?? null, row.ref_high ?? null);
