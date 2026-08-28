@@ -188,6 +188,47 @@ export default async function LandingPage() {
         </div>
       </section>
 
+      {/* Privacy declaration (Phase 4) — privacy is the differentiator, so it is
+          stated plainly on the homepage. A section only; the page structure and
+          the hero h1 are unchanged. Honest claims only (no banned absolutes). */}
+      <section
+        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
+        data-testid="privacy-declaration"
+      >
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("privacyTitle")}
+        </h2>
+        <p className="mt-2 max-w-xl text-muted">{t("privacyLede")}</p>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {[
+            { icon: EyeOff, text: t("privacyPoint1") },
+            { icon: Trash2, text: t("privacyPoint2") },
+            { icon: ShieldCheck, text: t("privacyPoint3") },
+            { icon: EyeOff, text: t("privacyPoint4") },
+          ].map(({ icon: Icon, text }, i) => (
+            <li
+              key={i}
+              className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink"
+            >
+              <Icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+              <span>{text}</span>
+            </li>
+          ))}
+        </ul>
+        <p
+          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-brand/30 bg-brand/5 px-4 py-3 font-medium text-ink"
+          data-testid="privacy-safety-line"
+        >
+          <ShieldCheck className="size-5 shrink-0 text-brand" aria-hidden />
+          {t("privacySafety")}
+        </p>
+        <p className="mt-4 text-sm">
+          <Link href="/privacy-first" className="text-brand hover:underline">
+            {t("privacyReadMore")} →
+          </Link>
+        </p>
+      </section>
+
       {/* Features */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
         <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
