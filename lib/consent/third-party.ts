@@ -176,11 +176,12 @@ export async function revokeThirdPartyConsentsForMember(
   supabase: SupabaseClient,
   userId: string,
   memberId: string,
+  purposes: ThirdPartyPurpose[] = ["third_party_upload", "third_party_deletion"],
 ): Promise<void> {
   const { data: versions } = await supabase
     .from("consent_versions")
     .select("id")
-    .in("purpose", ["third_party_upload", "third_party_deletion"]);
+    .in("purpose", purposes);
   const ids = (versions ?? []).map((v: { id: string }) => v.id);
   if (!ids.length) return;
   await supabase

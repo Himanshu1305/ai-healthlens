@@ -22,6 +22,8 @@ export interface ProfileReport {
   dateLabel: string;
   labName: string | null;
   status: string;
+  /** The family member the report is for, when it belongs to someone else. */
+  memberLabel?: string | null;
 }
 
 const PAID_PLANS = new Set(["pro", "unlimited", "admin"]);
@@ -73,6 +75,14 @@ export function ProfileSections({
     {},
   );
   const [confirmingReport, setConfirmingReport] = useState<string | null>(null);
+  // Deletion attestation state (only used for a family member's report).
+  const [delPermission, setDelPermission] = useState(false);
+  const [delSignature, setDelSignature] = useState("");
+  const startConfirm = (id: string) => {
+    setConfirmingReport(id);
+    setDelPermission(false);
+    setDelSignature("");
+  };
 
   const isPaid = PAID_PLANS.has(plan);
   const renewal = formatDate(renewalDate);
@@ -214,7 +224,7 @@ export function ProfileSections({
                   {confirmingReport !== r.id && (
                     <button
                       type="button"
-                      onClick={() => setConfirmingReport(r.id)}
+                      onClick={() => startConfirm(r.id)}
                       data-testid="delete-report-start"
                       className="inline-flex items-center gap-1.5 text-sm text-status-warn hover:underline"
                     >
@@ -227,16 +237,56 @@ export function ProfileSections({
                   <div className="pt-3" data-testid="delete-report-confirm">
                     <p className="mb-2 flex items-center gap-2 text-sm text-ink">
                       <TriangleAlert className="size-4 shrink-0 text-status-warn" aria-hidden />
-                      {t("deleteReportConfirm")}
+                      {r.memberLabel
+                        ? t("deleteReportConfirmMember", { name: r.memberLabel })
+                        : t("deleteReportConfirm")}
                     </p>
+                    {/* A family member's report → authority attestation (Phase 6.2):
+                        one checkbox (not pre-ticked) + a typed signature. */}
+                    {r.memberLabel && (
+                      <div className="mb-3" data-testid="delete-attestation">
+                        <label className="flex min-h-11 items-start gap-2">
+                          <input
+                            type="checkbox"
+                            data-testid="delete-attest-permission"
+                            checked={delPermission}
+                            onChange={(e) => setDelPermission(e.target.checked)}
+                            className="mt-0.5 size-5 shrink-0"
+                          />
+                          <span className="text-sm text-ink">
+                            {t("deleteAttestPermission")}
+                          </span>
+                        </label>
+                        <input
+                          type="text"
+                          data-testid="delete-attest-signature"
+                          value={delSignature}
+                          onChange={(e) => setDelSignature(e.target.value)}
+                          placeholder={t("deleteAttestSignaturePlaceholder")}
+                          autoComplete="off"
+                          className="mt-2 min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                        />
+                      </div>
+                    )}
                     <div className="flex items-center gap-2">
                       <form action={deleteReportFormAction}>
                         <input type="hidden" name="reportId" value={r.id} />
                         <input type="hidden" name="confirm" value="true" />
+                        {r.memberLabel && (
+                          <>
+                            <input
+                              type="hidden"
+                              name="permissionGranted"
+                              value={delPermission ? "true" : "false"}
+                            />
+                            <input type="hidden" name="signature" value={delSignature} />
+                          </>
+                        )}
                         <button
                           type="submit"
                           data-testid="delete-report-confirm-button"
-                          className="rounded-md bg-status-warn px-3 py-1.5 text-xs font-medium text-white hover:opacity-95"
+                          disabled={!!r.memberLabel && !(delPermission && delSignature.trim())}
+                          className="rounded-md bg-status-warn px-3 py-1.5 text-xs font-medium text-white hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           {t("deleteReportYes")}
                         </button>

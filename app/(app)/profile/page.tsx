@@ -31,7 +31,7 @@ export default async function ProfilePage() {
 
   const { data: reportRows } = await supabase
     .from("reports")
-    .select("id, report_date, created_at, lab_name, status")
+    .select("id, report_date, created_at, lab_name, status, member_id, family_members(label)")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -42,12 +42,17 @@ export default async function ProfilePage() {
       created_at: string;
       lab_name: string | null;
       status: string;
+      member_id: string | null;
+      family_members?: { label?: string | null } | null;
     };
     return {
       id: row.id,
       dateLabel: row.report_date ?? row.created_at,
       labName: row.lab_name,
       status: row.status,
+      // When the report is for a family member, its label drives the deletion
+      // attestation (Phase 6.2). The label is a family_members field, not PII.
+      memberLabel: row.member_id ? row.family_members?.label ?? "this person" : null,
     };
   });
 

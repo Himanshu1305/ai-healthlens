@@ -332,6 +332,9 @@
     "labUnknown": "Lab not identified",
     "deleteReport": "Delete",
     "deleteReportConfirm": "Delete this report and its analysis? This can't be undone.",
+    "deleteReportConfirmMember": "Delete {name}'s report and its analysis? This can't be undone.",
+    "deleteAttestPermission": "I am authorised to delete this person's report.",
+    "deleteAttestSignaturePlaceholder": "Type your full name to sign",
     "deleteReportYes": "Delete report",
     "deleteReportError": "We couldn't delete that report. Please try again."
   },
