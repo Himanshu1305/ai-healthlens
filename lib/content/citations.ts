@@ -72,6 +72,11 @@ export const APPROVED_CITATION_BODIES: string[] = [
   "NABL", // National Accreditation Board for Testing and Calibration Laboratories (India)
   "National Accreditation Board for Testing and Calibration Laboratories",
   "British Journal of Haematology",
+  // --- NEW THIS SESSION (Content V2, Phase 4 — food composition) -------------
+  "USDA FoodData Central", // United States Department of Agriculture nutrient database
+  "USDA",
+  "EFSA", // European Food Safety Authority
+  "European Food Safety Authority",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
@@ -110,6 +115,10 @@ export const BODY_DOMAINS: Record<string, string[]> = {
   ICMR: ["vitamins", "iron", "diabetes", "minerals", "cbc"],
   "ICMR-NIN": ["vitamins", "iron", "minerals"],
   NIN: ["vitamins", "iron", "minerals"],
+  "USDA FoodData Central": ["vitamins", "iron", "minerals"],
+  USDA: ["vitamins", "iron", "minerals"],
+  EFSA: ["vitamins", "iron", "minerals"],
+  "European Food Safety Authority": ["vitamins", "iron", "minerals"],
   CLSI: [
     "cbc",
     "lipid",

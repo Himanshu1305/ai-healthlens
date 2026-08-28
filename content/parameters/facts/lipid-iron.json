@@ -524,6 +524,24 @@
         "year": "2020"
       },
       "difference": "Serum iron is the iron travelling in your blood at the moment. Ferritin is the iron kept in storage. Because serum iron changes hour to hour, doctors often read ferritin alongside it for the fuller picture [WHO, 2020]."
+    },
+    "foodSources": {
+      "indian": {
+        "foods": "green leafy vegetables, dals, jaggery, and dates; iron from meat and fish is absorbed more easily",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "red meat, beans, lentils, spinach, and fortified cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
     }
   },
   {
@@ -577,6 +595,24 @@
         "year": "2020"
       },
       "difference": "Ferritin shows the iron your body has in storage. Serum iron shows the iron moving in your blood right now, which swings with meals and the time of day. Ferritin gives the steadier picture of your reserves [WHO, 2020]."
+    },
+    "foodSources": {
+      "indian": {
+        "foods": "iron-rich foods build your stores: green leafy vegetables, dals, jaggery, and dates; pairing them with vitamin C helps absorption",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "red meat, beans, lentils, spinach, and fortified cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
     }
   },
   {

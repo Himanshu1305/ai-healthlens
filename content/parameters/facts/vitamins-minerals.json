@@ -4,7 +4,13 @@
     "panel": "vitamins",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["25-hydroxyvitamin D", "25(OH)D", "calcidiol", "vitamin D test", "25-OHD"],
+    "aka": [
+      "25-hydroxyvitamin D",
+      "25(OH)D",
+      "calcidiol",
+      "vitamin D test",
+      "25-OHD"
+    ],
     "layTerm": "sunshine vitamin level",
     "inPlainWords": "Vitamin D helps your body absorb calcium and keep your bones and muscles strong.",
     "whatItIs": "25-hydroxyvitamin D is the main form of vitamin D in your blood. Your liver makes it from the vitamin D you get from sunlight, food, and supplements, and this test measures that form.",
@@ -18,23 +24,57 @@
       "year": 2020
     },
     "extraSources": [
-      { "body": "Endocrine Society", "detail": "Clinical Practice Guideline: Evaluation, Treatment, and Prevention of Vitamin D Deficiency", "year": 2011 }
+      {
+        "body": "Endocrine Society",
+        "detail": "Clinical Practice Guideline: Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
+        "year": 2011
+      }
     ],
     "highMeans": "A very high level usually comes from taking too much in supplements. It can raise the calcium in your blood, which is worth discussing with your doctor.",
     "lowMeans": "A low level means your body absorbs less calcium. It is often linked to limited sun, low intake from food, or some health conditions. Tiredness and aching bones or muscles are common.",
     "consequencesHigh": "Too much vitamin D makes your gut absorb more calcium, which can push the calcium in your blood higher over time [Endocrine Society, 2011].",
     "consequencesLow": "Low vitamin D reduces how much calcium your body absorbs from food, which affects how well bone is maintained over time [Endocrine Society, 2011].",
-    "factors": ["Sun exposure and location", "Skin tone", "Fortified foods and oily fish", "Age and weight", "Kidney and liver function"],
+    "factors": [
+      "Sun exposure and location",
+      "Skin tone",
+      "Fortified foods and oily fish",
+      "Age and weight",
+      "Kidney and liver function"
+    ],
     "indiaContext": "Vitamin D shortage is very common across India, even in sunny areas. Studies in the Indian Journal of Endocrinology and Metabolism suggest it affects most people, roughly 70–90%.",
     "purpose": "Your body relies on this nutrient to pull calcium from food into your blood, and from there into your skeleton [Endocrine Society, 2011]. Enough of it keeps bones firm and muscles working, so you feel steadier and less prone to aches. A doctor checks the level to see if that supply chain is holding up.",
-    "analogy": "Vitamin D is the key that lets your gut unlock and absorb calcium."
+    "analogy": "Vitamin D is the key that lets your gut unlock and absorb calcium.",
+    "foodSources": {
+      "indian": {
+        "foods": "fatty fish like Indian mackerel (bangda) and rohu, egg yolk, and fortified milk",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "salmon, sardines, egg yolk, and fortified milk and cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin B12",
     "panel": "vitamins",
     "unit": "pg/mL",
     "sampleType": "blood",
-    "aka": ["cobalamin", "cyanocobalamin", "serum B12", "vitamin B-12", "cobalamine"],
+    "aka": [
+      "cobalamin",
+      "cyanocobalamin",
+      "serum B12",
+      "vitamin B-12",
+      "cobalamine"
+    ],
     "layTerm": "nerve and blood vitamin",
     "inPlainWords": "This vitamin helps your body make healthy red blood cells and keep your nerves working well.",
     "whatItIs": "Vitamin B12 is a vitamin that dissolves in water. Your body needs it to build red blood cells, make DNA, keep your nerves healthy, and this test measures your level.",
@@ -48,22 +88,56 @@
       "year": 2015
     },
     "extraSources": [
-      { "body": "Indian Journal of Endocrinology and Metabolism", "detail": "Vitamin B12 deficiency — an underestimated problem in India", "year": 2014 }
+      {
+        "body": "Indian Journal of Endocrinology and Metabolism",
+        "detail": "Vitamin B12 deficiency — an underestimated problem in India",
+        "year": 2014
+      }
     ],
     "highMeans": "A high level is unusual from food alone. It often follows recent supplements, and sometimes reflects a liver or blood condition worth discussing with your doctor.",
     "lowMeans": "A low level can leave you tired, with numbness or tingling in your hands and feet. It can also make your red blood cells larger than usual.",
     "consequencesLow": "Your body needs B12 to finish building red blood cells and to maintain the coating around nerves, so a shortfall affects both [ICMR, 2020].",
-    "factors": ["Meat, dairy, and eggs", "Vegetarian or vegan diet", "Stomach acid and absorption", "Age", "Some long-term medicines that affect absorption"],
+    "factors": [
+      "Meat, dairy, and eggs",
+      "Vegetarian or vegan diet",
+      "Stomach acid and absorption",
+      "Age",
+      "Some long-term medicines that affect absorption"
+    ],
     "indiaContext": "Low B12 is common in India, especially among vegetarians. Studies in the Indian Journal of Endocrinology and Metabolism report it in more than 40% of some groups.",
     "purpose": "This nutrient lets your body form the oxygen-carrying cells in your blood and keeps the protective coating around nerves intact [ICMR, 2020]. Steady levels support your energy through the day and the feeling in your hands and feet. When someone feels drained or notices tingling, this reading helps show whether a shortfall is behind it.",
-    "analogy": "B12 is like the insulation that keeps your nerve wiring signalling cleanly."
+    "analogy": "B12 is like the insulation that keeps your nerve wiring signalling cleanly.",
+    "foodSources": {
+      "indian": {
+        "foods": "milk, curd (yoghurt), paneer, eggs, and fish; it is largely absent from plant foods",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "meat, fish, eggs, dairy, and fortified breakfast cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Folate",
     "panel": "vitamins",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["folic acid", "folacin", "vitamin B9", "serum folate", "pteroylglutamic acid"],
+    "aka": [
+      "folic acid",
+      "folacin",
+      "vitamin B9",
+      "serum folate",
+      "pteroylglutamic acid"
+    ],
     "layTerm": "cell-building B vitamin",
     "inPlainWords": "Folate helps your body build new cells and make healthy red blood cells, and it matters most in early pregnancy.",
     "whatItIs": "Folate is a B vitamin your body draws on to copy DNA and divide cells, the steps behind making fresh red blood cells. This test measures the amount circulating in your blood.",
@@ -80,16 +154,46 @@
     "highMeans": "A high level is usually not a problem. It often just means you take more folate in supplements than your body needs from food.",
     "lowMeans": "A low level can cause a type of anaemia with larger red blood cells, and leave you tired. In early pregnancy it can raise the risk of certain birth problems.",
     "consequencesLow": "Cells need folate to copy their genetic material before they divide, so a shortfall makes it harder to produce new red blood cells [ICMR, 2020].",
-    "factors": ["Leafy greens and beans", "Alcohol", "Pregnancy and breastfeeding", "Some medicines like methotrexate", "Gut absorption problems"],
+    "factors": [
+      "Leafy greens and beans",
+      "Alcohol",
+      "Pregnancy and breastfeeding",
+      "Some medicines like methotrexate",
+      "Gut absorption problems"
+    ],
     "indiaContext": "In India, diets low in green vegetables can make folate shortage more likely. The ICMR treats folate supplements in pregnancy as a public health priority.",
-    "purpose": "This nutrient drives the copying of genetic material every time a cell splits [ICMR, 2020]. Growing tissue and fresh blood cells lean on it heavily. A good store keeps your energy up and, around conception, protects a baby's early spine and brain. Doctors gauge whether that supply meets the demand."
+    "purpose": "This nutrient drives the copying of genetic material every time a cell splits [ICMR, 2020]. Growing tissue and fresh blood cells lean on it heavily. A good store keeps your energy up and, around conception, protects a baby's early spine and brain. Doctors gauge whether that supply meets the demand.",
+    "foodSources": {
+      "indian": {
+        "foods": "green leafy vegetables like spinach and methi (fenugreek), dals, and citrus fruit",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "leafy greens, beans and lentils, oranges, and fortified cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin B6",
     "panel": "vitamins",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["pyridoxine", "pyridoxal-5-phosphate", "P5P", "PLP", "pyridoxal phosphate"],
+    "aka": [
+      "pyridoxine",
+      "pyridoxal-5-phosphate",
+      "P5P",
+      "PLP",
+      "pyridoxal phosphate"
+    ],
     "layTerm": "protein metabolism vitamin",
     "inPlainWords": "This vitamin helps your body use protein for energy and make chemicals your brain and nerves need.",
     "whatItIs": "Vitamin B6 is a vitamin that dissolves in water. It helps many body reactions, including how you use protein and how your nerves send signals. This test measures your level.",
@@ -107,16 +211,46 @@
     "lowMeans": "A low level can cause skin changes, nerve symptoms, and a form of anaemia (low red blood cells).",
     "consequencesHigh": "Taking very high amounts over a long time can build up around nerves. This can affect how they carry signals in the hands and feet [Institute of Medicine, 1998].",
     "consequencesLow": "B6 helps run the reactions that build brain-signalling chemicals and red blood cells, so a shortfall makes both harder to sustain [Institute of Medicine, 1998].",
-    "factors": ["Poultry, fish, and potatoes", "Age", "Kidney function", "Long-term heavy drinking", "Some immune or gut conditions"],
+    "factors": [
+      "Poultry, fish, and potatoes",
+      "Age",
+      "Kidney function",
+      "Long-term heavy drinking",
+      "Some immune or gut conditions"
+    ],
     "indiaContext": "",
-    "purpose": "This nutrient works behind hundreds of reactions that break down what you eat and pass messages between brain cells [Institute of Medicine, 1998]. A steady supply supports clear thinking, a calm mood, and healthy blood. The reading shows whether your amount sits in a comfortable range."
+    "purpose": "This nutrient works behind hundreds of reactions that break down what you eat and pass messages between brain cells [Institute of Medicine, 1998]. A steady supply supports clear thinking, a calm mood, and healthy blood. The reading shows whether your amount sits in a comfortable range.",
+    "foodSources": {
+      "indian": {
+        "foods": "whole grains, bananas, dals, and groundnuts (peanuts)",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "poultry, fish, potatoes, and bananas",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin A",
     "panel": "vitamins",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["retinol", "serum retinol", "retinoic acid", "retinyl ester", "carotene"],
+    "aka": [
+      "retinol",
+      "serum retinol",
+      "retinoic acid",
+      "retinyl ester",
+      "carotene"
+    ],
     "layTerm": "vision and immune vitamin",
     "inPlainWords": "Vitamin A helps you see in dim light and supports your skin, immune system, and growth.",
     "whatItIs": "Vitamin A, also called retinol, is a vitamin stored in body fat. You need it for eyesight, a strong immune system, cell growth, and healthy skin, and this test measures how much is in your blood.",
@@ -130,22 +264,56 @@
       "year": 1996
     },
     "extraSources": [
-      { "body": "ICMR", "detail": "ICMR-NIN Nutrient Requirements and Recommended Dietary Allowances for Indians", "year": 2020 }
+      {
+        "body": "ICMR",
+        "detail": "ICMR-NIN Nutrient Requirements and Recommended Dietary Allowances for Indians",
+        "year": 2020
+      }
     ],
     "highMeans": "A very high level usually comes from too much in supplements. It can bring headache, bone pain, and liver changes worth discussing with your doctor.",
     "lowMeans": "A low level can make it hard to see in dim light and cause dry skin. It can also leave you catching infections more easily.",
     "consequencesHigh": "Because vitamin A is stored in the liver rather than flushed out, taking too much lets it build up and strain liver tissue [ICMR, 2020].",
     "consequencesLow": "Your eyes turn vitamin A into a pigment that adjusts to low light, so a shortfall makes seeing in the dark harder [ICMR, 2020].",
-    "factors": ["Liver, dairy, and eggs", "Fat absorption", "Zinc levels", "Liver function", "Ongoing illness or infection"],
+    "factors": [
+      "Liver, dairy, and eggs",
+      "Fat absorption",
+      "Zinc levels",
+      "Liver function",
+      "Ongoing illness or infection"
+    ],
     "indiaContext": "Vitamin A shortage is still a concern in some Indian states, mainly among young children. The ICMR and NIN track it through national nutrition programmes.",
-    "purpose": "Your eyes turn this nutrient into the pigment that lets you adjust to low light, and it also renews skin and lining tissue [ICMR, 2020]. A good store keeps night vision working and helps your body hold off everyday infections. The reading tells whether you comfortably meet those needs."
+    "purpose": "Your eyes turn this nutrient into the pigment that lets you adjust to low light, and it also renews skin and lining tissue [ICMR, 2020]. A good store keeps night vision working and helps your body hold off everyday infections. The reading tells whether you comfortably meet those needs.",
+    "foodSources": {
+      "indian": {
+        "foods": "carrots, pumpkin, ripe mango and papaya, green leafy vegetables, and egg yolk",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "sweet potato, carrots, spinach, dairy, and liver",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin E",
     "panel": "vitamins",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["alpha-tocopherol", "tocopherol", "serum tocopherol", "α-tocopherol", "RRR-alpha-tocopherol"],
+    "aka": [
+      "alpha-tocopherol",
+      "tocopherol",
+      "serum tocopherol",
+      "α-tocopherol",
+      "RRR-alpha-tocopherol"
+    ],
     "layTerm": "antioxidant vitamin",
     "inPlainWords": "Vitamin E protects your cells from damage and helps support your immune system.",
     "whatItIs": "Vitamin E is stored in body fat and works as an antioxidant. It mops up reactive molecules that would otherwise harm cell membranes and weaken immune defences, and this test measures its blood level.",
@@ -163,17 +331,47 @@
     "lowMeans": "A low level can cause nerve and muscle symptoms. In severe cases it can break down red blood cells, mainly in babies born early.",
     "consequencesHigh": "Very high amounts can interfere with vitamin K, which makes your blood slower to clot [Institute of Medicine, 2000].",
     "consequencesLow": "Vitamin E shields the fatty walls of cells from damage, so a shortfall leaves nerve and muscle cell membranes less protected [Institute of Medicine, 2000].",
-    "factors": ["Nuts, seeds, and oils", "Fat absorption", "Inherited fat-carrying differences", "Being born early", "Long-term gut conditions"],
+    "factors": [
+      "Nuts, seeds, and oils",
+      "Fat absorption",
+      "Inherited fat-carrying differences",
+      "Being born early",
+      "Long-term gut conditions"
+    ],
     "indiaContext": "",
     "purpose": "This nutrient neutralises harmful, unstable molecules before they can wear down the fatty walls wrapping every cell [Institute of Medicine, 2000]. By shielding those walls, it helps keep tissue and immune defences in good order. The level is measured when a shortage seems likely, such as trouble taking in fat.",
-    "analogy": "Vitamin E is like rust-proofing that guards your cell walls from everyday wear."
+    "analogy": "Vitamin E is like rust-proofing that guards your cell walls from everyday wear.",
+    "foodSources": {
+      "indian": {
+        "foods": "vegetable oils, groundnuts (peanuts), almonds, and sunflower seeds",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "vegetable oils, almonds, sunflower seeds, and peanuts",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin K",
     "panel": "vitamins",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["phylloquinone", "phytonadione", "vitamin K1", "menaquinone", "vitamin K2"],
+    "aka": [
+      "phylloquinone",
+      "phytonadione",
+      "vitamin K1",
+      "menaquinone",
+      "vitamin K2"
+    ],
     "layTerm": "blood clotting vitamin",
     "inPlainWords": "Vitamin K helps your blood clot so cuts stop bleeding, and it also supports your bones.",
     "whatItIs": "Vitamin K is a vitamin stored in body fat. Your body needs it to make the proteins that let your blood clot and to keep your bones healthy. This test measures your level.",
@@ -190,17 +388,47 @@
     "highMeans": "A high level is uncommon and usually follows heavy intake from food or supplements. If you take blood-thinning medicine, this is worth discussing with your doctor.",
     "lowMeans": "A low level can make your blood slower to clot, so you bruise easily. In newborns it can raise the risk of bleeding.",
     "consequencesLow": "Your body uses vitamin K to switch on the proteins that let blood clot, so a shortfall makes clotting slower [Institute of Medicine, 2001].",
-    "factors": ["Leafy green vegetables", "Blood-thinning medicines", "Fat absorption problems", "Antibiotics affecting gut bacteria", "Being a newborn"],
+    "factors": [
+      "Leafy green vegetables",
+      "Blood-thinning medicines",
+      "Fat absorption problems",
+      "Antibiotics affecting gut bacteria",
+      "Being a newborn"
+    ],
     "indiaContext": "",
     "purpose": "Your body uses this nutrient to switch on the clotting proteins that seal a wound and stop bleeding [Institute of Medicine, 2001]. The same nutrient also helps lay down healthy bone. A doctor looks at it when bruising or bleeding shows up without an obvious reason.",
-    "analogy": "Vitamin K is the on-switch your blood-clotting proteins need to seal a cut."
+    "analogy": "Vitamin K is the on-switch your blood-clotting proteins need to seal a cut.",
+    "foodSources": {
+      "indian": {
+        "foods": "green leafy vegetables like spinach, methi and coriander",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "kale, spinach, broccoli, and vegetable oils",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin C",
     "panel": "vitamins",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["ascorbic acid", "ascorbate", "L-ascorbic acid", "serum ascorbate", "ascorbyl"],
+    "aka": [
+      "ascorbic acid",
+      "ascorbate",
+      "L-ascorbic acid",
+      "serum ascorbate",
+      "ascorbyl"
+    ],
     "layTerm": "immune and healing vitamin",
     "inPlainWords": "Vitamin C helps your body heal wounds, keep skin and gums healthy, and absorb iron.",
     "whatItIs": "Vitamin C is a vitamin that dissolves in water. It helps your body make collagen for skin and gums, supports your immune system, and helps you absorb iron. This test measures your level.",
@@ -217,17 +445,47 @@
     "highMeans": "Extra vitamin C from supplements usually leaves your body in urine. Very large doses may raise the risk of kidney stones in some people, worth discussing with your doctor.",
     "lowMeans": "A low level can leave you tired, with bleeding gums and wounds that heal slowly. A severe shortage causes scurvy.",
     "consequencesLow": "Your body needs vitamin C to build collagen, the framework holding skin, gums, and blood vessels together. A shortfall makes wounds heal more slowly [Institute of Medicine, 2000].",
-    "factors": ["Citrus fruits and berries", "Smoking", "Physical stress or illness", "Cooking with heat", "Absorption and kidney clearance"],
+    "factors": [
+      "Citrus fruits and berries",
+      "Smoking",
+      "Physical stress or illness",
+      "Cooking with heat",
+      "Absorption and kidney clearance"
+    ],
     "indiaContext": "",
     "purpose": "This nutrient lets your body build collagen, the framework holding skin, gums, and blood vessels together [Institute of Medicine, 2000]. It also helps pull iron from plant foods. With enough on board, cuts knit and gums stay firm. Doctors check it when poor nutrition or slow healing raises a question.",
-    "analogy": "Vitamin C is the mortar your body uses to bind tissues like skin and gums together."
+    "analogy": "Vitamin C is the mortar your body uses to bind tissues like skin and gums together.",
+    "foodSources": {
+      "indian": {
+        "foods": "amla (Indian gooseberry), guava, citrus fruit, and capsicum",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "oranges, kiwi, strawberries, and bell peppers",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin B1 (Thiamine)",
     "panel": "vitamins",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["thiamine", "thiamin", "vitamin B1", "aneurine", "thiamine pyrophosphate"],
+    "aka": [
+      "thiamine",
+      "thiamin",
+      "vitamin B1",
+      "aneurine",
+      "thiamine pyrophosphate"
+    ],
     "layTerm": "energy metabolism vitamin",
     "inPlainWords": "Thiamine helps your body turn food into energy and keeps your nerves and heart working well.",
     "whatItIs": "Thiamine, or vitamin B1, dissolves in water and acts as a helper that lets your cells release energy from carbohydrates. Nerve and heart tissue rely heavily on that energy, so this test measures your level.",
@@ -244,17 +502,47 @@
     "highMeans": "A high level is rare from food and usually reflects supplements. It is not generally linked to any harm.",
     "lowMeans": "A low level can leave you tired and, over time, damage your nerves. A severe shortage can affect your heart and nervous system, a condition called beriberi.",
     "consequencesLow": "Thiamine helps your cells release energy from carbohydrates, and nerve and heart tissue burn a lot, so a shortfall affects them first [ICMR, 2020].",
-    "factors": ["Whole grains and beans", "Long-term heavy drinking", "Long cooking times", "Dialysis or water pills", "Relying on polished rice"],
+    "factors": [
+      "Whole grains and beans",
+      "Long-term heavy drinking",
+      "Long cooking times",
+      "Dialysis or water pills",
+      "Relying on polished rice"
+    ],
     "indiaContext": "In India, relying heavily on polished rice can raise the risk of a thiamine shortage. ICMR diet guidelines suggest whole grains to lower this risk.",
     "purpose": "This nutrient acts as a spark plug that helps your cells release usable fuel from carbohydrates [ICMR, 2020]. Heart and nerve tissue burn a lot of that fuel, so a steady supply keeps them running smoothly. A doctor checks it when heavy drinking or thin nutrition makes a shortfall likely.",
-    "analogy": "Thiamine is like a spark plug that helps your cells ignite fuel from carbohydrates."
+    "analogy": "Thiamine is like a spark plug that helps your cells ignite fuel from carbohydrates.",
+    "foodSources": {
+      "indian": {
+        "foods": "whole grains, dals, groundnuts, and wheat",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "whole grains, beans and lentils, pork, and fortified cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Vitamin B2 (Riboflavin)",
     "panel": "vitamins",
     "unit": "ng/mL",
     "sampleType": "blood",
-    "aka": ["riboflavin", "vitamin B2", "flavin", "riboflavine", "lactoflavin"],
+    "aka": [
+      "riboflavin",
+      "vitamin B2",
+      "flavin",
+      "riboflavine",
+      "lactoflavin"
+    ],
     "layTerm": "energy-release vitamin",
     "inPlainWords": "Riboflavin helps your body release energy from food and keeps your skin and eyes healthy.",
     "whatItIs": "Riboflavin, also called vitamin B2, is a vitamin that dissolves in water. It helps your body make energy and use fat, and it supports healthy skin and eyes. This test measures your level.",
@@ -270,16 +558,46 @@
     "extraSources": [],
     "highMeans": "Extra riboflavin from food or supplements leaves your body in urine, which may look bright yellow. It is not generally linked to any harm.",
     "lowMeans": "A low level can cause cracked lips, a sore throat, a sore tongue, and skin changes around your nose and mouth.",
-    "factors": ["Dairy, eggs, and meat", "Vegetarian or vegan diet", "Long-term heavy drinking", "Activity level", "Thyroid hormone levels"],
+    "factors": [
+      "Dairy, eggs, and meat",
+      "Vegetarian or vegan diet",
+      "Long-term heavy drinking",
+      "Activity level",
+      "Thyroid hormone levels"
+    ],
     "indiaContext": "",
-    "purpose": "This nutrient helps your cells free the fuel locked inside meals and process fat for later use [Institute of Medicine, 1998]. A good supply keeps your energy up and leaves lips, tongue, and vision comfortable. The level is measured when a shortfall seems likely."
+    "purpose": "This nutrient helps your cells free the fuel locked inside meals and process fat for later use [Institute of Medicine, 1998]. A good supply keeps your energy up and leaves lips, tongue, and vision comfortable. The level is measured when a shortfall seems likely.",
+    "foodSources": {
+      "indian": {
+        "foods": "milk, curd, eggs, and green leafy vegetables",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "milk, eggs, lean meat, and fortified cereals",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Calcium",
     "panel": "minerals",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["serum calcium", "total calcium", "Ca", "serum Ca", "total serum calcium"],
+    "aka": [
+      "serum calcium",
+      "total calcium",
+      "Ca",
+      "serum Ca",
+      "total serum calcium"
+    ],
     "layTerm": "bone and muscle mineral",
     "inPlainWords": "Calcium keeps your bones and teeth strong and helps your muscles, nerves, and blood work well.",
     "whatItIs": "Calcium is the most plentiful mineral in the body, stored mainly in the skeleton as a hard mineral store. The small fraction circulating in blood drives muscle contraction, nerve signalling, and clotting, and this test measures that circulating amount.",
@@ -293,23 +611,57 @@
       "year": 2015
     },
     "extraSources": [
-      { "body": "CLSI", "detail": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory", "year": 2010 }
+      {
+        "body": "CLSI",
+        "detail": "CLSI EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+        "year": 2010
+      }
     ],
     "highMeans": "A high level can come from overactive parathyroid glands, too much vitamin D, or certain bone conditions. It is worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle cramps and tingling. If it drops far, it can affect your heart rhythm, which is worth discussing with your doctor.",
     "consequencesHigh": "When blood calcium runs high, nerve and muscle cells fire less readily, which can slow the gut and affect the heartbeat [Endocrine Society, 2015].",
     "consequencesLow": "When blood calcium is low, nerve and muscle cells become easier to trigger, which can cause cramps and tingling [Endocrine Society, 2015].",
-    "factors": ["Dairy and leafy greens", "Vitamin D levels", "Parathyroid hormone", "Kidney function", "Age and hormones"],
+    "factors": [
+      "Dairy and leafy greens",
+      "Vitamin D levels",
+      "Parathyroid hormone",
+      "Kidney function",
+      "Age and hormones"
+    ],
     "indiaContext": "Calcium intake in India is often below the recommended amount. This is more common among vegetarians who avoid dairy, as ICMR-NIN nutrition surveys show.",
     "purpose": "Most of this mineral is locked in your skeleton as the hard material bones are built from [Endocrine Society, 2015]. A small circulating share fires muscles, carries nerve signals, and helps blood clot. Your body guards that circulating level tightly. Doctors read it to check the balance behind bone, kidney, and gland health.",
-    "analogy": "Calcium is the building material your bones and teeth are made of."
+    "analogy": "Calcium is the building material your bones and teeth are made of.",
+    "foodSources": {
+      "indian": {
+        "foods": "milk, curd, paneer, ragi (finger millet), sesame seeds (til), and green leafy vegetables",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "dairy, fortified plant milks, tofu, and almonds",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Ionised Calcium",
     "panel": "minerals",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["ionized calcium", "free calcium", "Ca2+", "iCa", "unbound calcium"],
+    "aka": [
+      "ionized calcium",
+      "free calcium",
+      "Ca2+",
+      "iCa",
+      "unbound calcium"
+    ],
     "layTerm": "active free calcium",
     "inPlainWords": "This is the free, active part of your calcium that your muscles, nerves, and cells use directly.",
     "whatItIs": "Ionised calcium is the fraction of blood calcium not attached to proteins, so it is biologically available. This unbound form is what triggers nerve impulses, muscle movement, and clotting, and the test measures it directly.",
@@ -327,7 +679,13 @@
     "lowMeans": "A low level can cause muscle spasms and tingling. If it drops far, it can affect your heart rhythm, which is worth discussing with your doctor.",
     "consequencesHigh": "This is the active, unbound calcium, so when it runs high, nerve and muscle cells fire less readily [Endocrine Society, 2015].",
     "consequencesLow": "This is the active, unbound calcium, so when it is low, nerve and muscle cells become easier to trigger. This can cause spasms and tingling [Endocrine Society, 2015].",
-    "factors": ["Blood acid level", "Albumin (a blood protein)", "Parathyroid hormone", "Magnesium levels", "Vitamin D levels"],
+    "factors": [
+      "Blood acid level",
+      "Albumin (a blood protein)",
+      "Parathyroid hormone",
+      "Magnesium levels",
+      "Vitamin D levels"
+    ],
     "indiaContext": "",
     "purpose": "Only the unbound share of your calcium can act [Endocrine Society, 2015]. This is the portion that actually fires muscles, carries nerve signals, and helps blood clot. Because it skips protein interference, it can reflect true calcium activity more faithfully. Doctors turn to it during critical care or when blood proteins run abnormal."
   },
@@ -336,7 +694,13 @@
     "panel": "minerals",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["serum magnesium", "Mg", "serum Mg", "magnesium level", "Mg2+"],
+    "aka": [
+      "serum magnesium",
+      "Mg",
+      "serum Mg",
+      "magnesium level",
+      "Mg2+"
+    ],
     "layTerm": "muscle and nerve mineral",
     "inPlainWords": "Magnesium helps your muscles and nerves work, supports your energy, and keeps your heartbeat steady.",
     "whatItIs": "Magnesium is a mineral your body uses in hundreds of tasks. These include making energy, building protein, moving your muscles, and repairing DNA, and this test measures how much is in your blood.",
@@ -354,16 +718,46 @@
     "lowMeans": "A low level can cause muscle cramps, tiredness, and an uneven heartbeat. It can also pull down your calcium and potassium.",
     "consequencesHigh": "When magnesium runs high, it damps down the signals between nerves and muscles, which can bring on weakness [Institute of Medicine, 1997].",
     "consequencesLow": "Magnesium helps steady nerve and muscle cells, so when it is low they fire less reliably. This can cause cramps and an uneven heartbeat [Institute of Medicine, 1997].",
-    "factors": ["Nuts, seeds, and greens", "Alcohol", "Kidney clearance", "Water pills or acid-lowering drugs", "Gut absorption problems"],
+    "factors": [
+      "Nuts, seeds, and greens",
+      "Alcohol",
+      "Kidney clearance",
+      "Water pills or acid-lowering drugs",
+      "Gut absorption problems"
+    ],
     "indiaContext": "",
-    "purpose": "This mineral takes part in hundreds of reactions that make energy, build protein, and let muscles relax after they tighten [Institute of Medicine, 1997]. A steady level supports your stamina and a calm, regular heartbeat. Doctors look at it when cramps, an uneven pulse, or a gut or kidney concern come up."
+    "purpose": "This mineral takes part in hundreds of reactions that make energy, build protein, and let muscles relax after they tighten [Institute of Medicine, 1997]. A steady level supports your stamina and a calm, regular heartbeat. Doctors look at it when cramps, an uneven pulse, or a gut or kidney concern come up.",
+    "foodSources": {
+      "indian": {
+        "foods": "whole grains, dals, nuts, and green leafy vegetables",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "nuts, seeds, whole grains, and leafy greens",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Phosphorus",
     "panel": "minerals",
     "unit": "mg/dL",
     "sampleType": "blood",
-    "aka": ["serum phosphorus", "inorganic phosphate", "phosphate", "PO4", "serum phosphate"],
+    "aka": [
+      "serum phosphorus",
+      "inorganic phosphate",
+      "phosphate",
+      "PO4",
+      "serum phosphate"
+    ],
     "layTerm": "bone and energy mineral",
     "inPlainWords": "Phosphorus works with calcium to build strong bones and helps your cells store and use energy.",
     "whatItIs": "Phosphorus is a mineral, measured in blood as phosphate. Your body needs it for strong bones, for storing energy, and for building the walls of your cells. This test measures your level.",
@@ -377,22 +771,56 @@
       "year": 2010
     },
     "extraSources": [
-      { "body": "Institute of Medicine", "detail": "Dietary Reference Intakes for Calcium, Phosphorus, Magnesium, Vitamin D, and Fluoride", "year": 1997 }
+      {
+        "body": "Institute of Medicine",
+        "detail": "Dietary Reference Intakes for Calcium, Phosphorus, Magnesium, Vitamin D, and Fluoride",
+        "year": 1997
+      }
     ],
     "highMeans": "A high level often means your kidneys are clearing less of it. Over time this can upset your calcium balance and affect your bones, which is worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle weakness and bone pain. If it drops far, it can affect your breathing and thinking, which is worth discussing with your doctor.",
     "consequencesHigh": "Extra phosphate binds calcium in your blood, which can lower the active calcium and, over time, pull it from bone [Institute of Medicine, 1997].",
     "consequencesLow": "Your cells store energy in a phosphate-based molecule, so when phosphorus is low they have less fuel to work with. This can leave muscles weak [Institute of Medicine, 1997].",
-    "factors": ["Dairy, meat, and fish", "Parathyroid hormone", "Kidney function", "Vitamin D levels", "Some antacids"],
+    "factors": [
+      "Dairy, meat, and fish",
+      "Parathyroid hormone",
+      "Kidney function",
+      "Vitamin D levels",
+      "Some antacids"
+    ],
     "indiaContext": "",
-    "purpose": "This mineral teams up with calcium to harden your skeleton [Institute of Medicine, 1997]. It also forms the energy-storage molecule your cells spend to get anything done, and it builds the membranes wrapping each cell. Doctors read it alongside kidney, bone, and hormone health."
+    "purpose": "This mineral teams up with calcium to harden your skeleton [Institute of Medicine, 1997]. It also forms the energy-storage molecule your cells spend to get anything done, and it builds the membranes wrapping each cell. Doctors read it alongside kidney, bone, and hormone health.",
+    "foodSources": {
+      "indian": {
+        "foods": "milk, dals, nuts, and whole grains",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "dairy, meat, fish, nuts, and beans",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Zinc",
     "panel": "minerals",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["serum zinc", "plasma zinc", "Zn", "serum Zn", "zinc level"],
+    "aka": [
+      "serum zinc",
+      "plasma zinc",
+      "Zn",
+      "serum Zn",
+      "zinc level"
+    ],
     "layTerm": "immune and healing mineral",
     "inPlainWords": "Zinc helps your body fight infection, heal wounds, grow, and keep your sense of taste and smell.",
     "whatItIs": "Zinc is a mineral your body needs in small amounts. It supports your immune system, helps wounds heal, aids growth, and keeps your taste and smell working. This test measures your level.",
@@ -410,16 +838,46 @@
     "lowMeans": "A low level can slow wound healing, dull your taste and smell, thin your hair, and weaken how you fight infection.",
     "consequencesHigh": "High zinc competes with copper for uptake in your gut, so taking too much reduces how much copper your body absorbs [ICMR, 2020].",
     "consequencesLow": "Zinc sits inside many enzymes that repair tissue and arm your immune defences, so a shortfall makes wounds close more slowly [ICMR, 2020].",
-    "factors": ["Red meat and shellfish", "Plant compounds that block it", "Vegetarian or vegan diet", "Growth stage", "Gut absorption problems"],
+    "factors": [
+      "Red meat and shellfish",
+      "Plant compounds that block it",
+      "Vegetarian or vegan diet",
+      "Growth stage",
+      "Gut absorption problems"
+    ],
     "indiaContext": "Zinc shortage is common in India. Cereal- and legume-based diets are high in compounds that block zinc absorption, as ICMR-NIN nutrition surveys show.",
-    "purpose": "This mineral sits inside many enzymes that repair injured tissue, arm your immune defences, and drive childhood growth [ICMR, 2020]. It also keeps the sensors behind flavour and scent sharp. Doctors check it when wounds close slowly, infections keep returning, or growth lags."
+    "purpose": "This mineral sits inside many enzymes that repair injured tissue, arm your immune defences, and drive childhood growth [ICMR, 2020]. It also keeps the sensors behind flavour and scent sharp. Doctors check it when wounds close slowly, infections keep returning, or growth lags.",
+    "foodSources": {
+      "indian": {
+        "foods": "whole grains, dals, sesame seeds, and nuts",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "meat, shellfish, beans, and seeds",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Copper",
     "panel": "minerals",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["serum copper", "Cu", "serum Cu", "plasma copper", "copper level"],
+    "aka": [
+      "serum copper",
+      "Cu",
+      "serum Cu",
+      "plasma copper",
+      "copper level"
+    ],
     "layTerm": "iron-helper trace mineral",
     "inPlainWords": "Copper helps your body use iron, make red blood cells, and keep your nerves and tissues healthy.",
     "whatItIs": "Copper is a trace mineral built into several enzymes. Those enzymes let the body move iron, form haemoglobin, protect nerve coatings, and build collagen; the test measures your blood level.",
@@ -436,16 +894,46 @@
     "highMeans": "A high level can point to a liver problem or an inherited condition that lets copper build up, such as Wilson disease. It is worth discussing with your doctor.",
     "lowMeans": "A low level can cause anaemia that does not improve with iron, along with nerve problems and bone changes.",
     "consequencesLow": "Copper sits inside enzymes that move iron to where red blood cells form. So a shortfall makes them harder to build, even when iron is plentiful [Institute of Medicine, 2001].",
-    "factors": ["Organ meat and shellfish", "Zinc supplements", "Inherited copper conditions", "Gut absorption problems", "A copper-carrying blood protein"],
+    "factors": [
+      "Organ meat and shellfish",
+      "Zinc supplements",
+      "Inherited copper conditions",
+      "Gut absorption problems",
+      "A copper-carrying blood protein"
+    ],
     "indiaContext": "",
-    "purpose": "This trace mineral sits inside enzymes that shuttle iron where it is needed [Institute of Medicine, 2001]. Those enzymes turn iron into the pigment your red cells carry oxygen with, shield the coating on nerves, and build connective tissue. Doctors read it when unexplained anaemia or nerve symptoms appear."
+    "purpose": "This trace mineral sits inside enzymes that shuttle iron where it is needed [Institute of Medicine, 2001]. Those enzymes turn iron into the pigment your red cells carry oxygen with, shield the coating on nerves, and build connective tissue. Doctors read it when unexplained anaemia or nerve symptoms appear.",
+    "foodSources": {
+      "indian": {
+        "foods": "nuts, seeds, whole grains, and dals",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "shellfish, nuts, seeds, and whole grains",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Selenium",
     "panel": "minerals",
     "unit": "µg/dL",
     "sampleType": "blood",
-    "aka": ["serum selenium", "Se", "plasma selenium", "selenium level", "selenoprotein"],
+    "aka": [
+      "serum selenium",
+      "Se",
+      "plasma selenium",
+      "selenium level",
+      "selenoprotein"
+    ],
     "layTerm": "antioxidant trace mineral",
     "inPlainWords": "Selenium protects your cells from damage, supports your thyroid, and helps your immune system.",
     "whatItIs": "Selenium is a mineral your body needs in small amounts. It is part of proteins that protect your cells, support your thyroid, and help your immune system. This test measures your level.",
@@ -462,16 +950,46 @@
     "highMeans": "A high level, from supplements or selenium-rich soil, can cause brittle hair and nails, a garlic-like breath, and nerve effects worth discussing with your doctor.",
     "lowMeans": "A low level can cause muscle pain, changes in how your thyroid works, and weaker protection for your cells.",
     "consequencesLow": "Selenium is built into proteins that mop up harmful molecules and help the thyroid make its hormone. A shortfall weakens both jobs [Institute of Medicine, 2000].",
-    "factors": ["Selenium in local soil", "Seafood and Brazil nuts", "Kidney function", "Gut absorption problems", "Where your food is grown"],
+    "factors": [
+      "Selenium in local soil",
+      "Seafood and Brazil nuts",
+      "Kidney function",
+      "Gut absorption problems",
+      "Where your food is grown"
+    ],
     "indiaContext": "",
-    "purpose": "This trace mineral becomes built into proteins that mop up harmful, unstable molecules wearing on your cells [Institute of Medicine, 2000]. The same proteins help your thyroid gland make its hormone. A good supply steadies your defences. Doctors read it when a shortfall seems likely from diet, soil, or thyroid trouble."
+    "purpose": "This trace mineral becomes built into proteins that mop up harmful, unstable molecules wearing on your cells [Institute of Medicine, 2000]. The same proteins help your thyroid gland make its hormone. A good supply steadies your defences. Doctors read it when a shortfall seems likely from diet, soil, or thyroid trouble.",
+    "foodSources": {
+      "indian": {
+        "foods": "whole grains, eggs, and nuts",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "Brazil nuts, seafood, eggs, and whole grains",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Sodium",
     "panel": "electrolytes",
     "unit": "mEq/L",
     "sampleType": "blood",
-    "aka": ["serum sodium", "Na", "serum Na", "plasma sodium", "Na+"],
+    "aka": [
+      "serum sodium",
+      "Na",
+      "serum Na",
+      "plasma sodium",
+      "Na+"
+    ],
     "layTerm": "fluid balance salt",
     "inPlainWords": "Sodium helps control the water balance in your body and supports your blood pressure, nerves, and muscles.",
     "whatItIs": "Sodium is the main salt in your blood and body fluids. It controls your water balance, helps set your blood pressure, and keeps your nerves and muscles working. This test measures your level.",
@@ -489,7 +1007,13 @@
     "lowMeans": "A low level can come from holding too much water, some hormone imbalances, or drinking too much fluid. It can cause nausea, headache, or confusion worth discussing with your doctor.",
     "consequencesHigh": "Sodium pulls water toward it, so when it runs high your cells lose water to the blood. This can affect the brain and cause confusion [CLSI, 2010].",
     "consequencesLow": "Sodium pulls water toward it, so when it is low water shifts into your cells. Swelling of brain cells can cause nausea and confusion [CLSI, 2010].",
-    "factors": ["Fluid and water intake", "Kidney and hormone control", "Salt intake", "Vomiting, diarrhoea, or sweating", "Water pills"],
+    "factors": [
+      "Fluid and water intake",
+      "Kidney and hormone control",
+      "Salt intake",
+      "Vomiting, diarrhoea, or sweating",
+      "Water pills"
+    ],
     "indiaContext": "",
     "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling."
   },
@@ -498,7 +1022,13 @@
     "panel": "electrolytes",
     "unit": "mEq/L",
     "sampleType": "blood",
-    "aka": ["serum potassium", "K", "serum K", "plasma potassium", "K+"],
+    "aka": [
+      "serum potassium",
+      "K",
+      "serum K",
+      "plasma potassium",
+      "K+"
+    ],
     "layTerm": "heart rhythm mineral",
     "inPlainWords": "Potassium keeps your heartbeat steady and helps your muscles and nerves work as they should.",
     "whatItIs": "Potassium is the main mineral inside your cells. Your body needs it to keep a steady heartbeat, move your muscles, and pass nerve signals. This test measures your level.",
@@ -516,17 +1046,47 @@
     "lowMeans": "A low level can cause muscle weakness, cramps, and tiredness. It can also affect your heart rhythm, which is worth discussing with your doctor.",
     "consequencesHigh": "Potassium sets the electrical charge across cell walls, so when it runs high, nerve and muscle cells fire less reliably. This can affect the heartbeat [KDIGO, 2012].",
     "consequencesLow": "Potassium sets the electrical charge across cell walls, so when it is low, nerve and muscle cells fire less reliably. This can cause weakness and affect the heartbeat [KDIGO, 2012].",
-    "factors": ["Fruits, vegetables, and beans", "Kidney control", "Water or blood pressure pills", "Vomiting or diarrhoea", "Insulin and acid balance"],
+    "factors": [
+      "Fruits, vegetables, and beans",
+      "Kidney control",
+      "Water or blood pressure pills",
+      "Vomiting or diarrhoea",
+      "Insulin and acid balance"
+    ],
     "indiaContext": "",
     "purpose": "This mineral carries the electrical charge that lets your heart, muscles, and nerves fire on cue [KDIGO, 2012]. Even small shifts can throw off that rhythm, which is why your body keeps it in a tight band. Doctors watch it closely when checking your heartbeat or kidney filtering.",
-    "analogy": "Potassium and sodium are the charge that lets your nerves and heart fire."
+    "analogy": "Potassium and sodium are the charge that lets your nerves and heart fire.",
+    "foodSources": {
+      "indian": {
+        "foods": "bananas, coconut water, dals, and green leafy vegetables",
+        "source": {
+          "body": "ICMR-NIN",
+          "document": "Indian Food Composition Tables (IFCT)",
+          "year": "2017"
+        }
+      },
+      "international": {
+        "foods": "bananas, potatoes, beans, and leafy greens",
+        "source": {
+          "body": "USDA FoodData Central",
+          "document": "USDA FoodData Central (National Nutrient Database)",
+          "year": "2024"
+        }
+      }
+    }
   },
   {
     "canonical": "Chloride",
     "panel": "electrolytes",
     "unit": "mEq/L",
     "sampleType": "blood",
-    "aka": ["serum chloride", "Cl", "serum Cl", "plasma chloride", "Cl-"],
+    "aka": [
+      "serum chloride",
+      "Cl",
+      "serum Cl",
+      "plasma chloride",
+      "Cl-"
+    ],
     "layTerm": "fluid and acid balance electrolyte",
     "inPlainWords": "Chloride works with sodium to control your body water and helps keep the acid balance right.",
     "whatItIs": "Chloride is the main negatively charged electrolyte (a mineral carrying an electrical charge) in blood. It follows sodium to hold fluid in the right places and swaps with bicarbonate to steady acidity; the test measures its concentration.",
@@ -542,7 +1102,13 @@
     "extraSources": [],
     "highMeans": "A high level is often linked to dehydration, kidney issues, or a shift toward too much acid in your blood. It is worth discussing with your doctor.",
     "lowMeans": "A low level can follow long spells of vomiting, some kidney conditions, or a shift toward too little acid in your blood.",
-    "factors": ["Salt intake", "Kidney control", "Blood acid balance", "Vomiting or stomach fluid loss", "Sweating and fluid loss"],
+    "factors": [
+      "Salt intake",
+      "Kidney control",
+      "Blood acid balance",
+      "Vomiting or stomach fluid loss",
+      "Sweating and fluid loss"
+    ],
     "indiaContext": "",
     "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together."
   },
@@ -551,7 +1117,13 @@
     "panel": "electrolytes",
     "unit": "mEq/L",
     "sampleType": "blood",
-    "aka": ["serum bicarbonate", "HCO3", "HCO3-", "total CO2", "TCO2"],
+    "aka": [
+      "serum bicarbonate",
+      "HCO3",
+      "HCO3-",
+      "total CO2",
+      "TCO2"
+    ],
     "layTerm": "acid-base buffer",
     "inPlainWords": "Bicarbonate is a buffer that keeps your blood from becoming too acidic, working with your lungs and kidneys.",
     "whatItIs": "Bicarbonate is the main chemical buffer in blood, neutralising acid so pH stays in a narrow range. Your lungs adjust it by releasing carbon dioxide and your kidneys by holding or dumping it; the test measures the amount present.",
@@ -567,7 +1139,13 @@
     "extraSources": [],
     "highMeans": "A high level means your blood leans toward too little acid. It can follow long spells of vomiting, water pills, or heavy antacid use, and is worth discussing with your doctor.",
     "lowMeans": "A low level means your blood leans toward too much acid. It can come with kidney conditions, poorly controlled diabetes, or severe diarrhoea, and is worth discussing with your doctor.",
-    "factors": ["Kidney handling of bicarbonate", "Lung clearance of carbon dioxide", "Acid made by the body", "Vomiting or diarrhoea", "Medicines"],
+    "factors": [
+      "Kidney handling of bicarbonate",
+      "Lung clearance of carbon dioxide",
+      "Acid made by the body",
+      "Vomiting or diarrhoea",
+      "Medicines"
+    ],
     "indiaContext": "",
     "purpose": "This mineral soaks up spare acid so the acidity of your blood stays inside a narrow, safe band [KDIGO, 2012]. Your breathing tunes it as you exhale, while your kidneys hold or release it. Doctors read it to judge that acid balance and how the kidneys are coping.",
     "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour."
@@ -577,7 +1155,13 @@
     "panel": "electrolytes",
     "unit": "mEq/L",
     "sampleType": "blood",
-    "aka": ["AG", "serum anion gap", "calculated anion gap", "AG (unmeasured anions)", "delta gap"],
+    "aka": [
+      "AG",
+      "serum anion gap",
+      "calculated anion gap",
+      "AG (unmeasured anions)",
+      "delta gap"
+    ],
     "layTerm": "acid imbalance calculator",
     "inPlainWords": "This is a number worked out from your salts that helps your doctor find the cause of an acid imbalance.",
     "whatItIs": "The anion gap is a calculation, subtracting measured negative electrolytes from positive ones. The leftover difference estimates unmeasured acids and charged particles the standard panel does not detect directly.",
@@ -593,7 +1177,13 @@
     "extraSources": [],
     "highMeans": "A high gap means extra acids have built up. It can point to poorly controlled diabetes, starvation, kidney failure, or certain poisonings worth discussing with your doctor.",
     "lowMeans": "A low gap is uncommon. It can follow a low level of albumin (a blood protein), some protein conditions, or a lab measurement issue.",
-    "factors": ["Albumin (a blood protein)", "Acids like lactate or ketones", "Kidney acid clearance", "How breathing adjusts", "Medicines and poisons"],
+    "factors": [
+      "Albumin (a blood protein)",
+      "Acids like lactate or ketones",
+      "Kidney acid clearance",
+      "How breathing adjusts",
+      "Medicines and poisons"
+    ],
     "indiaContext": "",
     "purpose": "This figure estimates the charged particles a routine panel never measures, chiefly hidden acids, by weighing the negative salts against the positive ones [KDIGO, 2012]. The leftover difference stands in for those unseen acids. Doctors use it to pin down why acid has built up and which type of imbalance is present."
   },
@@ -602,7 +1192,13 @@
     "panel": "electrolytes",
     "unit": "mOsm/kg",
     "sampleType": "blood",
-    "aka": ["serum osmolality", "plasma osmolality", "serum osmolarity", "Osm", "calculated osmolality"],
+    "aka": [
+      "serum osmolality",
+      "plasma osmolality",
+      "serum osmolarity",
+      "Osm",
+      "calculated osmolality"
+    ],
     "layTerm": "blood concentration measure",
     "inPlainWords": "This measures how concentrated your blood is, which reflects your body water balance.",
     "whatItIs": "Serum osmolality counts the total dissolved particles packed into a fixed volume of blood, chiefly sodium, glucose, and urea. That particle count tracks the ratio of water to solutes across your whole system.",
@@ -618,7 +1214,13 @@
     "extraSources": [],
     "highMeans": "A high level means your blood is concentrated, often from dehydration, high blood sugar, or high urea. It can cause thirst and confusion worth discussing with your doctor.",
     "lowMeans": "A low level means your blood is diluted. This often follows drinking too much water or hormone conditions that lower your sodium.",
-    "factors": ["Fluid intake", "Blood sugar level", "Blood urea level", "Sodium level", "Alcohol or other active substances"],
+    "factors": [
+      "Fluid intake",
+      "Blood sugar level",
+      "Blood urea level",
+      "Sodium level",
+      "Alcohol or other active substances"
+    ],
     "indiaContext": "",
     "purpose": "This measure adds up every dissolved particle crammed into a set volume of blood, mostly salt, sugar, and a waste product called urea [CLSI, 2010]. That total tracks how your water stacks up against everything floating in it. Doctors read it to gauge hydration and to trace odd shifts in the blood."
   }
