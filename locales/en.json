@@ -30,7 +30,10 @@
     "pdfBody": "Pro creates a print-ready summary of your flagged values, changes and questions.",
     "pdfCta": "Download for your doctor",
     "pdfBuilding": "Preparing your PDF…",
-    "pdfError": "We couldn't make the PDF just now. Please try again."
+    "pdfError": "We couldn't make the PDF just now. Please try again.",
+    "summaryHeading": "Understand your whole report",
+    "summaryBody": "Pro reads your results together and explains, in plain words, what a doctor would look at first.",
+    "benefitSummary": "Plain-language reading of your whole report"
   },
   "nav": {
     "home": "Home",
@@ -221,6 +224,10 @@
     "blurb_critical": "This value is in a critical range — please seek medical care.",
     "questionsTitle": "Questions to bring to your doctor",
     "questionsIntro": "Based on these results, you might ask:",
+    "summaryReadingHeading": "A reading of your whole report",
+    "summaryStandOut": "What stands out",
+    "summaryReadTogether": "What's read together",
+    "summarySteady": "What's steady",
     "learnAbout": "Learn about {name}",
     "relatedReadingTitle": "Related reading",
     "saveTitle": "Want to track how your results change?",

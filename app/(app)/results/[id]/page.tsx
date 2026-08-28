@@ -13,6 +13,8 @@ import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { LockedSection } from "@/components/LockedSection";
+import { ReportSummary } from "@/components/ReportSummary";
+import { buildReportSummary, type SynthParam } from "@/lib/results/synthesis";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import {
   generateReportQuestions,
@@ -245,6 +247,32 @@ export default async function ResultsPage({
     priorReports,
   );
 
+  // Phase 1: the report-level summary — a calm reading of the WHOLE report. This
+  // is DETERMINISTIC (built from the trusted flags/ranges, never a model) so it
+  // renders for every report, including a single report and an older one whose
+  // analysis predates the feature. A model may only rephrase Part A into a warmer
+  // opening (analysis v3, `reportSummary`); it can never change which parameters
+  // are named. Critical safety stays in the always-visible urgent callout above.
+  const synthParams: SynthParam[] = ordered.map((p) => ({
+    canonical: p.canonical,
+    value: p.value,
+    unit: p.unit,
+    flag: p.flag,
+    refLow: p.hasRange ? p.refLow : null,
+    refHigh: p.hasRange ? p.refHigh : null,
+  }));
+  const reportSummary = buildReportSummary(synthParams);
+  const summaryOpening =
+    typeof (analysis as { reportSummary?: unknown })?.reportSummary === "string"
+      ? ((analysis as { reportSummary?: string }).reportSummary as string)
+      : undefined;
+  const summaryLabels = {
+    heading: t("summaryReadingHeading"),
+    standOut: t("summaryStandOut"),
+    readTogether: t("summaryReadTogether"),
+    steady: t("summarySteady"),
+  };
+
   // Bounded assistant is gated on ai_chat consent (authenticated users only).
   const aiChatConsent = user ? await hasAiChatConsent(supabase, user.id) : false;
 
@@ -358,6 +386,29 @@ export default async function ResultsPage({
           )}
         </ul>
       </section>
+
+      {/* Report-level summary (Phase 1) — a calm reading of the whole report.
+          Gated behind Pro (interpretation, not data); the critical urgent-care
+          message above is ALWAYS visible and unblurred for free users (T8). */}
+      {reportSummary.hasContent && (
+        <div className="mt-6" data-testid="report-summary-slot">
+          <LockedSection
+            locked={!entitlements.trendInsights}
+            heading={g("summaryHeading")}
+            body={g("summaryBody")}
+            benefits={[g("benefitSummary"), g("benefitTrends")]}
+            ctaLabel={g("cta")}
+            placeholderLines={4}
+            testId="report-summary-lock"
+          >
+            <ReportSummary
+              summary={reportSummary}
+              opening={summaryOpening}
+              labels={summaryLabels}
+            />
+          </LockedSection>
+        </div>
+      )}
 
       {/* Parameter cards — attention-worthy first */}
       {ordered.length === 0 ? (
