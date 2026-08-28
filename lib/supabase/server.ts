@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
+import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 
 /**
  * Server Supabase client (Server Components, Route Handlers, Server Actions).
@@ -11,6 +12,18 @@ import { cookies } from "next/headers";
  */
 export async function createClient() {
   const cookieStore = await cookies();
+
+  // Scope auth cookies to the registrable domain (apex + www share the session).
+  // Reading the host can't fail the request — fall back to host-only on error.
+  let cookieDomain: string | undefined;
+  try {
+    const h = await headers();
+    cookieDomain = cookieDomainForHost(
+      h.get("x-forwarded-host") ?? h.get("host"),
+    );
+  } catch {
+    cookieDomain = undefined;
+  }
 
   return createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -31,7 +44,10 @@ export async function createClient() {
         setAll(cookiesToSet) {
           try {
             cookiesToSet.forEach(({ name, value, options }) =>
-              cookieStore.set(name, value, options),
+              cookieStore.set(name, value, {
+                ...options,
+                ...(cookieDomain ? { domain: cookieDomain } : {}),
+              }),
             );
           } catch (err) {
             // Called from a Server Component (read-only store) — safe to ignore;

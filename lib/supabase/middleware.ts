@@ -1,5 +1,6 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 
 /**
  * updateSession — refreshes the Supabase auth token on every request and
@@ -14,6 +15,12 @@ export async function updateSession(
   request: NextRequest,
 ): Promise<{ response: NextResponse; user: unknown | null }> {
   let response = NextResponse.next({ request });
+
+  // Scope refreshed auth cookies to the registrable domain so a session set on
+  // the apex is readable on `www` and vice versa (see lib/auth/cookie-domain).
+  const cookieDomain = cookieDomainForHost(
+    request.headers.get("host") ?? request.nextUrl.host,
+  );
 
   try {
     const supabase = createServerClient(
@@ -30,7 +37,10 @@ export async function updateSession(
             );
             response = NextResponse.next({ request });
             cookiesToSet.forEach(({ name, value, options }) =>
-              response.cookies.set(name, value, options),
+              response.cookies.set(name, value, {
+                ...options,
+                ...(cookieDomain ? { domain: cookieDomain } : {}),
+              }),
             );
           },
         },
