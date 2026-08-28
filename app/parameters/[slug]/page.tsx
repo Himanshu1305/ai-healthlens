@@ -120,6 +120,9 @@ export default async function ParameterPage({
       url,
       aboutName: p.canonical,
       lastReviewed: p.lastReviewed,
+      // dateModified = the genuine per-page review date; datePublished defaults
+      // to it (no distinct original date is tracked for parameter pages).
+      dateModified: p.lastReviewed,
     }),
     faqPage(p.faqs),
     breadcrumbList([

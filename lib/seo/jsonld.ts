@@ -9,6 +9,25 @@ export interface Crumb {
   url: string; // absolute
 }
 
+/**
+ * The ReadMyReport publisher/author entity node (BUG / Phase 7). AI answer
+ * engines (Perplexity's crawler in particular) parse `publisher` and `author`
+ * from Article/MedicalWebPage schema and score a page with LESS confidence when
+ * they are absent. We emit a full Organization node — name, URL and logo.
+ *
+ * `author` is HONEST: there is no medical reviewer, so the author is the
+ * Organization, never a fabricated person.
+ */
+export function organizationNode() {
+  const base = brand.deployedUrl;
+  return {
+    "@type": "Organization",
+    name: brand.name,
+    url: base,
+    logo: { "@type": "ImageObject", url: `${base}/og-default.svg` },
+  };
+}
+
 export function breadcrumbList(items: Crumb[]) {
   return {
     "@context": "https://schema.org",
@@ -41,16 +60,26 @@ export function medicalWebPage(args: {
   aboutName: string;
   aboutType?: string;
   lastReviewed?: string;
+  datePublished?: string;
+  dateModified?: string;
 }) {
+  // dateModified defaults to the genuine last-reviewed date (never a build
+  // timestamp); datePublished defaults to the same when no distinct original
+  // date is supplied.
+  const dateModified = args.dateModified ?? args.lastReviewed;
+  const datePublished = args.datePublished ?? args.lastReviewed;
   return {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
     name: args.name,
     description: args.description,
     about: { "@type": args.aboutType ?? "MedicalTest", name: args.aboutName },
-    publisher: { "@type": "Organization", name: brand.name },
+    author: organizationNode(),
+    publisher: organizationNode(),
     mainEntityOfPage: args.url,
     ...(args.lastReviewed ? { lastReviewed: args.lastReviewed } : {}),
+    ...(datePublished ? { datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
   };
 }
 
@@ -61,15 +90,19 @@ export function article(args: {
   datePublished?: string;
   dateModified?: string;
 }) {
+  // If only a publish date is known, the page hasn't been modified since — a
+  // per-page real date, never a build timestamp.
+  const dateModified = args.dateModified ?? args.datePublished;
   return {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: args.headline,
     description: args.description,
     mainEntityOfPage: args.url,
-    publisher: { "@type": "Organization", name: brand.name },
+    author: organizationNode(),
+    publisher: organizationNode(),
     ...(args.datePublished ? { datePublished: args.datePublished } : {}),
-    ...(args.dateModified ? { dateModified: args.dateModified } : {}),
+    ...(dateModified ? { dateModified } : {}),
   };
 }
 

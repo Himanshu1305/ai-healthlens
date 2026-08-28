@@ -9,6 +9,7 @@ import { getAllArticles, getArticleBySlug } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { shouldShowDraftBanner } from "@/lib/publish";
 import { slugFromCanonical } from "@/lib/parameters/catalog";
+import { article as articleLd } from "@/lib/seo/jsonld";
 
 export function generateStaticParams() {
   return getAllArticles().map((a) => ({ category: a.category, slug: a.slug }));
@@ -55,16 +56,15 @@ export default async function ArticlePage({
   const categoryTitle = CATEGORIES[article.category].title;
   const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
+  // Full Article schema with Organization author/publisher (name + URL + logo)
+  // and genuine per-page dates (Phase 7). dateModified defaults to publishedAt
+  // (the article has not been modified since) — never a build timestamp.
+  const jsonLd = articleLd({
     headline: article.title,
     description: article.description,
+    url: `${base}/learn/${article.category}/${article.slug}`,
     datePublished: article.publishedAt,
-    author: { "@type": "Organization", name: brand.name },
-    publisher: { "@type": "Organization", name: brand.name },
-    mainEntityOfPage: `${base}/learn/${article.category}/${article.slug}`,
-  };
+  });
 
   const relatedParams = article.relatedParameters
     .map((cn) => ({ cn, slug: slugFromCanonical(cn) }))
