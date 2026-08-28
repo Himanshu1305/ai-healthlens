@@ -32,6 +32,7 @@
     ],
     "highMeans": "A higher LDL means more cholesterol is likely settling into your artery walls. This can raise heart risk and is worth discussing with your doctor.",
     "lowMeans": "A lower LDL is generally reassuring and linked to lower heart risk. This matters most for people who already have heart disease.",
+    "consequencesHigh": "When LDL stays high, the extra cholesterol can settle in artery walls and narrow them, raising strain on the heart [NCEP ATP III, 2002].",
     "factors": [
       "Saturated and trans fat",
       "Fibre in food",
@@ -85,6 +86,7 @@
     ],
     "highMeans": "A higher HDL is generally seen as helpful for your heart. It usually points to a more favourable overall picture.",
     "lowMeans": "A low HDL means less of this protective cholesterol is doing its clean-up work. This can go with higher heart risk and is worth discussing with your doctor.",
+    "consequencesLow": "When HDL is low, less spare cholesterol gets carried back to the liver, so more can linger in artery walls [NCEP ATP III, 2002].",
     "factors": [
       "Regular aerobic exercise",
       "Smoking lowers it",
@@ -129,6 +131,7 @@
     ],
     "highMeans": "A high level can reflect extra calories, insulin resistance, or a mix of metabolic changes. It is linked to heart risk and worth discussing with your doctor.",
     "lowMeans": "A low level usually reflects healthy handling of fats. Very low levels are occasionally seen with poor nutrition.",
+    "consequencesHigh": "When triglycerides stay high, they travel in extra fat-rich particles whose leftovers can settle in artery walls over time [AHA, 2011].",
     "factors": [
       "Refined carbs and sugar",
       "Alcohol intake",
@@ -213,6 +216,7 @@
     ],
     "highMeans": "A higher value means more of the harmful cholesterol particles that can build up in artery walls. This is worth discussing with your doctor.",
     "lowMeans": "A lower value points to fewer harmful particles in your blood. It is generally linked to a more favourable heart picture.",
+    "consequencesHigh": "When non-HDL is high, more of the harmful particle types are around to settle in artery walls and narrow them over time [AHA/ACC, 2018].",
     "factors": [
       "High LDL or VLDL",
       "Metabolic syndrome",
@@ -258,6 +262,7 @@
     "extraSources": [],
     "highMeans": "A higher VLDL usually reflects more fat-carrying particles in your blood. This can go with metabolic issues and raised heart risk, worth discussing with your doctor.",
     "lowMeans": "A lower VLDL generally reflects lower fat (triglyceride) levels in your blood. This is usually a reassuring sign.",
+    "consequencesHigh": "When VLDL is high, these particles shrink into harmful LDL and leave remnants that can settle in artery walls over time [NCEP ATP III, 2002].",
     "factors": [
       "Carbohydrate and sugar intake",
       "Alcohol intake",
@@ -335,6 +340,7 @@
     ],
     "highMeans": "A higher level can mean more inherited heart risk. This particle can help clots form and plaque build up, so it is worth discussing with your doctor.",
     "lowMeans": "A low level is generally reassuring. It is not usually linked to added heart risk.",
+    "consequencesHigh": "When this particle is high, it can settle in artery walls and nudge blood toward clotting, adding strain on the heart [European Atherosclerosis Society, 2022].",
     "factors": [
       "Genes set most of it",
       "Ancestry",
@@ -377,6 +383,7 @@
     ],
     "highMeans": "A higher level means more harmful particles are circulating. This is linked to greater heart risk and is worth discussing with your doctor.",
     "lowMeans": "A lower level means fewer harmful particles in your blood. It is generally linked to a more favourable heart picture.",
+    "consequencesHigh": "When this marker is high, more harmful particles are circulating, and more of them can settle in artery walls [European Atherosclerosis Society, 2021].",
     "factors": [
       "LDL and VLDL levels",
       "Insulin resistance and diabetes",
@@ -414,6 +421,7 @@
     "extraSources": [],
     "highMeans": "A higher level usually means more protective HDL particles. It generally points to a more favourable heart picture.",
     "lowMeans": "A lower level may mean fewer or weaker protective particles. This can go with higher heart risk and is worth discussing with your doctor.",
+    "consequencesLow": "When this protein is low, your clean-up system has fewer working units, so less spare cholesterol gets cleared from artery walls [European Atherosclerosis Society, 2021].",
     "factors": [
       "Physical activity raises it",
       "Smoking lowers it",
@@ -498,6 +506,7 @@
     ],
     "highMeans": "A high level can reflect extra iron intake, less iron being used, or issues with how iron is stored and released. It is worth discussing with your doctor.",
     "lowMeans": "A low level may mean too little iron in your diet, poor absorption, or extra iron loss. It can go with low iron stores, so other iron tests help confirm.",
+    "consequencesLow": "When iron runs low, your body makes fewer healthy red cells, so blood carries less oxygen and you may feel tired [WHO, 2011].",
     "factors": [
       "Iron in your diet",
       "Vitamin C intake",
@@ -549,6 +558,7 @@
     ],
     "highMeans": "A high level can mean stored iron is high. It can also rise with inflammation, infection, or liver strain, so your doctor reads it in context.",
     "lowMeans": "A low level strongly suggests your iron stores are running down. People may notice tiredness, less stamina, or looking pale.",
+    "consequencesLow": "When stores run down, your body has less iron to make healthy red cells, so blood carries less oxygen and tiredness can follow [WHO, 2011].",
     "factors": [
       "Iron in your diet",
       "Ongoing blood loss",

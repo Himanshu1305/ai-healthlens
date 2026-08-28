@@ -34,6 +34,8 @@
     ],
     "highMeans": "A higher hs-CRP points to more inflammation in the body. Studies have linked this to a greater chance of heart problems over time. It is worth discussing with your doctor.",
     "lowMeans": "A lower hs-CRP is usually seen as a good sign. It is not something that needs concern.",
+    "consequencesHigh": "hs-CRP rises when there is low-grade inflammation in the walls of your blood vessels [AHA/CDC, 2003]. Higher long-term levels reflect more of that background inflammation.",
+    "consequencesLow": "A lower hs-CRP reflects less of this quiet background inflammation in your vessel walls [AHA/CDC, 2003].",
     "factors": [
       "A recent infection or illness can briefly raise hs-CRP",
       "Extra body weight and metabolic syndrome can keep levels higher",
@@ -86,6 +88,7 @@
     ],
     "highMeans": "A higher homocysteine has been linked to stiffer arteries and stress on vessel walls in studies. It is worth discussing with your doctor.",
     "lowMeans": "A lower homocysteine is usually seen as a good sign. It is not something that needs concern.",
+    "consequencesHigh": "Homocysteine at high levels can irritate the inner lining of blood vessels over time [European Heart Journal, 2005]. This is why sustained high levels are studied as a strain on vessel walls.",
     "factors": [
       "Low folate, vitamin B6, or vitamin B12 is the most common cause of a high level",
       "Reduced kidney (renal) clearance lets homocysteine build up",
@@ -451,6 +454,8 @@
     ],
     "highMeans": "A higher CRP means the body is mounting an inflammatory response. This can come from infection, autoimmune activity, injury, or other causes. It is worth discussing with your doctor.",
     "lowMeans": "A low or undetectable CRP suggests no major body-wide inflammation at the time of the test.",
+    "consequencesHigh": "The liver releases more CRP when your body signals inflammation, so a higher level reflects more of that ongoing response [AHA/CDC, 2003].",
+    "consequencesLow": "A low CRP reflects little of this inflammatory signalling in your body at the time of the test [AHA/CDC, 2003].",
     "factors": [
       "Bacterial infections usually raise CRP more than viral ones",
       "CRP rises within about 6 to 8 hours and peaks around a day or two",

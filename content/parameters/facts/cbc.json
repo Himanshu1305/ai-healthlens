@@ -33,6 +33,8 @@
     ],
     "highMeans": "A higher-than-usual level can happen if you are dehydrated or live at high altitude. Sometimes the bone marrow makes extra red cells. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual level often means your body has fewer or smaller red cells than normal. This is often why people feel tired or breathless on stairs. It can be linked to low iron or other nutrients.",
+    "consequencesHigh": "When haemoglobin runs high, your blood holds more red cells and flows more thickly, so your heart must push harder to move it [WHO, 2011].",
+    "consequencesLow": "When haemoglobin is low, your blood carries less oxygen to muscles and organs, which is often why people feel tired or breathless [WHO, 2011].",
     "factors": [
       "Iron intake",
       "Altitude of residence",
@@ -94,6 +96,8 @@
     ],
     "highMeans": "A higher-than-usual count can happen if you are dehydrated or live at high altitude. Your body may also be making extra red cells. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count may mean your body is making fewer red cells, losing them, or breaking them down faster. When it is low, that is often why people feel tired.",
+    "consequencesHigh": "With more red cells packed into the same blood, it flows more thickly and slowly, so your heart works harder to move it [WHO, 2011].",
+    "consequencesLow": "With fewer red cells, your blood carries less oxygen to your tissues, which is often why people feel tired or short of breath [WHO, 2011].",
     "factors": [
       "Altitude",
       "Hydration",
@@ -161,6 +165,7 @@
     ],
     "highMeans": "A higher-than-usual count often means your body is fighting an infection or inflammation. Stress can also raise it. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count may mean your body is making fewer immune cells or using them up. This can leave you more open to infection.",
+    "consequencesLow": "With fewer white cells on patrol, your body has less defence, so everyday germs can take hold more easily [British Journal of Haematology, 2017].",
     "factors": [
       "Sudden infection",
       "Medicines like steroids or chemotherapy",
@@ -228,6 +233,8 @@
     ],
     "highMeans": "A higher-than-usual count can follow an infection, low iron, or inflammation. It is often a short-term reaction. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count may mean platelets are being used up, broken down, or made in smaller numbers. Some infections like dengue can cause this. When platelets are low, you may bruise easily or notice cuts that are slow to stop bleeding.",
+    "consequencesHigh": "With more platelets in your blood, they can clump together more readily. So blood may clot more easily than it needs to [British Journal of Haematology, 2017].",
+    "consequencesLow": "With fewer platelets to seal small leaks, your blood clots more slowly. So minor knocks may bruise easily and cuts take longer to stop [British Journal of Haematology, 2017].",
     "factors": [
       "Viral infections such as dengue",
       "Nutrient shortages",
@@ -289,6 +296,8 @@
     "extraSources": [],
     "highMeans": "A higher-than-usual level can mean you are dehydrated or have more red cells than usual. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual level may point to anaemia, blood loss, or too much fluid in the body. When it is low, you may feel tired or short of breath.",
+    "consequencesHigh": "When red cells fill a larger share of your blood, it flows more thickly and slowly. So your heart works harder to push it around [British Journal of Haematology, 2017].",
+    "consequencesLow": "When red cells fill a smaller share of your blood, less oxygen reaches your tissues. This is often why people feel tired or short of breath [British Journal of Haematology, 2017].",
     "factors": [
       "Hydration",
       "Altitude",
@@ -786,6 +795,7 @@
     "extraSources": [],
     "highMeans": "A higher-than-usual count often means your body is fighting a bacterial infection. Stress or steroid medicines can also raise it. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count can leave you more open to bacterial infections. It is often linked to chemotherapy or certain medicines. It is worth discussing with your doctor.",
+    "consequencesLow": "With fewer neutrophils to swallow bacteria at the front line, your body has less protection. So even everyday germs can gain a foothold more easily [British Journal of Haematology, 2017].",
     "factors": [
       "Chemotherapy",
       "Bacterial infection",
@@ -821,6 +831,7 @@
     "extraSources": [],
     "highMeans": "A higher-than-usual count often means your body is fighting a viral infection. It can also be a normal immune reaction. It is worth discussing with your doctor.",
     "lowMeans": "A lower-than-usual count may point to lowered immunity, poor nutrition, or some long-term illnesses. It is worth discussing with your doctor.",
+    "consequencesLow": "With fewer lymphocytes, your body makes fewer antibodies and has weaker targeted defence, so holding off viruses is harder [British Journal of Haematology, 2017].",
     "factors": [
       "Viral infections",
       "Treatments that lower immunity",

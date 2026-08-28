@@ -32,6 +32,7 @@
     ],
     "highMeans": "A raised level can mean your liver is not clearing bilirubin well, or your body is breaking down red blood cells faster than usual. It is worth discussing with your doctor.",
     "lowMeans": "A very low level is usually not something to worry about.",
+    "consequencesHigh": "When bilirubin builds up in your blood, the extra yellow pigment can spread into your skin and eyes and tint them yellow [AASLD, 2023].",
     "factors": [
       "Red blood cell breakdown",
       "Liver processing",
@@ -353,6 +354,7 @@
     ],
     "highMeans": "A high level is most often just too little body fluid rather than a health problem.",
     "lowMeans": "A low level can mean your liver makes less albumin, you get too little protein in food, or your body loses protein. It is worth discussing with your doctor.",
+    "consequencesLow": "When albumin is low, less protein holds fluid inside your blood vessels, so fluid can leak into tissues and cause swelling [AASLD, 2023].",
     "factors": [
       "Protein in your diet",
       "How well your liver builds proteins",
@@ -501,6 +503,7 @@
     ],
     "highMeans": "A high level can mean your liver is clearing ammonia less well, or your body is breaking down more protein. It is worth discussing with your doctor.",
     "lowMeans": "A low level is usually not a concern.",
+    "consequencesHigh": "When the liver clears less ammonia, this waste builds up and can reach your brain, where over time it can cloud thinking [AASLD, 2022].",
     "factors": [
       "Protein in your diet",
       "Liver waste clearing",
@@ -544,6 +547,7 @@
     ],
     "highMeans": "A high level can mean your kidneys filter less well, or you have more muscle breakdown. It is worth discussing with your doctor.",
     "lowMeans": "A low level often reflects less muscle rather than any kidney problem.",
+    "consequencesHigh": "As your kidneys filter less, creatinine builds up in your blood because the kidneys clear less of it [KDIGO, 2024].",
     "factors": [
       "Muscle mass",
       "Meat in your diet (especially red meat before the test)",
@@ -640,6 +644,7 @@
     ],
     "highMeans": "A high level can mean your kidneys clear less uric acid, or you take in more purines, or more cells are breaking down. It is worth discussing with your doctor.",
     "lowMeans": "A very low level is uncommon and can go with certain enzyme differences.",
+    "consequencesHigh": "When uric acid builds up faster than your kidneys clear it, the excess can form sharp crystals. These may settle in a joint and cause pain and swelling [ACR, 2020].",
     "factors": [
       "Purine-rich foods (red meat, shellfish)",
       "Kidney clearing",

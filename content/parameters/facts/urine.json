@@ -65,6 +65,7 @@
     ],
     "highMeans": "A positive result means more protein than usual is passing through your kidney filter. This can go with kidney strain, high blood pressure, or other conditions worth discussing with your doctor.",
     "lowMeans": "A negative result is the usual normal finding. It suggests protein is not leaking into your urine in any meaningful amount.",
+    "consequencesHigh": "Protein in the urine reflects that your kidney's filter is letting protein slip through. This is an early sign the filter is under strain [KDIGO, 2013].",
     "factors": ["Recent hard exercise", "Fever or illness", "Long standing beforehand", "Very concentrated or dilute urine", "Some painkillers"],
     "indiaContext": ""
   },
@@ -223,6 +224,7 @@
     ],
     "highMeans": "A result above the normal range can be an early sign of change in your kidney filter. It often goes with long-standing high blood sugar or high blood pressure, and is worth discussing with your doctor.",
     "lowMeans": "A result within the normal range suggests albumin is not leaking into your urine at these low levels.",
+    "consequencesHigh": "Small amounts of albumin in the urine reflect that your kidney's filter is starting to let protein slip through. This is one of the earliest signs the filter is under strain [KDIGO, 2013].",
     "factors": ["Recent hard exercise", "Fever or a urine infection", "A poorly timed sample", "Blood pressure swings", "Menstrual blood"],
     "indiaContext": "India carries a heavy load of type 2 diabetes and high blood pressure. If you live with either, regular microalbumin checks are advised. They help keep an eye on your kidney health over time."
   },
@@ -247,6 +249,7 @@
     ],
     "highMeans": "A higher ratio can mean more albumin is passing through your kidney filter. This can go with strain from high blood sugar or blood pressure, and is worth discussing with your doctor.",
     "lowMeans": "A ratio in the normal range is reassuring. It suggests albumin is not leaking much compared with creatinine in your urine.",
+    "consequencesHigh": "A higher ratio reflects that your kidney's filter is letting more protein slip through relative to normal waste. This is a sign the filter is under strain [KDIGO, 2013].",
     "factors": ["Time of the sample", "Recent hard exercise", "Illness or fever", "Menstrual blood in the sample", "Low muscle mass"],
     "indiaContext": "Indian guidelines advise an ACR check at least once a year if you have diabetes or high blood pressure. A first morning sample is preferred for the most reliable result."
   },

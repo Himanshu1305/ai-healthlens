@@ -278,6 +278,7 @@
     },
     "extraSources": [],
     "highMeans": "A high result can link to a benign pituitary growth, some medicines, or an underactive thyroid. Everyday triggers like stress or recent feeding also raise it. Your doctor can help interpret it.",
+    "consequencesHigh": "When prolactin stays high, it turns down the brain signals that drive the ovaries and testes. Over time this can quiet periods and lower fertility [Endocrine Society, 2011].",
     "lowMeans": "A low result is usually not a concern. It may sometimes follow certain pituitary conditions and can be discussed with your doctor.",
     "factors": [
       "Time of day (highest during sleep)",
@@ -321,6 +322,8 @@
       }
     ],
     "highMeans": "A high result can link to overactive adrenal glands, physical or emotional stress, or steroids taken from an outside source. Your doctor can help interpret it.",
+    "consequencesHigh": "When cortisol stays high, the body keeps running its stress response. Over time this affects sleep, raises blood sugar, and changes how fat is stored [Endocrine Society, 2008].",
+    "consequencesLow": "When cortisol runs low, the body has less of the hormone it uses to keep blood sugar and blood pressure steady [Endocrine Society, 2016].",
     "lowMeans": "A low result can go with adrenal glands that make too little cortisol. It can also follow turned-down brain signals and is worth discussing with your doctor.",
     "factors": [
       "Time of day (note a morning or afternoon draw)",
@@ -512,6 +515,8 @@
     },
     "extraSources": [],
     "highMeans": "A high result means more sex hormones are held by this protein. That can leave a smaller usable share for your tissues, which your doctor can interpret.",
+    "consequencesHigh": "When SHBG runs high, it grips more testosterone and estradiol. This leaves a smaller free share for your tissues to use, even when the total looks normal [Endocrine Society, 2018].",
+    "consequencesLow": "When SHBG runs low, it holds less testosterone and estradiol. This leaves a larger free share reaching your tissues [Endocrine Society, 2018].",
     "lowMeans": "A low result leaves a larger usable share of sex hormones. It often goes with higher body weight, insulin resistance, or an underactive thyroid. This is worth discussing with your doctor.",
     "factors": [
       "Estrogen pills (raise it)",
@@ -585,6 +590,8 @@
     },
     "extraSources": [],
     "highMeans": "A high result can link to adrenal glands making extra salt-balancing hormone. This affects how the body holds sodium and releases potassium, which your doctor can interpret.",
+    "consequencesHigh": "When aldosterone runs high, the kidneys hold on to more sodium and let go of more potassium. This raises fluid volume and can push blood pressure up [Endocrine Society, 2016].",
+    "consequencesLow": "When aldosterone runs low, the kidneys keep less sodium and hold on to more potassium. This can lower fluid volume and blood pressure [Endocrine Society, 2016].",
     "lowMeans": "A low result can go with adrenal glands making too little of this hormone. This can shift your salt balance and is worth discussing with your doctor.",
     "factors": [
       "Body position at the draw (sitting up or lying down)",
@@ -742,6 +749,7 @@
       }
     ],
     "highMeans": "A high result can link to too much growth hormone and its effects on the body. Your doctor can help interpret it in your context.",
+    "consequencesHigh": "When IGF-1 stays high, it keeps signalling bone and soft tissue to grow. In adults, whose bones have set, this over time thickens hands, feet and features [Growth Hormone Research Society, 2018].",
     "lowMeans": "A low result can go with low growth hormone, poor nutrition, liver problems, or an underactive thyroid. This is worth discussing with your doctor.",
     "factors": [
       "Age (peaks in the teens, then falls)",
@@ -786,6 +794,7 @@
       }
     ],
     "highMeans": "A high result can link to overactive parathyroid glands, low vitamin D, or long-term kidney disease. Your doctor can help interpret it with your calcium.",
+    "consequencesHigh": "When PTH stays high, it keeps pulling calcium out of your bones into the blood. Over time this can weaken bone [Endocrine Society, 2022].",
     "lowMeans": "A low result with high calcium can mean the body senses enough calcium. A low result with low calcium can point to underactive glands. This is worth discussing with your doctor.",
     "factors": [
       "Blood calcium level (low calcium raises PTH)",
