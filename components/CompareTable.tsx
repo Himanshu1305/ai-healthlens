@@ -76,7 +76,15 @@ export function CompareTable({ comparison }: { comparison: Comparison }) {
                 key={col.id}
                 className="whitespace-nowrap px-3 py-2 font-medium text-ink tabular-nums"
               >
-                {col.label}
+                <span className="block">{col.label}</span>
+                {col.patientName && (
+                  <span
+                    className="block text-xs font-normal text-muted"
+                    data-testid="compare-patient-name"
+                  >
+                    {col.patientName}
+                  </span>
+                )}
               </th>
             ))}
           </tr>

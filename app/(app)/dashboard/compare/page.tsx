@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { decryptName } from "@/lib/profile/name";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { CompareTable } from "@/components/CompareTable";
@@ -33,7 +34,7 @@ export default async function ComparePage() {
   // Owner's completed reports only (RLS + explicit owner filter), newest first.
   const { data: reportRows } = await supabase
     .from("reports")
-    .select("id, report_date, created_at, status")
+    .select("id, report_date, created_at, status, patient_name")
     .eq("owner_id", user.id)
     .eq("status", "complete")
     .order("created_at", { ascending: false })
@@ -44,6 +45,7 @@ export default async function ComparePage() {
     report_date: string | null;
     created_at: string;
     status: string;
+    patient_name: string | null;
   }>;
 
   if (reports.length < 2) {
@@ -101,6 +103,8 @@ export default async function ComparePage() {
     id: r.id,
     report_date: r.report_date,
     created_at: r.created_at,
+    // Decrypted for display only — distinguishes different people's reports.
+    patientName: decryptName(r.patient_name) || null,
     params: paramsByReport.get(r.id) ?? [],
   }));
 

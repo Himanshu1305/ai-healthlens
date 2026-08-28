@@ -55,6 +55,12 @@ export interface DoctorSummaryData {
   labName: string | null;
   /** A family member's label, when the report is for one; else null. */
   personName: string | null;
+  /**
+   * The patient's name extracted FROM the report (Gemini vision / PDF text),
+   * decrypted for display. A doctor needs to know whose summary this is. Null
+   * when the report printed no readable name.
+   */
+  patientName: string | null;
   /** ALL parameters (Section 4). */
   params: DoctorSummaryParam[];
   /** Cross-report changes (Section 2); empty when there is no previous report. */
@@ -156,10 +162,14 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   const headerMeta = [
     dateLabel,
     data.labName ? `Lab: ${esc(data.labName)}` : "",
+    data.patientName ? `Patient: ${esc(data.patientName)}` : "",
     data.personName ? `Person: ${esc(data.personName)}` : "",
   ]
     .filter(Boolean)
     .join(" · ");
+  // Whose report this is — the extracted patient name is preferred, falling back
+  // to a family-member label.
+  const whose = data.patientName || data.personName;
 
   // Section 0 — the report-level reading (Phase 8.1). The most useful thing to
   // hand a doctor: what stands out, what is read together (cited), what is steady.
@@ -295,7 +305,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
 <body>
   <header>
     <div class="brand">${brand.name}</div>
-    <div class="meta">Doctor visit summary${data.personName ? ` · ${esc(data.personName)}` : ""}</div>
+    <div class="meta">Doctor visit summary${whose ? ` · ${esc(whose)}` : ""}</div>
     <div class="meta">${headerMeta}</div>
   </header>
 
@@ -345,6 +355,7 @@ export function buildDoctorSummaryData(input: {
   uploadDate: string;
   labName: string | null;
   personName: string | null;
+  patientName?: string | null;
   generatedOn: string;
 }): DoctorSummaryData {
   const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
@@ -376,6 +387,7 @@ export function buildDoctorSummaryData(input: {
     uploadDate: input.uploadDate,
     labName: input.labName,
     personName: input.personName,
+    patientName: input.patientName ?? null,
     generatedOn: input.generatedOn,
     summary: buildReportSummary(synthParams),
     params: input.params.map((p) => ({

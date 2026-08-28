@@ -17,8 +17,10 @@ describe("validateUpload — positive", () => {
     expect(validateUpload({ type: "image/jpeg", size: 1000 })).toEqual({ ok: true });
     expect(validateUpload({ type: "image/png", size: 1000 })).toEqual({ ok: true });
   });
-  it("accepts a file exactly at the 15MB boundary", () => {
-    expect(validateUpload({ type: "image/png", size: MAX_FILE_BYTES })).toEqual({ ok: true });
+  it("accepts a PDF exactly at the 15MB boundary", () => {
+    // The 15MB cap governs PDFs. Images are capped tighter (10MB, Phase 3.7) —
+    // covered by tests/camera-pipeline.test.ts.
+    expect(validateUpload({ type: "application/pdf", size: MAX_FILE_BYTES })).toEqual({ ok: true });
   });
 });
 
@@ -31,8 +33,8 @@ describe("validateUpload — negative/edge", () => {
       validateUpload({ type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", size: 100 }),
     ).toEqual({ ok: false, reason: "type" });
   });
-  it("rejects a file one byte over the limit", () => {
-    expect(validateUpload({ type: "image/png", size: MAX_FILE_BYTES + 1 })).toEqual({ ok: false, reason: "size" });
+  it("rejects a PDF one byte over the 15MB limit", () => {
+    expect(validateUpload({ type: "application/pdf", size: MAX_FILE_BYTES + 1 })).toEqual({ ok: false, reason: "size" });
   });
 });
 

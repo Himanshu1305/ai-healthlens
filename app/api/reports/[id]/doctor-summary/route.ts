@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { decryptName } from "@/lib/profile/name";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { effectivePlanLabel } from "@/lib/upload/gate";
 import { getUserPlan } from "@/lib/plans/current";
@@ -50,7 +51,7 @@ export async function GET(
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, report_date, created_at, lab_name, member_id, status")
+    .select("id, owner_id, report_date, created_at, lab_name, member_id, status, patient_name")
     .eq("id", id)
     .maybeSingle();
 
@@ -183,6 +184,8 @@ export async function GET(
     uploadDate: (report.created_at as string).slice(0, 10),
     labName: (report.lab_name as string | null) ?? null,
     personName,
+    // Whose report — decrypted for display only, NEVER sent to the AI.
+    patientName: decryptName((report as { patient_name: string | null }).patient_name),
     generatedOn: new Date().toISOString().slice(0, 10),
   });
 

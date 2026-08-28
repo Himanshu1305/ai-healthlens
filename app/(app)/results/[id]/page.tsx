@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
@@ -90,7 +91,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status, failure_stage")
+    .select("id, owner_id, status, failure_stage, patient_name")
     .eq("id", id)
     .maybeSingle();
 
@@ -300,9 +301,21 @@ export default async function ResultsPage({
     }
   }
 
+  // Whose report is this? Decrypted for DISPLAY ONLY — the name is never in any
+  // AI payload, log line or error (Phase 4.5). Null → render nothing (Phase 4.4).
+  const patientName = decryptName((rep as { patient_name: string | null }).patient_name);
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <h1 className="sr-only">Your report results</h1>
+      {patientName && (
+        <p
+          data-testid="patient-name"
+          className="font-serif text-lg font-semibold text-ink"
+        >
+          {t("reportFor", { name: patientName })}
+        </p>
+      )}
       <MedicalDisclaimer />
 
       <div className="mt-4">

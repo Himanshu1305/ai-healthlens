@@ -196,6 +196,7 @@
     "failedAnalysis": "We had trouble analyzing this report. Please try again."
   },
   "results": {
+    "reportFor": "Report for {name}",
     "summaryWithin": "{normal} of {total} results within range",
     "summaryAllWithin": "All {total} results within range",
     "summaryNoneComparable": "We couldn't compare your {total} results to a reference range",

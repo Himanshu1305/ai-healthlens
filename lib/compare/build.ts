@@ -30,6 +30,8 @@ export interface CompareReportInput {
   id: string;
   report_date: string | null;
   created_at: string;
+  /** Whose report (decrypted, display-only). Distinguishes family members' reports. */
+  patientName?: string | null;
   params: CompareParamInput[];
 }
 
@@ -61,6 +63,8 @@ export interface CompareColumn {
   id: string;
   label: string;
   isUpload: boolean;
+  /** Whose report — shown under the date to tell family members' reports apart. */
+  patientName?: string | null;
 }
 
 export interface Comparison {
@@ -158,7 +162,8 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
   const columns: CompareColumn[] = disambiguate(
     reports.map((r) => {
       const { label, isUpload } = columnLabel(r);
-      return { id: r.id, label, isUpload };
+      const name = (r.patientName ?? "").trim();
+      return { id: r.id, label, isUpload, patientName: name || null };
     }),
   );
 
