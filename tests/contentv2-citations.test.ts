@@ -15,8 +15,9 @@ const PLACEHOLDER = new Set(["", "tbd", "various", "guidelines", "n/a", "guideli
 const CITATION_BASELINE = 14; // Phase 0.3 recorded count
 
 /** Every structured Content-V2 CitationRef (food / group / compared-with). */
+type CiteRef = { body?: string; document?: string; year?: string; url?: string };
 function contentV2Cites() {
-  const out: Array<{ p: string; panels: string[]; label: string; ref: any }> = [];
+  const out: Array<{ p: string; panels: string[]; label: string; ref: CiteRef }> = [];
   for (const p of PARAMETER_PAGES) {
     const panels = p.panels as string[];
     if (p.foodSources?.indian)
