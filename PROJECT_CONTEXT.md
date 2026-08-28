@@ -727,6 +727,70 @@ _DB migration — free staging → paid production Supabase (2026-08-28):_
     changes the SENDER only — Supabase's own email TEMPLATES still supply content
     (branding them is separate, under Authentication → Email Templates).
 
+_Bug-fix session — auth/session, currency, units, summary, profile, schema (2026-08-28):_
+
+97. **THE SESSION BUG WAS COOKIE SCOPE, NOT REFRESH (most valuable lesson).**
+    Users signed in then appeared signed out later. Root cause: auth cookies were
+    HOST-ONLY (no `domain`), and `readmyreport.com` + `www.readmyreport.com` are
+    BOTH bound to the Worker with NO canonicalising redirect (verified live: both
+    200, no `Location`). A cookie set on one hostname is invisible on the other,
+    and because `NEXT_PUBLIC_APP_URL` is the apex, email/reset links land on the
+    apex while a visitor may be on `www` (or vice-versa) → signed out. Fix:
+    `lib/auth/cookie-domain.ts::cookieDomainForHost` returns `.readmyreport.com`
+    when the request host is under that registrable domain, `undefined` otherwise
+    (workers.dev is a public suffix a cookie CANNOT scope to; localhost stays
+    host-only). Applied in BOTH cookie writers — `lib/supabase/middleware.ts`
+    (refresh) and `lib/supabase/server.ts` (sign-in/up/callback/signout). Chosen
+    over a canonicalising redirect because it changes no URLs and is purely
+    additive (a wrong domain would REJECT the cookie and log everyone out — the
+    helper only ever scopes to a domain the host is actually under). When "signed
+    in but later signed out across an apex/www or multi-host setup," suspect
+    host-only cookie scope before session refresh.
+98. **`/auth/callback` is signup-confirmation-only, so a failed exchange is NOT an
+    error.** OAuth + magic-link were removed (decisions #13/#20), so the only thing
+    reaching the callback is the email confirmation link. Supabase has ALREADY
+    verified the email by the time it redirects to us, so a failed
+    `exchangeCodeForSession`/`verifyOtp` (link opened in a different browser
+    without the PKCE verifier, or clicked twice) means "confirmed — please sign
+    in," never "something went wrong signing in." `decideCallbackRedirect` takes a
+    `confirmationContext` flag and routes those to
+    `/login?message=email_confirmed` (a calm banner). The route now also handles
+    BOTH the `code` (PKCE) and `token_hash`+`type` (verifyOtp) shapes.
+99. **A still-processing report must render the PROCESSING screen WITHOUT the
+    ownership read.** The post-upload "We couldn't load this report" was the
+    results page enforcing ownership BEFORE checking status: the session cookie can
+    lag a beat behind a just-completed upload, `getUser()` returns null, and the
+    ownership check threw `forbidden`. `lib/results/access.ts::decideResultsView`
+    renders processing for any non-terminal report (it shows no private data, so it
+    needs no ownership), and gates ONLY terminal content. Real errors preserved:
+    missing → 404, failed → failure state, non-owner terminal → forbidden. The
+    post-upload `?processing=true` hint also covers a row that lags the redirect.
+100. **Currency: keep both in the DOM, show one, toggle is admin-only.** Session
+    B's caching design (both currencies static in the HTML so the page is
+    country-independent and cacheable — decision #81) is PRESERVED. The fix hid the
+    non-matching currency (`hidden` attribute → in HTML, out of visible text),
+    removed the "≈ other currency" line, and gated the switcher behind
+    admin/unlimited (`/api/pricing-context` now returns `canToggleCurrency` from
+    the plan, failing closed). A non-India visitor never sees INR.
+101. **The lab's PRINTED unit is authoritative on display; convert nothing
+    silently.** Platelet "1.61 Lakhs/cumm" rendered as "1.61 /µL" because
+    `build.ts` always showed the dictionary `canonical_unit` for a matched row
+    while the value stayed the printed value. Display now shows value+unit+range in
+    ONE scale — printed unless the reference range itself came from the canonical
+    dictionary. AND extraction was truncating: positional text reconstruction emits
+    "Lakhs/ cumm" (a space where `cumm` is a separate token) and `LINE_RE`'s unit
+    group stopped at the space, storing "Lakhs/" (the live DB held exactly "Lakhs/"
+    and "Millions/"). `LINE_RE` now allows space-separated continuation tokens and
+    `normalizeUnit()` collapses the whitespace around the slash back to
+    "Lakhs/cumm". Indian conventions handled: Lakhs/cumm, Millions/cumm, /cumm,
+    cells/cumm, thousands/cumm, and their space-split forms.
+102. **The summary leads with what's WRONG.** The results summary opened with the
+    within-range count; it now leads with "N of M results are outside your lab's
+    range," and borderline+critical fold into the above/below breakdown (the
+    founder's expectation), while the borderline distinction stays on the cards.
+    `computeSummary` derives above/below/outside; the accounting invariant asserts
+    outside + within + uncomparable == total AND above + below == outside.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1009,6 +1073,27 @@ _DB migration — free staging → paid production Supabase (2026-08-28):_
     Next.js tsconfig sets `jsx:"preserve"`, so vitest cannot import a `.tsx`
     component. Keep shared UI CONSTANTS in a pure `.ts` module that both the
     component and the test import; assert rendered HTML in Playwright, not vitest.
+42. **A host-only→domain cookie migration leaves BOTH cookies briefly.** After
+    scoping the session cookie to `.readmyreport.com`, a user's old host-only
+    cookie (same name, different scope) coexists with the new domain cookie until
+    it expires/is overwritten. This is inherent to the standard Supabase
+    multi-subdomain setup and self-heals on the next refresh; it is NOT a reason to
+    avoid the fix. Do NOT scope to a public suffix (`.workers.dev`) — the browser
+    rejects it, which WOULD log everyone out.
+43. **Adding a required field to a shared interface breaks only object LITERALS.**
+    Extending `Summary` with `above`/`below`/`outside` was safe because every
+    consumer builds it via `computeSummary`, not a literal — `tsc` confirmed. When
+    widening a shared type, grep for literal constructions first; computed builders
+    absorb the change for free.
+44. **A test fixture that sets `value ≠ canonical_value` for an UNMATCHED row is
+    unrealistic.** Unmatched rows never convert, so the two are equal in reality.
+    When a display-preference change (printed vs canonical) flips such a fixture's
+    expectation, fix the FIXTURE to be self-consistent — don't weaken the assertion.
+45. **`grep`/`Bash` from a temp dir can't resolve the repo's `node_modules`.** A
+    one-off `tsx`/`node` audit script that imports `@supabase/supabase-js` must
+    live inside the repo tree (or run with cwd = repo) or it throws
+    ERR_MODULE_NOT_FOUND. Write throwaway audit scripts under the project dir and
+    delete them after.
 
 ## Runbook
 

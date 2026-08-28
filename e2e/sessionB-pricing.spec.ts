@@ -35,10 +35,12 @@ test.describe("sessionB pricing page", () => {
       // ...and exactly the detected currency (USD by default on localhost — no
       // cf-ipcountry header), never INR. Both are in the DOM (cacheability) but
       // the INR amount is hidden (BUG 5: no visible "≈ other currency" line).
-      await expect(page.getByText(/\$7\.99/).first()).toBeVisible();
-      await expect(page.getByText(/₹299/)).toHaveCount(0);
-      // The INR amounts are present in the DOM but not visible.
+      await expect(page.getByTestId("amount-USD").first()).toBeVisible();
       await expect(page.getByTestId("amount-INR").first()).toBeHidden();
+      // Visible text (innerText excludes display:none) has USD, never INR.
+      const visibleText = await page.locator("body").innerText();
+      expect(visibleText).toContain("$7.99");
+      expect(visibleText).not.toContain("₹299");
 
       if (vp.width === 390) {
         const overflow = await page.evaluate(

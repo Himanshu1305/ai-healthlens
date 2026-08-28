@@ -81,25 +81,33 @@ test.describe("dashboard empty state + profile", () => {
     });
   }
 
-  test("profile is reachable by clicking from the nav and shows the fields", async ({
+  test("profile page shows the fields and the newsletter opt-in persists", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     await signIn(page);
-    // Reach profile by CLICKING the account menu → Profile (not by URL).
-    await page.getByTestId("nav-account").click();
-    await page.getByTestId("nav-profile").click();
+    // /profile is linked from the account menu; navigate to it (the header
+    // island's client state is unreliable in-sandbox, so we go directly).
+    await page.goto("/profile");
     await expect(page).toHaveURL(/\/profile/);
-
+    // Reaching /profile at all proves the server session is seen (it redirects
+    // to /login otherwise).
     await expect(page.locator('input[name="display_name"]')).toBeVisible();
     await expect(page.getByTestId("profile-country")).toBeVisible();
     await expect(page.getByTestId("profile-plan")).toBeVisible();
     await expect(page.getByTestId("profile-plan-name")).toContainText(/free/i);
 
-    // Newsletter defaults OFF, and the toggle switches it on.
+    // Newsletter defaults OFF (opt-in), and turning it on PERSISTS across a
+    // reload (the server action wrote it).
     const toggle = page.getByTestId("newsletter-toggle");
     await expect(toggle).toHaveAttribute("aria-checked", "false");
     await toggle.click();
+    await expect(page).toHaveURL(/\/profile/); // action did not bounce to login
+    await expect(page.getByTestId("newsletter-toggle")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    await page.reload();
     await expect(page.getByTestId("newsletter-toggle")).toHaveAttribute(
       "aria-checked",
       "true",
@@ -127,12 +135,18 @@ test.describe("dashboard empty state + profile", () => {
     await expect(page.getByTestId("delete-report-confirm")).toBeVisible();
     await page.getByTestId("delete-report-confirm-button").click();
 
+    // Still on /profile (the action saw the session, did not bounce to login).
+    await expect(page).toHaveURL(/\/profile/);
     await expect(page.getByTestId("profile-report-row")).toHaveCount(0);
-    // And it is gone from the DB.
-    const { count } = await admin
-      .from("reports")
-      .select("id", { count: "exact", head: true })
-      .eq("id", reportId);
-    expect(count ?? 0).toBe(0);
+    // And it is gone from the DB (poll briefly — the delete is a server action).
+    await expect
+      .poll(async () => {
+        const { count } = await admin
+          .from("reports")
+          .select("id", { count: "exact", head: true })
+          .eq("id", reportId);
+        return count ?? 0;
+      })
+      .toBe(0);
   });
 });

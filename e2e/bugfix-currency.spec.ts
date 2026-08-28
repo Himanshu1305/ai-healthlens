@@ -30,10 +30,13 @@ for (const vp of VIEWPORTS) {
 
       await page.goto("/pricing");
       // Client resolves currency from /api/pricing-context (cf-ipcountry=IN).
-      await expect(page.getByText(/₹299/).first()).toBeVisible();
-      // No USD in the VISIBLE text (the $ amount is hidden, not removed).
-      await expect(page.getByText(/\$7\.99/)).toHaveCount(0);
+      await expect(page.getByTestId("amount-INR").first()).toBeVisible();
+      // The USD amount is HIDDEN (in the DOM for cacheability, not visible).
       await expect(page.getByTestId("amount-USD").first()).toBeHidden();
+      // The VISIBLE text (innerText excludes display:none) has ₹, never $.
+      const visible = await page.locator("body").innerText();
+      expect(visible).toContain("₹299");
+      expect(visible).not.toContain("$7.99");
       // Both currencies remain in the DOM (cacheability).
       expect(await page.getByTestId("amount-INR").count()).toBeGreaterThan(0);
       expect(await page.getByTestId("amount-USD").count()).toBeGreaterThan(0);
@@ -61,9 +64,11 @@ for (const vp of VIEWPORTS) {
       });
       const page = await context.newPage();
       await page.goto("/pricing");
-      await expect(page.getByText(/\$7\.99/).first()).toBeVisible();
-      await expect(page.getByText(/₹299/)).toHaveCount(0);
+      await expect(page.getByTestId("amount-USD").first()).toBeVisible();
       await expect(page.getByTestId("amount-INR").first()).toBeHidden();
+      const visible = await page.locator("body").innerText();
+      expect(visible).toContain("$7.99");
+      expect(visible).not.toContain("₹299");
       await expect(page.getByTestId("currency-toggle")).toHaveCount(0);
       await context.close();
     });
