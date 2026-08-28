@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { setConsent, type ConsentPurpose } from "@/lib/consent/write";
-import { isDeleteConfirmed, deleteAccount } from "@/lib/settings/account";
+import { isDeleteConfirmed, deleteAccount, sendAccountDeletedEmail } from "@/lib/settings/account";
 import { hasEmailConsent, setReminderPreference } from "@/lib/engagement/preferences";
 import { setAiChatConsent } from "@/lib/ai/assistant-consent";
 import { encryptName } from "@/lib/profile/name";
@@ -106,6 +106,11 @@ export async function deleteAccountAction(
   if (!isDeleteConfirmed(confirm)) {
     return { error: "confirm" };
   }
+
+  // Confirm the deletion by email BEFORE erasing (Phase 7.3) — best-effort, and
+  // never allowed to block or reverse the deletion. Sent while we still hold the
+  // address; after the redirect nothing runs.
+  await sendAccountDeletedEmail(user.email ?? "");
 
   const service = createServiceClient();
   await deleteAccount(service, user.id);
