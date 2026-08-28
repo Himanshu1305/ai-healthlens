@@ -77,6 +77,10 @@ export async function recordConsents(
     return {
       user_id: userId,
       consent_version_id: v.id,
+      // Onboarding consents are the account holder's own (no family member). The
+      // unique index is (user_id, consent_version_id, member_id) NULLS NOT
+      // DISTINCT, so a null member keeps these idempotent exactly as before.
+      member_id: null,
       granted,
       granted_at: granted ? now : null,
       revoked_at: granted ? null : now,
@@ -85,7 +89,7 @@ export async function recordConsents(
 
   const { error: upErr } = await supabase
     .from("user_consents")
-    .upsert(rows, { onConflict: "user_id,consent_version_id" });
+    .upsert(rows, { onConflict: "user_id,consent_version_id,member_id" });
   if (upErr) throw upErr;
 
   return { written: rows.length };
@@ -118,11 +122,12 @@ export async function setConsent(
     {
       user_id: userId,
       consent_version_id: version.id,
+      member_id: null,
       granted,
       granted_at: granted ? now : null,
       revoked_at: granted ? null : now,
     },
-    { onConflict: "user_id,consent_version_id" },
+    { onConflict: "user_id,consent_version_id,member_id" },
   );
   if (upErr) throw upErr;
 }

@@ -5,6 +5,16 @@ import { useRouter } from "next/navigation";
 import { ShieldCheck, Check, TriangleAlert, FileUp, Camera } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { validateUpload } from "@/lib/upload/validation";
+import {
+  decideAttestation,
+  validateAttestation,
+} from "@/lib/consent/third-party";
+
+export interface UploadMember {
+  id: string;
+  label: string;
+  isMinor: boolean;
+}
 
 function formatBytes(bytes: number): string {
   if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)}MB`;
@@ -13,7 +23,7 @@ function formatBytes(bytes: number): string {
 
 type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | null;
 
-export function UploadForm() {
+export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
   const t = useTranslations("upload");
   const router = useRouter();
   const [tab, setTab] = useState<"file" | "camera">("file");
@@ -23,6 +33,28 @@ export function UploadForm() {
   const [submitting, setSubmitting] = useState(false);
   const fileInput = useRef<HTMLInputElement>(null);
   const cameraInput = useRef<HTMLInputElement>(null);
+
+  // Whose report is this? (Phase 5.1 — the attestation shows only for someone
+  // other than the account holder.)
+  const [forWhom, setForWhom] = useState<string>("self");
+  const [permission, setPermission] = useState(false);
+  const [minorGuardian, setMinorGuardian] = useState(false);
+  const [signature, setSignature] = useState("");
+
+  const selectedMember = members.find((m) => m.id === forWhom);
+  const isForSelf = forWhom === "self" || !selectedMember;
+  const req = decideAttestation({
+    isForSelf,
+    memberIsMinor: selectedMember?.isMinor ?? false,
+  });
+  const attestationOk = validateAttestation(
+    {
+      permissionGranted: permission,
+      minorGuardianConfirmed: minorGuardian,
+      signature,
+    },
+    req,
+  );
 
   async function onSelect(selected: File | null) {
     setErr(null);
@@ -45,15 +77,20 @@ export function UploadForm() {
 
   async function onSubmit() {
     if (!file || submitting) return;
+    if (req.required && !attestationOk) return; // guard (button is also disabled)
     setSubmitting(true);
     setErr(null);
     try {
       const body = new FormData();
       body.append("file", file);
+      if (!isForSelf && selectedMember) {
+        body.append("memberId", selectedMember.id);
+        body.append("permissionGranted", permission ? "true" : "false");
+        body.append("minorGuardian", minorGuardian ? "true" : "false");
+        body.append("signature", signature.trim());
+      }
       const res = await fetch("/api/reports", { method: "POST", body });
       if (res.status === 402) {
-        // Report-limit reached (a guest at the free limit, or a race). Show a
-        // calm message pointing to plans — never a generic failure.
         setErr("limit");
         setSubmitting(false);
         return;
@@ -84,8 +121,43 @@ export function UploadForm() {
               ? t("errorLimit")
               : "";
 
+  const submitDisabled =
+    !file || submitting || (req.required && !attestationOk);
+
   return (
     <div data-testid="upload-form">
+      {/* Whose report? Only shown when the account holder has family members. */}
+      {members.length > 0 && (
+        <div className="mb-4" data-testid="who-selector">
+          <label
+            htmlFor="upload-forwhom"
+            className="mb-1.5 block text-sm font-medium text-ink"
+          >
+            {t("whoseReport")}
+          </label>
+          <select
+            id="upload-forwhom"
+            value={forWhom}
+            onChange={(e) => {
+              setForWhom(e.target.value);
+              // Reset the attestation whenever the person changes — never carry a
+              // prior tick over to a different person.
+              setPermission(false);
+              setMinorGuardian(false);
+              setSignature("");
+            }}
+            className="min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
+          >
+            <option value="self">{t("forSelf")}</option>
+            {members.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
       {/* Tabs */}
       <div className="mb-4 flex gap-2 rounded-lg border border-hairline bg-surface p-1">
         <button
@@ -186,11 +258,7 @@ export function UploadForm() {
             <TriangleAlert className="size-4 shrink-0" aria-hidden />
             {errorMessage}
             {err === "upload" && (
-              <button
-                type="button"
-                onClick={onSubmit}
-                className="underline"
-              >
+              <button type="button" onClick={onSubmit} className="underline">
                 {t("retry")}
               </button>
             )}
@@ -203,12 +271,66 @@ export function UploadForm() {
         )}
       </div>
 
+      {/* Third-party attestation — shown only for someone other than the account
+          holder. Two SEPARATE checkboxes, NEITHER pre-ticked, plus a typed-name
+          signature. Copy is plain (S1–S8); the attestation exists to make the
+          person pause and think (T6). */}
+      {req.required && (
+        <div
+          data-testid="attestation"
+          className="mb-6 rounded-lg border border-status-warn/30 bg-status-warn/5 p-4"
+        >
+          <p className="font-medium text-ink">{t("attestTitle")}</p>
+
+          <label className="mt-3 flex min-h-11 items-start gap-3">
+            <input
+              type="checkbox"
+              data-testid="attest-permission"
+              checked={permission}
+              onChange={(e) => setPermission(e.target.checked)}
+              className="mt-0.5 size-5 shrink-0"
+            />
+            <span className="text-sm text-ink">{t("attestPermission")}</span>
+          </label>
+
+          {req.showMinorCheckbox && (
+            <label className="mt-2 flex min-h-11 items-start gap-3">
+              <input
+                type="checkbox"
+                data-testid="attest-minor"
+                checked={minorGuardian}
+                onChange={(e) => setMinorGuardian(e.target.checked)}
+                className="mt-0.5 size-5 shrink-0"
+              />
+              <span className="text-sm text-ink">{t("attestMinor")}</span>
+            </label>
+          )}
+
+          <label
+            htmlFor="attest-signature"
+            className="mt-3 block text-sm font-medium text-ink"
+          >
+            {t("attestSignatureLabel")}
+          </label>
+          <input
+            id="attest-signature"
+            type="text"
+            data-testid="attest-signature"
+            value={signature}
+            onChange={(e) => setSignature(e.target.value)}
+            placeholder={t("attestSignaturePlaceholder")}
+            autoComplete="off"
+            className="mt-1 min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
+          />
+        </div>
+      )}
+
       <button
         type="button"
         data-testid="upload-submit"
         onClick={onSubmit}
-        disabled={!file || submitting}
-        aria-disabled={!file || submitting}
+        disabled={submitDisabled}
+        aria-disabled={submitDisabled}
         className="w-full rounded-md bg-brand px-5 py-3 text-base font-medium text-brand-foreground hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {t("submit")}

@@ -177,7 +177,14 @@
     "errorHeic": "That looks like an iPhone HEIC photo. Please upload a JPEG or PNG, or take a screenshot of your report and upload that.",
     "errorUpload": "Upload failed — please try again.",
     "errorLimit": "You've reached your free report limit.",
-    "seePlans": "See plans"
+    "seePlans": "See plans",
+    "whoseReport": "Whose report is this?",
+    "forSelf": "Mine",
+    "attestTitle": "You're uploading someone else's report.",
+    "attestPermission": "I have this person's permission to upload and analyse their report.",
+    "attestMinor": "This person is under 18 and I am their parent or legal guardian.",
+    "attestSignatureLabel": "Type your full name to sign.",
+    "attestSignaturePlaceholder": "Your full name"
   },
   "processing": {
     "stage1": "Reading your report…",

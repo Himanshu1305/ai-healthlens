@@ -10,6 +10,11 @@ import {
   GUEST_UPLOAD_COOKIE,
   parseGuestCount,
 } from "@/lib/upload/gate";
+import {
+  decideAttestation,
+  validateAttestation,
+  recordThirdPartyConsent,
+} from "@/lib/consent/third-party";
 
 /** POST — create a report + upload the file to the intake bucket. */
 export async function POST(request: NextRequest) {
@@ -47,6 +52,43 @@ export async function POST(request: NextRequest) {
     // Privileged, server-side writes (anon reports have owner_id null, which RLS
     // would otherwise reject).
     const service = createServiceClient();
+
+    // --- Third-party upload (Phase 5). If the report is for a family member,
+    // verify the member belongs to this user and that the authorisation
+    // attestation is complete BEFORE we upload anything. Guests have no family,
+    // so a memberId from an anon request is ignored (treated as self).
+    const memberIdRaw = form.get("memberId");
+    const memberId: string | null =
+      ownerId && typeof memberIdRaw === "string" && memberIdRaw ? memberIdRaw : null;
+    if (memberId) {
+      const { data: member } = await service
+        .from("family_members")
+        .select("id, is_minor")
+        .eq("id", memberId)
+        .eq("owner_id", ownerId!)
+        .maybeSingle();
+      if (!member) {
+        return NextResponse.json({ error: "member_not_found" }, { status: 400 });
+      }
+      const req = decideAttestation({
+        isForSelf: false,
+        memberIsMinor: !!member.is_minor,
+      });
+      const ok = validateAttestation(
+        {
+          permissionGranted: form.get("permissionGranted") === "true",
+          minorGuardianConfirmed: form.get("minorGuardian") === "true",
+          signature: typeof form.get("signature") === "string" ? String(form.get("signature")) : "",
+        },
+        req,
+      );
+      if (!ok) {
+        return NextResponse.json(
+          { error: "attestation_required" },
+          { status: 400 },
+        );
+      }
+    }
 
     // --- Report-limit gate (Session B, Phase 2). ----------------------------
     // The free tier stores 2 reports EVER; "report 3 and beyond" is what Pro
@@ -106,7 +148,13 @@ export async function POST(request: NextRequest) {
     // the full pipeline. No self-call, no Cloudflare Queue.
     const { data: report, error: insErr } = await service
       .from("reports")
-      .insert({ id: reportId, owner_id: ownerId, report_type: "blood", status: "queued" })
+      .insert({
+        id: reportId,
+        owner_id: ownerId,
+        member_id: memberId,
+        report_type: "blood",
+        status: "queued",
+      })
       .select("id")
       .single();
 
@@ -118,6 +166,22 @@ export async function POST(request: NextRequest) {
         { error: "Could not create report" },
         { status: 500 },
       );
+    }
+
+    // Record the third-party authorisation consent now the report exists (per
+    // member, idempotent, with the typed signature + one audit entry). A failure
+    // here must not lose the already-created report.
+    if (memberId && ownerId) {
+      try {
+        await recordThirdPartyConsent(service, {
+          userId: ownerId,
+          memberId,
+          purpose: "third_party_upload",
+          signature: String(form.get("signature") ?? ""),
+        });
+      } catch (e) {
+        console.error("[api/reports] consent record failed:", (e as Error)?.message);
+      }
     }
 
     const created = NextResponse.json({ reportId: report.id }, { status: 201 });

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
-import { UploadForm } from "@/components/UploadForm";
+import { UploadForm, type UploadMember } from "@/components/UploadForm";
 import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
@@ -41,10 +41,30 @@ async function atReportLimit(): Promise<boolean> {
   return !canUploadReport(profile?.plan ?? "free", count ?? 0);
 }
 
+/** The account holder's family members, for the "whose report is this?" selector. */
+async function loadFamilyMembers(): Promise<UploadMember[]> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return [];
+  const { data } = await supabase
+    .from("family_members")
+    .select("id, label, is_minor")
+    .eq("owner_id", user.id)
+    .order("created_at", { ascending: true });
+  return (data ?? []).map((m) => ({
+    id: m.id as string,
+    label: (m.label as string) ?? "",
+    isMinor: !!m.is_minor,
+  }));
+}
+
 export default async function UploadPage() {
   const t = await getTranslations("upload");
   const g = await getTranslations("gating");
   const gated = await atReportLimit();
+  const members = gated ? [] : await loadFamilyMembers();
 
   return (
     <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
@@ -65,7 +85,7 @@ export default async function UploadPage() {
       ) : (
         <>
           <div className="mt-8">
-            <UploadForm />
+            <UploadForm members={members} />
           </div>
           <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
             Your name is removed before analysis and the original is deleted
