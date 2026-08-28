@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { Check } from "lucide-react";
 import { brand } from "@/lib/brand";
@@ -106,6 +107,11 @@ export default async function PricingPage() {
             </tbody>
           </table>
         </div>
+        <p className="mt-4 text-sm">
+          <Link href="/compare" className="text-brand hover:underline" data-testid="compare-page-link">
+            {t("fullComparisonLink")} →
+          </Link>
+        </p>
       </section>
 
       {/* Safety differentiator — plainly stated, and true. */}

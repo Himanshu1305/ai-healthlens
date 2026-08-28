@@ -27,6 +27,8 @@ describe("phase 7 — sitemap", () => {
     const expected =
       1 + // home
       2 + // how-it-works, privacy-first
+      1 + // glossary (Synthesis session)
+      1 + // compare (Synthesis session)
       2 + // pricing, security
       1 + // analyze (Day 8)
       1 + // upload

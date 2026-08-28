@@ -31,6 +31,7 @@ import {
   PRIVACY_FAQS,
 } from "@/content/privacy/privacy-first";
 import { GLOSSARY, GLOSSARY_PAGE, glossaryFaqs } from "@/content/glossary/data";
+import { COMPARE_PAGE, COMPARE_FAQS } from "@/content/compare/data";
 import {
   ALL_MECHANICS_PAGES,
   REPORT_MECHANICS_PAGES,
@@ -412,6 +413,33 @@ function pages(): SeoPage[] {
       primaryKeyword: GLOSSARY_PAGE.primaryKeyword,
       opening: GLOSSARY_PAGE.intro,
       keywordTokens: significantTokens(GLOSSARY_PAGE.primaryKeyword),
+    });
+  }
+
+  // Compare (Synthesis session): indexed marketing page — full checks (Article).
+  {
+    const url = `${BASE}/compare`;
+    out.push({
+      url,
+      kind: "compare",
+      h1: COMPARE_PAGE.h1,
+      titleTag: COMPARE_PAGE.title,
+      meta: COMPARE_PAGE.metaDescription,
+      faqQuestions: COMPARE_FAQS.map((f) => f.q),
+      citations: [],
+      internalLinks: 4, // related nav: pricing, privacy, parameters, how-it-works
+      lastReviewed: COMPARE_PAGE.lastReviewed,
+      jsonld: [
+        articleLd({ headline: COMPARE_PAGE.h1, description: COMPARE_PAGE.metaDescription, url }),
+        faqPage(COMPARE_FAQS),
+        bc([{ name: "Home", url: `${BASE}/` }, { name: "Compare plans", url }]),
+      ],
+      requireCitation: false,
+      requireLastReviewed: true,
+      requireMedicalWebPage: false,
+      primaryKeyword: COMPARE_PAGE.primaryKeyword,
+      opening: COMPARE_PAGE.intro,
+      keywordTokens: significantTokens(COMPARE_PAGE.primaryKeyword),
     });
   }
 
