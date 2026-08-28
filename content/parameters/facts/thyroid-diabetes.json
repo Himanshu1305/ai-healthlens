@@ -86,7 +86,8 @@
       "source": {
         "body": "ATA",
         "document": "American Thyroid Association Guidelines for the Treatment of Hypothyroidism (Thyroid)",
-        "year": "2014"
+        "year": "2014",
+        "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Total T3 counts all the T3 in your blood, including the part bound to carrier proteins. Free T3 counts only the small unbound part your body can actually use. The free measure is less swayed by protein changes [ATA, 2014]."
     }
@@ -139,7 +140,8 @@
       "source": {
         "body": "ATA",
         "document": "American Thyroid Association Guidelines for the Treatment of Hypothyroidism (Thyroid)",
-        "year": "2014"
+        "year": "2014",
+        "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Total T4 measures all the T4 in your blood, bound and unbound together. Free T4 measures only the unbound part that reaches your tissues. The free reading is the one less affected by protein changes [ATA, 2014]."
     }
@@ -186,7 +188,8 @@
       "source": {
         "body": "ATA",
         "document": "American Thyroid Association Guidelines for the Treatment of Hypothyroidism (Thyroid)",
-        "year": "2014"
+        "year": "2014",
+        "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Free T3 measures only the active, unbound hormone. Total T3 adds in the portion stuck to carrier proteins. Pregnancy or other protein shifts can raise the total while the free part stays steady [ATA, 2014]."
     }
@@ -239,7 +242,8 @@
       "source": {
         "body": "ATA",
         "document": "American Thyroid Association Guidelines for the Treatment of Hypothyroidism (Thyroid)",
-        "year": "2014"
+        "year": "2014",
+        "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Free T4 is the unbound hormone your body can use. Total T4 also counts the part carried by proteins. When carrier proteins rise, the total can look high while free T4 stays normal [ATA, 2014]."
     }
@@ -571,7 +575,9 @@
     "primarySource": {
       "body": "ADA",
       "detail": "Standards of Medical Care in Diabetes — Classification, Diagnosis, and Glycemic Targets",
-      "year": 2024
+      "year": 2024,
+      "document": "Standards of Medical Care in Diabetes — Classification, Diagnosis, and Glycemic Targets",
+      "url": "https://professional.diabetes.org/standards-of-care"
     },
     "extraSources": [
       {

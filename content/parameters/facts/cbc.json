@@ -22,13 +22,17 @@
     "primarySource": {
       "body": "ICMR-NIN",
       "detail": "Nutrient Requirements for Indians, Indian Council of Medical Research–National Institute of Nutrition",
-      "year": "2020"
+      "year": "2020",
+      "document": "Nutrient Requirements for Indians, Indian Council of Medical Research–National Institute of Nutrition",
+      "url": "https://www.nin.res.in/downloads.html"
     },
     "extraSources": [
       {
         "body": "WHO",
         "detail": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity, WHO/NMH/NHD/MNM/11.1",
-        "year": "2011"
+        "year": "2011",
+        "document": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity, WHO/NMH/NHD/MNM/11.1",
+        "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
       }
     ],
     "highMeans": "A higher-than-usual level can happen if you are dehydrated or live at high altitude. Sometimes the bone marrow makes extra red cells. It is worth discussing with your doctor.",
@@ -48,7 +52,8 @@
       "source": {
         "body": "WHO",
         "document": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity (WHO/NMH/NHD/MNM/11.1)",
-        "year": "2011"
+        "year": "2011",
+        "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
       },
       "difference": "Haemoglobin measures the oxygen-carrying protein in your blood. Haematocrit measures the proportion of your blood that is red cells. Doctors often read them side by side because they move together [WHO, 2011]."
     }
@@ -334,7 +339,8 @@
       "source": {
         "body": "WHO",
         "document": "Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity (WHO/NMH/NHD/MNM/11.1)",
-        "year": "2011"
+        "year": "2011",
+        "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
       },
       "difference": "Haematocrit is the share of your blood made up of red cells, given as a percentage. Haemoglobin is the amount of the oxygen-carrying protein, given as a concentration. The two usually rise and fall together [WHO, 2011]."
     }

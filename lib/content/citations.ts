@@ -112,13 +112,16 @@ export const BODY_DOMAINS: Record<string, string[]> = {
   "National Kidney Foundation": ["kidney"],
   "Endocrine Society": ["vitamins", "minerals", "hormones"],
   "Institute of Medicine": ["vitamins", "minerals"],
-  ICMR: ["vitamins", "iron", "diabetes", "minerals", "cbc"],
-  "ICMR-NIN": ["vitamins", "iron", "minerals"],
-  NIN: ["vitamins", "iron", "minerals"],
-  "USDA FoodData Central": ["vitamins", "iron", "minerals"],
-  USDA: ["vitamins", "iron", "minerals"],
-  EFSA: ["vitamins", "iron", "minerals"],
-  "European Food Safety Authority": ["vitamins", "iron", "minerals"],
+  ICMR: ["vitamins", "iron", "diabetes", "minerals", "cbc", "electrolytes"],
+  // Food-composition bodies tabulate the nutrient content of foods, which
+  // includes electrolytes (potassium, sodium) — so they legitimately cover the
+  // electrolytes panel for FOOD-source citations.
+  "ICMR-NIN": ["vitamins", "iron", "minerals", "electrolytes"],
+  NIN: ["vitamins", "iron", "minerals", "electrolytes"],
+  "USDA FoodData Central": ["vitamins", "iron", "minerals", "electrolytes"],
+  USDA: ["vitamins", "iron", "minerals", "electrolytes"],
+  EFSA: ["vitamins", "iron", "minerals", "electrolytes"],
+  "European Food Safety Authority": ["vitamins", "iron", "minerals", "electrolytes"],
   CLSI: [
     "cbc",
     "lipid",
@@ -138,6 +141,7 @@ export const BODY_DOMAINS: Record<string, string[]> = {
   AASLD: ["liver"],
   "American Association for the Study of Liver Diseases": ["liver"],
   "British Society for Haematology": ["cbc", "iron"],
+  "British Journal of Haematology": ["cbc", "iron"],
   ICSH: ["cbc"],
   FOGSI: ["pregnancy"],
   ACOG: ["pregnancy"],

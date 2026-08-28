@@ -21,13 +21,17 @@
     "primarySource": {
       "body": "ICMR",
       "detail": "ICMR-NIN Expert Group on Nutrient Requirements for Indians, Recommended Dietary Allowances and Estimated Average Requirements",
-      "year": 2020
+      "year": 2020,
+      "document": "ICMR-NIN Expert Group on Nutrient Requirements for Indians, Recommended Dietary Allowances and Estimated Average Requirements",
+      "url": "https://www.nin.res.in/downloads.html"
     },
     "extraSources": [
       {
         "body": "Endocrine Society",
         "detail": "Clinical Practice Guideline: Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
-        "year": 2011
+        "year": 2011,
+        "document": "Clinical Practice Guideline: Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
+        "url": "https://www.endocrine.org/clinical-practice-guidelines"
       }
     ],
     "highMeans": "A very high level usually comes from taking too much in supplements. It can raise the calcium in your blood, which is worth discussing with your doctor.",
@@ -50,7 +54,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -58,7 +63,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -113,7 +119,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -121,7 +128,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -169,7 +177,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -177,7 +186,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -226,7 +236,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -234,7 +245,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -289,7 +301,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -297,7 +310,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -347,7 +361,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -355,7 +370,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -404,7 +420,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -412,7 +429,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -461,7 +479,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -469,7 +488,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -518,7 +538,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -526,7 +547,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -573,7 +595,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -581,7 +604,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -637,7 +661,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -645,7 +670,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -733,7 +759,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -741,7 +768,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -796,7 +824,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -804,7 +833,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -853,7 +883,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -861,7 +892,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -909,7 +941,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -917,7 +950,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -965,7 +999,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -973,7 +1008,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -1062,7 +1098,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -1070,7 +1107,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }

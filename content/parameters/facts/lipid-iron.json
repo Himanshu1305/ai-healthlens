@@ -48,7 +48,8 @@
       "source": {
         "body": "NCEP ATP III",
         "document": "Third Report of the National Cholesterol Education Program (NCEP) Expert Panel (ATP III), Final Report",
-        "year": "2002"
+        "year": "2002",
+        "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/atp3xsum.pdf"
       },
       "difference": "LDL is one harmful cholesterol fraction. Non-HDL adds up every harmful fraction by subtracting the protective HDL from your total. Non-HDL can flag risk that LDL alone misses, especially when triglycerides run high [NCEP ATP III, 2002]."
     }
@@ -231,7 +232,8 @@
       "source": {
         "body": "NCEP ATP III",
         "document": "Third Report of the National Cholesterol Education Program (NCEP) Expert Panel (ATP III), Final Report",
-        "year": "2002"
+        "year": "2002",
+        "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/atp3xsum.pdf"
       },
       "difference": "Non-HDL cholesterol totals all the harmful fractions at once. LDL is just the single largest one. When triglycerides are high, non-HDL often reflects your risk better than LDL on its own [NCEP ATP III, 2002]."
     }
@@ -521,7 +523,8 @@
       "source": {
         "body": "WHO",
         "document": "WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations",
-        "year": "2020"
+        "year": "2020",
+        "url": "https://www.who.int/publications/i/item/9789240000124"
       },
       "difference": "Serum iron is the iron travelling in your blood at the moment. Ferritin is the iron kept in storage. Because serum iron changes hour to hour, doctors often read ferritin alongside it for the fuller picture [WHO, 2020]."
     },
@@ -531,7 +534,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -539,7 +543,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -571,7 +576,9 @@
       {
         "body": "British Society for Haematology",
         "detail": "BSH Guidelines for the Management of Iron Deficiency in Adults",
-        "year": "2021"
+        "year": "2021",
+        "document": "BSH Guidelines for the Management of Iron Deficiency in Adults",
+        "url": "https://b-s-h.org.uk/guidelines/"
       }
     ],
     "highMeans": "A high level can mean stored iron is high. It can also rise with inflammation, infection, or liver strain, so your doctor reads it in context.",
@@ -592,7 +599,8 @@
       "source": {
         "body": "WHO",
         "document": "WHO guideline on use of ferritin concentrations to assess iron status in individuals and populations",
-        "year": "2020"
+        "year": "2020",
+        "url": "https://www.who.int/publications/i/item/9789240000124"
       },
       "difference": "Ferritin shows the iron your body has in storage. Serum iron shows the iron moving in your blood right now, which swings with meals and the time of day. Ferritin gives the steadier picture of your reserves [WHO, 2020]."
     },
@@ -602,7 +610,8 @@
         "source": {
           "body": "ICMR-NIN",
           "document": "Indian Food Composition Tables (IFCT)",
-          "year": "2017"
+          "year": "2017",
+          "url": "https://www.nin.res.in/downloads.html"
         }
       },
       "international": {
@@ -610,7 +619,8 @@
         "source": {
           "body": "USDA FoodData Central",
           "document": "USDA FoodData Central (National Nutrient Database)",
-          "year": "2024"
+          "year": "2024",
+          "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
     }
@@ -661,7 +671,8 @@
       "source": {
         "body": "British Journal of Haematology",
         "document": "Guideline for the laboratory diagnosis of iron deficiency (British Society for Haematology)",
-        "year": "2021"
+        "year": "2021",
+        "url": "https://b-s-h.org.uk/guidelines/"
       },
       "difference": "TIBC measures your blood's total capacity to carry iron. Transferrin is the actual carrier protein behind that capacity. The two track each other closely and mean much the same thing [British Journal of Haematology, 2021]."
     }
@@ -793,7 +804,8 @@
       "source": {
         "body": "British Journal of Haematology",
         "document": "Guideline for the laboratory diagnosis of iron deficiency (British Society for Haematology)",
-        "year": "2021"
+        "year": "2021",
+        "url": "https://b-s-h.org.uk/guidelines/"
       },
       "difference": "Transferrin is the protein that carries iron in your blood. TIBC measures how much iron that protein could carry in total. They move together, so labs often report one or the other [British Journal of Haematology, 2021]."
     }
