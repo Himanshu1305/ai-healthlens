@@ -34,6 +34,17 @@ import {
 } from "@/lib/content/plain-language";
 import { QUESTION_GROUP_ORDER } from "@/lib/types";
 import { BANNED_DRUG_NAMES } from "@/lib/content/citations";
+import { GLOSSARY } from "@/content/glossary/data";
+import { COMBINATION_RULES } from "@/lib/questions/combinations";
+import {
+  buildSynthesisPartB,
+  type SynthParam,
+} from "@/lib/results/synthesis";
+import {
+  diagnosticInferenceViolations,
+  predictionViolations,
+  hasCitationMarker,
+} from "@/lib/content/synthesis-safety";
 
 // Day-5 ABSOLUTE CONTENT TRUTH RULES (T1–T6). A hit is a launch-blocking
 // failure. These govern every word of public copy. Grouped by rule for clarity.
@@ -684,6 +695,91 @@ function scanContentV2(): ContentV2Hit[] {
   return hits;
 }
 
+// --- Synthesis layer (Phase 0.4): the T2 line + glossary integrity. ----------
+// The report-level summary (Part A/B/C) and the glossary are held to the safety
+// standard BEFORE any of it is written, so a diagnostic phrasing fails the gate
+// rather than reaching a user. Covers:
+//   - no summary/synthesis field NAMES a condition as an inference from values
+//     (diagnosticInferenceViolations — "suggests/indicates/consistent with/
+//     points to/signs of" within a few words of a condition noun);
+//   - every cross-parameter (Part B) statement carries a citation;
+//   - no synthesis text predicts what will happen to the reader (T3);
+//   - every glossary entry has a plain definition + a unique anchor, makes no
+//     diagnosis/prediction, and carries a citation where it states a numeric fact.
+interface SynthHit {
+  where: string;
+  detail: string;
+}
+
+/** Params that fire exactly ONE rule (so the Part B cap never masks a rule). */
+function probeParamsForRule(rule: (typeof COMBINATION_RULES)[number]): SynthParam[] {
+  return rule.params.map((rp) => {
+    const flag =
+      rp.pattern === "low" ? "low" : rp.pattern === "normal" ? "normal" : "high";
+    return { canonical: rp.canonical, value: 1, unit: "u", flag, refLow: 0, refHigh: 2 };
+  });
+}
+
+function scanSynthesis(): SynthHit[] {
+  const hits: SynthHit[] = [];
+
+  // Part B statements — every combination rule must render a safe, cited clause.
+  // Probe each rule in isolation so the display cap (MAX_PART_B_STATEMENTS) can
+  // never mask a rule that fails to render.
+  for (const rule of COMBINATION_RULES) {
+    if (!rule.source?.body?.trim())
+      hits.push({ where: `combination:${rule.id}`, detail: "no citation body" });
+    if (!rule.groupLabel?.trim())
+      hits.push({ where: `combination:${rule.id}`, detail: "no groupLabel" });
+    if (!rule.readTogether?.trim())
+      hits.push({ where: `combination:${rule.id}`, detail: "no readTogether clause" });
+    const partB = buildSynthesisPartB(probeParamsForRule(rule));
+    const b = partB.find((x) => x.ruleId === rule.id);
+    if (!b) {
+      hits.push({ where: `combination:${rule.id}`, detail: "rule did not fire in the Part B probe" });
+      continue;
+    }
+    for (const v of diagnosticInferenceViolations(b.text))
+      hits.push({ where: `partB:${b.ruleId}`, detail: `names a condition as an inference (T2): "${v}"` });
+    for (const v of predictionViolations(b.text))
+      hits.push({ where: `partB:${b.ruleId}`, detail: `prediction phrasing (T3): "${v}"` });
+    if (!hasCitationMarker(b.text))
+      hits.push({ where: `partB:${b.ruleId}`, detail: "cross-parameter statement has no [citation] (T7)" });
+  }
+
+  // Glossary entries.
+  const seenAnchors = new Set<string>();
+  for (const e of GLOSSARY) {
+    const id = `glossary:${e.anchor}`;
+    if (!e.anchor?.trim()) hits.push({ where: id, detail: "empty anchor" });
+    if (seenAnchors.has(e.anchor))
+      hits.push({ where: id, detail: `duplicate anchor "${e.anchor}"` });
+    seenAnchors.add(e.anchor);
+    if (!e.term?.trim()) hits.push({ where: id, detail: "empty term" });
+    if (!e.question?.trim()) hits.push({ where: id, detail: "empty question (H2)" });
+    if (!e.definition?.trim()) {
+      hits.push({ where: id, detail: "empty definition" });
+      continue;
+    }
+    // S1–S8 on the definition prose.
+    for (const s of longSentences(e.definition))
+      hits.push({ where: id, detail: `definition sentence >${MAX_SENTENCE_WORDS} words: "${s.slice(0, 60)}…"` });
+    if (paragraphSentenceCount(e.definition) > MAX_PARAGRAPH_SENTENCES)
+      hits.push({ where: id, detail: `definition paragraph >${MAX_PARAGRAPH_SENTENCES} sentences` });
+    for (const j of unglossedJargon(e.definition))
+      hits.push({ where: id, detail: `definition unglossed jargon "${j}"` });
+    // No diagnosis/prediction framing.
+    for (const v of diagnosticInferenceViolations(e.definition))
+      hits.push({ where: id, detail: `names a condition as an inference (T2): "${v}"` });
+    for (const v of predictionViolations(e.definition))
+      hits.push({ where: id, detail: `prediction phrasing (T3): "${v}"` });
+    // A numeric factual claim requires a citation.
+    if (/\d/.test(e.definition) && !e.source?.body?.trim())
+      hits.push({ where: id, detail: "numeric factual claim with no citation source" });
+  }
+  return hits;
+}
+
 function main() {
   const rel = (f: string) => f.replace(REPO_ROOT + "/", "");
   const banned = scanBanned();
@@ -695,6 +791,7 @@ function main() {
   const repetition = scanRepetition();
   const pageDup = scanPageDuplication();
   const contentV2 = scanContentV2();
+  const synthesis = scanSynthesis();
 
   console.log("CONTENT GUARDRAILS");
   console.log("==================");
@@ -707,9 +804,10 @@ function main() {
   console.log(`repetition (inPlainWords vs first FAQ) hits: ${repetition.length}`);
   console.log(`page-duplication (lede vs sections) hits: ${pageDup.length}`);
   console.log(`content-v2 (purpose/consequences/food/citations) hits: ${contentV2.length}`);
+  console.log(`synthesis (T2 line / glossary integrity) hits: ${synthesis.length}`);
 
   const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
-  if (all.length || repetition.length || pageDup.length || contentV2.length) {
+  if (all.length || repetition.length || pageDup.length || contentV2.length || synthesis.length) {
     console.log("------------------");
     for (const h of all) console.log(`  ${rel(h.file)}:${h.line} — ${h.detail}`);
     for (const r of repetition) {
@@ -720,6 +818,7 @@ function main() {
     }
     for (const d of pageDup) console.log(`[PAGE-DUP] ${d.slug} ${d.detail}`);
     for (const c of contentV2) console.log(`[CONTENT-V2] ${c.slug} — ${c.detail}`);
+    for (const s of synthesis) console.log(`[SYNTHESIS] ${s.where} — ${s.detail}`);
     console.log("==================");
     console.log("RESULT: FAIL ❌");
     process.exitCode = 1;

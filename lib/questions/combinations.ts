@@ -27,6 +27,19 @@ export interface CombinationRule {
   params: RuleParam[];
   /** Builds the question, naming the user's real values (order matches params). */
   question: (vals: ComboValue[]) => string;
+  /**
+   * Phase 1 (report summary, Part B). A short, plain label for the pair/group as
+   * a doctor names it — e.g. "the lipid markers". Used to say WHAT is read
+   * together, never what the pattern MEANS (T2).
+   */
+  groupLabel: string;
+  /**
+   * Phase 1 (Part B). The clause explaining WHY the group is read together — a
+   * statement about what a doctor DOES, not a clinical interpretation. Kept free
+   * of any condition noun so it can never read as a diagnosis (T2). The citation
+   * for the pairing is `source` (already required on every rule).
+   */
+  readTogether: string;
   source: Source;
 }
 
@@ -41,6 +54,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([b12, mcv]) =>
       `My vitamin B12 is low at ${fmt(b12)} and my red cells are larger than usual (MCV ${fmt(mcv)}) — could these be linked, and what would you suggest?`,
+    groupLabel: "vitamin B12 and red-cell size",
+    readTogether: "because a doctor often checks them side by side",
     source: {
       body: "BSH",
       detail:
@@ -56,6 +71,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([fer, hb]) =>
       `My ferritin (iron stores) is low at ${fmt(fer)} and my haemoglobin is low at ${fmt(hb)} — is my low blood count due to low iron, and how should we approach it?`,
+    groupLabel: "iron stores and the blood count",
+    readTogether: "because a doctor commonly reviews them together",
     source: {
       body: "WHO",
       detail:
@@ -71,6 +88,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([tg, hdl]) =>
       `My triglycerides are high at ${fmt(tg)} and my good cholesterol (HDL) is low at ${fmt(hdl)} — together, what does this pattern mean for my heart risk?`,
+    groupLabel: "the lipid markers",
+    readTogether: "because the balance between them matters more than either number alone",
     source: {
       body: "NCEP ATP III",
       detail:
@@ -86,6 +105,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([alt, ggt]) =>
       `Both my liver enzymes ALT (${fmt(alt)}) and GGT (${fmt(ggt)}) are raised — what could be affecting my liver, and what would you check next?`,
+    groupLabel: "the liver enzymes",
+    readTogether: "because a doctor usually reads them as a group",
     source: {
       body: "ACG",
       detail:
@@ -101,6 +122,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([tsh, ft4]) =>
       `My TSH is high at ${fmt(tsh)} but my Free T4 is still in range at ${fmt(ft4)} — does this early thyroid pattern need treatment or just monitoring?`,
+    groupLabel: "the thyroid markers",
+    readTogether: "because a doctor interprets them together, not one at a time",
     source: {
       body: "ATA",
       detail:
@@ -116,6 +139,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([glu, a1c]) =>
       `My fasting sugar (${fmt(glu)}) and my HbA1c average (${fmt(a1c)}) are both high — what does this say about my blood-sugar control, and what happens next?`,
+    groupLabel: "the blood-sugar markers",
+    readTogether: "because one is a single-moment reading and the other is a longer average",
     source: {
       body: "ADA",
       detail: "American Diabetes Association, Standards of Care in Diabetes",
@@ -130,6 +155,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([vd, ca]) =>
       `My vitamin D is low at ${fmt(vd)} and my calcium is low at ${fmt(ca)} — could the low vitamin D be affecting my calcium, and how should we correct it?`,
+    groupLabel: "vitamin D and calcium",
+    readTogether: "because a doctor often looks at them together",
     source: {
       body: "Endocrine Society",
       detail:
@@ -145,6 +172,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
     ],
     question: ([cr, egfr]) =>
       `My creatinine is raised at ${fmt(cr)} and my eGFR (kidney filtering score) is low at ${fmt(egfr)} — what does this mean for my kidney health, and what should we do?`,
+    groupLabel: "the kidney markers",
+    readTogether: "because the eGFR score is calculated from the creatinine value",
     source: {
       body: "KDIGO",
       detail:
