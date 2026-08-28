@@ -101,6 +101,12 @@ export default async function ResultsPage({
   }
 
   const t = await getTranslations("results");
+  const tp = await getTranslations("parameters");
+  const directionLabels = {
+    higher_is_better: tp("directionHigher"),
+    lower_is_better: tp("directionLower"),
+    balance: tp("directionBalance"),
+  } as const;
 
   if (report.status === "failed") {
     // User-safe message derived from the failure stage (no internal errors).
@@ -414,7 +420,11 @@ export default async function ResultsPage({
                 {(line || url || direction) && (
                   <div className="flex flex-col gap-2">
                     {direction && (
-                      <DirectionChip direction={direction} className="self-start" />
+                      <DirectionChip
+                        direction={direction}
+                        labels={directionLabels}
+                        className="self-start"
+                      />
                     )}
                     {line && (
                       <p

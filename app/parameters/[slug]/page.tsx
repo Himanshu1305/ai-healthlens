@@ -184,7 +184,14 @@ export default async function ParameterPage({
       {/* Direction chip — always visible (never in an accordion), never red,
           never a substitute for the flag chip a result gets. */}
       <div className="mt-4" data-testid="direction">
-        <DirectionChip direction={p.direction} />
+        <DirectionChip
+          direction={p.direction}
+          labels={{
+            higher_is_better: t("directionHigher"),
+            lower_is_better: t("directionLower"),
+            balance: t("directionBalance"),
+          }}
+        />
         <p className="mt-2 text-sm leading-relaxed text-muted">
           {p.directionExplanation}
         </p>

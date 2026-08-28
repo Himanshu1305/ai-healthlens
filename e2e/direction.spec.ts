@@ -33,12 +33,14 @@ test.describe("day7 direction chip — parameter page", () => {
     });
   }
 
-  test("a balance parameter shows the 'Kept in balance' chip", async ({ page }) => {
+  test("a balance parameter shows the new best-within-range chip", async ({ page }) => {
     await page.goto("/parameters/sodium");
     const chip = page.getByTestId("direction-chip");
     await expect(chip).toBeVisible();
     await expect(chip).toHaveAttribute("data-direction", "balance");
-    await expect(chip).toContainText(/balance/i);
+    // Content V2 (Phase 1): the balance label is now self-explanatory.
+    await expect(chip).toContainText(/best within range, not higher or lower/i);
+    await expect(chip).not.toContainText(/kept in balance/i);
   });
 });
 

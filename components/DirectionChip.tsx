@@ -1,5 +1,8 @@
 import { TrendingUp, TrendingDown, Scale } from "lucide-react";
 import type { Direction } from "@/lib/types";
+import { DIRECTION_LABELS } from "@/lib/content/direction";
+
+export { DIRECTION_LABELS };
 
 /**
  * Day 7 direction chip. Colour + icon + text label — NEVER red (red is reserved
@@ -7,23 +10,17 @@ import type { Direction } from "@/lib/types";
  * educational context, not a verdict: a high HDL still shows whatever flag the
  * lab's range produces.
  */
-const MAP: Record<
-  Direction,
-  { Icon: typeof TrendingUp; label: string; cls: string }
-> = {
+const MAP: Record<Direction, { Icon: typeof TrendingUp; cls: string }> = {
   higher_is_better: {
     Icon: TrendingUp,
-    label: "Higher is generally better",
     cls: "border-brand/30 bg-brand/5 text-brand",
   },
   lower_is_better: {
     Icon: TrendingDown,
-    label: "Lower is generally better",
     cls: "border-brand/30 bg-brand/5 text-brand",
   },
   balance: {
     Icon: Scale,
-    label: "Kept in balance",
     cls: "border-hairline bg-surface text-muted",
   },
 };
@@ -31,12 +28,15 @@ const MAP: Record<
 export function DirectionChip({
   direction,
   className,
+  labels = DIRECTION_LABELS,
 }: {
   direction: Direction;
   className?: string;
+  labels?: Record<Direction, string>;
 }) {
   const c = MAP[direction] ?? MAP.balance;
   const Icon = c.Icon;
+  const label = labels[direction] ?? DIRECTION_LABELS[direction] ?? DIRECTION_LABELS.balance;
   return (
     <span
       data-testid="direction-chip"
@@ -44,7 +44,7 @@ export function DirectionChip({
       className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium ${c.cls} ${className ?? ""}`}
     >
       <Icon className="size-3.5 shrink-0" aria-hidden />
-      <span>{c.label}</span>
+      <span>{label}</span>
     </span>
   );
 }

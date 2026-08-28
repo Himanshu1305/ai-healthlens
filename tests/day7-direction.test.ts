@@ -59,10 +59,14 @@ describe("day7 direction — citation discipline (negative)", () => {
     const src = readFileSync(join(process.cwd(), "components/DirectionChip.tsx"), "utf8");
     expect(src).not.toMatch(/status-critical/);
     expect(src).not.toMatch(/\bred-\d|text-red|bg-red/);
-    // colour + icon + text label present for all three states
-    expect(src).toMatch(/Higher is generally better/);
-    expect(src).toMatch(/Lower is generally better/);
-    expect(src).toMatch(/Kept in balance/);
+    // colour + icon + text label present for all three states. Content V2
+    // (Phase 1): the founder-chosen labels now live in lib/content/direction.ts
+    // (a pure .ts module) so vitest can import them under jsx:"preserve".
+    const labels = readFileSync(join(process.cwd(), "lib/content/direction.ts"), "utf8");
+    expect(labels).toMatch(/Higher is generally better/);
+    expect(labels).toMatch(/Lower is generally better/);
+    expect(labels).toMatch(/Best within range, not higher or lower/);
+    expect(labels).not.toMatch(/Kept in balance/);
   });
 });
 
