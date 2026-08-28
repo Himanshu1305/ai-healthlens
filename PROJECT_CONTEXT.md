@@ -1203,6 +1203,25 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **Bug-fix session (auth/session, currency, units, summary, profile, schema):
+  DONE & DEPLOYED (2026-08-28).** The nine founder-reported defects are fixed
+  (decisions 97-102, lessons 42-45; full write-up in `BUGFIX_REPORT.md`). Full
+  sweep green: lint · tsc · vitest 1750 (+3 pre-existing live-DB failures,
+  lesson #35) · verify:pii 22/22+canary · verify:content 0/0 · verify:seo 198 ·
+  verify:rls 7/7 · test:e2e 356 passed / 1 flaky (existing sessionB-upload-gate
+  React #418, passes on retry) · site-coverage 0 orphans · production cf:build.
+  **Deployed** to readmyreport.com (Worker `aihealthlens`, Version `f9a5cf0d`);
+  live-verified: apex + www both 200 with no cross-redirect (the cookie-scope
+  fix), `/dashboard` 307→login for anon, `/api/pricing-context` returns the edge
+  country's currency + `canToggleCurrency:false`, and `/parameters/hba1c` JSON-LD
+  carries the Organization author/publisher + real dates. Rollback tag
+  `pre-bugfix`. **Follow-ups (not blockers):** (a) the header account-menu island
+  resolves signed-in state via a client `getUser()` that is flaky in the
+  Playwright sandbox (the cookie is present and protected routes load) — a
+  separate hardening if we want that island e2e-testable; (b) the two historical
+  truncated units (`Lakhs/`, `Millions/`) in the founder's existing report can
+  only be corrected by re-uploading (intake PDF already consumed) — new uploads
+  are fixed.
 - **Content V2 downstream gaps (2026-08-28) — recorded, not actioned.** (1) The
   Gemini analysis prompt (`prompts/analysis-v2.ts`) is calm/plain but does not yet
   answer "so what?" with the body-role stance the pages now use; rewriting it

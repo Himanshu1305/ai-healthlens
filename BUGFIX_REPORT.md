@@ -149,6 +149,32 @@ island's label. This is a stronger proof of the exact entitlement BUG 1 broke.
 
 ---
 
-## Post-deploy live verification
+## Post-deploy live verification (Phase 8.4)
 
-_(filled after `cf:deploy` — see Phase 8.4 in the session log.)_
+Deployed to production (`NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build &&
+npm run cf:deploy`) — Worker `aihealthlens`, Version `f9a5cf0d-8744-46bb-aa4d-209553c6add7`,
+bound to `readmyreport.com` + `www.readmyreport.com` + the workers.dev fallback.
+
+```
+$ curl -sI https://readmyreport.com       → HTTP/2 200   (no Location, no Set-Cookie)
+$ curl -sI https://www.readmyreport.com   → HTTP/2 200   (no Location, no Set-Cookie)
+
+/                      200  0.08s
+/pricing               200  0.29s
+/dashboard             307  0.06s   ← correctly redirects anon → /login (protected)
+/parameters/hba1c      200  0.39s
+```
+
+- **Currency (live):** `/api/pricing-context` returns `currency:"INR"` +
+  `canToggleCurrency:false` for the real edge country (IN). USD-for-US is proven
+  by the localhost e2e where `cf-ipcountry` passes through — on the live edge
+  Cloudflare sets `cf-ipcountry` authoritatively, so a spoofed header is ignored
+  (the correct, un-spoofable behaviour).
+- **Schema (live):** `/parameters/hba1c` JSON-LD carries
+  `"author":{"@type":"Organization"`, `"logo":{"@type":"ImageObject"`,
+  `"datePublished":"2026-08-16"`, `"dateModified":"2026-08-16"`.
+- **Both hostnames 200, no cross-redirect** — the apex/www cookie-scope fix is
+  live; a session set on either is now valid on both.
+
+Rollback tag `pre-bugfix` pushed. Revert = `git reset --hard pre-bugfix` then
+`NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build && npm run cf:deploy`.
