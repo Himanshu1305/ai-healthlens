@@ -278,50 +278,52 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
       {req.required && (
         <div
           data-testid="attestation"
-          className="mb-6 rounded-lg border border-status-warn/30 bg-status-warn/5 p-4"
+          className="mb-6 space-y-3 rounded-lg border border-status-warn/30 bg-status-warn/5 p-4"
         >
           <p className="font-medium text-ink">{t("attestTitle")}</p>
 
-          <label className="mt-3 flex min-h-11 items-start gap-3">
+          <label className="flex min-h-11 items-start gap-3">
             <input
               type="checkbox"
               data-testid="attest-permission"
               checked={permission}
               onChange={(e) => setPermission(e.target.checked)}
-              className="mt-0.5 size-5 shrink-0"
+              className="size-5 shrink-0 translate-y-0.5"
             />
             <span className="text-sm text-ink">{t("attestPermission")}</span>
           </label>
 
           {req.showMinorCheckbox && (
-            <label className="mt-2 flex min-h-11 items-start gap-3">
+            <label className="flex min-h-11 items-start gap-3">
               <input
                 type="checkbox"
                 data-testid="attest-minor"
                 checked={minorGuardian}
                 onChange={(e) => setMinorGuardian(e.target.checked)}
-                className="mt-0.5 size-5 shrink-0"
+                className="size-5 shrink-0 translate-y-0.5"
               />
               <span className="text-sm text-ink">{t("attestMinor")}</span>
             </label>
           )}
 
-          <label
-            htmlFor="attest-signature"
-            className="mt-3 block text-sm font-medium text-ink"
-          >
-            {t("attestSignatureLabel")}
-          </label>
-          <input
-            id="attest-signature"
-            type="text"
-            data-testid="attest-signature"
-            value={signature}
-            onChange={(e) => setSignature(e.target.value)}
-            placeholder={t("attestSignaturePlaceholder")}
-            autoComplete="off"
-            className="mt-1 min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
-          />
+          <div>
+            <label
+              htmlFor="attest-signature"
+              className="mb-1 block text-sm font-medium text-ink"
+            >
+              {t("attestSignatureLabel")}
+            </label>
+            <input
+              id="attest-signature"
+              type="text"
+              data-testid="attest-signature"
+              value={signature}
+              onChange={(e) => setSignature(e.target.value)}
+              placeholder={t("attestSignaturePlaceholder")}
+              autoComplete="off"
+              className="min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
+            />
+          </div>
         </div>
       )}
 

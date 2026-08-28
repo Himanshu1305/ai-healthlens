@@ -244,14 +244,14 @@ export function ProfileSections({
                     {/* A family member's report → authority attestation (Phase 6.2):
                         one checkbox (not pre-ticked) + a typed signature. */}
                     {r.memberLabel && (
-                      <div className="mb-3" data-testid="delete-attestation">
+                      <div className="mb-3 space-y-2" data-testid="delete-attestation">
                         <label className="flex min-h-11 items-start gap-2">
                           <input
                             type="checkbox"
                             data-testid="delete-attest-permission"
                             checked={delPermission}
                             onChange={(e) => setDelPermission(e.target.checked)}
-                            className="mt-0.5 size-5 shrink-0"
+                            className="size-5 shrink-0 translate-y-0.5"
                           />
                           <span className="text-sm text-ink">
                             {t("deleteAttestPermission")}
@@ -264,7 +264,7 @@ export function ProfileSections({
                           onChange={(e) => setDelSignature(e.target.value)}
                           placeholder={t("deleteAttestSignaturePlaceholder")}
                           autoComplete="off"
-                          className="mt-2 min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink"
+                          className="min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink"
                         />
                       </div>
                     )}
