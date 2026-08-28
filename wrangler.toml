@@ -32,7 +32,7 @@ enabled = true
 # Public (NEXT_PUBLIC_*) build/runtime vars. These are not secrets. In production
 # they don't come from .dev.vars, so they must be declared here.
 [vars]
-NEXT_PUBLIC_SUPABASE_URL = "https://cpgopirrlqivkbtyupkl.supabase.co"
+NEXT_PUBLIC_SUPABASE_URL = "https://ayoqespnnkoqkxdahihv.supabase.co"
 NEXT_PUBLIC_APP_URL = "https://readmyreport.com"
 # Day 8 publish gating: production excludes staging-only content (e.g. cancer
 # markers awaiting a qualified reviewer). Local dev uses `staging` (.dev.vars).

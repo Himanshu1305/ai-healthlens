@@ -1025,6 +1025,25 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **DB migration to paid project — `tests/batch2-phase1.test.ts` 3 live-DB
+  failures (2026-08-28).** File: `tests/batch2-phase1.test.ts`, the
+  `describe.runIf(hasDb)` "founder plan + constraint (live DB)" block. Exact
+  failures: (1) "founder profile row exists with plan 'unlimited'" — expected
+  `unlimited`, got null; (2) "widened constraint accepts 'admin' and 'unlimited'"
+  — `.single()` finds no row; (3) "invalid plan 'superadmin' is rejected" —
+  expected error, got null. **Root cause (not a code/schema defect):** the tests
+  hardcode the OLD project's founder id `9780446f-dc46-4345-886e-e0f11cf42eef` and
+  assert it exists with `plan='unlimited'`. The paid project `ayoqespnnkoqkxdahihv`
+  is a fresh start with **0 profiles** — that row does not exist by design (no data
+  copied). The pure-logic tests in the same file (constraint SQL lists
+  unlimited/admin; bypass logic) all PASS; `allow-admin-plan.sql` was applied and
+  `verify:rls` is 7/7. **Not attempted-fixed by weakening:** creating the founder
+  row now would break Phase 6.2's clean-signup email verification, and a `profiles`
+  row needs a matching `auth.users` id (which `createUser` generates fresh).
+  **Resolution:** after Phase 6.2/6.3 the founder re-registers (new id) and is
+  promoted to `unlimited`; then update `FOUNDER_ID` in the test to that new id and
+  the block goes green. Logged per the migration fix-and-retest protocol; migration
+  proceeded (data-ordering artifact, not a blocker).
 - **Session A — payments layer: BUILT & GATED (2026-08-27).** Migrations 0014–0016
   applied + live-verified; full sweep green (lint · tsc · vitest 1616 · verify:pii
   22/22+canary · verify:content 0/0 · verify:seo 198 · verify:rls 7/7 · Playwright
