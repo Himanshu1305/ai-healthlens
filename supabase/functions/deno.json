@@ -27,8 +27,11 @@
     "@/lib/ai/providers/openai": "../../lib/ai/providers/openai.ts",
     "@/lib/questions/generate": "../../lib/questions/generate.ts",
     "@/lib/questions/combinations": "../../lib/questions/combinations.ts",
+    "@/lib/results/synthesis": "../../lib/results/synthesis.ts",
     "@/lib/content/plain-language": "../../lib/content/plain-language.ts",
+    "@/lib/content/synthesis-safety": "../../lib/content/synthesis-safety.ts",
     "@/prompts/analysis-v2": "../../prompts/analysis-v2.ts",
+    "@/prompts/analysis-v3": "../../prompts/analysis-v3.ts",
     "@/content/parameters/directions": "../../content/parameters/directions.ts",
     "@/content/parameters/types": "../../content/parameters/types.ts"
   }

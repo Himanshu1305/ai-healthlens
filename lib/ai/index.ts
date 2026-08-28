@@ -15,7 +15,7 @@ import { routeModel, type ModelTier } from "@/lib/ai/router";
 import { callGeminiWithSystem } from "@/lib/ai/providers/gemini";
 import { callOpenAI } from "@/lib/ai/providers/openai";
 import {
-  validateAnalysisV2,
+  validateAnalysisV3,
   type ValidationResult,
 } from "@/lib/ai/validate";
 import {
@@ -23,9 +23,10 @@ import {
   ANALYSIS_PROMPT_VERSION,
   buildUserPrompt,
   type UserPromptParamV2,
-} from "@/prompts/analysis-v2";
+} from "@/prompts/analysis-v3";
 import { directionFor } from "@/content/parameters/directions";
 import { generateReportQuestions, type EngineParam } from "@/lib/questions/generate";
+import { buildReportSummary, type SynthParam } from "@/lib/results/synthesis";
 
 export interface AnalysisMeta {
   model_used: string;
@@ -150,6 +151,27 @@ export async function analyzeReport(
   const providedQuestionGroups = generateReportQuestions(engineParams);
   const providedQuestions = providedQuestionGroups.flatMap((g) => g.questions);
 
+  // Synthesis session: the deterministic report summary (Part A/B/C). The model
+  // may only REPHRASE Part A ("what stands out") into `reportSummary`; it may not
+  // change which parameters are named, add a number, or infer a condition.
+  const synthParams: SynthParam[] = engineParams.map((p) => ({
+    canonical: p.canonical,
+    value: p.value,
+    unit: p.unit,
+    flag: p.flag,
+    refLow: p.refLow,
+    refHigh: p.refHigh,
+  }));
+  const reportSummary = buildReportSummary(synthParams);
+  // Numbers permitted in reportSummary: those in the stand-out lines + every
+  // parameter value/range. A rephrase may use only these (anti-hallucination).
+  const allowedSummaryNumbers = [
+    ...reportSummary.partA.flatMap((s) => s.match(/\d+(?:\.\d+)?/g) ?? []),
+    ...promptParams.flatMap((p) =>
+      [p.value, p.refLow, p.refHigh].filter((n): n is number => n !== null).map(String),
+    ),
+  ];
+
   const userPrompt = buildUserPrompt({
     ageRange: sanitized.ageRange,
     sex: sanitized.sex,
@@ -157,6 +179,9 @@ export async function analyzeReport(
     region: region === "IN" ? "IN" : "GLOBAL",
     parameters: promptParams,
     providedQuestions: providedQuestionGroups,
+    standOut: reportSummary.partA,
+    readTogether: reportSummary.partB.map((b) => b.text),
+    steady: reportSummary.partC,
   });
 
   // 2. Route + call, escalating on model failure.
@@ -184,14 +209,15 @@ export async function analyzeReport(
   }
 
   // 3. Validate; one corrective retry on the SAME model before failing.
-  const v2Input = {
+  const v3Input = {
     expectedNames,
     expectUrgent,
     flagByName,
     directionByName,
     providedQuestions,
+    allowedSummaryNumbers,
   };
-  let result: ValidationResult = validateAnalysisV2(text, v2Input);
+  let result: ValidationResult = validateAnalysisV3(text, v3Input);
   if (!result.ok) {
     const corrective =
       userPrompt +
@@ -201,7 +227,7 @@ export async function analyzeReport(
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
-      result = validateAnalysisV2(text, v2Input);
+      result = validateAnalysisV3(text, v3Input);
     } catch (err) {
       console.warn(`[analyze] retry model call failed: ${(err as Error)?.message}`);
     }

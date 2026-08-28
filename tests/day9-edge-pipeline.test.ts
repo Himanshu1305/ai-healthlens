@@ -319,6 +319,7 @@ describe("day9 edge pipeline — negative", () => {
       return {
         text: JSON.stringify({
           summary: "Calm summary of your results here.",
+          reportSummary: "A calm reading of your report, in plain words.",
           urgentCare: false,
           parameters: names.map((n) => ({
             canonicalName: n,

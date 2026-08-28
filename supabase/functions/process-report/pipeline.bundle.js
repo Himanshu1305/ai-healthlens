@@ -305,17 +305,21 @@ function qualityFlags(rawValue, unit, range, confidence) {
   if (parseNumeric(rawValue) === null) flags.push("value_not_numeric");
   return flags;
 }
+function normalizeUnit(unit) {
+  return (unit ?? "").replace(/\s*\/\s*/g, "/").replace(/\s{2,}/g, " ").trim();
+}
 function buildRow(rawName, rawValue, unit, rangeStr, confidence, sourceLocation) {
   const range = parseRange(rangeStr);
+  const cleanUnit = normalizeUnit(unit);
   return {
     rawName: rawName.trim(),
     rawValue: (rawValue ?? "").trim(),
-    unit: (unit ?? "").trim(),
+    unit: cleanUnit,
     printedRangeLow: range.low,
     printedRangeHigh: range.high,
     confidence: Number.isFinite(confidence) ? confidence : 0,
     sourceLocation,
-    qualityFlags: qualityFlags((rawValue ?? "").trim(), (unit ?? "").trim(), range, confidence)
+    qualityFlags: qualityFlags((rawValue ?? "").trim(), cleanUnit, range, confidence)
   };
 }
 function extractFromTables(ocr) {
@@ -360,7 +364,7 @@ function extractFromFormFields(ocr) {
   }
   return rows;
 }
-var LINE_RE = /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%/]+)?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
+var LINE_RE = /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*((?:[A-Za-zµ%/][A-Za-zµ%/.]*)(?:\s+[A-Za-zµ%/][A-Za-zµ%/.]*){0,2})?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
 function extractFromRawText(ocr) {
   const rows = [];
   const lines = (ocr.rawText ?? "").split(/\r?\n/);
@@ -1047,6 +1051,110 @@ function questionViolations(q) {
   return errs;
 }
 
+// lib/content/synthesis-safety.ts
+var CONDITION_NOUNS = [
+  "metabolic syndrome",
+  "insulin resistance",
+  "insulin-resistance",
+  "prediabetes",
+  "pre-diabetes",
+  "diabetes",
+  "diabetic",
+  "hypertension",
+  "hypertensive",
+  "an?emia",
+  "an?aemia",
+  "an?emic",
+  "hypothyroidism",
+  "hyperthyroidism",
+  "thyroid disorder",
+  "thyroid disease",
+  "subclinical hypothyroidism",
+  "kidney disease",
+  "chronic kidney disease",
+  "renal failure",
+  "liver disease",
+  "fatty liver",
+  "hepatitis",
+  "cirrhosis",
+  "heart disease",
+  "cardiovascular disease",
+  "coronary artery disease",
+  "atherosclerosis",
+  "dyslipidaemia",
+  "dyslipidemia",
+  "osteoporosis",
+  "cancer",
+  "malignancy",
+  "infection"
+];
+var INFERENCE_PHRASES = [
+  "suggest",
+  "suggests",
+  "suggesting",
+  "suggestive of",
+  "indicate",
+  "indicates",
+  "indicating",
+  "indicative of",
+  "consistent with",
+  "point to",
+  "points to",
+  "pointing to",
+  "signs of",
+  "sign of",
+  "evidence of",
+  "diagnostic of",
+  "characteristic of",
+  "typical of",
+  "hallmark of",
+  "in keeping with",
+  "may indicate",
+  "could indicate",
+  "may mean you have",
+  "means you have",
+  "a marker of"
+];
+var PREDICTION_PHRASES = [
+  "will develop",
+  "will cause",
+  "will get",
+  "you will get",
+  "will lead to",
+  "you will have",
+  "you will suffer",
+  "is going to",
+  "are going to",
+  "guaranteed to",
+  "inevitably",
+  "over time you will"
+];
+var WORD = "[A-Za-z][A-Za-z'-]*";
+var CONDITION_ALT = CONDITION_NOUNS.join("|");
+var INFERENCE_ALT = INFERENCE_PHRASES.map((p) => p.replace(/\s+/g, "\\s+")).join("|");
+var WINDOW_WORDS = 6;
+var INFERENCE_CONDITION_RE = new RegExp(
+  `\\b(?:${INFERENCE_ALT})\\b(?:\\s+${WORD}){0,${WINDOW_WORDS}}\\s+(?:a|an|the|early|likely|possible|probable|some)?\\s*\\b(?:${CONDITION_ALT})\\b`,
+  "gi"
+);
+function diagnosticInferenceViolations(text) {
+  const t = text ?? "";
+  if (!t.trim()) return [];
+  const out = [];
+  INFERENCE_CONDITION_RE.lastIndex = 0;
+  let m;
+  while ((m = INFERENCE_CONDITION_RE.exec(t)) !== null) {
+    out.push(m[0].replace(/\s+/g, " ").trim());
+    if (m.index === INFERENCE_CONDITION_RE.lastIndex) INFERENCE_CONDITION_RE.lastIndex++;
+  }
+  return out;
+}
+function predictionViolations(text) {
+  const t = (text ?? "").toLowerCase();
+  if (!t.trim()) return [];
+  return PREDICTION_PHRASES.filter((p) => t.includes(p));
+}
+
 // lib/ai/validate.ts
 var DISEASE = "(diabetes|prediabetes|hypertension|cancer|tumou?r|anaemia|anemia|thyroid disorder|hypothyroidism|hyperthyroidism|kidney disease|liver disease|heart disease|cardiovascular disease|stroke|infection|deficiency disease)";
 var DIAGNOSIS_PATTERNS = [
@@ -1183,12 +1291,41 @@ function validateAnalysisV2(parsed, input) {
     }
   };
 }
+function validateAnalysisV3(parsed, input) {
+  const obj = typeof parsed === "string" ? parseModelJson(parsed) : parsed;
+  const base = validateAnalysisV2(obj, input);
+  if (!base.ok) return base;
+  const rsRaw = obj && typeof obj === "object" ? obj.reportSummary : void 0;
+  const reportSummary = typeof rsRaw === "string" ? rsRaw : "";
+  if (!reportSummary.trim()) return { ok: false, reason: "missing_reportSummary" };
+  const prose = [base.output.summary, reportSummary];
+  for (const p of base.output.parameters)
+    prose.push(p.inPlainWords ?? "", p.whatItMeasures ?? "", p.whatYourValueMeans ?? "");
+  for (const g of base.output.questionGroups ?? []) prose.push(...g.questions);
+  for (const t of prose) {
+    if (diagnosticInferenceViolations(t).length) return { ok: false, reason: "banned_synthesis" };
+    if (predictionViolations(t).length) return { ok: false, reason: "banned_prediction" };
+  }
+  if (longSentences(reportSummary).length) return { ok: false, reason: "sentence_too_long" };
+  const allowed = new Set(input.allowedSummaryNumbers);
+  for (const num2 of numbersIn(reportSummary, input.expectedNames))
+    if (!allowed.has(num2)) return { ok: false, reason: "invented_number" };
+  return { ok: true, output: { ...base.output, reportSummary } };
+}
 
-// prompts/analysis-v2.ts
-var ANALYSIS_PROMPT_VERSION = "v2";
+// prompts/analysis-v3.ts
+var ANALYSIS_PROMPT_VERSION = "v3";
 var ANALYSIS_SYSTEM_PROMPT = `You are a health information assistant helping people understand their lab
 report results. You write clear, calm, plain-language explanations that help
 people prepare better questions for their doctor.
+
+WRITING STANCE (Content V2):
+- Write as if answering ONE specific person who has just read their own result
+  and is confused. Address them directly and warmly.
+- Warmth is not softness. Never write "don't worry", never offer false
+  reassurance, never use exclamation marks. Calm, honest, plain.
+- Say what a level DOES in the body, in everyday words \u2014 not what it will do to
+  the reader.
 
 PLAIN-LANGUAGE STANDARD (follow every rule):
 - One idea per sentence. Keep every sentence to 25 words or fewer.
@@ -1209,12 +1346,22 @@ WHAT YOU DO:
   lower_is_better / balance) as educational context \u2014 but NEVER let direction
   override the flag. A very high "good" value still shows whatever flag the
   lab's range produced.
+- Write "reportSummary": a warm 2\u20134 sentence opening that rephrases the provided
+  "WHAT STANDS OUT" lines. Name the SAME values, in the SAME order. Use only
+  numbers that already appear in those lines.
 
-WHAT YOU NEVER DO:
+THE LINE YOU NEVER CROSS (synthesis is not diagnosis):
+- You may say WHICH values are outside the range and that a doctor reads certain
+  markers together. You may NEVER say what a pattern MEANS clinically.
+- Never name a condition as an inference from values: no "suggests metabolic
+  syndrome", "consistent with insulin resistance", "points to hypothyroidism",
+  "signs of anaemia".
 - Never diagnose a condition or say "you have [disease]".
+- Never predict what will happen to the reader.
 - Never recommend a medication, supplement, dose, or treatment.
 - Never invent a reference range or a number \u2014 you receive them as input.
-- Never contradict the flag (high/low/normal) computed from the reference range.
+- The provided selections \u2014 which parameters, which pairings, which order \u2014 are
+  fixed. You may only rephrase them; never alter, add to, or drop one.
 
 DOCTOR QUESTIONS: You are given a set of grouped, ready-made questions built
 deterministically from the person's real numbers. Reuse them, grouped as given.
@@ -1226,6 +1373,7 @@ OUTPUT: Respond ONLY with valid JSON matching this exact schema (no markdown, no
 code fences, no commentary):
 {
   "summary": "string \u2014 2-3 calm sentences",
+  "reportSummary": "string \u2014 the warm 2-4 sentence opening rephrasing WHAT STANDS OUT",
   "urgentCare": boolean,
   "parameters": [
     {
@@ -1263,6 +1411,8 @@ function buildUserPrompt(p) {
     (g) => `[${g.group}]
 ` + g.questions.map((q) => `  - ${q}`).join("\n")
   ).join("\n") : "(none)";
+  const standOutBlock = p.standOut.length ? p.standOut.map((s) => `  - ${s}`).join("\n") : "  (nothing is outside the range)";
+  const readTogetherBlock = p.readTogether.length ? p.readTogether.map((s) => `  - ${s}`).join("\n") : "  (none)";
   return `Person context (de-identified \u2014 no name, no date of birth):
 - Age range: ${p.ageRange}
 - Sex: ${p.sex}
@@ -1272,6 +1422,16 @@ function buildUserPrompt(p) {
 Measured parameters (${p.parameters.length}):
 ${lines.join("\n") || "(none)"}
 
+WHAT STANDS OUT (rephrase THESE into reportSummary \u2014 same values, same order,
+same numbers; do not add or drop one):
+${standOutBlock}
+
+WHAT IS READ TOGETHER (already written and cited \u2014 for your context only, do NOT
+restate in reportSummary):
+${readTogetherBlock}
+
+WHAT IS STEADY (for context): ${p.steady || "(nothing within range)"}
+
 ${dietary}
 
 Ready-made grouped questions (reuse these; rephrase only, never add a number):
@@ -1279,7 +1439,8 @@ ${providedBlock}
 
 Respond ONLY with the JSON object described in your instructions. Use exactly
 these canonicalName values and no others: ${names}. Echo each parameter's
-direction exactly as given above. Keep the questionGroups grouped as provided.`;
+direction exactly as given above. Keep the questionGroups grouped as provided.
+Write reportSummary by rephrasing only the WHAT STANDS OUT lines.`;
 }
 
 // content/parameters/directions.ts
@@ -1404,6 +1565,8 @@ var COMBINATION_RULES = [
       { canonical: "MCV", pattern: "high" }
     ],
     question: ([b12, mcv]) => `My vitamin B12 is low at ${fmt(b12)} and my red cells are larger than usual (MCV ${fmt(mcv)}) \u2014 could these be linked, and what would you suggest?`,
+    groupLabel: "vitamin B12 and red-cell size",
+    readTogether: "because a doctor often checks them side by side",
     source: {
       body: "BSH",
       detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
@@ -1417,6 +1580,8 @@ var COMBINATION_RULES = [
       { canonical: "Hemoglobin", pattern: "low" }
     ],
     question: ([fer, hb]) => `My ferritin (iron stores) is low at ${fmt(fer)} and my haemoglobin is low at ${fmt(hb)} \u2014 is my low blood count due to low iron, and how should we approach it?`,
+    groupLabel: "iron stores and the blood count",
+    readTogether: "because a doctor commonly reviews them together",
     source: {
       body: "WHO",
       detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
@@ -1430,6 +1595,8 @@ var COMBINATION_RULES = [
       { canonical: "HDL Cholesterol", pattern: "low" }
     ],
     question: ([tg, hdl]) => `My triglycerides are high at ${fmt(tg)} and my good cholesterol (HDL) is low at ${fmt(hdl)} \u2014 together, what does this pattern mean for my heart risk?`,
+    groupLabel: "the lipid markers",
+    readTogether: "because the balance between them matters more than either number alone",
     source: {
       body: "NCEP ATP III",
       detail: "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
@@ -1443,6 +1610,8 @@ var COMBINATION_RULES = [
       { canonical: "GGT", pattern: "high" }
     ],
     question: ([alt, ggt]) => `Both my liver enzymes ALT (${fmt(alt)}) and GGT (${fmt(ggt)}) are raised \u2014 what could be affecting my liver, and what would you check next?`,
+    groupLabel: "the liver enzymes",
+    readTogether: "because a doctor usually reads them as a group",
     source: {
       body: "ACG",
       detail: "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
@@ -1456,6 +1625,8 @@ var COMBINATION_RULES = [
       { canonical: "Free T4 (FT4)", pattern: "normal" }
     ],
     question: ([tsh, ft4]) => `My TSH is high at ${fmt(tsh)} but my Free T4 is still in range at ${fmt(ft4)} \u2014 does this early thyroid pattern need treatment or just monitoring?`,
+    groupLabel: "the thyroid markers",
+    readTogether: "because a doctor interprets them together, not one at a time",
     source: {
       body: "ATA",
       detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
@@ -1469,6 +1640,8 @@ var COMBINATION_RULES = [
       { canonical: "HbA1c", pattern: "high" }
     ],
     question: ([glu, a1c]) => `My fasting sugar (${fmt(glu)}) and my HbA1c average (${fmt(a1c)}) are both high \u2014 what does this say about my blood-sugar control, and what happens next?`,
+    groupLabel: "the blood-sugar markers",
+    readTogether: "because one is a single-moment reading and the other is a longer average",
     source: {
       body: "ADA",
       detail: "American Diabetes Association, Standards of Care in Diabetes",
@@ -1482,6 +1655,8 @@ var COMBINATION_RULES = [
       { canonical: "Calcium", pattern: "low" }
     ],
     question: ([vd, ca]) => `My vitamin D is low at ${fmt(vd)} and my calcium is low at ${fmt(ca)} \u2014 could the low vitamin D be affecting my calcium, and how should we correct it?`,
+    groupLabel: "vitamin D and calcium",
+    readTogether: "because a doctor often looks at them together",
     source: {
       body: "Endocrine Society",
       detail: "Endocrine Society, Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
@@ -1495,6 +1670,8 @@ var COMBINATION_RULES = [
       { canonical: "eGFR", pattern: "low" }
     ],
     question: ([cr, egfr]) => `My creatinine is raised at ${fmt(cr)} and my eGFR (kidney filtering score) is low at ${fmt(egfr)} \u2014 what does this mean for my kidney health, and what should we do?`,
+    groupLabel: "the kidney markers",
+    readTogether: "because the eGFR score is calculated from the creatinine value",
     source: {
       body: "KDIGO",
       detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
@@ -1621,6 +1798,145 @@ function generateReportQuestions(params, opts = {}) {
   return out;
 }
 
+// lib/results/synthesis.ts
+var MAX_PART_A_SENTENCES = 4;
+var MAX_PART_B_STATEMENTS = 4;
+function isLow2(flag) {
+  return flag === "low" || flag === "critical_low" || flag === "borderline_low";
+}
+function isHigh2(flag) {
+  return flag === "high" || flag === "critical_high" || flag === "borderline_high";
+}
+function isFlagged2(flag) {
+  return isLow2(flag) || isHigh2(flag);
+}
+function matchesPattern2(flag, pattern) {
+  switch (pattern) {
+    case "low":
+      return isLow2(flag);
+    case "high":
+      return isHigh2(flag);
+    case "flagged":
+      return isFlagged2(flag);
+    case "normal":
+      return flag === "normal";
+  }
+}
+function directionPhrase(flag) {
+  switch (flag) {
+    case "critical_high":
+      return "far above your lab's range";
+    case "critical_low":
+      return "far below your lab's range";
+    case "high":
+      return "above your lab's range";
+    case "low":
+      return "below your lab's range";
+    case "borderline_high":
+      return "a little above your lab's range";
+    case "borderline_low":
+      return "a little below your lab's range";
+    default:
+      return "within your lab's range";
+  }
+}
+function shortDirection(flag) {
+  if (flag === "critical_high") return "far above the range";
+  if (flag === "critical_low") return "far below the range";
+  if (flag === "high") return "above the range";
+  if (flag === "low") return "below the range";
+  if (flag === "borderline_high") return "just above the range";
+  if (flag === "borderline_low") return "just below the range";
+  if (flag === "normal") return "within the range";
+  return "outside the usual reading";
+}
+function fmt3(value, unit) {
+  return `${value} ${unit}`.trim();
+}
+function criticalRank(flag) {
+  return flag === "critical_low" || flag === "critical_high" ? 0 : 1;
+}
+function proportionalDistance(p) {
+  const { refLow, refHigh, value, flag } = p;
+  if (refLow === null || refHigh === null) return 0;
+  const width = refHigh - refLow;
+  if (!Number.isFinite(width) || width <= 0) return 0;
+  if (isHigh2(flag)) return (value - refHigh) / width;
+  if (isLow2(flag)) return (refLow - value) / width;
+  return 0;
+}
+function orderFlaggedForSummary(params) {
+  return params.filter((p) => isFlagged2(p.flag)).map((p, i) => ({ p, i })).sort((a, b) => {
+    const cr = criticalRank(a.p.flag) - criticalRank(b.p.flag);
+    if (cr !== 0) return cr;
+    const dd = proportionalDistance(b.p) - proportionalDistance(a.p);
+    if (dd !== 0) return dd;
+    return a.i - b.i;
+  }).map((x) => x.p);
+}
+function buildSynthesisPartA(params) {
+  const ordered = orderFlaggedForSummary(params);
+  if (ordered.length === 0) return [];
+  const named = ordered.slice(0, MAX_PART_A_SENTENCES);
+  const sentences = named.map(
+    (p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`
+  );
+  const remaining = ordered.length - named.length;
+  if (remaining > 0) {
+    sentences.push(
+      `Another ${remaining} ${remaining === 1 ? "value is" : "values are"} outside your lab's range, listed below.`
+    );
+  }
+  return sentences;
+}
+function buildSynthesisPartB(params) {
+  const byName = new Map(params.map((p) => [p.canonical, p]));
+  const out = [];
+  for (const rule of COMBINATION_RULES) {
+    if (out.length >= MAX_PART_B_STATEMENTS) break;
+    const matched = rule.params.map((rp) => {
+      const p = byName.get(rp.canonical);
+      return p && matchesPattern2(p.flag, rp.pattern) ? p : null;
+    });
+    if (!matched.every((m) => m !== null)) continue;
+    const involved = matched;
+    const clause = involved.map((p, i) => {
+      const lead = i === 0 ? `Your ${p.canonical} is` : `your ${p.canonical} is`;
+      return `${lead} ${shortDirection(p.flag)} at ${fmt3(p.value, p.unit)}`;
+    }).join(", and ");
+    const text = `${clause}. Doctors usually read ${rule.groupLabel} together, ${rule.readTogether} [${rule.source.body}].`;
+    out.push({
+      ruleId: rule.id,
+      text,
+      citation: rule.source.body,
+      params: involved.map((p) => p.canonical)
+    });
+  }
+  return out;
+}
+function buildSynthesisPartC(params) {
+  const total = params.length;
+  const normal = params.filter((p) => p.flag === "normal").length;
+  if (total === 0 || normal === 0) return "";
+  if (normal === total) {
+    return total === 1 ? "Your one result is within your lab's range." : `All ${total} of your results are within your lab's range.`;
+  }
+  return `${normal} of your ${total} results are within your lab's range.`;
+}
+function buildReportSummary(params) {
+  const partA = buildSynthesisPartA(params);
+  const partB = buildSynthesisPartB(params);
+  const partC = buildSynthesisPartC(params);
+  const orderedFlagged = orderFlaggedForSummary(params).map((p) => p.canonical);
+  return {
+    partA,
+    partB,
+    partC,
+    orderedFlagged,
+    hasContent: partA.length > 0 || partB.length > 0 || partC.trim().length > 0
+  };
+}
+
 // lib/ai/index.ts
 var AnalysisFailedError = class extends Error {
   constructor(reason) {
@@ -1689,13 +2005,31 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
   const expectedNames = promptParams.map((p) => p.canonicalName);
   const providedQuestionGroups = generateReportQuestions(engineParams);
   const providedQuestions = providedQuestionGroups.flatMap((g) => g.questions);
+  const synthParams = engineParams.map((p) => ({
+    canonical: p.canonical,
+    value: p.value,
+    unit: p.unit,
+    flag: p.flag,
+    refLow: p.refLow,
+    refHigh: p.refHigh
+  }));
+  const reportSummary = buildReportSummary(synthParams);
+  const allowedSummaryNumbers = [
+    ...reportSummary.partA.flatMap((s) => s.match(/\d+(?:\.\d+)?/g) ?? []),
+    ...promptParams.flatMap(
+      (p) => [p.value, p.refLow, p.refHigh].filter((n) => n !== null).map(String)
+    )
+  ];
   const userPrompt = buildUserPrompt({
     ageRange: sanitized.ageRange,
     sex: sanitized.sex,
     knownConditions: sanitized.knownConditions,
     region: region === "IN" ? "IN" : "GLOBAL",
     parameters: promptParams,
-    providedQuestions: providedQuestionGroups
+    providedQuestions: providedQuestionGroups,
+    standOut: reportSummary.partA,
+    readTogether: reportSummary.partB.map((b) => b.text),
+    steady: reportSummary.partC
   });
   const failed = [];
   let text = "";
@@ -1718,14 +2052,15 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
       }
     }
   }
-  const v2Input = {
+  const v3Input = {
     expectedNames,
     expectUrgent,
     flagByName,
     directionByName,
-    providedQuestions
+    providedQuestions,
+    allowedSummaryNumbers
   };
-  let result = validateAnalysisV2(text, v2Input);
+  let result = validateAnalysisV3(text, v3Input);
   if (!result.ok) {
     const corrective = userPrompt + `
 
@@ -1735,7 +2070,7 @@ Your previous response was rejected (${result.reason}). Respond again with ONLY 
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
-      result = validateAnalysisV2(text, v2Input);
+      result = validateAnalysisV3(text, v3Input);
     } catch (err) {
       console.warn(`[analyze] retry model call failed: ${err?.message}`);
     }

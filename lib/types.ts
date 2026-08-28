@@ -153,6 +153,13 @@ export interface SanitizedContext {
 
 export interface AnalysisOutput {
   summary: string;
+  /**
+   * Synthesis session (analysis v3): the warm, model-rephrased opening for the
+   * report-level summary — a rephrase of the deterministic "what stands out"
+   * (Part A). Optional so pre-v3 fixtures/consumers remain valid; when absent the
+   * results page falls back to the deterministic Part A sentences.
+   */
+  reportSummary?: string;
   urgentCare: boolean;
   parameters: Array<{
     canonicalName: string;

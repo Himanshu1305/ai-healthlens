@@ -181,11 +181,18 @@ const echoModel: CallModel = vi.fn(async (_system, user) => {
   const names = (user.match(/^\d+\.\s([^:]+):/gm) ?? []).map((l: string) =>
     l.replace(/^\d+\.\s/, "").replace(/:$/, "").trim(),
   );
-  const provided = (user.match(/^ {2}- (.+)$/gm) ?? []).map((l: string) =>
+  // Only the questions under "Ready-made grouped questions" — the v3 prompt also
+  // emits stand-out / read-together lines with a "  - " prefix, which are NOT
+  // questions and must not be echoed back as such.
+  const qSection = user.slice(user.indexOf("Ready-made grouped questions"));
+  const provided = (qSection.match(/^ {2}- (.+)$/gm) ?? []).map((l: string) =>
     l.replace(/^ {2}- /, ""),
   );
   const text = JSON.stringify({
     summary: "Here is a calm summary of your results.",
+    // analysis v3: the warm rephrased opening. No numbers → always within the
+    // allowed set; no condition named → passes the T2 line.
+    reportSummary: "Here is a warm reading of your report, in plain words.",
     urgentCare: false,
     parameters: names.map((n: string) => ({
       canonicalName: n,
@@ -214,7 +221,7 @@ describe("analysis-v2 — through analyzeReport", () => {
     const res = await analyzeReport(matches, CTX, 0.9, "GLOBAL", { callModel: echoModel });
     const total = (res.output.questionGroups ?? []).flatMap((g) => g.questions).length;
     expect(total).toBeGreaterThan(3);
-    expect(res.promptVersion).toBe("v2");
+    expect(res.promptVersion).toBe("v3");
   });
 
   it("an all-normal report yields a calm, short output with few questions", async () => {

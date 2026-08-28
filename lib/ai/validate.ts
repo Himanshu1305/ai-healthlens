@@ -16,6 +16,10 @@ import {
   inPlainWordsViolations,
   questionViolations,
 } from "@/lib/content/plain-language";
+import {
+  diagnosticInferenceViolations,
+  predictionViolations,
+} from "@/lib/content/synthesis-safety";
 
 // Diagnosis assertions: "you have <disease>", "you are suffering from", etc.
 const DISEASE =
@@ -331,4 +335,58 @@ export function validateAnalysisV2(
       language: "en",
     },
   };
+}
+
+// --- Synthesis session (analysis-v3) validation. ----------------------------
+export interface ValidateV3Input extends ValidateV2Input {
+  /**
+   * Every number permitted to appear in reportSummary — the digits from the
+   * deterministic "what stands out" lines plus the parameter values/ranges.
+   * reportSummary is a REPHRASE, so any other number is invented.
+   */
+  allowedSummaryNumbers: string[];
+}
+
+/**
+ * Validate analysis-v3 output. Adds, over v2:
+ *  - a required, non-empty `reportSummary` (the warm rephrased opening);
+ *  - the T2 line enforced across ALL prose (summary + per-parameter +
+ *    questions + reportSummary): no condition named as an inference from values;
+ *  - the T3 line: no prediction about the reader;
+ *  - reportSummary held to the 25-word sentence rule and to "no invented number"
+ *    (a rephrase may only use numbers already in the stand-out lines / inputs).
+ * Reuses validateAnalysisV2 for the whole v2 contract (no drift).
+ */
+export function validateAnalysisV3(
+  parsed: RawGeminiResponse | string | null,
+  input: ValidateV3Input,
+): ValidationResult {
+  const obj = typeof parsed === "string" ? parseModelJson(parsed) : parsed;
+  const base = validateAnalysisV2(obj, input);
+  if (!base.ok) return base;
+
+  const rsRaw =
+    obj && typeof obj === "object"
+      ? (obj as RawGeminiResponse & { reportSummary?: unknown }).reportSummary
+      : undefined;
+  const reportSummary = typeof rsRaw === "string" ? rsRaw : "";
+  if (!reportSummary.trim()) return { ok: false, reason: "missing_reportSummary" };
+
+  // T2/T3 across ALL model prose, including reportSummary.
+  const prose: string[] = [base.output.summary, reportSummary];
+  for (const p of base.output.parameters)
+    prose.push(p.inPlainWords ?? "", p.whatItMeasures ?? "", p.whatYourValueMeans ?? "");
+  for (const g of base.output.questionGroups ?? []) prose.push(...g.questions);
+  for (const t of prose) {
+    if (diagnosticInferenceViolations(t).length) return { ok: false, reason: "banned_synthesis" };
+    if (predictionViolations(t).length) return { ok: false, reason: "banned_prediction" };
+  }
+
+  // reportSummary is a rephrase: 25-word sentences + no invented number.
+  if (longSentences(reportSummary).length) return { ok: false, reason: "sentence_too_long" };
+  const allowed = new Set(input.allowedSummaryNumbers);
+  for (const num of numbersIn(reportSummary, input.expectedNames))
+    if (!allowed.has(num)) return { ok: false, reason: "invented_number" };
+
+  return { ok: true, output: { ...base.output, reportSummary } };
 }

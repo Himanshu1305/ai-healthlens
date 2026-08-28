@@ -49,6 +49,8 @@ function match(
 function validResponse(names: string[], urgent: boolean, extra: Record<string, unknown> = {}): string {
   return JSON.stringify({
     summary: "Your results look mostly reassuring. A couple are worth a calm chat with your doctor.",
+    // analysis v3: the warm rephrased opening (no numbers → within the allowed set).
+    reportSummary: "Here is a calm reading of your report, in plain words.",
     urgentCare: urgent,
     parameters: names.map((n) => ({
       canonicalName: n,
@@ -139,7 +141,7 @@ describe("analyzeReport — model orchestration", () => {
     expect(res.output.urgentCare).toBe(false);
     expect(res.meta.model_used).toBe("gemini-flash");
     expect(res.meta.cost_usd).toBeGreaterThan(0);
-    expect(res.promptVersion).toBe("v2");
+    expect(res.promptVersion).toBe("v3");
   });
 
   it("urgentCare true when a critical_high parameter is present", async () => {
