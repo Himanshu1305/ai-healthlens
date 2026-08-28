@@ -791,6 +791,82 @@ _Bug-fix session — auth/session, currency, units, summary, profile, schema (20
     `computeSummary` derives above/below/outside; the accounting invariant asserts
     outside + within + uncomparable == total AND above + below == outside.
 
+_Synthesis session — report summary, analysis v3, glossary, compare, pregnancy V2, auth verification (2026-08-28):_
+
+103. **THE REPORT SUMMARY IS DETERMINISTIC — that is the safety boundary.**
+     `lib/results/synthesis.ts` builds a calm reading of the WHOLE report in three
+     parts: **Part A** (what stands out — flagged values in a deterministic order:
+     critical first, then furthest-outside as a proportion of the range), **Part B**
+     (what is read together — cross-parameter statements from `combinations.ts`, each
+     with a citation), **Part C** (what is steady — the within-range count). Code
+     decides WHICH parameters are named, WHICH pairings fire, and the ORDER; a model
+     may only rephrase. This is T1/T2: the AI never selects a parameter (a clinical
+     judgement) and never asserts a flag. Rendered by `components/ReportSummary.tsx`
+     on the results page, gated behind Pro (`trendInsights`) via `LockedSection`;
+     the critical urgent-care callout stays ABOVE, always unblurred for free users
+     (T8). Renders for EVERY report incl. a single report.
+104. **THE T2 LINE (synthesis is not diagnosis) is a shared pure detector.**
+     `lib/content/synthesis-safety.ts::diagnosticInferenceViolations` flags a
+     condition NAMED as an inference from values ("suggests metabolic syndrome",
+     "consistent with insulin resistance", "points to hypothyroidism", "signs of
+     anaemia") — an inference verb within a few words of a condition noun. Shared by
+     `verify-content` (scans the glossary + the deterministic Part B templates), the
+     summary builder (self-check), and the analysis-v3 validator. The rule: describe
+     what a doctor reads together and WHY; never say what the pattern MEANS.
+105. **Analysis prompt v3 = tone parity + the rephrased opening.** `prompts/
+     analysis-v3.ts` carries v2 forward and adds the Content V2 stance (warmth
+     without softness; no "don't worry") and a `reportSummary` field. The
+     deterministic Part A/B/C is given as INPUT; the model may only rephrase Part A
+     into `reportSummary`, never change which parameters are named or add a number.
+     `validateAnalysisV3` reuses the whole v2 contract (no drift) + requires a
+     non-empty reportSummary, enforces the T2 line across ALL prose, and holds
+     reportSummary to the 25-word rule + "no invented number" (numbers ⊆ the
+     stand-out lines + input values). `prompt_version` → **v3**; edge bundle rebuilt.
+     Token delta for a representative report: system +292 (cache-eligible), user
+     +171/report, output +~40 → marginal ≈ +210 tokens (~₹0.03 at flash rates).
+     OLDER reports (v2 analysis) are NOT missing a summary — the deterministic
+     summary renders for them too; only the optional warm opening is absent and the
+     page falls back to Part A (`reportSummaryOpening` is null-safe).
+106. **Glossary = anchors, not tooltips.** `content/glossary/data.ts` (19 terms) +
+     `app/glossary/page.tsx`: each term is a plain-language S1–S8 definition, a
+     citation where it makes a factual claim, a unique `#anchor` and a real
+     search-phrase H2 — so `/glossary#inflammation` resolves and each term is its own
+     long-tail target. Inline links from parameter pages: the PURE
+     `lib/content/glossary-links.ts` segmenter (tested; `.tsx` can't import into
+     vitest — lesson #41) links each term's FIRST appearance per page across
+     purpose/whatItIs/whyTested, never the page's own subject. Indexed page — all SEO
+     rules pass.
+107. **The comparison table is DERIVED from entitlements.** `content/compare/data.ts`
+     builds the gated rows from `entitlementsFor('free'|'pro')` — the single source
+     of truth — so the table can never claim a feature the model does not grant. The
+     always-free rows are the data/safety guarantee (every value/unit/range/flag +
+     critical alerts, both plans). `app/compare/page.tsx` is a real `<table>` reusing
+     `PricingPlans` (both currencies in the DOM, only the visitor's shown). Indexed
+     page (Article JSON-LD).
+108. **Homepage privacy declaration = a section, not a restructure.** `app/(marketing)/
+     page.tsx` gained a privacy section before Features (hero H1 unchanged, asserted):
+     identity never reaches the AI, the file is deleted within seconds, providers
+     barred from training, never sold — and the differentiator "Safety information is
+     never behind a paywall." No banned absolute.
+109. **Pregnancy cluster brought to Content V2 parity, stricter framing kept.** All 16
+     antenatal tests gained `purpose` (cited) + `analogy`; consequences as mechanism
+     where citable; dual-region food on the 4 nutrient tests only (omitted where a
+     dose would be needed — T4). `scanPregnancyContentV2()` gates it. The
+     obstetrician-first line stays on every page; reassurance phrasing banned; no
+     trimester range without a citation; no supplement dose. No food URLs invented
+     (lesson #39).
+110. **Account deletion cascade verified LIVE; the confirmation email was unwired.**
+     A throwaway-user orphan audit against the paid DB proved `deleteUser` cascades
+     ALL personal data (reports/params/analyses/ocr_snapshots/family/consents/usage/
+     deletion_requests/profiles + the intake storage folder → 0 orphans). Tax records
+     (payments/invoices/credit_notes) are RETAINED via `ON DELETE SET NULL`;
+     `audit_log` is intentionally retained (append-only, no FK by design, no PII).
+     FIX: `deleteAccountAction` now actually SENDS the `account-deleted` email
+     (best-effort, before erasure) — the renderer existed but was never called.
+     Password reset traced end-to-end and working; the reset link resolves back to
+     readmyreport.com via `redirect_to` (needs the Supabase allow-list entry —
+     decision #96, pending founder).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1222,16 +1298,14 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   truncated units (`Lakhs/`, `Millions/`) in the founder's existing report can
   only be corrected by re-uploading (intake PDF already consumed) — new uploads
   are fixed.
-- **Content V2 downstream gaps (2026-08-28) — recorded, not actioned.** (1) The
-  Gemini analysis prompt (`prompts/analysis-v2.ts`) is calm/plain but does not yet
-  answer "so what?" with the body-role stance the pages now use; rewriting it
-  requires updating the golden-set fixtures in the same change, so it is deferred.
-  (2) The results assistant `explain_simpler` (`lib/ai/assistant.ts`) is bounded
-  and safety-validated but does not draw on the new `purpose`; recommend grounding
-  it there. (3) The pregnancy cluster (`content/pregnancy/data.ts`, 16 tests) lags
-  the parameter pages on the whole V2 layer (purpose/consequences/food/cross-links
-  + the new citation standard) — a separate "Pregnancy Content V2" scope with
-  stricter safety framing. See CONTENT_V2_REPORT.md → Open items.
+- **Content V2 downstream gaps — DONE (Synthesis session, 2026-08-28).** (1) The
+  analysis prompt is now **v3** (`prompts/analysis-v3.ts`) with the Content V2
+  body-role stance + the rephrased report summary; golden set updated in the same
+  commit (decision #105). (2) The results assistant `explain_simpler` cannot
+  contradict the deterministic summary (bounded + banned-pattern validated); a
+  deeper `purpose` grounding remains an optional future enhancement, not a gap.
+  (3) The pregnancy cluster is brought to Content V2 parity with stricter safety
+  framing (decision #109). See SYNTHESIS_REPORT.md.
 - **DB migration to paid project — `tests/batch2-phase1.test.ts` 3 live-DB
   failures (2026-08-28).** File: `tests/batch2-phase1.test.ts`, the
   `describe.runIf(hasDb)` "founder plan + constraint (live DB)" block. Exact
