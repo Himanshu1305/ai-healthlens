@@ -1,0 +1,293 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import Link from "next/link";
+import { Trash2, TriangleAlert } from "lucide-react";
+import { useTranslations } from "next-intl";
+import {
+  updateProfileAction,
+  deleteAccountAction,
+  type ProfileState,
+  type DeleteState,
+} from "@/app/(app)/settings/actions";
+import {
+  setNewsletterPreferenceAction,
+  deleteReportAction,
+  type DeleteReportState,
+} from "@/app/(app)/profile/actions";
+import { countryOptions } from "@/lib/countries";
+
+export interface ProfileReport {
+  id: string;
+  dateLabel: string;
+  labName: string | null;
+  status: string;
+}
+
+const PAID_PLANS = new Set(["pro", "unlimited", "admin"]);
+
+function formatDate(iso: string | null): string {
+  if (!iso) return "";
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  return d.toLocaleDateString("en-GB", {
+    day: "numeric",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+export function ProfileSections({
+  displayName,
+  country = "",
+  language,
+  email,
+  plan,
+  subscriptionStatus,
+  renewalDate,
+  newsletter,
+  reports,
+}: {
+  displayName: string;
+  country?: string;
+  language: string;
+  email: string;
+  plan: string;
+  subscriptionStatus: string | null;
+  renewalDate: string | null;
+  newsletter: boolean;
+  reports: ProfileReport[];
+}) {
+  const t = useTranslations("profile");
+  const ts = useTranslations("settings");
+  const [profileState, profileAction, profilePending] = useActionState<ProfileState, FormData>(
+    updateProfileAction,
+    {},
+  );
+  const [deleteReportState, deleteReportFormAction] = useActionState<DeleteReportState, FormData>(
+    deleteReportAction,
+    {},
+  );
+  const [deleteAcctState, deleteAcctAction, deleteAcctPending] = useActionState<DeleteState, FormData>(
+    deleteAccountAction,
+    {},
+  );
+  const [confirmingReport, setConfirmingReport] = useState<string | null>(null);
+
+  const isPaid = PAID_PLANS.has(plan);
+  const renewal = formatDate(renewalDate);
+
+  return (
+    <div className="space-y-10">
+      {/* Your details — name + country (the same fields Settings edits). */}
+      <section>
+        <h2 className="mb-4 font-serif text-xl font-semibold text-ink">{t("detailsTitle")}</h2>
+        <form action={profileAction} className="space-y-4">
+          <input type="hidden" name="language" value={language} />
+          <div>
+            <label htmlFor="profile_name" className="mb-1 block text-sm font-medium text-ink">
+              {t("name")}
+            </label>
+            <input
+              id="profile_name"
+              name="display_name"
+              defaultValue={displayName}
+              required
+              className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
+            />
+            {profileState.error === "name" && (
+              <p className="pt-1 text-sm text-status-warn">{ts("nameError")}</p>
+            )}
+          </div>
+          <div>
+            <label htmlFor="profile_country" className="mb-1 block text-sm font-medium text-ink">
+              {t("country")}
+            </label>
+            <select
+              id="profile_country"
+              name="country"
+              defaultValue={country}
+              data-testid="profile-country"
+              className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
+            >
+              <option value="">{ts("countryPlaceholder")}</option>
+              {countryOptions(country || null).map((c) => (
+                <option key={c.code} value={c.code}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-1 block text-sm font-medium text-ink">{t("email")}</label>
+            <input
+              value={email}
+              readOnly
+              className="w-full cursor-not-allowed rounded-md border border-hairline bg-paper px-3 py-2 text-muted"
+            />
+          </div>
+          <div className="flex items-center gap-3">
+            <button
+              type="submit"
+              disabled={profilePending}
+              className="rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-95 disabled:opacity-50"
+            >
+              {t("save")}
+            </button>
+            {profileState.ok && <span className="text-sm text-status-good">{ts("saved")}</span>}
+          </div>
+        </form>
+      </section>
+
+      {/* Your plan — read-only, with the renewal date when subscribed. */}
+      <section data-testid="profile-plan">
+        <h2 className="mb-4 font-serif text-xl font-semibold text-ink">{t("planTitle")}</h2>
+        <div className="rounded-lg border border-hairline bg-surface p-4">
+          <p className="font-medium text-ink" data-testid="profile-plan-name">
+            {t(`plan_${isPaid ? "paid" : "free"}` as "plan_free", { plan })}
+          </p>
+          {isPaid && renewal && subscriptionStatus !== "canceled" && (
+            <p className="pt-1 text-sm text-muted" data-testid="profile-renewal">
+              {t("renewsOn", { date: renewal })}
+            </p>
+          )}
+          {isPaid && renewal && subscriptionStatus === "canceled" && (
+            <p className="pt-1 text-sm text-muted">{t("accessUntil", { date: renewal })}</p>
+          )}
+          {!isPaid && (
+            <Link href="/pricing" className="pt-2 inline-flex text-sm font-medium text-brand hover:underline">
+              {t("seePlans")} →
+            </Link>
+          )}
+        </div>
+      </section>
+
+      {/* Newsletter — opt-in only, NEVER pre-ticked. This is consent. */}
+      <section data-testid="newsletter-settings">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("newsletterTitle")}</h2>
+        <p className="mb-4 text-sm text-muted">{t("newsletterBody")}</p>
+        <form action={setNewsletterPreferenceAction} className="flex items-center gap-3">
+          <input type="hidden" name="enabled" value={newsletter ? "false" : "true"} />
+          <span className="text-sm text-ink">{t("newsletterToggle")}</span>
+          <button
+            type="submit"
+            role="switch"
+            aria-checked={newsletter}
+            data-testid="newsletter-toggle"
+            className={`inline-flex h-6 w-11 items-center rounded-full transition ${
+              newsletter ? "bg-brand" : "bg-hairline"
+            }`}
+          >
+            <span
+              className={`inline-block size-5 rounded-full bg-surface transition ${
+                newsletter ? "translate-x-5" : "translate-x-1"
+              }`}
+            />
+          </button>
+          <span className={newsletter ? "text-sm text-status-good" : "text-sm text-muted"}>
+            {newsletter ? t("on") : t("off")}
+          </span>
+        </form>
+      </section>
+
+      {/* Your reports — delete individually, with a confirmation step. */}
+      <section data-testid="profile-reports">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("reportsTitle")}</h2>
+        <p className="mb-4 text-sm text-muted">{t("reportsBody")}</p>
+        {reports.length === 0 ? (
+          <p className="text-sm text-muted" data-testid="profile-no-reports">
+            {t("reportsEmpty")}
+          </p>
+        ) : (
+          <ul className="space-y-3">
+            {reports.map((r) => (
+              <li
+                key={r.id}
+                data-testid="profile-report-row"
+                className="rounded-lg border border-hairline bg-surface p-4"
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <div>
+                    <p className="font-medium text-ink">{formatDate(r.dateLabel) || t("reportUndated")}</p>
+                    <p className="text-sm text-muted">{r.labName || t("labUnknown")}</p>
+                  </div>
+                  {confirmingReport !== r.id && (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmingReport(r.id)}
+                      data-testid="delete-report-start"
+                      className="inline-flex items-center gap-1.5 text-sm text-status-warn hover:underline"
+                    >
+                      <Trash2 className="size-4" aria-hidden />
+                      {t("deleteReport")}
+                    </button>
+                  )}
+                </div>
+                {confirmingReport === r.id && (
+                  <div className="pt-3" data-testid="delete-report-confirm">
+                    <p className="mb-2 flex items-center gap-2 text-sm text-ink">
+                      <TriangleAlert className="size-4 shrink-0 text-status-warn" aria-hidden />
+                      {t("deleteReportConfirm")}
+                    </p>
+                    <div className="flex items-center gap-2">
+                      <form action={deleteReportFormAction}>
+                        <input type="hidden" name="reportId" value={r.id} />
+                        <input type="hidden" name="confirm" value="true" />
+                        <button
+                          type="submit"
+                          data-testid="delete-report-confirm-button"
+                          className="rounded-md bg-status-warn px-3 py-1.5 text-xs font-medium text-white hover:opacity-95"
+                        >
+                          {t("deleteReportYes")}
+                        </button>
+                      </form>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmingReport(null)}
+                        className="text-xs text-muted hover:text-ink"
+                      >
+                        {ts("cancel")}
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        )}
+        {deleteReportState.error && deleteReportState.error !== "confirm" && (
+          <p className="pt-2 text-sm text-status-warn">{t("deleteReportError")}</p>
+        )}
+      </section>
+
+      {/* Delete account — the existing action, surfaced here (not reimplemented).
+          The one place red is a UI action, not a health flag. */}
+      <section>
+        <div className="rounded-lg border border-status-critical/40 bg-status-critical/5 p-5">
+          <h2 className="mb-2 font-serif text-xl font-semibold text-status-critical">
+            {ts("deleteTitle")}
+          </h2>
+          <p className="mb-4 text-sm text-ink">{ts("deleteWarning")}</p>
+          <form action={deleteAcctAction} className="space-y-3">
+            <input
+              name="confirm"
+              placeholder={ts("deletePrompt")}
+              data-testid="delete-account-input"
+              className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-status-critical"
+            />
+            {deleteAcctState.error && (
+              <p className="text-sm text-status-critical">{ts("deleteError")}</p>
+            )}
+            <button
+              type="submit"
+              disabled={deleteAcctPending}
+              className="rounded-md bg-status-critical px-5 py-2.5 text-sm font-medium text-white hover:opacity-95 disabled:opacity-50"
+            >
+              {ts("deleteButton")}
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  );
+}

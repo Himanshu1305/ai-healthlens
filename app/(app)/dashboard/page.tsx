@@ -125,19 +125,61 @@ export default async function DashboardPage() {
   const reports = sortReports((data ?? []) as DashboardReport[]);
 
   if (reports.length === 0) {
+    const steps = [
+      { title: t("emptyStep1Title"), body: t("emptyStep1Body") },
+      { title: t("emptyStep2Title"), body: t("emptyStep2Body") },
+      { title: t("emptyStep3Title"), body: t("emptyStep3Body") },
+    ];
     return (
-      <div className="mx-auto max-w-lg px-4 py-20 text-center sm:px-6" data-testid="dashboard-empty">
+      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6" data-testid="dashboard-empty">
         <div className="flex justify-center">
           <EmptyIllustration />
         </div>
-        <h1 className="mt-6 font-serif text-2xl font-semibold text-ink">{t("emptyTitle")}</h1>
-        <p className="mt-2 text-muted">{t("emptyBody")}</p>
-        <Link
-          href="/upload"
-          className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
-        >
-          {t("emptyCta")}
-        </Link>
+        <h1 className="mt-6 text-center font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("emptyTitle")}
+        </h1>
+        <p className="mx-auto mt-3 max-w-xl text-center text-muted">{t("emptyBody")}</p>
+
+        {/* Three steps — what happens when you upload. */}
+        <ol className="mt-8 grid gap-4 sm:grid-cols-3" data-testid="empty-steps">
+          {steps.map((s, i) => (
+            <li key={s.title} className="rounded-xl border border-hairline bg-surface p-card">
+              <span className="flex size-8 items-center justify-center rounded-full bg-brand/10 font-serif text-sm font-semibold text-brand">
+                {i + 1}
+              </span>
+              <p className="mt-3 font-medium text-ink">{s.title}</p>
+              <p className="mt-1 text-sm text-muted">{s.body}</p>
+            </li>
+          ))}
+        </ol>
+
+        {/* What you'll see + what's free. */}
+        <div className="mt-6 grid gap-4 sm:grid-cols-2">
+          <div className="rounded-xl border border-hairline bg-surface p-card">
+            <h2 className="font-serif text-lg font-semibold text-ink">{t("emptySeeTitle")}</h2>
+            <p className="mt-1 text-sm text-muted">{t("emptySeeBody")}</p>
+          </div>
+          <div className="rounded-xl border border-brand/30 bg-brand/5 p-card">
+            <h2 className="font-serif text-lg font-semibold text-ink">{t("emptyFreeTitle")}</h2>
+            <p className="mt-1 text-sm text-ink/80">{t("emptyFreeBody")}</p>
+          </div>
+        </div>
+
+        <div className="mt-8 flex flex-col items-center">
+          <Link
+            href="/upload"
+            className="inline-flex rounded-md bg-brand px-6 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+          >
+            {t("emptyCta")}
+          </Link>
+          {/* Calm privacy line — the moat, on the first screen. */}
+          <p className="mt-5 text-center text-sm text-muted">
+            {t("emptyPrivacyLine")}{" "}
+            <Link href="/privacy-first" className="font-medium text-brand hover:underline">
+              {t("emptyPrivacyLink")}
+            </Link>
+          </p>
+        </div>
       </div>
     );
   }

@@ -1,0 +1,134 @@
+/**
+ * tests/bugfix-profile.test.ts — BUG 8/9: dashboard empty state + profile page.
+ *
+ * The empty-dashboard content and the interactive profile flows are proven in
+ * e2e/bugfix-profile.spec.ts. Here: the pure report-deletion rules, the
+ * newsletter opt-in default, and the "no duplicated account-delete" guarantee.
+ */
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { canDeleteReport, deleteReport } from "@/lib/settings/reports";
+import { setNewsletterPreference } from "@/lib/profile/newsletter";
+
+const root = process.cwd();
+
+// A minimal chainable fake of the supabase client that records delete targets.
+function fakeClient(reportRow: { id: string; owner_id: string | null } | null) {
+  const deletes: Array<{ table: string; col: string; val: string }> = [];
+  const updates: Array<{ table: string; patch: Record<string, unknown> }> = [];
+  const client = {
+    from(table: string) {
+      return {
+        select() {
+          return {
+            eq() {
+              return { maybeSingle: async () => ({ data: reportRow }) };
+            },
+          };
+        },
+        delete() {
+          return {
+            eq(col: string, val: string) {
+              deletes.push({ table, col, val });
+              return Promise.resolve({ error: null });
+            },
+          };
+        },
+        update(patch: Record<string, unknown>) {
+          return {
+            eq() {
+              updates.push({ table, patch });
+              return Promise.resolve({ error: null });
+            },
+          };
+        },
+      };
+    },
+  };
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  return { client: client as any, deletes, updates };
+}
+
+describe("bugfix-profile: report deletion ownership (pure)", () => {
+  it("only the owner may delete a report", () => {
+    expect(canDeleteReport("user-1", "user-1")).toBe(true);
+    expect(canDeleteReport("user-2", "user-1")).toBe(false);
+    expect(canDeleteReport(null, "user-1")).toBe(false);
+    expect(canDeleteReport(undefined, "user-1")).toBe(false);
+  });
+});
+
+describe("bugfix-profile: deleteReport cascade (positive/negative)", () => {
+  it("deletes ONLY the target report and its derived rows", async () => {
+    const { client, deletes } = fakeClient({ id: "r1", owner_id: "user-1" });
+    const res = await deleteReport(client, "user-1", "r1");
+    expect(res).toBe("deleted");
+    // report_parameters + analyses (by report_id) and the report (by id).
+    expect(deletes).toEqual([
+      { table: "report_parameters", col: "report_id", val: "r1" },
+      { table: "analyses", col: "report_id", val: "r1" },
+      { table: "reports", col: "id", val: "r1" },
+    ]);
+    // Every delete targets r1 — never another report.
+    expect(deletes.every((d) => d.val === "r1")).toBe(true);
+  });
+
+  it("refuses to delete a report the user does not own (nothing deleted)", async () => {
+    const { client, deletes } = fakeClient({ id: "r1", owner_id: "someone-else" });
+    const res = await deleteReport(client, "user-1", "r1");
+    expect(res).toBe("forbidden");
+    expect(deletes).toEqual([]);
+  });
+
+  it("a missing report is not_found, nothing deleted", async () => {
+    const { client, deletes } = fakeClient(null);
+    const res = await deleteReport(client, "user-1", "r1");
+    expect(res).toBe("not_found");
+    expect(deletes).toEqual([]);
+  });
+});
+
+describe("bugfix-profile: newsletter is opt-in, default OFF (consent)", () => {
+  it("the DB column defaults to false (never pre-ticked / opt-out)", () => {
+    const sql = readFileSync(join(root, "scripts/add-newsletter-pref.sql"), "utf8");
+    expect(sql).toMatch(/newsletter boolean not null default false/i);
+  });
+
+  it("the toggle writes exactly the requested value (no coercion to on)", async () => {
+    const { client, updates } = fakeClient({ id: "x", owner_id: "u" });
+    await setNewsletterPreference(client, "u", true);
+    await setNewsletterPreference(client, "u", false);
+    expect(updates).toEqual([
+      { table: "profiles", patch: { newsletter: true } },
+      { table: "profiles", patch: { newsletter: false } },
+    ]);
+  });
+
+  it("the profile UI never pre-ticks the newsletter (renders from the stored value only)", () => {
+    const src = readFileSync(join(root, "components/ProfileSections.tsx"), "utf8");
+    expect(src).toContain('aria-checked={newsletter}');
+    // The hidden field flips relative to the CURRENT value — no default-on.
+    expect(src).toContain('value={newsletter ? "false" : "true"}');
+  });
+});
+
+describe("bugfix-profile: account deletion is surfaced, NOT reimplemented", () => {
+  it("exactly one deleteAccountAction implementation exists (in settings)", () => {
+    // The profile page reuses the settings action rather than defining its own.
+    const settings = readFileSync(
+      join(root, "app/(app)/settings/actions.ts"),
+      "utf8",
+    );
+    const profileActions = readFileSync(
+      join(root, "app/(app)/profile/actions.ts"),
+      "utf8",
+    );
+    expect(settings).toContain("export async function deleteAccountAction");
+    expect(profileActions).not.toContain("function deleteAccountAction");
+    // The profile UI imports the ONE action from the settings module.
+    const ui = readFileSync(join(root, "components/ProfileSections.tsx"), "utf8");
+    expect(ui).toContain("deleteAccountAction");
+    expect(ui).toContain("@/app/(app)/settings/actions");
+  });
+});

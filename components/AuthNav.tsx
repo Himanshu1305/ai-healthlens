@@ -82,6 +82,13 @@ export function AuthNav() {
       {open && (
         <div className="absolute right-0 z-20 w-40 translate-y-2 rounded-md border border-hairline bg-surface py-1 shadow-sm">
           <Link
+            href="/profile"
+            data-testid="nav-profile"
+            className="block px-3 py-2 text-sm text-ink hover:bg-paper"
+          >
+            {t("profile")}
+          </Link>
+          <Link
             href="/settings"
             className="block px-3 py-2 text-sm text-ink hover:bg-paper"
           >

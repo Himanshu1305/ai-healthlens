@@ -1,0 +1,138 @@
+import { test, expect, type Page } from "@playwright/test";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+
+/**
+ * e2e/bugfix-profile.spec.ts — BUG 8 (warm empty dashboard) and BUG 9 (profile
+ * page: newsletter opt-in + per-report deletion, reachable from the nav).
+ */
+
+const hasDb = !!(
+  process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
+);
+const PASSWORD = "Profile-E2E-Pw-6!u";
+
+test.describe("dashboard empty state + profile", () => {
+  test.skip(!hasDb, "requires Supabase service credentials");
+
+  let admin: SupabaseClient;
+  let uid = "";
+  let email = "";
+
+  test.beforeAll(async () => {
+    admin = createClient(
+      process.env.SUPABASE_URL!,
+      process.env.SUPABASE_SERVICE_ROLE_KEY!,
+      { auth: { autoRefreshToken: false, persistSession: false } },
+    );
+    email = `profile-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
+    const { data, error } = await admin.auth.admin.createUser({
+      email,
+      password: PASSWORD,
+      email_confirm: true,
+    });
+    if (error) throw error;
+    uid = data.user!.id;
+  });
+
+  test.afterAll(async () => {
+    if (uid) {
+      await admin.from("report_parameters").delete().eq("report_id", "");
+      await admin.from("reports").delete().eq("owner_id", uid);
+      await admin.auth.admin.deleteUser(uid);
+    }
+  });
+
+  async function signIn(page: Page) {
+    await page.goto("/login?next=%2Fdashboard");
+    const form = page.getByTestId("password-form");
+    await form.locator('input[name="email"]').fill(email);
+    await form.locator('input[name="password"]').fill(PASSWORD);
+    await form.getByRole("button", { name: /sign in/i }).click();
+    await expect(page).toHaveURL(/\/dashboard/);
+  }
+
+  for (const vp of [
+    { name: "mobile", width: 390, height: 844 },
+    { name: "desktop", width: 1280, height: 800 },
+  ]) {
+    test(`empty dashboard explains the product (${vp.name})`, async ({ page }) => {
+      const errors: string[] = [];
+      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("pageerror", (e) => errors.push(e.message));
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+      await signIn(page);
+
+      const empty = page.getByTestId("dashboard-empty");
+      await expect(empty).toBeVisible();
+      // Three steps, what-you'll-see, what's-free, and the privacy link.
+      await expect(page.getByTestId("empty-steps").locator("li")).toHaveCount(3);
+      await expect(empty).toContainText(/What's free/i);
+      await expect(empty.getByRole("link", { name: /privacy-first promise/i })).toBeVisible();
+
+      if (vp.width === 390) {
+        const overflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth >
+            document.documentElement.clientWidth,
+        );
+        expect(overflow).toBe(false);
+      }
+      expect(errors, errors.join("\n")).toEqual([]);
+    });
+  }
+
+  test("profile is reachable by clicking from the nav and shows the fields", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await signIn(page);
+    // Reach profile by CLICKING the account menu → Profile (not by URL).
+    await page.getByTestId("nav-account").click();
+    await page.getByTestId("nav-profile").click();
+    await expect(page).toHaveURL(/\/profile/);
+
+    await expect(page.locator('input[name="display_name"]')).toBeVisible();
+    await expect(page.getByTestId("profile-country")).toBeVisible();
+    await expect(page.getByTestId("profile-plan")).toBeVisible();
+    await expect(page.getByTestId("profile-plan-name")).toContainText(/free/i);
+
+    // Newsletter defaults OFF, and the toggle switches it on.
+    const toggle = page.getByTestId("newsletter-toggle");
+    await expect(toggle).toHaveAttribute("aria-checked", "false");
+    await toggle.click();
+    await expect(page.getByTestId("newsletter-toggle")).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+  });
+
+  test("deleting a report requires confirmation and removes it", async ({ page }) => {
+    // Seed one complete report for this user.
+    const reportId = crypto.randomUUID();
+    await admin.from("reports").insert({
+      id: reportId,
+      owner_id: uid,
+      report_type: "blood",
+      status: "complete",
+      lab_name: "Test Lab",
+    });
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await signIn(page);
+    await page.goto("/profile");
+
+    await expect(page.getByTestId("profile-report-row")).toHaveCount(1);
+    // A confirmation step is required before the destructive action.
+    await page.getByTestId("delete-report-start").click();
+    await expect(page.getByTestId("delete-report-confirm")).toBeVisible();
+    await page.getByTestId("delete-report-confirm-button").click();
+
+    await expect(page.getByTestId("profile-report-row")).toHaveCount(0);
+    // And it is gone from the DB.
+    const { count } = await admin
+      .from("reports")
+      .select("id", { count: "exact", head: true })
+      .eq("id", reportId);
+    expect(count ?? 0).toBe(0);
+  });
+});

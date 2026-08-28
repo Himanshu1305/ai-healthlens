@@ -44,6 +44,7 @@ export async function updateProfileAction(
     .eq("id", user.id);
   if (error) return { error: "update_failed" };
   revalidatePath("/settings");
+  revalidatePath("/profile"); // the same form is surfaced on the profile page
   return { ok: true };
 }
 
