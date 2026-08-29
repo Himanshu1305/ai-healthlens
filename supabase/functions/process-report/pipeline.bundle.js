@@ -444,22 +444,61 @@ var MODEL_IDS = {
   pro: "gemini-pro-latest"
 };
 var RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
+var TRANSPORT_FAILURE = /\b(401|403|408|409|429|500|502|503|504)\b|quota|rate.?limit|exhaust|resource.?exhausted|unauthenticated|unauthorized|permission.?denied|forbidden|invalid.?api.?key|api.?key.?not.?valid|expired|overloaded|unavailable|service.?unavailable|internal error|timeout|timed.?out|deadline|network|fetch failed|socket|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN/i;
 var BACKOFF_MS = [1e3, 2e3];
 var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-async function callGeminiWithSystem(system, user, model) {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
+function readEnv(name) {
+  const fromProcess = typeof process !== "undefined" && process.env ? process.env[name] : void 0;
+  if (fromProcess) return fromProcess;
+  const deno = globalThis.Deno;
+  try {
+    return deno?.env?.get?.(name) ?? void 0;
+  } catch {
+    return void 0;
+  }
+}
+function isTransportFailure(err) {
+  const msg = err instanceof Error ? err.message : typeof err === "string" ? err : String(err ?? "");
+  return TRANSPORT_FAILURE.test(msg);
+}
+var FAILOVER_PREFIX = "[gemini][FAILOVER]";
+async function callWithKeyFailover(attempt, label) {
+  const primary = readEnv("GEMINI_API_KEY");
+  const fallback = readEnv("GEMINI_API_KEY_FALLBACK");
+  if (!primary) {
     throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
   }
+  try {
+    return { value: await attempt(primary, "primary"), keyUsed: "primary" };
+  } catch (err) {
+    if (!fallback || !isTransportFailure(err)) throw err;
+    console.error(
+      `${FAILOVER_PREFIX} ${label}: primary key hit a transport failure; retrying once on the fallback key. cause=${err?.message ?? "unknown"}`
+    );
+    try {
+      const value = await attempt(fallback, "fallback");
+      console.error(
+        `${FAILOVER_PREFIX} ${label}: fallback key SERVED the request \u2014 the primary GEMINI_API_KEY project may be revoked, rate-limited, or down.`
+      );
+      return { value, keyUsed: "fallback" };
+    } catch (err2) {
+      console.error(
+        `${FAILOVER_PREFIX} ${label}: BOTH keys failed. primary=${err?.message ?? "unknown"} | fallback=${err2?.message ?? "unknown"}`
+      );
+      throw err2;
+    }
+  }
+}
+var realSystemInvoke = async (key, system, user, model) => {
   const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS[model],
-    systemInstruction: system,
-    generationConfig: { responseMimeType: "application/json" }
-  });
   let lastErr;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
+      const client = genAI.getGenerativeModel({
+        model: MODEL_IDS[model],
+        systemInstruction: system,
+        generationConfig: { responseMimeType: "application/json" }
+      });
       const result = await client.generateContent(user);
       const usage = result.response.usageMetadata;
       return {
@@ -481,18 +520,16 @@ async function callGeminiWithSystem(system, user, model) {
   throw new Error(
     `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
   );
+};
+async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke) {
+  const { value, keyUsed } = await callWithKeyFailover(
+    (key) => invoke(key, system, user, model),
+    `analysis:${model}`
+  );
+  return { ...value, keyUsed };
 }
-async function callGeminiVision(system, imageBytes, mimeType, model) {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
-  }
+var realVisionInvoke = async (key, system, imageBytes, mimeType, model) => {
   const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS[model],
-    systemInstruction: system,
-    generationConfig: { responseMimeType: "application/json" }
-  });
   const base64 = Buffer.from(imageBytes).toString("base64");
   const parts = [
     { inlineData: { data: base64, mimeType } },
@@ -501,6 +538,11 @@ async function callGeminiVision(system, imageBytes, mimeType, model) {
   let lastErr;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
+      const client = genAI.getGenerativeModel({
+        model: MODEL_IDS[model],
+        systemInstruction: system,
+        generationConfig: { responseMimeType: "application/json" }
+      });
       const result = await client.generateContent(parts);
       const usage = result.response.usageMetadata;
       return {
@@ -522,6 +564,13 @@ async function callGeminiVision(system, imageBytes, mimeType, model) {
   throw new Error(
     `gemini-${model} vision failed: ${lastErr?.message ?? "unknown error"}`
   );
+};
+async function callGeminiVision(system, imageBytes, mimeType, model, invoke = realVisionInvoke) {
+  const { value } = await callWithKeyFailover(
+    (key) => invoke(key, system, imageBytes, mimeType, model),
+    `vision:${model}`
+  );
+  return value;
 }
 
 // supabase/functions/_shared/vision-extract.ts
@@ -2185,7 +2234,7 @@ var defaultCallModel = async (system, user, tier) => {
   const text = await callOpenAI(`${system}
 
 ${user}`);
-  return { text, tokensIn: 0, tokensOut: 0 };
+  return { text, tokensIn: 0, tokensOut: 0, keyUsed: "primary" };
 };
 async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
   const callModel = opts.callModel ?? defaultCallModel;
@@ -2264,6 +2313,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
   let tier = routeModel(avgConfidence, failed).model;
   let tokensIn = 0;
   let tokensOut = 0;
+  let geminiKeyUsed = "primary";
   for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
     tier = routeModel(avgConfidence, failed).model;
     try {
@@ -2271,6 +2321,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
       text = r.text;
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
+      geminiKeyUsed = r.keyUsed ?? "primary";
       break;
     } catch (err) {
       console.warn(`[analyze] model ${tier} failed: ${err?.message}`);
@@ -2298,6 +2349,7 @@ Your previous response was rejected (${result.reason}). Respond again with ONLY 
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
+      geminiKeyUsed = retry.keyUsed ?? geminiKeyUsed;
       result = validateAnalysisV3(text, v3Input);
     } catch (err) {
       console.warn(`[analyze] retry model call failed: ${err?.message}`);
@@ -2312,7 +2364,8 @@ Your previous response was rejected (${result.reason}). Respond again with ONLY 
       model_used: tier,
       tokens_in: tokensIn,
       tokens_out: tokensOut,
-      cost_usd: estimateCost(tier, tokensIn, tokensOut)
+      cost_usd: estimateCost(tier, tokensIn, tokensOut),
+      gemini_key_used: geminiKeyUsed
     },
     promptVersion: ANALYSIS_PROMPT_VERSION
   };
@@ -2360,7 +2413,8 @@ async function storeResults(supabase, params, deps = {}) {
     output: analysisOutput,
     language: analysisOutput.language ?? "en",
     model: params.modelUsed,
-    prompt_version: params.promptVersion
+    prompt_version: params.promptVersion,
+    gemini_key_used: params.geminiKeyUsed ?? "primary"
   });
   if (aErr) throw new Error(`store_analysis_failed:${aErr.message}`);
   await supabase.from("reports").update({
@@ -2658,7 +2712,8 @@ async function runEdgePipeline(reportId, deps = {}) {
       tokensIn: analysis.meta.tokens_in,
       tokensOut: analysis.meta.tokens_out,
       costUsd: analysis.meta.cost_usd,
-      promptVersion: analysis.promptVersion
+      promptVersion: analysis.promptVersion,
+      geminiKeyUsed: analysis.meta.gemini_key_used
     });
     const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
     const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);

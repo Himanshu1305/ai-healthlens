@@ -944,6 +944,71 @@ _Camera session — Gemini vision, patient name, third-party consent (2026-08-29
      verified on readmyreport.com. The `deploy:edge` script was fixed to `npx
      supabase` (Phase 0) so it no longer fails on a machine without a global CLI.
 
+_infra1 session — Gemini failover, assistant grounding, admin dashboard (2026-08-29):_
+
+117. **GEMINI KEY FAILOVER IS A TRANSPORT-ONLY RETRY, DECIDED BY THE ERROR CLASS.**
+     `lib/ai/router.ts` picks a model TIER (flash/pro/openai); the API KEY lived in
+     `lib/ai/providers/gemini.ts`, which only read `GEMINI_API_KEY`. Now every
+     Gemini call (analysis, vision, assistant, plain) tries the primary key and, on
+     a TRANSPORT failure, retries ONCE on `GEMINI_API_KEY_FALLBACK` (separate GCP
+     project + billing). `isTransportFailure()` = quota / auth (401·403) / 5xx /
+     timeout / network → fail over (a different key can fix it). A 400/validation
+     error is NOT a transport failure — a second key would fail identically, so
+     retrying would only mask a real bug and double the cost. Content/validation
+     failures NEVER reach this layer (the model responded), so failover is
+     impossible for them by construction. `callWithKeyFailover`: primary → at most
+     ONE fallback attempt, in order; both-fail propagates into the EXISTING
+     `failed('analysis')` path (no new failure path). `readEnv()` reads
+     `process.env` then `Deno.env`, so the fallback key resolves in the Edge
+     Function WITHOUT editing the `process-report/` env bridge (untouched — the
+     founder was manually testing camera code there in parallel). Failover logs the
+     `[gemini][FAILOVER]` prefix. `gemini_key_used` ('primary'|'fallback') threads
+     `analyzeReport` meta → `store.ts` → new `analyses` column (migration 0020;
+     older rows NULL → primary). **The fallback key must be set as BOTH a Worker
+     secret AND an Edge Function secret to actually fire; absent = safe no-op.**
+118. **The assistant now has VERIFIED flag grounding — the computed flag always
+     wins.** `explain_simpler` validated only banned patterns; nothing stopped the
+     model contradicting the report's flag or naming an off-report value. Fixed at
+     the VALIDATOR (the real cause), not the prompt: `validateAssistantOutput` now
+     takes `allowedNumbers` (value + range + digits in name/unit/stored explanation)
+     AND the `flag`. `contradictsFlag()` rejects a directional verdict that opposes
+     the flag (high↛low/normal; low↛high/normal; normal↛high/low; an UNPARSED value
+     ↛ high/low/normal at all) — verdicts anchored to a copula / "above|below …
+     range" so a plain range statement is not a verdict. Violations → one retry →
+     the deterministic grounded fallback (never fails open). `fallbackExplain`
+     states an unparsed value as UNCOMPARABLE (never guessed) and keeps a CRITICAL
+     flag's prompt-to-doctor urgency (never softened). Refusal path unchanged + calm
+     (S1–S8). GAP recorded (not fixed, out of scope): the assistant does NOT
+     successfully meter `usage_events` — the route inserts `{event_type:'ai_chat',
+     metadata}` but the table has no such columns, its `kind` CHECK excludes
+     `ai_chat`, and `period_month` is NOT NULL, so the insert fails and is swallowed.
+119. **The admin route gate REDIRECTS (not a 403 view) and is server-side on the
+     fresh plan.** `lib/admin/access.ts` (`adminGate`/`canAccessAdmin`, pure, tested
+     — .tsx can't import into vitest, lesson #10) is used by BOTH `app/admin/
+     layout.tsx` and the new `app/admin/page.tsx`. Only `plan='admin'`; free/pro/
+     unlimited/null fail closed. A non-admin is REDIRECTED to `/dashboard` (unauth →
+     `/login`) rather than shown a 403 view, so the business-sensitive area is never
+     revealed — the layout's old 403 view was replaced and the one e2e assertion
+     updated. **FOUNDER DECISION:** the founder stays `unlimited`, NOT `admin` —
+     `admin` == unlimited entitlements PLUS the dashboard (strictly higher), granted
+     deliberately in Studio, never auto-assigned. The admin route is NOT in the
+     sitemap, so `site-coverage` (which enumerates sitemap routes) never flags it an
+     orphan; `robots.ts` disallows `/admin/`.
+120. **The admin dashboard is aggregate-only; the DB does the group-by.**
+     `app/admin/page.tsx` renders four cards (Users / Reports / Conversion+revenue /
+     Content-signal) from PRE-COMPUTED aggregates — never an individual name, email,
+     or report value. Bounded dimensions (per plan/status/input_kind, date windows,
+     totals) are exact-count HEAD queries; unbounded ones are DB group-by RPCs
+     (migration 0021: `admin_country_breakdown` — null→Unknown bucket so it SUMS to
+     the total; `admin_top_parameters` — canonical-or-raw name, unmatched handled;
+     `admin_revenue_this_month` — sum per currency, minor units; `admin_free_users_
+     at_limit` — join+having). The RPCs are SECURITY INVOKER with EXECUTE REVOKED
+     from public/anon/authenticated and GRANTED to service_role only (no RLS bypass
+     for a signed-in user). `lib/admin/metrics.ts` is the PURE shaping layer
+     (labels, ordering, conversion math, zero-states, invariants);
+     `lib/admin/queries.ts` the server-only data layer (service role; selects NO
+     identity column). Migrations 0020 + 0021 applied live + verified.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1270,6 +1335,32 @@ _Camera session — Gemini vision, patient name, third-party consent (2026-08-29
     reached for `mt-` and `day7-mobile-density`'s "no component uses a margin-top
     utility" grep caught it. Use a `space-y` container + `mb-` labels; for a small
     checkbox alignment nudge use `translate-y-*`, not `mt-*`.
+49. **Fail over on the ERROR CLASS, not on "any error" (2026-08-29, infra1).** A
+    key/endpoint failover must distinguish a TRANSPORT failure (quota/auth/5xx/
+    timeout — a different key/endpoint could succeed) from a CONTENT/validation
+    failure (the peer responded; the output was wrong). Retrying the latter against
+    a second key cannot help, doubles the cost, and can MASK a real bug. Here the
+    two are naturally separated: transport errors throw inside the provider (caught
+    → failover); validation failures are a non-throwing "model responded but wrong"
+    handled one layer up. Classify explicitly (`isTransportFailure`) and let content
+    failures never reach the failover layer.
+50. **Read a key from `process.env` THEN `Deno.env` to avoid editing the edge env
+    bridge (2026-08-29).** The Edge Function's `process-report/index.ts` forwards
+    only an ALLOWLIST of Deno.env → process.env keys. A new key (e.g.
+    `GEMINI_API_KEY_FALLBACK`) added to a reused `lib/*` module would be undefined in
+    Deno unless added to that allowlist. A small `readEnv(name)` that falls back to
+    `globalThis.Deno?.env?.get(name)` resolves it in BOTH runtimes without touching
+    the (parallel-owned) edge wrapper — and is null-safe under Node where `Deno` is
+    undefined.
+51. **A group-by metric belongs in the DB (SECURITY INVOKER + revoke/grant), not a
+    row fetch+loop (2026-08-29).** Bounded dimensions (a 4-value plan enum, a status
+    enum) are fine as N exact-count HEAD queries — still "aggregate count", no rows
+    fetched. UNBOUNDED dimensions (country, parameter frequency) need a real SQL
+    group-by via an RPC. Keep those functions SECURITY INVOKER, then REVOKE EXECUTE
+    from public/anon/authenticated and GRANT to service_role — so only the
+    server-side service role can read business aggregates and no table RLS is
+    weakened (verify:rls unaffected). A null group key needs its own bucket if the
+    breakdown must sum to a known total.
 
 ## Runbook
 
@@ -1378,6 +1469,29 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **infra1 session (Gemini failover, assistant grounding, admin dashboard): BUILT
+  & DEPLOYED (2026-08-29).** Decisions 117–120, lessons 49–51; full write-up in
+  `INFRA1_REPORT.md`. Migrations 0020 (analyses.gemini_key_used) / 0021 (admin
+  metrics RPCs) applied live + verified. Sweep green: lint · tsc · vitest 1976
+  (+3 pre-existing live-DB failures, lesson #35) · verify:pii 22/22+canary ·
+  verify:content 0/0 · verify:seo 200 · verify:rls 7/7 · test:e2e 390 passed / 1
+  skipped / 0 failed (site-coverage 0 orphans, admin excluded) · production
+  cf:build. **Deployed BOTH halves** — Worker Version `ab42042d` + Edge Function
+  version 5; live-verified `/admin` → 307 for anon on readmyreport.com. Rollback
+  tag `pre-infra1`. **Pending / accepted:**
+  1. **Set `GEMINI_API_KEY_FALLBACK` as an EDGE FUNCTION secret** (and a Worker
+     secret) to actually enable failover — the code no-ops safely without it:
+     `supabase secrets set GEMINI_API_KEY_FALLBACK=… --project-ref ayoqespnnkoqkxdahihv`.
+  2. **The assistant does NOT meter `usage_events` (Phase 2.5 gap).** The route
+     inserts `{event_type:'ai_chat', metadata}` but the table has no such columns,
+     its `kind` CHECK excludes `ai_chat`, and `period_month` is NOT NULL — the
+     insert fails and is swallowed. A future session should widen the CHECK to add
+     `ai_chat` and insert `{user_id, kind:'ai_chat', period_month}`, or drop the call.
+  3. **Manual failover proof (founder).** Unit tests mock both keys; a real
+     transport failure (revoke/rate-limit the primary) is the only proof failover
+     fires end-to-end. Watch for `[gemini][FAILOVER]` in the function logs and a
+     `gemini_key_used='fallback'` row in `analyses`.
 
 - **Camera session (Gemini vision, patient name, third-party consent): BUILT &
   DEPLOYED (2026-08-29).** Decisions 111–116, lessons 46–48; full write-up in
