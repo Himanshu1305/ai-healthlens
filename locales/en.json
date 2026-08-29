@@ -177,6 +177,8 @@
     "errorHeic": "That looks like an iPhone HEIC photo. Please upload a JPEG or PNG, or take a screenshot of your report and upload that.",
     "errorUpload": "Upload failed — please try again.",
     "errorLimit": "You've reached your free report limit.",
+    "errorRate": "You're uploading quickly. Please wait a moment and try again.",
+    "errorRateWait": "You're uploading quickly. Please wait {seconds} seconds and try again.",
     "seePlans": "See plans",
     "whoseReport": "Whose report is this?",
     "forSelf": "Mine",
