@@ -29,6 +29,16 @@ export interface SynthParam {
   flag: string;
   refLow: number | null;
   refHigh: number | null;
+  /**
+   * Redesign Phase 2 — the one-sentence, cited "what this does in the body" line
+   * for this parameter (its `inPlainWords`, sourced from Content V2 for all 151
+   * parameters). When present, Part A explains WHY the number matters, not just
+   * that it is outside a range — the gap the founder flagged ("so what?"). It is
+   * assembled EXISTING content, never invented meaning; the callers with content
+   * access (results page, doctor PDF, compare) populate it. Absent (an unmatched
+   * or unknown parameter) → Part A names it plainly, inventing nothing (2.4).
+   */
+  bodyRole?: string;
 }
 
 export interface PartBStatement {
@@ -153,15 +163,38 @@ export function orderFlaggedForSummary(params: readonly SynthParam[]): SynthPara
     .map((x) => x.p);
 }
 
-/** Part A — "What stands out". Up to 4 sentences, ordered, naming real values. */
+/** Trim a body-role one-liner to a clean sentence (single trailing period). */
+function asBodyRoleSentence(s: string): string {
+  const t = s.trim().replace(/\s+/g, " ").replace(/[.\s]+$/, "");
+  return t ? `${t}.` : "";
+}
+
+/**
+ * Part A — "What stands out". One entry per named flagged parameter (ordered),
+ * capped. Each entry now leads with WHAT the parameter does in the body (its
+ * cited `bodyRole`, when the caller supplied it) and then states the reader's
+ * value against the range — so the summary explains, it does not just restate:
+ *
+ *   "Hemoglobin is what carries oxygen from your lungs to the rest of your body.
+ *    Yours is a little below your lab's range, at 11.4 g/dL."
+ *
+ * With no bodyRole (an unmatched parameter) it falls back to the plain
+ * "Your X is <direction>, at <value>." — inventing nothing (2.4). Keeping one
+ * entry per parameter preserves the cap so a 40-parameter report never becomes a
+ * wall of text.
+ */
 export function buildSynthesisPartA(params: readonly SynthParam[]): string[] {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
   const named = ordered.slice(0, MAX_PART_A_SENTENCES);
-  const sentences = named.map(
-    (p) =>
-      `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`,
-  );
+  const sentences = named.map((p) => {
+    const role = p.bodyRole ? asBodyRoleSentence(p.bodyRole) : "";
+    // Always NAME the parameter in the value sentence, so the reader can connect
+    // the entry to its card — some one-liners (e.g. RBC's "These cells carry
+    // oxygen…") never repeat the parameter name.
+    const value = `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`;
+    return role ? `${role} ${value}` : value;
+  });
   const remaining = ordered.length - named.length;
   if (remaining > 0) {
     sentences.push(

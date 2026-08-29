@@ -18,7 +18,6 @@ import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
 import {
   buildReportSummary,
-  reportSummaryOpening,
   type SynthParam,
 } from "@/lib/results/synthesis";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
@@ -266,11 +265,12 @@ export default async function ResultsPage({
     flag: p.flag,
     refLow: p.hasRange ? p.refLow : null,
     refHigh: p.hasRange ? p.refHigh : null,
+    // Redesign Phase 2: the cited one-liner (what this does in the body), from
+    // Content V2 — so the summary explains "so what?", not just the numbers.
+    // Undefined for an unmatched parameter → Part A names it plainly (2.4).
+    bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
   }));
   const reportSummary = buildReportSummary(synthParams);
-  // Older reports (analysis v2) have no rephrased opening — falls back to the
-  // deterministic Part A; the summary section is never empty (Phase 1B).
-  const summaryOpening = reportSummaryOpening(analysis);
   const summaryLabels = {
     heading: t("summaryReadingHeading"),
     standOut: t("summaryStandOut"),
@@ -432,7 +432,6 @@ export default async function ResultsPage({
             >
               <ReportSummary
                 summary={reportSummary}
-                opening={summaryOpening}
                 labels={summaryLabels}
               />
             </SectionErrorBoundary>

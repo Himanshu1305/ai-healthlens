@@ -2,24 +2,26 @@ import { Sparkles, Layers, Check } from "lucide-react";
 import type { ReportSummary } from "@/lib/results/synthesis";
 
 /**
- * ReportSummary — the report-level reading (Phase 1). Renders the deterministic
- * Part A / B / C the builder produced. It NEVER decides what appears; it only
- * displays. Citations are rendered inline (already inside each Part B sentence).
+ * ReportSummary — the report-level reading. Renders the deterministic Part A / B
+ * / C the builder produced. It NEVER decides what appears; it only displays.
+ * Citations are rendered inline (already inside each Part B sentence).
  *
- * The `opening` prop, when present, is the model-rephrased warm opening (analysis
- * v3) that replaces the plainer Part A sentences — the model may only rephrase,
- * never change which parameters are named (enforced in the validator).
+ * Redesign Phase 2: Part A now leads with WHAT each named parameter does in the
+ * body (its cited one-liner) before stating the value — so the summary explains,
+ * it does not merely restate the cards below (the founder's "so what?"). This is
+ * the DETERMINISTIC builder's output, so it renders identically for every report
+ * — including older ones whose stored model rephrase was the flat restatement the
+ * founder rejected. That stored rephrase is no longer shown here (a model rephrase
+ * cannot beat assembled, cited content, and old reports can't be re-run — 2B).
  *
  * Spacing follows the margin-bottom-only convention (decision #52): no `mt-`
  * utilities; blocks are separated with `space-y-*` and `mb-*`.
  */
 export function ReportSummary({
   summary,
-  opening,
   labels,
 }: {
   summary: ReportSummary;
-  opening?: string;
   labels: {
     heading: string;
     standOut: string;
@@ -28,7 +30,7 @@ export function ReportSummary({
   };
 }) {
   if (!summary.hasContent) return null;
-  const showStandOut = summary.partA.length > 0 || (opening && opening.trim().length > 0);
+  const showStandOut = summary.partA.length > 0;
   return (
     <section
       data-testid="report-summary"
@@ -42,15 +44,11 @@ export function ReportSummary({
             <Sparkles className="size-4 text-brand" aria-hidden />
             {labels.standOut}
           </p>
-          {opening && opening.trim() ? (
-            <p className="text-ink/85">{opening}</p>
-          ) : (
-            <div className="space-y-1 text-ink/85">
-              {summary.partA.map((s, i) => (
-                <p key={i}>{s}</p>
-              ))}
-            </div>
-          )}
+          <div className="space-y-2 text-ink/85">
+            {summary.partA.map((s, i) => (
+              <p key={i}>{s}</p>
+            ))}
+          </div>
         </div>
       )}
 
