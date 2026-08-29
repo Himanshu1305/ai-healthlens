@@ -1051,6 +1051,71 @@ _ratelimit session — application-level upload rate limiting (2026-08-29):_
      `usage_events` (nothing happened yet) — locked in by
      `tests/ratelimit-downstream.test.ts`.
 
+_resultsfix session — results-page crash resilience, in-range explanations,
+gated-box clipping (2026-08-29):_
+
+124. **THE RESULTS PAGE NOW HAS PER-SECTION ERROR BOUNDARIES — one bad field can
+     no longer blank the whole page.** The founder hit "Application error: a
+     client-side exception has occurred" on a v3 report; it resolved on refresh.
+     Diagnosis (not assumed): the server returned **200** for every request in the
+     `wrangler tail` evidence, and every field read on the page is null-safe
+     (`?.`/`??`/typeof) — the exact live shape (68d4cd08: v3, BOTH `summary` +
+     `reportSummary`, 3 analysis params over 18 rows) renders server-side without
+     throwing (proven by `tests/resultsfix-crash.test.ts` exercising the pure
+     build/synthesis path against the verbatim shape + every distinct live shape +
+     malformed/partial/unknown-flag inputs). The crash signature — 200 each time,
+     resolves on hard refresh, repeated identical RSC requests while cycling
+     `/login → / → /pricing → /upload` (SPA navigation) — is consistent with a
+     **transient client-side chunk/RSC load failure** (e.g. a stale JS chunk after
+     a deploy), not a data-shape exception. So the fix is **structural**: a new
+     client `components/SectionErrorBoundary.tsx` wraps the report-summary section
+     AND each parameter card in its own boundary, so a render/hydration error in
+     one section degrades to a calm S1–S8 note (muted, hairline, **never the
+     critical-red token**) while the rest of the page keeps rendering. Healthy, the
+     boundary renders `children` DIRECTLY (zero DOM, no layout impact). The
+     always-visible urgent callout stays **outside** any boundary so it can never
+     be swallowed (T8). On catch it logs a greppable `[results-render-error]
+     report=… section=…` line — interim monitoring; **a client/hydration error
+     logs to the BROWSER console, not `wrangler tail`** (only an error that also
+     throws during SSR surfaces server-side), and **Sentry is deferred** — stated
+     plainly, not implied as full monitoring.
+125. **IN-RANGE (normal) parameters now render their stored explanation like
+     flagged ones.** The card computed `explanation = enrich ? explanationFor(…) :
+     ""` where `enrich = realFlagged && p.matched`, so a NORMAL matched parameter
+     never surfaced its prose — the founder's Platelet Count (`flagContext
+     "normal"`) had full `whatItMeasures`/`inPlainWords`/`whatYourValueMeans`
+     stored but the card hid it. Fix: a pure, testable `cardExplanation(p,
+     analysisParam)` in `lib/results/build.ts` returns the explanation for ANY
+     matched, non-`unparsed` parameter — including in-range — and the card renders
+     it on row 3 for normal params (no calm-flag blurb; there is no flag to
+     soften). The direction chip + "Learn about" link stay tied to flagged rows
+     (`enrich`), so mobile density is unaffected. The doctor PDF + assistant
+     ALREADY read explanations matched-gated (not flag-gated), so this makes the
+     results page **consistent** with them; neither had the bug.
+126. **A GATED BOX MUST GROW TO FIT ITS CONTENT, NOT CLIP IT.** The "two About
+     retesting-style boxes with content cut off, no scrollbar" were
+     `LockedSection`: an `absolute inset-0` unlock overlay over a fixed-height
+     placeholder block inside an `overflow-hidden` container. At 390px the unlock
+     panel (heading + body + benefits + CTA) wraps taller than the ~144px
+     placeholder box, so its lower half — including the CTA — was clipped with no
+     way to reach it. Every gated area on the results page uses this one component,
+     so all were affected (visible to a free user, or a founder whose session
+     briefly resolved to free — decision #99 session lag). Fix: stack the
+     placeholders and the overlay in **ONE grid cell** (`col-start-1 row-start-1`)
+     so the box height is the MAX of the two; top-align the overlay (`items-start`)
+     so content loads from the top; `overflow-hidden` now clips only the decorative
+     placeholder child's blurred bars to the rounded corners. The QuestionGroups
+     "About retesting" accordions use a display toggle (not a clip), so no change
+     was needed there.
+127. **The crash + missing summary + missing in-range explanation were NOT one
+     root cause.** The working hypothesis (a single v3-shape mishandling) was
+     tested and rejected: the summary is read and merely gated behind the Pro
+     `trendInsights` entitlement (unlocked for the founder's `unlimited` plan — it
+     rendered once the crash was fixed); the in-range explanation was a distinct
+     `enrich`-gating bug (#125); the crash was a separate transient client failure
+     (#124); the truncation was the LockedSection clip (#126). Four independent
+     issues, fixed independently, each with its own test.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1403,6 +1468,35 @@ _ratelimit session — application-level upload rate limiting (2026-08-29):_
     server-side service role can read business aggregates and no table RLS is
     weakened (verify:rls unaffected). A null group key needs its own bucket if the
     breakdown must sum to a known total.
+52. **A "client-side exception" with the server returning 200 is NOT a data-shape
+    throw — suspect a transient client chunk/RSC failure, and fix it structurally
+    (2026-08-29, resultsfix).** The results page is a server component; if a field
+    read threw during SSR the response would be 500, not 200. `wrangler tail`
+    showed 200 for every request, the page resolved on a hard refresh, and the same
+    route was re-requested three times in 7s while cycling SPA routes — the
+    signature of a stale JS chunk / RSC-fetch error during client navigation after
+    a deploy, not a bad field. Reproduce from the data shape first (a pure-path test
+    against the verbatim DB JSON); if it doesn't throw, say so and reach for the
+    structural fix (a React error boundary per section) rather than patching a field
+    that isn't broken. The boundary is the durable win regardless of the transient's
+    exact cause: one bad section degrades, the page never blanks.
+53. **A client error boundary logs to the BROWSER console, not `wrangler tail`
+    (2026-08-29).** `componentDidCatch` does not run during SSR and, for a client/
+    hydration error, its `console.error` lands in the browser — so a "recognisable
+    prefix for wrangler tail" only surfaces server-side if the same error ALSO
+    throws during SSR. State this limitation plainly instead of implying the problem
+    is now monitored; real client monitoring needs Sentry (deferred). Also: pass
+    server-rendered content as `children`/props into the client boundary (supported)
+    — do NOT import an async RSC inside the client module (lesson #5).
+54. **A gated/overlay box that is `overflow-hidden` at a FIXED height clips its
+    content with no scrollbar (2026-08-29).** `LockedSection` put an `absolute
+    inset-0` panel over a fixed-height placeholder block inside `overflow-hidden`,
+    so a panel taller than the placeholders (routine at 390px) was cut off with no
+    way to reach the rest. Prefer **grid stacking** (both layers in `col-start-1
+    row-start-1`) so the box grows to the taller child and nothing is clipped, over
+    an absolute overlay whose height is divorced from its content. When a box "cuts
+    off content with no scrollbar," look for `overflow-hidden` + a height that isn't
+    driven by the content it must show.
 
 ## Runbook
 
@@ -1511,6 +1605,28 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **resultsfix session (results-page crash resilience, in-range explanations,
+  gated-box clipping): BUILT & DEPLOYED (2026-08-29).** Decisions 124–127, lessons
+  52–54; full write-up in `RESULTSFIX_REPORT.md`. **Worker-only** (no Edge
+  Function/migration change), so only the Worker was redeployed — Version
+  `9e1547db`; live-verified `readmyreport.com/` + `/login` 200. Rollback tag
+  `pre-resultsfix`. Sweep green: lint · tsc · vitest 2040 passed / 3 pre-existing
+  live-DB failures (lesson #35) · verify:pii 22/22+canary · verify:content 0/0 ·
+  verify:seo 200 · verify:rls 7/7 · Playwright 398 passed / 1 skipped / 0 failed
+  (site-coverage 0 orphans, mobile-density budgets met, existing synthesis-summary
+  gating unchanged) · production cf:build. **Pending / accepted:**
+  1. **THE REAL GATE is the founder reloading the exact report** —
+     `https://readmyreport.com/results/68d4cd08-543d-4767-ab10-0b126afcb869`
+     (a cold load, signed in as the `unlimited` owner): confirm no crash, the
+     summary is visible, Platelet Count shows its explanation, and the retesting/
+     unlock boxes are not clipped. Automated tests seed the exact shape and prove
+     all four at 390 + 1280, but only the founder can load their own authenticated
+     report.
+  2. **Client-render monitoring is interim.** The error boundary's
+     `[results-render-error]` log lands in the BROWSER console, not `wrangler tail`
+     (lesson #53); Sentry is deferred. A recurrence is visible to a founder who
+     opens dev tools, not passively in server logs.
 
 - **ratelimit session (application-level upload rate limiting): BUILT & DEPLOYED
   (2026-08-29).** Decisions 121–123; full write-up in `RATELIMIT_REPORT.md`.
