@@ -1116,6 +1116,85 @@ gated-box clipping (2026-08-29):_
      (#124); the truncation was the LockedSection clip (#126). Four independent
      issues, fixed independently, each with its own test.
 
+_Redesign session — results page built from the reader's perspective (2026-08-30):_
+
+128. **THE RESULTS PAGE IS NOW A TRIAGE BY ATTENTION, NOT A LIST BY PANEL.**
+     `lib/results/triage.ts` splits parameters into: critical (rendered first,
+     expanded, visible to free users, OUTSIDE any error boundary / accordion /
+     LockedSection — S1), attention (out-of-range, non-critical — full expanded
+     cards), within-range (collapsed by panel group via `components/PanelGroup.tsx`;
+     the header answers "what will I find?" = panel name + count + "all within
+     range"), and uncomparable (its own honest collapsed group). A group with any
+     flagged value is never collapsed — those parameters are in the attention
+     section. Research basis (cited): number lines beat tables and reduce
+     unnecessary alarm about near-normal values (Zikmund-Fisher et al., JMIR 2018;
+     Torsvik et al., BMC Med Inform Decis Mak 2018); colour-coding alone is
+     insufficient (BMC 2018); visual-search efficiency IS comprehension; progressive
+     disclosure needs an informative collapsed header. Measured: results-14 height
+     at 390px 4962px → 3833px (−23%).
+129. **THE HARM ANCHOR IS DELIBERATELY NOT BUILT AND NEVER WILL BE.** The research
+     supports a second marker ("many doctors are not concerned until here") but the
+     founder rejected it, correctly: we do not speak for doctors collectively (S3) —
+     that would undermine a real doctor's judgement and is the "AI doctor"
+     positioning this product avoids. The reassurance comes from visual proportion
+     (11.4 sitting barely left of a 12–15 band), never a claim about clinical
+     opinion. `ValueLine` builds the line; never the anchor.
+130. **`components/ValueLine.tsx` + `lib/results/value-line.ts` — the number line.**
+     Pure geometry model (marker %, band geometry, range shape) kept in a `.ts`
+     module so vitest tests the maths; the `.tsx` renders it and Playwright asserts
+     visibility. It DISPLAYS the frozen flag and only computes the marker's PIXEL
+     POSITION — never status (S2). Red only for critical (S5). Honest no-range state
+     (both bounds null / the 0/0 artefact); one-sided ranges; a 10×-outside value
+     clamps to the visible edge. `aria-hidden` bar + a screen-reader sentence +
+     colour/icon/text label.
+131. **EVERY PARAMETER SHOWS ITS ONE-LINER, IN RANGE OR NOT (the founder's point 1).**
+     `components/ParameterCard.tsx` + `lib/results/parameter-card.ts`. The one-liner
+     ("what this parameter IS") is sourced from Content V2 `inPlainWords` via the
+     CONTENT page — so it renders even for an in-range value the model never wrote
+     analysis for (MCV was the shipped bug). The content lookup is UNCONDITIONAL by
+     canonical: a row un-matched to the dictionary whose printed name still resolves
+     to a content page keeps its one-liner, range-context note and Learn link; a name
+     with no page resolves to nothing (never invented). RESULTSFIX had only broadened
+     the AI prose; it never sourced the one-liner onto the card.
+132. **THE SUMMARY EXPLAINS "SO WHAT?", DETERMINISTICALLY.** Part A of the report
+     summary (`lib/results/synthesis.ts`) now leads each named parameter with its
+     cited one-liner (`inPlainWords`, via a new optional `bodyRole` on `SynthParam`)
+     before stating the value: "Hemoglobin is what carries oxygen… Your Hemoglobin is
+     a little below your lab's range, at 11.4 g/dL." Code still decides WHICH
+     parameters are named and the order — the safety boundary (decision #103) is
+     untouched. **Fixed at the DISPLAY layer, not by re-versioning the model prompt**:
+     the model's stored `reportSummary` rephrase WAS the flat restatement the founder
+     rejected, old reports can't be re-run (no backfill), and only a deterministic
+     display fix improves the founder's EXISTING report. `ReportSummary` no longer
+     renders the flat stored opening; token delta is 0 (no model change). The golden
+     set is therefore unchanged and still green.
+133. **TABS FOR THE SECONDARY SECTIONS ONLY.** `components/Tabs.tsx` (role tablist/
+     tab/tabpanel, arrow + Home/End keyboard nav, roving tabindex, 44px targets)
+     holds Questions / What this means overall / For your doctor — things a reader
+     goes to deliberately. Fixes "the doctor PDF is almost not visible." Tabs are
+     NEVER used for the parameters (a reader must never tap a panel to discover
+     their creatinine is out of range). Gating unchanged: a free user sees the tab
+     with a LockedSection inside, not a hidden tab.
+134. **THE DOCTOR PDF RENDERS IN-RUNTIME (pdf-lib), NOT VIA CLOUDFLARE BROWSER
+     RENDERING.** Root cause of the broken button (reproduced): the PDF depended on
+     `CF_ACCOUNT_ID` + `BROWSER_RENDERING_TOKEN`, never configured, so every request
+     returned `pdf_service_unconfigured` → "We couldn't make the PDF just now." A
+     prior session claimed it worked; it depended on an external service that could
+     be silently unconfigured. `lib/pdf/doctor-summary-pdf.ts` now renders the PDF
+     with pdf-lib (pure JS, Worker-compatible, no browser, no secrets): A4,
+     Helvetica, status = colour marker + WORD (greyscale-legible), red only for
+     critical, carrying the enriched reading + flagged values + changes + questions +
+     all results + disclaimer. Verified by a REAL download assertion (no mock) and by
+     extracting the PDF text with unpdf. The invoice PDF (Session A, test-mode) still
+     uses the Browser-Rendering path; untouched.
+135. **THE COMPARISON PAGE GETS THE SAME TREATMENT.** `lib/compare/summary.ts` +
+     `components/CompareSummary.tsx` add a deterministic "what changed" reading
+     (which values moved, direction rose/fell — uncoloured, never good/bad — and what
+     each parameter does), gated as interpretation; `CompareTable` shows the one-liner
+     for every row (always visible). Patient names already rendered when present — the
+     founder's "missing name" is a genuinely-null `patient_name` (never extracted),
+     rendered as nothing, never "null"/"Unknown".
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1498,6 +1577,44 @@ gated-box clipping (2026-08-29):_
     off content with no scrollbar," look for `overflow-hidden` + a height that isn't
     driven by the content it must show.
 
+55. **VISIBILITY, NOT PRESENCE — a PERMANENT testing standard (2026-08-30).** A DOM
+    element inside a `display:none` parent (a collapsed accordion), clipped by
+    `overflow:hidden`, at zero height, or `sr-only`, IS in the DOM and IS invisible.
+    This is why a session could report "in-range explanations fixed" while MCV showed
+    nothing, and "doctor PDF unaffected" while it errored. Every results/compare
+    assertion must be `toBeVisible()` (never `toBeAttached()`/a bare query), the
+    ACTUAL rendered text (the real `inPlainWords` string, not "some element exists"),
+    or a REAL interaction outcome (expand → card visible; click tab → panel changes;
+    **click Download → `page.waitForEvent('download')` fires** — the check that
+    catches the PDF bug), at BOTH 390×844 and 1280×800, with zero console errors
+    asserted, across free AND pro fixtures. Corollary: `page.getByRole('heading', …)`
+    IGNORES hidden elements, so a collapsed-group heading counts 0 — expand the group
+    first (click the first `[aria-expanded="false"]` toggle until none remain; do NOT
+    iterate `.nth(i)` over an aria-filtered locator whose set shrinks as you click).
+    `getByText` also matches an `sr-only` sentence — target the visible node
+    (`[data-numeric]`) when asserting a value is unblurred.
+56. **A COMPONENT'S own diagnostic attribute can collide with a test's structural
+    selector (2026-08-30).** `ValueLine` initially set `data-flag`, the same
+    attribute the parameter card uses and that many tests count
+    (`page.locator('[data-flag]').count() === 32`). Every card then matched twice.
+    Namespaced the component's attribute (`data-vl-flag`) so the card's `data-flag`
+    stays the single structural handle. When adding a debug attribute to a nested
+    component, check it doesn't shadow a selector the page already exposes.
+57. **A source-level test that greps a file matches COMMENTS too (2026-08-30).**
+    Asserting the critical section has "no SectionErrorBoundary" via
+    `crit.not.toContain("SectionErrorBoundary")` failed because the code's COMMENT
+    said "…NOT wrapped in a SectionErrorBoundary". Match the JSX tag
+    (`<SectionErrorBoundary`) not the bare word when a source-level test means "the
+    element is not used here."
+58. **Fix a broken external-service dependency by removing the dependency, not by
+    assuming the config (2026-08-30).** The doctor PDF depended on Cloudflare Browser
+    Rendering secrets that were never set, so it silently failed in production while a
+    prior session "verified" it. The durable fix was to render the PDF in-runtime
+    (pdf-lib) so it needs no secrets and is provable locally — a real %PDF- output +
+    unpdf text extraction + a real download event. When "a previous session claimed
+    X works and it doesn't," prefer removing the silent external dependency over
+    documenting a config step you can't verify.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -1605,6 +1722,39 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **Redesign session (results page built from the reader's perspective): BUILT &
+  DEPLOYED (2026-08-30).** Decisions 128–135, lessons 55–58; full write-up in
+  `REDESIGN_REPORT.md`. ValueLine number line, a summary that explains "so what?",
+  a one-liner on EVERY parameter (in range or not), triage-by-attention structure
+  (critical → attention expanded → within-range collapsed), tabs for the secondary
+  sections, an in-runtime doctor PDF (pdf-lib, no Browser Rendering), and a
+  comparison-page change summary + one-liners. **Worker-only** (the Edge Function
+  pipeline was never touched), so only the Worker was redeployed — Version
+  `6ac3466e-c4ce-41c0-aed7-d6767affe9bd`; live-verified `readmyreport.com/` +
+  `/login` + `/parameters/hba1c` 200, gated `/parameters/psa` 404. Rollback tag
+  `pre-redesign`. Sweep green: lint · tsc · vitest **2111 passed** / 3 pre-existing
+  live-DB failures (lesson #35) · verify:pii 22/22+canary · verify:content 0/0 ·
+  verify:seo 200 · verify:rls 7/7 · test:e2e **414 passed / 1 skipped / 0 failed**
+  (site-coverage 0 orphans; mobile-density budgets met; 2 pre-existing upload-gate
+  flakes pass on retry) · production cf:build. Measured: results-14 height @390px
+  4962px → 3833px (−23%); doctor PDF errored → real download fires; token delta 0
+  (deterministic summary). **Pending / accepted:**
+  1. **THE REAL GATE is the founder reloading their own completed report** (a cold
+     load, signed in) to confirm: the summary tells them something new; MCV (in
+     range) shows an explanation; "For your doctor" → "Download for your doctor"
+     downloads a PDF; `/dashboard/compare` shows a summary + both patient names.
+     Automated tests seed the exact shapes and prove all four at 390 + 1280, but
+     only the founder can load their own authenticated report.
+  2. **The two queued prompts run AFTER this.** `prompts/DOCGATE.md` (touches the
+     pipeline that produces this page's data) and `prompts/CANCER.md` (adds
+     parameter content that must render through the redesigned page). **CANCER must
+     be RE-READ once this lands** — the page now renders each parameter via
+     `ParameterCard`/`ValueLine` under a critical→attention→collapsed triage with a
+     tabbed secondary area, so its page-rendering assumptions have changed.
+  3. **The old doctor-PDF Browser-Rendering secrets are now irrelevant** for the
+     doctor PDF (it no longer uses them). The invoice PDF (Session A, test-mode)
+     still uses `renderPdfFromHtml`; untouched.
 
 - **resultsfix session (results-page crash resilience, in-range explanations,
   gated-box clipping): BUILT & DEPLOYED (2026-08-29).** Decisions 124–127, lessons
