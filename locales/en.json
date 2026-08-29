@@ -257,7 +257,9 @@
     "loadErrorDashboard": "Go to dashboard",
     "failedOcr": "We had trouble reading this report. Please try uploading a clearer image.",
     "failedExtraction": "We couldn't extract results from this report format.",
-    "failedAnalysis": "We had trouble analyzing this report. Please try again."
+    "failedAnalysis": "We had trouble analyzing this report. Please try again.",
+    "sectionErrorSummary": "We couldn't display this part of your report just now. Your results are still shown below.",
+    "sectionErrorParameter": "We couldn't display this result just now. Your other results are shown below."
   },
   "errors": {
     "genericTitle": "Something went wrong",

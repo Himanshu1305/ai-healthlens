@@ -14,6 +14,7 @@ import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { LockedSection } from "@/components/LockedSection";
+import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
 import {
   buildReportSummary,
@@ -276,6 +277,9 @@ export default async function ResultsPage({
     readTogether: t("summaryReadTogether"),
     steady: t("summarySteady"),
   };
+  // Calm, pre-translated fallbacks for the per-section error boundaries (Phase 1).
+  const sectionErrorSummary = t("sectionErrorSummary");
+  const sectionErrorParameter = t("sectionErrorParameter");
 
   // Bounded assistant is gated on ai_chat consent (authenticated users only).
   const aiChatConsent = user ? await hasAiChatConsent(supabase, user.id) : false;
@@ -417,11 +421,21 @@ export default async function ResultsPage({
             placeholderLines={4}
             testId="report-summary-lock"
           >
-            <ReportSummary
-              summary={reportSummary}
-              opening={summaryOpening}
-              labels={summaryLabels}
-            />
+            {/* Phase 1: a bug in the summary render degrades THIS section only,
+                never the whole page. The critical urgent callout above stays
+                outside any boundary, so it can never be swallowed (T8). */}
+            <SectionErrorBoundary
+              reportId={id}
+              label="report-summary"
+              message={sectionErrorSummary}
+              testId="report-summary-error"
+            >
+              <ReportSummary
+                summary={reportSummary}
+                opening={summaryOpening}
+                labels={summaryLabels}
+              />
+            </SectionErrorBoundary>
           </LockedSection>
         </div>
       )}
@@ -479,8 +493,17 @@ export default async function ResultsPage({
             // cited, never red — context, never the reader's target.
             const rangeContext = getParameterPageByCanonical(p.canonical)?.rangeContext;
             return (
-              <div
+              // Phase 1: each card is its own boundary — one bad parameter's
+              // render degrades to a single calm card, the rest still render.
+              // Healthy, the boundary adds no DOM (renders children directly).
+              <SectionErrorBoundary
                 key={`${p.canonical}-${i}`}
+                reportId={id}
+                label={`parameter:${p.canonical}`}
+                message={sectionErrorParameter}
+                testId="parameter-card-error"
+              >
+              <div
                 data-flag={p.flag}
                 className={`flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
               >
@@ -544,6 +567,7 @@ export default async function ResultsPage({
                   </div>
                 )}
               </div>
+              </SectionErrorBoundary>
             );
           })}
         </section>
