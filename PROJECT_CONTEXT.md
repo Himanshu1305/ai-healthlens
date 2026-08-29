@@ -1009,6 +1009,48 @@ _infra1 session — Gemini failover, assistant grounding, admin dashboard (2026-
      `lib/admin/queries.ts` the server-only data layer (service role; selects NO
      identity column). Migrations 0020 + 0021 applied live + verified.
 
+_ratelimit session — application-level upload rate limiting (2026-08-29):_
+
+121. **UPLOAD RATE LIMITING IS A TWO-LAYER DEFENCE; THE APP LAYER IS PER-SUBJECT,
+     NOT PER-IP.** Layer 1 (pre-existing) is a **Cloudflare** rule — per-IP, 2
+     requests / 10s, scoped to `/api/reports`, Free plan, dashboard-configured
+     out-of-band (not in `wrangler.toml` — Free-plan rate rules live in the
+     dashboard). It stops an unauthenticated IP flood at the edge, before the
+     request ever reaches the Worker. It does NOT stop a logged-in session
+     (one IP, or rotating IPs carrying one valid session token) scripting uploads
+     — every upload costs Gemini tokens, the image/vision path most of all. Layer
+     2 (this session) is an **application** limit in `app/api/reports/route.ts`:
+     **3 uploads / 60s per SUBJECT** — per authenticated `user_id`, or per hashed
+     guest IP — independent of IP. The two do not conflict: different layers,
+     different keys; a Cloudflare-blocked request simply never runs the app check
+     (correct — the app check is a strict SECOND gate for what the edge can't
+     see). 3/60s is deliberately not lower: a real user retries a failed upload or
+     uploads two family members' reports in quick succession.
+122. **THIS IS DISTINCT FROM THE FREE-TIER 402 — never conflated.** A rate-limited
+     request is a **429** `{error:'rate_limited', retryAfterSeconds}` (+ a
+     `Retry-After` header); the free-tier 2-reports-EVER plan limit is a **402**
+     `{error:'report_limit_reached', limit, plan}` (decision #78). Different
+     failures, different codes, different messages, different causes. The 429 body
+     carries NO user identity. The calm S1–S8 message (`upload.errorRate` /
+     `upload.errorRateWait{seconds}`) never blames — most people who hit it are
+     retrying a failed upload — and locks the submit action, not the page.
+123. **THE COUNT-THEN-INSERT IS ATOMIC IN THE DB, NOT THE APP (race-safety).** A
+     plain SELECT-then-INSERT is NOT race-safe: a double-click / retry race could
+     read a stale count and both insert a 4th row. Migration 0022 puts the check
+     in `check_upload_rate_limit(uuid, text, int, int)` — a transaction-scoped
+     `pg_advisory_xact_lock` keyed on the subject serialises concurrent same-
+     subject calls, then it prunes the subject's expired rows, counts the window,
+     and inserts ONLY when permitted. Proven live: 8 concurrent same-user calls →
+     exactly 3 allowed, exactly 3 rows. `upload_attempts` is RLS-on / zero-policies
+     (service-role only, like `webhook_events`); `ip_hash` is a **salted** SHA-256
+     (salt = `RATE_LIMIT_IP_SALT` or `INTERNAL_API_SECRET`), never a raw IP. The
+     table self-prunes per subject (uploads are rare → row count stays tiny), so
+     no scheduled sweep is needed; `prune_upload_attempts()` exists for an operator
+     who wants one. The check runs BEFORE any report row is created, so a blocked
+     request never triggers the pipeline (no Gemini call) and writes no
+     `usage_events` (nothing happened yet) — locked in by
+     `tests/ratelimit-downstream.test.ts`.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1469,6 +1511,42 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **ratelimit session (application-level upload rate limiting): BUILT & DEPLOYED
+  (2026-08-29).** Decisions 121–123; full write-up in `RATELIMIT_REPORT.md`.
+  Migration 0022 (`upload_attempts` + atomic `check_upload_rate_limit`) applied
+  live to the paid project `ayoqespnnkoqkxdahihv` + verified (the live race test
+  proves atomicity). Sweep green: lint · tsc · vitest 2009 (+3 pre-existing
+  live-DB failures, lesson #35) · verify:pii 22/22+canary · verify:content 0/0 ·
+  verify:seo 200 · verify:rls 7/7 (unchanged — the new table is RLS-on/zero-
+  policies, no new assertion added) · test:e2e 390 passed / 1 skipped / 0 failed
+  (existing `upload.spec.ts` single guest upload still 201 through the new gate) ·
+  production cf:build. **Deployed** the Worker only (the rate limit lives in the
+  Next.js route; the Edge Function pipeline was untouched/frozen) — Worker Version
+  `e22c2677`; live-verified `/upload` → 200 and renders normally on
+  readmyreport.com. Rollback tag `pre-ratelimit`. **This resolves the camera
+  session's open item "No rate limiting on upload (pre-existing)."**
+  **Pending / accepted:**
+  1. **Client wiring of the calm message into `components/UploadForm.tsx` is
+     DEFERRED — that file was FROZEN this session** (the founder was manually
+     testing the camera upload path). Today a 429 falls through the form's generic
+     `!res.ok` branch → `upload.errorUpload` with a "Try again" link, which is
+     already calm and non-locking. The specific copy + the exact mapping
+     (`lib/upload/upload-error.ts`: 429→'rate', retry-aware message) are authored
+     + tested and ready; wiring is a one-line `err==='rate'` branch in the form
+     when the freeze lifts.
+  2. **The Phase-1/2 Playwright "4 rapid uploads → 4th blocked with the calm
+     message" is DEFERRED** for two reasons: (a) it depends on (1) above (the
+     frozen form rendering the specific message), and (b) it would require
+     authenticated uploads that hit the real pipeline/DB, outside the current
+     public-smoke e2e scope. The block behaviour is instead proven deterministically
+     at the route level (mocked: blocked→429, no upload, no insert) and against the
+     LIVE production DB (`tests/ratelimit-upload.test.ts`: 3-pass/4th-block, window
+     reset, hashed-not-plaintext, subject isolation, 60s boundary, prune-keeps-in-
+     window, and the concurrency race) — stronger evidence than an e2e could give.
+  3. **`RATE_LIMIT_IP_SALT` is OPTIONAL** — guest IP hashing falls back to
+     `INTERNAL_API_SECRET` (already a Worker secret), so no new secret is required
+     for the deploy to work. An operator MAY set a dedicated salt later.
 
 - **infra1 session (Gemini failover, assistant grounding, admin dashboard): BUILT
   & DEPLOYED (2026-08-29).** Decisions 117–120, lessons 49–51; full write-up in
