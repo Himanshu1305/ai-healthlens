@@ -1,0 +1,352 @@
+/**
+ * lib/pdf/doctor-summary-pdf.ts — render the doctor-visit summary to a PDF
+ * ENTIRELY IN-RUNTIME with pdf-lib (Redesign Phase 6).
+ *
+ * WHY THIS REPLACES THE BROWSER-RENDERING PATH. The doctor PDF was broken in
+ * production: it depended on Cloudflare Browser Rendering (CF_ACCOUNT_ID +
+ * BROWSER_RENDERING_TOKEN), which was never configured, so every request returned
+ * `pdf_service_unconfigured` and the button showed "We couldn't make the PDF just
+ * now" — exactly the founder's report. Reproduced deterministically. A previous
+ * session claimed it worked; it depended on an external service that could be
+ * silently unconfigured. This generator has NO external dependency and NO browser,
+ * so the PDF works regardless of secrets — proven locally by a real %PDF- output.
+ *
+ * Print-safe: A4, Helvetica (a standard font, always available), status is a
+ * colour + a marker + a WORD (greyscale-legible — the word always carries the
+ * meaning), red only for a genuine critical value (S5), the same S-6 disclaimer.
+ */
+import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
+import { brand } from "@/lib/brand";
+import { statusWord, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+
+const PAGE_W = 595.28;
+const PAGE_H = 841.89;
+const MX = 48;
+const MY = 54;
+const CONTENT_W = PAGE_W - 2 * MX;
+
+const INK = rgb(0.11, 0.17, 0.23);
+const GREY = rgb(0.36, 0.4, 0.45);
+const HAIRLINE = rgb(0.91, 0.88, 0.84);
+const BRAND = rgb(0.12, 0.42, 0.29);
+const RED = rgb(0.73, 0.11, 0.11);
+const AMBER = rgb(0.71, 0.33, 0.04);
+const GREEN = rgb(0.18, 0.49, 0.32);
+
+const DISCLAIMER = `${brand.name} helps you understand your lab results and prepare questions for your doctor. It is informational only and is not a substitute for professional medical advice, diagnosis, or treatment. Always consult a qualified clinician. If you think you may have a medical emergency, contact your doctor or local emergency services.`;
+
+/** Everything drawn must be encodable by Helvetica (WinAnsi): map the common lab
+ * glyphs to ASCII and drop anything else, so drawing never throws. */
+function safe(s: unknown): string {
+  return String(s ?? "")
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[–—]/g, "-")
+    .replace(/[µμ]/g, "u") // micro / mu → u
+    .replace(/≤/g, "<=")
+    .replace(/≥/g, ">=")
+    .replace(/×/g, "x")
+    .replace(/[^\x20-\x7E]/g, "");
+}
+
+function statusColor(flag: string): RGB {
+  if (flag.startsWith("critical")) return RED;
+  if (flag === "high" || flag === "low" || flag.startsWith("borderline")) return AMBER;
+  if (flag === "normal") return GREEN;
+  return GREY;
+}
+
+interface Ctx {
+  doc: PDFDocument;
+  font: PDFFont;
+  bold: PDFFont;
+  page: PDFPage;
+  y: number;
+}
+
+function addPage(ctx: Ctx) {
+  ctx.page = ctx.doc.addPage([PAGE_W, PAGE_H]);
+  ctx.y = PAGE_H - MY;
+}
+
+function ensure(ctx: Ctx, h: number) {
+  if (ctx.y - h < MY) addPage(ctx);
+}
+
+function wrap(text: string, font: PDFFont, size: number, width: number): string[] {
+  const words = safe(text).split(/\s+/).filter(Boolean);
+  const lines: string[] = [];
+  let cur = "";
+  for (const w of words) {
+    const trial = cur ? `${cur} ${w}` : w;
+    if (font.widthOfTextAtSize(trial, size) > width && cur) {
+      lines.push(cur);
+      cur = w;
+    } else {
+      cur = trial;
+    }
+  }
+  if (cur) lines.push(cur);
+  return lines.length ? lines : [""];
+}
+
+function paragraph(
+  ctx: Ctx,
+  text: string,
+  opts: { size?: number; font?: PDFFont; color?: RGB; indent?: number; gap?: number } = {},
+) {
+  const size = opts.size ?? 9.5;
+  const font = opts.font ?? ctx.font;
+  const color = opts.color ?? INK;
+  const indent = opts.indent ?? 0;
+  const lh = size * 1.35;
+  for (const line of wrap(text, font, size, CONTENT_W - indent)) {
+    ensure(ctx, lh);
+    ctx.page.drawText(line, { x: MX + indent, y: ctx.y - size, size, font, color });
+    ctx.y -= lh;
+  }
+  ctx.y -= opts.gap ?? 0;
+}
+
+function heading(ctx: Ctx, text: string) {
+  ctx.y -= 8;
+  ensure(ctx, 20);
+  ctx.page.drawText(safe(text), { x: MX, y: ctx.y - 12, size: 12.5, font: ctx.bold, color: INK });
+  ctx.y -= 18;
+}
+
+interface Col {
+  header: string;
+  width: number;
+}
+type Cell = string | { statusFlag: string };
+
+function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
+  const size = 8.5;
+  const pad = 4;
+  const lh = size * 1.3;
+
+  const drawHeader = () => {
+    ensure(ctx, lh + 6);
+    let x = MX;
+    for (const c of cols) {
+      ctx.page.drawText(safe(c.header).toUpperCase(), {
+        x: x + pad,
+        y: ctx.y - size,
+        size: 7.5,
+        font: ctx.bold,
+        color: GREY,
+      });
+      x += c.width;
+    }
+    ctx.y -= lh;
+    ctx.page.drawLine({
+      start: { x: MX, y: ctx.y + 2 },
+      end: { x: MX + CONTENT_W, y: ctx.y + 2 },
+      thickness: 0.5,
+      color: HAIRLINE,
+    });
+    ctx.y -= 3;
+  };
+
+  drawHeader();
+
+  for (const row of rows) {
+    // Compute row height (max wrapped lines across text cells).
+    let maxLines = 1;
+    row.forEach((cell, i) => {
+      if (typeof cell === "string") {
+        maxLines = Math.max(maxLines, wrap(cell, ctx.font, size, cols[i].width - 2 * pad).length);
+      }
+    });
+    const rowH = maxLines * lh + 4;
+    if (ctx.y - rowH < MY) {
+      addPage(ctx);
+      drawHeader();
+    }
+    const rowTop = ctx.y;
+    let x = MX;
+    row.forEach((cell, i) => {
+      if (typeof cell === "string") {
+        const lines = wrap(cell, ctx.font, size, cols[i].width - 2 * pad);
+        lines.forEach((line, li) => {
+          ctx.page.drawText(line, {
+            x: x + pad,
+            y: rowTop - size - li * lh,
+            size,
+            font: ctx.font,
+            color: INK,
+          });
+        });
+      } else {
+        // Status cell: a colour marker (icon) + the WORD (greyscale-legible).
+        const color = statusColor(cell.statusFlag);
+        const cy = rowTop - size + 2.5;
+        ctx.page.drawCircle({ x: x + pad + 2.5, y: cy, size: 2.5, color });
+        ctx.page.drawText(safe(statusWord(cell.statusFlag)), {
+          x: x + pad + 9,
+          y: rowTop - size,
+          size,
+          font: ctx.font,
+          color,
+        });
+      }
+      x += cols[i].width;
+    });
+    ctx.y = rowTop - rowH;
+    ctx.page.drawLine({
+      start: { x: MX, y: ctx.y + 2 },
+      end: { x: MX + CONTENT_W, y: ctx.y + 2 },
+      thickness: 0.4,
+      color: HAIRLINE,
+    });
+  }
+  ctx.y -= 4;
+}
+
+function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
+  if (!p.hasRange || p.refLow === null || p.refHigh === null) return "No range printed";
+  return `${p.refLow}-${p.refHigh} ${p.unit}`.trim();
+}
+
+/** Render the doctor-visit summary PDF. Pure (no I/O, no network). */
+export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<Uint8Array> {
+  const doc = await PDFDocument.create();
+  const font = await doc.embedFont(StandardFonts.Helvetica);
+  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY };
+
+  // Header.
+  ctx.page.drawText(safe(brand.name), { x: MX, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
+  ctx.y -= 22;
+  const whose = data.patientName || data.personName;
+  ctx.page.drawText(safe(`Doctor visit summary${whose ? ` — ${whose}` : ""}`), {
+    x: MX,
+    y: ctx.y - 10,
+    size: 10,
+    font,
+    color: INK,
+  });
+  ctx.y -= 15;
+  const meta = [
+    data.reportDate ? `Report date: ${data.reportDate}` : `Uploaded: ${data.uploadDate} (report printed no date)`,
+    data.labName ? `Lab: ${data.labName}` : "",
+    data.patientName ? `Patient: ${data.patientName}` : "",
+  ]
+    .filter(Boolean)
+    .join("  ·  ");
+  ctx.page.drawText(safe(meta), { x: MX, y: ctx.y - 8, size: 8.5, font, color: GREY });
+  ctx.y -= 12;
+  ctx.page.drawLine({
+    start: { x: MX, y: ctx.y },
+    end: { x: MX + CONTENT_W, y: ctx.y },
+    thickness: 1.5,
+    color: BRAND,
+  });
+  ctx.y -= 6;
+
+  // Section 0 — the reading of the report.
+  const s = data.summary;
+  if (s.hasContent) {
+    heading(ctx, "Reading of your report");
+    if (s.partA.length > 0) {
+      paragraph(ctx, "What stands out", { font: bold, size: 9.5 });
+      for (const x of s.partA) paragraph(ctx, `-  ${x}`, { indent: 6 });
+    }
+    if (s.partB.length > 0) {
+      paragraph(ctx, "What is read together", { font: bold, size: 9.5 });
+      for (const b of s.partB) paragraph(ctx, `-  ${b.text}`, { indent: 6 });
+    }
+    if (s.partC.trim()) paragraph(ctx, s.partC);
+  }
+
+  // Section 1 — values worth discussing (flagged only).
+  const flagged = data.params.filter(
+    (p) =>
+      p.flag === "low" ||
+      p.flag === "high" ||
+      p.flag.startsWith("borderline") ||
+      p.flag.startsWith("critical"),
+  );
+  heading(ctx, "Values worth discussing");
+  if (flagged.length > 0) {
+    table(
+      ctx,
+      [
+        { header: "Test", width: 200 },
+        { header: "Your value", width: 90 },
+        { header: "Your lab's range", width: 120 },
+        { header: "Status", width: 89 },
+      ],
+      flagged.map((p) => [
+        p.explanation ? `${p.name} — ${p.explanation}` : p.name,
+        `${p.value} ${p.unit}`,
+        rangeText(p),
+        { statusFlag: p.flag },
+      ]),
+    );
+  } else {
+    paragraph(ctx, "All of your results are within your lab's reference ranges.");
+  }
+
+  // Section 2 — changes since the previous report.
+  if (data.changes.length > 0) {
+    heading(ctx, "What has changed since your previous report");
+    table(
+      ctx,
+      [
+        { header: "Test", width: 200 },
+        { header: "Previous", width: 100 },
+        { header: "Current", width: 100 },
+        { header: "Direction", width: 99 },
+      ],
+      data.changes.map((c) => [
+        c.name,
+        `${c.previous} ${c.unit}`,
+        `${c.current} ${c.unit}`,
+        c.direction === "up" ? "Up" : c.direction === "down" ? "Down" : "No change",
+      ]),
+    );
+  }
+
+  // Section 3 — questions.
+  if (data.questionGroups.length > 0) {
+    heading(ctx, "Questions to ask your doctor");
+    for (const g of data.questionGroups) {
+      paragraph(ctx, g.title, { font: bold, size: 9.5 });
+      g.questions.forEach((q, i) => paragraph(ctx, `${i + 1}.  ${q}`, { indent: 6 }));
+    }
+  }
+
+  // Section 4 — all results.
+  heading(ctx, "All results");
+  table(
+    ctx,
+    [
+      { header: "Test", width: 170 },
+      { header: "Value", width: 75 },
+      { header: "Unit", width: 70 },
+      { header: "Range", width: 105 },
+      { header: "Status", width: 79 },
+    ],
+    data.params.map((p) => [p.name, String(p.value), p.unit, rangeText(p), { statusFlag: p.flag }]),
+  );
+
+  // Footer — disclaimer + generated date, on the current page.
+  ctx.y -= 8;
+  ensure(ctx, 40);
+  ctx.page.drawLine({
+    start: { x: MX, y: ctx.y },
+    end: { x: MX + CONTENT_W, y: ctx.y },
+    thickness: 0.5,
+    color: HAIRLINE,
+  });
+  ctx.y -= 6;
+  paragraph(ctx, DISCLAIMER, { size: 7.5, color: GREY });
+  paragraph(ctx, `The reference ranges shown come from your own lab report. Generated on ${data.generatedOn}.`, {
+    size: 7.5,
+    color: GREY,
+  });
+
+  return doc.save();
+}

@@ -88,6 +88,8 @@ test.describe("sessionB doctor-visit PDF", () => {
       await page.setViewportSize({ width: vp.width, height: vp.height });
 
       await login(page, free.email, `/results/${free.newestReportId}`);
+      // Redesign Phase 5: the doctor PDF lives in the "For your doctor" tab.
+      await page.getByTestId("tab-doctor").click();
       await expect(page.getByTestId("doctor-pdf-lock")).toBeVisible();
       await expect(page.getByTestId("doctor-pdf-lock").getByTestId("upgrade-prompt")).toBeVisible();
       await expect(page.getByTestId("doctor-pdf-button")).toHaveCount(0);
@@ -123,6 +125,8 @@ test.describe("sessionB doctor-visit PDF", () => {
       );
 
       await login(page, pro.email, `/results/${pro.newestReportId}`);
+      // Redesign Phase 5: the doctor PDF lives in the "For your doctor" tab.
+      await page.getByTestId("tab-doctor").click();
       const btn = page.getByTestId("doctor-pdf-button");
       await expect(btn).toBeVisible();
       await expect(page.getByTestId("doctor-pdf-lock")).toHaveCount(0);

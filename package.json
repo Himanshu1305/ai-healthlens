@@ -37,6 +37,7 @@
     "next": "^15.5.23",
     "next-intl": "^4.13.6",
     "next-mdx-remote": "^6.0.0",
+    "pdf-lib": "^1.17.1",
     "postgres": "^3.4.9",
     "react": "19.2.8",
     "react-dom": "19.2.8",

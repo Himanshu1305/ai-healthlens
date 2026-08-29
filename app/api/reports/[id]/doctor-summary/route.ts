@@ -17,14 +17,11 @@ import {
 } from "@/lib/questions/generate";
 import {
   buildDoctorSummaryData,
-  buildDoctorSummaryHtml,
   doctorSummaryFilename,
   type DoctorSummaryParamInput,
 } from "@/lib/pdf/doctor-summary";
-import {
-  renderPdfFromHtml,
-  renderEnvFromProcess,
-} from "@/lib/pdf/browser-rendering";
+import { renderDoctorSummaryPdf } from "@/lib/pdf/doctor-summary-pdf";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { recordDoctorPdfUsage } from "@/lib/pdf/metering";
 import type { AnalysisOutput } from "@/lib/types";
 
@@ -163,6 +160,10 @@ export async function GET(
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,
+    // Redesign Phase 2: the cited one-liner, so the PDF reading explains "so what?".
+    bodyRole: p.matched
+      ? getParameterPageByCanonical(p.canonical)?.inPlainWords
+      : undefined,
   }));
 
   // Family member name, if the report is for one.
@@ -189,20 +190,30 @@ export async function GET(
     generatedOn: new Date().toISOString().slice(0, 10),
   });
 
-  const html = buildDoctorSummaryHtml(data);
-  const rendered = await renderPdfFromHtml(html, renderEnvFromProcess());
-
-  if (!rendered.ok) {
-    // Loud, honest failure — NEVER return HTML masquerading as a PDF (Phase 4.1).
-    console.error(
-      `[doctor-summary] PDF render failed for report ${id}: ${rendered.error}`,
-    );
+  // Redesign Phase 6: render the PDF IN-RUNTIME (pdf-lib) — no external Browser
+  // Rendering service, so no dependency on secrets that were never configured (the
+  // real cause of the broken button). On any failure we return a clear, typed
+  // error, NEVER HTML masquerading as a PDF.
+  let bytes: Uint8Array;
+  try {
+    bytes = await renderDoctorSummaryPdf(data);
+  } catch (err) {
+    console.error(`[doctor-summary] PDF generation failed for report ${id}: ${String(err)}`);
     return NextResponse.json(
       {
         error: "pdf_generation_failed",
-        message:
-          "We couldn't generate the PDF just now — please try again in a moment.",
+        message: "We couldn't generate the PDF just now — please try again in a moment.",
       },
+      { status: 502 },
+    );
+  }
+
+  // Sanity: the bytes must begin with the %PDF- magic; never serve non-PDF bytes.
+  const isPdf = bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
+  if (!isPdf) {
+    console.error(`[doctor-summary] generator returned non-PDF bytes for report ${id}`);
+    return NextResponse.json(
+      { error: "pdf_generation_failed", message: "We couldn't generate the PDF just now — please try again in a moment." },
       { status: 502 },
     );
   }
@@ -210,7 +221,7 @@ export async function GET(
   // Meter + audit exactly once, only after a successful render.
   await recordDoctorPdfUsage(service, { userId: user.id, reportId: id });
 
-  return new NextResponse(Buffer.from(rendered.bytes), {
+  return new NextResponse(Buffer.from(bytes), {
     status: 200,
     headers: {
       "Content-Type": "application/pdf",

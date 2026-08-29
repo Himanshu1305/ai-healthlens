@@ -339,6 +339,9 @@ export interface DoctorSummaryParamInput {
   hasRange: boolean;
   flag: string;
   explanation?: string;
+  /** Redesign Phase 2: the cited one-liner (what it does in the body), so the
+   * PDF's report reading explains "so what?", not just the numbers. */
+  bodyRole?: string;
 }
 
 /**
@@ -380,6 +383,7 @@ export function buildDoctorSummaryData(input: {
     flag: p.flag,
     refLow: p.hasRange ? p.refLow : null,
     refHigh: p.hasRange ? p.refHigh : null,
+    bodyRole: p.bodyRole,
   }));
 
   return {
