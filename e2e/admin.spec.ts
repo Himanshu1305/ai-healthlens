@@ -60,8 +60,11 @@ test.describe("admin (authenticated)", () => {
     await expect(page.getByTestId("admin-ranges")).toBeVisible();
   });
 
-  test("non-admin session → 403", async ({ page }) => {
+  test("non-admin session → redirected to /dashboard (no 403 view — admin area is unlisted)", async ({ page }) => {
+    // infra1: the gate now redirects rather than showing a 403 view, so a
+    // non-admin is never told the admin area exists.
     await signIn(page, userEmail, "/admin/dictionary");
-    await expect(page.getByTestId("admin-403")).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page.getByTestId("admin-dictionary")).toHaveCount(0);
   });
 });

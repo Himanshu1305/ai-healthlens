@@ -2,11 +2,15 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
+import { getUserPlan } from "@/lib/plans/current";
+import { adminGate } from "@/lib/admin/access";
 
 /**
  * Admin-only shell. Middleware already blocks unauthenticated access to /admin;
  * this additionally requires an admin profile (profiles.plan = 'admin', set
- * manually in Studio). Non-admins get a 403 view.
+ * manually in Studio, read fresh per request). The gate REDIRECTS rather than
+ * showing a 403 view — a non-admin is sent to their normal dashboard and never
+ * told the admin area exists (the data here is business-sensitive).
  */
 export default async function AdminLayout({
   children,
@@ -17,36 +21,15 @@ export default async function AdminLayout({
   const {
     data: { user },
   } = await supabase.auth.getUser();
-  if (!user) redirect("/login?next=%2Fadmin%2Fdictionary");
 
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("plan")
-    .eq("id", user.id)
-    .maybeSingle();
+  const gate = adminGate(!!user, user ? await getUserPlan(supabase, user.id) : null);
+  if (gate === "redirect-login") redirect("/login?next=%2Fadmin");
+  if (gate === "redirect-dashboard") redirect("/dashboard");
 
   const t = await getTranslations("admin");
 
-  if (profile?.plan !== "admin") {
-    return (
-      <div
-        data-testid="admin-403"
-        className="mx-auto max-w-lg px-4 py-20 text-center sm:px-6"
-      >
-        <h1 className="font-serif text-3xl font-semibold text-ink">403</h1>
-        <p className="mt-2 font-medium text-ink">{t("forbiddenTitle")}</p>
-        <p className="mt-1 text-muted">{t("forbiddenBody")}</p>
-        <Link
-          href="/"
-          className="mt-6 inline-flex rounded-md border border-hairline px-5 py-2.5 text-sm font-medium text-ink hover:bg-surface"
-        >
-          Home
-        </Link>
-      </div>
-    );
-  }
-
   const nav = [
+    { href: "/admin", label: t("nav_dashboard") },
     { href: "/admin/dictionary", label: t("nav_dictionary") },
     { href: "/admin/ranges", label: t("nav_ranges") },
     { href: "/admin/queue", label: t("nav_queue") },

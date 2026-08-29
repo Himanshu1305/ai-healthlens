@@ -830,6 +830,7 @@
     "analyzeCta": "Analyse my report"
   },
   "admin": {
+    "nav_dashboard": "Dashboard",
     "nav_dictionary": "Dictionary",
     "nav_ranges": "Ranges",
     "nav_queue": "Review Queue",
