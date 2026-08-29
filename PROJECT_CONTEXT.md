@@ -867,6 +867,83 @@ _Synthesis session — report summary, analysis v3, glossary, compare, pregnancy
      readmyreport.com via `redirect_to` (needs the Supabase allow-list entry —
      decision #96, pending founder).
 
+_Camera session — Gemini vision, patient name, third-party consent (2026-08-29):_
+
+111. **THE PIPELINE NOW BRANCHES ON MIME TYPE, THEN CONVERGES.**
+     `supabase/functions/_shared/pipeline.ts` classifies the intake file
+     (`classifyInput`): `application/pdf` → the unchanged `unpdf` path;
+     `image/jpeg|png|webp` → Gemini vision (`extractFromImage`); HEIC/HEIF or
+     anything else → fail cleanly at `ocr`. **After both paths produce
+     `CandidateRow[]` they CONVERGE** — canonicalisation, code-computed flags
+     (T8), dedupe, the frozen `pii-strip` allowlist, analysis and storage are
+     byte-for-byte the same. The image path is the ONLY place PII (name/phone/
+     doctor) is seen, and only in **call 1** (vision, transcription-only); **call
+     2** (analysis) gets an anonymous numeric payload the frozen allowlist builds
+     from scratch, so **the name can never reach the AI (T1)** — asserted against
+     the real `analyzeReport` outbound body. The image is **deleted immediately
+     after extraction, before canonicalisation** (T4). No frozen file was touched;
+     `verify:pii` 22/22 + canary and frozen-parity stay green.
+112. **Gemini vision is TRANSCRIPTION, never interpretation (T5).**
+     `_shared/vision-extract.ts` (`extractFromImage`) reuses the SAME
+     `GEMINI_API_KEY` + model aliases and fails over flash→pro like the analysis
+     path (`callGeminiVision` in the provider). The prompt instructs Gemini to
+     transcribe values exactly as printed, flag anything unreadable rather than
+     guess, read the **current-visit column only** (ignore historical columns, omit
+     on ambiguity), and add no interpretation. `parseVisionResponse` validates:
+     valid JSON+shape, **no interpretation language**, no value without a parameter
+     name, every readable value numeric-parseable, and **rejects an empty/all-
+     unreadable extraction** rather than completing with zero parameters. On
+     failure it retries once with a corrective instruction, then fails at `ocr`.
+     The vision call is injectable, so **no unit test ever hits the live API** —
+     the only real vision call is the founder's manual proof.
+113. **`patient_name` is the patient's name, extracted and stored ENCRYPTED.**
+     Migration 0017 adds `reports.patient_name` (nullable text), written encrypted
+     via `lib/crypto/fields.ts` exactly as `report_parameters.raw_value` is —
+     from images (`extraction.patientName`) AND PDFs (`extractPatientName` in
+     `report-meta.ts`, a conservative label-based parser that NEVER returns a lab
+     or doctor name). Decrypted for **display only** (`decryptName`) on the results
+     header ("Report for …"), the doctor PDF header, and the comparison columns;
+     null → render nothing (never "null"/"Unknown"). It is never in an AI payload,
+     a log, or an error. Migration 0018 adds `reports.input_kind` ('pdf'|'image')
+     so an image report's higher vision cost is attributable without a second
+     `usage_events` row (vision tokens fold into `reports.tokens_in/out/cost`).
+114. **Image size + format gating.** `lib/upload/validation.ts` caps images at
+     **10MB** (phone photos; tighter than the 15MB PDF cap) with a clear message,
+     accepts `jpeg/png/webp`, and **rejects HEIC/HEIF** (by mime OR extension) with
+     a how-to-convert message — iPhones shoot HEIC by default and Gemini vision
+     can't reliably read it, so we reject rather than fail silently. The pipeline
+     enforces the size ceiling as a server backstop before spending a vision call.
+     `create-buckets.ts` syncs the intake bucket's mime allow-list to add WebP.
+115. **Third-party consent is PER-MEMBER, recorded in `user_consents`.** Uploading
+     or deleting a family member's report requires an authorisation attestation:
+     TWO separate checkboxes (never pre-ticked) + a typed-name signature, the minor
+     checkbox shown ONLY for a minor age band (T6). `lib/consent/third-party.ts`
+     holds the pure `decideAttestation`/`validateAttestation` + the recording
+     helpers. Migration 0019 adds NEW purposes `third_party_upload` /
+     `third_party_deletion` (widened CHECK), `user_consents.member_id` +
+     `signature`, and **re-keys the unique index to `(user_id, consent_version_id,
+     member_id) NULLS NOT DISTINCT`** — member-less onboarding consents stay
+     idempotent (a null member collapses to one row; `write.ts` updated to the
+     3-col conflict target), member rows are unique per member. The upload route
+     verifies member ownership + validates the attestation server-side before
+     uploading; the profile delete action does the same, records a
+     `third_party_deletion` consent, and — when the member has no reports left —
+     revokes the `third_party_upload` consent the deleted data covered (6.3). The
+     account-deletion cascade is REUSED, not rebuilt (live orphan audit re-run:
+     `{profiles,reports,report_parameters,analyses,family_members,user_consents}`
+     all 0).
+116. **`/privacy-first` is now an honest TWO-PATH disclosure.** Data-flow step 2
+     (Reading) states plainly: a PDF is read on our own server (no third party
+     sees the document); a photo is sent to Google's Gemini under a business API
+     that prohibits training, solely to read the numbers off the page, then deleted
+     immediately, with identifying details removed before any analysis. The lede,
+     the "does my report go to the internet?" FAQ and a new photo FAQ say the same;
+     the banned absolutes and the "what we will never say" disavowal section are
+     untouched. `verify:content` 0/0, `verify:seo` 100%. **Deployed both halves:**
+     Edge Function version 4 (vision code) + Worker Version `8a244e8e`; live-
+     verified on readmyreport.com. The `deploy:edge` script was fixed to `npx
+     supabase` (Phase 0) so it no longer fails on a machine without a global CLI.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1171,6 +1248,29 @@ _Synthesis session — report summary, analysis v3, glossary, compare, pregnancy
     ERR_MODULE_NOT_FOUND. Write throwaway audit scripts under the project dir and
     delete them after.
 
+46. **`NULLS NOT DISTINCT` (PG15+) re-keys a unique index to add a nullable
+    dimension WITHOUT breaking a column-list `onConflict` (2026-08-29).** Adding
+    per-member third-party consents to `user_consents` needed uniqueness on
+    `(user_id, consent_version_id, member_id)` while keeping the member-less
+    onboarding consents idempotent. A partial index would have broken supabase-js's
+    `onConflict: "user_id,consent_version_id"` (which can't attach the index
+    predicate). Instead: a single `(user_id, consent_version_id, member_id) NULLS
+    NOT DISTINCT` index — a null member collapses to one row (onboarding stays
+    idempotent), member rows are unique per member — and update the upsert callers
+    to the 3-col conflict target with an explicit `member_id: null`. PG 17 here.
+47. **A per-type limit supersedes a test that asserted the old flat limit — correct
+    the fixture, don't weaken it (2026-08-29).** Capping images at 10MB (PDFs stay
+    15MB) made `phase3-upload`'s "accepts a file exactly at the 15MB boundary"
+    (which used `image/png`) fail correctly. The output was right by the new spec;
+    the test encoded a now-superseded expectation. Fixed by pointing the 15MB
+    boundary cases at `application/pdf` and covering the image cap in the new
+    camera tests — not by relaxing an assertion.
+48. **The margin-bottom-only convention (D4) is grep-enforced — new UI must use
+    `space-y-*`/`mb-*`, never `mt-*` (2026-08-29).** The consent/attestation blocks
+    reached for `mt-` and `day7-mobile-density`'s "no component uses a margin-top
+    utility" grep caught it. Use a `space-y` container + `mb-` labels; for a small
+    checkbox alignment nudge use `translate-y-*`, not `mt-*`.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -1278,6 +1378,29 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **Camera session (Gemini vision, patient name, third-party consent): BUILT &
+  DEPLOYED (2026-08-29).** Decisions 111–116, lessons 46–48; full write-up in
+  `CAMERA_REPORT.md`. Migrations 0017 (patient_name) / 0018 (input_kind) / 0019
+  (third-party consent) applied live. Sweep green: lint · tsc · vitest 1922 (+3
+  pre-existing live-DB failures, lesson #35) · verify:pii 22/22+canary ·
+  verify:content 0/0 · verify:seo 200 · verify:rls 7/7 · Playwright camera+
+  regressions 30/30 · site-coverage 0 orphans · production cf:build. Deployed
+  BOTH halves — Edge Function version 4 (vision code) + Worker Version `8a244e8e`;
+  live-verified on readmyreport.com. Rollback tag `pre-camera`.
+  **Pending / accepted:**
+  1. **MANUAL PROOF is the real gate (founder).** Automated tests mock the vision
+     API; only a real photographed report proves transcription accuracy. Run the
+     9-step checklist in `CAMERA_REPORT.md`. **If vision proves unreliable at
+     transcription, the honest outcome is to stop accepting images** (remove the
+     camera input) rather than ship invented lab values.
+  2. **No rate limiting on upload (pre-existing).** The image path makes this more
+     expensive (vision calls cost more than free local extraction); a script could
+     drain Gemini credits faster. NOT built this session — founder to weigh
+     prioritising it now.
+  3. Token delta per image report is an ESTIMATE (~₹0.02–0.03 above a PDF report);
+     the real per-image usage is now recorded in `reports.tokens_in/out` and
+     attributable via `reports.input_kind='image'`.
 
 - **Bug-fix session (auth/session, currency, units, summary, profile, schema):
   DONE & DEPLOYED (2026-08-28).** The nine founder-reported defects are fixed
