@@ -46,7 +46,16 @@ function Cell({ cell }: { cell: CompareCell }) {
   );
 }
 
-export function CompareTable({ comparison }: { comparison: Comparison }) {
+export function CompareTable({
+  comparison,
+  oneLiners = {},
+}: {
+  comparison: Comparison;
+  /** Redesign Phase 7: canonical → the one-liner (what this parameter IS). Shown
+   * under each row so the comparison explains, not just tabulates. Always visible
+   * (education, not gated interpretation). */
+  oneLiners?: Record<string, string>;
+}) {
   const { columns, groups } = comparison;
   const [collapsed, setCollapsed] = useState<Set<string>>(
     () => new Set(groups.filter((g) => !g.expanded).map((g) => g.key)),
@@ -124,6 +133,14 @@ export function CompareTable({ comparison }: { comparison: Comparison }) {
                       >
                         <span className="block font-medium">{row.canonical}</span>
                         {row.unit && <span className="block text-xs text-muted">{row.unit}</span>}
+                        {oneLiners[row.canonical] && (
+                          <span
+                            data-testid="compare-oneliner"
+                            className="mt-1 block max-w-xs whitespace-normal text-xs font-normal text-ink/70"
+                          >
+                            {oneLiners[row.canonical]}
+                          </span>
+                        )}
                       </th>
                       {row.cells.map((cell, i) => (
                         <Cell key={i} cell={cell} />

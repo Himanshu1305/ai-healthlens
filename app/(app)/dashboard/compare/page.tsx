@@ -7,14 +7,18 @@ import { decryptName } from "@/lib/profile/name";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { CompareTable } from "@/components/CompareTable";
+import { CompareSummary } from "@/components/CompareSummary";
 import { LockedSection } from "@/components/LockedSection";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { getUserEntitlements } from "@/lib/plans/current";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
 import {
   buildComparison,
   type CompareParamInput,
   type CompareReportInput,
 } from "@/lib/compare/build";
+import { buildCompareChangeSummary } from "@/lib/compare/summary";
 
 // Authenticated app page → never indexed and excluded from the sitemap/llms.txt.
 export const metadata: Metadata = {
@@ -109,6 +113,25 @@ export default async function ComparePage() {
   }));
 
   const comparison = buildComparison(compareInput);
+
+  // Redesign Phase 7: the one-liner (what each parameter IS) for every row, and a
+  // deterministic "what changed" reading — the same cited-content sourcing as the
+  // results page. Content lookup lives here (the pure builders take a resolver).
+  const bodyRoleOf = (canonical: string) =>
+    getParameterPageByCanonical(canonical)?.inPlainWords ?? undefined;
+  const oneLiners: Record<string, string> = {};
+  for (const grp of comparison.groups) {
+    for (const row of grp.rows) {
+      const ol = bodyRoleOf(row.canonical);
+      if (ol) oneLiners[row.canonical] = ol;
+    }
+  }
+  const changeSummary = buildCompareChangeSummary(comparison, bodyRoleOf);
+  const changeCountLabel =
+    changeSummary.changedCount === 1
+      ? "1 result changed since your previous report."
+      : `${changeSummary.changedCount} results changed since your previous report.`;
+
   const entitlements = await getUserEntitlements(supabase, user.id);
   const g = await getTranslations("gating");
   const newestReportId = reports[0].id;
@@ -133,8 +156,37 @@ export default async function ComparePage() {
         it with your doctor [CLSI, C28-A3].
       </p>
 
+      {/* What changed — a deterministic reading, gated as interpretation (the
+          values themselves are always visible below). Free users see the unlock. */}
+      {changeSummary.hasContent && (
+        <div className="mt-6" data-testid="compare-summary-slot">
+          <LockedSection
+            locked={!entitlements.trendInsights}
+            heading={g("summaryHeading")}
+            body={g("summaryBody")}
+            benefits={[g("benefitSummary"), g("benefitTrends")]}
+            ctaLabel={g("cta")}
+            placeholderLines={4}
+            testId="compare-summary-lock"
+          >
+            <SectionErrorBoundary
+              reportId={newestReportId}
+              label="compare-summary"
+              message="We couldn't display this reading just now. Your comparison is still shown below."
+              testId="compare-summary-error"
+            >
+              <CompareSummary
+                summary={changeSummary}
+                heading="What changed since your last report"
+                countLabel={changeCountLabel}
+              />
+            </SectionErrorBoundary>
+          </LockedSection>
+        </div>
+      )}
+
       <div className="mt-6">
-        <CompareTable comparison={comparison} />
+        <CompareTable comparison={comparison} oneLiners={oneLiners} />
       </div>
 
       {/* Doctor-visit summary PDF — a Pro feature. The comparison numbers above
