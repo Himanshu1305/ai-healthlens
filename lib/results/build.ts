@@ -150,3 +150,19 @@ export function explanationFor(a: AnalysisParam | undefined): string {
   if (!a) return "";
   return a.whatYourValueMeans || a.explanation || a.whatItMeasures || "";
 }
+
+/**
+ * The explanation text to show on a card's row-3 for ANY matched parameter that
+ * carries analysis prose — INCLUDING in-range (normal) values (Phase 3). The card
+ * previously read the explanation only for flagged rows, so an in-range parameter
+ * like Platelet Count showed no explanation even though the model wrote one.
+ * Returns "" for an unmatched row (no dictionary → no enrichment) or an unparsed
+ * row (the chip already says "couldn't read"; never pair it with an explanation).
+ */
+export function cardExplanation(
+  p: Pick<DisplayParam, "matched" | "flag">,
+  a: AnalysisParam | undefined,
+): string {
+  if (!p.matched || p.flag === "unparsed") return "";
+  return explanationFor(a);
+}

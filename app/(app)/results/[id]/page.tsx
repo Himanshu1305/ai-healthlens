@@ -39,7 +39,7 @@ import { decideResultsView } from "@/lib/results/access";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
   buildResultsView,
-  explanationFor,
+  cardExplanation,
   type DbReportParameter,
 } from "@/lib/results/build";
 import {
@@ -475,12 +475,22 @@ export default async function ResultsPage({
             //    the within-range blurb
             //  - real flag → AI explanation, else the calm flag blurb
             //  - normal → nothing
-            const explanation = enrich ? explanationFor(analysisByName[p.canonical]) : "";
+            // Phase 3: show the stored explanation for ANY matched parameter that
+            // carries analysis prose — including IN-RANGE (normal) values like
+            // Platelet Count, whose explanation was previously hidden because the
+            // read was gated on `enrich` (flagged-only). Only the explanation TEXT
+            // is broadened to normal; the direction chip + "Learn about" link stay
+            // tied to flagged rows (`enrich`), unchanged.
+            const explanation = cardExplanation(p, analysisByName[p.canonical]);
             let line = "";
             if (isUnparsed) {
               line = p.unparsedReason === "no_range" ? t("blurb_no_range" as "blurb_normal") : "";
             } else if (realFlagged) {
               line = explanation || (tone !== "critical" ? t(blurbKey(p.flag) as "blurb_normal") : "");
+            } else if (p.flag === "normal") {
+              // In-range: render the model's explanation when present. No calm-flag
+              // blurb (there is no flag to soften) — just the education.
+              line = explanation;
             }
             const url = enrich ? getParameterPageUrl(p.canonical) : null;
             // Educational direction — shown on flagged, matched cards only. Never

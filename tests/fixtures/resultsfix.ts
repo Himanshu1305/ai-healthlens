@@ -123,37 +123,44 @@ export function dbRow(over: Partial<DbReportParameter> = {}): DbReportParameter 
   };
 }
 
-/** The 18 deterministic report_parameters rows for the founder report, verbatim. */
-export const FOUNDER_ROWS: DbReportParameter[] = [
-  ["Hemoglobin", 11.4, "gm/dL", 12, 15, "borderline_low"],
-  ["Hematocrit", 34.7, "%", 36, 46, "borderline_low"],
-  ["RBC COUNT", 3.53, "Millions/cumm", 3.8, 4.8, "low"],
-  ["MCV", 98.3, "fL", 83, 101, "normal"],
-  ["MCH", 32.3, "pg", 27, 32, "borderline_high"],
-  ["MCHC", 32.9, "gm/dL", 31.5, 34.5, "normal"],
-  ["RDW-CV", 14.6, "%", 7.5, 15.5, "normal"],
-  ["Total Leucocyte Count", 5310, "/cumm", 4000, 10000, "normal"],
-  ["Neutrophils", 52.6, "%", 40, 80, "normal"],
-  ["Lymphocytes", 29.8, "%", 20, 40, "normal"],
-  ["Monocytes", 10.4, "%", 2, 10, "borderline_high"],
-  ["Eosinophils", 6.4, "%", 1, 6, "high"],
-  ["Basophils", 0.8, "%", 0, 1, "normal"],
-  ["Absolute Neutrophil Count", 2800, "/cumm", 2000, 7000, "normal"],
-  ["Absolute Lymphocyte Count", 1580, "/cumm", 1000, 3000, "normal"],
-  ["Platelet Count", 1.51, "Lakhs/cumm", 1.5, 4, "normal"],
-  ["Mean Platelet Volume", 13.1, "fL", 7, 11, "high"],
-  ["Eosinophils Absolute", 340, "/cumm", 20, 500, "normal"],
-].map(([raw, value, unit, lo, hi, flag], i) =>
+/**
+ * The 18 deterministic report_parameters rows for the founder report, verbatim.
+ * Tuple: [rawName, displayName, value, unit, refLow, refHigh, flag]. `displayName`
+ * is the dictionary canonical the card renders (and the analysis keys on) — e.g.
+ * raw "RBC COUNT" matches the dictionary "RBC", which is the analysis param name.
+ */
+export const FOUNDER_ROWS: DbReportParameter[] = (
+  [
+    ["Hemoglobin", "Hemoglobin", 11.4, "gm/dL", 12, 15, "borderline_low"],
+    ["Hematocrit", "Hematocrit", 34.7, "%", 36, 46, "borderline_low"],
+    ["RBC COUNT", "RBC", 3.53, "Millions/cumm", 3.8, 4.8, "low"],
+    ["MCV", "MCV", 98.3, "fL", 83, 101, "normal"],
+    ["MCH", "MCH", 32.3, "pg", 27, 32, "borderline_high"],
+    ["MCHC", "MCHC", 32.9, "gm/dL", 31.5, 34.5, "normal"],
+    ["RDW-CV", "RDW", 14.6, "%", 7.5, 15.5, "normal"],
+    ["Total Leucocyte Count", "WBC", 5310, "/cumm", 4000, 10000, "normal"],
+    ["Neutrophils", "Neutrophils", 52.6, "%", 40, 80, "normal"],
+    ["Lymphocytes", "Lymphocytes", 29.8, "%", 20, 40, "normal"],
+    ["Monocytes", "Monocytes", 10.4, "%", 2, 10, "borderline_high"],
+    ["Eosinophils", "Eosinophils", 6.4, "%", 1, 6, "high"],
+    ["Basophils", "Basophils", 0.8, "%", 0, 1, "normal"],
+    ["Absolute Neutrophil Count", "Absolute Neutrophil Count", 2800, "/cumm", 2000, 7000, "normal"],
+    ["Absolute Lymphocyte Count", "Absolute Lymphocyte Count", 1580, "/cumm", 1000, 3000, "normal"],
+    ["Platelet Count", "Platelet Count", 1.51, "Lakhs/cumm", 1.5, 4, "normal"],
+    ["Mean Platelet Volume", "MPV", 13.1, "fL", 7, 11, "high"],
+    ["Eosinophils Absolute", "Absolute Eosinophil Count", 340, "/cumm", 20, 500, "normal"],
+  ] as const
+).map(([raw, display, value, unit, lo, hi, flag], i) =>
   dbRow({
     parameter_id: `founder-${i}`,
-    raw_name: raw as string,
-    value: value as number,
-    canonical_value: value as number,
-    unit: unit as string,
-    ref_low: lo as number,
-    ref_high: hi as number,
-    flag: flag as string,
-    parameters: { display_name: raw as string, canonical_unit: unit as string },
+    raw_name: raw,
+    value,
+    canonical_value: value,
+    unit,
+    ref_low: lo,
+    ref_high: hi,
+    flag,
+    parameters: { display_name: display, canonical_unit: unit },
   }),
 );
 
