@@ -15,6 +15,11 @@ import {
   validateAttestation,
   recordThirdPartyConsent,
 } from "@/lib/consent/third-party";
+import {
+  checkUploadRateLimit,
+  guestIpHash,
+  rateLimitedBody,
+} from "@/lib/upload/rate-limit";
 
 /** POST — create a report + upload the file to the intake bucket. */
 export async function POST(request: NextRequest) {
@@ -52,6 +57,30 @@ export async function POST(request: NextRequest) {
     // Privileged, server-side writes (anon reports have owner_id null, which RLS
     // would otherwise reject).
     const service = createServiceClient();
+
+    // --- Application-level upload rate limit (ratelimit session). ------------
+    // The SECOND layer behind the Cloudflare per-IP rule: Cloudflare stops an
+    // unauthenticated IP flood, but not a logged-in session (one IP, or rotating
+    // IPs with a valid token) scripting uploads. Every upload costs Gemini
+    // tokens, so we cap uploads at 3 per 60s per SUBJECT (per user, or per guest
+    // IP), independent of IP. This runs BEFORE the member/attestation and plan
+    // checks so scripted load is shed as early as possible — and BEFORE any
+    // report row is created, so a blocked request never reaches the pipeline
+    // (no Gemini call, nothing metered). It is DISTINCT from the free-tier 402:
+    // a rate-limited request is a structured 429, a different failure entirely.
+    // The count-then-insert is made atomic in the DB (advisory-locked function),
+    // so a double-click / retry race cannot let a 4th request slip through.
+    const ipSalt = process.env.RATE_LIMIT_IP_SALT ?? process.env.INTERNAL_API_SECRET;
+    const rl = await checkUploadRateLimit(service, {
+      userId: ownerId,
+      ipHash: ownerId ? null : await guestIpHash(request.headers, ipSalt),
+    });
+    if (!rl.allowed) {
+      return NextResponse.json(rateLimitedBody(rl.retryAfterSeconds), {
+        status: 429,
+        headers: { "Retry-After": String(Math.max(1, rl.retryAfterSeconds)) },
+      });
+    }
 
     // --- Third-party upload (Phase 5). If the report is for a family member,
     // verify the member belongs to this user and that the authorisation
