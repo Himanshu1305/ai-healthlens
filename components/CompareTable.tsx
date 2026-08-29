@@ -136,7 +136,7 @@ export function CompareTable({
                         {oneLiners[row.canonical] && (
                           <span
                             data-testid="compare-oneliner"
-                            className="mt-1 block max-w-xs whitespace-normal text-xs font-normal text-ink/70"
+                            className="block max-w-xs whitespace-normal pt-1 text-xs font-normal text-ink/70"
                           >
                             {oneLiners[row.canonical]}
                           </span>
