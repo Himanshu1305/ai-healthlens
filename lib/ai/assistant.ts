@@ -98,19 +98,93 @@ function numbersIn(text: string): number[] {
   return (text.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
 }
 
+// --- Flag grounding: the model may never CONTRADICT the computed flag ---------
+
+export type FlagDirection = "high" | "low" | "normal" | "uncomparable";
+
+/**
+ * The direction a computed flag asserts. `unparsed` (or anything unknown) is
+ * `uncomparable` — there is no range to read it against, so NO high/low/normal
+ * verdict may be made about it.
+ */
+export function flagDirection(flag: string): FlagDirection {
+  switch (flag) {
+    case "high":
+    case "critical_high":
+    case "borderline_high":
+      return "high";
+    case "low":
+    case "critical_low":
+    case "borderline_low":
+      return "low";
+    case "normal":
+      return "normal";
+    default:
+      return "uncomparable"; // unparsed / unknown → cannot be compared
+  }
+}
+
+// Verdict phrases asserting a DIRECTION about the value. Anchored to a copula
+// ("is/are/reads/…") or an explicit "above/below … range", so a mention of "the
+// normal range is 13–17" (range statement) is NOT mistaken for a verdict.
+const COPULA =
+  "(?:is|are|it'?s|reads?|sits?|falls?|comes?\\s+in|runs?|running|value\\s+is|which\\s+is|appears?|looks?|seems?)";
+const ADV =
+  "(?:a\\s+bit\\s+|slightly\\s+|somewhat\\s+|a\\s+little\\s+|too\\s+|very\\s+|quite\\s+|mildly\\s+|markedly\\s+)?";
+
+const SAYS_HIGH = new RegExp(
+  `\\b${COPULA}\\s+${ADV}(?:high|elevated|raised|increased|above)\\b|\\b(?:above|over|higher\\s+than|exceeds?|exceeding)\\s+(?:the\\s+|your\\s+|its\\s+|a\\s+)?(?:upper\\s+)?(?:normal\\s+|reference\\s+|healthy\\s+)?(?:range|limit|bound|reference)\\b`,
+  "i",
+);
+const SAYS_LOW = new RegExp(
+  `\\b${COPULA}\\s+${ADV}(?:low|below|decreased|reduced|deficient|lower)\\b|\\b(?:below|under|beneath|lower\\s+than|less\\s+than)\\s+(?:the\\s+|your\\s+|its\\s+|a\\s+)?(?:lower\\s+)?(?:normal\\s+|reference\\s+|healthy\\s+)?(?:range|limit|bound|reference)\\b`,
+  "i",
+);
+const SAYS_NORMAL = new RegExp(
+  `\\b${COPULA}\\s+${ADV}(?:normal|fine|healthy|okay|ok|unremarkable|reassuring|in\\s+range|in\\s+the\\s+(?:normal\\s+)?range)\\b|\\bwithin\\s+(?:the\\s+|your\\s+|its\\s+|a\\s+)?(?:normal\\s+|reference\\s+|healthy\\s+)?(?:range|limits?|reference)\\b`,
+  "i",
+);
+
+/**
+ * Does the text make a directional verdict that CONTRADICTS the computed flag?
+ * A 'high' flag may not be called low or normal; a 'low' flag may not be called
+ * high or normal; a 'normal' flag may not be called high or low; an uncomparable
+ * (unparsed) value may not be called high, low, OR normal. The computed flag
+ * always wins — the assistant explains it, never overrides it.
+ */
+export function contradictsFlag(text: string, flag: string): boolean {
+  const t = text ?? "";
+  const saysHigh = SAYS_HIGH.test(t);
+  const saysLow = SAYS_LOW.test(t);
+  const saysNormal = SAYS_NORMAL.test(t);
+  switch (flagDirection(flag)) {
+    case "high":
+      return saysLow || saysNormal;
+    case "low":
+      return saysHigh || saysNormal;
+    case "normal":
+      return saysHigh || saysLow;
+    case "uncomparable":
+      return saysHigh || saysLow || saysNormal;
+  }
+}
+
 export interface AssistantValidation {
   ok: boolean;
-  reason?: "banned" | "invented_number";
+  reason?: "banned" | "invented_number" | "contradicts_flag";
 }
 
 /**
- * Validate untrusted assistant output. Rejects any banned diagnosis/dosage/
- * medication language, and (when an allowlist of numbers is supplied) any number
- * not present in that allowlist — so a trend answer can never invent a value.
+ * Validate untrusted assistant output. Rejects:
+ *  - any banned diagnosis/dosage/medication language;
+ *  - (when an allowlist of numbers is supplied) any number not in it — so an
+ *    answer can never NAME a value that is not present in the report;
+ *  - (when a flag is supplied) any directional verdict that CONTRADICTS the
+ *    computed flag — the deterministic flag always wins.
  */
 export function validateAssistantOutput(
   text: string,
-  opts: { allowedNumbers?: number[] } = {},
+  opts: { allowedNumbers?: number[]; flag?: string } = {},
 ): AssistantValidation {
   if (scanBannedPatterns(text)) return { ok: false, reason: "banned" };
   if (opts.allowedNumbers) {
@@ -119,7 +193,22 @@ export function validateAssistantOutput(
       if (!allowed.has(n.toString())) return { ok: false, reason: "invented_number" };
     }
   }
+  if (opts.flag && contradictsFlag(text, opts.flag))
+    return { ok: false, reason: "contradicts_flag" };
   return { ok: true };
+}
+
+/** Every number GROUNDED in the report for one parameter (value, range, and any
+ *  digits embedded in its name/unit/existing explanation). A model answer may name
+ *  only these — anything else is an invented value. */
+function groundingNumbers(p: AssistantParameter): number[] {
+  const nums: number[] = [];
+  if (Number.isFinite(p.value)) nums.push(p.value);
+  if (p.refLow !== undefined) nums.push(p.refLow);
+  if (p.refHigh !== undefined) nums.push(p.refHigh);
+  for (const s of [p.canonical, p.unit, p.explanation])
+    for (const m of s?.match(/-?\d+(?:\.\d+)?/g) ?? []) nums.push(Number(m));
+  return nums;
 }
 
 export function assistantAvailable(hasAiChatConsent: boolean): boolean {
@@ -129,7 +218,7 @@ export function assistantAvailable(hasAiChatConsent: boolean): boolean {
 // --- Prompts (system is fixed; user is grounded context) ---------------------
 
 const SYSTEM_EXPLAIN =
-  "You re-explain ONE lab result in plainer words for a layperson. Use ONLY the explanation and values provided. Do not add new medical claims, diagnoses, medications, or doses. Two or three short sentences.";
+  "You re-explain ONE lab result in plainer words for a layperson. Use ONLY the explanation and values provided — never introduce a number that is not given. The computed flag is authoritative: never say the value is high, low, or normal in a way that contradicts it, and if there is no range do not call it high or low at all. Do not add new medical claims, diagnoses, medications, or doses. Two or three short sentences.";
 const SYSTEM_DOCTOR =
   "You suggest better questions a patient could ask their doctor, grounded ONLY in the flagged values provided. Do not diagnose, name medications, or give doses. Return a short list of questions.";
 const SYSTEM_TREND =
@@ -155,18 +244,30 @@ function findParam(
 // --- Deterministic fallbacks (grounded, never fail open) ---------------------
 
 function fallbackExplain(p: AssistantParameter): string {
+  const unit = p.unit ? " " + p.unit : "";
   const base = p.explanation?.trim();
+  const opening =
+    base && base.length > 0
+      ? base
+      : `${p.canonical} on your report reads ${p.value}${unit}.`;
+  const dir = flagDirection(p.flag);
+  // An uncomparable (unparsed) value has no range — never guess a direction (edge).
+  if (dir === "uncomparable") {
+    return (
+      opening +
+      " Your report didn't include a range to compare this against, so it can't be read as high or low here. Your doctor can tell you what it means for you."
+    );
+  }
   const range =
     p.refLow !== undefined && p.refHigh !== undefined
-      ? ` Your report's range for it is ${p.refLow}–${p.refHigh}${p.unit ? " " + p.unit : ""}.`
+      ? ` Your report's range for it is ${p.refLow}–${p.refHigh}${unit}.`
       : "";
-  return (
-    (base && base.length > 0
-      ? base
-      : `${p.canonical} on your report reads ${p.value}${p.unit ? " " + p.unit : ""}.`) +
-    range +
-    " Your doctor can tell you what it means for you."
-  );
+  // A critical flag keeps its urgent framing — the assistant never softens it (edge).
+  const closing =
+    p.flag === "critical_low" || p.flag === "critical_high"
+      ? " This result is far enough outside the usual range that it's worth showing your doctor promptly."
+      : " Your doctor can tell you what it means for you.";
+  return opening + range + closing;
 }
 
 function trendPoints(ctx: AssistantContext, canonical: string): AssistantHistoryPoint[] {
@@ -238,9 +339,13 @@ export async function runAssistant(
     if (!p) {
       return { intent, message: REFUSAL_MESSAGE, refused: true, grounded: true, usedModel: false };
     }
-    const user = `Parameter: ${p.canonical}\nValue: ${p.value} ${p.unit}\nFlag: ${p.flag}\nExisting explanation: ${p.explanation ?? "(none)"}\nQuestion: ${req.question}`;
+    // Ground the model: it may name only numbers present in the report for this
+    // parameter, and may not contradict the computed flag. On a violation it
+    // retries once, then falls back to the deterministic grounded explanation.
+    const allowedNumbers = groundingNumbers(p);
+    const user = `Parameter: ${p.canonical}\nValue: ${p.value} ${p.unit}\nFlag: ${p.flag} (this is the computed result — do NOT contradict it)\nExisting explanation: ${p.explanation ?? "(none)"}\nQuestion: ${req.question}`;
     const text = await callWithRetry(model, SYSTEM_EXPLAIN, user, (t) =>
-      validateAssistantOutput(t),
+      validateAssistantOutput(t, { allowedNumbers, flag: p.flag }),
     );
     if (text) return { intent, message: text, refused: false, grounded: true, usedModel: true };
     return { intent, message: fallbackExplain(p), refused: false, grounded: true, usedModel: false };
