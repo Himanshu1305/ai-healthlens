@@ -38,17 +38,25 @@ export function LockedSection({
     return <div data-testid={`${testId}-unlocked`}>{children}</div>;
   }
 
+  // The placeholder shapes and the unlock overlay share ONE grid cell, so the box
+  // grows to the height of whichever is taller. Previously the overlay was
+  // absolutely positioned over a fixed-height placeholder block inside an
+  // `overflow-hidden` container, so a tall unlock panel (heading + body +
+  // benefits + CTA, which wraps taller at 390px) was CLIPPED with no scrollbar —
+  // exactly the "content cut off, no scrollbar" box the founder saw. Grid stacking
+  // + top alignment means the content loads from the top and is never clipped.
   return (
     <div
       data-testid={testId}
       data-locked="true"
-      className="relative overflow-hidden rounded-xl border border-hairline"
+      className="grid rounded-xl border border-hairline"
     >
-      {/* Inert placeholder shapes. The real content is intentionally NOT rendered
-          while locked, so gated text never reaches the DOM. Decorative only. */}
+      {/* Inert placeholder shapes (decorative). Real content is intentionally NOT
+          rendered while locked, so gated text never reaches the DOM. Its own
+          `overflow-hidden` clips only the blurred bars to the rounded corners. */}
       <div
         aria-hidden
-        className="pointer-events-none select-none p-6 blur-[3px]"
+        className="col-start-1 row-start-1 overflow-hidden rounded-xl p-6 blur-[3px] pointer-events-none select-none"
         style={{ userSelect: "none" }}
       >
         <div className="space-y-3">
@@ -62,8 +70,9 @@ export function LockedSection({
         </div>
       </div>
 
-      {/* Calm unlock overlay. */}
-      <div className="absolute inset-0 flex items-center justify-center bg-paper/80 p-4">
+      {/* Calm unlock overlay — same grid cell, content top-aligned, box grows to
+          fit it (never clipped). */}
+      <div className="col-start-1 row-start-1 flex items-start justify-center rounded-xl bg-paper/80 p-4">
         <UpgradePrompt
           heading={heading}
           body={body}
