@@ -99,7 +99,8 @@ test.describe("PHASE 2 — report-level summary renders for paid, locked for fre
       await signIn(page, users.unlimited.email);
       await page.goto(`/results/${reports.unlimited}`);
       await expect(page.getByTestId("report-summary")).toBeVisible();
-      // The warm v3 opening is shown (rephrased Part A).
+      // Redesign Phase 2: the deterministic enriched Part A is shown (names each
+      // out-of-range parameter with its body-role one-liner + value).
       await expect(page.getByTestId("report-summary")).toContainText("below your lab's range");
       // Not locked for the paid tier.
       await expect(page.getByTestId("report-summary-lock")).toHaveCount(0);

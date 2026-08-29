@@ -63,7 +63,7 @@ export function ValueLine({
   // No usable range → an honest note, never a broken zero-width line.
   if (!m.hasRange) {
     return (
-      <div data-testid="value-line" data-flag={flag} data-no-range="true" className="flex flex-col gap-1.5">
+      <div data-testid="value-line" data-vl-flag={flag} data-no-range="true" className="flex flex-col gap-1.5">
         <p className="sr-only">
           {parameterName}: {m.valueDisplay}. {noRangeLabel}
         </p>
@@ -78,7 +78,7 @@ export function ValueLine({
   }
 
   return (
-    <div data-testid="value-line" data-flag={flag} className="flex flex-col gap-2">
+    <div data-testid="value-line" data-vl-flag={flag} className="flex flex-col gap-2">
       <p className="sr-only">
         {parameterName}: {m.valueDisplay}.{" "}
         {rangeText ? `Your lab's range is ${rangeText}. ` : ""}

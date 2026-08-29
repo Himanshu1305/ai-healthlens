@@ -11,6 +11,9 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { ParameterCard } from "@/components/ParameterCard";
+import { PanelGroup } from "@/components/PanelGroup";
+import { triageParams } from "@/lib/results/triage";
+import { PANEL_BY_KEY } from "@/content/parameters/types";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -271,6 +274,16 @@ export default async function ResultsPage({
   // AI payload, log line or error (Phase 4.5). Null → render nothing (Phase 4.4).
   const patientName = decryptName((rep as { patient_name: string | null }).patient_name);
 
+  // Phase 4 — triage by ATTENTION. Critical first (ungated, un-collapsed),
+  // out-of-range expanded, within-range collapsed by panel, uncomparable in its
+  // own honest group. The panel label comes from content (unmatched → "Other").
+  const triage = triageParams(ordered, (canonical) => {
+    const pg = getParameterPageByCanonical(canonical);
+    return pg
+      ? { key: pg.panel, label: PANEL_BY_KEY[pg.panel].name }
+      : { key: "other", label: "Other results" };
+  });
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <h1 className="sr-only">Your report results</h1>
@@ -288,17 +301,34 @@ export default async function ResultsPage({
         <SaveResultsBanner authed={!!user} />
       </div>
 
-      {urgent && (
-        <div
-          data-testid="urgent-callout"
-          className="mt-4 rounded-lg border border-status-critical/40 bg-status-critical/5 p-4"
-        >
-          <p className="flex items-center gap-2 font-semibold text-status-critical">
-            <OctagonAlert className="size-5 shrink-0" aria-hidden />
-            {t("urgentTitle")}
-          </p>
-          <p className="mt-1 text-sm text-ink">{t("urgentBody")}</p>
-        </div>
+      {/* SECTION 1 — CRITICAL (S1). The urgent-care message AND every critical
+          card render fully expanded, above everything, visible to free users,
+          OUTSIDE any error boundary, accordion or LockedSection. A critical value
+          is never degraded to a calm note, never collapsed, never gated. */}
+      {(urgent || triage.critical.length > 0) && (
+        <section data-testid="critical-section" className="mt-4 space-y-block">
+          {urgent && (
+            <div
+              data-testid="urgent-callout"
+              className="rounded-lg border border-status-critical/40 bg-status-critical/5 p-4"
+            >
+              <p className="flex items-center gap-2 font-semibold text-status-critical">
+                <OctagonAlert className="size-5 shrink-0" aria-hidden />
+                {t("urgentTitle")}
+              </p>
+              <p className="mt-1 text-sm text-ink">{t("urgentBody")}</p>
+            </div>
+          )}
+          {triage.critical.map((p, i) => (
+            // S1: deliberately NOT wrapped in a SectionErrorBoundary — a critical
+            // value must never be swallowed into a muted "couldn't display" note.
+            <ParameterCard
+              key={`crit-${p.canonical}-${i}`}
+              p={p}
+              analysisParam={analysisByName[p.canonical]}
+            />
+          ))}
+        </section>
       )}
 
       {/* Overall picture first — lead with what a worried reader needs: how many
@@ -401,31 +431,98 @@ export default async function ResultsPage({
         </div>
       )}
 
-      {/* Parameter cards. Phase 3: every card — in range or not — is a
-          <ParameterCard> carrying its number line, its one-liner (what it IS)
-          and, when the model wrote it, what this value means. Each card is its
-          own error boundary so one bad render degrades to a single calm card. */}
-      {ordered.length === 0 ? (
+      {/* SECTION 3 — Results needing attention. Every out-of-range (non-critical)
+          parameter is a FULL expanded card — number line, one-liner, explanation —
+          visible without any interaction. This is where visual-search efficiency
+          comes from. Each card is its own error boundary. */}
+      {triage.attention.length > 0 && (
+        <section data-testid="attention-section" className="mt-8">
+          <h2 className="mb-block font-serif text-xl font-semibold text-ink">
+            {t("attentionHeading")}
+          </h2>
+          <div className="space-y-block" data-testid="result-cards">
+            {triage.attention.map((p, i) => (
+              <SectionErrorBoundary
+                key={`att-${p.canonical}-${i}`}
+                reportId={id}
+                label={`parameter:${p.canonical}`}
+                message={sectionErrorParameter}
+                testId="parameter-card-error"
+              >
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+              </SectionErrorBoundary>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* SECTION 4 — Results within range, collapsed by panel group. The header
+          answers "what will I find?" (panel name + count + "all within range") so
+          collapsing hides nothing that needs the reader. Expanding shows the SAME
+          full card, one-liner included. A group with any flagged value is NEVER
+          here — those parameters are in the attention section above. */}
+      {triage.withinGroups.length > 0 && (
+        <section data-testid="within-range-section" className="mt-8 space-y-block">
+          <h2 className="mb-block font-serif text-xl font-semibold text-ink">
+            {t("withinRangeHeading")}
+          </h2>
+          {triage.withinGroups.map((grp) => (
+            <PanelGroup
+              key={grp.key}
+              label={grp.label}
+              count={grp.params.length}
+              statusLabel={t("withinAllStatus")}
+            >
+              {grp.params.map((p, i) => (
+                <SectionErrorBoundary
+                  key={`in-${p.canonical}-${i}`}
+                  reportId={id}
+                  label={`parameter:${p.canonical}`}
+                  message={sectionErrorParameter}
+                  testId="parameter-card-error"
+                >
+                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+                </SectionErrorBoundary>
+              ))}
+            </PanelGroup>
+          ))}
+        </section>
+      )}
+
+      {/* Uncomparable — a value with no reference range printed. Its own honest,
+          collapsed group; never mislabelled as within range. */}
+      {triage.uncomparable.length > 0 && (
+        <section data-testid="uncomparable-section" className="mt-8">
+          <PanelGroup
+            label={t("uncomparableHeading")}
+            count={triage.uncomparable.length}
+            statusLabel={t("uncomparableStatus")}
+            tone="muted"
+            testId="uncomparable-group"
+          >
+            {triage.uncomparable.map((p, i) => (
+              <SectionErrorBoundary
+                key={`un-${p.canonical}-${i}`}
+                reportId={id}
+                label={`parameter:${p.canonical}`}
+                message={sectionErrorParameter}
+                testId="parameter-card-error"
+              >
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+              </SectionErrorBoundary>
+            ))}
+          </PanelGroup>
+        </section>
+      )}
+
+      {/* Empty state — no parameters matched at all. */}
+      {ordered.length === 0 && (
         <div className="mt-8 rounded-lg border border-hairline bg-surface p-5">
           <h2 className="font-serif text-lg font-semibold text-ink">
             {t("emptyTitle")}
           </h2>
           <p className="mt-1 text-muted">{t("emptyBody")}</p>
         </div>
-      ) : (
-        <section className="mt-8 space-y-block" data-testid="result-cards">
-          {ordered.map((p, i) => (
-            <SectionErrorBoundary
-              key={`${p.canonical}-${i}`}
-              reportId={id}
-              label={`parameter:${p.canonical}`}
-              message={sectionErrorParameter}
-              testId="parameter-card-error"
-            >
-              <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
-            </SectionErrorBoundary>
-          ))}
-        </section>
       )}
 
       {/* Related reading — educational context, only when something is outside range */}

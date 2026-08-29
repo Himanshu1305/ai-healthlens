@@ -170,17 +170,23 @@ test.describe("mobile density — results & dashboard (DB)", () => {
     expect(h).toBeLessThanOrEqual(BUDGET.results14);
   });
 
-  test("D2: normal cards render no plain-language line; flagged cards do", async ({ page }) => {
+  test("D2 (redesign): within-range cards collapse by panel but show their one-liner when expanded; flagged cards are expanded", async ({ page }) => {
     await page.goto(`/results/${anonReportId}`);
     await expect(page.getByTestId("results-summary")).toBeVisible();
-    // A normal-flagged card has no learn link and no ai-explanation line.
-    const normalCard = page.locator('[data-flag="normal"]').first();
-    await expect(normalCard).toBeVisible();
-    expect(await normalCard.getByTestId("learn-about-link").count()).toBe(0);
-    // A flagged (non-normal) card carries the learn link (row 3).
+    // A flagged (non-normal) card is expanded without interaction and carries the
+    // learn link.
     const flaggedCard = page.locator('[data-flag]:not([data-flag="normal"])').first();
+    await expect(flaggedCard).toBeVisible();
     expect(await flaggedCard.getByTestId("learn-about-link").count()).toBeGreaterThanOrEqual(1);
-    // D5: the calming summary beat is not crowded (its top spacing is preserved).
+    // Within-range results are collapsed until the reader expands them (density).
+    const normalCard = page.locator('[data-flag="normal"]').first();
+    await expect(normalCard).toBeHidden();
+    // Expand → the normal card AND its one-liner (the founder's point 1: every
+    // parameter shows what it IS, in range or not) are visible.
+    const toggles = page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+    for (let i = 0; i < (await toggles.count()); i++) await toggles.nth(i).click().catch(() => {});
+    await expect(normalCard).toBeVisible();
+    await expect(normalCard.getByTestId("param-oneliner")).toBeVisible();
     expect(await noHorizontalScroll(page)).toBe(true);
   });
 
