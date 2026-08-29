@@ -107,8 +107,18 @@ test.describe("PHASE 4 — results render corrected flags without contradictions
 
       const cards = page.locator("[data-flag]");
       await expect(cards.first()).toBeVisible();
-      // 32 parameters → 32 cards (deduplicated: one per parameter).
+      // 32 parameters → 32 cards (deduplicated: one per parameter). Counting the
+      // attribute matches hidden (collapsed) cards too.
       expect(await cards.count()).toBe(32);
+
+      // Redesign Phase 4: within-range results are collapsed by panel. Expand ALL
+      // groups so the (normal) parameters' headings are in the accessibility tree
+      // for the getByRole checks below. Click the first still-collapsed toggle
+      // until none remain (the locator set shrinks as each flips open).
+      const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+      for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) {
+        await collapsed().first().click();
+      }
 
       // Corrected flags on the key rows (via the card's data-flag attribute).
       const flagOf = async (name: string) =>

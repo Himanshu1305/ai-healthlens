@@ -12,6 +12,7 @@ import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { ParameterCard } from "@/components/ParameterCard";
 import { PanelGroup } from "@/components/PanelGroup";
+import { Tabs } from "@/components/Tabs";
 import { triageParams } from "@/lib/results/triage";
 import { PANEL_BY_KEY } from "@/content/parameters/types";
 import { QuestionGroups } from "@/components/QuestionGroups";
@@ -525,114 +526,130 @@ export default async function ResultsPage({
         </div>
       )}
 
-      {/* Related reading — educational context, only when something is outside range */}
-      {relatedReading.length > 0 && (
-        <section data-testid="related-reading" className="mt-10">
-          <h2 className="font-serif text-2xl font-semibold text-ink">
-            {t("relatedReadingTitle")}
-          </h2>
-          <ul className="mt-4 space-y-2">
-            {relatedReading.map((a) => (
-              <li key={a.slug}>
-                <Link
-                  href={`/learn/${a.category}/${a.slug}`}
-                  className="block rounded-lg border border-hairline bg-surface p-3 text-sm text-ink hover:border-brand/50"
+      {/* SECONDARY SECTIONS AS TABS (Phase 5). These are things a reader goes to
+          deliberately — questions, guidance, and the doctor PDF (which the founder
+          noted was "almost not visible"). Tabs are NEVER used for the parameters
+          themselves: those are always visible above. Gating is unchanged — a free
+          user sees the tab with a LockedSection inside, not a hidden tab. */}
+      <div className="mt-10">
+        <Tabs
+          ariaLabel={t("tabsAriaLabel")}
+          testId="results-tabs"
+          tabs={[
+            {
+              id: "questions",
+              label: t("tabQuestions"),
+              panel: (
+                <div className="space-y-8">
+                  {singleReportQuestions.length > 0 && (
+                    <QuestionGroups
+                      groups={singleReportQuestions}
+                      title={t("questionsTitle")}
+                      intro={t("questionsIntro")}
+                      testId="doctor-questions"
+                    />
+                  )}
+                  {comparisonQuestions.length > 0 && (
+                    <LockedSection
+                      locked={!entitlements.comparisonQuestions}
+                      heading={g("questionsHeading")}
+                      body={g("questionsBody")}
+                      benefits={[g("benefitTrends"), g("benefitPdf")]}
+                      ctaLabel={g("cta")}
+                      testId="comparison-questions-lock"
+                    >
+                      <QuestionGroups
+                        groups={comparisonQuestions}
+                        title={g("questionsHeading")}
+                        intro={g("questionsBody")}
+                        testId="comparison-questions"
+                      />
+                    </LockedSection>
+                  )}
+                  {singleReportQuestions.length === 0 && comparisonQuestions.length === 0 && (
+                    <p className="text-muted">{t("tabQuestionsEmpty")}</p>
+                  )}
+                </div>
+              ),
+            },
+            {
+              id: "overall",
+              label: t("tabOverall"),
+              panel: (
+                <div className="space-y-8">
+                  {user ? (
+                    <LockedSection
+                      locked={!entitlements.assistant}
+                      heading={g("assistantHeading")}
+                      body={g("assistantBody")}
+                      benefits={[g("benefitAssistant")]}
+                      ctaLabel={g("cta")}
+                      testId="assistant-lock"
+                    >
+                      <AssistantSection
+                        reportId={id}
+                        parameters={ordered.map((p) => p.canonical)}
+                        available={aiChatConsent}
+                      />
+                    </LockedSection>
+                  ) : (
+                    <p className="text-muted">{t("tabOverallEmpty")}</p>
+                  )}
+
+                  {relatedReading.length > 0 && (
+                    <section data-testid="related-reading">
+                      <h2 className="font-serif text-xl font-semibold text-ink">
+                        {t("relatedReadingTitle")}
+                      </h2>
+                      <ul className="mt-4 space-y-2">
+                        {relatedReading.map((a) => (
+                          <li key={a.slug}>
+                            <Link
+                              href={`/learn/${a.category}/${a.slug}`}
+                              className="block rounded-lg border border-hairline bg-surface p-3 text-sm text-ink hover:border-brand/50"
+                            >
+                              {a.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {user && (
+                    <Link
+                      href="/dashboard/compare"
+                      data-testid="compare-link"
+                      className="inline-flex text-sm font-medium text-brand hover:underline"
+                    >
+                      Compare with your last 3 reports →
+                    </Link>
+                  )}
+                </div>
+              ),
+            },
+            {
+              id: "doctor",
+              label: t("tabDoctor"),
+              panel: user ? (
+                <LockedSection
+                  locked={!entitlements.doctorVisitPdf}
+                  heading={g("pdfHeading")}
+                  body={g("pdfBody")}
+                  benefits={[g("benefitPdf"), g("benefitTrends")]}
+                  ctaLabel={g("cta")}
+                  placeholderLines={2}
+                  testId="doctor-pdf-lock"
                 >
-                  {a.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {/* Agency ending — per-parameter, single-report questions. Always FREE
-          (the core promise). Numbers come from the report data, never a model. */}
-      {singleReportQuestions.length > 0 && (
-        <div className="mt-10">
-          <QuestionGroups
-            groups={singleReportQuestions}
-            title={t("questionsTitle")}
-            intro={t("questionsIntro")}
-            testId="doctor-questions"
-          />
-        </div>
-      )}
-
-      {/* Comparison-derived, cross-report questions — gated behind Pro. The
-          real questions are absent from the DOM for a free user (LockedSection
-          renders placeholders + an unlock panel instead). */}
-      {comparisonQuestions.length > 0 && (
-        <div className="mt-8">
-          <LockedSection
-            locked={!entitlements.comparisonQuestions}
-            heading={g("questionsHeading")}
-            body={g("questionsBody")}
-            benefits={[g("benefitTrends"), g("benefitPdf")]}
-            ctaLabel={g("cta")}
-            testId="comparison-questions-lock"
-          >
-            <QuestionGroups
-              groups={comparisonQuestions}
-              title={g("questionsHeading")}
-              intro={g("questionsBody")}
-              testId="comparison-questions"
-            />
-          </LockedSection>
-        </div>
-      )}
-
-      {/* Doctor-visit summary PDF — a Pro feature. Free users see the unlock
-          panel; the safety data above is always fully visible regardless. */}
-      {user && (
-        <div className="mt-10">
-          <LockedSection
-            locked={!entitlements.doctorVisitPdf}
-            heading={g("pdfHeading")}
-            body={g("pdfBody")}
-            benefits={[g("benefitPdf"), g("benefitTrends")]}
-            ctaLabel={g("cta")}
-            placeholderLines={2}
-            testId="doctor-pdf-lock"
-          >
-            <DoctorSummaryButton reportId={id} />
-          </LockedSection>
-        </div>
-      )}
-
-      {user && (
-        <div className="mt-10">
-          <Link
-            href="/dashboard/compare"
-            data-testid="compare-link"
-            className="inline-flex text-sm font-medium text-brand hover:underline"
-          >
-            Compare with your last 3 reports →
-          </Link>
-        </div>
-      )}
-
-      {/* Results assistant — a Pro feature. ai_chat consent still applies ON TOP
-          of the entitlement (payment never bypasses consent). Free users see the
-          lock; entitled users see the panel (which itself handles consent). */}
-      {user && (
-        <div className="mt-10">
-          <LockedSection
-            locked={!entitlements.assistant}
-            heading={g("assistantHeading")}
-            body={g("assistantBody")}
-            benefits={[g("benefitAssistant")]}
-            ctaLabel={g("cta")}
-            testId="assistant-lock"
-          >
-            <AssistantSection
-              reportId={id}
-              parameters={ordered.map((p) => p.canonical)}
-              available={aiChatConsent}
-            />
-          </LockedSection>
-        </div>
-      )}
+                  <DoctorSummaryButton reportId={id} />
+                </LockedSection>
+              ) : (
+                <p className="text-muted">{t("tabDoctorSignedOut")}</p>
+              ),
+            },
+          ]}
+        />
+      </div>
 
       <div className="mt-10">
         <MedicalDisclaimer variant="inline" />

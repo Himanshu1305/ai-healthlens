@@ -89,8 +89,8 @@ test.describe("PHASE 3 — in-range parameters render their explanation", () => 
       // Redesign Phase 4: in-range results are collapsed by panel — expand so the
       // (normal) Platelet Count card is on screen. Expanding shows the SAME full
       // card, its explanation included.
-      const toggles = page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
-      for (let i = 0; i < (await toggles.count()); i++) await toggles.nth(i).click().catch(() => {});
+      const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+      for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) await collapsed().first().click();
 
       // The Platelet Count card is in-range (normal)…
       const card = page

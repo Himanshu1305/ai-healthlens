@@ -142,6 +142,8 @@ test.describe("results page (mobile 390x844)", () => {
 
   test("Related reading section present with article links (no identifiers)", async ({ page }) => {
     await page.goto(`/results/${ids.complete}`);
+    // Redesign Phase 5: related reading lives in the "What this means overall" tab.
+    await page.getByTestId("tab-overall").click();
     const section = page.getByTestId("related-reading");
     await expect(section).toBeVisible();
     const link = section.getByRole("link").first();

@@ -28,11 +28,12 @@ const ONELINER = {
   "Platelet Count": "clump together to stop you bleeding",
 };
 
-/** Expand any collapsed in-range panel groups so every card is visible (Phase 4). */
+/** Expand any collapsed in-range panel groups so every card is visible (Phase 4).
+ * Click the first still-collapsed toggle until none remain (the set shrinks). */
 async function expandAllGroups(page: Page) {
-  const toggles = page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
-  for (let i = 0; i < (await toggles.count()); i++) {
-    await toggles.nth(i).click().catch(() => {});
+  const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+  for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) {
+    await collapsed().first().click();
   }
 }
 

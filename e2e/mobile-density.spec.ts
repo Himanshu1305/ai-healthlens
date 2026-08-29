@@ -183,8 +183,8 @@ test.describe("mobile density — results & dashboard (DB)", () => {
     await expect(normalCard).toBeHidden();
     // Expand → the normal card AND its one-liner (the founder's point 1: every
     // parameter shows what it IS, in range or not) are visible.
-    const toggles = page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
-    for (let i = 0; i < (await toggles.count()); i++) await toggles.nth(i).click().catch(() => {});
+    const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+    for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) await collapsed().first().click();
     await expect(normalCard).toBeVisible();
     await expect(normalCard.getByTestId("param-oneliner")).toBeVisible();
     expect(await noHorizontalScroll(page)).toBe(true);
