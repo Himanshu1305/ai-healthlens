@@ -12,7 +12,7 @@ import type { AnalysisOutput, ParameterMatch } from "@/lib/types";
 import { buildSanitizedContext, type SanitizeInput } from "@/lib/pipeline/pii-strip";
 import { parseNumeric } from "@/lib/pipeline/extract";
 import { routeModel, type ModelTier } from "@/lib/ai/router";
-import { callGeminiWithSystem } from "@/lib/ai/providers/gemini";
+import { callGeminiWithSystem, type GeminiKeyUsed } from "@/lib/ai/providers/gemini";
 import { callOpenAI } from "@/lib/ai/providers/openai";
 import {
   validateAnalysisV3,
@@ -33,6 +33,8 @@ export interface AnalysisMeta {
   tokens_in: number;
   tokens_out: number;
   cost_usd: number;
+  /** Which Gemini key served the analysis call — 'fallback' means failover fired. */
+  gemini_key_used: GeminiKeyUsed;
 }
 
 export const MOCK_META: AnalysisMeta = {
@@ -40,6 +42,7 @@ export const MOCK_META: AnalysisMeta = {
   tokens_in: 0,
   tokens_out: 0,
   cost_usd: 0,
+  gemini_key_used: "primary",
 };
 
 export interface AnalysisResult {
@@ -55,12 +58,18 @@ export class AnalysisFailedError extends Error {
   }
 }
 
-/** One model invocation: returns text + token usage. Injectable for tests. */
+/** One model invocation: returns text + token usage + (for Gemini) which key
+ *  served it. `keyUsed` is optional so non-Gemini providers/mocks can omit it. */
 export type CallModel = (
   system: string,
   user: string,
   tier: ModelTier,
-) => Promise<{ text: string; tokensIn: number; tokensOut: number }>;
+) => Promise<{
+  text: string;
+  tokensIn: number;
+  tokensOut: number;
+  keyUsed?: GeminiKeyUsed;
+}>;
 
 /** Rough cost estimate (INR) per the Day-4 pricing note. */
 export function estimateCost(tier: ModelTier, tokensIn: number, tokensOut: number): number {
@@ -73,9 +82,10 @@ const defaultCallModel: CallModel = async (system, user, tier) => {
     const model = tier === "gemini-flash" ? "flash" : "pro";
     return callGeminiWithSystem(system, user, model);
   }
-  // OpenAI fallback carries no usage metadata from our lightweight client.
+  // OpenAI fallback carries no usage metadata from our lightweight client, and no
+  // Gemini key concept — it is recorded as 'primary' (no failover applies).
   const text = await callOpenAI(`${system}\n\n${user}`);
-  return { text, tokensIn: 0, tokensOut: 0 };
+  return { text, tokensIn: 0, tokensOut: 0, keyUsed: "primary" as const };
 };
 
 export interface AnalyzeOptions {
@@ -190,6 +200,9 @@ export async function analyzeReport(
   let tier: ModelTier = routeModel(avgConfidence, failed).model;
   let tokensIn = 0;
   let tokensOut = 0;
+  // Which Gemini key served the request. Defaults to primary; a transport
+  // failover inside the provider flips this to 'fallback'.
+  let geminiKeyUsed: GeminiKeyUsed = "primary";
 
   for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
     tier = routeModel(avgConfidence, failed).model;
@@ -198,6 +211,7 @@ export async function analyzeReport(
       text = r.text;
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
+      geminiKeyUsed = r.keyUsed ?? "primary";
       break;
     } catch (err) {
       console.warn(`[analyze] model ${tier} failed: ${(err as Error)?.message}`);
@@ -227,6 +241,7 @@ export async function analyzeReport(
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
+      geminiKeyUsed = retry.keyUsed ?? geminiKeyUsed;
       result = validateAnalysisV3(text, v3Input);
     } catch (err) {
       console.warn(`[analyze] retry model call failed: ${(err as Error)?.message}`);
@@ -244,6 +259,7 @@ export async function analyzeReport(
       tokens_in: tokensIn,
       tokens_out: tokensOut,
       cost_usd: estimateCost(tier, tokensIn, tokensOut),
+      gemini_key_used: geminiKeyUsed,
     },
     promptVersion: ANALYSIS_PROMPT_VERSION,
   };

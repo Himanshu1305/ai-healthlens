@@ -1,6 +1,21 @@
 /**
- * lib/ai/providers/gemini.ts — Gemini provider (primary).
+ * lib/ai/providers/gemini.ts — Gemini provider (primary + fallback key failover).
  * NEVER logs the API key or any health data.
+ *
+ * KEY FAILOVER (infra1). Two Gemini keys exist on SEPARATE GCP projects with
+ * SEPARATE billing: `GEMINI_API_KEY` (primary) and `GEMINI_API_KEY_FALLBACK`.
+ * Every call tries the primary first. If the primary fails with a TRANSPORT
+ * failure — quota exhaustion, an authentication/permission failure, a 5xx from
+ * the API, or a timeout/network drop — the call retries ONCE against the fallback
+ * key (a working project a revoked/rate-limited/outaged primary cannot reach).
+ *
+ * A transport failure is one a DIFFERENT KEY could plausibly fix. A malformed
+ * request (400) is NOT a transport failure — the same request to another key
+ * would fail identically, so we do not fail over (and never mask a real bug).
+ * CONTENT/validation failures never reach this layer: the model responded, so
+ * there is no exception here; retrying valid-transport-but-wrong-output against a
+ * second key would only double the cost. That distinction is enforced upstream in
+ * lib/ai/index.ts (the analysis validator) and lib/ai/assistant.ts.
  */
 import { GoogleGenerativeAI } from "@google/generative-ai";
 
@@ -11,44 +26,142 @@ const MODEL_IDS = {
   pro: "gemini-pro-latest",
 } as const;
 
+/** Same-key transient errors — retried in place with backoff before failover. */
 const RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
+/**
+ * Cross-key TRANSPORT failures — a different API key on a different project could
+ * plausibly succeed: quota exhaustion, auth/permission failure, a 5xx, or a
+ * timeout/network drop. Deliberately does NOT match a plain 400 (bad request) or
+ * other 4xx that a second key would fail identically.
+ */
+const TRANSPORT_FAILURE =
+  /\b(401|403|408|409|429|500|502|503|504)\b|quota|rate.?limit|exhaust|resource.?exhausted|unauthenticated|unauthorized|permission.?denied|forbidden|invalid.?api.?key|api.?key.?not.?valid|expired|overloaded|unavailable|service.?unavailable|internal error|timeout|timed.?out|deadline|network|fetch failed|socket|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN/i;
+
 const BACKOFF_MS = [1000, 2000];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export async function callGemini(
-  prompt: string,
-  model: "flash" | "pro",
-): Promise<string> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
+/** Which key served a request — recorded so a founder can see failover firing. */
+export type GeminiKeyUsed = "primary" | "fallback";
+
+/**
+ * Read an env var. `process.env` first (Node/vitest, and the keys the Edge
+ * Function's index.ts bridges from Deno.env). Falls back to `Deno.env` directly
+ * so a key NOT in that bridge allowlist (e.g. GEMINI_API_KEY_FALLBACK) still
+ * resolves inside the Deno runtime WITHOUT editing the edge wrapper.
+ */
+function readEnv(name: string): string | undefined {
+  const fromProcess =
+    typeof process !== "undefined" && process.env ? process.env[name] : undefined;
+  if (fromProcess) return fromProcess;
+  const deno = (
+    globalThis as { Deno?: { env?: { get?: (k: string) => string | undefined } } }
+  ).Deno;
+  try {
+    return deno?.env?.get?.(name) ?? undefined;
+  } catch {
+    return undefined; // Deno.env.get can throw without --allow-env
+  }
+}
+
+/** Is this error one a DIFFERENT key could plausibly fix? (quota/auth/5xx/timeout) */
+export function isTransportFailure(err: unknown): boolean {
+  const msg =
+    err instanceof Error ? err.message : typeof err === "string" ? err : String(err ?? "");
+  return TRANSPORT_FAILURE.test(msg);
+}
+
+/** The recognisable log prefix for failover events (grep in wrangler tail / fn logs). */
+export const FAILOVER_PREFIX = "[gemini][FAILOVER]";
+
+/**
+ * Run one attempt per key: primary, then — ONLY on a transport failure and only
+ * if a fallback key is configured — exactly one attempt on the fallback. A
+ * non-transport error (e.g. a 400) or a fallback-less deployment propagates the
+ * primary error unchanged. Returns which key served the request.
+ *
+ * The fallback is tried AT MOST once (no indefinite retry); if it also fails, the
+ * fallback error propagates so the caller marks the report failed at `analyzing`.
+ */
+export async function callWithKeyFailover<T>(
+  attempt: (key: string, which: GeminiKeyUsed) => Promise<T>,
+  label: string,
+): Promise<{ value: T; keyUsed: GeminiKeyUsed }> {
+  const primary = readEnv("GEMINI_API_KEY");
+  const fallback = readEnv("GEMINI_API_KEY_FALLBACK");
+  if (!primary) {
     throw new Error("Gemini not configured — add GEMINI_API_KEY to .dev.vars");
   }
 
-  const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({ model: MODEL_IDS[model] });
+  try {
+    return { value: await attempt(primary, "primary"), keyUsed: "primary" };
+  } catch (err) {
+    // A genuine content/validation problem never throws here; only transport
+    // errors do. Fail over ONLY for a transport error, and ONLY if we have a key.
+    if (!fallback || !isTransportFailure(err)) throw err;
+    console.error(
+      `${FAILOVER_PREFIX} ${label}: primary key hit a transport failure; retrying once on the fallback key. cause=${(err as Error)?.message ?? "unknown"}`,
+    );
+    try {
+      const value = await attempt(fallback, "fallback");
+      console.error(
+        `${FAILOVER_PREFIX} ${label}: fallback key SERVED the request — the primary GEMINI_API_KEY project may be revoked, rate-limited, or down.`,
+      );
+      return { value, keyUsed: "fallback" };
+    } catch (err2) {
+      // BOTH keys failed — a real outage signal, not one bad request.
+      console.error(
+        `${FAILOVER_PREFIX} ${label}: BOTH keys failed. primary=${(err as Error)?.message ?? "unknown"} | fallback=${(err2 as Error)?.message ?? "unknown"}`,
+      );
+      throw err2;
+    }
+  }
+}
 
+/** Same-key transient backoff loop for ONE key/model. Throws on final failure. */
+async function generateWithBackoff(
+  key: string,
+  model: "flash" | "pro",
+  build: (client: ReturnType<GoogleGenerativeAI["getGenerativeModel"]>) => Promise<string>,
+  logLabel: string,
+): Promise<string> {
+  const genAI = new GoogleGenerativeAI(key);
   let lastErr: unknown;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
-      const result = await client.generateContent(prompt);
-      return result.response.text();
+      const client = genAI.getGenerativeModel({ model: MODEL_IDS[model] });
+      return await build(client);
     } catch (err) {
       lastErr = err;
       const msg = (err as Error)?.message ?? "";
       if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
-        // Log the attempt only — never the key or prompt.
-        console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
+        console.warn(`[gemini] retry ${attempt + 1} for ${logLabel} model=${model}`);
         await sleep(BACKOFF_MS[attempt]);
         continue;
       }
       break;
     }
   }
-  // Include the model name so the router knows which model failed.
   throw new Error(
     `gemini-${model} failed: ${(lastErr as Error)?.message ?? "unknown error"}`,
   );
+}
+
+export async function callGemini(
+  prompt: string,
+  model: "flash" | "pro",
+): Promise<string> {
+  const { value } = await callWithKeyFailover(
+    (key) =>
+      generateWithBackoff(
+        key,
+        model,
+        async (client) => (await client.generateContent(prompt)).response.text(),
+        "plain",
+      ),
+    `plain:${model}`,
+  );
+  return value;
 }
 
 export interface GeminiResult {
@@ -57,31 +170,25 @@ export interface GeminiResult {
   tokensOut: number;
 }
 
-/**
- * Analysis call: STATIC systemInstruction (cache-eligible) + dynamic user
- * prompt. Returns the text plus token usage for cost accounting. Never logs the
- * key, the prompt, or the response.
- */
-export async function callGeminiWithSystem(
+/** One system-prompt invocation against ONE key. Injectable so tests never call
+ *  the live API. Includes the same-key transient backoff loop. */
+export type SystemInvoke = (
+  key: string,
   system: string,
   user: string,
   model: "flash" | "pro",
-): Promise<GeminiResult> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    throw new Error("Gemini not configured — add GEMINI_API_KEY to .dev.vars");
-  }
+) => Promise<GeminiResult>;
 
+const realSystemInvoke: SystemInvoke = async (key, system, user, model) => {
   const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS[model],
-    systemInstruction: system,
-    generationConfig: { responseMimeType: "application/json" },
-  });
-
   let lastErr: unknown;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
+      const client = genAI.getGenerativeModel({
+        model: MODEL_IDS[model],
+        systemInstruction: system,
+        generationConfig: { responseMimeType: "application/json" },
+      });
       const result = await client.generateContent(user);
       const usage = result.response.usageMetadata;
       return {
@@ -103,6 +210,27 @@ export async function callGeminiWithSystem(
   throw new Error(
     `gemini-${model} failed: ${(lastErr as Error)?.message ?? "unknown error"}`,
   );
+};
+
+/**
+ * Analysis call: STATIC systemInstruction (cache-eligible) + dynamic user
+ * prompt. Returns the text, token usage for cost accounting, AND which key served
+ * the request (primary/fallback). Fails over to the fallback key on a transport
+ * failure. Never logs the key, the prompt, or the response.
+ *
+ * `invoke` is injectable ONLY for tests (default hits the live SDK).
+ */
+export async function callGeminiWithSystem(
+  system: string,
+  user: string,
+  model: "flash" | "pro",
+  invoke: SystemInvoke = realSystemInvoke,
+): Promise<GeminiResult & { keyUsed: GeminiKeyUsed }> {
+  const { value, keyUsed } = await callWithKeyFailover(
+    (key) => invoke(key, system, user, model),
+    `analysis:${model}`,
+  );
+  return { ...value, keyUsed };
 }
 
 export interface VisionResult {
@@ -111,35 +239,18 @@ export interface VisionResult {
   tokensOut: number;
 }
 
-/**
- * Vision call — used ONLY to TRANSCRIBE the numbers off a photographed report
- * (never to interpret them). Sends the image inline with a transcription-only
- * system instruction and forces a JSON response. Uses the SAME GEMINI_API_KEY and
- * the SAME model aliases as the analysis path, and fails over flash → pro exactly
- * as the analysis router does. Never logs the key, the image, or the response.
- *
- * IMPORTANT: this is the ONE call that legitimately receives PII (the image can
- * contain a name/phone/doctor). Its output is a structured transcription; the
- * downstream analysis call (call 2) never sees the image or the name.
- */
-export async function callGeminiVision(
+/** One vision invocation against ONE key. Injectable so tests never call the
+ *  live API. Includes the same-key transient backoff loop. */
+export type VisionInvoke = (
+  key: string,
   system: string,
   imageBytes: Uint8Array,
   mimeType: string,
   model: "flash" | "pro",
-): Promise<VisionResult> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) {
-    throw new Error("Gemini not configured — add GEMINI_API_KEY to .dev.vars");
-  }
+) => Promise<VisionResult>;
 
+const realVisionInvoke: VisionInvoke = async (key, system, imageBytes, mimeType, model) => {
   const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS[model],
-    systemInstruction: system,
-    generationConfig: { responseMimeType: "application/json" },
-  });
-
   // Base64 the image. Buffer exists in Node natively and is polyfilled under Deno
   // (see process-report/index.ts). Never logged.
   const base64 = Buffer.from(imageBytes).toString("base64");
@@ -147,10 +258,14 @@ export async function callGeminiVision(
     { inlineData: { data: base64, mimeType } },
     { text: "Transcribe this lab report as JSON per your instructions." },
   ];
-
   let lastErr: unknown;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
+      const client = genAI.getGenerativeModel({
+        model: MODEL_IDS[model],
+        systemInstruction: system,
+        generationConfig: { responseMimeType: "application/json" },
+      });
       const result = await client.generateContent(parts);
       const usage = result.response.usageMetadata;
       return {
@@ -172,20 +287,50 @@ export async function callGeminiVision(
   throw new Error(
     `gemini-${model} vision failed: ${(lastErr as Error)?.message ?? "unknown error"}`,
   );
+};
+
+/**
+ * Vision call — used ONLY to TRANSCRIBE the numbers off a photographed report
+ * (never to interpret them). Sends the image inline with a transcription-only
+ * system instruction and forces a JSON response. Uses the SAME key pair and the
+ * SAME model aliases as the analysis path, and fails over to the fallback key on
+ * a transport failure (in addition to the caller's flash → pro model failover).
+ * Never logs the key, the image, or the response.
+ *
+ * IMPORTANT: this is the ONE call that legitimately receives PII (the image can
+ * contain a name/phone/doctor). Its output is a structured transcription; the
+ * downstream analysis call (call 2) never sees the image or the name.
+ *
+ * `invoke` is injectable ONLY for tests (default hits the live SDK).
+ */
+export async function callGeminiVision(
+  system: string,
+  imageBytes: Uint8Array,
+  mimeType: string,
+  model: "flash" | "pro",
+  invoke: VisionInvoke = realVisionInvoke,
+): Promise<VisionResult> {
+  const { value } = await callWithKeyFailover(
+    (key) => invoke(key, system, imageBytes, mimeType, model),
+    `vision:${model}`,
+  );
+  return value;
 }
 
 /**
  * Plain-text call (no JSON constraint) used by the bounded assistant, which
- * returns prose, not structured analysis. Single attempt; never logs content.
+ * returns prose, not structured analysis. Single attempt per key; fails over to
+ * the fallback key on a transport failure. Never logs content.
  */
 export async function callGeminiText(system: string, user: string): Promise<string> {
-  const key = process.env.GEMINI_API_KEY;
-  if (!key) throw new Error("Gemini not configured");
-  const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS.flash,
-    systemInstruction: system,
-  });
-  const result = await client.generateContent(user);
-  return result.response.text();
+  const { value } = await callWithKeyFailover(async (key) => {
+    const genAI = new GoogleGenerativeAI(key);
+    const client = genAI.getGenerativeModel({
+      model: MODEL_IDS.flash,
+      systemInstruction: system,
+    });
+    const result = await client.generateContent(user);
+    return result.response.text();
+  }, "assistant:flash");
+  return value;
 }

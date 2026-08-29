@@ -23,6 +23,12 @@ GOOGLE_CLIENT_SECRET=
 
 # AI providers
 GEMINI_API_KEY=
+# infra1 — Gemini failover. A SECOND key on a SEPARATE GCP project + billing. On a
+# TRANSPORT failure of the primary (quota/auth/5xx/timeout) the analysis + vision
+# calls retry ONCE on this key. Optional: absent = no failover (safe default). In
+# production it is a Worker secret AND an Edge Function secret
+# (`supabase secrets set GEMINI_API_KEY_FALLBACK=… --project-ref ayoqespnnkoqkxdahihv`).
+GEMINI_API_KEY_FALLBACK=
 OPENAI_API_KEY=
 # NOTE (Day 9): Google Document AI is removed. PDF text is extracted locally in
 # the Supabase Edge Function (no OCR API, no cost). The GOOGLE_APPLICATION_

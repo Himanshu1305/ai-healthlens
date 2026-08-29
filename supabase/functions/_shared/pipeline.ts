@@ -398,6 +398,7 @@ export async function runEdgePipeline(
       tokensOut: analysis.meta.tokens_out,
       costUsd: analysis.meta.cost_usd,
       promptVersion: analysis.promptVersion,
+      geminiKeyUsed: analysis.meta.gemini_key_used,
     });
 
     // Store the locally-derived metadata + the ENCRYPTED patient name + the input

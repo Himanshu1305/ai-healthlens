@@ -7,6 +7,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AnalysisOutput, ParameterMatch } from "@/lib/types";
+import type { GeminiKeyUsed } from "@/lib/ai/providers/gemini";
 import { encrypt } from "@/lib/crypto/fields";
 import { parseNumeric } from "@/lib/pipeline/extract";
 
@@ -20,6 +21,8 @@ export interface StoreResultsParams {
   tokensOut: number;
   costUsd: number;
   promptVersion: string;
+  /** Which Gemini key served the analysis ('fallback' = failover fired). */
+  geminiKeyUsed?: GeminiKeyUsed;
 }
 
 export interface StoreDeps {
@@ -102,6 +105,7 @@ export async function storeResults(
     language: analysisOutput.language ?? "en",
     model: params.modelUsed,
     prompt_version: params.promptVersion,
+    gemini_key_used: params.geminiKeyUsed ?? "primary",
   });
   if (aErr) throw new Error(`store_analysis_failed:${aErr.message}`);
 
