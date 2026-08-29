@@ -93,6 +93,11 @@ test.describe("fix-range-context results card", () => {
       const res = await page.goto(`/results/${reportId}`);
       expect(res?.status()).toBe(200);
 
+      // Redesign Phase 4: expand any collapsed within-range groups so the card is
+      // on screen regardless of its flag.
+      const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+      for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) await collapsed().first().click();
+
       const hba1cCard = page
         .locator("[data-flag]")
         .filter({ has: page.getByRole("heading", { name: "HbA1c", exact: true }) })

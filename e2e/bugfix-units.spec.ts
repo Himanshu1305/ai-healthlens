@@ -85,6 +85,11 @@ test.describe("unit display (BUG 6)", () => {
       await signIn(page);
       await page.goto(`/results/${reportId}`);
 
+      // Redesign Phase 4: within-range results collapse by panel — expand to reach
+      // the (normal) Platelet Count card.
+      const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+      for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) await collapsed().first().click();
+
       const card = page.locator('[data-flag="normal"]').first();
       await expect(card).toBeVisible();
       // The value + printed unit, and the range, both read "Lakhs/cumm".

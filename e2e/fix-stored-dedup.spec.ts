@@ -89,8 +89,13 @@ test.describe("Phase 2 — cleaned report renders one card per parameter", () =>
 
       const cards = page.locator("[data-flag]");
       await expect(cards.first()).toBeVisible();
-      // One card per parameter — no duplicates.
+      // One card per parameter — no duplicates. (Count matches hidden/collapsed too.)
       expect(await cards.count()).toBe(EXPECTED);
+
+      // Redesign Phase 4: expand within-range groups so the (normal) parameters'
+      // headings are in the accessibility tree for the getByRole checks.
+      const collapsed = () => page.locator('[data-testid="panel-group-toggle"][aria-expanded="false"]');
+      for (let guard = 0; (await collapsed().count()) > 0 && guard < 30; guard++) await collapsed().first().click();
 
       // The three formerly-duplicated parameters each appear EXACTLY once.
       for (const name of FORMERLY_DUP) {

@@ -89,6 +89,8 @@ test.describe("sessionB remaining gates — assistant, family, reminders", () =>
 
       // Results: assistant locked, and the page layout is intact.
       await login(page, free.email, `/results/${free.reportId}`);
+      // Redesign Phase 5: the assistant lives in the "What this means overall" tab.
+      await page.getByTestId("tab-overall").click();
       await expect(page.getByTestId("assistant-lock")).toBeVisible();
       await expect(page.getByTestId("assistant-panel")).toHaveCount(0);
       await expect(page.locator("h1")).toHaveCount(1);

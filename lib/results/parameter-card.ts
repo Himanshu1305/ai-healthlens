@@ -50,13 +50,20 @@ export function buildCardModel(p: DisplayParam, a: AnalysisParam | undefined): C
   const isUnparsed = p.flag === "unparsed";
   const realFlagged = p.flag !== "normal" && !isUnparsed;
   const enrich = realFlagged && p.matched;
-  const page = p.matched ? getParameterPageByCanonical(p.canonical) : null;
+  // Look the content up by canonical UNCONDITIONALLY: a row can be un-matched to
+  // the dictionary yet its printed name still resolves to a content page (e.g. an
+  // "HbA1c" row with a null parameter_id). Such a row should still get its
+  // one-liner, its range-context note and its "Learn about" link — the founder's
+  // point 1 is "the one-liner for EVERY parameter". A name with no page (e.g.
+  // "Unknown Assay") resolves to null → nothing is invented.
+  const page = getParameterPageByCanonical(p.canonical);
   return {
     isUnparsed,
     realFlagged,
     enrich,
     oneLiner: page?.inPlainWords ?? "",
     valueMeaning: cardExplanation(p, a),
+    // The direction chip stays flagged-only for density (unchanged behaviour).
     direction: enrich ? page?.direction : undefined,
     rangeContextNote: page?.rangeContext?.note,
     learnUrl: page ? getParameterPageUrl(p.canonical) : null,
