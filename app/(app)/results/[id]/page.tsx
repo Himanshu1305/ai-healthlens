@@ -10,8 +10,7 @@ import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
-import { DirectionChip } from "@/components/DirectionChip";
-import { RangeContextNote } from "@/components/RangeContextNote";
+import { ParameterCard } from "@/components/ParameterCard";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
@@ -38,46 +37,15 @@ import { decideResultsView } from "@/lib/results/access";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
   buildResultsView,
-  cardExplanation,
   type DbReportParameter,
 } from "@/lib/results/build";
-import {
-  statusTone,
-  allWithinRange,
-  type Tone,
-} from "@/lib/results/summary";
+import { allWithinRange } from "@/lib/results/summary";
 import type { AnalysisOutput } from "@/lib/types";
-import { getParameterPageUrl } from "@/lib/results/parameter-page-links";
 import {
   getArticlesForParameter,
   type ArticleLink,
 } from "@/lib/results/article-links";
 import type { Flag } from "@/lib/types";
-
-const TONE: Record<Tone, { text: string; border: string; bg: string; Icon: typeof Check }> = {
-  good: { text: "text-status-good", border: "border-hairline", bg: "", Icon: Check },
-  warn: { text: "text-status-warn", border: "border-status-warn/30", bg: "bg-status-warn/5", Icon: TriangleAlert },
-  critical: { text: "text-status-critical", border: "border-status-critical/40", bg: "bg-status-critical/5", Icon: OctagonAlert },
-  muted: { text: "text-muted", border: "border-hairline", bg: "", Icon: HelpCircle },
-};
-
-function statusKey(flag: string): string {
-  if (flag === "borderline_low" || flag === "borderline_high") return "status_borderline";
-  if (flag === "critical_low") return "status_critical_low";
-  if (flag === "critical_high") return "status_critical_high";
-  if (flag === "low") return "status_low";
-  if (flag === "high") return "status_high";
-  if (flag === "normal") return "status_normal";
-  return "status_unparsed";
-}
-
-function blurbKey(flag: string): string {
-  if (flag.startsWith("borderline")) return "blurb_borderline";
-  if (flag.startsWith("critical")) return "blurb_critical";
-  if (flag === "low") return "blurb_low";
-  if (flag === "high") return "blurb_high";
-  return "blurb_normal";
-}
 
 export default async function ResultsPage({
   params,
@@ -123,12 +91,6 @@ export default async function ResultsPage({
   const rep = report!;
 
   const t = await getTranslations("results");
-  const tp = await getTranslations("parameters");
-  const directionLabels = {
-    higher_is_better: tp("directionHigher"),
-    lower_is_better: tp("directionLower"),
-    balance: tp("directionBalance"),
-  } as const;
 
   if (rep.status === "failed") {
     // User-safe message derived from the failure stage (no internal errors).
@@ -439,7 +401,10 @@ export default async function ResultsPage({
         </div>
       )}
 
-      {/* Parameter cards — attention-worthy first */}
+      {/* Parameter cards. Phase 3: every card — in range or not — is a
+          <ParameterCard> carrying its number line, its one-liner (what it IS)
+          and, when the model wrote it, what this value means. Each card is its
+          own error boundary so one bad render degrades to a single calm card. */}
       {ordered.length === 0 ? (
         <div className="mt-8 rounded-lg border border-hairline bg-surface p-5">
           <h2 className="font-serif text-lg font-semibold text-ink">
@@ -449,136 +414,17 @@ export default async function ResultsPage({
         </div>
       ) : (
         <section className="mt-8 space-y-block" data-testid="result-cards">
-          {ordered.map((p, i) => {
-            const tone = statusTone(p.flag);
-            const c = TONE[tone];
-            const Icon = c.Icon;
-            const isUnparsed = p.flag === "unparsed";
-            // A "real" flag is an out-of-range verdict (low/high/borderline/
-            // critical) — NOT "unparsed", which means we could not compare at all.
-            const realFlagged = p.flag !== "normal" && !isUnparsed;
-            // Enrichment (direction chip + "Learn about") only when the row both
-            // matched the dictionary AND carries a real flag. A null-parameter
-            // row therefore renders no chip and no link (Phase 4.4).
-            const enrich = realFlagged && p.matched;
-
-            // Status chip text. The two "unparsed" reasons get DISTINCT copy so a
-            // card never says "couldn't read" alongside "within range" (BUG 5).
-            const statusText = isUnparsed
-              ? t((p.unparsedReason === "no_range" ? "status_no_range" : "status_unparsed") as "status_normal")
-              : t(statusKey(p.flag) as "status_normal");
-
-            // Row-3 plain-language line:
-            //  - no_range unparsed → the honest "no reference range printed" note
-            //  - unreadable unparsed → NOTHING (the chip already says it); never
-            //    the within-range blurb
-            //  - real flag → AI explanation, else the calm flag blurb
-            //  - normal → nothing
-            // Phase 3: show the stored explanation for ANY matched parameter that
-            // carries analysis prose — including IN-RANGE (normal) values like
-            // Platelet Count, whose explanation was previously hidden because the
-            // read was gated on `enrich` (flagged-only). Only the explanation TEXT
-            // is broadened to normal; the direction chip + "Learn about" link stay
-            // tied to flagged rows (`enrich`), unchanged.
-            const explanation = cardExplanation(p, analysisByName[p.canonical]);
-            let line = "";
-            if (isUnparsed) {
-              line = p.unparsedReason === "no_range" ? t("blurb_no_range" as "blurb_normal") : "";
-            } else if (realFlagged) {
-              line = explanation || (tone !== "critical" ? t(blurbKey(p.flag) as "blurb_normal") : "");
-            } else if (p.flag === "normal") {
-              // In-range: render the model's explanation when present. No calm-flag
-              // blurb (there is no flag to soften) — just the education.
-              line = explanation;
-            }
-            const url = enrich ? getParameterPageUrl(p.canonical) : null;
-            // Educational direction — shown on flagged, matched cards only. Never
-            // replaces the flag chip above.
-            const direction = enrich
-              ? getParameterPageByCanonical(p.canonical)?.direction
-              : undefined;
-            // Range-context note (e.g. HbA1c): shown beneath the range whenever
-            // the matched parameter carries one, regardless of the flag. Calm,
-            // cited, never red — context, never the reader's target.
-            const rangeContext = getParameterPageByCanonical(p.canonical)?.rangeContext;
-            return (
-              // Phase 1: each card is its own boundary — one bad parameter's
-              // render degrades to a single calm card, the rest still render.
-              // Healthy, the boundary adds no DOM (renders children directly).
-              <SectionErrorBoundary
-                key={`${p.canonical}-${i}`}
-                reportId={id}
-                label={`parameter:${p.canonical}`}
-                message={sectionErrorParameter}
-                testId="parameter-card-error"
-              >
-              <div
-                data-flag={p.flag}
-                className={`flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
-              >
-                {/* Row 1: name + value */}
-                <div className="flex items-baseline justify-between gap-3">
-                  <h3 className="font-medium text-ink">{p.canonical}</h3>
-                  <span
-                    className="whitespace-nowrap tabular-nums font-semibold text-ink"
-                    data-numeric
-                  >
-                    {p.value} {p.unit}
-                  </span>
-                </div>
-                {/* Row 2: lab range + status chip. The range is shown only when a
-                    usable one exists — never a misleading "0 – 0". */}
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm text-muted tabular-nums">
-                    {p.hasRange
-                      ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit })
-                      : t("noRangePrinted")}
-                  </span>
-                  <span
-                    className={`inline-flex shrink-0 items-center gap-1.5 text-sm font-medium ${c.text}`}
-                  >
-                    <Icon className="size-4 shrink-0" aria-hidden />
-                    {statusText}
-                  </span>
-                </div>
-                {/* Range-context note beneath the range line (e.g. HbA1c). */}
-                {rangeContext && (
-                  <RangeContextNote note={rangeContext.note} />
-                )}
-                {/* Row 3: plain-language line + learn link. Shown for a real flag
-                    or the no-range note; never for a normal or unreadable value. */}
-                {(line || url || direction) && (
-                  <div className="flex flex-col gap-2">
-                    {direction && (
-                      <DirectionChip
-                        direction={direction}
-                        labels={directionLabels}
-                        className="self-start"
-                      />
-                    )}
-                    {line && (
-                      <p
-                        className="text-sm text-ink/80"
-                        data-testid={explanation ? "ai-explanation" : undefined}
-                      >
-                        {line}
-                      </p>
-                    )}
-                    {url && (
-                      <Link
-                        href={url}
-                        data-testid="learn-about-link"
-                        className="inline-flex text-sm font-medium text-brand hover:underline"
-                      >
-                        {t("learnAbout", { name: p.canonical })} →
-                      </Link>
-                    )}
-                  </div>
-                )}
-              </div>
-              </SectionErrorBoundary>
-            );
-          })}
+          {ordered.map((p, i) => (
+            <SectionErrorBoundary
+              key={`${p.canonical}-${i}`}
+              reportId={id}
+              label={`parameter:${p.canonical}`}
+              message={sectionErrorParameter}
+              testId="parameter-card-error"
+            >
+              <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+            </SectionErrorBoundary>
+          ))}
         </section>
       )}
 

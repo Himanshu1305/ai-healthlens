@@ -41,7 +41,8 @@ describe("contentv2 phase 1 — direction label (positive)", () => {
     // The parameter page and the results card both render the chip with labels.
     const paramPage = read("app/parameters/[slug]/page.tsx");
     expect(paramPage).toMatch(/directionBalance/);
-    const results = read("app/(app)/results/[id]/page.tsx");
+    // Redesign Phase 3: the results card is now its own component.
+    const results = read("components/ParameterCard.tsx");
     expect(results).toMatch(/directionBalance/);
   });
 });
@@ -51,6 +52,7 @@ describe("contentv2 phase 1 — direction label (negative)", () => {
     for (const f of [
       "lib/content/direction.ts",
       "components/DirectionChip.tsx",
+      "components/ParameterCard.tsx",
       "locales/en.json",
       "app/parameters/[slug]/page.tsx",
       "app/(app)/results/[id]/page.tsx",

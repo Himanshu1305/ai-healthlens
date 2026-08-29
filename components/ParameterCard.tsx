@@ -1,0 +1,138 @@
+import Link from "next/link";
+import { HelpCircle } from "lucide-react";
+import { getTranslations } from "next-intl/server";
+import { DirectionChip } from "@/components/DirectionChip";
+import { RangeContextNote } from "@/components/RangeContextNote";
+import { ValueLine } from "@/components/ValueLine";
+import { statusTone, type Tone } from "@/lib/results/summary";
+import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
+import { buildCardModel } from "@/lib/results/parameter-card";
+
+/**
+ * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
+ *   - name + value with unit
+ *   - the ValueLine (number line) — replaces stacked value/range/status text,
+ *     cutting card height (Phase 3.3)
+ *   - the one-liner: what this parameter IS (Content V2 `inPlainWords`) — the
+ *     founder's point 1, on EVERY parameter regardless of flag
+ *   - what this value means (AI prose, when the model wrote about it)
+ *   - the direction chip where applicable (flagged + matched)
+ *   - the "Learn about X" link, AFTER the inline explanation, never instead of it
+ *
+ * A NORMAL parameter renders the same elements as a flagged one (the founder's
+ * hard requirement). Collapsing (Phase 4) saves space for readers who don't care;
+ * it never strips explanation from readers who do — so this card is identical
+ * whether it sits in the attention section or inside an expanded panel group.
+ */
+const TONE: Record<Tone, { border: string; bg: string }> = {
+  good: { border: "border-hairline", bg: "" },
+  warn: { border: "border-status-warn/30", bg: "bg-status-warn/5" },
+  critical: { border: "border-status-critical/40", bg: "bg-status-critical/5" },
+  muted: { border: "border-hairline", bg: "" },
+};
+
+function statusKey(flag: string): string {
+  if (flag === "borderline_low" || flag === "borderline_high") return "status_borderline";
+  if (flag === "critical_low") return "status_critical_low";
+  if (flag === "critical_high") return "status_critical_high";
+  if (flag === "low") return "status_low";
+  if (flag === "high") return "status_high";
+  if (flag === "normal") return "status_normal";
+  return "status_unparsed";
+}
+
+export async function ParameterCard({
+  p,
+  analysisParam,
+}: {
+  p: DisplayParam;
+  analysisParam: AnalysisParam | undefined;
+}) {
+  const t = await getTranslations("results");
+  const tp = await getTranslations("parameters");
+  const directionLabels = {
+    higher_is_better: tp("directionHigher"),
+    lower_is_better: tp("directionLower"),
+    balance: tp("directionBalance"),
+  } as const;
+
+  const m = buildCardModel(p, analysisParam);
+  const tone = statusTone(p.flag);
+  const c = TONE[tone];
+  // An unreadable value has no real number to print (build.ts stores 0); a
+  // no-range value IS numeric, so we still show it.
+  const showValue = !(m.isUnparsed && p.unparsedReason === "unreadable");
+
+  return (
+    <div
+      data-testid="parameter-card"
+      data-flag={p.flag}
+      className={`flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
+    >
+      {/* Row 1 — name + value */}
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="font-medium text-ink">{p.canonical}</h3>
+        {showValue && (
+          <span className="whitespace-nowrap tabular-nums font-semibold text-ink" data-numeric>
+            {p.value} {p.unit}
+          </span>
+        )}
+      </div>
+
+      {/* Row 2 — the number line (or an honest note for an unparsed value). The
+          ValueLine renders the range + the colour/icon/text status label itself. */}
+      {m.isUnparsed ? (
+        <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted">
+          <HelpCircle className="size-4 shrink-0" aria-hidden />
+          {t((p.unparsedReason === "no_range" ? "status_no_range" : "status_unparsed") as "status_normal")}
+        </span>
+      ) : (
+        <ValueLine
+          parameterName={p.canonical}
+          value={p.value}
+          unit={p.unit}
+          refLow={p.hasRange ? p.refLow : null}
+          refHigh={p.hasRange ? p.refHigh : null}
+          flag={p.flag}
+          statusLabel={t(statusKey(p.flag) as "status_normal")}
+          rangeLabel={p.hasRange ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit }) : undefined}
+          noRangeLabel={t("blurb_no_range" as "blurb_normal")}
+        />
+      )}
+
+      {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
+      {m.rangeContextNote && <RangeContextNote note={m.rangeContextNote} />}
+
+      {/* The one-liner: WHAT THIS PARAMETER IS — every matched parameter, in range
+          or not (the founder's point 1). Never hidden because a value is normal. */}
+      {m.oneLiner && (
+        <p data-testid="param-oneliner" className="text-sm text-ink/80">
+          {m.oneLiner}
+        </p>
+      )}
+
+      {/* What THIS value means — the model's prose, when present. */}
+      {m.valueMeaning && (
+        <p data-testid="ai-explanation" className="text-sm text-ink/70">
+          {m.valueMeaning}
+        </p>
+      )}
+
+      {/* Direction chip (educational; never red, never replaces the flag). */}
+      {m.direction && (
+        <DirectionChip direction={m.direction} labels={directionLabels} className="self-start" />
+      )}
+
+      {/* "Learn about X" — supplementary, AFTER the inline explanation. */}
+      {m.learnUrl && (
+        <Link
+          href={m.learnUrl}
+          data-testid="learn-about-link"
+          className="inline-flex self-start text-sm font-medium text-brand hover:underline"
+        >
+          {t("learnAbout", { name: p.canonical })} →
+        </Link>
+      )}
+    </div>
+  );
+}
