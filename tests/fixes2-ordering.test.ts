@@ -20,7 +20,7 @@ import { getParameterPageByCanonical } from "@/content/parameters/data";
 const roleOf = (c: string) => getParameterPageByCanonical(c)?.inPlainWords ?? undefined;
 
 describe("FIXES2 Phase 1 — synthesis Part A: value before explanation (positive)", () => {
-  it("puts the value sentence before the body-role explanation", () => {
+  it("Part A is a value anchor and no longer repeats the card one-liner (FIXES3 finding 7)", () => {
     const role = "Haemoglobin is what carries oxygen from your lungs to the rest of your body";
     const [entry] = buildSynthesisPartA([
       {
@@ -35,8 +35,9 @@ describe("FIXES2 Phase 1 — synthesis Part A: value before explanation (positiv
     ]);
     expect(entry).toContain("Your Hemoglobin is");
     expect(entry).toContain("11.4 g/dL");
-    // Value first, THEN the explanation.
-    expect(entry.indexOf("11.4 g/dL")).toBeLessThan(entry.indexOf(role));
+    // FIXES3 finding 7: the card one-liner (bodyRole) is NO LONGER woven into
+    // Part A — that verbatim duplication is what the founder rejected.
+    expect(entry).not.toContain(role);
     expect(entry.trimStart().startsWith("Your Hemoglobin")).toBe(true);
   });
 });

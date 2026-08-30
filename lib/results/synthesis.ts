@@ -163,12 +163,6 @@ export function orderFlaggedForSummary(params: readonly SynthParam[]): SynthPara
     .map((x) => x.p);
 }
 
-/** Trim a body-role one-liner to a clean sentence (single trailing period). */
-function asBodyRoleSentence(s: string): string {
-  const t = s.trim().replace(/\s+/g, " ").replace(/[.\s]+$/, "");
-  return t ? `${t}.` : "";
-}
-
 /**
  * Part A — "What stands out". One entry per named flagged parameter (ordered),
  * capped. Each entry leads with the reader's VALUE against the range — the anchor
@@ -188,14 +182,12 @@ export function buildSynthesisPartA(params: readonly SynthParam[]): string[] {
   if (ordered.length === 0) return [];
   const named = ordered.slice(0, MAX_PART_A_SENTENCES);
   const sentences = named.map((p) => {
-    const role = p.bodyRole ? asBodyRoleSentence(p.bodyRole) : "";
-    // Always NAME the parameter in the value sentence, so the reader can connect
-    // the entry to its card — some one-liners (e.g. RBC's "These cells carry
-    // oxygen…") never repeat the parameter name.
-    const value = `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`;
-    // Value FIRST, then the plain-language role — the reader knows what they are
-    // looking at (name + number) before the elaboration (findings 1 & 5).
-    return role ? `${value} ${role}` : value;
+    // FINDING 7 — Part A no longer appends the parameter's `bodyRole` one-liner:
+    // that is verbatim the text the parameter CARD shows below, so the summary
+    // was reading the report twice. Part A is now just the anchor (name + value
+    // + where it sits); the "so what" comes from Part B (the pattern) — the thing
+    // only visible by reading the whole report, which no single card can say.
+    return `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`;
   });
   const remaining = ordered.length - named.length;
   if (remaining > 0) {
@@ -225,7 +217,19 @@ export function buildSynthesisPartB(params: readonly SynthParam[]): PartBStateme
         return `${lead} ${shortDirection(p.flag)} at ${fmt(p.value, p.unit)}`;
       })
       .join(", and ");
-    const text = `${clause}. Doctors usually read ${rule.groupLabel} together, ${rule.readTogether} [${rule.source.body}].`;
+    let text = `${clause}. Doctors usually read ${rule.groupLabel} together, ${rule.readTogether} [${rule.source.body}].`;
+    // FIXES3 Phase 10 — the pattern layer. NAME the pattern doctors use, cited,
+    // and say it describes the SHAPE of the result, not a diagnosis (permitted:
+    // "this is the pattern doctors call X"; forbidden: "you have X"). Then the
+    // tests a doctor usually runs next — a genuinely better question than "what
+    // does this mean?". Both are things only visible reading the report whole.
+    if (rule.patternName && rule.patternSource) {
+      text += ` Doctors call this pattern ${rule.patternName} — it describes the shape of the result, not a diagnosis [${rule.patternSource.body}].`;
+    }
+    if (rule.nextTests && rule.nextTestsSource) {
+      const nt = rule.nextTests.charAt(0).toUpperCase() + rule.nextTests.slice(1);
+      text += ` ${nt} are the usual next tests when this pattern appears, to understand the cause [${rule.nextTestsSource.body}].`;
+    }
     out.push({
       ruleId: rule.id,
       text,

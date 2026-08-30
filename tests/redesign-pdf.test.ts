@@ -64,11 +64,21 @@ describe("PHASE 6 — the PDF generator (positive)", () => {
     expect(t).toContain("What does my result mean"); // the question text
   });
 
-  it("carries the enriched one-liner in the reading (so what?, Phase 2)", async () => {
+  it("carries the pattern-layer reading (FIXES3 finding 7/14: pattern, not a restated one-liner)", async () => {
+    // The founder's shape (Hb + RBC below range, MCV normal) fires the
+    // normocytic-anaemia pattern. The PDF reading names the PATTERN a doctor
+    // uses (the "so what" only visible reading the whole report) — it no longer
+    // restates each parameter's card one-liner (finding 7).
     const bytes = await renderDoctorSummaryPdf(
-      data([param({ canonical: "Hemoglobin", value: 11.4, unit: "g/dL", refLow: 12, refHigh: 15, flag: "low", bodyRole: "Haemoglobin carries oxygen from your lungs." })]),
+      data([
+        param({ canonical: "Hemoglobin", value: 11.4, unit: "g/dL", refLow: 12, refHigh: 15, flag: "borderline_low", bodyRole: "Haemoglobin carries oxygen from your lungs." }),
+        param({ canonical: "RBC", value: 3.53, unit: "million/uL", refLow: 3.8, refHigh: 4.8, flag: "low" }),
+        param({ canonical: "MCV", value: 98.3, unit: "fL", refLow: 83, refHigh: 101, flag: "normal" }),
+      ]),
     );
-    expect(await textOf(bytes)).toContain("carries oxygen from your lungs");
+    const t = await textOf(bytes);
+    expect(t).toContain("normocytic anaemia");
+    expect(t).not.toContain("carries oxygen from your lungs"); // no card one-liner
   });
 });
 

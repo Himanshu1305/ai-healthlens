@@ -50,36 +50,47 @@ describe("PHASE 2 — the summary explains, not just restates (positive)", () =>
     expect(roleFor("RBC")).toBeTruthy();
   });
 
-  it("names BOTH out-of-range parameters AND explains what each does", () => {
+  it("names the out-of-range parameters as anchors (FIXES3 finding 7: no card duplication)", () => {
     const a = buildSynthesisPartA(founderReport).join(" ");
     // Named with their values…
     expect(a).toContain("Hemoglobin");
     expect(a).toContain("11.4 g/dL");
     expect(a).toContain("RBC");
     expect(a).toContain("3.53 million/µL");
-    // …and the body-role explanation is woven in (the "so what?"). The exact
-    // one-liner text is content; assert it appears verbatim.
-    expect(a).toContain(roleFor("Hemoglobin"));
-    expect(a).toContain(roleFor("RBC"));
+    // …but Part A NO LONGER repeats the parameter's card one-liner (finding 7 —
+    // that verbatim duplication is exactly what the founder rejected). The "so
+    // what" now comes from the pattern in Part B, not a restated definition.
+    expect(a).not.toContain(roleFor("Hemoglobin"));
+    expect(a).not.toContain(roleFor("RBC"));
   });
 
-  it("each named entry pairs its value with its explanation in one entry", () => {
+  it("each Part A entry is a value anchor only, not a restated definition", () => {
     const entries = buildSynthesisPartA(founderReport);
     const hb = entries.find((s) => s.includes("Hemoglobin"));
     expect(hb).toBeTruthy();
     expect(hb).toContain("11.4 g/dL");
     expect(hb).toContain("Your Hemoglobin is");
-    const hbRole = roleFor("Hemoglobin")!;
-    expect(hb).toContain(hbRole);
-    // Findings 1 & 5: the value (name + number) comes BEFORE the explanation, so
-    // the reader knows what they are looking at before the elaboration.
-    expect(hb!.indexOf("11.4 g/dL")).toBeLessThan(hb!.indexOf(hbRole));
-    expect(hb!.indexOf("Your Hemoglobin is")).toBeLessThan(hb!.indexOf(hbRole));
+    expect(hb).not.toContain(roleFor("Hemoglobin")!);
+  });
+
+  it("the pattern layer (FIXES3 finding 7/14) names the pattern doctors use, cited", () => {
+    // The founder's own shape (Hb + RBC below range, MCV normal) now fires the
+    // normocytic-anaemia rule: names the pattern + the usual next tests, cited.
+    const b = buildReportSummary(founderReport).partB;
+    expect(b.length).toBeGreaterThan(0);
+    const text = b.map((x) => x.text).join(" ");
+    expect(text).toContain("normocytic anaemia");
+    expect(text).toContain("not a diagnosis"); // never "you have X"
+    expect(text).toMatch(/next tests/i);
+    expect(text).toMatch(/\[[^\]]+\]/); // carries a citation marker
   });
 
   it("the 'read together' statement appears only when a cited combination fires", () => {
-    // Hb + RBC alone do not fire a combination rule → no Part B here.
-    expect(buildReportSummary(founderReport).partB).toHaveLength(0);
+    // A single flagged value with no partner → no Part B.
+    const lone: SynthParam[] = [
+      P({ canonical: "Eosinophils", value: 8, unit: "%", flag: "high", refLow: 1, refHigh: 6 }),
+    ];
+    expect(buildReportSummary(lone).partB).toHaveLength(0);
     // A lipid pair (TG high + HDL low) fires tg-hdl with a citation.
     const lipid: SynthParam[] = [
       P({ canonical: "Triglycerides", value: 220, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 150 }),

@@ -41,6 +41,24 @@ export interface CombinationRule {
    */
   readTogether: string;
   source: Source;
+  /**
+   * FIXES3 Phase 10 (the pattern layer). The term DOCTORS use for the pattern
+   * this combination forms — e.g. "normocytic anaemia". Naming the pattern is
+   * PERMITTED ("this is the pattern doctors call X"); stating the reader HAS a
+   * condition is not. Present ONLY where a named body supports the pattern name;
+   * `patternSource` is required whenever `patternName` is set. The summary wraps
+   * it as "…it describes the shape of the result, not a diagnosis [source]".
+   */
+  patternName?: string;
+  patternSource?: Source;
+  /**
+   * What a doctor typically checks NEXT when this pattern appears — e.g. "iron
+   * studies, vitamin B12 and folate". A genuinely better question than "what
+   * does this mean?". Names TESTS only, never a treatment/medication/dose (T7).
+   * `nextTestsSource` is required whenever `nextTests` is set.
+   */
+  nextTests?: string;
+  nextTestsSource?: Source;
 }
 
 const fmt = (v: ComboValue) => `${v.value} ${v.unit}`.trim();
@@ -79,6 +97,13 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
       year: "2011",
     },
+    patternName: "iron-deficiency anaemia",
+    patternSource: {
+      body: "BSH",
+      detail:
+        "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013",
+    },
   },
   {
     id: "tg-hdl",
@@ -91,6 +116,13 @@ export const COMBINATION_RULES: CombinationRule[] = [
     groupLabel: "the lipid markers",
     readTogether: "because the balance between them matters more than either number alone",
     source: {
+      body: "NCEP ATP III",
+      detail:
+        "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
+      year: "2002",
+    },
+    patternName: "atherogenic dyslipidaemia",
+    patternSource: {
       body: "NCEP ATP III",
       detail:
         "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
@@ -125,6 +157,20 @@ export const COMBINATION_RULES: CombinationRule[] = [
     groupLabel: "the thyroid markers",
     readTogether: "because a doctor interprets them together, not one at a time",
     source: {
+      body: "ATA",
+      detail:
+        "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014",
+    },
+    patternName: "subclinical hypothyroidism",
+    patternSource: {
+      body: "ATA",
+      detail:
+        "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014",
+    },
+    nextTests: "thyroid antibodies and a repeat TSH",
+    nextTestsSource: {
       body: "ATA",
       detail:
         "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
@@ -179,6 +225,41 @@ export const COMBINATION_RULES: CombinationRule[] = [
       detail:
         "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
       year: "2012",
+    },
+  },
+  {
+    // FIXES3 Phase 10 — the founder's own report shape (haemoglobin + RBC below
+    // range, red-cell size normal). This is the prompt's worked example: name the
+    // pattern doctors use, cited, and the tests they usually run next.
+    id: "normocytic-anaemia",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "RBC", pattern: "low" },
+      { canonical: "MCV", pattern: "normal" },
+    ],
+    question: ([hb, rbc, mcv]) =>
+      `My haemoglobin (${fmt(hb)}) and red cell count (${fmt(rbc)}) are below range while my red-cell size (MCV ${fmt(mcv)}) is normal — what would you check to understand why?`,
+    groupLabel: "the red-cell markers",
+    readTogether: "because a doctor reads the blood count and the red-cell size together",
+    source: {
+      body: "WHO",
+      detail:
+        "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
+      year: "2011",
+    },
+    patternName: "normocytic anaemia",
+    patternSource: {
+      body: "WHO",
+      detail:
+        "WHO, Nutritional anaemias: tools for effective prevention and control (morphological classification by red-cell size)",
+      year: "2017",
+    },
+    nextTests: "iron studies, vitamin B12 and folate",
+    nextTestsSource: {
+      body: "BSH",
+      detail:
+        "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014",
     },
   },
 ];
