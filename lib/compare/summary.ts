@@ -84,7 +84,11 @@ export function buildCompareChangeSummary(
       unit: row.unit,
       direction: newest.arrow,
       currentFlagged: FLAGGED.has(newest.flag),
-      text: role ? `${asSentence(role)} ${movement}` : movement,
+      // The value CHANGE first (name + numbers), THEN what the parameter does —
+      // the reader knows what they are looking at before the elaboration
+      // (finding 1). e.g. "Your Hemoglobin fell from 15.1 to 11.4 gm/dL.
+      // Haemoglobin is what carries oxygen from your lungs to the rest of your body."
+      text: role ? `${movement} ${asSentence(role)}` : movement,
     });
   }
 

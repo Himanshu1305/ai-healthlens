@@ -122,30 +122,44 @@ export function CompareTable({
                 </tr>
                 {!isCollapsed &&
                   group.rows.map((row) => (
-                    <tr
-                      key={row.canonical}
-                      className="border-t border-hairline align-top"
-                      data-testid="compare-row"
-                    >
-                      <th
-                        scope="row"
-                        className="sticky left-0 z-10 bg-surface px-3 py-2 text-left font-normal text-ink"
+                    <Fragment key={row.canonical}>
+                      {/* Value row — parameter name + unit, then the value in each
+                          report's column. Name and value come BEFORE the one-liner
+                          explanation, which renders in its own row below (finding 1). */}
+                      <tr
+                        className="border-t border-hairline align-top"
+                        data-testid="compare-row"
                       >
-                        <span className="block font-medium">{row.canonical}</span>
-                        {row.unit && <span className="block text-xs text-muted">{row.unit}</span>}
-                        {oneLiners[row.canonical] && (
-                          <span
-                            data-testid="compare-oneliner"
-                            className="block max-w-xs whitespace-normal pt-1 text-xs font-normal text-ink/70"
+                        <th
+                          scope="row"
+                          className="sticky left-0 z-10 bg-surface px-3 py-2 text-left font-normal text-ink"
+                        >
+                          <span className="block font-medium">{row.canonical}</span>
+                          {row.unit && <span className="block text-xs text-muted">{row.unit}</span>}
+                        </th>
+                        {row.cells.map((cell, i) => (
+                          <Cell key={i} cell={cell} />
+                        ))}
+                      </tr>
+                      {/* One-liner (what this parameter IS) — a full-width row BELOW
+                          the values, so the reader sees the name and number first,
+                          then the elaboration. Always visible (education, not gated). */}
+                      {oneLiners[row.canonical] && (
+                        <tr className="align-top" data-testid="compare-oneliner-row">
+                          <td
+                            colSpan={columns.length + 1}
+                            className="px-3 pb-2 pt-0"
                           >
-                            {oneLiners[row.canonical]}
-                          </span>
-                        )}
-                      </th>
-                      {row.cells.map((cell, i) => (
-                        <Cell key={i} cell={cell} />
-                      ))}
-                    </tr>
+                            <span
+                              data-testid="compare-oneliner"
+                              className="block whitespace-normal text-xs font-normal text-ink/70"
+                            >
+                              {oneLiners[row.canonical]}
+                            </span>
+                          </td>
+                        </tr>
+                      )}
+                    </Fragment>
                   ))}
               </Fragment>
             );

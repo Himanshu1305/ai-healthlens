@@ -52,6 +52,11 @@ describe("PHASE 7 — the change summary (positive)", () => {
     expect(joined).toContain("fell from 160 to 130");
     // Body-role explanation woven in (the "so what?").
     expect(joined).toContain(roleOf("Hemoglobin"));
+    // Finding 1: the value CHANGE comes before the explanation in each entry.
+    const hbEntry = s.changes.find((c) => c.canonical === "Hemoglobin")!.text;
+    expect(hbEntry.indexOf("rose from 11.4 to 12.1")).toBeLessThan(
+      hbEntry.indexOf(roleOf("Hemoglobin")!),
+    );
     // RBC did not move → not named.
     expect(joined).not.toContain("RBC rose");
     expect(joined).not.toContain("RBC fell");

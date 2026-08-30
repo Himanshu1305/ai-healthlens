@@ -171,17 +171,17 @@ function asBodyRoleSentence(s: string): string {
 
 /**
  * Part A — "What stands out". One entry per named flagged parameter (ordered),
- * capped. Each entry now leads with WHAT the parameter does in the body (its
- * cited `bodyRole`, when the caller supplied it) and then states the reader's
- * value against the range — so the summary explains, it does not just restate:
+ * capped. Each entry leads with the reader's VALUE against the range — the anchor
+ * the founder asked for ("the parameter name and value should be before the
+ * explanation") — and only THEN states what the parameter does in the body (its
+ * cited `bodyRole`, when the caller supplied it):
  *
- *   "Hemoglobin is what carries oxygen from your lungs to the rest of your body.
- *    Yours is a little below your lab's range, at 11.4 g/dL."
+ *   "Your Hemoglobin is a little below your lab's range, at 11.4 g/dL.
+ *    Hemoglobin is what carries oxygen from your lungs to the rest of your body."
  *
- * With no bodyRole (an unmatched parameter) it falls back to the plain
- * "Your X is <direction>, at <value>." — inventing nothing (2.4). Keeping one
- * entry per parameter preserves the cap so a 40-parameter report never becomes a
- * wall of text.
+ * With no bodyRole (an unmatched parameter) it is just the value sentence —
+ * inventing nothing (2.4). Keeping one entry per parameter preserves the cap so a
+ * 40-parameter report never becomes a wall of text.
  */
 export function buildSynthesisPartA(params: readonly SynthParam[]): string[] {
   const ordered = orderFlaggedForSummary(params);
@@ -193,7 +193,9 @@ export function buildSynthesisPartA(params: readonly SynthParam[]): string[] {
     // the entry to its card — some one-liners (e.g. RBC's "These cells carry
     // oxygen…") never repeat the parameter name.
     const value = `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`;
-    return role ? `${role} ${value}` : value;
+    // Value FIRST, then the plain-language role — the reader knows what they are
+    // looking at (name + number) before the elaboration (findings 1 & 5).
+    return role ? `${value} ${role}` : value;
   });
   const remaining = ordered.length - named.length;
   if (remaining > 0) {

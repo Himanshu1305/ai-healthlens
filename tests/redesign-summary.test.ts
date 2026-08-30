@@ -63,14 +63,18 @@ describe("PHASE 2 — the summary explains, not just restates (positive)", () =>
     expect(a).toContain(roleFor("RBC"));
   });
 
-  it("each named entry pairs its explanation with the value in one entry", () => {
+  it("each named entry pairs its value with its explanation in one entry", () => {
     const entries = buildSynthesisPartA(founderReport);
     const hb = entries.find((s) => s.includes("Hemoglobin"));
     expect(hb).toBeTruthy();
     expect(hb).toContain("11.4 g/dL");
     expect(hb).toContain("Your Hemoglobin is");
-    // The explanation (body-role) is woven in ahead of the value.
-    expect(hb).toContain(roleFor("Hemoglobin"));
+    const hbRole = roleFor("Hemoglobin")!;
+    expect(hb).toContain(hbRole);
+    // Findings 1 & 5: the value (name + number) comes BEFORE the explanation, so
+    // the reader knows what they are looking at before the elaboration.
+    expect(hb!.indexOf("11.4 g/dL")).toBeLessThan(hb!.indexOf(hbRole));
+    expect(hb!.indexOf("Your Hemoglobin is")).toBeLessThan(hb!.indexOf(hbRole));
   });
 
   it("the 'read together' statement appears only when a cited combination fires", () => {
