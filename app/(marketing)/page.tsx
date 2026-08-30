@@ -55,6 +55,17 @@ export default async function LandingPage() {
         </h1>
         <p className="mt-5 max-w-xl text-lg text-muted">{t("heroSubtitle")}</p>
 
+        {/* The finalised tagline, positioned distinctly from the body copy above
+            (Phase 2.3 decision: the existing three-line hero copy stays as body;
+            the tagline is a separate brand line). From lib/brand — never
+            hardcoded, so it can never drift. */}
+        <p
+          data-testid="hero-tagline"
+          className="mt-6 max-w-xl font-serif text-xl font-semibold text-brand"
+        >
+          {brand.tagline}
+        </p>
+
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
           <Link
             href="/pricing"

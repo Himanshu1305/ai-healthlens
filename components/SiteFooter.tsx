@@ -36,7 +36,15 @@ export async function SiteFooter() {
   return (
     <footer className="border-t border-hairline">
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
-        <p className="mb-6 max-w-md font-serif text-base text-ink">{t("tagline")}</p>
+        {/* Product description, then the finalised tagline beneath it (from
+            lib/brand — the single source, never hardcoded). */}
+        <p className="mb-2 max-w-md font-serif text-base text-ink">{t("tagline")}</p>
+        <p
+          data-testid="footer-tagline"
+          className="mb-6 max-w-md text-sm font-medium text-brand"
+        >
+          {brand.tagline}
+        </p>
 
         <div className="mb-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-4">
           <div>

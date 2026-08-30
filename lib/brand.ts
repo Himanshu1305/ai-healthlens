@@ -6,7 +6,14 @@
  */
 export const brand = {
   name: "ReadMyReport",
-  tagline: "Understand your lab results. Track your health over time.",
+  /**
+   * The finalised tagline — VERBATIM and singular. Do not vary, shorten, or
+   * write an alternative anywhere else. An earlier two-line version was
+   * considered and rejected by the founder; this single line is the decision.
+   * 46 characters — fits a header, an email footer, a meta description and the
+   * doctor PDF. This is the ONLY place it lives; everything imports it.
+   */
+  tagline: "Understand your results. Ask better questions.",
   codename: "readmyreport",
   productionUrl: "https://readmyreport.com",
   stagingUrl: "https://aihealthlens.usdvisionai.workers.dev",
