@@ -97,9 +97,10 @@ test.describe("day9 dashboard — report history cards", () => {
       await expect(cards.first()).toBeVisible();
       await expect(cards).toHaveCount(2);
 
-      // The flagged report shows a headline value with the flag label.
-      await expect(page.getByTestId("card-headline").first()).toContainText("LDL Cholesterol");
-      await expect(page.getByTestId("card-headline").first()).toContainText("High");
+      // Finding 4: the card no longer surfaces a single headline value — the
+      // flag count is enough. Assert the count is shown and NO headline renders.
+      await expect(page.getByTestId("card-headline")).toHaveCount(0);
+      await expect(page.getByTestId("card-flags").first()).toBeVisible();
       // The undated report is explicitly labelled as an upload date.
       await expect(page.getByText(/Uploaded /).first()).toBeVisible();
       // Unknown lab never blank.

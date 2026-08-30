@@ -48,7 +48,7 @@ describe("day9 dashboard card — positive", () => {
     expect(vm.panels.moreCount).toBe(0);
   });
 
-  it("flag count is correct and the headline picks the most out-of-range param", () => {
+  it("flag count is correct; the picker still finds the most out-of-range param", () => {
     const params = [
       P({ canonical: "Hemoglobin", value: 14, flag: "normal", refLow: 13, refHigh: 17 }),
       P({ canonical: "LDL Cholesterol", value: 148, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 130 }),
@@ -58,18 +58,20 @@ describe("day9 dashboard card — positive", () => {
     expect(vm.flags.count).toBe(2);
     expect(vm.flags.tone).toBe("warn");
     expect(vm.flags.label).toBe("2 flagged");
+    // Finding 4: the CARD no longer renders a single headline value. The pure
+    // picker (still used by the summary/PDF) is what these assert.
     // Vitamin D is furthest outside as a proportion: (30-18)/70 = 0.171 vs LDL
-    // (148-130)/130 = 0.138 → Vitamin D is the headline.
-    expect(vm.headline?.name).toBe("Vitamin D");
-    expect(vm.headline?.flagLabel).toBe("Low");
-    expect(vm.headline?.tone).toBe("warn");
+    // (148-130)/130 = 0.138 → Vitamin D wins.
+    expect("headline" in vm).toBe(false);
+    expect(pickHeadline(params)?.canonical).toBe("Vitamin D");
   });
 
-  it("an all-normal report shows the green state and no headline", () => {
-    const vm = buildReportCard(report(), [P({ flag: "normal" }), P({ flag: "normal" })]);
+  it("an all-normal report shows the green state and no picker headline", () => {
+    const params = [P({ flag: "normal" }), P({ flag: "normal" })];
+    const vm = buildReportCard(report(), params);
     expect(vm.flags.tone).toBe("good");
     expect(vm.flags.label).toBe("All within range");
-    expect(vm.headline).toBeNull();
+    expect(pickHeadline(params)).toBeNull();
   });
 
   it("sorts by report_date descending", () => {
@@ -81,15 +83,15 @@ describe("day9 dashboard card — positive", () => {
     expect(sortReports(rs).map((r) => r.id)).toEqual(["b", "c", "a"]);
   });
 
-  it("a critical flag makes the summary red and wins the headline", () => {
+  it("a critical flag makes the summary red; the picker prefers the critical param", () => {
     const params = [
       P({ canonical: "Potassium", value: 7, unit: "mmol/L", flag: "critical_high", refLow: 3.5, refHigh: 5 }),
       P({ canonical: "LDL", value: 200, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 130 }),
     ];
     const vm = buildReportCard(report(), params);
     expect(vm.flags.tone).toBe("critical");
-    expect(vm.headline?.name).toBe("Potassium");
-    expect(vm.headline?.tone).toBe("critical");
+    expect(pickHeadline(params)?.canonical).toBe("Potassium");
+    expect(pickHeadline(params)?.flag).toBe("critical_high");
   });
 });
 
@@ -105,14 +107,14 @@ describe("day9 dashboard card — negative", () => {
     expect(buildReportCard(report({ lab_name: "" }), []).labName).toBe("Lab not identified");
   });
 
-  it("an all-normal report does not render a headline", () => {
-    expect(buildReportCard(report(), [P({ flag: "normal" })]).headline).toBeNull();
+  it("the card VM carries no headline field at all (finding 4)", () => {
+    const vm = buildReportCard(report(), [P({ flag: "normal" })]);
+    expect("headline" in vm).toBe(false);
   });
 
   it("a non-critical flag does not use the critical (red) tone", () => {
     const vm = buildReportCard(report(), [P({ flag: "high", value: 20, refLow: 0, refHigh: 10 })]);
     expect(vm.flags.tone).toBe("warn");
-    expect(vm.headline?.tone).toBe("warn");
     expect(vm.flags.tone).not.toBe("critical");
   });
 });

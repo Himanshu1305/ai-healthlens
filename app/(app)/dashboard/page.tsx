@@ -4,10 +4,7 @@ import { Check, TriangleAlert, OctagonAlert, HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { loadEngagementData } from "@/lib/engagement/load";
-import { detectImprovement, buildImprovementCopy } from "@/lib/engagement/trends";
 import { familyCompleteness } from "@/lib/engagement/family";
-import { LockedSection } from "@/components/LockedSection";
-import { getUserEntitlements } from "@/lib/plans/current";
 import {
   buildReportCard,
   sortReports,
@@ -40,7 +37,10 @@ function FlagSummary({ vm }: { vm: ReportCardVM }) {
   const c = TONE[vm.flags.tone];
   const Icon = c.Icon;
   return (
-    <span className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text}`}>
+    <span
+      className={`inline-flex items-center gap-1.5 text-sm font-medium ${c.text}`}
+      data-testid="card-flags"
+    >
       <Icon className="size-4 shrink-0" aria-hidden />
       {vm.flags.label}
     </span>
@@ -74,15 +74,7 @@ function ReportCard({ vm }: { vm: ReportCardVM }) {
           )}
         </p>
       )}
-
-      {vm.headline && (
-        <p
-          className={`mt-2 text-sm font-medium tabular-nums ${TONE[vm.headline.tone].text}`}
-          data-testid="card-headline"
-        >
-          {vm.headline.name} {vm.headline.value} {vm.headline.unit} ({vm.headline.flagLabel})
-        </p>
-      )}
+      {/* Finding 4: no single headline value — the flag count above is enough. */}
     </Link>
   );
 }
@@ -116,8 +108,6 @@ export default async function DashboardPage() {
   if (!user) redirect("/login?next=%2Fdashboard");
 
   const t = await getTranslations("dashboard");
-  const g = await getTranslations("gating");
-  const entitlements = await getUserEntitlements(supabase, user.id);
   const { data } = await supabase
     .from("reports")
     .select("id, created_at, report_date, lab_name, panel_summary, status")
@@ -227,14 +217,13 @@ export default async function DashboardPage() {
   const statusLabel = (s: string) =>
     s === "failed" ? t("statusFailed") : t("statusProcessing");
 
-  // Ethical engagement surfaces (unchanged): genuine improvement + factual family.
+  // Ethical engagement surface (factual family completeness). Finding 6: the
+  // single cherry-picked "Moving in the right direction — your basophils moved
+  // from 1.1 to 0.8%" banner is REMOVED — one arbitrary parameter is not a
+  // summary and duplicated noise the comparison page now carries as a real
+  // change summary. Genuine cross-report reading lives on /dashboard/compare.
   const nowISO = new Date().toISOString();
   const eng = await loadEngagementData(supabase, user.id);
-  const improvements: string[] = [];
-  for (const [canonical, series] of eng.seriesByCanonical) {
-    const imp = detectImprovement(series);
-    if (imp) improvements.push(buildImprovementCopy(canonical, imp, series[series.length - 1]?.unit ?? ""));
-  }
   const family = familyCompleteness(eng.family, nowISO);
 
   return (
@@ -249,50 +238,31 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
-      {/* Trend summary — "what the pattern across reports means". Interpretation,
-          so gated behind Pro. The raw numbers + arrows stay fully free on the
-          report cards below and on /dashboard/compare. */}
-      {improvements.length > 0 && (
-        <div className="mt-6">
-          <LockedSection
-            locked={!entitlements.trendInsights}
-            heading={g("trendHeading")}
-            body={g("trendBody")}
-            benefits={[g("benefitTrends"), g("benefitPdf")]}
-            ctaLabel={g("cta")}
-            testId="trend-summary-lock"
-          >
-            <section
-              data-testid="improvement-surface"
-              className="rounded-xl border border-status-good/30 bg-status-good/10 p-4"
-            >
-              <h2 className="text-sm font-medium text-status-good">
-                {t("improvementTitle")}
-              </h2>
-              <ul className="mt-2 space-y-1 text-sm text-ink tabular-nums">
-                {improvements.map((line) => (
-                  <li key={line}>{line}</li>
-                ))}
-              </ul>
-            </section>
-          </LockedSection>
-        </div>
-      )}
-
-      <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
+      {/* Finding 5: the cross-report links read as body text before. Give them
+          clear button affordance with ≥44px targets so they are obviously
+          tappable actions, not prose. */}
+      <div className="mt-6 flex flex-wrap items-center gap-3">
         {reports.length >= 2 && (
           <Link
             href="/dashboard/compare"
-            className="font-medium text-brand hover:underline"
+            className="inline-flex min-h-11 items-center rounded-md border border-brand/40 bg-brand/5 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/10"
             data-testid="compare-link"
           >
-            Compare last 3 reports
+            {t("compareLastReports")}
           </Link>
         )}
-        {family.total > 0 && <span data-testid="family-completeness">{family.label}</span>}
-        <Link href="/annual-review" className="text-brand hover:underline">
+        <Link
+          href="/annual-review"
+          className="inline-flex min-h-11 items-center rounded-md border border-hairline bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-brand/50"
+          data-testid="annual-review-link"
+        >
           {t("annualReviewLink")}
         </Link>
+        {family.total > 0 && (
+          <span className="text-sm text-muted" data-testid="family-completeness">
+            {family.label}
+          </span>
+        )}
       </div>
 
       <ul className="mt-8 space-y-3" data-testid="report-cards">

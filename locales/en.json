@@ -307,6 +307,7 @@
     "statusFailed": "Couldn't be read",
     "improvementTitle": "Moving in the right direction",
     "familyTitle": "Family",
+    "compareLastReports": "Compare last 3 reports",
     "annualReviewLink": "See your year in review"
   },
   "annualReview": {

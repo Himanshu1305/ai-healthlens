@@ -36,7 +36,9 @@ export interface ReportCardVM {
   labName: string;
   panels: { labels: string[]; moreCount: number };
   flags: { count: number; tone: CardTone; label: string; unreadable: boolean };
-  headline: { name: string; value: number; unit: string; flagLabel: string; tone: CardTone } | null;
+  // Finding 4: the card no longer surfaces a single headline value — showing one
+  // parameter out of many implied a priority we have not earned ("7 flagged is
+  // enough"). The flag COUNT stays. `pickHeadline` remains for the summary/PDF.
 }
 
 const MONTHS = [
@@ -182,18 +184,7 @@ export function buildReportCard(
     };
   }
 
-  const head = pickHeadline(params);
-  const headline = head
-    ? {
-        name: head.canonical,
-        value: head.value as number,
-        unit: head.unit ?? "",
-        flagLabel: flagLabel(head.flag),
-        tone: (isCritical(head.flag) ? "critical" : "warn") as CardTone,
-      }
-    : null;
-
-  return { id: report.id, status: report.status, testDate, labName, panels, flags, headline };
+  return { id: report.id, status: report.status, testDate, labName, panels, flags };
 }
 
 /**

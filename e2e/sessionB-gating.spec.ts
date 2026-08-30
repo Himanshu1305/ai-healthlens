@@ -191,23 +191,24 @@ test.describe("sessionB gating — data always visible, interpretation gated, sa
     });
   }
 
-  test("dashboard: free sees a locked trend summary; pro sees the improvement surface", async ({
+  test("dashboard: the cherry-picked one-line improvement banner is gone (finding 6)", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 844 });
 
-    await login(page, free.email, "/dashboard");
-    await expect(page).toHaveURL(/\/dashboard/);
-    await expect(page.getByTestId("trend-summary-lock")).toBeVisible();
-    // The improvement copy (interpretation) is NOT in the DOM for a free user.
-    const freeBody = await page.locator("body").innerText();
-    expect(freeBody).not.toContain("has moved from 148 to 135");
-    // But the raw report values remain visible on the cards.
-    await expect(page.getByTestId("report-cards")).toBeVisible();
-
-    await login(page, pro.email, "/dashboard");
-    await expect(page).toHaveURL(/\/dashboard/);
-    await expect(page.getByTestId("improvement-surface")).toBeVisible();
-    await expect(page.getByTestId("trend-summary-lock")).toHaveCount(0);
+    // Finding 6: the single "Moving in the right direction — your X has moved
+    // from A to B" banner was noise (one arbitrary parameter, not a summary). It
+    // is removed for EVERY user. Cross-report interpretation now lives on
+    // /dashboard/compare (gated there, covered by the compare specs).
+    for (const who of [free, pro]) {
+      await login(page, who.email, "/dashboard");
+      await expect(page).toHaveURL(/\/dashboard/);
+      await expect(page.getByTestId("improvement-surface")).toHaveCount(0);
+      await expect(page.getByTestId("trend-summary-lock")).toHaveCount(0);
+      const body = await page.locator("body").innerText();
+      expect(body).not.toContain("has moved from");
+      // The raw report values remain visible on the cards.
+      await expect(page.getByTestId("report-cards")).toBeVisible();
+    }
   });
 });
