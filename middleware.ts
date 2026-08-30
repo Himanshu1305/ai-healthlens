@@ -1,6 +1,31 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { isProtectedPath } from "@/lib/auth/routes";
+import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
+import { AUTH_COOKIE } from "@/lib/auth/auth-cookie";
+
+/**
+ * Stamp the readable signed-in flag (finding 1). The middleware has the
+ * authoritative session; the client header reads this cookie synchronously so it
+ * never flashes "Sign in" while a network getUser() is in flight. Scoped to the
+ * same registrable domain as the session cookie so it survives apex↔www.
+ */
+function stampAuthCookie(
+  request: NextRequest,
+  response: NextResponse,
+  signedIn: boolean,
+): void {
+  response.cookies.set(AUTH_COOKIE, signedIn ? "1" : "0", {
+    domain: cookieDomainForHost(
+      request.headers.get("host") ?? request.nextUrl.host,
+    ),
+    path: "/",
+    sameSite: "lax",
+    httpOnly: false, // readable by the client header island — this is the point
+    secure: request.nextUrl.protocol === "https:",
+    maxAge: 60 * 60 * 24 * 365,
+  });
+}
 
 export async function middleware(request: NextRequest) {
   const { response, user } = await updateSession(request);
@@ -11,9 +36,12 @@ export async function middleware(request: NextRequest) {
     url.pathname = "/login";
     url.search = "";
     url.searchParams.set("next", pathname); // encodes → next=%2Fdashboard
-    return NextResponse.redirect(url);
+    const redirect = NextResponse.redirect(url);
+    stampAuthCookie(request, redirect, false);
+    return redirect;
   }
 
+  stampAuthCookie(request, response, !!user);
   return response;
 }
 

@@ -4,40 +4,23 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { createClient } from "@/lib/supabase/client";
+import { useSignedIn } from "@/hooks/use-signed-in";
 
 /**
  * Auth-aware nav as a CLIENT island so the shared header stays static-friendly
  * (server components in the layout must not force dynamic rendering, which would
  * break the legal pages' build-time file reads on Workers).
+ *
+ * Signed-in state comes from `useSignedIn`, which reads the readable cookie the
+ * middleware stamped on this request — synchronous, so this never renders the
+ * "Sign in" link while loading (finding 1). A neutral placeholder holds the slot
+ * until the state is known so the header layout does not shift.
  */
 export function AuthNav() {
   const t = useTranslations("nav");
-  const [ready, setReady] = useState(false);
-  const [signedIn, setSignedIn] = useState(false);
+  const { view } = useSignedIn();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    let unsub: (() => void) | undefined;
-    try {
-      const supabase = createClient();
-      supabase.auth
-        .getUser()
-        .then(({ data }) => {
-          setSignedIn(!!data.user);
-          setReady(true);
-        })
-        .catch(() => setReady(true));
-      const { data } = supabase.auth.onAuthStateChange((_e, session) =>
-        setSignedIn(!!session?.user),
-      );
-      unsub = () => data.subscription.unsubscribe();
-    } catch {
-      setReady(true);
-    }
-    return () => unsub?.();
-  }, []);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -56,7 +39,18 @@ export function AuthNav() {
     window.location.href = "/";
   }
 
-  if (!ready || !signedIn) {
+  // Never default to "Sign in" while the state is unknown — hold a neutral slot.
+  if (view === "loading") {
+    return (
+      <span
+        data-testid="nav-auth-loading"
+        aria-hidden
+        className="inline-block h-5 w-14 rounded bg-surface"
+      />
+    );
+  }
+
+  if (view === "signed-out") {
     return (
       <Link
         href="/login"

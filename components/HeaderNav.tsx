@@ -8,6 +8,7 @@ import { brand } from "@/lib/brand";
 import { CATEGORIES } from "@/content/learn/categories";
 import { AuthNav } from "@/components/AuthNav";
 import { SiteSearch } from "@/components/SiteSearch";
+import { useSignedIn } from "@/hooks/use-signed-in";
 
 const LEARN_LINKS = [
   ...Object.values(CATEGORIES).map((c) => ({
@@ -23,6 +24,7 @@ const LEARN_LINKS = [
  */
 export function HeaderNav() {
   const t = useTranslations("nav");
+  const { view: authView } = useSignedIn();
   const [learnOpen, setLearnOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const learnRef = useRef<HTMLDivElement>(null);
@@ -176,14 +178,36 @@ export function HeaderNav() {
                   {t("pricing")}
                 </Link>
               </li>
-              <li>
-                <Link
-                  href="/login"
-                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                >
-                  {t("signIn")}
-                </Link>
-              </li>
+              {authView === "signed-in" ? (
+                <>
+                  <li>
+                    <Link
+                      href="/dashboard"
+                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                    >
+                      {t("dashboard")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/settings"
+                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                    >
+                      {t("settings")}
+                    </Link>
+                  </li>
+                </>
+              ) : authView === "signed-out" ? (
+                <li>
+                  <Link
+                    href="/login"
+                    data-testid="mobile-signin"
+                    className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                  >
+                    {t("signIn")}
+                  </Link>
+                </li>
+              ) : null}
             </ul>
           </nav>
 
