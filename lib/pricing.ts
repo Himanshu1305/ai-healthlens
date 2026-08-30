@@ -44,7 +44,7 @@ export const PRICING_TIERS: PricingTier[] = [
       "Unlimited reports",
       "Family profiles (up to 4)",
       "Trend summary across your reports",
-      "Doctor-visit summary PDF",
+      "Summary PDF for your doctor",
       "Grounded results assistant",
       "Everything in Free",
     ],

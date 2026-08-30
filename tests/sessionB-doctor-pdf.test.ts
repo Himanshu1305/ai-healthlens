@@ -75,7 +75,7 @@ describe("doctor PDF — HTML generator (positive)", () => {
   });
 
   it("the filename is sensible and contains the report date", () => {
-    expect(doctorSummaryFilename(makeData())).toBe("doctor-summary-2024-06-01.pdf");
+    expect(doctorSummaryFilename(makeData())).toBe("for-your-doctor-2024-06-01.pdf");
   });
 
   it("a pro user gets a %PDF- response (mocked Browser Rendering)", async () => {

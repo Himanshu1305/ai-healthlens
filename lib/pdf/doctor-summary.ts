@@ -278,7 +278,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<title>Doctor visit summary — ${brand.name}</title>
+<title>For your doctor — ${brand.name}</title>
 <style>
   @page { size: A4; margin: 16mm 14mm; }
   * { box-sizing: border-box; }
@@ -305,7 +305,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
 <body>
   <header>
     <div class="brand">${brand.name}</div>
-    <div class="meta">Doctor visit summary${whose ? ` · ${esc(whose)}` : ""}</div>
+    <div class="meta">For your doctor${whose ? ` · ${esc(whose)}` : ""}</div>
     <div class="meta">${headerMeta}</div>
   </header>
 
@@ -327,6 +327,7 @@ const GROUP_TITLES: Record<string, string> = {
   about_this_result: "About this result",
   what_to_do_next: "What to do next",
   about_retesting: "About retesting",
+  about_changes: "Changes since your last report",
   about_the_bigger_picture: "The bigger picture",
 };
 
@@ -417,5 +418,5 @@ export function buildDoctorSummaryData(input: {
 /** A sensible download filename that includes the report date. */
 export function doctorSummaryFilename(data: DoctorSummaryData): string {
   const date = (data.reportDate || data.uploadDate || "report").replace(/[^0-9A-Za-z-]/g, "-");
-  return `doctor-summary-${date}.pdf`;
+  return `for-your-doctor-${date}.pdf`;
 }

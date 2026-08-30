@@ -118,7 +118,9 @@ export function generateComparisonQuestions(
     }
   }
   if (changed.length === 0) return [];
-  return [{ group: "about_retesting", questions: changed }];
+  // Finding 6: a DISTINCT bucket, so this gated cross-report set never renders a
+  // second "About retesting" heading beside the free single-report questions.
+  return [{ group: "about_changes", questions: changed }];
 }
 
 /**

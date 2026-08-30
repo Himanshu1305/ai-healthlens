@@ -220,7 +220,9 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   ctx.page.drawText(safe(brand.name), { x: MX, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
   ctx.y -= 22;
   const whose = data.patientName || data.personName;
-  ctx.page.drawText(safe(`Doctor visit summary${whose ? ` — ${whose}` : ""}`), {
+  // Finding 4: this sheet is not a summary of a visit that happened — it is what
+  // you take INTO one. Named "For your doctor", consistent with the tab/button.
+  ctx.page.drawText(safe(`For your doctor${whose ? ` — ${whose}` : ""}`), {
     x: MX,
     y: ctx.y - 10,
     size: 10,

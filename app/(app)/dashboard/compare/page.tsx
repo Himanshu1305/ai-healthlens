@@ -197,7 +197,7 @@ export default async function ComparePage() {
         <CompareTable comparison={comparison} oneLiners={oneLiners} />
       </div>
 
-      {/* Doctor-visit summary PDF — a Pro feature. The comparison numbers above
+      {/* Summary PDF for your doctor — a Pro feature. The comparison numbers above
           are always fully visible; only the PDF tool is gated. */}
       <div className="mt-8">
         <LockedSection

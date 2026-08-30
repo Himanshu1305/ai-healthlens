@@ -11,6 +11,7 @@ const GROUP_LABEL: Record<QuestionGroupKey, string> = {
   about_this_result: "About this result",
   what_to_do_next: "What to do next",
   about_retesting: "About retesting",
+  about_changes: "Changes since your last report",
   about_the_bigger_picture: "The bigger picture",
 };
 

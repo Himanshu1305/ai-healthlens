@@ -38,7 +38,7 @@ describe("camera display — doctor PDF (positive)", () => {
     const html = buildDoctorSummaryHtml(data("Kamlesh Dixit"));
     expect(html).toContain("Patient: Kamlesh Dixit");
     // And in the document subtitle.
-    expect(html).toContain("Doctor visit summary · Kamlesh Dixit");
+    expect(html).toContain("For your doctor · Kamlesh Dixit");
   });
 
   it("shows NO patient line when the name is null (Phase 4.4)", () => {

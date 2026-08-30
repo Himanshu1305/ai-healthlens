@@ -67,17 +67,25 @@ export interface ReportRecord {
  */
 export type Direction = "higher_is_better" | "lower_is_better" | "balance";
 
-/** The four buckets doctor questions are grouped into (ordered as listed). */
+/**
+ * The buckets doctor questions are grouped into (ordered as listed).
+ * `about_changes` (FIXES2 finding 6) is the CROSS-REPORT "what changed since your
+ * last report" bucket — kept distinct from `about_retesting` so the gated
+ * comparison questions never render a second "About retesting" heading beside the
+ * free single-report set.
+ */
 export type QuestionGroupKey =
   | "about_this_result"
   | "what_to_do_next"
   | "about_retesting"
+  | "about_changes"
   | "about_the_bigger_picture";
 
 export const QUESTION_GROUP_ORDER: QuestionGroupKey[] = [
   "about_this_result",
   "what_to_do_next",
   "about_retesting",
+  "about_changes",
   "about_the_bigger_picture",
 ];
 
