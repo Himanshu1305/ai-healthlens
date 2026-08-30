@@ -128,10 +128,11 @@ describe("batch2 phase3: repetition edge cases", () => {
     expect(sharedConsecutiveWordRun("", "some mechanism text")).toEqual([]);
   });
 
-  it("the fix did not overwrite adjacent parameters: 151 unique slugs, all present", () => {
+  it("the fix did not overwrite adjacent parameters: 154 unique slugs, all present", () => {
+    // 151 baseline + 3 FIXES2 tumour markers (Free PSA, Free:Total ratio, CA-125).
     const slugs = PARAMETER_PAGES.map((p) => p.slug);
-    expect(slugs).toHaveLength(151);
-    expect(new Set(slugs).size).toBe(151);
+    expect(slugs).toHaveLength(154);
+    expect(new Set(slugs).size).toBe(154);
     // Adjacent diabetes params keep distinct mechanism text (no clobber).
     const wa = new Set(DIABETES.map((s) => getParameterPage(s)!.whatItIs));
     expect(wa.size).toBe(DIABETES.length);

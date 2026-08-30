@@ -267,7 +267,7 @@
     ],
     "layTerm": "free-to-total PSA ratio",
     "inPlainWords": "This compares the unattached share of prostate protein with the total amount in the blood.",
-    "answerLede": "The ratio helps a doctor decide whether a further prostate test is worth doing when total PSA sits in a grey zone. A higher percentage is generally the more reassuring direction.",
+    "answerLede": "The free-to-total PSA ratio helps a doctor decide whether a further prostate test is worth doing when total PSA sits in a grey zone. A higher percentage is more reassuring.",
     "purpose": "This ratio sets the unbound prostate protein against the total. In the borderline PSA band it adds information that can steer a doctor towards or away from a biopsy [AUA, 2023].",
     "cannotTellYou": "The ratio is not a test for cancer and gives no diagnosis by itself. It only shifts the odds a doctor weighs when total PSA is borderline. A reassuring percentage does not rule cancer out, and a low one does not confirm it [AUA, 2023].",
     "whatItIs": "The figure divides free PSA by total PSA and shows it as a percentage. It is used mainly when the total sits in the four-to-ten range where judgement is hardest.",

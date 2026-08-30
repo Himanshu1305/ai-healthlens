@@ -17,7 +17,7 @@ export function TumourMarkerBanner({ className = "" }: { className?: string }) {
       role="note"
       className={`flex items-start gap-2 rounded-lg border border-hairline bg-surface p-card text-sm text-ink/80 ${className}`}
     >
-      <Info className="mt-0.5 size-4 shrink-0 text-brand" aria-hidden />
+      <Info className="size-4 shrink-0 translate-y-0.5 text-brand" aria-hidden />
       <p className="m-0">{TUMOUR_MARKER_BANNER}</p>
     </div>
   );

@@ -16,7 +16,9 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { shouldShowDraftBanner } from "@/lib/publish";
 
-const BASELINE_PARAM_COUNT = 151; // Phase 0.3 baseline
+// Phase 0.3 baseline was 151; FIXES2 Part B adds 3 net-new tumour markers
+// (Free PSA, Free-to-Total PSA Ratio, CA-125 — PSA already existed as staging).
+const BASELINE_PARAM_COUNT = 154;
 
 const savedEnv = process.env.NEXT_PUBLIC_PUBLISH_ENV;
 afterEach(() => {

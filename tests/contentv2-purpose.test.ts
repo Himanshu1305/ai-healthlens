@@ -21,8 +21,9 @@ const DIAGNOSIS_RE =
   /\b(diagnos(e|is|ing)|screen for|detect disease|you have (diabetes|cancer|an[ae]mia)|cure|medically reviewed|ai doctor)\b/i;
 
 describe("contentv2 phase 2 — purpose (positive)", () => {
-  it("all 151 parameters have a non-empty purpose", () => {
-    expect(PARAMETER_PAGES.length).toBe(151);
+  it("all 154 parameters have a non-empty purpose", () => {
+    // 151 baseline + 3 FIXES2 tumour markers.
+    expect(PARAMETER_PAGES.length).toBe(154);
     for (const p of PARAMETER_PAGES) {
       expect(p.purpose.trim().length, `${p.canonical} purpose empty`).toBeGreaterThan(0);
     }

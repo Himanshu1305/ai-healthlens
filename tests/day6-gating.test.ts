@@ -9,8 +9,11 @@ import {
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
-const GATED_CANONICALS = ["PSA", "Beta-hCG", "Thyroglobulin"];
-const GATED_SLUGS = ["psa", "beta-hcg", "thyroglobulin"];
+// FIXES2 Part B published PSA (+ Free PSA, Free:Total ratio, CA-125). The markers
+// still HELD BACK (staging) are Beta-hCG (pregnancy-dominant) and Thyroglobulin.
+const GATED_CANONICALS = ["Beta-hCG", "Thyroglobulin"];
+const GATED_SLUGS = ["beta-hcg", "thyroglobulin"];
+const PUBLISHED_MARKERS = ["PSA", "Free PSA", "Free-to-Total PSA Ratio", "CA-125"];
 
 const ORIGINAL = process.env.NEXT_PUBLIC_PUBLISH_ENV;
 function setEnv(v: "production" | "staging") {
@@ -21,12 +24,20 @@ afterEach(() => {
   else process.env.NEXT_PUBLIC_PUBLISH_ENV = ORIGINAL;
 });
 
-describe("Phase 7 — cancer markers are marked staging (not deleted)", () => {
-  it("the three markers exist in the dataset and carry publishEnv=staging", () => {
+describe("Phase 7 — held-back markers are marked staging (not deleted)", () => {
+  it("the held-back markers exist and carry publishEnv=staging", () => {
     for (const canonical of GATED_CANONICALS) {
       const p = PARAMETER_PAGES.find((x) => x.canonical === canonical);
       expect(p, canonical).toBeTruthy();
       expect(p!.publishEnv, canonical).toBe("staging");
+    }
+  });
+
+  it("the FIXES2 published markers carry publishEnv=production", () => {
+    for (const canonical of PUBLISHED_MARKERS) {
+      const p = PARAMETER_PAGES.find((x) => x.canonical === canonical);
+      expect(p, canonical).toBeTruthy();
+      expect(p!.publishEnv, canonical).toBe("production");
     }
   });
 });
@@ -73,15 +84,19 @@ describe("Phase 7 — production gate hides them", () => {
     for (const slug of GATED_SLUGS) expect(stgDisallow).not.toContain(`/parameters/${slug}`);
   });
 
-  it("production: excluded from the panel index listings; staging: present", () => {
+  it("production: held-back markers excluded from panel listings; published markers present", () => {
     setEnv("production");
     const prodHormones = publishedParametersByPanel("hormones").map((p) => p.canonical);
-    expect(prodHormones).not.toContain("PSA");
+    // Held back → hidden.
     expect(prodHormones).not.toContain("Beta-hCG");
     expect(getPanelPillar("thyroid")!.members.map((m) => m.canonical)).not.toContain("Thyroglobulin");
+    // Published → present in production.
+    expect(prodHormones).toContain("PSA");
+    expect(prodHormones).toContain("CA-125");
 
     setEnv("staging");
-    expect(publishedParametersByPanel("hormones").map((p) => p.canonical)).toContain("PSA");
+    // Everything (including held-back) renders in staging.
+    expect(publishedParametersByPanel("hormones").map((p) => p.canonical)).toContain("Beta-hCG");
   });
 });
 

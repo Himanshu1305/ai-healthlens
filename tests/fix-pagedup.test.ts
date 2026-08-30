@@ -13,7 +13,8 @@ import { describe, it, expect } from "vitest";
 import { PARAMETER_PAGES, getParameterPage } from "@/content/parameters/data";
 import { sharedConsecutiveWordRun, longSentences } from "@/lib/content/plain-language";
 
-const PARAM_COUNT = 151; // Phase 0 baseline — must not change.
+// Phase 0 baseline 151 + 3 FIXES2 tumour markers (Free PSA, Free:Total ratio, CA-125).
+const PARAM_COUNT = 154;
 const CITATION_BASELINE = 234; // "body" markers across facts/*.json (Phase 0).
 
 /** The four page-rendered prose fields the PAGE-DUP rule holds apart. */

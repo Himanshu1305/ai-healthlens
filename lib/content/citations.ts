@@ -77,6 +77,16 @@ export const APPROVED_CITATION_BODIES: string[] = [
   "USDA",
   "EFSA", // European Food Safety Authority
   "European Food Safety Authority",
+  // --- FIXES2 Part B (tumour markers) — approved bodies (prompt 10.2) --------
+  "AUA", // American Urological Association (abbrev.)
+  "EAU", // European Association of Urology (abbrev.)
+  "ACS", // American Cancer Society (factual/educational only, never prognostic)
+  "American Cancer Society",
+  "NCCN", // National Comprehensive Cancer Network (where publicly summarised)
+  "SGO", // Society of Gynecologic Oncology
+  "Society of Gynecologic Oncology",
+  "CAP", // College of American Pathologists
+  "College of American Pathologists",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
