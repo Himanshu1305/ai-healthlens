@@ -96,12 +96,20 @@ async function signIn(page: Page, email: string) {
   await expect(page).toHaveURL(/\/dashboard/);
 }
 
-/** Expand every collapsed group so hidden cards become visible (lesson #55). */
+/**
+ * Expand every collapsed CONTENT group so hidden cards become visible (lesson
+ * #55). Scoped to the results/compare group toggles by testid — NEVER the whole
+ * page, whose nav "Learn" dropdown is also aria-expanded=false and would loop
+ * forever (lesson #55 corollary).
+ */
 async function expandAll(page: Page) {
-  for (let i = 0; i < 12; i++) {
-    const toggle = page.locator('[aria-expanded="false"]').first();
-    if ((await toggle.count()) === 0) break;
-    await toggle.click();
+  const toggles = page
+    .getByTestId("panel-group-toggle")
+    .or(page.getByTestId("compare-group-toggle"));
+  for (let i = 0; i < 16; i++) {
+    const collapsed = toggles.and(page.locator('[aria-expanded="false"]')).first();
+    if ((await collapsed.count()) === 0) break;
+    await collapsed.click();
   }
 }
 
@@ -161,15 +169,17 @@ for (const vp of [
         await expect(page.getByTestId("results-tabs").getByRole("tabpanel")).toBeVisible();
       }
 
-      // 5) Exactly ONE "About retesting" section (exact count, not >0).
-      await page.getByRole("tab", { name: /questions/i }).click();
-      await expandAll(page);
+      // 5) Exactly ONE "About retesting" SECTION (exact count, not >0) — the
+      //    founder counted sections. The cross-report set is now a DISTINCT
+      //    "Changes since your last report" group, so the duplicate is gone.
+      //    (The Disclosure renders its title in both a mobile button and a desktop
+      //    heading, so raw text would count 2; the SECTION is the honest unit.)
+      await page.getByTestId("tab-questions").click();
       await expect(page.getByTestId("qgroup-about_retesting")).toHaveCount(1);
-      // The duplicate is gone: the cross-report set is "Changes since your last report".
       await expect(page.getByText("Changes since your last report").first()).toBeVisible();
 
       // 8) The doctor sheet downloads (a REAL download event, non-empty file).
-      await page.getByRole("tab", { name: /for your doctor/i }).click();
+      await page.getByTestId("tab-doctor").click();
       const dlPromise = page.waitForEvent("download");
       await page.getByTestId("doctor-pdf-button").click();
       const download = await dlPromise;
@@ -177,7 +187,7 @@ for (const vp of [
       expect(statSync((await download.path())!).size).toBeGreaterThan(500);
 
       // 9) Navigate to /dashboard/compare by CLICKING.
-      await page.getByRole("tab", { name: /what this means overall/i }).click();
+      await page.getByTestId("tab-overall").click();
       await page.getByTestId("compare-link").click();
       await expect(page).toHaveURL(/\/dashboard\/compare/);
 

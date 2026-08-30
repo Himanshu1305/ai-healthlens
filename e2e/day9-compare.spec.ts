@@ -82,8 +82,11 @@ test.describe("day9 comparison — last 3 reports", () => {
       await expect(page.locator("h1")).toHaveCount(1);
       await expect(page.locator("h1")).toContainText("Compare your last 3 reports");
 
-      // A real table with header cells and three columns.
-      await expect(page.locator("table thead th")).toHaveCount(4); // Parameter + 3 dates
+      // A real table with header cells. All three reports are from the SAME lab
+      // (MedPlus) with identical ranges, so a shared "Reference range" column
+      // renders (FIXES2 Phase 2): Parameter + Reference range + 3 dates = 5.
+      await expect(page.locator("table thead th")).toHaveCount(5);
+      await expect(page.getByTestId("compare-range-header")).toBeVisible();
       await expect(page.getByTestId("compare-row").first()).toBeVisible();
 
       // The compare table container is the horizontal scroller (not the page).
