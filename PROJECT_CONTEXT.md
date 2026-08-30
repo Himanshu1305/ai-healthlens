@@ -1313,6 +1313,53 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      name the pattern, never "you have X", no probability, no treatment, no
      prediction, no claim about what doctors think.
 
+151. **THE TAGLINE IS PERMANENT AND SINGLE-SOURCED (2026-08-30).** "Understand
+     your results. Ask better questions." (verbatim, 46 chars) lives ONLY as
+     `brand.tagline` in `lib/brand.ts`. Everything imports it — footer, homepage
+     hero, every email footer (`base.ts`), the OG image, the doctor PDF footer.
+     Never hardcode it elsewhere; an earlier two-line version was rejected by the
+     founder. A vitest scans `app`/`components`/`lib`/`locales` and fails if the
+     literal appears outside `lib/brand.ts`.
+
+152. **THE HEADER IS MARK-IMAGE + LIVE-TEXT WORDMARK, NO LOCKUP SVG (2026-08-30).**
+     `SiteHeader` composes `public/logo.svg` as a decorative `aria-hidden` `<img>`
+     (empty alt) + "ReadMyReport" as live Fraunces text (`{brand.name}`). WHY:
+     the name stays selectable, scalable, adaptable to dark mode, and is read
+     ONCE by screen readers (the mark must not duplicate it). If the SVG fails to
+     load the wordmark still identifies the brand. `public/Logo.svg` was renamed
+     to lowercase `logo.svg` — Cloudflare/Linux is case-sensitive; macOS hid it.
+
+153. **THE WELCOME EMAIL FIRES ON CONFIRMATION, NEVER SIGNUP (2026-08-30).**
+     `app/auth/callback/route.ts` sends it only for a just-confirmed NEW account
+     (`!profileExists`), so an unconfirmed typo'd address never gets a bounce and
+     existing users are never re-emailed — critical on a new sending domain with
+     no reputation. Do not move the trigger to a signup handler.
+
+154. **EMAIL COMPLIANCE IS IN THE SHARED LAYER (2026-08-30).** `send.ts` sets
+     `replyTo: brand.supportEmail` (the "just reply" promise → the Cloudflare
+     Email Routing forward) and always sends a plain-text alternative
+     (`htmlToText` fallback). `base.ts` puts the logo PNG + tagline in every
+     email; the live `<h1>` brand name keeps it comprehensible with images off
+     (B6). Each template sets a deliberate preheader. `account-deleted` stays
+     link-free by design — do not add footer links to `base.ts`.
+
+155. **PRO vs RENEWAL SPLIT ON THE INVOICE PIPELINE (2026-08-30).**
+     `DeliverCtx.isRenewal` chooses `pro-welcome` (first payment, verify route)
+     vs `subscription-renewal` (recurring, webhook `subscription.charged`). Both
+     attach the invoice via the existing `deliverPaymentInvoice`; the first
+     webhook cycle arrives `already_processed`, so no double-send.
+     `payment-confirmation` was renamed to `pro-welcome`. `subscription-activated`
+     (webhook activation notice, no invoice) is intentionally kept distinct.
+
+156. **THE OG IMAGE IS A PNG; THE DOCTOR-PDF MARK IS VECTORS (2026-08-30).**
+     Social platforms don't reliably render SVG previews, so `public/og-default.png`
+     (1200×630, `scripts/build-og-image.ts` via sharp) is what the metadata
+     references (absolute URL; SVG kept as source). The doctor sheet draws the
+     mark as pdf-lib vector primitives (no image embed, no I/O) in BRAND green so
+     it is greyscale-legible and costs no clinical space. Fraunces is unavailable
+     to both rasteriser and pdf-lib, so the OG wordmark is Georgia and the PDF is
+     Helvetica — rendered once; crawlers/printers only get the finished artefact.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1799,6 +1846,30 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     `deploy:edge`), not just the Worker — even though the DISPLAY recomputes the
     summary and the model's rephrase is not shown. Grep the edge bundle for a new
     string to confirm what a "display-only" change actually reaches.
+67. **A CAPITALISED ASSET FILENAME 404s ONLY IN PRODUCTION (2026-08-30).**
+    `public/Logo.svg` passed every macOS `[ -f public/logo.svg ]` check and
+    rendered locally because APFS is case-INsensitive, but the Cloudflare Worker
+    (Linux) serves assets case-SENSITIVELY, so the lowercase `/logo.svg` the code
+    referenced would have 404'd live. Renamed via a temp file (a plain `mv` is a
+    no-op on a case-insensitive FS). Verify asset case against a Linux target,
+    not the local `-f` test.
+68. **MODIFYING `base.ts` TOUCHES EVERY EMAIL — MIND THE OUTLIERS (2026-08-30).**
+    Adding Privacy/Contact `<a>` links to the shared email base broke
+    `account-deleted`, which is asserted to contain NO links (a link-free
+    goodbye). Template-specific chrome belongs in the template, not the base;
+    the base carries only what EVERY email should have (logo, tagline,
+    disclaimer, optional unsubscribe).
+69. **EMAIL TEXT-EXTRACTION IS WHITESPACE-FRAGILE; NORMALISE (2026-08-30).**
+    Asserting a PDF/email contains a multi-word string can flake when the
+    extractor inserts per-glyph spacing. `tests/branding-doctor-pdf.test.ts`
+    strips all whitespace on both sides before `toContain`, so wordmark/tagline
+    checks are robust to Helvetica spacing reconstruction.
+70. **`NEXT_PUBLIC_*` IS INLINED AT BUILD, NOT READ FROM `wrangler.toml` VARS
+    (2026-08-30).** The absolute OG/email URLs come from
+    `process.env.NEXT_PUBLIC_APP_URL`, which Next freezes at build time. The
+    wrangler.toml `[vars]` are RUNTIME worker env, so `cf:build` must be run with
+    `NEXT_PUBLIC_APP_URL=https://readmyreport.com` (and `NEXT_PUBLIC_PUBLISH_ENV=
+    production`) or statically-computed metadata falls back to the staging URL.
 
 ## Runbook
 
