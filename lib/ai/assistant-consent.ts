@@ -53,16 +53,29 @@ export async function setAiChatConsent(
     .eq("version", VERSION)
     .eq("lang", "en")
     .maybeSingle();
-  if (!version) return;
+  if (!version) {
+    throw new Error("ai_chat consent version is missing");
+  }
   const now = new Date().toISOString();
-  await supabase.from("user_consents").upsert(
+  // FINDING 13 — the assistant toggle silently did nothing. The user_consents
+  // unique index is (user_id, consent_version_id, member_id) NULLS NOT DISTINCT
+  // (migration 0019). This upsert used a 2-column onConflict that matched NO
+  // index, so Postgres raised 42P10 — and the error was swallowed, so clicking
+  // the toggle never persisted. Fixed: the 3-column conflict target WITH an
+  // explicit member_id: null (as setConsent already does), and the error is
+  // now SURFACED so a write failure can never be silent again.
+  const { error } = await supabase.from("user_consents").upsert(
     {
       user_id: userId,
       consent_version_id: (version as { id: string }).id,
+      member_id: null,
       granted,
       granted_at: granted ? now : null,
       revoked_at: granted ? null : now,
     },
-    { onConflict: "user_id,consent_version_id" },
+    { onConflict: "user_id,consent_version_id,member_id" },
   );
+  if (error) {
+    throw new Error(`ai_chat consent write failed: ${error.message}`);
+  }
 }
