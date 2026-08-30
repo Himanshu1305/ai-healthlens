@@ -52,6 +52,15 @@ export interface ReportRecord {
   lab_name: string | null;
   panel_summary: string[] | null;
   patient_name: string | null;
+  /**
+   * FIXES2 Phase 4 — the patient's coarse age BAND (e.g. '40-49') and sex, both
+   * extracted FROM the report (never collected, never inferred). age_band is a
+   * BAND, never the exact age. Null when the report prints nothing readable. Used
+   * to make doctor questions and content age/sex specific where citable; reaches
+   * the AI only via the frozen pii-strip allowlist (as a band + normalised sex).
+   */
+  age_band?: string | null;
+  sex?: string | null;
   model_used?: string | null;
   tokens_in?: number | null;
   tokens_out?: number | null;

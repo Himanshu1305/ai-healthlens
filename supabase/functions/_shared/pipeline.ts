@@ -33,6 +33,11 @@ import {
   extractReportDate,
   extractLabName,
   extractPatientName,
+  extractAgeSex,
+  ageToBand,
+  parseAgeYears,
+  normalizeSexPrinted,
+  bandMidpointAge,
   parseDateToken,
 } from "@/supabase/functions/_shared/report-meta";
 import {
@@ -185,8 +190,20 @@ async function buildContext(
   supabase: SupabaseClient,
   report: ReportRow,
   referenceYear?: number,
+  extracted?: { ageBand: string | null; sex: string | null },
 ): Promise<SanitizeInput> {
-  const base: SanitizeInput = { reportType: report.report_type, referenceYear };
+  // Phase 4 — the age BAND + sex extracted from the report feed the frozen
+  // pii-strip allowlist. We pass a BAND-MIDPOINT year of birth (never the exact
+  // age, which is never stored), which the allowlist re-bands for the AI. A linked
+  // family member (explicit user-entered data) always takes precedence.
+  const refYear = referenceYear ?? new Date().getFullYear();
+  const midAge = bandMidpointAge(extracted?.ageBand ?? null);
+  const base: SanitizeInput = {
+    reportType: report.report_type,
+    referenceYear,
+    yearOfBirth: midAge === null ? undefined : refYear - midAge,
+    sex: extracted?.sex ?? undefined,
+  };
   if (!report.member_id) return base;
   const { data: member } = await supabase
     .from("family_members")
@@ -199,8 +216,10 @@ async function buildContext(
   );
   return {
     reportType: report.report_type,
-    yearOfBirth: member.year_of_birth ?? undefined,
-    sex: member.sex ?? undefined,
+    // Member data (exact year_of_birth) wins when present; else fall back to the
+    // report-extracted band midpoint.
+    yearOfBirth: member.year_of_birth ?? base.yearOfBirth,
+    sex: member.sex ?? base.sex,
     knownConditions: conditions,
     referenceYear,
   };
@@ -306,6 +325,10 @@ export async function runEdgePipeline(
     let reportDate: string | null = null;
     let labName: string | null = null;
     let patientName: string | null = null;
+    // Phase 4 — age BAND (never exact) + sex, extracted from the report itself.
+    // Absent means null (skipped), never inferred.
+    let ageBand: string | null = null;
+    let sex: string | null = null;
     let inputKind: "pdf" | "image" = "pdf";
     let visionUsage: VisionExtraction["usage"] | undefined;
 
@@ -324,6 +347,10 @@ export async function runEdgePipeline(
         reportDate = extractReportDate(extracted.rawText);
         labName = extractLabName(extracted.rawText);
         patientName = extractPatientName(extracted.rawText);
+        // Age band (exact age discarded at extraction) + sex, from the text.
+        const as = extractAgeSex(extracted.rawText);
+        ageBand = as.ageBand;
+        sex = as.sex;
         await deleteIntake(file.path);
         const ocr: OcrResult = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
         rows = doExtract(ocr);
@@ -344,6 +371,10 @@ export async function runEdgePipeline(
         reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
         labName = extraction.labName;
         patientName = extraction.patientName;
+        // Band the transcribed age in code (exact age never stored); normalise sex.
+        const ageNum = parseAgeYears(extraction.age);
+        ageBand = ageNum === null ? null : ageToBand(ageNum);
+        sex = normalizeSexPrinted(extraction.sex);
         visionUsage = extraction.usage;
         rows = visionRowsToCandidates(extraction.rows);
       } else {
@@ -378,7 +409,7 @@ export async function runEdgePipeline(
     await setStatus("analyzing");
     let analysis;
     try {
-      const ctx = await buildContext(supabase, r, deps.referenceYear);
+      const ctx = await buildContext(supabase, r, deps.referenceYear, { ageBand, sex });
       analysis = await doAnalyze(matches, ctx, 1, region, {
         referenceYear: deps.referenceYear,
       });
@@ -416,6 +447,9 @@ export async function runEdgePipeline(
         lab_name: labName,
         panel_summary: panelSummary,
         patient_name: patientName ? encrypt(patientName) : null,
+        // Phase 4 — the age BAND (never the exact age) + sex, or null when absent.
+        age_band: ageBand,
+        sex,
         input_kind: inputKind,
         tokens_in: totalTokensIn,
         tokens_out: totalTokensOut,

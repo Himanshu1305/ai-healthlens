@@ -138,6 +138,8 @@ function visionExtraction(overrides: Partial<VisionExtraction> = {}): VisionExtr
     reportDate: "10-Oct-2024",
     labName: IMG_PII.lab,
     patientName: IMG_PII.patient,
+    age: null,
+    sex: null,
     usage: { tokensIn: 900, tokensOut: 120, model: "gemini-flash" },
     ...overrides,
   };

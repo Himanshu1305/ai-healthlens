@@ -189,6 +189,127 @@ function escapeRegExp(s: string): string {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
 
+// --- Age band + sex extraction ----------------------------------------------
+//
+// Extract the patient's AGE and SEX from report text, IN CODE (never by AI).
+// MINIMISATION: the exact age is converted to a coarse BAND immediately and the
+// exact figure is discarded — there is no product need for it, and storing less
+// is consistent with the minimisation stance elsewhere. Sex is returned AS
+// PRINTED (normalised only for the common M/F abbreviations), never coerced for
+// an out-of-set value. Both return null when the report prints nothing readable
+// — age/sex are NEVER inferred from a name, a value, or anything else.
+
+/** A plausible human age. Reject anything outside this range as un-parseable. */
+function isPlausibleAge(age: number): boolean {
+  return Number.isFinite(age) && age >= 0 && age <= 120;
+}
+
+/**
+ * Map an exact age to a coarse band (e.g. 46 → "40-49"). Decade bands for adults;
+ * a single "under 18" band for minors and "80+" for the oldest. Returns null for
+ * an implausible age. Boundary ages map cleanly (40 and 49 → "40-49").
+ */
+export function ageToBand(age: number): string | null {
+  if (!isPlausibleAge(age)) return null;
+  if (age < 18) return "under 18";
+  if (age <= 29) return "18-29";
+  if (age >= 80) return "80+";
+  const decade = Math.floor(age / 10) * 10;
+  return `${decade}-${decade + 9}`;
+}
+
+/**
+ * A representative age at the MIDDLE of a band — used only to feed the frozen
+ * pii-strip allowlist (which bands a year-of-birth for the AI). Band-precision,
+ * never the exact age, so nothing exact ever reaches the AI. Null for null/bad.
+ */
+export function bandMidpointAge(band: string | null): number | null {
+  if (!band) return null;
+  if (band === "under 18") return 12;
+  if (band === "80+") return 85;
+  const m = band.match(/^(\d+)-(\d+)$/);
+  if (!m) return null;
+  return Math.round((Number(m[1]) + Number(m[2])) / 2);
+}
+
+/** Parse a printed age token ("46", "46 years", "46 Y", "46yrs") to a number. */
+export function parseAgeYears(raw: string | null | undefined): number | null {
+  if (!raw) return null;
+  const m = String(raw).match(/(\d{1,3})\s*(?:y(?:ears?|rs?)?)?\b/i);
+  if (!m) return null;
+  const age = Number(m[1]);
+  return isPlausibleAge(age) ? age : null;
+}
+
+/**
+ * Normalise a printed sex value. M/F → Male/Female; male/female → title case; any
+ * other non-empty single word is kept AS PRINTED (title-cased) rather than coerced
+ * (e.g. "Other", "Transgender"). Returns null for empty/implausible input.
+ */
+export function normalizeSexPrinted(raw: string | null | undefined): string | null {
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  if (!s) return null;
+  const low = s.toLowerCase();
+  if (low === "m" || low === "male") return "Male";
+  if (low === "f" || low === "female") return "Female";
+  // Not in the expected set → keep as printed, but only if it is a plausible short
+  // word (letters/spaces, ≤ 20 chars) so stray tokens never become a "sex".
+  if (/^[a-z][a-z\s-]{0,19}$/i.test(s)) {
+    return s.replace(/\b([a-z])/g, (_, c: string) => c.toUpperCase());
+  }
+  return null;
+}
+
+// Combined "Age/Sex" or "Age/Gender" label with both values, e.g.
+// "Age/Sex : 46 years / Male", "Age / Gender: 46Y / F".
+const AGE_SEX_COMBINED =
+  /\bage\s*[/&]\s*(?:sex|gender)\b\s*[:\-]?\s*(\d{1,3})\s*(?:y(?:ears?|rs?)?)?\s*[/,|]?\s*(male|female|m|f|other|[a-z]{3,20})?/i;
+// Compact "46Y/M", "46 years / Female", "46 Y / F".
+const AGE_SEX_COMPACT = /\b(\d{1,3})\s*y(?:ears?|rs?)?\s*[/]\s*(male|female|m|f)\b/i;
+// Standalone labels.
+const AGE_LABEL = /\bage\b\s*[:\-]?\s*(\d{1,3})\s*(?:y(?:ears?|rs?)?)?\b/i;
+const SEX_LABEL = /\b(?:sex|gender)\b\s*[:\-]?\s*(male|female|m|f|other)\b/i;
+
+/**
+ * Extract age band + sex from report text. Tries the combined "Age/Sex" label,
+ * a compact "46Y/M" form, then standalone Age and Sex labels. Ambiguous or
+ * implausible values yield null (never a wrong band). Age and sex are independent
+ * — one may be present without the other.
+ */
+export function extractAgeSex(rawText: string): { ageBand: string | null; sex: string | null } {
+  if (!rawText) return { ageBand: null, sex: null };
+
+  let ageNum: number | null = null;
+  let sexRaw: string | null = null;
+
+  const combined = AGE_SEX_COMBINED.exec(rawText);
+  if (combined) {
+    ageNum = parseAgeYears(combined[1]);
+    if (combined[2]) sexRaw = combined[2];
+  }
+  if (ageNum === null || sexRaw === null) {
+    const compact = AGE_SEX_COMPACT.exec(rawText);
+    if (compact) {
+      if (ageNum === null) ageNum = parseAgeYears(compact[1]);
+      if (sexRaw === null) sexRaw = compact[2];
+    }
+  }
+  if (ageNum === null) {
+    const a = AGE_LABEL.exec(rawText);
+    if (a) ageNum = parseAgeYears(a[1]);
+  }
+  if (sexRaw === null) {
+    const sx = SEX_LABEL.exec(rawText);
+    if (sx) sexRaw = sx[1];
+  }
+
+  return {
+    ageBand: ageNum === null ? null : ageToBand(ageNum),
+    sex: normalizeSexPrinted(sexRaw),
+  };
+}
+
 // --- Patient name extraction -------------------------------------------------
 //
 // Extract the patient's NAME from PDF report text, IN CODE (never by AI), so a

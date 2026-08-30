@@ -116,6 +116,8 @@ export function visionOf(rows: VisionExtraction["rows"], overrides: Partial<Visi
     reportDate: null,
     labName: null,
     patientName: null,
+    age: null,
+    sex: null,
     usage: { tokensIn: 900, tokensOut: 120, model: "gemini-flash" },
     ...overrides,
   };

@@ -34,6 +34,10 @@ export interface VisionExtraction {
   reportDate: string | null;
   labName: string | null;
   patientName: string | null;
+  /** Raw printed age (e.g. "46 years", "46") — banded in code, never stored exact. */
+  age: string | null;
+  /** Raw printed sex (e.g. "Male", "M") — normalised in code. */
+  sex: string | null;
   /** Token usage for cost accounting (Phase 3.6). Absent on a pure parse. */
   usage?: { tokensIn: number; tokensOut: number; model: string };
 }
@@ -67,7 +71,9 @@ Return ONLY a JSON object of this exact shape:
   ],
   "report_date": string|null,
   "lab_name": string|null,
-  "patient_name": string|null
+  "patient_name": string|null,
+  "age": string|null,
+  "sex": string|null
 }
 
 Rules:
@@ -78,6 +84,8 @@ Rules:
 - "report_date" is the sample-drawn/collection date if printed, else the report date, else null.
 - "lab_name" is the laboratory's business name, or null.
 - "patient_name" is the person the report is for, or null if not printed.
+- "age" is the patient's printed age exactly as printed (e.g. "46 years", "46 Y"), or null if not printed.
+- "sex" is the patient's printed sex/gender exactly as printed (e.g. "Male", "M", "Female"), or null if not printed.
 - NEVER say whether a value is high, low, normal or abnormal. NEVER add commentary, analysis, notes or interpretation of any kind. Output the JSON object and nothing else.`;
 
 /** Verdict / interpretation language that must never appear in a transcription. */
@@ -185,6 +193,8 @@ export function parseVisionResponse(text: string): VisionParseResult {
       reportDate: asStringOrNull(obj.report_date),
       labName: asStringOrNull(obj.lab_name),
       patientName: asStringOrNull(obj.patient_name),
+      age: asStringOrNull(obj.age),
+      sex: asStringOrNull(obj.sex),
     },
   };
 }

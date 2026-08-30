@@ -249,6 +249,77 @@ function extractLabName(rawText) {
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 }
+function isPlausibleAge(age) {
+  return Number.isFinite(age) && age >= 0 && age <= 120;
+}
+function ageToBand(age) {
+  if (!isPlausibleAge(age)) return null;
+  if (age < 18) return "under 18";
+  if (age <= 29) return "18-29";
+  if (age >= 80) return "80+";
+  const decade = Math.floor(age / 10) * 10;
+  return `${decade}-${decade + 9}`;
+}
+function bandMidpointAge(band) {
+  if (!band) return null;
+  if (band === "under 18") return 12;
+  if (band === "80+") return 85;
+  const m = band.match(/^(\d+)-(\d+)$/);
+  if (!m) return null;
+  return Math.round((Number(m[1]) + Number(m[2])) / 2);
+}
+function parseAgeYears(raw) {
+  if (!raw) return null;
+  const m = String(raw).match(/(\d{1,3})\s*(?:y(?:ears?|rs?)?)?\b/i);
+  if (!m) return null;
+  const age = Number(m[1]);
+  return isPlausibleAge(age) ? age : null;
+}
+function normalizeSexPrinted(raw) {
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  if (!s) return null;
+  const low = s.toLowerCase();
+  if (low === "m" || low === "male") return "Male";
+  if (low === "f" || low === "female") return "Female";
+  if (/^[a-z][a-z\s-]{0,19}$/i.test(s)) {
+    return s.replace(/\b([a-z])/g, (_, c) => c.toUpperCase());
+  }
+  return null;
+}
+var AGE_SEX_COMBINED = /\bage\s*[/&]\s*(?:sex|gender)\b\s*[:\-]?\s*(\d{1,3})\s*(?:y(?:ears?|rs?)?)?\s*[/,|]?\s*(male|female|m|f|other|[a-z]{3,20})?/i;
+var AGE_SEX_COMPACT = /\b(\d{1,3})\s*y(?:ears?|rs?)?\s*[/]\s*(male|female|m|f)\b/i;
+var AGE_LABEL = /\bage\b\s*[:\-]?\s*(\d{1,3})\s*(?:y(?:ears?|rs?)?)?\b/i;
+var SEX_LABEL = /\b(?:sex|gender)\b\s*[:\-]?\s*(male|female|m|f|other)\b/i;
+function extractAgeSex(rawText) {
+  if (!rawText) return { ageBand: null, sex: null };
+  let ageNum = null;
+  let sexRaw = null;
+  const combined = AGE_SEX_COMBINED.exec(rawText);
+  if (combined) {
+    ageNum = parseAgeYears(combined[1]);
+    if (combined[2]) sexRaw = combined[2];
+  }
+  if (ageNum === null || sexRaw === null) {
+    const compact = AGE_SEX_COMPACT.exec(rawText);
+    if (compact) {
+      if (ageNum === null) ageNum = parseAgeYears(compact[1]);
+      if (sexRaw === null) sexRaw = compact[2];
+    }
+  }
+  if (ageNum === null) {
+    const a = AGE_LABEL.exec(rawText);
+    if (a) ageNum = parseAgeYears(a[1]);
+  }
+  if (sexRaw === null) {
+    const sx = SEX_LABEL.exec(rawText);
+    if (sx) sexRaw = sx[1];
+  }
+  return {
+    ageBand: ageNum === null ? null : ageToBand(ageNum),
+    sex: normalizeSexPrinted(sexRaw)
+  };
+}
 var NAME_STOP = /\b(age|sex|gender|dob|d\.o\.b|date|ref(?:erence|erring|\.)?|reg|uhid|mrn|mr\.?\s*no|id\b|lab\b|sample|collected|reported|received|phone|mobile|contact|e-?mail|address|year|yrs|male|female|visit|bill|barcode|patient)\b/i;
 var HONORIFIC = /^\s*(mr|mrs|ms|miss|mast(?:er)?|dr|smt|shri|sri|kum|baby of|b\/o|w\/o|s\/o|d\/o|c\/o)\.?\s+/i;
 var NAME_SHAPE = /^[A-Za-zÀ-ɏऀ-ॿ][A-Za-z.'\-À-ɏऀ-ॿ\s]{1,47}$/;
@@ -590,7 +661,9 @@ Return ONLY a JSON object of this exact shape:
   ],
   "report_date": string|null,
   "lab_name": string|null,
-  "patient_name": string|null
+  "patient_name": string|null,
+  "age": string|null,
+  "sex": string|null
 }
 
 Rules:
@@ -601,6 +674,8 @@ Rules:
 - "report_date" is the sample-drawn/collection date if printed, else the report date, else null.
 - "lab_name" is the laboratory's business name, or null.
 - "patient_name" is the person the report is for, or null if not printed.
+- "age" is the patient's printed age exactly as printed (e.g. "46 years", "46 Y"), or null if not printed.
+- "sex" is the patient's printed sex/gender exactly as printed (e.g. "Male", "M", "Female"), or null if not printed.
 - NEVER say whether a value is high, low, normal or abnormal. NEVER add commentary, analysis, notes or interpretation of any kind. Output the JSON object and nothing else.`;
 var INTERPRETATION_RE = /\bthis (value |result )?is\b|\bis (high|low|elevated|raised|decreased|increased|normal|abnormal|deficient)\b|\b(above|below|within|outside|out of|beyond)\s+(the\s+)?(normal|reference|range)\b|\b(suggest|indicat|consistent with|points to|deficien|elevated|abnormal)/i;
 function stripFence(text) {
@@ -665,7 +740,9 @@ function parseVisionResponse(text) {
       rows,
       reportDate: asStringOrNull(obj.report_date),
       labName: asStringOrNull(obj.lab_name),
-      patientName: asStringOrNull(obj.patient_name)
+      patientName: asStringOrNull(obj.patient_name),
+      age: asStringOrNull(obj.age),
+      sex: asStringOrNull(obj.sex)
     }
   };
 }
@@ -1273,6 +1350,7 @@ var QUESTION_GROUP_ORDER = [
   "about_this_result",
   "what_to_do_next",
   "about_retesting",
+  "about_changes",
   "about_the_bigger_picture"
 ];
 
@@ -2151,13 +2229,19 @@ function orderFlaggedForSummary(params) {
     return a.i - b.i;
   }).map((x) => x.p);
 }
+function asBodyRoleSentence(s) {
+  const t = s.trim().replace(/\s+/g, " ").replace(/[.\s]+$/, "");
+  return t ? `${t}.` : "";
+}
 function buildSynthesisPartA(params) {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
   const named = ordered.slice(0, MAX_PART_A_SENTENCES);
-  const sentences = named.map(
-    (p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`
-  );
+  const sentences = named.map((p) => {
+    const role = p.bodyRole ? asBodyRoleSentence(p.bodyRole) : "";
+    const value = `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`;
+    return role ? `${value} ${role}` : value;
+  });
   const remaining = ordered.length - named.length;
   if (remaining > 0) {
     sentences.push(
@@ -2574,8 +2658,15 @@ function safeDecrypt(v) {
     return "";
   }
 }
-async function buildContext(supabase, report, referenceYear) {
-  const base = { reportType: report.report_type, referenceYear };
+async function buildContext(supabase, report, referenceYear, extracted) {
+  const refYear = referenceYear ?? (/* @__PURE__ */ new Date()).getFullYear();
+  const midAge = bandMidpointAge(extracted?.ageBand ?? null);
+  const base = {
+    reportType: report.report_type,
+    referenceYear,
+    yearOfBirth: midAge === null ? void 0 : refYear - midAge,
+    sex: extracted?.sex ?? void 0
+  };
   if (!report.member_id) return base;
   const { data: member } = await supabase.from("family_members").select("year_of_birth, sex, known_conditions").eq("id", report.member_id).maybeSingle();
   if (!member) return base;
@@ -2584,8 +2675,10 @@ async function buildContext(supabase, report, referenceYear) {
   );
   return {
     reportType: report.report_type,
-    yearOfBirth: member.year_of_birth ?? void 0,
-    sex: member.sex ?? void 0,
+    // Member data (exact year_of_birth) wins when present; else fall back to the
+    // report-extracted band midpoint.
+    yearOfBirth: member.year_of_birth ?? base.yearOfBirth,
+    sex: member.sex ?? base.sex,
     knownConditions: conditions,
     referenceYear
   };
@@ -2644,6 +2737,8 @@ async function runEdgePipeline(reportId, deps = {}) {
     let reportDate = null;
     let labName = null;
     let patientName = null;
+    let ageBand2 = null;
+    let sex = null;
     let inputKind = "pdf";
     let visionUsage;
     try {
@@ -2658,6 +2753,9 @@ async function runEdgePipeline(reportId, deps = {}) {
         reportDate = extractReportDate(extracted.rawText);
         labName = extractLabName(extracted.rawText);
         patientName = extractPatientName(extracted.rawText);
+        const as = extractAgeSex(extracted.rawText);
+        ageBand2 = as.ageBand;
+        sex = as.sex;
         await deleteIntake(file.path);
         const ocr = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
         rows = doExtract(ocr);
@@ -2671,6 +2769,9 @@ async function runEdgePipeline(reportId, deps = {}) {
         reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
         labName = extraction.labName;
         patientName = extraction.patientName;
+        const ageNum = parseAgeYears(extraction.age);
+        ageBand2 = ageNum === null ? null : ageToBand(ageNum);
+        sex = normalizeSexPrinted(extraction.sex);
         visionUsage = extraction.usage;
         rows = visionRowsToCandidates(extraction.rows);
       } else {
@@ -2695,7 +2796,7 @@ async function runEdgePipeline(reportId, deps = {}) {
     await setStatus("analyzing");
     let analysis;
     try {
-      const ctx = await buildContext(supabase, r, deps.referenceYear);
+      const ctx = await buildContext(supabase, r, deps.referenceYear, { ageBand: ageBand2, sex });
       analysis = await doAnalyze(matches, ctx, 1, region, {
         referenceYear: deps.referenceYear
       });
@@ -2723,6 +2824,9 @@ async function runEdgePipeline(reportId, deps = {}) {
       lab_name: labName,
       panel_summary: panelSummary,
       patient_name: patientName ? encrypt(patientName) : null,
+      // Phase 4 — the age BAND (never the exact age) + sex, or null when absent.
+      age_band: ageBand2,
+      sex,
       input_kind: inputKind,
       tokens_in: totalTokensIn,
       tokens_out: totalTokensOut,
