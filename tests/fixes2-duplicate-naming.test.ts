@@ -28,7 +28,7 @@ const params: EngineParam[] = [
   { canonical: "Hemoglobin", value: 11.4, unit: "g/dL", flag: "borderline_low", refLow: 12, refHigh: 15 },
   { canonical: "RBC", value: 3.5, unit: "million/µL", flag: "low", refLow: 3.8, refHigh: 4.8 },
 ];
-const prior = [{ label: "your previous report", params: [{ canonical: "Hemoglobin", value: 15.1, unit: "g/dL" }] }];
+const prior = [{ label: "my last report", params: [{ canonical: "Hemoglobin", value: 15.1, unit: "g/dL" }] }];
 
 describe("FIXES2 Phase 3 — the duplicate 'About retesting' (finding 6)", () => {
   it("the free set and the gated set never both emit an about_retesting group", () => {

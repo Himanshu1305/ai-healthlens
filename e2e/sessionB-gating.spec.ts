@@ -155,7 +155,9 @@ test.describe("sessionB gating — data always visible, interpretation gated, sa
       await expect(lock).toBeVisible();
       await expect(lock.getByTestId("upgrade-prompt")).toBeVisible();
       const body = await page.locator("body").innerText();
-      expect(body).not.toContain("has changed from 148 mg/dL to 135 mg/dL");
+      // FIXES3 finding 12: the comparison question no longer reads values back; its
+      // unique phrase is the interpretation, gated out of the DOM for a free user.
+      expect(body).not.toContain("Which of these changes matter");
       // No value/flag element ever sits inside a locked section.
       expect(await page.locator('[data-locked="true"] [data-numeric]').count()).toBe(0);
       expect(await page.locator('[data-locked="true"] [data-flag]').count()).toBe(0);
@@ -184,7 +186,12 @@ test.describe("sessionB gating — data always visible, interpretation gated, sa
       await expect(page.getByTestId("comparison-questions-lock")).toHaveCount(0);
       await expect(page.getByTestId("comparison-questions")).toBeVisible();
       const body = await page.locator("body").innerText();
-      expect(body).toContain("has changed from 148 mg/dL to 135 mg/dL");
+      // FIXES3 finding 12/11: the comparison question names the changed test
+      // (LDL Cholesterol) without reading values back, first person ("my last
+      // report"), and never the old "has changed from A to B" restatement.
+      expect(body).toContain("Which of these changes matter");
+      expect(body).toContain("LDL Cholesterol");
+      expect(body).not.toContain("has changed from 148 mg/dL to 135 mg/dL");
       // Pro still sees the critical safety message.
       await expect(page.getByTestId("urgent-callout")).toBeVisible();
       expect(errors, errors.join("\n")).toEqual([]);

@@ -119,32 +119,46 @@ export function generateComparisonQuestions(
   priorReports: PriorReport[],
 ): QuestionGroup[] {
   const byName = new Map(params.map((p) => [p.canonical, p]));
-  const changed: string[] = [];
+  const changedNames: string[] = [];
+  let when = "";
   for (const prior of priorReports) {
+    if (prior.label) when = prior.label;
     for (const pp of prior.params) {
       const cur = byName.get(pp.canonical);
       if (!cur) continue;
-      if (cur.value === pp.value) continue; // identical → no "changed" question
-      const when = prior.label ? ` since ${prior.label}` : "";
-      changed.push(
-        `My ${cur.canonical} has changed from ${fmt(pp.value, pp.unit)} to ${fmt(cur.value, cur.unit)}${when} — what would you suggest?`,
-      );
+      if (cur.value === pp.value) continue; // identical → nothing changed
+      if (!changedNames.includes(cur.canonical)) changedNames.push(cur.canonical);
     }
   }
-  if (changed.length === 0) return [];
+  if (changedNames.length === 0) return [];
+  // FINDING 12 — do NOT read every changed value back to the doctor ("My X has
+  // changed from A to B — what would you suggest?"): the doctor can see the
+  // numbers, so that is report-reading, not a question. Ask the thing the app
+  // CANNOT answer — which of the changes matter for THIS person, given their
+  // history — and name WHICH tests moved (not the values), as ONE question.
+  // Finding 11 — first person throughout ("my last report", not "your").
+  const suffix = when ? ` since ${when}` : "";
+  const named = changedNames.slice(0, 3).join(", ");
+  const overflow = changedNames.length > 3 ? ", among others" : "";
   // Finding 6: a DISTINCT bucket, so this gated cross-report set never renders a
   // second "About retesting" heading beside the free single-report questions.
-  return [{ group: "about_changes", questions: changed }];
+  return [
+    {
+      group: "about_changes",
+      questions: [
+        `A few of my results have moved${suffix} — ${named}${overflow}. Which of these changes matter for someone like me, and do any need attention now?`,
+      ],
+    },
+  ];
 }
 
 /**
  * Build grouped, ordered, report-derived questions. Ordered most-important-first
  * so if the user asks only two, they ask the right two.
  *
- * NOTE (Session B, Phase 3.3): passing `opts.priorReports` folds the gated,
- * cross-report "changed since your previous report" questions into the result.
- * Callers that must keep the FREE single-report set separate should call this
- * WITHOUT `priorReports` and use `generateComparisonQuestions` for the gated set.
+ * NOTE: the FREE single-report set never restates cross-report value changes
+ * (finding 12). Cross-report "what changed" is produced once, without reading
+ * values back, by `generateComparisonQuestions` (the gated set).
  */
 export function generateReportQuestions(
   params: EngineParam[],
@@ -201,20 +215,13 @@ export function generateReportQuestions(
     );
   }
 
-  // 4) Retest — general + trend questions naming the ACTUAL change.
+  // 4) Retest — a single, genuinely useful prompt when anything is flagged.
+  //    FINDING 12: the per-parameter "My X has changed from A to B — what would
+  //    you suggest?" questions are REMOVED here (they read a number the doctor
+  //    can already see). Cross-report change is handled once, without enumerating
+  //    values, by generateComparisonQuestions (the gated set).
   if (flagged.length > 0) {
     retest.push(`Which of my results should be repeated, and when?`);
-  }
-  for (const prior of opts.priorReports ?? []) {
-    for (const pp of prior.params) {
-      const cur = byName.get(pp.canonical);
-      if (!cur) continue;
-      if (cur.value === pp.value) continue; // identical → no "changed" question
-      const when = prior.label ? ` since ${prior.label}` : "";
-      retest.push(
-        `My ${cur.canonical} has changed from ${fmt(pp.value, pp.unit)} to ${fmt(cur.value, cur.unit)}${when} — what would you suggest?`,
-      );
-    }
   }
 
   // 5) Bigger picture — coverage (partial panels), informational not a recommendation.

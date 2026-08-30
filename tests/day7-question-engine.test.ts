@@ -1,6 +1,7 @@
 import { describe, it, expect } from "vitest";
 import {
   generateReportQuestions,
+  generateComparisonQuestions,
   type EngineParam,
   type PriorReport,
 } from "@/lib/questions/generate";
@@ -40,18 +41,34 @@ describe("day7 question engine — cross-parameter combinations (positive)", () 
   });
 });
 
-describe("day7 question engine — trend (positive/edge)", () => {
-  it("a prior report with a different value generates a trend question naming the change", () => {
+describe("day7 question engine — cross-report change (finding 12)", () => {
+  it("generateReportQuestions no longer reads changed VALUES back to the doctor", () => {
     const prior: PriorReport[] = [
-      { label: "your previous report", params: [{ canonical: "LDL Cholesterol", value: 118, unit: "mg/dL" }] },
+      { label: "my last report", params: [{ canonical: "LDL Cholesterol", value: 118, unit: "mg/dL" }] },
     ];
     const groups = generateReportQuestions(
       [P("LDL Cholesterol", 148, "mg/dL", "high", 0, 130)],
       { priorReports: prior },
     );
-    const q = flat(groups).find((x) => /changed from/.test(x));
-    expect(q).toContain("118 mg/dL");
-    expect(q).toContain("148 mg/dL");
+    // Finding 12: the value-restating "changed from A to B — what would you
+    // suggest?" is removed from the single-report set (report-reading).
+    expect(flat(groups).some((x) => /changed from/.test(x))).toBe(false);
+    expect(flat(groups).some((x) => /what would you suggest/i.test(x))).toBe(false);
+  });
+
+  it("generateComparisonQuestions names the changed test WITHOUT reading its values", () => {
+    const comp = generateComparisonQuestions(
+      [P("LDL Cholesterol", 148, "mg/dL", "high", 0, 130)],
+      [{ label: "my last report", params: [{ canonical: "LDL Cholesterol", value: 118, unit: "mg/dL" }] }],
+    );
+    const qs = comp.flatMap((g) => g.questions);
+    expect(qs).toHaveLength(1);
+    expect(qs[0]).toContain("LDL Cholesterol");
+    expect(qs[0]).not.toContain("118");
+    expect(qs[0]).not.toContain("148");
+    // Finding 11: first person — spoken by the patient.
+    expect(qs[0]).toContain("my last report");
+    expect(qs[0]).not.toContain("your previous report");
   });
 
   it("identical values across reports generate no 'changed' question", () => {

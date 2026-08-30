@@ -95,33 +95,35 @@ test.describe("PHASE 5 — tabs for the secondary sections", () => {
       const tabs = page.getByTestId("results-tabs");
       await expect(tabs.getByRole("tablist")).toBeVisible();
       const roleTabs = tabs.getByRole("tab");
-      await expect(roleTabs).toHaveCount(3);
+      // FIXES3 finding 10: the two doctor-facing tabs are merged, so there are
+      // now TWO secondary tabs — "For your doctor" (questions + PDF) and overall.
+      await expect(roleTabs).toHaveCount(2);
 
-      // Default: the first tab (questions) is selected; its panel is visible, the
-      // others are hidden.
-      await expect(page.getByTestId("tab-questions")).toHaveAttribute("aria-selected", "true");
-      await expect(page.getByTestId("tabpanel-questions")).toBeVisible();
-      await expect(page.getByTestId("tabpanel-doctor")).toBeHidden();
-
-      // Click the doctor tab → its panel becomes visible (the doctor PDF), the
-      // questions panel hides.
-      await page.getByTestId("tab-doctor").click();
+      // Default: the first tab (doctor) is selected; its panel is visible, the
+      // other is hidden. The doctor tab carries BOTH the questions and the PDF.
+      await expect(page.getByTestId("tab-doctor")).toHaveAttribute("aria-selected", "true");
       await expect(page.getByTestId("tabpanel-doctor")).toBeVisible();
-      await expect(page.getByTestId("tabpanel-questions")).toBeHidden();
-      // Unlimited user → the real download button (not a lock).
+      await expect(page.getByTestId("tabpanel-overall")).toBeHidden();
+      await expect(page.getByTestId("doctor-questions")).toBeVisible();
+      // Unlimited user → the real download button (not a lock), in the same tab.
       await expect(page.getByTestId("doctor-pdf-button")).toBeVisible();
+
+      // Click the overall tab → its panel becomes visible, the doctor panel hides.
+      await page.getByTestId("tab-overall").click();
+      await expect(page.getByTestId("tabpanel-overall")).toBeVisible();
+      await expect(page.getByTestId("tabpanel-doctor")).toBeHidden();
 
       // No tab contains a parameter card (parameters are never tabbed).
       expect(await tabs.getByTestId("parameter-card").count()).toBe(0);
 
       // Keyboard: focus the first tab, ArrowRight moves selection to the next.
-      await page.getByTestId("tab-questions").focus();
+      await page.getByTestId("tab-doctor").focus();
       await page.keyboard.press("ArrowRight");
       await expect(page.getByTestId("tab-overall")).toHaveAttribute("aria-selected", "true");
 
       // Tap targets ≥44px at mobile width.
       if (vp.width === 390) {
-        const box = await page.getByTestId("tab-questions").boundingBox();
+        const box = await page.getByTestId("tab-doctor").boundingBox();
         expect(box!.height).toBeGreaterThanOrEqual(44);
       }
 

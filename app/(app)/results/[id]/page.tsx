@@ -178,7 +178,9 @@ export default async function ResultsPage({
         .eq("report_id", prev[0].id);
       priorReports = [
         {
-          label: "your previous report",
+          // Finding 11 — the question is spoken by the PATIENT to their doctor,
+          // so it must read "my last report", never "your previous report".
+          label: "my last report",
           params: (prevParams ?? [])
             .map((r) => {
               const rr = r as unknown as {
@@ -574,37 +576,58 @@ export default async function ResultsPage({
           testId="results-tabs"
           tabs={[
             {
-              id: "questions",
-              label: t("tabQuestions"),
+              // FINDING 10 — "Questions for your doctor" and "For your doctor"
+              // were two near-identical tabs. Merged into ONE doctor-facing tab:
+              // the questions to bring, then the one-page PDF to download.
+              id: "doctor",
+              label: t("tabDoctor"),
               panel: (
-                <div className="space-y-8">
-                  {singleReportQuestions.length > 0 && (
-                    <QuestionGroups
-                      groups={singleReportQuestions}
-                      title={t("questionsTitle")}
-                      intro={t("questionsIntro")}
-                      testId="doctor-questions"
-                    />
-                  )}
-                  {comparisonQuestions.length > 0 && (
-                    <LockedSection
-                      locked={!entitlements.comparisonQuestions}
-                      heading={g("questionsHeading")}
-                      body={g("questionsBody")}
-                      benefits={[g("benefitTrends"), g("benefitPdf")]}
-                      ctaLabel={g("cta")}
-                      testId="comparison-questions-lock"
-                    >
+                <div className="space-y-10">
+                  <div className="space-y-8">
+                    {singleReportQuestions.length > 0 && (
                       <QuestionGroups
-                        groups={comparisonQuestions}
-                        title={g("questionsHeading")}
-                        intro={g("questionsBody")}
-                        testId="comparison-questions"
+                        groups={singleReportQuestions}
+                        title={t("questionsTitle")}
+                        intro={t("questionsIntro")}
+                        testId="doctor-questions"
                       />
+                    )}
+                    {comparisonQuestions.length > 0 && (
+                      <LockedSection
+                        locked={!entitlements.comparisonQuestions}
+                        heading={g("questionsHeading")}
+                        body={g("questionsBody")}
+                        benefits={[g("benefitTrends"), g("benefitPdf")]}
+                        ctaLabel={g("cta")}
+                        testId="comparison-questions-lock"
+                      >
+                        <QuestionGroups
+                          groups={comparisonQuestions}
+                          title={g("questionsHeading")}
+                          intro={g("questionsBody")}
+                          testId="comparison-questions"
+                        />
+                      </LockedSection>
+                    )}
+                    {singleReportQuestions.length === 0 && comparisonQuestions.length === 0 && (
+                      <p className="text-muted">{t("tabQuestionsEmpty")}</p>
+                    )}
+                  </div>
+
+                  {user ? (
+                    <LockedSection
+                      locked={!entitlements.doctorVisitPdf}
+                      heading={g("pdfHeading")}
+                      body={g("pdfBody")}
+                      benefits={[g("benefitPdf"), g("benefitTrends")]}
+                      ctaLabel={g("cta")}
+                      placeholderLines={2}
+                      testId="doctor-pdf-lock"
+                    >
+                      <DoctorSummaryButton reportId={id} />
                     </LockedSection>
-                  )}
-                  {singleReportQuestions.length === 0 && comparisonQuestions.length === 0 && (
-                    <p className="text-muted">{t("tabQuestionsEmpty")}</p>
+                  ) : (
+                    <p className="text-muted">{t("tabDoctorSignedOut")}</p>
                   )}
                 </div>
               ),
@@ -663,25 +686,6 @@ export default async function ResultsPage({
                     </Link>
                   )}
                 </div>
-              ),
-            },
-            {
-              id: "doctor",
-              label: t("tabDoctor"),
-              panel: user ? (
-                <LockedSection
-                  locked={!entitlements.doctorVisitPdf}
-                  heading={g("pdfHeading")}
-                  body={g("pdfBody")}
-                  benefits={[g("benefitPdf"), g("benefitTrends")]}
-                  ctaLabel={g("cta")}
-                  placeholderLines={2}
-                  testId="doctor-pdf-lock"
-                >
-                  <DoctorSummaryButton reportId={id} />
-                </LockedSection>
-              ) : (
-                <p className="text-muted">{t("tabDoctorSignedOut")}</p>
               ),
             },
           ]}

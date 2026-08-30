@@ -174,11 +174,14 @@ for (const vp of [
       //    "Changes since your last report" group, so the duplicate is gone.
       //    (The Disclosure renders its title in both a mobile button and a desktop
       //    heading, so raw text would count 2; the SECTION is the honest unit.)
-      await page.getByTestId("tab-questions").click();
+      //    FIXES3 finding 10: questions + the doctor PDF now live in ONE
+      //    "For your doctor" tab (tab-doctor).
+      await page.getByTestId("tab-doctor").click();
       await expect(page.getByTestId("qgroup-about_retesting")).toHaveCount(1);
       await expect(page.getByText("Changes since your last report").first()).toBeVisible();
 
-      // 8) The doctor sheet downloads (a REAL download event, non-empty file).
+      // 8) The doctor sheet downloads (a REAL download event, non-empty file) —
+      //    same merged "For your doctor" tab.
       await page.getByTestId("tab-doctor").click();
       const dlPromise = page.waitForEvent("download");
       await page.getByTestId("doctor-pdf-button").click();

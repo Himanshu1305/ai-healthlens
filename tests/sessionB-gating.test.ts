@@ -22,7 +22,7 @@ const CUR: EngineParam[] = [
 ];
 const PRIOR = [
   {
-    label: "your previous report",
+    label: "my last report",
     params: [
       { canonical: "LDL Cholesterol", value: 130, unit: "mg/dL" },
       { canonical: "Hemoglobin", value: 14, unit: "g/dL" }, // unchanged → no question
@@ -48,12 +48,19 @@ describe("gating entitlements", () => {
 });
 
 describe("questions: single-report (free) vs comparison-derived (gated)", () => {
-  it("comparison questions contain ONLY cross-report change questions", () => {
+  it("comparison questions name changed tests WITHOUT reading values back (finding 12)", () => {
     const comp = generateComparisonQuestions(CUR, PRIOR);
     expect(comp.length).toBe(1);
     const qs = comp[0].questions;
-    expect(qs.length).toBe(1); // LDL changed; Hemoglobin unchanged → excluded
-    expect(qs[0]).toContain("has changed from 130 mg/dL to 148 mg/dL");
+    expect(qs.length).toBe(1); // one lean question, not one-per-changed-value
+    // Names the changed test (LDL), excludes the unchanged one (Hemoglobin),
+    // reads NO values back, and is first person (finding 11).
+    expect(qs[0]).toContain("LDL Cholesterol");
+    expect(qs[0]).not.toContain("Hemoglobin");
+    expect(qs[0]).not.toContain("130");
+    expect(qs[0]).not.toContain("148");
+    expect(qs[0]).not.toContain("what would you suggest");
+    expect(qs[0]).toContain("my last report");
   });
 
   it("single-report questions never include a cross-report 'changed from' question", () => {
