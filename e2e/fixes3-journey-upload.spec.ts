@@ -88,8 +88,14 @@ for (const vp of [
     }
 
     async function expectSignedIn(page: Page) {
-      await expect(page.getByTestId("nav-account").or(page.getByTestId("nav-hamburger"))).toBeVisible();
       await expect(page.getByTestId("nav-signin")).toHaveCount(0);
+      const account = page.getByTestId("nav-account");
+      await expect(account).toHaveCount(1);
+      if (await account.isVisible()) {
+        await expect(account).toBeVisible();
+      } else {
+        await expect(page.getByTestId("nav-hamburger")).toBeVisible();
+      }
     }
 
     test("PDF + image upload complete; an unreadable upload fails calmly and is hidden", async ({ page }) => {

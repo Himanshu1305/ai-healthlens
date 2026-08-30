@@ -81,10 +81,21 @@ async function signIn(page: Page, email: string) {
   await expect(page).toHaveURL(/\/dashboard/);
 }
 
-/** Signed-in header: the account menu is shown, the "Sign in" link is NOT. */
+/**
+ * Signed-in header (finding 1): no "Sign in" link anywhere, and the signed-in
+ * affordance is present + visible. Desktop shows the account menu; mobile hides
+ * it behind the (visible) hamburger — so nav-account is ATTACHED at both (proving
+ * AuthNav resolved to signed-in) and the visible element is asserted per viewport.
+ */
 async function expectSignedInHeader(page: Page) {
-  await expect(page.getByTestId("nav-account").or(page.getByTestId("nav-hamburger"))).toBeVisible();
   await expect(page.getByTestId("nav-signin")).toHaveCount(0);
+  const account = page.getByTestId("nav-account");
+  await expect(account).toHaveCount(1); // waits out the loading placeholder
+  if (await account.isVisible()) {
+    await expect(account).toBeVisible();
+  } else {
+    await expect(page.getByTestId("nav-hamburger")).toBeVisible();
+  }
 }
 
 async function expandAll(page: Page) {

@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { decideCallbackRedirect } from "@/lib/auth/callback";
+import { stampAuthFlag } from "@/lib/auth/auth-cookie-server";
 
 async function profileExistsFor(
   supabase: SupabaseClient,
@@ -115,6 +116,10 @@ export async function GET(request: NextRequest) {
   if (exchangeOk && userId && !profileExists && userEmail) {
     fireWelcomeEmail(origin, userEmail, userName);
   }
+
+  // A successful exchange established a session — stamp the readable signed-in
+  // flag so the header is correct immediately (finding 1).
+  if (exchangeOk && userId) await stampAuthFlag(true);
 
   return NextResponse.redirect(new URL(target, origin));
 }

@@ -70,8 +70,14 @@ for (const vp of [
 
       // Finding 1 applies to free users too — the header shows signed-in.
       await signIn(page);
-      await expect(page.getByTestId("nav-account").or(page.getByTestId("nav-hamburger"))).toBeVisible();
       await expect(page.getByTestId("nav-signin")).toHaveCount(0);
+      const account = page.getByTestId("nav-account");
+      await expect(account).toHaveCount(1);
+      if (await account.isVisible()) {
+        await expect(account).toBeVisible();
+      } else {
+        await expect(page.getByTestId("nav-hamburger")).toBeVisible();
+      }
 
       // Upload report 1 by clicking through /upload — processing, NEVER an error.
       await page.getByRole("link", { name: /analyse|analyze|upload|add (another )?report/i }).first().click();
