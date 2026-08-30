@@ -283,12 +283,18 @@ export default async function ResultsPage({
   // Phase 4 — triage by ATTENTION. Critical first (ungated, un-collapsed),
   // out-of-range expanded, within-range collapsed by panel, uncomparable in its
   // own honest group. The panel label comes from content (unmatched → "Other").
-  const triage = triageParams(ordered, (canonical) => {
-    const pg = getParameterPageByCanonical(canonical);
-    return pg
-      ? { key: pg.panel, label: PANEL_BY_KEY[pg.panel].name }
-      : { key: "other", label: "Other results" };
-  });
+  const triage = triageParams(
+    ordered,
+    (canonical) => {
+      const pg = getParameterPageByCanonical(canonical);
+      return pg
+        ? { key: pg.panel, label: PANEL_BY_KEY[pg.panel].name }
+        : { key: "other", label: "Other results" };
+    },
+    // Part B — a tumour marker is never collapsed (11.1): pulled into its own
+    // always-expanded section so its C1 framing shows even when it is in range.
+    (canonical) => getParameterPageByCanonical(canonical)?.isTumourMarker === true,
+  );
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
@@ -450,6 +456,32 @@ export default async function ResultsPage({
             {triage.attention.map((p, i) => (
               <SectionErrorBoundary
                 key={`att-${p.canonical}-${i}`}
+                reportId={id}
+                label={`parameter:${p.canonical}`}
+                message={sectionErrorParameter}
+                testId="parameter-card-error"
+              >
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+              </SectionErrorBoundary>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {/* TUMOUR MARKERS — always expanded, never collapsed (Part B, 11.1), even in
+          range, because an in-range marker is exactly the result a reader most
+          wants context on. Each card carries the calm C4 banner + the C1 framing
+          (per-card, 11.3). A critical marker is NOT here — it renders in the
+          critical section above, urgent message first (C5). */}
+      {triage.markers.length > 0 && (
+        <section data-testid="markers-section" className="mt-8">
+          <h2 className="mb-block font-serif text-xl font-semibold text-ink">
+            {t("markersHeading")}
+          </h2>
+          <div className="space-y-block" data-testid="marker-cards">
+            {triage.markers.map((p, i) => (
+              <SectionErrorBoundary
+                key={`mk-${p.canonical}-${i}`}
                 reportId={id}
                 label={`parameter:${p.canonical}`}
                 message={sectionErrorParameter}

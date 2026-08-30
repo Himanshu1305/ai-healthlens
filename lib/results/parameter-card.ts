@@ -44,6 +44,10 @@ export interface CardModel {
   rangeContextNote?: string;
   /** "Learn about X" link — every matched parameter with a page; supplementary. */
   learnUrl: string | null;
+  /** Part B — a tumour marker: render the C4 banner + the C1 framing per-card. */
+  isTumourMarker: boolean;
+  /** C1 — what the marker cannot tell you, shown on the card for a tumour marker. */
+  cannotTellYou?: string;
 }
 
 export function buildCardModel(p: DisplayParam, a: AnalysisParam | undefined): CardModel {
@@ -67,5 +71,7 @@ export function buildCardModel(p: DisplayParam, a: AnalysisParam | undefined): C
     direction: enrich ? page?.direction : undefined,
     rangeContextNote: page?.rangeContext?.note,
     learnUrl: page ? getParameterPageUrl(p.canonical) : null,
+    isTumourMarker: page?.isTumourMarker === true,
+    cannotTellYou: page?.cannotTellYou,
   };
 }

@@ -3,6 +3,7 @@ import { HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
+import { TumourMarkerBanner } from "@/components/TumourMarkerBanner";
 import { ValueLine } from "@/components/ValueLine";
 import { statusTone, type Tone } from "@/lib/results/summary";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
@@ -69,6 +70,22 @@ export async function ParameterCard({
       data-flag={p.flag}
       className={`flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
     >
+      {/* Part B — a tumour marker leads with the calm C4 banner and the C1 framing
+          (what it cannot tell you), PER CARD, so a reader scanning cards never has
+          to have read a page-level banner. Calm tone, never red. For a CRITICAL
+          tumour marker this sits ALONGSIDE the urgent message (rendered first in
+          the critical section), never instead of it (C5). */}
+      {m.isTumourMarker && (
+        <div className="flex flex-col gap-2" data-testid="card-tumour-lead">
+          <TumourMarkerBanner />
+          {m.cannotTellYou && (
+            <p data-testid="card-cannot-tell-you" className="text-sm text-ink/80">
+              {m.cannotTellYou}
+            </p>
+          )}
+        </div>
+      )}
+
       {/* Row 1 — name + value */}
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="font-medium text-ink">{p.canonical}</h3>
