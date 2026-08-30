@@ -1195,6 +1195,60 @@ _Redesign session — results page built from the reader's perspective (2026-08-
      founder's "missing name" is a genuinely-null `patient_name` (never extracted),
      rendered as nothing, never "null"/"Unknown".
 
+_FIXES2 session — results/comparison fixes, age/sex, tumour markers (2026-08-30):_
+
+136. **VALUE BEFORE EXPLANATION EVERYWHERE (findings 1, 5).** The reader needs the
+     anchor first (what am I looking at, what is the number), then the elaboration.
+     `synthesis.ts` Part A now emits the value sentence before the cited body-role;
+     `compare/summary.ts` emits the from→to movement before the role;
+     `CompareTable` moved the one-liner OUT of the sticky parameter `<th>` into a
+     full-width row BELOW the value row. Reverses decision 132's lead-with-role.
+137. **RANGES IN THE COMPARISON ARE PER-LAB-AWARE (finding 2).** `compare/build.ts`
+     decides `rangeMode`: `column` (one Reference-range column) only when every
+     report shares one IDENTIFIED lab AND the printed bounds are identical;
+     otherwise `per-cell` (the range under each value). **A null lab_name on ANY
+     report → per-cell** (the honest default — we cannot assert a shared range when
+     we do not know where a report came from). Even within one lab, a row whose
+     bounds differ falls back to per-cell (`rangeVaries`). Chose plain text over a
+     per-cell ValueLine (a 3-col grid at 390px can't fit number lines legibly).
+138. **`about_changes` — a DISTINCT question bucket (finding 6).** The two "About
+     retesting" sections were the free single-report set AND the gated cross-report
+     set both emitting `about_retesting`. The cross-report set now uses
+     `about_changes` ("Changes since your last report"). New `QuestionGroupKey`.
+139. **FEWER, GENUINELY USEFUL DOCTOR QUESTIONS (finding 7).** Removed the
+     explanatory "…what does that mean for me specifically?" questions (they asked
+     the app to re-explain a value it already explains). Cap 12 → 6. Added
+     SEX-SPECIFIC cited questions ONLY where a body publishes a sex threshold
+     (Hemoglobin [WHO], HDL [NCEP ATP III]); absent sex → skipped, never implied.
+140. **AGE BAND + SEX FROM THE REPORT, NEVER COLLECTED, NEVER EXACT (finding 8).**
+     `report-meta.ts` `extractAgeSex` (PDF) + the vision prompt (image) read age +
+     sex from the report. The exact age is converted to a coarse BAND at extraction
+     and DISCARDED; only the band + sex are stored (migration 0023, nullable). They
+     reach the AI via the FROZEN pii-strip allowlist, fed a BAND-MIDPOINT year of
+     birth (never the exact age), which the allowlist re-bands. Absent → null, never
+     inferred. `verify:pii` 22/22 + canary and frozen-parity stay green (the frozen
+     files were not touched). A linked family member still takes precedence.
+141. **LAB NAME REJECTS PACKAGE NAMES (finding 9).** `report-meta.ts` rejects
+     package/panel language (Wellness, Package, Profile, Checkup, Panel, Health
+     Plan, …) on the cleaned candidate and uses accreditation-marker (NABL/CAP/…)
+     proximity + lab keywords as signals. `sanitizeLabName` applies the same
+     rejection to the VISION path — the actual source of the "MDx Joints & Bones
+     Wellness" bug (the PDF heuristic already returned null). Returns null over a
+     wrong name because Phase 2's shared-range decision depends on lab identity.
+142. **TUMOUR MARKER CATEGORY STANDARD (permanent).** C1 lead with what it cannot
+     tell you (cited, first); C2 benign causes before serious, each cited with a
+     document title; C3 trends over one value; C4 the calm banner
+     (`TumourMarkerBanner`, info icon, NEVER red); C5 a critical marker's urgent
+     message is unsoftened and first; C6 age/sex only where citable; no value band
+     unless a named source publishes one, else the honest no-band fallback. Enforced
+     by `verify-content.ts::scanTumourMarkers`. On the results page a `markers`
+     triage bucket renders every non-critical marker EXPANDED, never collapsed
+     (11.1) — an in-range marker is exactly the result a reader most wants context
+     on. Published: PSA, Free PSA, Free-to-Total PSA Ratio, CA-125. Held back
+     (staging): Beta-hCG (pregnancy-dominant), Thyroglobulin, and the GI/breast/
+     haem/thyroid/other markers not yet authored to the cited standard — see
+     `FIXES2_REPORT.md`. Publishing 4 well beats shipping many weak pages.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1615,6 +1669,28 @@ _Redesign session — results page built from the reader's perspective (2026-08-
     X works and it doesn't," prefer removing the silent external dependency over
     documenting a config step you can't verify.
 
+59. **A NEW APP COLUMN MUST REACH THE DB BEFORE THE CODE SELECTS IT (2026-08-30).**
+    The results page + doctor route began selecting `reports.age_band, sex`, but
+    migration 0023 was not yet applied to the prod project the e2e runs against — so
+    the PostgREST select errored, the report query returned null, and every
+    results/compare DB-backed spec timed out. Apply the additive migration to the
+    live project BEFORE (or with) the code that reads the new column. Symptom: a
+    batch of previously-green DB specs all fail at once with load timeouts.
+60. **A RESPONSIVE COMPONENT CAN RENDER ITS TEXT TWICE (2026-08-30).** `Disclosure`
+    renders its title in a mobile `<button>` (`sm:hidden`) AND a desktop `<Heading>`
+    (`hidden sm:block`), so `getByText('About retesting')` counts 2 even though only
+    one is visible. Count the SECTION (`getByTestId('qgroup-…')`) for an "exactly
+    one" check, not the raw text. Corollary to lesson #55: also scope "expand every
+    group" loops to CONTENT toggles by testid — the nav "Learn" dropdown is
+    `aria-expanded=false` and an unscoped `[aria-expanded="false"]` click loops.
+61. **A COMMITTED SEO ARTEFACT IS THE STAGING BUILD; PRODUCTION IS GENERATED AT
+    DEPLOY (2026-08-30).** `public/llms.txt` + `public/search-index.json` are
+    committed in STAGING mode (they list every page, staging included) because
+    `phase7-seo` asserts every PARAMETER_PAGES slug appears. `cf:build` regenerates
+    them in production (staging pages dropped) for the deployed artefact, and the
+    deploy restores the committed staging copy afterwards (`git checkout`). Do NOT
+    commit a production-gated llms.txt — it drops staging pages and fails the test.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -1722,6 +1798,26 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **FIXES2 session (results/comparison fixes + age/sex + tumour markers): BUILT &
+  DEPLOYED (2026-08-30).** Decisions 136–142, lessons 59–61; full write-up in
+  `FIXES2_REPORT.md`. PART A: all nine founder findings fixed (value-before-
+  explanation, per-lab-aware comparison ranges, one "About retesting", "For your
+  doctor" PDF rename, fewer/cited questions, age-band+sex extraction, package-name
+  lab rejection). PART B: tumour marker infrastructure (type, banner, verifier,
+  results integration, gating) + **4 markers published** (PSA, Free PSA, Free-to-
+  Total PSA Ratio, CA-125). Migration 0023 applied to prod. **Pending / accepted:**
+  1. **The remaining ~18 tumour markers are held back (staging), not authored to
+     the cited standard this session.** The infrastructure is complete; each is a
+     content-only addition to `content/parameters/facts/tumour-markers.json`. A
+     dedicated "tumour" panel/pillar is recommended before publishing the GI/breast/
+     haematological markers so they don't sit under an unrelated panel pillar.
+     Beta-hCG is held deliberately (pregnancy-dominant); Thyroglobulin was
+     pre-existing staging and not rewritten.
+  2. **THE REAL GATE is the founder loading their OWN authenticated report** on a
+     cold load, and the LIVE Edge Function completing a real upload (Gemini) — the
+     automated specs seed shapes and prove the UI, but cannot load the founder's
+     own report or run live Gemini.
 
 - **Redesign session (results page built from the reader's perspective): BUILT &
   DEPLOYED (2026-08-30).** Decisions 128–135, lessons 55–58; full write-up in
