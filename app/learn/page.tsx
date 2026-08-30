@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Plain-language guides to understanding your lab results — cholesterol, thyroid, Vitamin D, and how to read a blood test report.",
     alternates: { canonical: `${base}/learn` },
-    openGraph: { images: [`${base}/og-default.svg`] },
+    openGraph: { images: [`${base}/og-default.png`] },
   };
 }
 

@@ -53,7 +53,7 @@ export async function generateMetadata({
     title: `${label} pregnancy blood tests | ${brand.name}`,
     description: trimesterMetaDescription(tri),
     alternates: { canonical: url },
-    openGraph: { images: [`${baseUrl()}/og-default.svg`] },
+    openGraph: { images: [`${baseUrl()}/og-default.png`] },
   };
 }
 

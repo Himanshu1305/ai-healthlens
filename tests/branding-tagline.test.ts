@@ -68,7 +68,8 @@ describe("branding tagline — negative (critical)", () => {
   });
 
   it("no meta description exceeds 155 chars (homepage/layout description)", () => {
-    const m = layout.match(/description:\s*\n?\s*"([^"]+)"/);
+    // The layout description flows from the OG_DESCRIPTION constant.
+    const m = layout.match(/OG_DESCRIPTION\s*=\s*\n?\s*"([^"]+)"/);
     expect(m, "layout metadata description found").not.toBeNull();
     expect((m![1]).length).toBeLessThanOrEqual(155);
   });

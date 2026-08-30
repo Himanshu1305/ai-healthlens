@@ -16,7 +16,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: `${t("metaTitle")} | ${brand.name}`,
       description: t("metaDescription", { brand: brand.name }),
       url: `${base}/how-it-works`,
-      images: [`${base}/og-default.svg`],
+      images: [`${base}/og-default.png`],
     },
   };
 }

@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: GLOSSARY_PAGE.h1,
       description: GLOSSARY_PAGE.metaDescription,
       url: `${base}/glossary`,
-      images: [`${base}/og-default.svg`],
+      images: [`${base}/og-default.png`],
     },
   };
 }

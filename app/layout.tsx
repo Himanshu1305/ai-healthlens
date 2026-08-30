@@ -21,16 +21,37 @@ const sourceSans = Source_Sans_3({
   display: "swap",
 });
 
+const OG_DESCRIPTION =
+  "Understand your lab results, track your health over time, and prepare better questions for your doctor.";
+const OG_IMAGE = `${brand.deployedUrl}/og-default.png`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(brand.deployedUrl),
   title: brand.name,
-  description:
-    "Understand your lab results, track your health over time, and prepare better questions for your doctor.",
+  description: OG_DESCRIPTION,
   // Next picks up app/favicon.ico automatically; the apple-touch icon must be
   // declared explicitly so iOS home-screen bookmarks use the mark, not a
   // screenshot. No competing icon declaration exists elsewhere.
   icons: {
     icon: "/favicon.ico",
     apple: "/apple-touch-icon.png",
+  },
+  // Default share card for the homepage and any page that doesn't set its own.
+  // The referenced file is the PNG (several platforms don't render SVG), at an
+  // ABSOLUTE URL — a relative OG path produces no preview at all.
+  openGraph: {
+    type: "website",
+    siteName: brand.name,
+    title: brand.name,
+    description: OG_DESCRIPTION,
+    url: brand.deployedUrl,
+    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: brand.name }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brand.name,
+    description: OG_DESCRIPTION,
+    images: [OG_IMAGE],
   },
 };
 

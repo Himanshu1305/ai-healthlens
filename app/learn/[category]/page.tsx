@@ -23,7 +23,7 @@ export async function generateMetadata({
     title: `${cat.title} | ${brand.name}`,
     description: cat.description,
     alternates: { canonical: `${base}/learn/${category}` },
-    openGraph: { images: [`${base}/og-default.svg`] },
+    openGraph: { images: [`${base}/og-default.png`] },
   };
 }
 

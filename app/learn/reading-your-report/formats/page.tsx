@@ -29,7 +29,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: p.title,
       description: p.metaDescription,
       url,
-      images: [`${baseUrl()}/og-default.svg`],
+      images: [`${baseUrl()}/og-default.png`],
     },
   };
 }

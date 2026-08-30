@@ -34,7 +34,7 @@ export async function generateMetadata({
       title: article.title,
       description: article.description,
       url,
-      images: [`${base}/og-default.svg`],
+      images: [`${base}/og-default.png`],
       type: "article",
     },
   };

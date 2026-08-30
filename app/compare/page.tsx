@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
       title: COMPARE_PAGE.h1,
       description: COMPARE_PAGE.metaDescription,
       url: `${base}/compare`,
-      images: [`${base}/og-default.svg`],
+      images: [`${base}/og-default.png`],
     },
   };
 }

@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: `${t("pillarTitle")} | ${brand.name}`,
     description: PREGNANCY_PILLAR_META,
     alternates: { canonical: `${base}/pregnancy` },
-    openGraph: { images: [`${base}/og-default.svg`] },
+    openGraph: { images: [`${base}/og-default.png`] },
   };
 }
 

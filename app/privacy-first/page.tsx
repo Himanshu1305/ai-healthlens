@@ -33,7 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
       description:
         "Exactly what happens to your lab report when you upload it, and why this differs from pasting it into ChatGPT.",
       url: `${base}/privacy-first`,
-      images: [`${base}/og-default.svg`],
+      images: [`${base}/og-default.png`],
     },
   };
 }

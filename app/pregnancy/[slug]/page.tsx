@@ -50,7 +50,7 @@ export async function generateMetadata({
       title: test.title,
       description: test.metaDescription,
       url,
-      images: [`${baseUrl()}/og-default.svg`],
+      images: [`${baseUrl()}/og-default.png`],
     },
   };
 }

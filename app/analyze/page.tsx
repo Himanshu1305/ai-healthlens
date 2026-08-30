@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Analyse your blood test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
     alternates: { canonical: url },
-    openGraph: { images: [`${baseUrl()}/og-default.svg`] },
+    openGraph: { images: [`${baseUrl()}/og-default.png`] },
   };
 }
 

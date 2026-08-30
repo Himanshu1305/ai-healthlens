@@ -40,7 +40,7 @@ export async function generateMetadata({
       title: pillar.def.name,
       description: pillar.metaDescription,
       url,
-      images: [`${baseUrl()}/og-default.svg`],
+      images: [`${baseUrl()}/og-default.png`],
     },
   };
 }

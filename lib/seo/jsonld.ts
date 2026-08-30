@@ -24,7 +24,7 @@ export function organizationNode() {
     "@type": "Organization",
     name: brand.name,
     url: base,
-    logo: { "@type": "ImageObject", url: `${base}/og-default.svg` },
+    logo: { "@type": "ImageObject", url: `${base}/og-default.png` },
   };
 }
 

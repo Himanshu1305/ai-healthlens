@@ -42,7 +42,7 @@ export async function generateMetadata({
       title: f.title,
       description: f.metaDescription,
       url,
-      images: [`${baseUrl()}/og-default.svg`],
+      images: [`${baseUrl()}/og-default.png`],
     },
   };
 }

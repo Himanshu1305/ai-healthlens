@@ -20,7 +20,7 @@ export async function generateMetadata(): Promise<Metadata> {
     description:
       "Plain-language explanations for 150+ lab values — grouped by panel, with normal ranges, what high and low mean, and named citations.",
     alternates: { canonical: `${base}/parameters` },
-    openGraph: { images: [`${base}/og-default.svg`] },
+    openGraph: { images: [`${base}/og-default.png`] },
   };
 }
 
