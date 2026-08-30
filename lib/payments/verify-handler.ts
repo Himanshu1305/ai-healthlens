@@ -65,6 +65,8 @@ export interface DeliverCtx {
   currency: string;
   taxMode: TaxMode;
   fxFallback: boolean;
+  /** True for a recurring renewal charge; false for a first/checkout payment. */
+  isRenewal: boolean;
 }
 
 export interface VerifyDeps {
@@ -228,6 +230,8 @@ export async function handleVerifyPayment(
         currency,
         taxMode,
         fxFallback: !!fx?.isFallback,
+        // The verify route is the checkout callback — always a first payment.
+        isRenewal: false,
       });
     } catch (err) {
       console.error("[payments/verify] invoice delivery failed (non-fatal):", (err as Error)?.message);

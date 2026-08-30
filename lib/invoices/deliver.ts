@@ -12,16 +12,11 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { DeliverCtx } from "@/lib/payments/verify-handler";
 import { renderInvoicePdf, invoiceFilename } from "@/lib/invoices/render";
 import type { InvoiceRow } from "@/lib/invoices/template";
-import { render as renderPaymentEmail } from "@/lib/email/templates/payment-confirmation";
+import { render as renderProWelcome } from "@/lib/email/templates/pro-welcome";
+import { render as renderRenewal } from "@/lib/email/templates/subscription-renewal";
 import { send } from "@/lib/email/send";
 import { brand } from "@/lib/brand";
-import { formatMinor, type Currency } from "@/lib/pricing";
 import { decryptName } from "@/lib/profile/name";
-
-function fmtDate(iso: string): string {
-  const p = iso.slice(0, 10).split("-");
-  return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
-}
 
 export async function deliverPaymentInvoice(
   service: SupabaseClient,
@@ -40,25 +35,38 @@ export async function deliverPaymentInvoice(
   const inv = invoice as unknown as InvoiceRow;
   const rendered = await renderInvoicePdf(inv);
 
+  const name = decryptName(profile?.display_name as string | null | undefined);
+  // First payment → Pro welcome (features + invoice). Renewal → the shorter
+  // renewal email (invoice only, no feature re-sell). `isRenewal` is set by the
+  // caller: the verify route (checkout) is always a first payment; the webhook
+  // subscription.charged path is a recurring renewal (the first cycle arrives
+  // there already_processed, so it never double-sends).
   const productLabel =
     ctx.product === "lifetime" ? "ReadMyReport Founding Lifetime" : "ReadMyReport Pro";
-  const email = renderPaymentEmail({
-    brand: brand.name,
-    appUrl: brand.deployedUrl,
-    name: decryptName(profile?.display_name as string | null | undefined),
-    email: to,
-    productLabel,
-    amountLabel: formatMinor((ctx.currency === "INR" ? "INR" : "USD") as Currency, ctx.amount),
-    dateLabel: fmtDate(inv.created_at),
-    invoiceNo: ctx.invoiceNo,
-    invoiceFollows: !rendered.ok,
-  });
+  const email = ctx.isRenewal
+    ? renderRenewal({
+        brand: brand.name,
+        appUrl: brand.deployedUrl,
+        name,
+        email: to,
+        invoiceNo: ctx.invoiceNo,
+        invoiceFollows: !rendered.ok,
+      })
+    : renderProWelcome({
+        brand: brand.name,
+        appUrl: brand.deployedUrl,
+        name,
+        email: to,
+        productLabel,
+        invoiceNo: ctx.invoiceNo,
+        invoiceFollows: !rendered.ok,
+      });
 
   await send({
     to,
     subject: email.subject,
     html: email.html,
-    template: "payment-confirmation",
+    template: ctx.isRenewal ? "subscription-renewal" : "pro-welcome",
     attachments: rendered.ok
       ? [{ filename: invoiceFilename(ctx.invoiceNo), content: rendered.bytes }]
       : undefined,

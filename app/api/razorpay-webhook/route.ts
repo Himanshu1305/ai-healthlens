@@ -48,6 +48,9 @@ export async function POST(request: NextRequest) {
           currency: payload.currency as string,
           taxMode: payload.tax_mode as never,
           fxFallback: false,
+          // subscription.charged / reconcile → a recurring renewal. (The first
+          // cycle arrives here already_processed and never reaches deliver.)
+          isRenewal: true,
         });
       } catch (e) {
         console.error("[razorpay-webhook] deliver failed (non-fatal):", (e as Error)?.message);
