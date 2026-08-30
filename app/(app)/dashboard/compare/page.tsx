@@ -38,7 +38,7 @@ export default async function ComparePage() {
   // Owner's completed reports only (RLS + explicit owner filter), newest first.
   const { data: reportRows } = await supabase
     .from("reports")
-    .select("id, report_date, created_at, status, patient_name")
+    .select("id, report_date, created_at, status, patient_name, lab_name")
     .eq("owner_id", user.id)
     .eq("status", "complete")
     .order("created_at", { ascending: false })
@@ -50,6 +50,7 @@ export default async function ComparePage() {
     created_at: string;
     status: string;
     patient_name: string | null;
+    lab_name: string | null;
   }>;
 
   if (reports.length < 2) {
@@ -77,7 +78,7 @@ export default async function ComparePage() {
   const ids = reports.map((r) => r.id);
   const { data: paramRows } = await service
     .from("report_parameters")
-    .select("report_id, raw_name, value, canonical_value, unit, flag, parameters(display_name, category)")
+    .select("report_id, raw_name, value, canonical_value, unit, ref_low, ref_high, flag, parameters(display_name, category)")
     .in("report_id", ids);
 
   const paramsByReport = new Map<string, CompareParamInput[]>();
@@ -88,6 +89,8 @@ export default async function ComparePage() {
       value: number | null;
       canonical_value: number | null;
       unit: string | null;
+      ref_low: number | null;
+      ref_high: number | null;
       flag: string;
       parameters?: { display_name?: string | null; category?: string | null } | null;
     };
@@ -99,6 +102,9 @@ export default async function ComparePage() {
       value: row.value ?? row.canonical_value,
       unit: row.unit,
       flag: row.flag,
+      // Phase 2: the lab's PRINTED reference bounds, shown per-lab-aware below.
+      refLow: row.ref_low,
+      refHigh: row.ref_high,
     });
     paramsByReport.set(row.report_id, arr);
   }
@@ -109,6 +115,8 @@ export default async function ComparePage() {
     created_at: r.created_at,
     // Decrypted for display only — distinguishes different people's reports.
     patientName: decryptName(r.patient_name) || null,
+    // Phase 2: the identified lab name decides shared vs per-cell ranges.
+    labName: r.lab_name,
     params: paramsByReport.get(r.id) ?? [],
   }));
 

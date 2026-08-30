@@ -24,6 +24,9 @@ export interface CompareParamInput {
   value: number | null;
   unit: string | null;
   flag: string;
+  /** The lab's PRINTED reference bounds for this parameter, or null (Phase 2). */
+  refLow?: number | null;
+  refHigh?: number | null;
 }
 
 export interface CompareReportInput {
@@ -32,6 +35,9 @@ export interface CompareReportInput {
   created_at: string;
   /** Whose report (decrypted, display-only). Distinguishes family members' reports. */
   patientName?: string | null;
+  /** The laboratory name for this report (Phase 2 — decides shared vs per-cell
+   * ranges). null when no lab was identified — treated as "different lab". */
+  labName?: string | null;
   params: CompareParamInput[];
 }
 
@@ -43,6 +49,20 @@ export interface CompareCell {
   flag: string;
   arrow: Arrow;
   trendLabel: string | null;
+  /** This report's printed range for the row's parameter (Phase 2). */
+  refLow: number | null;
+  refHigh: number | null;
+  /** Formatted "low–high unit" for the per-cell range form, or null when this
+   * report printed no range for the parameter. */
+  rangeText: string | null;
+}
+
+/** A single shared reference range for a whole row (same lab, identical bounds). */
+export interface SharedRange {
+  low: number | null;
+  high: number | null;
+  /** Formatted "low–high unit", or an honest no-range note. */
+  text: string;
 }
 
 export interface CompareRow {
@@ -50,6 +70,20 @@ export interface CompareRow {
   unit: string;
   cells: CompareCell[]; // one per column, newest first
   anyFlagged: boolean;
+  /**
+   * Phase 2 — the row's single reference range when it genuinely applies to every
+   * value in the row (same lab AND identical printed bounds across the reports
+   * that carry the parameter). null when there is no honest single range for the
+   * row: different labs, ranges that differ between reports, or none printed. In
+   * that case the UI shows the range under each value (`cell.rangeText`).
+   */
+  sharedRange: SharedRange | null;
+  /**
+   * True in column mode when this specific row's printed ranges DIFFER between
+   * reports (ranges change) — the row falls back to the per-cell form even though
+   * the table as a whole shows a range column (2.3). Never true in per-cell mode.
+   */
+  rangeVaries: boolean;
 }
 
 export interface CompareGroup {
@@ -72,6 +106,16 @@ export interface Comparison {
   groups: CompareGroup[];
   enough: boolean; // false when < 2 reports
   reportCount: number;
+  /**
+   * Phase 2 — how ranges are displayed. `column`: all reports come from the SAME
+   * identified lab, so one range column beside the parameter is honest (it applies
+   * to every value in the row). `per-cell`: reports are from different labs, or a
+   * lab could not be identified for any report — the range renders under each
+   * value, because a single column would falsely imply it applies to all.
+   */
+  rangeMode: "column" | "per-cell";
+  /** True when every report shares one identified laboratory name. */
+  sameLab: boolean;
 }
 
 const FLAGGED = new Set([
@@ -155,9 +199,33 @@ function trendLabelFor(direction: string, arrow: Arrow): string | null {
   return improving ? "moving toward range" : "moving away from range";
 }
 
+/** Formatted "low–high unit", or null when neither bound is finite. */
+function fmtRange(low: number | null, high: number | null, unit: string): string | null {
+  const lo = low !== null && Number.isFinite(low) ? String(low) : "";
+  const hi = high !== null && Number.isFinite(high) ? String(high) : "";
+  if (!lo && !hi) return null;
+  return `${lo || "—"}–${hi || "—"}${unit ? ` ${unit}` : ""}`.trim();
+}
+
+/**
+ * Decide whether all reports come from the SAME identified laboratory. Same lab =
+ * every report carries a non-null lab name and they are all equal (trimmed,
+ * case-insensitive). A single null lab name makes the set "different" — the honest
+ * default (2.2): we cannot assert two reports share a range when we do not know
+ * where one came from.
+ */
+export function reportsShareLab(reports: readonly CompareReportInput[]): boolean {
+  if (reports.length < 2) return false;
+  const names = reports.map((r) => (r.labName ?? "").trim().toLowerCase());
+  if (names.some((n) => n.length === 0)) return false;
+  return names.every((n) => n === names[0]);
+}
+
 export function buildComparison(reportsIn: readonly CompareReportInput[]): Comparison {
   const reports = sortDesc(reportsIn).slice(0, 3);
   const enough = reports.length >= 2;
+  const sameLab = reportsShareLab(reports);
+  const rangeMode: "column" | "per-cell" = sameLab ? "column" : "per-cell";
 
   const columns: CompareColumn[] = disambiguate(
     reports.map((r) => {
@@ -172,7 +240,7 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
     canonical: string;
     category: string | null;
     unit: string;
-    perColumn: Array<{ value: number | null; flag: string }>;
+    perColumn: Array<{ value: number | null; flag: string; refLow: number | null; refHigh: number | null }>;
   }
   const byCanonical = new Map<string, Acc>();
   reports.forEach((r, colIdx) => {
@@ -185,13 +253,23 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
           canonical: name,
           category: p.category ?? null,
           unit: (p.unit ?? "").trim(),
-          perColumn: reports.map(() => ({ value: null as number | null, flag: "unparsed" })),
+          perColumn: reports.map(() => ({
+            value: null as number | null,
+            flag: "unparsed",
+            refLow: null as number | null,
+            refHigh: null as number | null,
+          })),
         };
         byCanonical.set(name, acc);
       }
       if (!acc.category && p.category) acc.category = p.category;
       if (!acc.unit && p.unit) acc.unit = p.unit.trim();
-      acc.perColumn[colIdx] = { value: p.value, flag: p.flag };
+      acc.perColumn[colIdx] = {
+        value: p.value,
+        flag: p.flag,
+        refLow: p.refLow ?? null,
+        refHigh: p.refHigh ?? null,
+      };
     }
   });
 
@@ -202,7 +280,16 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
     let anyFlagged = false;
     const cells: CompareCell[] = acc.perColumn.map((c, i) => {
       if (c.value === null) {
-        return { value: null, display: "—", flag: c.flag, arrow: null, trendLabel: null };
+        return {
+          value: null,
+          display: "—",
+          flag: c.flag,
+          arrow: null,
+          trendLabel: null,
+          refLow: null,
+          refHigh: null,
+          rangeText: null,
+        };
       }
       if (FLAGGED.has(c.flag)) anyFlagged = true;
       // Next older column (j > i) that has a value.
@@ -219,11 +306,44 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
         flag: c.flag,
         arrow,
         trendLabel: trendLabelFor(direction, arrow),
+        refLow: c.refLow,
+        refHigh: c.refHigh,
+        rangeText: fmtRange(c.refLow, c.refHigh, acc.unit),
       };
     });
+
+    // Phase 2 — the row's range display. Consider ONLY columns that carry a value
+    // (a "—" cell has no range to compare). A row has a single SHARED range when
+    // the table is in column mode AND every value-bearing column that printed a
+    // range printed the SAME bounds. Ranges that differ between reports (2.3), or
+    // different labs (per-cell mode), fall back to per-cell ranges.
+    const rangedCols = acc.perColumn.filter(
+      (c) => c.value !== null && (c.refLow !== null || c.refHigh !== null),
+    );
+    const distinct = new Set(rangedCols.map((c) => `${c.refLow ?? "∅"}|${c.refHigh ?? "∅"}`));
+    let sharedRange: SharedRange | null = null;
+    let rangeVaries = false;
+    if (rangeMode === "column") {
+      if (distinct.size === 1) {
+        const { refLow, refHigh } = rangedCols[0];
+        sharedRange = {
+          low: refLow,
+          high: refHigh,
+          text: fmtRange(refLow, refHigh, acc.unit) ?? "No range printed",
+        };
+      } else if (distinct.size > 1) {
+        // Same lab, but the printed range for THIS parameter changed between
+        // reports — the honest form is per-cell for this row (2.3).
+        rangeVaries = true;
+      } else {
+        // No column printed a range at all → an honest "no range" note.
+        sharedRange = { low: null, high: null, text: "No range printed" };
+      }
+    }
+
     rows.push({
       groupKey: (acc.category ?? "other").toLowerCase() || "other",
-      row: { canonical: acc.canonical, unit: acc.unit, cells, anyFlagged },
+      row: { canonical: acc.canonical, unit: acc.unit, cells, anyFlagged, sharedRange, rangeVaries },
     });
   }
 
@@ -249,5 +369,5 @@ export function buildComparison(reportsIn: readonly CompareReportInput[]): Compa
     return { key, label: panelLabel(key), rows: orderedRows, expanded };
   });
 
-  return { columns, groups, enough, reportCount: reports.length };
+  return { columns, groups, enough, reportCount: reports.length, rangeMode, sameLab };
 }

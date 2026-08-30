@@ -11,7 +11,7 @@ const TONE: Record<CellTone, { text: string; Icon: typeof Check; label: string }
   muted: { text: "text-muted", Icon: HelpCircle, label: "not read" },
 };
 
-function Cell({ cell }: { cell: CompareCell }) {
+function Cell({ cell, showRange }: { cell: CompareCell; showRange: boolean }) {
   if (cell.value === null) {
     return (
       <td className="px-3 py-2 text-center text-muted tabular-nums">
@@ -42,6 +42,14 @@ function Cell({ cell }: { cell: CompareCell }) {
       {cell.trendLabel && (
         <span className="block pt-0.5 text-xs text-muted">{cell.trendLabel}</span>
       )}
+      {/* Phase 2 — per-cell reference range: this report's OWN printed range, shown
+          under the value when the reports are from different labs (or the range
+          differs between them), because a single shared range would be dishonest. */}
+      {showRange && (
+        <span className="block pt-0.5 text-xs text-muted tabular-nums" data-testid="compare-cell-range">
+          {cell.rangeText ?? "No range printed"}
+        </span>
+      )}
     </td>
   );
 }
@@ -56,7 +64,14 @@ export function CompareTable({
    * (education, not gated interpretation). */
   oneLiners?: Record<string, string>;
 }) {
-  const { columns, groups } = comparison;
+  const { columns, groups, rangeMode } = comparison;
+  // Phase 2 — a dedicated range column only when every report is from the SAME
+  // identified lab (so one range honestly applies to the whole row). Otherwise the
+  // range renders under each value (per-cell), inside the Cell.
+  const showRangeColumn = rangeMode === "column";
+  // Total columns spanned by full-width rows (group headers, one-liners): the
+  // sticky parameter column + optional range column + one per report.
+  const spanCols = columns.length + 1 + (showRangeColumn ? 1 : 0);
   const [collapsed, setCollapsed] = useState<Set<string>>(
     () => new Set(groups.filter((g) => !g.expanded).map((g) => g.key)),
   );
@@ -80,6 +95,14 @@ export function CompareTable({
             <th className="sticky left-0 z-10 bg-surface px-3 py-2 font-medium text-ink">
               Parameter
             </th>
+            {showRangeColumn && (
+              <th
+                className="whitespace-nowrap px-3 py-2 font-medium text-ink"
+                data-testid="compare-range-header"
+              >
+                Reference range
+              </th>
+            )}
             {columns.map((col) => (
               <th
                 key={col.id}
@@ -104,7 +127,7 @@ export function CompareTable({
             return (
               <Fragment key={group.key}>
                 <tr className="border-t border-hairline bg-paper">
-                  <td colSpan={columns.length + 1} className="p-0">
+                  <td colSpan={spanCols} className="p-0">
                     <button
                       type="button"
                       onClick={() => toggle(group.key)}
@@ -137,8 +160,22 @@ export function CompareTable({
                           <span className="block font-medium">{row.canonical}</span>
                           {row.unit && <span className="block text-xs text-muted">{row.unit}</span>}
                         </th>
+                        {showRangeColumn && (
+                          <td
+                            className="px-3 py-2 align-top text-xs text-muted tabular-nums"
+                            data-testid="compare-range-cell"
+                          >
+                            {row.rangeVaries ? "Varies — see each value" : row.sharedRange?.text ?? "No range printed"}
+                          </td>
+                        )}
                         {row.cells.map((cell, i) => (
-                          <Cell key={i} cell={cell} />
+                          <Cell
+                            key={i}
+                            cell={cell}
+                            // Per-cell ranges when the table has no shared column, or
+                            // for a same-lab row whose range changed between reports.
+                            showRange={!showRangeColumn || row.rangeVaries}
+                          />
                         ))}
                       </tr>
                       {/* One-liner (what this parameter IS) — a full-width row BELOW
@@ -147,7 +184,7 @@ export function CompareTable({
                       {oneLiners[row.canonical] && (
                         <tr className="align-top" data-testid="compare-oneliner-row">
                           <td
-                            colSpan={columns.length + 1}
+                            colSpan={spanCols}
                             className="px-3 pb-2 pt-0"
                           >
                             <span
