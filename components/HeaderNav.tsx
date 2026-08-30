@@ -124,7 +124,16 @@ export function HeaderNav() {
           className="fixed inset-0 z-50 flex flex-col bg-paper md:hidden"
         >
           <div className="flex items-center justify-between border-b border-hairline px-4 py-4">
-            <span className="font-serif text-lg font-semibold text-ink">
+            <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/logo.svg"
+                alt=""
+                aria-hidden="true"
+                width={24}
+                height={24}
+                className="size-6 shrink-0"
+              />
               {brand.name}
             </span>
             <button

@@ -25,6 +25,13 @@ export const metadata: Metadata = {
   title: brand.name,
   description:
     "Understand your lab results, track your health over time, and prepare better questions for your doctor.",
+  // Next picks up app/favicon.ico automatically; the apple-touch icon must be
+  // declared explicitly so iOS home-screen bookmarks use the mark, not a
+  // screenshot. No competing icon declaration exists elsewhere.
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
 };
 
 export default async function RootLayout({
