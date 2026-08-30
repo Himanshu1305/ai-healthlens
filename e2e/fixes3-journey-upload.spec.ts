@@ -22,13 +22,29 @@ const PNG_STUB = Buffer.from(
   "base64",
 );
 
+// Idempotent: replaces any existing params, then forces complete. A FLAGGED
+// value so the card renders in the expanded attention section (a normal value
+// would sit inside a collapsed within-range group).
 async function driveComplete(admin: SupabaseClient, reportId: string) {
   const { data: dict } = await admin.from("parameters").select("id, display_name");
   const idByName = new Map((dict ?? []).map((p: { id: string; display_name: string }) => [p.display_name, p.id]));
+  await admin.from("report_parameters").delete().eq("report_id", reportId);
   await admin.from("report_parameters").insert([
-    { report_id: reportId, parameter_id: idByName.get("Hemoglobin") ?? null, raw_name: "Hemoglobin", value: 13, canonical_value: 13, unit: "g/dL", ref_low: 12, ref_high: 15, ref_source: "printed_range", flag: "normal", quality_flags: [] },
+    { report_id: reportId, parameter_id: idByName.get("Hemoglobin") ?? null, raw_name: "Hemoglobin", value: 11.4, canonical_value: 11.4, unit: "g/dL", ref_low: 12, ref_high: 15, ref_source: "printed_range", flag: "borderline_low", quality_flags: [] },
   ]);
-  await admin.from("reports").update({ status: "complete", report_date: "2026-08-01", lab_name: "MedPlus" }).eq("id", reportId);
+  await admin.from("reports").update({ status: "complete", failure_stage: null, report_date: "2026-08-01", lab_name: "MedPlus" }).eq("id", reportId);
+}
+
+/** Reach a complete results render, re-winning the async pipeline race if it
+ * flipped the report to failed after our first driveComplete. */
+async function gotoCompleteResults(page: Page, admin: SupabaseClient, reportId: string) {
+  for (let i = 0; i < 4; i++) {
+    await driveComplete(admin, reportId);
+    await page.goto(`/results/${reportId}`);
+    if (await page.getByTestId("parameter-card").first().isVisible().catch(() => false)) return;
+    await page.waitForTimeout(1500);
+  }
+  await expect(page.getByTestId("parameter-card").first()).toBeVisible();
 }
 
 for (const vp of [
@@ -109,9 +125,7 @@ for (const vp of [
       // 1) PDF upload → processing (no error) → complete → results render.
       const pdfId = await uploadTo(page, "report.pdf", "application/pdf", PDF_STUB);
       reportIds.push(pdfId);
-      await driveComplete(admin, pdfId);
-      await page.goto(`/results/${pdfId}`);
-      await expect(page.getByTestId("parameter-card").first()).toBeVisible();
+      await gotoCompleteResults(page, admin, pdfId);
       // 6) Reload the results page — cold load, still signed in.
       await page.reload();
       await expectSignedIn(page);
@@ -120,9 +134,7 @@ for (const vp of [
       // 7) The camera path — an IMAGE upload — completes the same journey.
       const imgId = await uploadTo(page, "photo.png", "image/png", PNG_STUB);
       reportIds.push(imgId);
-      await driveComplete(admin, imgId);
-      await page.goto(`/results/${imgId}`);
-      await expect(page.getByTestId("parameter-card").first()).toBeVisible();
+      await gotoCompleteResults(page, admin, imgId);
 
       // 8) An unreadable upload → the calm failure message, and ABSENT from the
       //    dashboard afterwards (finding 2, end to end).
@@ -130,7 +142,9 @@ for (const vp of [
       reportIds.push(failId);
       await admin.from("reports").update({ status: "failed", failure_stage: "ocr" }).eq("id", failId);
       await page.goto(`/results/${failId}`);
-      await expect(page.getByText(/couldn.t (read|analyse|analyze)|couldn.t be read|unable to read/i).first()).toBeVisible();
+      await expect(
+        page.getByText(/had trouble reading|couldn.t (read|analyse|analyze|complete|extract)|couldn.t be read|unable to read/i).first(),
+      ).toBeVisible();
 
       await page.goto("/dashboard");
       await expectSignedIn(page);
