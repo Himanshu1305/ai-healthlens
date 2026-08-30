@@ -48,7 +48,7 @@ export async function GET(
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, report_date, created_at, lab_name, member_id, status, patient_name")
+    .select("id, owner_id, report_date, created_at, lab_name, member_id, status, patient_name, age_band, sex")
     .eq("id", id)
     .maybeSingle();
 
@@ -145,7 +145,10 @@ export async function GET(
     refHigh: p.refHigh,
   }));
   const questionGroups = [
-    ...generateReportQuestions(engineParams),
+    ...generateReportQuestions(engineParams, {
+      sex: (report as { sex?: string | null }).sex ?? null,
+      ageBand: (report as { age_band?: string | null }).age_band ?? null,
+    }),
     ...generateComparisonQuestions(engineParams, priorReports),
   ];
 

@@ -39,11 +39,38 @@ export interface PanelCoverage {
 export interface GenerateOptions {
   priorReports?: PriorReport[];
   coverage?: PanelCoverage[];
-  /** Practical maximum number of questions (default 12). */
+  /** Practical maximum number of questions (default 6 — FIXES2 finding 7). */
   max?: number;
+  /** The patient's sex (from the report), for sex-specific, citable questions. */
+  sex?: string | null;
+  /** The patient's age band (from the report). Reserved for age-specific questions. */
+  ageBand?: string | null;
 }
 
-const DEFAULT_MAX = 12;
+// FIXES2 finding 7 — "too many questions and too basic". A doctor's appointment
+// is short; a list of twelve is not usable. Cap tight so the FEW that appear are
+// the ones worth the reader's limited consultation time.
+const DEFAULT_MAX = 6;
+
+/**
+ * Parameters whose reference range is genuinely SEX-stratified by a named body —
+ * so a "how do you read mine for a man/woman?" question is citable and NOT
+ * something the app already answers (the page shows the lab's single printed
+ * range, not whether the doctor applies a sex-specific interpretation). Kept
+ * deliberately small: only where a real body publishes sex-specific thresholds.
+ */
+const SEX_SPECIFIC_RANGE: Array<{ canonical: string; body: string }> = [
+  { canonical: "Hemoglobin", body: "WHO" }, // WHO anaemia thresholds differ by sex
+  { canonical: "HDL Cholesterol", body: "NCEP ATP III" }, // sex-specific HDL cut-points
+];
+
+/** "Male" → "man", "Female" → "woman"; otherwise a lowercased printed value. */
+function sexNoun(sex: string): string {
+  const s = sex.trim().toLowerCase();
+  if (s === "male") return "man";
+  if (s === "female") return "woman";
+  return s;
+}
 
 function isLow(flag: string): boolean {
   return flag === "low" || flag === "critical_low" || flag === "borderline_low";
@@ -77,19 +104,6 @@ function severity(flag: string): number {
 
 function fmt(value: number, unit: string): string {
   return `${value} ${unit}`.trim();
-}
-
-function directionWord(flag: string): string {
-  if (flag === "critical_low") return "critically below";
-  if (flag === "critical_high") return "critically above";
-  if (isLow(flag)) return flag.startsWith("borderline") ? "just below" : "below";
-  if (isHigh(flag)) return flag.startsWith("borderline") ? "just above" : "above";
-  return "within";
-}
-
-function rangeText(p: EngineParam): string {
-  if (p.refLow != null && p.refHigh != null) return `${p.refLow}–${p.refHigh} ${p.unit}`.trim();
-  return "its reference range";
 }
 
 /**
@@ -160,11 +174,21 @@ export function generateReportQuestions(
     }
   }
 
-  // 2) Value-specific questions for flagged values (names the real number).
-  for (const p of flagged) {
-    aboutThis.push(
-      `My ${p.canonical} is ${fmt(p.value, p.unit)}, which is ${directionWord(p.flag)} the range (${rangeText(p)}) — what does that mean for me specifically?`,
-    );
+  // 2) Sex-specific questions for flagged values, ONLY where a named body
+  //    publishes a sex-specific threshold (finding 7 + Phase 4). These ask
+  //    something the page does NOT answer — whether the doctor reads the range
+  //    differently for this person — and name the real number. The old
+  //    "what does that mean for me specifically?" questions (which simply asked
+  //    the app to re-explain a value it already explains) are removed.
+  const sex = (opts.sex ?? "").trim();
+  if (sex) {
+    for (const p of flagged) {
+      const entry = SEX_SPECIFIC_RANGE.find((e) => e.canonical === p.canonical);
+      if (!entry) continue;
+      aboutThis.push(
+        `My ${p.canonical} is ${fmt(p.value, p.unit)}. The usual range for this test differs between men and women — how do you read mine for a ${sexNoun(sex)} [${entry.body}]?`,
+      );
+    }
   }
 
   // 3) What to do next — one calm, non-prescriptive prompt when anything is flagged.

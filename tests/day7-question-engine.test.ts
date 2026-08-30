@@ -123,21 +123,34 @@ describe("day7 question engine — anti-hallucination (negative, critical)", () 
 });
 
 describe("day7 question engine — edge cases", () => {
-  it("a single-parameter report generates sensible questions", () => {
+  it("a single-parameter report generates a small, sensible set (finding 7)", () => {
     const groups = generateReportQuestions([P("Sodium", 148, "mmol/L", "high", 135, 145)]);
     const qs = flat(groups);
     expect(qs.length).toBeGreaterThan(0);
-    expect(qs.some((x) => x.includes("148 mmol/L"))).toBe(true);
+    expect(qs.length).toBeLessThanOrEqual(6);
+    // The explanatory "what does that mean for me specifically?" question is gone.
+    for (const q of qs) expect(q).not.toMatch(/what does that mean for me/i);
   });
 
-  it("a 40-parameter report does not produce an unusable wall (capped ~12, ordered)", () => {
+  it("a sex-specific flagged value names the real number in a citable question", () => {
+    const groups = generateReportQuestions([P("Hemoglobin", 10.5, "g/dL", "low", 12, 15)], {
+      sex: "Female",
+    });
+    const qs = flat(groups);
+    expect(qs.some((x) => x.includes("10.5 g/dL") && /woman/.test(x) && /\[WHO\]/.test(x))).toBe(true);
+  });
+
+  it("a 40-parameter report does not produce an unusable wall (capped at 6, ordered)", () => {
     const many: EngineParam[] = Array.from({ length: 40 }, (_, i) =>
       P(`Param ${i}`, 100 + i, "u", "high", 0, 50),
     );
     const groups = generateReportQuestions(many);
     const qs = flat(groups);
-    expect(qs.length).toBeLessThanOrEqual(12);
-    // Most-important-first: the first group is about_this_result.
-    expect(groups[0].group).toBe("about_this_result");
+    // FIXES2 finding 7 — a tight cap so the appointment-sized list is usable.
+    expect(qs.length).toBeLessThanOrEqual(6);
+    // Groups appear in canonical importance order (no out-of-order bucket).
+    const order = ["about_this_result", "what_to_do_next", "about_retesting", "about_changes", "about_the_bigger_picture"];
+    const idxs = groups.map((g) => order.indexOf(g.group));
+    expect(idxs).toEqual([...idxs].sort((a, b) => a - b));
   });
 });

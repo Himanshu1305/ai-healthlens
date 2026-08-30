@@ -63,7 +63,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status, failure_stage, patient_name")
+    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex")
     .eq("id", id)
     .maybeSingle();
 
@@ -212,7 +212,12 @@ export default async function ResultsPage({
   // Session B, Phase 3.3: single-report, per-parameter questions are FREE (the
   // core promise). The cross-report "what changed" questions are comparison-
   // derived and gated behind Pro.
-  const singleReportQuestions = generateReportQuestions(engineParams);
+  // Phase 5: fewer, genuinely useful questions, using age/sex from the report
+  // where citable (never inferred — absent means those questions are skipped).
+  const singleReportQuestions = generateReportQuestions(engineParams, {
+    sex: (rep as { sex?: string | null }).sex ?? null,
+    ageBand: (rep as { age_band?: string | null }).age_band ?? null,
+  });
   const comparisonQuestions = generateComparisonQuestions(
     engineParams,
     priorReports,
