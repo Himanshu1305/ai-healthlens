@@ -196,6 +196,19 @@ export function buildReportCard(
   return { id: report.id, status: report.status, testDate, labName, panels, flags, headline };
 }
 
+/**
+ * Failed reports gave the reader nothing and must NEVER appear in the list
+ * (finding 2). They are RETAINED in the DB (deletion would lose diagnostic
+ * signal) but filtered from every display. Reports still processing
+ * (queued / ocr / extracting / analyzing) DO appear with their processing state
+ * — only terminal `failed` is hidden.
+ */
+export function visibleReports<T extends DashboardReport>(
+  reports: readonly T[],
+): T[] {
+  return reports.filter((r) => r.status !== "failed");
+}
+
 /** Sort reports by report_date desc, falling back to created_at when null. */
 export function sortReports<T extends DashboardReport>(reports: readonly T[]): T[] {
   const key = (r: DashboardReport) => new Date(r.report_date ?? r.created_at).getTime();

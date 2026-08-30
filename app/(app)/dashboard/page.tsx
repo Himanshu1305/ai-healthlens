@@ -11,6 +11,7 @@ import { getUserEntitlements } from "@/lib/plans/current";
 import {
   buildReportCard,
   sortReports,
+  visibleReports,
   type CardParam,
   type DashboardReport,
   type CardTone,
@@ -120,9 +121,12 @@ export default async function DashboardPage() {
   const { data } = await supabase
     .from("reports")
     .select("id, created_at, report_date, lab_name, panel_summary, status")
-    .eq("owner_id", user.id);
+    .eq("owner_id", user.id)
+    // Finding 2: a failed report gave the user nothing — never list it. Retained
+    // in the DB, filtered from display (belt-and-suspenders with visibleReports).
+    .neq("status", "failed");
 
-  const reports = sortReports((data ?? []) as DashboardReport[]);
+  const reports = visibleReports(sortReports((data ?? []) as DashboardReport[]));
 
   if (reports.length === 0) {
     const steps = [
