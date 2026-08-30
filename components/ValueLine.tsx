@@ -85,20 +85,38 @@ export function ValueLine({
         {label}.
       </p>
 
-      {/* The visual bar — decorative; meaning lives in the sentence + chip above/below. */}
-      <div aria-hidden className="relative h-2.5 w-full rounded-full bg-surface ring-1 ring-hairline">
-        {/* Acceptable band */}
+      {/* The visual bar — decorative; meaning lives in the sentence + chip above/below.
+          Finding 8: the band now has real contrast and explicit edge "goalposts"
+          so it clearly reads as a RANGE, and a marker sitting left/right of those
+          edges reads as deliberately below/above — not a rendering error. */}
+      <div
+        aria-hidden
+        className="relative h-3 w-full rounded-full bg-surface ring-1 ring-hairline"
+      >
+        {/* Acceptable band — stronger fill + inset ring so the range is obvious. */}
         <div
-          className="absolute inset-y-0 rounded-full bg-status-good/20"
+          data-testid="value-line-band"
+          className="absolute inset-y-0 rounded-full bg-status-good/35 ring-1 ring-inset ring-status-good/50"
           style={{
             left: `${m.band.startPct}%`,
             width: `${Math.max(0, m.band.endPct - m.band.startPct)}%`,
           }}
         />
-        {/* Value marker */}
+        {/* Band edges (goalposts) — the range boundaries, unmistakable. */}
+        <div
+          className="absolute inset-y-0 w-[2px] rounded bg-status-good/70"
+          style={{ left: `${m.band.startPct}%` }}
+        />
+        <div
+          className="absolute inset-y-0 w-[2px] rounded bg-status-good/70"
+          style={{ left: `${m.band.endPct}%`, transform: "translateX(-2px)" }}
+        />
+        {/* Value marker — sits ON the track; a marker beyond the goalposts reads
+            as deliberately outside the range (data-beyond drives the assertion). */}
         <div
           data-testid="value-line-marker"
-          className={`absolute top-1/2 size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper ${c.marker}`}
+          data-beyond={m.beyond ?? "in"}
+          className={`absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full ring-2 ring-paper ${c.marker}`}
           style={{ left: `${m.markerPercent}%` }}
         />
       </div>
