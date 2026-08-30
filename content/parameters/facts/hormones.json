@@ -373,49 +373,6 @@
     "indiaContext": ""
   },
   {
-    "canonical": "PSA",
-    "purpose": "The gland it comes from sits below the bladder and helps carry semen, so this marker tracks how that organ is faring in men. Many everyday things nudge the number, from age to a recent bike ride. A clinician follows it over time, against your history, rather than trusting one reading [American Urological Association, 2023].",
-    "publishEnv": "staging",
-    "panel": "hormones",
-    "unit": "ng/mL",
-    "sampleType": "blood",
-    "aka": [
-      "Prostate-specific antigen",
-      "Total PSA",
-      "tPSA",
-      "Serum PSA"
-    ],
-    "layTerm": "Prostate protein marker",
-    "inPlainWords": "This is a protein from the prostate that shows up in the blood and can rise with prostate changes.",
-    "whatItIs": "PSA is a protein made by cells of the prostate gland. It is normally present at low levels in blood, and several prostate conditions can raise it.",
-    "whyTested": "You may have this test when there are questions about prostate health. Your doctor reviews it alongside your symptoms and other checks.",
-    "hasIndiaRange": false,
-    "rangeIndia": "",
-    "rangeGlobal": "General reference (men): <4.0 ng/mL; age-adjusted references also used (e.g., men 40–49 yrs: <2.5 ng/mL; men 70–79 yrs: <6.5 ng/mL)",
-    "primarySource": {
-      "body": "American Urological Association",
-      "detail": "AUA PSA Testing Best Practice Statement and Early Detection of Prostate Cancer Guidelines",
-      "year": 2023
-    },
-    "extraSources": [
-      {
-        "body": "European Association of Urology",
-        "detail": "EAU Guidelines on Prostate Cancer",
-        "year": 2023
-      }
-    ],
-    "highMeans": "A high result can come from a larger prostate, prostate inflammation, recent activity, or other prostate changes. Your doctor reviews the result with you in context.",
-    "lowMeans": "A result within or below the range reflects usual prostate protein output. What it means still depends on your own situation, so discuss it with your doctor.",
-    "factors": [
-      "Age (PSA tends to rise with age)",
-      "Prostate size",
-      "Recent ejaculation (within the last two days)",
-      "A urinary or prostate infection",
-      "Some medicines for prostate enlargement (they lower PSA)"
-    ],
-    "indiaContext": ""
-  },
-  {
     "canonical": "AMH",
     "purpose": "Small resting egg-sacs release this protein, and their number falls steadily as you age, so it hints at your fertility window. It says little about egg quality or your chance of conceiving on its own. Fertility teams lean on it to plan care and set fair expectations [American Society for Reproductive Medicine, 2020].",
     "analogy": "AMH is a rough headcount of the eggs still waiting in your ovaries.",

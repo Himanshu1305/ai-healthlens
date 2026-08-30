@@ -1,0 +1,231 @@
+[
+  {
+    "canonical": "PSA",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Prostate-specific antigen", "Total PSA", "tPSA", "Serum PSA"],
+    "layTerm": "PSA test (prostate)",
+    "inPlainWords": "This is a protein from the prostate gland that a man's blood carries in small amounts.",
+    "answerLede": "A raised PSA is common and usually has a harmless cause. A doctor reads it with your history, an examination and other tests — never on its own.",
+    "purpose": "Doctors use PSA to keep an eye on the prostate, the small gland below a man's bladder. Many ordinary things nudge the number up, so it is read in context and its trend over time matters more than one reading [AUA, 2023].",
+    "cannotTellYou": "PSA is not a test for cancer. It measures a prostate protein, and many things other than cancer raise it. A high PSA does not mean cancer is present, and a normal PSA does not rule it out. Your doctor uses it alongside other information [AUA, 2023].",
+    "whatItIs": "PSA is a protein produced by cells of the prostate. A small amount normally passes into the bloodstream, and several prostate conditions can increase how much appears.",
+    "whyTested": "You may have this test to look into urinary symptoms, or as part of a shared decision about prostate health. It is read with an examination and your history.",
+    "benignCauses": [
+      { "cause": "An enlarged prostate (benign prostatic hyperplasia), which is very common as men get older", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } },
+      { "cause": "Prostatitis — inflammation or infection of the prostate", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } },
+      { "cause": "A recent ejaculation, in the day or two before the test", "source": { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" } },
+      { "cause": "Recent vigorous cycling or a long bike ride", "source": { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" } },
+      { "cause": "A recent prostate examination, a catheter, or a urine infection", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } }
+    ],
+    "seriousCauses": [
+      { "cause": "Prostate cancer, which a doctor looks into with further tests when the wider picture warrants it", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } }
+    ],
+    "trendNote": "One PSA reading is only a snapshot. Doctors look at how your PSA changes over time, and read it with your history, an examination and other tests before drawing any conclusion [AUA, 2023].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Often reported against a general figure of under 4.0 ng/mL in men, with age-related references also used; what a value means always depends on the individual [AUA, 2023]",
+    "primarySource": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" },
+    "extraSources": [
+      { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" },
+      { "body": "ACS", "detail": "American Cancer Society: Screening Tests for Prostate Cancer", "document": "American Cancer Society: Screening Tests for Prostate Cancer", "year": "2023" }
+    ],
+    "highMeans": "A raised PSA most often reflects a benign cause, such as an enlarged prostate or inflammation. Your doctor weighs these first, alongside an examination, before any next step.",
+    "lowMeans": "A low or within-range PSA reflects usual prostate protein output. It is reassuring, though not a guarantee, so it is still read with your symptoms and history.",
+    "factors": [
+      "Age, as PSA tends to rise gradually over the years",
+      "The size of the prostate",
+      "A recent ejaculation, within about two days",
+      "A urinary or prostate infection",
+      "Recent cycling or a recent prostate examination",
+      "Some medicines for prostate enlargement, which lower the number"
+    ],
+    "relatedParameterCanonicals": ["Free PSA", "Free-to-Total PSA Ratio"],
+    "questionGroups": [
+      { "group": "about_this_result", "questions": [
+        "My PSA is [value] ng/mL — read with my age and history, how concerned should we be?",
+        "Could an enlarged prostate, exercise or a recent infection be behind my PSA?"
+      ] },
+      { "group": "what_to_do_next", "questions": [
+        "Would it help to repeat the PSA after avoiding cycling and ejaculation for a few days?",
+        "Do my result and examination together point to any next step, or to watchful waiting?"
+      ] },
+      { "group": "about_retesting", "questions": [
+        "When should my PSA be checked again to see the trend rather than a single value?"
+      ] }
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Free PSA",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "hormones",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": ["Free prostate-specific antigen", "fPSA", "Free PSA"],
+    "layTerm": "free PSA test",
+    "inPlainWords": "This is the share of prostate protein that floats unattached in a man's blood.",
+    "answerLede": "Free PSA is rarely read on its own. It is compared with your total PSA as a ratio, which helps a doctor decide whether more prostate tests are needed.",
+    "purpose": "Free PSA looks at the portion of the prostate protein that is not bound to other proteins. Paired with total PSA it gives a ratio that can help a doctor judge, in the borderline range, whether to look further [AUA, 2023].",
+    "cannotTellYou": "Free PSA on its own tells you very little, and it is never a test for cancer. Its value is only in the ratio to total PSA, which a doctor reads with everything else. A number here does not confirm or rule out anything by itself [AUA, 2023].",
+    "whatItIs": "Free PSA is the fraction of prostate-specific antigen circulating without being attached to blood proteins. Laboratories measure it so it can be compared against the total amount.",
+    "whyTested": "You may have this measured when a total PSA sits in a borderline band. It feeds the free-to-total ratio, which supports a decision about further prostate tests.",
+    "benignCauses": [
+      { "cause": "An enlarged prostate, which tends to raise the free fraction and is reassuring", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } },
+      { "cause": "Prostatitis and other benign prostate changes", "source": { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" } },
+      { "cause": "Differences between laboratory methods, which can shift the figure", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } }
+    ],
+    "seriousCauses": [
+      { "cause": "A lower free fraction can accompany prostate cancer, which a doctor investigates using the ratio and other tests", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } }
+    ],
+    "trendNote": "Free PSA means nothing read alone or once. It is interpreted as a ratio to total PSA, over time and with your history, an examination and other tests [AUA, 2023].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "There is no standalone normal value; free PSA is interpreted only as the free-to-total ratio, alongside your total PSA [AUA, 2023]",
+    "primarySource": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" },
+    "extraSources": [
+      { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" }
+    ],
+    "highMeans": "A higher free fraction, giving a higher free-to-total ratio, is generally the more reassuring direction. Your doctor reads it together with your total PSA and history.",
+    "lowMeans": "A lower free fraction lowers the ratio, which a doctor may look into further. On its own it decides nothing, so it is read with the total PSA and other tests.",
+    "factors": [
+      "The total PSA it is paired with",
+      "The size of the prostate",
+      "The laboratory method used",
+      "Prostate inflammation or a recent infection",
+      "The time the sample sits before testing"
+    ],
+    "relatedParameterCanonicals": ["PSA", "Free-to-Total PSA Ratio"],
+    "questionGroups": [
+      { "group": "about_this_result", "questions": [
+        "What does my Free PSA add to my total PSA when you read them together?",
+        "Given my ratio and examination, do we have enough to decide the next step?"
+      ] },
+      { "group": "what_to_do_next", "questions": [
+        "Does my ratio point towards watchful monitoring or towards a further prostate test?"
+      ] },
+      { "group": "about_retesting", "questions": [
+        "Should the total and free PSA be repeated together to confirm the ratio?"
+      ] }
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "Free-to-Total PSA Ratio",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "hormones",
+    "unit": "%",
+    "sampleType": "blood",
+    "aka": ["Free:Total PSA ratio", "Percent free PSA", "%fPSA", "f/t PSA"],
+    "layTerm": "free-to-total PSA ratio",
+    "inPlainWords": "This compares the unattached share of prostate protein with the total amount in the blood.",
+    "answerLede": "The ratio helps a doctor decide whether a further prostate test is worth doing when total PSA sits in a grey zone. A higher percentage is generally the more reassuring direction.",
+    "purpose": "This ratio sets the unbound prostate protein against the total. In the borderline PSA band it adds information that can steer a doctor towards or away from a biopsy [AUA, 2023].",
+    "cannotTellYou": "The ratio is not a test for cancer and gives no diagnosis by itself. It only shifts the odds a doctor weighs when total PSA is borderline. A reassuring percentage does not rule cancer out, and a low one does not confirm it [AUA, 2023].",
+    "whatItIs": "The figure divides free PSA by total PSA and shows it as a percentage. It is used mainly when the total sits in the four-to-ten range where judgement is hardest.",
+    "whyTested": "Your doctor may use this percentage to sharpen a borderline PSA result. It supports a shared decision about whether to look further, rather than settling anything alone.",
+    "benignCauses": [
+      { "cause": "An enlarged prostate, which tends to push the percentage higher — the reassuring direction", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } },
+      { "cause": "Benign prostate changes and inflammation", "source": { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" } },
+      { "cause": "Laboratory method, which shifts where a cutoff sits", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } }
+    ],
+    "seriousCauses": [
+      { "cause": "A lower percentage is linked with a higher chance of prostate cancer, which a doctor then investigates with other tests", "source": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" } }
+    ],
+    "trendNote": "This percentage is a tie-breaker, not a verdict. It carries weight only alongside total PSA, your history and examination, and often a repeat before any decision [AUA, 2023].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "No single cutoff fits everyone; a higher percentage generally suggests a lower chance of cancer, and any threshold used depends on the laboratory and the individual [AUA, 2023]",
+    "primarySource": { "body": "AUA", "detail": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "document": "AUA/SUO Guideline: Early Detection of Prostate Cancer", "year": "2023" },
+    "extraSources": [
+      { "body": "EAU", "detail": "EAU Guidelines on Prostate Cancer", "document": "EAU Guidelines on Prostate Cancer", "year": "2024" }
+    ],
+    "highMeans": "A higher percentage generally points to a lower chance of prostate cancer, which is reassuring. Your doctor still reads it with the total PSA and the rest of the picture.",
+    "lowMeans": "A lower percentage raises the chance a doctor will suggest looking further. It is one input among several, never a diagnosis, so it is read in full context.",
+    "factors": [
+      "The total PSA the ratio is built from",
+      "The size of the prostate",
+      "The laboratory method used",
+      "Prostate inflammation or infection",
+      "How the sample was handled before testing"
+    ],
+    "relatedParameterCanonicals": ["PSA", "Free PSA"],
+    "questionGroups": [
+      { "group": "about_this_result", "questions": [
+        "Read with my total PSA, what does my Free-to-Total PSA Ratio suggest?",
+        "Is my ratio in a range where you would watch, or where you would look further?"
+      ] },
+      { "group": "what_to_do_next", "questions": [
+        "Given my ratio, what would you recommend as the next step, if any?"
+      ] },
+      { "group": "about_retesting", "questions": [
+        "Would repeating the PSA and ratio help confirm the picture before deciding?"
+      ] }
+    ],
+    "indiaContext": ""
+  },
+  {
+    "canonical": "CA-125",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "hormones",
+    "unit": "U/mL",
+    "sampleType": "blood",
+    "aka": ["Cancer antigen 125", "CA125", "Carbohydrate antigen 125", "MUC16"],
+    "layTerm": "CA-125 test",
+    "inPlainWords": "This is a protein that the lining of some body cavities and the ovaries can release into the blood.",
+    "answerLede": "Many everyday, harmless conditions raise CA-125, especially before menopause. A doctor never reads it alone, but alongside a scan, your symptoms and your history.",
+    "purpose": "CA-125 helps a doctor follow what is happening in the pelvis and abdomen, most often around the ovaries. Because periods, fibroids and other common conditions lift it, it means most when tracked over time and read with a scan [ACOG, 2016].",
+    "cannotTellYou": "CA-125 is not a test for ovarian cancer. Many common, non-cancer conditions raise it, particularly before menopause. A high CA-125 does not mean cancer, and a normal one does not rule it out. Your doctor reads it with a scan and your history [ACOG, 2016].",
+    "whatItIs": "CA-125 is a protein shed by cells that line parts of the abdomen, chest and reproductive organs. Laboratories measure the amount that reaches the bloodstream.",
+    "whyTested": "You may have this test to help look into pelvic symptoms or a finding on a scan. In some situations a doctor uses it to follow a known condition over time.",
+    "benignCauses": [
+      { "cause": "Menstruation — the level is often higher around the time of a period", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } },
+      { "cause": "Endometriosis", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } },
+      { "cause": "Uterine fibroids", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } },
+      { "cause": "Pelvic inflammatory disease or another pelvic infection", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } },
+      { "cause": "Pregnancy, especially in the first three months", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } },
+      { "cause": "Benign ovarian cysts", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } }
+    ],
+    "seriousCauses": [
+      { "cause": "Ovarian cancer, which a doctor investigates with a scan and a specialist assessment when the wider picture warrants it", "source": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" } },
+      { "cause": "Other cancers and conditions affecting the abdomen or chest lining, which a doctor considers in context", "source": { "body": "NACB", "detail": "Sturgeon et al., Use of Tumor Markers in Clinical Practice, Clinical Chemistry", "document": "National Academy of Clinical Biochemistry: Use of Tumor Markers in Clinical Practice", "year": "2008" } }
+    ],
+    "trendNote": "A single CA-125 is hard to read, especially before menopause. Doctors watch how it changes over time and read it with a scan, an examination and your history [ACOG, 2016].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Often quoted against a figure of about 35 U/mL, but this is only a guide; many benign conditions raise it, so a value is read in context [ACOG, 2016]",
+    "primarySource": { "body": "ACOG", "detail": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "document": "ACOG Practice Bulletin No. 174: Evaluation and Management of Adnexal Masses", "year": "2016" },
+    "extraSources": [
+      { "body": "NACB", "detail": "Sturgeon et al., Use of Tumor Markers in Clinical Practice, Clinical Chemistry", "document": "National Academy of Clinical Biochemistry: Use of Tumor Markers in Clinical Practice", "year": "2008" }
+    ],
+    "highMeans": "A raised CA-125 most often reflects a benign cause, particularly before menopause. Your doctor weighs these first, alongside a scan and your symptoms, before any next step.",
+    "lowMeans": "A within-range CA-125 is reassuring but not a guarantee, as some ovarian conditions do not raise it. It is read with a scan, an examination and your history.",
+    "factors": [
+      "Where you are in your menstrual cycle",
+      "Being before or after menopause",
+      "Endometriosis, fibroids or pelvic infection",
+      "Pregnancy",
+      "The laboratory method used"
+    ],
+    "relatedParameterCanonicals": ["PSA"],
+    "questionGroups": [
+      { "group": "about_this_result", "questions": [
+        "Read with my scan and where I am in my cycle, how should we interpret my CA-125?",
+        "Could endometriosis, fibroids or a recent infection be lifting my CA-125?"
+      ] },
+      { "group": "what_to_do_next", "questions": [
+        "Do my CA-125 and scan together suggest watching, or seeing a specialist?"
+      ] },
+      { "group": "about_retesting", "questions": [
+        "Would repeating CA-125 at a different point in my cycle give a clearer picture?"
+      ] }
+    ],
+    "indiaContext": ""
+  }
+]
