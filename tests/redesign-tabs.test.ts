@@ -38,10 +38,12 @@ describe("PHASE 5 — Tabs component ARIA + affordances", () => {
 describe("PHASE 5 — tabs are used for the secondary sections, NEVER for parameters", () => {
   const page = read("app/(app)/results/[id]/page.tsx");
 
-  it("renders exactly the three secondary tabs", () => {
-    expect(page).toMatch(/id:\s*"questions"/);
-    expect(page).toMatch(/id:\s*"overall"/);
+  it("renders exactly the two secondary tabs (finding 10 — merged doctor tabs)", () => {
+    // The separate "Questions for your doctor" tab is merged into "For your
+    // doctor", so there is no longer a `questions` tab id.
+    expect(page).not.toMatch(/id:\s*"questions"/);
     expect(page).toMatch(/id:\s*"doctor"/);
+    expect(page).toMatch(/id:\s*"overall"/);
   });
 
   it("the parameters are rendered ABOVE the Tabs and never inside a tab panel", () => {
