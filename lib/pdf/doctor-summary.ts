@@ -16,6 +16,7 @@
  * (S-4). The footer carries the same disclaimer as the results page (S-6).
  */
 import { brand } from "@/lib/brand";
+import { TUMOUR_MARKER_BANNER } from "@/content/parameters/types";
 import {
   buildReportSummary,
   type ReportSummary,
@@ -74,6 +75,12 @@ export interface DoctorSummaryData {
    * doctor. Deterministic (Part A/B/C, cited), same source as the results page.
    */
   summary: ReportSummary;
+  /**
+   * Part B (13.2) — the C4 tumour-marker banner, present when the report contains
+   * any tumour marker, so the sheet a doctor receives carries the same calm,
+   * conservative framing the results page does.
+   */
+  tumourBanner?: string;
 }
 
 const ESCALATION = "Worth discussing with your doctor.";
@@ -309,6 +316,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     <div class="meta">${headerMeta}</div>
   </header>
 
+  ${data.tumourBanner ? `<section><p class="note" data-testid="pdf-tumour-banner">${esc(data.tumourBanner)}</p></section>` : ""}
   ${section0}
   ${section1}
   ${section2}
@@ -361,6 +369,8 @@ export function buildDoctorSummaryData(input: {
   personName: string | null;
   patientName?: string | null;
   generatedOn: string;
+  /** Part B (13.2) — true when the report contains any tumour marker. */
+  hasTumourMarkers?: boolean;
 }): DoctorSummaryData {
   const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
   const changes: DoctorSummaryChange[] = [];
@@ -394,6 +404,7 @@ export function buildDoctorSummaryData(input: {
     personName: input.personName,
     patientName: input.patientName ?? null,
     generatedOn: input.generatedOn,
+    tumourBanner: input.hasTumourMarkers ? TUMOUR_MARKER_BANNER : undefined,
     summary: buildReportSummary(synthParams),
     params: input.params.map((p) => ({
       name: p.canonical,

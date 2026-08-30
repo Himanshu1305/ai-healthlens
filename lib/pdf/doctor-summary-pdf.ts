@@ -247,6 +247,11 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   });
   ctx.y -= 6;
 
+  // Part B (13.2) — the C4 tumour-marker banner, when the report has any marker.
+  if (data.tumourBanner) {
+    paragraph(ctx, data.tumourBanner, { size: 9, color: GREY, gap: 4 });
+  }
+
   // Section 0 — the reading of the report.
   const s = data.summary;
   if (s.hasContent) {

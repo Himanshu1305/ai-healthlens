@@ -191,6 +191,10 @@ export async function GET(
     // Whose report — decrypted for display only, NEVER sent to the AI.
     patientName: decryptName((report as { patient_name: string | null }).patient_name),
     generatedOn: new Date().toISOString().slice(0, 10),
+    // Part B (13.2) — carry the C4 banner when the report has any tumour marker.
+    hasTumourMarkers: view.params.some(
+      (p) => getParameterPageByCanonical(p.canonical)?.isTumourMarker === true,
+    ),
   });
 
   // Redesign Phase 6: render the PDF IN-RUNTIME (pdf-lib) — no external Browser
