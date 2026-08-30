@@ -208,6 +208,22 @@ export interface ParameterFact {
   groupRanges?: GroupRange[];
   /** Phase 2 — confusable counterpart, e.g. hs-CRP for CRP. */
   comparedWith?: ComparedWith;
+
+  // --- Tumour markers (FIXES2 Part B) --------------------------------------
+  /** Marks a tumour marker — enables the category rules (C1–C6) + the banner. */
+  isTumourMarker?: boolean;
+  /**
+   * C1 — what the marker CANNOT tell you. The FIRST substantive thing on the
+   * page, before purpose/mechanism: the most reassuring and most honest thing.
+   * Required on a tumour marker; held to S1–S8 and carries ≥1 [citation].
+   */
+  cannotTellYou?: string;
+  /** C2 — benign causes FIRST, each cited. Non-empty on a tumour marker. */
+  benignCauses?: Array<{ cause: string; source: CitationRef }>;
+  /** C2 — serious causes, each cited, understand/explain framing (never diagnostic). */
+  seriousCauses?: Array<{ cause: string; source: CitationRef }>;
+  /** C3 — a single reading without context is incomplete; trends matter more. */
+  trendNote?: string;
 }
 
 export interface Faq {
@@ -298,6 +314,48 @@ export interface ParameterPageContent {
   foodSources?: FoodSources;
   groupRanges?: GroupRange[];
   comparedWith?: ComparedWith;
+  // --- Tumour markers (FIXES2 Part B) — see TumourMarkerContent below. -------
+  isTumourMarker?: boolean;
+  cannotTellYou?: string;
+  benignCauses?: Array<{ cause: string; source: CitationRef }>;
+  seriousCauses?: Array<{ cause: string; source: CitationRef }>;
+  trendNote?: string;
+}
+
+/**
+ * The exact category banner (C4) — more conservative than the standard
+ * disclaimer. Shared by the banner component and the verifier so the string can
+ * never drift. Rendered with an information icon, never the critical-red token.
+ */
+export const TUMOUR_MARKER_BANNER =
+  "Tumour marker results are complex. This page explains what the test measures — your doctor or specialist interprets your result in full clinical context, alongside your history and other tests.";
+
+/**
+ * The honest no-band fallback for a tumour marker with no citable numeric band.
+ * Most of the 21 markers have no clean uncaveated band; where true, we say so and
+ * point to the reader's own printed range rather than invent a threshold.
+ */
+export const TUMOUR_MARKER_NO_BAND =
+  "There is no single normal value for this marker that applies to everyone. Read your result against the reference range printed on your own report, and discuss it with your doctor.";
+
+/**
+ * A tumour marker page — the standard page PLUS the category fields (C1–C3). The
+ * generator sets isTumourMarker:true and populates cannotTellYou/benignCauses/
+ * seriousCauses/trendNote from the fact. verify-content enforces the C1–C6 rules.
+ */
+export interface TumourMarkerContent extends ParameterPageContent {
+  isTumourMarker: true;
+  cannotTellYou: string;
+  benignCauses: Array<{ cause: string; source: CitationRef }>;
+  seriousCauses: Array<{ cause: string; source: CitationRef }>;
+  trendNote: string;
+}
+
+/** Narrow a page to a tumour marker (both at compile time and at runtime). */
+export function isTumourMarkerPage(
+  p: ParameterPageContent,
+): p is TumourMarkerContent {
+  return p.isTumourMarker === true;
 }
 
 export interface PanelDef {

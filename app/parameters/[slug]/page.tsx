@@ -10,6 +10,8 @@ import { Disclosure } from "@/components/Disclosure";
 import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
+import { TumourMarkerBanner } from "@/components/TumourMarkerBanner";
+import { isTumourMarkerPage } from "@/content/parameters/types";
 import { ValueBands } from "@/components/ValueBands";
 import { UnitConverterCard } from "@/components/UnitConverterCard";
 import { createGlossaryLinker } from "@/components/GlossaryText";
@@ -168,6 +170,25 @@ export default async function ParameterPage({
         </Link>
       </p>
 
+      {/* Tumour markers (C1 + C4): the category banner AND what the marker CANNOT
+          tell you are the FIRST substantive content — before what it measures or
+          why it is ordered. For a frightened reader this is the most reassuring and
+          most honest thing on the page, so it leads. Calm tone, never red (C4). */}
+      {isTumourMarkerPage(p) && (
+        <div className="mt-6 space-y-4" data-testid="tumour-lead">
+          <TumourMarkerBanner />
+          <section
+            className="rounded-xl border border-brand/20 bg-brand/5 p-5"
+            data-testid="cannot-tell-you"
+          >
+            <h2 className="font-serif text-xl font-semibold text-ink">
+              What {p.canonical} cannot tell you
+            </h2>
+            <p className="mt-2 leading-relaxed text-ink/80">{p.cannotTellYou}</p>
+          </section>
+        </div>
+      )}
+
       {/* In plain words (S2) — the single-sentence, jargon-free opener, always
           above the fold. */}
       {p.inPlainWords && (
@@ -256,6 +277,51 @@ export default async function ParameterPage({
         </h2>
         <p className="mt-2 leading-relaxed text-muted">{gloss.render(p.whyTested, "whyTested")}</p>
       </section>
+
+      {/* Tumour markers (C2): what can raise this marker — BENIGN causes FIRST
+          (the most protective information), each cited, THEN the serious causes a
+          doctor also considers, in understand/explain framing (never diagnostic). */}
+      {isTumourMarkerPage(p) && (
+        <section className="mt-8" data-testid="marker-causes">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            What can raise {p.canonical}
+          </h2>
+          <div className="mt-3" data-testid="benign-causes">
+            <h3 className="font-serif text-base font-semibold text-ink">
+              Common, non-cancer causes
+            </h3>
+            <ul className="mt-2 space-y-1.5 text-muted">
+              {p.benignCauses.map((c) => (
+                <li key={c.cause} className="leading-relaxed">
+                  {c.cause}{" "}
+                  <span className="text-xs text-muted">
+                    [{c.source.body}{c.source.year ? `, ${c.source.year}` : ""}]
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="mt-4" data-testid="serious-causes">
+            <h3 className="font-serif text-base font-semibold text-ink">
+              Causes a doctor will also consider
+            </h3>
+            <ul className="mt-2 space-y-1.5 text-muted">
+              {p.seriousCauses.map((c) => (
+                <li key={c.cause} className="leading-relaxed">
+                  {c.cause}{" "}
+                  <span className="text-xs text-muted">
+                    [{c.source.body}{c.source.year ? `, ${c.source.year}` : ""}]
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          {/* C3 — a single reading without context is incomplete; trends matter. */}
+          <p className="mt-4 leading-relaxed text-ink/80" data-testid="trend-note">
+            {p.trendNote}
+          </p>
+        </section>
+      )}
 
       {/* Content V2 — confusable-pair cross-link (e.g. CRP vs hs-CRP). Explains
           the difference plainly and links to the counterpart page. */}

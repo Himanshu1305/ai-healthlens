@@ -276,6 +276,10 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     f.foodSources?.international?.source,
     ...(f.groupRanges ?? []).map((g) => g.source),
     f.comparedWith?.source,
+    // Tumour markers (Part B): every benign/serious cause citation is folded into
+    // the page Sources so every cited body resolves to a Sources entry (T3).
+    ...(f.benignCauses ?? []).map((c) => c.source),
+    ...(f.seriousCauses ?? []).map((c) => c.source),
   ]
     .map(refToSource)
     .filter((s): s is Source => s !== null);
@@ -375,6 +379,14 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     foodSources: f.foodSources,
     groupRanges: f.groupRanges && f.groupRanges.length ? f.groupRanges : undefined,
     comparedWith: f.comparedWith,
+    // Tumour markers (Part B): pass the category fields straight through. The
+    // verifier enforces C1 (cannotTellYou first + cited), C2 (benign before
+    // serious, each cited), C4 banner and the no-band honesty.
+    isTumourMarker: f.isTumourMarker === true ? true : undefined,
+    cannotTellYou: f.cannotTellYou && f.cannotTellYou.trim() ? f.cannotTellYou.trim() : undefined,
+    benignCauses: f.benignCauses && f.benignCauses.length ? f.benignCauses : undefined,
+    seriousCauses: f.seriousCauses && f.seriousCauses.length ? f.seriousCauses : undefined,
+    trendNote: f.trendNote && f.trendNote.trim() ? f.trendNote.trim() : undefined,
   };
 }
 

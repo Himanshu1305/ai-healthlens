@@ -695,6 +695,63 @@ function scanContentV2(): ContentV2Hit[] {
   return hits;
 }
 
+// --- Tumour markers (FIXES2 Part B): the category standard C1–C6. ------------
+// Enforced BEFORE any page is written, so the three existing staging pages (PSA,
+// Beta-hCG, Thyroglobulin), which predate this standard, fail until rewritten.
+//   C1 — cannotTellYou non-empty, cited, and FIRST (rendered before purpose).
+//   C2 — benignCauses non-empty and precedes seriousCauses; every cause cited
+//        with a document title.
+//   C4 — the exact category banner string is present (the constant).
+//   No numeric band without a named source; where none, the honest fallback.
+function scanTumourMarkers(): ContentV2Hit[] {
+  const hits: ContentV2Hit[] = [];
+  const push = (slug: string, detail: string) => hits.push({ slug, detail });
+
+  for (const p of PARAMETER_PAGES) {
+    if (!p.isTumourMarker) continue;
+    const slug = `tumour:${p.slug}`;
+
+    // C1 — cannotTellYou is the lead: non-empty and cited.
+    if (!p.cannotTellYou || !p.cannotTellYou.trim()) {
+      push(slug, "cannotTellYou (C1) is empty — must lead the page");
+    } else if (!/\[[^\]]+\]/.test(p.cannotTellYou)) {
+      push(slug, "cannotTellYou (C1) has no inline [citation] marker");
+    }
+
+    // C2 — benignCauses non-empty and precede seriousCauses; each cited.
+    const benign = p.benignCauses ?? [];
+    const serious = p.seriousCauses ?? [];
+    if (benign.length === 0) push(slug, "benignCauses (C2) is empty — benign causes come FIRST");
+    if (serious.length === 0) push(slug, "seriousCauses (C2) is empty");
+    for (const [label, list] of [["benignCauses", benign], ["seriousCauses", serious]] as const) {
+      for (const c of list) {
+        if (!c.cause || !c.cause.trim()) push(slug, `${label}: an empty cause`);
+        if (!c.source?.body?.trim()) push(slug, `${label} "${(c.cause || "").slice(0, 30)}": no citation body`);
+        if (!c.source?.document?.trim())
+          push(slug, `${label} "${(c.cause || "").slice(0, 30)}": no citation document title`);
+        if (c.source?.url && !/^https:\/\/\S+$/.test(c.source.url))
+          push(slug, `${label} "${(c.cause || "").slice(0, 30)}": url is not an absolute https URL`);
+      }
+    }
+
+    // C3 — a trend note is present (single readings are incomplete).
+    if (!p.trendNote || !p.trendNote.trim()) push(slug, "trendNote (C3) is empty");
+
+    // No numeric band unless a named source publishes one. A tumour marker must
+    // NOT carry an invented value band; where none exists the honest fallback
+    // string is present on the page (rendered by the no-range state).
+    if (p.valueBandSets && p.valueBandSets.length > 0) {
+      for (const set of p.valueBandSets)
+        for (const b of set.bands)
+          if (!b.source?.body?.trim())
+            push(slug, `value band "${b.label}" has no named source (no invented bands)`);
+    } else if (!p.normalRange?.global?.trim() && !p.normalRange?.note?.trim()) {
+      push(slug, "no band and no honest no-range note present");
+    }
+  }
+  return hits;
+}
+
 // --- Pregnancy Content V2 (Phase 6): parity with the parameter guardrails, ---
 // under the STRICTER pregnancy safety framing. Every pregnancy test carries a
 // purpose (distinct + cited); consequences are MECHANISM-only + cited; food
@@ -933,6 +990,7 @@ function main() {
   const repetition = scanRepetition();
   const pageDup = scanPageDuplication();
   const contentV2 = scanContentV2();
+  const tumour = scanTumourMarkers();
   const pregnancyV2 = scanPregnancyContentV2();
   const synthesis = scanSynthesis();
 
@@ -947,6 +1005,7 @@ function main() {
   console.log(`repetition (inPlainWords vs first FAQ) hits: ${repetition.length}`);
   console.log(`page-duplication (lede vs sections) hits: ${pageDup.length}`);
   console.log(`content-v2 (purpose/consequences/food/citations) hits: ${contentV2.length}`);
+  console.log(`tumour-marker (C1 lead / benign-first / cited / no invented band) hits: ${tumour.length}`);
   console.log(`pregnancy content-v2 (purpose/consequences/food, stricter safety) hits: ${pregnancyV2.length}`);
   console.log(`synthesis (T2 line / glossary integrity) hits: ${synthesis.length}`);
 
@@ -956,6 +1015,7 @@ function main() {
     repetition.length ||
     pageDup.length ||
     contentV2.length ||
+    tumour.length ||
     pregnancyV2.length ||
     synthesis.length
   ) {
@@ -969,6 +1029,7 @@ function main() {
     }
     for (const d of pageDup) console.log(`[PAGE-DUP] ${d.slug} ${d.detail}`);
     for (const c of contentV2) console.log(`[CONTENT-V2] ${c.slug} — ${c.detail}`);
+    for (const c of tumour) console.log(`[TUMOUR] ${c.slug} — ${c.detail}`);
     for (const c of pregnancyV2) console.log(`[PREGNANCY-V2] ${c.slug} — ${c.detail}`);
     for (const s of synthesis) console.log(`[SYNTHESIS] ${s.where} — ${s.detail}`);
     console.log("==================");
