@@ -1961,6 +1961,12 @@ var COMBINATION_RULES = [
       body: "WHO",
       detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
       year: "2011"
+    },
+    patternName: "iron-deficiency anaemia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013"
     }
   },
   {
@@ -1973,6 +1979,12 @@ var COMBINATION_RULES = [
     groupLabel: "the lipid markers",
     readTogether: "because the balance between them matters more than either number alone",
     source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
+      year: "2002"
+    },
+    patternName: "atherogenic dyslipidaemia",
+    patternSource: {
       body: "NCEP ATP III",
       detail: "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
       year: "2002"
@@ -2003,6 +2015,18 @@ var COMBINATION_RULES = [
     groupLabel: "the thyroid markers",
     readTogether: "because a doctor interprets them together, not one at a time",
     source: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014"
+    },
+    patternName: "subclinical hypothyroidism",
+    patternSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014"
+    },
+    nextTests: "thyroid antibodies and a repeat TSH",
+    nextTestsSource: {
       body: "ATA",
       detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
       year: "2014"
@@ -2051,6 +2075,37 @@ var COMBINATION_RULES = [
       body: "KDIGO",
       detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
       year: "2012"
+    }
+  },
+  {
+    // FIXES3 Phase 10 — the founder's own report shape (haemoglobin + RBC below
+    // range, red-cell size normal). This is the prompt's worked example: name the
+    // pattern doctors use, cited, and the tests they usually run next.
+    id: "normocytic-anaemia",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "RBC", pattern: "low" },
+      { canonical: "MCV", pattern: "normal" }
+    ],
+    question: ([hb, rbc, mcv]) => `My haemoglobin (${fmt(hb)}) and red cell count (${fmt(rbc)}) are below range while my red-cell size (MCV ${fmt(mcv)}) is normal \u2014 what would you check to understand why?`,
+    groupLabel: "the red-cell markers",
+    readTogether: "because a doctor reads the blood count and the red-cell size together",
+    source: {
+      body: "WHO",
+      detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
+      year: "2011"
+    },
+    patternName: "normocytic anaemia",
+    patternSource: {
+      body: "WHO",
+      detail: "WHO, Nutritional anaemias: tools for effective prevention and control (morphological classification by red-cell size)",
+      year: "2017"
+    },
+    nextTests: "iron studies, vitamin B12 and folate",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014"
     }
   }
 ];
@@ -2137,17 +2192,6 @@ function generateReportQuestions(params, opts = {}) {
   }
   if (flagged.length > 0) {
     retest.push(`Which of my results should be repeated, and when?`);
-  }
-  for (const prior of opts.priorReports ?? []) {
-    for (const pp of prior.params) {
-      const cur = byName.get(pp.canonical);
-      if (!cur) continue;
-      if (cur.value === pp.value) continue;
-      const when = prior.label ? ` since ${prior.label}` : "";
-      retest.push(
-        `My ${cur.canonical} has changed from ${fmt2(pp.value, pp.unit)} to ${fmt2(cur.value, cur.unit)}${when} \u2014 what would you suggest?`
-      );
-    }
   }
   for (const cov of opts.coverage ?? []) {
     if (cov.tested < cov.total) {
@@ -2255,18 +2299,12 @@ function orderFlaggedForSummary(params) {
     return a.i - b.i;
   }).map((x) => x.p);
 }
-function asBodyRoleSentence(s) {
-  const t = s.trim().replace(/\s+/g, " ").replace(/[.\s]+$/, "");
-  return t ? `${t}.` : "";
-}
 function buildSynthesisPartA(params) {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
   const named = ordered.slice(0, MAX_PART_A_SENTENCES);
   const sentences = named.map((p) => {
-    const role = p.bodyRole ? asBodyRoleSentence(p.bodyRole) : "";
-    const value = `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`;
-    return role ? `${value} ${role}` : value;
+    return `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`;
   });
   const remaining = ordered.length - named.length;
   if (remaining > 0) {
@@ -2291,7 +2329,14 @@ function buildSynthesisPartB(params) {
       const lead = i === 0 ? `Your ${p.canonical} is` : `your ${p.canonical} is`;
       return `${lead} ${shortDirection(p.flag)} at ${fmt3(p.value, p.unit)}`;
     }).join(", and ");
-    const text = `${clause}. Doctors usually read ${rule.groupLabel} together, ${rule.readTogether} [${rule.source.body}].`;
+    let text = `${clause}. Doctors usually read ${rule.groupLabel} together, ${rule.readTogether} [${rule.source.body}].`;
+    if (rule.patternName && rule.patternSource) {
+      text += ` Doctors call this pattern ${rule.patternName} \u2014 it describes the shape of the result, not a diagnosis [${rule.patternSource.body}].`;
+    }
+    if (rule.nextTests && rule.nextTestsSource) {
+      const nt = rule.nextTests.charAt(0).toUpperCase() + rule.nextTests.slice(1);
+      text += ` ${nt} are the usual next tests when this pattern appears, to understand the cause [${rule.nextTestsSource.body}].`;
+    }
     out.push({
       ruleId: rule.id,
       text,
