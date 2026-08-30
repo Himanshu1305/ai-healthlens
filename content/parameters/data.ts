@@ -399,6 +399,24 @@ export const PARAMETER_PAGES: ParameterPageContent[] = FACTS.map((f) =>
 const BY_SLUG = new Map(PARAMETER_PAGES.map((p) => [p.slug, p]));
 const BY_CANONICAL = new Map(PARAMETER_PAGES.map((p) => [p.canonical, p]));
 
+/** Normalise a name for tolerant matching (case, spacing, punctuation). */
+function normParamKey(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]+/g, "");
+}
+
+// Tolerant fallback index: normalised canonical AND every `alsoKnownAs` synonym.
+// Lets a row whose printed/display name is a spelling variant (e.g. "RDW-CV" →
+// "RDW") still resolve to its page and keep its one-liner (finding 9 — the same
+// class of "an in-range parameter shows no explanation" bug). Exact canonical
+// always wins first; a synonym never overrides an existing canonical key.
+const BY_NORM_PARAM = new Map<string, ParameterPageContent>();
+for (const p of PARAMETER_PAGES) {
+  for (const name of [p.canonical, ...(p.alsoKnownAs ?? [])]) {
+    const k = normParamKey(name);
+    if (k && !BY_NORM_PARAM.has(k)) BY_NORM_PARAM.set(k, p);
+  }
+}
+
 export function getParameterPage(slug: string): ParameterPageContent | null {
   return BY_SLUG.get(slug) ?? null;
 }
@@ -406,7 +424,11 @@ export function getParameterPage(slug: string): ParameterPageContent | null {
 export function getParameterPageByCanonical(
   canonical: string,
 ): ParameterPageContent | null {
-  return BY_CANONICAL.get(canonical) ?? null;
+  return (
+    BY_CANONICAL.get(canonical) ??
+    BY_NORM_PARAM.get(normParamKey(canonical)) ??
+    null
+  );
 }
 
 /** Parameters belonging to a panel (includes multi-panel members like ESR). */

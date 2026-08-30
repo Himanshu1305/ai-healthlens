@@ -17,6 +17,7 @@ import type { Direction } from "@/lib/types";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { cardExplanation } from "@/lib/results/build";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { extraOneLinerFor } from "@/content/parameters/one-liners";
 import { getParameterPageUrl } from "@/lib/results/parameter-page-links";
 
 export interface CardModel {
@@ -61,11 +62,16 @@ export function buildCardModel(p: DisplayParam, a: AnalysisParam | undefined): C
   // point 1 is "the one-liner for EVERY parameter". A name with no page (e.g.
   // "Unknown Assay") resolves to null → nothing is invented.
   const page = getParameterPageByCanonical(p.canonical);
+  // Finding 9: a parameter seeded in the dictionary WITHOUT a full page (the
+  // Absolute Monocyte/Eosinophil/Basophil counts) still needs its one-liner. Fall
+  // back to the page-less one-liner map; only when BOTH are absent is the card
+  // truly without a description (then the component shows an honest note).
+  const oneLiner = page?.inPlainWords || extraOneLinerFor(p.canonical) || "";
   return {
     isUnparsed,
     realFlagged,
     enrich,
-    oneLiner: page?.inPlainWords ?? "",
+    oneLiner,
     valueMeaning: cardExplanation(p, a),
     // The direction chip stays flagged-only for density (unchanged behaviour).
     direction: enrich ? page?.direction : undefined,

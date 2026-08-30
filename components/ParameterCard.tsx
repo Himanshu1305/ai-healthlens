@@ -120,13 +120,14 @@ export async function ParameterCard({
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
       {m.rangeContextNote && <RangeContextNote note={m.rangeContextNote} />}
 
-      {/* The one-liner: WHAT THIS PARAMETER IS — every matched parameter, in range
-          or not (the founder's point 1). Never hidden because a value is normal. */}
-      {m.oneLiner && (
-        <p data-testid="param-oneliner" className="text-sm text-ink/80">
-          {m.oneLiner}
-        </p>
-      )}
+      {/* The one-liner: WHAT THIS PARAMETER IS — every parameter, in range or not
+          (the founder's point 1 + finding 9). When neither a content page nor a
+          page-less one-liner exists, an honest note is shown rather than a blank —
+          so no card on the page is ever without an explanation. */}
+      <p data-testid="param-oneliner" className="text-sm text-ink/80">
+        {m.oneLiner || t("noDescriptionYet")}
+      </p>
+      {!m.oneLiner && <span className="sr-only" data-testid="param-oneliner-fallback" />}
 
       {/* What THIS value means — the model's prose, when present. */}
       {m.valueMeaning && (

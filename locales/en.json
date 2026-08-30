@@ -256,6 +256,7 @@
     "summaryReadTogether": "What's read together",
     "summarySteady": "What's steady",
     "learnAbout": "Learn about {name}",
+    "noDescriptionYet": "We don't have a plain-language description for this test yet.",
     "relatedReadingTitle": "Related reading",
     "saveTitle": "Want to track how your results change?",
     "saveBody": "Saving takes 30 seconds.",

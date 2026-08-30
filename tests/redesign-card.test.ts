@@ -8,6 +8,7 @@ import { describe, it, expect } from "vitest";
 import { buildResultsView, type DisplayParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { extraOneLinerFor } from "@/content/parameters/one-liners";
 import { FOUNDER_ROWS, FOUNDER_V3_ANALYSIS, dbRow } from "./fixtures/resultsfix";
 
 const view = buildResultsView(FOUNDER_ROWS, FOUNDER_V3_ANALYSIS);
@@ -50,8 +51,12 @@ describe("PHASE 3 — one-liner coverage (negative)", () => {
         expect(m.oneLiner, `${p.canonical} should show its one-liner`).toBe(page.inPlainWords);
         expect(m.oneLiner.length).toBeGreaterThan(0);
       } else {
-        // No content page (e.g. Absolute Eosinophil Count) → honest blank, never invented.
-        expect(m.oneLiner).toBe("");
+        // Finding 9: a page-less parameter (e.g. Absolute Eosinophil Count) now
+        // gets a page-less one-liner where one is defined; only a genuinely
+        // unknown parameter falls to "" (the component then shows an honest note,
+        // never a blank). Either way it is never an INVENTED description.
+        const fallback = extraOneLinerFor(p.canonical);
+        expect(m.oneLiner).toBe(fallback ?? "");
       }
     }
   });
