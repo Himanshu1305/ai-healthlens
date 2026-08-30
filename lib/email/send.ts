@@ -1,7 +1,7 @@
 /** lib/email/send.ts — base Resend sender. Never throws to the caller. */
 import { Resend } from "resend";
 import { brand } from "@/lib/brand";
-import { recipientDomain } from "@/lib/email/util";
+import { recipientDomain, htmlToText } from "@/lib/email/util";
 
 export interface SendResult {
   success: boolean;
@@ -19,10 +19,12 @@ export interface SendArgs {
   subject: string;
   html: string;
   template: string; // for logging only
+  /** Plain-text alternative (B7). Auto-derived from the HTML when omitted. */
+  text?: string;
   attachments?: EmailAttachment[];
 }
 
-export async function send({ to, subject, html, template, attachments }: SendArgs): Promise<SendResult> {
+export async function send({ to, subject, html, text, template, attachments }: SendArgs): Promise<SendResult> {
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     console.warn(`[email] RESEND_API_KEY missing — skipping template=${template}`);
@@ -32,11 +34,17 @@ export async function send({ to, subject, html, template, attachments }: SendArg
     const resend = new Resend(key);
     // Sender identity comes from lib/brand (single source of truth; never hardcoded).
     const from = brand.emailSender;
+    // Every email gets a plain-text alternative (deliverability + text-only
+    // clients) and a working Reply-To so "just reply to this email" is true —
+    // it reaches the Cloudflare Email Routing forward for hello@readmyreport.com.
+    const plainText = text && text.trim().length > 0 ? text : htmlToText(html);
     const { error } = await resend.emails.send({
       from,
       to,
+      replyTo: brand.supportEmail,
       subject,
       html,
+      text: plainText,
       ...(attachments && attachments.length
         ? {
             attachments: attachments.map((a) => ({
