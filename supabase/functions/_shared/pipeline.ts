@@ -32,6 +32,7 @@ import { extractPdfText } from "@/supabase/functions/_shared/pdf-text";
 import {
   extractReportDate,
   extractLabName,
+  sanitizeLabName,
   extractPatientName,
   extractAgeSex,
   ageToBand,
@@ -369,7 +370,10 @@ export async function runEdgePipeline(
         await deleteIntake(file.path);
         // Metadata from the transcription (normalise the date to ISO in code).
         reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
-        labName = extraction.labName;
+        // Finding 9: the vision model can return a prominent PACKAGE heading as the
+        // lab (e.g. "MDx Joints & Bones Wellness"). Sanitise it — a wrong lab name
+        // corrupts the comparison's shared-range decision (Phase 2).
+        labName = sanitizeLabName(extraction.labName);
         patientName = extraction.patientName;
         // Band the transcribed age in code (exact age never stored); normalise sex.
         const ageNum = parseAgeYears(extraction.age);

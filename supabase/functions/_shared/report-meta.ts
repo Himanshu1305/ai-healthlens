@@ -146,10 +146,29 @@ const KNOWN_LABS: string[] = [
 // Generic lab keywords for the top-of-page heuristic.
 const LAB_KEYWORDS = /(diagnostics?|laborator(?:y|ies)|labs?|pathology)/i;
 
+// Accreditation markers that sit beside a LABORATORY's name (never a package
+// name) — a strong signal that a nearby short line is the lab (Phase 6).
+const ACCREDITATION = /\b(nabl|cap|iso\s?\d{3,}|nabh|clia)\b/i;
+
+// Package / panel / health-plan language. A string containing any of these is a
+// PACKAGE name printed on the report, NOT a laboratory — reject it (finding 9:
+// "MDx Joints & Bones Wellness" was wrongly captured as the lab). Never returned
+// as a lab name even if it also contains a lab keyword.
+const PACKAGE_WORDS =
+  /\b(wellness|package|profile|checkup|check[-\s]?up|panel|health\s*plan|screening|combo|advantage|care\s*plan|preventive)\b/i;
+
+/** True when a candidate string is a package/panel name, not a laboratory. */
+export function looksLikePackageName(s: string): boolean {
+  return PACKAGE_WORDS.test(s ?? "");
+}
+
 /**
- * Extract the laboratory business name. Tries the known-labs list first, then a
- * generic heuristic over the first lines of the report. Returns null when unsure
- * — it must never return a patient's name.
+ * Extract the laboratory business name. Uses signals that identify a LABORATORY —
+ * a known-labs match, accreditation-marker proximity, or a lab keyword
+ * (Diagnostics/Laboratory/Labs/Pathology) — never mere prominence. Any candidate
+ * carrying package/panel language (Wellness, Package, Profile, Checkup, Panel,
+ * Health Plan, …) is rejected. Returns null when unsure — a missing lab name is
+ * honest; a wrong one corrupts the comparison's shared-range decision (Phase 2).
  */
 export function extractLabName(rawText: string): string | null {
   if (!rawText) return null;
@@ -163,26 +182,60 @@ export function extractLabName(rawText: string): string | null {
     if (re.test(lower)) return lab;
   }
 
-  // 2. Generic heuristic: a line near the top containing a lab keyword.
-  const lines = rawText.split(/\r?\n/).slice(0, 8);
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line || line.length > 60) continue;
-    if (!LAB_KEYWORDS.test(line)) continue;
-    // A real lab-name line is short and title-ish; reject obvious non-names.
-    if (/patient|name\s*:|age|sex|dob|reg\.?\s*no|uhid/i.test(line)) continue;
-    // Trim a trailing tagline / address after a comma, pipe or dash separator
-    // ("SUNRISE DIAGNOSTICS — Comprehensive Health Panel" → "SUNRISE DIAGNOSTICS").
-    const cleaned = line
-      .split(/\s[—–-]\s|[|,]/)[0]
-      .replace(/\s{2,}/g, " ")
-      .trim();
-    if (cleaned.length >= 3 && LAB_KEYWORDS.test(cleaned)) {
-      return titleCaseIfShouty(cleaned);
+  // 2. Generic heuristic over the first lines. Prefer a line with an
+  //    accreditation marker or a lab keyword; ALWAYS reject package/panel names.
+  const lines = rawText.split(/\r?\n/).slice(0, 10);
+  // Two passes: accreditation-adjacent candidates first (strongest signal), then
+  // plain lab-keyword lines.
+  for (const requireAccreditation of [true, false]) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line || line.length > 60) continue;
+      // Accreditation may sit on the SAME line or the adjacent one.
+      const context = `${lines[i - 1] ?? ""} ${line} ${lines[i + 1] ?? ""}`;
+      const hasAccreditation = ACCREDITATION.test(context);
+      if (requireAccreditation && !hasAccreditation) continue;
+      if (!LAB_KEYWORDS.test(line)) continue;
+      // A real lab-name line is short and title-ish; reject obvious non-names.
+      if (/patient|name\s*:|age|sex|dob|reg\.?\s*no|uhid/i.test(line)) continue;
+      // Trim a trailing tagline / address after a comma, pipe or dash separator
+      // ("SUNRISE DIAGNOSTICS — Comprehensive Health Panel" → "SUNRISE DIAGNOSTICS").
+      const cleaned = line
+        .split(/\s[—–-]\s|[|,]/)[0]
+        .replace(/\s{2,}/g, " ")
+        .trim();
+      // Reject the CLEANED candidate if it is itself a package/panel name (finding
+      // 9) — but a legitimate lab whose line merely carries a package-y tagline
+      // (stripped above) is kept.
+      if (cleaned.length >= 3 && LAB_KEYWORDS.test(cleaned) && !looksLikePackageName(cleaned)) {
+        return titleCaseIfShouty(cleaned);
+      }
     }
   }
 
   return null;
+}
+
+/**
+ * Sanitise a lab name from ANY source (the PDF heuristic already applies these
+ * rules; this also guards the VISION path, where Gemini can return a prominent
+ * PACKAGE heading — the actual source of finding 9). Returns the name unchanged
+ * when it is a plausible laboratory, or null when it is a package/panel name or
+ * otherwise not a real lab. A known lab passes even without a lab keyword.
+ */
+export function sanitizeLabName(raw: string | null | undefined): string | null {
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  if (!s || s.length > 80) return null;
+  // A known lab chain is always accepted (canonical form).
+  const known = KNOWN_LABS.find((l) => l.toLowerCase() === s.toLowerCase());
+  if (known) return known;
+  // Reject package/panel names — the finding-9 bug.
+  if (looksLikePackageName(s)) return null;
+  // Otherwise accept only if it carries a laboratory keyword; a bare heading
+  // (which could be a department, a package or anything) is not trusted.
+  if (!LAB_KEYWORDS.test(s)) return null;
+  return titleCaseIfShouty(s);
 }
 
 function escapeRegExp(s: string): string {

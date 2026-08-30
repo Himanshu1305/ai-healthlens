@@ -225,6 +225,11 @@ var KNOWN_LABS = [
   "Tata 1mg"
 ];
 var LAB_KEYWORDS = /(diagnostics?|laborator(?:y|ies)|labs?|pathology)/i;
+var ACCREDITATION = /\b(nabl|cap|iso\s?\d{3,}|nabh|clia)\b/i;
+var PACKAGE_WORDS = /\b(wellness|package|profile|checkup|check[-\s]?up|panel|health\s*plan|screening|combo|advantage|care\s*plan|preventive)\b/i;
+function looksLikePackageName(s) {
+  return PACKAGE_WORDS.test(s ?? "");
+}
 function extractLabName(rawText) {
   if (!rawText) return null;
   const byLength = [...KNOWN_LABS].sort((a, b) => b.length - a.length);
@@ -233,18 +238,33 @@ function extractLabName(rawText) {
     const re = new RegExp(`(?:^|[^a-z0-9])${escapeRegExp(lab.toLowerCase())}(?:$|[^a-z0-9])`);
     if (re.test(lower)) return lab;
   }
-  const lines = rawText.split(/\r?\n/).slice(0, 8);
-  for (const raw of lines) {
-    const line = raw.trim();
-    if (!line || line.length > 60) continue;
-    if (!LAB_KEYWORDS.test(line)) continue;
-    if (/patient|name\s*:|age|sex|dob|reg\.?\s*no|uhid/i.test(line)) continue;
-    const cleaned = line.split(/\s[—–-]\s|[|,]/)[0].replace(/\s{2,}/g, " ").trim();
-    if (cleaned.length >= 3 && LAB_KEYWORDS.test(cleaned)) {
-      return titleCaseIfShouty(cleaned);
+  const lines = rawText.split(/\r?\n/).slice(0, 10);
+  for (const requireAccreditation of [true, false]) {
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i].trim();
+      if (!line || line.length > 60) continue;
+      const context = `${lines[i - 1] ?? ""} ${line} ${lines[i + 1] ?? ""}`;
+      const hasAccreditation = ACCREDITATION.test(context);
+      if (requireAccreditation && !hasAccreditation) continue;
+      if (!LAB_KEYWORDS.test(line)) continue;
+      if (/patient|name\s*:|age|sex|dob|reg\.?\s*no|uhid/i.test(line)) continue;
+      const cleaned = line.split(/\s[—–-]\s|[|,]/)[0].replace(/\s{2,}/g, " ").trim();
+      if (cleaned.length >= 3 && LAB_KEYWORDS.test(cleaned) && !looksLikePackageName(cleaned)) {
+        return titleCaseIfShouty(cleaned);
+      }
     }
   }
   return null;
+}
+function sanitizeLabName(raw) {
+  if (raw == null) return null;
+  const s = String(raw).trim();
+  if (!s || s.length > 80) return null;
+  const known = KNOWN_LABS.find((l) => l.toLowerCase() === s.toLowerCase());
+  if (known) return known;
+  if (looksLikePackageName(s)) return null;
+  if (!LAB_KEYWORDS.test(s)) return null;
+  return titleCaseIfShouty(s);
 }
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -2036,7 +2056,19 @@ var COMBINATION_RULES = [
 ];
 
 // lib/questions/generate.ts
-var DEFAULT_MAX = 12;
+var DEFAULT_MAX = 6;
+var SEX_SPECIFIC_RANGE = [
+  { canonical: "Hemoglobin", body: "WHO" },
+  // WHO anaemia thresholds differ by sex
+  { canonical: "HDL Cholesterol", body: "NCEP ATP III" }
+  // sex-specific HDL cut-points
+];
+function sexNoun(sex) {
+  const s = sex.trim().toLowerCase();
+  if (s === "male") return "man";
+  if (s === "female") return "woman";
+  return s;
+}
 function isLow(flag) {
   return flag === "low" || flag === "critical_low" || flag === "borderline_low";
 }
@@ -2067,17 +2099,6 @@ function severity(flag) {
 function fmt2(value, unit) {
   return `${value} ${unit}`.trim();
 }
-function directionWord(flag) {
-  if (flag === "critical_low") return "critically below";
-  if (flag === "critical_high") return "critically above";
-  if (isLow(flag)) return flag.startsWith("borderline") ? "just below" : "below";
-  if (isHigh(flag)) return flag.startsWith("borderline") ? "just above" : "above";
-  return "within";
-}
-function rangeText(p) {
-  if (p.refLow != null && p.refHigh != null) return `${p.refLow}\u2013${p.refHigh} ${p.unit}`.trim();
-  return "its reference range";
-}
 function generateReportQuestions(params, opts = {}) {
   const max = opts.max ?? DEFAULT_MAX;
   const byName = new Map(params.map((p) => [p.canonical, p]));
@@ -2096,10 +2117,15 @@ function generateReportQuestions(params, opts = {}) {
       aboutThis.push(rule.question(vals));
     }
   }
-  for (const p of flagged) {
-    aboutThis.push(
-      `My ${p.canonical} is ${fmt2(p.value, p.unit)}, which is ${directionWord(p.flag)} the range (${rangeText(p)}) \u2014 what does that mean for me specifically?`
-    );
+  const sex = (opts.sex ?? "").trim();
+  if (sex) {
+    for (const p of flagged) {
+      const entry = SEX_SPECIFIC_RANGE.find((e) => e.canonical === p.canonical);
+      if (!entry) continue;
+      aboutThis.push(
+        `My ${p.canonical} is ${fmt2(p.value, p.unit)}. The usual range for this test differs between men and women \u2014 how do you read mine for a ${sexNoun(sex)} [${entry.body}]?`
+      );
+    }
   }
   if (flagged.length > 0) {
     whatNext.push(
@@ -2767,7 +2793,7 @@ async function runEdgePipeline(reportId, deps = {}) {
         const extraction = await doVision(file.buffer, file.mimeType);
         await deleteIntake(file.path);
         reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
-        labName = extraction.labName;
+        labName = sanitizeLabName(extraction.labName);
         patientName = extraction.patientName;
         const ageNum = parseAgeYears(extraction.age);
         ageBand2 = ageNum === null ? null : ageToBand(ageNum);
