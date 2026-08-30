@@ -1249,6 +1249,70 @@ _FIXES2 session — results/comparison fixes, age/sex, tumour markers (2026-08-3
      haem/thyroid/other markers not yet authored to the cited standard — see
      `FIXES2_REPORT.md`. Publishing 4 well beats shipping many weak pages.
 
+_FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
+(2026-08-30):_
+
+143. **THE HEADER'S SIGNED-IN STATE IS A READABLE COOKIE BRIDGE, NOT A CLIENT
+     getUser().** The Supabase session cookies are httpOnly, so the browser
+     header CANNOT read them; the old `AuthNav` called the client `getUser()`
+     (a flaky NETWORK validation) and rendered "Sign in" during its `!ready`
+     window. Fix: the middleware (which has the authoritative server-side
+     getUser on every request) stamps a readable, non-httpOnly `rmr_auth=1/0`
+     cookie (`lib/auth/auth-cookie.ts`, scoped to the registrable domain like
+     the session cookie). `hooks/useSignedIn` reads it — and because the header
+     lives in the PERSISTENT layout (does not remount on an RSC navigation), it
+     RE-READS on every `usePathname` change. `onAuthStateChange` only ever
+     PROMOTES to signed-in (never demotes on the browser client's null
+     INITIAL_SESSION); the client getUser() is gone. The loading state renders a
+     NEUTRAL placeholder, never "Sign in". The auth actions (login, callback,
+     signout — `lib/auth/auth-cookie-server.ts::stampAuthFlag`) stamp the flag
+     directly alongside the session so it is correct the instant a server-action
+     login redirect lands. Verified live via `e2e/fixes3-journey-pro`.
+144. **FAILED REPORTS ARE RETAINED BUT NEVER LISTED.** Dashboard query gains
+     `.neq('status','failed')` + a pure `visibleReports()` filter; processing
+     states still show. The free-tier count already excluded failed.
+145. **THE DASHBOARD CARD DROPS THE HEADLINE VALUE (one param out of many
+     implied a priority we hadn't earned) AND the cherry-picked improvement
+     banner.** `ReportCardVM` no longer carries `headline`; `pickHeadline` stays
+     for the summary/PDF. Cross-report links became ≥44px buttons.
+146. **STALE PACKAGE-NAME LAB VALUES ARE NULLED BY THEIR OWN SCRIPT.** The
+     FIXES2 extractor was verified correct on fresh data; existing rows carried
+     the stale value. `scripts/cleanup-stale-lab-names.ts` (pure planner
+     `lib/pipeline/lab-name-cleanup.ts` reusing `looksLikePackageName`) nulls
+     ONLY package-name values, dry-run by default, idempotent. Ran live: report
+     68d4cd08 "MDx Joints & Bones Wellness" → null; MedPlus kept.
+147. **THE NUMBER-LINE BAND HAS REAL CONTRAST + EDGE GOALPOSTS.** `bg-status-good/20`
+     → `/35` + inset ring + two 2px boundary bars, so a marker sitting outside
+     the band reads as deliberately below/above (`data-beyond`), not broken.
+     Geometry model unchanged (S2 holds).
+148. **A PAGE-LESS PARAMETER STILL GETS A ONE-LINER.** Absolute Monocyte/
+     Eosinophil/Basophil Count are seeded in the dictionary WITHOUT a content
+     page, so the card showed no explanation. `content/parameters/one-liners.ts`
+     supplies a page-less one-liner (no Learn link); `getParameterPageByCanonical`
+     now also resolves via a normalized canonical + aka index (RDW-CV → RDW); the
+     card renders an honest note when neither exists — no card is ever blank.
+149. **THE ASSISTANT TOGGLE'S SILENT FAILURE WAS A 2-COLUMN onConflict.** After
+     migration 0019 re-keyed `user_consents` to `(user_id, consent_version_id,
+     member_id) NULLS NOT DISTINCT`, `setConsent` was updated but
+     `setAiChatConsent` was not — its 2-col `onConflict` matched no index →
+     Postgres 42P10, swallowed. Fixed to the 3-col target + `member_id:null` +
+     the error is now SURFACED. Reminders default ON for entitled users
+     (`scripts/default-reminders-on.sql`: column default true + backfill entitled
+     plans); the assistant stays the deliberate consent exception (Gemini data).
+150. **THE SUMMARY NAMES THE PATTERN, IT DOES NOT RESTATE THE CARDS (findings 7/14).**
+     Part A dropped the `bodyRole` one-liner (verbatim the card text below).
+     `combinations.ts` gained an optional cited pattern layer — `patternName` +
+     `nextTests` — and a `normocytic-anaemia` rule (the founder's own shape).
+     `synthesis.ts` Part B now appends "Doctors call this pattern X — it
+     describes the shape of the result, not a diagnosis [src]. <next tests> are
+     the usual next tests … [src]." Deterministic selection unchanged (the safety
+     boundary); the DISPLAY is deterministic (decision #132) so the model prompt
+     is unchanged (token delta 0). The comparison summary
+     (`lib/compare/summary.ts`) drops the per-change one-liner and reuses the same
+     pattern layer on the current values + a steady statement. Hard limits held:
+     name the pattern, never "you have X", no probability, no treatment, no
+     prediction, no claim about what doctors think.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1691,6 +1755,51 @@ _FIXES2 session — results/comparison fixes, age/sex, tumour markers (2026-08-3
     deploy restores the committed staging copy afterwards (`git checkout`). Do NOT
     commit a production-gated llms.txt — it drops staging pages and fails the test.
 
+62. **THE HEADER'S AUTH ISLAND IS IN THE PERSISTENT LAYOUT — IT DOES NOT REMOUNT
+    ON AN RSC NAVIGATION (2026-08-30, fixes3).** A mount-only cookie/state read
+    kept the stale pre-login value and showed "Sign in" forever after a
+    server-action login. Three bugs stacked: a hydration mismatch (React #418 on
+    EVERY page → the "zero console errors" e2e caught it) from a client-only
+    lazy `useState` initializer; a stale readable cookie because the login
+    redirect is a client-side RSC navigation whose middleware Set-Cookie doesn't
+    apply; and the layout island never re-reading. Fix: start in a `loading`
+    state that matches SSR, re-read the readable cookie on every `usePathname`
+    change, stamp the flag in the auth ACTIONS (not just middleware), and never
+    let the browser client's null INITIAL_SESSION demote a cookie-signed-in user.
+    Supabase session cookies are httpOnly → the browser can ONLY know auth state
+    via a separate readable flag. When a persistent-layout island shows stale
+    state after a client navigation, suspect "no remount" before the data.
+63. **A SWALLOWED upsert ERROR HIDES A 42P10 onConflict/index MISMATCH
+    (2026-08-30).** The settings toggle "did nothing, no error, no persistence":
+    `setAiChatConsent` used a 2-column `onConflict` that matched no unique index
+    after a later migration re-keyed it to 3 columns; Postgres raised 42P10 and
+    the code never checked `error`. When a Supabase write silently no-ops, ALWAYS
+    read the returned `error` — and when a unique index gains a nullable
+    dimension (`NULLS NOT DISTINCT`), grep EVERY upsert caller's `onConflict`,
+    not just the one you remember.
+64. **A CARD CANONICAL IS THE DICTIONARY display_name, NOT THE RAW NAME
+    (2026-08-30).** Diagnosing "no explanation under Other results" from the raw
+    printed names (RBC COUNT, Total Leucocyte Count) was misleading — a matched
+    row's card uses `parameters.display_name` (RBC, WBC), which resolves to
+    content. Only the three absolute counts were genuinely page-less. Reproduce a
+    display bug from the LIVE row shape the page actually renders (the display_name
+    + match state), not the raw OCR text.
+65. **AN e2e THAT UPLOADS THROUGH THE REAL PIPELINE MUST WIN THE async RACE
+    (2026-08-30).** The image/unreadable upload paths trigger the prod Edge
+    Function (Gemini vision on a stub), which can flip the report to `failed`
+    after the test drives it `complete`. Make the drive idempotent
+    (delete-then-insert) and RE-WIN in a short retry loop; a flagged seed value so
+    the card is in the expanded attention section (a normal value hides in a
+    collapsed group). Also: a "normal" seed renders a HIDDEN card — assert against
+    a flagged value when you need `toBeVisible()`.
+66. **THE ANALYSIS PATH FEEDS THE DETERMINISTIC SUMMARY TO THE MODEL, SO
+    synthesis.ts/combinations.ts ARE IN THE EDGE BUNDLE (2026-08-30).**
+    `lib/ai/index.ts` imports `buildReportSummary`, so a Part-B change to the
+    pattern rules must be deployed to the Edge Function too (`build:edge` +
+    `deploy:edge`), not just the Worker — even though the DISPLAY recomputes the
+    summary and the model's rephrase is not shown. Grep the edge bundle for a new
+    string to confirm what a "display-only" change actually reaches.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -1798,6 +1907,36 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **STANDING RULE (fixes3): a finding is not "fixed" until it is verified against
+  the founder's OWN live data** — the production rows and the rendered page, not a
+  fixture. Reproduce first (paste evidence), fix the root cause, re-verify live.
+  If it cannot be verified that way, report it UNPROVEN — never "fixed". Two
+  findings survived two prior sessions because a fix was called done on passing
+  tests while the real behaviour stayed broken.
+
+- **FIXES3 session (sign-in state, dashboard, toggles, pattern-layer summary):
+  BUILT & DEPLOYED (2026-08-30).** Decisions 143–150, lessons 62–66; full
+  write-up in `FIXES3_REPORT.md`. PART A: all 13 findings fixed and verified
+  against the founder's live rows (header signed-in bridge; failed reports
+  hidden; stale package-name lab nulled live; no headline value/banner; visible
+  ≥44px links; number-line contrast + goalposts; page-less one-liners; one doctor
+  tab; first-person questions; fewer/better questions; the 42P10 toggle fix +
+  reminders default-on). PART B: the pattern-layer summary (name the pattern
+  cited, next tests cited, steady) on the results page, doctor PDF and comparison
+  — no card duplication, hard limits held. **Pending / accepted:**
+  1. **The founder loading their OWN authenticated report on a cold load** and a
+     **live Gemini upload completing** are the only things the specs cannot do
+     (they seed shapes + drive completion). Everything else was verified against
+     the founder's real production rows.
+  2. **The 3 `batch2-phase1` live-DB failures are pre-existing** (lesson #35): the
+     founder re-registered as `admin`/`7ea1b448`; the test pins the old id
+     `9780446f`/`unlimited`. A future session should update `FOUNDER_ID` and the
+     expected plan to `admin` (decision #119).
+  3. **Content NOT described as clinically reviewed** — the founder said "consider
+     it approved for now; I'll take it to a doctor". Built well and fully cited so
+     a clinician reviews something concrete; the standard disclaimer + `reviewed`
+     handling are unchanged. This was non-negotiable regardless of the instruction.
 
 - **FIXES2 session (results/comparison fixes + age/sex + tumour markers): BUILT &
   DEPLOYED (2026-08-30).** Decisions 136–142, lessons 59–61; full write-up in

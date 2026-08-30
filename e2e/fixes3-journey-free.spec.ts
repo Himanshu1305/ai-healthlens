@@ -115,14 +115,21 @@ for (const vp of [
       // Interpretation IS locked for a free user.
       await expect(page.getByTestId("report-summary-lock")).toBeVisible();
 
-      // Reach the 2-report free limit: a second complete report.
+      // Reach the 2-report free limit: a second complete report. Insert it
+      // directly as `complete` (NOT `queued`) so it never fires the pipeline
+      // webhook — otherwise the async Edge Function could flip it to `failed`
+      // after completeRows, dropping the user below the limit (a flaky gate).
       const r2 = crypto.randomUUID();
       reportIds.push(r2);
-      await admin.from("reports").insert({ id: r2, owner_id: uid, report_type: "blood", status: "queued" });
+      await admin.from("reports").insert({ id: r2, owner_id: uid, report_type: "blood", status: "complete", report_date: "2026-05-01", lab_name: "MedPlus" });
       await completeRows(admin, r2);
 
       // Attempt report 3 → the PLAN-limit gate (finding: not rate-limit, not a
       // generic error). The upload page pre-checks the count and shows the gate.
+      // Re-affirm r1 complete first: its real-pipeline run could have flipped it
+      // to failed after our driveComplete, which would drop the user below the
+      // 2-report limit and hide the gate (a flaky failure).
+      await admin.from("reports").update({ status: "complete", failure_stage: null }).eq("id", r1);
       await page.goto("/upload");
       await expect(page.getByTestId("upload-gated")).toBeVisible();
       await expect(page.getByTestId("upload-form")).toHaveCount(0);
