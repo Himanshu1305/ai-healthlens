@@ -58,12 +58,12 @@ describe("FIXES2 Phase 1 — compare change summary: change before explanation (
     },
   ];
 
-  it("names the movement (from→to) before the parameter's role", () => {
-    const s = buildCompareChangeSummary(buildComparison(reports()), roleOf);
+  it("the change text is the movement only — no restated one-liner (FIXES3 finding 14)", () => {
+    const s = buildCompareChangeSummary(buildComparison(reports()));
     const hb = s.changes.find((c) => c.canonical === "Hemoglobin")!;
     expect(hb.text).toContain("fell from 15.1 to 11.4");
-    const role = roleOf("Hemoglobin")!;
-    expect(hb.text.indexOf("fell from 15.1 to 11.4")).toBeLessThan(hb.text.indexOf(role));
+    // The card one-liner is NOT appended (the compare table shows it).
+    expect(hb.text).not.toContain(roleOf("Hemoglobin")!);
     expect(hb.text.trimStart().startsWith("Your Hemoglobin fell")).toBe(true);
   });
 });
@@ -121,7 +121,6 @@ describe("FIXES2 Phase 1 — edges", () => {
           params: [{ canonical: "ZZZ Unknown Assay", category: null, value: 5, unit: "u", flag: "normal" }],
         },
       ]),
-      roleOf,
     );
     expect(s.changes[0].text).toBe("Your ZZZ Unknown Assay rose from 5 to 9 u.");
   });

@@ -134,7 +134,7 @@ export default async function ComparePage() {
       if (ol) oneLiners[row.canonical] = ol;
     }
   }
-  const changeSummary = buildCompareChangeSummary(comparison, bodyRoleOf);
+  const changeSummary = buildCompareChangeSummary(comparison);
   const changeCountLabel =
     changeSummary.changedCount === 1
       ? "1 result changed since your previous report."

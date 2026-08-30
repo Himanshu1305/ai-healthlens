@@ -44,19 +44,17 @@ function reports(): CompareReportInput[] {
 
 describe("PHASE 7 — the change summary (positive)", () => {
   it("names what moved AND what those parameters do; the unchanged value is not named", () => {
-    const s = buildCompareChangeSummary(buildComparison(reports()), roleOf);
+    const s = buildCompareChangeSummary(buildComparison(reports()));
     const joined = s.changes.map((c) => c.text).join(" ");
     expect(joined).toContain("Hemoglobin");
     expect(joined).toContain("rose from 11.4 to 12.1");
     expect(joined).toContain("LDL Cholesterol");
     expect(joined).toContain("fell from 160 to 130");
-    // Body-role explanation woven in (the "so what?").
-    expect(joined).toContain(roleOf("Hemoglobin"));
-    // Finding 1: the value CHANGE comes before the explanation in each entry.
+    // FIXES3 finding 14: the change text NO LONGER restates the parameter's
+    // one-liner (the compare table shows it). Each change is the movement only.
+    expect(joined).not.toContain(roleOf("Hemoglobin"));
     const hbEntry = s.changes.find((c) => c.canonical === "Hemoglobin")!.text;
-    expect(hbEntry.indexOf("rose from 11.4 to 12.1")).toBeLessThan(
-      hbEntry.indexOf(roleOf("Hemoglobin")!),
-    );
+    expect(hbEntry).not.toContain(roleOf("Hemoglobin")!);
     // RBC did not move → not named.
     expect(joined).not.toContain("RBC rose");
     expect(joined).not.toContain("RBC fell");
@@ -64,14 +62,14 @@ describe("PHASE 7 — the change summary (positive)", () => {
   });
 
   it("orders flagged changes first", () => {
-    const s = buildCompareChangeSummary(buildComparison(reports()), roleOf);
+    const s = buildCompareChangeSummary(buildComparison(reports()));
     expect(s.changes[0].canonical).toBe("LDL Cholesterol"); // flagged
   });
 });
 
 describe("PHASE 7 — safety (negative)", () => {
   it("invents no clinical significance and no prediction", () => {
-    const s = buildCompareChangeSummary(buildComparison(reports()), roleOf);
+    const s = buildCompareChangeSummary(buildComparison(reports()));
     const text = s.changes.map((c) => c.text).join(" ");
     expect(diagnosticInferenceViolations(text)).toHaveLength(0);
     expect(predictionViolations(text)).toHaveLength(0);
@@ -100,7 +98,7 @@ describe("PHASE 7 — edges", () => {
   it("a parameter present in only one report is not treated as a change", () => {
     const rr = reports();
     rr[0].params.push({ canonical: "Ferritin", category: "iron", value: 40, unit: "ng/mL", flag: "normal" });
-    const s = buildCompareChangeSummary(buildComparison(rr), roleOf);
+    const s = buildCompareChangeSummary(buildComparison(rr));
     // Ferritin has no older value to compare → not a change.
     expect(s.changes.map((c) => c.canonical)).not.toContain("Ferritin");
   });
@@ -112,7 +110,7 @@ describe("PHASE 7 — edges", () => {
       { id: "o", report_date: "2026-01-01", created_at: "2026-01-01", patientName: null,
         params: Array.from({ length: 20 }, (_, i) => ({ canonical: `P${i}`, category: "other", value: 1 + i, unit: "u", flag: "high" })) },
     ];
-    const s = buildCompareChangeSummary(buildComparison(many), roleOf);
+    const s = buildCompareChangeSummary(buildComparison(many));
     expect(s.changes.length).toBeLessThanOrEqual(MAX_COMPARE_CHANGES);
     expect(s.changedCount).toBe(20);
   });

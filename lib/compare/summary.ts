@@ -12,6 +12,12 @@
  * ("rose"/"fell"), never good/bad, never coloured.
  */
 import type { Comparison } from "@/lib/compare/build";
+import {
+  buildSynthesisPartB,
+  buildSynthesisPartC,
+  type SynthParam,
+  type PartBStatement,
+} from "@/lib/results/synthesis";
 
 const FLAGGED: ReadonlySet<string> = new Set([
   "low",
@@ -30,7 +36,8 @@ export interface CompareChange {
   direction: "up" | "down";
   /** Is the CURRENT (newest) value out of range? Used to order the reading. */
   currentFlagged: boolean;
-  /** The assembled sentence: body-role one-liner + the factual movement. */
+  /** The factual movement sentence. FIXES3 finding 14: NO body-role one-liner
+   * appended — that duplicates the one-liner the compare table already shows. */
   text: string;
 }
 
@@ -38,32 +45,49 @@ export interface CompareChangeSummary {
   changes: CompareChange[];
   /** Total number of parameters that changed (may exceed the capped list). */
   changedCount: number;
+  /**
+   * FIXES3 Phase 11 — the pattern layer across reports. Reuses the SAME
+   * deterministic, cited pattern rules (buildSynthesisPartB) on the CURRENT
+   * (newest) values: what a doctor would look at given where the values now sit.
+   * Never invented; never says the reader HAS a condition (T2).
+   */
+  patterns: PartBStatement[];
+  /** What has stayed within range in the current report (finding 14). */
+  steady: string;
   hasContent: boolean;
 }
 
 export const MAX_COMPARE_CHANGES = 6;
 
-function asSentence(s: string): string {
-  const t = s.trim().replace(/\s+/g, " ").replace(/[.\s]+$/, "");
-  return t ? `${t}.` : "";
-}
-
 /**
- * Build the change summary from a comparison. `bodyRoleOf` supplies each
- * parameter's cited one-liner (the caller has content access). A value is "changed"
- * when the newest column carries a trend arrow (it differs from the next older
- * report that has a value).
+ * Build the change summary from a comparison. A value is "changed" when the
+ * newest column carries a trend arrow (it differs from the next older report
+ * that has a value). Deterministic: CODE decides which values are named and the
+ * pattern; nothing is invented. FIXES3 finding 14: the change list no longer
+ * restates each parameter's one-liner (the table shows it); the "so what" comes
+ * from the pattern the current values form.
  */
 export function buildCompareChangeSummary(
   comparison: Comparison,
-  bodyRoleOf: (canonical: string) => string | undefined,
 ): CompareChangeSummary {
   const rows = comparison.groups.flatMap((g) => g.rows);
   const raw: CompareChange[] = [];
+  const current: SynthParam[] = [];
 
   for (const row of rows) {
     const newest = row.cells[0];
-    if (!newest || newest.value === null || newest.arrow === null) continue;
+    if (!newest || newest.value === null) continue;
+    // The newest value feeds the pattern layer (current state of the report).
+    current.push({
+      canonical: row.canonical,
+      value: newest.value,
+      unit: row.unit,
+      flag: newest.flag,
+      refLow: newest.refLow ?? null,
+      refHigh: newest.refHigh ?? null,
+    });
+
+    if (newest.arrow === null) continue;
     // The value it is being compared against: the next older column with a value.
     let from: number | null = null;
     for (let j = 1; j < row.cells.length; j += 1) {
@@ -75,8 +99,6 @@ export function buildCompareChangeSummary(
     if (from === null) continue;
 
     const verb = newest.arrow === "up" ? "rose" : "fell";
-    const role = bodyRoleOf(row.canonical);
-    const movement = `Your ${row.canonical} ${verb} from ${from} to ${newest.value} ${row.unit}`.trim() + ".";
     raw.push({
       canonical: row.canonical,
       from,
@@ -84,11 +106,7 @@ export function buildCompareChangeSummary(
       unit: row.unit,
       direction: newest.arrow,
       currentFlagged: FLAGGED.has(newest.flag),
-      // The value CHANGE first (name + numbers), THEN what the parameter does —
-      // the reader knows what they are looking at before the elaboration
-      // (finding 1). e.g. "Your Hemoglobin fell from 15.1 to 11.4 gm/dL.
-      // Haemoglobin is what carries oxygen from your lungs to the rest of your body."
-      text: role ? `${movement} ${asSentence(role)}` : movement,
+      text: `Your ${row.canonical} ${verb} from ${from} to ${newest.value} ${row.unit}`.trim() + ".",
     });
   }
 
@@ -99,5 +117,13 @@ export function buildCompareChangeSummary(
     .map((x) => x.c);
 
   const capped = ordered.slice(0, MAX_COMPARE_CHANGES);
-  return { changes: capped, changedCount: ordered.length, hasContent: capped.length > 0 };
+  const patterns = buildSynthesisPartB(current);
+  const steady = buildSynthesisPartC(current);
+  return {
+    changes: capped,
+    changedCount: ordered.length,
+    patterns,
+    steady,
+    hasContent: capped.length > 0 || patterns.length > 0,
+  };
 }
