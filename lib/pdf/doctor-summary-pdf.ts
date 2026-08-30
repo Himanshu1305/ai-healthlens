@@ -56,6 +56,39 @@ function statusColor(flag: string): RGB {
   return GREY;
 }
 
+/**
+ * Draw the brand mark (public/logo.svg) as pure pdf-lib vectors — no image
+ * embed, no I/O — so it works in-runtime with no dependencies (B1: paths as
+ * supplied, only scaled/positioned). Drawn in BRAND green, which is dark enough
+ * to stay legible in greyscale. `yTop` is the top edge; the mark is an
+ * identifier sized to the header text, never a banner (6.2).
+ */
+function drawMark(page: PDFPage, x: number, yTop: number, size: number, color: RGB) {
+  const s = size / 200; // the mark is authored in a 200×200 box
+  const P = (dx: number, dy: number) => ({ x: x + dx * s, y: yTop - dy * s }); // flip y
+  const stroke = 6 * s;
+  const thin = Math.max(2 * s, 0.6);
+  // Connecting polyline: 50,150 → 75,90 → 125,90 → 115,130.
+  const poly: [number, number][] = [[50, 150], [75, 90], [125, 90], [115, 130]];
+  for (let i = 0; i < poly.length - 1; i++) {
+    page.drawLine({ start: P(...poly[i]), end: P(...poly[i + 1]), thickness: stroke, color });
+  }
+  // Arrow shaft 125,90 → 175,35 and a small arrowhead back toward 150,42 / 168,60.
+  page.drawLine({ start: P(125, 90), end: P(175, 35), thickness: stroke, color });
+  page.drawLine({ start: P(175, 35), end: P(150, 42), thickness: thin, color });
+  page.drawLine({ start: P(175, 35), end: P(168, 60), thickness: thin, color });
+  // Nodes (r=13) + scatter dots (r=11).
+  const dots: [number, number, number][] = [
+    [50, 150, 13], [75, 90, 13], [125, 90, 13], [115, 130, 13],
+    [30, 100, 11], [50, 50, 11], [80, 25, 11], [118, 45, 11],
+    [170, 105, 11], [150, 150, 11], [102, 180, 11],
+  ];
+  for (const [dx, dy, r] of dots) {
+    const p = P(dx, dy);
+    page.drawCircle({ x: p.x, y: p.y, size: r * s, color });
+  }
+}
+
 interface Ctx {
   doc: PDFDocument;
   font: PDFFont;
@@ -216,8 +249,10 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   const bold = await doc.embedFont(StandardFonts.HelveticaBold);
   const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY };
 
-  // Header.
-  ctx.page.drawText(safe(brand.name), { x: MX, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
+  // Header — the mark on the left, then the wordmark. The mark sits within the
+  // existing header line, so it consumes no clinical vertical space.
+  drawMark(ctx.page, MX, ctx.y, 18, BRAND);
+  ctx.page.drawText(safe(brand.name), { x: MX + 24, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
   ctx.y -= 22;
   const whose = data.patientName || data.personName;
   // Finding 4: this sheet is not a summary of a visit that happened — it is what
@@ -349,6 +384,9 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     color: HAIRLINE,
   });
   ctx.y -= 6;
+  // Brand tagline (from lib/brand — single source), then the disclaimer, which
+  // stays exactly as it was (6.3). The tagline is one compact line.
+  paragraph(ctx, brand.tagline, { size: 8, font: bold, color: BRAND, gap: 2 });
   paragraph(ctx, DISCLAIMER, { size: 7.5, color: GREY });
   paragraph(ctx, `The reference ranges shown come from your own lab report. Generated on ${data.generatedOn}.`, {
     size: 7.5,
