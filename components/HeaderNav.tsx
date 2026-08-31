@@ -206,6 +206,7 @@ export function HeaderNav() {
                   <li>
                     <Link
                       href="/dashboard"
+                      data-testid="mobile-nav-dashboard"
                       className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                     >
                       {t("dashboard")}
