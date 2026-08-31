@@ -8,251 +8,251 @@ All public content: /, /learn/*, /parameters/*, /parameters/panels/*, /pregnancy
 Reports are sent over the internet to Google Document AI (to read the text) and Google Gemini (to explain anonymous numbers). Identifying details are removed before analysis, the original file is deleted within seconds by default, stored values are encrypted, and the AI providers are barred by business terms from training on the data. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.
 
 ## Panels (pillar pages)
-- Complete Blood Count (CBC): http://localhost:3000/parameters/panels/cbc
-- Lipid Profile: http://localhost:3000/parameters/panels/lipid
-- Liver Function: http://localhost:3000/parameters/panels/liver
-- Kidney Function: http://localhost:3000/parameters/panels/kidney
-- Thyroid: http://localhost:3000/parameters/panels/thyroid
-- Diabetes: http://localhost:3000/parameters/panels/diabetes
-- Vitamins: http://localhost:3000/parameters/panels/vitamins
-- Minerals: http://localhost:3000/parameters/panels/minerals
-- Electrolytes: http://localhost:3000/parameters/panels/electrolytes
-- Iron Studies: http://localhost:3000/parameters/panels/iron
-- Cardiac Markers: http://localhost:3000/parameters/panels/cardiac
-- Inflammation: http://localhost:3000/parameters/panels/inflammation
-- Urine (Urinalysis): http://localhost:3000/parameters/panels/urine
-- Hormones: http://localhost:3000/parameters/panels/hormones
+- Complete Blood Count (CBC): https://aihealthlens.usdvisionai.workers.dev/parameters/panels/cbc
+- Lipid Profile: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/lipid
+- Liver Function: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/liver
+- Kidney Function: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/kidney
+- Thyroid: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/thyroid
+- Diabetes: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/diabetes
+- Vitamins: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/vitamins
+- Minerals: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/minerals
+- Electrolytes: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/electrolytes
+- Iron Studies: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/iron
+- Cardiac Markers: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/cardiac
+- Inflammation: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/inflammation
+- Urine (Urinalysis): https://aihealthlens.usdvisionai.workers.dev/parameters/panels/urine
+- Hormones: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/hormones
 
 ## Parameters (154 pages), by panel
 ### Complete Blood Count (CBC)
-- Hemoglobin: http://localhost:3000/parameters/hemoglobin
-- RBC: http://localhost:3000/parameters/rbc
-- WBC: http://localhost:3000/parameters/wbc
-- Platelet Count: http://localhost:3000/parameters/platelet-count
-- Hematocrit (PCV): http://localhost:3000/parameters/hematocrit-pcv
-- MCV: http://localhost:3000/parameters/mcv
-- MCH: http://localhost:3000/parameters/mch
-- MCHC: http://localhost:3000/parameters/mchc
-- RDW: http://localhost:3000/parameters/rdw
-- Neutrophils: http://localhost:3000/parameters/neutrophils
-- Lymphocytes: http://localhost:3000/parameters/lymphocytes
-- Monocytes: http://localhost:3000/parameters/monocytes
-- Eosinophils: http://localhost:3000/parameters/eosinophils
-- Basophils: http://localhost:3000/parameters/basophils
-- ESR: http://localhost:3000/parameters/esr
-- MPV: http://localhost:3000/parameters/mpv
-- PDW: http://localhost:3000/parameters/pdw
-- Absolute Neutrophil Count: http://localhost:3000/parameters/absolute-neutrophil-count
-- Absolute Lymphocyte Count: http://localhost:3000/parameters/absolute-lymphocyte-count
-- Reticulocyte Count: http://localhost:3000/parameters/reticulocyte-count
-- Nucleated RBC: http://localhost:3000/parameters/nucleated-rbc
+- Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/hemoglobin
+- RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/rbc
+- WBC: https://aihealthlens.usdvisionai.workers.dev/parameters/wbc
+- Platelet Count: https://aihealthlens.usdvisionai.workers.dev/parameters/platelet-count
+- Hematocrit (PCV): https://aihealthlens.usdvisionai.workers.dev/parameters/hematocrit-pcv
+- MCV: https://aihealthlens.usdvisionai.workers.dev/parameters/mcv
+- MCH: https://aihealthlens.usdvisionai.workers.dev/parameters/mch
+- MCHC: https://aihealthlens.usdvisionai.workers.dev/parameters/mchc
+- RDW: https://aihealthlens.usdvisionai.workers.dev/parameters/rdw
+- Neutrophils: https://aihealthlens.usdvisionai.workers.dev/parameters/neutrophils
+- Lymphocytes: https://aihealthlens.usdvisionai.workers.dev/parameters/lymphocytes
+- Monocytes: https://aihealthlens.usdvisionai.workers.dev/parameters/monocytes
+- Eosinophils: https://aihealthlens.usdvisionai.workers.dev/parameters/eosinophils
+- Basophils: https://aihealthlens.usdvisionai.workers.dev/parameters/basophils
+- ESR: https://aihealthlens.usdvisionai.workers.dev/parameters/esr
+- MPV: https://aihealthlens.usdvisionai.workers.dev/parameters/mpv
+- PDW: https://aihealthlens.usdvisionai.workers.dev/parameters/pdw
+- Absolute Neutrophil Count: https://aihealthlens.usdvisionai.workers.dev/parameters/absolute-neutrophil-count
+- Absolute Lymphocyte Count: https://aihealthlens.usdvisionai.workers.dev/parameters/absolute-lymphocyte-count
+- Reticulocyte Count: https://aihealthlens.usdvisionai.workers.dev/parameters/reticulocyte-count
+- Nucleated RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/nucleated-rbc
 ### Lipid Profile
-- LDL Cholesterol: http://localhost:3000/parameters/ldl-cholesterol
-- HDL Cholesterol: http://localhost:3000/parameters/hdl-cholesterol
-- Triglycerides: http://localhost:3000/parameters/triglycerides
-- Total Cholesterol: http://localhost:3000/parameters/total-cholesterol
-- Non-HDL Cholesterol: http://localhost:3000/parameters/non-hdl-cholesterol
-- VLDL Cholesterol: http://localhost:3000/parameters/vldl-cholesterol
-- TC/HDL Ratio: http://localhost:3000/parameters/tc-hdl-ratio
-- Lipoprotein(a): http://localhost:3000/parameters/lipoprotein-a
-- Apolipoprotein B: http://localhost:3000/parameters/apolipoprotein-b
-- Apolipoprotein A1: http://localhost:3000/parameters/apolipoprotein-a1
-- ApoB/ApoA1 Ratio: http://localhost:3000/parameters/apob-apoa1-ratio
+- LDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/ldl-cholesterol
+- HDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/hdl-cholesterol
+- Triglycerides: https://aihealthlens.usdvisionai.workers.dev/parameters/triglycerides
+- Total Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/total-cholesterol
+- Non-HDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/non-hdl-cholesterol
+- VLDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/vldl-cholesterol
+- TC/HDL Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/tc-hdl-ratio
+- Lipoprotein(a): https://aihealthlens.usdvisionai.workers.dev/parameters/lipoprotein-a
+- Apolipoprotein B: https://aihealthlens.usdvisionai.workers.dev/parameters/apolipoprotein-b
+- Apolipoprotein A1: https://aihealthlens.usdvisionai.workers.dev/parameters/apolipoprotein-a1
+- ApoB/ApoA1 Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/apob-apoa1-ratio
 ### Liver Function
-- Total Bilirubin: http://localhost:3000/parameters/total-bilirubin
-- Direct Bilirubin: http://localhost:3000/parameters/direct-bilirubin
-- Indirect Bilirubin: http://localhost:3000/parameters/indirect-bilirubin
-- ALT (SGPT): http://localhost:3000/parameters/alt-sgpt
-- AST (SGOT): http://localhost:3000/parameters/ast-sgot
-- Alkaline Phosphatase (ALP): http://localhost:3000/parameters/alkaline-phosphatase-alp
-- GGT: http://localhost:3000/parameters/ggt
-- Total Protein: http://localhost:3000/parameters/total-protein
-- Albumin: http://localhost:3000/parameters/albumin
-- Globulin: http://localhost:3000/parameters/globulin
-- A/G Ratio: http://localhost:3000/parameters/a-g-ratio
-- AST/ALT Ratio: http://localhost:3000/parameters/ast-alt-ratio
-- Ammonia: http://localhost:3000/parameters/ammonia
+- Total Bilirubin: https://aihealthlens.usdvisionai.workers.dev/parameters/total-bilirubin
+- Direct Bilirubin: https://aihealthlens.usdvisionai.workers.dev/parameters/direct-bilirubin
+- Indirect Bilirubin: https://aihealthlens.usdvisionai.workers.dev/parameters/indirect-bilirubin
+- ALT (SGPT): https://aihealthlens.usdvisionai.workers.dev/parameters/alt-sgpt
+- AST (SGOT): https://aihealthlens.usdvisionai.workers.dev/parameters/ast-sgot
+- Alkaline Phosphatase (ALP): https://aihealthlens.usdvisionai.workers.dev/parameters/alkaline-phosphatase-alp
+- GGT: https://aihealthlens.usdvisionai.workers.dev/parameters/ggt
+- Total Protein: https://aihealthlens.usdvisionai.workers.dev/parameters/total-protein
+- Albumin: https://aihealthlens.usdvisionai.workers.dev/parameters/albumin
+- Globulin: https://aihealthlens.usdvisionai.workers.dev/parameters/globulin
+- A/G Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/a-g-ratio
+- AST/ALT Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/ast-alt-ratio
+- Ammonia: https://aihealthlens.usdvisionai.workers.dev/parameters/ammonia
 ### Kidney Function
-- Creatinine: http://localhost:3000/parameters/creatinine
-- Urea: http://localhost:3000/parameters/urea
-- Uric Acid: http://localhost:3000/parameters/uric-acid
-- eGFR: http://localhost:3000/parameters/egfr
-- Cystatin C: http://localhost:3000/parameters/cystatin-c
-- BUN/Creatinine Ratio: http://localhost:3000/parameters/bun-creatinine-ratio
-- Beta-2 Microglobulin: http://localhost:3000/parameters/beta-2-microglobulin
+- Creatinine: https://aihealthlens.usdvisionai.workers.dev/parameters/creatinine
+- Urea: https://aihealthlens.usdvisionai.workers.dev/parameters/urea
+- Uric Acid: https://aihealthlens.usdvisionai.workers.dev/parameters/uric-acid
+- eGFR: https://aihealthlens.usdvisionai.workers.dev/parameters/egfr
+- Cystatin C: https://aihealthlens.usdvisionai.workers.dev/parameters/cystatin-c
+- BUN/Creatinine Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/bun-creatinine-ratio
+- Beta-2 Microglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/beta-2-microglobulin
 ### Thyroid
-- TSH: http://localhost:3000/parameters/tsh
-- Total T3: http://localhost:3000/parameters/total-t3
-- Total T4: http://localhost:3000/parameters/total-t4
-- Free T3 (FT3): http://localhost:3000/parameters/free-t3-ft3
-- Free T4 (FT4): http://localhost:3000/parameters/free-t4-ft4
-- Anti-TPO Antibody: http://localhost:3000/parameters/anti-tpo-antibody
-- Thyroglobulin: http://localhost:3000/parameters/thyroglobulin
-- Anti-Thyroglobulin Antibody: http://localhost:3000/parameters/anti-thyroglobulin-antibody
-- Reverse T3: http://localhost:3000/parameters/reverse-t3
+- TSH: https://aihealthlens.usdvisionai.workers.dev/parameters/tsh
+- Total T3: https://aihealthlens.usdvisionai.workers.dev/parameters/total-t3
+- Total T4: https://aihealthlens.usdvisionai.workers.dev/parameters/total-t4
+- Free T3 (FT3): https://aihealthlens.usdvisionai.workers.dev/parameters/free-t3-ft3
+- Free T4 (FT4): https://aihealthlens.usdvisionai.workers.dev/parameters/free-t4-ft4
+- Anti-TPO Antibody: https://aihealthlens.usdvisionai.workers.dev/parameters/anti-tpo-antibody
+- Thyroglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/thyroglobulin
+- Anti-Thyroglobulin Antibody: https://aihealthlens.usdvisionai.workers.dev/parameters/anti-thyroglobulin-antibody
+- Reverse T3: https://aihealthlens.usdvisionai.workers.dev/parameters/reverse-t3
 ### Diabetes
-- Fasting Glucose: http://localhost:3000/parameters/fasting-glucose
-- Postprandial Glucose: http://localhost:3000/parameters/postprandial-glucose
-- Random Glucose: http://localhost:3000/parameters/random-glucose
-- HbA1c: http://localhost:3000/parameters/hba1c
-- Fasting Insulin: http://localhost:3000/parameters/fasting-insulin
-- HOMA-IR: http://localhost:3000/parameters/homa-ir
-- C-Peptide: http://localhost:3000/parameters/c-peptide
-- OGTT: http://localhost:3000/parameters/ogtt
-- Estimated Average Glucose: http://localhost:3000/parameters/estimated-average-glucose
-- Fructosamine: http://localhost:3000/parameters/fructosamine
-- Glucose Challenge Test: http://localhost:3000/parameters/glucose-challenge-test
+- Fasting Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/fasting-glucose
+- Postprandial Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/postprandial-glucose
+- Random Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/random-glucose
+- HbA1c: https://aihealthlens.usdvisionai.workers.dev/parameters/hba1c
+- Fasting Insulin: https://aihealthlens.usdvisionai.workers.dev/parameters/fasting-insulin
+- HOMA-IR: https://aihealthlens.usdvisionai.workers.dev/parameters/homa-ir
+- C-Peptide: https://aihealthlens.usdvisionai.workers.dev/parameters/c-peptide
+- OGTT: https://aihealthlens.usdvisionai.workers.dev/parameters/ogtt
+- Estimated Average Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/estimated-average-glucose
+- Fructosamine: https://aihealthlens.usdvisionai.workers.dev/parameters/fructosamine
+- Glucose Challenge Test: https://aihealthlens.usdvisionai.workers.dev/parameters/glucose-challenge-test
 ### Vitamins
-- Vitamin D (25-OH): http://localhost:3000/parameters/vitamin-d-25-oh
-- Vitamin B12: http://localhost:3000/parameters/vitamin-b12
-- Folate: http://localhost:3000/parameters/folate
-- Vitamin B6: http://localhost:3000/parameters/vitamin-b6
-- Vitamin A: http://localhost:3000/parameters/vitamin-a
-- Vitamin E: http://localhost:3000/parameters/vitamin-e
-- Vitamin K: http://localhost:3000/parameters/vitamin-k
-- Vitamin C: http://localhost:3000/parameters/vitamin-c
-- Vitamin B1 (Thiamine): http://localhost:3000/parameters/vitamin-b1-thiamine
-- Vitamin B2 (Riboflavin): http://localhost:3000/parameters/vitamin-b2-riboflavin
+- Vitamin D (25-OH): https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-d-25-oh
+- Vitamin B12: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b12
+- Folate: https://aihealthlens.usdvisionai.workers.dev/parameters/folate
+- Vitamin B6: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b6
+- Vitamin A: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-a
+- Vitamin E: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-e
+- Vitamin K: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-k
+- Vitamin C: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-c
+- Vitamin B1 (Thiamine): https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b1-thiamine
+- Vitamin B2 (Riboflavin): https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b2-riboflavin
 ### Minerals
-- Calcium: http://localhost:3000/parameters/calcium
-- Ionised Calcium: http://localhost:3000/parameters/ionised-calcium
-- Magnesium: http://localhost:3000/parameters/magnesium
-- Phosphorus: http://localhost:3000/parameters/phosphorus
-- Zinc: http://localhost:3000/parameters/zinc
-- Copper: http://localhost:3000/parameters/copper
-- Selenium: http://localhost:3000/parameters/selenium
+- Calcium: https://aihealthlens.usdvisionai.workers.dev/parameters/calcium
+- Ionised Calcium: https://aihealthlens.usdvisionai.workers.dev/parameters/ionised-calcium
+- Magnesium: https://aihealthlens.usdvisionai.workers.dev/parameters/magnesium
+- Phosphorus: https://aihealthlens.usdvisionai.workers.dev/parameters/phosphorus
+- Zinc: https://aihealthlens.usdvisionai.workers.dev/parameters/zinc
+- Copper: https://aihealthlens.usdvisionai.workers.dev/parameters/copper
+- Selenium: https://aihealthlens.usdvisionai.workers.dev/parameters/selenium
 ### Electrolytes
-- Sodium: http://localhost:3000/parameters/sodium
-- Potassium: http://localhost:3000/parameters/potassium
-- Chloride: http://localhost:3000/parameters/chloride
-- Bicarbonate: http://localhost:3000/parameters/bicarbonate
-- Anion Gap: http://localhost:3000/parameters/anion-gap
-- Serum Osmolality: http://localhost:3000/parameters/serum-osmolality
+- Sodium: https://aihealthlens.usdvisionai.workers.dev/parameters/sodium
+- Potassium: https://aihealthlens.usdvisionai.workers.dev/parameters/potassium
+- Chloride: https://aihealthlens.usdvisionai.workers.dev/parameters/chloride
+- Bicarbonate: https://aihealthlens.usdvisionai.workers.dev/parameters/bicarbonate
+- Anion Gap: https://aihealthlens.usdvisionai.workers.dev/parameters/anion-gap
+- Serum Osmolality: https://aihealthlens.usdvisionai.workers.dev/parameters/serum-osmolality
 ### Iron Studies
-- Serum Iron: http://localhost:3000/parameters/serum-iron
-- Ferritin: http://localhost:3000/parameters/ferritin
-- TIBC: http://localhost:3000/parameters/tibc
-- UIBC: http://localhost:3000/parameters/uibc
-- Transferrin Saturation: http://localhost:3000/parameters/transferrin-saturation
-- Transferrin: http://localhost:3000/parameters/transferrin
+- Serum Iron: https://aihealthlens.usdvisionai.workers.dev/parameters/serum-iron
+- Ferritin: https://aihealthlens.usdvisionai.workers.dev/parameters/ferritin
+- TIBC: https://aihealthlens.usdvisionai.workers.dev/parameters/tibc
+- UIBC: https://aihealthlens.usdvisionai.workers.dev/parameters/uibc
+- Transferrin Saturation: https://aihealthlens.usdvisionai.workers.dev/parameters/transferrin-saturation
+- Transferrin: https://aihealthlens.usdvisionai.workers.dev/parameters/transferrin
 ### Cardiac Markers
-- hs-CRP: http://localhost:3000/parameters/hs-crp
-- Homocysteine: http://localhost:3000/parameters/homocysteine
-- Troponin I: http://localhost:3000/parameters/troponin-i
-- CPK (CK Total): http://localhost:3000/parameters/cpk-ck-total
-- CK-MB: http://localhost:3000/parameters/ck-mb
-- LDH: http://localhost:3000/parameters/ldh
-- NT-proBNP: http://localhost:3000/parameters/nt-probnp
-- BNP: http://localhost:3000/parameters/bnp
-- Myoglobin: http://localhost:3000/parameters/myoglobin
-- High-Sensitivity Troponin T: http://localhost:3000/parameters/high-sensitivity-troponin-t
+- hs-CRP: https://aihealthlens.usdvisionai.workers.dev/parameters/hs-crp
+- Homocysteine: https://aihealthlens.usdvisionai.workers.dev/parameters/homocysteine
+- Troponin I: https://aihealthlens.usdvisionai.workers.dev/parameters/troponin-i
+- CPK (CK Total): https://aihealthlens.usdvisionai.workers.dev/parameters/cpk-ck-total
+- CK-MB: https://aihealthlens.usdvisionai.workers.dev/parameters/ck-mb
+- LDH: https://aihealthlens.usdvisionai.workers.dev/parameters/ldh
+- NT-proBNP: https://aihealthlens.usdvisionai.workers.dev/parameters/nt-probnp
+- BNP: https://aihealthlens.usdvisionai.workers.dev/parameters/bnp
+- Myoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/myoglobin
+- High-Sensitivity Troponin T: https://aihealthlens.usdvisionai.workers.dev/parameters/high-sensitivity-troponin-t
 ### Inflammation
-- ESR: http://localhost:3000/parameters/esr
-- CRP: http://localhost:3000/parameters/crp
-- Procalcitonin: http://localhost:3000/parameters/procalcitonin
-- Rheumatoid Factor: http://localhost:3000/parameters/rheumatoid-factor
-- ANA: http://localhost:3000/parameters/ana
+- ESR: https://aihealthlens.usdvisionai.workers.dev/parameters/esr
+- CRP: https://aihealthlens.usdvisionai.workers.dev/parameters/crp
+- Procalcitonin: https://aihealthlens.usdvisionai.workers.dev/parameters/procalcitonin
+- Rheumatoid Factor: https://aihealthlens.usdvisionai.workers.dev/parameters/rheumatoid-factor
+- ANA: https://aihealthlens.usdvisionai.workers.dev/parameters/ana
 ### Urine (Urinalysis)
-- Urine pH: http://localhost:3000/parameters/urine-ph
-- Urine Specific Gravity: http://localhost:3000/parameters/urine-specific-gravity
-- Urine Protein: http://localhost:3000/parameters/urine-protein
-- Urine Glucose: http://localhost:3000/parameters/urine-glucose
-- Urine Ketones: http://localhost:3000/parameters/urine-ketones
-- Urine Blood: http://localhost:3000/parameters/urine-blood
-- Leukocyte Esterase: http://localhost:3000/parameters/leukocyte-esterase
-- Nitrite: http://localhost:3000/parameters/nitrite
-- Urobilinogen: http://localhost:3000/parameters/urobilinogen
-- Microalbumin: http://localhost:3000/parameters/microalbumin
-- Albumin-Creatinine Ratio (ACR): http://localhost:3000/parameters/albumin-creatinine-ratio-acr
-- Urine RBC: http://localhost:3000/parameters/urine-rbc
-- Urine WBC: http://localhost:3000/parameters/urine-wbc
-- Epithelial Cells: http://localhost:3000/parameters/epithelial-cells
-- Urinary Casts: http://localhost:3000/parameters/urinary-casts
-- Urine Crystals: http://localhost:3000/parameters/urine-crystals
+- Urine pH: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-ph
+- Urine Specific Gravity: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-specific-gravity
+- Urine Protein: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-protein
+- Urine Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-glucose
+- Urine Ketones: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-ketones
+- Urine Blood: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-blood
+- Leukocyte Esterase: https://aihealthlens.usdvisionai.workers.dev/parameters/leukocyte-esterase
+- Nitrite: https://aihealthlens.usdvisionai.workers.dev/parameters/nitrite
+- Urobilinogen: https://aihealthlens.usdvisionai.workers.dev/parameters/urobilinogen
+- Microalbumin: https://aihealthlens.usdvisionai.workers.dev/parameters/microalbumin
+- Albumin-Creatinine Ratio (ACR): https://aihealthlens.usdvisionai.workers.dev/parameters/albumin-creatinine-ratio-acr
+- Urine RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-rbc
+- Urine WBC: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-wbc
+- Epithelial Cells: https://aihealthlens.usdvisionai.workers.dev/parameters/epithelial-cells
+- Urinary Casts: https://aihealthlens.usdvisionai.workers.dev/parameters/urinary-casts
+- Urine Crystals: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-crystals
 ### Hormones
-- Total Testosterone: http://localhost:3000/parameters/total-testosterone
-- Free Testosterone: http://localhost:3000/parameters/free-testosterone
-- Estradiol (E2): http://localhost:3000/parameters/estradiol-e2
-- Progesterone: http://localhost:3000/parameters/progesterone
-- LH: http://localhost:3000/parameters/lh
-- FSH: http://localhost:3000/parameters/fsh
-- Prolactin: http://localhost:3000/parameters/prolactin
-- Cortisol: http://localhost:3000/parameters/cortisol
-- DHEA-S: http://localhost:3000/parameters/dhea-s
-- AMH: http://localhost:3000/parameters/amh
-- Beta-hCG: http://localhost:3000/parameters/beta-hcg
-- SHBG: http://localhost:3000/parameters/shbg
-- 17-OH Progesterone: http://localhost:3000/parameters/17-oh-progesterone
-- Aldosterone: http://localhost:3000/parameters/aldosterone
-- Renin: http://localhost:3000/parameters/renin
-- ACTH: http://localhost:3000/parameters/acth
-- Growth Hormone: http://localhost:3000/parameters/growth-hormone
-- IGF-1: http://localhost:3000/parameters/igf-1
-- Parathyroid Hormone (PTH): http://localhost:3000/parameters/parathyroid-hormone-pth
-- PSA: http://localhost:3000/parameters/psa
-- Free PSA: http://localhost:3000/parameters/free-psa
-- Free-to-Total PSA Ratio: http://localhost:3000/parameters/free-to-total-psa-ratio
-- CA-125: http://localhost:3000/parameters/ca-125
+- Total Testosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/total-testosterone
+- Free Testosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/free-testosterone
+- Estradiol (E2): https://aihealthlens.usdvisionai.workers.dev/parameters/estradiol-e2
+- Progesterone: https://aihealthlens.usdvisionai.workers.dev/parameters/progesterone
+- LH: https://aihealthlens.usdvisionai.workers.dev/parameters/lh
+- FSH: https://aihealthlens.usdvisionai.workers.dev/parameters/fsh
+- Prolactin: https://aihealthlens.usdvisionai.workers.dev/parameters/prolactin
+- Cortisol: https://aihealthlens.usdvisionai.workers.dev/parameters/cortisol
+- DHEA-S: https://aihealthlens.usdvisionai.workers.dev/parameters/dhea-s
+- AMH: https://aihealthlens.usdvisionai.workers.dev/parameters/amh
+- Beta-hCG: https://aihealthlens.usdvisionai.workers.dev/parameters/beta-hcg
+- SHBG: https://aihealthlens.usdvisionai.workers.dev/parameters/shbg
+- 17-OH Progesterone: https://aihealthlens.usdvisionai.workers.dev/parameters/17-oh-progesterone
+- Aldosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/aldosterone
+- Renin: https://aihealthlens.usdvisionai.workers.dev/parameters/renin
+- ACTH: https://aihealthlens.usdvisionai.workers.dev/parameters/acth
+- Growth Hormone: https://aihealthlens.usdvisionai.workers.dev/parameters/growth-hormone
+- IGF-1: https://aihealthlens.usdvisionai.workers.dev/parameters/igf-1
+- Parathyroid Hormone (PTH): https://aihealthlens.usdvisionai.workers.dev/parameters/parathyroid-hormone-pth
+- PSA: https://aihealthlens.usdvisionai.workers.dev/parameters/psa
+- Free PSA: https://aihealthlens.usdvisionai.workers.dev/parameters/free-psa
+- Free-to-Total PSA Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/free-to-total-psa-ratio
+- CA-125: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-125
 
 ## Pregnancy (antenatal) tests
-- Pillar: http://localhost:3000/pregnancy
-- First trimester: http://localhost:3000/pregnancy/trimester/1
-- Second trimester: http://localhost:3000/pregnancy/trimester/2
-- Third trimester: http://localhost:3000/pregnancy/trimester/3
-- Hemoglobin: http://localhost:3000/pregnancy/hemoglobin
-- TSH: http://localhost:3000/pregnancy/tsh
-- Free T4 (FT4): http://localhost:3000/pregnancy/free-t4-ft4
-- Fasting Glucose: http://localhost:3000/pregnancy/fasting-glucose
-- OGTT: http://localhost:3000/pregnancy/ogtt
-- HbA1c: http://localhost:3000/pregnancy/hba1c
-- Blood Group & Rh: http://localhost:3000/pregnancy/blood-group-rh
-- Ferritin: http://localhost:3000/pregnancy/ferritin
-- Vitamin D: http://localhost:3000/pregnancy/vitamin-d
-- Vitamin B12: http://localhost:3000/pregnancy/vitamin-b12
-- Platelet Count: http://localhost:3000/pregnancy/platelet-count
-- Urine Routine & Protein: http://localhost:3000/pregnancy/urine-routine-protein
-- TORCH: http://localhost:3000/pregnancy/torch
-- HIV / HBsAg / VDRL: http://localhost:3000/pregnancy/hiv-hbsag-vdrl
-- Double / Triple / Quadruple Marker: http://localhost:3000/pregnancy/double-triple-quadruple-marker
-- NT Scan Bloodwork (PAPP-A, free beta-hCG): http://localhost:3000/pregnancy/nt-scan-bloodwork-papp-a-free-beta-hcg
+- Pillar: https://aihealthlens.usdvisionai.workers.dev/pregnancy
+- First trimester: https://aihealthlens.usdvisionai.workers.dev/pregnancy/trimester/1
+- Second trimester: https://aihealthlens.usdvisionai.workers.dev/pregnancy/trimester/2
+- Third trimester: https://aihealthlens.usdvisionai.workers.dev/pregnancy/trimester/3
+- Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/pregnancy/hemoglobin
+- TSH: https://aihealthlens.usdvisionai.workers.dev/pregnancy/tsh
+- Free T4 (FT4): https://aihealthlens.usdvisionai.workers.dev/pregnancy/free-t4-ft4
+- Fasting Glucose: https://aihealthlens.usdvisionai.workers.dev/pregnancy/fasting-glucose
+- OGTT: https://aihealthlens.usdvisionai.workers.dev/pregnancy/ogtt
+- HbA1c: https://aihealthlens.usdvisionai.workers.dev/pregnancy/hba1c
+- Blood Group & Rh: https://aihealthlens.usdvisionai.workers.dev/pregnancy/blood-group-rh
+- Ferritin: https://aihealthlens.usdvisionai.workers.dev/pregnancy/ferritin
+- Vitamin D: https://aihealthlens.usdvisionai.workers.dev/pregnancy/vitamin-d
+- Vitamin B12: https://aihealthlens.usdvisionai.workers.dev/pregnancy/vitamin-b12
+- Platelet Count: https://aihealthlens.usdvisionai.workers.dev/pregnancy/platelet-count
+- Urine Routine & Protein: https://aihealthlens.usdvisionai.workers.dev/pregnancy/urine-routine-protein
+- TORCH: https://aihealthlens.usdvisionai.workers.dev/pregnancy/torch
+- HIV / HBsAg / VDRL: https://aihealthlens.usdvisionai.workers.dev/pregnancy/hiv-hbsag-vdrl
+- Double / Triple / Quadruple Marker: https://aihealthlens.usdvisionai.workers.dev/pregnancy/double-triple-quadruple-marker
+- NT Scan Bloodwork (PAPP-A, free beta-hCG): https://aihealthlens.usdvisionai.workers.dev/pregnancy/nt-scan-bloodwork-papp-a-free-beta-hcg
 
 ## Learn (articles)
-- How to Read a Lab Report: What Every Column Means: http://localhost:3000/learn/understanding-results/how-to-read-a-lab-report
-- CBC Blood Test Abbreviations: What MCV, MCH, MCHC, RDW and Every Term Means: http://localhost:3000/learn/understanding-results/cbc-blood-test-abbreviations
-- HbA1c to Average Blood Sugar Conversion: Complete Chart and Formula: http://localhost:3000/learn/understanding-results/hba1c-to-average-blood-sugar-conversion
-- Why Your Blood Test Results Change: Same Lab, Different Numbers: http://localhost:3000/learn/understanding-results/why-blood-test-results-vary-between-tests
-- Fasting vs After-Food Blood Sugar: ICMR and ADA Normal Ranges Compared: http://localhost:3000/learn/understanding-results/fasting-vs-after-food-blood-sugar-icmr-ada-ranges
-- What does LDL cholesterol mean in your blood test?: http://localhost:3000/learn/understanding-results/what-does-ldl-cholesterol-mean
-- Why is Vitamin D low in so many Indians?: http://localhost:3000/learn/indian-health/why-is-vitamin-d-low-in-indians
-- Understanding your thyroid test (TSH): http://localhost:3000/learn/understanding-results/understanding-your-thyroid-test-tsh
-- How to read your blood test report: http://localhost:3000/learn/understanding-results/how-to-read-your-blood-test-report
-- 5 questions to ask your doctor about your blood test: http://localhost:3000/learn/prepare-for-doctor/5-questions-to-ask-your-doctor
+- How to Read a Lab Report: What Every Column Means: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/how-to-read-a-lab-report
+- CBC Blood Test Abbreviations: What MCV, MCH, MCHC, RDW and Every Term Means: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/cbc-blood-test-abbreviations
+- HbA1c to Average Blood Sugar Conversion: Complete Chart and Formula: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/hba1c-to-average-blood-sugar-conversion
+- Why Your Blood Test Results Change: Same Lab, Different Numbers: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/why-blood-test-results-vary-between-tests
+- Fasting vs After-Food Blood Sugar: ICMR and ADA Normal Ranges Compared: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/fasting-vs-after-food-blood-sugar-icmr-ada-ranges
+- What does LDL cholesterol mean in your blood test?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-ldl-cholesterol-mean
+- Why is Vitamin D low in so many Indians?: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/why-is-vitamin-d-low-in-indians
+- Understanding your thyroid test (TSH): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-thyroid-test-tsh
+- How to read your blood test report: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/how-to-read-your-blood-test-report
+- 5 questions to ask your doctor about your blood test: https://aihealthlens.usdvisionai.workers.dev/learn/prepare-for-doctor/5-questions-to-ask-your-doctor
 
 ## Reading your report (how to read a lab report)
-- How to Read a Blood Test Report: http://localhost:3000/learn/reading-your-report
-- Biological Reference Interval Explained: http://localhost:3000/learn/reading-your-report/biological-reference-interval
-- What Do H and L Markers Mean on a Report?: http://localhost:3000/learn/reading-your-report/h-and-l-flags
-- Why Are Some Values Printed in Red?: http://localhost:3000/learn/reading-your-report/values-printed-in-red
-- What Does the Method Column Mean?: http://localhost:3000/learn/reading-your-report/the-method-column
-- Why Do Reference Ranges Differ Between Labs?: http://localhost:3000/learn/reading-your-report/why-ranges-differ-between-labs
-- What Does Sample Type Mean on a Report?: http://localhost:3000/learn/reading-your-report/sample-type
-- Why Are Previous Results Shown in Columns?: http://localhost:3000/learn/reading-your-report/previous-results-columns
-- Lab report format guides: http://localhost:3000/learn/reading-your-report/formats
-- Reports With a Reference Range Column: http://localhost:3000/learn/reading-your-report/formats/reference-range-column
-- Reports Showing Previous Visits in Columns: http://localhost:3000/learn/reading-your-report/formats/previous-visit-columns
-- Panel-Grouped Multi-Page Reports: http://localhost:3000/learn/reading-your-report/formats/panel-grouped-multipage
-- Reports With Method and Flag Columns: http://localhost:3000/learn/reading-your-report/formats/method-and-flag-columns
+- How to Read a Blood Test Report: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report
+- Biological Reference Interval Explained: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/biological-reference-interval
+- What Do H and L Markers Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/h-and-l-flags
+- Why Are Some Values Printed in Red?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/values-printed-in-red
+- What Does the Method Column Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/the-method-column
+- Why Do Reference Ranges Differ Between Labs?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/why-ranges-differ-between-labs
+- What Does Sample Type Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/sample-type
+- Why Are Previous Results Shown in Columns?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/previous-results-columns
+- Lab report format guides: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats
+- Reports With a Reference Range Column: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/reference-range-column
+- Reports Showing Previous Visits in Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/previous-visit-columns
+- Panel-Grouped Multi-Page Reports: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/panel-grouped-multipage
+- Reports With Method and Flag Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/method-and-flag-columns
 
 ## Key pages
-- Analyse a lab report online (free): http://localhost:3000/analyze
-- Lab report glossary (plain-language medical terms): http://localhost:3000/glossary
-- Free vs Pro comparison: http://localhost:3000/compare
-- Privacy & why not just use ChatGPT: http://localhost:3000/privacy-first
-- How it works: http://localhost:3000/how-it-works
-- All parameters: http://localhost:3000/parameters
-- Pricing: http://localhost:3000/pricing
-- Security: http://localhost:3000/security
-- Search: http://localhost:3000/search
+- Analyse a lab report online (free): https://aihealthlens.usdvisionai.workers.dev/analyze
+- Lab report glossary (plain-language medical terms): https://aihealthlens.usdvisionai.workers.dev/glossary
+- Free vs Pro comparison: https://aihealthlens.usdvisionai.workers.dev/compare
+- Privacy & why not just use ChatGPT: https://aihealthlens.usdvisionai.workers.dev/privacy-first
+- How it works: https://aihealthlens.usdvisionai.workers.dev/how-it-works
+- All parameters: https://aihealthlens.usdvisionai.workers.dev/parameters
+- Pricing: https://aihealthlens.usdvisionai.workers.dev/pricing
+- Security: https://aihealthlens.usdvisionai.workers.dev/security
+- Search: https://aihealthlens.usdvisionai.workers.dev/search
 
 ## Disallowed (private)
 /api/*, /admin/*, /dashboard, /family, /settings/*, /consent, /annual-review, /results/*

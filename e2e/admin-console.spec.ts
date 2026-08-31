@@ -95,7 +95,7 @@ for (const vp of [
 
       // Find the target row by searching its email.
       await page.getByTestId("user-search").fill(target.email);
-      await page.getByRole("button", { name: /search/i }).click();
+      await page.getByTestId("user-search-submit").click();
       const row = page.getByTestId("user-row").filter({ hasText: target.email });
       await expect(row).toHaveCount(1);
       await expect(row.getByTestId("user-plan")).toHaveText("free");
@@ -114,16 +114,11 @@ for (const vp of [
         ).toBe(true);
       }
 
-      // --- Grant Pro: requires confirmation, then updates the row + persists.
+      // --- Grant Pro: requires confirmation, then persists.
       await row.getByTestId("grant-pro").click();
       await expect(page.getByTestId("plan-confirm")).toBeVisible();
       await page.getByTestId("plan-confirm-yes").click();
-      await page.getByTestId("user-search").fill(target.email);
-      await page.getByRole("button", { name: /search/i }).click();
-      await expect(
-        page.getByTestId("user-row").filter({ hasText: target.email }).getByTestId("user-plan"),
-      ).toHaveText("pro");
-      // Persisted in the DB.
+      // The write is the source of truth — wait for it before checking the UI.
       await expect
         .poll(async () => (await admin.from("profiles").select("plan").eq("id", target.uid).single()).data?.plan)
         .toBe("pro");
@@ -133,10 +128,8 @@ for (const vp of [
           ?.subscription_id,
       ).toBeNull();
 
-      // Reload → still pro.
-      await page.reload();
-      await page.getByTestId("user-search").fill(target.email);
-      await page.getByRole("button", { name: /search/i }).click();
+      // Reload (fresh navigation, avoids racing the action) → the row shows pro.
+      await page.goto(`/admin/users?q=${encodeURIComponent(target.email)}`);
       await expect(
         page.getByTestId("user-row").filter({ hasText: target.email }).getByTestId("user-plan"),
       ).toHaveText("pro");
@@ -147,6 +140,10 @@ for (const vp of [
       await expect
         .poll(async () => (await admin.from("profiles").select("plan").eq("id", target.uid).single()).data?.plan)
         .toBe("free");
+      await page.goto(`/admin/users?q=${encodeURIComponent(target.email)}`);
+      await expect(
+        page.getByTestId("user-row").filter({ hasText: target.email }).getByTestId("user-plan"),
+      ).toHaveText("free");
 
       // Both actions wrote audit_log entries.
       const { data: audits } = await admin

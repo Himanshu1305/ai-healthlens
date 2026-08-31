@@ -39,7 +39,8 @@ export default async function AdminLayout({
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 md:flex-row">
       <aside className="md:w-48 md:shrink-0" data-testid="admin-nav">
-        <nav className="flex gap-2 md:flex-col">
+        {/* flex-wrap so the five items never force horizontal scroll at 390px. */}
+        <nav className="flex flex-wrap gap-2 md:flex-col md:flex-nowrap">
           {nav.map((n) => (
             <Link
               key={n.href}

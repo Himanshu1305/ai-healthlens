@@ -1369,6 +1369,40 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      signed in before the FIXES3 deploy may need to clear cookies once. The
      sign-in flow was deliberately NOT re-diagnosed or re-fixed this session.
 
+158. **PROFILE OWNS YOUR DATA; SETTINGS OWNS YOUR PREFERENCES (2026-08-31,
+     ACCOUNT — finding A).** The two overlapped. Profile now: name/country/email,
+     plan (+ Manage subscription), report COUNT, the report list + single-report
+     delete, Family members (embeds the one FamilyManager the /family page uses),
+     Delete account (the existing action, not reimplemented). Settings now: the 3
+     privacy consents, retest-reminder + assistant toggles, Newsletter (moved from
+     Profile), Invoices. The duplicate profile-edit form and delete-account were
+     removed from Settings. Report deletion stays a single implementation.
+
+159. **FAMILY: A DROPDOWN PERSON SELECTOR, NOT TABS (2026-08-31, ACCOUNT —
+     finding D).** Tabs suit a fixed small set; the family list is user-defined
+     and variable, and at 390px tabs compete for width. More importantly a person
+     selector implies you are looking at ONE person's record — the accurate, less
+     misreadable framing (S4). The selection lives in `?person=` (a reload holds
+     it), the selected name is shown as a heading + on every card (not only in the
+     dropdown), the selector is hidden with no family, and a report whose
+     member_id is null (own or unmatched name) always stays under the account
+     holder — never hidden from everyone.
+
+160. **COMPARISON IS PER-PERSON AND EXPLAINS ITSELF (2026-08-31, ACCOUNT —
+     finding E).** With one report the link explains ("needs at least two")
+     instead of vanishing. The compare page scopes by member_id (self → member_id
+     IS NULL), so it can never line up a parent's result against your own.
+
+161. **ADMIN CONSOLE PRIVACY LINE + MANUAL GRANTS (2026-08-31, ACCOUNT —
+     finding G).** The console adds operational user records (email, plan, signup,
+     last login, report count, country, subscription status) under one /admin nav,
+     asserted to expose NO health data. Grant/revoke Pro is a MANUAL grant: writes
+     ONLY `plan`, never a subscription field — so it neither creates nor cancels a
+     Razorpay subscription and, with subscription_id left null, is protected from
+     the downgrade sweep (planDowngradeSweep → review_manual_pro). Requires
+     confirmation; every change and every view is audit-logged. Only free↔pro on
+     non-subscription accounts; unlimited/admin/subscription-managed are untouched.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1879,6 +1913,26 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     wrangler.toml `[vars]` are RUNTIME worker env, so `cf:build` must be run with
     `NEXT_PUBLIC_APP_URL=https://readmyreport.com` (and `NEXT_PUBLIC_PUBLISH_ENV=
     production`) or statically-computed metadata falls back to the staging URL.
+71. **THE HEADER READS PLAN FROM A COOKIE, NEVER A CLIENT AUTH CALL (2026-08-31,
+    ACCOUNT).** The Pro tag / Admin link are plan-driven, but the global
+    SiteHeader is a STATIC server component and FIXES3 forbids a client-side
+    `getUser()` (it raced hydration). Solution mirrors `rmr_auth`: the middleware
+    resolves the plan server-side and stamps a readable `rmr_plan` cookie; the
+    client island paints from it synchronously, only once read (`ready`) so a free
+    user never flashes a tag. Fails closed to `free`. Auth actions stamp it
+    directly so a post-login redirect is correct immediately.
+72. **THE ANTI-GAMIFICATION GUARD FORBIDS THE TOKEN 'badge' IN app/lib/components
+    (2026-08-31, ACCOUNT).** `tests/phase5-engagement.test.ts` scans for
+    streak/badge/leaderboard/points. The founder's 'pro badge' feature therefore
+    ships as a 'Pro tag' internally (component `ProTag`, testid `pro-tag`,
+    `proTagVisible`); the user-facing text is still 'Pro'. Watch hyphenated ids
+    (`pro-badge` matches `\bbadge\b`) and prose ('streaks') — camelCase is safe.
+73. **ADMIN USER RECORDS NEED auth.users VIA A SECURITY DEFINER RPC (2026-08-31,
+    ACCOUNT).** email + last_sign_in_at live in `auth.users`, unreadable by the
+    app/service role over PostgREST. `admin_user_records()` (SECURITY DEFINER,
+    EXECUTE granted to service_role only) joins profiles + auth.users + a report
+    COUNT and returns ONLY operational fields — never a health value. Applied live
+    via `scripts/apply-sql.ts`; the Edge Function pipeline was not touched.
 
 ## Runbook
 

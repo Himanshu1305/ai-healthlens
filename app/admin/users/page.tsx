@@ -116,6 +116,7 @@ export default async function AdminUsersPage({
         <input type="hidden" name="sort" value={sortKey} />
         <button
           type="submit"
+          data-testid="user-search-submit"
           className="min-h-11 rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-foreground hover:opacity-95"
         >
           Search
