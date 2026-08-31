@@ -36,6 +36,34 @@ export function isConsentValid(choices: Partial<ConsentChoices>): boolean {
   return choices.analysis === true;
 }
 
+/**
+ * Has the user completed the onboarding consent (Phase 5)? True once the required
+ * `analysis` consent is recorded as granted. This is the correct signal for the
+ * callback to decide whether to show /consent — never the profile-exists proxy,
+ * which is already true for a brand-new user. Defensive: any failure reads as
+ * NOT completed, so the consent screen is shown rather than silently skipped.
+ */
+export async function hasCompletedOnboardingConsent(
+  supabase: SupabaseClient,
+  userId: string,
+): Promise<boolean> {
+  try {
+    const { data } = await supabase
+      .from("user_consents")
+      .select("granted, consent_versions(purpose)")
+      .eq("user_id", userId);
+    for (const row of data ?? []) {
+      const cv = (row as { consent_versions?: { purpose?: string } | { purpose?: string }[] })
+        .consent_versions;
+      const purpose = Array.isArray(cv) ? cv[0]?.purpose : cv?.purpose;
+      if (purpose === "analysis" && (row as { granted?: boolean }).granted) return true;
+    }
+  } catch {
+    /* default: not completed → show the consent screen */
+  }
+  return false;
+}
+
 async function ensureVersions(supabase: SupabaseClient): Promise<void> {
   for (const purpose of CONSENT_PURPOSES) {
     await supabase

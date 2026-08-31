@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 import { decideCallbackRedirect } from "@/lib/auth/callback";
 import { stampAuthFlag, stampPlanFlag } from "@/lib/auth/auth-cookie-server";
 import { getUserPlan } from "@/lib/plans/current";
+import { hasCompletedOnboardingConsent } from "@/lib/consent/write";
 
 async function profileExistsFor(
   supabase: SupabaseClient,
@@ -106,11 +107,20 @@ export async function GET(request: NextRequest) {
     }
   }
 
+  // The consent screen is shown FIRST for anyone who has not recorded their
+  // onboarding consent (finding G / Phase 5) — the real signal, not the
+  // profile-exists proxy that the retry above makes true for a new user.
+  let consentComplete = false;
+  if (exchangeOk && userId) {
+    consentComplete = await hasCompletedOnboardingConsent(supabase, userId);
+  }
+
   const target = decideCallbackRedirect({
     code,
     next,
     exchangeOk,
     profileExists,
+    consentComplete,
     confirmationContext,
   });
 

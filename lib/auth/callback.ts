@@ -13,6 +13,16 @@ export interface CallbackDecisionInput {
   exchangeOk: boolean;
   profileExists: boolean;
   /**
+   * Whether the user has RECORDED the onboarding consent (finding G / Phase 5).
+   * This is the correct signal for "show the consent screen": `profileExists` was
+   * a broken proxy — the callback WAITS for the profiles trigger, so it is already
+   * true for a brand-new user and the consent screen was skipped. When provided,
+   * this takes precedence: a user who has not consented is routed to /consent,
+   * regardless of whether their profile row exists. Optional so existing callers
+   * (and unit tests) keep the prior profileExists behaviour.
+   */
+  consentComplete?: boolean;
+  /**
    * True when the request arrived from an email confirmation link — i.e. it
    * carried a `code` or a `token_hash`. In that case Supabase has ALREADY
    * verified the email (that is what confirmed the account), so a failure to
@@ -29,9 +39,13 @@ export interface CallbackDecisionInput {
 export function decideCallbackRedirect(input: CallbackDecisionInput): string {
   const safeNext = sanitizeNext(input.next); // defaults to /dashboard
 
-  // Session established → land the user signed in (new users route via consent).
+  // Session established → land the user signed in. A user who has not recorded
+  // their onboarding consent is routed to /consent FIRST (finding G). We prefer
+  // the real `consentComplete` signal; when it is not supplied we fall back to the
+  // legacy `profileExists` proxy (kept for existing callers/tests).
   if (input.exchangeOk) {
-    return input.profileExists
+    const consentDone = input.consentComplete ?? input.profileExists;
+    return consentDone
       ? safeNext
       : `/consent?next=${encodeURIComponent(safeNext)}`;
   }
