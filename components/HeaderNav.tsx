@@ -9,6 +9,9 @@ import { CATEGORIES } from "@/content/learn/categories";
 import { AuthNav } from "@/components/AuthNav";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useSignedIn } from "@/hooks/use-signed-in";
+import { usePlan } from "@/hooks/use-plan";
+import { proTagVisible, adminLinkVisible } from "@/lib/auth/plan-cookie";
+import { ProTag } from "@/components/ProTag";
 
 const LEARN_LINKS = [
   ...Object.values(CATEGORIES).map((c) => ({
@@ -25,6 +28,9 @@ const LEARN_LINKS = [
 export function HeaderNav() {
   const t = useTranslations("nav");
   const { view: authView } = useSignedIn();
+  const { plan, ready: planReady } = usePlan();
+  const showProTag = planReady && proTagVisible(plan);
+  const showAdmin = planReady && adminLinkVisible(plan);
   const [learnOpen, setLearnOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const learnRef = useRef<HTMLDivElement>(null);
@@ -189,6 +195,14 @@ export function HeaderNav() {
               </li>
               {authView === "signed-in" ? (
                 <>
+                  {showProTag && (
+                    <li
+                      className="flex min-h-11 items-center gap-2 px-2 text-ink"
+                      data-testid="mobile-pro-tag-row"
+                    >
+                      <ProTag />
+                    </li>
+                  )}
                   <li>
                     <Link
                       href="/dashboard"
@@ -199,12 +213,32 @@ export function HeaderNav() {
                   </li>
                   <li>
                     <Link
+                      href="/profile"
+                      data-testid="mobile-profile"
+                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                    >
+                      {t("profile")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
                       href="/settings"
                       className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                     >
                       {t("settings")}
                     </Link>
                   </li>
+                  {showAdmin && (
+                    <li>
+                      <Link
+                        href="/admin"
+                        data-testid="mobile-nav-admin"
+                        className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                      >
+                        {t("admin")}
+                      </Link>
+                    </li>
+                  )}
                 </>
               ) : authView === "signed-out" ? (
                 <li>

@@ -3,7 +3,8 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { createClient } from "@/lib/supabase/server";
 import { decideCallbackRedirect } from "@/lib/auth/callback";
-import { stampAuthFlag } from "@/lib/auth/auth-cookie-server";
+import { stampAuthFlag, stampPlanFlag } from "@/lib/auth/auth-cookie-server";
+import { getUserPlan } from "@/lib/plans/current";
 
 async function profileExistsFor(
   supabase: SupabaseClient,
@@ -118,8 +119,12 @@ export async function GET(request: NextRequest) {
   }
 
   // A successful exchange established a session — stamp the readable signed-in
-  // flag so the header is correct immediately (finding 1).
-  if (exchangeOk && userId) await stampAuthFlag(true);
+  // flag so the header is correct immediately (finding 1), and the plan flag so
+  // the Pro tag / Admin link paint immediately (Phase 1).
+  if (exchangeOk && userId) {
+    await stampAuthFlag(true);
+    await stampPlanFlag(await getUserPlan(supabase, userId));
+  }
 
   return NextResponse.redirect(new URL(target, origin));
 }

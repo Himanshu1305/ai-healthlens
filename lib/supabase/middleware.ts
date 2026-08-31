@@ -13,7 +13,7 @@ import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
  */
 export async function updateSession(
   request: NextRequest,
-): Promise<{ response: NextResponse; user: unknown | null }> {
+): Promise<{ response: NextResponse; user: unknown | null; plan: string | null }> {
   let response = NextResponse.next({ request });
 
   // Scope refreshed auth cookies to the registrable domain so a session set on
@@ -51,12 +51,31 @@ export async function updateSession(
       data: { user },
     } = await supabase.auth.getUser();
 
-    return { response, user };
+    // Resolve the plan server-side (Phase 1) so the middleware can stamp the
+    // readable plan flag — the header's Pro tag / Admin link never make a
+    // client-side auth read (the FIXES3 finding). Only for a signed-in user (an
+    // anonymous content-page request pays nothing). Reads the caller's OWN row
+    // under RLS; any failure fails closed to `free`.
+    let plan: string | null = null;
+    if (user) {
+      try {
+        const { data: profile } = await supabase
+          .from("profiles")
+          .select("plan")
+          .eq("id", (user as { id: string }).id)
+          .maybeSingle();
+        plan = (profile as { plan?: string } | null)?.plan ?? "free";
+      } catch {
+        plan = "free";
+      }
+    }
+
+    return { response, user, plan };
   } catch (err) {
     console.error(
       "[updateSession] cookie/auth error:",
       (err as Error)?.message,
     );
-    return { response, user: null };
+    return { response, user: null, plan: null };
   }
 }

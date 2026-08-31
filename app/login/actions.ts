@@ -3,7 +3,8 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { sanitizeNext } from "@/lib/auth/redirect";
-import { stampAuthFlag } from "@/lib/auth/auth-cookie-server";
+import { stampAuthFlag, stampPlanFlag } from "@/lib/auth/auth-cookie-server";
+import { getUserPlan } from "@/lib/plans/current";
 
 export interface PasswordState {
   error?: string;
@@ -19,12 +20,15 @@ export async function signInWithPassword(
   const next = String(formData.get("next") ?? "/dashboard");
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
   if (error) {
     return { error: "auth_failed" };
   }
   // Stamp the readable signed-in flag alongside the (httpOnly) session cookie so
-  // the header is correct the instant the redirect lands (finding 1).
+  // the header is correct the instant the redirect lands (finding 1). Stamp the
+  // plan too (Phase 1) so the Pro tag / Admin link paint immediately, not one
+  // navigation late.
   await stampAuthFlag(true);
+  if (data.user) await stampPlanFlag(await getUserPlan(supabase, data.user.id));
   redirect(sanitizeNext(next));
 }

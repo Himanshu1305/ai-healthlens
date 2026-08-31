@@ -3,6 +3,7 @@ import { updateSession } from "@/lib/supabase/middleware";
 import { isProtectedPath } from "@/lib/auth/routes";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 import { AUTH_COOKIE } from "@/lib/auth/auth-cookie";
+import { PLAN_COOKIE } from "@/lib/auth/plan-cookie";
 
 /**
  * Stamp the readable signed-in flag (finding 1). The middleware has the
@@ -27,8 +28,31 @@ function stampAuthCookie(
   });
 }
 
+/**
+ * Stamp the readable plan flag (Phase 1). Same registrable-domain scope and
+ * readable (non-httpOnly) shape as the auth flag: the client header paints the
+ * Pro badge / Admin link from it synchronously. An empty value (signed out /
+ * unknown plan) reads back as free — fail closed.
+ */
+function stampPlanCookie(
+  request: NextRequest,
+  response: NextResponse,
+  plan: string | null,
+): void {
+  response.cookies.set(PLAN_COOKIE, plan ?? "", {
+    domain: cookieDomainForHost(
+      request.headers.get("host") ?? request.nextUrl.host,
+    ),
+    path: "/",
+    sameSite: "lax",
+    httpOnly: false, // readable by the client header island — this is the point
+    secure: request.nextUrl.protocol === "https:",
+    maxAge: 60 * 60 * 24 * 365,
+  });
+}
+
 export async function middleware(request: NextRequest) {
-  const { response, user } = await updateSession(request);
+  const { response, user, plan } = await updateSession(request);
   const { pathname } = request.nextUrl;
 
   if (isProtectedPath(pathname) && !user) {
@@ -38,10 +62,12 @@ export async function middleware(request: NextRequest) {
     url.searchParams.set("next", pathname); // encodes → next=%2Fdashboard
     const redirect = NextResponse.redirect(url);
     stampAuthCookie(request, redirect, false);
+    stampPlanCookie(request, redirect, null);
     return redirect;
   }
 
   stampAuthCookie(request, response, !!user);
+  stampPlanCookie(request, response, user ? plan : null);
   return response;
 }
 
