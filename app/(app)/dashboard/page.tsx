@@ -24,6 +24,7 @@ import {
   personHeading,
 } from "@/lib/dashboard/person-selector";
 import { PersonSelector } from "@/components/PersonSelector";
+import { compareAvailability } from "@/lib/dashboard/compare-availability";
 
 function EmptyIllustration() {
   return (
@@ -239,6 +240,9 @@ export default async function DashboardPage({
   const reports = filterReportsForPerson(allReports, selectedPerson);
   // The name to stamp on every card of a NON-self selection (S4).
   const personLabel = selectedPerson.isSelf ? null : selectedPerson.name;
+  // Comparison availability is PER-PERSON (Phase 5) — computed from this
+  // person's reports only, so it never offers to compare across people.
+  const compare = compareAvailability(reports.length);
 
   // Load all parameters for the selected person's COMPLETE reports in one query,
   // grouped by report. Deterministic flags/values only — the AI is never here.
@@ -319,7 +323,7 @@ export default async function DashboardPage({
           clear button affordance with ≥44px targets so they are obviously
           tappable actions, not prose. */}
       <div className="mt-6 flex flex-wrap items-center gap-3">
-        {reports.length >= 2 && (
+        {compare.available && (
           <Link
             href={selectedPerson.isSelf ? "/dashboard/compare" : `/dashboard/compare?person=${selectedPerson.id}`}
             className="inline-flex min-h-11 items-center rounded-md border border-brand/40 bg-brand/5 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/10"
@@ -341,6 +345,15 @@ export default async function DashboardPage({
           </span>
         )}
       </div>
+
+      {/* Phase 5.1: with a single report, comparison would simply vanish —
+          explain why instead of disappearing. Shown only when there is exactly
+          one report for the selected person (zero is the person-empty state). */}
+      {compare.explainSingle && (
+        <p className="mt-4 text-sm text-muted" data-testid="compare-needs-two">
+          {t("compareNeedsTwo")}
+        </p>
+      )}
 
       {/* A family member (or the holder) with no reports of their own: a calm,
           person-named empty state — the report is not hidden anywhere, there

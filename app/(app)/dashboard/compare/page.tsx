@@ -28,19 +28,45 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function ComparePage() {
+export default async function ComparePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ person?: string }>;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=%2Fdashboard%2Fcompare");
 
-  // Owner's completed reports only (RLS + explicit owner filter), newest first.
-  const { data: reportRows } = await supabase
+  // Phase 5.2: comparison is PER-PERSON. A report belongs to a family member
+  // (member_id) or the account holder (null). Comparing across people would be
+  // actively misleading, so we scope the query to exactly one person — never a
+  // mix. An absent/`self` param means the account holder (member_id IS NULL).
+  const sp = await searchParams;
+  const personId = sp.person && sp.person !== "self" ? sp.person : null;
+
+  // Resolve the person's name for the heading (S4 — whose reports these are).
+  let personName: string | null = null;
+  if (personId) {
+    const { data: member } = await supabase
+      .from("family_members")
+      .select("label")
+      .eq("id", personId)
+      .eq("owner_id", user.id)
+      .maybeSingle();
+    personName = (member as { label?: string | null } | null)?.label ?? null;
+  }
+
+  // Owner's completed reports for THIS person only (RLS + owner + member scope),
+  // newest first.
+  let query = supabase
     .from("reports")
     .select("id, report_date, created_at, status, patient_name, lab_name")
     .eq("owner_id", user.id)
-    .eq("status", "complete")
+    .eq("status", "complete");
+  query = personId ? query.eq("member_id", personId) : query.is("member_id", null);
+  const { data: reportRows } = await query
     .order("created_at", { ascending: false })
     .limit(3);
 
@@ -59,9 +85,15 @@ export default async function ComparePage() {
         <h1 className="font-serif text-2xl font-semibold text-ink">
           Compare your last 3 reports
         </h1>
+        {personName && (
+          <p className="mt-2 text-sm font-medium text-ink" data-testid="compare-person">
+            {personName}
+          </p>
+        )}
         <p className="mt-3 text-muted">
-          You need at least two completed reports to compare. Upload another report
-          and your results will line up side by side here.
+          {personName
+            ? `${personName} needs at least two completed reports to compare. Upload another for them and their results will line up side by side here.`
+            : "You need at least two completed reports to compare. Upload another report and your results will line up side by side here."}
         </p>
         <Link
           href="/upload"
@@ -157,6 +189,13 @@ export default async function ComparePage() {
       <h1 className="mt-3 font-serif text-3xl font-semibold text-ink">
         Compare your last 3 reports
       </h1>
+
+      {/* Whose reports these are (S4) — never a mix across people (Phase 5.2). */}
+      {personName && (
+        <p className="mt-2 font-medium text-ink" data-testid="compare-person">
+          {personName}
+        </p>
+      )}
 
       <p className="mt-3 text-sm leading-relaxed text-muted">
         Each value comes from that report&rsquo;s own lab. Reference ranges can

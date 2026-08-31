@@ -314,6 +314,7 @@
     "compareLastReports": "Compare last 3 reports",
     "annualReviewLink": "See your year in review",
     "personSelectorLabel": "Whose reports to show",
+    "compareNeedsTwo": "Comparison needs at least two reports. Upload another to see how your results change.",
     "personEmpty": "No reports for {name} yet. Upload one to start their history.",
     "personEmptyCta": "Upload a report"
   },
