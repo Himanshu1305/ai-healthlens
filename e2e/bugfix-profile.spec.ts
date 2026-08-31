@@ -98,22 +98,22 @@ test.describe("dashboard empty state + profile", () => {
     await expect(page.getByTestId("profile-plan-name")).toContainText(/free/i);
     await expect(page.getByTestId("profile-report-count")).toBeVisible();
 
-    // Newsletter is a preference — Phase 2 moved it to Settings. It defaults OFF
-    // (opt-in), and turning it on PERSISTS across a reload (the server action
-    // wrote it).
+    // Newsletter is a preference on Settings. FIXES4 (S4): it now DEFAULTS ON for
+    // a new user. Turning it OFF persists across a reload (the choice is respected
+    // — a changed default never silently overrides a user's decision).
     await page.goto("/settings");
     const toggle = page.getByTestId("newsletter-toggle");
-    await expect(toggle).toHaveAttribute("aria-checked", "false");
+    await expect(toggle).toHaveAttribute("aria-checked", "true"); // defaults on now
     await toggle.click();
     await expect(page).toHaveURL(/\/settings/); // action did not bounce to login
     await expect(page.getByTestId("newsletter-toggle")).toHaveAttribute(
       "aria-checked",
-      "true",
+      "false",
     );
     await page.reload();
     await expect(page.getByTestId("newsletter-toggle")).toHaveAttribute(
       "aria-checked",
-      "true",
+      "false",
     );
   });
 

@@ -1,11 +1,13 @@
 /**
- * lib/profile/newsletter.ts — the newsletter opt-in preference.
+ * lib/profile/newsletter.ts — the newsletter PREFERENCE.
  *
- * This is CONSENT, not a setting: it defaults to false and is only ever true
- * when the user explicitly opts in (never pre-ticked). `profiles.newsletter` is
- * added by the post-migration script scripts/add-newsletter-pref.sql (migrations
- * are frozen). Reads/writes are defensive — if the column is not yet provisioned
- * the preference simply reads false and a write no-ops.
+ * S4 (FIXES4): the newsletter is a communication PREFERENCE, not health-data
+ * consent, so it MAY default on — unlike the three privacy consents (S3), which
+ * stay affirmative. The column default is `true` for new users
+ * (scripts/fixes4-newsletter-default-on.sql); a user can turn it off in Settings
+ * and that choice is respected. `profiles.newsletter` was added by
+ * scripts/add-newsletter-pref.sql. Reads/writes are defensive — if the column is
+ * not yet provisioned the preference reads false and a write no-ops.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 

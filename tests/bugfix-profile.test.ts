@@ -89,13 +89,19 @@ describe("bugfix-profile: deleteReport cascade (positive/negative)", () => {
   });
 });
 
-describe("bugfix-profile: newsletter is opt-in, default OFF (consent)", () => {
-  it("the DB column defaults to false (never pre-ticked / opt-out)", () => {
-    const sql = readFileSync(join(root, "scripts/add-newsletter-pref.sql"), "utf8");
-    expect(sql).toMatch(/newsletter boolean not null default false/i);
+describe("bugfix-profile: newsletter is a preference (FIXES4 S4 — defaults ON)", () => {
+  it("the effective column default is now TRUE (a preference, not consent)", () => {
+    // FIXES4 flipped the newsletter default to on for new users (S4 — a
+    // communication preference, not health-data consent). The original migration
+    // still records the historical `default false`; the effective default is set
+    // by the post-migration script.
+    const sql = readFileSync(join(root, "scripts/fixes4-newsletter-default-on.sql"), "utf8");
+    expect(sql).toMatch(/alter column newsletter set default true/i);
+    // No backfill UPDATE — an existing user's stored choice is never overwritten.
+    expect(sql).not.toMatch(/update\s+public\.profiles/i);
   });
 
-  it("the toggle writes exactly the requested value (no coercion to on)", async () => {
+  it("the toggle writes exactly the requested value (no coercion)", async () => {
     const { client, updates } = fakeClient({ id: "x", owner_id: "u" });
     await setNewsletterPreference(client, "u", true);
     await setNewsletterPreference(client, "u", false);
