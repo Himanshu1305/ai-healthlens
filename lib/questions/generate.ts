@@ -9,6 +9,7 @@
  */
 import type { QuestionGroup, QuestionGroupKey } from "@/lib/types";
 import { COMBINATION_RULES, type FlagPattern } from "@/lib/questions/combinations";
+import { buildActionableQuestion, buildHba1cQuestion } from "@/lib/questions/actionable";
 
 export interface EngineParam {
   canonical: string;
@@ -52,18 +53,6 @@ export interface GenerateOptions {
 // the ones worth the reader's limited consultation time.
 const DEFAULT_MAX = 6;
 
-/**
- * Parameters whose reference range is genuinely SEX-stratified by a named body —
- * so a "how do you read mine for a man/woman?" question is citable and NOT
- * something the app already answers (the page shows the lab's single printed
- * range, not whether the doctor applies a sex-specific interpretation). Kept
- * deliberately small: only where a real body publishes sex-specific thresholds.
- */
-const SEX_SPECIFIC_RANGE: Array<{ canonical: string; body: string }> = [
-  { canonical: "Hemoglobin", body: "WHO" }, // WHO anaemia thresholds differ by sex
-  { canonical: "HDL Cholesterol", body: "NCEP ATP III" }, // sex-specific HDL cut-points
-];
-
 /** "Male" → "man", "Female" → "woman"; otherwise a lowercased printed value. */
 function sexNoun(sex: string): string {
   const s = sex.trim().toLowerCase();
@@ -100,10 +89,6 @@ function severity(flag: string): number {
   if (flag === "low" || flag === "high") return 1;
   if (flag.startsWith("borderline")) return 2;
   return 3;
-}
-
-function fmt(value: number, unit: string): string {
-  return `${value} ${unit}`.trim();
 }
 
 /**
@@ -188,21 +173,26 @@ export function generateReportQuestions(
     }
   }
 
-  // 2) Sex-specific questions for flagged values, ONLY where a named body
-  //    publishes a sex-specific threshold (finding 7 + Phase 4). These ask
-  //    something the page does NOT answer — whether the doctor reads the range
-  //    differently for this person — and name the real number. The old
-  //    "what does that mean for me specifically?" questions (which simply asked
-  //    the app to re-explain a value it already explains) are removed.
+  // 2) ACTIONABLE, report-derived questions (FIXES4 M): WHAT TO DO, in the
+  //    patient's voice, using age/sex ONLY where it changes the clinical question
+  //    (cited). This REPLACES the old "how do you read mine for a man?" pattern,
+  //    which asked the doctor to explain the range — something the doctor can
+  //    already see, and a waste of consultation time (the founder's complaint).
   const sex = (opts.sex ?? "").trim();
-  if (sex) {
-    for (const p of flagged) {
-      const entry = SEX_SPECIFIC_RANGE.find((e) => e.canonical === p.canonical);
-      if (!entry) continue;
-      aboutThis.push(
-        `My ${p.canonical} is ${fmt(p.value, p.unit)}. The usual range for this test differs between men and women — how do you read mine for a ${sexNoun(sex)} [${entry.body}]?`,
-      );
+  const actionCtx = {
+    sexNoun: sex ? sexNoun(sex) : null,
+    hasAge: !!(opts.ageBand ?? "").trim(),
+  };
+  for (const p of flagged) {
+    // HbA1c reads differently for a diagnosed vs undiagnosed reader — present
+    // BOTH, never decide which the reader is (finding N).
+    const hba1c = buildHba1cQuestion(p);
+    if (hba1c) {
+      whatNext.push(hba1c);
+      continue;
     }
+    const q = buildActionableQuestion(p, actionCtx);
+    if (q) whatNext.push(q);
   }
 
   // 3) What to do next — one calm, non-prescriptive prompt when anything is flagged.

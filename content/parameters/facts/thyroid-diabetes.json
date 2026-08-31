@@ -588,6 +588,26 @@
     "whyTested": "This test shows your blood sugar pattern over months, helping your doctor see how well it is managed.",
     "purpose": "Because sugar sticks to long-lasting red cells, this single figure smooths out the daily ups and downs. It reflects your typical level across recent months rather than one moment. That longer view is what supports steady, long-term blood sugar control [ADA, 2024].",
     "analogy": "HbA1c is a three-month average of your blood sugar, like a report card rather than a single day's mark.",
+    "groupRanges": [
+      {
+        "group": "If you have not been diagnosed with diabetes",
+        "range": "below 5.7% is typical; 5.7–6.4% is the prediabetes range; 6.5% or higher on a confirmed test supports a diagnosis of diabetes",
+        "source": {
+          "body": "ADA",
+          "document": "Standards of Care in Diabetes: Classification and Diagnosis of Diabetes",
+          "year": "2024"
+        }
+      },
+      {
+        "group": "If you already have diabetes",
+        "range": "a common general target is below 7%, but the right target is individual and set with your doctor",
+        "source": {
+          "body": "RSSDI",
+          "document": "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes Mellitus",
+          "year": "2022"
+        }
+      }
+    ],
     "questionGroups": [
       {
         "group": "about_this_result",
