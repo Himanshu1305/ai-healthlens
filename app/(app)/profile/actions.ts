@@ -25,7 +25,8 @@ export async function setNewsletterPreferenceAction(
   // pre-ticked default (the column defaults to false).
   const enabled = formData.get("enabled") === "true";
   await setNewsletterPreference(supabase, user.id, enabled);
-  revalidatePath("/profile");
+  // Newsletter now lives on Settings (Phase 2 — Settings owns preferences).
+  revalidatePath("/settings");
 }
 
 export interface DeleteReportState {

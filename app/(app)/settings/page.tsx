@@ -6,7 +6,7 @@ import type { ConsentPurpose } from "@/lib/consent/write";
 import { getReminderPreference } from "@/lib/engagement/preferences";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
-import { decryptName } from "@/lib/profile/name";
+import { getNewsletterPreference } from "@/lib/profile/newsletter";
 import { InvoicesSection, type InvoiceListItem } from "@/components/InvoicesSection";
 
 export default async function SettingsPage() {
@@ -17,12 +17,6 @@ export default async function SettingsPage() {
   if (!user) redirect("/login?next=%2Fsettings");
 
   const t = await getTranslations("settings");
-  const { data: profile } = await supabase
-    .from("profiles")
-    .select("display_name, language, country_code")
-    .eq("id", user.id)
-    .maybeSingle();
-
   const { data: consentRows } = await supabase
     .from("user_consents")
     .select("granted, consent_versions(purpose)")
@@ -44,6 +38,7 @@ export default async function SettingsPage() {
   const reminderEnabled = await getReminderPreference(supabase, user.id);
   const aiChatEnabled = await hasAiChatConsent(supabase, user.id);
   const entitlements = await getUserEntitlements(supabase, user.id);
+  const newsletter = await getNewsletterPreference(supabase, user.id);
 
   const { data: invoiceRows } = await supabase
     .from("invoices")
@@ -56,14 +51,11 @@ export default async function SettingsPage() {
       <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
       <div className="mt-8">
         <SettingsSections
-          displayName={decryptName(profile?.display_name)}
-          country={profile?.country_code ?? ""}
-          email={user.email ?? ""}
-          language={profile?.language ?? "en"}
           consents={consents}
           reminderEnabled={reminderEnabled}
           aiChatEnabled={aiChatEnabled}
           retestEntitled={entitlements.retestReminders}
+          newsletter={newsletter}
         />
       </div>
       <div className="mt-8">

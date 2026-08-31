@@ -11,11 +11,11 @@ import {
   type DeleteState,
 } from "@/app/(app)/settings/actions";
 import {
-  setNewsletterPreferenceAction,
   deleteReportAction,
   type DeleteReportState,
 } from "@/app/(app)/profile/actions";
 import { countryOptions } from "@/lib/countries";
+import { FamilyManager, type Member } from "@/components/FamilyManager";
 
 export interface ProfileReport {
   id: string;
@@ -47,8 +47,11 @@ export function ProfileSections({
   plan,
   subscriptionStatus,
   renewalDate,
-  newsletter,
   reports,
+  members,
+  familyEntitled,
+  maxFamilyMembers,
+  currentYear,
 }: {
   displayName: string;
   country?: string;
@@ -57,8 +60,11 @@ export function ProfileSections({
   plan: string;
   subscriptionStatus: string | null;
   renewalDate: string | null;
-  newsletter: boolean;
   reports: ProfileReport[];
+  members: Member[];
+  familyEntitled: boolean;
+  maxFamilyMembers: number;
+  currentYear: number;
 }) {
   const t = useTranslations("profile");
   const ts = useTranslations("settings");
@@ -164,7 +170,15 @@ export function ProfileSections({
           {isPaid && renewal && subscriptionStatus === "canceled" && (
             <p className="pt-1 text-sm text-muted">{t("accessUntil", { date: renewal })}</p>
           )}
-          {!isPaid && (
+          {isPaid ? (
+            <Link
+              href="/settings/billing"
+              data-testid="manage-subscription"
+              className="pt-2 inline-flex text-sm font-medium text-brand hover:underline"
+            >
+              {t("manageSubscription")} →
+            </Link>
+          ) : (
             <Link href="/pricing" className="pt-2 inline-flex text-sm font-medium text-brand hover:underline">
               {t("seePlans")} →
             </Link>
@@ -172,37 +186,13 @@ export function ProfileSections({
         </div>
       </section>
 
-      {/* Newsletter — opt-in only, NEVER pre-ticked. This is consent. */}
-      <section data-testid="newsletter-settings">
-        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("newsletterTitle")}</h2>
-        <p className="mb-4 text-sm text-muted">{t("newsletterBody")}</p>
-        <form action={setNewsletterPreferenceAction} className="flex items-center gap-3">
-          <input type="hidden" name="enabled" value={newsletter ? "false" : "true"} />
-          <span className="text-sm text-ink">{t("newsletterToggle")}</span>
-          <button
-            type="submit"
-            role="switch"
-            aria-checked={newsletter}
-            data-testid="newsletter-toggle"
-            className={`inline-flex h-6 w-11 items-center rounded-full transition ${
-              newsletter ? "bg-brand" : "bg-hairline"
-            }`}
-          >
-            <span
-              className={`inline-block size-5 rounded-full bg-surface transition ${
-                newsletter ? "translate-x-5" : "translate-x-1"
-              }`}
-            />
-          </button>
-          <span className={newsletter ? "text-sm text-status-good" : "text-sm text-muted"}>
-            {newsletter ? t("on") : t("off")}
-          </span>
-        </form>
-      </section>
-
-      {/* Your reports — delete individually, with a confirmation step. */}
+      {/* Your reports — the count, then delete individually with a confirmation
+          step. The count is Finding A's "number of reports uploaded". */}
       <section data-testid="profile-reports">
         <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("reportsTitle")}</h2>
+        <p className="mb-1 text-sm font-medium text-ink" data-testid="profile-report-count">
+          {t("reportsCount", { count: reports.length })}
+        </p>
         <p className="mb-4 text-sm text-muted">{t("reportsBody")}</p>
         {reports.length === 0 ? (
           <p className="text-sm text-muted" data-testid="profile-no-reports">
@@ -309,6 +299,23 @@ export function ProfileSections({
           <p className="pt-2 text-sm text-status-warn">{t("deleteReportError")}</p>
         )}
       </section>
+
+      {/* Family members — who they are, add and remove (Phase 2). Rendered only
+          when the user is entitled to family (paid); a free/unentitled user sees
+          no family section at all, not an empty one. The same FamilyManager +
+          server actions the /family page uses — one implementation. */}
+      {familyEntitled && (
+        <section data-testid="profile-family">
+          <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("familyTitle")}</h2>
+          <p className="mb-4 text-sm text-muted">{t("familyBody")}</p>
+          <FamilyManager
+            members={members}
+            currentYear={currentYear}
+            entitled={familyEntitled}
+            maxMembers={maxFamilyMembers}
+          />
+        </section>
+      )}
 
       {/* Delete account — the existing action, surfaced here (not reimplemented).
           The one place red is a UI action, not a health flag. */}

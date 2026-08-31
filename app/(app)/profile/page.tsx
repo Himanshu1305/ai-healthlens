@@ -4,8 +4,9 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { createClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
-import { getNewsletterPreference } from "@/lib/profile/newsletter";
+import { getUserEntitlements } from "@/lib/plans/current";
 import { ProfileSections, type ProfileReport } from "@/components/ProfileSections";
+import type { Member } from "@/components/FamilyManager";
 
 export const metadata: Metadata = {
   title: `Your profile | ${brand.name}`,
@@ -27,13 +28,23 @@ export default async function ProfilePage() {
     .eq("id", user.id)
     .maybeSingle();
 
-  const newsletter = await getNewsletterPreference(supabase, user.id);
-
   const { data: reportRows } = await supabase
     .from("reports")
     .select("id, report_date, created_at, lab_name, status, member_id, family_members(label)")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
+
+  // Family members the account holder manages (Phase 2 — Profile owns "your
+  // data"). Same source as the /family page; the section only renders when the
+  // user is entitled to family (paid).
+  const { data: memberRows } = await supabase
+    .from("family_members")
+    .select("id, label, year_of_birth, sex, known_conditions")
+    .eq("owner_id", user.id)
+    .is("deleted_at", null)
+    .order("created_at", { ascending: true });
+  const members = (memberRows ?? []) as Member[];
+  const entitlements = await getUserEntitlements(supabase, user.id);
 
   const reports: ProfileReport[] = (reportRows ?? []).map((r) => {
     const row = r as {
@@ -71,8 +82,11 @@ export default async function ProfilePage() {
           plan={profile?.plan ?? "free"}
           subscriptionStatus={profile?.subscription_status ?? null}
           renewalDate={profile?.subscription_current_period_end ?? null}
-          newsletter={newsletter}
           reports={reports}
+          members={members}
+          familyEntitled={entitlements.familyMembers > 0}
+          maxFamilyMembers={entitlements.familyMembers}
+          currentYear={new Date().getFullYear()}
         />
       </div>
     </div>

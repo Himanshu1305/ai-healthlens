@@ -1,129 +1,46 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useState } from "react";
 import { useTranslations } from "next-intl";
 import {
-  updateProfileAction,
   setConsentAction,
   setReminderPreferenceAction,
   setAiChatConsentAction,
-  deleteAccountAction,
-  type ProfileState,
-  type DeleteState,
 } from "@/app/(app)/settings/actions";
+import { setNewsletterPreferenceAction } from "@/app/(app)/profile/actions";
 import type { ConsentPurpose } from "@/lib/consent/write";
 import { UpgradePrompt } from "@/components/UpgradePrompt";
-import { countryOptions } from "@/lib/countries";
 
 const PURPOSES: ConsentPurpose[] = ["analysis", "longitudinal_storage", "email"];
 
+/**
+ * Settings — preferences and consent ONLY (Phase 2). Your name, country, plan,
+ * reports and account deletion live on Profile ("you and your data"); Settings
+ * owns the privacy consents, the retest-reminder and results-assistant toggles,
+ * the newsletter preference, and invoices (rendered by the page). Nothing here
+ * overlaps Profile — that was Finding A.
+ */
 export function SettingsSections({
-  displayName,
-  country = "",
-  email,
-  language,
   consents,
   reminderEnabled = false,
   aiChatEnabled = false,
   retestEntitled = true,
+  newsletter = false,
 }: {
-  displayName: string;
-  country?: string;
-  email: string;
-  language: string;
   consents: Record<ConsentPurpose, boolean>;
   reminderEnabled?: boolean;
   aiChatEnabled?: boolean;
   retestEntitled?: boolean;
+  newsletter?: boolean;
 }) {
   const t = useTranslations("settings");
   const tr = useTranslations("settingsReminders");
   const ta = useTranslations("settingsAssistant");
   const g = useTranslations("gating");
-  const [profileState, profileAction, profilePending] = useActionState<ProfileState, FormData>(
-    updateProfileAction,
-    {},
-  );
-  const [deleteState, deleteAction, deletePending] = useActionState<DeleteState, FormData>(
-    deleteAccountAction,
-    {},
-  );
   const [confirmWithdraw, setConfirmWithdraw] = useState<ConsentPurpose | null>(null);
 
   return (
     <div className="space-y-10">
-      {/* Profile */}
-      <section>
-        <h2 className="mb-4 font-serif text-xl font-semibold text-ink">{t("profileTitle")}</h2>
-        <form action={profileAction} className="space-y-4">
-          <div>
-            <label htmlFor="display_name" className="mb-1 block text-sm font-medium text-ink">
-              {t("displayName")}
-            </label>
-            <input
-              id="display_name"
-              name="display_name"
-              defaultValue={displayName}
-              required
-              className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-brand"
-            />
-            {profileState.error === "name" && (
-              <p className="pt-1 text-sm text-status-warn">{t("nameError")}</p>
-            )}
-          </div>
-          <div>
-            <label htmlFor="settings-country" className="mb-1 block text-sm font-medium text-ink">
-              {t("country")}
-            </label>
-            <select
-              id="settings-country"
-              name="country"
-              defaultValue={country}
-              data-testid="settings-country"
-              className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
-            >
-              <option value="">{t("countryPlaceholder")}</option>
-              {countryOptions(country || null).map((c) => (
-                <option key={c.code} value={c.code}>
-                  {c.name}
-                </option>
-              ))}
-            </select>
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-ink">{t("email")}</label>
-            <input
-              value={email}
-              readOnly
-              className="w-full cursor-not-allowed rounded-md border border-hairline bg-paper px-3 py-2 text-muted"
-            />
-          </div>
-          <div>
-            <label htmlFor="language" className="mb-1 block text-sm font-medium text-ink">
-              {t("language")}
-            </label>
-            <select
-              id="language"
-              name="language"
-              defaultValue={language}
-              className="w-full rounded-md border border-hairline bg-surface px-3 py-2 text-ink"
-            >
-              <option value="en">{t("languageEnglish")}</option>
-            </select>
-          </div>
-          <div className="flex items-center gap-3">
-            <button
-              type="submit"
-              disabled={profilePending}
-              className="rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-95 disabled:opacity-50"
-            >
-              {t("save")}
-            </button>
-            {profileState.ok && <span className="text-sm text-status-good">{t("saved")}</span>}
-          </div>
-        </form>
-      </section>
-
       {/* Privacy choices */}
       <section>
         <h2 className="mb-4 font-serif text-xl font-semibold text-ink">{t("privacyTitle")}</h2>
@@ -255,31 +172,33 @@ export function SettingsSections({
         </form>
       </section>
 
-      {/* Delete account — the one place red is a UI action, not a health flag */}
-      <section>
-        <div className="rounded-lg border border-status-critical/40 bg-status-critical/5 p-5">
-          <h2 className="mb-2 font-serif text-xl font-semibold text-status-critical">
-            {t("deleteTitle")}
-          </h2>
-          <p className="mb-4 text-sm text-ink">{t("deleteWarning")}</p>
-          <form action={deleteAction} className="space-y-3">
-            <input
-              name="confirm"
-              placeholder={t("deletePrompt")}
-              className="w-full rounded-md border border-hairline px-3 py-2 text-ink outline-none focus:ring-2 focus:ring-status-critical"
+      {/* Newsletter — opt-in only, NEVER pre-ticked. A communication preference
+          (Phase 2 moved it here from Profile — Settings owns preferences). */}
+      <section data-testid="newsletter-settings">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("newsletterTitle")}</h2>
+        <p className="mb-4 text-sm text-muted">{t("newsletterBody")}</p>
+        <form action={setNewsletterPreferenceAction} className="flex items-center gap-3">
+          <input type="hidden" name="enabled" value={newsletter ? "false" : "true"} />
+          <span className="text-sm text-ink">{t("newsletterToggle")}</span>
+          <button
+            type="submit"
+            role="switch"
+            aria-checked={newsletter}
+            data-testid="newsletter-toggle"
+            className={`inline-flex h-6 w-11 items-center rounded-full transition ${
+              newsletter ? "bg-brand" : "bg-hairline"
+            }`}
+          >
+            <span
+              className={`inline-block size-5 rounded-full bg-surface transition ${
+                newsletter ? "translate-x-5" : "translate-x-1"
+              }`}
             />
-            {deleteState.error && (
-              <p className="text-sm text-status-critical">{t("deleteError")}</p>
-            )}
-            <button
-              type="submit"
-              disabled={deletePending}
-              className="rounded-md bg-status-critical px-5 py-2.5 text-sm font-medium text-white hover:opacity-95 disabled:opacity-50"
-            >
-              {t("deleteButton")}
-            </button>
-          </form>
-        </div>
+          </button>
+          <span className={newsletter ? "text-sm text-status-good" : "text-sm text-muted"}>
+            {newsletter ? t("newsletterOn") : t("newsletterOff")}
+          </span>
+        </form>
       </section>
     </div>
   );

@@ -81,7 +81,7 @@ test.describe("dashboard empty state + profile", () => {
     });
   }
 
-  test("profile page shows the fields and the newsletter opt-in persists", async ({
+  test("profile shows your fields; the newsletter opt-in on Settings persists", async ({
     page,
   }) => {
     await page.setViewportSize({ width: 1280, height: 800 });
@@ -91,18 +91,21 @@ test.describe("dashboard empty state + profile", () => {
     await page.goto("/profile");
     await expect(page).toHaveURL(/\/profile/);
     // Reaching /profile at all proves the server session is seen (it redirects
-    // to /login otherwise).
+    // to /login otherwise). Profile owns "your data" (Phase 2).
     await expect(page.locator('input[name="display_name"]')).toBeVisible();
     await expect(page.getByTestId("profile-country")).toBeVisible();
     await expect(page.getByTestId("profile-plan")).toBeVisible();
     await expect(page.getByTestId("profile-plan-name")).toContainText(/free/i);
+    await expect(page.getByTestId("profile-report-count")).toBeVisible();
 
-    // Newsletter defaults OFF (opt-in), and turning it on PERSISTS across a
-    // reload (the server action wrote it).
+    // Newsletter is a preference — Phase 2 moved it to Settings. It defaults OFF
+    // (opt-in), and turning it on PERSISTS across a reload (the server action
+    // wrote it).
+    await page.goto("/settings");
     const toggle = page.getByTestId("newsletter-toggle");
     await expect(toggle).toHaveAttribute("aria-checked", "false");
     await toggle.click();
-    await expect(page).toHaveURL(/\/profile/); // action did not bounce to login
+    await expect(page).toHaveURL(/\/settings/); // action did not bounce to login
     await expect(page.getByTestId("newsletter-toggle")).toHaveAttribute(
       "aria-checked",
       "true",

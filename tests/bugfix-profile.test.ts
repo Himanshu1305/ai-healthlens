@@ -105,8 +105,10 @@ describe("bugfix-profile: newsletter is opt-in, default OFF (consent)", () => {
     ]);
   });
 
-  it("the profile UI never pre-ticks the newsletter (renders from the stored value only)", () => {
-    const src = readFileSync(join(root, "components/ProfileSections.tsx"), "utf8");
+  it("the newsletter UI never pre-ticks (renders from the stored value only)", () => {
+    // Phase 2 moved the newsletter preference from Profile to Settings (Settings
+    // owns preferences). The opt-in guarantee is unchanged — assert it there.
+    const src = readFileSync(join(root, "components/SettingsSections.tsx"), "utf8");
     expect(src).toContain('aria-checked={newsletter}');
     // The hidden field flips relative to the CURRENT value — no default-on.
     expect(src).toContain('value={newsletter ? "false" : "true"}');
