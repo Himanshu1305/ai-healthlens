@@ -312,7 +312,10 @@
     "improvementTitle": "Moving in the right direction",
     "familyTitle": "Family",
     "compareLastReports": "Compare last 3 reports",
-    "annualReviewLink": "See your year in review"
+    "annualReviewLink": "See your year in review",
+    "personSelectorLabel": "Whose reports to show",
+    "personEmpty": "No reports for {name} yet. Upload one to start their history.",
+    "personEmptyCta": "Upload a report"
   },
   "annualReview": {
     "title": "Your year in review",

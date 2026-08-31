@@ -31,6 +31,8 @@ export interface DashboardReport {
    *  stays pure/I-O-free). null when the report printed/extracted none — older
    *  reports predate extraction and must NOT be backfilled (Phase 3.2). */
   patientName?: string | null;
+  /** The family member this report is for (Phase 4); null = the account holder. */
+  member_id?: string | null;
 }
 
 export interface ReportCardVM {

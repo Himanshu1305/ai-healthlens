@@ -16,6 +16,14 @@ import {
   type ReportCardVM,
 } from "@/lib/dashboard/report-card";
 import { decryptName } from "@/lib/profile/name";
+import {
+  buildPersonList,
+  resolveSelectedPerson,
+  filterReportsForPerson,
+  shouldShowSelector,
+  personHeading,
+} from "@/lib/dashboard/person-selector";
+import { PersonSelector } from "@/components/PersonSelector";
 
 function EmptyIllustration() {
   return (
@@ -49,7 +57,11 @@ function FlagSummary({ vm }: { vm: ReportCardVM }) {
   );
 }
 
-function ReportCard({ vm }: { vm: ReportCardVM }) {
+function ReportCard({ vm, personLabel }: { vm: ReportCardVM; personLabel?: string | null }) {
+  // Whose report (S4): the extracted name if we have one, else — when a family
+  // member is selected — that person's name, so EVERY card in a filtered view
+  // is unmistakably theirs, not only the selector.
+  const whose = vm.patientName || personLabel || null;
   return (
     <Link
       href={`/results/${vm.id}`}
@@ -58,17 +70,17 @@ function ReportCard({ vm }: { vm: ReportCardVM }) {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          {/* Whose report — shown when a name was extracted (S4). Placed above
-              the date so a family member's report is identifiable at a glance.
-              Truncates so a very long name never breaks the card at 390px. */}
-          {vm.patientName && (
+          {/* Whose report — shown when known (S4). Placed above the date so a
+              family member's report is identifiable at a glance. Truncates so a
+              very long name never breaks the card at 390px. */}
+          {whose && (
             <p className="truncate font-medium text-ink" data-testid="card-patient-name">
-              {vm.patientName}
+              {whose}
             </p>
           )}
           {/* Always a labelled date — never bare (Phase 3.1). */}
           <p
-            className={`tabular-nums ${vm.patientName ? "text-sm text-muted" : "font-medium text-ink"}`}
+            className={`tabular-nums ${whose ? "text-sm text-muted" : "font-medium text-ink"}`}
             data-testid="card-test-date"
           >
             {reportDateLine(vm.testDate)}
@@ -114,7 +126,11 @@ function PendingCard({
   );
 }
 
-export default async function DashboardPage() {
+export default async function DashboardPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ person?: string }>;
+}) {
   const supabase = await createClient();
   const {
     data: { user },
@@ -124,7 +140,7 @@ export default async function DashboardPage() {
   const t = await getTranslations("dashboard");
   const { data } = await supabase
     .from("reports")
-    .select("id, created_at, report_date, lab_name, panel_summary, status, patient_name")
+    .select("id, created_at, report_date, lab_name, panel_summary, status, patient_name, member_id")
     .eq("owner_id", user.id)
     // Finding 2: a failed report gave the user nothing — never list it. Retained
     // in the DB, filtered from display (belt-and-suspenders with visibleReports).
@@ -135,9 +151,9 @@ export default async function DashboardPage() {
   const rawReports = ((data ?? []) as Array<DashboardReport & { patient_name?: string | null }>).map(
     (r) => ({ ...r, patientName: decryptName(r.patient_name) || null }),
   );
-  const reports = visibleReports(sortReports(rawReports as DashboardReport[]));
+  const allReports = visibleReports(sortReports(rawReports as DashboardReport[]));
 
-  if (reports.length === 0) {
+  if (allReports.length === 0) {
     const steps = [
       { title: t("emptyStep1Title"), body: t("emptyStep1Body") },
       { title: t("emptyStep2Title"), body: t("emptyStep2Body") },
@@ -197,8 +213,35 @@ export default async function DashboardPage() {
     );
   }
 
-  // Load all parameters for the user's COMPLETE reports in one query, grouped by
-  // report. Deterministic flags/values only — the AI is never consulted here.
+  // Family person selector (Phase 4). Resolve the account holder's name and the
+  // family members, build the person list, and read the selected person from the
+  // ?person= param (defaults to the account holder). The list is then filtered to
+  // that person; a report with no member_id (the holder's own, or one whose
+  // extracted name matched nobody) stays under the account holder (Phase 4.4).
+  const { data: profileRow } = await supabase
+    .from("profiles")
+    .select("display_name")
+    .eq("id", user.id)
+    .maybeSingle();
+  const accountName = decryptName((profileRow as { display_name?: string | null } | null)?.display_name);
+  const { data: memberRows } = await supabase
+    .from("family_members")
+    .select("id, label")
+    .eq("owner_id", user.id)
+    .is("deleted_at", null)
+    .order("created_at", { ascending: true });
+  const members = ((memberRows ?? []) as Array<{ id: string; label: string }>);
+
+  const persons = buildPersonList(accountName, members);
+  const sp = await searchParams;
+  const selectedPerson = resolveSelectedPerson(persons, sp.person);
+  const showSelector = shouldShowSelector(members);
+  const reports = filterReportsForPerson(allReports, selectedPerson);
+  // The name to stamp on every card of a NON-self selection (S4).
+  const personLabel = selectedPerson.isSelf ? null : selectedPerson.name;
+
+  // Load all parameters for the selected person's COMPLETE reports in one query,
+  // grouped by report. Deterministic flags/values only — the AI is never here.
   const service = createServiceClient();
   const completeIds = reports.filter((r) => r.status === "complete").map((r) => r.id);
   const paramsByReport = new Map<string, CardParam[]>();
@@ -257,13 +300,28 @@ export default async function DashboardPage() {
         </Link>
       </div>
 
+      {/* Family person selector (Phase 4) — hidden entirely when there is no
+          family (a one-option dropdown is noise). The selected person's name is
+          ALSO shown as a heading here, unmistakable outside the dropdown (S4). */}
+      {showSelector && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
+          <h2
+            className="font-serif text-lg font-semibold text-ink"
+            data-testid="selected-person-heading"
+          >
+            {personHeading(selectedPerson)}
+          </h2>
+          <PersonSelector persons={persons} selectedId={selectedPerson.id} />
+        </div>
+      )}
+
       {/* Finding 5: the cross-report links read as body text before. Give them
           clear button affordance with ≥44px targets so they are obviously
           tappable actions, not prose. */}
       <div className="mt-6 flex flex-wrap items-center gap-3">
         {reports.length >= 2 && (
           <Link
-            href="/dashboard/compare"
+            href={selectedPerson.isSelf ? "/dashboard/compare" : `/dashboard/compare?person=${selectedPerson.id}`}
             className="inline-flex min-h-11 items-center rounded-md border border-brand/40 bg-brand/5 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/10"
             data-testid="compare-link"
           >
@@ -284,11 +342,25 @@ export default async function DashboardPage() {
         )}
       </div>
 
+      {/* A family member (or the holder) with no reports of their own: a calm,
+          person-named empty state — the report is not hidden anywhere, there
+          simply are none for this person yet (Phase 4 edge). */}
+      {reports.length === 0 ? (
+        <div className="mt-8 rounded-xl border border-hairline bg-surface p-card" data-testid="person-empty">
+          <p className="text-muted">{t("personEmpty", { name: selectedPerson.name })}</p>
+          <Link
+            href="/upload"
+            className="mt-4 inline-flex rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-foreground hover:opacity-95"
+          >
+            {t("personEmptyCta")}
+          </Link>
+        </div>
+      ) : (
       <ul className="mt-8 space-y-3" data-testid="report-cards">
         {reports.map((r) =>
           r.status === "complete" ? (
             <li key={r.id}>
-              <ReportCard vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])} />
+              <ReportCard vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])} personLabel={personLabel} />
             </li>
           ) : (
             <li key={r.id}>
@@ -301,6 +373,7 @@ export default async function DashboardPage() {
           ),
         )}
       </ul>
+      )}
     </div>
   );
 }
