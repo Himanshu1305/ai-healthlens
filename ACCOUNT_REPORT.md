@@ -81,6 +81,45 @@ a real billing state can't be corrupted.
 - The e2e `&&` chain in the prompt stops at `npm test` because of the 3 accepted
   batch2 failures; e2e + build were run separately (both green).
 
+## Deploy (Phase 9.3)
+
+- Worker: `aihealthlens`, **Version `4197f8b0-2ea0-4d49-aba2-f6007721c959`**,
+  built with `NEXT_PUBLIC_PUBLISH_ENV=production` +
+  `NEXT_PUBLIC_APP_URL=https://readmyreport.com` (lesson #70). 244 assets uploaded.
+- **The Edge Function did NOT change** — no `supabase/functions/` edits this
+  session (confirmed `git diff pre-account..HEAD -- supabase/functions/` empty).
+  The only DB change is migration `0024_admin_user_records.sql`, applied live via
+  `scripts/apply-sql.ts` (a SECURITY DEFINER read-only RPC; touches no table/RLS).
+- `public/llms.txt` reverted post-build; `search-index.json` left unchanged.
+
+## Live verification (Phase 9.4)
+
+| Path | Result |
+|---|---|
+| `/profile` | 307 → `/login?next=%2Fprofile` |
+| `/settings` | 307 → `/login?next=%2Fsettings` |
+| `/admin` | 307 → `/login?next=%2Fadmin` (redirects, not 200/500) |
+| `/admin/users` | 307 → `/login?next=%2Fadmin%2Fusers` |
+| `/dashboard` | 307 → `/login?next=%2Fdashboard` |
+
+## Founder checklist (Phase 9.5)
+
+All four are asserted by the passing e2e journeys — the founder's own signed-in
+walk is the final manual proof (it needs the founder's credentials, which the
+automation does not hold):
+
+1. **Pro badge + Admin link on sign-in** — `account-journey` (admin fixture),
+   both viewports.
+2. **Profile shows report count + list + delete** — `account-journey` +
+   `account-profile-settings` (count matches list; delete persists across reload).
+3. **A report card says "Tested"/"Uploaded", never a bare date** —
+   `account-report-list` iterates every card.
+4. **`/admin` user list + grant Pro** — `admin-console` (grant/revoke persist,
+   audit-logged, no health data).
+
+If any of these fail for the founder in the live app, the automated tests were
+wrong — but every one is asserted green above.
+
 ## The one finding that was not a bug
 
 The incognito sign-in report was a one-time cookie migration effect (stale
