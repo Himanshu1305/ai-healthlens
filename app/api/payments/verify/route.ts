@@ -1,13 +1,15 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createServiceClient } from "@/lib/supabase/server";
+import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { createRazorpayClient, razorpayEnvFromProcess } from "@/lib/payments/razorpay";
 import { fetchUsdInrRate } from "@/lib/invoices/fx";
 import {
   handleVerifyPayment,
   type GrantInput,
   type GrantResult,
+  type SessionAttribution,
 } from "@/lib/payments/verify-handler";
 import { deliverPaymentInvoice } from "@/lib/invoices/deliver";
+import { decryptName } from "@/lib/profile/name";
 
 /**
  * POST /api/payments/verify — the authoritative grant path. The client forwards
@@ -27,8 +29,47 @@ export async function POST(request: NextRequest) {
 
   const service = createServiceClient();
 
+  // Resolve the paying user from the request session — the checkout callback
+  // fetch carries the signed-in user's cookies, so this is the AUTHORITATIVE
+  // attribution. It fixes the orphaned invoice: Razorpay per-charge order/payment
+  // entities carry no notes, so `notes.userId`/buyer are empty on that branch.
+  // The buyer name + place of supply come from the profile (persisted from the
+  // CheckoutRegionModal); the name never travels through Razorpay notes.
+  let session: SessionAttribution | null = null;
+  try {
+    const authClient = await createClient();
+    const {
+      data: { user },
+    } = await authClient.auth.getUser();
+    if (user) {
+      const { data: prof } = await service
+        .from("profiles")
+        .select("display_name, buyer_country, buyer_state, buyer_state_code")
+        .eq("id", user.id)
+        .maybeSingle();
+      const p = prof as {
+        display_name?: string | null;
+        buyer_country?: string | null;
+        buyer_state?: string | null;
+        buyer_state_code?: string | null;
+      } | null;
+      session = {
+        userId: user.id,
+        buyerName: decryptName(p?.display_name) || null,
+        buyerCountry: p?.buyer_country ?? null,
+        buyerState: p?.buyer_state ?? null,
+        buyerStateCode: p?.buyer_state_code ?? null,
+      };
+    }
+  } catch (err) {
+    // Never fail the payment because attribution lookup hiccuped — fall back to
+    // Razorpay notes (the prior behaviour).
+    console.error("[payments/verify] session attribution lookup failed:", (err as Error)?.message);
+  }
+
   const result = await handleVerifyPayment(body, {
     keySecret: env.keySecret,
+    session,
     rzp: env.keyId && env.keySecret ? createRazorpayClient(env) : ({} as never),
     fxRate: () => fetchUsdInrRate(),
     grant: async (input: GrantInput): Promise<GrantResult> => {

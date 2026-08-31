@@ -69,6 +69,16 @@ export interface DeliverCtx {
   isRenewal: boolean;
 }
 
+export interface SessionAttribution {
+  /** The authenticated payer's id — the AUTHORITATIVE user_id for the invoice. */
+  userId: string;
+  /** The payer's display name for the GST invoice (decrypted). */
+  buyerName: string | null;
+  buyerCountry: string | null;
+  buyerState: string | null;
+  buyerStateCode: string | null;
+}
+
 export interface VerifyDeps {
   keySecret: string | undefined;
   rzp: RazorpayClient;
@@ -77,6 +87,15 @@ export interface VerifyDeps {
   fxRate: () => Promise<FxRate>;
   /** PDF + email delivery — fire and forget. */
   deliver?: (ctx: DeliverCtx) => Promise<void>;
+  /**
+   * The payer resolved from the request SESSION (the checkout callback fetch
+   * carries the signed-in user's cookies). This is authoritative and fixes the
+   * orphaned-invoice bug: Razorpay per-charge order/payment entities carry NO
+   * notes, so `notes.userId`/buyer are empty on that branch. The session values
+   * are preferred over notes; both feed only ATTRIBUTION, never the signature
+   * check (M-2 unchanged — the grant still requires a verified signature).
+   */
+  session?: SessionAttribution | null;
 }
 
 export interface VerifyResult {
@@ -156,10 +175,15 @@ export async function handleVerifyPayment(
     notes = notesOf(payment);
   }
 
-  const userId = str(notes.userId);
-  const buyerCountry = str(notes.buyer_country);
-  const buyerState = str(notes.buyer_state);
-  const buyerStateCode = str(notes.buyer_state_code);
+  // Attribution: prefer the authenticated session (authoritative) over Razorpay
+  // notes, which are empty on the per-charge order/payment branch (the orphaned-
+  // invoice bug). buyer_name is ONLY ever known from the session — it is never
+  // put in Razorpay notes (a name must not travel to a third party).
+  const userId = deps.session?.userId ?? str(notes.userId);
+  const buyerCountry = deps.session?.buyerCountry ?? str(notes.buyer_country);
+  const buyerState = deps.session?.buyerState ?? str(notes.buyer_state);
+  const buyerStateCode = deps.session?.buyerStateCode ?? str(notes.buyer_state_code);
+  const buyerName = deps.session?.buyerName ?? null;
 
   const notesTaxMode = notes.tax_mode as TaxMode | undefined;
   const taxMode: TaxMode =
@@ -192,7 +216,7 @@ export async function handleVerifyPayment(
     buyerCountry,
     buyerState,
     buyerStateCode,
-    buyerName: null,
+    buyerName,
     buyerGstin: null,
     taxMode,
     series: seriesFor(taxMode),

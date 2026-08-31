@@ -12,6 +12,7 @@ import {
   notifySubscriptionHalted,
 } from "@/lib/payments/notify";
 import { deliverPaymentInvoice } from "@/lib/invoices/deliver";
+import { decryptName } from "@/lib/profile/name";
 
 /**
  * POST /api/razorpay-webhook — the idempotent Razorpay webhook. Verifies the
@@ -29,9 +30,45 @@ export async function POST(request: NextRequest) {
     ((p.payload as Record<string, { entity?: Record<string, unknown> }> | undefined)?.subscription
       ?.entity ?? {}) as Record<string, unknown>;
 
+  /**
+   * Fill attribution the Razorpay notes couldn't carry (invoice-orphaning bug).
+   * A subscription CHARGE payment/order carries no notes, so `user_id`/buyer are
+   * empty — but the subscription id is on the charged event, so we resolve the
+   * user by `profiles.subscription_id`, then source the buyer NAME + place of
+   * supply from the profile (the name never travels through Razorpay notes).
+   */
+  const enrichAttribution = async (payload: Record<string, unknown>) => {
+    let userId = (payload.user_id as string | null) ?? null;
+    const subId = (payload.subscription_id as string | null) ?? null;
+    if (!userId && subId) {
+      const { data } = await service.from("profiles").select("id").eq("subscription_id", subId).maybeSingle();
+      userId = (data as { id?: string } | null)?.id ?? null;
+    }
+    if (userId) {
+      const { data: prof } = await service
+        .from("profiles")
+        .select("display_name, buyer_country, buyer_state, buyer_state_code")
+        .eq("id", userId)
+        .maybeSingle();
+      const p = prof as {
+        display_name?: string | null;
+        buyer_country?: string | null;
+        buyer_state?: string | null;
+        buyer_state_code?: string | null;
+      } | null;
+      payload.user_id = userId;
+      payload.buyer_name = decryptName(p?.display_name) || null;
+      payload.buyer_country = payload.buyer_country || p?.buyer_country || null;
+      payload.buyer_state = payload.buyer_state || p?.buyer_state || null;
+      payload.buyer_state_code = payload.buyer_state_code || p?.buyer_state_code || null;
+    }
+    return payload;
+  };
+
   const grantFromWebhook = async (p: WebhookPayload) => {
-    const payload = await buildWebhookGrantPayload(p, () => fetchUsdInrRate());
-    if (!payload) return;
+    const built = await buildWebhookGrantPayload(p, () => fetchUsdInrRate());
+    if (!built) return;
+    const payload = await enrichAttribution(built);
     const { data, error } = await service.rpc("grant_payment", { p: payload });
     if (error) {
       console.error("[razorpay-webhook] grant_payment failed:", error.message);
