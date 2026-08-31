@@ -1,27 +1,51 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="100%" height="100%">
-  <g fill="#0F6E56" stroke="#0F6E56">
-    <!-- Connecting Path Lines -->
-    <path d="M 50 150 L 75 90 L 125 90 L 115 130" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
-    
-    <!-- Arrow Line -->
-    <path d="M 125 90 L 175 35" stroke-width="6" stroke-linecap="round" />
-    
-    <!-- Arrowhead -->
-    <polygon points="175,35 150,42 168,60" stroke-width="2" stroke-linejoin="round" />
-    
-    <!-- Connected Path Nodes (Circles) -->
-    <circle cx="50" cy="150" r="13" stroke="none" />
-    <circle cx="75" cy="90" r="13" stroke="none" />
-    <circle cx="125" cy="90" r="13" stroke="none" />
-    <circle cx="115" cy="130" r="13" stroke="none" />
-    
-    <!-- Unconnected / Background Scatter Dots -->
-    <circle cx="30" cy="100" r="11" stroke="none" />
-    <circle cx="50" cy="50" r="11" stroke="none" />
-    <circle cx="80" cy="25" r="11" stroke="none" />
-    <circle cx="118" cy="45" r="11" stroke="none" />
-    <circle cx="170" cy="105" r="11" stroke="none" />
-    <circle cx="150" cy="150" r="11" stroke="none" />
-    <circle cx="102" cy="180" r="11" stroke="none" />
-  </g>
+  <defs>
+    <style>
+      .icon-element {
+        fill: #116B54;
+        stroke: #116B54;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+    </style>
+  </defs>
+
+  <!-- Connecting Lines -->
+  <!-- Bottom-left to Middle-left -->
+  <line x1="50" y1="150" x2="75" y2="90" stroke="#116B54" stroke-width="12" stroke-linecap="round" />
+  
+  <!-- Middle-left to Middle-right -->
+  <line x1="75" y1="90" x2="125" y2="90" stroke="#116B54" stroke-width="12" stroke-linecap="round" />
+  
+  <!-- Middle-right to Bottom-middle node -->
+  <line x1="125" y1="90" x2="115" y2="130" stroke="#116B54" stroke-width="12" stroke-linecap="round" />
+  
+  <!-- Middle-right extending to Arrowhead -->
+  <line x1="125" y1="90" x2="165" y2="42" stroke="#116B54" stroke-width="12" stroke-linecap="round" />
+
+  <!-- Arrowhead -->
+  <polygon points="175,37 152,43 167,58" fill="#116B54" stroke="#116B54" stroke-width="2" stroke-linejoin="round" />
+
+  <!-- Nodes (Circles) -->
+  <!-- Connected Path Nodes -->
+  <circle cx="50" cy="150" r="13" class="icon-element" />
+  <circle cx="75" cy="90" r="13" class="icon-element" />
+  <circle cx="125" cy="90" r="13" class="icon-element" />
+  <circle cx="115" cy="130" r="13" class="icon-element" />
+
+  <!-- Unconnected Outer Nodes -->
+  <!-- Top Middle -->
+  <circle cx="80" cy="25" r="11" class="icon-element" />
+  <!-- Top Left -->
+  <circle cx="50" cy="50" r="11" class="icon-element" />
+  <!-- Far Left -->
+  <circle cx="30" cy="100" r="11" class="icon-element" />
+  <!-- Top Right -->
+  <circle cx="118" cy="45" r="11" class="icon-element" />
+  <!-- Far Right -->
+  <circle cx="170" cy="106" r="11" class="icon-element" />
+  <!-- Bottom Right -->
+  <circle cx="150" cy="151" r="11" class="icon-element" />
+  <!-- Bottom Center -->
+  <circle cx="102" cy="180" r="11" class="icon-element" />
 </svg>
