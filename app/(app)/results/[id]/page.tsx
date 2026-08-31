@@ -5,6 +5,7 @@ import {
   TriangleAlert,
   OctagonAlert,
   HelpCircle,
+  ArrowLeft,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
@@ -63,7 +64,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex")
+    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id")
     .eq("id", id)
     .maybeSingle();
 
@@ -298,9 +299,26 @@ export default async function ResultsPage({
     (canonical) => getParameterPageByCanonical(canonical)?.isTumourMarker === true,
   );
 
+  // Finding I: a clear way back to the list (not the browser button). When this
+  // report belongs to a family member, return to THAT person's filtered list.
+  const backHref =
+    (rep as { member_id?: string | null }).member_id
+      ? `/dashboard?person=${(rep as { member_id: string | null }).member_id}`
+      : "/dashboard";
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <h1 className="sr-only">Your report results</h1>
+      {user && rep.owner_id && (
+        <Link
+          href={backHref}
+          data-testid="back-to-reports"
+          className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
+        >
+          <ArrowLeft className="size-4" aria-hidden />
+          {t("backToReports")}
+        </Link>
+      )}
       {patientName && (
         <p
           data-testid="patient-name"

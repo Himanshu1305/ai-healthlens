@@ -54,8 +54,19 @@ export function decideResultsView(input: ResultsAccessInput): ResultsView {
   // ownership read to have resolved (the fix for the false "couldn't load").
   if (!terminal) return "processing";
 
-  // Terminal content is ownership-gated.
-  if (input.isOwnedReport && !input.isOwner) return "forbidden";
+  // Terminal content is ownership-gated. BUT finding H: a report can COMPLETE in
+  // the beat between our own upload redirect and this render, while the session
+  // cookie is still propagating — so a report we DO own reads as "not owner" and
+  // the terminal branch used to throw a false forbidden ("We couldn't load this
+  // report"), even though the report is fine (and shows on the dashboard). When
+  // the processing hint is present (only OUR own redirect sets it), show the
+  // processing screen instead: the poller replaces to /results/[id] WITHOUT the
+  // hint once the session resolves, and then renders results (or the real failure
+  // state). It never leaks data — the processing screen shows only an animation,
+  // and a genuine cross-user access (no hint) still gets forbidden.
+  if (input.isOwnedReport && !input.isOwner) {
+    return input.processingHint ? "processing" : "forbidden";
+  }
 
   return input.status === "failed" ? "failed" : "results";
 }

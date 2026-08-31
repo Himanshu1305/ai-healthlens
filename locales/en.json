@@ -268,6 +268,7 @@
     "failedTitle": "We couldn't complete this report.",
     "failedBody": "Please try again with a clearer image.",
     "failedCta": "Try again",
+    "backToReports": "Back to your reports",
     "emptyTitle": "We couldn't extract any results",
     "emptyBody": "Please try uploading a clearer image of your report.",
     "loadErrorTitle": "We couldn't load this report.",
