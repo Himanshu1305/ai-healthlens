@@ -7,8 +7,9 @@ import { resolveName, escapeHtml } from "@/lib/email/util";
 import * as welcome from "@/lib/email/templates/welcome";
 import * as analysisReady from "@/lib/email/templates/analysis-ready";
 import * as reportSaved from "@/lib/email/templates/report-saved";
-import * as planUpgraded from "@/lib/email/templates/plan-upgraded";
-import * as planCancelled from "@/lib/email/templates/plan-cancelled";
+// FIXES4 2.5: plan-upgraded/plan-cancelled were orphaned duplicates (no caller),
+// superseded by subscription-activated/pro-welcome and subscription-cancelled.
+import * as subscriptionCancelled from "@/lib/email/templates/subscription-cancelled";
 import * as retestReminder from "@/lib/email/templates/retest-reminder";
 import * as accountDeleted from "@/lib/email/templates/account-deleted";
 
@@ -27,8 +28,7 @@ const rendered = [
   { key: "welcome", out: welcome.render({ brand: BRAND, appUrl: APP, name: "Sam", email: "sam@x.com" }) },
   { key: "analysis-ready", out: analysisReady.render({ brand: BRAND, appUrl: APP, reportUrl: `${APP}/results/1`, summary: "11 of 14 results within range", name: "Sam" }) },
   { key: "report-saved", out: reportSaved.render({ brand: BRAND, appUrl: APP, name: "Sam" }) },
-  { key: "plan-upgraded", out: planUpgraded.render({ brand: BRAND, appUrl: APP, planName: "Pro", name: "Sam" }) },
-  { key: "plan-cancelled", out: planCancelled.render({ brand: BRAND, appUrl: APP, accessUntil: "March 1, 2026", name: "Sam" }) },
+  { key: "subscription-cancelled", out: subscriptionCancelled.render({ brand: BRAND, appUrl: APP, name: "Sam", email: "sam@x.com", endsOnLabel: "01/03/2026" }) },
   { key: "retest-reminder", out: retestReminder.render({ brand: BRAND, appUrl: APP, lastReportDate: "January 1, 2026", name: "Sam" }) },
   { key: "account-deleted", out: accountDeleted.render({ brand: BRAND, name: "Sam" }) },
 ];
@@ -66,8 +66,8 @@ describe("email templates — content rules", () => {
     expect(html).not.toContain("<a ");
     expect(/resubscribe/i.test(html)).toBe(false);
   });
-  it("plan-cancelled has no guilt language", () => {
-    const html = rendered.find((r) => r.key === "plan-cancelled")!.out.html;
+  it("subscription-cancelled has no guilt language", () => {
+    const html = rendered.find((r) => r.key === "subscription-cancelled")!.out.html;
     expect(/miss you|come back|don't go/i.test(html)).toBe(false);
   });
   it("no template hardcodes the real product name", () => {

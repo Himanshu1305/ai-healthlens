@@ -36,19 +36,28 @@ export function baseTemplate(o: BaseOpts): string {
       ? ""
       : `<p style="font-size:12px;color:${MUTED};margin:0;">${DISCLAIMER_TEXT}</p>`;
 
-  // Logo is a PNG (most clients do not render SVG) at an ABSOLUTE URL, with a
-  // MEANINGFUL alt so the brand is still named when images are blocked. It is
-  // decoration layered ON TOP of the live <h1> text below — never the only
-  // carrier of meaning (B6).
-  const logo = `<img src="${o.appUrl}/logo-email.png" width="48" height="48" alt="${o.brandName}" style="display:block;border:0;margin:0 0 8px;" />`;
+  // Finding E: the logo and wordmark stacked vertically because the <img> was
+  // display:block ABOVE the <h1>. Email clients do NOT support flexbox, so the
+  // lockup is now laid out with a TABLE — a logo cell and a wordmark cell in ONE
+  // row, vertically centred, so they sit INLINE in every client. The logo keeps a
+  // meaningful alt (the brand name) AND the adjacent <h1> carries the name as live
+  // text, so the brand is named whether or not images load (B6).
+  const logo = `<img src="${o.appUrl}/logo-email.png" width="40" height="40" alt="${o.brandName}" style="display:block;border:0;" />`;
+  const lockup = `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;margin:0 0 16px;">
+        <tr>
+          <td style="padding:0 10px 0 0;vertical-align:middle;">${logo}</td>
+          <td style="vertical-align:middle;">
+            <h1 style="color:${BRAND};font-size:20px;line-height:1;margin:0;font-family:Arial,Helvetica,sans-serif;">${o.brandName}</h1>
+          </td>
+        </tr>
+      </table>`;
 
   return `<!doctype html>
 <html>
   <body style="margin:0;background:${PAPER};color:${INK};font-family:Arial,Helvetica,sans-serif;">
     <span style="display:none;max-height:0;overflow:hidden;">${o.preheader}</span>
     <div style="max-width:560px;margin:0 auto;padding:24px;">
-      ${logo}
-      <h1 style="color:${BRAND};font-size:20px;margin:0 0 16px;">${o.brandName}</h1>
+      ${lockup}
       <div style="font-size:15px;line-height:1.6;">
         ${o.bodyHtml}
       </div>

@@ -114,8 +114,28 @@ export async function GET(request: NextRequest) {
     confirmationContext,
   });
 
-  if (exchangeOk && userId && !profileExists && userEmail) {
-    fireWelcomeEmail(origin, userEmail, userName);
+  // Welcome email (finding C). It NEVER arrived because it was gated on
+  // `!profileExists` — but the retry above WAITS for the profile trigger, so for
+  // a new user profileExists is already true and the welcome was skipped. Send it
+  // once per user instead, guarded on an append-only audit_log marker so a second
+  // confirmation/login can never re-send. Recorded before firing (at-most-once —
+  // a best-effort welcome must never be sent twice).
+  if (exchangeOk && userId && userEmail) {
+    const { data: already } = await supabase
+      .from("audit_log")
+      .select("id")
+      .eq("user_id", userId)
+      .eq("action", "welcome_email")
+      .limit(1);
+    if (!already || already.length === 0) {
+      await supabase.from("audit_log").insert({
+        user_id: userId,
+        action: "welcome_email",
+        table_name: "profiles",
+        target_id: userId,
+      });
+      fireWelcomeEmail(origin, userEmail, userName);
+    }
   }
 
   // A successful exchange established a session — stamp the readable signed-in

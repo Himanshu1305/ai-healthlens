@@ -4,8 +4,6 @@ import { send } from "@/lib/email/send";
 import * as welcome from "@/lib/email/templates/welcome";
 import * as analysisReady from "@/lib/email/templates/analysis-ready";
 import * as reportSaved from "@/lib/email/templates/report-saved";
-import * as planUpgraded from "@/lib/email/templates/plan-upgraded";
-import * as planCancelled from "@/lib/email/templates/plan-cancelled";
 import * as retestReminder from "@/lib/email/templates/retest-reminder";
 import * as accountDeleted from "@/lib/email/templates/account-deleted";
 import * as passwordReset from "@/lib/email/templates/password-reset";
@@ -18,8 +16,6 @@ const TEMPLATES: Record<string, Renderer> = {
   welcome: asRenderer(welcome.render),
   "analysis-ready": asRenderer(analysisReady.render),
   "report-saved": asRenderer(reportSaved.render),
-  "plan-upgraded": asRenderer(planUpgraded.render),
-  "plan-cancelled": asRenderer(planCancelled.render),
   "retest-reminder": asRenderer(retestReminder.render),
   "account-deleted": asRenderer(accountDeleted.render),
   "password-reset": asRenderer(passwordReset.render),

@@ -5,8 +5,10 @@ import { brand } from "@/lib/brand";
 import * as accountDeleted from "@/lib/email/templates/account-deleted";
 import * as analysisReady from "@/lib/email/templates/analysis-ready";
 import * as passwordReset from "@/lib/email/templates/password-reset";
-import * as planCancelled from "@/lib/email/templates/plan-cancelled";
-import * as planUpgraded from "@/lib/email/templates/plan-upgraded";
+// FIXES4 2.5: plan-cancelled/plan-upgraded removed as orphans; the real
+// lifecycle templates are subscription-cancelled / subscription-activated.
+import * as subscriptionCancelled from "@/lib/email/templates/subscription-cancelled";
+import * as subscriptionActivated from "@/lib/email/templates/subscription-activated";
 import * as reportSaved from "@/lib/email/templates/report-saved";
 import * as retestReminder from "@/lib/email/templates/retest-reminder";
 import * as welcome from "@/lib/email/templates/welcome";
@@ -32,8 +34,8 @@ const templates = {
   accountDeleted,
   analysisReady,
   passwordReset,
-  planCancelled,
-  planUpgraded,
+  subscriptionCancelled,
+  subscriptionActivated,
   reportSaved,
   retestReminder,
   welcome,
