@@ -27,6 +27,10 @@ export interface DashboardReport {
   lab_name: string | null;
   panel_summary: string[] | null;
   status: string;
+  /** The extracted patient name, ALREADY DECRYPTED by the caller (the builder
+   *  stays pure/I-O-free). null when the report printed/extracted none — older
+   *  reports predate extraction and must NOT be backfilled (Phase 3.2). */
+  patientName?: string | null;
 }
 
 export interface ReportCardVM {
@@ -36,9 +40,29 @@ export interface ReportCardVM {
   labName: string;
   panels: { labels: string[]; moreCount: number };
   flags: { count: number; tone: CardTone; label: string; unreadable: boolean };
+  /** The patient name when one exists, else null (Phase 3.3). NEVER a
+   *  placeholder like "null" / "Unknown" — a null renders nothing. This is what
+   *  makes a family member's report identifiable at a glance (S4). */
+  patientName: string | null;
   // Finding 4: the card no longer surfaces a single headline value — showing one
   // parameter out of many implied a priority we have not earned ("7 flagged is
   // enough"). The flag COUNT stays. `pickHeadline` remains for the summary/PDF.
+}
+
+/**
+ * The date line for a report card — ALWAYS labelled, never a bare date (Phase
+ * 3.1). A printed test date reads "Tested 24 Oct 2024"; when the report printed
+ * none we show the upload date, explicitly labelled "Uploaded 29 Aug 2026". On a
+ * family member's report the distinction matters more, so it is never dropped.
+ */
+export function reportDateLine(testDate: { label: string; isUpload: boolean }): string {
+  return testDate.isUpload ? `Uploaded ${testDate.label}` : `Tested ${testDate.label}`;
+}
+
+/** Normalise an extracted name to a display value or null (never a placeholder). */
+export function displayPatientName(name: string | null | undefined): string | null {
+  const trimmed = (name ?? "").trim();
+  return trimmed.length ? trimmed : null;
 }
 
 const MONTHS = [
@@ -184,7 +208,15 @@ export function buildReportCard(
     };
   }
 
-  return { id: report.id, status: report.status, testDate, labName, panels, flags };
+  return {
+    id: report.id,
+    status: report.status,
+    testDate,
+    labName,
+    panels,
+    flags,
+    patientName: displayPatientName(report.patientName),
+  };
 }
 
 /**

@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { createClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
 import { getUserEntitlements } from "@/lib/plans/current";
+import { formatDmy, reportDateLine } from "@/lib/dashboard/report-card";
 import { ProfileSections, type ProfileReport } from "@/components/ProfileSections";
 import type { Member } from "@/components/FamilyManager";
 
@@ -30,7 +31,7 @@ export default async function ProfilePage() {
 
   const { data: reportRows } = await supabase
     .from("reports")
-    .select("id, report_date, created_at, lab_name, status, member_id, family_members(label)")
+    .select("id, report_date, created_at, lab_name, status, patient_name, member_id, family_members(label)")
     .eq("owner_id", user.id)
     .order("created_at", { ascending: false });
 
@@ -53,14 +54,23 @@ export default async function ProfilePage() {
       created_at: string;
       lab_name: string | null;
       status: string;
+      patient_name: string | null;
       member_id: string | null;
       family_members?: { label?: string | null } | null;
     };
+    // Always a LABELLED date, never bare (Phase 3.1) — the same shared helper
+    // the dashboard cards use, so the two lists read identically.
+    const dateLine = reportDateLine({
+      label: formatDmy(row.report_date ?? row.created_at),
+      isUpload: !row.report_date,
+    });
     return {
       id: row.id,
-      dateLabel: row.report_date ?? row.created_at,
+      dateLine,
       labName: row.lab_name,
       status: row.status,
+      // Whose report (Phase 3.3) — shown where a name exists, nothing where null.
+      patientName: decryptName(row.patient_name) || null,
       // When the report is for a family member, its label drives the deletion
       // attestation (Phase 6.2). The label is a family_members field, not PII.
       memberLabel: row.member_id ? row.family_members?.label ?? "this person" : null,

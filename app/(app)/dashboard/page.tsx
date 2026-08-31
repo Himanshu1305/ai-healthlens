@@ -7,6 +7,7 @@ import { loadEngagementData } from "@/lib/engagement/load";
 import { familyCompleteness } from "@/lib/engagement/family";
 import {
   buildReportCard,
+  reportDateLine,
   sortReports,
   visibleReports,
   type CardParam,
@@ -14,6 +15,7 @@ import {
   type CardTone,
   type ReportCardVM,
 } from "@/lib/dashboard/report-card";
+import { decryptName } from "@/lib/profile/name";
 
 function EmptyIllustration() {
   return (
@@ -55,9 +57,21 @@ function ReportCard({ vm }: { vm: ReportCardVM }) {
       data-testid="report-card"
     >
       <div className="flex items-start justify-between gap-3">
-        <div>
-          <p className="font-medium text-ink tabular-nums" data-testid="card-test-date">
-            {vm.testDate.isUpload ? `Uploaded ${vm.testDate.label}` : vm.testDate.label}
+        <div className="min-w-0">
+          {/* Whose report — shown when a name was extracted (S4). Placed above
+              the date so a family member's report is identifiable at a glance.
+              Truncates so a very long name never breaks the card at 390px. */}
+          {vm.patientName && (
+            <p className="truncate font-medium text-ink" data-testid="card-patient-name">
+              {vm.patientName}
+            </p>
+          )}
+          {/* Always a labelled date — never bare (Phase 3.1). */}
+          <p
+            className={`tabular-nums ${vm.patientName ? "text-sm text-muted" : "font-medium text-ink"}`}
+            data-testid="card-test-date"
+          >
+            {reportDateLine(vm.testDate)}
           </p>
           <p className="text-sm text-muted" data-testid="card-lab-name">
             {vm.labName}
@@ -110,13 +124,18 @@ export default async function DashboardPage() {
   const t = await getTranslations("dashboard");
   const { data } = await supabase
     .from("reports")
-    .select("id, created_at, report_date, lab_name, panel_summary, status")
+    .select("id, created_at, report_date, lab_name, panel_summary, status, patient_name")
     .eq("owner_id", user.id)
     // Finding 2: a failed report gave the user nothing — never list it. Retained
     // in the DB, filtered from display (belt-and-suspenders with visibleReports).
     .neq("status", "failed");
 
-  const reports = visibleReports(sortReports((data ?? []) as DashboardReport[]));
+  // Decrypt the extracted patient name here (Phase 3.3) so the pure card builder
+  // stays I/O-free. A null/empty name renders nothing — never a placeholder.
+  const rawReports = ((data ?? []) as Array<DashboardReport & { patient_name?: string | null }>).map(
+    (r) => ({ ...r, patientName: decryptName(r.patient_name) || null }),
+  );
+  const reports = visibleReports(sortReports(rawReports as DashboardReport[]));
 
   if (reports.length === 0) {
     const steps = [
@@ -275,11 +294,7 @@ export default async function DashboardPage() {
             <li key={r.id}>
               <PendingCard
                 id={r.id}
-                dateLabel={
-                  r.report_date
-                    ? buildReportCard(r, []).testDate.label
-                    : `Uploaded ${buildReportCard(r, []).testDate.label}`
-                }
+                dateLabel={reportDateLine(buildReportCard(r, []).testDate)}
                 statusLabel={statusLabel(r.status)}
               />
             </li>

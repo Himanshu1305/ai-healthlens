@@ -19,9 +19,14 @@ import { FamilyManager, type Member } from "@/components/FamilyManager";
 
 export interface ProfileReport {
   id: string;
-  dateLabel: string;
+  /** The fully LABELLED date line ("Tested 24 Oct 2024" / "Uploaded 29 Aug
+   *  2026") — never a bare date (Phase 3.1). Built server-side. */
+  dateLine: string;
   labName: string | null;
   status: string;
+  /** The extracted patient name, decrypted, or null (Phase 3.3). Shown where a
+   *  name exists; a null renders nothing — never a placeholder. */
+  patientName?: string | null;
   /** The family member the report is for, when it belongs to someone else. */
   memberLabel?: string | null;
 }
@@ -207,8 +212,20 @@ export function ProfileSections({
                 className="rounded-lg border border-hairline bg-surface p-4"
               >
                 <div className="flex items-center justify-between gap-3">
-                  <div>
-                    <p className="font-medium text-ink">{formatDate(r.dateLabel) || t("reportUndated")}</p>
+                  <div className="min-w-0">
+                    {/* Whose report (Phase 3.3) — shown only where a name exists. */}
+                    {r.patientName && (
+                      <p className="truncate font-medium text-ink" data-testid="profile-report-name">
+                        {r.patientName}
+                      </p>
+                    )}
+                    {/* Always a labelled date, never bare (Phase 3.1). */}
+                    <p
+                      className={r.patientName ? "text-sm text-muted" : "font-medium text-ink"}
+                      data-testid="profile-report-date"
+                    >
+                      {r.dateLine}
+                    </p>
                     <p className="text-sm text-muted">{r.labName || t("labUnknown")}</p>
                   </div>
                   {confirmingReport !== r.id && (
