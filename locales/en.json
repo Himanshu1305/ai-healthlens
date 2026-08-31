@@ -867,6 +867,7 @@
   },
   "admin": {
     "nav_dashboard": "Dashboard",
+    "nav_users": "Users",
     "nav_dictionary": "Dictionary",
     "nav_ranges": "Ranges",
     "nav_queue": "Review Queue",

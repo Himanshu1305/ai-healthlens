@@ -30,6 +30,7 @@ export default async function AdminLayout({
 
   const nav = [
     { href: "/admin", label: t("nav_dashboard") },
+    { href: "/admin/users", label: t("nav_users") },
     { href: "/admin/dictionary", label: t("nav_dictionary") },
     { href: "/admin/ranges", label: t("nav_ranges") },
     { href: "/admin/queue", label: t("nav_queue") },

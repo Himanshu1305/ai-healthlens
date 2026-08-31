@@ -10,6 +10,25 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AdminMetricsInput } from "@/lib/admin/metrics";
+import type { AdminUserRow } from "@/lib/admin/users";
+
+/**
+ * Operational user records for the admin console (finding G). Calls the
+ * SECURITY DEFINER `admin_user_records` RPC (service-role only) which returns
+ * ONLY operational fields — never any report content or health value. Returns []
+ * on any error so the page degrades to an empty table rather than crashing.
+ */
+export async function fetchAdminUserRecords(
+  supabase: SupabaseClient,
+): Promise<AdminUserRow[]> {
+  try {
+    const { data, error } = await supabase.rpc("admin_user_records");
+    if (error || !Array.isArray(data)) return [];
+    return data as AdminUserRow[];
+  } catch {
+    return [];
+  }
+}
 
 /** Run an exact-count HEAD query (no rows fetched) and return the count (0 if null). */
 async function count(
