@@ -44,6 +44,9 @@ export function PricingPlans() {
   const [seats, setSeats] = useState<Seats | null | undefined>(undefined);
   const [country, setCountry] = useState<string | null>(null);
   const [checkout, setCheckout] = useState<CheckoutProduct | null>(null);
+  // Finding L: monthly AND annual are first-class, visible options (a toggle),
+  // not a faint sub-line. Defaults to monthly.
+  const [cycle, setCycle] = useState<"monthly" | "annual">("monthly");
 
   useEffect(() => {
     let active = true;
@@ -129,7 +132,7 @@ export function PricingPlans() {
 
       <div className="grid gap-6 md:grid-cols-3">
         {/* Free */}
-        <div className="flex flex-col rounded-xl border border-hairline bg-surface p-6">
+        <div className="flex flex-col rounded-xl border border-hairline bg-surface p-6" data-testid="plan-free">
           <h3 className="mb-1 font-serif text-xl font-semibold text-ink">{t("freeName")}</h3>
           <p className="mb-4 text-sm text-muted">{t("freeTagline")}</p>
           <p className="mb-6 text-3xl font-semibold text-ink">{t("freeName")}</p>
@@ -143,17 +146,46 @@ export function PricingPlans() {
         </div>
 
         {/* Pro */}
-        <div className="flex flex-col rounded-xl border border-brand bg-surface p-6">
-          <span className="mb-3 inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
-            {t("mostPopular")}
+        <div className="flex flex-col rounded-xl border border-brand bg-surface p-6" data-testid="plan-pro">
+          <span className="mb-3 flex flex-wrap items-center gap-2">
+            <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
+              {t("mostPopular")}
+            </span>
+            <span className="inline-flex w-fit rounded-full border border-brand/40 px-3 py-1 text-xs font-medium text-brand" data-testid="founding-tag">
+              {t("foundingBadge")}
+            </span>
           </span>
           <h3 className="mb-1 font-serif text-xl font-semibold text-ink">{t("proName")}</h3>
           <p className="mb-4 text-sm text-muted">{t("proTagline")}</p>
-          <div className="mb-1">
-            <Price interval="monthly" />
+
+          {/* Monthly / Annual — both first-class, visible options (finding L). */}
+          <div className="mb-3 inline-flex w-fit rounded-full border border-hairline p-0.5" role="group" aria-label="Billing period">
+            {(["monthly", "annual"] as const).map((c) => (
+              <button
+                key={c}
+                type="button"
+                onClick={() => setCycle(c)}
+                aria-pressed={cycle === c}
+                data-testid={`plan-${c}`}
+                className={
+                  "rounded-full px-3 py-1 text-sm font-medium " +
+                  (cycle === c ? "bg-brand/10 text-brand" : "text-muted hover:text-ink")
+                }
+              >
+                {c === "monthly" ? t("billMonthly") : t("billAnnual")}
+              </button>
+            ))}
           </div>
-          <p className="mb-6 text-sm text-ink" data-numeric>
-            <Amount interval="annual" /> {t("perYear")} — {t("annualSave", { percent: save })}
+          <div className="mb-1" data-testid="plan-price">
+            <Price interval={cycle} />
+          </div>
+          {cycle === "annual" && (
+            <p className="mb-2 text-sm font-medium text-brand" data-testid="annual-save">
+              {t("annualSave", { percent: save })}
+            </p>
+          )}
+          <p className="mb-4 text-xs text-muted" data-testid="founding-note">
+            {t("foundingNote")}
           </p>
           <div className="flex-1" />
           <button
@@ -167,7 +199,7 @@ export function PricingPlans() {
         </div>
 
         {/* Founding lifetime */}
-        <div className="flex flex-col rounded-xl border border-hairline bg-surface p-6">
+        <div className="flex flex-col rounded-xl border border-hairline bg-surface p-6" data-testid="plan-founding">
           <h3 className="mb-1 font-serif text-xl font-semibold text-ink">{t("lifetimeName")}</h3>
           <p className="mb-4 text-sm text-muted">{t("lifetimeTagline")}</p>
           <span className="mb-3 block">

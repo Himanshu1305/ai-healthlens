@@ -30,7 +30,10 @@ export function UpgradePrompt({
     <div
       data-testid="upgrade-prompt"
       className={
-        "rounded-xl border border-hairline bg-surface text-ink " +
+        // Finding K: a legible, distinct Pro offer — a botanical-accent border,
+        // a brand-tinted surface and a soft shadow lift it off the page. Calm,
+        // never red (red is reserved for critical medical values).
+        "rounded-xl border border-brand/30 bg-brand/5 text-ink shadow-sm " +
         (compact ? "p-4" : "p-6")
       }
     >
