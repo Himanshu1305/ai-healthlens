@@ -173,8 +173,10 @@ function sortDesc(reports: readonly CompareReportInput[]): CompareReportInput[] 
 }
 
 function columnLabel(r: CompareReportInput): { label: string; isUpload: boolean } {
+  // Always LABELLED, never a bare date (Phase 3.1 / 8.1 — consistent with the
+  // dashboard and profile lists). The table scrolls, so the prefix costs nothing.
   return r.report_date
-    ? { label: formatDmy(r.report_date), isUpload: false }
+    ? { label: `Tested ${formatDmy(r.report_date)}`, isUpload: false }
     : { label: `Uploaded ${formatDmy(r.created_at)}`, isUpload: true };
 }
 

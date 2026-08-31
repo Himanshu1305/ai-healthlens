@@ -1360,6 +1360,15 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      to both rasteriser and pdf-lib, so the OG wordmark is Georgia and the PDF is
      Helvetica — rendered once; crawlers/printers only get the finished artefact.
 
+157. **THE INCOGNITO SIGN-IN REPORT WAS A ONE-TIME COOKIE MIGRATION, NOT A BUG
+     (2026-08-31, ACCOUNT session).** The founder could sign in in incognito but
+     not the normal browser. Root cause: stale cookies from before FIXES3 changed
+     the auth cookie scope to `.readmyreport.com` — the old host-scoped cookie won
+     over the new registrable-domain one. Clearing cookies fixed it; **FIXES3's
+     fix is correct and was NOT touched.** Expected one-time effect: any user who
+     signed in before the FIXES3 deploy may need to clear cookies once. The
+     sign-in flow was deliberately NOT re-diagnosed or re-fixed this session.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish

@@ -38,7 +38,9 @@ describe("day9 compare — positive", () => {
       rep("mid", "2024-05-12", [{ canonical: "LDL", value: 130 }]),
     ]);
     expect(c.columns.map((col) => col.id)).toEqual(["new", "mid", "old"]);
-    expect(c.columns[0].label).toBe("10 Oct 2024");
+    // Phase 8.1: compare columns are labelled ("Tested …"), consistent with the
+    // dashboard/profile lists — never a bare date.
+    expect(c.columns[0].label).toBe("Tested 10 Oct 2024");
   });
 
   it("a parameter present in all three shows three exact, unmodified values", () => {
