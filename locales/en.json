@@ -330,6 +330,10 @@
     "valuesChangedTitle": "Values that changed",
     "valuesStableTitle": "Values that stayed steady",
     "changedItem": "{name}: {from} → {to}",
+    "singleReportTitle": "One report so far",
+    "singleReportNote": "This is based on a single report, so there are no trends to show yet — a year in review needs at least two. Upload another and you'll see how your results change over time.",
+    "changedIntro": "Where you have two or more readings, here is how the numbers moved — the values only, read them with your doctor.",
+    "steadyIntro": "These stayed within a small range across your reports.",
     "noScoreNote": "We deliberately don't give a single health score — your results are best understood together, with your doctor.",
     "backToDashboard": "Back to your reports"
   },
