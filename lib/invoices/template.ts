@@ -36,4 +36,11 @@ export interface InvoiceRow {
   created_at: string;
   /** Document label — "TAX INVOICE" (default) or "CREDIT NOTE". */
   docLabel?: string;
+  // --- INVOICE session: shown in the INVOICE DETAILS / BILLED TO columns. -----
+  // subscription_id + payment_id are stored on the invoices row (select *). The
+  // account email is NOT stored on the row (not a tax value) — the route/deliver
+  // inject it at render time from the authenticated user, for display only.
+  subscription_id?: string | null;
+  payment_id?: string | null;
+  buyer_email?: string | null;
 }

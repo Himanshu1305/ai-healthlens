@@ -32,7 +32,9 @@ export async function deliverPaymentInvoice(
   const to = userRes?.user?.email ?? null;
   if (!to || !invoice) return;
 
-  const inv = invoice as unknown as InvoiceRow;
+  // The account email appears in BILLED TO (display only — injected at render
+  // time, never stored on the tax row).
+  const inv = { ...(invoice as Record<string, unknown>), buyer_email: to } as unknown as InvoiceRow;
   const rendered = await renderInvoicePdf(inv);
 
   const name = decryptName(profile?.display_name as string | null | undefined);

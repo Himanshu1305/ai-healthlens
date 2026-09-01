@@ -151,9 +151,11 @@ describe("fixes5 invoice PDF — negative (critical)", () => {
 });
 
 describe("fixes5 invoice PDF — edge", () => {
-  it("a null buyer name renders honestly (a fallback label, never the string 'null')", async () => {
+  it("a null buyer name renders honestly (a dash, never the string 'null')", async () => {
+    // INVOICE Phase 2: a null buyer name renders as a dash, not "null" (and not
+    // "Customer" — the reference layout uses a dash).
     const t = await textOf(await renderInvoicePdfLib(row({ buyer_name: null })));
-    expect(t).toContain("Customer");
+    expect(t).toContain("—");
     expect(t).not.toMatch(/\bnull\b/);
   });
 

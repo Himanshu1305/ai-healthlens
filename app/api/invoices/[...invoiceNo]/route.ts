@@ -35,7 +35,10 @@ export async function GET(
     return NextResponse.json({ error: msg }, { status: access });
   }
 
-  const rendered = await renderInvoicePdf(inv as unknown as InvoiceRow);
+  // The account email is shown in BILLED TO (display only — not a stored tax
+  // value, so it is injected at render time, never recomputed into the row).
+  const invRow = { ...(inv as Record<string, unknown>), buyer_email: user?.email ?? null } as unknown as InvoiceRow;
+  const rendered = await renderInvoicePdf(invRow);
   if (!rendered.ok) {
     return NextResponse.json(
       {
