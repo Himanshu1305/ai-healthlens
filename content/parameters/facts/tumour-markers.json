@@ -514,5 +514,423 @@
       }
     ],
     "indiaContext": ""
+  },
+  {
+    "canonical": "CEA",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Carcinoembryonic antigen",
+      "Serum CEA"
+    ],
+    "layTerm": "CEA test (bowel marker)",
+    "inPlainWords": "This is a protein that some cells make in small amounts, and several conditions can raise it.",
+    "answerLede": "A raised CEA is common and rarely means cancer — smoking alone can lift it. The number is weighed beside an examination, and its trend over time matters most.",
+    "purpose": "Doctors mainly use CEA to follow a bowel cancer that is already known about. They watch whether it settles after treatment and stays low. It is not a way to find cancer in someone without symptoms [ASCO, 2006].",
+    "cannotTellYou": "CEA is not a screening test for cancer. Everyday things — smoking most of all — raise it, and a normal result does not rule cancer out. Your doctor reads it alongside your history, an examination and other tests [NACB, 2010].",
+    "whatItIs": "CEA, or carcinoembryonic antigen, is a protein present in a developing baby and in small amounts in adults. Conditions of the gut, liver and lungs can raise it.",
+    "whyTested": "You may have this test to follow a known bowel condition, or as one piece of a wider assessment. It is read alongside your symptoms and other results.",
+    "benignCauses": [
+      {
+        "cause": "Smoking, which raises the usual CEA level — a regular smoker often has a higher baseline",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Inflammatory bowel disease, such as ulcerative colitis or Crohn's disease",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Inflammation of the pancreas (pancreatitis)",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Long-standing liver disease, such as cirrhosis or hepatitis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Benign lung conditions and chest infections",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "A stomach ulcer or gastritis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Bowel (colorectal) cancer, which a doctor follows with CEA once it is known about",
+        "source": {
+          "body": "ASCO",
+          "detail": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+          "document": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+          "year": "2006"
+        }
+      },
+      {
+        "cause": "Some other cancers — of the pancreas, stomach, lung or breast — considered only in full clinical context",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "trendNote": "One CEA reading means little on its own. Doctors watch how it changes across several tests — a steady low level is reassuring — and always read it with your history and other results [ASCO, 2006].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories often report against a general figure of about 3 ng/mL in non-smokers, with a higher figure in smokers; what a value means depends on the individual and the reason for testing [NACB, 2010]",
+    "primarySource": {
+      "body": "ASCO",
+      "detail": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+      "document": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+      "year": "2006"
+    },
+    "extraSources": [
+      {
+        "body": "NACB",
+        "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "year": "2010"
+      },
+      {
+        "body": "NCCN",
+        "detail": "NCCN Clinical Practice Guidelines in Oncology: Colon Cancer",
+        "document": "NCCN Clinical Practice Guidelines in Oncology: Colon Cancer",
+        "year": "2024"
+      }
+    ],
+    "highMeans": "A raised CEA most often reflects a benign cause such as smoking or inflammation. Your doctor weighs these first, before any next step.",
+    "lowMeans": "A low or within-range CEA reflects usual protein output. When a known condition is being followed, that is reassuring. It is still read with your symptoms.",
+    "factors": [
+      "Smoking",
+      "Inflammatory bowel disease",
+      "Long-standing liver disease",
+      "The laboratory method — results vary between labs, so the same lab is used for monitoring",
+      "A recent infection or inflammation"
+    ],
+    "relatedParameterCanonicals": [
+      "CA 19-9",
+      "AFP"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My CEA is [value] ng/mL — read with my history, how concerned should we be?",
+          "Could smoking, bowel inflammation or a recent infection explain my CEA?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Would repeating the CEA at the same lab in a few weeks help show the trend?",
+          "Do my result and examination together point to any next test?"
+        ]
+      }
+    ]
+  },
+  {
+    "canonical": "CA 19-9",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "U/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Carbohydrate antigen 19-9",
+      "Cancer antigen 19-9",
+      "GICA"
+    ],
+    "layTerm": "CA 19-9 test (pancreas/bile marker)",
+    "inPlainWords": "This is a sugar-protein some cells release, and blocked bile or inflammation can raise it.",
+    "answerLede": "A raised CA 19-9 often comes from a bile blockage rather than cancer, and some people never make it at all. A specialist reads it beside a scan.",
+    "purpose": "The value of CA 19-9 lies in its trend. A specialist watches whether it falls and stays low while managing a known pancreas or bile-duct problem. Blocked bile alone lifts it, so it is paired with a scan [ASCO, 2006].",
+    "cannotTellYou": "CA 19-9 is not a screening test for cancer. Blocked bile and inflammation raise it, about one person in ten cannot make it at all, and a normal result does not rule cancer out. A doctor reads it with imaging and your history [NACB, 2010].",
+    "whatItIs": "CA 19-9 is a carbohydrate marker carried on proteins from the pancreas and bile ducts. When bile cannot drain, or these organs are inflamed, more appears in the blood.",
+    "whyTested": "You may have this test to keep an eye on an already-identified pancreas or bile problem, or within a specialist's assessment. It is read with a scan.",
+    "benignCauses": [
+      {
+        "cause": "Blocked bile flow with jaundice (cholestasis), which can raise CA 19-9 markedly on its own",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Inflammation of the pancreas (pancreatitis)",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Inflammation or infection of the bile ducts (cholangitis)",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Long-standing liver disease, such as cirrhosis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Some benign thyroid and lung conditions",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Pancreatic cancer, which a doctor follows with CA 19-9 once it is known about",
+        "source": {
+          "body": "ASCO",
+          "detail": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+          "document": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+          "year": "2006"
+        }
+      },
+      {
+        "cause": "Cancer of the bile ducts or gallbladder, considered with imaging and other tests",
+        "source": {
+          "body": "NCCN",
+          "detail": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma",
+          "document": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma",
+          "year": "2024"
+        }
+      }
+    ],
+    "trendNote": "One CA 19-9 value means little alone — a blocked bile duct can lift it and it falls once the blockage is relieved. Doctors watch the trend across several tests and read it with a scan [ASCO, 2006].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories often report against a general figure of about 37 U/mL, but blocked bile can raise it well above this without cancer; what a value means depends on the wider picture [NACB, 2010]",
+    "primarySource": {
+      "body": "ASCO",
+      "detail": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+      "document": "ASCO 2006 Update of Recommendations for the Use of Tumor Markers in Gastrointestinal Cancer",
+      "year": "2006"
+    },
+    "extraSources": [
+      {
+        "body": "NACB",
+        "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "year": "2010"
+      },
+      {
+        "body": "NCCN",
+        "detail": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma",
+        "document": "NCCN Clinical Practice Guidelines in Oncology: Pancreatic Adenocarcinoma",
+        "year": "2024"
+      }
+    ],
+    "highMeans": "A raised CA 19-9 often reflects blocked bile or inflammation. Your doctor looks at these first, with a scan, before drawing any conclusion.",
+    "lowMeans": "A low or within-range CA 19-9 is reassuring when following a known condition. But some people never make it. So it is always read alongside imaging.",
+    "factors": [
+      "Blocked bile flow and jaundice",
+      "Pancreatitis or cholangitis",
+      "Being unable to produce CA 19-9 (a common inherited variation)",
+      "Long-standing liver disease",
+      "The laboratory method — the same lab is used for monitoring"
+    ],
+    "relatedParameterCanonicals": [
+      "CEA",
+      "AFP"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My CA 19-9 is [value] U/mL — read with my scan and history, how concerned should we be?",
+          "Could blocked bile or inflammation, rather than cancer, explain my CA 19-9?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "If my bile flow was blocked, should the CA 19-9 be repeated after it is relieved?",
+          "Do my result and imaging together point to any next step?"
+        ]
+      }
+    ]
+  },
+  {
+    "canonical": "AFP",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Alpha-fetoprotein",
+      "Alpha fetoprotein",
+      "Serum AFP"
+    ],
+    "layTerm": "AFP test (liver marker)",
+    "inPlainWords": "This is a protein a developing baby makes, present in small amounts in adults.",
+    "answerLede": "A raised AFP in an adult is often from a stressed or healing liver, or from pregnancy, not cancer. A doctor reads it beside a liver scan.",
+    "purpose": "The value of AFP lies in watching a liver that already carries long-term disease. It also tracks a germ-cell or liver tumour across readings. A healing liver lifts it too, so it is read beside a scan [AASLD, 2023].",
+    "cannotTellYou": "AFP is not a stand-alone test for cancer. Pregnancy and a healing or inflamed liver raise it, and a normal result does not rule cancer out. A doctor reads it with a liver scan and your history [AASLD, 2023].",
+    "whatItIs": "AFP, or alpha-fetoprotein, is made in large amounts by a baby's liver and in small amounts by adults. A liver under strain can raise it.",
+    "whyTested": "You may have this test to keep watch on long-term liver disease, or to follow a known germ-cell problem. It is read with imaging and your history.",
+    "benignCauses": [
+      {
+        "cause": "Pregnancy, in which AFP rises normally — the level is used differently in antenatal care",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Long-standing liver disease, such as hepatitis or cirrhosis, where a healing liver raises AFP",
+        "source": {
+          "body": "AASLD",
+          "detail": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+          "document": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "A flare of hepatitis, as liver cells regenerate",
+        "source": {
+          "body": "EASL",
+          "detail": "EASL Clinical Practice Guidelines: Management of Hepatocellular Carcinoma",
+          "document": "EASL Clinical Practice Guidelines: Management of Hepatocellular Carcinoma",
+          "year": "2018"
+        }
+      },
+      {
+        "cause": "Some benign liver conditions",
+        "source": {
+          "body": "AASLD",
+          "detail": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+          "document": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+          "year": "2023"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Liver cancer (hepatocellular carcinoma), which a doctor watches for in people with long-term liver disease using AFP alongside a scan",
+        "source": {
+          "body": "AASLD",
+          "detail": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+          "document": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "Certain germ-cell (testicular or ovarian) tumours, considered with other markers and imaging",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "trendNote": "One AFP reading means little on its own — a hepatitis flare can lift it and it settles as the liver recovers. Doctors watch the trend and read it with a liver scan [AASLD, 2023].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories often report against a general figure of about 10 ng/mL in non-pregnant adults, but a stressed liver can raise it without cancer, and it rises normally in pregnancy [AASLD, 2023]",
+    "primarySource": {
+      "body": "AASLD",
+      "detail": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+      "document": "AASLD Practice Guidance on the Diagnosis, Staging, and Management of Hepatocellular Carcinoma",
+      "year": "2023"
+    },
+    "extraSources": [
+      {
+        "body": "NACB",
+        "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "year": "2010"
+      },
+      {
+        "body": "EASL",
+        "detail": "EASL Clinical Practice Guidelines: Management of Hepatocellular Carcinoma",
+        "document": "EASL Clinical Practice Guidelines: Management of Hepatocellular Carcinoma",
+        "year": "2018"
+      }
+    ],
+    "highMeans": "A raised AFP in an adult often reflects a healing or inflamed liver, or pregnancy. Your doctor weighs these first, with a scan.",
+    "lowMeans": "A low or within-range AFP is reassuring when watching a liver over time. It is still read with your imaging, as no single marker is enough alone.",
+    "factors": [
+      "Pregnancy",
+      "Long-standing liver disease or a hepatitis flare",
+      "How the liver is recovering over time",
+      "The laboratory method — the same lab is used for monitoring"
+    ],
+    "relatedParameterCanonicals": [
+      "CEA",
+      "CA 19-9"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My AFP is [value] ng/mL — read with my liver scan and history, how concerned should we be?",
+          "Could a hepatitis flare or my long-term liver condition explain my AFP?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should the AFP be repeated with a scan to see how it is trending?",
+          "Do my result and imaging together point to any next step?"
+        ]
+      }
+    ]
   }
 ]
