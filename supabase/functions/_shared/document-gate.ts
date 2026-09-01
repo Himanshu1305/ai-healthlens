@@ -255,7 +255,12 @@ export function imageHeuristicGate(
 ): ImageHeuristicResult {
   const size = readImageSize(bytes);
   if (!size) {
-    // Unknown container / unreadable header — do not reject on a guess.
+    // Unknown container / unreadable header. A genuine document photo is never
+    // this small — a sub-kilobyte "image" is corrupt or empty, reject it. Any
+    // larger unreadable header passes conservatively (do not reject on a guess).
+    if (!bytes || bytes.length < 1024) {
+      return { ok: false, signals: [`dims:unknown`, `bytes:${bytes?.length ?? 0}`, "reject:corrupt"] };
+    }
     return { ok: true, signals: ["dims:unknown"] };
   }
   const { width, height } = size;
