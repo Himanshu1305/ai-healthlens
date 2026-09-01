@@ -52,12 +52,17 @@ test.describe("admin (authenticated)", () => {
     await form.getByRole("button", { name: /sign in/i }).click();
   }
 
-  test("admin session → dictionary + ranges render", async ({ page }) => {
+  test("admin session → dictionary renders; the removed /admin/ranges 404s", async ({ page }) => {
     await signIn(page, adminEmail, "/admin/dictionary");
     await expect(page).toHaveURL(/\/admin\/dictionary/);
     await expect(page.getByTestId("admin-dictionary")).toBeVisible();
-    await page.goto("/admin/ranges");
-    await expect(page.getByTestId("admin-ranges")).toBeVisible();
+    // FIXES5 Phase 3: /admin/ranges was removed (the reference_ranges table is
+    // intentionally empty). The old URL degrades to a 404, not a crash.
+    const resp = await page.goto("/admin/ranges");
+    expect(resp?.status()).toBe(404);
+    // The nav no longer lists it.
+    await page.goto("/admin/dictionary");
+    await expect(page.getByTestId("admin-nav").getByRole("link", { name: /ranges/i })).toHaveCount(0);
   });
 
   test("non-admin session → redirected to /dashboard (no 403 view — admin area is unlisted)", async ({ page }) => {

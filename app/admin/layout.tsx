@@ -28,11 +28,14 @@ export default async function AdminLayout({
 
   const t = await getTranslations("admin");
 
+  // FIXES5 Phase 3 — /admin/ranges removed: the reference_ranges table is
+  // INTENTIONALLY empty (the product compares against the range printed on each
+  // user's own report), so an admin editor for it would only invite inventing
+  // ranges. See PROJECT_CONTEXT.
   const nav = [
     { href: "/admin", label: t("nav_dashboard") },
     { href: "/admin/users", label: t("nav_users") },
     { href: "/admin/dictionary", label: t("nav_dictionary") },
-    { href: "/admin/ranges", label: t("nav_ranges") },
     { href: "/admin/queue", label: t("nav_queue") },
   ];
 

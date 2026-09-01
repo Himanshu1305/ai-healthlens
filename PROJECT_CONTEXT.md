@@ -1464,6 +1464,23 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      `stage='analyze'` (resume from confirmed candidates, via `/confirm-review`).
      A multi-page upload is ONE report (free-tier +1) and ONE upload (rate limit).
 
+167. **INVOICE PDF IN-RUNTIME; IA BY DOING-vs-CHANGING; reference_ranges STAYS
+     EMPTY (2026-09-01, FIXES5 Part A).** (a) The invoice PDF now renders in-runtime
+     with `pdf-lib` (`lib/invoices/invoice-pdf.ts`), following the doctor-summary
+     path; Cloudflare Browser Rendering is DELETED — it broke two separate paths
+     (doctor PDF, then the invoice's `pdf_render_http_400`). A GST invoice must not
+     depend on a third party being reachable. The Rupee sign is not in Helvetica's
+     WinAnsi, so INR amounts read `INR 199.00` (USD `$99.00`). Renders ONLY stored
+     values, never recomputes tax. (b) Information architecture: the Dashboard owns
+     REPORTS (list + the single deletion handler, `dashboard/actions.ts`), Profile
+     owns IDENTITY (no report list), Settings owns PREFERENCES. The resolving test
+     is "come here to DO something with reports, or CHANGE something about the
+     account?". (c) **`/admin/ranges` REMOVED and `reference_ranges` is
+     INTENTIONALLY EMPTY** — for 147 of 151 parameters no published Indian national
+     reference interval exists, so the product compares against the range printed
+     on each user's OWN report. An admin editor for that table would only invite
+     inventing ranges. **Do not re-add the page and do not populate the table.**
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish

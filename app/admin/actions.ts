@@ -92,13 +92,5 @@ export async function setParameterVerified(formData: FormData): Promise<void> {
   revalidatePath("/admin/dictionary");
 }
 
-export async function setRangeVerified(formData: FormData): Promise<void> {
-  await requireAdmin();
-  const id = String(formData.get("id") ?? "");
-  const verified = formData.get("verified") === "true";
-  if (id) {
-    const service = createServiceClient();
-    await service.from("reference_ranges").update({ verified }).eq("id", id);
-  }
-  revalidatePath("/admin/ranges");
-}
+// FIXES5 Phase 3 — setRangeVerified removed with the /admin/ranges page: the
+// reference_ranges table is intentionally empty, so there is nothing to verify.
