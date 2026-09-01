@@ -58,7 +58,7 @@ import { analyzeReport, estimateCost } from "@/lib/ai/index";
 import { storeResults } from "@/lib/pipeline/store";
 import { sendCompletionEmails } from "@/lib/pipeline/notify";
 import type { SanitizeInput } from "@/lib/pipeline/pii-strip";
-import { MAX_IMAGE_BYTES } from "@/lib/upload/validation";
+import { MAX_IMAGE_BYTES, pageNumberFromName } from "@/lib/upload/validation";
 
 // `document_type` (Phase 4) is the new terminal failure state for an upload that
 // is not a blood/urine lab report — DISTINCT from ocr/extraction/analysis so the
@@ -184,7 +184,10 @@ interface DownloadedFile {
 
 export interface PipelineDeps {
   getSupabase?: () => SupabaseClient;
+  /** Single-file download (kept for the existing single-image / PDF tests). */
   download?: (supabase: SupabaseClient, report: ReportRow) => Promise<DownloadedFile>;
+  /** Multi-page download — all pages of a report, in capture order. */
+  downloadAll?: (supabase: SupabaseClient, report: ReportRow) => Promise<DownloadedFile[]>;
   extractPdf?: typeof extractPdfText;
   vision?: typeof extractFromImage;
   extract?: typeof extractCandidateRows;
@@ -214,26 +217,38 @@ function defaultGetSupabase(): SupabaseClient {
   });
 }
 
-/** Locate + download the intake file for a report from the intake bucket. */
-async function defaultDownload(
+/**
+ * Locate + download EVERY intake file for a report, in capture order. A report is
+ * one PDF, or one photo, or several photos (`page-NN__…`). The `page-NN__` prefix
+ * sorts pages into capture order; older single-file reports (no prefix) sort as
+ * page 0 and are unaffected.
+ */
+async function defaultDownloadAll(
   supabase: SupabaseClient,
   report: ReportRow,
-): Promise<DownloadedFile> {
+): Promise<DownloadedFile[]> {
   const prefix = report.owner_id ?? "anon";
   const folder = `${prefix}/${report.id}`;
   const { data: files, error } = await supabase.storage.from("intake").list(folder);
   if (error || !files || files.length === 0) throw new Error(`intake_missing:${report.id}`);
-  const file = files[0];
-  const path = `${folder}/${file.name}`;
-  const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
-  if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
-  const buffer = new Uint8Array(await blob.arrayBuffer());
-  // Prefer the stored contentType (blob.type / list metadata), else the filename.
-  const mimeType =
-    (typeof (blob as { type?: string }).type === "string" && (blob as { type?: string }).type) ||
-    (file as { metadata?: { mimetype?: string } }).metadata?.mimetype ||
-    "";
-  return { buffer, path, mimeType, filename: file.name };
+  const ordered = [...files].sort((a, b) => {
+    const pa = pageNumberFromName(a.name);
+    const pb = pageNumberFromName(b.name);
+    return pa !== pb ? pa - pb : a.name.localeCompare(b.name);
+  });
+  const out: DownloadedFile[] = [];
+  for (const file of ordered) {
+    const path = `${folder}/${file.name}`;
+    const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
+    if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
+    const buffer = new Uint8Array(await blob.arrayBuffer());
+    const mimeType =
+      (typeof (blob as { type?: string }).type === "string" && (blob as { type?: string }).type) ||
+      (file as { metadata?: { mimetype?: string } }).metadata?.mimetype ||
+      "";
+    out.push({ buffer, path, mimeType, filename: file.name });
+  }
+  return out;
 }
 
 function safeDecrypt(v: string): string {
@@ -362,7 +377,15 @@ export async function runEdgePipeline(
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
   const doNotify = deps.notify ?? sendCompletionEmails;
-  const download = deps.download ?? defaultDownload;
+  // Multi-page download. A test that injects the single-file `download` is wrapped
+  // into a one-element array, so every existing single-image / PDF test is
+  // unchanged; `downloadAll` (or the default) supplies the multi-page path.
+  const singleDownload = deps.download;
+  const downloadAll: (sb: SupabaseClient, rr: ReportRow) => Promise<DownloadedFile[]> =
+    deps.downloadAll ??
+    (singleDownload
+      ? async (sb, rr) => [await singleDownload(sb, rr)]
+      : defaultDownloadAll);
 
   // Delete the intake file — belt-and-suspenders with the bucket TTL. A deletion
   // failure never fails the pipeline.
@@ -374,9 +397,9 @@ export async function runEdgePipeline(
     }
   };
 
-  // Captured after download so a document-gate rejection can delete the file it
-  // is refusing to process — a rejected upload keeps nothing.
-  let intakePath: string | null = null;
+  // Captured after download so a document-gate rejection can delete the file(s)
+  // it is refusing to process — a rejected upload keeps nothing.
+  let intakePaths: string[] = [];
 
   /**
    * Terminal handler for a document-gate rejection (Phase 4). Sets
@@ -404,7 +427,7 @@ export async function runEdgePipeline(
         `[edge] rejection meter failed report=${reportId}: ${(err as Error)?.message}`,
       );
     }
-    if (intakePath) await deleteIntake(intakePath);
+    for (const p of intakePaths) await deleteIntake(p);
     return { ok: false, status: "failed", failure_stage: "document_type" };
   };
 
@@ -426,12 +449,18 @@ export async function runEdgePipeline(
     let visionUsage: VisionExtraction["usage"] | undefined;
 
     try {
-      const file = await download(supabase, r);
-      intakePath = file.path;
-      const kind = classifyInput(file.mimeType, file.filename);
+      const files = await downloadAll(supabase, r);
+      if (files.length === 0) throw new Error(`intake_missing:${reportId}`);
+      intakePaths = files.map((f) => f.path);
+      // A report is homogeneous: one PDF, or one-or-more images (the client only
+      // allows a multi-file set of images). Classify by the first file.
+      const kind = classifyInput(files[0].mimeType, files[0].filename);
 
       if (kind === "pdf") {
         inputKind = "pdf";
+        // 7.5 — PDFs are UNCHANGED. A multi-page PDF is already one file; the
+        // multi-image path never applies here.
+        const file = files[0];
         const extracted = await doExtractPdf(file.buffer);
         if (!extracted.rawText || extracted.rawText.trim().length === 0) {
           // A scanned/imaged PDF yields no text — fail cleanly with a real reason.
@@ -457,53 +486,92 @@ export async function runEdgePipeline(
         rows = doExtract(ocr);
       } else if (kind === "image") {
         inputKind = "image";
-        // Hard size ceiling (Phase 3.7): a very large photo costs more tokens and
-        // is likelier to time out. Fail cleanly rather than burn credits.
-        if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
-          throw new Error(`image_too_large:${file.buffer.byteLength}`);
+        // MULTIPAGE Part B — ONE vision call PER image (one image = one page). Each
+        // page is tier-one gated (free) then transcribed; its rows are tagged with
+        // the page number and merged. The tier-two structural gate runs ONCE on the
+        // MERGED transcription (11.4 — never reject the whole report because a
+        // single page happens to be a chart). Each image is deleted immediately
+        // after its own transcription (8.6). ONE analysis call for the whole report.
+        const perPage: VisionExtraction[] = [];
+        const candidateRows: CandidateRow[] = [];
+        let usageIn = 0;
+        let usageOut = 0;
+        let usageModel = "";
+        for (let idx = 0; idx < files.length; idx++) {
+          const file = files[idx];
+          const pageNo = idx + 1;
+          const onlyPage = files.length === 1;
+          if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
+            // A single oversize photo fails cleanly; in a set, skip just that page.
+            if (onlyPage) throw new Error(`image_too_large:${file.buffer.byteLength}`);
+            await deleteIntake(file.path);
+            continue;
+          }
+          // TIER ONE (3.1) — free heuristic. A single obviously-wrong page in a set
+          // is skipped, not fatal (8 edge); the sole page of a single upload being
+          // wrong IS a document-type rejection.
+          const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
+          if (!heuristic.ok) {
+            if (onlyPage) {
+              throw new DocumentGateRejection(
+                { signals: heuristic.signals },
+                "image",
+                "image_heuristic",
+              );
+            }
+            await deleteIntake(file.path);
+            continue;
+          }
+          // CALL 1 (per page) — Gemini vision, TRANSCRIPTION ONLY (contains PII).
+          let extraction: VisionExtraction;
+          try {
+            extraction = await doVision(file.buffer, file.mimeType);
+          } catch (visErr) {
+            // A page that cannot be transcribed does not fail the whole report
+            // (8 edge) — unless it is the only page.
+            if (onlyPage) throw visErr;
+            await deleteIntake(file.path);
+            continue;
+          }
+          // Delete this image IMMEDIATELY after its transcription (8.6 / T4).
+          await deleteIntake(file.path);
+          perPage.push(extraction);
+          usageIn += extraction.usage?.tokensIn ?? 0;
+          usageOut += extraction.usage?.tokensOut ?? 0;
+          usageModel = extraction.usage?.model ?? usageModel;
+          // 8.5 — metadata from WHICHEVER page yields it (first non-empty wins),
+          // never page one specifically.
+          if (!reportDate && extraction.reportDate) {
+            reportDate = parseDateToken(extraction.reportDate);
+          }
+          if (!labName && extraction.labName) {
+            labName = sanitizeLabName(extraction.labName);
+          }
+          if (!patientName && extraction.patientName) patientName = extraction.patientName;
+          if (ageBand === null) {
+            const ageNum = parseAgeYears(extraction.age);
+            if (ageNum !== null) ageBand = ageToBand(ageNum);
+          }
+          if (!sex) sex = normalizeSexPrinted(extraction.sex);
+          // Page-tagged candidate rows (sourcePage → review attribution, Phase 9).
+          for (const c of visionRowsToCandidates(extraction.rows)) {
+            candidateRows.push({ ...c, sourcePage: pageNo });
+          }
         }
-        // TIER ONE (Phase 3.1) — heuristic on the image bytes, NO Gemini call.
-        // Rejects only the obviously-wrong case (not a document at all — extreme
-        // aspect ratio, too small, or a blank/solid canvas) for FREE. Anything
-        // ambiguous proceeds to tier two.
-        const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
-        if (!heuristic.ok) {
-          throw new DocumentGateRejection(
-            { signals: heuristic.signals },
-            "image",
-            "image_heuristic",
-          );
-        }
-        // CALL 1 — Gemini vision, TRANSCRIPTION ONLY (this input contains PII).
-        const extraction = await doVision(file.buffer, file.mimeType);
-        // Delete the original image IMMEDIATELY after extraction, BEFORE
-        // canonicalisation — same rule as PDFs, no exception because it is an
-        // image (T4).
-        await deleteIntake(file.path);
-        // TIER TWO (Phase 3.2) — the SAME structural check as the PDF path, run on
-        // the transcription BEFORE the (expensive) analysis call. The vision cost
-        // is already spent; the analysis call is still avoided for a document that
-        // transcribed but is not a lab report (e.g. a prescription).
-        const visionGate = checkLabReportStructure(visionExtractionToText(extraction));
+        // Every page failed to yield anything — a genuine OCR failure.
+        if (perPage.length === 0) throw new Error(`all_pages_unreadable:${reportId}`);
+        // TIER TWO (3.2 / 11.4) — the SAME structural check, on the MERGED
+        // transcription, BEFORE the single (expensive) analysis call.
+        const mergedText = perPage.map(visionExtractionToText).join("\n");
+        const visionGate = checkLabReportStructure(mergedText);
         if (!visionGate.isLabReport) {
           throw new DocumentGateRejection(visionGate, "image", "structure");
         }
-        // Metadata from the transcription (normalise the date to ISO in code).
-        reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
-        // Finding 9: the vision model can return a prominent PACKAGE heading as the
-        // lab (e.g. "MDx Joints & Bones Wellness"). Sanitise it — a wrong lab name
-        // corrupts the comparison's shared-range decision (Phase 2).
-        labName = sanitizeLabName(extraction.labName);
-        patientName = extraction.patientName;
-        // Band the transcribed age in code (exact age never stored); normalise sex.
-        const ageNum = parseAgeYears(extraction.age);
-        ageBand = ageNum === null ? null : ageToBand(ageNum);
-        sex = normalizeSexPrinted(extraction.sex);
-        visionUsage = extraction.usage;
-        rows = visionRowsToCandidates(extraction.rows);
+        visionUsage = { tokensIn: usageIn, tokensOut: usageOut, model: usageModel || "gemini-flash" };
+        rows = candidateRows;
       } else {
         // HEIC/HEIF or anything else — fail cleanly (the client also blocks these).
-        throw new Error(`unsupported_input:${file.mimeType || file.filename}`);
+        throw new Error(`unsupported_input:${files[0].mimeType || files[0].filename}`);
       }
     } catch (err) {
       if (err instanceof DocumentGateRejection) {

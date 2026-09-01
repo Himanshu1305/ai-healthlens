@@ -1,9 +1,10 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import {
-  validateUpload,
+  validateUploadSet,
   buildStoragePath,
-  MAX_FILE_BYTES,
+  buildPageStoragePath,
+  MAX_TOTAL_UPLOAD_BYTES,
 } from "@/lib/upload/validation";
 import {
   evaluateUploadGate,
@@ -24,27 +25,34 @@ import {
 /** POST — create a report + upload the file to the intake bucket. */
 export async function POST(request: NextRequest) {
   try {
-    // Reject oversize bodies before parsing (a valid 15MB file + multipart
-    // overhead stays well under this slack threshold).
+    // Reject oversize bodies before parsing. A multi-image report can carry up to
+    // MAX_TOTAL_UPLOAD_BYTES across its pages; PDFs stay under MAX_FILE_BYTES. Use
+    // the larger ceiling plus multipart slack.
     const contentLength = Number(request.headers.get("content-length") ?? 0);
-    if (contentLength > MAX_FILE_BYTES + 512 * 1024) {
+    if (contentLength > MAX_TOTAL_UPLOAD_BYTES + 1024 * 1024) {
       return NextResponse.json({ error: "File too large" }, { status: 413 });
     }
 
     const form = await request.formData();
-    const file = form.get("file");
+    // A multi-image report sends several `file` parts (one per captured page), in
+    // order; a PDF or single photo sends exactly one. getAll preserves order.
+    const files = form.getAll("file").filter((f): f is File => f instanceof File && f.size > 0);
 
-    if (!(file instanceof File) || file.size === 0) {
+    if (files.length === 0) {
       return NextResponse.json({ error: "No file provided" }, { status: 400 });
     }
 
-    const v = validateUpload({ type: file.type, size: file.size });
+    const v = validateUploadSet(files.map((f) => ({ type: f.type, size: f.size, name: f.name })));
     if (!v.ok) {
-      const status = v.reason === "size" ? 413 : v.reason === "type" ? 415 : 400;
-      return NextResponse.json(
-        { error: `Invalid file: ${v.reason}` },
-        { status },
-      );
+      const status =
+        v.reason === "size" || v.reason === "total_size"
+          ? 413
+          : v.reason === "type" || v.reason === "heic"
+            ? 415
+            : v.reason === "too_many"
+              ? 422
+              : 400;
+      return NextResponse.json({ error: `Invalid upload: ${v.reason}` }, { status });
     }
 
     // Session is optional — anonymous (session-only) uploads are allowed.
@@ -162,14 +170,28 @@ export async function POST(request: NextRequest) {
     // to download the PDF before it exists. We pre-generate the report id so the
     // storage path is known before the row is created.
     const reportId = crypto.randomUUID();
-    const path = buildStoragePath(ownerId, reportId, file.name);
-    const { error: upErr } = await service.storage
-      .from("intake")
-      .upload(path, file, { contentType: file.type, upsert: false });
-
-    if (upErr) {
-      console.error("[api/reports] upload error:", upErr.message);
-      return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+    // Upload every page, IN ORDER, under a zero-padded `page-NN__` key so the Edge
+    // Function reads them back in capture order. A single file (PDF or one photo)
+    // is just page 1 — the single-image and PDF paths are unchanged downstream.
+    const uploadedPaths: string[] = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const path =
+        files.length > 1
+          ? buildPageStoragePath(ownerId, reportId, i, f.name)
+          : buildStoragePath(ownerId, reportId, f.name);
+      const { error: upErr } = await service.storage
+        .from("intake")
+        .upload(path, f, { contentType: f.type, upsert: false });
+      if (upErr) {
+        console.error("[api/reports] upload error:", upErr.message);
+        // Clean up any pages already written for this failed multi-page upload.
+        if (uploadedPaths.length) {
+          await service.storage.from("intake").remove(uploadedPaths).catch(() => {});
+        }
+        return NextResponse.json({ error: "Upload failed" }, { status: 500 });
+      }
+      uploadedPaths.push(path);
     }
 
     // Insert the report LAST, with status='queued'. The AFTER INSERT webhook
@@ -189,8 +211,8 @@ export async function POST(request: NextRequest) {
 
     if (insErr || !report) {
       console.error("[api/reports] insert error:", insErr?.message);
-      // Clean up the orphaned upload (the bucket TTL is the backstop).
-      await service.storage.from("intake").remove([path]).catch(() => {});
+      // Clean up the orphaned upload(s) (the bucket TTL is the backstop).
+      await service.storage.from("intake").remove(uploadedPaths).catch(() => {});
       return NextResponse.json(
         { error: "Could not create report" },
         { status: 500 },

@@ -1,10 +1,21 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, Check, TriangleAlert, FileUp, Camera } from "lucide-react";
+import {
+  ShieldCheck,
+  Check,
+  TriangleAlert,
+  FileUp,
+  Camera,
+  Plus,
+  X,
+  ChevronUp,
+  ChevronDown,
+  FileText,
+} from "lucide-react";
 import { useTranslations } from "next-intl";
-import { validateUpload } from "@/lib/upload/validation";
+import { validateUpload, MAX_PAGES } from "@/lib/upload/validation";
 import {
   decideAttestation,
   validateAttestation,
@@ -21,13 +32,14 @@ function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))}KB`;
 }
 
-type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | null;
+type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | "too_many" | null;
 
 export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
   const t = useTranslations("upload");
   const router = useRouter();
   const [tab, setTab] = useState<"file" | "camera">("file");
-  const [file, setFile] = useState<File | null>(null);
+  // A report is a set of ORDERED pages: one PDF, one photo, or several photos.
+  const [pages, setPages] = useState<File[]>([]);
   const [err, setErr] = useState<ErrKind>(null);
   const [errDetail, setErrDetail] = useState<string>("");
   const [submitting, setSubmitting] = useState(false);
@@ -56,33 +68,75 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
     req,
   );
 
-  async function onSelect(selected: File | null) {
+  // Thumbnail preview URLs for image pages (revoked on change/unmount).
+  const previewUrls = useMemo(
+    () => pages.map((p) => (p.type.startsWith("image/") ? URL.createObjectURL(p) : "")),
+    [pages],
+  );
+  useEffect(
+    () => () => previewUrls.forEach((u) => u && URL.revokeObjectURL(u)),
+    [previewUrls],
+  );
+
+  const isPdf = pages.length === 1 && pages[0].type === "application/pdf";
+  // Images can be captured page by page; a PDF is a single, whole-document upload.
+  const canAddMore = pages.length > 0 && !isPdf && pages.length < MAX_PAGES;
+
+  /** Validate and append one or more selected files (a PDF replaces the set). */
+  async function onAdd(selected: FileList | File[] | null) {
     setErr(null);
     setErrDetail("");
-    setFile(null);
-    if (!selected) return;
+    const incoming = selected ? Array.from(selected) : [];
+    if (incoming.length === 0) return;
 
-    const v = validateUpload({
-      type: selected.type,
-      size: selected.size,
-      name: selected.name,
-    });
-    if (!v.ok) {
-      if (v.reason === "size") setErrDetail(formatBytes(selected.size));
-      setErr(v.reason === "missing" ? "type" : v.reason);
-      return;
+    for (const f of incoming) {
+      const v = validateUpload({ type: f.type, size: f.size, name: f.name });
+      if (!v.ok) {
+        if (v.reason === "size") setErrDetail(formatBytes(f.size));
+        setErr(v.reason === "missing" ? "type" : v.reason);
+        return;
+      }
     }
-    setFile(selected);
+
+    const pdf = incoming.find((f) => f.type === "application/pdf");
+    setPages((prev) => {
+      if (pdf) return [pdf]; // a PDF is the whole report — replace any selection.
+      // Adding images: if the current selection is a PDF, start fresh.
+      const base = prev.length === 1 && prev[0].type === "application/pdf" ? [] : prev;
+      const images = incoming.filter((f) => f.type !== "application/pdf");
+      const next = [...base, ...images];
+      if (next.length > MAX_PAGES) {
+        setErr("too_many");
+        return next.slice(0, MAX_PAGES);
+      }
+      return next;
+    });
+  }
+
+  function movePage(i: number, dir: -1 | 1) {
+    setPages((prev) => {
+      const j = i + dir;
+      if (j < 0 || j >= prev.length) return prev;
+      const next = [...prev];
+      [next[i], next[j]] = [next[j], next[i]];
+      return next;
+    });
+  }
+
+  function removePage(i: number) {
+    setErr(null);
+    setPages((prev) => prev.filter((_, k) => k !== i));
   }
 
   async function onSubmit() {
-    if (!file || submitting) return;
+    if (pages.length === 0 || submitting) return;
     if (req.required && !attestationOk) return; // guard (button is also disabled)
     setSubmitting(true);
     setErr(null);
     try {
       const body = new FormData();
-      body.append("file", file);
+      // Append every page IN ORDER — the server stores them page-01, page-02, …
+      for (const p of pages) body.append("file", p);
       if (!isForSelf && selectedMember) {
         body.append("memberId", selectedMember.id);
         body.append("permissionGranted", permission ? "true" : "false");
@@ -119,10 +173,12 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
             ? t("errorUpload")
             : err === "limit"
               ? t("errorLimit")
-              : "";
+              : err === "too_many"
+                ? t("errorTooMany")
+                : "";
 
   const submitDisabled =
-    !file || submitting || (req.required && !attestationOk);
+    pages.length === 0 || submitting || (req.required && !attestationOk);
 
   return (
     <div data-testid="upload-form">
@@ -192,7 +248,7 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
             onDragOver={(e) => e.preventDefault()}
             onDrop={(e) => {
               e.preventDefault();
-              void onSelect(e.dataTransfer.files?.[0] ?? null);
+              void onAdd(e.dataTransfer.files ?? null);
             }}
             className="flex w-full flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-hairline bg-surface px-6 py-12 text-center text-muted hover:border-brand/50"
           >
@@ -215,9 +271,13 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
           ref={fileInput}
           data-testid="file-input"
           type="file"
+          multiple
           accept=".pdf,image/jpeg,image/png,image/webp"
           className="hidden"
-          onChange={(e) => void onSelect(e.target.files?.[0] ?? null)}
+          onChange={(e) => {
+            void onAdd(e.target.files);
+            e.target.value = ""; // allow re-selecting the same file for another page
+          }}
         />
         <input
           ref={cameraInput}
@@ -226,9 +286,101 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
           accept="image/*"
           capture="environment"
           className="hidden"
-          onChange={(e) => void onSelect(e.target.files?.[0] ?? null)}
+          onChange={(e) => {
+            void onAdd(e.target.files);
+            e.target.value = "";
+          }}
         />
       </div>
+
+      {/* Multi-page capture — a lab report runs to several pages (10.1). */}
+      <p data-testid="multipage-hint" className="mb-3 text-sm text-muted">
+        {t("multipageHint")}
+      </p>
+
+      {/* The ordered page strip: a thumbnail per captured page, with reorder +
+          remove, and an "add another page" affordance (images only). */}
+      {pages.length > 0 && (
+        <div className="mb-4">
+          <p className="mb-2 text-sm font-medium text-ink" data-testid="pages-count">
+            {t("pagesCount", { count: pages.length })}
+          </p>
+          <ul
+            data-testid="page-strip"
+            aria-label={t("pageStripLabel")}
+            className="flex flex-wrap gap-3"
+          >
+            {pages.map((p, i) => (
+              <li
+                key={`${p.name}-${i}`}
+                data-testid="page-thumb"
+                data-page-name={p.name}
+                className="relative flex w-24 flex-col items-center gap-1 rounded-lg border border-hairline bg-surface p-2"
+              >
+                <div className="flex h-20 w-full items-center justify-center overflow-hidden rounded bg-paper">
+                  {p.type.startsWith("image/") && previewUrls[i] ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={previewUrls[i]}
+                      alt={t("pageLabel", { n: i + 1 })}
+                      className="h-full w-full object-cover"
+                    />
+                  ) : (
+                    <FileText className="size-8 text-brand" aria-hidden />
+                  )}
+                </div>
+                <span className="text-xs text-muted" data-testid="page-number">
+                  {t("pageLabel", { n: i + 1 })}
+                </span>
+                {!isPdf && (
+                  <div className="flex items-center gap-1">
+                    <button
+                      type="button"
+                      data-testid="reorder-up"
+                      onClick={() => movePage(i, -1)}
+                      disabled={i === 0}
+                      aria-label={t("moveUp")}
+                      className="rounded p-1 text-muted hover:text-ink disabled:opacity-30"
+                    >
+                      <ChevronUp className="size-4" aria-hidden />
+                    </button>
+                    <button
+                      type="button"
+                      data-testid="reorder-down"
+                      onClick={() => movePage(i, 1)}
+                      disabled={i === pages.length - 1}
+                      aria-label={t("moveDown")}
+                      className="rounded p-1 text-muted hover:text-ink disabled:opacity-30"
+                    >
+                      <ChevronDown className="size-4" aria-hidden />
+                    </button>
+                  </div>
+                )}
+                <button
+                  type="button"
+                  data-testid="remove-page"
+                  onClick={() => removePage(i)}
+                  aria-label={t("removePage")}
+                  className="absolute -right-2 -top-2 flex size-6 items-center justify-center rounded-full border border-hairline bg-surface text-muted hover:text-status-warn"
+                >
+                  <X className="size-3.5" aria-hidden />
+                </button>
+              </li>
+            ))}
+          </ul>
+          {canAddMore && (
+            <button
+              type="button"
+              data-testid="add-page"
+              onClick={() => fileInput.current?.click()}
+              className="mt-3 inline-flex items-center gap-2 rounded-md border border-brand/40 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/5"
+            >
+              <Plus className="size-4" aria-hidden />
+              {t("addPage")}
+            </button>
+          )}
+        </div>
+      )}
 
       <div className="mb-6 space-y-4">
         {/* Trust microcopy — right at the moment of hesitation */}
@@ -241,13 +393,14 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
         </p>
 
         {/* Selected / error feedback */}
-        {file && !err && (
+        {pages.length > 0 && !err && (
           <p
             data-testid="file-selected"
             className="flex items-center gap-2 text-sm font-medium text-status-good"
           >
             <Check className="size-4 shrink-0" aria-hidden />
-            {t("selected")}: {file.name} ({formatBytes(file.size)})
+            {t("selected")}: {pages[0].name}
+            {pages.length === 1 ? ` (${formatBytes(pages[0].size)})` : ""}
           </p>
         )}
         {err && (

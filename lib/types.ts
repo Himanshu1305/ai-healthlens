@@ -113,6 +113,13 @@ export interface CandidateRow {
   confidence: number;
   sourceLocation: string;
   qualityFlags: string[];
+  /**
+   * MULTIPAGE Part B — which page (1-based) of a multi-image report this row was
+   * transcribed from, for the extraction-review step's per-page attribution.
+   * Absent for PDFs and single-image reports (page 1 implied). Carried through
+   * canonicalisation on ParameterMatch.
+   */
+  sourcePage?: number;
 }
 
 // --- OCR (Document AI) output shapes (Day 4). ---------------------------------
