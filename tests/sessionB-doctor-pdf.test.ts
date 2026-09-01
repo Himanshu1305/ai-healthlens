@@ -15,10 +15,11 @@ import {
   type DoctorSummaryData,
   type DoctorSummaryParamInput,
 } from "@/lib/pdf/doctor-summary";
-import {
-  renderPdfFromHtml,
-  looksLikePdf,
-} from "@/lib/pdf/browser-rendering";
+// NOTE (FIXES5): the Cloudflare Browser Rendering module was deleted — the doctor
+// PDF renders in-runtime with pdf-lib (tests/redesign-pdf + branding-doctor-pdf),
+// so the former renderPdfFromHtml/looksLikePdf specs (which tested that removed
+// module, not a live product path) were removed with it. The HTML generator +
+// metering coverage below is unchanged.
 import { recordDoctorPdfUsage, periodMonth } from "@/lib/pdf/metering";
 import {
   hasFixtureDb,
@@ -77,18 +78,6 @@ describe("doctor PDF — HTML generator (positive)", () => {
   it("the filename is sensible and contains the report date", () => {
     expect(doctorSummaryFilename(makeData())).toBe("for-your-doctor-2024-06-01.pdf");
   });
-
-  it("a pro user gets a %PDF- response (mocked Browser Rendering)", async () => {
-    const fakeFetch = (async () =>
-      ({
-        ok: true,
-        status: 200,
-        arrayBuffer: async () => new TextEncoder().encode("%PDF-1.4\n...").buffer,
-      }) as unknown as Response) as typeof fetch;
-    const r = await renderPdfFromHtml("<html></html>", { accountId: "acc", token: "tok" }, { fetchImpl: fakeFetch });
-    expect(r.ok).toBe(true);
-    if (r.ok) expect(looksLikePdf(r.bytes)).toBe(true);
-  });
 });
 
 describe("doctor PDF — HTML generator (negative / safety)", () => {
@@ -112,32 +101,6 @@ describe("doctor PDF — HTML generator (negative / safety)", () => {
     const html = buildDoctorSummaryHtml(makeData());
     // Each param's status word appears in the document.
     for (const p of PARAMS) expect(html).toContain(statusWord(p.flag));
-  });
-
-  it("a failed Browser Rendering call returns a clear error, not HTML as a PDF", async () => {
-    const htmlFetch = (async () =>
-      ({
-        ok: true,
-        status: 200,
-        arrayBuffer: async () => new TextEncoder().encode("<html>error</html>").buffer,
-      }) as unknown as Response) as typeof fetch;
-    const r = await renderPdfFromHtml("<html></html>", { accountId: "a", token: "t" }, { fetchImpl: htmlFetch });
-    expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.error).toBe("pdf_render_not_a_pdf");
-  });
-
-  it("an unconfigured PDF service returns an error, never a fake PDF", async () => {
-    const r = await renderPdfFromHtml("<html></html>", { accountId: undefined, token: undefined });
-    expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.error).toBe("pdf_service_unconfigured");
-  });
-
-  it("an HTTP error from the service is surfaced, not swallowed", async () => {
-    const errFetch = (async () =>
-      ({ ok: false, status: 500, arrayBuffer: async () => new ArrayBuffer(0) }) as unknown as Response) as typeof fetch;
-    const r = await renderPdfFromHtml("<html></html>", { accountId: "a", token: "t" }, { fetchImpl: errFetch });
-    expect(r.ok).toBe(false);
-    if (!r.ok) expect(r.error).toBe("pdf_render_http_500");
   });
 });
 

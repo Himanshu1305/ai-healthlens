@@ -118,6 +118,7 @@ export function AuthNav() {
             </Link>
             <Link
               href="/settings"
+              data-testid="nav-settings"
               className="block px-3 py-2 text-sm text-ink hover:bg-paper"
             >
               {t("settings")}
