@@ -1511,5 +1511,224 @@
         ]
       }
     ]
+  },
+  {
+    "canonical": "LDH",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "U/L",
+    "sampleType": "blood",
+    "aka": [
+      "Lactate dehydrogenase",
+      "LD"
+    ],
+    "layTerm": "LDH test (cell-turnover marker)",
+    "inPlainWords": "This is an enzyme found in nearly every cell, released into the blood when cells are damaged.",
+    "answerLede": "LDH is a very general signal — even a difficult blood draw can raise it. It is read as one small piece of a wider picture, never on its own.",
+    "purpose": "Doctors use LDH as a broad marker of cell turnover, and as one input when staging or following certain blood cancers. Because so many ordinary things lift it, it is always read in context [NCCN, 2024].",
+    "cannotTellYou": "LDH is not a cancer test. Everyday things raise it — a difficult blood sample, hard exercise or a minor infection — so a high value alone means little. A doctor reads it with the wider picture [ACS, 2023].",
+    "whatItIs": "LDH (lactate dehydrogenase) is an enzyme present in almost all body tissues. When cells anywhere are damaged or turning over quickly, more leaks into the blood.",
+    "whyTested": "You may have this test in a general check, or to help stage or track a known blood cancer. It is read alongside your other results.",
+    "benignCauses": [
+      {
+        "cause": "A difficult blood draw, which breaks some cells and raises LDH falsely",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "Hard physical exercise shortly before the test",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "Liver disease or a muscle injury",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "A recent infection or inflammation",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Lymphoma and some other cancers, where LDH helps a specialist judge extent and follow the response to treatment",
+        "source": {
+          "body": "NCCN",
+          "detail": "NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas",
+          "document": "NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas",
+          "year": "2024"
+        }
+      }
+    ],
+    "trendNote": "One LDH value means little alone. A specialist watches how it changes, and reads it with your history and other tests [NCCN, 2024].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories report LDH against method-specific references, and many benign conditions raise it; a value is read in context [ACS, 2023]",
+    "primarySource": {
+      "body": "NCCN",
+      "detail": "NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas",
+      "document": "NCCN Clinical Practice Guidelines in Oncology: B-Cell Lymphomas",
+      "year": "2024"
+    },
+    "extraSources": [
+      {
+        "body": "ACS",
+        "detail": "American Cancer Society: Understanding Your Lab Test Results",
+        "document": "American Cancer Society: Understanding Your Lab Test Results",
+        "year": "2023"
+      }
+    ],
+    "highMeans": "A raised LDH most often reflects a benign cause such as a difficult sample, exercise or infection. Your doctor weighs these first, before any next step.",
+    "lowMeans": "A low or within-range LDH is unremarkable. It is read with your other results, since the test is a general signal rather than a specific one.",
+    "factors": [
+      "A difficult blood draw (haemolysis)",
+      "Recent hard exercise",
+      "Liver or muscle conditions",
+      "A recent infection",
+      "The laboratory method"
+    ],
+    "relatedParameterCanonicals": [
+      "Beta-2 Microglobulin"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My LDH is [value] U/L — read with my other results, how concerned should we be?",
+          "Could a difficult blood draw, exercise or an infection explain my LDH?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should the LDH be repeated to see whether it settles?",
+          "Do my result and other tests together point to any next step?"
+        ]
+      }
+    ]
+  },
+  {
+    "canonical": "Beta-2 Microglobulin",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "mg/L",
+    "sampleType": "blood",
+    "aka": [
+      "B2M",
+      "Beta 2 microglobulin",
+      "B2-microglobulin"
+    ],
+    "layTerm": "Beta-2 microglobulin test",
+    "inPlainWords": "This is a tiny protein shed by most cells and cleared from the blood by the kidneys.",
+    "answerLede": "A raised beta-2 microglobulin often reflects reduced kidney clearance or an infection, not cancer. Specialists use it mainly to help stage a known blood cancer.",
+    "purpose": "Specialists use beta-2 microglobulin to help stage and follow certain blood cancers, such as myeloma. Kidney function strongly affects the level, so a raised value is always read alongside kidney results [IMWG, 2015].",
+    "cannotTellYou": "Beta-2 microglobulin is not a screening test for cancer. Reduced kidney function, infections and inflammation raise it, and a raised value alone means little. A specialist reads it with your kidney results [ACS, 2023].",
+    "whatItIs": "Beta-2 microglobulin sits on the surface of most cells. It is released as they turn over and removed by the kidneys, so several conditions change the level.",
+    "whyTested": "You may have this test to help stage or track a blood cancer already found. It is read with your kidney function and other results.",
+    "benignCauses": [
+      {
+        "cause": "Reduced kidney function, since the kidneys clear this protein from the blood",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "Infections, including some long-standing viral ones",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      },
+      {
+        "cause": "Inflammatory and autoimmune conditions",
+        "source": {
+          "body": "ACS",
+          "detail": "American Cancer Society: Understanding Your Lab Test Results",
+          "document": "American Cancer Society: Understanding Your Lab Test Results",
+          "year": "2023"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Multiple myeloma and some lymphomas, where it helps a specialist stage the disease and gauge its extent",
+        "source": {
+          "body": "IMWG",
+          "detail": "International Myeloma Working Group Revised International Staging System (R-ISS) for Multiple Myeloma",
+          "document": "International Myeloma Working Group Revised International Staging System (R-ISS) for Multiple Myeloma",
+          "year": "2015"
+        }
+      }
+    ],
+    "trendNote": "One value means little on its own, and kidney function shifts it. A specialist reads it with your kidney results and watches the trend [IMWG, 2015].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories report against method-specific references, and reduced kidney clearance raises it; a value is read alongside kidney results [ACS, 2023]",
+    "primarySource": {
+      "body": "IMWG",
+      "detail": "International Myeloma Working Group Revised International Staging System (R-ISS) for Multiple Myeloma",
+      "document": "International Myeloma Working Group Revised International Staging System (R-ISS) for Multiple Myeloma",
+      "year": "2015"
+    },
+    "extraSources": [
+      {
+        "body": "ACS",
+        "detail": "American Cancer Society: Understanding Your Lab Test Results",
+        "document": "American Cancer Society: Understanding Your Lab Test Results",
+        "year": "2023"
+      }
+    ],
+    "highMeans": "A raised beta-2 microglobulin often reflects reduced kidney function or an infection. A specialist weighs these first, with your kidney results, before any next step.",
+    "lowMeans": "A low or within-range beta-2 microglobulin is unremarkable. It is read with your kidney function and other results, as no single marker is enough alone.",
+    "factors": [
+      "Kidney function",
+      "Infections",
+      "Inflammatory or autoimmune conditions",
+      "The laboratory method"
+    ],
+    "relatedParameterCanonicals": [
+      "LDH"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My beta-2 microglobulin is [value] mg/L — read with my kidney results, how concerned should we be?",
+          "Could reduced kidney function or an infection explain my result?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should the test be repeated alongside my kidney function?",
+          "Do my result and other tests together point to any next step?"
+        ]
+      }
+    ]
   }
 ]
