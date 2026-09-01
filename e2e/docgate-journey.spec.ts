@@ -76,9 +76,12 @@ for (const vp of [
       uids.push(u.uid);
       await signIn(page, u.email);
 
-      // Navigate to /upload BY CLICKING the dashboard CTA (a human never types the URL).
-      await page.getByTestId("dashboard-empty").waitFor();
-      await page.locator('a[href="/upload"]').first().click();
+      // Navigate to /upload BY CLICKING the dashboard CTA (a human never types the
+      // URL). Scope to the empty-state card so we click the visible CTA, not a
+      // header link hidden behind the mobile menu.
+      const empty = page.getByTestId("dashboard-empty");
+      await empty.waitFor();
+      await empty.locator('a[href="/upload"]').first().click();
       await expect(page).toHaveURL(/\/upload/);
       await expect(page.getByTestId("upload-form")).toBeVisible();
 

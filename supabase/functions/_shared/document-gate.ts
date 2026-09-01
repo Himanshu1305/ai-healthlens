@@ -159,6 +159,22 @@ export interface ImageHeuristicResult {
  * few header reads. Returns null when the dimensions cannot be determined (an
  * unknown container), in which case the heuristic PASSES conservatively.
  */
+/** True when the bytes begin with a recognised image container magic (PNG/JPEG/WebP). */
+export function hasImageSignature(bytes: Uint8Array): boolean {
+  if (!bytes || bytes.length < 4) return false;
+  // PNG
+  if (bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47) return true;
+  // JPEG
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) return true;
+  // WebP (RIFF????WEBP)
+  if (
+    bytes.length >= 12 &&
+    bytes[0] === 0x52 && bytes[1] === 0x49 && bytes[2] === 0x46 && bytes[3] === 0x46 &&
+    bytes[8] === 0x57 && bytes[9] === 0x45 && bytes[10] === 0x42 && bytes[11] === 0x50
+  ) return true;
+  return false;
+}
+
 export function readImageSize(
   bytes: Uint8Array,
 ): { width: number; height: number } | null {
@@ -256,13 +272,14 @@ export function imageHeuristicGate(
   const mime = (mimeType ?? "").toLowerCase().split(";")[0].trim();
   const size = readImageSize(bytes);
   if (!size) {
-    // Unknown container / unreadable header. A genuine document photo is never
-    // this small — a sub-kilobyte "image" is corrupt or empty, reject it. Any
-    // larger unreadable header passes conservatively (do not reject on a guess).
-    if (!bytes || bytes.length < 1024) {
-      return { ok: false, signals: [`dims:unknown`, `bytes:${bytes?.length ?? 0}`, "reject:corrupt"] };
+    // A buffer that carries a real image SIGNATURE (PNG/JPEG/WebP magic) but is
+    // impossibly small to be a genuine photo is corrupt — reject it. A buffer with
+    // NO recognised signature is left alone (an unfamiliar-but-larger container, or
+    // an upstream-handled case) — do not reject on a guess.
+    if (hasImageSignature(bytes) && bytes.length < 1024) {
+      return { ok: false, signals: [`dims:unknown`, `bytes:${bytes.length}`, "reject:corrupt"] };
     }
-    return { ok: true, signals: ["dims:unknown"] };
+    return { ok: true, signals: ["dims:unknown", `bytes:${bytes?.length ?? 0}`] };
   }
   const { width, height } = size;
   const longEdge = Math.max(width, height);

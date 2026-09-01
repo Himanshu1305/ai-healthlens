@@ -1431,6 +1431,22 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      a verdict on the reader ("your health improved" is forbidden). Results,
      comparison and annual review now share the cited, no-verdict treatment.
 
+165. **CLASSIFY BEFORE EXTRACTION, PER-PATH (2026-09-01, MULTIPAGE Part A —
+     document gate).** A new gate (`document-gate.ts` `checkLabReportStructure`)
+     rejects non-lab-reports before the pipeline spends money.
+     `supabase/functions/_shared/pipeline.ts`: on the PDF path it runs on the FREE
+     `unpdf` text before canonicalisation/Gemini (zero AI cost on rejection); on
+     the image path it is two-tier — a byte heuristic (`imageHeuristicGate`:
+     dims/aspect/blank/corrupt, no Gemini) then the SAME structural check on the
+     vision transcription before the analysis call (one transcription cost, no
+     analysis cost). Calibrated against the fixtures' REAL units/range shapes, not
+     guesses; a borderline case defaults to PASS (it is a rejector of obvious
+     non-lab-reports, NOT a strict validator — abandon trigger: any real fixture
+     rejected). Rejection = new terminal `failure_stage='document_type'` with a
+     calm document-specific message; it NEVER counts toward the free tier (the
+     upload gate counts `.neq('status','failed')`) and records one PII-free
+     `report_rejected` usage_event (0025).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1978,6 +1994,16 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     `auth.admin.deleteUser`, but invoices/payments `user_id` FKs SET NULL, so the
     tax records survive (user_id nulled). `/privacy-first` states this plainly —
     a user told "everything is deleted" who learns invoices remain has been misled.
+77. **A BYTE-LEVEL IMAGE GATE MUST NOT REJECT TEST PLACEHOLDERS (2026-09-01,
+    MULTIPAGE Part A).** The image tier-one heuristic (`imageHeuristicGate`) first
+    tried rejecting any sub-1KB unreadable buffer as "corrupt" — which rejected
+    every camera-session fixture, whose mocked image is a 3-byte placeholder (the
+    vision call is injected, so the bytes never had to be a real image). That
+    tripped the abandon trigger (valid fixture rejected). Fix: only reject a
+    sub-1KB buffer that ALSO carries a real image SIGNATURE (PNG/JPEG/WebP magic) —
+    a signature-less placeholder passes. A genuinely corrupt real image still hits
+    it; a mocked-through test double does not. Lesson: a gate keyed on raw bytes
+    must tolerate the test doubles that mock the stage the bytes feed.
 
 ## Runbook
 

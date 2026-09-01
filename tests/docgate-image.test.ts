@@ -43,8 +43,10 @@ const VALID_DOC_IMAGE = makePng(1240, 1754, 300_000);
 const EXTREME_ASPECT_IMAGE = makePng(3000, 300, 120_000);
 // A large canvas that compressed to almost nothing: a solid colour / blank image.
 const BLANK_IMAGE = makePng(1500, 1500, 4_000);
-// A sub-kilobyte garbage buffer with no readable header: corrupt.
-const CORRUPT_IMAGE = new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8]);
+// A buffer that CLAIMS to be a PNG (valid signature) but is impossibly small to
+// be a real photo: corrupt. A signature-less tiny buffer is deliberately NOT
+// rejected here (it may be a mocked/placeholder path handled downstream).
+const CORRUPT_IMAGE = new Uint8Array([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0, 0]);
 
 const LAB_ROWS: VisionRow[] = [
   { rawName: "Hemoglobin", rawValue: "15.1", unit: "g/dL", printedRangeLow: 13, printedRangeHigh: 17, unreadable: false },

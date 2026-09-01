@@ -1111,6 +1111,141 @@ function dedupeMatches(matches) {
   });
 }
 
+// supabase/functions/_shared/document-gate.ts
+var SLASH_UNIT_RE = /(mg\/dl|mg\/l|g\/dl|gm\/dl|µg\/dl|ug\/dl|ng\/ml|ng\/dl|pg\/ml|µg\/l|ug\/l|mmol\/l|µmol\/l|umol\/l|miu\/ml|µiu\/ml|uiu\/ml|miu\/l|iu\/l|u\/l|meq\/l|ml\/min|cells\/µl|cells\/ul|million\/µl|million\/ul|lakh[s]?\/µl|lakh[s]?\/ul|\/µl|\/ul|\/hpf|\/cumm|\/cmm)/gi;
+var BARE_UNIT_RE = /(\bfl\b|\bpg\b|\bfemtoliters?\b|%)/gi;
+var RANGE_DASH_RE = /\d+(?:\.\d+)?\s*[-–—]\s*\d+(?:\.\d+)?/g;
+var RANGE_TO_RE = /\d+(?:\.\d+)?\s+to\s+\d+(?:\.\d+)?/gi;
+var RANGE_THRESHOLD_RE = /[<>≤≥]\s*\d+(?:\.\d+)?/g;
+var RANGE_KEYWORD_RE = /(reference\s*range|reference\s*interval|ref\.?\s*range|normal\s*range|bio\.?\s*ref\.?\s*interval|reference\s*value|normal\s*:|reference\s*:)/gi;
+var LAB_VOCAB_RE = /(h[ae]moglobin|h[ae]matocrit|leucocyte|leukocyte|erythrocyte|platelet|cholesterol|triglyceride|glucose|creatinine|bilirubin|albumin|globulin|thyroid|\bt[s]?h\b|\bhba1c\b|\bwbc\b|\brbc\b|\bmcv\b|\bmch\b|\bldl\b|\bhdl\b|serum|plasma|specimen|\bcbc\b|complete blood count|lipid profile|differential count|\bresult\b|\bunits?\b|\bflag\b)/gi;
+function countMatches(text, re) {
+  const m = text.match(re);
+  return m ? m.length : 0;
+}
+var NUMERIC_TOKEN_RE = /^[<>≤≥]?\d[\d.,:%/–—-]*$/;
+function checkLabReportStructure(rawText) {
+  const text = (rawText ?? "").trim();
+  const tokens = text.length ? text.split(/\s+/) : [];
+  if (text.length < 12 || tokens.length < 5) {
+    return {
+      isLabReport: false,
+      confidence: "high",
+      signals: [`empty:len=${text.length},tokens=${tokens.length}`]
+    };
+  }
+  const lower = text.toLowerCase();
+  const unitCount = countMatches(lower, SLASH_UNIT_RE) + countMatches(lower, BARE_UNIT_RE);
+  const rangeCount = countMatches(text, RANGE_DASH_RE) + countMatches(text, RANGE_TO_RE) + countMatches(text, RANGE_THRESHOLD_RE) + countMatches(lower, RANGE_KEYWORD_RE);
+  const vocabCount = countMatches(lower, LAB_VOCAB_RE);
+  const numericTokens = tokens.filter((t) => NUMERIC_TOKEN_RE.test(t)).length;
+  const numericDensity = numericTokens / tokens.length;
+  const signals = [
+    `units:${unitCount}`,
+    `ranges:${rangeCount}`,
+    `labVocab:${vocabCount}`,
+    `numericDensity:${numericDensity.toFixed(2)}`,
+    `tokens:${tokens.length}`
+  ];
+  const strong = unitCount >= 2 && rangeCount >= 1 || unitCount >= 3 || rangeCount >= 3 && numericDensity >= 0.18;
+  if (strong) {
+    return { isLabReport: true, confidence: "high", signals };
+  }
+  const weak = unitCount >= 2 || unitCount >= 1 && rangeCount >= 1 || unitCount >= 1 && numericDensity >= 0.15 || rangeCount >= 2 && numericDensity >= 0.15 && vocabCount >= 1;
+  if (weak) {
+    return { isLabReport: true, confidence: "low", signals };
+  }
+  return { isLabReport: false, confidence: "high", signals };
+}
+function hasImageSignature(bytes) {
+  if (!bytes || bytes.length < 4) return false;
+  if (bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71) return true;
+  if (bytes[0] === 255 && bytes[1] === 216) return true;
+  if (bytes.length >= 12 && bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70 && bytes[8] === 87 && bytes[9] === 69 && bytes[10] === 66 && bytes[11] === 80) return true;
+  return false;
+}
+function readImageSize(bytes) {
+  if (!bytes || bytes.length < 24) return null;
+  if (bytes[0] === 137 && bytes[1] === 80 && bytes[2] === 78 && bytes[3] === 71) {
+    const width = bytes[16] << 24 | bytes[17] << 16 | bytes[18] << 8 | bytes[19];
+    const height = bytes[20] << 24 | bytes[21] << 16 | bytes[22] << 8 | bytes[23];
+    if (width > 0 && height > 0) return { width: width >>> 0, height: height >>> 0 };
+    return null;
+  }
+  if (bytes[0] === 255 && bytes[1] === 216) {
+    let i = 2;
+    while (i + 9 < bytes.length) {
+      if (bytes[i] !== 255) {
+        i++;
+        continue;
+      }
+      const marker = bytes[i + 1];
+      if (marker >= 192 && marker <= 207 && marker !== 196 && marker !== 200 && marker !== 204) {
+        const height = bytes[i + 5] << 8 | bytes[i + 6];
+        const width = bytes[i + 7] << 8 | bytes[i + 8];
+        if (width > 0 && height > 0) return { width, height };
+        return null;
+      }
+      const len = bytes[i + 2] << 8 | bytes[i + 3];
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+    return null;
+  }
+  if (bytes[0] === 82 && bytes[1] === 73 && bytes[2] === 70 && bytes[3] === 70 && bytes[8] === 87 && bytes[9] === 69 && bytes[10] === 66 && bytes[11] === 80) {
+    const fourcc = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
+    if (fourcc === "VP8X" && bytes.length >= 30) {
+      const width = 1 + (bytes[24] | bytes[25] << 8 | bytes[26] << 16);
+      const height = 1 + (bytes[27] | bytes[28] << 8 | bytes[29] << 16);
+      return { width, height };
+    }
+    if (fourcc === "VP8 " && bytes.length >= 30) {
+      const width = (bytes[27] << 8 | bytes[26]) & 16383;
+      const height = (bytes[29] << 8 | bytes[28]) & 16383;
+      if (width > 0 && height > 0) return { width, height };
+    }
+    return null;
+  }
+  return null;
+}
+function imageHeuristicGate(bytes, mimeType) {
+  const mime = (mimeType ?? "").toLowerCase().split(";")[0].trim();
+  const size = readImageSize(bytes);
+  if (!size) {
+    if (hasImageSignature(bytes) && bytes.length < 1024) {
+      return { ok: false, signals: [`dims:unknown`, `bytes:${bytes.length}`, "reject:corrupt"] };
+    }
+    return { ok: true, signals: ["dims:unknown", `bytes:${bytes?.length ?? 0}`] };
+  }
+  const { width, height } = size;
+  const longEdge = Math.max(width, height);
+  const shortEdge = Math.max(1, Math.min(width, height));
+  const aspect = longEdge / shortEdge;
+  const pixels = width * height;
+  const bpp = pixels > 0 ? bytes.length / pixels : 0;
+  const signals = [
+    `mime:${mime || "?"}`,
+    `dims:${width}x${height}`,
+    `aspect:${aspect.toFixed(2)}`,
+    `bpp:${bpp.toFixed(3)}`
+  ];
+  if (aspect > 5) {
+    return { ok: false, signals: [...signals, "reject:aspect"] };
+  }
+  if (longEdge < 200) {
+    return { ok: false, signals: [...signals, "reject:tiny"] };
+  }
+  if (pixels > 2e5 && bpp < 0.02) {
+    return { ok: false, signals: [...signals, "reject:blank"] };
+  }
+  return { ok: true, signals };
+}
+
+// lib/pdf/metering.ts
+function periodMonth(d = /* @__PURE__ */ new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+}
+
 // supabase/functions/_shared/pii-strip.ts
 var REPORT_TYPES = /* @__PURE__ */ new Set([
   "blood",
@@ -2110,14 +2245,89 @@ var COMBINATION_RULES = [
   }
 ];
 
+// lib/questions/actionable.ts
+var fmt2 = (v, u) => `${v} ${u}`.trim();
+var ageClause = (c) => c.hasAge ? "at my age, " : "";
+var RULES = [
+  {
+    canonical: "LDL Cholesterol",
+    direction: "high",
+    build: (c) => `My LDL cholesterol is ${fmt2(c.value, c.unit)}, above range \u2014 ${ageClause(c)}does this add to my heart risk, and would you recommend changes to diet or exercise, or is treatment worth discussing? [ACC/AHA]`
+  },
+  {
+    canonical: "HDL Cholesterol",
+    direction: "low",
+    build: (c) => `My HDL \u2014 the "good" cholesterol \u2014 is ${fmt2(c.value, c.unit)}, below the healthy level${c.sexNoun ? ` (which differs for men and women [NCEP ATP III])` : ""}. What can I do to raise it: diet, exercise, or would you consider treatment?`
+  },
+  {
+    canonical: "Triglycerides",
+    direction: "high",
+    build: (c) => `My triglycerides are ${fmt2(c.value, c.unit)}, above range \u2014 what would help bring them down: diet, exercise, or is it worth treating?`
+  },
+  {
+    canonical: "Total Cholesterol",
+    direction: "high",
+    build: (c) => `My total cholesterol is ${fmt2(c.value, c.unit)}, above range \u2014 ${ageClause(c)}would you recommend diet and exercise changes first, or is this something to treat?`
+  },
+  {
+    canonical: "Calcium",
+    direction: "low",
+    build: (c) => `My calcium is ${fmt2(c.value, c.unit)}, below range \u2014 would you recommend supplements or more sunlight, or should we look for a cause first?`
+  },
+  {
+    canonical: "Vitamin D (25-OH)",
+    direction: "low",
+    build: (c) => `My vitamin D is ${fmt2(c.value, c.unit)}, low \u2014 would supplements or more sun help, and when would you recheck it?`
+  },
+  {
+    // WHO sets sex-specific low-haemoglobin thresholds, so naming the sex is
+    // genuinely clinically relevant here — but the question still asks WHAT TO DO,
+    // never "how do you read mine", and never names a condition (S5).
+    canonical: "Hemoglobin",
+    direction: "low",
+    build: (c) => c.sexNoun ? `My hemoglobin is ${fmt2(c.value, c.unit)}, below the healthy range for a ${c.sexNoun} [WHO] \u2014 could this be iron- or diet-related, and what would you recommend to find the cause?` : `My hemoglobin is ${fmt2(c.value, c.unit)}, below range \u2014 could this be iron- or diet-related, and what would you recommend to find the cause? [WHO]`
+  },
+  {
+    canonical: "Ferritin",
+    direction: "low",
+    build: (c) => `My ferritin is ${fmt2(c.value, c.unit)}, low \u2014 is my iron low, and would you recommend diet changes, supplements, or further tests?`
+  },
+  {
+    canonical: "TSH",
+    direction: "high",
+    build: (c) => `My TSH is ${fmt2(c.value, c.unit)}, above range \u2014 does this need treatment or just monitoring, and would you retest to confirm?`
+  },
+  {
+    canonical: "Vitamin B12",
+    direction: "low",
+    build: (c) => `My vitamin B12 is ${fmt2(c.value, c.unit)}, low \u2014 would diet changes or supplements help, and would you check the cause?`
+  },
+  {
+    canonical: "Fasting Glucose",
+    direction: "high",
+    build: (c) => `My fasting glucose is ${fmt2(c.value, c.unit)}, above range \u2014 ${ageClause(c)}would you recommend lifestyle changes or further testing to check for diabetes?`
+  }
+];
+function directionOf(flag) {
+  if (flag === "low" || flag === "critical_low" || flag === "borderline_low") return "low";
+  if (flag === "high" || flag === "critical_high" || flag === "borderline_high") return "high";
+  return null;
+}
+function buildActionableQuestion(param, ctx) {
+  const dir = directionOf(param.flag);
+  if (!dir) return null;
+  const rule = RULES.find((r) => r.canonical === param.canonical && r.direction === dir);
+  if (!rule) return null;
+  return rule.build({ value: param.value, unit: param.unit, sexNoun: ctx.sexNoun, hasAge: ctx.hasAge });
+}
+function buildHba1cQuestion(param) {
+  if (param.canonical !== "HbA1c") return null;
+  if (!directionOf(param.flag)) return null;
+  return `My HbA1c is ${fmt2(param.value, param.unit)} \u2014 if I have not been diagnosed with diabetes, is this high enough to warrant a confirmatory test; and if I have, is it on target for someone like me? What would you recommend? [ADA; RSSDI]`;
+}
+
 // lib/questions/generate.ts
 var DEFAULT_MAX = 6;
-var SEX_SPECIFIC_RANGE = [
-  { canonical: "Hemoglobin", body: "WHO" },
-  // WHO anaemia thresholds differ by sex
-  { canonical: "HDL Cholesterol", body: "NCEP ATP III" }
-  // sex-specific HDL cut-points
-];
 function sexNoun(sex) {
   const s = sex.trim().toLowerCase();
   if (s === "male") return "man";
@@ -2151,9 +2361,6 @@ function severity(flag) {
   if (flag.startsWith("borderline")) return 2;
   return 3;
 }
-function fmt2(value, unit) {
-  return `${value} ${unit}`.trim();
-}
 function generateReportQuestions(params, opts = {}) {
   const max = opts.max ?? DEFAULT_MAX;
   const byName = new Map(params.map((p) => [p.canonical, p]));
@@ -2173,14 +2380,18 @@ function generateReportQuestions(params, opts = {}) {
     }
   }
   const sex = (opts.sex ?? "").trim();
-  if (sex) {
-    for (const p of flagged) {
-      const entry = SEX_SPECIFIC_RANGE.find((e) => e.canonical === p.canonical);
-      if (!entry) continue;
-      aboutThis.push(
-        `My ${p.canonical} is ${fmt2(p.value, p.unit)}. The usual range for this test differs between men and women \u2014 how do you read mine for a ${sexNoun(sex)} [${entry.body}]?`
-      );
+  const actionCtx = {
+    sexNoun: sex ? sexNoun(sex) : null,
+    hasAge: !!(opts.ageBand ?? "").trim()
+  };
+  for (const p of flagged) {
+    const hba1c = buildHba1cQuestion(p);
+    if (hba1c) {
+      whatNext.push(hba1c);
+      continue;
     }
+    const q = buildActionableQuestion(p, actionCtx);
+    if (q) whatNext.push(q);
   }
   if (flagged.length > 0) {
     whatNext.push(
@@ -2534,7 +2745,7 @@ async function hasLongitudinalConsent(supabase, userId) {
   const { data } = await supabase.from("user_consents").select("granted").eq("user_id", userId).in("consent_version_id", ids).eq("granted", true).limit(1);
   return !!(data && data.length);
 }
-function periodMonth() {
+function periodMonth2() {
   const d = /* @__PURE__ */ new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
 }
@@ -2586,7 +2797,7 @@ async function storeResults(supabase, params, deps = {}) {
         user_id: ownerId,
         kind: "report_analysis",
         report_id: reportId,
-        period_month: deps.periodMonth ?? periodMonth()
+        period_month: deps.periodMonth ?? periodMonth2()
       });
     }
   }
@@ -2668,6 +2879,15 @@ var MAX_IMAGE_BYTES = 10 * 1024 * 1024;
 
 // supabase/functions/_shared/pipeline.ts
 var IMAGE_MIME = /* @__PURE__ */ new Set(["image/jpeg", "image/png", "image/webp"]);
+var DocumentGateRejection = class extends Error {
+  constructor(gate, kind, tier) {
+    super("document_gate_rejected");
+    this.gate = gate;
+    this.kind = kind;
+    this.tier = tier;
+    this.name = "DocumentGateRejection";
+  }
+};
 function classifyInput(mimeType, filename) {
   const mt = (mimeType ?? "").toLowerCase().split(";")[0].trim();
   const name = (filename ?? "").toLowerCase();
@@ -2700,6 +2920,19 @@ function visionRowsToCandidates(rows) {
     });
   });
   return out;
+}
+function visionExtractionToText(extraction) {
+  const lines = [];
+  if (extraction.labName) lines.push(extraction.labName);
+  for (const row of extraction.rows) {
+    const low = row.printedRangeLow;
+    const high = row.printedRangeHigh;
+    const range = low != null && high != null ? `${low} - ${high}` : low != null ? `> ${low}` : high != null ? `< ${high}` : "";
+    lines.push(
+      [row.rawName, row.rawValue, row.unit ?? "", range].filter(Boolean).join(" ")
+    );
+  }
+  return lines.join("\n");
 }
 function defaultGetSupabase() {
   const url = process.env.SUPABASE_URL;
@@ -2802,6 +3035,25 @@ async function runEdgePipeline(reportId, deps = {}) {
       console.error(`[edge] intake delete failed report=${reportId}: ${err?.message}`);
     }
   };
+  let intakePath = null;
+  const failDocumentType = async () => {
+    await supabase.from("reports").update({ status: "failed", failure_stage: "document_type" }).eq("id", reportId);
+    await supabase.from("usage_events").delete().eq("report_id", reportId);
+    try {
+      await supabase.from("usage_events").insert({
+        user_id: r.owner_id,
+        kind: "report_rejected",
+        report_id: reportId,
+        period_month: periodMonth()
+      });
+    } catch (err) {
+      console.error(
+        `[edge] rejection meter failed report=${reportId}: ${err?.message}`
+      );
+    }
+    if (intakePath) await deleteIntake(intakePath);
+    return { ok: false, status: "failed", failure_stage: "document_type" };
+  };
   try {
     await setStatus("ocr");
     let rows;
@@ -2814,12 +3066,17 @@ async function runEdgePipeline(reportId, deps = {}) {
     let visionUsage;
     try {
       const file = await download(supabase, r);
+      intakePath = file.path;
       const kind = classifyInput(file.mimeType, file.filename);
       if (kind === "pdf") {
         inputKind = "pdf";
         const extracted = await doExtractPdf(file.buffer);
         if (!extracted.rawText || extracted.rawText.trim().length === 0) {
           throw new Error(`no_text_extracted:${reportId}`);
+        }
+        const gate = checkLabReportStructure(extracted.rawText);
+        if (!gate.isLabReport) {
+          throw new DocumentGateRejection(gate, "pdf", "structure");
         }
         reportDate = extractReportDate(extracted.rawText);
         labName = extractLabName(extracted.rawText);
@@ -2835,8 +3092,20 @@ async function runEdgePipeline(reportId, deps = {}) {
         if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
           throw new Error(`image_too_large:${file.buffer.byteLength}`);
         }
+        const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
+        if (!heuristic.ok) {
+          throw new DocumentGateRejection(
+            { signals: heuristic.signals },
+            "image",
+            "image_heuristic"
+          );
+        }
         const extraction = await doVision(file.buffer, file.mimeType);
         await deleteIntake(file.path);
+        const visionGate = checkLabReportStructure(visionExtractionToText(extraction));
+        if (!visionGate.isLabReport) {
+          throw new DocumentGateRejection(visionGate, "image", "structure");
+        }
         reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
         labName = sanitizeLabName(extraction.labName);
         patientName = extraction.patientName;
@@ -2849,6 +3118,12 @@ async function runEdgePipeline(reportId, deps = {}) {
         throw new Error(`unsupported_input:${file.mimeType || file.filename}`);
       }
     } catch (err) {
+      if (err instanceof DocumentGateRejection) {
+        console.error(
+          `[edge] document rejected report=${reportId} kind=${err.kind} tier=${err.tier}: ${err.gate.signals.join(",")}`
+        );
+        return await failDocumentType();
+      }
       console.error(`[edge] ocr failed report=${reportId}: ${err?.message}`);
       return await fail("ocr");
     }
@@ -2944,10 +3219,12 @@ async function handleRequest(req, deps = {}) {
   return jsonResponse(result, 200);
 }
 export {
+  DocumentGateRejection,
   classifyInput,
   derivePanelSummary,
   handleRequest,
   keepQualityMatch,
   runEdgePipeline,
+  visionExtractionToText,
   visionRowsToCandidates
 };
