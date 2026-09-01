@@ -67,8 +67,10 @@ test.describe("Phase 5 consents at signup", () => {
       await expect(longitudinal).not.toBeChecked();
       await expect(email).not.toBeChecked();
 
-      // Cannot continue without analysis → an honest required error.
-      await page.getByTestId("consent-continue").click();
+      // Cannot continue without analysis → an honest required error. The button is
+      // aria-disabled until analysis is ticked (which Playwright treats as
+      // disabled), so force the click to prove the client-side guard fires.
+      await page.getByTestId("consent-continue").click({ force: true });
       await expect(page.getByTestId("consent-error")).toBeVisible();
       await expect(page).toHaveURL(/\/consent/);
 

@@ -80,16 +80,19 @@ for (const vp of [
       await expect(page).toHaveURL(/\/dashboard/);
       await expect(page.getByTestId("dashboard-timeline")).toBeVisible();
 
-      // Reload → the nav link is still reachable.
+      // Reload → the nav link is still reachable, and navigating via it closes the
+      // menu (so the full-screen mobile panel doesn't cover the report cards).
       await page.reload();
       if (vp.mobile) {
         await page.getByTestId("nav-hamburger").click();
         await expect(page.getByTestId("mobile-nav-dashboard")).toBeVisible();
-        await page.getByTestId("nav-hamburger").click().catch(() => {});
+        await page.getByTestId("mobile-nav-dashboard").click(); // navigates + closes the panel
       } else {
         await page.getByTestId("nav-account").click();
         await expect(page.getByTestId("nav-dashboard")).toBeVisible();
+        await page.getByTestId("nav-dashboard").click();
       }
+      await expect(page).toHaveURL(/\/dashboard/);
 
       // I: open a report by clicking its card → a back-link to the list is visible.
       await page.getByTestId("report-card").first().click();

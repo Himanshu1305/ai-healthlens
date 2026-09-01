@@ -23,10 +23,11 @@ async function makeFreeUser(admin: SupabaseClient) {
 
 async function addReport(admin: SupabaseClient, uid: string, status: string) {
   const rid = crypto.randomUUID();
-  await admin.from("reports").insert({
+  const { error } = await admin.from("reports").insert({
     id: rid, owner_id: uid, report_type: "blood", status,
-    report_date: "2026-06-01", lab_name: "MedPlus",
+    ...(status === "complete" ? { report_date: "2026-06-01", lab_name: "MedPlus" } : {}),
   });
+  if (error) throw error;
   return rid;
 }
 
@@ -63,8 +64,9 @@ test.describe("Phase 6 upload journey — processing state + 402 gate", () => {
 
     const u = await makeFreeUser(admin);
     uids.push(u.uid);
-    const rid = await addReport(admin, u.uid, "queued");
     await signIn(page, u.email);
+    // Seed the queued report AFTER sign-in — the exact state right after an upload.
+    const rid = await addReport(admin, u.uid, "queued");
 
     // The post-upload redirect (?processing=true) → the processing screen, NEVER
     // the "We couldn't load this report" error.

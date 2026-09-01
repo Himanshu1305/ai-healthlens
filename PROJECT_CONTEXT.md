@@ -1403,6 +1403,34 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      confirmation; every change and every view is audit-logged. Only free↔pro on
      non-subscription accounts; unlimited/admin/subscription-managed are untouched.
 
+162. **INVOICE ATTRIBUTION = THE SESSION SATISFIES IT, NOT THE NOTES (2026-09-01,
+     FIXES4 — finding A).** A Razorpay per-charge order/payment carries NO notes,
+     so `notes.userId`/buyer are empty on the verify order-branch and the reconcile
+     webhook — which orphaned the invoice. The verify route now resolves the paying
+     user from the REQUEST SESSION (the checkout callback fetch carries their
+     cookies) and sources buyer name + place of supply from the profile; the webhook
+     enriches attribution from `profiles.subscription_id`. buyer_name is NEVER put in
+     Razorpay notes (a name must not travel to a third party). It WAS a subscription;
+     the invoice merely recorded the per-charge order_id.
+
+163. **CONSENT AT SIGNUP + WELCOME BOTH FAILED FOR THE SAME REASON (2026-09-01,
+     FIXES4 — findings C, G).** Both were gated on `!profileExists`, but the auth
+     callback WAITS for the profiles trigger, so `profileExists` is already true for
+     a new user — the welcome was skipped and the consent screen never showed. The
+     fix routes on the REAL signal (an append-only welcome marker; whether the
+     onboarding consent was actually recorded — `hasCompletedOnboardingConsent`),
+     never the profile-exists proxy. Consents stay affirmative (S3); newsletter +
+     reminders default on (S4, column default only — existing rows untouched).
+
+164. **ONE PATTERN TREATMENT ACROSS THREE SURFACES (2026-09-01, FIXES4 — findings
+     M, N, O).** Questions ask WHAT TO DO in the patient's voice (never "how do you
+     read mine"), using age/sex only where citable; HbA1c shows both diabetic and
+     non-diabetic thresholds (ADA + RSSDI) and the question never decides which the
+     reader is. The annual review applies the FIXES3 pattern layer to CHANGE —
+     grouped by cited COMBINATION_RULE relations, ValueLine for movement, and NEVER
+     a verdict on the reader ("your health improved" is forbidden). Results,
+     comparison and annual review now share the cited, no-verdict treatment.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -1933,6 +1961,23 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     EXECUTE granted to service_role only) joins profiles + auth.users + a report
     COUNT and returns ONLY operational fields — never a health value. Applied live
     via `scripts/apply-sql.ts`; the Edge Function pipeline was not touched.
+74. **RAZORPAY SUBSCRIPTION NOTES DON'T REACH THE PER-CHARGE ENTITIES (2026-09-01,
+    FIXES4).** Notes set on `createSubscription` live on the SUBSCRIPTION entity —
+    they are NOT copied to the per-charge payment/order. So the verify order-branch
+    and `payment.captured`/`order.paid` webhooks read empty notes. Resolve
+    attribution from the request session (verify) or `profiles.subscription_id`
+    (webhook); never assume the charge carries the checkout notes.
+75. **THE BANNED-QUESTION LIST FORBIDS 'anaemia' AND 'what would you suggest'
+    (2026-09-01, FIXES4).** The question guards (fixes3-questions) ban condition
+    nouns (anaemia/anemia/cancer) AND the phrase "what would you suggest" and any
+    dose ("500 mg"). Actionable questions must say "would you recommend"/"what can I
+    do", never name a condition, and cite bodies without a diagnosis. `mg\b` also
+    matches a concentration unit ("mg/dL") — scope dose checks with a lookahead.
+76. **INVOICES/PAYMENTS ARE ON DELETE SET NULL — RETAINED, NOT CASCADED
+    (2026-09-01, FIXES4).** Account deletion cascades all personal data via
+    `auth.admin.deleteUser`, but invoices/payments `user_id` FKs SET NULL, so the
+    tax records survive (user_id nulled). `/privacy-first` states this plainly —
+    a user told "everything is deleted" who learns invoices remain has been misled.
 
 ## Runbook
 
