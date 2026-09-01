@@ -1,7 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { brand } from "@/lib/brand";
 import { send } from "@/lib/email/send";
-import * as welcome from "@/lib/email/templates/welcome";
 import * as analysisReady from "@/lib/email/templates/analysis-ready";
 import * as reportSaved from "@/lib/email/templates/report-saved";
 import * as retestReminder from "@/lib/email/templates/retest-reminder";
@@ -12,8 +11,10 @@ type Renderer = (data: Record<string, unknown>) => { subject: string; html: stri
 
 const asRenderer = (fn: unknown) => fn as Renderer;
 
+// NOTE: `welcome` is intentionally NOT here — it is sent DIRECTLY from
+// app/auth/callback (render + send() in-process), never via a self-HTTP-POST.
+// Keeping it out of this dispatch table preserves the I5 one-live-caller rule.
 const TEMPLATES: Record<string, Renderer> = {
-  welcome: asRenderer(welcome.render),
   "analysis-ready": asRenderer(analysisReady.render),
   "report-saved": asRenderer(reportSaved.render),
   "retest-reminder": asRenderer(retestReminder.render),

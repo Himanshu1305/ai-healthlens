@@ -6,6 +6,9 @@ import { decideCallbackRedirect } from "@/lib/auth/callback";
 import { stampAuthFlag, stampPlanFlag } from "@/lib/auth/auth-cookie-server";
 import { getUserPlan } from "@/lib/plans/current";
 import { hasCompletedOnboardingConsent } from "@/lib/consent/write";
+import { render as renderWelcome } from "@/lib/email/templates/welcome";
+import { send } from "@/lib/email/send";
+import { brand } from "@/lib/brand";
 
 async function profileExistsFor(
   supabase: SupabaseClient,
@@ -19,24 +22,26 @@ async function profileExistsFor(
   return !!data;
 }
 
-/** Fire-and-forget welcome email (do not await in the redirect path). */
-function fireWelcomeEmail(origin: string, to: string, name: string | null) {
-  const secret = process.env.INTERNAL_API_SECRET;
-  if (!secret || !to) return;
-  void fetch(`${origin}/api/email/send`, {
-    method: "POST",
-    headers: {
-      "content-type": "application/json",
-      "x-internal-secret": secret,
-    },
-    body: JSON.stringify({
-      template: "welcome",
-      to,
-      data: { name, appUrl: origin },
-    }),
-  }).catch(() => {
-    /* email is best-effort; never block auth */
-  });
+/**
+ * Send the welcome email DIRECTLY — no self-HTTP-POST to /api/email/send.
+ *
+ * The old path fired a `fetch(${origin}/api/email/send)` from inside the Worker
+ * and swallowed every error in an empty `.catch()`. On Cloudflare Workers a
+ * loopback subrequest to the Worker's own hostname can fail outright, and a
+ * missing INTERNAL_API_SECRET made it return before sending — either way, no
+ * email and no log. That is why the welcome email survived two sessions unfixed
+ * (INVOICE 0.5 / 3.2). Now we render + send() in-process and RETURN the outcome
+ * so the caller records the at-most-once marker only on success (a failure logs
+ * loudly and retries on the next sign-in). send() never throws (I4).
+ */
+async function sendWelcomeEmail(
+  origin: string,
+  to: string,
+  name: string | null,
+): Promise<boolean> {
+  const { subject, html } = renderWelcome({ brand: brand.name, appUrl: origin, name, email: to });
+  const result = await send({ to, subject, html, template: "welcome" });
+  return result.success;
 }
 
 export async function GET(request: NextRequest) {
@@ -124,12 +129,12 @@ export async function GET(request: NextRequest) {
     confirmationContext,
   });
 
-  // Welcome email (finding C). It NEVER arrived because it was gated on
-  // `!profileExists` — but the retry above WAITS for the profile trigger, so for
-  // a new user profileExists is already true and the welcome was skipped. Send it
-  // once per user instead, guarded on an append-only audit_log marker so a second
-  // confirmation/login can never re-send. Recorded before firing (at-most-once —
-  // a best-effort welcome must never be sent twice).
+  // Welcome email (finding C). Guarded on an append-only audit_log marker so a
+  // second confirmation/login can never re-send. The marker is recorded ONLY
+  // AFTER a successful send: the previous fire-and-forget path recorded it
+  // BEFORE firing, so the one swallowed failure permanently blocked a retry and
+  // the email never arrived. Now a failure logs loudly and leaves no marker, so
+  // the next sign-in tries again. A duplicate welcome is far better than none.
   if (exchangeOk && userId && userEmail) {
     const { data: already } = await supabase
       .from("audit_log")
@@ -138,13 +143,19 @@ export async function GET(request: NextRequest) {
       .eq("action", "welcome_email")
       .limit(1);
     if (!already || already.length === 0) {
-      await supabase.from("audit_log").insert({
-        user_id: userId,
-        action: "welcome_email",
-        table_name: "profiles",
-        target_id: userId,
-      });
-      fireWelcomeEmail(origin, userEmail, userName);
+      const sent = await sendWelcomeEmail(origin, userEmail, userName);
+      if (sent) {
+        await supabase.from("audit_log").insert({
+          user_id: userId,
+          action: "welcome_email",
+          table_name: "profiles",
+          target_id: userId,
+        });
+        console.log(`[auth/callback] welcome email sent user=${userId}`);
+      } else {
+        // No marker → the next sign-in retries. Loud so `wrangler tail` shows it.
+        console.error(`[auth/callback] welcome email FAILED user=${userId} — will retry on next sign-in`);
+      }
     }
   }
 
