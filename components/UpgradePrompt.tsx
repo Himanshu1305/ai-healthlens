@@ -30,21 +30,23 @@ export function UpgradePrompt({
     <div
       data-testid="upgrade-prompt"
       className={
-        // Finding K: a legible, distinct Pro offer — a botanical-accent border,
-        // a brand-tinted surface and a soft shadow lift it off the page. Calm,
-        // never red (red is reserved for critical medical values).
-        "rounded-xl border border-brand/30 bg-brand/5 text-ink shadow-sm " +
+        // REGRESSIONS finding C: finding K's faint border + tint (a 5% wash on
+        // #faf7f2 paper) was effectively invisible — "faded lines." Give the card
+        // REAL definition against paper: a solid green left rail, a legible brand
+        // border, a brand-tinted surface and a proper shadow. Calm — never the
+        // critical-value alert colour, which is reserved for out-of-range values.
+        "rounded-xl border border-brand/40 border-l-4 border-l-brand bg-brand/10 text-ink shadow-md " +
         (compact ? "p-4" : "p-6")
       }
     >
-      <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand">
+      <p className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-brand-foreground">
         <Lock className="size-3.5" aria-hidden />
         Pro
       </p>
       <h2 className="mb-2 font-serif text-xl font-semibold tracking-tight text-ink">
         {heading}
       </h2>
-      <p className="mb-4 text-sm text-muted">{body}</p>
+      <p className="mb-4 text-sm text-ink/80">{body}</p>
 
       {benefits.length > 0 && (
         <ul className="mb-5 space-y-2">

@@ -32,14 +32,18 @@ describe("FIXES4 P7 (K): Pro blocks are legible and never red", () => {
   it("the upgrade prompt uses the botanical accent, never the critical-red token", () => {
     const classes = (upgradePrompt.match(/className=[^>]*/g) ?? []).join(" ");
     expect(classes).not.toMatch(/status-critical|text-red|bg-red|-red-/);
-    // A brand-accent border + tinted surface + shadow lift it off the page.
-    expect(upgradePrompt).toMatch(/border-brand\/30/);
-    expect(upgradePrompt).toMatch(/bg-brand\/5/);
+    // REGRESSIONS finding C: the finding-K border-brand/30 + bg-brand/5 was
+    // invisible on paper; the card now has a real brand rail, a legible border,
+    // a stronger tint and a proper shadow.
+    expect(classes).toMatch(/border-brand\/40/);
+    expect(classes).toMatch(/bg-brand\/10/);
+    expect(classes).toMatch(/border-l-brand/);
   });
 
-  it("the locked overlay is nearly solid so the offer is not faded", () => {
-    expect(lockedSection).toContain("bg-paper/95");
-    expect(lockedSection).not.toContain("bg-paper/80");
+  it("the locked overlay is fully opaque so the offer is not faded", () => {
+    const classes = (lockedSection.match(/className=[^>]*/g) ?? []).join(" ");
+    expect(classes).toMatch(/rounded-xl bg-paper p-4/);
+    expect(classes).not.toMatch(/bg-paper\/(95|80)/);
   });
 });
 

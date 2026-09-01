@@ -71,10 +71,11 @@ export function LockedSection({
       </div>
 
       {/* Calm unlock overlay — same grid cell, content top-aligned, box grows to
-          fit it (never clipped). Finding K: the overlay was too transparent, so
-          the blurred bars bled through and the Pro offer read as "very faded". It
-          is now nearly solid so the offer is legible (still calm, still not red). */}
-      <div className="col-start-1 row-start-1 flex items-start justify-center rounded-xl bg-paper/95 p-4">
+          fit it (never clipped). REGRESSIONS finding C: finding K left this at
+          bg-paper/95, so the blurred bars still bled through 5% and the offer read
+          as "very faded". Fully opaque now — nothing bleeds through behind the
+          (also-strengthened) UpgradePrompt. Still calm, still not red. */}
+      <div className="col-start-1 row-start-1 flex items-start justify-center rounded-xl bg-paper p-4">
         <UpgradePrompt
           heading={heading}
           body={body}
