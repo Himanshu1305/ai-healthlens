@@ -8,6 +8,7 @@ import {
   ArrowLeft,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { failureKey, failureTitleKey } from "@/lib/results/processing";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -98,24 +99,25 @@ export default async function ResultsPage({
   const t = await getTranslations("results");
 
   if (rep.status === "failed") {
-    // User-safe message derived from the failure stage (no internal errors).
-    const stageKey =
-      rep.failure_stage === "ocr"
-        ? "failedOcr"
-        : rep.failure_stage === "extraction"
-          ? "failedExtraction"
-          : rep.failure_stage === "analysis"
-            ? "failedAnalysis"
-            : "failedBody";
+    // User-safe message derived from the failure stage (no internal errors). A
+    // document-type rejection (MULTIPAGE Part A) gets its own calm title + body —
+    // never the "low-quality photo" wording — since the user did nothing wrong.
+    const isDocType = rep.failure_stage === "document_type";
+    const stageKey = failureKey(rep.failure_stage);
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6">
+      <div
+        className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6"
+        data-testid={isDocType ? "failed-document-type" : "failed-report"}
+      >
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-status-warn/10 text-status-warn">
           <TriangleAlert className="size-6" aria-hidden />
         </span>
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
-          {t("failedTitle")}
+          {t(failureTitleKey(rep.failure_stage))}
         </h1>
-        <p className="mt-2 text-muted">{t(stageKey as "failedBody")}</p>
+        <p className="mt-2 text-muted" data-testid="failed-message">
+          {t(stageKey as "failedBody")}
+        </p>
         <Link
           href="/upload"
           className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"

@@ -10,6 +10,7 @@ import {
   decidePoll,
   statusStageKey,
   failureKey,
+  failureTitleKey,
   TIMEOUT_MS,
   HARD_STOP_MS,
   POLL_INTERVAL_MS,
@@ -100,15 +101,21 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
   }, [reportId, router]);
 
   if (view === "failed") {
+    const isDocType = failureStage === "document_type";
     return (
-      <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6">
+      <div
+        className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6"
+        data-testid={isDocType ? "failed-document-type" : "failed-report"}
+      >
         <span className="mx-auto flex size-12 items-center justify-center rounded-full bg-status-warn/10 text-status-warn">
           <TriangleAlert className="size-6" aria-hidden />
         </span>
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
-          {t("failedTitle")}
+          {t(failureTitleKey(failureStage))}
         </h1>
-        <p className="mt-2 text-muted">{t(failureKey(failureStage))}</p>
+        <p className="mt-2 text-muted" data-testid="failed-message">
+          {t(failureKey(failureStage))}
+        </p>
         <Link
           href="/upload"
           className="mt-6 inline-flex rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"

@@ -26,8 +26,8 @@ import {
 import type { VisionRow } from "@/supabase/functions/_shared/vision-extract";
 
 // --- Minimal image-byte fixtures (valid PNG headers, padded to a byte length) --
-function makePng(width: number, height: number, totalLen = 24): Uint8Array {
-  const buf = new Uint8Array(Math.max(24, totalLen));
+function makePng(width: number, height: number, totalLen = 24): Uint8Array<ArrayBuffer> {
+  const buf = new Uint8Array(new ArrayBuffer(Math.max(24, totalLen)));
   buf.set([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a], 0); // PNG signature
   // width @16, height @20 (big-endian uint32) — where readImageSize reads them.
   buf[16] = (width >>> 24) & 0xff; buf[17] = (width >>> 16) & 0xff;

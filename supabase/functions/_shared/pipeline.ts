@@ -386,9 +386,7 @@ export async function runEdgePipeline(
    * free-tier count reads the reports table (`.neq status failed`), NEVER
    * usage_events, so a rejection can never count toward the 2-report limit.
    */
-  const failDocumentType = async (
-    rej: DocumentGateRejection,
-  ): Promise<PipelineResult> => {
+  const failDocumentType = async (): Promise<PipelineResult> => {
     await supabase
       .from("reports")
       .update({ status: "failed", failure_stage: "document_type" })
@@ -513,7 +511,7 @@ export async function runEdgePipeline(
         console.error(
           `[edge] document rejected report=${reportId} kind=${err.kind} tier=${err.tier}: ${err.gate.signals.join(",")}`,
         );
-        return await failDocumentType(err);
+        return await failDocumentType();
       }
       console.error(`[edge] ocr failed report=${reportId}: ${(err as Error)?.message}`);
       return await fail("ocr");

@@ -206,7 +206,9 @@
     "prep": "Preparing your report…",
     "failedOcr": "We had trouble reading this report. Please try uploading a clearer image.",
     "failedExtraction": "We couldn't extract results from this report format.",
-    "failedAnalysis": "We had trouble analyzing this report. Please try again."
+    "failedAnalysis": "We had trouble analyzing this report. Please try again.",
+    "failedDocumentTypeTitle": "This doesn't look like a lab report.",
+    "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents."
   },
   "results": {
     "reportFor": "Report for {name}",
@@ -277,6 +279,8 @@
     "failedOcr": "We had trouble reading this report. Please try uploading a clearer image.",
     "failedExtraction": "We couldn't extract results from this report format.",
     "failedAnalysis": "We had trouble analyzing this report. Please try again.",
+    "failedDocumentTypeTitle": "This doesn't look like a lab report.",
+    "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents.",
     "sectionErrorSummary": "We couldn't display this part of your report just now. Your results are still shown below.",
     "sectionErrorParameter": "We couldn't display this result just now. Your other results are shown below."
   },

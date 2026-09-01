@@ -54,7 +54,12 @@ export function statusStageKey(status: string): StageKey {
 /** Map a failure_stage to the user-safe i18n message key (never internal errors). */
 export function failureKey(
   failureStage: string | null | undefined,
-): "failedOcr" | "failedExtraction" | "failedAnalysis" | "failedBody" {
+):
+  | "failedOcr"
+  | "failedExtraction"
+  | "failedAnalysis"
+  | "failedDocumentType"
+  | "failedBody" {
   switch (failureStage) {
     case "ocr":
       return "failedOcr";
@@ -62,7 +67,22 @@ export function failureKey(
       return "failedExtraction";
     case "analysis":
       return "failedAnalysis";
+    // The document gate (MULTIPAGE Part A): the upload isn't a lab report. A calm,
+    // honest, document-specific message — never the "low-quality photo" wording.
+    case "document_type":
+      return "failedDocumentType";
     default:
       return "failedBody";
   }
+}
+
+/**
+ * The title key for a failed report. A document-type rejection gets its own calm
+ * title ("This doesn't look like a lab report."); every other failure keeps the
+ * generic "we had trouble" title.
+ */
+export function failureTitleKey(
+  failureStage: string | null | undefined,
+): "failedDocumentTypeTitle" | "failedTitle" {
+  return failureStage === "document_type" ? "failedDocumentTypeTitle" : "failedTitle";
 }

@@ -251,8 +251,9 @@ export function readImageSize(
  */
 export function imageHeuristicGate(
   bytes: Uint8Array,
-  _mimeType?: string,
+  mimeType?: string,
 ): ImageHeuristicResult {
+  const mime = (mimeType ?? "").toLowerCase().split(";")[0].trim();
   const size = readImageSize(bytes);
   if (!size) {
     // Unknown container / unreadable header. A genuine document photo is never
@@ -270,6 +271,7 @@ export function imageHeuristicGate(
   const pixels = width * height;
   const bpp = pixels > 0 ? bytes.length / pixels : 0;
   const signals = [
+    `mime:${mime || "?"}`,
     `dims:${width}x${height}`,
     `aspect:${aspect.toFixed(2)}`,
     `bpp:${bpp.toFixed(3)}`,
