@@ -10,7 +10,6 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { render as proWelcome } from "@/lib/email/templates/pro-welcome";
 import { render as subRenewal } from "@/lib/email/templates/subscription-renewal";
-import { render as subActivated } from "@/lib/email/templates/subscription-activated";
 import { render as subCancelled } from "@/lib/email/templates/subscription-cancelled";
 import { render as subHalted } from "@/lib/email/templates/subscription-halted";
 import { send } from "@/lib/email/send";
@@ -57,7 +56,6 @@ const EMAILS = {
     email: "asha@example.com",
     invoiceNo: "RMR/26-27/0009",
   }),
-  "subscription-activated": subActivated({ brand: "ReadMyReport", appUrl: "https://readmyreport.com", name: "Asha" }),
   "subscription-cancelled": subCancelled({
     brand: "ReadMyReport",
     appUrl: "https://readmyreport.com",
@@ -98,7 +96,7 @@ describe("sessionA emails — render", () => {
   });
 
   it("each subscription email renders with a subject and body", () => {
-    for (const key of ["subscription-activated", "subscription-cancelled", "subscription-halted"] as const) {
+    for (const key of ["subscription-cancelled", "subscription-halted"] as const) {
       expect(EMAILS[key].subject.length).toBeGreaterThan(0);
       expect(EMAILS[key].html).toContain("ReadMyReport");
     }
@@ -111,7 +109,6 @@ describe("sessionA emails — one live caller each (no dead email code)", () => 
   it("every template is imported by exactly one non-template source file", () => {
     expect(callerCount("pro-welcome")).toBe(1);
     expect(callerCount("subscription-renewal")).toBe(1);
-    expect(callerCount("subscription-activated")).toBe(1);
     expect(callerCount("subscription-cancelled")).toBe(1);
     expect(callerCount("subscription-halted")).toBe(1);
   });

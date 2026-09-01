@@ -7,7 +7,6 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { brand } from "@/lib/brand";
 import { send } from "@/lib/email/send";
 import { decryptName } from "@/lib/profile/name";
-import { render as renderActivated } from "@/lib/email/templates/subscription-activated";
 import { render as renderCancelled } from "@/lib/email/templates/subscription-cancelled";
 import { render as renderHalted } from "@/lib/email/templates/subscription-halted";
 
@@ -31,16 +30,12 @@ function fmtDate(iso: string | null): string | null {
   return p.length === 3 ? `${p[2]}/${p[1]}/${p[0]}` : iso;
 }
 
-/** Subscription activated — welcome + what Pro unlocks. */
-export async function notifySubscriptionActivated(
-  service: SupabaseClient,
-  userId: string | null,
-): Promise<void> {
-  const r = await recipient(service, userId);
-  if (!r) return;
-  const email = renderActivated({ brand: brand.name, appUrl: brand.deployedUrl, name: r.name, email: r.to });
-  await send({ to: r.to, subject: email.subject, html: email.html, template: "subscription-activated" });
-}
+// FIXES6: notifySubscriptionActivated + the subscription-activated template were
+// REMOVED. On a subscription signup, subscription.activated and the first
+// subscription.charged fire together; emailing on activation sent an invoice-less
+// "you're Pro" note that competed with (and beat) the invoice email. The single
+// customer payment email is now pro-welcome (with the invoice), sent from
+// deliverPaymentInvoice. See app/api/razorpay-webhook/route.ts onActivated.
 
 /**
  * Subscription cancelled — confirms the date access ends (finding D). IDEMPOTENT:

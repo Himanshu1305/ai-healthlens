@@ -87,7 +87,6 @@ describe("FIXES4 P2: every template has exactly one live caller; orphans removed
       "templates/pro-welcome": "lib/invoices/deliver.ts",
       "templates/subscription-renewal": "lib/invoices/deliver.ts",
       "templates/subscription-cancelled": "lib/payments/notify.ts",
-      "templates/subscription-activated": "lib/payments/notify.ts",
       "templates/subscription-halted": "lib/payments/notify.ts",
     };
     function callers(fragment: string): string[] {

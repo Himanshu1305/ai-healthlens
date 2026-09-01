@@ -88,7 +88,7 @@ describe("sessionA verify — negative", () => {
     expect(fetchSpy).not.toHaveBeenCalled(); // verified BEFORE any Razorpay/DB read
   });
 
-  it("a replayed payment id does not re-grant or issue a second invoice (no email)", async () => {
+  it("a replayed payment id does not re-grant, but still attempts idempotent delivery", async () => {
     const cb = await signedSubscriptionCallback("pay_dup", "sub_dup");
     const rzp = fakeRzp({
       fetchPaymentResult: { amount: 19900, currency: "INR", status: "captured" },
@@ -102,7 +102,12 @@ describe("sessionA verify — negative", () => {
     );
     expect(res.status).toBe(200);
     expect(res.json.duplicate).toBe(true);
-    expect(deliver).not.toHaveBeenCalled(); // no second email on replay
+    // FIXES6: verify now ALWAYS attempts delivery — even on an already_processed
+    // replay — because the webhook frequently granted FIRST with an ORPHANED
+    // invoice and never emailed. A second email is prevented INSIDE
+    // deliverPaymentInvoice (idempotent on invoice_no; see fixes6-payment-email),
+    // not by skipping the call. This replay-repair is the fix for finding B.
+    expect(deliver).toHaveBeenCalledTimes(1);
   });
 
   it("a client-supplied amount is ignored — the grant uses Razorpay's amount", async () => {

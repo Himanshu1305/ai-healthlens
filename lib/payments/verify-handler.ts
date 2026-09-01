@@ -238,12 +238,13 @@ export async function handleVerifyPayment(
 
   const result = await deps.grant(grantInput);
 
-  // 4b. Replay: grant returned already_processed → do NOT re-render or re-email.
-  if (result.alreadyProcessed) {
-    return { status: 200, json: { granted: true, duplicate: true, invoiceNo: result.invoiceNo } };
-  }
-
-  // 5. PDF + email — fire and forget. A failure never changes the grant/response.
+  // 5. PDF + email — fire and forget, IDEMPOTENT (deliver dedups by invoice_no).
+  //    FIXES6: run this even on an already_processed replay. When the webhook
+  //    grants first it frequently ORPHANS the invoice (a per-charge reconcile
+  //    event carries no buyer identity) and its delivery silently no-ops. Verify
+  //    carries the authoritative session, so it repairs the attribution and
+  //    sends the ONE customer email. The invoice_no marker guarantees the webhook
+  //    backstop + Razorpay retries never produce a second email.
   if (deps.deliver && result.invoiceNo) {
     try {
       await deps.deliver({
@@ -260,6 +261,10 @@ export async function handleVerifyPayment(
     } catch (err) {
       console.error("[payments/verify] invoice delivery failed (non-fatal):", (err as Error)?.message);
     }
+  }
+
+  if (result.alreadyProcessed) {
+    return { status: 200, json: { granted: true, duplicate: true, invoiceNo: result.invoiceNo } };
   }
 
   return {

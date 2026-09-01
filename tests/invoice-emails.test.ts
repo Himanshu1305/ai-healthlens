@@ -125,7 +125,6 @@ describe("INVOICE P3 — every email template has exactly ONE live caller (I5)",
     "templates/pro-welcome": "lib/invoices/deliver.ts",
     "templates/subscription-renewal": "lib/invoices/deliver.ts",
     "templates/subscription-cancelled": "lib/payments/notify.ts",
-    "templates/subscription-activated": "lib/payments/notify.ts",
     "templates/subscription-halted": "lib/payments/notify.ts",
     "templates/credit-note": "scripts/issue-refund.ts",
   };

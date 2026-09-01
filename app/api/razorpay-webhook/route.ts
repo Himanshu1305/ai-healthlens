@@ -7,7 +7,6 @@ import {
 } from "@/lib/payments/webhook-handler";
 import { buildWebhookGrantPayload } from "@/lib/payments/webhook-grant";
 import {
-  notifySubscriptionActivated,
   notifySubscriptionCancelled,
   notifySubscriptionHalted,
 } from "@/lib/payments/notify";
@@ -123,7 +122,12 @@ export async function POST(request: NextRequest) {
             })
             .eq("id", userId);
         }
-        await notifySubscriptionActivated(service, userId);
+        // FIXES6: no email here. subscription.activated and the first
+        // subscription.charged fire together on signup; emailing here sent the
+        // invoice-less `subscription-activated` while the invoice email raced
+        // and lost (finding B). The ONE customer payment email — pro-welcome with
+        // the invoice — is now sent by deliverPaymentInvoice on the grant, owned
+        // by verify and backstopped (idempotently) by onCharged/onReconcile.
       },
       onCharged: grantFromWebhook,
       onReconcile: grantFromWebhook,
