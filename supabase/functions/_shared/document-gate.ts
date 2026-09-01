@@ -142,3 +142,145 @@ export function checkLabReportStructure(rawText: string): GateResult {
 
   return { isLabReport: false, confidence: "high", signals };
 }
+
+// -----------------------------------------------------------------------------
+// IMAGE TIER-ONE HEURISTIC (no Gemini call) — Phase 3.1
+// -----------------------------------------------------------------------------
+
+export interface ImageHeuristicResult {
+  /** false → reject at tier one, BEFORE any (paid) vision transcription call. */
+  ok: boolean;
+  signals: string[];
+}
+
+/**
+ * Read an image's pixel dimensions from its header bytes only (PNG / JPEG /
+ * WebP). No decoding, no library, no allocation of the pixel buffer — this is a
+ * few header reads. Returns null when the dimensions cannot be determined (an
+ * unknown container), in which case the heuristic PASSES conservatively.
+ */
+export function readImageSize(
+  bytes: Uint8Array,
+): { width: number; height: number } | null {
+  if (!bytes || bytes.length < 24) return null;
+
+  // PNG: 89 50 4E 47 0D 0A 1A 0A, then IHDR with width@16, height@20 (BE uint32).
+  if (
+    bytes[0] === 0x89 &&
+    bytes[1] === 0x50 &&
+    bytes[2] === 0x4e &&
+    bytes[3] === 0x47
+  ) {
+    const width = (bytes[16] << 24) | (bytes[17] << 16) | (bytes[18] << 8) | bytes[19];
+    const height = (bytes[20] << 24) | (bytes[21] << 16) | (bytes[22] << 8) | bytes[23];
+    if (width > 0 && height > 0) return { width: width >>> 0, height: height >>> 0 };
+    return null;
+  }
+
+  // JPEG: starts FF D8; scan the marker segments for a Start-Of-Frame.
+  if (bytes[0] === 0xff && bytes[1] === 0xd8) {
+    let i = 2;
+    while (i + 9 < bytes.length) {
+      if (bytes[i] !== 0xff) {
+        i++;
+        continue;
+      }
+      const marker = bytes[i + 1];
+      // SOF0..SOF15 carry the frame dimensions (excluding DHT=C4, JPG=C8, DAC=CC).
+      if (
+        marker >= 0xc0 &&
+        marker <= 0xcf &&
+        marker !== 0xc4 &&
+        marker !== 0xc8 &&
+        marker !== 0xcc
+      ) {
+        const height = (bytes[i + 5] << 8) | bytes[i + 6];
+        const width = (bytes[i + 7] << 8) | bytes[i + 8];
+        if (width > 0 && height > 0) return { width, height };
+        return null;
+      }
+      // Skip to the next marker using this segment's length.
+      const len = (bytes[i + 2] << 8) | bytes[i + 3];
+      if (len < 2) return null;
+      i += 2 + len;
+    }
+    return null;
+  }
+
+  // WebP: "RIFF"????"WEBP". VP8X (extended) carries canvas size at offset 24.
+  if (
+    bytes[0] === 0x52 &&
+    bytes[1] === 0x49 &&
+    bytes[2] === 0x46 &&
+    bytes[3] === 0x46 &&
+    bytes[8] === 0x57 &&
+    bytes[9] === 0x45 &&
+    bytes[10] === 0x42 &&
+    bytes[11] === 0x50
+  ) {
+    const fourcc = String.fromCharCode(bytes[12], bytes[13], bytes[14], bytes[15]);
+    if (fourcc === "VP8X" && bytes.length >= 30) {
+      const width = 1 + (bytes[24] | (bytes[25] << 8) | (bytes[26] << 16));
+      const height = 1 + (bytes[27] | (bytes[28] << 8) | (bytes[29] << 16));
+      return { width, height };
+    }
+    if (fourcc === "VP8 " && bytes.length >= 30) {
+      // Lossy VP8: 16-bit width/height at offset 26/28 (14 low bits each).
+      const width = ((bytes[27] << 8) | bytes[26]) & 0x3fff;
+      const height = ((bytes[29] << 8) | bytes[28]) & 0x3fff;
+      if (width > 0 && height > 0) return { width, height };
+    }
+    return null;
+  }
+
+  return null;
+}
+
+/**
+ * Tier-one image heuristic (Phase 3.1). Rejects ONLY the obviously-wrong case —
+ * something that is not a document page at all — with NO Gemini call:
+ *   - an extreme aspect ratio (a strip/panorama, or a photo of an object/person
+ *     in an odd frame) — a printed page is roughly A4 (~1:1.41), never > 5:1
+ *   - a page too small on its long edge to carry readable printed text
+ *   - a large canvas that compressed to almost nothing (a solid colour / blank
+ *     image) — near-zero bytes-per-pixel
+ *
+ * Conservative by design: when dimensions are unknown, or anything is
+ * ambiguous, it PASSES to tier two (the vision + structural check). It must
+ * never reject a skewed or imperfectly-framed real document photo.
+ */
+export function imageHeuristicGate(
+  bytes: Uint8Array,
+  _mimeType?: string,
+): ImageHeuristicResult {
+  const size = readImageSize(bytes);
+  if (!size) {
+    // Unknown container / unreadable header — do not reject on a guess.
+    return { ok: true, signals: ["dims:unknown"] };
+  }
+  const { width, height } = size;
+  const longEdge = Math.max(width, height);
+  const shortEdge = Math.max(1, Math.min(width, height));
+  const aspect = longEdge / shortEdge;
+  const pixels = width * height;
+  const bpp = pixels > 0 ? bytes.length / pixels : 0;
+  const signals = [
+    `dims:${width}x${height}`,
+    `aspect:${aspect.toFixed(2)}`,
+    `bpp:${bpp.toFixed(3)}`,
+  ];
+
+  // Extreme aspect ratio — not a document page.
+  if (aspect > 5) {
+    return { ok: false, signals: [...signals, "reject:aspect"] };
+  }
+  // Too small on the long edge to carry a readable printed report.
+  if (longEdge < 200) {
+    return { ok: false, signals: [...signals, "reject:tiny"] };
+  }
+  // A large canvas that compressed to almost nothing is a blank/solid image.
+  if (pixels > 200_000 && bpp < 0.02) {
+    return { ok: false, signals: [...signals, "reject:blank"] };
+  }
+  return { ok: true, signals };
+}

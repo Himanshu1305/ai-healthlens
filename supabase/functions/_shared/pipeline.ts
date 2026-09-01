@@ -48,17 +48,48 @@ import {
 import { extractCandidateRows, normalizeUnit, parseNumeric } from "@/lib/pipeline/extract";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { dedupeMatches } from "@/lib/pipeline/dedupe";
+import {
+  checkLabReportStructure,
+  imageHeuristicGate,
+  type GateResult,
+} from "@/supabase/functions/_shared/document-gate";
+import { periodMonth } from "@/lib/pdf/metering";
 import { analyzeReport, estimateCost } from "@/lib/ai/index";
 import { storeResults } from "@/lib/pipeline/store";
 import { sendCompletionEmails } from "@/lib/pipeline/notify";
 import type { SanitizeInput } from "@/lib/pipeline/pii-strip";
 import { MAX_IMAGE_BYTES } from "@/lib/upload/validation";
 
-export type FailureStage = "ocr" | "extraction" | "analysis" | "pipeline";
+// `document_type` (Phase 4) is the new terminal failure state for an upload that
+// is not a blood/urine lab report — DISTINCT from ocr/extraction/analysis so the
+// UI can show a calm, honest, document-specific message.
+export type FailureStage =
+  | "ocr"
+  | "extraction"
+  | "analysis"
+  | "pipeline"
+  | "document_type";
 
 export type InputKind = "pdf" | "image" | "unsupported";
 
 const IMAGE_MIME = new Set(["image/jpeg", "image/png", "image/webp"]);
+
+/**
+ * Thrown when the document gate rejects an upload as not-a-lab-report. Carries
+ * the gate result (signals, for a PII-free log) and which path rejected it. It is
+ * caught distinctly from a genuine OCR/transcription failure so the report ends in
+ * `failed('document_type')`, not `failed('ocr')`.
+ */
+export class DocumentGateRejection extends Error {
+  constructor(
+    public gate: GateResult | { signals: string[] },
+    public kind: "pdf" | "image",
+    public tier: "structure" | "image_heuristic",
+  ) {
+    super("document_gate_rejected");
+    this.name = "DocumentGateRejection";
+  }
+}
 
 /**
  * Classify an uploaded file by mime type (preferred) with a filename-extension
@@ -107,6 +138,33 @@ export function visionRowsToCandidates(rows: VisionExtraction["rows"]): Candidat
     });
   });
   return out;
+}
+
+/**
+ * Reconstruct a plain-text blob from a vision transcription so the SAME
+ * `checkLabReportStructure` used for PDFs can run on the image path (Phase 3.2).
+ * Rebuilds unit + printed-range tokens ("13.0 - 17.0", "< 100") from the parsed
+ * fields so the structural signals are visible to the detector.
+ */
+export function visionExtractionToText(extraction: VisionExtraction): string {
+  const lines: string[] = [];
+  if (extraction.labName) lines.push(extraction.labName);
+  for (const row of extraction.rows) {
+    const low = row.printedRangeLow;
+    const high = row.printedRangeHigh;
+    const range =
+      low != null && high != null
+        ? `${low} - ${high}`
+        : low != null
+          ? `> ${low}`
+          : high != null
+            ? `< ${high}`
+            : "";
+    lines.push(
+      [row.rawName, row.rawValue, row.unit ?? "", range].filter(Boolean).join(" "),
+    );
+  }
+  return lines.join("\n");
 }
 
 interface ReportRow {
@@ -316,6 +374,42 @@ export async function runEdgePipeline(
     }
   };
 
+  // Captured after download so a document-gate rejection can delete the file it
+  // is refusing to process — a rejected upload keeps nothing.
+  let intakePath: string | null = null;
+
+  /**
+   * Terminal handler for a document-gate rejection (Phase 4). Sets
+   * failed('document_type'), refunds any metered credit (there is none at OCR
+   * stage — belt-and-suspenders), records ONE PII-free `report_rejected`
+   * usage_event for founder visibility, and deletes the intake file. The
+   * free-tier count reads the reports table (`.neq status failed`), NEVER
+   * usage_events, so a rejection can never count toward the 2-report limit.
+   */
+  const failDocumentType = async (
+    rej: DocumentGateRejection,
+  ): Promise<PipelineResult> => {
+    await supabase
+      .from("reports")
+      .update({ status: "failed", failure_stage: "document_type" })
+      .eq("id", reportId);
+    await supabase.from("usage_events").delete().eq("report_id", reportId);
+    try {
+      await supabase.from("usage_events").insert({
+        user_id: r.owner_id,
+        kind: "report_rejected",
+        report_id: reportId,
+        period_month: periodMonth(),
+      });
+    } catch (err) {
+      console.error(
+        `[edge] rejection meter failed report=${reportId}: ${(err as Error)?.message}`,
+      );
+    }
+    if (intakePath) await deleteIntake(intakePath);
+    return { ok: false, status: "failed", failure_stage: "document_type" };
+  };
+
   try {
     // --- OCR: local PDF text extraction OR Gemini vision, chosen by mime type.
     // The image path (call 1) is the ONLY place PII (name/phone/doctor) is seen;
@@ -335,6 +429,7 @@ export async function runEdgePipeline(
 
     try {
       const file = await download(supabase, r);
+      intakePath = file.path;
       const kind = classifyInput(file.mimeType, file.filename);
 
       if (kind === "pdf") {
@@ -343,6 +438,13 @@ export async function runEdgePipeline(
         if (!extracted.rawText || extracted.rawText.trim().length === 0) {
           // A scanned/imaged PDF yields no text — fail cleanly with a real reason.
           throw new Error(`no_text_extracted:${reportId}`);
+        }
+        // DOCUMENT GATE (Phase 2) — runs on the FREE unpdf text, BEFORE
+        // canonicalisation and BEFORE any Gemini call. A non-lab-report PDF is
+        // rejected here at ZERO AI cost. `low` confidence is a PASS (1.3).
+        const gate = checkLabReportStructure(extracted.rawText);
+        if (!gate.isLabReport) {
+          throw new DocumentGateRejection(gate, "pdf", "structure");
         }
         // Metadata parsed IN CODE (never by AI). Phase 3.8: name from PDFs too.
         reportDate = extractReportDate(extracted.rawText);
@@ -362,12 +464,32 @@ export async function runEdgePipeline(
         if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
           throw new Error(`image_too_large:${file.buffer.byteLength}`);
         }
+        // TIER ONE (Phase 3.1) — heuristic on the image bytes, NO Gemini call.
+        // Rejects only the obviously-wrong case (not a document at all — extreme
+        // aspect ratio, too small, or a blank/solid canvas) for FREE. Anything
+        // ambiguous proceeds to tier two.
+        const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
+        if (!heuristic.ok) {
+          throw new DocumentGateRejection(
+            { signals: heuristic.signals },
+            "image",
+            "image_heuristic",
+          );
+        }
         // CALL 1 — Gemini vision, TRANSCRIPTION ONLY (this input contains PII).
         const extraction = await doVision(file.buffer, file.mimeType);
         // Delete the original image IMMEDIATELY after extraction, BEFORE
         // canonicalisation — same rule as PDFs, no exception because it is an
         // image (T4).
         await deleteIntake(file.path);
+        // TIER TWO (Phase 3.2) — the SAME structural check as the PDF path, run on
+        // the transcription BEFORE the (expensive) analysis call. The vision cost
+        // is already spent; the analysis call is still avoided for a document that
+        // transcribed but is not a lab report (e.g. a prescription).
+        const visionGate = checkLabReportStructure(visionExtractionToText(extraction));
+        if (!visionGate.isLabReport) {
+          throw new DocumentGateRejection(visionGate, "image", "structure");
+        }
         // Metadata from the transcription (normalise the date to ISO in code).
         reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
         // Finding 9: the vision model can return a prominent PACKAGE heading as the
@@ -386,6 +508,13 @@ export async function runEdgePipeline(
         throw new Error(`unsupported_input:${file.mimeType || file.filename}`);
       }
     } catch (err) {
+      if (err instanceof DocumentGateRejection) {
+        // Not an OCR failure — the document simply isn't a lab report. PII-free log.
+        console.error(
+          `[edge] document rejected report=${reportId} kind=${err.kind} tier=${err.tier}: ${err.gate.signals.join(",")}`,
+        );
+        return await failDocumentType(err);
+      }
       console.error(`[edge] ocr failed report=${reportId}: ${(err as Error)?.message}`);
       return await fail("ocr");
     }
