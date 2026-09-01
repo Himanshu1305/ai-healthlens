@@ -1493,6 +1493,17 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      staging→production ONE marker at a time after it passes verify:content, never
      a blanket replace.
 
+169. **THE INVOICE IS A FIRST-CLASS, SELF-CONTAINED GST DOCUMENT (2026-09-01,
+     INVOICE).** Consolidates the invoice work: (a) rendered in-runtime with
+     pdf-lib + an embedded DejaVu subset so the ₹ sign is real (see lesson 81), no
+     Browser Rendering, no network, no "INR" fallback; (b) one renderer for
+     invoices AND credit notes, matching the USD Vision AI reference with the green
+     accent (lesson 82); (c) stored values only, never a render-time recompute —
+     the stored row is the legal record; (d) the buyer email in BILLED TO is
+     injected at render time (display only), never written to the tax row. The
+     download route returns a typed error (never HTML-as-PDF) and, unauthenticated,
+     401/403 — verified live returning 401, not 500.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2081,6 +2092,42 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     the count guards (fix-pagedup, batch2-*, contentv2-purpose) and the approved-
     body allowlist (lib/content/citations.ts) must be extended when content is
     intentionally added.
+
+81. **THE ₹ SIGN IS REQUIRED — EMBED A FONT, NEVER FALL BACK TO "INR" (2026-09-01,
+    INVOICE).** FIXES5 rendered INR amounts as `INR 199.00` because U+20B9 is not
+    in Helvetica's WinAnsi. The founder rejected that: "use the symbol, it's a
+    govt-approved sign — done for all other apps." The fix is a subset DejaVu Sans
+    (regular + bold) embedded via `@pdf-lib/fontkit` + base64 in `dejavu-font.ts`
+    (Workers cannot read files at runtime). Both subsets contain U+20B9; the test
+    EXTRACTS the PDF text and asserts `₹` present and `"INR "` absent — a
+    non-empty-file check would not have caught the original bug. Bundle cost: ~37 KB
+    gzipped, ~1.7% of the compressed worker. If a required glyph cannot render, STOP
+    and report — never a silent currency fallback.
+
+82. **ONE INVOICE RENDERER IS THE CROSS-PRODUCT STANDARD; CREDIT NOTES REUSE IT
+    (2026-09-01, INVOICE).** `lib/invoices/invoice-pdf.ts` draws the USD Vision AI
+    reference layout (hearlog/BornClock parity) with ReadMyReport's identity: the
+    connected-nodes logo as pdf-lib vectors, three boxed SUPPLIER/BILLED TO/INVOICE
+    DETAILS columns, a solid-green items table (CGST+SGST | IGST | zero-rated
+    export), AMOUNT IN WORDS (Indian lakh/crore) + totals, declarations, signature,
+    footer. Accent is botanical green `#0F6E56` — never navy/gold, and RED is
+    reserved for critical medical values, never an invoice. Credit notes render
+    through the SAME function with `docLabel: "CREDIT NOTE"` (scripts/issue-refund.ts),
+    so they inherit the layout + font for free. Renders ONLY stored tax values,
+    never recomputes at render time — the stored row is the legal record.
+
+83. **THE WELCOME EMAIL: SEND IN-PROCESS, MARKER AFTER SUCCESS (2026-09-01,
+    INVOICE).** It never arrived across two sessions because the callback fired it
+    via a self-HTTP-POST to its own `/api/email/send` with an empty `.catch()` — a
+    Worker loopback subrequest that can fail outright, and a missing
+    INTERNAL_API_SECRET returned before sending. No email, no log. Fix: render the
+    template + `send()` DIRECTLY in `app/auth/callback` and record the at-most-once
+    `welcome_email` audit marker ONLY AFTER a successful send (the old code recorded
+    it BEFORE firing, so one swallowed failure permanently blocked retry). A failure
+    now logs `[auth/callback] welcome email FAILED` and leaves no marker → the next
+    sign-in retries. Every send logs a greppable `[email]` outcome; a duplicate
+    welcome beats none. I5: each template has exactly one live caller (welcome was
+    removed from the send-route dispatch table).
 
 ## Runbook
 

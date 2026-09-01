@@ -12,6 +12,7 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readFileSync, statSync } from "node:fs";
+import { extractText, getDocumentProxy } from "unpdf";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Fixes5-Invoice-Pw-1!z";
@@ -103,6 +104,17 @@ for (const vp of [
       const bytes = readFileSync(path!);
       expect(statSync(path!).size).toBeGreaterThan(1000); // a real, non-empty PDF
       expect(bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
+
+      // INVOICE: the DOWNLOADED PDF carries the deliverables end-to-end — the ₹
+      // Rupee symbol (DejaVu, never an "INR" fallback) and the USD Vision AI
+      // reference layout (SUPPLIER / AMOUNT IN WORDS sections).
+      const pdf = await getDocumentProxy(new Uint8Array(bytes));
+      const { text } = await extractText(pdf, { mergePages: true });
+      const flat = text.replace(/\s+/g, " ");
+      expect(flat).toContain("₹199.00");
+      expect(flat).not.toContain("INR 199");
+      expect(flat).toContain("SUPPLIER");
+      expect(flat).toContain("AMOUNT IN WORDS");
 
       // Reload → the invoice still lists.
       await page.reload();
