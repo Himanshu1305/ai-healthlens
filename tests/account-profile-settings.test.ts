@@ -17,6 +17,10 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 const profile = read("components/ProfileSections.tsx");
 const settings = read("components/SettingsSections.tsx");
 const authNav = read("components/AuthNav.tsx");
+// FIXES5 Phase 2 reversed the ACCOUNT-session IA: reports (a "doing" object) moved
+// OFF Profile and onto the Dashboard, where they and their deletion now live.
+const dashboard = read("app/(app)/dashboard/page.tsx");
+const deleteControl = read("components/DeleteReportControl.tsx");
 
 function walk(dir: string): string[] {
   const out: string[] = [];
@@ -46,17 +50,24 @@ function definitionCount(name: string): number {
   return n;
 }
 
-describe("Phase 2 positive: Profile owns your data", () => {
-  it("renders the report count, the report list, family and a delete action", () => {
-    expect(profile).toContain('data-testid="profile-report-count"');
-    expect(profile).toContain('data-testid="profile-reports"');
+describe("Phase 2 positive: Profile owns IDENTITY (not reports — FIXES5)", () => {
+  it("renders family and a plan section, but NO report list or delete action", () => {
     expect(profile).toContain('data-testid="profile-family"');
-    expect(profile).toContain('data-testid="delete-report-start"');
+    expect(profile).toContain('data-testid="profile-plan"');
+    // Reports + their deletion moved to the Dashboard (FIXES5 Phase 2).
+    expect(profile).not.toContain('data-testid="profile-reports"');
+    expect(profile).not.toContain('data-testid="delete-report-start"');
   });
 
   it("renders a plan section with a manage-subscription link", () => {
     expect(profile).toContain('data-testid="profile-plan"');
     expect(profile).toContain('data-testid="manage-subscription"');
+  });
+
+  it("the Dashboard owns the report list and its deletion (FIXES5 Phase 2)", () => {
+    expect(dashboard).toContain('data-testid="report-cards"');
+    expect(dashboard).toContain("DeleteReportControl");
+    expect(deleteControl).toContain('data-testid="delete-report-start"');
   });
 });
 
@@ -112,11 +123,11 @@ describe("Phase 2 negative (critical): no duplication, no overlap", () => {
 });
 
 describe("Phase 2 edge", () => {
-  it("Profile renders a sensible empty state for zero reports", () => {
-    expect(profile).toContain('data-testid="profile-no-reports"');
-    // The count string is driven by an ICU plural including the =0 case.
-    const en = JSON.parse(read("locales/en.json"));
-    expect(en.profile.reportsCount).toMatch(/=0/);
+  it("the Dashboard renders a sensible empty state for zero reports (FIXES5)", () => {
+    // Reports live on the Dashboard now, so its empty state — not Profile's — is
+    // what a user with zero reports sees.
+    expect(dashboard).toContain('data-testid="dashboard-empty"');
+    expect(profile).not.toContain('data-testid="profile-reports"');
   });
 
   it("the family section is gated on entitlement (a free user sees none)", () => {

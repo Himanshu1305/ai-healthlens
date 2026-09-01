@@ -65,9 +65,13 @@ describe("FIXES4 P2 (B): the Pro email attaches a REAL PDF, never HTML", () => {
     const deliver = read("lib/invoices/deliver.ts");
     expect(deliver).toMatch(/rendered\.ok\s*\?\s*\[\{ filename: invoiceFilename/);
     expect(deliver).toMatch(/invoiceFollows: !rendered\.ok/);
-    // The render layer verifies the %PDF magic — no HTML masquerading as a PDF.
+    // The render layer verifies the output IS a real PDF (the %-magic byte) and
+    // returns a typed error otherwise — no HTML masquerading as a PDF. FIXES5: the
+    // invoice now renders in-runtime with pdf-lib (no Browser Rendering), so there
+    // is no HTML path at all, and the magic-byte guard still holds.
     const render = read("lib/invoices/render.ts");
-    expect(render).toMatch(/%PDF/);
+    expect(render).toMatch(/0x25|invoice_render_not_a_pdf/);
+    expect(render).toContain("pdf-lib"); // in-runtime, not a browser service
   });
 });
 

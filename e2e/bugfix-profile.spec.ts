@@ -96,7 +96,8 @@ test.describe("dashboard empty state + profile", () => {
     await expect(page.getByTestId("profile-country")).toBeVisible();
     await expect(page.getByTestId("profile-plan")).toBeVisible();
     await expect(page.getByTestId("profile-plan-name")).toContainText(/free/i);
-    await expect(page.getByTestId("profile-report-count")).toBeVisible();
+    // FIXES5: reports moved to the Dashboard — Profile no longer lists them.
+    await expect(page.getByTestId("profile-reports")).toHaveCount(0);
 
     // Newsletter is a preference on Settings. FIXES4 (S4): it now DEFAULTS ON for
     // a new user. Turning it OFF persists across a reload (the choice is respected
@@ -130,17 +131,18 @@ test.describe("dashboard empty state + profile", () => {
 
     await page.setViewportSize({ width: 390, height: 844 });
     await signIn(page);
-    await page.goto("/profile");
+    // FIXES5: reports + deletion live on the Dashboard now.
+    await page.goto("/dashboard");
 
-    await expect(page.getByTestId("profile-report-row")).toHaveCount(1);
+    await expect(page.getByTestId("report-card")).toHaveCount(1);
     // A confirmation step is required before the destructive action.
     await page.getByTestId("delete-report-start").click();
     await expect(page.getByTestId("delete-report-confirm")).toBeVisible();
     await page.getByTestId("delete-report-confirm-button").click();
 
-    // Still on /profile (the action saw the session, did not bounce to login).
-    await expect(page).toHaveURL(/\/profile/);
-    await expect(page.getByTestId("profile-report-row")).toHaveCount(0);
+    // Still on /dashboard (the action saw the session, did not bounce to login).
+    await expect(page).toHaveURL(/\/dashboard/);
+    await expect(page.getByTestId("report-card")).toHaveCount(0);
     // And it is gone from the DB (poll briefly — the delete is a server action).
     await expect
       .poll(async () => {

@@ -51,27 +51,33 @@ test.describe("Phase 10 deletion journey", () => {
       await admin.from("reports").insert({ id: rid, owner_id: uid, report_type: "blood", status: "complete", report_date: d, lab_name: "MedPlus" });
       await admin.from("report_parameters").insert({ report_id: rid, parameter_id: null, raw_name: "Hemoglobin", value: 13, canonical_value: 13, unit: "g/dL", ref_low: 12, ref_high: 15, ref_source: "printed_range", flag: "normal", quality_flags: [] });
     }
-    // A retained tax record (disposable series — never the real RMR counter).
-    const payId = `pay_del_${Date.now()}`;
-    const invNo = `TEST/DEL/${Date.now()}`;
+    // A retained tax record (disposable series — never the real RMR counter). The
+    // series is UNIQUE per run: the invoice is RETAINED by design (user_id nulled),
+    // so a fixed series+seq would collide with a prior run's surviving invoice.
+    const uniq = `${Date.now()}${Math.floor(Math.random() * 1e6)}`;
+    const payId = `pay_del_${uniq}`;
+    const invNo = `TEST/DEL/${uniq}`;
     await admin.from("payments").insert({ razorpay_payment_id: payId, user_id: uid, product: "subscription", amount: 19900, currency: "INR", status: "captured" });
     await admin.from("invoices").insert({
-      invoice_no: invNo, series: "TEST/DEL", seq: 1, user_id: uid, payment_id: payId,
+      invoice_no: invNo, series: `TEST/DEL/${uniq}`, seq: 1, user_id: uid, payment_id: payId,
       tax_mode: "IGST", currency: "INR", gross_amount: 199, taxable_value: 168.64, cgst: 0, sgst: 0, igst: 30.36,
       line_items: [{ sac: "998439", amount: 199, description: "Test" }],
     });
 
-    // --- Sign in; delete a SINGLE report on Profile → gone, reload → still gone.
+    // --- Sign in; delete a SINGLE report on the DASHBOARD (FIXES5 — reports live
+    // there now) → gone, reload → still gone.
     await signIn(page, email);
-    await expect(page).toHaveURL(/\/profile/);
-    await expect(page.getByTestId("profile-report-row")).toHaveCount(2);
+    await expect(page).toHaveURL(/\/profile/); // wait for the session before navigating
+    await page.goto("/dashboard");
+    await expect(page.getByTestId("report-card")).toHaveCount(2);
     await page.getByTestId("delete-report-start").first().click();
     await page.getByTestId("delete-report-confirm-button").click();
-    await expect(page.getByTestId("profile-report-row")).toHaveCount(1);
+    await expect(page.getByTestId("report-card")).toHaveCount(1);
     await page.reload();
-    await expect(page.getByTestId("profile-report-row")).toHaveCount(1);
+    await expect(page.getByTestId("report-card")).toHaveCount(1);
 
-    // --- Delete the account through the confirmation step.
+    // --- Delete the account through the confirmation step, on Profile.
+    await page.goto("/profile");
     await page.getByTestId("delete-account-input").fill("DELETE");
     await page.getByTestId("delete-account-input").locator("xpath=following::button[1]").click();
     // The account-delete redirects to the signed-out landing.

@@ -1,8 +1,7 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import Link from "next/link";
-import { Trash2, TriangleAlert } from "lucide-react";
 import { useTranslations } from "next-intl";
 import {
   updateProfileAction,
@@ -10,26 +9,12 @@ import {
   type ProfileState,
   type DeleteState,
 } from "@/app/(app)/settings/actions";
-import {
-  deleteReportAction,
-  type DeleteReportState,
-} from "@/app/(app)/profile/actions";
 import { countryOptions } from "@/lib/countries";
 import { FamilyManager, type Member } from "@/components/FamilyManager";
 
-export interface ProfileReport {
-  id: string;
-  /** The fully LABELLED date line ("Tested 24 Oct 2024" / "Uploaded 29 Aug
-   *  2026") — never a bare date (Phase 3.1). Built server-side. */
-  dateLine: string;
-  labName: string | null;
-  status: string;
-  /** The extracted patient name, decrypted, or null (Phase 3.3). Shown where a
-   *  name exists; a null renders nothing — never a placeholder. */
-  patientName?: string | null;
-  /** The family member the report is for, when it belongs to someone else. */
-  memberLabel?: string | null;
-}
+// FIXES5 Phase 2 — Profile owns IDENTITY (name, country, plan, family, delete
+// account). The report list + report deletion MOVED to the Dashboard, where
+// reports (a "doing" object) live. Profile no longer renders or deletes reports.
 
 const PAID_PLANS = new Set(["pro", "unlimited", "admin"]);
 
@@ -52,7 +37,6 @@ export function ProfileSections({
   plan,
   subscriptionStatus,
   renewalDate,
-  reports,
   members,
   familyEntitled,
   maxFamilyMembers,
@@ -65,7 +49,6 @@ export function ProfileSections({
   plan: string;
   subscriptionStatus: string | null;
   renewalDate: string | null;
-  reports: ProfileReport[];
   members: Member[];
   familyEntitled: boolean;
   maxFamilyMembers: number;
@@ -77,23 +60,10 @@ export function ProfileSections({
     updateProfileAction,
     {},
   );
-  const [deleteReportState, deleteReportFormAction] = useActionState<DeleteReportState, FormData>(
-    deleteReportAction,
-    {},
-  );
   const [deleteAcctState, deleteAcctAction, deleteAcctPending] = useActionState<DeleteState, FormData>(
     deleteAccountAction,
     {},
   );
-  const [confirmingReport, setConfirmingReport] = useState<string | null>(null);
-  // Deletion attestation state (only used for a family member's report).
-  const [delPermission, setDelPermission] = useState(false);
-  const [delSignature, setDelSignature] = useState("");
-  const startConfirm = (id: string) => {
-    setConfirmingReport(id);
-    setDelPermission(false);
-    setDelSignature("");
-  };
 
   const isPaid = PAID_PLANS.has(plan);
   const renewal = formatDate(renewalDate);
@@ -189,132 +159,6 @@ export function ProfileSections({
             </Link>
           )}
         </div>
-      </section>
-
-      {/* Your reports — the count, then delete individually with a confirmation
-          step. The count is Finding A's "number of reports uploaded". */}
-      <section data-testid="profile-reports">
-        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("reportsTitle")}</h2>
-        <p className="mb-1 text-sm font-medium text-ink" data-testid="profile-report-count">
-          {t("reportsCount", { count: reports.length })}
-        </p>
-        <p className="mb-4 text-sm text-muted">{t("reportsBody")}</p>
-        {reports.length === 0 ? (
-          <p className="text-sm text-muted" data-testid="profile-no-reports">
-            {t("reportsEmpty")}
-          </p>
-        ) : (
-          <ul className="space-y-3">
-            {reports.map((r) => (
-              <li
-                key={r.id}
-                data-testid="profile-report-row"
-                className="rounded-lg border border-hairline bg-surface p-4"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    {/* Whose report (Phase 3.3) — shown only where a name exists. */}
-                    {r.patientName && (
-                      <p className="truncate font-medium text-ink" data-testid="profile-report-name">
-                        {r.patientName}
-                      </p>
-                    )}
-                    {/* Always a labelled date, never bare (Phase 3.1). */}
-                    <p
-                      className={r.patientName ? "text-sm text-muted" : "font-medium text-ink"}
-                      data-testid="profile-report-date"
-                    >
-                      {r.dateLine}
-                    </p>
-                    <p className="text-sm text-muted">{r.labName || t("labUnknown")}</p>
-                  </div>
-                  {confirmingReport !== r.id && (
-                    <button
-                      type="button"
-                      onClick={() => startConfirm(r.id)}
-                      data-testid="delete-report-start"
-                      className="inline-flex items-center gap-1.5 text-sm text-status-warn hover:underline"
-                    >
-                      <Trash2 className="size-4" aria-hidden />
-                      {t("deleteReport")}
-                    </button>
-                  )}
-                </div>
-                {confirmingReport === r.id && (
-                  <div className="pt-3" data-testid="delete-report-confirm">
-                    <p className="mb-2 flex items-center gap-2 text-sm text-ink">
-                      <TriangleAlert className="size-4 shrink-0 text-status-warn" aria-hidden />
-                      {r.memberLabel
-                        ? t("deleteReportConfirmMember", { name: r.memberLabel })
-                        : t("deleteReportConfirm")}
-                    </p>
-                    {/* A family member's report → authority attestation (Phase 6.2):
-                        one checkbox (not pre-ticked) + a typed signature. */}
-                    {r.memberLabel && (
-                      <div className="mb-3 space-y-2" data-testid="delete-attestation">
-                        <label className="flex min-h-11 items-start gap-2">
-                          <input
-                            type="checkbox"
-                            data-testid="delete-attest-permission"
-                            checked={delPermission}
-                            onChange={(e) => setDelPermission(e.target.checked)}
-                            className="size-5 shrink-0 translate-y-0.5"
-                          />
-                          <span className="text-sm text-ink">
-                            {t("deleteAttestPermission")}
-                          </span>
-                        </label>
-                        <input
-                          type="text"
-                          data-testid="delete-attest-signature"
-                          value={delSignature}
-                          onChange={(e) => setDelSignature(e.target.value)}
-                          placeholder={t("deleteAttestSignaturePlaceholder")}
-                          autoComplete="off"
-                          className="min-h-11 w-full rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-ink"
-                        />
-                      </div>
-                    )}
-                    <div className="flex items-center gap-2">
-                      <form action={deleteReportFormAction}>
-                        <input type="hidden" name="reportId" value={r.id} />
-                        <input type="hidden" name="confirm" value="true" />
-                        {r.memberLabel && (
-                          <>
-                            <input
-                              type="hidden"
-                              name="permissionGranted"
-                              value={delPermission ? "true" : "false"}
-                            />
-                            <input type="hidden" name="signature" value={delSignature} />
-                          </>
-                        )}
-                        <button
-                          type="submit"
-                          data-testid="delete-report-confirm-button"
-                          disabled={!!r.memberLabel && !(delPermission && delSignature.trim())}
-                          className="rounded-md bg-status-warn px-3 py-1.5 text-xs font-medium text-white hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
-                        >
-                          {t("deleteReportYes")}
-                        </button>
-                      </form>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmingReport(null)}
-                        className="text-xs text-muted hover:text-ink"
-                      >
-                        {ts("cancel")}
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </li>
-            ))}
-          </ul>
-        )}
-        {deleteReportState.error && deleteReportState.error !== "confirm" && (
-          <p className="pt-2 text-sm text-status-warn">{t("deleteReportError")}</p>
-        )}
       </section>
 
       {/* Family members — who they are, add and remove (Phase 2). Rendered only

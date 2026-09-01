@@ -102,9 +102,13 @@ export function AuthNav() {
           <div className="absolute right-0 z-20 w-40 translate-y-2 rounded-md border border-hairline bg-surface py-1 shadow-sm">
             {/* Finding F: the Dashboard was reachable only by typing the URL.
                 Surface it for every signed-in user, first in the account menu. */}
+            {/* Close the menu on selection — the dropdown lives in the persistent
+                layout, so client-side navigation does not remount it; without this
+                the menu would stay open after clicking an item. */}
             <Link
               href="/dashboard"
               data-testid="nav-dashboard"
+              onClick={() => setOpen(false)}
               className="block px-3 py-2 text-sm text-ink hover:bg-paper"
             >
               {t("dashboard")}
@@ -112,6 +116,7 @@ export function AuthNav() {
             <Link
               href="/profile"
               data-testid="nav-profile"
+              onClick={() => setOpen(false)}
               className="block px-3 py-2 text-sm text-ink hover:bg-paper"
             >
               {t("profile")}
@@ -119,6 +124,7 @@ export function AuthNav() {
             <Link
               href="/settings"
               data-testid="nav-settings"
+              onClick={() => setOpen(false)}
               className="block px-3 py-2 text-sm text-ink hover:bg-paper"
             >
               {t("settings")}

@@ -99,25 +99,26 @@ for (const vp of [
       }
       await expect(page).toHaveURL(/\/profile/);
 
-      // 5) Profile: report count + list + delete action.
-      await expect(page.getByTestId("profile-report-count")).toContainText(/4 reports/i);
-      await expect(page.getByTestId("profile-report-row")).toHaveCount(4);
-      await expect(page.getByTestId("delete-report-start").first()).toBeVisible();
-
-      // 6+11) Delete the newest (a holder report — no attestation), assert gone,
-      //       reload, assert STILL gone (persisted).
-      await page.getByTestId("delete-report-start").first().click();
-      await page.getByTestId("delete-report-confirm-button").click();
-      await expect(page).toHaveURL(/\/profile/);
-      await expect(page.getByTestId("profile-report-row")).toHaveCount(3);
-      await page.reload();
-      await expect(page.getByTestId("profile-report-row")).toHaveCount(3);
-      await expect(page.getByTestId("profile-report-count")).toContainText(/3 reports/i);
+      // 5) Profile owns IDENTITY (FIXES5) — plan + family, but NO report list.
+      await expect(page.getByTestId("profile-plan")).toBeVisible();
+      await expect(page.getByTestId("profile-reports")).toHaveCount(0);
 
       // Settings is a DIFFERENT page (consents live here, not the report list).
       await page.goto("/settings");
       await expect(page.getByTestId("consent-analysis")).toBeVisible();
       await expect(page.getByTestId("profile-reports")).toHaveCount(0);
+
+      // 6+11) The report list + delete live on the DASHBOARD now, person-filtered:
+      //       the self view shows the 3 holder reports (Asha's is under Asha).
+      //       Delete the newest (a holder report — no attestation), assert gone,
+      //       reload, STILL gone.
+      await page.goto("/dashboard");
+      await expect(page.getByTestId("report-card")).toHaveCount(3);
+      await page.getByTestId("delete-report-start").first().click();
+      await page.getByTestId("delete-report-confirm-button").click();
+      await expect(page.getByTestId("report-card")).toHaveCount(2);
+      await page.reload();
+      await expect(page.getByTestId("report-card")).toHaveCount(2);
 
       // 7) Dashboard by clicking a card link path — go via the dropdown/nav.
       await page.goto("/dashboard");

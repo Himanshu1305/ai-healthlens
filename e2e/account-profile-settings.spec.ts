@@ -76,11 +76,9 @@ for (const vp of [
       }
       await expect(page).toHaveURL(/\/profile/);
 
-      // Profile owns your data: report count + list + delete; NO consent toggles.
-      await expect(page.getByTestId("profile-report-count")).toBeVisible();
-      const rows = page.getByTestId("profile-report-row");
-      await expect(rows).toHaveCount(2);
-      await expect(page.getByTestId("profile-report-count")).toContainText(/2 reports/i);
+      // Profile owns IDENTITY (FIXES5): plan/family, NO report list, NO consents.
+      await expect(page.getByTestId("profile-plan")).toBeVisible();
+      await expect(page.getByTestId("profile-reports")).toHaveCount(0);
       await expect(page.getByTestId("consent-analysis")).toHaveCount(0);
 
       // Settings owns preferences: reachable, and clearly a different page
@@ -90,16 +88,15 @@ for (const vp of [
       await expect(page.getByTestId("newsletter-settings")).toBeVisible();
       await expect(page.getByTestId("profile-reports")).toHaveCount(0);
 
-      // Delete a report on Profile → it disappears from the list, and the count
-      // drops. Reload → still gone (persisted).
-      await page.goto("/profile");
+      // The report list + delete live on the DASHBOARD now. Delete a report → it
+      // disappears, and the count drops. Reload → still gone (persisted).
+      await page.goto("/dashboard");
+      await expect(page.getByTestId("report-card")).toHaveCount(2);
       await page.getByTestId("delete-report-start").first().click();
       await page.getByTestId("delete-report-confirm-button").click();
-      await expect(page).toHaveURL(/\/profile/);
-      await expect(page.getByTestId("profile-report-row")).toHaveCount(1);
+      await expect(page.getByTestId("report-card")).toHaveCount(1);
       await page.reload();
-      await expect(page.getByTestId("profile-report-row")).toHaveCount(1);
-      await expect(page.getByTestId("profile-report-count")).toContainText(/1 report/i);
+      await expect(page.getByTestId("report-card")).toHaveCount(1);
 
       if (vp.mobile) {
         expect(

@@ -24,6 +24,7 @@ import {
   personHeading,
 } from "@/lib/dashboard/person-selector";
 import { PersonSelector } from "@/components/PersonSelector";
+import { DeleteReportControl } from "@/components/DeleteReportControl";
 import { compareAvailability } from "@/lib/dashboard/compare-availability";
 
 function EmptyIllustration() {
@@ -66,7 +67,7 @@ function ReportCard({ vm, personLabel }: { vm: ReportCardVM; personLabel?: strin
   return (
     <Link
       href={`/results/${vm.id}`}
-      className="block rounded-xl border border-hairline bg-surface p-card hover:border-brand/50"
+      className="block p-card"
       data-testid="report-card"
     >
       <div className="flex items-start justify-between gap-3">
@@ -118,7 +119,7 @@ function PendingCard({
   return (
     <Link
       href={`/results/${id}`}
-      className="flex items-center justify-between rounded-xl border border-hairline bg-surface p-card hover:border-brand/50"
+      className="flex items-center justify-between p-card"
       data-testid="report-card"
     >
       <span className="font-medium text-ink tabular-nums">{dateLabel}</span>
@@ -232,6 +233,10 @@ export default async function DashboardPage({
     .is("deleted_at", null)
     .order("created_at", { ascending: true });
   const members = ((memberRows ?? []) as Array<{ id: string; label: string }>);
+  // A report's family-member label (for the deletion attestation), or null when
+  // it is the account holder's own report.
+  const memberLabelFor = (r: { member_id?: string | null }): string | null =>
+    r.member_id ? members.find((m) => m.id === r.member_id)?.label ?? "this person" : null;
 
   const persons = buildPersonList(accountName, members);
   const sp = await searchParams;
@@ -370,21 +375,28 @@ export default async function DashboardPage({
         </div>
       ) : (
       <ul className="mt-8 space-y-3" data-testid="report-cards">
-        {reports.map((r) =>
-          r.status === "complete" ? (
+        {reports.map((r) => {
+          // Whose report — the family member's label (for the deletion
+          // attestation), or null for the account holder's own report.
+          const memberLabel = memberLabelFor(r as { member_id?: string | null });
+          return (
             <li key={r.id}>
-              <ReportCard vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])} personLabel={personLabel} />
+              <div className="overflow-hidden rounded-xl border border-hairline bg-surface hover:border-brand/50">
+                {r.status === "complete" ? (
+                  <ReportCard vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])} personLabel={personLabel} />
+                ) : (
+                  <PendingCard
+                    id={r.id}
+                    dateLabel={reportDateLine(buildReportCard(r, []).testDate)}
+                    statusLabel={statusLabel(r.status)}
+                  />
+                )}
+                {/* Report deletion — the SINGLE implementation, on the Dashboard. */}
+                <DeleteReportControl reportId={r.id} memberLabel={memberLabel} />
+              </div>
             </li>
-          ) : (
-            <li key={r.id}>
-              <PendingCard
-                id={r.id}
-                dateLabel={reportDateLine(buildReportCard(r, []).testDate)}
-                statusLabel={statusLabel(r.status)}
-              />
-            </li>
-          ),
-        )}
+          );
+        })}
       </ul>
       )}
     </div>

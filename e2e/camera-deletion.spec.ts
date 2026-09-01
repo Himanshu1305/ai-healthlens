@@ -15,6 +15,7 @@ test.describe("camera: deletion attestation", () => {
   let admin: SupabaseClient;
   let uid = "";
   let email = "";
+  let memberId = "";
 
   test.beforeAll(async () => {
     admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
@@ -29,6 +30,7 @@ test.describe("camera: deletion attestation", () => {
       .insert({ owner_id: uid, label: "Dad", year_of_birth: 1965, sex: "male" })
       .select("id")
       .single();
+    memberId = mem!.id;
     // One report for the family member, one for the account holder.
     await admin.from("reports").insert([
       { owner_id: uid, member_id: mem!.id, report_type: "blood", status: "complete", lab_name: "Member Lab" },
@@ -43,43 +45,44 @@ test.describe("camera: deletion attestation", () => {
     }
   });
 
-  async function signInAndOpenProfile(page: Page) {
-    await page.goto("/login?next=%2Fprofile");
+  async function signIn(page: Page) {
+    await page.goto("/login?next=%2Fdashboard");
     const form = page.getByTestId("password-form");
     await form.locator('input[name="email"]').fill(email);
     await form.locator('input[name="password"]').fill(PASSWORD);
     await form.getByRole("button", { name: /sign in/i }).click();
-    await expect(page).toHaveURL(/\/profile/);
-    await expect(page.getByTestId("profile-reports")).toBeVisible();
+    await expect(page).toHaveURL(/\/dashboard/);
   }
 
   test("a family member's report shows the attestation; own report does not", async ({ page }) => {
-    await signInAndOpenProfile(page);
-    const rows = page.getByTestId("profile-report-row");
-    await expect(rows).toHaveCount(2);
+    // FIXES5: reports + deletion live on the Dashboard, which is person-filtered —
+    // the own report is under the account holder (self), the member's under "Dad".
+    await signIn(page);
 
-    // Find the member report row (contains "Member Lab") and the own row.
-    const memberRow = rows.filter({ hasText: "Member Lab" });
-    const ownRow = rows.filter({ hasText: "Own Lab" });
+    // Own report (self view) → NO attestation; delete is immediately available.
+    await page.goto("/dashboard");
+    const ownCard = page.getByTestId("report-cards").locator("li").filter({ hasText: "Own Lab" });
+    await expect(ownCard).toHaveCount(1);
+    await ownCard.getByTestId("delete-report-start").click();
+    await expect(ownCard.getByTestId("delete-attestation")).toHaveCount(0);
+    await expect(ownCard.getByTestId("delete-report-confirm-button")).toBeEnabled();
 
-    // Member report → attestation appears; the delete button is disabled until
-    // the checkbox + signature are complete.
-    await memberRow.getByTestId("delete-report-start").click();
-    await expect(memberRow.getByTestId("delete-attestation")).toBeVisible();
-    await expect(memberRow.getByTestId("delete-attest-permission")).not.toBeChecked();
-    await expect(memberRow.getByTestId("delete-report-confirm-button")).toBeDisabled();
-    await memberRow.getByTestId("delete-attest-permission").check();
-    await memberRow.getByTestId("delete-attest-signature").fill("Amit Rao");
-    await expect(memberRow.getByTestId("delete-report-confirm-button")).toBeEnabled();
+    // Member report (Dad's view) → attestation appears; the delete button is
+    // disabled until the checkbox + signature are complete.
+    await page.goto(`/dashboard?person=${memberId}`);
+    const memberCard = page.getByTestId("report-cards").locator("li").filter({ hasText: "Member Lab" });
+    await expect(memberCard).toHaveCount(1);
+    await memberCard.getByTestId("delete-report-start").click();
+    await expect(memberCard.getByTestId("delete-attestation")).toBeVisible();
+    await expect(memberCard.getByTestId("delete-attest-permission")).not.toBeChecked();
+    await expect(memberCard.getByTestId("delete-report-confirm-button")).toBeDisabled();
+    await memberCard.getByTestId("delete-attest-permission").check();
+    await memberCard.getByTestId("delete-attest-signature").fill("Amit Rao");
+    await expect(memberCard.getByTestId("delete-report-confirm-button")).toBeEnabled();
 
-    // Cancel changes nothing (both reports still present).
-    await memberRow.getByRole("button", { name: /cancel/i }).click();
-    await expect(memberRow.getByTestId("delete-attestation")).toHaveCount(0);
-    await expect(rows).toHaveCount(2);
-
-    // Own report → NO attestation; delete is immediately available.
-    await ownRow.getByTestId("delete-report-start").click();
-    await expect(ownRow.getByTestId("delete-attestation")).toHaveCount(0);
-    await expect(ownRow.getByTestId("delete-report-confirm-button")).toBeEnabled();
+    // Cancel changes nothing (the report is still present).
+    await memberCard.getByRole("button", { name: /cancel/i }).click();
+    await expect(memberCard.getByTestId("delete-attestation")).toHaveCount(0);
+    await expect(memberCard).toHaveCount(1);
   });
 });
