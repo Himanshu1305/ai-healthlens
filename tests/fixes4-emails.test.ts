@@ -39,12 +39,17 @@ describe("FIXES4 P2 (E): logo + wordmark render INLINE, not stacked", () => {
 });
 
 describe("FIXES4 P2 (C): welcome is sent once per user, not gated on !profileExists", () => {
+  // FIXES6 moved the marker logic into lib/email/welcome.ts (ensureWelcomeSent),
+  // triggered from BOTH the callback and the login action. The at-most-once
+  // guard on the append-only welcome_email marker still holds — it just lives in
+  // the shared sender now, not inline in the callback.
   const cb = read("app/auth/callback/route.ts");
+  const wc = read("lib/email/welcome.ts");
   it("guards on an append-only welcome_email marker, not the profile-exists race", () => {
-    expect(cb).toContain('action: "welcome_email"');
+    expect(wc).toContain('action: "welcome_email"');
     expect(cb).not.toMatch(/!profileExists && userEmail\) \{\s*fireWelcomeEmail/);
     // Fires only when not already recorded.
-    expect(cb).toMatch(/if \(!already \|\| already\.length === 0\)/);
+    expect(wc).toMatch(/if \(already && already\.length\)/);
   });
 });
 

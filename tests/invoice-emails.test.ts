@@ -40,29 +40,29 @@ function row(over: Partial<InvoiceRow> = {}): InvoiceRow {
   };
 }
 
-describe("INVOICE P3 positive — the welcome email fires directly on confirmation", () => {
+describe("INVOICE P3 / FIXES6 — the welcome email sender (lib/email/welcome.ts)", () => {
+  const wc = read("lib/email/welcome.ts");
   const cb = read("app/auth/callback/route.ts");
+  const login = read("app/login/actions.ts");
 
-  it("the callback renders + send()s the welcome template IN-PROCESS (no self-HTTP-POST)", () => {
-    expect(cb).toMatch(/import \{ render as renderWelcome \} from "@\/lib\/email\/templates\/welcome"/);
-    expect(cb).toMatch(/import \{ send \} from "@\/lib\/email\/send"/);
-    // The template is rendered and sent directly — never posted to the API.
-    expect(cb).toMatch(/renderWelcome\(\{[^}]*brand: brand\.name/);
-    expect(cb).toMatch(/send\(\{ to, subject, html, template: "welcome" \}\)/);
+  it("ensureWelcomeSent renders + send()s the welcome template IN-PROCESS (no self-HTTP-POST)", () => {
+    expect(wc).toMatch(/renderWelcome\(\{[\s\S]*brand: brand\.name/);
+    expect(wc).toMatch(/send\(\{ to: email, subject, html, template: "welcome" \}\)/);
+    expect(wc).not.toContain("/api/email/send");
   });
 
-  it("the old swallowed self-fetch is GONE (no fetch to the email API, no empty catch)", () => {
-    // The self-fetch and its swallowing catch — the actual bug — must not exist as
-    // CODE (mentions in the doc comment explaining the removal are fine).
+  it("the old swallowed self-fetch is GONE from the callback", () => {
     expect(cb).not.toMatch(/fetch\(`\$\{origin\}\/api\/email\/send`/);
     expect(cb).not.toContain("fireWelcomeEmail(");
-    expect(cb).not.toMatch(/\.catch\(\(\) => \{\s*\/\* email is best-effort/);
   });
 
   it("the at-most-once marker is recorded only AFTER a successful send (so a failure retries)", () => {
-    // send() → then, only if sent, insert the marker; else log and leave no marker.
-    expect(cb).toMatch(/const sent = await sendWelcomeEmail\(/);
-    expect(cb).toMatch(/if \(sent\) \{[\s\S]*action: "welcome_email"/);
+    expect(wc).toMatch(/if \(result\.success\) \{[\s\S]*action: "welcome_email"/);
+  });
+
+  it("BOTH the confirmation callback and the login action trigger it (robust delivery)", () => {
+    expect(cb).toContain("ensureWelcomeSent");
+    expect(login).toContain("ensureWelcomeSent");
   });
 
   it("the welcome template renders a real subject + greeting with the name", () => {
@@ -111,17 +111,18 @@ describe("INVOICE P3 positive — the cancellation email fires; every send logs 
     expect(s).toMatch(/console\.(log|error)\(`?\[email\]/);
   });
 
-  it("the callback logs the welcome outcome loudly on both success and failure", () => {
-    const cb = read("app/auth/callback/route.ts");
-    expect(cb).toMatch(/console\.log\(`\[auth\/callback\] welcome email sent/);
-    expect(cb).toMatch(/console\.error\(`\[auth\/callback\] welcome email FAILED/);
+  it("the welcome sender logs every outcome (sent, failed, skip)", () => {
+    const wc = read("lib/email/welcome.ts");
+    expect(wc).toMatch(/\[welcome\] sent/);
+    expect(wc).toMatch(/\[welcome\] send FAILED/);
+    expect(wc).toMatch(/\[welcome\] skip already-sent/);
   });
 });
 
 describe("INVOICE P3 — every email template has exactly ONE live caller (I5)", () => {
   // template path fragment → the single module that renders + sends it.
   const direct: Record<string, string> = {
-    "templates/welcome": "app/auth/callback/route.ts",
+    "templates/welcome": "lib/email/welcome.ts",
     "templates/pro-welcome": "lib/invoices/deliver.ts",
     "templates/subscription-renewal": "lib/invoices/deliver.ts",
     "templates/subscription-cancelled": "lib/payments/notify.ts",

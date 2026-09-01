@@ -55,11 +55,13 @@ describe("welcome email — positive", () => {
 describe("welcome email — negative (critical)", () => {
   it("does NOT fire on signup — the trigger is the confirmation callback, gated on a new account", () => {
     const callback = readFileSync(join(ROOT, "app/auth/callback/route.ts"), "utf8");
-    // The confirmation callback sends the welcome DIRECTLY (render + send()), once
-    // per account — guarded on the append-only welcome_email marker (INVOICE P3;
-    // the old self-HTTP-POST is gone). Still only from the callback, never signup.
-    expect(callback).toContain("sendWelcomeEmail");
-    expect(callback).toMatch(/action: "welcome_email"/);
+    // FIXES6: the confirmation callback triggers ensureWelcomeSent (the shared,
+    // idempotent, always-logging sender), which also fires from the login action
+    // so a confirmed user gets it even when the PKCE exchange fails. The
+    // at-most-once welcome_email marker lives in the sender now. Never on signup.
+    expect(callback).toContain("ensureWelcomeSent");
+    const welcome = readFileSync(join(ROOT, "lib/email/welcome.ts"), "utf8");
+    expect(welcome).toMatch(/action: "welcome_email"/);
     // No signup page/handler triggers the welcome email.
     const signup = readFileSync(join(ROOT, "app/signup/page.tsx"), "utf8");
     expect(signup).not.toContain("welcome");
