@@ -131,3 +131,36 @@ export function lifetimeAmountFor(currency: PayCurrency): number {
   }
   return LIFETIME_AMOUNTS[currency];
 }
+
+export interface PlanDisplayAmounts {
+  /** Whether the founding window is open at `now`. */
+  founding: boolean;
+  /** Per-currency amounts (smallest unit) for the price cards. */
+  amounts: Record<PayCurrency, { monthly: number; annual: number; lifetime: number }>;
+  /** Per-currency annual saving vs 12× monthly, as a rounded percent. */
+  annualSavingsPercent: Record<PayCurrency, number>;
+}
+
+/**
+ * REGRESSIONS finding G: the ONE source of truth for what the pricing PAGE shows.
+ * Reads the SAME founding/standard tables `amountFor` charges from, so the
+ * displayed price can never diverge from checkout — and it is window-aware, so it
+ * is correct on BOTH sides of FOUNDING_WINDOW_ENDS. No hardcoded price ever lives
+ * on the page again.
+ */
+export function planAmountsForDisplay(now: Date = new Date()): PlanDisplayAmounts {
+  const founding = isFoundingWindowOpen(now);
+  const table = founding ? FOUNDING_AMOUNTS : STANDARD_AMOUNTS;
+  const build = (c: PayCurrency) => ({
+    monthly: table[c].monthly,
+    annual: table[c].annual,
+    lifetime: LIFETIME_AMOUNTS[c],
+  });
+  const savings = (c: PayCurrency) =>
+    Math.round((1 - table[c].annual / (table[c].monthly * 12)) * 100);
+  return {
+    founding,
+    amounts: { INR: build("INR"), USD: build("USD") },
+    annualSavingsPercent: { INR: savings("INR"), USD: savings("USD") },
+  };
+}

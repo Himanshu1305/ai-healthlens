@@ -4,13 +4,15 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import {
-  PRICE_MINOR,
   LIFETIME_SEAT_CAP,
   formatMinor,
-  annualSavingsPercent,
   type Currency,
   type BillingInterval,
 } from "@/lib/pricing";
+import {
+  planAmountsForDisplay,
+  type PlanDisplayAmounts,
+} from "@/lib/payments/plans";
 import {
   CheckoutRegionModal,
   type CheckoutProduct,
@@ -47,6 +49,11 @@ export function PricingPlans() {
   // Finding L: monthly AND annual are first-class, visible options (a toggle),
   // not a faint sub-line. Defaults to monthly.
   const [cycle, setCycle] = useState<"monthly" | "annual">("monthly");
+  // Finding G: the displayed prices come from the SAME founding/standard tables
+  // checkout charges from. Seeded from the client clock so there is never a blank
+  // or wrong price on first paint, then corrected to the server's authoritative,
+  // window-aware value from /api/pricing-context. Never a hardcoded amount.
+  const [pricing, setPricing] = useState<PlanDisplayAmounts>(() => planAmountsForDisplay());
 
   useEffect(() => {
     let active = true;
@@ -58,6 +65,9 @@ export function PricingPlans() {
         if (typeof d.country === "string") setCountry(d.country);
         setCanToggle(d.canToggleCurrency === true);
         setSeats((d.seats as Seats | null) ?? null);
+        if (d.amounts && typeof d.founding === "boolean" && d.annualSavingsPercent) {
+          setPricing({ founding: d.founding, amounts: d.amounts, annualSavingsPercent: d.annualSavingsPercent });
+        }
       })
       .catch(() => {
         if (active) setSeats(null);
@@ -67,7 +77,7 @@ export function PricingPlans() {
     };
   }, []);
 
-  const save = annualSavingsPercent(currency);
+  const save = pricing.annualSavingsPercent[currency];
 
   // Renders every currency's amount, with only the active one visible. Both stay
   // in the DOM for cacheability; the inactive is `hidden` (display:none) so it is
@@ -88,7 +98,7 @@ export function PricingPlans() {
           className={`tabular-nums ${className ?? ""}`}
           data-numeric
         >
-          {formatMinor(c, PRICE_MINOR[c][interval])}
+          {formatMinor(c, pricing.amounts[c][interval])}
         </span>
       ))}
     </>
@@ -151,9 +161,13 @@ export function PricingPlans() {
             <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
               {t("mostPopular")}
             </span>
-            <span className="inline-flex w-fit rounded-full border border-brand/40 px-3 py-1 text-xs font-medium text-brand" data-testid="founding-tag">
-              {t("foundingBadge")}
-            </span>
+            {/* Finding G edge: the "Founding rate" badge appears ONLY while the
+                founding price is actually shown — never above a standard price. */}
+            {pricing.founding && (
+              <span className="inline-flex w-fit rounded-full border border-brand/40 px-3 py-1 text-xs font-medium text-brand" data-testid="founding-tag">
+                {t("foundingBadge")}
+              </span>
+            )}
           </span>
           <h3 className="mb-1 font-serif text-xl font-semibold text-ink">{t("proName")}</h3>
           <p className="mb-4 text-sm text-muted">{t("proTagline")}</p>
@@ -184,9 +198,11 @@ export function PricingPlans() {
               {t("annualSave", { percent: save })}
             </p>
           )}
-          <p className="mb-4 text-xs text-muted" data-testid="founding-note">
-            {t("foundingNote")}
-          </p>
+          {pricing.founding && (
+            <p className="mb-4 text-xs text-muted" data-testid="founding-note">
+              {t("foundingNote")}
+            </p>
+          )}
           <div className="flex-1" />
           <button
             type="button"

@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { countryFromRequest, currencyForCountry } from "@/lib/region";
 import { canSeeCurrencyToggle } from "@/lib/pricing/currency-display";
+import { planAmountsForDisplay } from "@/lib/payments/plans";
 
 /**
  * GET /api/pricing-context — the small dynamic endpoint the (static, cacheable)
@@ -61,8 +62,14 @@ export async function GET(req: NextRequest) {
     seats = null; // unreadable → the page shows the offer without a number
   }
 
+  // Finding G: the displayed prices are computed HERE, server-side, from the same
+  // founding/standard tables checkout charges from (planAmountsForDisplay →
+  // amountFor's tables). Being per-request + no-store, this is correct on both
+  // sides of the founding window and can never show a price checkout won't honour.
+  const pricing = planAmountsForDisplay();
+
   return NextResponse.json(
-    { country, currency, seats, canToggleCurrency },
+    { country, currency, seats, canToggleCurrency, ...pricing },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
