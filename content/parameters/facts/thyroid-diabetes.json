@@ -334,43 +334,6 @@
     "indiaContext": ""
   },
   {
-    "canonical": "Thyroglobulin",
-    "publishEnv": "staging",
-    "panel": "thyroid",
-    "unit": "ng/mL",
-    "sampleType": "blood",
-    "aka": [
-      "Tg",
-      "serum thyroglobulin",
-      "thyroglobulin tumor marker",
-      "Tg level"
-    ],
-    "layTerm": "thyroglobulin protein test",
-    "inPlainWords": "Thyroglobulin is a protein your thyroid uses as a building block to make its hormones.",
-    "whatItIs": "Thyroid cells produce this protein and store it inside the gland, then trim pieces off it to release thyroid hormone. Because no other tissue makes it, the amount in blood mirrors how much thyroid tissue remains.",
-    "whyTested": "This test is mainly used after thyroid surgery or radioiodine treatment, to track any thyroid tissue left behind.",
-    "purpose": "This protein is the scaffold your gland stores and trims to release hormone. Only thyroid cells make it, so its level in blood tracks the amount of remaining tissue. After the gland is removed, watching this number lets your care team follow your progress over time [ATA, 2015].",
-    "hasIndiaRange": false,
-    "rangeIndia": "",
-    "rangeGlobal": "1.5–38.5 ng/mL (in individuals with intact thyroid; near 0 expected post-thyroidectomy)",
-    "primarySource": {
-      "body": "ATA",
-      "detail": "ATA guidelines for differentiated thyroid cancer management",
-      "year": 2015
-    },
-    "extraSources": [],
-    "highMeans": "A higher thyroglobulin can mean there is more active thyroid tissue than expected. Your doctor reads it against your history and treatment. It is worth discussing with your doctor.",
-    "lowMeans": "A low thyroglobulin after thyroid removal usually means little thyroid tissue is left. Your doctor uses this to track your progress.",
-    "factors": [
-      "thyroid size",
-      "antibodies",
-      "a recent biopsy",
-      "iodine intake",
-      "inflammation"
-    ],
-    "indiaContext": ""
-  },
-  {
     "canonical": "Anti-Thyroglobulin Antibody",
     "panel": "thyroid",
     "unit": "IU/mL",

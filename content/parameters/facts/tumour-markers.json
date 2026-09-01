@@ -1298,5 +1298,218 @@
         ]
       }
     ]
+  },
+  {
+    "canonical": "Thyroglobulin",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Tg",
+      "Serum thyroglobulin"
+    ],
+    "layTerm": "Thyroglobulin test (thyroid marker)",
+    "inPlainWords": "This is a protein the thyroid gland makes, normally present in small amounts.",
+    "answerLede": "Thyroglobulin is used mainly to monitor a thyroid cancer after the gland has been treated. Healthy thyroid tissue also makes it, so a specialist reads it in context.",
+    "purpose": "After surgery and radioiodine for a thyroid cancer, a specialist tracks thyroglobulin, which should stay very low once no thyroid tissue remains. A rise is checked against antibody levels and a scan [ATA, 2015].",
+    "cannotTellYou": "Thyroglobulin is not a screening test for cancer. Healthy thyroid tissue and inflammation raise it, and antibodies in the blood can make the result unreliable. A specialist reads it in full context [ATA, 2015].",
+    "whatItIs": "Thyroglobulin is a protein produced only by thyroid cells, both healthy and cancerous. After the thyroid is removed for cancer, little should remain to make it.",
+    "whyTested": "You may have this test to follow a treated thyroid cancer over time. It is read with thyroglobulin antibodies and, where needed, a scan.",
+    "benignCauses": [
+      {
+        "cause": "Normal thyroid tissue left in place, since healthy thyroid cells also make thyroglobulin",
+        "source": {
+          "body": "ATA",
+          "detail": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "document": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "year": "2015"
+        }
+      },
+      {
+        "cause": "Inflammation of the thyroid (thyroiditis)",
+        "source": {
+          "body": "ATA",
+          "detail": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "document": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "year": "2015"
+        }
+      },
+      {
+        "cause": "A benign goitre or thyroid nodule",
+        "source": {
+          "body": "ATA",
+          "detail": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "document": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "year": "2015"
+        }
+      },
+      {
+        "cause": "An overactive thyroid, such as in Graves' disease",
+        "source": {
+          "body": "ATA",
+          "detail": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "document": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "year": "2015"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Persistent or returning thyroid cancer, which a specialist looks into when thyroglobulin rises after treatment",
+        "source": {
+          "body": "ATA",
+          "detail": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "document": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+          "year": "2015"
+        }
+      }
+    ],
+    "trendNote": "One thyroglobulin value means little alone. A specialist watches the trend after treatment, and always reads it with antibody levels and imaging [ATA, 2015].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "There is no single normal value; after treatment for thyroid cancer the aim is a very low or undetectable level, interpreted by a specialist [ATA, 2015]",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+      "document": "2015 American Thyroid Association Management Guidelines for Adult Patients with Thyroid Nodules and Differentiated Thyroid Cancer",
+      "year": "2015"
+    },
+    "extraSources": [],
+    "highMeans": "A detectable or rising thyroglobulin after treatment may reflect leftover thyroid tissue or a return of disease. A specialist weighs these with antibodies and a scan.",
+    "lowMeans": "A very low thyroglobulin after treatment is reassuring, suggesting little thyroid tissue remains. It is still read with antibody levels, which can mask a true value.",
+    "factors": [
+      "Thyroid tissue remaining after surgery",
+      "Inflammation of the thyroid",
+      "Thyroglobulin antibodies, which interfere with the measurement",
+      "The laboratory assay — the same lab is used for monitoring"
+    ],
+    "relatedParameterCanonicals": [
+      "Calcitonin"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My thyroglobulin is [value] ng/mL — read with my antibody level and history, how concerned should we be?",
+          "Could leftover thyroid tissue or interfering antibodies explain my result?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should thyroglobulin and its antibodies be repeated at the same lab to show the trend?",
+          "Do my result and any scan together point to a next step?"
+        ]
+      }
+    ]
+  },
+  {
+    "canonical": "Calcitonin",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "pg/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Serum calcitonin",
+      "CT"
+    ],
+    "layTerm": "Calcitonin test (thyroid marker)",
+    "inPlainWords": "This is a hormone from special cells in the thyroid, present in tiny amounts normally.",
+    "answerLede": "A mildly raised calcitonin usually comes from kidney disease or certain medicines, not cancer. A specialist reads it with your history and repeats it when needed.",
+    "purpose": "Doctors measure calcitonin to look into an uncommon thyroid cancer and to follow it once known. Everyday causes such as reduced kidney function raise it, so a mild rise is repeated and checked [ATA, 2015].",
+    "cannotTellYou": "Calcitonin is not a routine cancer screen. Kidney disease, some acid-reducing medicines and smoking raise it, and a normal result is reassuring but read in context. A specialist interprets it [ATA, 2015].",
+    "whatItIs": "Calcitonin is a hormone made by the C-cells of the thyroid. Several ordinary conditions, and one uncommon thyroid cancer, can raise how much appears in the blood.",
+    "whyTested": "You may have this test to look into a thyroid lump or a family history, or to follow a known medullary thyroid cancer. It is read with your history.",
+    "benignCauses": [
+      {
+        "cause": "Reduced kidney function, which raises calcitonin",
+        "source": {
+          "body": "ATA",
+          "detail": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "document": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "year": "2015"
+        }
+      },
+      {
+        "cause": "Certain acid-reducing (anti-reflux) medicines taken over a long time",
+        "source": {
+          "body": "ATA",
+          "detail": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "document": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "year": "2015"
+        }
+      },
+      {
+        "cause": "Smoking",
+        "source": {
+          "body": "ATA",
+          "detail": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "document": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "year": "2015"
+        }
+      },
+      {
+        "cause": "A high blood calcium level",
+        "source": {
+          "body": "ATA",
+          "detail": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "document": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "year": "2015"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Medullary thyroid cancer, an uncommon cancer of the thyroid's C-cells, which a specialist looks into when calcitonin is clearly raised",
+        "source": {
+          "body": "ATA",
+          "detail": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "document": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+          "year": "2015"
+        }
+      }
+    ],
+    "trendNote": "A single mildly raised calcitonin is often repeated before anything else. A specialist reads the level and its trend with your history and an examination [ATA, 2015].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Normal calcitonin is very low; laboratories use sex-specific references, and kidney disease or certain medicines can raise it without cancer [ATA, 2015]",
+    "primarySource": {
+      "body": "ATA",
+      "detail": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+      "document": "Revised American Thyroid Association Guidelines for the Management of Medullary Thyroid Carcinoma",
+      "year": "2015"
+    },
+    "extraSources": [],
+    "highMeans": "A raised calcitonin often reflects reduced kidney function or certain medicines. A specialist weighs these first, and repeats a mild rise, before any next step.",
+    "lowMeans": "A low or within-range calcitonin is reassuring. It is still read with your history, as no single marker settles a question on its own.",
+    "factors": [
+      "Kidney function",
+      "Certain acid-reducing medicines",
+      "Smoking",
+      "A high blood calcium level",
+      "The laboratory assay"
+    ],
+    "relatedParameterCanonicals": [
+      "Thyroglobulin"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My calcitonin is [value] pg/mL — read with my history, how concerned should we be?",
+          "Could my kidney function or a long-term medicine explain my calcitonin?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should the calcitonin be repeated to confirm a mild rise?",
+          "Do my result and examination together point to a next step?"
+        ]
+      }
+    ]
   }
 ]
