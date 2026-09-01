@@ -1481,6 +1481,18 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      on each user's OWN report. An admin editor for that table would only invite
      inventing ranges. **Do not re-add the page and do not populate the table.**
 
+168. **TUMOUR MARKER PAGES ON A DEDICATED PANEL, CITED, BENIGN-FIRST (2026-09-01,
+     FIXES5 Part B).** Twelve tumour markers now live on their own `tumour` panel
+     (not "hormones"), each to the category standard: C1 what it CANNOT tell you
+     leads the page (cited); C2 benign causes render before serious, every cause
+     cited to an approved body (ASCO, NACB, NCCN, AASLD, EASL, SGO, ACOG, ATA, AUA,
+     EAU, ACS); C3 a trend note; C4 the calm banner; C5 a critical flag is never
+     softened; C6 age/sex where citable. No value band unless a named source
+     publishes one — the honest no-band fallback otherwise. Eight authored this
+     session (see lesson 80 for what was held back). `publishEnv` is flipped
+     staging→production ONE marker at a time after it passes verify:content, never
+     a blanket replace.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2054,6 +2066,21 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     medical-screening phrase). The guardrails scan source text broadly — a
     developer comment can fail a content gate. Reword comments that happen to
     contain banned medical phrasing.
+80. **TWELVE WELL BEATS SEVENTEEN WEAK; DUAL-USE MARKERS ARE NOT DUPLICATED
+    (2026-09-01, FIXES5 Part B).** Eight tumour markers were authored to the C1-C6
+    cited standard and published (CEA, CA 19-9, AFP, HE4, CA 15-3, CA 27-29,
+    Thyroglobulin, Calcitonin) on a dedicated `tumour` panel. The rest were HELD
+    BACK with reasons, not shipped weak: Beta-hCG (pregnancy-dominant — would
+    confuse the pregnancy use), Anti-Thyroglobulin Antibody (autoimmune, not a
+    cancer marker — doesn't fit the benign-vs-cancer cause structure), LDH +
+    Beta-2 Microglobulin (already published in their PRIMARY cardiac/kidney
+    contexts — adding tumour versions duplicated them, caught by verify:seo as a
+    duplicate H1), and SPEP/Free Light Chains/ROMA/NSE/Chromogranin A/SCC (a
+    tracing / a ratio / a composite score / niche — not authored this session).
+    Lesson: a marker with a secondary tumour use stays its existing primary page;
+    the count guards (fix-pagedup, batch2-*, contentv2-purpose) and the approved-
+    body allowlist (lib/content/citations.ts) must be extended when content is
+    intentionally added.
 
 ## Runbook
 
