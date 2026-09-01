@@ -10,13 +10,15 @@
  * party being reachable. It follows the working doctor-summary-pdf.ts.
  *
  * It renders ONLY the values already stored on the invoice row — it NEVER
- * recomputes tax at render time (asserted in tests). System fonts only
- * (Helvetica, always available). The ₹ symbol is NOT in Helvetica's WinAnsi
- * encoding, so INR amounts are prefixed "INR " rather than rendering a broken
- * glyph; USD uses "$" (which IS in WinAnsi). Stated in FIXES5_REPORT.
+ * recomputes tax at render time (asserted in tests). INVOICE session: the ₹ sign
+ * (U+20B9) is absent from Helvetica's WinAnsi encoding, so the invoice now embeds
+ * DejaVu Sans (which contains it) via @pdf-lib/fontkit. The Rupee sign renders —
+ * no "INR" fallback (I2).
  */
-import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
+import { PDFDocument, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
 import { SUPPLIER } from "@/lib/invoices/constants";
+import { DEJAVU_SANS, DEJAVU_SANS_BOLD } from "@/lib/invoices/dejavu-font";
 import type { InvoiceRow, InvoiceLineItem } from "@/lib/invoices/template";
 
 const PAGE_W = 595.28;
@@ -32,24 +34,23 @@ const WHITE = rgb(1, 1, 1);
 const LIGHT = rgb(0.79, 0.83, 0.89);
 const HAIRLINE = rgb(0.84, 0.87, 0.91);
 
-/** Map to WinAnsi-encodable ASCII so drawing never throws (₹ has no glyph here). */
+/**
+ * Keep only characters the embedded DejaVu Sans subset can draw — ASCII, Latin-1,
+ * the punctuation ranges, and currency (incl. ₹ U+20B9). Anything else (emoji,
+ * CJK, Devanagari) is dropped so drawing never throws. The Rupee sign is KEPT.
+ */
 function safe(s: unknown): string {
-  return String(s ?? "")
-    .replace(/[‘’]/g, "'")
-    .replace(/[“”]/g, '"')
-    .replace(/[–—]/g, "-")
-    .replace(/[µμ]/g, "u")
-    .replace(/₹/g, "INR ")
-    .replace(/[≤]/g, "<=")
-    .replace(/[≥]/g, ">=")
-    .replace(/×/g, "x")
-    .replace(/[^\x20-\x7E]/g, "");
+  return String(s ?? "").replace(
+    /[^\x20-\x7E -ÿ‐-‧‰-⁞₠-₿™−]/g,
+    "",
+  );
 }
 
-/** Money with a WinAnsi-safe currency mark: "INR 199.00" / "$99.00". */
+/** Money with the correct currency sign: "₹199.00" / "$99.00". The ₹ renders via
+ * the embedded DejaVu Sans (I2 — no "INR" fallback). */
 function money(currency: string, n: number): string {
   const amount = Number(n).toFixed(2);
-  return currency === "INR" ? `INR ${amount}` : `$${amount}`;
+  return currency === "INR" ? `₹${amount}` : `$${amount}`;
 }
 
 function fmtDate(iso: string): string {
@@ -179,8 +180,11 @@ function cellsFor(inv: InvoiceRow, it: InvoiceLineItem, i: number): string[] {
 /** Render a stored invoice row to a PDF. Pure — no I/O, no network. */
 export async function renderInvoicePdfLib(inv: InvoiceRow): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  const font = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  // Embed DejaVu Sans (contains the Rupee sign U+20B9) via fontkit. `subset: true`
+  // keeps only the glyphs actually drawn, so the PDF stays small.
+  doc.registerFontkit(fontkit);
+  const font = await doc.embedFont(DEJAVU_SANS, { subset: true });
+  const bold = await doc.embedFont(DEJAVU_SANS_BOLD, { subset: true });
   const page = doc.addPage([PAGE_W, PAGE_H]);
   const ctx: Ctx = { font, bold, page, y: PAGE_H };
 
@@ -335,7 +339,7 @@ export async function renderInvoicePdfLib(inv: InvoiceRow): Promise<Uint8Array> 
     const fxNote = inv.fx_is_fallback
       ? "(fallback rate - a live rate was not available at issue; provided for reference)"
       : "(rate at time of issue)";
-    paragraph(ctx, `Exchange rate used: 1 USD = INR ${inv.fx_rate ?? "-"} ${fxNote}`, MX + 8, CONTENT_W - 16, { size: 8, color: GREY });
+    paragraph(ctx, `Exchange rate used: 1 USD = ₹${inv.fx_rate ?? "-"} ${fxNote}`, MX + 8, CONTENT_W - 16, { size: 8, color: GREY });
     ctx.y -= 6;
   } else {
     text(ctx, "Tax payable on reverse charge basis: No. Prices inclusive of GST.", MX, { size: 8.5, color: GREY });

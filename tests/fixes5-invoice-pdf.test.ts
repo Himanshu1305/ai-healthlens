@@ -4,8 +4,8 @@
  * Supersedes the old sessionA-invoice-pdf.test.ts (which tested the removed HTML +
  * Cloudflare Browser Rendering path). Every scenario intent is preserved and made
  * STRONGER — asserted against the ACTUAL rendered PDF text (unpdf), not an HTML
- * string. The ₹ glyph is not in Helvetica's WinAnsi encoding, so INR amounts read
- * "INR 199.00"; USD reads "$99.00".
+ * string. INVOICE session: the invoice now embeds DejaVu Sans (which contains
+ * U+20B9), so INR amounts render the Rupee sign — "₹199.00"; USD reads "$99.00".
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
@@ -51,7 +51,7 @@ describe("fixes5 invoice PDF — positive", () => {
     const t = await textOf(await renderInvoicePdfLib(row()));
     expect(t).toContain("CGST 9%");
     expect(t).toContain("SGST 9%");
-    expect(t).toContain("INR 15.18");
+    expect(t).toContain("₹15.18");
     expect(t).not.toContain("IGST 18%");
   });
 
@@ -60,7 +60,7 @@ describe("fixes5 invoice PDF — positive", () => {
       await renderInvoicePdfLib(row({ tax_mode: "IGST", buyer_state: "Maharashtra", buyer_state_code: "27", cgst: 0, sgst: 0, igst: 30.36 })),
     );
     expect(t).toContain("IGST 18%");
-    expect(t).toContain("INR 30.36");
+    expect(t).toContain("₹30.36");
     expect(t).not.toContain("CGST 9%");
   });
 
@@ -74,7 +74,7 @@ describe("fixes5 invoice PDF — positive", () => {
     expect(t).toContain("AD360726011878N");
     expect(t).toContain("27/07/2026");
     expect(t).toMatch(/Section 16/);
-    expect(t).toContain("1 USD = INR 83.2");
+    expect(t).toContain("1 USD = ₹83.2");
     expect(t).toContain("$99.00");
   });
 
@@ -99,9 +99,9 @@ describe("fixes5 invoice PDF — positive", () => {
     );
     expect(t).toContain("Sahil Sharma");
     expect(t).toContain("Telangana");
-    expect(t).toContain("INR 199.00");
-    expect(t).toContain("INR 168.64");
-    expect(t).toContain("INR 30.36");
+    expect(t).toContain("₹199.00");
+    expect(t).toContain("₹168.64");
+    expect(t).toContain("₹30.36");
   });
 });
 
@@ -120,10 +120,10 @@ describe("fixes5 invoice PDF — negative (critical)", () => {
     // Deliberately inconsistent: a recomputation of 199 would give 15.18/15.18, but
     // the stored values are 1.00/2.00. The PDF must show the STORED ones.
     const t = await textOf(await renderInvoicePdfLib(row({ cgst: 1.0, sgst: 2.0, taxable_value: 196.0 })));
-    expect(t).toContain("INR 1.00");
-    expect(t).toContain("INR 2.00");
-    expect(t).toContain("INR 196.00");
-    expect(t).not.toContain("INR 15.18");
+    expect(t).toContain("₹1.00");
+    expect(t).toContain("₹2.00");
+    expect(t).toContain("₹196.00");
+    expect(t).not.toContain("₹15.18");
   });
 
   it("a render failure returns a typed error, never HTML masquerading as a PDF", async () => {
@@ -164,7 +164,7 @@ describe("fixes5 invoice PDF — edge", () => {
   });
 
   it("a non-ASCII buyer name degrades cleanly (non-encodable glyphs dropped, never throws)", async () => {
-    // Helvetica/WinAnsi cannot encode Devanagari/Cyrillic; safe() drops them. The
+    // The DejaVu subset cannot encode Devanagari/Cyrillic; safe() drops them. The
     // ASCII portion still renders and the document is a valid PDF.
     const bytes = await renderInvoicePdfLib(row({ buyer_name: "Ramesh रमेश Kумar" }));
     expect(isPdf(bytes)).toBe(true);
