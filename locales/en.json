@@ -813,6 +813,8 @@
     "colChatbot": "A consumer chatbot",
     "neverSayTitle": "What we will never say",
     "promisesTitle": "What we promise instead",
+    "deletionTitle": "When you delete your account",
+    "deletionBody": "Deleting your account erases your personal data — your reports, extracted results, analyses, family members, and stored files are permanently removed. One thing is kept: your invoices and payment records. Tax law requires a business to retain invoices for several years, so these are held for that purpose alone and are never used for anything else. We would rather tell you this plainly than let you believe everything is gone when the law requires us to keep a tax record.",
     "faqTitle": "Frequently asked questions",
     "statusGood": "By design",
     "statusWarn": "No guarantee",

@@ -180,6 +180,14 @@ export default async function PrivacyFirstPage() {
         </ul>
       </section>
 
+      {/* Deletion + lawful retention (FIXES4 10.6) — a user told "everything is
+          deleted" who then learns invoices remain has been misled, even though
+          the retention itself is lawful. So we state it plainly. */}
+      <section className="mt-12" data-testid="deletion-retention">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("deletionTitle")}</h2>
+        <p className="mt-4 leading-relaxed text-muted">{t("deletionBody")}</p>
+      </section>
+
       {/* FAQ */}
       <section className="mt-12" data-testid="faq-block">
         <h2 className="font-serif text-2xl font-semibold text-ink">{t("faqTitle")}</h2>
