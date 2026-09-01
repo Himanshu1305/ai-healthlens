@@ -161,7 +161,7 @@ export function PricingPlans() {
             <span className="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-medium text-brand">
               {t("mostPopular")}
             </span>
-            {/* Finding G edge: the "Founding rate" badge appears ONLY while the
+            {/* Finding G edge: the "Founding rate" tag appears ONLY while the
                 founding price is actually shown — never above a standard price. */}
             {pricing.founding && (
               <span className="inline-flex w-fit rounded-full border border-brand/40 px-3 py-1 text-xs font-medium text-brand" data-testid="founding-tag">
