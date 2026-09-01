@@ -43,6 +43,23 @@ export function decidePoll(status: string, elapsedMs: number): PollDecision {
   return "polling";
 }
 
+/**
+ * The URL the processing screen navigates to once the report is complete/review.
+ *
+ * REGRESSIONS finding A: the poller used to navigate to `/results/${id}` WITHOUT
+ * the `?processing=true` hint. decideResultsView's escape for the ownership race
+ * (an owned report whose session read hasn't resolved yet shows PROCESSING, not a
+ * false `forbidden`) is keyed on that hint — so dropping it re-introduced the
+ * "We couldn't load this report" error at the exact moment completion navigates.
+ * We PRESERVE the hint iff it was present (i.e. this is the user's own post-upload
+ * flow); a genuine cross-user visit has no hint and still resolves to `forbidden`.
+ */
+export function resultsHref(reportId: string, processingHint: boolean): string {
+  return processingHint
+    ? `/results/${reportId}?processing=true`
+    : `/results/${reportId}`;
+}
+
 export type StageKey = "prep" | "stage1" | "stage2" | "stage3" | "stage4";
 
 /** Map a real report status to the i18n stage-copy key. */

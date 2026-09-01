@@ -100,7 +100,7 @@ export default async function ResultsPage({
   });
 
   if (access === "not_found") notFound();
-  if (access === "processing") return <ProcessingScreen reportId={id} />;
+  if (access === "processing") return <ProcessingScreen reportId={id} processingHint={processing === "true"} />;
   if (access === "forbidden") {
     // Not the owner — surfaced by results/[id]/error.tsx.
     throw new Error("forbidden");

@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import {
   decidePoll,
+  resultsHref,
   statusStageKey,
   failureKey,
   failureTitleKey,
@@ -18,7 +19,13 @@ import {
 
 type View = "processing" | "failed" | "slow";
 
-export function ProcessingScreen({ reportId }: { reportId: string }) {
+export function ProcessingScreen({
+  reportId,
+  processingHint = false,
+}: {
+  reportId: string;
+  processingHint?: boolean;
+}) {
   const t = useTranslations("processing");
   const router = useRouter();
   const [view, setView] = useState<View>("processing");
@@ -38,9 +45,12 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
       const decision = decidePoll(newStatus, Date.now() - start);
       if (decision === "complete" || decision === "review") {
         // Both navigate to the results route: 'complete' renders results, 'review'
-        // renders the extraction-review step.
+        // renders the extraction-review step. PRESERVE the ?processing=true hint
+        // (finding A) so an owned report whose session read is still racing shows
+        // PROCESSING for a beat instead of a false "couldn't load" error; a
+        // genuine cross-user visit carries no hint and still gets forbidden.
         stopped = true;
-        router.replace(`/results/${reportId}`);
+        router.replace(resultsHref(reportId, processingHint));
       } else if (decision === "failed") {
         setView("failed");
       } else if (decision === "stopped") {
@@ -100,7 +110,7 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
       clearInterval(tick);
       supabase.removeChannel(channel);
     };
-  }, [reportId, router]);
+  }, [reportId, router, processingHint]);
 
   if (view === "failed") {
     const isDocType = failureStage === "document_type";
