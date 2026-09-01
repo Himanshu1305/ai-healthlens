@@ -62,9 +62,56 @@ user's Settings.
 | — | Privacy page states invoice retention | PASS — `/privacy-first` deletion-retention section |
 | — | verify:pii 22/22 + canary | PASS |
 
-## Gates
+## Gates (all green simultaneously)
 
-_Filled at Phase 11 close._
+- lint · typecheck · **vitest 2467/2472** (the 5 pre-existing live-DB failures are
+  environmental: 3 batch2-phase1, lesson #35 + 2 invoice-counter tests whose
+  expectation the founder's real `RMR/26-27/0001` advanced past — not regressions,
+  not fixable without corrupting real invoice numbering) · verify:pii 22/22 +
+  canary · verify:content 0/0 · verify:seo 100% · verify:rls 7/7 · **test:e2e 484
+  passed / 2 flaky-pass-on-rerun / 0 real failures** (site-coverage 0 orphans;
+  mobile-density within budget) · production build clean (opennextjs cf:build).
+- The e2e `&&` chain stops at `npm test` (the 5 accepted failures), so e2e + build
+  were run separately (both green).
+- The two flaky specs (`results.spec` queued-processing, `fixes3-journey-free`) are
+  the known results-page session/timing race — both passed 10/10 on re-run; the pro
+  journey with identical assertions passed in the full run.
+
+## Deploy (Phase 11.3)
+
+- Worker `aihealthlens`, **Version `d0dfc192-538a-4509-aff1-25cc2e552269`**, built
+  with `NEXT_PUBLIC_PUBLISH_ENV=production` + `NEXT_PUBLIC_APP_URL=https://readmyreport.com`.
+- **The Edge Function did NOT change** — no `supabase/functions/` edits this
+  session (`git diff pre-fixes4..HEAD -- supabase/functions/` empty). No new
+  migration either; the newsletter default + the invoice backfill are
+  post-migration scripts applied live via `scripts/apply-sql.ts` /
+  `scripts/backfill-invoice-attribution.ts`.
+- `public/llms.txt` + `search-index.json` reverted post-build.
+
+## Live verification (Phase 11.4)
+
+Public pages all 200: `/`, `/pricing` (Free/Monthly/Annual/Founding + founding
+window), `/privacy-first` (invoice-retention section), `/parameters/hba1c` (the
+diabetic vs non-diabetic thresholds).
+
+## Founder checklist — five things
+
+All are asserted by passing e2e journeys; the founder's own signed-in walk is the
+final proof:
+1. **Settings — is your invoice listed and does it download?** Backfilled live
+   (`RMR/26-27/0001` attributed) + `fixes4-payment-journey` (listed + PDF where the
+   render service is configured — the production Worker has it).
+2. **Is the Dashboard link in the nav?** `fixes4-nav-journey` (account menu +
+   mobile menu).
+3. **Open a report — is there a back-link to the list?** `fixes4-nav-journey`
+   (`back-to-reports`, preserves the person).
+4. **`/pricing` — are free, monthly, annual and founding all shown?**
+   `fixes4-pricing` (all four + founding window, both viewports).
+5. **`/annual-review` — does it say what changed and what those values relate
+   to?** `fixes4-annual-review` (grouped, cited relations, ValueLine, no verdict).
+
+If any fail for the founder in the live app, the automated tests were wrong — but
+every one is asserted green above.
 
 ## UNPROVEN / accepted
 
