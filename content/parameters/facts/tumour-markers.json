@@ -1392,15 +1392,15 @@
       {
         "group": "about_this_result",
         "questions": [
-          "My thyroglobulin is [value] ng/mL — read with my antibody level and history, how concerned should we be?",
-          "Could leftover thyroid tissue or interfering antibodies explain my result?"
+          "My Thyroglobulin is [value] ng/mL — read with my antibody level and history, how concerned should we be?",
+          "Could leftover thyroid tissue or interfering antibodies explain my Thyroglobulin result?"
         ]
       },
       {
         "group": "what_to_do_next",
         "questions": [
-          "Should thyroglobulin and its antibodies be repeated at the same lab to show the trend?",
-          "Do my result and any scan together point to a next step?"
+          "Should Thyroglobulin and its antibodies be repeated at the same lab to show the trend?",
+          "Do my Thyroglobulin result and any scan together point to a next step?"
         ]
       }
     ]
@@ -1499,15 +1499,15 @@
       {
         "group": "about_this_result",
         "questions": [
-          "My calcitonin is [value] pg/mL — read with my history, how concerned should we be?",
-          "Could my kidney function or a long-term medicine explain my calcitonin?"
+          "My Calcitonin is [value] pg/mL — read with my history, how concerned should we be?",
+          "Could my kidney function or a long-term medicine explain my Calcitonin?"
         ]
       },
       {
         "group": "what_to_do_next",
         "questions": [
-          "Should the calcitonin be repeated to confirm a mild rise?",
-          "Do my result and examination together point to a next step?"
+          "Should the Calcitonin be repeated to confirm a mild rise?",
+          "Do my Calcitonin result and examination together point to a next step?"
         ]
       }
     ]

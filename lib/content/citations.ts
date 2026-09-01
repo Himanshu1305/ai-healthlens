@@ -87,6 +87,19 @@ export const APPROVED_CITATION_BODIES: string[] = [
   "Society of Gynecologic Oncology",
   "CAP", // College of American Pathologists
   "College of American Pathologists",
+  // --- FIXES5 Part B (tumour markers, prompt 7.2) ---------------------------
+  "ASCO", // American Society of Clinical Oncology
+  "American Society of Clinical Oncology",
+  "NACB", // National Academy of Clinical Biochemistry
+  "National Academy of Clinical Biochemistry",
+  "ATA", // American Thyroid Association
+  "American Thyroid Association",
+  "AASLD", // American Association for the Study of Liver Diseases
+  "American Association for the Study of Liver Diseases",
+  "EASL", // European Association for the Study of the Liver
+  "European Association for the Study of the Liver",
+  "IMWG", // International Myeloma Working Group
+  "International Myeloma Working Group",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
