@@ -1447,6 +1447,23 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      upload gate counts `.neq('status','failed')`) and records one PII-free
      `report_rejected` usage_event (0025).
 
+166. **MULTI-PAGE UPLOADS + EXTRACTION REVIEW (2026-09-01, MULTIPAGE Part B).** A
+     report is now a SET of ordered pages: images stored under `page-NN__` keys
+     (order in the key — no table; intake is transient), capped at 10 (a cost +
+     latency ceiling — one vision call per image) with a 50MB total cap.
+     `supabase/functions/_shared/pipeline.ts` runs one vision call PER image, tags
+     rows with `sourcePage`, merges + dedupes across the WHOLE set, and makes ONE
+     analysis call. One image = one page (never ask vision to read one photo as
+     many). The EXTRACTION REVIEW is the valuable half: an IMAGE report PAUSES at
+     `status='review'` (0026, `reports.review_candidates jsonb`); the user
+     confirms/corrects the transcription (the human check against a vision
+     hallucination) before the single analysis call. Corrected value is analysed
+     (9.3); flag ALWAYS recomputed in code by frozen flagging (9.4, `lib/review/apply.ts`);
+     shown by default, skippable (9.6); PDFs skip review (deterministic unpdf,
+     9.5). The pipeline SPLITS: `stage='extract'` (pause or, for PDF, complete) and
+     `stage='analyze'` (resume from confirmed candidates, via `/confirm-review`).
+     A multi-page upload is ONE report (free-tier +1) and ONE upload (rate limit).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2004,6 +2021,22 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     a signature-less placeholder passes. A genuinely corrupt real image still hits
     it; a mocked-through test double does not. Lesson: a gate keyed on raw bytes
     must tolerate the test doubles that mock the stage the bytes feed.
+78. **SPLITTING A PIPELINE FOR A REVIEW STEP RIPPLES INTO EVERY IMAGE TEST
+    (2026-09-01, MULTIPAGE Part B).** Making images PAUSE at `review` before
+    analysis meant every existing camera/edge image test — which asserted
+    `status='complete'` after ONE pipeline pass — now stopped at `review`. That is
+    the INTENDED new behaviour (9.6, shown by default), not a regression, so the
+    fix is to drive both stages (a `runImageToCompletion` helper: extract → the
+    user's confirm → analyze) and keep every assertion, NOT to weaken them. PDFs
+    and the single-file `download` dep (wrapped into a one-element array) stay
+    byte-identical. Lesson: a status-machine change that inserts a pause is a
+    behaviour change; adapt the tests to the new flow, never delete the assertion.
+79. **THE CONTENT VERIFIER GREPS SOURCE COMMENTS, NOT JUST COPY (2026-09-01,
+    MULTIPAGE Part B).** A code COMMENT reading "leave the processing screen for
+    the results route" tripped `verify:content`'s banned-term "screen for" (a
+    medical-screening phrase). The guardrails scan source text broadly — a
+    developer comment can fail a content gate. Reword comments that happen to
+    contain banned medical phrasing.
 
 ## Runbook
 

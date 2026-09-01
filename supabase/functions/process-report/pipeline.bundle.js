@@ -2876,6 +2876,11 @@ async function sendCompletionEmails(supabase, report, matches, deps = {}) {
 // lib/upload/validation.ts
 var MAX_FILE_BYTES = 15 * 1024 * 1024;
 var MAX_IMAGE_BYTES = 10 * 1024 * 1024;
+var MAX_TOTAL_UPLOAD_BYTES = 50 * 1024 * 1024;
+function pageNumberFromName(name) {
+  const m = /(?:^|\/)page-(\d{2,})_+/.exec(name ?? "");
+  return m ? Number.parseInt(m[1], 10) : 0;
+}
 
 // supabase/functions/_shared/pipeline.ts
 var IMAGE_MIME = /* @__PURE__ */ new Set(["image/jpeg", "image/png", "image/webp"]);
@@ -2942,18 +2947,26 @@ function defaultGetSupabase() {
     auth: { autoRefreshToken: false, persistSession: false }
   });
 }
-async function defaultDownload(supabase, report) {
+async function defaultDownloadAll(supabase, report) {
   const prefix = report.owner_id ?? "anon";
   const folder = `${prefix}/${report.id}`;
   const { data: files, error } = await supabase.storage.from("intake").list(folder);
   if (error || !files || files.length === 0) throw new Error(`intake_missing:${report.id}`);
-  const file = files[0];
-  const path = `${folder}/${file.name}`;
-  const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
-  if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
-  const buffer = new Uint8Array(await blob.arrayBuffer());
-  const mimeType = typeof blob.type === "string" && blob.type || file.metadata?.mimetype || "";
-  return { buffer, path, mimeType, filename: file.name };
+  const ordered = [...files].sort((a, b) => {
+    const pa = pageNumberFromName(a.name);
+    const pb = pageNumberFromName(b.name);
+    return pa !== pb ? pa - pb : a.name.localeCompare(b.name);
+  });
+  const out = [];
+  for (const file of ordered) {
+    const path = `${folder}/${file.name}`;
+    const { data: blob, error: dErr } = await supabase.storage.from("intake").download(path);
+    if (dErr || !blob) throw new Error(`intake_download_failed:${report.id}`);
+    const buffer = new Uint8Array(await blob.arrayBuffer());
+    const mimeType = typeof blob.type === "string" && blob.type || file.metadata?.mimetype || "";
+    out.push({ buffer, path, mimeType, filename: file.name });
+  }
+  return out;
 }
 function safeDecrypt(v) {
   try {
@@ -3008,17 +3021,23 @@ function derivePanelSummary(matches) {
 async function runEdgePipeline(reportId, deps = {}) {
   const supabase = (deps.getSupabase ?? defaultGetSupabase)();
   const region = deps.region ?? "IN";
-  const { data: report } = await supabase.from("reports").select("id, owner_id, member_id, report_type, status").eq("id", reportId).maybeSingle();
+  const stage = deps.stage ?? "extract";
+  const { data: report } = await supabase.from("reports").select("id, owner_id, member_id, report_type, status, age_band, sex, review_candidates").eq("id", reportId).maybeSingle();
   if (!report) return { skipped: true, status: "not_found" };
   const r = report;
-  if (r.status !== "queued") return { skipped: true, status: r.status };
+  if (stage === "extract" && r.status !== "queued") {
+    return { skipped: true, status: r.status };
+  }
+  if (stage === "analyze" && r.status !== "review") {
+    return { skipped: true, status: r.status };
+  }
   const setStatus = async (status) => {
     await supabase.from("reports").update({ status }).eq("id", reportId);
   };
-  const fail = async (stage) => {
-    await supabase.from("reports").update({ status: "failed", failure_stage: stage }).eq("id", reportId);
+  const fail = async (stage2) => {
+    await supabase.from("reports").update({ status: "failed", failure_stage: stage2 }).eq("id", reportId);
     await supabase.from("usage_events").delete().eq("report_id", reportId);
-    return { ok: false, status: "failed", failure_stage: stage };
+    return { ok: false, status: "failed", failure_stage: stage2 };
   };
   const doExtractPdf = deps.extractPdf ?? extractPdfText;
   const doVision = deps.vision ?? extractFromImage;
@@ -3027,7 +3046,8 @@ async function runEdgePipeline(reportId, deps = {}) {
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
   const doNotify = deps.notify ?? sendCompletionEmails;
-  const download = deps.download ?? defaultDownload;
+  const singleDownload = deps.download;
+  const downloadAll = deps.downloadAll ?? (singleDownload ? async (sb, rr) => [await singleDownload(sb, rr)] : defaultDownloadAll);
   const deleteIntake = async (path) => {
     try {
       await supabase.storage.from("intake").remove([path]);
@@ -3035,7 +3055,7 @@ async function runEdgePipeline(reportId, deps = {}) {
       console.error(`[edge] intake delete failed report=${reportId}: ${err?.message}`);
     }
   };
-  let intakePath = null;
+  let intakePaths = [];
   const failDocumentType = async () => {
     await supabase.from("reports").update({ status: "failed", failure_stage: "document_type" }).eq("id", reportId);
     await supabase.from("usage_events").delete().eq("report_id", reportId);
@@ -3051,98 +3071,14 @@ async function runEdgePipeline(reportId, deps = {}) {
         `[edge] rejection meter failed report=${reportId}: ${err?.message}`
       );
     }
-    if (intakePath) await deleteIntake(intakePath);
+    for (const p of intakePaths) await deleteIntake(p);
     return { ok: false, status: "failed", failure_stage: "document_type" };
   };
-  try {
-    await setStatus("ocr");
-    let rows;
-    let reportDate = null;
-    let labName = null;
-    let patientName = null;
-    let ageBand2 = null;
-    let sex = null;
-    let inputKind = "pdf";
-    let visionUsage;
-    try {
-      const file = await download(supabase, r);
-      intakePath = file.path;
-      const kind = classifyInput(file.mimeType, file.filename);
-      if (kind === "pdf") {
-        inputKind = "pdf";
-        const extracted = await doExtractPdf(file.buffer);
-        if (!extracted.rawText || extracted.rawText.trim().length === 0) {
-          throw new Error(`no_text_extracted:${reportId}`);
-        }
-        const gate = checkLabReportStructure(extracted.rawText);
-        if (!gate.isLabReport) {
-          throw new DocumentGateRejection(gate, "pdf", "structure");
-        }
-        reportDate = extractReportDate(extracted.rawText);
-        labName = extractLabName(extracted.rawText);
-        patientName = extractPatientName(extracted.rawText);
-        const as = extractAgeSex(extracted.rawText);
-        ageBand2 = as.ageBand;
-        sex = as.sex;
-        await deleteIntake(file.path);
-        const ocr = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
-        rows = doExtract(ocr);
-      } else if (kind === "image") {
-        inputKind = "image";
-        if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
-          throw new Error(`image_too_large:${file.buffer.byteLength}`);
-        }
-        const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
-        if (!heuristic.ok) {
-          throw new DocumentGateRejection(
-            { signals: heuristic.signals },
-            "image",
-            "image_heuristic"
-          );
-        }
-        const extraction = await doVision(file.buffer, file.mimeType);
-        await deleteIntake(file.path);
-        const visionGate = checkLabReportStructure(visionExtractionToText(extraction));
-        if (!visionGate.isLabReport) {
-          throw new DocumentGateRejection(visionGate, "image", "structure");
-        }
-        reportDate = extraction.reportDate ? parseDateToken(extraction.reportDate) : null;
-        labName = sanitizeLabName(extraction.labName);
-        patientName = extraction.patientName;
-        const ageNum = parseAgeYears(extraction.age);
-        ageBand2 = ageNum === null ? null : ageToBand(ageNum);
-        sex = normalizeSexPrinted(extraction.sex);
-        visionUsage = extraction.usage;
-        rows = visionRowsToCandidates(extraction.rows);
-      } else {
-        throw new Error(`unsupported_input:${file.mimeType || file.filename}`);
-      }
-    } catch (err) {
-      if (err instanceof DocumentGateRejection) {
-        console.error(
-          `[edge] document rejected report=${reportId} kind=${err.kind} tier=${err.tier}: ${err.gate.signals.join(",")}`
-        );
-        return await failDocumentType();
-      }
-      console.error(`[edge] ocr failed report=${reportId}: ${err?.message}`);
-      return await fail("ocr");
-    }
-    await setStatus("extracting");
-    let matches;
-    let panelSummary = [];
-    try {
-      const allMatches = await doCanon(rows, supabase, region);
-      matches = dedupeMatches(allMatches.filter(keepQualityMatch));
-      if (!matches.length) throw new Error("no_parameters_extracted");
-      panelSummary = derivePanelSummary(matches);
-    } catch (err) {
-      console.error(`[edge] extraction failed report=${reportId}: ${err?.message}`);
-      return await fail("extraction");
-    }
+  const analyzeAndComplete = async (matches, ctxMeta, visionUsage) => {
     await setStatus("analyzing");
     let analysis;
     try {
-      const ctx = await buildContext(supabase, r, deps.referenceYear, { ageBand: ageBand2, sex });
+      const ctx = await buildContext(supabase, r, deps.referenceYear, ctxMeta);
       analysis = await doAnalyze(matches, ctx, 1, region, {
         referenceYear: deps.referenceYear
       });
@@ -3166,17 +3102,12 @@ async function runEdgePipeline(reportId, deps = {}) {
     const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
     const visionCost = visionUsage ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut) : 0;
     await supabase.from("reports").update({
-      report_date: reportDate,
-      lab_name: labName,
-      panel_summary: panelSummary,
-      patient_name: patientName ? encrypt(patientName) : null,
-      // Phase 4 — the age BAND (never the exact age) + sex, or null when absent.
-      age_band: ageBand2,
-      sex,
-      input_kind: inputKind,
       tokens_in: totalTokensIn,
       tokens_out: totalTokensOut,
-      cost_usd: analysis.meta.cost_usd + visionCost
+      cost_usd: analysis.meta.cost_usd + visionCost,
+      // Clear the transient candidates — the final rows now live in
+      // report_parameters; no duplicate health data is retained.
+      review_candidates: null
     }).eq("id", reportId);
     await setStatus("complete");
     try {
@@ -3185,6 +3116,163 @@ async function runEdgePipeline(reportId, deps = {}) {
       console.error(`[edge] onComplete emails failed report=${reportId}: ${err?.message}`);
     }
     return { ok: true, status: "complete" };
+  };
+  if (stage === "analyze") {
+    const rc = r.review_candidates;
+    const matches = rc?.matches ?? [];
+    if (!matches.length) {
+      console.error(`[edge] analyze stage with no candidates report=${reportId}`);
+      return await fail("extraction");
+    }
+    return await analyzeAndComplete(
+      matches,
+      { ageBand: r.age_band ?? null, sex: r.sex ?? null },
+      rc?.visionUsage ?? null
+    );
+  }
+  try {
+    await setStatus("ocr");
+    let rows;
+    let reportDate = null;
+    let labName = null;
+    let patientName = null;
+    let ageBand2 = null;
+    let sex = null;
+    let inputKind = "pdf";
+    let visionUsage;
+    try {
+      const files = await downloadAll(supabase, r);
+      if (files.length === 0) throw new Error(`intake_missing:${reportId}`);
+      intakePaths = files.map((f) => f.path);
+      const kind = classifyInput(files[0].mimeType, files[0].filename);
+      if (kind === "pdf") {
+        inputKind = "pdf";
+        const file = files[0];
+        const extracted = await doExtractPdf(file.buffer);
+        if (!extracted.rawText || extracted.rawText.trim().length === 0) {
+          throw new Error(`no_text_extracted:${reportId}`);
+        }
+        const gate = checkLabReportStructure(extracted.rawText);
+        if (!gate.isLabReport) {
+          throw new DocumentGateRejection(gate, "pdf", "structure");
+        }
+        reportDate = extractReportDate(extracted.rawText);
+        labName = extractLabName(extracted.rawText);
+        patientName = extractPatientName(extracted.rawText);
+        const as = extractAgeSex(extracted.rawText);
+        ageBand2 = as.ageBand;
+        sex = as.sex;
+        await deleteIntake(file.path);
+        const ocr = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
+        rows = doExtract(ocr);
+      } else if (kind === "image") {
+        inputKind = "image";
+        const perPage = [];
+        const candidateRows = [];
+        let usageIn = 0;
+        let usageOut = 0;
+        let usageModel = "";
+        for (let idx = 0; idx < files.length; idx++) {
+          const file = files[idx];
+          const pageNo = idx + 1;
+          const onlyPage = files.length === 1;
+          if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
+            if (onlyPage) throw new Error(`image_too_large:${file.buffer.byteLength}`);
+            await deleteIntake(file.path);
+            continue;
+          }
+          const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
+          if (!heuristic.ok) {
+            if (onlyPage) {
+              throw new DocumentGateRejection(
+                { signals: heuristic.signals },
+                "image",
+                "image_heuristic"
+              );
+            }
+            await deleteIntake(file.path);
+            continue;
+          }
+          let extraction;
+          try {
+            extraction = await doVision(file.buffer, file.mimeType);
+          } catch (visErr) {
+            if (onlyPage) throw visErr;
+            await deleteIntake(file.path);
+            continue;
+          }
+          await deleteIntake(file.path);
+          perPage.push(extraction);
+          usageIn += extraction.usage?.tokensIn ?? 0;
+          usageOut += extraction.usage?.tokensOut ?? 0;
+          usageModel = extraction.usage?.model ?? usageModel;
+          if (!reportDate && extraction.reportDate) {
+            reportDate = parseDateToken(extraction.reportDate);
+          }
+          if (!labName && extraction.labName) {
+            labName = sanitizeLabName(extraction.labName);
+          }
+          if (!patientName && extraction.patientName) patientName = extraction.patientName;
+          if (ageBand2 === null) {
+            const ageNum = parseAgeYears(extraction.age);
+            if (ageNum !== null) ageBand2 = ageToBand(ageNum);
+          }
+          if (!sex) sex = normalizeSexPrinted(extraction.sex);
+          for (const c of visionRowsToCandidates(extraction.rows)) {
+            candidateRows.push({ ...c, sourcePage: pageNo });
+          }
+        }
+        if (perPage.length === 0) throw new Error(`all_pages_unreadable:${reportId}`);
+        const mergedText = perPage.map(visionExtractionToText).join("\n");
+        const visionGate = checkLabReportStructure(mergedText);
+        if (!visionGate.isLabReport) {
+          throw new DocumentGateRejection(visionGate, "image", "structure");
+        }
+        visionUsage = { tokensIn: usageIn, tokensOut: usageOut, model: usageModel || "gemini-flash" };
+        rows = candidateRows;
+      } else {
+        throw new Error(`unsupported_input:${files[0].mimeType || files[0].filename}`);
+      }
+    } catch (err) {
+      if (err instanceof DocumentGateRejection) {
+        console.error(
+          `[edge] document rejected report=${reportId} kind=${err.kind} tier=${err.tier}: ${err.gate.signals.join(",")}`
+        );
+        return await failDocumentType();
+      }
+      console.error(`[edge] ocr failed report=${reportId}: ${err?.message}`);
+      return await fail("ocr");
+    }
+    await setStatus("extracting");
+    let matches;
+    let panelSummary = [];
+    try {
+      const allMatches = await doCanon(rows, supabase, region);
+      matches = dedupeMatches(allMatches.filter(keepQualityMatch));
+      if (!matches.length) throw new Error("no_parameters_extracted");
+      panelSummary = derivePanelSummary(matches);
+    } catch (err) {
+      console.error(`[edge] extraction failed report=${reportId}: ${err?.message}`);
+      return await fail("extraction");
+    }
+    await supabase.from("reports").update({
+      report_date: reportDate,
+      lab_name: labName,
+      panel_summary: panelSummary,
+      patient_name: patientName ? encrypt(patientName) : null,
+      // Phase 4 — the age BAND (never the exact age) + sex, or null when absent.
+      age_band: ageBand2,
+      sex,
+      input_kind: inputKind
+    }).eq("id", reportId);
+    if (inputKind === "image") {
+      await supabase.from("reports").update({
+        review_candidates: { matches, visionUsage: visionUsage ?? null },
+        status: "review"
+      }).eq("id", reportId);
+      return { ok: true, status: "review" };
+    }
+    return await analyzeAndComplete(matches, { ageBand: ageBand2, sex }, visionUsage);
   } catch (err) {
     console.error(`[edge] unexpected failure report=${reportId}: ${err?.message}`);
     return await fail("pipeline");
@@ -3215,7 +3303,8 @@ async function handleRequest(req, deps = {}) {
   if (!reportId || typeof reportId !== "string") {
     return jsonResponse({ error: "reportId required" }, 400);
   }
-  const result = await runEdgePipeline(reportId, deps);
+  const stage = body?.stage === "analyze" ? "analyze" : deps.stage;
+  const result = await runEdgePipeline(reportId, { ...deps, stage });
   return jsonResponse(result, 200);
 }
 export {
