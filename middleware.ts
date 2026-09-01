@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "@/lib/supabase/middleware";
 import { isProtectedPath } from "@/lib/auth/routes";
+import { consentGateTarget } from "@/lib/auth/consent-gate";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 import { AUTH_COOKIE } from "@/lib/auth/auth-cookie";
 import { PLAN_COOKIE } from "@/lib/auth/plan-cookie";
@@ -52,7 +53,7 @@ function stampPlanCookie(
 }
 
 export async function middleware(request: NextRequest) {
-  const { response, user, plan } = await updateSession(request);
+  const { response, user, plan, consentComplete } = await updateSession(request);
   const { pathname } = request.nextUrl;
 
   if (isProtectedPath(pathname) && !user) {
@@ -63,6 +64,22 @@ export async function middleware(request: NextRequest) {
     const redirect = NextResponse.redirect(url);
     stampAuthCookie(request, redirect, false);
     stampPlanCookie(request, redirect, null);
+    return redirect;
+  }
+
+  // Consent gate (finding B): a signed-in user who has not recorded the required
+  // onboarding consent is sent to /consent before any protected surface — so the
+  // consents are PRESENTED on the flow the user actually walks, not only via the
+  // unreliable confirmation callback. /consent is not a protected path (no loop).
+  const consentTarget = consentGateTarget(pathname, !!user, consentComplete);
+  if (consentTarget) {
+    const url = request.nextUrl.clone();
+    const [path, query] = consentTarget.split("?");
+    url.pathname = path;
+    url.search = query ? `?${query}` : "";
+    const redirect = NextResponse.redirect(url);
+    stampAuthCookie(request, redirect, true);
+    stampPlanCookie(request, redirect, plan);
     return redirect;
   }
 

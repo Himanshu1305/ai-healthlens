@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
+import { isProtectedPath } from "@/lib/auth/routes";
+import { hasCompletedOnboardingConsent } from "@/lib/consent/write";
 
 /**
  * updateSession — refreshes the Supabase auth token on every request and
@@ -13,7 +15,7 @@ import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
  */
 export async function updateSession(
   request: NextRequest,
-): Promise<{ response: NextResponse; user: unknown | null; plan: string | null }> {
+): Promise<{ response: NextResponse; user: unknown | null; plan: string | null; consentComplete: boolean }> {
   let response = NextResponse.next({ request });
 
   // Scope refreshed auth cookies to the registrable domain so a session set on
@@ -57,6 +59,10 @@ export async function updateSession(
     // anonymous content-page request pays nothing). Reads the caller's OWN row
     // under RLS; any failure fails closed to `free`.
     let plan: string | null = null;
+    // consentComplete defaults TRUE so a query failure never traps a user in a
+    // consent redirect loop; it is only set false when we positively confirm the
+    // onboarding consent is missing on a protected path (finding B).
+    let consentComplete = true;
     if (user) {
       try {
         const { data: profile } = await supabase
@@ -68,14 +74,21 @@ export async function updateSession(
       } catch {
         plan = "free";
       }
+      // Only pay for the consent read where it matters — a protected surface.
+      if (isProtectedPath(request.nextUrl.pathname)) {
+        consentComplete = await hasCompletedOnboardingConsent(
+          supabase,
+          (user as { id: string }).id,
+        );
+      }
     }
 
-    return { response, user, plan };
+    return { response, user, plan, consentComplete };
   } catch (err) {
     console.error(
       "[updateSession] cookie/auth error:",
       (err as Error)?.message,
     );
-    return { response, user: null, plan: null };
+    return { response, user: null, plan: null, consentComplete: true };
   }
 }
