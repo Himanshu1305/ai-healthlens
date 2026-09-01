@@ -418,10 +418,19 @@ function valueAfterLabel(line: string, label: RegExp): string | null {
 
 // Explicit patient-name labels (high confidence).
 const PATIENT_LABEL = /patient(?:'s|s)?\s*name|name\s*of\s*(?:the\s*)?patient|\bpt\.?\s*name\b/i;
-// A bare "Name" label — only trusted when the line is clearly NOT a doctor/lab line.
+// A bare "Name" label — trusted unless the label itself is qualified as a
+// non-patient name.
 const BARE_NAME_LABEL = /\bname\b/i;
-const NON_PATIENT_LINE =
-  /doctor|referring|ref\.?\s*by|consultant|physician|husband|father|guardian|spouse|lab\b|laborator|diagnostic|pathology/i;
+// REGRESSIONS finding E: a disqualifier IMMEDIATELY before "name" marks a
+// non-patient name label ("Doctor Name", "Lab Name", "Referring Name"). The old
+// guard skipped the WHOLE line if any such keyword appeared anywhere — so the
+// MedPlus layout "Name : HIMANSHU DIXIT   Lab No : 12345" was discarded because
+// the line also carried "Lab No", leaving patient_name null in production. This
+// only disqualifies when the keyword is the label's own prefix; an unrelated
+// field after the name no longer suppresses extraction (cleanName + NAME_STOP
+// still trim that trailing field off the value).
+const NON_PATIENT_NAME_PREFIX =
+  /(?:doctor|dr\.?|referring|referred\s*by|referred|ref\.?\s*by|consultant|physician|husband|father|mother|guardian|spouse|lab|laboratory|diagnostics?|pathology|collected\s*by)\s*$/i;
 
 /**
  * Extract the patient's name from report text. Prefers an explicit
@@ -442,14 +451,15 @@ export function extractPatientName(rawText: string): string | null {
     }
   }
 
-  // Pass 2: a bare "Name:" label near the top, guarded against doctor/lab lines.
-  for (const line of lines.slice(0, 15)) {
-    if (NON_PATIENT_LINE.test(line)) continue;
-    const value = valueAfterLabel(line, BARE_NAME_LABEL);
-    if (value !== null) {
-      const name = cleanName(value);
-      if (name) return name;
-    }
+  // Pass 2: a bare "Name:" label near the top. Skip only when the LABEL ITSELF is
+  // a non-patient name label (its immediate prefix is doctor/lab/referring/…) —
+  // NOT when such a keyword is an unrelated field elsewhere on the line.
+  for (const line of lines.slice(0, 20)) {
+    const m = BARE_NAME_LABEL.exec(line);
+    if (!m) continue;
+    if (NON_PATIENT_NAME_PREFIX.test(line.slice(0, m.index))) continue;
+    const name = cleanName(line.slice(m.index + m[0].length));
+    if (name) return name;
   }
 
   return null;

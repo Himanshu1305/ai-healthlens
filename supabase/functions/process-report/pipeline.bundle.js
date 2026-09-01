@@ -369,7 +369,7 @@ function valueAfterLabel(line, label) {
 }
 var PATIENT_LABEL = /patient(?:'s|s)?\s*name|name\s*of\s*(?:the\s*)?patient|\bpt\.?\s*name\b/i;
 var BARE_NAME_LABEL = /\bname\b/i;
-var NON_PATIENT_LINE = /doctor|referring|ref\.?\s*by|consultant|physician|husband|father|guardian|spouse|lab\b|laborator|diagnostic|pathology/i;
+var NON_PATIENT_NAME_PREFIX = /(?:doctor|dr\.?|referring|referred\s*by|referred|ref\.?\s*by|consultant|physician|husband|father|mother|guardian|spouse|lab|laboratory|diagnostics?|pathology|collected\s*by)\s*$/i;
 function extractPatientName(rawText) {
   if (!rawText) return null;
   const lines = rawText.split(/\r?\n/);
@@ -380,13 +380,12 @@ function extractPatientName(rawText) {
       if (name) return name;
     }
   }
-  for (const line of lines.slice(0, 15)) {
-    if (NON_PATIENT_LINE.test(line)) continue;
-    const value = valueAfterLabel(line, BARE_NAME_LABEL);
-    if (value !== null) {
-      const name = cleanName(value);
-      if (name) return name;
-    }
+  for (const line of lines.slice(0, 20)) {
+    const m = BARE_NAME_LABEL.exec(line);
+    if (!m) continue;
+    if (NON_PATIENT_NAME_PREFIX.test(line.slice(0, m.index))) continue;
+    const name = cleanName(line.slice(m.index + m[0].length));
+    if (name) return name;
   }
   return null;
 }
