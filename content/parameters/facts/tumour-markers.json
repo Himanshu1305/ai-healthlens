@@ -518,7 +518,7 @@
   {
     "canonical": "CEA",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "ng/mL",
     "sampleType": "blood",
@@ -666,7 +666,7 @@
   {
     "canonical": "CA 19-9",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "U/mL",
     "sampleType": "blood",
@@ -806,7 +806,7 @@
   {
     "canonical": "AFP",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "ng/mL",
     "sampleType": "blood",
@@ -936,7 +936,7 @@
   {
     "canonical": "HE4",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "pmol/L",
     "sampleType": "blood",
@@ -1055,7 +1055,7 @@
   {
     "canonical": "CA 15-3",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "U/mL",
     "sampleType": "blood",
@@ -1178,7 +1178,7 @@
   {
     "canonical": "CA 27-29",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "U/mL",
     "sampleType": "blood",
@@ -1302,7 +1302,7 @@
   {
     "canonical": "Thyroglobulin",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "ng/mL",
     "sampleType": "blood",
@@ -1408,7 +1408,7 @@
   {
     "canonical": "Calcitonin",
     "isTumourMarker": true,
-    "publishEnv": "staging",
+    "publishEnv": "production",
     "panel": "tumour",
     "unit": "pg/mL",
     "sampleType": "blood",

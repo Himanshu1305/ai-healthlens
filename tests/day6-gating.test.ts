@@ -8,13 +8,13 @@ import {
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
 
-// FIXES2 Part B published PSA (+ Free PSA, Free:Total ratio, CA-125). Beta-hCG
-// (pregnancy-dominant) and Thyroglobulin are among the still-HELD-BACK (staging)
-// markers. FIXES5 Part B added more staging tumour markers (a batch at a time),
-// so the "gated" set is derived from the data rather than hard-coded — only the
-// two long-standing hold-backs are named for the specific existence checks.
-const GATED_CANONICALS = ["Beta-hCG", "Thyroglobulin"];
-const GATED_SLUGS = ["beta-hcg", "thyroglobulin"];
+// FIXES2 Part B published PSA (+ Free PSA, Free:Total ratio, CA-125). FIXES5
+// Part B published eight more (CEA, CA 19-9, AFP, HE4, CA 15-3, CA 27-29,
+// Thyroglobulin, Calcitonin). Beta-hCG stays HELD BACK (staging, pregnancy-
+// dominant). The gated set is derived from the data; only the long-standing
+// Beta-hCG hold-back is named for the specific existence checks.
+const GATED_CANONICALS = ["Beta-hCG"];
+const GATED_SLUGS = ["beta-hcg"];
 const PUBLISHED_MARKERS = ["PSA", "Free PSA", "Free-to-Total PSA Ratio", "CA-125"];
 /** Every staging-gated page, derived (FIXES5 keeps adding tumour-marker batches). */
 const stagingCount = () =>
@@ -93,17 +93,17 @@ describe("Phase 7 — production gate hides them", () => {
     setEnv("production");
     // Beta-hCG remains held back on the hormones pillar (pregnancy-dominant).
     expect(publishedParametersByPanel("hormones").map((p) => p.canonical)).not.toContain("Beta-hCG");
-    // FIXES5: the published tumour markers now live on their OWN 'tumour' panel.
+    // FIXES5: the published tumour markers now live on their OWN 'tumour' panel,
+    // including the eight added this session.
     const prodTumour = publishedParametersByPanel("tumour").map((p) => p.canonical);
     expect(prodTumour).toContain("PSA");
     expect(prodTumour).toContain("CA-125");
-    // A still-staging tumour marker (e.g. Thyroglobulin) is hidden in production.
-    expect(prodTumour).not.toContain("Thyroglobulin");
+    expect(prodTumour).toContain("CEA");
+    expect(prodTumour).toContain("Thyroglobulin"); // now published (FIXES5 Phase 8)
 
     setEnv("staging");
-    // Everything (including held-back) renders in staging.
+    // Everything (including the held-back Beta-hCG) renders in staging.
     expect(publishedParametersByPanel("hormones").map((p) => p.canonical)).toContain("Beta-hCG");
-    expect(publishedParametersByPanel("tumour").map((p) => p.canonical)).toContain("Thyroglobulin");
   });
 });
 
