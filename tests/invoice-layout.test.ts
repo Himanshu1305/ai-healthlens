@@ -123,6 +123,23 @@ describe("invoice layout — negative (critical)", () => {
   });
 });
 
+describe("credit note — shares the same layout + font (INVOICE 4.2)", () => {
+  it("a CREDIT NOTE renders with the same green sections, DejaVu ₹, and its label in the header", async () => {
+    // scripts/issue-refund.ts renders exactly this: the invoice row with a
+    // docLabel of 'CREDIT NOTE'. It must reuse the invoice layout + font.
+    const t = await textOf(await renderInvoicePdfLib(row({
+      invoice_no: "RMR/CN/26-27/0001", docLabel: "CREDIT NOTE",
+      line_items: [{ description: "Refund against RMR/26-27/0001", sac: "998439", amount: 199 }],
+    })));
+    expect(t).toContain("CREDIT NOTE");
+    expect(t).not.toContain("Tax invoice"); // the label is replaced, not appended
+    expect(t).toContain("SUPPLIER");
+    expect(t).toContain("AMOUNT IN WORDS");
+    expect(t).toContain("₹199.00"); // same DejaVu ₹ path
+    expect(t).toContain("RMR/CN/26-27/0001");
+  });
+});
+
 describe("invoice layout — edge", () => {
   it("a null buyer name renders as a dash, not 'null'", async () => {
     const t = await textOf(await renderInvoicePdfLib(row({ buyer_name: null })));
