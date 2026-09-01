@@ -171,4 +171,75 @@ defaulting to IGST even for an intra-state (Telangana) buyer. The attribution
 backfill fixes ownership but does not recompute tax (I1). Verify-first grants are
 unaffected (the session carries the state code).
 
-_(Phase 4 appended below.)_
+---
+
+## PHASE 4 — verification and deploy
+
+### Gates
+
+lint ✅ · typecheck ✅ · verify:pii 22/22 + canary ✅ · verify:content ✅ ·
+verify:seo ✅ · verify:rls 7/7 ✅. vitest: **2712 passed**, 5 documented live-DB
+baseline failures (batch2-phase1 founder plan/constraint + the invoice-counter
+tests the real invoices advanced past) — none touch emails or payments.
+
+Two mandatory journey specs added (both viewports), gated on Supabase creds:
+- `e2e/emails-welcome-journey.spec.ts` — signup by click → confirm → login;
+  asserts the `welcome_email` marker is written exactly once (the decisive
+  proof the send was invoked — the marker is written only after a success), and
+  that reload / a second login never duplicate it.
+- `e2e/emails-payment-journey.spec.ts` — one attributed invoice, one payment,
+  downloads as a real PDF, Pro persists on reload, at most one payment-email
+  marker per invoice.
+
+### Regression matrix
+
+| Finding | Check | Result |
+|---|---|---|
+| A | Welcome fires on confirmation and logs | ✅ ensureWelcomeSent from callback + login; logs sent/failed/skip |
+| A | Logs on every path, including skip | ✅ `[welcome] skip already-sent` asserted |
+| B | Exactly one payment email, with the invoice | ✅ idempotent deliver (invoice_no marker); pro-welcome carries the PDF |
+| B | Four webhook retries → one grant, one invoice, one email | ✅ unit-asserted (fixes6-payment-email) |
+| B | Cancellation email fires and logs | ✅ wired (cancel route + webhook), idempotent, logs — verified by test |
+| B | Renewal uses the corrected path | ✅ same deliver path; **inspected, not triggered** (needs a real renewal) |
+| — | Every template has exactly one live caller | ✅ audited; subscription-activated removed, no orphan |
+| — | verify:pii 22/22 + canary | ✅ |
+| — | An email failure never changes plan/payment | ✅ grant survives a deliver throw |
+| — | Live route 401/403 not 500 | ✅ `GET /api/invoices/RMR/26-27/0002` → HTTP 401 |
+
+### Deploy
+
+`NEXT_PUBLIC_PUBLISH_ENV=production cf:build && cf:deploy` → version
+**`9d7cdaa8-c98d-4f78-8010-aa0cbe5b8b7e`** on readmyreport.com. `public/llms.txt`
++ `search-index.json` restored. The **Supabase Edge Function was NOT changed**
+(no `supabase/functions/**` edits this session). Live smoke: invoice route 401,
+homepage 200.
+
+### Founder checklist (with `wrangler tail` running)
+
+1. **Register a new account and confirm it** — an `[email] sent template=welcome`
+   line should appear (from the callback if the PKCE exchange holds, otherwise on
+   your first password sign-in, where `[welcome] sent user=…` logs). The welcome
+   email should arrive.
+2. **Make a test payment** — exactly ONE `[email] sent template=pro-welcome` line
+   should appear, and that email should carry the invoice PDF. You should NOT get
+   a separate `subscription-activated` email any more.
+3. If an email is missing, the tail now shows whether it was **attempted, skipped
+   or failed** — `[welcome] …`, `[deliver] …`, `[email] …`. Silence is no longer
+   possible.
+4. Your earlier invoice **RMR/26-27/0002** is now attributed to you, corrected to
+   the intra-state CGST+SGST split, and downloadable from Settings → Invoices.
+
+### Reported UNPROVEN (needs the founder / a real event)
+
+- **Actual inbox delivery** of the welcome + pro-welcome emails — the send path,
+  idempotency, attribution repair and logging are proven in tests + on the
+  repaired live invoice, but real Resend delivery needs your fresh-registration +
+  dummy-payment run.
+- **The renewal email** — shares the corrected deliver path; cannot be triggered
+  without a real subscription renewal. Inspected only.
+- **The e2e journeys** — DB- and browser-gated; they skip without Supabase
+  service credentials + email configured in the runner, so they are validated in
+  a prod-like CI, not in this session's sandbox.
+- **The IGST-vs-intra-state tax_mode** on future webhook-first orphaned grants —
+  out of scope (GST computation, not email); flagged as an open item. Verify-first
+  grants are unaffected.

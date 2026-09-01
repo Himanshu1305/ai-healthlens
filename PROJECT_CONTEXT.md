@@ -1504,6 +1504,22 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      download route returns a typed error (never HTML-as-PDF) and, unauthenticated,
      401/403 — verified live returning 401, not 500.
 
+170. **VERIFY OWNS THE PAYMENT EMAIL; THE WEBHOOK IS THE IDEMPOTENT BACKSTOP
+     (2026-09-01, FIXES6).** Live evidence proved the webhook grant ORPHANED the
+     founder's invoice (user_id=null) because a per-charge reconcile event carries
+     no buyer identity, so deliverPaymentInvoice silently no-oped and the
+     invoice-less subscription-activated email (which DOES carry identity in its
+     own notes) sent instead. Decision: **verify owns the customer payment email**
+     — it has the authenticated session, the only reliable attribution — and the
+     webhook grants + backstops but no longer sends its own email. The old
+     recommendation (webhook owns it) was overturned on this evidence. The single
+     sender, deliverPaymentInvoice, is now IDEMPOTENT (email_payment_invoice marker
+     keyed by invoice_no → verify + webhook + Razorpay's 4 retries = one email),
+     REPAIRS orphaned attribution before sending, chooses first-vs-renewal from the
+     data, is LOUD on every exit, and runs even on already_processed (the founder's
+     exact replay). subscription-activated (email + template) was removed. See
+     lessons 84–85. Standing: an email failure never fails a payment or a grant.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2128,6 +2144,38 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     sign-in retries. Every send logs a greppable `[email]` outcome; a duplicate
     welcome beats none. I5: each template has exactly one live caller (welcome was
     removed from the send-route dispatch table).
+
+84. **THE PKCE CONFIRMATION CALLBACK IS NOT A RELIABLE WELCOME TRIGGER
+    (2026-09-01, FIXES6).** `@supabase/ssr` uses PKCE:
+    `exchangeCodeForSession(code)` needs the code-verifier cookie from the signup
+    browser. When the confirmation link opens elsewhere, or a webmail scanner
+    (rediffmail) pre-fetches and consumes the one-time `?code=`, the exchange
+    yields no session and the callback's welcome branch is skipped — SILENTLY. The
+    user then signs in by password, a path that never touches the callback. Fix:
+    one idempotent sender (`lib/email/welcome.ts` ensureWelcomeSent) fired from
+    BOTH the callback AND the login action, logging every path (sent/failed/skip),
+    marker recorded only after success. Never bind a must-send email to a single
+    fragile trigger; back it with a guaranteed post-auth chokepoint.
+
+85. **A WEBHOOK RECONCILE EVENT CAN GRANT BEFORE ATTRIBUTION EXISTS → ORPHANED
+    INVOICE (2026-09-01, FIXES6).** Razorpay fires subscription.activated (carries
+    notes.userId), subscription.charged, payment.captured and order.paid together;
+    a reconcile event (payment/order) can win the race and grant before
+    subscription.activated has written profiles.subscription_id, so
+    enrichAttribution can't resolve the user and the invoice is stored with
+    user_id=null — invisible in Settings (which filters .eq(user_id)) and
+    undeliverable. Make delivery IDEMPOTENT + attribution-REPAIRING + LOUD, and let
+    the session-bearing path (verify) repair + send even on already_processed.
+    Corollary: such a grant also mis-stamps tax_mode (no state code → IGST even
+    intra-state); recomputing tax is out of scope of an email fix (I1) — flagged
+    as an open item, and verify-first grants avoid it.
+
+86. **A SILENT EARLY RETURN HID THIS FOR THREE SESSIONS (2026-09-01, FIXES6).**
+    `if (!to || !invoice) return;` and the welcome's empty `.catch()` produced no
+    email AND no log, indistinguishable from "nothing happened." The founder only
+    diagnosed it once INVOICE's logging existed. Rule: every email path — sent,
+    failed, AND skipped — logs with a greppable prefix (`[email]`, `[deliver]`,
+    `[welcome]`) visible in `wrangler tail`. A skip must be as loud as a send.
 
 ## Runbook
 
