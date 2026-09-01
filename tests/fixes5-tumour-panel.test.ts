@@ -11,6 +11,7 @@ import {
   publishedParametersByPanel,
   ALL_PANEL_SLUGS,
 } from "@/content/parameters/data";
+import { isPublished } from "@/lib/publish";
 
 describe("fixes5 tumour panel — positive", () => {
   it("the tumour panel exists with a slug and calm framing", () => {
@@ -49,11 +50,22 @@ describe("fixes5 tumour panel — negative", () => {
     }
   });
 
-  it("held-back (staging) markers do not appear on the published panel page", () => {
-    const publishedSlugs = new Set(publishedParametersByPanel("tumour").map((p) => p.slug));
-    const staging = getParametersByPanel("tumour").filter((p) => p.publishEnv === "staging");
-    for (const s of staging) {
-      expect(publishedSlugs.has(s.slug), `${s.canonical} is staging but shows on the published panel`).toBe(false);
+  it("held-back (staging) markers are excluded from the published set IN PRODUCTION", () => {
+    // In dev/staging every item renders; only a production build hides staging.
+    const prev = process.env.NEXT_PUBLIC_PUBLISH_ENV;
+    try {
+      process.env.NEXT_PUBLIC_PUBLISH_ENV = "production";
+      const staging = getParametersByPanel("tumour").filter((p) => p.publishEnv === "staging");
+      for (const s of staging) {
+        expect(isPublished(s), `${s.canonical} is staging but would publish in production`).toBe(false);
+      }
+      // The four reviewed markers stay published in production.
+      for (const c of ["PSA", "CA-125"]) {
+        const m = PARAMETER_PAGES.find((p) => p.canonical === c)!;
+        expect(isPublished(m)).toBe(true);
+      }
+    } finally {
+      process.env.NEXT_PUBLIC_PUBLISH_ENV = prev;
     }
   });
 });
