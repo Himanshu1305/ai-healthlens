@@ -1,0 +1,67 @@
+/**
+ * tests/fixes5-tumour-panel.test.ts — FIXES5 Part B, Phase 6: a dedicated tumour
+ * marker panel. The markers get their OWN pillar (not "hormones"), so their calm,
+ * cited category framing is not lost under an unrelated group.
+ */
+import { describe, it, expect } from "vitest";
+import { PANELS, PANEL_BY_KEY, isTumourMarkerPage } from "@/content/parameters/types";
+import {
+  PARAMETER_PAGES,
+  getParametersByPanel,
+  publishedParametersByPanel,
+  ALL_PANEL_SLUGS,
+} from "@/content/parameters/data";
+
+describe("fixes5 tumour panel — positive", () => {
+  it("the tumour panel exists with a slug and calm framing", () => {
+    const panel = PANEL_BY_KEY.tumour;
+    expect(panel).toBeDefined();
+    expect(panel.slug).toBe("tumour-markers");
+    expect(panel.name).toMatch(/tumour marker/i);
+    expect(ALL_PANEL_SLUGS).toContain("tumour-markers");
+  });
+
+  it("the panel lists its markers (the four published ones)", () => {
+    const inPanel = getParametersByPanel("tumour").map((p) => p.canonical);
+    for (const m of ["PSA", "Free PSA", "Free-to-Total PSA Ratio", "CA-125"]) {
+      expect(inPanel).toContain(m);
+    }
+  });
+
+  it("the published panel view shows the four markers under production gating", () => {
+    const published = publishedParametersByPanel("tumour").map((p) => p.canonical);
+    expect(published).toContain("PSA");
+    expect(published).toContain("CA-125");
+  });
+});
+
+describe("fixes5 tumour panel — negative", () => {
+  it("NO tumour marker sits under an unrelated panel", () => {
+    const misplaced = PARAMETER_PAGES.filter(
+      (p) => isTumourMarkerPage(p) && p.panel !== "tumour",
+    ).map((p) => p.canonical);
+    expect(misplaced).toEqual([]);
+  });
+
+  it("only tumour markers are assigned to the tumour panel", () => {
+    for (const p of getParametersByPanel("tumour")) {
+      expect(isTumourMarkerPage(p), `${p.canonical} in tumour panel is not a tumour marker`).toBe(true);
+    }
+  });
+
+  it("held-back (staging) markers do not appear on the published panel page", () => {
+    const publishedSlugs = new Set(publishedParametersByPanel("tumour").map((p) => p.slug));
+    const staging = getParametersByPanel("tumour").filter((p) => p.publishEnv === "staging");
+    for (const s of staging) {
+      expect(publishedSlugs.has(s.slug), `${s.canonical} is staging but shows on the published panel`).toBe(false);
+    }
+  });
+});
+
+describe("fixes5 tumour panel — edge", () => {
+  it("the panel renders correctly with (currently) four markers assigned", () => {
+    expect(getParametersByPanel("tumour").length).toBeGreaterThanOrEqual(4);
+    // The panel is registered in PANELS exactly once.
+    expect(PANELS.filter((p) => p.key === "tumour")).toHaveLength(1);
+  });
+});

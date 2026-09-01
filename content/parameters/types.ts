@@ -26,7 +26,11 @@ export type PanelKey =
   | "cardiac"
   | "inflammation"
   | "urine"
-  | "hormones";
+  | "hormones"
+  // FIXES5 Part B — tumour markers get their OWN pillar, not "hormones": these
+  // tests share a category standard (C1–C6) and must not sit under an unrelated
+  // panel where their calm, cited framing would be lost.
+  | "tumour";
 
 export interface Source {
   body: string;
@@ -537,6 +541,18 @@ export const PANELS: PanelDef[] = [
       "This group measures reproductive hormones (testosterone, estradiol, LH, FSH), and others such as prolactin, cortisol and PTH.",
     whyOrdered:
       "They are ordered to look into fertility, menstrual changes, and other hormone-related symptoms.",
+  },
+  {
+    key: "tumour",
+    slug: "tumour-markers",
+    name: "Tumour Markers",
+    layTitle: "Tumour marker blood tests",
+    blurb:
+      "Tumour markers are substances a lab can measure in blood. A raised marker usually has an ordinary, non-cancer cause, and no marker on its own can confirm or rule out cancer — a doctor reads it in full clinical context.",
+    whatItMeasures:
+      "This group measures proteins and other substances — such as CEA, CA 19-9, AFP, CA 15-3 and CA-125 — that can rise with certain conditions. Many everyday things raise them, so a single value is only part of the picture.",
+    whyOrdered:
+      "They are most often ordered to follow a known condition over time, or to help a specialist alongside an examination, imaging and other tests — rarely to screen a person with no symptoms. The trend across several readings matters more than one result.",
   },
 ];
 

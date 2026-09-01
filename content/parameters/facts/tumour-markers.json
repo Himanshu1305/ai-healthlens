@@ -3,7 +3,7 @@
     "canonical": "PSA",
     "isTumourMarker": true,
     "publishEnv": "production",
-    "panel": "hormones",
+    "panel": "tumour",
     "unit": "ng/mL",
     "sampleType": "blood",
     "aka": [
@@ -143,7 +143,7 @@
     "canonical": "Free PSA",
     "isTumourMarker": true,
     "publishEnv": "production",
-    "panel": "hormones",
+    "panel": "tumour",
     "unit": "ng/mL",
     "sampleType": "blood",
     "aka": [
@@ -256,7 +256,7 @@
     "canonical": "Free-to-Total PSA Ratio",
     "isTumourMarker": true,
     "publishEnv": "production",
-    "panel": "hormones",
+    "panel": "tumour",
     "unit": "%",
     "sampleType": "blood",
     "aka": [
@@ -370,7 +370,7 @@
     "canonical": "CA-125",
     "isTumourMarker": true,
     "publishEnv": "production",
-    "panel": "hormones",
+    "panel": "tumour",
     "unit": "U/mL",
     "sampleType": "blood",
     "aka": [
