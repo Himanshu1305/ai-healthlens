@@ -243,7 +243,6 @@ describe("multipage extraction — edge", () => {
     // 10 × a typical few-second vision call inside the Edge Function's budget.
     expect(elapsedMs).toBeLessThan(5000);
     // Surface the measured overhead so the founder sees it in the run log.
-    // eslint-disable-next-line no-console
     console.log(`[multipage] 10-page pipeline overhead (mocked vision): ${elapsedMs.toFixed(0)}ms`);
   });
 });
