@@ -5,6 +5,12 @@ import { getTranslations } from "next-intl/server";
 import { createClient } from "@/lib/supabase/server";
 import { loadEngagementData } from "@/lib/engagement/load";
 import { buildAnnualReview } from "@/lib/engagement/annual-review";
+import {
+  groupAnnualChanges,
+  groupMovementLine,
+  type AnnualChange,
+} from "@/lib/engagement/annual-review-groups";
+import { ValueLine } from "@/components/ValueLine";
 
 export const metadata = {
   title: "Your year in review",
@@ -56,6 +62,25 @@ export default async function AnnualReviewPage() {
   // in this case because a change needs two readings.
   const singleReport = review.reportsUploaded < 2;
 
+  // Finding O: apply the pattern layer to CHANGE over time — group the changed
+  // values by what they relate to and attach the cited "read together" relation,
+  // and show movement against the range with a ValueLine. Ranges come from the
+  // series (which carries them); we never invent one. NOTHING here is a verdict
+  // on the reader — only which numbers moved and what those markers are read for.
+  const changes: AnnualChange[] = review.valuesChanged.map((c) => {
+    const series = data.seriesByCanonical.get(c.canonical) ?? [];
+    const latest = series.find((r) => r.value === c.to) ?? series[series.length - 1];
+    return {
+      canonical: c.canonical,
+      from: c.from,
+      to: c.to,
+      unit: latest?.unit ?? "",
+      refLow: latest?.refLow ?? null,
+      refHigh: latest?.refHigh ?? null,
+    };
+  });
+  const changeGroups = groupAnnualChanges(changes);
+
   const stats: { label: string; value: number; Icon: typeof FileText }[] = [
     { label: t("reportsUploaded"), value: review.reportsUploaded, Icon: FileText },
     { label: t("parametersTracked"), value: review.parametersTracked, Icon: Activity },
@@ -94,30 +119,53 @@ export default async function AnnualReviewPage() {
         </section>
       ) : (
         <>
-          {review.valuesChanged.length > 0 && (
+          {changeGroups.length > 0 && (
             <section className="mt-8" data-testid="annual-changed">
               <h2 className="font-serif text-xl font-semibold text-ink">{t("valuesChangedTitle")}</h2>
               <p className="mt-1 text-sm text-muted">{t("changedIntro")}</p>
-              <ul className="mt-4 space-y-3">
-                {review.valuesChanged.map((c) => (
-                  <li
-                    key={c.canonical}
-                    className="rounded-xl border border-hairline bg-surface p-4"
-                    data-testid="annual-changed-item"
-                  >
-                    <p className="font-medium text-ink">{c.canonical}</p>
-                    {/* Neutral before → after: the numbers only, left-to-right in
-                        time order. No up/down colour — no invented significance. */}
-                    <div className="mt-2 flex items-center gap-2 text-sm tabular-nums">
-                      <span className="rounded-md bg-paper px-2.5 py-1 text-muted">{c.from}</span>
-                      <ArrowRight className="size-4 shrink-0 text-brand" aria-hidden />
-                      <span className="rounded-md bg-brand/10 px-2.5 py-1 font-medium text-ink">
-                        {c.to}
-                      </span>
-                    </div>
-                  </li>
+              <div className="mt-4 space-y-6">
+                {changeGroups.map((g) => (
+                  <div key={g.key} className="rounded-xl border border-hairline bg-surface p-4" data-testid="annual-group">
+                    {/* The cited relation for a related group — WHAT these markers
+                        are read for, and how many moved toward their range. Never
+                        a verdict on the reader (9.3). */}
+                    {g.relation && (
+                      <p className="mb-3 text-sm text-ink" data-testid="annual-relation">
+                        {groupMovementLine(g)}
+                      </p>
+                    )}
+                    <ul className="space-y-4">
+                      {g.changes.map((c) => (
+                        <li key={c.canonical} data-testid="annual-changed-item">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                            <p className="font-medium text-ink">{c.canonical}</p>
+                            {/* Neutral before → after: the numbers only. */}
+                            <p className="flex items-center gap-1.5 text-sm tabular-nums text-muted">
+                              <span>{c.from}</span>
+                              <ArrowRight className="size-3.5 shrink-0 text-brand" aria-hidden />
+                              <span className="font-medium text-ink">{c.to} {c.unit}</span>
+                            </p>
+                          </div>
+                          {/* Movement against the printed range, shown visually
+                              (9.4) — only when the series carried a range. */}
+                          {c.refLow !== null && c.refHigh !== null && (
+                            <div className="mt-2">
+                              <ValueLine
+                                value={c.to}
+                                unit={c.unit}
+                                refLow={c.refLow}
+                                refHigh={c.refHigh}
+                                parameterName={c.canonical}
+                                flag={c.to < c.refLow ? "low" : c.to > c.refHigh ? "high" : "normal"}
+                              />
+                            </div>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
                 ))}
-              </ul>
+              </div>
             </section>
           )}
 
