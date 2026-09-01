@@ -932,5 +932,371 @@
         ]
       }
     ]
+  },
+  {
+    "canonical": "HE4",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "pmol/L",
+    "sampleType": "blood",
+    "aka": [
+      "Human epididymis protein 4",
+      "HE4 test"
+    ],
+    "layTerm": "HE4 test (ovarian marker)",
+    "inPlainWords": "This is a protein some tissues release, cleared by the kidneys, that certain conditions raise.",
+    "answerLede": "HE4 is usually read together with CA-125 when a specialist is assessing an ovarian concern. Reduced kidney clearance and age can lift it, so it is weighed in context.",
+    "purpose": "A gynaecology specialist uses HE4 alongside CA-125 to help judge a pelvic mass and to track an ovarian problem already found. It is less affected by endometriosis than CA-125 [SGO, 2020].",
+    "cannotTellYou": "HE4 is not a stand-alone test for cancer. Reduced kidney clearance, age and some benign conditions raise it, and a normal result does not rule cancer out. A specialist reads it with CA-125 and imaging [SGO, 2020].",
+    "whatItIs": "HE4 (human epididymis protein 4) is a small protein made by several tissues and removed by the kidneys. When kidney clearance falls, or certain conditions are present, more appears in the blood.",
+    "whyTested": "You may have this test as a specialist assesses a pelvic mass, or follows a known ovarian condition. It is read with CA-125 and a scan.",
+    "benignCauses": [
+      {
+        "cause": "Reduced kidney function, since the kidneys clear HE4 from the blood",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Older age, especially after menopause, which nudges the level up",
+        "source": {
+          "body": "SGO",
+          "detail": "Society of Gynecologic Oncology Clinical Practice Statement: Next Steps in the Evaluation of a Pelvic Mass",
+          "document": "Society of Gynecologic Oncology Clinical Practice Statement: Next Steps in the Evaluation of a Pelvic Mass",
+          "year": "2020"
+        }
+      },
+      {
+        "cause": "Some benign lung and other conditions",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Ovarian cancer, which a specialist assesses using HE4 with CA-125 and imaging",
+        "source": {
+          "body": "SGO",
+          "detail": "Society of Gynecologic Oncology Clinical Practice Statement: Next Steps in the Evaluation of a Pelvic Mass",
+          "document": "Society of Gynecologic Oncology Clinical Practice Statement: Next Steps in the Evaluation of a Pelvic Mass",
+          "year": "2020"
+        }
+      },
+      {
+        "cause": "Some other cancers, considered only in full clinical context",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "trendNote": "One HE4 value means little alone. A specialist reads it with CA-125, an examination and a scan, and watches the trend across readings [SGO, 2020].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories report HE4 against age- and menopause-related references, and reduced kidney clearance raises it; what a value means depends on the wider picture [SGO, 2020]",
+    "primarySource": {
+      "body": "SGO",
+      "detail": "Society of Gynecologic Oncology Clinical Practice Statement: Next Steps in the Evaluation of a Pelvic Mass",
+      "document": "Society of Gynecologic Oncology Clinical Practice Statement: Next Steps in the Evaluation of a Pelvic Mass",
+      "year": "2020"
+    },
+    "extraSources": [
+      {
+        "body": "NACB",
+        "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "year": "2010"
+      },
+      {
+        "body": "ACOG",
+        "detail": "ACOG Practice Bulletin: Evaluation and Management of Adnexal Masses",
+        "document": "ACOG Practice Bulletin: Evaluation and Management of Adnexal Masses",
+        "year": "2016"
+      }
+    ],
+    "highMeans": "A raised HE4 often reflects reduced kidney clearance or age. A specialist weighs these with CA-125 and a scan before any next step.",
+    "lowMeans": "A low or within-range HE4 is reassuring when read with CA-125. A scan and examination still guide the assessment, as no single marker is enough.",
+    "factors": [
+      "Kidney function",
+      "Age and menopausal status",
+      "The laboratory method — the same lab is used for monitoring",
+      "Some benign lung conditions"
+    ],
+    "relatedParameterCanonicals": [
+      "CA-125"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My HE4 is [value] pmol/L — read with my CA-125 and scan, how concerned should we be?",
+          "Could my kidney function or age explain my HE4?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should HE4 and CA-125 be repeated together to show the trend?",
+          "Do my markers and scan together point to any next step?"
+        ]
+      }
+    ]
+  },
+  {
+    "canonical": "CA 15-3",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "U/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Cancer antigen 15-3",
+      "Carbohydrate antigen 15-3"
+    ],
+    "layTerm": "CA 15-3 test (breast marker)",
+    "inPlainWords": "This is a protein fragment some cells shed, which several benign conditions can raise.",
+    "answerLede": "A raised CA 15-3 often has a benign cause such as a liver or breast condition. It is used mainly to follow a known breast cancer, not to find one.",
+    "purpose": "A specialist uses CA 15-3 mostly to watch a breast cancer that has already spread, seeing whether it settles with treatment. It is not used to screen and its trend matters most [ASCO, 2007].",
+    "cannotTellYou": "CA 15-3 is not a screening test for breast cancer. Benign breast and liver conditions raise it, and a normal result does not rule cancer out. Your doctor reads it with an examination and imaging [ASCO, 2007].",
+    "whatItIs": "CA 15-3 is a fragment of a protein carried on the surface of many cells, including breast cells. Several conditions of the breast and liver can shed more of it into the blood.",
+    "whyTested": "You may have this test to keep track of a breast cancer already found, within a specialist's assessment. It is read with an examination and a scan.",
+    "benignCauses": [
+      {
+        "cause": "Benign breast conditions, such as fibroadenoma or mastitis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Long-standing liver disease, such as hepatitis or cirrhosis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Some benign ovarian and endometrial conditions",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Pregnancy and breastfeeding",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Breast cancer, which a specialist follows with CA 15-3 once it is known about, mainly when advanced",
+        "source": {
+          "body": "ASCO",
+          "detail": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+          "document": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+          "year": "2007"
+        }
+      },
+      {
+        "cause": "Some other cancers, considered only in full clinical context",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "trendNote": "One CA 15-3 reading means little alone. A specialist watches how it changes across tests, and reads it with an examination and imaging [ASCO, 2007].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories often report against a general figure of about 30 U/mL, but benign liver and breast conditions can raise it; what a value means depends on the wider picture [NACB, 2010]",
+    "primarySource": {
+      "body": "ASCO",
+      "detail": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+      "document": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+      "year": "2007"
+    },
+    "extraSources": [
+      {
+        "body": "NACB",
+        "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "year": "2010"
+      }
+    ],
+    "highMeans": "A raised CA 15-3 often reflects a benign breast or liver condition. Your doctor weighs these first, with an examination and imaging, before any next step.",
+    "lowMeans": "A low or within-range CA 15-3 is reassuring when following a known condition. It is still read with your examination and scan, as no single marker is enough.",
+    "factors": [
+      "Benign breast conditions",
+      "Long-standing liver disease",
+      "Pregnancy and breastfeeding",
+      "The laboratory method — the same lab is used for monitoring"
+    ],
+    "relatedParameterCanonicals": [
+      "CA 27-29",
+      "CEA"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My CA 15-3 is [value] U/mL — read with my examination and scan, how concerned should we be?",
+          "Could a benign breast or liver condition explain my CA 15-3?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should the CA 15-3 be repeated at the same lab to show the trend?",
+          "Do my result and imaging together point to any next step?"
+        ]
+      }
+    ]
+  },
+  {
+    "canonical": "CA 27-29",
+    "isTumourMarker": true,
+    "publishEnv": "staging",
+    "panel": "tumour",
+    "unit": "U/mL",
+    "sampleType": "blood",
+    "aka": [
+      "Cancer antigen 27-29",
+      "Carbohydrate antigen 27.29",
+      "BR 27-29"
+    ],
+    "layTerm": "CA 27-29 test (breast marker)",
+    "inPlainWords": "This is a protein fragment shed from a cell-surface molecule, which benign conditions can also raise.",
+    "answerLede": "CA 27-29 behaves much like its sister test and helps monitor a known breast cancer. A raised value often has a benign cause, so it is read in context.",
+    "purpose": "A specialist uses CA 27-29 chiefly to judge whether treatment is helping a breast cancer that has already spread. Like CA 15-3, it is not a screening test and its trend matters most [ASCO, 2007].",
+    "cannotTellYou": "CA 27-29 is not a screening test for breast cancer. Benign breast, liver and kidney conditions raise it, and a normal result does not rule cancer out. Your doctor reads it with an examination and imaging [ASCO, 2007].",
+    "whatItIs": "CA 27-29 detects the same MUC1 surface protein as CA 15-3, using a different antibody. Several benign conditions of the breast, liver and kidney can raise it.",
+    "whyTested": "You may have this test to follow an already-found breast cancer, within a specialist's assessment. It is read with an examination and a scan.",
+    "benignCauses": [
+      {
+        "cause": "Benign breast conditions, such as fibroadenoma or a breast cyst",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Long-standing liver disease, such as hepatitis or cirrhosis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "Reduced kidney function",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      },
+      {
+        "cause": "The first months of pregnancy",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Breast cancer, which a specialist follows with CA 15-3 once it is known about, mainly when advanced",
+        "source": {
+          "body": "ASCO",
+          "detail": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+          "document": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+          "year": "2007"
+        }
+      },
+      {
+        "cause": "Some other cancers, considered only in full clinical context",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2010"
+        }
+      }
+    ],
+    "trendNote": "One CA 15-3 reading means little alone. A specialist watches how it changes across tests, and reads it with an examination and imaging [ASCO, 2007].",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Laboratories often report against a general figure of about 30 U/mL, but benign liver and breast conditions can raise it; what a value means depends on the wider picture [NACB, 2010]",
+    "primarySource": {
+      "body": "ASCO",
+      "detail": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+      "document": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
+      "year": "2007"
+    },
+    "extraSources": [
+      {
+        "body": "NACB",
+        "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+        "year": "2010"
+      }
+    ],
+    "highMeans": "A raised CA 15-3 often reflects a benign breast or liver condition. Your doctor weighs these first, with an examination and imaging, before any next step.",
+    "lowMeans": "A low or within-range CA 15-3 is reassuring when following a known condition. It is still read with your examination and scan, as no single marker is enough.",
+    "factors": [
+      "Benign breast conditions",
+      "Long-standing liver disease",
+      "Pregnancy and breastfeeding",
+      "The laboratory method — the same lab is used for monitoring"
+    ],
+    "relatedParameterCanonicals": [
+      "CA 15-3",
+      "CEA"
+    ],
+    "questionGroups": [
+      {
+        "group": "about_this_result",
+        "questions": [
+          "My CA 27-29 is [value] U/mL — read with my examination and scan, how concerned should we be?",
+          "Could a benign breast, liver or kidney condition explain my CA 27-29?"
+        ]
+      },
+      {
+        "group": "what_to_do_next",
+        "questions": [
+          "Should the CA 27-29 be repeated at the same lab to show the trend?",
+          "Do my result and imaging together point to any next step?"
+        ]
+      }
+    ]
   }
 ]
