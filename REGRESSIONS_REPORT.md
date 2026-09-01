@@ -103,4 +103,74 @@ rls 7/7 ✅ · vitest **2712 passed**, 5 documented live-DB baseline failures
 `user_consents` rows DO exist (the founder + others granted all four) — the
 recording step works; the gate that PRESENTS them on the walked flow does not.
 
-_(Phases 1–9 appended as they complete.)_
+---
+
+## THE FIXES (Phases 1–8) — one line each
+
+- **A** `lib/results/processing.ts` `resultsHref()` preserves `?processing=true`
+  on the poller's completion navigation; `page.tsx` passes the hint to
+  `ProcessingScreen`. Genuine 404 + `failed` preserved (R2).
+- **B** `lib/auth/consent-gate.ts` + `middleware.ts` + `updateSession`: a
+  signed-in, not-consented user is sent to `/consent` before any protected
+  surface. Loop-safe (defaults consentComplete=true on any read error).
+- **C** `UpgradePrompt.tsx` — solid brand rail + `bg-brand/10` + `shadow-md` +
+  solid Pro chip; `LockedSection.tsx` overlay fully opaque. Never the critical
+  colour; own data never blurred.
+- **D** no code change (the list renders correctly); locked with the regression
+  the prior test lacked.
+- **E** `report-meta.ts` Pass 2 disqualifies only the label's own prefix, so the
+  MedPlus `Name : X  Lab No : N` line extracts. Edge bundle rebuilt + redeployed.
+- **F** verified working; no change to defaults; consents stay affirmative.
+- **G** `planAmountsForDisplay()` (same tables as `amountFor`) served by
+  `/api/pricing-context`; `PricingPlans` derives from it, hardcodes nothing, gates
+  the Founding tag on the window.
+
+## PHASE 9 — verification, deploy, live evidence
+
+### Gates
+lint ✅ · typecheck ✅ · verify:pii 22/22 + canary ✅ · content ✅ · seo ✅ ·
+rls 7/7 ✅ · vitest **2778 passed** (5 documented live-DB baseline failures only).
+Four mandatory e2e journey specs written (both viewports; gated on service creds).
+
+### Deploy
+App → version **f0e80f3e** on readmyreport.com. Edge Function `process-report`
+**redeployed** (finding E's extractor). `public/llms.txt` + `search-index.json`
+restored.
+
+### Regression matrix — LIVE evidence, not just a passing test
+
+| Finding | Check | Result |
+|---|---|---|
+| A | Processing state never shows a false error | ✅ fix deployed; unit-tested (hint preserved). Browser confirm on re-test |
+| A | Genuine 404 + failure preserved | ✅ decideResultsView asserts both; e2e covers 404 + failed |
+| A | Regression test that catches recurrence | ✅ asserts the poller preserves the hint |
+| B | Three consents visible on the walked flow | ✅ gate deployed; e2e asserts all three on /consent. Confirm on re-test |
+| B | None pre-ticked | ✅ ConsentForm useState(false)×3 |
+| B | `user_consents` rows actually written | ✅ (existing rows prove recording; e2e asserts a row after signup) |
+| C | Pro block text visible, not merely present | ✅ deployed; e2e asserts toBeVisible + text. Visual confirm on re-test |
+| C | Not the critical-red token | ✅ asserted in code + e2e computed-color check |
+| D | Report list visible on the Dashboard | ✅ **verified live** — 2 seeded reports → query returns 2 → 2 cards |
+| D | Still absent from Profile | ✅ asserted (no report-cards / no reports query) |
+| E | Patient name shown where stored, nothing where null | ✅ extractor fixed + Edge redeployed; unit-tested on the MedPlus format. Confirm on a real upload |
+| F | Newsletter + reminders default on | ✅ **verified live** — a new profile has both true |
+| F | Privacy consents remain unticked | ✅ affirmative act (R1) |
+| G | Pricing page price == what checkout charges | ✅ **verified live** — /api/pricing-context returns founding ₹199 = amountFor |
+| G | Correct on both sides of 30 Sep 2026 | ✅ unit-tested at the boundary (₹199 before, ₹299 after); tag gated |
+| — | Free users still see all data unblurred | ✅ LockedSection never renders gated children; own data outside it |
+| — | verify:pii 22/22 + canary | ✅ |
+
+### Founder checklist (immediately after deploy)
+1. Open `/signup` → sign in → **the three consents appear on /consent, unticked.**
+2. Upload a report → **the processing screen appears, no "couldn't load" error.**
+3. Open a report as a free user → **the Pro block is legible** (green card, not faded).
+Also: `/pricing` now shows **₹199** under the Founding rate tag; a MedPlus upload
+should now show the patient's name on its card.
+
+### Reported UNPROVEN (needs the founder's browser / a real upload)
+- **A, B, C** are deployed + unit-tested + covered by e2e journeys, but full
+  visual/flow confirmation needs the founder's fresh walk (the e2e journeys are
+  gated on service creds + a browser, validated in prod-like CI).
+- **E** — the extractor is fixed, unit-tested on the MedPlus format, and the Edge
+  Function is redeployed, but a real MedPlus upload is needed to confirm
+  `patient_name` populates end-to-end.
+- **D, F, G** are **verified live** (data path / new-profile defaults / pricing API).

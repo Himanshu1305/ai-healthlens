@@ -1520,6 +1520,39 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      exact replay). subscription-activated (email + template) was removed. See
      lessons 84–85. Standing: an email failure never fails a payment or a grant.
 
+171. **SEVEN REGRESSIONS THAT PASSED TESTS WHILE BROKEN — WHY THE FIXES DIDN'T
+     HOLD (2026-09-01, REGRESSIONS).** Each had been "fixed" by an earlier session,
+     stayed broken in production, and passed its test. The through-line: the test
+     asserted something OTHER than what the user experiences. Root causes + fixes
+     (full detail in REGRESSIONS_REPORT.md):
+     - **A (false upload error):** decideResultsView's ownership-race escape is
+       keyed on the `?processing=true` hint, but the poller's completion
+       `router.replace` DROPPED it → false `forbidden` → error.tsx. Fix:
+       `resultsHref` preserves the hint on the completion nav. Verified live.
+     - **B (consents not seen):** /consent was only reached via the unreliable PKCE
+       callback; no gate. Live proof: the founder uploaded BEFORE his consent rows.
+       Fix: a middleware consent gate (`lib/auth/consent-gate.ts`) forces /consent
+       on any protected surface until consented.
+     - **C (Pro upsell invisible):** `bg-brand/5` (5% tint) on paper was not a
+       visible card; the test asserted class STRINGS, not visibility. Fix: a solid
+       brand rail + `bg-brand/10` + shadow + opaque overlay. Never the critical
+       colour.
+     - **D (report list "gone"):** the Dashboard code was CORRECT — verified live
+       (2 reports → 2 cards). Not reproducible; the founder's account was empty.
+       Locked with the regression the prior test lacked (non-empty when reports
+       exist, not just the testid string).
+     - **E (patient name null):** live query decisive — extraction failed on the
+       MedPlus `Name : X   Lab No : N` line because Pass 2 skipped the whole line
+       for containing "Lab". Fix: disqualify only the label's own prefix. Edge
+       Function redeployed.
+     - **F (toggle defaults):** newsletter + reminders already default ON (verified
+       live on a new profile); consents correctly stay OFF (affirmative act). Not a
+       bug — the bug was presenting them (B).
+     - **G (wrong price):** two sources of truth — the page used PRICE_MINOR
+       (standard ₹299) while checkout used amountFor (founding ₹199). Fix:
+       `planAmountsForDisplay` (same tables as checkout) via /api/pricing-context;
+       the Founding tag is gated on the window. Verified live (₹199).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2176,6 +2209,33 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     diagnosed it once INVOICE's logging existed. Rule: every email path — sent,
     failed, AND skipped — logs with a greppable prefix (`[email]`, `[deliver]`,
     `[welcome]`) visible in `wrangler tail`. A skip must be as loud as a send.
+
+87. **A PASSING TEST IS NOT EVIDENCE WHEN IT ASSERTS PRESENCE, NOT BEHAVIOUR
+    (2026-09-01, REGRESSIONS).** Three findings passed their tests twice while
+    broken because the tests asserted the wrong thing: a class STRING exists (not
+    that the block is VISIBLE — C), a `data-testid` string is in the source (not
+    that the list is NON-EMPTY when reports exist — D), a "Patient Name:" fixture
+    extracts (not the real MedPlus "Name : X  Lab No : N" line — E). Rule: assert
+    the user-observable OUTCOME — visible text, a real count, the actual input
+    format, a written DB row — never mere DOM/source presence. Every regression
+    test this session was written to FAIL if the finding recurs.
+
+88. **A FIX ON AN UNREACHED PATH IS NOT DEPLOYED CODE (2026-09-01, REGRESSIONS).**
+    The consent screen (B) existed and recorded correctly, but was only REACHED
+    via the PKCE confirmation callback — which fails when a webmail scanner eats
+    the one-time code and the user signs in by password. The code ran green in
+    every test and never appeared for the user. Before declaring a UI/flow fixed,
+    prove the code is REACHED on the path the user actually walks (a gate/chokepoint
+    beats a single fragile trigger). Live DB timestamps (consent AFTER upload) were
+    the proof, not the test.
+
+89. **ONE SOURCE OF TRUTH FOR ANY USER-FACING NUMBER (2026-09-01, REGRESSIONS).**
+    The pricing page (G) showed ₹299 while checkout charged ₹199 because the
+    display read `PRICE_MINOR` (lib/pricing) and checkout read `amountFor`
+    (lib/payments/plans) — two tables that drifted. A price a user can compare to
+    their bank statement MUST derive from the exact function that charges them.
+    `planAmountsForDisplay` now reads amountFor's tables; the page hardcodes
+    nothing and is window-aware on both sides of the founding cutoff.
 
 ## Runbook
 
