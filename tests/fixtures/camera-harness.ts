@@ -7,6 +7,25 @@
 import type { analyzeReport } from "@/lib/ai/index";
 import type { ParameterMatch } from "@/lib/types";
 import type { VisionExtraction } from "@/supabase/functions/_shared/vision-extract";
+import { runEdgePipeline, type PipelineDeps } from "@/supabase/functions/_shared/pipeline";
+
+/**
+ * MULTIPAGE Part B — the image path now PAUSES at 'review' (9.6, shown by default).
+ * This drives the report all the way to completion: run the extract stage, and if
+ * it pauses at review (an image), resume with the analyze stage (the user's
+ * "these look right" confirm with no edits). PDFs complete in one pass and are
+ * returned as-is.
+ */
+export async function runImageToCompletion(
+  reportId: string,
+  deps: PipelineDeps,
+): Promise<Awaited<ReturnType<typeof runEdgePipeline>>> {
+  const first = await runEdgePipeline(reportId, deps);
+  if (first.status === "review") {
+    return runEdgePipeline(reportId, { ...deps, stage: "analyze" });
+  }
+  return first;
+}
 
 export type Row = Record<string, any>;
 

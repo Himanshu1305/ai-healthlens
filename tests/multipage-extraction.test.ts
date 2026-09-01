@@ -9,10 +9,10 @@
  * immediately after its transcription.
  */
 import { describe, it, expect, vi } from "vitest";
-import { runEdgePipeline } from "@/supabase/functions/_shared/pipeline";
 import { analyzeReport, type CallModel } from "@/lib/ai/index";
 import { directionFor } from "@/content/parameters/directions";
 import { isEncrypted } from "@/lib/crypto/fields";
+import { runImageToCompletion } from "./fixtures/camera-harness";
 import {
   makeSupabase,
   dictionaryTables,
@@ -54,7 +54,7 @@ describe("multipage extraction — positive", () => {
       call++;
       return call === 1 ? visionOf([HB]) : call === 2 ? visionOf([A1C]) : visionOf([GLU]);
     });
-    const result = await runEdgePipeline("r-1", {
+    const result = await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2), img(3)]) as never,
       vision: vision as never,
@@ -77,7 +77,7 @@ describe("multipage extraction — positive", () => {
       if (call === 3) return visionOf([GLU], { reportDate: "10-Oct-2024", labName: "MedPlus" });
       return visionOf(call === 1 ? [HB] : [A1C]);
     });
-    await runEdgePipeline("r-1", {
+    await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2), img(3)]) as never,
       vision: vision as never,
@@ -137,7 +137,7 @@ describe("multipage extraction — negative (PII + dedupe + deletion)", () => {
     const analyze = (async (matches: never, ctx: never) =>
       analyzeReport(matches, ctx, 1, "IN", { callModel: capture })) as never;
 
-    await runEdgePipeline("r-1", {
+    await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2), img(3)]) as never,
       vision: vision as never,
@@ -162,7 +162,7 @@ describe("multipage extraction — negative (PII + dedupe + deletion)", () => {
       call++;
       return call === 1 ? visionOf([HB]) : visionOf([HB, A1C]);
     });
-    await runEdgePipeline("r-1", {
+    await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2)]) as never,
       vision: vision as never,
@@ -184,7 +184,7 @@ describe("multipage extraction — negative (PII + dedupe + deletion)", () => {
       call++;
       return call === 1 ? visionOf([HB]) : call === 2 ? visionOf([A1C]) : visionOf([GLU]);
     });
-    await runEdgePipeline("r-1", {
+    await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2), img(3)]) as never,
       vision: vision as never,
@@ -209,7 +209,7 @@ describe("multipage extraction — edge", () => {
       if (call === 2) return visionOf([{ rawName: "Cover Page", rawValue: "", unit: null, printedRangeLow: null, printedRangeHigh: null, unreadable: true }]);
       return call === 1 ? visionOf([HB]) : visionOf([GLU]);
     });
-    const result = await runEdgePipeline("r-1", {
+    const result = await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2), img(3)]) as never,
       vision: vision as never,
@@ -228,7 +228,7 @@ describe("multipage extraction — edge", () => {
     const vision = vi.fn(async () => visionOf([HB]));
     const pages = Array.from({ length: 10 }, (_, i) => img((i % 9) + 1));
     const t0 = performance.now();
-    const result = await runEdgePipeline("r-1", {
+    const result = await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => pages) as never,
       vision: vision as never,

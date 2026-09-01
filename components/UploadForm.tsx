@@ -301,8 +301,8 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
       {/* The ordered page strip: a thumbnail per captured page, with reorder +
           remove, and an "add another page" affordance (images only). */}
       {pages.length > 0 && (
-        <div className="mb-4">
-          <p className="mb-2 text-sm font-medium text-ink" data-testid="pages-count">
+        <div className="mb-4 space-y-3">
+          <p className="text-sm font-medium text-ink" data-testid="pages-count">
             {t("pagesCount", { count: pages.length })}
           </p>
           <ul
@@ -373,7 +373,7 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
               type="button"
               data-testid="add-page"
               onClick={() => fileInput.current?.click()}
-              className="mt-3 inline-flex items-center gap-2 rounded-md border border-brand/40 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/5"
+              className="inline-flex items-center gap-2 rounded-md border border-brand/40 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/5"
             >
               <Plus className="size-4" aria-hidden />
               {t("addPage")}

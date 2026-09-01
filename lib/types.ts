@@ -12,7 +12,10 @@ export type ReportStatus =
   | "extracting"
   | "analyzing"
   | "complete"
-  | "failed";
+  | "failed"
+  // MULTIPAGE Part B — the extraction-review pause: candidates are extracted and
+  // awaiting the user's confirmation/correction before the (final) analysis call.
+  | "review";
 
 export type Flag =
   | "low"

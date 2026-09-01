@@ -15,6 +15,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { runEdgePipeline } from "@/supabase/functions/_shared/pipeline";
 import { imageHeuristicGate } from "@/supabase/functions/_shared/document-gate";
+import { runImageToCompletion } from "./fixtures/camera-harness";
 import {
   makeSupabase,
   dictionaryTables,
@@ -87,7 +88,8 @@ describe("docgate image — positive (valid report passes both tiers)", () => {
     const sb = makeSupabase(tables);
     const visionSpy = vi.fn(async () => visionOf(LAB_ROWS));
     const analyzeSpy = vi.fn(fakeAnalyze as never);
-    const result = await runEdgePipeline("r-1", {
+    // Images pause at review (9.6); drive the confirm → analyze stage too.
+    const result = await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       download: imageDownload(VALID_DOC_IMAGE, "image/png", "report.png"),
       vision: visionSpy as never,

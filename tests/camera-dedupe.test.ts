@@ -8,7 +8,6 @@
  * constrain the model to the current-visit column only.
  */
 import { describe, it, expect } from "vitest";
-import { runEdgePipeline } from "../supabase/functions/_shared/pipeline";
 import { VISION_SYSTEM_PROMPT } from "@/supabase/functions/_shared/vision-extract";
 import {
   makeSupabase,
@@ -17,13 +16,14 @@ import {
   fakeAnalyze,
   imageDownload,
   visionOf,
+  runImageToCompletion,
 } from "./fixtures/camera-harness";
 
 async function runImage(rows: Parameters<typeof visionOf>[0], overrides = {}) {
   const tables = dictionaryTables();
   tables.reports = [queuedReport()];
   const sb = makeSupabase(tables);
-  await runEdgePipeline("r-1", {
+  await runImageToCompletion("r-1", {
     getSupabase: () => sb,
     download: imageDownload(),
     // eslint-disable-next-line @typescript-eslint/no-explicit-any

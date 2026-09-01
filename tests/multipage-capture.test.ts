@@ -12,7 +12,7 @@ import {
   pageNumberFromName,
   MAX_PAGES,
 } from "@/lib/upload/validation";
-import { runEdgePipeline } from "@/supabase/functions/_shared/pipeline";
+import { runImageToCompletion } from "./fixtures/camera-harness";
 import {
   makeSupabase,
   dictionaryTables,
@@ -98,7 +98,7 @@ describe("multipage capture — the pipeline reads several images as ONE report"
     });
     const analyzeSpy = vi.fn(fakeAnalyze as never);
 
-    const result = await runEdgePipeline("r-1", {
+    const result = await runImageToCompletion("r-1", {
       getSupabase: () => sb,
       downloadAll: (async () => [img(1), img(2), img(3)]) as never,
       vision: vision as never,

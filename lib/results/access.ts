@@ -27,6 +27,9 @@ export type ResultsView =
   | "processing"
   | "forbidden"
   | "failed"
+  // MULTIPAGE Part B — a photographed report paused for the user to confirm/correct
+  // the extracted values before analysis. Ownership-gated like terminal content.
+  | "review"
   | "results";
 
 export interface ResultsAccessInput {
@@ -48,7 +51,11 @@ export function decideResultsView(input: ResultsAccessInput): ResultsView {
     return input.processingHint ? "processing" : "not_found";
   }
 
-  const terminal = input.status === "complete" || input.status === "failed";
+  // 'review' shows the user their extracted values — health data — so it is
+  // ownership-gated exactly like the terminal content, not the anonymous
+  // processing animation.
+  const terminal =
+    input.status === "complete" || input.status === "failed" || input.status === "review";
 
   // Still processing → show the processing screen without requiring the
   // ownership read to have resolved (the fix for the false "couldn't load").
@@ -68,5 +75,7 @@ export function decideResultsView(input: ResultsAccessInput): ResultsView {
     return input.processingHint ? "processing" : "forbidden";
   }
 
-  return input.status === "failed" ? "failed" : "results";
+  if (input.status === "failed") return "failed";
+  if (input.status === "review") return "review";
+  return "results";
 }

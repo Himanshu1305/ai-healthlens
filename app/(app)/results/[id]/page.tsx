@@ -9,6 +9,7 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { failureKey, failureTitleKey } from "@/lib/results/processing";
+import { ReviewStep } from "@/components/ReviewStep";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -53,6 +54,17 @@ import {
 } from "@/lib/results/article-links";
 import type { Flag } from "@/lib/types";
 
+/** The subset of a stored review candidate the review step displays. */
+interface ReviewMatch {
+  canonicalName: string | null;
+  rawName: string;
+  rawValue: string;
+  unit: string | null;
+  refLow: number | null;
+  refHigh: number | null;
+  sourcePage?: number;
+}
+
 export default async function ResultsPage({
   params,
   searchParams,
@@ -65,7 +77,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id")
+    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id, review_candidates")
     .eq("id", id)
     .maybeSingle();
 
@@ -92,6 +104,22 @@ export default async function ResultsPage({
   if (access === "forbidden") {
     // Not the owner — surfaced by results/[id]/error.tsx.
     throw new Error("forbidden");
+  }
+  if (access === "review") {
+    // MULTIPAGE Part B — the extraction-review step. Map the stored candidates to
+    // the display shape (name + value + unit + printed range + page). Flags are
+    // never editable and are recomputed in code on confirm.
+    const rc = (report!.review_candidates ?? null) as { matches?: ReviewMatch[] } | null;
+    const candidates = (rc?.matches ?? []).map((m, i) => ({
+      index: i,
+      name: m.canonicalName ?? m.rawName ?? "",
+      value: m.rawValue ?? "",
+      unit: m.unit ?? null,
+      rangeLow: m.refLow ?? null,
+      rangeHigh: m.refHigh ?? null,
+      page: m.sourcePage ?? 1,
+    }));
+    return <ReviewStep reportId={id} candidates={candidates} />;
   }
   // From here `report` is present and terminal (complete or failed).
   const rep = report!;

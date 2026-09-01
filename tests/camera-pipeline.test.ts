@@ -157,6 +157,17 @@ function pdfDownload(mimeType = "application/pdf", filename = "report.pdf") {
   return (async () => ({ buffer: new Uint8Array([1]), path: "anon/r-1/report.pdf", mimeType, filename })) as any;
 }
 
+// MULTIPAGE Part B — images now PAUSE at 'review' by default (9.6). Drive the
+// report all the way to completion (extract → the user's "these look right"
+// confirm → analyze). PDFs complete in one pass and are returned unchanged.
+async function runToComplete(reportId: string, deps: any) {
+  const first = await runEdgePipeline(reportId, deps);
+  if (first.status === "review") {
+    return runEdgePipeline(reportId, { ...deps, stage: "analyze" });
+  }
+  return first;
+}
+
 // -----------------------------------------------------------------------------
 describe("camera pipeline — positive", () => {
   it("a JPEG routes to the vision path and completes with input_kind=image", async () => {
@@ -166,7 +177,7 @@ describe("camera pipeline — positive", () => {
     const sb = makeSupabase(tables, removeSpy);
     const vision = vi.fn(async () => visionExtraction()) as any;
 
-    const res = await runEdgePipeline("r-1", {
+    const res = await runToComplete("r-1", {
       getSupabase: () => sb, download: imageDownload(), vision, analyze: fakeAnalyze, notify: (async () => {}) as any,
     });
 
@@ -201,7 +212,7 @@ describe("camera pipeline — positive", () => {
     // Vision path.
     const tv = dictionaryTables(); tv.reports = [queuedReport()];
     const sbv = makeSupabase(tv);
-    await runEdgePipeline("r-1", {
+    await runToComplete("r-1", {
       getSupabase: () => sbv, download: imageDownload(),
       vision: (async () => visionExtraction({
         rows: [{ rawName: "Hemoglobin", rawValue: "13.5", unit: "g/dL", printedRangeLow: 13, printedRangeHigh: 17, unreadable: false }],
@@ -350,7 +361,7 @@ describe("camera pipeline — edge", () => {
     const tables = dictionaryTables();
     tables.reports = [queuedReport()];
     const sb = makeSupabase(tables);
-    await runEdgePipeline("r-1", {
+    await runToComplete("r-1", {
       getSupabase: () => sb, download: imageDownload(),
       vision: (async () => visionExtraction({ patientName: null })) as any,
       analyze: fakeAnalyze, notify: (async () => {}) as any,

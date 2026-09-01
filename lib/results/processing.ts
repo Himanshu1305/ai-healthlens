@@ -21,12 +21,21 @@ export function computeStageIndex(elapsedMs: number): number {
   return Math.min(STAGE_COUNT - 1, Math.floor(elapsedMs / STAGE_MS));
 }
 
-export type PollDecision = "complete" | "failed" | "stopped" | "timeout" | "polling";
+export type PollDecision =
+  | "complete"
+  | "failed"
+  | "review"
+  | "stopped"
+  | "timeout"
+  | "polling";
 
 /** Decide what the processing screen should do given the real status + elapsed. */
 export function decidePoll(status: string, elapsedMs: number): PollDecision {
   if (status === "complete") return "complete";
   if (status === "failed") return "failed";
+  // MULTIPAGE Part B — extraction finished; the report is paused for the user's
+  // review. Navigate to the results route, which renders the review step.
+  if (status === "review") return "review";
   // Hard stop first (it implies we are already past the 90s "slow" threshold):
   // stop polling and show the check-back-later state.
   if (elapsedMs >= HARD_STOP_MS) return "stopped";

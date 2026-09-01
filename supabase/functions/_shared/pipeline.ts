@@ -167,12 +167,20 @@ export function visionExtractionToText(extraction: VisionExtraction): string {
   return lines.join("\n");
 }
 
+interface ReviewCandidates {
+  matches: ParameterMatch[];
+  visionUsage?: VisionExtraction["usage"] | null;
+}
+
 interface ReportRow {
   id: string;
   owner_id: string | null;
   member_id: string | null;
   report_type: string;
   status: ReportStatus;
+  age_band?: string | null;
+  sex?: string | null;
+  review_candidates?: ReviewCandidates | null;
 }
 
 interface DownloadedFile {
@@ -199,6 +207,12 @@ export interface PipelineDeps {
   internalSecret?: string;
   region?: Region;
   referenceYear?: number;
+  /**
+   * 'extract' (default) runs OCR→extraction and either completes (PDF) or pauses
+   * at 'review' (image). 'analyze' resumes a review-paused report: it reads the
+   * (user-confirmed) candidates and runs the single analysis call to completion.
+   */
+  stage?: "extract" | "analyze";
 }
 
 export interface PipelineResult {
@@ -343,19 +357,26 @@ export async function runEdgePipeline(
 ): Promise<PipelineResult> {
   const supabase = (deps.getSupabase ?? defaultGetSupabase)();
   const region: Region = deps.region ?? "IN";
+  const stage = deps.stage ?? "extract";
 
   const { data: report } = await supabase
     .from("reports")
-    .select("id, owner_id, member_id, report_type, status")
+    .select("id, owner_id, member_id, report_type, status, age_band, sex, review_candidates")
     .eq("id", reportId)
     .maybeSingle();
 
   if (!report) return { skipped: true, status: "not_found" };
 
   const r = report as ReportRow;
-  // Idempotency guard: only a queued report is processed. Protects against
-  // double-delivery of the DB webhook.
-  if (r.status !== "queued") return { skipped: true, status: r.status };
+  // Idempotency guard. In the default 'extract' stage only a queued report is
+  // processed. In the 'analyze' resume stage only a review-paused report is
+  // admitted — both protect against a double-delivered webhook / retrigger.
+  if (stage === "extract" && r.status !== "queued") {
+    return { skipped: true, status: r.status };
+  }
+  if (stage === "analyze" && r.status !== "review") {
+    return { skipped: true, status: r.status };
+  }
 
   const setStatus = async (status: ReportStatus) => {
     await supabase.from("reports").update({ status }).eq("id", reportId);
@@ -430,6 +451,89 @@ export async function runEdgePipeline(
     for (const p of intakePaths) await deleteIntake(p);
     return { ok: false, status: "failed", failure_stage: "document_type" };
   };
+
+  /**
+   * The single analysis call + storage + completion. Shared by the PDF direct
+   * path and the image REVIEW-resume path. The PII-safe payload is built by the
+   * frozen allowlist inside analyzeReport — the patient name is never in `matches`
+   * or `ctx`. Metadata columns are written BEFORE this runs; here we add the
+   * analysis, fold vision tokens into the totals, clear the transient candidates,
+   * complete, and fire the post-completion emails.
+   */
+  const analyzeAndComplete = async (
+    matches: ParameterMatch[],
+    ctxMeta: { ageBand: string | null; sex: string | null },
+    visionUsage: VisionExtraction["usage"] | null | undefined,
+  ): Promise<PipelineResult> => {
+    await setStatus("analyzing");
+    let analysis;
+    try {
+      const ctx = await buildContext(supabase, r, deps.referenceYear, ctxMeta);
+      analysis = await doAnalyze(matches, ctx, 1, region, {
+        referenceYear: deps.referenceYear,
+      });
+    } catch (err) {
+      console.error(`[edge] analysis failed report=${reportId}: ${(err as Error)?.message}`);
+      return await fail("analysis");
+    }
+
+    await doStore(supabase, {
+      reportId,
+      ownerId: r.owner_id,
+      matches,
+      analysisOutput: analysis.output as AnalysisOutput,
+      modelUsed: analysis.meta.model_used,
+      tokensIn: analysis.meta.tokens_in,
+      tokensOut: analysis.meta.tokens_out,
+      costUsd: analysis.meta.cost_usd,
+      promptVersion: analysis.promptVersion,
+      geminiKeyUsed: analysis.meta.gemini_key_used,
+    });
+
+    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
+    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
+    const visionCost = visionUsage
+      ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut)
+      : 0;
+    await supabase
+      .from("reports")
+      .update({
+        tokens_in: totalTokensIn,
+        tokens_out: totalTokensOut,
+        cost_usd: analysis.meta.cost_usd + visionCost,
+        // Clear the transient candidates — the final rows now live in
+        // report_parameters; no duplicate health data is retained.
+        review_candidates: null,
+      })
+      .eq("id", reportId);
+
+    await setStatus("complete");
+
+    try {
+      await doNotify(supabase, { id: r.id, owner_id: r.owner_id }, matches);
+    } catch (err) {
+      console.error(`[edge] onComplete emails failed report=${reportId}: ${(err as Error)?.message}`);
+    }
+    return { ok: true, status: "complete" };
+  };
+
+  // RESUME (Phase 9): a review-paused report whose user has confirmed/corrected the
+  // candidates. Skip OCR/extraction entirely — run the single analysis call on the
+  // (already code-flagged) candidates. Flags were recomputed in code on any
+  // correction by the confirm route; the frozen flagging still owns them (9.4).
+  if (stage === "analyze") {
+    const rc = r.review_candidates;
+    const matches = rc?.matches ?? [];
+    if (!matches.length) {
+      console.error(`[edge] analyze stage with no candidates report=${reportId}`);
+      return await fail("extraction");
+    }
+    return await analyzeAndComplete(
+      matches,
+      { ageBand: r.age_band ?? null, sex: r.sex ?? null },
+      rc?.visionUsage ?? null,
+    );
+  }
 
   try {
     // --- OCR: local PDF text extraction OR Gemini vision, chosen by mime type.
@@ -601,44 +705,9 @@ export async function runEdgePipeline(
       return await fail("extraction");
     }
 
-    // --- Analysis (PII-safe payload built by the frozen allowlist, T9/T1).
-    // The patient name is NOT in `matches` or `ctx`; the frozen allowlist builds
-    // the outbound payload from enumerated fields only, so the name can NEVER
-    // reach the AI. It is stored encrypted below, for display only.
-    await setStatus("analyzing");
-    let analysis;
-    try {
-      const ctx = await buildContext(supabase, r, deps.referenceYear, { ageBand, sex });
-      analysis = await doAnalyze(matches, ctx, 1, region, {
-        referenceYear: deps.referenceYear,
-      });
-    } catch (err) {
-      console.error(`[edge] analysis failed report=${reportId}: ${(err as Error)?.message}`);
-      return await fail("analysis");
-    }
-
-    // --- Store deterministic rows + AI prose ---
-    await doStore(supabase, {
-      reportId,
-      ownerId: r.owner_id,
-      matches,
-      analysisOutput: analysis.output as AnalysisOutput,
-      modelUsed: analysis.meta.model_used,
-      tokensIn: analysis.meta.tokens_in,
-      tokensOut: analysis.meta.tokens_out,
-      costUsd: analysis.meta.cost_usd,
-      promptVersion: analysis.promptVersion,
-      geminiKeyUsed: analysis.meta.gemini_key_used,
-    });
-
     // Store the locally-derived metadata + the ENCRYPTED patient name + the input
-    // modality. tokens/cost fold in the vision call so an image report's higher
-    // cost is attributable (usage_events still holds ONE row per report).
-    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
-    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
-    const visionCost = visionUsage
-      ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut)
-      : 0;
+    // modality NOW — both the review-pause and the direct-complete paths need it
+    // on the report. tokens/cost are added later by analyzeAndComplete.
     await supabase
       .from("reports")
       .update({
@@ -650,23 +719,27 @@ export async function runEdgePipeline(
         age_band: ageBand,
         sex,
         input_kind: inputKind,
-        tokens_in: totalTokensIn,
-        tokens_out: totalTokensOut,
-        cost_usd: analysis.meta.cost_usd + visionCost,
       })
       .eq("id", reportId);
 
-    await setStatus("complete");
-
-    // Post-completion emails — fire-and-forget; an email failure must never
-    // change the report status or fail the pipeline.
-    try {
-      await doNotify(supabase, { id: r.id, owner_id: r.owner_id }, matches);
-    } catch (err) {
-      console.error(`[edge] onComplete emails failed report=${reportId}: ${(err as Error)?.message}`);
+    // 9.5 — the EXTRACTION REVIEW step applies to IMAGES only. Vision is the least
+    // reliable path, so a photographed report PAUSES here for the user to
+    // confirm/correct the transcription (the human check against a hallucination)
+    // before the final analysis call. PDFs use deterministic unpdf extraction, so
+    // forcing a review on every PDF is friction for no safety gain — they go
+    // straight to analysis.
+    if (inputKind === "image") {
+      await supabase
+        .from("reports")
+        .update({
+          review_candidates: { matches, visionUsage: visionUsage ?? null },
+          status: "review",
+        })
+        .eq("id", reportId);
+      return { ok: true, status: "review" };
     }
 
-    return { ok: true, status: "complete" };
+    return await analyzeAndComplete(matches, { ageBand, sex }, visionUsage);
   } catch (err) {
     console.error(`[edge] unexpected failure report=${reportId}: ${(err as Error)?.message}`);
     return await fail("pipeline");
@@ -698,7 +771,7 @@ export async function handleRequest(
     return jsonResponse({ error: "Unauthorized" }, 401);
   }
 
-  let body: { reportId?: string };
+  let body: { reportId?: string; stage?: "extract" | "analyze" };
   try {
     body = await req.json();
   } catch {
@@ -709,6 +782,9 @@ export async function handleRequest(
     return jsonResponse({ error: "reportId required" }, 400);
   }
 
-  const result = await runEdgePipeline(reportId, deps);
+  // The confirm-review route re-triggers with stage='analyze' to resume a
+  // review-paused report; the INSERT webhook uses the default 'extract'.
+  const stage = body?.stage === "analyze" ? "analyze" : deps.stage;
+  const result = await runEdgePipeline(reportId, { ...deps, stage });
   return jsonResponse(result, 200);
 }

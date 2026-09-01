@@ -36,7 +36,9 @@ export function ProcessingScreen({ reportId }: { reportId: string }) {
       setStatus(newStatus);
       setFailureStage(newFailureStage);
       const decision = decidePoll(newStatus, Date.now() - start);
-      if (decision === "complete") {
+      if (decision === "complete" || decision === "review") {
+        // Both navigate to the results route: 'complete' renders results, 'review'
+        // renders the extraction-review step.
         stopped = true;
         router.replace(`/results/${reportId}`);
       } else if (decision === "failed") {
