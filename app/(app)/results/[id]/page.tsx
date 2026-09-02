@@ -36,6 +36,8 @@ import {
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
 import { AssistantSection } from "@/components/AssistantSection";
+import { AgentChat, type AgentReportOption } from "@/components/AgentChat";
+import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { entitlementsFor } from "@/lib/entitlements";
@@ -336,6 +338,35 @@ export default async function ResultsPage({
       ? `/dashboard?person=${(rep as { member_id: string | null }).member_id}`
       : "/dashboard";
 
+  // The health agent's report selector (AGENT D2): the user's own + family
+  // members' COMPLETE reports, labelled by lab + date (family reports carry the
+  // person's label — never a patient name). Loaded only for a signed-in user.
+  const agentReports: AgentReportOption[] = [];
+  if (user) {
+    const [{ data: myReports }, { data: famRows }] = await Promise.all([
+      service
+        .from("reports")
+        .select("id, lab_name, report_date, member_id, created_at")
+        .eq("owner_id", user.id)
+        .eq("status", "complete")
+        .order("created_at", { ascending: false }),
+      service.from("family_members").select("id, label").eq("owner_id", user.id).is("deleted_at", null),
+    ]);
+    const famLabel = new Map((famRows ?? []).map((f) => [f.id as string, f.label as string]));
+    for (const r of myReports ?? []) {
+      const rr = r as { id: string; lab_name: string | null; report_date: string | null; member_id: string | null };
+      const date = rr.report_date
+        ? new Date(rr.report_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+        : "";
+      const label = [rr.lab_name?.trim() || "Report", date].filter(Boolean).join(" · ");
+      agentReports.push({
+        id: rr.id,
+        label,
+        personLabel: rr.member_id ? famLabel.get(rr.member_id) ?? "Family member" : null,
+      });
+    }
+  }
+
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
       <h1 className="sr-only">Your report results</h1>
@@ -623,6 +654,29 @@ export default async function ResultsPage({
           ariaLabel={t("tabsAriaLabel")}
           testId="results-tabs"
           tabs={[
+            {
+              // AGENT — the Pro health agent, grounded in the selected report's
+              // actual values. Free users see a calm upsell (never a broken tab).
+              id: "agent",
+              label: t("tabAgent"),
+              panel: user ? (
+                entitlements.assistant ? (
+                  <AgentChat reports={agentReports} initialReportId={id} />
+                ) : (
+                  <div data-testid="agent-upsell">
+                    <UpgradePrompt
+                      heading={g("agentHeading")}
+                      body={g("agentBody")}
+                      benefits={[g("agentBenefit1"), g("agentBenefit2")]}
+                      ctaLabel={g("cta")}
+                      ctaHref="/pricing"
+                    />
+                  </div>
+                )
+              ) : (
+                <p className="text-muted">{t("tabAgentSignedOut")}</p>
+              ),
+            },
             {
               // FINDING 10 — "Questions for your doctor" and "For your doctor"
               // were two near-identical tabs. Merged into ONE doctor-facing tab:
