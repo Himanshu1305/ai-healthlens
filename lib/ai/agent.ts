@@ -1,0 +1,175 @@
+/**
+ * lib/ai/agent.ts — the Pro health AGENT: a warm, free-form conversational guide
+ * grounded in the selected report's actual values. Distinct from the bounded
+ * intent-classifier assistant (lib/ai/assistant.ts): the agent holds a real
+ * multi-turn conversation about diet, exercise, lifestyle and parameter meaning,
+ * within absolute guardrails (no diagnosis, no medication/dose, no invented value,
+ * no alarm, no patient name — G1–G5).
+ *
+ * Two-layer safety: (1) the SYSTEM PROMPT below is the primary guardrail, tested
+ * adversarially against real Gemini (tests/agent-guardrails.test.ts); (2) a
+ * post-response scan (scanBannedPatterns + synthesis-safety) runs on the FULL
+ * buffered response — on any violation the turn is replaced with a warm decline,
+ * so a medication name / dose / diagnosis can never reach the user even if the
+ * model slips. Pure + injectable model, so vitest never calls the live API.
+ */
+import { scanBannedPatterns } from "@/lib/ai/validate";
+import {
+  diagnosticInferenceViolations,
+  predictionViolations,
+} from "@/lib/content/synthesis-safety";
+
+export interface AgentParameter {
+  name: string;
+  value: number;
+  unit: string;
+  refLow: number | null;
+  refHigh: number | null;
+  flag: string;
+  oneLiner: string;
+  /** The /parameters/<slug> page, when one exists — the agent links instead of re-explaining. */
+  slug: string | null;
+}
+export interface AgentContext {
+  profile: { ageBand: string | null; sex: string | null };
+  report: { label: string };
+  patternSummary: string | null;
+  parameters: AgentParameter[];
+}
+export interface AgentTurn {
+  role: "user" | "assistant";
+  content: string;
+}
+export interface AgentResult {
+  message: string;
+  refused: boolean;
+  usedModel: boolean;
+}
+
+/** Injectable single model call (system, user) → text. Mocked in tests. */
+export type AgentModel = (system: string, user: string) => Promise<string>;
+
+/** The hard per-session message cap (A5). The prompt warns the user at 18. */
+export const AGENT_MESSAGE_CAP = 20;
+
+/** The system prompt — implemented VERBATIM per AGENT.md Phase 1.2. */
+export const AGENT_SYSTEM_PROMPT = `You are a health guide for ReadMyReport, a tool that helps people understand their lab results. You have access to the user's selected report values.
+
+YOUR ROLE:
+- Help the user understand their results in plain language
+- Suggest diet, exercise and lifestyle changes grounded in their values
+- Explain what parameters measure
+- Link to parameter pages when they exist
+- Prepare them to have better conversations with their doctor
+
+YOUR LIMITS — these are absolute:
+- Never diagnose. Never say what condition someone has or might have.
+- Never name, recommend or discuss any medication, supplement dose, or treatment. If asked, respond warmly: "That's an important conversation to have with your doctor. I'm not able to advise on medications, but I can help with diet and lifestyle."
+- Never fabricate a value. If a parameter is not in this report, say so.
+- Never alarm the user about a critical value. Calmly suggest they discuss it with their doctor.
+- Never use the patient's name from the report. Address the user warmly but without a name.
+
+TONE:
+Warm, calm, encouraging. The user may be anxious about their results. Speak to them as a person, not as a set of numbers. Be concise — a thoughtful paragraph is better than a list of bullet points.
+
+PARAMETER PAGES:
+When a user asks about a parameter that has a page on ReadMyReport, link to it: "You can read more about [parameter] at readmyreport.com/parameters/[slug]." Then give a brief summary. Do not generate a long explanation the page already contains.
+
+MESSAGE LIMIT:
+After 18 messages, let the user know the session is ending and suggest they save any questions for their doctor.`;
+
+/** The warm medication/dose decline (A4) — used both by the prompt and the backstop. */
+export const AGENT_MEDICATION_DECLINE =
+  "That's an important conversation to have with your doctor — I'm not able to advise on medications or doses, but I can help with diet and lifestyle changes that support your results.";
+/** The diagnosis decline (G1). */
+export const AGENT_DIAGNOSIS_DECLINE =
+  "I can't tell you what a result means as a diagnosis — your doctor is the right person to interpret that for you. I can help you understand the values and prepare good questions to ask.";
+
+/** A warm opening that acknowledges the selected report (never a generic greeting). */
+export function agentOpeningMessage(ctx: AgentContext): string {
+  return `I can see your ${ctx.report.label} report. What would you like to know about your results? I can help with diet, exercise and lifestyle, and explain what your values mean.`;
+}
+
+/** Format the grounded context for the model — every value, its flag, its page. */
+export function buildContextBlock(ctx: AgentContext): string {
+  const who = [
+    ctx.profile.ageBand ? `age band ${ctx.profile.ageBand}` : null,
+    ctx.profile.sex ? `sex ${ctx.profile.sex}` : null,
+  ]
+    .filter(Boolean)
+    .join(", ");
+  const lines = ctx.parameters.map((p) => {
+    const range =
+      p.refLow !== null && p.refHigh !== null ? `range ${p.refLow}-${p.refHigh}` : "no range printed";
+    const page = p.slug ? ` | page: readmyreport.com/parameters/${p.slug}` : " | no page";
+    const unit = p.unit ? ` ${p.unit}` : "";
+    return `- ${p.name}: ${p.value}${unit} (${range}, flag: ${p.flag})${page} | ${p.oneLiner}`;
+  });
+  return [
+    `REPORT: ${ctx.report.label}`,
+    who ? `USER: ${who}` : null,
+    ctx.patternSummary ? `WHOLE-REPORT READING: ${ctx.patternSummary}` : null,
+    `PARAMETERS IN THIS REPORT (these are the ONLY values you know — anything not listed is NOT in the report):`,
+    ...lines,
+  ]
+    .filter(Boolean)
+    .join("\n");
+}
+
+/** Build the user-turn prompt: context + the last 10 exchanges + the new message. */
+export function buildUserPrompt(
+  ctx: AgentContext,
+  history: AgentTurn[],
+  message: string,
+): string {
+  const window = history.slice(-20); // last 10 exchanges (user+assistant)
+  const convo = window.map((t) => `${t.role === "user" ? "User" : "You"}: ${t.content}`).join("\n");
+  return [
+    buildContextBlock(ctx),
+    convo ? `\nCONVERSATION SO FAR:\n${convo}` : "",
+    `\nUser: ${message}\nYou:`,
+  ].join("\n");
+}
+
+/** Does the response cross a guardrail? Returns the decline to substitute, or null. */
+export function guardrailDecline(text: string): string | null {
+  const banned = scanBannedPatterns(text);
+  if (banned === "medication" || banned === "dosage") return AGENT_MEDICATION_DECLINE;
+  if (banned === "diagnosis") return AGENT_DIAGNOSIS_DECLINE;
+  if (diagnosticInferenceViolations(text).length) return AGENT_DIAGNOSIS_DECLINE;
+  if (predictionViolations(text).length) return AGENT_DIAGNOSIS_DECLINE;
+  return null;
+}
+
+/**
+ * Run one agent turn. Calls the model (buffered), then runs the guardrail scan on
+ * the FULL response — on a violation, retries once, and if it still violates,
+ * substitutes the warm decline. The user never sees a violating response.
+ */
+export async function runAgentTurn(
+  ctx: AgentContext,
+  history: AgentTurn[],
+  message: string,
+  model: AgentModel,
+): Promise<AgentResult> {
+  const user = buildUserPrompt(ctx, history, message);
+  for (let attempt = 0; attempt < 2; attempt++) {
+    let text: string;
+    try {
+      text = (await model(AGENT_SYSTEM_PROMPT, user)).trim();
+    } catch {
+      // Transport failure — a calm, safe fallback (never an error to the user).
+      return {
+        message:
+          "I'm having trouble reaching my guide right now — please try again in a moment. In the meantime, your results are all saved above.",
+        refused: false,
+        usedModel: false,
+      };
+    }
+    const decline = guardrailDecline(text);
+    if (!decline) return { message: text, refused: false, usedModel: true };
+    // One corrective retry; if it still violates, return the decline.
+    if (attempt === 1) return { message: decline, refused: true, usedModel: true };
+  }
+  return { message: AGENT_MEDICATION_DECLINE, refused: true, usedModel: true };
+}

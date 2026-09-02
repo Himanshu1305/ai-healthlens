@@ -318,6 +318,36 @@ export async function callGeminiVision(
 }
 
 /**
+ * Prose chat call WITH token usage (the health AGENT). Like callGeminiText — flash,
+ * no JSON constraint, key failover — but returns usageMetadata so the route can
+ * log per-message token cost (AGENT 5.4). `invoke` is injectable for tests.
+ */
+export async function callGeminiChat(
+  system: string,
+  user: string,
+  invoke?: (key: string, system: string, user: string) => Promise<GeminiResult>,
+): Promise<GeminiResult & { keyUsed: GeminiKeyUsed }> {
+  const runner =
+    invoke ??
+    (async (key: string, sys: string, usr: string): Promise<GeminiResult> => {
+      const genAI = new GoogleGenerativeAI(key);
+      const client = genAI.getGenerativeModel({ model: MODEL_IDS.flash, systemInstruction: sys });
+      const result = await client.generateContent(usr);
+      const usage = result.response.usageMetadata;
+      return {
+        text: result.response.text(),
+        tokensIn: usage?.promptTokenCount ?? 0,
+        tokensOut: usage?.candidatesTokenCount ?? 0,
+      };
+    });
+  const { value, keyUsed } = await callWithKeyFailover(
+    (key) => runner(key, system, user),
+    "agent:flash",
+  );
+  return { ...value, keyUsed };
+}
+
+/**
  * Plain-text call (no JSON constraint) used by the bounded assistant, which
  * returns prose, not structured analysis. Single attempt per key; fails over to
  * the fallback key on a transport failure. Never logs content.
