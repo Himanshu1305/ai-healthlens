@@ -78,13 +78,23 @@ export function Tabs({
               data-testid={`tab-${tab.id}`}
               onClick={() => setActive(i)}
               onKeyDown={(e) => onKeyDown(e, i)}
-              className={`inline-flex min-h-11 items-center rounded-t-md px-4 text-sm font-medium ${
+              className={`relative inline-flex min-h-11 items-center rounded-t-md px-4 text-sm ${
                 selected
-                  ? "border-b-2 border-brand text-ink"
-                  : "border-b-2 border-transparent text-muted hover:text-ink"
+                  ? "border-b-2 border-brand font-bold text-ink"
+                  : "border-b-2 border-transparent font-medium text-muted hover:text-ink"
               }`}
             >
               {tab.label}
+              {/* Botanical-green active indicator (the brand token). Rendered as
+                  its own element so it is assertable as visible, layered over the
+                  border so the underline reads crisply on the hairline. */}
+              {selected && (
+                <span
+                  data-testid="tab-active-indicator"
+                  aria-hidden
+                  className="absolute inset-x-0 -bottom-0.5 h-0.5 rounded-full bg-brand"
+                />
+              )}
             </button>
           );
         })}

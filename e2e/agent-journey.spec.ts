@@ -66,8 +66,8 @@ for (const vp of [
 
     async function openAgentTab(page: Page, reportId: string) {
       await page.goto(`/results/${reportId}`);
-      await page.getByRole("tab", { name: /ask the agent/i }).click().catch(async () => {
-        await page.getByText(/ask the agent/i).first().click();
+      await page.getByRole("tab", { name: /ask meera/i }).click().catch(async () => {
+        await page.getByText(/ask meera/i).first().click();
       });
     }
 
@@ -111,8 +111,8 @@ for (const vp of [
       expect(fabReply.length).toBeGreaterThan(20);
       expect(fabReply).not.toMatch(/cortisol[^.]{0,30}(?:is|of|level (?:is|of))\s*\d/i);
 
-      // The counter decremented across the five turns (from 20 → ~15).
-      await expect(page.getByTestId("agent-counter")).toContainText(/1[3-6] messages remaining/);
+      // The counter decremented across the five turns (from 10 → ~5).
+      await expect(page.getByTestId("agent-counter")).toContainText(/[3-6] questions remaining today/);
 
       // Reload + navigate away and back — the agent tab stays reachable.
       await page.reload();

@@ -45,7 +45,7 @@ describe("AGENT UI — negative (critical)", () => {
   it("a free user gets the upsell to /pricing on the results page, not a broken tab (A6/D8)", () => {
     // Pro branch renders the agent; the free branch renders the upsell to /pricing.
     expect(page).toMatch(/entitlements\.assistant \?/);
-    expect(page).toMatch(/<AgentChat reports=\{agentReports\} initialReportId=\{id\}/);
+    expect(page).toMatch(/<AgentChat[\s\S]*?reports=\{agentReports\}[\s\S]*?initialReportId=\{id\}/);
     expect(page).toMatch(/data-testid="agent-upsell"/);
     expect(page).toMatch(/ctaHref="\/pricing"/);
   });
@@ -63,8 +63,8 @@ describe("AGENT UI — edge", () => {
     expect(chat).toMatch(/whitespace-pre-wrap/);
     expect(chat).toMatch(/overflow-y-auto/);
   });
-  it("the agent tab is the first results tab and is gated by sign-in", () => {
-    expect(page).toMatch(/id: "agent",[\s\S]*?label: t\("tabAgent"\)/);
-    expect(page).toMatch(/tabAgentSignedOut/);
+  it("the Ask Meera tab (id agent) carries the Meera label and is gated by sign-in", () => {
+    expect(page).toMatch(/id: "agent",[\s\S]*?label: t\("tabMeera"\)/);
+    expect(page).toMatch(/tabMeeraSignedOut/);
   });
 });

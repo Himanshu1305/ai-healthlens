@@ -34,9 +34,12 @@ function opening(r: AgentReportOption | undefined): string {
 export function AgentChat({
   reports,
   initialReportId,
+  initialRemaining = AGENT_MESSAGE_CAP,
 }: {
   reports: AgentReportOption[];
   initialReportId: string;
+  /** Server-computed questions remaining today (per user per day). Survives reload. */
+  initialRemaining?: number;
 }) {
   const [reportId, setReportId] = useState(
     reports.some((r) => r.id === initialReportId) ? initialReportId : reports[0]?.id ?? "",
@@ -45,13 +48,16 @@ export function AgentChat({
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
-  const [remaining, setRemaining] = useState(AGENT_MESSAGE_CAP);
+  // The daily limit is per user per day, NOT per report — switching reports must
+  // never reset it, and it is seeded from the server so a reload shows the true
+  // count (not an optimistic full cap).
+  const [remaining, setRemaining] = useState(Math.max(0, initialRemaining));
   const scrollRef = useRef<HTMLDivElement>(null);
 
-  // Reset the conversation whenever the selected report changes.
+  // Reset only the CONVERSATION when the selected report changes — the daily
+  // counter carries across reports.
   useEffect(() => {
     setMessages(selected ? [{ role: "agent", content: opening(selected) }] : []);
-    setRemaining(AGENT_MESSAGE_CAP);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reportId]);
 
@@ -149,7 +155,7 @@ export function AgentChat({
           I can help with diet and lifestyle questions. For medical advice, please consult your doctor.
         </p>
         <p className="text-xs text-muted tabular-nums" data-testid="agent-counter">
-          {remaining} message{remaining === 1 ? "" : "s"} remaining
+          {remaining} question{remaining === 1 ? "" : "s"} remaining today
         </p>
       </div>
 
@@ -172,7 +178,7 @@ export function AgentChat({
             }
           }}
           rows={1}
-          placeholder={remaining > 0 ? "Ask about your results…" : "Session limit reached"}
+          placeholder={remaining > 0 ? "Ask about your results…" : "Daily limit reached — resets tomorrow"}
           disabled={busy || remaining <= 0}
           className="min-h-11 flex-1 resize-none rounded-md border border-hairline bg-surface px-3 py-2.5 text-base text-ink placeholder:text-muted disabled:opacity-60"
         />

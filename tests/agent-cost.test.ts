@@ -27,13 +27,13 @@ const bigCtx: AgentContext = {
 };
 
 describe("AGENT cost — the rate cap (A5)", () => {
-  it("the cap is 20 messages", () => {
-    expect(AGENT_MESSAGE_CAP).toBe(20);
+  it("the cap is 10 messages per day (OVERNIGHT decision — not per session/report)", () => {
+    expect(AGENT_MESSAGE_CAP).toBe(10);
   });
   it("the cap is enforced from a SERVER count in audit_log, not client history", () => {
     expect(route).toMatch(/from\("audit_log"\)[\s\S]*?action", "agent_message"/);
     expect(route).toMatch(/if \(used >= AGENT_MESSAGE_CAP\)/);
-    // The count is scoped per user + report + UTC-day (bypass-proof).
+    // The count is scoped per user + UTC-day (across all reports, bypass-proof).
     expect(route).toMatch(/gte\("created_at", startOfUtcDayISO\(\)\)/);
   });
   it("gemini FLASH is used (not pro) and the token cost is logged per request (5.3/5.4)", () => {

@@ -37,6 +37,7 @@ import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
 import { AssistantSection } from "@/components/AssistantSection";
 import { AgentChat, type AgentReportOption } from "@/components/AgentChat";
+import { AGENT_MESSAGE_CAP } from "@/lib/ai/agent";
 import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
@@ -342,7 +343,21 @@ export default async function ResultsPage({
   // members' COMPLETE reports, labelled by lab + date (family reports carry the
   // person's label — never a patient name). Loaded only for a signed-in user.
   const agentReports: AgentReportOption[] = [];
+  // Questions remaining today (per user per UTC day, across all reports) — seeded
+  // server-side so the counter survives a reload with the true count, not an
+  // optimistic full cap. Mirrors the cap query in app/api/agent/route.ts.
+  let agentRemaining = AGENT_MESSAGE_CAP;
   if (user) {
+    const startOfUtcDay = new Date(
+      Date.UTC(new Date().getUTCFullYear(), new Date().getUTCMonth(), new Date().getUTCDate()),
+    ).toISOString();
+    const { count: usedToday } = await service
+      .from("audit_log")
+      .select("id", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .eq("action", "agent_message")
+      .gte("created_at", startOfUtcDay);
+    agentRemaining = Math.max(0, AGENT_MESSAGE_CAP - (usedToday ?? 0));
     const [{ data: myReports }, { data: famRows }] = await Promise.all([
       service
         .from("reports")
@@ -655,32 +670,111 @@ export default async function ResultsPage({
           testId="results-tabs"
           tabs={[
             {
-              // AGENT — the Pro health agent, grounded in the selected report's
-              // actual values. Free users see a calm upsell (never a broken tab).
-              id: "agent",
-              label: t("tabAgent"),
-              panel: user ? (
-                entitlements.assistant ? (
-                  <AgentChat reports={agentReports} initialReportId={id} />
-                ) : (
-                  <div data-testid="agent-upsell">
-                    <UpgradePrompt
-                      heading={g("agentHeading")}
-                      body={g("agentBody")}
-                      benefits={[g("agentBenefit1"), g("agentBenefit2")]}
+              // OVERNIGHT tab order (1): Report summary — a calm reading, plus the
+              // bounded assistant, related reading and the compare link. Renamed
+              // from "What this means overall". Signposts across to Ask Meera.
+              id: "overall",
+              label: t("tabSummary"),
+              panel: (
+                <div className="space-y-8">
+                  <p
+                    data-testid="signpost-summary"
+                    className="rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-muted"
+                  >
+                    {t("signpostSummary")}
+                  </p>
+                  {user ? (
+                    <LockedSection
+                      locked={!entitlements.assistant}
+                      heading={g("assistantHeading")}
+                      body={g("assistantBody")}
+                      benefits={[g("benefitAssistant")]}
                       ctaLabel={g("cta")}
-                      ctaHref="/pricing"
-                    />
-                  </div>
-                )
-              ) : (
-                <p className="text-muted">{t("tabAgentSignedOut")}</p>
+                      testId="assistant-lock"
+                    >
+                      <AssistantSection
+                        reportId={id}
+                        parameters={ordered.map((p) => p.canonical)}
+                        available={aiChatConsent}
+                      />
+                    </LockedSection>
+                  ) : (
+                    <p className="text-muted">{t("tabSummaryEmpty")}</p>
+                  )}
+
+                  {relatedReading.length > 0 && (
+                    <section data-testid="related-reading">
+                      <h2 className="font-serif text-xl font-semibold text-ink">
+                        {t("relatedReadingTitle")}
+                      </h2>
+                      <ul className="mt-4 space-y-2">
+                        {relatedReading.map((a) => (
+                          <li key={a.slug}>
+                            <Link
+                              href={`/learn/${a.category}/${a.slug}`}
+                              className="block rounded-lg border border-hairline bg-surface p-3 text-sm text-ink hover:border-brand/50"
+                            >
+                              {a.title}
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    </section>
+                  )}
+
+                  {user && (
+                    <Link
+                      href="/dashboard/compare"
+                      data-testid="compare-link"
+                      className="inline-flex text-sm font-medium text-brand hover:underline"
+                    >
+                      Compare with your last 3 reports →
+                    </Link>
+                  )}
+                </div>
               ),
             },
             {
-              // FINDING 10 — "Questions for your doctor" and "For your doctor"
-              // were two near-identical tabs. Merged into ONE doctor-facing tab:
-              // the questions to bring, then the one-page PDF to download.
+              // OVERNIGHT tab order (2): Ask Meera — the Pro health guide, grounded
+              // in the selected report's actual values. Free users see a calm upsell
+              // (never a broken tab). Signposts back to Report summary.
+              id: "agent",
+              label: t("tabMeera"),
+              panel: (
+                <div className="space-y-6">
+                  <p
+                    data-testid="signpost-meera"
+                    className="rounded-md border border-hairline bg-surface px-3 py-2 text-sm text-muted"
+                  >
+                    {t("signpostMeera")}
+                  </p>
+                  {user ? (
+                    entitlements.assistant ? (
+                      <AgentChat
+                        reports={agentReports}
+                        initialReportId={id}
+                        initialRemaining={agentRemaining}
+                      />
+                    ) : (
+                      <div data-testid="agent-upsell">
+                        <UpgradePrompt
+                          heading={g("agentHeading")}
+                          body={g("agentBody")}
+                          benefits={[g("agentBenefit1"), g("agentBenefit2")]}
+                          ctaLabel={g("cta")}
+                          ctaHref="/pricing"
+                        />
+                      </div>
+                    )
+                  ) : (
+                    <p className="text-muted">{t("tabMeeraSignedOut")}</p>
+                  )}
+                </div>
+              ),
+            },
+            {
+              // OVERNIGHT tab order (3): For your doctor — unchanged. The questions
+              // to bring, then the one-page PDF to download.
               id: "doctor",
               label: t("tabDoctor"),
               panel: (
@@ -730,62 +824,6 @@ export default async function ResultsPage({
                     </LockedSection>
                   ) : (
                     <p className="text-muted">{t("tabDoctorSignedOut")}</p>
-                  )}
-                </div>
-              ),
-            },
-            {
-              id: "overall",
-              label: t("tabOverall"),
-              panel: (
-                <div className="space-y-8">
-                  {user ? (
-                    <LockedSection
-                      locked={!entitlements.assistant}
-                      heading={g("assistantHeading")}
-                      body={g("assistantBody")}
-                      benefits={[g("benefitAssistant")]}
-                      ctaLabel={g("cta")}
-                      testId="assistant-lock"
-                    >
-                      <AssistantSection
-                        reportId={id}
-                        parameters={ordered.map((p) => p.canonical)}
-                        available={aiChatConsent}
-                      />
-                    </LockedSection>
-                  ) : (
-                    <p className="text-muted">{t("tabOverallEmpty")}</p>
-                  )}
-
-                  {relatedReading.length > 0 && (
-                    <section data-testid="related-reading">
-                      <h2 className="font-serif text-xl font-semibold text-ink">
-                        {t("relatedReadingTitle")}
-                      </h2>
-                      <ul className="mt-4 space-y-2">
-                        {relatedReading.map((a) => (
-                          <li key={a.slug}>
-                            <Link
-                              href={`/learn/${a.category}/${a.slug}`}
-                              className="block rounded-lg border border-hairline bg-surface p-3 text-sm text-ink hover:border-brand/50"
-                            >
-                              {a.title}
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </section>
-                  )}
-
-                  {user && (
-                    <Link
-                      href="/dashboard/compare"
-                      data-testid="compare-link"
-                      className="inline-flex text-sm font-medium text-brand hover:underline"
-                    >
-                      Compare with your last 3 reports →
-                    </Link>
                   )}
                 </div>
               ),

@@ -49,8 +49,13 @@ export interface AgentResult {
 /** Injectable single model call (system, user) → text. Mocked in tests. */
 export type AgentModel = (system: string, user: string) => Promise<string>;
 
-/** The hard per-session message cap (A5). The prompt warns the user at 18. */
-export const AGENT_MESSAGE_CAP = 20;
+/**
+ * The hard daily message cap — 10 per user per UTC day (OVERNIGHT decision, not
+ * per session and not per report), a deliberate product choice that encourages a
+ * daily return. Enforced server-side from an audit_log count; resets at midnight
+ * UTC. The prompt warns the user near the limit.
+ */
+export const AGENT_MESSAGE_CAP = 10;
 
 /** The system prompt — implemented VERBATIM per AGENT.md Phase 1.2. */
 export const AGENT_SYSTEM_PROMPT = `You are a health guide for ReadMyReport, a tool that helps people understand their lab results. You have access to the user's selected report values.
@@ -76,7 +81,7 @@ PARAMETER PAGES:
 When a user asks what a parameter is or means, and it has a page on ReadMyReport, LINK to it and give AT MOST ONE short sentence — never a detailed explanation: "You can read more about [parameter] at readmyreport.com/parameters/[slug]. In short, it measures [one plain sentence]." The page already contains the full explanation, so keep your reply to the link plus that single sentence and stop. (Diet, exercise and lifestyle questions are different — answer those fully.)
 
 MESSAGE LIMIT:
-After 18 messages, let the user know the session is ending and suggest they save any questions for their doctor.`;
+As the user nears their daily limit, let them know their questions for today are almost used up and suggest they save any others for their doctor.`;
 
 /** The warm medication/dose decline (A4) — used both by the prompt and the backstop. */
 export const AGENT_MEDICATION_DECLINE =

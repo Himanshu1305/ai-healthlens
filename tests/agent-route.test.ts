@@ -17,7 +17,9 @@ vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({ auth: { getUser: async () => ({ data: { user: mockUser } }) } }),
   createServiceClient: () => ({
     from: () => ({
-      select: () => ({ eq: () => ({ eq: () => ({ contains: () => ({ gte: async () => ({ count: mockCount }) }) }) }) }),
+      // The daily cap counts per user + UTC-day across ALL reports (no per-report
+      // filter): select → eq(user) → eq(action) → gte(created_at).
+      select: () => ({ eq: () => ({ eq: () => ({ gte: async () => ({ count: mockCount }) }) }) }),
       insert: async () => ({ error: null }),
     }),
   }),
@@ -71,20 +73,20 @@ describe("AGENT route — gates", () => {
 });
 
 describe("AGENT route — rate cap (A5 / 5.2)", () => {
-  it("the 21st message (count already 20) is capped, not answered by the model", async () => {
-    mockCount = 20;
+  it("the 11th message (count already 10) is capped, not answered by the model", async () => {
+    mockCount = 10;
     const res = await POST(req({ reportId: "r1", message: "another question" }));
     expect(res.status).toBe(200);
     const body = await res.json();
     expect(body.capped).toBe(true);
     expect(body.remaining).toBe(0);
-    expect(body.message).toMatch(/limit|save/i);
+    expect(body.message).toMatch(/today|save/i);
   });
   it("under the cap, the turn is answered and remaining decrements", async () => {
     mockCount = 4;
     const body = await (await POST(req({ reportId: "r1", message: "what helps HDL?" }))).json();
     expect(body.message).toContain("Oats");
-    expect(body.remaining).toBe(20 - 4 - 1);
+    expect(body.remaining).toBe(10 - 4 - 1);
   });
 });
 

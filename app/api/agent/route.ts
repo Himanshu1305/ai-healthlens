@@ -57,8 +57,9 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "not_available" }, { status: ctxResult.status ?? 404 });
   }
 
-  // Server-side rate cap: count today's agent messages for this user + report,
-  // recorded in the append-only audit_log so a fresh client session can't reset it.
+  // Server-side rate cap: count today's agent messages for this user across ALL
+  // reports (10 per user per UTC day — not per report), recorded in the append-only
+  // audit_log so a fresh client session can't reset it. Resets at midnight UTC.
   const service = createServiceClient();
   let used = 0;
   try {
@@ -67,7 +68,6 @@ export async function POST(req: Request) {
       .select("id", { count: "exact", head: true })
       .eq("user_id", user.id)
       .eq("action", "agent_message")
-      .contains("metadata", { report_id: reportId })
       .gte("created_at", startOfUtcDayISO());
     used = count ?? 0;
   } catch {
@@ -76,7 +76,7 @@ export async function POST(req: Request) {
   if (used >= AGENT_MESSAGE_CAP) {
     return NextResponse.json({
       message:
-        "You've reached this session's message limit. Save any other questions for your doctor — your results are all saved above.",
+        "You've reached your questions for today — they reset tomorrow. Save any others for your doctor; your results are all saved above.",
       refused: false,
       capped: true,
       remaining: 0,
