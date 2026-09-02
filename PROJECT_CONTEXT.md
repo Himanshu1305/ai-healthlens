@@ -1553,6 +1553,25 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
        `planAmountsForDisplay` (same tables as checkout) via /api/pricing-context;
        the Founding tag is gated on the window. Verified live (₹199).
 
+172. **THE FALSE UPLOAD ERROR WAS A MISSING CLIENT ENV, NOT A RENDER RACE
+     (2026-09-02, UPLOADFIX).** After three sessions "fixed" the processing-phase
+     race, the real cause was reproduced live on PRODUCTION: `lib/supabase/client.ts`
+     builds the browser client from `NEXT_PUBLIC_SUPABASE_URL`/`ANON_KEY`, which are
+     inlined into the CLIENT bundle at `next build` — but they existed only as
+     RUNTIME Cloudflare Worker vars, invisible to the build, so `cf:build` baked
+     `undefined` and `createBrowserClient` threw "URL and API key are required".
+     Its ONLY client caller is the processing screen's realtime channel, so the
+     throw fired on exactly one surface — the post-upload results view — and
+     crashed it into "We couldn't load this report", while the pipeline finished
+     server-side (so the report opened fine from the dashboard). Fix: (a)
+     `next.config.ts` inlines the PUBLIC values at build (the anon key is a
+     client-side key by design); (b) the processing screen builds realtime in a
+     try/catch and falls back to the polling backstop — realtime is never
+     load-bearing. Verified live: post-fix production render has zero pageerrors.
+     **Standing requirement:** `e2e/results-no-pageerror.spec.ts` (a pageerror +
+     console listener across the upload journey, both viewports) runs on every
+     deploy — see lesson 90.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2236,6 +2255,21 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     their bank statement MUST derive from the exact function that charges them.
     `planAmountsForDisplay` now reads amountFor's tables; the page hardcodes
     nothing and is window-aware on both sides of the founding cutoff.
+
+90. **A UNIT TEST CANNOT SEE A PRODUCTION-CLIENT-BUNDLE BUG; REPRODUCE ON THE REAL
+    SURFACE (2026-09-02, UPLOADFIX).** The false upload error survived three
+    sessions and passed every unit test because those tests run in node with the
+    env present, and dev mode builds the client with the shell env — the bug lived
+    ONLY in the production client bundle (where `NEXT_PUBLIC_*` were `undefined`),
+    a surface no session had exercised. It was cracked in one session by DOING
+    what the prompt demanded — reproducing against production with a
+    `page.on('pageerror')`/`console` listener before touching code — which printed
+    the exact throw. Two durable rules: (1) `NEXT_PUBLIC_*` must be inlined at
+    build (they're baked into the client, runtime Worker vars don't reach it);
+    (2) any user-visible client throw needs a browser gate that binds pageerror +
+    console from line 1 and runs on every deploy — `e2e/results-no-pageerror.spec.ts`.
+    When a "fixed" bug keeps returning, the fix targeted the wrong cause: reproduce
+    first, guess never.
 
 ## Runbook
 

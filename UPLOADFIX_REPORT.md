@@ -104,4 +104,30 @@ node unit tests, which have the env).
 - Full regression: **2787 passed**, only the 5 documented live-DB baseline
   failures.
 
-_(Phase 4 appended below.)_
+## PHASE 4 — verification and deploy
+
+- Gates green: lint · typecheck · verify:pii 22/22 + canary · content · seo ·
+  rls 7/7 · vitest **2787 passed** (5 documented live-DB baseline failures only).
+- Deployed app **version `260a1b9e`** to readmyreport.com. The production
+  `cf:build` (which does NOT pass the env) now inlines the real Supabase URL into
+  the client chunks (2 chunks confirmed) — before the fix it baked `undefined`.
+- **LIVE confirmation (the check that matters):** seeded a copy of a real
+  completed report, signed in, and walked the exact post-upload path against
+  **production** with a pageerror + console listener from line 1 — the same walk
+  that printed the `createBrowserClient` throw in Phase 0. Post-deploy:
+  **0 pageerrors, 0 supabase console errors**, the results render, no "We couldn't
+  load this report". The error is gone on the live site.
+
+### Founder checklist (4.3)
+With `wrangler tail` running, upload a report and wait for analysis to complete —
+**the error should not appear.** If it somehow does, the tail will show
+`[processing] realtime unavailable …` (the defensive fallback) rather than a
+crash, and the results will still render via the polling backstop.
+
+### Why the three previous fixes missed it
+RESULTSFIX / FIXES4 / REGRESSIONS all targeted the processing-phase RACE (a report
+not yet readable showing an error). The real cause is a **client-bundle env**
+throw on the processing screen's realtime — a different mechanism entirely,
+invisible to unit tests (node has the env) and to dev mode (its client build has
+the env). Only a reproduction against the production client bundle could reveal
+it. The permanent gate `e2e/results-no-pageerror.spec.ts` closes that hole.
