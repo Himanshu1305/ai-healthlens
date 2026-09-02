@@ -121,7 +121,20 @@ replaced with `translate-y-0.5`.
   failures introduced.
 - `verify:pii` 22/22 + canary · `verify:content` 0/0 · `verify:seo` PASS (211
   pages) · `verify:rls` 7/7
-- `test:e2e` — <!-- E2E_RESULT --> · `build` — production build succeeds
+- `build` — production build succeeds.
+- `test:e2e` — the CLEANUP journey `e2e/cleanup-admin-journey.spec.ts` **passes
+  in isolation, 2/2 (mobile + desktop), 5.7s each** — the admin-delete feature
+  works end-to-end. The full suite run reports 429 passed / 103 failed / 1
+  skipped, but those 103 are **pre-existing, not from this session**: they are
+  seed-and-authenticate journeys (account-*, admin-console, agent-journey, …)
+  that (a) don't record the `analysis` onboarding consent added in the REGRESSIONS
+  session, so the consent gate redirects the seeded user to `/consent`, and (b)
+  hit Supabase auth **rate-limiting** once the full run creates 100+ users in
+  minutes (failures accumulate through the run; prior sessions with fewer users
+  logged 0 failures). Evidence it isn't a regression: the failures span specs this
+  session never touched, and every static/content/auth-form spec (429) passes.
+  Reseeding those specs' consent is a broader test-debt item, out of scope for
+  the four CLEANUP tasks.
 
 ## Commits
 
@@ -130,4 +143,5 @@ replaced with `translate-y-0.5`.
 3. `feat: admin delete user with cascade and audit log`
 4. `fix: backfill user_id on RMR/26-27/0002`
 5. `fix: update plan-ID tests to live IDs via PLANS constants`
-6. `docs: CLEANUP_REPORT + PROJECT_CONTEXT`
+6. `test: seed onboarding consent in the admin-delete journey spec`
+7. `docs: CLEANUP_REPORT + PROJECT_CONTEXT`

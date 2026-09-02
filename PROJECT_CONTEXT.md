@@ -2375,6 +2375,20 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     run the full vitest suite (not just the new test file) before calling a UI
     change done.
 
+95. **A SEEDED e2e USER NOW NEEDS THE `analysis` CONSENT, OR THE GATE REDIRECTS IT
+    TO /consent (2026-09-02, CLEANUP).** The consent gate (finding B, REGRESSIONS)
+    redirects any signed-in user without the required `analysis` onboarding consent
+    to `/consent` before any protected surface — so a spec that only
+    `createUser` + sets `plan` lands on "Before you begin", never on `/admin/users`
+    or `/dashboard`. Seed it: upsert a granted `user_consents` row for every
+    `analysis` `consent_versions` (lang en), then sign in DIRECTLY to the target
+    via the login `next` (a separate `page.goto` after landing elsewhere still
+    trips the gate). This silently broke most authenticated seed-and-auth specs
+    (account-*, admin-console, agent-journey) after finding B shipped; combined
+    with Supabase auth rate-limiting on a full run that creates 100+ users, it is
+    why `test:e2e` shows ~100 red locally despite the product being sound. Reseeding
+    those specs is outstanding test-debt.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
