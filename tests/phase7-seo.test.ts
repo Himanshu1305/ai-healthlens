@@ -29,6 +29,7 @@ describe("phase 7 — sitemap", () => {
       2 + // how-it-works, privacy-first
       1 + // glossary (Synthesis session)
       1 + // compare (Synthesis session)
+      1 + // meera (OVERNIGHT Phase 2)
       2 + // pricing, security
       1 + // analyze (Day 8)
       1 + // upload
