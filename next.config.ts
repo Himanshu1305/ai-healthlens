@@ -5,6 +5,22 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  // UPLOADFIX root cause: these NEXT_PUBLIC_* values are inlined into the CLIENT
+  // bundle at `next build`. They existed only as RUNTIME Cloudflare Worker vars
+  // (wrangler.toml + a secret), which `next build` never sees — so cf:build baked
+  // `undefined`, and the browser Supabase client (lib/supabase/client.ts, used by
+  // the processing screen's realtime) threw "URL and API key are required",
+  // crashing every post-upload results view into "We couldn't load this report".
+  // Inlining them here fixes it at the source. Both are PUBLIC (the anon key is a
+  // client-side key by design, shipped in the bundle regardless). Prefer the build
+  // env when present (dev / CI); fall back to the known public production values.
+  env: {
+    NEXT_PUBLIC_SUPABASE_URL:
+      process.env.NEXT_PUBLIC_SUPABASE_URL ?? "https://ayoqespnnkoqkxdahihv.supabase.co",
+    NEXT_PUBLIC_SUPABASE_ANON_KEY:
+      process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF5b3Flc3BubmtvcWt4ZGFoaWh2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODM0NTQ5NTQsImV4cCI6MjA5OTAzMDk1NH0.y1Pu5fvPW15_lie_HBnUL1eGrbnFKmfe30doKCfWNx8",
+  },
   // Pin the tracing root to this project (a stray parent lockfile otherwise
   // makes Next infer the wrong workspace root, which breaks OpenNext tracing).
   outputFileTracingRoot: fileURLToPath(new URL(".", import.meta.url)),

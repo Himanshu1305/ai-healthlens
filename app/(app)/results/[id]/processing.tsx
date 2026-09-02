@@ -35,7 +35,6 @@ export function ProcessingScreen({
   useEffect(() => {
     const start = Date.now();
     let stopped = false;
-    const supabase = createClient();
 
     // Apply a freshly-observed status (from realtime OR the polling backstop).
     function apply(newStatus: string, newFailureStage: string | null) {
@@ -74,19 +73,33 @@ export function ProcessingScreen({
       }
     }
 
-    // Realtime: instant updates when RLS permits (authed owner). Anon/session
-    // reports are covered by the polling backstop below (service-role GET).
-    const channel = supabase
-      .channel(`report-${reportId}`)
-      .on(
-        "postgres_changes",
-        { event: "UPDATE", schema: "public", table: "reports", filter: `id=eq.${reportId}` },
-        (payload) => {
-          const row = payload.new as { status?: string; failure_stage?: string | null };
-          apply(row.status ?? "queued", row.failure_stage ?? null);
-        },
-      )
-      .subscribe();
+    // Realtime is an ENHANCEMENT (instant updates when RLS permits an authed
+    // owner); the polling backstop below drives completion on its own. THE BUG
+    // (UPLOADFIX): on the production client bundle the browser Supabase client
+    // can be unbuildable — createBrowserClient throws "URL and API key are
+    // required" when NEXT_PUBLIC_* weren't inlined at build — and that throw
+    // crashed the whole processing screen into "We couldn't load this report" on
+    // every upload. Realtime must NEVER be load-bearing: build it defensively and
+    // fall back to polling-only. (The env is also fixed at build, next.config.ts.)
+    let removeRealtime: (() => void) | null = null;
+    try {
+      const supabase = createClient();
+      const channel = supabase
+        .channel(`report-${reportId}`)
+        .on(
+          "postgres_changes",
+          { event: "UPDATE", schema: "public", table: "reports", filter: `id=eq.${reportId}` },
+          (payload) => {
+            const row = payload.new as { status?: string; failure_stage?: string | null };
+            apply(row.status ?? "queued", row.failure_stage ?? null);
+          },
+        )
+        .subscribe();
+      removeRealtime = () => supabase.removeChannel(channel);
+    } catch (err) {
+      // Loud but non-fatal — the poller still completes the report.
+      console.warn(`[processing] realtime unavailable, using polling backstop: ${(err as Error)?.message}`);
+    }
 
     const tick = setInterval(() => {
       if (stopped) return;
@@ -108,7 +121,7 @@ export function ProcessingScreen({
     return () => {
       stopped = true;
       clearInterval(tick);
-      supabase.removeChannel(channel);
+      removeRealtime?.();
     };
   }, [reportId, router, processingHint]);
 
