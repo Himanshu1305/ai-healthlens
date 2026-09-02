@@ -88,8 +88,10 @@ export default function ComparePage() {
       </div>
 
       {/* The real comparison table (AI engines extract <table>; a grid fake is
-          invisible to them). Header cells + a row header per feature. */}
-      <section className="mt-14" data-testid="compare-section">
+          invisible to them). Header cells + a row header per feature. This section
+          is self-contained static HTML with NO JavaScript dependency, so it renders
+          correctly when an email deep-links to /compare#compare-plans (Phase 3.4). */}
+      <section id="compare-plans" className="mt-14 scroll-mt-20" data-testid="compare-section">
         <h2 className="font-serif text-2xl font-semibold text-ink">
           What is in each plan?
         </h2>

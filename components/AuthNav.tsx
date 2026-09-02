@@ -78,6 +78,15 @@ export function AuthNav() {
 
   return (
     <div className="flex items-center gap-4">
+      {/* Authenticated nav: Ask Meera for every signed-in user (free users reach
+          the upsell on /meera, never a broken state — OVERNIGHT Phase 3 / N5). */}
+      <Link
+        href="/meera"
+        data-testid="nav-ask-meera"
+        className="text-muted hover:text-ink"
+      >
+        {t("askMeera")}
+      </Link>
       {showProTag && <ProTag />}
       {showAdmin && (
         <Link

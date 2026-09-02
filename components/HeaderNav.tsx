@@ -94,8 +94,19 @@ export function HeaderNav() {
         <Link href="/how-it-works" className="text-muted hover:text-ink">
           {t("howItWorks")}
         </Link>
+        {/* Trust pages — our strongest differentiators — belong in the nav, after
+            How it works and before Pricing (OVERNIGHT Phase 3). */}
+        <Link href="/privacy-first" data-testid="nav-privacy" className="text-muted hover:text-ink">
+          {t("privacy")}
+        </Link>
+        <Link href="/security" data-testid="nav-security" className="text-muted hover:text-ink">
+          {t("security")}
+        </Link>
         <Link href="/pricing" className="text-muted hover:text-ink">
           {t("pricing")}
+        </Link>
+        <Link href="/compare" data-testid="nav-compare" className="text-muted hover:text-ink">
+          {t("compare")}
         </Link>
 
         <SiteSearch />
@@ -187,10 +198,37 @@ export function HeaderNav() {
               </li>
               <li>
                 <Link
+                  href="/privacy-first"
+                  data-testid="mobile-nav-privacy"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("privacy")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/security"
+                  data-testid="mobile-nav-security"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("security")}
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/pricing"
                   className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                 >
                   {t("pricing")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/compare"
+                  data-testid="mobile-nav-compare"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("compare")}
                 </Link>
               </li>
               {authView === "signed-in" ? (
@@ -210,6 +248,15 @@ export function HeaderNav() {
                       className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                     >
                       {t("dashboard")}
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/meera"
+                      data-testid="mobile-nav-ask-meera"
+                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                    >
+                      {t("askMeera")}
                     </Link>
                   </li>
                   <li>
