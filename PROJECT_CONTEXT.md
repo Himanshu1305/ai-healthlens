@@ -1638,6 +1638,48 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      outside plans.ts" leak test still passes (it scans `app/lib/components/
      scripts/supabase`, not `tests/`).
 
+179. **MEERA IS THE NAMED HEALTH GUIDE; THE AGENT LIMIT IS 10/DAY PER USER
+     (2026-09-03, OVERNIGHT).** The Pro health agent is branded "Meera" — a
+     dedicated indexed `/meera` page (app/(marketing)/meera), an "Ask Meera" nav
+     link (authenticated) + results tab, and two-way signposting between the
+     "Report summary" and "Ask Meera" tabs. The message cap is **10 per user per
+     UTC day, across ALL reports** (not per session, not per report — a deliberate
+     daily-return driver), enforced from the audit_log count in app/api/agent/route.ts.
+     The counter reads "X questions remaining today", seeded server-side via an
+     `initialRemaining` prop so it survives a reload with the true count. See
+     lesson 96.
+
+180. **RESULTS TABS: Report summary → Ask Meera → For your doctor (2026-09-03,
+     OVERNIGHT).** The three secondary tabs (ids overall/agent/doctor) render in
+     that order; Report summary is active by default with a bold label and a
+     botanical-green indicator element (tab-active-indicator). The old labels
+     "What this means overall" and "Ask the agent" appear nowhere. The doctor PDF
+     stays in the (now third) doctor tab.
+
+181. **THE WELCOME EMAIL COPY IS FINAL — VERBATIM (2026-09-03, OVERNIGHT).** The
+     welcome email (lib/email/templates/welcome.ts) opens "Welcome to ReadMyReport."
+     with the name in the SUBJECT ("Welcome to ReadMyReport, [name]"). It still
+     fires on confirmation via ensureWelcomeSent and still logs. The consent label
+     "Email me my results" became "Email me reminders" ("A gentle nudge when a
+     retest is due. No marketing emails.") — consent.c3Label/c3Desc +
+     settings.purpose_email.
+
+182. **BOLD BUT HONEST SECURITY + THE ChatGPT/GEMINI PAGE (2026-09-03, OVERNIGHT).**
+     The homepage gained a six-claim security trust strip (AES-256, deleted-in-
+     seconds, name-never-reaches-AI, Google-can't-train, SOC 2 infrastructure,
+     no-ads). SOC 2 is attributed to the providers (Supabase + Cloudflare), NEVER
+     to ReadMyReport (N2). `/why-readmyreport` names ChatGPT and Gemini explicitly,
+     with a real link to Google's API terms and an honest "what we won't claim"
+     section (N3/N4). See lesson 97.
+
+183. **"CANCER MARKER" ON THE 12 TUMOUR PAGES VIA whatItIs (2026-09-03, OVERNIGHT).**
+     The 12 published tumour markers now use "cancer marker" naturally in their
+     whatItIs body copy, which also feeds the built "What is X?" FAQ and the meta —
+     one edit, three surfaces. Each clause is worded differently; the panel H1 stays
+     "Tumour Markers"; the C1 benign-first framing is untouched. Five new Content V2
+     articles (creatinine, blood-test prep, LFTs, uric acid, B12) shipped to
+     production, all cited and 800–1500 words.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2389,6 +2431,26 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     why `test:e2e` shows ~100 red locally despite the product being sound. Reseeding
     those specs is outstanding test-debt.
 
+96. **A DAILY-COUNTER UI MUST BE SEEDED FROM THE SERVER, NOT AN OPTIMISTIC CAP
+    (2026-09-03, OVERNIGHT).** The agent counter first initialised to the full cap
+    on the client, so a reload showed "10 remaining" even after messages were used.
+    A per-user-per-day limit has to be seeded from the authoritative server count
+    (an `initialRemaining` prop computed from the same audit_log window the route
+    caps on) and must NOT reset when an in-page selector (the report picker)
+    changes — the count is per day, not per view. Changing the cap or its scoping
+    also means updating the mocked query CHAIN in the route test (dropping the
+    per-report `.contains()` filter), not just the number.
+
+97. **AN OFF-PALETTE HEX IN A COMMENT FAILS verify:content; SO DOES A BANNED WORD
+    IN COPY (2026-09-03, OVERNIGHT).** verify:content scans app/ + components/ for
+    ANY hex literal (even `#0F6E56` in a code comment) and app/+locales/+content/
+    for banned terms — including "diagnose" and "cure". Marketing/UI copy that
+    means "she won't diagnose you" must be reworded ("won't give you a diagnosis"),
+    and a brand-colour comment must name the token, not the hex. lib/ (e.g. email
+    templates) is NOT scanned, which is why the verbatim welcome copy is safe there.
+    A `[Source, Year]` citation counts toward the 25-word sentence cap, so cited
+    sentences must stay short.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -2496,6 +2558,22 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **OVERNIGHT session (Meera, nav, content pages, emails): BUILT & DEPLOYED
+  (2026-09-03).** Decisions 179–183, lessons 96–97; full write-up in
+  `OVERNIGHT_REPORT.md`. Part A: Meera tab + 10/day counter, indexed `/meera` page,
+  Privacy/Security/Compare/Ask Meera in nav, verbatim welcome email, "Email me
+  reminders" consent label. Part B: homepage security trust strip (SOC 2 attributed
+  to providers), `/why-readmyreport` naming ChatGPT + Gemini with the Google API
+  terms link, "cancer marker" on all 12 tumour pages, five Content V2 articles
+  (creatinine, blood-test prep, LFTs, uric acid, B12) — none held back. Gates:
+  vitest 2940 passed / 4 live-DB baseline; verify:pii 22/22+canary, verify:content
+  0/0, verify:seo PASS, verify:rls 7/7; overnight nav + tabs journeys 15/15 both
+  viewports. **⚠️ Pending — production data loss (NOT from this session):** found
+  at pre-flight, the live project lost profiles 4→1, invoices 3→0, payments 11→0,
+  including two founders and the real GST invoice RMR/26-27/0002. The founder should
+  investigate / restore from a Supabase backup; this is why the CLEANUP live-DB
+  tests fail.
 
 - **STANDING RULE (fixes3): a finding is not "fixed" until it is verified against
   the founder's OWN live data** — the production rows and the rendered page, not a

@@ -128,7 +128,9 @@ answer-first lede, cited claims, ≥4 FAQ pairs and internal parameter links:
 
 - Part A — Cloudflare Version `b1ab109d` (Phase 6). Live 200: /meera /privacy-first
   /security /compare.
-- Part B — Cloudflare Version `<PARTB_VERSION>` (Phase 11). Live 200: <PARTB_LIVE>.
+- Part B — Cloudflare Version `6fb3eea0` (Phase 11). Live 200: `/` `/meera`
+  `/why-readmyreport` `/privacy-first` `/security` `/compare`. `/why-readmyreport`
+  serves ChatGPT/Gemini + the Google API terms link; the creatinine article is live.
 
 ## UNPROVEN / accepted
 
