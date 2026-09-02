@@ -11,6 +11,7 @@ export async function SiteFooter() {
     { href: "/analyze", label: t("linkAnalyze") },
     { href: "/#how-it-works", label: t("linkHowItWorks") },
     { href: "/pricing", label: t("linkPricing") },
+    { href: "/meera", label: t("linkMeera") },
     { href: "/compare", label: t("linkCompare") },
     { href: "/security", label: t("linkSecurity") },
   ];

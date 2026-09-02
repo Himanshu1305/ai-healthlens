@@ -28,6 +28,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   entries.push({ url: `${base}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   entries.push({ url: `${base}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  // OVERNIGHT Phase 2 — the indexed, SEO-optimised Meera page (N6).
+  entries.push({ url: `${base}/meera`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   for (const path of ["/pricing", "/security"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   }

@@ -1,0 +1,159 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import {
+  Sparkles,
+  Salad,
+  Activity,
+  BookOpen,
+  MessageCircleQuestion,
+  Ban,
+  Stethoscope,
+  HeartHandshake,
+} from "lucide-react";
+import { brand } from "@/lib/brand";
+import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+
+/**
+ * app/(marketing)/meera/page.tsx — the dedicated, INDEXED Meera page (OVERNIGHT
+ * Phase 2, N6). Full SEO: title, meta description, canonical, OG and structured
+ * data. It ranks for "AI health guide" / "ask about my lab results". Free users
+ * get a warm upsell to /pricing — never a broken state (N5). Honesty is a feature:
+ * the "what Meera won't do" section is stated plainly (no diagnosis, no meds).
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("meera");
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+  const title = `${t("metaTitle")} | ${brand.name}`;
+  const description = t("metaDescription", { brand: brand.name });
+  return {
+    title,
+    description,
+    alternates: { canonical: `${base}/meera` },
+    openGraph: {
+      title,
+      description,
+      url: `${base}/meera`,
+      images: [`${base}/og-default.png`],
+    },
+  };
+}
+
+export default async function MeeraPage() {
+  const t = await getTranslations("meera");
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+
+  const canHelp = [
+    { icon: Salad, text: t("canHelp1") },
+    { icon: Activity, text: t("canHelp2") },
+    { icon: BookOpen, text: t("canHelp3") },
+    { icon: MessageCircleQuestion, text: t("canHelp4") },
+  ];
+  const wont = [t("wont1"), t("wont2"), t("wont3")];
+  const how = [t("how1"), t("how2"), t("how3")];
+
+  // Structured data — a WebPage describing the Meera feature so a search engine
+  // understands the page (N6). No fabricated ratings or claims.
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${t("metaTitle")} | ${brand.name}`,
+    description: t("metaDescription", { brand: brand.name }),
+    url: `${base}/meera`,
+    isPartOf: { "@type": "WebSite", name: brand.name, url: base },
+  };
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      {/* Hero */}
+      <span className="flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+        <Sparkles className="size-6" aria-hidden />
+      </span>
+      <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+        {t("heroTitle")}
+      </h1>
+      <p className="mt-2 text-lg font-medium text-ink">{t("heroSubtitle")}</p>
+      <p className="mt-4 text-muted">{t("heroBody")}</p>
+      <Link
+        href="/upload"
+        data-testid="meera-hero-cta"
+        className="mt-6 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+      >
+        {t("heroCta")} →
+      </Link>
+
+      {/* What Meera can help with */}
+      <section className="mt-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("canHelpTitle")}</h2>
+        <ul className="mt-6 space-y-4">
+          {canHelp.map(({ icon: Icon, text }) => (
+            <li key={text} className="flex gap-3">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <span className="pt-1.5 text-ink">{text}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* What Meera won't do — honesty builds trust */}
+      <section className="mt-14 rounded-xl border border-hairline bg-surface p-6">
+        <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-ink">
+          <Ban className="size-5 text-brand" aria-hidden />
+          {t("wontTitle")}
+        </h2>
+        <p className="mt-2 text-muted">{t("wontIntro")}</p>
+        <ul className="mt-4 space-y-2">
+          {wont.map((w) => (
+            <li key={w} className="flex gap-2 text-ink">
+              <Stethoscope className="size-4 shrink-0 translate-y-0.5 text-muted" aria-hidden />
+              <span>{w}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* How it works */}
+      <section className="mt-14">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("howTitle")}</h2>
+        <ol className="mt-6 space-y-4">
+          {how.map((step, i) => (
+            <li key={step} className="flex gap-3">
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground tabular-nums">
+                {i + 1}
+              </span>
+              <span className="pt-1 text-ink">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {/* Free-user upsell — warm, never a broken state (N5) */}
+      <section
+        data-testid="meera-upsell"
+        className="mt-14 rounded-xl border border-brand/30 bg-brand/5 p-6"
+      >
+        <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-ink">
+          <HeartHandshake className="size-5 text-brand" aria-hidden />
+          {t("upsellTitle")}
+        </h2>
+        <p className="mt-2 text-muted">{t("upsellBody")}</p>
+        <Link
+          href="/pricing"
+          data-testid="meera-upsell-cta"
+          className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          {t("upsellCta")} →
+        </Link>
+      </section>
+
+      <MedicalDisclaimer className="mt-14" />
+    </div>
+  );
+}
