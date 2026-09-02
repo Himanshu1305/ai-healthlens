@@ -11,6 +11,11 @@ import {
   ShieldCheck,
   Trash2,
   EyeOff,
+  Lock,
+  UserX,
+  Ban,
+  Building2,
+  BadgeDollarSign,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -29,6 +34,18 @@ export default async function LandingPage() {
     { icon: Trash2, text: t("trust1") },
     { icon: EyeOff, text: t("trust2") },
     { icon: ShieldCheck, text: t("trust3") },
+  ];
+
+  // OVERNIGHT Phase 7 — the bold security trust strip. Every claim is true and
+  // verifiable (N2/N4). SOC 2 is attributed to the infrastructure providers
+  // (Supabase + Cloudflare), never claimed for ReadMyReport itself.
+  const security = [
+    { icon: Lock, term: t("sec1Term"), detail: t("sec1Detail") },
+    { icon: Trash2, term: t("sec2Term"), detail: t("sec2Detail") },
+    { icon: UserX, term: t("sec3Term"), detail: t("sec3Detail") },
+    { icon: Ban, term: t("sec4Term"), detail: t("sec4Detail") },
+    { icon: Building2, term: t("sec5Term"), detail: t("sec5Detail") },
+    { icon: BadgeDollarSign, term: t("sec6Term"), detail: t("sec6Detail") },
   ];
 
   const features = [
@@ -95,6 +112,38 @@ export default async function LandingPage() {
         <p className="mt-4 text-sm text-muted" data-testid="privacy-first-link">
           <Link href="/privacy-first" className="text-brand hover:underline">
             {t("privacyFirstLink")}
+          </Link>
+        </p>
+      </section>
+
+      {/* Security trust strip (OVERNIGHT Phase 7) — a distinct, bold section that
+          adds to (does not replace) the hero's three trust bullets. */}
+      <section
+        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
+        data-testid="security-strip"
+      >
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("secStripTitle")}
+        </h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          {security.map(({ icon: Icon, term, detail }) => (
+            <li
+              key={term}
+              className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4"
+            >
+              <Icon className="size-5 shrink-0 translate-y-0.5 text-brand" aria-hidden />
+              <span className="text-sm text-ink">
+                <strong className="font-semibold">{term}</strong> — {detail}
+              </span>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm" data-testid="security-strip-links">
+          <Link href="/security" className="font-medium text-brand hover:underline">
+            {t("secStripLink")} →
+          </Link>
+          <Link href="/privacy-first" className="text-brand hover:underline">
+            {t("secStripPrivacy")} →
           </Link>
         </p>
       </section>
