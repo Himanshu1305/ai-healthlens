@@ -1169,6 +1169,321 @@ export const ARTICLES: Article[] = [
 <p>Absolutely. Understanding each flag — even the mild ones — helps you and your doctor decide together what matters.</p>
 `,
   },
+  {
+    slug: "what-high-creatinine-means-and-when-to-worry",
+    category: "understanding-results",
+    title: "What high creatinine means and when to worry",
+    description:
+      "Creatinine is a waste product your kidneys clear. Learn what a high creatinine may mean, what raises it briefly, and when it is worth a doctor's time.",
+    keywords: [
+      "high creatinine meaning",
+      "creatinine normal range",
+      "what causes high creatinine",
+      "when to worry about creatinine",
+    ],
+    reviewed: true,
+    publishEnv: "production",
+    publishedAt: "2026-09-03",
+    relatedParameters: ["Creatinine", "eGFR", "Urea"],
+    content: `
+<p><strong>Creatinine is a waste product from your muscles that healthy kidneys filter out of the blood. A high creatinine can mean the kidneys are clearing it more slowly — but many everyday things raise it too.</strong> It is read alongside your eGFR, your history and other tests, never on its own [National Kidney Foundation, 2023].</p>
+
+<h2>What is creatinine?</h2>
+<p>Your muscles make creatinine every day as they use energy. The kidneys filter it from the blood into the urine. Because the amount is fairly steady, the blood level is a useful check of how well the kidneys are filtering [National Kidney Foundation, 2023].</p>
+
+<h2>What is a normal creatinine range?</h2>
+<p>Many labs use roughly <strong>0.7 to 1.3 mg/dL</strong> for men and <strong>0.6 to 1.1 mg/dL</strong> for women. The range shifts with muscle mass, sex and age, so a bigger, muscular person often sits higher [National Kidney Foundation, 2023]. Always read the range printed on your own report.</p>
+
+<h2>What can raise creatinine briefly?</h2>
+<p>Several ordinary things nudge the number up for a short time. A heavy gym session or hard physical work can raise it. So can a large meal of cooked meat before the test. Being low on fluids is another common cause [National Kidney Foundation, 2023]. These effects usually settle, which is why a single high reading is often repeated.</p>
+
+<h2>What does a high creatinine mean?</h2>
+<p>A high creatinine can be a sign that the kidneys are filtering more slowly than usual. On its own it is a signal to look into, not a conclusion [KDIGO, 2024]. Your doctor weighs it with your eGFR, your symptoms and a urine test before deciding anything.</p>
+
+<h2>What is eGFR, and why does it matter more?</h2>
+<p>eGFR is an estimate of your filtering rate, calculated from creatinine with your age and sex. It turns a raw number into a clearer picture of kidney function [KDIGO, 2024]. A stable eGFR over time is reassuring. A falling trend is what prompts a closer look.</p>
+
+<h2>When is a high creatinine worth a doctor's time?</h2>
+<p>A mildly raised value, with no symptoms, is often rechecked after a few days of normal eating and good hydration. Speak to a doctor sooner if creatinine keeps rising or your eGFR is low. The same is true with swelling, very little urine, or known high blood pressure or diabetes [KDIGO, 2024]. Bring the full report so it can be read in context.</p>
+
+<h2>How is creatinine different from urea?</h2>
+<p>Urea is another waste product the kidneys clear. It is made when the body breaks down protein. Urea moves up and down more with diet and hydration than creatinine does [National Kidney Foundation, 2023]. So doctors often read the two together. Creatinine is the steadier signal, while urea adds context about fluids and protein.</p>
+
+<h2>Can muscle mass change my creatinine?</h2>
+<p>Yes. Creatinine comes from muscle, so a very muscular person naturally sits a little higher. A person with low muscle mass may sit lower, even with the same filtering rate [National Kidney Foundation, 2023]. This is one reason eGFR, which adjusts for age and sex, gives a clearer picture than creatinine alone.</p>
+
+<h2>Which everyday steps support healthy kidneys?</h2>
+<p>Simple habits help the kidneys do their work. Drink water through the day, especially in hot weather. Keep blood pressure and blood sugar in a healthy range, since both matter for the kidneys [KDIGO, 2024]. Use painkillers only as directed, because frequent high doses can strain the kidneys. If you have diabetes or high blood pressure, regular checks let any change be caught early.</p>
+
+<h2>Does creatinine change in pregnancy?</h2>
+<p>Often, yes. In pregnancy the kidneys filter more, so creatinine can run a little lower than usual. A value that looks ordinary for a non-pregnant adult may be borderline in pregnancy [National Kidney Foundation, 2023]. This is why the reading is always read against the right context.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can dehydration cause a high creatinine?</h3>
+<p>Yes. Being low on fluids concentrates the blood and can raise creatinine. Rehydrating and repeating the test often brings a mild reading back down [National Kidney Foundation, 2023].</p>
+<h3>Does eating meat affect the result?</h3>
+<p>It can. A large portion of cooked meat shortly before the test may lift creatinine a little. Many labs suggest a normal diet and good hydration beforehand.</p>
+<h3>Is a slightly high creatinine always a kidney problem?</h3>
+<p>No. Muscle mass, a recent workout, or a big meat meal can all raise it. It is read with your eGFR and history before any conclusion [KDIGO, 2024].</p>
+<h3>How often should creatinine be checked?</h3>
+<p>That depends on your health and why it was tested. Your doctor may repeat a borderline value, or track it over time if you have high blood pressure or diabetes.</p>
+<h3>Does a normal creatinine mean my kidneys are perfect?</h3>
+<p>Not always. Creatinine can look normal even when filtering has dropped a little, especially with low muscle mass. This is why eGFR, and sometimes a urine test, are read alongside it [KDIGO, 2024]. A steady trend over time is more reassuring than one value.</p>
+<p><em>Last reviewed: September 2026</em></p>
+`,
+  },
+  {
+    slug: "how-to-prepare-for-a-blood-test",
+    category: "prepare-for-doctor",
+    title: "How to prepare for a blood test",
+    description:
+      "Fasting, water, timing and medicines all affect blood test results. A plain-language checklist so your report reflects you, not a preparation slip.",
+    keywords: [
+      "how to prepare for blood test",
+      "fasting for blood test",
+      "can I drink water before blood test",
+      "blood test preparation",
+    ],
+    reviewed: true,
+    publishEnv: "production",
+    publishedAt: "2026-09-03",
+    relatedParameters: ["Fasting Glucose", "Total Cholesterol"],
+    content: `
+<p><strong>Good preparation makes a blood test reflect your health, not a slip on the day. The main things that matter are fasting when asked, drinking water, timing, and telling the lab about your medicines.</strong> The single most important step is simple: follow the specific instructions your doctor or lab gives you.</p>
+
+<h2>Do I need to fast, and for how long?</h2>
+<p>Some tests need fasting and many do not. Fasting glucose and a lipid panel are usually done after <strong>8 to 12 hours</strong> without food [ADA, 2024]. A thyroid test or a full blood count usually needs no fasting. If you are unsure, ask the lab which of your tests need an empty stomach.</p>
+
+<h2>Can I drink water before a blood test?</h2>
+<p>Yes, and you should. Plain water is fine during a fast and helps in two ways. It keeps you hydrated, and it makes the vein easier to find. Being low on fluids can also nudge some results, so water helps the sample reflect you [National Kidney Foundation, 2023]. Avoid tea, coffee, juice and milk while fasting, as these count as food.</p>
+
+<h2>Does the time of day matter?</h2>
+<p>For some tests, yes. Fasting samples are usually taken in the morning, after an overnight gap. A few hormones follow a daily rhythm and are read against morning ranges [Endocrine Society, 2023]. Try to book the time your doctor suggests, and keep repeat tests to a similar hour so the trend is fair.</p>
+
+<h2>Should I take my usual medicines?</h2>
+<p>Usually yes, unless your doctor says otherwise. Do not stop a prescribed medicine to prepare for a test on your own. Instead, tell the lab and your doctor what you take, including vitamins and supplements. Some can influence certain results, so the report is read with that in mind [WHO, 2023].</p>
+
+<h2>What about exercise, alcohol and food the day before?</h2>
+<p>A hard workout can raise a few markers for a day or two, so keep to your usual routine before the test. Alcohol the night before can affect sugar and liver results. A very heavy, fatty meal can lift triglycerides. None of this needs a special diet — just an ordinary day and the fast if one is required [ADA, 2024].</p>
+
+<h2>A quick checklist</h2>
+<p>Confirm which tests need fasting. Drink plain water. Take your usual medicines unless told otherwise, and list them for the lab. Book the suggested time. Keep the day before ordinary. Bring your previous reports so results can be compared.</p>
+
+<h2>Why does preparation change the numbers?</h2>
+<p>A blood test is a snapshot of one moment. Food, fluids, exercise and stress all move certain markers up or down for a while [WHO, 2023]. Preparation is simply about removing the temporary changes, so the report reflects your usual state. That makes the result easier to compare with past and future tests.</p>
+
+<h2>What should I bring to the lab?</h2>
+<p>Bring a photo ID and your doctor's request slip. Carry a list of your medicines and supplements. If you have earlier reports, bring them too, as a trend is far more useful than one value [WHO, 2023]. If you tend to feel faint, mention it, and let the staff know before the draw.</p>
+
+<h2>Does a repeat test need the same preparation?</h2>
+<p>Yes, ideally. To compare two results fairly, keep the conditions similar. Fast if the first was fasting. Use the same time of day where you can [ADA, 2024]. Consistent preparation is what lets you and your doctor read a real change, rather than a difference in how the samples were taken.</p>
+
+<h2>What if I feel unwell on the day?</h2>
+<p>A recent fever or infection can shift some results for a short time. If you are acutely unwell, ask whether the test should wait, unless it is urgent [WHO, 2023]. For a routine check, a few days' delay often gives a truer picture of your usual health.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can I drink water before a fasting blood test?</h3>
+<p>Yes. Plain water is allowed and encouraged. It keeps you hydrated and makes the blood draw easier. Avoid tea, coffee and juice while fasting [ADA, 2024].</p>
+<h3>What happens if I accidentally ate before a fasting test?</h3>
+<p>Tell the person taking the sample. They may reschedule, or note it so the result is read correctly. It is better to repeat than to read a fed sample as fasting.</p>
+<h3>Do I need to stop my medicines before a blood test?</h3>
+<p>Not on your own. Keep taking prescribed medicines unless your doctor tells you otherwise, and let the lab know what you take [WHO, 2023].</p>
+<h3>Does a fasting test have to be in the morning?</h3>
+<p>Usually, because it follows an overnight gap without food. Morning timing also suits hormones that change through the day. Follow the time your doctor suggests.</p>
+<h3>Can I brush my teeth or take medicine with water while fasting?</h3>
+<p>Brushing your teeth is fine. Plain water is allowed, so taking a usual medicine with water is generally okay, unless your doctor says otherwise [WHO, 2023]. Avoid swallowing toothpaste, and skip sugary mouthwash before a fasting sample.</p>
+<p><em>Last reviewed: September 2026</em></p>
+`,
+  },
+  {
+    slug: "understanding-liver-function-tests-sgpt-sgot",
+    category: "understanding-results",
+    title: "Understanding liver function tests (SGPT, SGOT and bilirubin)",
+    description:
+      "SGPT, SGOT and bilirubin are the core liver blood tests. Learn what each measures, what a mild rise may mean, and when it is worth discussing.",
+    keywords: [
+      "SGPT SGOT normal range",
+      "high SGPT meaning",
+      "liver function test explained",
+      "what is bilirubin",
+    ],
+    reviewed: true,
+    publishEnv: "production",
+    publishedAt: "2026-09-03",
+    relatedParameters: ["ALT (SGPT)", "AST (SGOT)", "Total Bilirubin"],
+    content: `
+<p><strong>A liver function test is a small group of blood tests. SGPT and SGOT are enzymes that leak into the blood when liver cells are irritated, and bilirubin is a pigment the liver clears.</strong> A mild rise is common and often has an everyday cause. The pattern across the tests matters more than one value [AASLD, 2023].</p>
+
+<h2>What does SGPT (ALT) measure?</h2>
+<p>SGPT, also written as ALT, is an enzyme found mostly in liver cells. When those cells are irritated, a little leaks into the blood. So SGPT is a fairly specific signal that the liver is under some strain [AASLD, 2023]. Many labs use a range up to about <strong>40 U/L</strong>, but this varies by lab and method.</p>
+
+<h2>What does SGOT (AST) measure?</h2>
+<p>SGOT, also written as AST, is an enzyme found in the liver but also in muscle and the heart. Because of that, a hard workout or a muscle injury can raise it too [AASLD, 2023]. Doctors often read SGOT and SGPT together, and the ratio between them can be a useful clue.</p>
+
+<h2>What is bilirubin?</h2>
+<p>Bilirubin is a yellow pigment made when old red blood cells are broken down. The liver processes it and clears it into bile. A high level can show as yellow eyes or skin, called jaundice [AASLD, 2023]. Some people have a mild, harmless rise called Gilbert's syndrome, which needs no treatment.</p>
+
+<h2>What can raise these results?</h2>
+<p>Several ordinary things lift liver enzymes for a while. A fatty diet and extra weight around the middle are common causes. So is alcohol in the days before the test. A recent viral illness or a hard gym session can also raise the numbers [AASLD, 2023]. This is why a mild rise is usually rechecked before anything is concluded.</p>
+
+<h2>What does a mildly high SGPT or SGOT mean?</h2>
+<p>A small rise is a signal to look into, not a conclusion [AASLD, 2023]. Your doctor reads it with your weight, your alcohol intake, your other results and an examination. A repeat test after a few weeks of lighter eating and no alcohol often tells a clearer story.</p>
+
+<h2>When is it worth discussing with a doctor?</h2>
+<p>It is worth a conversation if the enzymes are high or bilirubin is raised. The same is true with yellow eyes, dark urine, pain on the right side, or ongoing tiredness [AASLD, 2023]. Bring the full panel, not one value, so the pattern can be read together.</p>
+
+<h2>What is the SGOT to SGPT ratio?</h2>
+<p>Doctors sometimes compare SGOT with SGPT as a ratio. A pattern where SGPT is higher often points towards a fatty diet and extra weight. A pattern where SGOT is higher can have other causes, including alcohol [AASLD, 2023]. The ratio is only a clue, read with the rest of your report and your history.</p>
+
+<h2>What else is in a liver panel?</h2>
+<p>A full panel usually adds a few more tests. Alkaline phosphatase and GGT give clues about the bile ducts. Albumin and total protein show how well the liver is making proteins [AASLD, 2023]. Together these build a picture, which is why one raised value is rarely read on its own.</p>
+
+<h2>Which everyday steps support liver health?</h2>
+<p>Small, steady habits help. Keep a healthy weight, since extra fat around the middle is a common reason for a mild rise. Limit alcohol, and keep active most days [AASLD, 2023]. Choose more vegetables, whole grains and less deep-fried food. Tell your doctor about any supplements, as some can affect the liver.</p>
+
+<h2>What can a liver test not tell you?</h2>
+<p>A liver panel is a signal, not a full answer. It cannot, on its own, say why a value is raised. Two people with the same mild rise can have very different reasons [AASLD, 2023]. That is why the numbers are read with your history, an examination, and sometimes a scan.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can exercise raise my SGOT?</h3>
+<p>Yes. SGOT is also present in muscle, so a hard workout or a muscle injury can lift it. Doctors read it alongside SGPT, which is more specific to the liver [AASLD, 2023].</p>
+<h3>Does a high SGPT mean liver damage?</h3>
+<p>Not on its own. A mild rise is common with a fatty diet, extra weight or recent alcohol. It is a signal to look into and often rechecked [AASLD, 2023].</p>
+<h3>Do I need to fast for a liver function test?</h3>
+<p>Often it is bundled with fasting tests, so you may be asked to fast. Follow your lab's instructions, and avoid alcohol for a few days before.</p>
+<h3>Can a fatty diet raise liver enzymes?</h3>
+<p>Yes. Extra fat in and around the liver is a common reason for a mild rise. Lighter eating and more activity often help the numbers settle.</p>
+<h3>What does a high bilirubin with normal enzymes mean?</h3>
+<p>It can point to how bilirubin is processed, rather than to irritated liver cells. A common, harmless pattern is Gilbert's syndrome, which needs no treatment [AASLD, 2023]. Your doctor reads bilirubin with the enzymes and your history before drawing any conclusion.</p>
+<p><em>Last reviewed: September 2026</em></p>
+`,
+  },
+  {
+    slug: "what-high-uric-acid-means-gout",
+    category: "understanding-results",
+    title: "What high uric acid means (and its link with gout)",
+    description:
+      "Uric acid comes from purines in food and your own cells. Learn what a high level may mean, its link with gout, and the diet points that matter.",
+    keywords: [
+      "high uric acid meaning",
+      "uric acid normal range",
+      "uric acid and gout",
+      "foods that raise uric acid",
+    ],
+    reviewed: true,
+    publishEnv: "production",
+    publishedAt: "2026-09-03",
+    relatedParameters: ["Uric Acid"],
+    content: `
+<p><strong>Uric acid is a waste product made when the body breaks down purines — substances found in some foods and in your own cells. A high level can raise the chance of gout, but many people with a high number never get symptoms.</strong> It is read with your history and how you feel, not on its own [American College of Rheumatology, 2020].</p>
+
+<h2>What is uric acid?</h2>
+<p>Purines are broken down into uric acid, which the kidneys clear into the urine. If the body makes too much, or the kidneys clear too little, the blood level rises [American College of Rheumatology, 2020]. Both routes are common, and diet is only one part of the picture.</p>
+
+<h2>What is a normal uric acid range?</h2>
+<p>Many labs use roughly <strong>3.4 to 7.0 mg/dL</strong> for men and <strong>2.4 to 6.0 mg/dL</strong> for women. Ranges differ by lab and method [EULAR, 2016]. Always read the value against the range on your own report.</p>
+
+<h2>How does uric acid link with gout?</h2>
+<p>When uric acid is high for a long time, it can form tiny crystals in a joint. That can trigger gout — a sudden, painful, red and swollen joint, often the big toe [American College of Rheumatology, 2020]. A high blood level makes gout more likely, but does not guarantee it. Some people have a high number with no attacks at all.</p>
+
+<h2>What can raise uric acid?</h2>
+<p>Several everyday things push the level up. Red meat and organ meat are high in purines. So are some shellfish. Sugary drinks and a lot of alcohol, especially beer, also raise it [American College of Rheumatology, 2020]. Being low on fluids, extra weight, and a family history all play a part too.</p>
+
+<h2>Which diet points actually matter?</h2>
+<p>Diet is one lever among several. Cutting back on organ meat, reducing sugary drinks and alcohol, and drinking more water can all help [American College of Rheumatology, 2020]. Low-fat dairy and plenty of vegetables are gentle choices. Crash diets can raise uric acid briefly, so steady changes are better than sudden ones. Regular activity and a healthy weight also help. Extra weight makes the body produce more uric acid [American College of Rheumatology, 2020].</p>
+
+<h2>When should I speak to a doctor?</h2>
+<p>It is worth a conversation if you have had a hot, swollen, very painful joint. The same is true if your uric acid is high and staying high [EULAR, 2016]. Your doctor reads the number with your history, and decides whether any treatment or further tests make sense. Bring previous reports so the trend is visible.</p>
+
+<h2>Who is more likely to have high uric acid?</h2>
+<p>Several things raise the odds. Men tend to run higher than women before menopause. A family history of gout matters, as some people simply clear uric acid less well [American College of Rheumatology, 2020]. Extra weight, high blood pressure, and a diet rich in meat, alcohol and sugary drinks all add to the risk.</p>
+
+<h2>Can a normal uric acid still mean gout?</h2>
+<p>Sometimes, yes. During a sudden attack, the blood level can even dip for a while. So a normal reading in the middle of a painful joint does not rule gout out [EULAR, 2016]. This is why doctors read the number with your symptoms, and may repeat it once the flare has settled.</p>
+
+<h2>What does the number not tell you?</h2>
+<p>A blood level is only part of the story. It cannot say whether crystals have formed in a joint. It cannot predict who will have an attack and who will not [American College of Rheumatology, 2020]. Only your symptoms, examination, and sometimes fluid from the joint can complete the picture. So a high number, on its own, is not a reason to be anxious.</p>
+
+<h2>How often should uric acid be checked?</h2>
+<p>That depends on your history. A one-off high value, with no symptoms, may simply be rechecked. If you have had gout, your doctor may track it over time [EULAR, 2016]. Keeping past reports together helps show whether the level is steady, rising or falling.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Does a high uric acid always mean gout?</h3>
+<p>No. Many people with a high level never have an attack. A high number raises the chance of gout but does not confirm it [American College of Rheumatology, 2020].</p>
+<h3>Which foods raise uric acid the most?</h3>
+<p>Organ meat, red meat, some shellfish, sugary drinks and a lot of alcohol are the main ones. Water and low-fat dairy are gentler choices.</p>
+<h3>Can drinking water lower uric acid?</h3>
+<p>Staying well hydrated helps the kidneys clear uric acid and may reduce attacks. It is one helpful step among several, not a treatment by itself.</p>
+<h3>Should I stop eating protein completely?</h3>
+<p>No. The aim is to cut back on high-purine foods, not to avoid all protein. Low-fat dairy, eggs and most vegetables are usually fine.</p>
+<h3>Is coffee or tea a problem for uric acid?</h3>
+<p>For most people, moderate coffee and tea are fine, and coffee may even be linked with lower levels. Sugary drinks are the bigger concern [American College of Rheumatology, 2020]. As always, water is the simplest, safest choice through the day.</p>
+<p><em>Last reviewed: September 2026</em></p>
+`,
+  },
+  {
+    slug: "vitamin-b12-deficiency-in-india",
+    category: "indian-health",
+    title: "Vitamin B12 deficiency in India: causes, testing and diet",
+    description:
+      "B12 deficiency is common in India, especially on vegetarian diets. Learn what B12 does, why levels fall, how it is tested, and which foods help.",
+    keywords: [
+      "vitamin B12 deficiency India",
+      "B12 normal range",
+      "vegetarian B12 sources",
+      "low B12 symptoms",
+    ],
+    reviewed: true,
+    publishEnv: "production",
+    publishedAt: "2026-09-03",
+    relatedParameters: ["Vitamin B12"],
+    content: `
+<p><strong>Vitamin B12 helps make red blood cells and keeps nerves healthy. Deficiency is common in India, in part because B12 comes mainly from animal foods, and many people eat a vegetarian diet.</strong> A low result is read with your symptoms and other tests, and is usually straightforward to look into [ICMR, 2023].</p>
+
+<h2>What does vitamin B12 do?</h2>
+<p>B12 is needed to build healthy red blood cells and to keep the nervous system working. The body cannot make it, so it must come from food or a supplement [NIH Office of Dietary Supplements, 2024]. It is stored in the liver, so a shortfall can build slowly over months or years.</p>
+
+<h2>Why is B12 deficiency common in India?</h2>
+<p>B12 occurs naturally in animal foods such as meat, fish, eggs and dairy. A mainly vegetarian diet, common across India, provides little of it [ICMR, 2023]. Milk and curd help but often are not enough on their own. This is why testing is worthwhile if you eat little or no animal food.</p>
+
+<h2>What is a normal B12 range?</h2>
+<p>Many labs use roughly <strong>200 to 900 pg/mL</strong>, with values under about 200 pg/mL considered low [NIH Office of Dietary Supplements, 2024]. Ranges differ by lab and method, and a borderline value is read with symptoms. Always check the range printed on your report.</p>
+
+<h2>What can a low B12 mean?</h2>
+<p>A low level can leave you tired. It can also cause tingling in the hands or feet, a sore tongue, or low mood [NIH Office of Dietary Supplements, 2024]. These signs overlap with many other things, so a blood test is how it is confirmed. On its own a low number is a signal to look into, not a conclusion.</p>
+
+<h2>Which foods and steps help?</h2>
+<p>If you eat animal food, eggs, fish, dairy and meat are good sources. Many vegetarians rely on milk and curd, and on fortified foods where available [ICMR, 2023]. If diet alone is not enough, a doctor may suggest a supplement and recheck the level. Do not start a high-dose supplement on your own without advice.</p>
+
+<h2>When should I get tested or speak to a doctor?</h2>
+<p>Testing is worth considering if you follow a vegetarian or vegan diet, feel persistently tired, or have tingling or numbness [ICMR, 2023]. Pregnancy and older age also raise the need. Bring any past results so a trend can be seen, and let your doctor read the number with your diet and symptoms.</p>
+
+<h2>How is B12 absorbed by the body?</h2>
+<p>B12 uptake takes several steps. Stomach acid first frees it from food. A protein made in the stomach then helps carry it across the gut wall [NIH Office of Dietary Supplements, 2024]. If any step is weak, a level can fall even on a mixed diet. This is why some people with plenty of B12 in their food still test low.</p>
+
+<h2>Why does B12 matter in pregnancy and older age?</h2>
+<p>The need for B12 rises in pregnancy, as a growing baby draws on the mother's stores. A low level is worth looking into before and during pregnancy [ICMR, 2023]. With age, the stomach often makes less acid, so B12 is absorbed less well. Both groups benefit from a simple check.</p>
+
+<h2>Is a blood test enough to confirm low B12?</h2>
+<p>Usually it is a good first step. A clearly low level, with matching symptoms, points the way. When a value is borderline, a doctor may add other tests to be sure [NIH Office of Dietary Supplements, 2024]. As always, the number is read with how you feel, not on its own.</p>
+
+<h2>What everyday steps help keep B12 up?</h2>
+<p>If you eat animal food, include eggs, dairy and fish regularly. If you are vegetarian or vegan, look for fortified foods, and ask a doctor about a supplement [ICMR, 2023]. Recheck the level after a few months of any change. Steady habits work better than a single big effort.</p>
+
+<h2>Frequently asked questions</h2>
+<h3>Can vegetarians get enough B12 from diet alone?</h3>
+<p>It is hard. B12 comes mainly from animal foods. Dairy and eggs help, but many vegetarians need fortified foods or a supplement, guided by a doctor [ICMR, 2023].</p>
+<h3>What are common signs of low B12?</h3>
+<p>Tiredness, tingling in the hands or feet, a sore tongue and low mood are common. They overlap with other causes, so a blood test confirms it [NIH Office of Dietary Supplements, 2024].</p>
+<h3>Do I need to fast for a B12 test?</h3>
+<p>Usually not, but it is often bundled with fasting tests. Follow your lab's instructions, and tell them about any B12 supplement you take.</p>
+<h3>Can a supplement fix a low level?</h3>
+<p>Often yes, when guided by a doctor, who will choose the form and recheck the level. Do not start a high dose on your own without advice.</p>
+<h3>Does cooking destroy the B12 in food?</h3>
+<p>Some B12 is lost with heat, but cooked animal foods still provide a useful amount. The bigger issue for many in India is a diet with little animal food at all [ICMR, 2023]. Fortified foods and, where needed, a supplement help fill the gap.</p>
+<p><em>Last reviewed: September 2026</em></p>
+`,
+  },
 ];
 
 /** Day 8: every article carries populated keyword fields (default from keywords[]). */
