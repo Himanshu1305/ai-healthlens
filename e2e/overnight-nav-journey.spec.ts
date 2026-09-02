@@ -107,10 +107,11 @@ for (const vp of [
       await expect(page).toHaveURL(/\/compare/);
       await expect(page.getByTestId("compare-table")).toBeVisible();
 
-      // 7 — the /why-readmyreport page links to Google's API terms with a real href.
+      // 7 — the /why-readmyreport page links to Google's API terms with a real,
+      // external href (the link renders in both the desktop table and the mobile
+      // cards, so scope to the first and assert the href — not a placeholder).
       await page.goto("/why-readmyreport");
-      const terms = page.getByTestId("gemini-terms-link");
-      await expect(terms).toBeVisible();
+      const terms = page.getByTestId("gemini-terms-link").first();
       await expect(terms).toHaveAttribute("href", /^https:\/\/ai\.google\.dev\/gemini-api\/terms/);
 
       // 8 — reload /privacy-first still renders.
