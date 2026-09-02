@@ -82,7 +82,10 @@ describe("email templates — content rules", () => {
 describe("email escaping / name fallback (edge)", () => {
   it("escapes HTML in the display name (no XSS)", () => {
     const out = welcome.render({ brand: BRAND, appUrl: APP, name: "<script>alert(1)</script>" });
-    expect(out.html).toContain("&lt;script&gt;");
+    // OVERNIGHT copy: the name is interpolated (escaped) into the subject; the
+    // body no longer echoes it, so no raw script reaches either surface.
+    expect(out.subject).toContain("&lt;script&gt;");
+    expect(out.subject).not.toContain("<script>alert(1)</script>");
     expect(out.html).not.toContain("<script>alert(1)</script>");
     expect(escapeHtml("a & b")).toBe("a &amp; b");
   });

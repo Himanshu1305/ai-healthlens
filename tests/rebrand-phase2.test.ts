@@ -70,10 +70,11 @@ describe("phase 2 (rebrand) — email templates render the brand from data", () 
   }
 
   it("edge: a missing name still renders (falls back to 'there', no crash)", () => {
-    // Welcome copy was finalised in the branding session (BRANDING B3): the
-    // greeting is now "You're in, <name>." The fallback name is still "there".
-    const { html } = welcome.render({ ...data, name: null, email: null });
-    expect(html).toContain("You're in, there.");
+    // Welcome copy was finalised in OVERNIGHT (N1): the body opens "Welcome to
+    // ReadMyReport." and the name lives in the subject, falling back to "there".
+    const { subject, html } = welcome.render({ ...data, name: null, email: null });
+    expect(subject).toBe("Welcome to ReadMyReport, there");
+    expect(html).toContain("Welcome to ReadMyReport.");
     expect(html).not.toContain("undefined");
     expect(html).toContain("ReadMyReport");
   });

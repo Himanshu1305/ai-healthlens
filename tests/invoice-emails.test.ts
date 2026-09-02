@@ -67,8 +67,8 @@ describe("INVOICE P3 / FIXES6 — the welcome email sender (lib/email/welcome.ts
 
   it("the welcome template renders a real subject + greeting with the name", () => {
     const { subject, html } = renderWelcome({ brand: "ReadMyReport", appUrl: "https://app", name: "Asha", email: "a@x.com" });
-    expect(subject).toContain("Asha");
-    expect(html).toContain("Asha");
+    expect(subject).toContain("Asha"); // OVERNIGHT copy: the name is in the subject
+    expect(html).toContain("Welcome to ReadMyReport.");
   });
 });
 
@@ -197,8 +197,8 @@ describe("INVOICE P3 edge", () => {
   });
 
   it("a non-ASCII name renders in the welcome email (escaped, intact)", () => {
-    const { html } = renderWelcome({ brand: "ReadMyReport", appUrl: "https://app", name: "José Ñoño", email: "j@x.com" });
-    expect(html).toContain("José Ñoño");
+    const { subject } = renderWelcome({ brand: "ReadMyReport", appUrl: "https://app", name: "José Ñoño", email: "j@x.com" });
+    expect(subject).toContain("José Ñoño"); // the name is in the subject now
   });
 
   it("stripping every <img> leaves the welcome email comprehensible (wordmark text survives)", () => {

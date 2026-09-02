@@ -144,8 +144,8 @@ describe("FIXES4 P2 edge", () => {
   });
 
   it("a non-ASCII name renders (escaped, intact)", () => {
-    const { html } = renderWelcome({ brand: "ReadMyReport", appUrl: "https://app", name: "José Ñoño", email: "j@x.com" });
-    expect(html).toContain("José Ñoño");
+    const { subject } = renderWelcome({ brand: "ReadMyReport", appUrl: "https://app", name: "José Ñoño", email: "j@x.com" });
+    expect(subject).toContain("José Ñoño"); // OVERNIGHT copy: the name is in the subject
   });
 });
 

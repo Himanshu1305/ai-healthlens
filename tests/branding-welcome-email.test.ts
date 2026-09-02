@@ -32,9 +32,12 @@ function stripImages(html: string): string {
 const rendered = welcome({ brand: brand.name, appUrl: APP, name: "Asha", email: "asha@example.com" });
 
 describe("welcome email — positive", () => {
-  it("renders with the name interpolated", () => {
-    expect(rendered.subject).toBe("You're in, Asha 🔬");
-    expect(rendered.html).toContain("You're in, Asha.");
+  it("renders with the name in the subject and the brand welcome opener", () => {
+    expect(rendered.subject).toBe("Welcome to ReadMyReport, Asha");
+    expect(rendered.html).toContain("Welcome to ReadMyReport.");
+    // The OVERNIGHT final copy — spot-check the distinctive new lines.
+    expect(rendered.html).toContain("Thanks for signing up");
+    expect(rendered.html).toContain("we never use it to train anything");
   });
 
   it("the CTA links to the absolute upload URL", () => {
@@ -80,7 +83,7 @@ describe("welcome email — negative (critical)", () => {
 
   it("stripping every <img> leaves the email fully comprehensible (B6)", () => {
     const text = htmlToText(stripImages(rendered.html));
-    expect(text).toContain("You're in, Asha.");
+    expect(text).toContain("Welcome to ReadMyReport.");
     expect(text).toContain("Every result explained");
     expect(text).toContain("Analyse My Report");
     expect(text).toContain(brand.tagline);
@@ -90,27 +93,27 @@ describe("welcome email — negative (critical)", () => {
 });
 
 describe("welcome email — edge", () => {
-  it("a non-ASCII name renders correctly", () => {
+  it("a non-ASCII name renders correctly in the subject", () => {
     const e = welcome({ brand: brand.name, appUrl: APP, name: "José 张", email: "j@example.com" });
-    expect(e.subject).toContain("José 张");
-    expect(e.html).toContain("You're in, José 张.");
+    expect(e.subject).toBe("Welcome to ReadMyReport, José 张");
+    expect(e.html).toContain("Welcome to ReadMyReport.");
   });
 
   it("a missing name falls back gracefully without rendering 'undefined'", () => {
     const e = welcome({ brand: brand.name, appUrl: APP, name: null, email: null });
-    expect(e.subject).toBe("You're in, there 🔬");
+    expect(e.subject).toBe("Welcome to ReadMyReport, there");
     expect(e.html).not.toContain("undefined");
   });
 
-  it("a very long name does not throw and is included", () => {
+  it("a very long name does not throw and is included in the subject", () => {
     const long = "A".repeat(120);
     const e = welcome({ brand: brand.name, appUrl: APP, name: long, email: "x@example.com" });
-    expect(e.html).toContain(long);
+    expect(e.subject).toContain(long);
   });
 
   it("the plain-text alternative conveys the same information as the HTML", () => {
     const text = htmlToText(rendered.html);
-    expect(text).toContain("You're in, Asha.");
+    expect(text).toContain("Welcome to ReadMyReport.");
     expect(text).toContain("Your first two reports are free");
     expect(text).toContain(`${APP}/upload`); // CTA survives as a real link
     expect(text).not.toContain("<"); // no leftover markup
@@ -129,7 +132,7 @@ describe("welcome email — compliance (B7)", () => {
   it("a deliberate preheader is set (not the logo alt or a stray link)", () => {
     // The hidden preheader span carries the deliberate ~90-char string.
     expect(rendered.html).toMatch(
-      /display:none[^>]*>Your first two reports are free — every value on your report explained in plain English\./,
+      /display:none[^>]*>Thanks for signing up — your first two reports are free, every value explained in plain English\./,
     );
   });
 
