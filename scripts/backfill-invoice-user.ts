@@ -29,7 +29,8 @@ const sb = createClient(url, key, { auth: { autoRefreshToken: false, persistSess
 
 // Every column except user_id — must be byte-identical before and after.
 function fingerprint(row: Record<string, unknown>): Record<string, unknown> {
-  const { user_id: _omit, ...rest } = row;
+  const rest = { ...row };
+  delete rest.user_id;
   return rest;
 }
 

@@ -1598,6 +1598,46 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
        ≈ $0.00023/message, ~$0.0047 per 20-message session — negligible vs ₹199.
      See lesson 91.
 
+174. **ADMIN DELETE USER IS A SERVER ACTION, NOT A SQL RPC (2026-09-02, CLEANUP).**
+     `auth.admin.deleteUser` is not callable from SQL, so the admin "Delete User"
+     control on `/admin/users` is an admin-gated server action (`deleteUserAction`
+     → `requireAdminUser` → `lib/admin/delete.ts`), NOT a SECURITY DEFINER RPC. It
+     reuses the shared `deleteAccount` so the cascade is byte-identical to
+     self-deletion (C2): reports/analyses/consents/files go, invoices+payments
+     survive via `ON DELETE SET NULL`. `canAdminDelete` refuses self-deletion (C3)
+     and the button is ABSENT on the admin's own row; every delete writes an
+     `admin_delete_user` audit_log entry (C5); a subscription-managed user needs a
+     second Razorpay acknowledgment before Confirm enables (C4). See lesson 92.
+
+175. **A CI GUARD NOW FAILS ANY e2e THAT `createUser` WITHOUT `deleteUser`
+     (2026-09-02, CLEANUP).** Eight test accounts leaked into production because
+     `e2e/fixes4-deletion-journey.spec.ts` created auth users and never cleaned
+     them up. `tests/cleanup-deletion.test.ts` walks `tests/` + `e2e/` and fails
+     any file that calls `auth.admin.createUser` without a matching
+     `auth.admin.deleteUser`. See lesson 93.
+
+176. **THE `pay_del_*` PAYMENT ROWS WERE TEST SEEDS, NOT REAL MONEY (2026-09-02,
+     CLEANUP).** The four `fixes4-del-*` accounts each carried a `payments` row,
+     contradicting the spec's "no payment records." They were `pay_del_*` seeds —
+     fake IDs, no `order_id`/`subscription_id`, no linked invoice. Since account
+     deletion `SET NULL`s payment rows (never removes them), deleting was safe and
+     lost no real payment. Verified live: invoices 3 / payments 11 unchanged.
+
+177. **RMR/26-27/0002 BACKFILL TOUCHED ONLY `user_id` (2026-09-02, CLEANUP).** A
+     real GST invoice (`pay_TWgmPjDUM6pcWr`) had an orphaned `user_id` after the
+     buyer re-registered, so it never surfaced in Settings. `scripts/backfill-
+     invoice-user.ts` set only `user_id` to the current account id and re-reads the
+     row to assert every other column is byte-identical before reporting success
+     (C6 — never deleted, amounts/tax_mode/payment_id untouched).
+
+178. **PLAN-ID TESTS IMPORT THE PLANS.TS TABLES, NEVER HARDCODE (2026-09-02,
+     CLEANUP).** The six plan-ID assertions broke when plans.ts switched to live
+     Razorpay IDs. Fix: `export const FOUNDING_PLAN_IDS`/`STANDARD_PLAN_IDS` and
+     have `sessionA-plans`/`sessionA-cancellation` import them (C7) — the single
+     source of truth, so the tests can never drift again. The "no plan ID appears
+     outside plans.ts" leak test still passes (it scans `app/lib/components/
+     scripts/supabase`, not `tests/`).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2312,6 +2352,29 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     patient name — that grounding, plus the guardrails, is the difference between a
     trustworthy agent and a generic chatbot.
 
+92. **AN ADMIN-ONLY DESTRUCTIVE ACTION THAT CANNOT BE A SQL RPC STILL NEEDS THE
+    SAME GUARANTEES (2026-09-02, CLEANUP).** When the operation isn't expressible
+    in SQL (here, `auth.admin.deleteUser`), don't drop the RPC's protections —
+    reproduce them in the server action: an explicit admin gate (`requireAdminUser`),
+    a pure guard that refuses the self-target (assert it returns an error, not a
+    silent success), an append-only audit entry BEFORE the mutation, and REUSE of
+    the existing cascade path so admin-delete and self-delete can never diverge.
+
+93. **ANY e2e THAT CREATES AN AUTH USER MUST DELETE IT — AND A GREP GUARD SHOULD
+    ENFORCE IT (2026-09-02, CLEANUP).** A single spec that called `createUser`
+    without cleanup leaked eight real accounts into the production auth table over
+    time. An `afterAll` `deleteUser` is necessary but forgettable; a source-walking
+    test that fails CI when `createUser` appears without `deleteUser` is what makes
+    it durable.
+
+94. **A NEW COMPONENT'S TAILWIND CLASSES ARE LINTED BY GREP TESTS, NOT JUST THE
+    LINTER (2026-09-02, CLEANUP).** `AdminDeleteControl` used `mt-0.5` to nudge a
+    checkbox; the D4 single-margin-convention test greps `components/` for any
+    `mt-*` utility and failed the full suite. Neither tsc nor eslint flags it. Use
+    `translate-y-*`, `gap`, or `items-*` for alignment instead of a margin-top, and
+    run the full vitest suite (not just the new test file) before calling a UI
+    change done.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -2426,6 +2489,23 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   If it cannot be verified that way, report it UNPROVEN — never "fixed". Two
   findings survived two prior sessions because a fix was called done on passing
   tests while the real behaviour stayed broken.
+
+- **CLEANUP session (production hygiene): BUILT & DEPLOYED (2026-09-02).**
+  Decisions 174–178, lessons 92–94; full write-up in `CLEANUP_REPORT.md`.
+  (1) Deleted eight leaked Claude-Code test accounts (`repro-*`, `fixes4-del-*`)
+  from the live project — founders untouched, invoices 3 / payments 11 unchanged
+  (the `pay_del_*` rows were test seeds, preserved via SET NULL); added a CI guard
+  that fails any e2e using `createUser` without `deleteUser`. (2) Admin "Delete
+  User" control — server action (not a SQL RPC), same cascade as self-deletion,
+  confirmation + audit_log + no self-delete + a second ack for subscription-managed
+  users. (3) Backfilled `RMR/26-27/0002`'s orphaned `user_id` (only that field; a
+  real GST invoice, never deleted). (4) Repointed the six plan-ID tests at the live
+  IDs by importing `FOUNDING/STANDARD_PLAN_IDS` from plans.ts. Full suite 2859
+  passed / 5 documented live-DB baseline failures; verify:pii 22/22 + canary,
+  verify:rls 7/7. **Pending / accepted:** the 5 baseline failures remain (3×
+  `batch2-phase1` founder-id per lesson #35 + `sessionA-invoicing-schema` /
+  `sessionA-verify`, which assume a fresh invoice sequence and are structurally
+  incompatible with the production DB that already holds real invoices).
 
 - **FIXES3 session (sign-in state, dashboard, toggles, pattern-layer summary):
   BUILT & DEPLOYED (2026-08-30).** Decisions 143–150, lessons 62–66; full

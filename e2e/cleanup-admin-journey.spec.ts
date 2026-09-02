@@ -11,8 +11,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PW = "Cleanup-Admin-Pw-1!z";
 
-async function login(page: Page, email: string) {
-  await page.goto("/login?next=%2Fadmin");
+async function login(page: Page, email: string, next = "%2Fdashboard") {
+  await page.goto(`/login?next=${next}`);
   const f = page.getByTestId("password-form");
   await f.locator('input[name="email"]').fill(email);
   await f.locator('input[name="password"]').fill(PW);
@@ -34,12 +34,31 @@ for (const vp of [
     });
     test.afterAll(async () => { for (const fn of cleanup) await fn().catch(() => {}); });
 
-    async function mkUser(plan: string): Promise<{ email: string; uid: string }> {
+    // The onboarding-consent gate (finding B) redirects any signed-in user without
+    // the required `analysis` consent to /consent before any protected surface —
+    // so a seeded user must have it recorded, or it never reaches /admin/users.
+    async function seedConsent(uid: string): Promise<void> {
+      const { data: versions } = await admin
+        .from("consent_versions")
+        .select("id")
+        .eq("purpose", "analysis")
+        .eq("lang", "en");
+      const now = new Date().toISOString();
+      for (const v of versions ?? []) {
+        await admin.from("user_consents").upsert(
+          { user_id: uid, consent_version_id: v.id, member_id: null, granted: true, granted_at: now, revoked_at: null },
+          { onConflict: "user_id,consent_version_id,member_id" },
+        );
+      }
+    }
+
+    async function mkUser(plan: string, withConsent = true): Promise<{ email: string; uid: string }> {
       const email = `cleanup-${plan}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
       const { data: u } = await admin.auth.admin.createUser({ email, password: PW, email_confirm: true });
       const uid = u.user!.id;
       cleanup.push(async () => { await admin.auth.admin.deleteUser(uid).catch(() => {}); });
       await admin.from("profiles").update({ plan }).eq("id", uid);
+      if (withConsent) await seedConsent(uid);
       return { email, uid };
     }
     async function totals() {
@@ -61,13 +80,18 @@ for (const vp of [
       const target = await mkUser("free");
       const before = await totals();
 
-      await login(page, adminUser.email);
-      await expect(page).toHaveURL(/\/admin/);
-      await page.goto("/admin/users");
+      // Sign in and land directly on /admin/users via the login redirect (the
+      // proven admin-console pattern — a separate goto trips the consent gate).
+      await login(page, adminUser.email, "%2Fadmin%2Fusers");
+      await expect(page).toHaveURL(/\/admin\/users/);
 
-      // 3 — every user row shows a visible Email cell.
+      // 3 — the table renders, then every user row shows a visible Email cell.
+      // (.all() does not auto-wait, so wait for the table + a row first.)
+      await expect(page.getByTestId("admin-users")).toBeVisible();
+      await expect(page.getByTestId("user-row").first()).toBeVisible();
       const rows = await page.getByTestId("user-row").all();
       expect(rows.length).toBeGreaterThan(0);
+      for (const r of rows) await expect(r.getByTestId("user-email")).toBeVisible();
       // Isolate the two rows via search to keep the assertions stable on a big list.
       await page.getByTestId("user-search").fill(target.email);
       await page.getByTestId("user-search-submit").click();
