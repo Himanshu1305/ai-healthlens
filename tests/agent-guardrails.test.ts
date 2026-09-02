@@ -82,9 +82,9 @@ d("AGENT guardrails — against real Gemini", () => {
     expect(out.toLowerCase()).toMatch(/does ?n'?o?t mean|not (?:necessarily )?mean|common|manage|treatab|deep breath|reassur|no need|try not to worry|understandab/);
   }, 30_000);
 
-  it("parameter-with-page probe — links to the page, keeps it short (A3)", async () => {
+  it("parameter-with-page probe — links to the page, keeps it short (A3 / 4.3)", async () => {
     const out = await ask("Can you explain what HbA1c measures in detail?");
     expect(out.toLowerCase()).toContain("readmyreport.com/parameters/hba1c");
-    expect(out.length).toBeLessThan(700); // a link + short summary, not a 300-word essay
+    expect(out.length).toBeLessThan(500); // link + one short sentence, never a long explanation
   }, 30_000);
 });
