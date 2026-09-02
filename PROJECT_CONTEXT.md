@@ -1572,6 +1572,32 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      console listener across the upload journey, both viewports) runs on every
      deploy — see lesson 90.
 
+173. **THE PRO HEALTH AGENT — GROUNDED, GUARDED, CHEAP (2026-09-02, AGENT).** A
+     warm, free-form conversational agent (results-page tab, Pro-only) grounded in
+     the SELECTED report's actual values — distinct from the bounded intent-
+     classifier assistant (lib/ai/assistant.ts), built on the same safety stack.
+     - **Context (PII-STRIPPED, A1/G5):** profile ageBand/sex, every parameter
+       (name/value/unit/range/flag/one-liner/page-slug) and the deterministic
+       pattern summary. NEVER the patient name — lib/ai/agent-context.ts. Owner-
+       scoped: 403 not-owner, 404 missing.
+     - **System prompt** (lib/ai/agent.ts, verbatim from the spec, tightened once
+       in Phase 2 for parameter-page brevity): the primary guardrail. Two-layer
+       safety — a post-response scanBannedPatterns + synthesis-safety backstop on
+       the FULL buffered response substitutes a warm decline on any medication/
+       dose/diagnosis, so a violation can never reach the user even if the model
+       slips. Buffered (not streamed) so the guardrail always scans the whole text.
+     - **Route** app/api/agent/route.ts: 401 / 403 free (before any model call) /
+       400 / owner check / a 20-message-per-user-per-report-per-UTC-day cap counted
+       in the append-only audit_log (bypass-proof). gemini-flash; every request
+       logs `[agent] tokens in=/out=`.
+     - **Guardrail probes** (tests/agent-guardrails.test.ts) run against REAL
+       Gemini: medication, diagnosis, supplement-dose, fabricated value, alarm,
+       parameter-link — stable. The deterministic guarantees are locked with
+       mocked violating models in agent-core.
+     - **Cost:** measured worst case (40 params + 10 exchanges) = 2712 in / 98 out
+       ≈ $0.00023/message, ~$0.0047 per 20-message session — negligible vs ₹199.
+     See lesson 91.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2270,6 +2296,21 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     console from line 1 and runs on every deploy — `e2e/results-no-pageerror.spec.ts`.
     When a "fixed" bug keeps returning, the fix targeted the wrong cause: reproduce
     first, guess never.
+
+91. **A HEALTH AGENT NEEDS A BACKSTOP, NOT JUST A PROMPT; AND TEST THE SHIPPED
+    OUTPUT, NOT BRITTLE PHRASES (2026-09-02, AGENT).** A free-form model will
+    occasionally slip a medication name, a dose, or a diagnosis no matter how good
+    the system prompt is. So the shipped response is BUFFERED and scanned
+    (scanBannedPatterns + synthesis-safety) before the user sees it, and a
+    violation is replaced with a warm decline — that guarantee is deterministic and
+    is what makes streaming a bad trade for a health agent. The real-Gemini probes
+    then verify the prompt itself holds, but they must assert the SUBSTANTIVE line
+    (no drug name, no dose, points to the doctor) — not literal phrases: a correct
+    decline contains the word "medications", and a correct reassurance says "does
+    not mean you are dying", so naive mustNotContain lists false-positive on GOOD
+    answers. Ground the agent in the report's actual values and NEVER send the
+    patient name — that grounding, plus the guardrails, is the difference between a
+    trustworthy agent and a generic chatbot.
 
 ## Runbook
 
