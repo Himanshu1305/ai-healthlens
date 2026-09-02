@@ -61,7 +61,7 @@ export function AdminDeleteControl({
             checked={ack}
             onChange={(e) => setAck(e.target.checked)}
             data-testid="delete-ack"
-            className="mt-0.5 size-4 shrink-0"
+            className="size-4 shrink-0 translate-y-0.5"
           />
           <span>
             This user has an active Razorpay subscription. Deleting their account

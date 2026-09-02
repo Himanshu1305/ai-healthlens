@@ -17,6 +17,8 @@ import {
   isFoundingWindowOpen,
   LIFETIME_AMOUNTS,
   FOUNDING_WINDOW_ENDS,
+  FOUNDING_PLAN_IDS,
+  STANDARD_PLAN_IDS,
 } from "@/lib/payments/plans";
 
 const REPO = join(__dirname, "..");
@@ -25,15 +27,11 @@ const REPO = join(__dirname, "..");
 const BEFORE = new Date("2026-08-27T12:00:00+05:30");
 const AFTER = new Date("2026-10-15T12:00:00+05:30");
 
-// The eight test plan IDs from the pricing table.
-const FOUNDING = {
-  INR: { monthly: "plan_TUlfXxIMzp1yXh", annual: "plan_TUloJRgnaZ7ELi" },
-  USD: { monthly: "plan_TUlgtiUJtO7DpQ", annual: "plan_TUliVhl5QSyEDI" },
-};
-const STANDARD = {
-  INR: { monthly: "plan_TUlQ9b4VuIU5Ug", annual: "plan_TUlcIlxaF56VUI" },
-  USD: { monthly: "plan_TUlRIKsbcGNZst", annual: "plan_TUlSRw8gb7d7j3" },
-};
+// The expected plan IDs come from plans.ts itself — the single source of truth
+// (C7) — so the test can never drift out of sync with the live IDs again.
+const FOUNDING = FOUNDING_PLAN_IDS;
+const STANDARD = STANDARD_PLAN_IDS;
+// Two decommissioned test-mode plans that must appear nowhere in product code.
 const IGNORED = ["plan_TUlQhK75MuYVWn", "plan_TUljjtIj6NxVER"];
 
 /** Recursively collect source files under the given dirs. */

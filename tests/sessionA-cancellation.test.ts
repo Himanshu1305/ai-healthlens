@@ -12,7 +12,7 @@ import {
   type ProfileBilling,
 } from "@/lib/payments/cancellation";
 import { planDowngradeSweep } from "@/lib/plans/downgrade";
-import { planIdFor } from "@/lib/payments/plans";
+import { planIdFor, FOUNDING_PLAN_IDS, STANDARD_PLAN_IDS } from "@/lib/payments/plans";
 import {
   hasFixtureDb,
   serviceClient,
@@ -95,8 +95,9 @@ describe("phase8 cancellation — edge", () => {
   it("a user who cancels and resubscribes after 30 Sep gets standard pricing", () => {
     const afterCutoff = new Date("2026-10-05T12:00:00+05:30");
     // The founding plan is NOT reused after the window — resubscribe picks standard.
-    expect(planIdFor("INR", "monthly", afterCutoff)).toBe("plan_TUlQ9b4VuIU5Ug"); // standard ₹299
-    expect(planIdFor("INR", "monthly", afterCutoff)).not.toBe("plan_TUlfXxIMzp1yXh"); // not founding ₹199
+    // IDs come from plans.ts (C7), so this never drifts from the live values.
+    expect(planIdFor("INR", "monthly", afterCutoff)).toBe(STANDARD_PLAN_IDS.INR.monthly);
+    expect(planIdFor("INR", "monthly", afterCutoff)).not.toBe(FOUNDING_PLAN_IDS.INR.monthly);
   });
 });
 

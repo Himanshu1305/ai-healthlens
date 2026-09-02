@@ -33,13 +33,15 @@ export const FOUNDING_WINDOW_ENDS = "2026-09-30T23:59:59+05:30";
 const FOUNDING_WINDOW_END_MS = Date.parse(FOUNDING_WINDOW_ENDS);
 
 /** Founding plan IDs (test mode). Used on or before 30 Sep 2026 IST. */
-const FOUNDING_PLAN_IDS: Record<PayCurrency, Record<BillingCycle, string>> = {
+// Exported so tests assert against the single source of truth instead of
+// re-hardcoding IDs that could drift out of sync again (CLEANUP C7).
+export const FOUNDING_PLAN_IDS: Record<PayCurrency, Record<BillingCycle, string>> = {
   INR: { monthly: "plan_TX3i2btTQXMW15", annual: "plan_TX3iyx930gGzol" },
   USD: { monthly: "plan_TX3k17GWy1oE0Q", annual: "plan_TX3lG3BC2NMWyY" },
 };
 
 /** Standard plan IDs (test mode). Used from 1 Oct 2026 IST. */
-const STANDARD_PLAN_IDS: Record<PayCurrency, Record<BillingCycle, string>> = {
+export const STANDARD_PLAN_IDS: Record<PayCurrency, Record<BillingCycle, string>> = {
   INR: { monthly: "plan_TUkaosL2L34XFT", annual: "plan_TX3o1kmxtvVPLf" },
   USD: { monthly: "plan_TX3p09b2GbVABG", annual: "plan_TX3uerna04UgzL" },
 };
