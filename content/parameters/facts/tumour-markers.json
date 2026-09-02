@@ -17,7 +17,7 @@
     "answerLede": "A raised PSA is common and usually has a harmless cause. A doctor reads it with your history, an examination and other tests — never on its own.",
     "purpose": "Doctors use PSA to keep an eye on the prostate, the small gland below a man's bladder. Many ordinary things nudge the number up, so it is read in context and its trend over time matters more than one reading [AUA, 2023].",
     "cannotTellYou": "PSA is not a test for cancer. It measures a prostate protein, and many things other than cancer raise it. A high PSA does not mean cancer is present, and a normal PSA does not rule it out. Your doctor uses it alongside other information [AUA, 2023].",
-    "whatItIs": "PSA is a protein produced by cells of the prostate. A small amount normally passes into the bloodstream, and several prostate conditions can increase how much appears.",
+    "whatItIs": "PSA is a protein produced by cells of the prostate. A small amount normally passes into the bloodstream, and several prostate conditions can increase how much appears. You may see it grouped with the so-called cancer markers — people also call these tumour markers, and the two names mean the same thing.",
     "whyTested": "You may have this test to look into urinary symptoms, or as part of a shared decision about prostate health. It is read with an examination and your history.",
     "benignCauses": [
       {
@@ -156,7 +156,7 @@
     "answerLede": "Free PSA is rarely read on its own. It is compared with your total PSA as a ratio, which helps a doctor decide whether more prostate tests are needed.",
     "purpose": "Free PSA looks at the portion of the prostate protein that is not bound to other proteins. Paired with total PSA it gives a ratio that can help a doctor judge, in the borderline range, whether to look further [AUA, 2023].",
     "cannotTellYou": "Free PSA on its own tells you very little, and it is never a test for cancer. Its value is only in the ratio to total PSA, which a doctor reads with everything else. A number here does not confirm or rule out anything by itself [AUA, 2023].",
-    "whatItIs": "Free PSA is the fraction of prostate-specific antigen circulating without being attached to blood proteins. Laboratories measure it so it can be compared against the total amount.",
+    "whatItIs": "Free PSA is the fraction of prostate-specific antigen circulating without being attached to blood proteins. Laboratories measure it so it can be compared against the total amount. It belongs to the group of blood tests often labelled cancer markers, or tumour markers as they are equally known.",
     "whyTested": "You may have this measured when a total PSA sits in a borderline band. It feeds the free-to-total ratio, which supports a decision about further prostate tests.",
     "benignCauses": [
       {
@@ -270,7 +270,7 @@
     "answerLede": "The free-to-total PSA ratio helps a doctor decide whether a further prostate test is worth doing when total PSA sits in a grey zone. A higher percentage is more reassuring.",
     "purpose": "This ratio sets the unbound prostate protein against the total. In the borderline PSA band it adds information that can steer a doctor towards or away from a biopsy [AUA, 2023].",
     "cannotTellYou": "The ratio is not a test for cancer and gives no diagnosis by itself. It only shifts the odds a doctor weighs when total PSA is borderline. A reassuring percentage does not rule cancer out, and a low one does not confirm it [AUA, 2023].",
-    "whatItIs": "The figure divides free PSA by total PSA and shows it as a percentage. It is used mainly when the total sits in the four-to-ten range where judgement is hardest.",
+    "whatItIs": "The figure divides free PSA by total PSA and shows it as a percentage. It is used mainly when the total sits in the four-to-ten range where judgement is hardest. Because it refines a prostate reading, it sits among the tests people call cancer markers, also known as tumour markers.",
     "whyTested": "Your doctor may use this percentage to sharpen a borderline PSA result. It supports a shared decision about whether to look further, rather than settling anything alone.",
     "benignCauses": [
       {
@@ -384,7 +384,7 @@
     "answerLede": "Many everyday, harmless conditions raise CA-125, especially before menopause. A doctor never reads it alone, but alongside a scan, your symptoms and your history.",
     "purpose": "CA-125 helps a doctor follow what is happening in the pelvis and abdomen, most often around the ovaries. Because periods, fibroids and other common conditions lift it, it means most when tracked over time and read with a scan [ACOG, 2016].",
     "cannotTellYou": "CA-125 is not a test for ovarian cancer. Many common, non-cancer conditions raise it, particularly before menopause. A high CA-125 does not mean cancer, and a normal one does not rule it out. Your doctor reads it with a scan and your history [ACOG, 2016].",
-    "whatItIs": "CA-125 is a protein shed by cells that line parts of the abdomen, chest and reproductive organs. Laboratories measure the amount that reaches the bloodstream.",
+    "whatItIs": "CA-125 is a protein shed by cells that line parts of the abdomen, chest and reproductive organs. Laboratories measure the amount that reaches the bloodstream. It is one of the proteins commonly described as a cancer marker — the same tests are also called tumour markers.",
     "whyTested": "You may have this test to help look into pelvic symptoms or a finding on a scan. In some situations a doctor uses it to follow a known condition over time.",
     "benignCauses": [
       {
@@ -531,7 +531,7 @@
     "answerLede": "A raised CEA is common and rarely means cancer — smoking alone can lift it. The number is weighed beside an examination, and its trend over time matters most.",
     "purpose": "Doctors mainly use CEA to follow a bowel cancer that is already known about. They watch whether it settles after treatment and stays low. It is not a way to find cancer in someone without symptoms [ASCO, 2006].",
     "cannotTellYou": "CEA is not a screening test for cancer. Everyday things — smoking most of all — raise it, and a normal result does not rule cancer out. Your doctor reads it alongside your history, an examination and other tests [NACB, 2010].",
-    "whatItIs": "CEA, or carcinoembryonic antigen, is a protein present in a developing baby and in small amounts in adults. Conditions of the gut, liver and lungs can raise it.",
+    "whatItIs": "CEA, or carcinoembryonic antigen, is a protein present in a developing baby and in small amounts in adults. Conditions of the gut, liver and lungs can raise it. CEA is sometimes called a cancer marker or tumour marker; the terms are used interchangeably.",
     "whyTested": "You may have this test to follow a known bowel condition, or as one piece of a wider assessment. It is read alongside your symptoms and other results.",
     "benignCauses": [
       {
@@ -680,7 +680,7 @@
     "answerLede": "A raised CA 19-9 often comes from a bile blockage rather than cancer, and some people never make it at all. A specialist reads it beside a scan.",
     "purpose": "The value of CA 19-9 lies in its trend. A specialist watches whether it falls and stays low while managing a known pancreas or bile-duct problem. Blocked bile alone lifts it, so it is paired with a scan [ASCO, 2006].",
     "cannotTellYou": "CA 19-9 is not a screening test for cancer. Blocked bile and inflammation raise it, about one person in ten cannot make it at all, and a normal result does not rule cancer out. A doctor reads it with imaging and your history [NACB, 2010].",
-    "whatItIs": "CA 19-9 is a carbohydrate marker carried on proteins from the pancreas and bile ducts. When bile cannot drain, or these organs are inflamed, more appears in the blood.",
+    "whatItIs": "CA 19-9 is a carbohydrate marker carried on proteins from the pancreas and bile ducts. When bile cannot drain, or these organs are inflamed, more appears in the blood. You will often see it listed as a cancer marker, which is simply another name for a tumour marker.",
     "whyTested": "You may have this test to keep an eye on an already-identified pancreas or bile problem, or within a specialist's assessment. It is read with a scan.",
     "benignCauses": [
       {
@@ -820,7 +820,7 @@
     "answerLede": "A raised AFP in an adult is often from a stressed or healing liver, or from pregnancy, not cancer. A doctor reads it beside a liver scan.",
     "purpose": "The value of AFP lies in watching a liver that already carries long-term disease. It also tracks a germ-cell or liver tumour across readings. A healing liver lifts it too, so it is read beside a scan [AASLD, 2023].",
     "cannotTellYou": "AFP is not a stand-alone test for cancer. Pregnancy and a healing or inflamed liver raise it, and a normal result does not rule cancer out. A doctor reads it with a liver scan and your history [AASLD, 2023].",
-    "whatItIs": "AFP, or alpha-fetoprotein, is made in large amounts by a baby's liver and in small amounts by adults. A liver under strain can raise it.",
+    "whatItIs": "AFP, or alpha-fetoprotein, is made in large amounts by a baby's liver and in small amounts by adults. A liver under strain can raise it. It is counted among the cancer markers, the everyday name for what clinicians call tumour markers.",
     "whyTested": "You may have this test to keep watch on long-term liver disease, or to follow a known germ-cell problem. It is read with imaging and your history.",
     "benignCauses": [
       {
@@ -949,7 +949,7 @@
     "answerLede": "HE4 is usually read together with CA-125 when a specialist is assessing an ovarian concern. Reduced kidney clearance and age can lift it, so it is weighed in context.",
     "purpose": "A gynaecology specialist uses HE4 alongside CA-125 to help judge a pelvic mass and to track an ovarian problem already found. It is less affected by endometriosis than CA-125 [SGO, 2020].",
     "cannotTellYou": "HE4 is not a stand-alone test for cancer. Reduced kidney clearance, age and some benign conditions raise it, and a normal result does not rule cancer out. A specialist reads it with CA-125 and imaging [SGO, 2020].",
-    "whatItIs": "HE4 (human epididymis protein 4) is a small protein made by several tissues and removed by the kidneys. When kidney clearance falls, or certain conditions are present, more appears in the blood.",
+    "whatItIs": "HE4 (human epididymis protein 4) is a small protein made by several tissues and removed by the kidneys. When kidney clearance falls, or certain conditions are present, more appears in the blood. Like similar tests, it is often called a cancer marker, or tumour marker — both terms describe the same kind of blood test.",
     "whyTested": "You may have this test as a specialist assesses a pelvic mass, or follows a known ovarian condition. It is read with CA-125 and a scan.",
     "benignCauses": [
       {
@@ -1068,7 +1068,7 @@
     "answerLede": "A raised CA 15-3 often has a benign cause such as a liver or breast condition. It is used mainly to follow a known breast cancer, not to find one.",
     "purpose": "A specialist uses CA 15-3 mostly to watch a breast cancer that has already spread, seeing whether it settles with treatment. It is not used to screen and its trend matters most [ASCO, 2007].",
     "cannotTellYou": "CA 15-3 is not a screening test for breast cancer. Benign breast and liver conditions raise it, and a normal result does not rule cancer out. Your doctor reads it with an examination and imaging [ASCO, 2007].",
-    "whatItIs": "CA 15-3 is a fragment of a protein carried on the surface of many cells, including breast cells. Several conditions of the breast and liver can shed more of it into the blood.",
+    "whatItIs": "CA 15-3 is a fragment of a protein carried on the surface of many cells, including breast cells. Several conditions of the breast and liver can shed more of it into the blood. It is one of the blood tests people know as cancer markers, also called tumour markers.",
     "whyTested": "You may have this test to keep track of a breast cancer already found, within a specialist's assessment. It is read with an examination and a scan.",
     "benignCauses": [
       {
@@ -1192,7 +1192,7 @@
     "answerLede": "CA 27-29 behaves much like its sister test and helps monitor a known breast cancer. A raised value often has a benign cause, so it is read in context.",
     "purpose": "A specialist uses CA 27-29 chiefly to judge whether treatment is helping a breast cancer that has already spread. Like CA 15-3, it is not a screening test and its trend matters most [ASCO, 2007].",
     "cannotTellYou": "CA 27-29 is not a screening test for breast cancer. Benign breast, liver and kidney conditions raise it, and a normal result does not rule cancer out. Your doctor reads it with an examination and imaging [ASCO, 2007].",
-    "whatItIs": "CA 27-29 detects the same MUC1 surface protein as CA 15-3, using a different antibody. Several benign conditions of the breast, liver and kidney can raise it.",
+    "whatItIs": "CA 27-29 detects the same MUC1 surface protein as CA 15-3, using a different antibody. Several benign conditions of the breast, liver and kidney can raise it. This too is described as a cancer marker, a label used interchangeably with tumour marker.",
     "whyTested": "You may have this test to follow an already-found breast cancer, within a specialist's assessment. It is read with an examination and a scan.",
     "benignCauses": [
       {
@@ -1315,7 +1315,7 @@
     "answerLede": "Thyroglobulin is used mainly to monitor a thyroid cancer after the gland has been treated. Healthy thyroid tissue also makes it, so a specialist reads it in context.",
     "purpose": "After surgery and radioiodine for a thyroid cancer, a specialist tracks thyroglobulin, which should stay very low once no thyroid tissue remains. A rise is checked against antibody levels and a scan [ATA, 2015].",
     "cannotTellYou": "Thyroglobulin is not a screening test for cancer. Healthy thyroid tissue and inflammation raise it, and antibodies in the blood can make the result unreliable. A specialist reads it in full context [ATA, 2015].",
-    "whatItIs": "Thyroglobulin is a protein produced only by thyroid cells, both healthy and cancerous. After the thyroid is removed for cancer, little should remain to make it.",
+    "whatItIs": "Thyroglobulin is a protein produced only by thyroid cells, both healthy and cancerous. After the thyroid is removed for cancer, little should remain to make it. It is used as a cancer marker after thyroid cancer treatment — such tests are also called tumour markers.",
     "whyTested": "You may have this test to follow a treated thyroid cancer over time. It is read with thyroglobulin antibodies and, where needed, a scan.",
     "benignCauses": [
       {
@@ -1421,7 +1421,7 @@
     "answerLede": "A mildly raised calcitonin usually comes from kidney disease or certain medicines, not cancer. A specialist reads it with your history and repeats it when needed.",
     "purpose": "Doctors measure calcitonin to look into an uncommon thyroid cancer and to follow it once known. Everyday causes such as reduced kidney function raise it, so a mild rise is repeated and checked [ATA, 2015].",
     "cannotTellYou": "Calcitonin is not a routine cancer screen. Kidney disease, some acid-reducing medicines and smoking raise it, and a normal result is reassuring but read in context. A specialist interprets it [ATA, 2015].",
-    "whatItIs": "Calcitonin is a hormone made by the C-cells of the thyroid. Several ordinary conditions, and one uncommon thyroid cancer, can raise how much appears in the blood.",
+    "whatItIs": "Calcitonin is a hormone made by the C-cells of the thyroid. Several ordinary conditions, and one uncommon thyroid cancer, can raise how much appears in the blood. It can serve as a cancer marker for one uncommon thyroid cancer; cancer marker and tumour marker mean the same thing.",
     "whyTested": "You may have this test to look into a thyroid lump or a family history, or to follow a known medullary thyroid cancer. It is read with your history.",
     "benignCauses": [
       {
