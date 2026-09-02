@@ -23,11 +23,19 @@ async function signIn(page: Page, email: string) {
 test.describe("Phase 10 deletion journey", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
   let admin: SupabaseClient;
+  // CLEANUP 1.3 — a safety net so a UI self-deletion that does not fully complete
+  // can never leak the created auth account into production (which is how the
+  // fixes4-del-* accounts leaked). Deleting an already-gone user is a no-op.
+  let createdUid: string | null = null;
 
   test.beforeAll(async () => {
     admin = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
       auth: { autoRefreshToken: false, persistSession: false },
     });
+  });
+
+  test.afterAll(async () => {
+    if (createdUid) await admin.auth.admin.deleteUser(createdUid).catch(() => {});
   });
 
   test("account deletion cascades personal data; invoices + payments are retained", async ({ page }) => {
@@ -41,6 +49,7 @@ test.describe("Phase 10 deletion journey", () => {
     const { data: created, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     if (error) throw error;
     const uid = created.user!.id;
+    createdUid = uid; // tracked for the afterAll safety net (1.3)
 
     const member = crypto.randomUUID();
     await admin.from("family_members").insert({ id: member, owner_id: uid, label: "Asha" });
