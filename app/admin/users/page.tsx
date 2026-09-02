@@ -12,6 +12,7 @@ import {
   type UserSortKey,
 } from "@/lib/admin/users";
 import { AdminPlanControl } from "@/components/AdminPlanControl";
+import { AdminDeleteControl } from "@/components/AdminDeleteControl";
 
 /**
  * app/admin/users/page.tsx — operational user records (finding G, admin-only).
@@ -176,12 +177,20 @@ export default async function AdminUsersPage({
                   <td className="px-3 py-2 tabular-nums text-ink/80">{u.reportCount}</td>
                   <td className="px-3 py-2 text-ink/80">{u.subscriptionStatus}</td>
                   <td className="px-3 py-2">
-                    <AdminPlanControl
-                      userId={u.id}
-                      canGrant={u.canGrant}
-                      canRevoke={u.canRevoke}
-                      subscriptionManaged={u.isSubscriptionManaged}
-                    />
+                    <div className="flex flex-col gap-2">
+                      <AdminPlanControl
+                        userId={u.id}
+                        canGrant={u.canGrant}
+                        canRevoke={u.canRevoke}
+                        subscriptionManaged={u.isSubscriptionManaged}
+                      />
+                      <AdminDeleteControl
+                        userId={u.id}
+                        email={u.email}
+                        isSelf={u.id === user!.id}
+                        subscriptionManaged={u.isSubscriptionManaged}
+                      />
+                    </div>
                   </td>
                 </tr>
               ))

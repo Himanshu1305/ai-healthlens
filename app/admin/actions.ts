@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { targetPlanFor, type ManualPlanChange } from "@/lib/admin/users";
+import { adminDeleteUser } from "@/lib/admin/delete";
 
 /** Assert the caller is an admin; returns their id (for audit). Redirects otherwise. */
 async function requireAdminUser(next = "%2Fadmin"): Promise<{ id: string }> {
@@ -77,6 +78,26 @@ export async function setUserPlanAction(formData: FormData): Promise<void> {
     target_id: targetUserId,
     metadata: { from: currentPlan, to: target, manual: true },
   });
+  revalidatePath("/admin/users");
+}
+
+/**
+ * Delete a user from the admin console (CLEANUP Task 2). Admin-only (the gate);
+ * requires confirmation; runs the same cascade as self-deletion and writes an
+ * audit_log entry. The admin can never delete themselves (enforced in
+ * adminDeleteUser, C3). Invoices + payments survive by design (SET NULL).
+ */
+export async function deleteUserAction(formData: FormData): Promise<void> {
+  const admin = await requireAdminUser("%2Fadmin%2Fusers");
+  const targetUserId = String(formData.get("userId") ?? "");
+  const targetEmail = String(formData.get("email") ?? "");
+  const confirmed = formData.get("confirm") === "true";
+  if (!targetUserId || !confirmed) {
+    revalidatePath("/admin/users");
+    return;
+  }
+  const service = createServiceClient();
+  await adminDeleteUser(service, { adminId: admin.id, targetUserId, targetEmail });
   revalidatePath("/admin/users");
 }
 
