@@ -38,6 +38,7 @@ export function render(d: ProWelcomeData): { subject: string; html: string } {
     <table role="presentation" style="border-collapse:collapse;margin:0 0 8px;">
       <tr><td style="padding:4px 0;vertical-align:top;">🧠 <strong>A reading of your whole report</strong> — what the results say together, not one at a time</td></tr>
       <tr><td style="padding:4px 0;vertical-align:top;">💬 <strong>Questions worth a doctor's time</strong> — drawn from how your results relate</td></tr>
+      <tr><td style="padding:4px 0;vertical-align:top;">🤖 <strong>Your personal health agent</strong> — ask about diet and lifestyle, grounded in your actual results</td></tr>
       <tr><td style="padding:4px 0;vertical-align:top;">📄 <strong>A sheet for your appointment</strong> — print it or show it on your phone</td></tr>
       <tr><td style="padding:4px 0;vertical-align:top;">📈 <strong>Unlimited reports</strong> — track as long as you need</td></tr>
       <tr><td style="padding:4px 0;vertical-align:top;">👨‍👩‍👧 <strong>Family profiles</strong> — up to 4 people</td></tr>

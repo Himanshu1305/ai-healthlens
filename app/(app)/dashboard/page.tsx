@@ -344,6 +344,18 @@ export default async function DashboardPage({
         >
           {t("annualReviewLink")}
         </Link>
+        {/* AGENT 6.2 — an entry point to the health agent on the most recent
+            report's results page (the agent tab is first; free users see the
+            upsell there, never a broken state). */}
+        {reports.length > 0 && (
+          <Link
+            href={`/results/${reports[0].id}`}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-md border border-brand/40 bg-brand/5 px-4 py-2 text-sm font-medium text-brand hover:bg-brand/10"
+            data-testid="ask-agent-link"
+          >
+            {t("askAgentLink")}
+          </Link>
+        )}
         {family.total > 0 && (
           <span className="text-sm text-muted" data-testid="family-completeness">
             {family.label}
