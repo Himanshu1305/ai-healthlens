@@ -30,6 +30,7 @@ describe("phase 7 — sitemap", () => {
       1 + // glossary (Synthesis session)
       1 + // compare (Synthesis session)
       1 + // meera (OVERNIGHT Phase 2)
+      1 + // why-readmyreport (OVERNIGHT Phase 8)
       2 + // pricing, security
       1 + // analyze (Day 8)
       1 + // upload

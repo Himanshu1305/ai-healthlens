@@ -45,6 +45,9 @@ export function render(d: ProWelcomeData): { subject: string; html: string } {
       <tr><td style="padding:4px 0;vertical-align:top;">🔔 <strong>Retest reminders</strong> — a gentle nudge when one's due</td></tr>
     </table>
     ${invoiceLine}
+    <p style="margin:16px 0;">
+      <a href="${d.appUrl}/why-readmyreport" style="color:#1F6B4A;">See why ReadMyReport is safer than a chatbot for lab results →</a>
+    </p>
     <p style="margin:16px 0;">If anything ever needs sorting, just reply to this email or write to hello@readmyreport.com — a real person will read it.</p>
     <p style="margin:24px 0;">${ctaButton("Open ReadMyReport →", `${d.appUrl}/dashboard`)}</p>
   `;

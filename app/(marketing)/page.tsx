@@ -145,6 +145,9 @@ export default async function LandingPage() {
           <Link href="/privacy-first" className="text-brand hover:underline">
             {t("secStripPrivacy")} →
           </Link>
+          <Link href="/why-readmyreport" data-testid="why-link" className="text-brand hover:underline">
+            {t("secStripWhy")} →
+          </Link>
         </p>
       </section>
 

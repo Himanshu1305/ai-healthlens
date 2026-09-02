@@ -107,10 +107,43 @@ for (const vp of [
       await expect(page).toHaveURL(/\/compare/);
       await expect(page.getByTestId("compare-table")).toBeVisible();
 
+      // 7 — the /why-readmyreport page links to Google's API terms with a real href.
+      await page.goto("/why-readmyreport");
+      const terms = page.getByTestId("gemini-terms-link");
+      await expect(terms).toBeVisible();
+      await expect(terms).toHaveAttribute("href", /^https:\/\/ai\.google\.dev\/gemini-api\/terms/);
+
       // 8 — reload /privacy-first still renders.
       await page.goto("/privacy-first");
       await page.reload();
       await expect(page.locator("h1")).toBeVisible();
+
+      expect(pageErrors, pageErrors.join("\n")).toEqual([]);
+      expect(consoleErrors.filter((e) => !/favicon|manifest/i.test(e)), consoleErrors.join("\n")).toEqual([]);
+    });
+
+    test("Part 3b — /why-readmyreport names ChatGPT + Gemini; no 390px scroll", async ({ page }) => {
+      const pageErrors: string[] = [];
+      const consoleErrors: string[] = [];
+      page.on("pageerror", (e) => pageErrors.push(e.message));
+      page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
+      await page.setViewportSize({ width: vp.width, height: vp.height });
+
+      // 19 — navigate to /why-readmyreport by clicking from the homepage.
+      await page.goto("/");
+      await page.getByTestId("why-link").click();
+      await expect(page).toHaveURL(/\/why-readmyreport/);
+
+      // 20 — ChatGPT and Gemini are both visible on the page.
+      await expect(page.getByText("ChatGPT", { exact: false }).first()).toBeVisible();
+      await expect(page.getByText("Gemini", { exact: false }).first()).toBeVisible();
+
+      // 21 — the comparison renders at 390px without horizontal page scroll.
+      if (isMobile) {
+        const noScroll = await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1);
+        expect(noScroll).toBe(true);
+        await expect(page.getByTestId("why-cards")).toBeVisible();
+      }
 
       expect(pageErrors, pageErrors.join("\n")).toEqual([]);
       expect(consoleErrors.filter((e) => !/favicon|manifest/i.test(e)), consoleErrors.join("\n")).toEqual([]);

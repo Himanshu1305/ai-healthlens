@@ -205,6 +205,7 @@ export default async function PrivacyFirstPage() {
       <nav className="mt-12 flex flex-wrap gap-x-4 gap-y-2 text-sm" data-testid="privacy-links" aria-label="Related">
         <Link href="/how-it-works" className="text-brand hover:underline">How it works</Link>
         <Link href="/security" className="text-brand hover:underline">Security</Link>
+        <Link href="/why-readmyreport" className="text-brand hover:underline">Why not a chatbot?</Link>
         <Link href="/parameters" className="text-brand hover:underline">Lab parameters</Link>
         <Link href="/pregnancy" className="text-brand hover:underline">Pregnancy tests</Link>
       </nav>
