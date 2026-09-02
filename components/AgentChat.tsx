@@ -89,9 +89,9 @@ export function AgentChat({
   if (reports.length === 0) {
     return (
       <div className="rounded-xl border border-hairline bg-surface p-6 text-center" data-testid="agent-empty">
-        <Sparkles className="mx-auto size-6 text-brand" aria-hidden />
-        <h3 className="mt-3 font-serif text-lg font-semibold text-ink">No reports to discuss yet</h3>
-        <p className="mt-1 text-sm text-muted">
+        <Sparkles className="mx-auto mb-3 size-6 text-brand" aria-hidden />
+        <h3 className="mb-1 font-serif text-lg font-semibold text-ink">No reports to discuss yet</h3>
+        <p className="text-sm text-muted">
           Upload a lab report and I can help you understand your results and prepare questions for your doctor.
         </p>
       </div>
@@ -121,7 +121,7 @@ export function AgentChat({
       <div
         ref={scrollRef}
         data-testid="agent-messages"
-        className="min-h-64 max-h-[28rem] space-y-3 overflow-y-auto rounded-xl border border-hairline bg-paper p-4"
+        className="mb-2 min-h-64 max-h-[28rem] space-y-3 overflow-y-auto rounded-xl border border-hairline bg-paper p-4"
       >
         {messages.map((m, i) => (
           <div key={i} className={m.role === "user" ? "flex justify-end" : "flex justify-start"}>
@@ -144,7 +144,7 @@ export function AgentChat({
       </div>
 
       {/* Disclaimer (persistent, not dismissible) + counter */}
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted" data-testid="agent-disclaimer">
           I can help with diet and lifestyle questions. For medical advice, please consult your doctor.
         </p>
@@ -155,7 +155,7 @@ export function AgentChat({
 
       {/* Input */}
       <form
-        className="mt-3 flex items-end gap-2"
+        className="flex items-end gap-2"
         onSubmit={(e) => {
           e.preventDefault();
           void send();
