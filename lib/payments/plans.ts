@@ -34,14 +34,14 @@ const FOUNDING_WINDOW_END_MS = Date.parse(FOUNDING_WINDOW_ENDS);
 
 /** Founding plan IDs (test mode). Used on or before 30 Sep 2026 IST. */
 const FOUNDING_PLAN_IDS: Record<PayCurrency, Record<BillingCycle, string>> = {
-  INR: { monthly: "plan_TUlfXxIMzp1yXh", annual: "plan_TUloJRgnaZ7ELi" },
-  USD: { monthly: "plan_TUlgtiUJtO7DpQ", annual: "plan_TUliVhl5QSyEDI" },
+  INR: { monthly: "plan_TX3i2btTQXMW15", annual: "plan_TX3iyx930gGzol" },
+  USD: { monthly: "plan_TX3k17GWy1oE0Q", annual: "plan_TX3lG3BC2NMWyY" },
 };
 
 /** Standard plan IDs (test mode). Used from 1 Oct 2026 IST. */
 const STANDARD_PLAN_IDS: Record<PayCurrency, Record<BillingCycle, string>> = {
-  INR: { monthly: "plan_TUlQ9b4VuIU5Ug", annual: "plan_TUlcIlxaF56VUI" },
-  USD: { monthly: "plan_TUlRIKsbcGNZst", annual: "plan_TUlSRw8gb7d7j3" },
+  INR: { monthly: "plan_TUkaosL2L34XFT", annual: "plan_TX3o1kmxtvVPLf" },
+  USD: { monthly: "plan_TX3p09b2GbVABG", annual: "plan_TX3uerna04UgzL" },
 };
 
 /**
