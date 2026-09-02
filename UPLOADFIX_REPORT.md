@@ -61,4 +61,47 @@ The boundaries wrap the **completed results** sections. The throw is on the
 — outside all of those boundaries. Fixing the completed-page render could never
 catch it.
 
-_(Phases 1–4 appended as they complete.)_
+## PHASE 1 — the fix (both, per 1.2)
+
+- **ROOT** (`next.config.ts`): inline the PUBLIC `NEXT_PUBLIC_SUPABASE_URL` +
+  `NEXT_PUBLIC_SUPABASE_ANON_KEY` at build (preferring the build env, falling back
+  to the known public production values — the anon key is a client-side key by
+  design). **Verified**: building with those vars REMOVED from the environment
+  (reproducing the broken `cf:build`) now bakes the real URL into the client
+  chunks; before, it baked `undefined`.
+- **DEFENSIVE** (`processing.tsx`): the realtime channel is built inside a
+  try/catch and, on any failure, falls back to the polling backstop
+  (`fetch /api/reports/<id>`) with a loud `[processing] realtime unavailable` log.
+  Realtime is never load-bearing — it can never crash the page again, even if the
+  env regressed.
+
+R1 held: a failed report still shows failure; a missing one still 404s; only the
+processing screen's optional realtime changed. `tests/uploadfix-render.test.ts`
+(8) locks both fixes + the safe server render.
+
+## PHASE 2 — the permanent gate
+
+`e2e/results-no-pageerror.spec.ts` — a pageerror + console listener from line 1,
+across the fresh upload, a cold reload, and a navigate-back, both viewports,
+asserting the exact regression signature by name. **Verified**: green against the
+env-less production build where the unfixed build threw. This is the test that
+would have caught all three previous regressions (they were only ever guarded by
+node unit tests, which have the env).
+
+## PHASE 3 — downstream sweep
+
+- **The bug was isolated to ONE surface.** `app/(app)/results/[id]/processing.tsx`
+  is the *only* client-side caller of the browser Supabase client — confirmed by
+  grep across `app/` + `components/`. So the doctor PDF, the comparison page and
+  the annual review never used it and were never affected (and the env fix now
+  covers any future client-side use).
+- **3.1 Doctor PDF**: generated server-side (pdf-lib), downloaded via an API +
+  a client handler — no browser client. Doctor-PDF tests green.
+- **3.2 Comparison / 3.3 Annual review**: no browser client; their render tests
+  green — no pageerror path.
+- **3.4 Mobile density**: unchanged — the fix touches only `processing.tsx` logic
+  and `next.config.ts`; no layout/markup change.
+- Full regression: **2787 passed**, only the 5 documented live-DB baseline
+  failures.
+
+_(Phase 4 appended below.)_
