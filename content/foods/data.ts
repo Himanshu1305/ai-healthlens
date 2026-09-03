@@ -10,9 +10,10 @@
 import type { NutrientHub } from "@/content/foods/types";
 import { validateHub } from "@/lib/foods/validate";
 import { IRON_HUB } from "@/content/foods/iron";
+import { B12_HUB } from "@/content/foods/b12";
 
 // Hubs are registered here as each is authored (Phase 2 iron, 3 B12, 4 D, 5 Ca/Mg).
-export const FOOD_HUBS: NutrientHub[] = [IRON_HUB];
+export const FOOD_HUBS: NutrientHub[] = [IRON_HUB, B12_HUB];
 
 export { validateHub };
 
