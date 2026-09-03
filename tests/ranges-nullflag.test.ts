@@ -21,7 +21,11 @@ describe("Phase 3B — positive: photo path parity", () => {
   const vision = read("supabase/functions/_shared/vision-extract.ts");
   const pipeline = read("supabase/functions/_shared/pipeline.ts");
   it("the photo path uses the SAME parseRange and keeps the verbatim range text", () => {
-    expect(vision).toMatch(/import \{ parseNumeric, parseRange \} from "@\/lib\/pipeline\/extract"/);
+    // The photo path imports the SAME parseRange (+ normalizeUnit) from the shared
+    // extractor — EXTRACTION E4 added normalizeUnit so the vision unit is
+    // canonicalised at this boundary exactly as the PDF path canonicalises it.
+    expect(vision).toMatch(/import \{[^}]*\bparseRange\b[^}]*\} from "@\/lib\/pipeline\/extract"/);
+    expect(vision).toMatch(/import \{[^}]*\bnormalizeUnit\b[^}]*\} from "@\/lib\/pipeline\/extract"/);
     expect(vision).toMatch(/printedRangeText: \(rangeStr \?\? ""\)\.trim\(\) \|\| null/);
   });
   it("visionRowsToCandidates sanitises the unit and carries the range text (parity)", () => {

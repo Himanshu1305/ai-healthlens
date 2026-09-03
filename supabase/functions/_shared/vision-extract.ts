@@ -17,7 +17,8 @@
  * Runs inside the Deno Edge Function AND is unit-tested in Node (vitest). The
  * Gemini call is injectable so tests never touch the live API.
  */
-import { parseNumeric, parseRange } from "@/lib/pipeline/extract";
+import { parseNumeric, parseRange, normalizeUnit } from "@/lib/pipeline/extract";
+import { sanitizeUnit } from "@/lib/results/unit";
 import { callGeminiVision } from "@/lib/ai/providers/gemini";
 
 export interface VisionRow {
@@ -174,10 +175,15 @@ export function parseVisionResponse(text: string): VisionParseResult {
     }
 
     const range = parseRange(rangeStr);
+    // EXTRACTION E4/5.3 — the vision unit goes through the SAME normalisation as the
+    // PDF path: repair the whitespace Gemini can leave in a compound unit
+    // ("Millions/ cumm"), canonicalise the Indian haematology units, and strip any
+    // band label. A unit that parses from a PDF now parses from a photo too.
+    const cleanUnit = unit ? sanitizeUnit(normalizeUnit(unit)) || null : null;
     rows.push({
       rawName: name,
       rawValue: value,
-      unit,
+      unit: cleanUnit,
       printedRangeLow: range.low ?? null,
       printedRangeHigh: range.high ?? null,
       printedRangeText: (rangeStr ?? "").trim() || null,
