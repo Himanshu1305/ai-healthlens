@@ -41,7 +41,13 @@ const BAND_KEYWORDS = [
   "insufficient", "undesirable", "severe", "mild", "risk",
 ];
 
-/** Normalise dashes and non-standard operators so one code path handles them all. */
+/**
+ * Normalise dashes and non-standard operators so one code path handles them all.
+ * Order (EXTRACTION 2.1): strip `>/=`/`</=`, fold en/em-dash to hyphen, THEN space a
+ * digit-flanked hyphen so the unspaced form "1.5-4.0" is identical to "1.5 - 4.0".
+ * A hyphen flanked by TEXT (a name separator like "Glucose - Fasting") is never
+ * touched — only a digit-hyphen-digit run is spaced (F-MODE 3, rule 2.2).
+ */
 function normalizeRangeText(s: string): string {
   return s
     .replace(/\s+to\s+/gi, " - ")
@@ -49,7 +55,8 @@ function normalizeRangeText(s: string): string {
     .replace(/>\s*\/\s*=/g, ">=") // ">/=" → ">="
     .replace(/<\s*\/\s*=/g, "<=") // "</=" → "<="
     .replace(/≥/g, ">=")
-    .replace(/≤/g, "<=");
+    .replace(/≤/g, "<=")
+    .replace(/(\d)\s*-\s*(\d)/g, "$1 - $2"); // "1.5-4.0" → "1.5 - 4.0"
 }
 
 /** Word-boundary index of a (possibly multi-word) keyword; -1 if absent. */
@@ -62,9 +69,10 @@ function wordIndex(hay: string, needle: string): number {
 /** Parse ONE band's bound expression → {low?, high?}. Takes the FIRST bound. */
 function parseBound(text: string): { low?: number; high?: number } {
   const t = text.trim();
-  const lt = /<\s*=?\s*(\d+(?:\.\d+)?)/.exec(t); // < or <=  → upper bound
-  const gt = />\s*=?\s*(\d+(?:\.\d+)?)/.exec(t); // > or >=  → lower bound
-  const rng = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/.exec(t); // N - N → both
+  const lt = /<\s*=?\s*(-?\d+(?:\.\d+)?)/.exec(t); // < or <=  → upper bound
+  const gt = />\s*=?\s*(-?\d+(?:\.\d+)?)/.exec(t); // > or >=  → lower bound
+  // N - N → both. Each bound may be negative (rare but real, e.g. base excess).
+  const rng = /(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)/.exec(t);
   const cands: Array<[number, { low?: number; high?: number }]> = [];
   if (lt) cands.push([lt.index, { high: Number.parseFloat(lt[1]) }]);
   if (gt) cands.push([gt.index, { low: Number.parseFloat(gt[1]) }]);
