@@ -1839,6 +1839,52 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
        consistency), placed in `public/` so their hex literals stay out of
        verify:content's scanned roots.
 
+189. **EXTRACTION ROBUSTNESS — the four universal Indian-lab-report failure modes
+     (2026-09-03, EXTRACTION).** The third extraction-fix session; instead of one
+     lab's format, it hardened the extractor against the patterns every Indian LIS
+     produces. Root cause of the founder's Medplus failures: `unpdf` emits reports in
+     a VERTICAL layout (parameter name, value+unit, and reference range on SEPARATE
+     lines), but `extractFromRawText` required name+value on one line — so it produced
+     ZERO rows. The fix (all in `lib/pipeline/extract.ts`, the single source the Edge
+     Function bundles via `deploy:edge`):
+     - **F-MODE 1 — split unit / vertical layout.** `joinContinuationLines()` joins a
+       unit split across text runs ("Millions/" + "cumm"; guarded so "70 /" + "100"
+       and "Method:" lines are left alone). A new line-grouping assembler
+       (`assembleRawRecords`) reconstructs logical rows from the vertical layout:
+       name line → value+unit line → range line(s); method lines skipped; band lines
+       routed to the range; the range terminated at an interpretation marker. **Band
+       lines are checked BEFORE the self-contained LINE_RE match** so "Moderate:
+       200-239" is range content, never a new "Moderate" parameter. Single-line rows
+       still parse exactly as before.
+     - **F-MODE 2 — Indian units.** `normalizeUnit()` canonicalises the haematology
+       units keyed on the whitespace-stripped, lower-cased form: `mill/cumm` /
+       `million/cumm` → `Millions/cumm`, `lakh/cumm` / `L/cumm` → `Lakhs/cumm`,
+       `cells/cumm`, `K/cumm`. "/cumm" is inherently haematology, so "L/cumm" is
+       unambiguously Lakhs.
+     - **F-MODE 3 — unspaced hyphen.** `normalizeRangeText` spaces a digit-flanked
+       hyphen ("1.5-4.0" → "1.5 - 4.0"); a text-flanked hyphen (a name like "Glucose
+       - Fasting") is untouched. `parseBound` accepts a negative lower bound.
+     - **F-MODE 4 — interpretation tables.** A line matching `interpretation of
+       results` / `result … interpretation` starts a table; everything after it, to
+       the next name, is metadata. `parseRange` ALSO cuts at the marker (so the VISION
+       path is covered when Gemini transcribes the table), and the table's band rows
+       are kept in `printedRangeText` → `ref_text` for display — HbA1c parses 0-5.7,
+       never the "< 5.7 : Normal" band.
+     - **Dedup (E7).** `lib/pipeline/dedupe.ts` prefers the Medplus DETAIL page (a
+       printed-range-TEXT richness tiebreak — the detail carries the full bands /
+       interpretation; the summary is truncated). A same-identity value discrepancy
+       across pages is flagged `value_mismatch` (surfaced for review, never silently
+       picked).
+     - **Vision parity (E4).** `parseVisionResponse` runs the vision unit through the
+       same `sanitizeUnit(normalizeUnit(...))`; range parsing was already shared. Both
+       paths produce identical unit + range (`tests/extraction-vision-parity.test.ts`).
+     Proven by `tests/extraction-{units,ranges,interpretation,dedup,vision-parity,
+     fixtures}.test.ts` — the mandatory fixture suite (7/7) uses the founder's
+     verbatim text. `flagging.ts` UNTOUCHED (E5). E6: HbA1c dual thresholds live in
+     `content/parameters/value-bands.ts` (content layer, untouched — extraction stores
+     the printed range, the content adds clinical context). Deployed: Worker
+     d3aed065, Edge Function process-report **version 13**.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2658,6 +2704,28 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      is removed, so a "header shows X" test passes while asserting the wrong thing —
      scope such assertions to `page.locator("header")` / `("footer")`.
 
+102. **INDIAN LAB REPORTS ARE VERTICAL — THE RAW-TEXT EXTRACTOR MUST ASSEMBLE, NOT
+     LINE-MATCH (2026-09-03, EXTRACTION).** The single biggest extraction lesson:
+     `unpdf` emits Medplus/SRL/Lal-path reports with the parameter NAME, the
+     VALUE+unit, and the reference RANGE on three separate lines (with the unit itself
+     often split again, "Millions/" + "cumm"). A per-line regex that expects
+     "name value unit range" on ONE line yields ZERO rows on the real report — which
+     is why "the ranges are printed but not extracted." REPRODUCE first (E1): running
+     the founder's verbatim text through `extractCandidateRows` showed 0 rows before a
+     single line was changed. The robust fix is a line-GROUPING assembler (name →
+     value → range, method lines skipped, band lines to the range, interpretation
+     terminated) that also handles the single-line layout unchanged. Two ordering
+     traps: (a) check band lines ("Moderate: 200-239") BEFORE the self-contained
+     name+value match, or a band becomes a phantom parameter; (b) put shared fixes
+     (unit canonicalisation, interpretation suppression) inside `parseRange` /
+     `normalizeUnit` so the VISION path inherits them for free (E4) — the vision unit
+     also needs `sanitizeUnit(normalizeUnit(...))` at its boundary. The Edge Function
+     bundles `lib/pipeline/*`, so `deploy:edge` MUST run on any extractor change (the
+     Worker deploy alone does not update the pipeline). The DB-seeded upload journeys
+     don't complete locally (auth/consent+seed — lesson 95); the PARSE is proven in
+     `tests/extraction-fixtures.test.ts` against the verbatim text, exactly as RANGES
+     proved its parser.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -2765,6 +2833,25 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **EXTRACTION session (all Indian lab report formats): BUILT & DEPLOYED
+  (2026-09-03).** Decision 189, lesson 102; full write-up in `EXTRACTION_REPORT.md`.
+  Fixed the four universal failure modes behind the founder's Medplus extraction
+  failures — vertical layout + split unit (F1), Indian haematology units (F2),
+  unspaced hyphen ranges (F3), interpretation tables (F4) — plus prefer-detail dedup
+  (E7) and vision-path parity (E4). All in `lib/pipeline/extract.ts` /`dedupe.ts` /
+  `vision-extract.ts` (single source the Edge Function bundles). Mandatory fixture
+  suite 7/7 (RBC 4.31 Millions/cumm 3.8-4.8 · Platelet 4.73 Lakhs/cumm 1.5-4.0 High ·
+  Glucose 122 mg/dL 70-100 High · HbA1c 6.6 % 0-5.7 · Uric Acid / Cholesterol / Trig
+  regressions intact). Gates: lint · tsc · verify:pii 22/22+canary · verify:content
+  0/0 · verify:seo PASS · verify:rls 7/7 · vitest **3110 passed / 4 live-DB baseline**;
+  `flagging.ts` untouched (E5). Deployed: Worker d3aed065; Edge Function
+  process-report **version 13** (`deploy:edge` — the extractor lives in the bundle);
+  llms.txt restored. Rollback tag `pre-extraction` (revert MUST redeploy the Edge
+  Function). **Local limitation:** the DB-seeded upload journey can't complete in the
+  local Playwright server (auth/consent+seed — lesson 95); the PARSE is proven in the
+  fixture tests. **Founder check:** re-upload the same Medplus report — RBC, Platelet,
+  Fasting Glucose, HbA1c now show their reference ranges.
 
 - **NAV session (Explore, Parameters mega menu, Pricing dropdown, /compare vs
   /pricing, /meera polish): BUILT & DEPLOYED (2026-09-03).** Decision 188, lesson
