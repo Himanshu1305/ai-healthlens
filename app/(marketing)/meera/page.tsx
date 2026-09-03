@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import {
-  Sparkles,
   Salad,
   Activity,
   BookOpen,
@@ -72,10 +71,16 @@ export default async function MeeraPage() {
 
       {/* Hero — tight, no wasted vertical space (N6.1). The Pro callout is the
           SECOND thing after the title so a reader knows Meera is Pro-only before
-          scrolling (N6.2). */}
-      <span className="flex size-11 items-center justify-center rounded-full bg-brand/10 text-brand">
-        <Sparkles className="size-6" aria-hidden />
-      </span>
+          scrolling (N6.2). The illustration is an original SVG (N6, A5). */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/meera-hero.svg"
+        alt={t("heroImageAlt")}
+        data-testid="meera-hero-illustration"
+        width={96}
+        height={96}
+        className="size-24"
+      />
       <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("heroTitle")}
       </h1>
@@ -159,6 +164,18 @@ export default async function MeeraPage() {
           ))}
         </ul>
       </section>
+
+      {/* Bottom illustration — a warm, original SVG of understanding-through-
+          conversation (N6, A5). Full-width; the 16:9 viewBox reflows at 390px. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/meera-conversation.svg"
+        alt={t("bottomImageAlt")}
+        data-testid="meera-bottom-illustration"
+        width={640}
+        height={360}
+        className="mt-12 w-full rounded-xl"
+      />
 
       <MedicalDisclaimer className="mt-10" />
     </div>

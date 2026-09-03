@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-hidden="true">
+  <!-- Original ReadMyReport illustration (NAV Phase 5): an abstract, warm
+       "attentive presence" — a botanical leaf form reasoning over data points.
+       Palette from app/globals.css (brand #1f6b4a, paper #faf7f2). Not a robot. -->
+  <circle cx="54" cy="60" r="46" fill="#1f6b4a" opacity="0.08"/>
+  <!-- Leaf / droplet: the brand motif, a calm listening form. -->
+  <path d="M54 20 C78 34 82 74 54 100 C26 74 30 34 54 20 Z" fill="#1f6b4a"/>
+  <!-- Inner "listening" curve (the midrib), soft on paper. -->
+  <path d="M54 32 C50 54 50 74 54 92" stroke="#faf7f2" stroke-width="3" stroke-linecap="round" opacity="0.85"/>
+  <path d="M54 52 C62 50 68 52 74 48" stroke="#faf7f2" stroke-width="2.5" stroke-linecap="round" opacity="0.7"/>
+  <!-- Data points it reasons over, connected by thin threads. -->
+  <line x1="70" y1="40" x2="96" y2="28" stroke="#1f6b4a" stroke-width="1.5" opacity="0.5"/>
+  <line x1="74" y1="62" x2="102" y2="64" stroke="#1f6b4a" stroke-width="1.5" opacity="0.5"/>
+  <line x1="68" y1="82" x2="92" y2="94" stroke="#1f6b4a" stroke-width="1.5" opacity="0.5"/>
+  <circle cx="98" cy="27" r="5" fill="#1f6b4a"/>
+  <circle cx="105" cy="64" r="4" fill="#1f6b4a" opacity="0.8"/>
+  <circle cx="94" cy="96" r="4.5" fill="#1f6b4a" opacity="0.6"/>
+  <!-- A small spark: a thought arriving. -->
+  <path d="M40 26 l2.2 5 5 2.2 -5 2.2 -2.2 5 -2.2 -5 -5 -2.2 5 -2.2 Z" fill="#1f6b4a" opacity="0.9"/>
+</svg>

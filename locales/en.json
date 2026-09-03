@@ -122,7 +122,9 @@
     "upsellTitle": "Meera is available on the Pro plan",
     "upsellBody": "Your first two reports are free to upload and read. To ask Meera about your results, upgrade to Pro.",
     "upsellCta": "See Pro plans",
-    "startHereTitle": "Start here"
+    "startHereTitle": "Start here",
+    "heroImageAlt": "An abstract botanical illustration of Meera as a warm, attentive guide considering your results",
+    "bottomImageAlt": "A person reading their lab report on a phone and having a conversation with Meera"
   },
   "search": {
     "placeholder": "Search parameters — try haemoglobin, HbA1c, cholesterol",
