@@ -169,19 +169,44 @@ function qualityFlags(
 }
 
 /**
+ * Canonical spelling for the Indian haematology units (EXTRACTION F-MODE 2). Every
+ * major Indian lab prints red-cell / platelet / WBC counts per cubic millimetre
+ * ("cumm"); the same unit is spelled a dozen ways. Mapping them to one canonical
+ * form lets the field boundary and the downstream converter recognise the unit
+ * instead of misattributing what follows. Keyed on the whitespace-stripped,
+ * lower-cased unit. "/cumm" is inherently a haematology context, so "L/cumm" is
+ * unambiguously Lakhs (not litres). Never invents or converts a value.
+ */
+const INDIAN_UNIT_CANON: Record<string, string> = {
+  "millions/cumm": "Millions/cumm",
+  "million/cumm": "Millions/cumm",
+  "mill/cumm": "Millions/cumm",
+  "mil/cumm": "Millions/cumm",
+  "lakhs/cumm": "Lakhs/cumm",
+  "lakh/cumm": "Lakhs/cumm",
+  "l/cumm": "Lakhs/cumm",
+  "cells/cumm": "cells/cumm",
+  "cell/cumm": "cells/cumm",
+  "k/cumm": "K/cumm",
+};
+
+/**
  * Normalise a printed unit, repairing the whitespace that positional text
  * reconstruction inserts inside a compound unit. Indian haematology units in
  * particular ("Lakhs/cumm", "Millions/cumm", "cells/cumm") are frequently
  * rendered as "Lakhs/ cumm" or "Lakhs / cumm" when "cumm" is a separately
  * positioned token — collapsing whitespace AROUND the slash restores the unit
  * the lab actually printed, without inventing or converting anything. Also
- * collapses any doubled inner spaces. Never changes a single-token unit.
+ * collapses any doubled inner spaces, then maps the Indian haematology units to
+ * their canonical spelling (F-MODE 2). Never changes a single-token unit.
  */
 export function normalizeUnit(unit: string | null | undefined): string {
-  return (unit ?? "")
+  const collapsed = (unit ?? "")
     .replace(/\s*\/\s*/g, "/") // "Lakhs/ cumm" | "Lakhs / cumm" → "Lakhs/cumm"
     .replace(/\s{2,}/g, " ")
     .trim();
+  const canon = INDIAN_UNIT_CANON[collapsed.toLowerCase()];
+  return canon ?? collapsed;
 }
 
 function buildRow(
@@ -274,19 +299,171 @@ function extractFromFormFields(ocr: OcrResult): CandidateRow[] {
 const LINE_RE =
   /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%][A-Za-zµ%.0-9^]*(?:\s*\/\s*[A-Za-zµ%.0-9^]+)*)?\s*(.*)$/;
 
-function extractFromRawText(ocr: OcrResult): CandidateRow[] {
-  const rows: CandidateRow[] = [];
-  const lines = (ocr.rawText ?? "").split(/\r?\n/);
-  lines.forEach((line, i) => {
-    const m = line.match(LINE_RE);
-    if (!m) return;
-    const [, name, value, unit, range] = m;
-    if (!name.trim()) return;
-    rows.push(
-      buildRow(name, value, unit ?? "", range ?? "", ocr.avgConfidence, `rawText:line:${i}`),
-    );
+// A VALUE line in a vertical layout: the reading (optionally < / >), an optional
+// unit token (letter/µ/%-led, continuing across a slash), and any inline trailing
+// range. "4.31 Millions/cumm" | "122 mg/dL 70-100" | "6.6 % 0-5.7" | "164 mg/dL".
+const VALUE_LINE_RE =
+  /^\s*([<>]?\s*=?\s*-?\d+(?:\.\d+)?)\s*([A-Za-zµ%][A-Za-zµ%.0-9^]*(?:\s*\/\s*[A-Za-zµ%.0-9^]+)*)?\s*(.*)$/;
+
+// A method line — metadata, never a value or a range.
+const METHOD_RE = /^\s*method\b/i;
+// The start of an interpretation table (F-MODE 4) — everything after it, until the
+// next parameter name, is metadata and must NOT be parsed as range data.
+const INTERP_MARKER_RE = /interpretation of results|result[s]?\b.*\binterpretation/i;
+// A line whose leading word is a reference BAND keyword ("Low (desirable): < 200",
+// "Normal: <150") — range content, never a new parameter name. Longest first.
+const BAND_LINE_RE =
+  /^\s*(?:low risk|high risk|very high|very low|desirable|optimal|target|normal|borderline|moderate|above|below|elevated|deficien\w*|insufficient|sufficient|undesirable|severe|mild|high|low|risk)\b/i;
+
+const startsWithNumber = (s: string): boolean => /^\s*[<>]?\s*=?\s*-?\d/.test(s);
+const isMethodLine = (s: string): boolean => METHOD_RE.test(s);
+const isInterpMarker = (s: string): boolean => INTERP_MARKER_RE.test(s);
+const isBandLine = (s: string): boolean => BAND_LINE_RE.test(s);
+/** A parameter NAME line: letter-led, and not a band / method / interpretation line. */
+function isNameLine(s: string): boolean {
+  const t = s.trim();
+  return /^[A-Za-z]/.test(t) && !isBandLine(t) && !isMethodLine(t) && !isInterpMarker(t);
+}
+
+/**
+ * F-MODE 1 — join a unit split across two text runs before any parsing. `unpdf`
+ * returns "Millions/cumm" as "Millions/" + "cumm" on separate lines. A line ending
+ * in `/` or `-`, followed by a line that starts with a word character and contains
+ * NO digits, is a continuation — joined with no separator. The no-digit guard keeps
+ * a range like "70 /" + "100" apart (100 has digits), and a "Method:" line is never
+ * joined so a slash inside a method name is left alone.
+ */
+export function joinContinuationLines(lines: string[]): string[] {
+  const out: string[] = [];
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    while (i + 1 < lines.length) {
+      const cur = line.trimEnd();
+      const next = lines[i + 1];
+      const nextTrim = next.trim();
+      if (
+        /[/-]$/.test(cur) &&
+        /^[A-Za-zµ%]/.test(nextTrim) &&
+        !/\d/.test(nextTrim) &&
+        !isMethodLine(cur)
+      ) {
+        line = cur + nextTrim;
+        i++;
+      } else break;
+    }
+    out.push(line);
+  }
+  return out;
+}
+
+interface RawRecord {
+  name: string;
+  value: string | null;
+  unit: string;
+  rangeParts: string[];
+  interp: string[];
+  inInterp: boolean;
+  line: number;
+}
+
+/**
+ * Reconstruct logical parameter rows from a raw-text lab report, handling both the
+ * single-line layout ("Name  14.2 g/dL  13-17") AND the Indian vertical layout
+ * where the name, the value+unit, and the reference range are on SEPARATE lines
+ * (F-MODE 1). Method lines are skipped; band lines route to the range; an
+ * interpretation table (F-MODE 4) terminates the range and is captured separately.
+ */
+function assembleRawRecords(rawText: string): RawRecord[] {
+  const lines = joinContinuationLines((rawText ?? "").split(/\r?\n/));
+  const records: RawRecord[] = [];
+  let cur: RawRecord | null = null;
+  const flush = () => {
+    if (cur && cur.name.trim() && cur.value != null) records.push(cur);
+    cur = null;
+  };
+
+  lines.forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line) return;
+    if (isMethodLine(line)) return;
+
+    // Inside an interpretation table: capture until the next parameter name.
+    if (cur?.inInterp) {
+      if (isNameLine(line)) flush();
+      else {
+        cur!.interp.push(line);
+        return;
+      }
+    }
+    // The interpretation table starts here — suppress the rest from range parsing.
+    if (isInterpMarker(line)) {
+      if (cur) {
+        cur.inInterp = true;
+        cur.interp.push(line);
+      }
+      return;
+    }
+
+    // A band line ("Low (desirable): < 200", "Moderate: 200-239") is range content
+    // for the CURRENT row — checked before the self-contained match so a band line
+    // (which also looks like "name: value") is never mistaken for a new parameter.
+    if (isBandLine(line)) {
+      if (cur && cur.value != null) cur.rangeParts.push(line);
+      return;
+    }
+
+    // A complete single-line row ("Name  value unit range") — self-contained.
+    if (LINE_RE.test(line)) {
+      flush();
+      const m = line.match(LINE_RE)!;
+      cur = {
+        name: m[1].trim(),
+        value: m[2],
+        unit: m[3] ?? "",
+        rangeParts: m[4] ? [m[4]] : [],
+        interp: [],
+        inInterp: false,
+        line: i,
+      };
+      return;
+    }
+
+    // A value line in a vertical layout — the reading, plus unit + inline range.
+    if (startsWithNumber(line)) {
+      if (cur && cur.value == null) {
+        const vm = line.match(VALUE_LINE_RE);
+        if (vm) {
+          cur.value = vm[1].replace(/\s+/g, "");
+          cur.unit = vm[2] ?? "";
+          if (vm[3]?.trim()) cur.rangeParts.push(vm[3].trim());
+        } else {
+          cur.rangeParts.push(line);
+        }
+      } else if (cur && cur.value != null) {
+        cur.rangeParts.push(line);
+      }
+      return;
+    }
+
+    // Otherwise a letter-led line is a new parameter NAME.
+    flush();
+    cur = { name: line, value: null, unit: "", rangeParts: [], interp: [], inInterp: false, line: i };
   });
-  return rows;
+  flush();
+  return records;
+}
+
+function extractFromRawText(ocr: OcrResult): CandidateRow[] {
+  return assembleRawRecords(ocr.rawText ?? "").map((rec) =>
+    buildRow(
+      rec.name,
+      rec.value ?? "",
+      rec.unit,
+      rec.rangeParts.join(" "),
+      ocr.avgConfidence,
+      `rawText:line:${rec.line}`,
+    ),
+  );
 }
 
 /**

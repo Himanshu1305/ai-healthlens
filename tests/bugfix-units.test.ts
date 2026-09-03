@@ -13,14 +13,17 @@ import { extractCandidateRows } from "@/lib/pipeline/extract";
 import { buildResultsView, type DbReportParameter } from "@/lib/results/build";
 import type { OcrResult } from "@/lib/types";
 
-const INDIAN_UNITS = [
-  "Lakhs/cumm",
-  "lakhs/cmm",
-  "Millions/cumm",
-  "mill/cumm",
-  "/cumm",
-  "cells/cumm",
-  "thousands/cumm",
+// EXTRACTION F-MODE 2 canonicalises the standard Indian haematology spellings to
+// one form (e.g. "mill/cumm" → "Millions/cumm"); every other unit is kept verbatim.
+// Canonicalisation standardises spelling — it never mangles or relabels the unit.
+const INDIAN_UNITS: Array<[input: string, expected: string]> = [
+  ["Lakhs/cumm", "Lakhs/cumm"],
+  ["lakhs/cmm", "lakhs/cmm"], // "cmm" (not "cumm") is outside the canon map → verbatim
+  ["Millions/cumm", "Millions/cumm"],
+  ["mill/cumm", "Millions/cumm"], // canonicalised (F-MODE 2)
+  ["/cumm", "/cumm"],
+  ["cells/cumm", "cells/cumm"],
+  ["thousands/cumm", "thousands/cumm"],
 ];
 
 function ocrWithTable(name: string, value: string, unit: string, range: string): OcrResult {
@@ -65,10 +68,10 @@ function row(over: Partial<DbReportParameter> = {}): DbReportParameter {
 }
 
 describe("bugfix-units: extraction preserves the printed unit (positive)", () => {
-  it("keeps every Indian unit convention verbatim from a table cell", () => {
-    for (const u of INDIAN_UNITS) {
-      const rows = extractCandidateRows(ocrWithTable("Platelet Count", "1.61", u, "1.5-4"));
-      expect(rows[0]?.unit).toBe(u);
+  it("keeps or canonicalises every Indian unit convention from a table cell (never mangles)", () => {
+    for (const [input, expected] of INDIAN_UNITS) {
+      const rows = extractCandidateRows(ocrWithTable("Platelet Count", "1.61", input, "1.5-4"));
+      expect(rows[0]?.unit, input).toBe(expected);
     }
   });
 
