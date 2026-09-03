@@ -160,7 +160,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                 <span>{t("plans")}</span>
                 {FOUNDING_OPEN && (
                   <span
-                    data-testid="nav-pricing-founding-badge"
+                    data-testid="nav-pricing-founding-note"
                     className="ml-2 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand"
                   >
                     {t("foundingUntil", { date: FOUNDING_DATE_LABEL })}
@@ -280,7 +280,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                   {t("plans")}
                   {FOUNDING_OPEN && (
                     <span
-                      data-testid="mobile-nav-founding-badge"
+                      data-testid="mobile-nav-founding-note"
                       className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand"
                     >
                       {t("foundingUntil", { date: FOUNDING_DATE_LABEL })}

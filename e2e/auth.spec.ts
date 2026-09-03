@@ -27,15 +27,15 @@ test.describe("consent access control", () => {
 });
 
 test.describe("header + footer navigation", () => {
-  test("header shows How it works and Sign in (logged out)", async ({ page }) => {
+  test("header shows Sign in; How it works is in the footer (NAV N2, logged out)", async ({ page }) => {
     // Inline header links live in the desktop nav; on mobile they're behind the
     // hamburger (covered by nav-search.spec). Assert at a desktop width.
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-    await expect(
-      page.getByRole("link", { name: "How it works" }).first(),
-    ).toBeVisible();
     await expect(page.getByTestId("nav-signin")).toBeVisible();
+    // NAV N2: How it works is no longer a header link — it lives in the footer.
+    await expect(page.locator("header").getByRole("link", { name: /^How it works$/ })).toHaveCount(0);
+    await expect(page.locator("footer").getByRole("link", { name: "How it works" }).first()).toBeVisible();
   });
 
   test("homepage has the how-it-works section target", async ({ page }) => {

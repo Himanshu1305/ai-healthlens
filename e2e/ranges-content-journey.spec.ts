@@ -29,10 +29,9 @@ for (const vp of [
       page.on("console", (m) => m.type() === "error" && consoleErrors.push(m.text()));
       await page.setViewportSize({ width: vp.width, height: vp.height });
 
-      // 1 — open /how-it-works by clicking from the homepage.
+      // 1 — open /how-it-works from the footer (NAV N2 moved it out of the nav).
       await page.goto("/");
-      await openNav(page);
-      await page.getByRole("link", { name: /how it works/i }).first().click();
+      await page.locator('footer a[href="/how-it-works"]').first().click();
       await expect(page).toHaveURL(/\/how-it-works/);
 
       // 2 — "vault" appears nowhere on the page.

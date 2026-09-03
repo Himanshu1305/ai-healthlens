@@ -84,6 +84,8 @@ for (const vp of [
       await openNav(page);
       await expect(navLink(page, "nav-why", "mobile-nav-why")).toBeVisible();
       await expect(navLink(page, "nav-pricing", "mobile-nav-plans")).toBeVisible();
+      // Close the full-screen mobile panel so it no longer overlays the footer.
+      if (isMobile) await page.getByRole("button", { name: /close menu/i }).click();
 
       // 3 — Privacy is reachable from the footer, not the nav.
       await expect(page.locator('footer a[href="/privacy-first"]').first()).toBeVisible();
