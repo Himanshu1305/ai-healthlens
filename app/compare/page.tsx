@@ -3,7 +3,6 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
-import { PricingPlans } from "@/components/PricingPlans";
 import {
   buildCompareRows,
   COMPARE_FAQS,
@@ -36,10 +35,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 /**
- * The comparison page (Phase 5). The gated rows are DERIVED from
- * lib/entitlements.ts, so the table can never claim a feature the model does not
- * grant. Currency handling matches the pricing page exactly — PricingPlans keeps
- * both currencies in the DOM for cacheability and shows only the visitor's.
+ * The comparison page. The gated rows are DERIVED from lib/entitlements.ts, so the
+ * table can never claim a feature the model does not grant. NAV N5: this page owns
+ * FEATURES only — it carries no price cards; a single "See pricing →" link sends a
+ * ready buyer to /pricing (which owns price + FAQ).
  */
 export default function ComparePage() {
   const base = baseUrl();
@@ -82,10 +81,17 @@ export default function ComparePage() {
         Last reviewed: {COMPARE_PAGE.lastReviewed}
       </p>
 
-      {/* Price block — both currencies in the DOM, only the visitor's shown. */}
-      <div className="mt-10">
-        <PricingPlans />
-      </div>
+      {/* N5 — /compare owns FEATURES, never prices: no pricing cards here. A single
+          clear link sends anyone ready to pay to /pricing (the price + FAQ page). */}
+      <p className="mt-8">
+        <Link
+          href="/pricing"
+          data-testid="see-pricing-link"
+          className="inline-flex min-h-11 items-center rounded-md bg-brand px-4 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          See pricing →
+        </Link>
+      </p>
 
       {/* The real comparison table (AI engines extract <table>; a grid fake is
           invisible to them). Header cells + a row header per feature. This section
@@ -154,7 +160,6 @@ export default function ComparePage() {
         data-testid="compare-links"
         aria-label="Related"
       >
-        <Link href="/pricing" className="text-brand hover:underline">Pricing</Link>
         <Link href="/privacy-first" className="text-brand hover:underline">Privacy</Link>
         <Link href="/parameters" className="text-brand hover:underline">Lab parameters</Link>
         <Link href="/how-it-works" className="text-brand hover:underline">How it works</Link>

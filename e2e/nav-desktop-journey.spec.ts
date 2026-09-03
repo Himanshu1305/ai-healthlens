@@ -67,6 +67,12 @@ test("desktop nav: Explore, Parameters mega menu, Pricing dropdown, Compare", as
   await expect(page).toHaveURL(/\/compare/);
   await expect(page.getByTestId("compare-table")).toBeVisible();
 
+  // 10 — /compare has NO pricing cards (N5); it has one clear "See pricing →" link.
+  await expect(page.getByTestId("plan-price")).toHaveCount(0);
+  await expect(page.getByTestId("plan-free")).toHaveCount(0);
+  await expect(page.getByTestId("plan-pro")).toHaveCount(0);
+  await expect(page.getByTestId("see-pricing-link")).toBeVisible();
+
   // 11 — How it works is NOT in the nav.
   await page.goto("/");
   await expect(page.locator("header").getByRole("link", { name: /^How it works$/ })).toHaveCount(0);
