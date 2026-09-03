@@ -13,6 +13,9 @@ import { usePlan } from "@/hooks/use-plan";
 import { proTagVisible, adminLinkVisible } from "@/lib/auth/plan-cookie";
 import { ProTag } from "@/components/ProTag";
 import { FOUNDING_WINDOW_ENDS, isFoundingWindowOpen } from "@/lib/payments/plans";
+import { ParametersMegaMenu } from "@/components/ParametersMegaMenu";
+import { ParametersAccordion } from "@/components/ParametersAccordion";
+import type { NavPanel } from "@/lib/nav-panels";
 
 const LEARN_LINKS = [
   ...Object.values(CATEGORIES).map((c) => ({
@@ -41,7 +44,7 @@ const FOUNDING_OPEN = isFoundingWindowOpen();
  * island, and a full-screen mobile panel. Uses only existing design tokens — no
  * gradients, no new colours. Red is never used in navigation.
  */
-export function HeaderNav() {
+export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
   const t = useTranslations("nav");
   const { view: authView } = useSignedIn();
   const { plan, ready: planReady } = usePlan();
@@ -123,9 +126,7 @@ export function HeaderNav() {
           )}
         </div>
 
-        <Link href="/parameters" className="text-muted hover:text-ink">
-          {t("parameters")}
-        </Link>
+        <ParametersMegaMenu panels={navPanels} />
         <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
           {t("whyUs")}
         </Link>
@@ -251,12 +252,10 @@ export function HeaderNav() {
               ))}
               <li className="my-2 border-t border-hairline" />
               <li>
-                <Link
-                  href="/parameters"
-                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                >
-                  {t("parameters")}
-                </Link>
+                <ParametersAccordion
+                  panels={navPanels}
+                  onNavigate={() => setMobileOpen(false)}
+                />
               </li>
               <li>
                 <Link
@@ -269,7 +268,7 @@ export function HeaderNav() {
               </li>
 
               {/* Pricing group (N4) — Plans + Compare, no hover needed. */}
-              <li className="mt-2 px-2 pt-1 text-xs font-medium uppercase tracking-wide text-muted">
+              <li className="my-2 px-2 text-xs font-medium uppercase tracking-wide text-muted">
                 {t("pricing")}
               </li>
               <li>

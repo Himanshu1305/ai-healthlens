@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { HeaderNav } from "@/components/HeaderNav";
+import { getNavPanels } from "@/lib/nav-panels";
 
 /**
  * Minimal, warm header. The lockup composes the mark (an image) and the
@@ -34,7 +35,7 @@ export function SiteHeader() {
             {brand.name}
           </span>
         </Link>
-        <HeaderNav />
+        <HeaderNav navPanels={getNavPanels()} />
       </div>
     </header>
   );

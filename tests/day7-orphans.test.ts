@@ -17,7 +17,13 @@ const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
  * listing.
  */
 describe("day7 orphans — section roots are in nav + footer", () => {
-  const header = read("components/HeaderNav.tsx");
+  // The nav is composed of HeaderNav plus its Parameters subcomponents (NAV Phase 2
+  // moved the /parameters links into the mega menu + accordion), so the reachability
+  // check reads all three nav sources together.
+  const header =
+    read("components/HeaderNav.tsx") +
+    read("components/ParametersMegaMenu.tsx") +
+    read("components/ParametersAccordion.tsx");
   const footer = read("components/SiteFooter.tsx");
   for (const root of ["/parameters", "/learn", "/pregnancy"]) {
     it(`nav and footer both link ${root}`, () => {

@@ -68,7 +68,8 @@
     "foodsByNutrient": "Foods by nutrient",
     "plans": "Plans",
     "comparePlans": "Compare free vs Pro",
-    "foundingUntil": "Founding price until {date}"
+    "foundingUntil": "Founding price until {date}",
+    "viewAllParameters": "View all parameters →"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",

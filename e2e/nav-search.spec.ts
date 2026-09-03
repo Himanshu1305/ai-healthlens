@@ -30,9 +30,8 @@ test.describe("navigation", () => {
     await page.goto("/");
     await page.getByTestId("nav-hamburger").click();
     await expect(page.getByTestId("mobile-menu")).toBeVisible();
-    await expect(
-      page.getByTestId("mobile-menu").getByRole("link", { name: "Parameters" }),
-    ).toBeVisible();
+    // Parameters is the accordion toggle (a button) on mobile now (NAV N3), not a link.
+    await expect(page.getByTestId("mobile-nav-parameters")).toBeVisible();
   });
 });
 
