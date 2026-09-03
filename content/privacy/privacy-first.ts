@@ -57,7 +57,7 @@ export const DATA_FLOW: DataFlowStep[] = [
   {
     n: 3,
     title: "Deletion of the original",
-    body: "The original file — a PDF or a photo — is deleted within seconds of being read, unless you have explicitly opted into the encrypted vault to keep it.",
+    body: "The original file — a PDF or a photo — is deleted within seconds of being read, always. If you consent to keep history, only the extracted values are stored, never the file.",
   },
   {
     n: 4,
@@ -159,7 +159,7 @@ export const NEVER_SAY_POINT =
 /** What we promise instead (truth-rule T2). */
 export const PROMISES: string[] = [
   "Your name and identifying details never reach the AI — only an age band, sex, and the numeric values are sent.",
-  "Your original file is deleted within seconds unless you opt into the encrypted vault.",
+  "Your original file is deleted within seconds — always. If you consent to keep history, only the extracted values are stored, never the file.",
   "The AI providers operate under business API terms that prohibit training on your data.",
   "Stored values are encrypted in transit, at rest, and again at the field level.",
   "Your data is never sold, and never shared with advertisers or data brokers.",
