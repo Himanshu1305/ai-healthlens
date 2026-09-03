@@ -64,33 +64,74 @@ export default async function MeeraPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      {/* Hero */}
-      <span className="flex size-12 items-center justify-center rounded-full bg-brand/10 text-brand">
+      {/* Hero — tight, no wasted vertical space (N6.1). The Pro callout is the
+          SECOND thing after the title so a reader knows Meera is Pro-only before
+          scrolling (N6.2). */}
+      <span className="flex size-11 items-center justify-center rounded-full bg-brand/10 text-brand">
         <Sparkles className="size-6" aria-hidden />
       </span>
-      <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+      <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("heroTitle")}
       </h1>
       <p className="mt-2 text-lg font-medium text-ink">{t("heroSubtitle")}</p>
-      <p className="mt-4 text-muted">{t("heroBody")}</p>
+
+      {/* Pro callout — in the hero, above the fold at 390px (N6.2, N8 copy). */}
+      <section
+        data-testid="meera-upsell"
+        className="mt-4 rounded-xl border border-brand/30 bg-brand/5 p-4 sm:p-5"
+      >
+        <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
+          <HeartHandshake className="size-5 shrink-0 text-brand" aria-hidden />
+          {t("upsellTitle")}
+        </h2>
+        <p className="mt-1.5 text-sm text-muted">{t("upsellBody")}</p>
+        <Link
+          href="/pricing"
+          data-testid="meera-upsell-cta"
+          className="mt-3 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          {t("upsellCta")} →
+        </Link>
+      </section>
+
+      <p className="mt-5 text-muted">{t("heroBody")}</p>
       <Link
         href="/upload"
         data-testid="meera-hero-cta"
-        className="mt-6 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+        className="mt-4 inline-flex min-h-11 items-center rounded-md border border-brand px-5 py-3 text-sm font-medium text-brand hover:bg-brand/5"
       >
         {t("heroCta")} →
       </Link>
 
+      {/* Start here — the 3-step flow for a free user, visible at a glance (N6.4):
+          upload (free) → upgrade to Pro → ask Meera. */}
+      <section className="mt-10" data-testid="meera-start-here">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("startHereTitle")}</h2>
+        <ol className="mt-5 grid gap-3 sm:grid-cols-3">
+          {how.map((step, i) => (
+            <li
+              key={step}
+              className="flex gap-3 rounded-xl border border-hairline bg-surface p-4"
+            >
+              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground tabular-nums">
+                {i + 1}
+              </span>
+              <span className="pt-1 text-sm text-ink">{step}</span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       {/* What Meera can help with */}
-      <section className="mt-14">
+      <section className="mt-10">
         <h2 className="font-serif text-2xl font-semibold text-ink">{t("canHelpTitle")}</h2>
-        <ul className="mt-6 space-y-4">
+        <ul className="mt-5 space-y-3">
           {canHelp.map(({ icon: Icon, text }) => (
             <li key={text} className="flex gap-3">
               <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-brand">
@@ -103,7 +144,7 @@ export default async function MeeraPage() {
       </section>
 
       {/* What Meera won't do — honesty builds trust */}
-      <section className="mt-14 rounded-xl border border-hairline bg-surface p-6">
+      <section className="mt-10 rounded-xl border border-hairline bg-surface p-5 sm:p-6">
         <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-ink">
           <Ban className="size-5 text-brand" aria-hidden />
           {t("wontTitle")}
@@ -119,41 +160,7 @@ export default async function MeeraPage() {
         </ul>
       </section>
 
-      {/* How it works */}
-      <section className="mt-14">
-        <h2 className="font-serif text-2xl font-semibold text-ink">{t("howTitle")}</h2>
-        <ol className="mt-6 space-y-4">
-          {how.map((step, i) => (
-            <li key={step} className="flex gap-3">
-              <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground tabular-nums">
-                {i + 1}
-              </span>
-              <span className="pt-1 text-ink">{step}</span>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      {/* Free-user upsell — warm, never a broken state (N5) */}
-      <section
-        data-testid="meera-upsell"
-        className="mt-14 rounded-xl border border-brand/30 bg-brand/5 p-6"
-      >
-        <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-ink">
-          <HeartHandshake className="size-5 text-brand" aria-hidden />
-          {t("upsellTitle")}
-        </h2>
-        <p className="mt-2 text-muted">{t("upsellBody")}</p>
-        <Link
-          href="/pricing"
-          data-testid="meera-upsell-cta"
-          className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
-        >
-          {t("upsellCta")} →
-        </Link>
-      </section>
-
-      <MedicalDisclaimer className="mt-14" />
+      <MedicalDisclaimer className="mt-10" />
     </div>
   );
 }

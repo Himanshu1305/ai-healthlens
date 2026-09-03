@@ -64,7 +64,17 @@ test("mobile nav: hamburger → Parameters accordion → parameter page", async 
   await expect(page).toHaveURL(/\/parameters\/ldl-cholesterol/);
   await expect(page.locator("h1")).toBeVisible();
 
-  // 11 — no horizontal scroll on the parameter page at 390px.
+  // 9 — /meera: the Pro callout is visible in the hero, above the fold (no scroll).
+  await page.goto("/meera");
+  const callout = page.getByTestId("meera-upsell");
+  await expect(callout).toBeVisible();
+  await expect(callout).toBeInViewport();
+  await expect(callout).toContainText(/Meera is available on the Pro plan/);
+
+  // 10 — the old confusing copy ("Meera is a Pro feature") does NOT appear.
+  await expect(page.getByText("Meera is a Pro feature")).toHaveCount(0);
+
+  // 11 — no horizontal scroll on the parameter page and on /meera at 390px.
   expect(await noXScroll(page)).toBe(true);
 
   // 12 — zero console errors and pageerrors.

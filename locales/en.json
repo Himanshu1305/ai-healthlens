@@ -119,9 +119,10 @@
     "how1": "Upload a report (free)",
     "how2": "Upgrade to Pro",
     "how3": "Select the report and ask Meera anything about it",
-    "upsellTitle": "Meera is a Pro feature",
-    "upsellBody": "Your first two reports are free — upgrade to ask Meera about them.",
-    "upsellCta": "See Pro pricing"
+    "upsellTitle": "Meera is available on the Pro plan",
+    "upsellBody": "Your first two reports are free to upload and read. To ask Meera about your results, upgrade to Pro.",
+    "upsellCta": "See Pro plans",
+    "startHereTitle": "Start here"
   },
   "search": {
     "placeholder": "Search parameters — try haemoglobin, HbA1c, cholesterol",
