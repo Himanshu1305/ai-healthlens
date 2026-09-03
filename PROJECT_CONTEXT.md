@@ -2707,6 +2707,22 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **FOODS session (the `/foods/` nutrient-hub traffic engine): BUILT & DEPLOYED
+  (2026-09-03).** Decision 187, lesson 100; full write-up in `FOODS_REPORT.md`. Five
+  hubs (`/foods/{iron,vitamin-b12,vitamin-d,calcium,magnesium}-rich-foods`), each a
+  cited per-food composition table (ICMR-NIN + USDA), absorption section (iron +
+  calcium), vegetarian section, ≥6 FAQ, Article+FAQPage+BreadcrumbList JSON-LD, plus
+  a prominent botanical food card on the five matching parameter pages (both mesh
+  directions confirmed live). Enforced by `validateHub` in `lib/foods/validate.ts`
+  (F1–F8) wired into verify-content. Sweep: lint · tsc · verify:pii 22/22+canary ·
+  verify:content 0/0 · verify:seo PASS (216 pages) · verify:rls 7/7 · vitest
+  **3021 passed / 4 live-DB baseline** (lesson #35) · foods-journey e2e 4/4 both
+  viewports · cf:build + cf:deploy (Version da197c0e); all six live URLs 200; llms.txt
+  restored. **Deliberately NOT built** (see decision 187): individual `/foods/<food>`
+  pages, the other nine hubs, food cards on the remaining ~145 parameters, and
+  Wikimedia images (all hubs ship `images: []`; F1 figure values are standard
+  published ICMR-NIN/USDA data and warrant a source-table spot-check).
+
 - **RANGES session (banded ranges, the phantom flag, site corrections): BUILT &
   DEPLOYED (2026-09-03).** Decisions 184–186, lessons 98–99; full write-up in
   `RANGES_REPORT.md`. Two parser bugs on a real 13-page report: (1) banded/bounded/
