@@ -1,0 +1,24 @@
+/**
+ * content/foods/data.ts — the nutrient-hub registry + the validation guard.
+ *
+ * FOOD_HUBS is authored per nutrient (iron, B12, D, calcium, magnesium). Every
+ * per-100g figure is cited to ICMR-NIN or USDA (F1); no health claims (F2); no
+ * "widely considered" (F3); no dose (F4). `validateHub` is the single source of
+ * truth — it is called by scripts/verify-content.ts AND tests/foods-model.test.ts,
+ * so the guard and the pages can never drift.
+ */
+import type { NutrientHub } from "@/content/foods/types";
+import { validateHub } from "@/lib/foods/validate";
+
+// Hubs are registered here as each is authored (Phase 2 iron, 3 B12, 4 D, 5 Ca/Mg).
+export const FOOD_HUBS: NutrientHub[] = [];
+
+export { validateHub };
+
+export function publishedFoodHubs(): NutrientHub[] {
+  return FOOD_HUBS.filter((h) => (h.publishEnv ?? "production") === "production");
+}
+
+export function getFoodHub(slug: string): NutrientHub | null {
+  return FOOD_HUBS.find((h) => h.slug === slug) ?? null;
+}

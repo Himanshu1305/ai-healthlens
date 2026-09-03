@@ -37,6 +37,7 @@ import {
   REPORT_MECHANICS_PAGES,
 } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
+import { publishedFoodHubs } from "@/content/foods/data";
 import {
   breadcrumbList,
   faqPage,
@@ -381,6 +382,44 @@ function pages(): SeoPage[] {
       enforceDensity: true,
     });
   }
+
+  // FOODS — nutrient hubs (Article pages; full checks, F7/F8).
+  for (const hub of publishedFoodHubs()) {
+    const url = `${BASE}/foods/${hub.slug}`;
+    out.push({
+      url,
+      kind: "food",
+      h1: hub.h1,
+      titleTag: hub.title,
+      meta: hub.metaDescription,
+      faqQuestions: hub.faqs.map((f) => f.q),
+      citations: hub.sources.map((s) => s.label),
+      // parameter links + upload CTA + 3 related nav + breadcrumb (home/foods).
+      internalLinks: hub.parameterLinks.length + 1 + 3 + 2,
+      lastReviewed: hub.lastReviewed,
+      jsonld: [
+        articleLd({ headline: hub.h1, description: hub.metaDescription, url }),
+        faqPage(hub.faqs),
+        bc([{ name: "Home", url: `${BASE}/` }, { name: "Foods", url: `${BASE}/foods` }, { name: hub.nutrient, url }]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: false,
+      primaryKeyword: hub.primaryKeyword,
+      opening: hub.opening,
+      bodyText: [
+        hub.opening, hub.tableIntro,
+        hub.absorption?.intro ?? "", ...(hub.absorption?.points.map((p) => p.text) ?? []),
+        hub.vegetarian?.body ?? "", hub.extra?.body ?? "",
+        ...hub.faqs.map((f) => f.a),
+        ...hub.foods.map((f) => f.food),
+      ].join(" "),
+      enforceDensity: true,
+    });
+  }
+
+  // (The /foods index is a hub-list page — reachable via the "/foods" section root
+  // in nav + footer, so it is not an orphan and needs no per-page SEO/FAQ checks.)
 
   // Glossary (Synthesis session): indexed reference page — full checks.
   {

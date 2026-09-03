@@ -12,6 +12,7 @@ import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
+import { publishedFoodHubs } from "@/content/foods/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
 const root = process.cwd();
@@ -47,6 +48,8 @@ describe("phase 7 — sitemap", () => {
       ALL_MECHANICS_PAGES.length + // Day 8: report-mechanics pillar + 7 sub-pages
       REPORT_FORMATS.length + // Day 8: format guides
       1 + // Day 8: /learn/reading-your-report/formats index
+      1 + // FOODS: /foods index
+      publishedFoodHubs().length + // FOODS: each published nutrient hub
       5; // legal
     expect(entries.length).toBe(expected);
   });

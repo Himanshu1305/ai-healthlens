@@ -28,6 +28,7 @@ export async function SiteFooter() {
   const learn = [
     { href: "/learn", label: t("linkAllArticles") },
     { href: "/parameters", label: t("linkParameters") },
+    { href: "/foods", label: t("linkFoods") },
     { href: "/parameters/panels/cbc", label: t("linkPanels") },
     { href: "/learn/reading-your-report", label: t("linkReadingReport") },
     { href: "/glossary", label: t("linkGlossary") },

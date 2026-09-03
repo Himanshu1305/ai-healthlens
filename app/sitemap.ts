@@ -6,6 +6,7 @@ import { CATEGORIES } from "@/content/learn/categories";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
+import { publishedFoodHubs } from "@/content/foods/data";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -32,6 +33,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/meera`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // OVERNIGHT Phase 8 — the ChatGPT/Gemini comparison page (indexed, N6).
   entries.push({ url: `${base}/why-readmyreport`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  // FOODS — the nutrient hub index + each published hub.
+  entries.push({ url: `${base}/foods`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  for (const h of publishedFoodHubs()) {
+    entries.push({
+      url: `${base}/foods/${h.slug}`,
+      lastModified: h.lastReviewed ? new Date(h.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
   for (const path of ["/pricing", "/security"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   }

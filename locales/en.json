@@ -64,7 +64,8 @@
     "pregnancyTests": "Pregnancy tests",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "whyUs": "Why us"
+    "whyUs": "Why us",
+    "foodsByNutrient": "Foods by nutrient"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",
@@ -90,7 +91,8 @@
     "linkReadingReport": "Reading your report",
     "linkGlossary": "Medical terms glossary",
     "linkPregnancy": "Pregnancy tests",
-    "rightsReserved": "All rights reserved."
+    "rightsReserved": "All rights reserved.",
+    "linkFoods": "Foods by nutrient"
   },
   "meera": {
     "metaTitle": "Ask Meera — Your AI Health Guide",

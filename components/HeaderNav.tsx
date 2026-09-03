@@ -49,6 +49,9 @@ export function HeaderNav() {
     ...LEARN_LINKS,
     { href: "/learn/reading-your-report", label: t("readingYourReport") },
     { href: "/pregnancy", label: t("pregnancyTests") },
+    // FOODS — nutrient hubs sit in the Health Library alongside parameters and
+    // articles: they are educational content that complements the parameter pages.
+    { href: "/foods", label: t("foodsByNutrient") },
     { href: "/learn", label: t("allArticles") },
   ];
 

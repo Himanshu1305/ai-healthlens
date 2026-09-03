@@ -14,6 +14,7 @@ import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join, extname } from "node:path";
 import { REPO_ROOT } from "./_env";
 import { PARAMETER_PAGES } from "@/content/parameters/data";
+import { publishedFoodHubs, validateHub } from "@/content/foods/data";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ARTICLES } from "@/content/learn/articles";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
@@ -919,6 +920,20 @@ function probeParamsForRule(rule: (typeof COMBINATION_RULES)[number]): SynthPara
   });
 }
 
+/**
+ * FOODS — the nutrient-hub content contract (F1–F8): every composition figure
+ * cited to ICMR-NIN/USDA, ≥6 FAQ, no health claim / hedge / diagnosis, every image
+ * licensed + attributed, prose figures cited. The rules live in validateHub so the
+ * pages and this guard can never drift.
+ */
+function scanFoods(): ContentV2Hit[] {
+  const hits: ContentV2Hit[] = [];
+  for (const hub of publishedFoodHubs()) {
+    for (const detail of validateHub(hub)) hits.push({ slug: `foods:${hub.slug}`, detail });
+  }
+  return hits;
+}
+
 function scanSynthesis(): SynthHit[] {
   const hits: SynthHit[] = [];
 
@@ -992,6 +1007,7 @@ function main() {
   const contentV2 = scanContentV2();
   const tumour = scanTumourMarkers();
   const pregnancyV2 = scanPregnancyContentV2();
+  const foods = scanFoods();
   const synthesis = scanSynthesis();
 
   console.log("CONTENT GUARDRAILS");
@@ -1007,6 +1023,7 @@ function main() {
   console.log(`content-v2 (purpose/consequences/food/citations) hits: ${contentV2.length}`);
   console.log(`tumour-marker (C1 lead / benign-first / cited / no invented band) hits: ${tumour.length}`);
   console.log(`pregnancy content-v2 (purpose/consequences/food, stricter safety) hits: ${pregnancyV2.length}`);
+  console.log(`foods hub (F1 cited figures / F2 no claim / ≥6 FAQ / F6 images) hits: ${foods.length}`);
   console.log(`synthesis (T2 line / glossary integrity) hits: ${synthesis.length}`);
 
   const all = [...banned, ...hex, ...plain, ...drugs, ...symptoms, ...adjacency];
@@ -1017,6 +1034,7 @@ function main() {
     contentV2.length ||
     tumour.length ||
     pregnancyV2.length ||
+    foods.length ||
     synthesis.length
   ) {
     console.log("------------------");
@@ -1031,6 +1049,7 @@ function main() {
     for (const c of contentV2) console.log(`[CONTENT-V2] ${c.slug} — ${c.detail}`);
     for (const c of tumour) console.log(`[TUMOUR] ${c.slug} — ${c.detail}`);
     for (const c of pregnancyV2) console.log(`[PREGNANCY-V2] ${c.slug} — ${c.detail}`);
+    for (const c of foods) console.log(`[FOODS] ${c.slug} — ${c.detail}`);
     for (const s of synthesis) console.log(`[SYNTHESIS] ${s.where} — ${s.detail}`);
     console.log("==================");
     console.log("RESULT: FAIL ❌");
