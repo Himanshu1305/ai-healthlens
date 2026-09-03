@@ -52,16 +52,22 @@ function conf(m: ParameterMatch): number {
   return Number.isFinite(m.confidence) ? m.confidence : Number.NEGATIVE_INFINITY;
 }
 
+const rangeTextLen = (m: ParameterMatch): number => (m.printedRangeText ?? "").trim().length;
+
 /**
  * Is `cand` a MORE complete row than the current `best`? Preference order:
  *   1. has a unit over missing unit
  *   2. has a reference range over missing range
- *   3. higher extraction confidence
- *   4. earlier source_location (the summary table is usually cleaner)
+ *   3. richer printed range TEXT — the Medplus DETAIL page carries the full banded
+ *      range and any interpretation table, while the page-1 summary has a truncated
+ *      range or none (EXTRACTION E7 — the detail page wins)
+ *   4. higher extraction confidence
+ *   5. earlier source_location (a stable, deterministic final tiebreak)
  */
 function morePreferred(cand: ParameterMatch, best: ParameterMatch): boolean {
   if (hasUnit(cand) !== hasUnit(best)) return hasUnit(cand);
   if (hasRange(cand) !== hasRange(best)) return hasRange(cand);
+  if (rangeTextLen(cand) !== rangeTextLen(best)) return rangeTextLen(cand) > rangeTextLen(best);
   if (conf(cand) !== conf(best)) return conf(cand) > conf(best);
   const cs = cand.sourceLocation ?? "";
   const bs = best.sourceLocation ?? "";
@@ -86,6 +92,8 @@ function mergeInto(winner: ParameterMatch, other: ParameterMatch): ParameterMatc
     m.criticalHigh = other.criticalHigh;
     m.refSource = other.refSource;
   }
+  // Keep the richer printed range TEXT (the detail page's full bands / interpretation).
+  if (rangeTextLen(other) > rangeTextLen(m)) m.printedRangeText = other.printedRangeText;
   // Preserve the higher extraction confidence.
   if (conf(other) > conf(m)) m.confidence = other.confidence;
   // Drop now-stale quality flags that the merge resolved.
@@ -120,11 +128,35 @@ export function dedupeMatches(matches: ParameterMatch[]): ParameterMatch[] {
     buckets.set(key, mergeInto(winner, loser));
   }
 
-  return order.map((key) => {
+  const survivors = order.map((key) => {
     const m = buckets.get(key)!;
     // Recompute the flag from the (possibly merged) range so the stored flag and
     // range never disagree. Frozen flagging path; a no-op for un-merged rows.
     m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
     return m;
   });
+
+  // EXTRACTION E7 — the summary and detail pages SHOULD carry the same value. If the
+  // same parameter identity survives with DIFFERENT values (a cross-page
+  // discrepancy, not a merge), do not silently pick one: flag every copy
+  // `value_mismatch` so the extraction-review step / results page surfaces it.
+  const byIdentity = new Map<string, ParameterMatch[]>();
+  for (const m of survivors) {
+    const id = identityKey(m);
+    const g = byIdentity.get(id);
+    if (g) g.push(m);
+    else byIdentity.set(id, [m]);
+  }
+  for (const group of byIdentity.values()) {
+    if (group.length < 2) continue;
+    const distinctValues = new Set(group.map((g) => valueKey(g.canonicalValue)));
+    if (distinctValues.size < 2) continue;
+    for (const m of group) {
+      if (!m.qualityFlags.includes("value_mismatch")) {
+        m.qualityFlags = [...m.qualityFlags, "value_mismatch"];
+      }
+    }
+  }
+
+  return survivors;
 }
