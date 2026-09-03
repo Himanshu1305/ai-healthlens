@@ -15,6 +15,7 @@ import {
   type ParamLike,
   type Summary,
 } from "@/lib/results/summary";
+import { sanitizeUnit } from "@/lib/results/unit";
 
 export interface DbReportParameter {
   parameter_id: string | null;
@@ -87,9 +88,15 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     row.ref_source != null &&
     row.ref_source !== "printed_range" &&
     row.ref_source !== "none";
-  const unit = rangeIsCanonical
-    ? row.parameters?.canonical_unit || row.unit || ""
-    : row.unit || (matched ? row.parameters?.canonical_unit : null) || "";
+  // RANGES safety (Bug 2): strip any reference-band label that leaked into the
+  // printed unit ("mg/dL Low" → "mg/dL"), so an in-range value never renders as a
+  // pseudo-flag. Canonical-dictionary units are already clean; sanitising them is
+  // a no-op. Applied at display so it protects already-stored reports too.
+  const unit = sanitizeUnit(
+    rangeIsCanonical
+      ? row.parameters?.canonical_unit || row.unit || ""
+      : row.unit || (matched ? row.parameters?.canonical_unit : null) || "",
+  );
   const rawVal = rangeIsCanonical
     ? (row.canonical_value ?? row.value)
     : (row.value ?? row.canonical_value);
