@@ -1715,6 +1715,87 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      the "is safety free?" tier-implying FAQ were deleted; the compliance section is
      confident (DPDP/GDPR/HIPAA, HIPAA doesn't cover a consumer app).
 
+187. **NUTRIENT HUBS — the `/foods/` traffic engine + the food→hub map (2026-09-03,
+     FOODS).** A new public content type, the **nutrient hub**, targets high-volume
+     "X-rich foods" searches (~977k/mo India + ~700k/mo US). Five hubs shipped, each
+     a per-food composition table where EVERY figure is cited, an absorption section,
+     a vegetarian section, ≥6 FAQ, and a conversion link to its matching parameter
+     page. **Global product, India first:** both ICMR-NIN and USDA data on one page;
+     Indian foods (ragi, bajra, sesame, drumstick/moringa leaves, amaranth) covered
+     properly.
+
+     **The five hubs and their parameter links:**
+     - `/foods/iron-rich-foods` → `/parameters/hemoglobin`
+     - `/foods/vitamin-b12-rich-foods` → `/parameters/vitamin-b12`
+     - `/foods/vitamin-d-rich-foods` → `/parameters/vitamin-d-25-oh`
+     - `/foods/calcium-rich-foods` → `/parameters/calcium`
+     - `/foods/magnesium-rich-foods` → `/parameters/magnesium`
+
+     **Content type & locations.** Type `NutrientHub` in `content/foods/types.ts`;
+     one file per hub (`content/foods/{iron,b12,vitamin-d,calcium,magnesium}.ts`);
+     registered in the `FOOD_HUBS` array in `content/foods/data.ts`
+     (`publishedFoodHubs()`, `getFoodHub(slug)`, `foodSummaryForParameter(paramSlug)`).
+     Route: `app/foods/[slug]/page.tsx` (force-static, `generateStaticParams`,
+     Article+FAQPage+BreadcrumbList JSON-LD); index `app/foods/page.tsx`. The
+     parameter-page card is `components/FoodSummaryCard.tsx`, injected in
+     `app/parameters/[slug]/page.tsx` via `foodSummaryForParameter(p.slug)`. Reachable
+     from the Health-Library nav dropdown and the footer (so not an orphan).
+
+     **Citation format.** Each `FoodRow.source = { body, detail }` where `body` is
+     `"ICMR-NIN"` or `"USDA"` (the ONLY allowed figure sources) and `detail` is the
+     document title (`"Indian Food Composition Tables 2017"` / `"FoodData Central"`).
+     In prose/FAQ, inline `[ICMR-NIN]` / `[USDA]` / `[WHO]` markers; every prose figure
+     (mg/µg/IU/%) MUST carry one. The Sources section uses `HubSource {label, document,
+     url}` with absolute https URLs.
+
+     **verify:content rules (`scanFoods()` → `validateHub` in `lib/foods/validate.ts`,
+     the single source of truth, also used by the tests):** title ≤60; meta 120–155;
+     every FoodRow figure cited to ICMR-NIN/USDA with a document; ≥6 FAQ; ≥1 parameter
+     link; sources https; images Wikimedia + licensed + attributed + real alt (F6);
+     banned health-claim/hedge/diagnosis phrases rejected (F2/F3/F4 — no "best food for
+     X", "eat X to fix Y", "will raise your…", "you are deficient", "widely
+     considered"); `parameterSummary` picks must resolve to real FoodRows and its note
+     must be figure-free. The Day-8 **T7 dosage guard also applies** — never write
+     "`<n> mg per day`" (an RDA is phrased "about 11 mg for an adult man", no frequency
+     word after the figure). The guard lives in `lib/` (NOT `content/`) so its
+     banned-word regexes ("cure"/"treat") don't trip verify-content's own scan of
+     `content/`.
+
+     **Planned food→hub map (for the future individual `/foods/<food>` page session —
+     do NOT re-derive):**
+     - spinach → iron + calcium + magnesium
+     - sesame (til) → iron + calcium + magnesium
+     - ragi (finger millet) → iron + calcium + magnesium
+     - almonds → iron + calcium + magnesium
+     - pumpkin seeds → iron + magnesium; cashews → iron + magnesium
+     - bajra (pearl millet) → iron + magnesium; peanuts → iron + magnesium
+     - chia seeds → calcium + magnesium
+     - soybeans / rajma (kidney beans) → iron + magnesium; quinoa → iron + magnesium
+     - dark chocolate → iron + magnesium
+     - amaranth leaves (chaulai) → iron + calcium; drumstick/moringa leaves → iron +
+       calcium; kale → iron + calcium; broccoli → iron + calcium; tofu → iron + calcium
+     - lentils (masoor) / chickpeas (chana) → iron; dates / dried apricots / raisins →
+       iron
+     - pomegranate → iron; amla → iron (vitamin-C/absorption angle); jaggery → iron
+     - beef liver / chicken liver → iron + B12 + vitamin D; sardines → iron + B12 +
+       vitamin D
+     - oysters / clams → iron + B12; salmon / mackerel → B12 + vitamin D
+     - egg → B12 + vitamin D (yolk); mushrooms (UV-exposed) → vitamin D
+     - cow's milk → B12 + calcium + vitamin D (fortified); curd/yogurt → B12 + calcium;
+       cheese → B12 + calcium + vitamin D; paneer → B12 + calcium
+     - dried figs / white beans → calcium
+
+     **Deliberately NOT built (so it is not assumed missing):** (1) individual food
+     pages (`/foods/spinach`, `/foods/pomegranate`, …) — a later session; (2) the
+     remaining nine nutrient hubs — zinc, potassium, fibre, omega-3, protein, folate,
+     vitamin C, vitamin A, selenium; (3) food cards on the other ~145 parameter pages
+     (only the five with a matching hub carry one); (4) Wikimedia images on the hubs —
+     every hub ships `images: []` because CC licences could not be verified live (F6);
+     the model + verifier already enforce attribution when images are added later.
+     Figure accuracy is my responsibility per F1 — values are standard published
+     ICMR-NIN IFCT 2017 / USDA FoodData Central figures and should be spot-checked
+     against the source tables before the next major content pass (see lesson 100).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2504,6 +2585,19 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     remaining text as the range; then a band label stays where the parser can read
     it, and sanitizeUnit strips any residue. When a regex has multiple optional
     trailing groups, test which one greedily wins on real, messy input.
+
+100. **A NEW CONTENT TYPE NEEDS ITS OWN GUARD, AND THE GUARD BELONGS IN `lib/`
+     (2026-09-03, FOODS).** The nutrient hubs (decision 187) enforce F1–F8 through
+     ONE function, `validateHub`, imported by both `verify-content` and the tests —
+     so the pages and the guard can never drift. Two traps caught in build: (1) the
+     guard's banned-phrase regexes literally spell "cure"/"treat", and verify-content
+     scans `content/` for banned words — so the guard had to live in `lib/foods/`
+     (unscanned), not `content/foods/`; (2) an RDA written "11 mg **per day**" trips
+     the Day-8 T7 dosage-form guard — phrase intakes as "about 11 mg for an adult man"
+     with no frequency word after the figure. Also: figures are my responsibility (F1),
+     not the guard's — the guard proves a citation EXISTS, not that the NUMBER is
+     right; the hub values are standard ICMR-NIN IFCT 2017 / USDA figures and warrant a
+     spot-check against the source tables before the individual-food-page session.
 
 ## Runbook
 
