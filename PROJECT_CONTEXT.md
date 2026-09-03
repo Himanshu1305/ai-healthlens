@@ -1680,6 +1680,41 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      articles (creatinine, blood-test prep, LFTs, uric acid, B12) shipped to
      production, all cited and 800–1500 words.
 
+184. **NO FLAG WITHOUT A PARSED RANGE — A PERMANENT SAFETY INVARIANT (2026-09-03,
+     RANGES).** A parameter whose reference range did not parse (both bounds null)
+     is ALWAYS `flag="unparsed"` — never low/high/normal. The frozen flagging path
+     (`computeFlag`/`flagFromBounds`) already guarantees this in code and needs no
+     edit. Every surface treats "unparsed" as no-flag: results shows the value + a
+     "no range printed" note, the summary counts it UNCOMPARABLE (not normal/
+     flagged), questions generate none, the doctor PDF says "Not compared", the
+     comparison never tones it, and Meera is told "NO REFERENCE RANGE WAS PRINTED —
+     do not infer one". The founder's phantom "Low" was NOT a stored flag (it was
+     already "unparsed"): a band label leaked into the UNIT ("mg/dL Low"), fixed by
+     `sanitizeUnit` at extraction + display. See lesson 98.
+
+185. **BANDED REFERENCE RANGES: PARSE THE DESIRABLE BAND; KEEP THE FULL TEXT
+     (2026-09-03, RANGES).** `parseRange` now handles bounded (`< 200`, `>= 240`,
+     `>/= 240`), en-dash (`200–239`), and multi-tier banded ranges — the DESIRABLE
+     band (keyword desirable/normal/optimal/low risk/target, skipping "Above/Below
+     desirable") becomes ref_low/ref_high, and ambiguous banded text with no target
+     band parses as NO range (R3, never a guess). Simple `min - max` is untouched
+     (R6). The raw-text LINE_RE now captures ALL trailing text as the range (not
+     just digit-dash-digit) and the unit token continues only across a slash, so a
+     band label stays in the range text instead of polluting the unit. The full
+     printed text is stored in `report_parameters.ref_text` (migration 0027) and
+     shown as bands on the results page. See lesson 99.
+
+186. **/pricing OWNS PRICE; /compare OWNS FEATURES; /privacy-first OWNS THE JOURNEY;
+     /security OWNS THE STACK (2026-09-03, RANGES).** The site's trust/pricing pages
+     were de-duplicated: the feature table left /pricing for /compare (the single
+     source of truth, now listing Meera); the encryption + provider-certification
+     claims left /privacy-first for /security. "Why us" (/why-readmyreport) entered
+     the nav; /privacy-first moved to the footer. The "encrypted vault" claim was
+     removed everywhere (no such feature — history keeps extracted VALUES, never the
+     file). Self-defeating "no service can promise perfect security" disclaimers and
+     the "is safety free?" tier-implying FAQ were deleted; the compliance section is
+     confident (DPDP/GDPR/HIPAA, HIPAA doesn't cover a consumer app).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2451,6 +2486,25 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
     A `[Source, Year]` citation counts toward the 25-word sentence cap, so cited
     sentences must stay short.
 
+98. **REPRODUCE BEFORE DIAGNOSING — THE STORED SHAPE IS THE GROUND TRUTH
+    (2026-09-03, RANGES).** The spec said a flag was "assigned with no range"; the
+    live `report_parameters` proved the stored flag was already "unparsed" (correct)
+    and the real defect was a band label in the UNIT. Reading the code would have
+    sent the fix at flagging.ts (frozen, and innocent). Querying the actual stored
+    rows — and running the exact fixture strings through the real parser — is what
+    located the true cause. Also: the 8.3b "clear phantom flags" UPDATE was a no-op
+    (0 rows), because the invariant already held in data. Always run the preview.
+
+99. **A GREEDY UNIT TOKEN CAN SWALLOW THE RANGE TEXT (2026-09-03, RANGES).** The
+    raw-text extractor mis-split "164 mg/dL Low (desirable): < 200": the unit group
+    grabbed up to three space-separated words, so "Low" (and, for other lipids, the
+    target band "Normal"/"Desirable") became part of the unit and vanished from the
+    range column — so parseRange saw nothing to parse. The fix is to let the unit
+    continue only ACROSS a slash ("Lakhs/ cumm" still reconstructs) and capture ALL
+    remaining text as the range; then a band label stays where the parser can read
+    it, and sanitizeUnit strips any residue. When a regex has multiple optional
+    trailing groups, test which one greedily wins on real, messy input.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -2558,6 +2612,24 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **RANGES session (banded ranges, the phantom flag, site corrections): BUILT &
+  DEPLOYED (2026-09-03).** Decisions 184–186, lessons 98–99; full write-up in
+  `RANGES_REPORT.md`. Two parser bugs on a real 13-page report: (1) banded/bounded/
+  en-dash ranges now parse (the desirable band → ref_low/ref_high; full text →
+  ref_text, migration 0027; bands shown on results), and (2) the phantom "Low" was
+  a band label polluting the unit — the stored flag was already correctly
+  "unparsed", so no flag ever came from a null range (flagging.ts untouched, R2).
+  Photo path parity + null-flag handling across all surfaces (Meera real-Gemini
+  probe 7/7). Site corrections C1–C14: vault claim removed everywhere; deletion
+  confirmation on results; lab-range explanation + no-training FAQ; confident
+  compliance rewrite; "Why us" in nav / Privacy in footer; /security vs
+  /privacy-first de-duplicated; /pricing owns price, /compare owns features (Meera
+  added). Gates: vitest 3003 passed / 4 live-DB baseline; verify:pii 22/22+canary,
+  verify:content 0/0, verify:seo PASS, verify:rls 7/7; ranges e2e 6/6 both
+  viewports. Deployed — web Version 71398d61, edge process-report v12. **8.3b:**
+  0 stored phantom flags (all null-range rows already "unparsed"), so no UPDATE was
+  needed. Frozen files byte-identical to `pre-ranges`.
 
 - **OVERNIGHT session (Meera, nav, content pages, emails): BUILT & DEPLOYED
   (2026-09-03).** Decisions 179–183, lessons 96–97; full write-up in

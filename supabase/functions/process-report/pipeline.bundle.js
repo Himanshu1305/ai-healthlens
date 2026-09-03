@@ -396,6 +396,50 @@ function titleCaseIfShouty(s) {
   return s;
 }
 
+// lib/results/unit.ts
+var BAND_WORDS = /* @__PURE__ */ new Set([
+  "low",
+  "high",
+  "normal",
+  "desirable",
+  "undesirable",
+  "borderline",
+  "optimal",
+  "moderate",
+  "target",
+  "risk",
+  "very",
+  "above",
+  "below",
+  "reduced",
+  "increased",
+  "elevated",
+  "deficiency",
+  "deficient",
+  "sufficiency",
+  "sufficient",
+  "insufficiency",
+  "insufficient",
+  "adequate",
+  "inadequate",
+  "severe",
+  "mild"
+]);
+function sanitizeUnit(unit) {
+  const s = (unit ?? "").trim();
+  if (!s) return "";
+  const tokens = s.split(/\s+/);
+  while (tokens.length > 0) {
+    const bare = tokens[tokens.length - 1].toLowerCase().replace(/[^a-z]/g, "");
+    if (bare && BAND_WORDS.has(bare)) {
+      tokens.pop();
+    } else {
+      break;
+    }
+  }
+  return tokens.join(" ").trim();
+}
+
 // lib/pipeline/extract.ts
 var LOW_CONFIDENCE = 0.6;
 function parseNumeric(raw) {
@@ -408,19 +452,85 @@ function parseNumeric(raw) {
   const n = Number.parseFloat(m[0]);
   return Number.isFinite(n) ? n : null;
 }
+var TARGET_BAND_KEYWORDS = ["low risk", "desirable", "optimal", "target", "normal"];
+var BAND_KEYWORDS = [
+  "desirable",
+  "optimal",
+  "target",
+  "normal",
+  "low risk",
+  "high risk",
+  "borderline",
+  "moderate",
+  "above",
+  "below",
+  "very high",
+  "very low",
+  "high",
+  "low",
+  "elevated",
+  "deficiency",
+  "deficient",
+  "sufficient",
+  "insufficient",
+  "undesirable",
+  "severe",
+  "mild",
+  "risk"
+];
+function normalizeRangeText(s) {
+  return s.replace(/\s+to\s+/gi, " - ").replace(/[–—]/g, "-").replace(/>\s*\/\s*=/g, ">=").replace(/<\s*\/\s*=/g, "<=").replace(/≥/g, ">=").replace(/≤/g, "<=");
+}
+function wordIndex(hay, needle) {
+  const re = new RegExp("\\b" + needle.replace(/\s+/g, "\\s+") + "\\b", "i");
+  const m = re.exec(hay);
+  return m ? m.index : -1;
+}
+function parseBound(text) {
+  const t = text.trim();
+  const lt = /<\s*=?\s*(\d+(?:\.\d+)?)/.exec(t);
+  const gt = />\s*=?\s*(\d+(?:\.\d+)?)/.exec(t);
+  const rng = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/.exec(t);
+  const cands = [];
+  if (lt) cands.push([lt.index, { high: Number.parseFloat(lt[1]) }]);
+  if (gt) cands.push([gt.index, { low: Number.parseFloat(gt[1]) }]);
+  if (rng) cands.push([rng.index, { low: Number.parseFloat(rng[1]), high: Number.parseFloat(rng[2]) }]);
+  if (cands.length === 0) return {};
+  cands.sort((a, b) => a[0] - b[0]);
+  return cands[0][1];
+}
 function parseRange(raw) {
   if (raw == null) return {};
-  const s = String(raw).trim();
-  if (!s) return {};
-  const cleaned = s.replace(/\s+to\s+/gi, " ").replace(/[–—]/g, "-");
-  const nums = cleaned.match(/\d+(?:\.\d+)?/g);
-  if (!nums || nums.length === 0) return {};
-  if (/^\s*[<≤]/.test(s)) return { high: Number.parseFloat(nums[0]) };
-  if (/^\s*[>≥]/.test(s)) return { low: Number.parseFloat(nums[0]) };
-  if (nums.length >= 2) {
-    return { low: Number.parseFloat(nums[0]), high: Number.parseFloat(nums[1]) };
+  const s0 = String(raw).trim();
+  if (!s0) return {};
+  const s = normalizeRangeText(s0);
+  const lower = s.toLowerCase();
+  for (const kw of TARGET_BAND_KEYWORDS) {
+    let searchFrom = 0;
+    for (; ; ) {
+      const rel = wordIndex(lower.slice(searchFrom), kw);
+      if (rel < 0) break;
+      const idx = searchFrom + rel;
+      const before = lower.slice(Math.max(0, idx - 8), idx);
+      if (/(above|below|non|un)\s*-?\s*$/.test(before)) {
+        searchFrom = idx + kw.length;
+        continue;
+      }
+      let rest = s.slice(idx + kw.length);
+      let cut = rest.length;
+      for (const bk of BAND_KEYWORDS) {
+        const bi = wordIndex(rest.toLowerCase(), bk);
+        if (bi > 0 && bi < cut) cut = bi;
+      }
+      rest = rest.slice(0, cut);
+      const b = parseBound(rest);
+      return b.low !== void 0 || b.high !== void 0 ? b : {};
+    }
   }
-  return {};
+  const isBanded = BAND_KEYWORDS.some((bk) => wordIndex(lower, bk) >= 0);
+  if (isBanded) return {};
+  const stripped = s.replace(/^[^0-9<>\-]*?:\s*/, "");
+  return parseBound(stripped || s);
 }
 function resolveColumns(headers) {
   const map = { name: -1, value: -1, unit: -1, range: -1 };
@@ -450,13 +560,15 @@ function normalizeUnit(unit) {
 }
 function buildRow(rawName, rawValue, unit, rangeStr, confidence, sourceLocation) {
   const range = parseRange(rangeStr);
-  const cleanUnit = normalizeUnit(unit);
+  const cleanUnit = sanitizeUnit(normalizeUnit(unit));
+  const rangeText = (rangeStr ?? "").trim();
   return {
     rawName: rawName.trim(),
     rawValue: (rawValue ?? "").trim(),
     unit: cleanUnit,
     printedRangeLow: range.low,
     printedRangeHigh: range.high,
+    printedRangeText: rangeText || void 0,
     confidence: Number.isFinite(confidence) ? confidence : 0,
     sourceLocation,
     qualityFlags: qualityFlags((rawValue ?? "").trim(), cleanUnit, range, confidence)
@@ -504,7 +616,7 @@ function extractFromFormFields(ocr) {
   }
   return rows;
 }
-var LINE_RE = /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*((?:[A-Za-zµ%/][A-Za-zµ%/.]*)(?:\s+[A-Za-zµ%/][A-Za-zµ%/.]*){0,2})?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
+var LINE_RE = /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%][A-Za-zµ%.0-9^]*(?:\s*\/\s*[A-Za-zµ%.0-9^]+)*)?\s*(.*)$/;
 function extractFromRawText(ocr) {
   const rows = [];
   const lines = (ocr.rawText ?? "").split(/\r?\n/);
@@ -747,6 +859,7 @@ function parseVisionResponse(text) {
       unit,
       printedRangeLow: range.low ?? null,
       printedRangeHigh: range.high ?? null,
+      printedRangeText: (rangeStr ?? "").trim() || null,
       unreadable
     });
   }
@@ -1362,7 +1475,7 @@ function parseValue(rawValue) {
   return Number.isFinite(n) ? n : null;
 }
 var UNIT_ALLOWED = /[^a-zA-Z0-9%/µ^.\-°\s]/g;
-function sanitizeUnit(rawUnit) {
+function sanitizeUnit2(rawUnit) {
   if (!rawUnit) return "";
   if (looksLikePII(rawUnit)) return "";
   const cleaned = rawUnit.replace(UNIT_ALLOWED, "").replace(/\s+/g, " ").trim();
@@ -1415,7 +1528,7 @@ function buildSanitizedContext(rows, ctx) {
     parameters.push({
       name: canonical,
       value,
-      unit: sanitizeUnit(row.unit),
+      unit: sanitizeUnit2(row.unit),
       refLow,
       refHigh,
       refSource: hasRange2 ? "printed_range" : "none",
@@ -2764,6 +2877,9 @@ async function storeResults(supabase, params, deps = {}) {
     ref_low: m.refLow,
     ref_high: m.refHigh,
     ref_source: m.refSource,
+    // RANGES Phase 2 — the full printed band text, so the results page can show
+    // every band. Null when the lab printed a simple range or none.
+    ref_text: m.printedRangeText || null,
     flag: m.flag,
     extraction_confidence: Number.isFinite(m.confidence) ? m.confidence : null,
     source_location: m.sourceLocation,
@@ -2905,7 +3021,7 @@ function visionRowsToCandidates(rows) {
     if (r.unreadable) return;
     const name = (r.rawName ?? "").trim();
     if (!name) return;
-    const unit = normalizeUnit(r.unit ?? "");
+    const unit = sanitizeUnit(normalizeUnit(r.unit ?? ""));
     const low = r.printedRangeLow;
     const high = r.printedRangeHigh;
     const qualityFlags2 = [];
@@ -2918,6 +3034,7 @@ function visionRowsToCandidates(rows) {
       unit,
       printedRangeLow: low == null ? void 0 : low,
       printedRangeHigh: high == null ? void 0 : high,
+      printedRangeText: (r.printedRangeText ?? "").trim() || void 0,
       confidence: 1,
       sourceLocation: `vision:${i}`,
       qualityFlags: qualityFlags2
