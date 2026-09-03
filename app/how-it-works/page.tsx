@@ -34,6 +34,7 @@ export default async function HowItWorksPage() {
     { q: t("faq3Q"), a: t("faq3A") },
     { q: t("faq4Q"), a: t("faq4A") },
     { q: t("faq5Q"), a: t("faq5A") },
+    { q: t("faq6Q"), a: t("faq6A") },
   ];
 
   const faqJsonLd = {

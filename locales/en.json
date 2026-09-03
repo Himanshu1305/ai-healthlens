@@ -117,7 +117,7 @@
     "upsellCta": "See Pro pricing"
   },
   "search": {
-    "placeholder": "Search tests, e.g. Hb, sugar, TSH…",
+    "placeholder": "Search parameters — try haemoglobin, HbA1c, cholesterol",
     "label": "Search lab tests and articles",
     "open": "Search",
     "noResults": "No matches. Try a test name or abbreviation.",
@@ -342,7 +342,8 @@
     "failedDocumentTypeTitle": "This doesn't look like a lab report.",
     "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents.",
     "sectionErrorSummary": "We couldn't display this part of your report just now. Your results are still shown below.",
-    "sectionErrorParameter": "We couldn't display this result just now. Your other results are shown below."
+    "sectionErrorParameter": "We couldn't display this result just now. Your other results are shown below.",
+    "fileDeleted": "Your original file has been deleted."
   },
   "errors": {
     "genericTitle": "Something went wrong",
@@ -611,7 +612,7 @@
     "step3": "We read the values printed on the report.",
     "step4": "Your name and identifying details are removed before anything reaches the AI.",
     "step5": "Each value is checked against your lab's own printed reference range.",
-    "step6": "We prepare a clear, plain-language explanation of each result.",
+    "step6": "We prepare an explanation of each result in language that's easy to understand. You get a report summary, questions for your doctor, and Meera — an AI health guide who knows your results.",
     "step7": "You see the overall picture first, then each individual value.",
     "step8": "You leave with a set of questions to bring to your doctor.",
     "forTitle": "Who it's for",
@@ -624,7 +625,7 @@
     "faq1Q": "Is this a diagnosis?",
     "faq1A": "No. {brand} is informational only. It helps you understand your results and prepare questions — it does not replace a conversation with a qualified clinician.",
     "faq2Q": "Where do the reference ranges come from?",
-    "faq2A": "We check each value against your lab's own printed reference range, so the context matches your report.",
+    "faq2A": "Every lab calibrates its own equipment and sets its own reference population, so the same test can have different ranges at different labs. For most parameters there is no single approved national reference interval in India. Your doctor reads your results against the ranges printed on your report — so that is what we compare against too.",
     "faq3Q": "Does my name reach the AI?",
     "faq3A": "No. Your name and identifying details are removed before anything reaches the AI.",
     "faq4Q": "What happens to my uploaded report?",
@@ -632,7 +633,9 @@
     "faq5Q": "Is my data sold or used for ads?",
     "faq5A": "No. We show no ads in the app, and your data is never sold.",
     "ctaTitle": "Ready to understand your results?",
-    "ctaButton": "Analyze your first report (free)"
+    "ctaButton": "Analyze your first report (free)",
+    "faq6Q": "Is my data used to train AI models?",
+    "faq6A": "No. We use Google's paid business API, where training on submitted content is contractually prohibited."
   },
   "pricing": {
     "title": "Simple, honest pricing",

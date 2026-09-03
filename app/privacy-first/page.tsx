@@ -14,6 +14,7 @@ import {
   NEVER_SAY_POINT,
   PROMISES,
   PRIVACY_FAQS,
+  DELETION_CALLOUT,
   type ComparisonRow,
 } from "@/content/privacy/privacy-first";
 import { faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
@@ -186,6 +187,17 @@ export default async function PrivacyFirstPage() {
       <section className="mt-12" data-testid="deletion-retention">
         <h2 className="font-serif text-2xl font-semibold text-ink">{t("deletionTitle")}</h2>
         <p className="mt-4 leading-relaxed text-muted">{t("deletionBody")}</p>
+        {/* C10 — the deletion controls as a distinct callout, not buried in prose. */}
+        <div
+          data-testid="deletion-callout"
+          className="mt-4 flex items-start gap-3 rounded-xl border border-brand/30 bg-brand/5 p-5"
+        >
+          <Check className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+          <div>
+            <h3 className="font-serif text-lg font-semibold text-ink">{DELETION_CALLOUT.title}</h3>
+            <p className="mt-1 leading-relaxed text-ink">{DELETION_CALLOUT.body}</p>
+          </div>
+        </div>
       </section>
 
       {/* FAQ */}

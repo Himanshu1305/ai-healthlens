@@ -76,11 +76,18 @@ describe("phase 4 — privacy-first content", () => {
     expect(PROMISES.length).toBeGreaterThanOrEqual(6);
   });
 
-  it("has ≥6 FAQ including the internet + HIPAA questions", () => {
+  it("has ≥6 FAQ including internet + the compliance (privacy-laws) question", () => {
     expect(PRIVACY_FAQS.length).toBeGreaterThanOrEqual(6);
     const qs = PRIVACY_FAQS.map((f) => f.q.toLowerCase()).join(" ");
     expect(qs).toContain("internet");
-    expect(qs).toContain("hipaa");
+    // RANGES C7 — the compliance question is "Which privacy laws apply", not "Is
+    // this HIPAA compliant"; DPDP/GDPR/HIPAA are covered confidently in the answer.
+    expect(qs).toContain("which privacy laws apply");
+    expect(qs).not.toContain("is this hipaa compliant");
+    const compliance = PRIVACY_FAQS.find((f) => /privacy laws apply/i.test(f.q))!;
+    expect(compliance.a).toMatch(/DPDP Act 2023/);
+    expect(compliance.a).toMatch(/GDPR/);
+    expect(compliance.a).toMatch(/HIPAA governs US healthcare/);
   });
 
   it("contains ZERO banned absolutes and zero banned marketing terms", () => {

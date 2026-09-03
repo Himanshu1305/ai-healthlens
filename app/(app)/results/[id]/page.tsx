@@ -6,6 +6,7 @@ import {
   OctagonAlert,
   HelpCircle,
   ArrowLeft,
+  Trash2,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { failureKey, failureTitleKey } from "@/lib/results/processing";
@@ -404,6 +405,16 @@ export default async function ResultsPage({
         </p>
       )}
       <MedicalDisclaimer />
+
+      {/* C2 — visible trust at the moment it matters: the original file is gone.
+          Only rendered on a COMPLETED report (a failed report returns earlier). */}
+      <p
+        data-testid="file-deleted-confirmation"
+        className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted"
+      >
+        <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
+        {t("fileDeleted")}
+      </p>
 
       <div className="mt-4">
         <SaveResultsBanner authed={!!user} />
