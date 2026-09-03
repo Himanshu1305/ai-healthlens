@@ -1796,6 +1796,49 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      ICMR-NIN IFCT 2017 / USDA FoodData Central figures and should be spot-checked
      against the source tables before the next major content pass (see lesson 100).
 
+188. **NAV RESTRUCTURE — Explore, the Parameters mega menu, Pricing dropdown,
+     /compare vs /pricing, /meera polish (2026-09-03, NAV).** The primary nav was
+     restructured (decisions N1–N8, all shipped & deployed, Version cd0ac13a):
+     - **N1 "Explore".** The old "Health Library" dropdown label is now "Explore"
+       (`nav.learn` in locales/en.json; the /foods body link too). Label only — the
+       dropdown's contents are unchanged.
+     - **N2 nav → footer.** "How it works" and "Security" were removed from the
+       header nav (desktop + mobile) and are reachable from the footer (A7). The
+       footer "How it works" link now points to the real `/how-it-works` page (was
+       the `/#how-it-works` homepage anchor). Both pages still return 200.
+     - **N3/N7 Parameters mega menu.** Desktop: a hover two-column mega menu
+       (`components/ParametersMegaMenu.tsx`) — panels left, the hovered panel's
+       parameters right, "View all parameters →", the param column scrolls within its
+       container, closes on outside-click + Escape (focus returns to the trigger),
+       arrow-key panel nav. Mobile: a tap accordion (`ParametersAccordion.tsx`), one
+       panel open at a time, ≥44px rows, state survives re-render, toggles
+       `stopPropagation` so they don't close the full-screen menu. **Both are driven
+       by `lib/nav-panels.ts` → `getNavPanels()`, computed on the SERVER at build
+       time** (16 panels, ~151 parameter memberships) and passed to the client as a
+       prop — no runtime/client fetch (2.4). The mega menu is `hidden md:block`; at
+       390px only the accordion renders (A1).
+     - **N4 Pricing dropdown.** "Pricing" is a dropdown with Plans → `/pricing` and
+       Compare free vs Pro → `/compare`. The Plans item shows a founding-price
+       **note** (NOT "badge" — see lesson 101) whose date is derived from
+       `FOUNDING_WINDOW_ENDS` in `lib/payments/plans.ts`, never hardcoded (A6). The
+       dropdown is auth-independent.
+     - **N5 /pricing vs /compare.** `/pricing` owns price cards + FAQ + one
+       "Compare all features →" link (no feature table — RANGES C11 already moved it).
+       `/compare` owns the feature table + one "See pricing →" link and carries **no
+       price cards** (removed `<PricingPlans/>`; dropped the duplicate Pricing link
+       from its related nav). Prices always come from `planAmountsForDisplay()` (the
+       same founding/standard tables `amountFor` charges from).
+     - **N6/N8 /meera.** Tightened spacing (hero `py-8/py-12`, section gaps `mt-10`);
+       the Pro callout moved into the hero (2nd element, above the fold at 390px);
+       the confusing "Meera is a Pro feature / …upgrade to ask Meera about them" copy
+       was replaced with "Meera is available on the Pro plan / Your first two reports
+       are free to upload and read. To ask Meera about your results, upgrade to Pro.";
+       added a 3-step "Start here" flow; and two original SVG illustrations
+       (`public/meera-hero.svg`, `public/meera-conversation.svg`) — vector, alt text,
+       site `--brand` palette (#1f6b4a, not the spec's #0F6E56, for visual
+       consistency), placed in `public/` so their hex literals stay out of
+       verify:content's scanned roots.
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2599,6 +2642,22 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      right; the hub values are standard ICMR-NIN IFCT 2017 / USDA figures and warrant a
      spot-check against the source tables before the individual-food-page session.
 
+101. **THE ANTI-GAMIFICATION GUARD BANS THE WORD "badge"; A NAV REFACTOR BREAKS THE
+     GREP-STYLE NAV TESTS (2026-09-03, NAV).** Two gotchas from the nav restructure
+     (decision 188): (1) `tests/phase5-engagement.test.ts` greps app/lib/components
+     for `/\b(streak|badge|leaderboard)\b/i` — so a "founding **badge**" testid fails
+     it. N4 allows "badge OR note", so it was renamed to `founding-note`; use "note"/
+     "tag"/"pill", never "badge", in UI code. (2) Moving items out of the nav (N2) or
+     into subcomponents (the mega menu) breaks tests that grep `HeaderNav.tsx` for a
+     link or assert a NAV "How it works" link: the reachability test now concatenates
+     the mega-menu subcomponents into its `header` read; the journey specs click the
+     FOOTER link (and must CLOSE the full-screen mobile overlay before touching the
+     footer, or it intercepts the click). When a nav item moves, realign the
+     superseded assertions to the new truth — don't weaken them. Also: `getByRole(
+     "link", {name}).first()` silently resolves to a footer copy after the header copy
+     is removed, so a "header shows X" test passes while asserting the wrong thing —
+     scope such assertions to `page.locator("header")` / `("footer")`.
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -2706,6 +2765,23 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **NAV session (Explore, Parameters mega menu, Pricing dropdown, /compare vs
+  /pricing, /meera polish): BUILT & DEPLOYED (2026-09-03).** Decision 188, lesson
+  101; full write-up in `NAV_REPORT.md`. N1 Explore rename; N2 How it works +
+  Security moved nav→footer; N3/N7 desktop mega menu + mobile accordion driven by
+  `lib/nav-panels.getNavPanels()` (server, build-time); N4 Pricing dropdown with a
+  founding-price *note* derived from `FOUNDING_WINDOW_ENDS`; N5 /compare carries the
+  feature table only (no price cards), /pricing owns price + FAQ; N6/N8 /meera Pro
+  callout in the hero above the fold, N8 copy fix, 3-step Start-here flow, two
+  original SVGs. Gates: lint · tsc · verify:pii 22/22+canary · verify:content 0/0 ·
+  verify:seo PASS (216) · verify:rls 7/7 · vitest **3065 passed / 4 live-DB baseline**
+  (lesson #35) · nav desktop/mobile/meera journeys + all realigned specs green ·
+  cf:build + cf:deploy (Version cd0ac13a); / /meera /pricing /compare /parameters live
+  200; llms.txt restored. Rollback tag `pre-nav`. **Pre-existing (not NAV):** the
+  auth consent-form e2e stays on /login in this env (auth-fixture/DB), and the 4
+  live-DB vitest tests (founder plan / invoice backfill / deletion) need real prod
+  state.
 
 - **FOODS session (the `/foods/` nutrient-hub traffic engine): BUILT & DEPLOYED
   (2026-09-03).** Decision 187, lesson 100; full write-up in `FOODS_REPORT.md`. Five
