@@ -18,13 +18,15 @@ test.describe("how-it-works page", () => {
     expect(ld).toContain('"@type":"FAQPage"');
   });
 
-  test("nav 'How it works' link points to /how-it-works", async ({ page }) => {
-    // The primary nav is a hamburger on mobile (default viewport); the inline
-    // links live in the desktop nav, so assert at a desktop width.
+  test("footer 'How it works' link points to /how-it-works (NAV N2: moved out of the nav)", async ({ page }) => {
+    // NAV N2 removed How it works from the primary nav; it is reachable from the
+    // footer now (A7).
     await page.setViewportSize({ width: 1280, height: 800 });
     await page.goto("/");
-    const link = page.getByRole("navigation").getByRole("link", { name: "How it works" }).first();
+    const link = page.locator('footer').getByRole("link", { name: "How it works" }).first();
     await expect(link).toHaveAttribute("href", "/how-it-works");
+    // And it is NOT in the header nav any more.
+    await expect(page.locator("header").getByRole("link", { name: /^How it works$/ })).toHaveCount(0);
   });
 
   test.describe("desktop", () => {
