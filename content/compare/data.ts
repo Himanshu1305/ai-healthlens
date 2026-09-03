@@ -49,7 +49,7 @@ export function buildCompareRows(): CompareRow[] {
     { label: "Report summary and what it means", free: boolCell(free.trendInsights), pro: boolCell(pro.trendInsights), field: "trendInsights" },
     { label: "Cross-report doctor questions", free: boolCell(free.comparisonQuestions), pro: boolCell(pro.comparisonQuestions), field: "comparisonQuestions" },
     { label: "Doctor-visit PDF", free: boolCell(free.doctorVisitPdf), pro: boolCell(pro.doctorVisitPdf), field: "doctorVisitPdf" },
-    { label: "Results assistant", free: boolCell(free.assistant), pro: boolCell(pro.assistant), field: "assistant" },
+    { label: "Ask Meera — an AI health guide who knows your results", free: boolCell(free.assistant), pro: boolCell(pro.assistant), field: "assistant" },
     { label: "Family profiles", free: familyCell(free), pro: familyCell(pro), field: "familyMembers" },
     { label: "Retest reminders", free: boolCell(free.retestReminders), pro: boolCell(pro.retestReminders), field: "retestReminders" },
   ];
@@ -61,16 +61,16 @@ export const COMPARE_FAQS = [
     a: "Yes. Every value, unit, range and flag from your report is always free to see, on every plan. We never hide your own numbers behind a paywall.",
   },
   {
-    q: "Are critical safety alerts free?",
-    a: "Always. If a value is in the critical range, the urgent-care message is shown in full to every user, free or paid. Safety information is never gated.",
-  },
-  {
     q: "What do you get with Pro?",
-    a: "Pro adds the interpretation and the tools: the plain-language report summary, cross-report doctor questions, the doctor-visit PDF, the results assistant, family profiles and retest reminders.",
+    a: "Pro adds the interpretation and the tools: the plain-language report summary, cross-report doctor questions, the doctor-visit PDF, Ask Meera (an AI health guide who knows your results), family profiles and retest reminders. We keep adding to both plans.",
   },
   {
     q: "Can I upgrade or stay on the free plan?",
     a: "You can read two reports in full on the free plan and upgrade whenever you want. Your data is always yours and always visible, on either plan.",
+  },
+  {
+    q: "Do you keep adding features?",
+    a: "Yes. We keep adding to both the free and Pro plans, so this page is the always-current source of truth for what each tier includes today. Whatever changes, your own values, ranges, flags and critical safety messages stay free on every plan.",
   },
 ];
 

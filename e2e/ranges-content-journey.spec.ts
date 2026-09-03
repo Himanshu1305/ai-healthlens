@@ -55,6 +55,20 @@ for (const vp of [
       await expect(page.getByText(/Which privacy laws apply to ReadMyReport\?/i)).toBeVisible();
       expect(body).not.toContain("is this hipaa compliant");
 
+      // 7 — /pricing: no feature comparison table (C11); Meera link via /compare;
+      //     the critical-safety FAQ is gone (C12).
+      await page.goto("/pricing");
+      await expect(page.locator("table")).toHaveCount(0);
+      const pricingBody = (await page.locator("body").innerText()).toLowerCase();
+      expect(pricingBody).not.toContain("are critical safety alerts free");
+      expect(pricingBody).not.toContain("is safety information ever behind a paywall");
+
+      // 8 — the link to /compare is visible; /compare lists Meera under Pro (C13).
+      await expect(page.getByTestId("compare-page-link")).toBeVisible();
+      await page.getByTestId("compare-page-link").click();
+      await expect(page).toHaveURL(/\/compare/);
+      await expect(page.getByText(/Ask Meera/i).first()).toBeVisible();
+
       // 9 — "Why us" is in the nav; /privacy-first is NOT in the nav (C8).
       await page.goto("/");
       await openNav(page);

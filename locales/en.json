@@ -695,7 +695,8 @@
     "faq2Q": "What does Pro add?",
     "faq2A": "Pro adds unlimited reports, the trend summary across your reports, cross-report questions, the doctor-visit summary PDF, the results assistant and family profiles for up to 4 people.",
     "faq3Q": "Can I change currency?",
-    "faq3A": "Yes. We show your local currency by default, and you can switch between Indian rupees and US dollars at any time."
+    "faq3A": "Yes. We show your local currency by default, and you can switch between Indian rupees and US dollars at any time.",
+    "growthNote": "We keep adding features to both free and Pro plans — see the full comparison for what’s included today."
   },
   "security": {
     "title": "Security & privacy",

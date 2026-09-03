@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { Check } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { PricingPlans } from "@/components/PricingPlans";
@@ -33,26 +32,14 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function PricingPage() {
   const t = await getTranslations("pricing");
 
-  // Free-vs-Pro comparison rows following the Phase 3 gating line. `always`
-  // marks data/safety that is free on every plan and never gated.
-  const rows: { label: string; free: string; pro: string }[] = [
-    { label: t("rowLimit"), free: t("valueFree2"), pro: t("valueUnlimited") },
-    { label: t("rowReports"), free: t("always"), pro: t("always") },
-    { label: t("rowComparison"), free: t("always"), pro: t("always") },
-    { label: t("rowCritical"), free: t("always"), pro: t("always") },
-    { label: t("rowTrend"), free: t("no"), pro: t("yes") },
-    { label: t("rowQuestions"), free: t("no"), pro: t("yes") },
-    { label: t("rowPdf"), free: t("no"), pro: t("yes") },
-    { label: t("rowAssistant"), free: t("no"), pro: t("yes") },
-    { label: t("rowFamily"), free: t("no"), pro: t("yes") },
-    { label: t("rowReminders"), free: t("no"), pro: t("yes") },
-  ];
-
+  // RANGES C11 — the feature comparison table now lives ONLY on /compare (the
+  // single source of truth for what each tier includes). This page owns price +
+  // FAQ, and links to /compare. RANGES C12 — the "is safety free?" FAQ is removed:
+  // safety is never a tier decision, and raising the question implies it could be.
   const faqs = [
     { q: t("faq1Q"), a: t("faq1A") },
     { q: t("faq2Q"), a: t("faq2A") },
     { q: t("faq3Q"), a: t("faq3A") },
-    { q: t("safetyTitle"), a: t("safetyBody") },
   ];
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -80,47 +67,16 @@ export default async function PricingPage() {
         <PricingPlans />
       </div>
 
-      {/* Free-vs-Pro comparison — a real table for SEO + clarity. */}
-      <section className="mt-16">
-        <h2 className="font-serif text-2xl font-semibold text-ink">
-          {t("compareTitle")}
-        </h2>
-        <div className="mt-6 overflow-x-auto">
-          <table className="w-full border-collapse text-sm">
-            <thead>
-              <tr className="border-b border-hairline text-left">
-                <th className="py-3 pr-4 font-medium text-ink">{t("compareFeature")}</th>
-                <th className="px-4 py-3 font-medium text-ink">{t("compareFree")}</th>
-                <th className="px-4 py-3 font-medium text-ink">{t("comparePro")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r) => (
-                <tr key={r.label} className="border-b border-hairline align-top">
-                  <th scope="row" className="py-3 pr-4 text-left font-normal text-ink">
-                    {r.label}
-                  </th>
-                  <td className="px-4 py-3 text-muted">{r.free}</td>
-                  <td className="px-4 py-3 text-ink">{r.pro}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+      {/* RANGES C11/C13 — no feature table here; /compare owns the full,
+          always-current feature comparison, and we keep adding to both plans. */}
+      <section className="mt-14 rounded-xl border border-brand/30 bg-brand/5 p-6" data-testid="compare-pointer">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("compareTitle")}</h2>
+        <p className="mt-3 text-ink">{t("growthNote")}</p>
         <p className="mt-4 text-sm">
-          <Link href="/compare" className="text-brand hover:underline" data-testid="compare-page-link">
+          <Link href="/compare" className="font-medium text-brand hover:underline" data-testid="compare-page-link">
             {t("fullComparisonLink")} →
           </Link>
         </p>
-      </section>
-
-      {/* Safety differentiator — plainly stated, and true. */}
-      <section className="mt-14 rounded-xl border border-brand/30 bg-brand/5 p-6">
-        <h2 className="flex items-start gap-2 font-serif text-2xl font-semibold text-ink">
-          <Check className="mt-1 size-6 shrink-0 text-brand" aria-hidden />
-          {t("safetyTitle")}
-        </h2>
-        <p className="mt-3 text-ink">{t("safetyBody")}</p>
       </section>
 
       <section className="mt-14">
