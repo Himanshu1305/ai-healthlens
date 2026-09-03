@@ -59,6 +59,10 @@ function normalizeRangeText(s: string): string {
     .replace(/(\d)\s*-\s*(\d)/g, "$1 - $2"); // "1.5-4.0" → "1.5 - 4.0"
 }
 
+// The start of an interpretation table (F-MODE 4) — everything from this marker
+// onward is clinical metadata (band → meaning), never the reference range itself.
+const INTERP_MARKER_RE = /interpretation of results|result[s]?\b.*\binterpretation/i;
+
 /** Word-boundary index of a (possibly multi-word) keyword; -1 if absent. */
 function wordIndex(hay: string, needle: string): number {
   const re = new RegExp("\\b" + needle.replace(/\s+/g, "\\s+") + "\\b", "i");
@@ -95,7 +99,12 @@ export function parseRange(
   if (raw == null) return {};
   const s0 = String(raw).trim();
   if (!s0) return {};
-  const s = normalizeRangeText(s0);
+  let s = normalizeRangeText(s0);
+  // F-MODE 4 — if an interpretation table was transcribed into the range text (the
+  // vision path can do this), cut it: the range is only what precedes the marker.
+  const interpAt = s.search(INTERP_MARKER_RE);
+  if (interpAt >= 0) s = s.slice(0, interpAt).trim();
+  if (!s) return {};
   const lower = s.toLowerCase();
 
   // 1. A named TARGET band ("Desirable: < 200", "Low risk >= 40", "Normal: <150")
@@ -315,9 +324,6 @@ const VALUE_LINE_RE =
 
 // A method line — metadata, never a value or a range.
 const METHOD_RE = /^\s*method\b/i;
-// The start of an interpretation table (F-MODE 4) — everything after it, until the
-// next parameter name, is metadata and must NOT be parsed as range data.
-const INTERP_MARKER_RE = /interpretation of results|result[s]?\b.*\binterpretation/i;
 // A line whose leading word is a reference BAND keyword ("Low (desirable): < 200",
 // "Normal: <150") — range content, never a new parameter name. Longest first.
 const BAND_LINE_RE =
@@ -462,16 +468,27 @@ function assembleRawRecords(rawText: string): RawRecord[] {
 }
 
 function extractFromRawText(ocr: OcrResult): CandidateRow[] {
-  return assembleRawRecords(ocr.rawText ?? "").map((rec) =>
-    buildRow(
+  return assembleRawRecords(ocr.rawText ?? "").map((rec) => {
+    // The range is parsed ONLY from rangeParts (interpretation suppressed, F-MODE 4).
+    const row = buildRow(
       rec.name,
       rec.value ?? "",
       rec.unit,
       rec.rangeParts.join(" "),
       ocr.avgConfidence,
       `rawText:line:${rec.line}`,
-    ),
-  );
+    );
+    // Phase 3.2 — the interpretation table is metadata worth SHOWING: keep its band
+    // rows (drop the header lines) in printedRangeText → ref_text, so the results
+    // page can explain the clinical significance without it ever driving the range.
+    const interpRows = rec.interp.filter((l) => !INTERP_MARKER_RE.test(l));
+    if (interpRows.length) {
+      row.printedRangeText = [row.printedRangeText, ...interpRows]
+        .filter((s) => s && s.trim())
+        .join(" · ");
+    }
+    return row;
+  });
 }
 
 /**
