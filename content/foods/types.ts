@@ -68,6 +68,20 @@ export interface ParameterLink {
   label: string;
 }
 
+/**
+ * The prominent food card shown on the MATCHING parameter page (FOODS Phase 6).
+ * `picks` names 3–5 foods that MUST exist in the hub's `foods` array — the card
+ * reuses their already-cited figures, so no new number is ever introduced. `note`
+ * is a one-line, figure-free framing ("How much your body absorbs depends on what
+ * you eat alongside them.") — it states composition, never advice (F2/6.4).
+ */
+export interface ParameterSummary {
+  /** 3–5 food names, each must match a FoodRow.food in this hub. */
+  picks: string[];
+  /** A short, figure-free framing sentence (no "eat X", no dose). */
+  note: string;
+}
+
 export interface NutrientHub {
   /** Matches the search query exactly ("iron-rich-foods"). */
   slug: string;
@@ -97,6 +111,8 @@ export interface NutrientHub {
   parameterHeading: string;
   parameterIntro: string;
   parameterLinks: ParameterLink[];
+  /** The prominent card shown on the matching parameter page (Phase 6). */
+  parameterSummary?: ParameterSummary;
   /** ≥ 6 FAQ pairs (F8 FAQPage; spec minimum). */
   faqs: FoodFaq[];
   /** Full, verified source list. */

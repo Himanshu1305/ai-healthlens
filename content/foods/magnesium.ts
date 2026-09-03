@@ -55,6 +55,10 @@ export const MAGNESIUM_HUB: NutrientHub = {
   parameterIntro:
     "A serum magnesium test shows the level in your blood, though most of the body's magnesium sits in bone and cells. If you have a lab report, ReadMyReport explains what your result means.",
   parameterLinks: [{ slug: "magnesium", label: "Understand your magnesium result" }],
+  parameterSummary: {
+    picks: ["Pumpkin seeds", "Cashew nuts", "Almonds", "Finger millet (ragi)", "Dark chocolate (70–85%)"],
+    note: "Magnesium is spread across seeds, nuts, whole grains and legumes, so varied plant foods supply plenty.",
+  },
   faqs: [
     {
       q: "Which foods are highest in magnesium?",

@@ -53,6 +53,10 @@ export const VITAMIN_D_HUB: NutrientHub = {
   parameterIntro:
     "A 25-hydroxy vitamin D test shows the level circulating in your blood. If you have a lab report, ReadMyReport explains what your result means.",
   parameterLinks: [{ slug: "vitamin-d-25-oh", label: "Understand your vitamin D result" }],
+  parameterSummary: {
+    picks: ["Salmon", "Mackerel", "Mushrooms, UV-exposed", "Egg yolk", "Fortified milk"],
+    note: "Few foods carry much vitamin D; for most people, sunlight is the largest source.",
+  },
   faqs: [
     {
       q: "Which foods are highest in vitamin D?",

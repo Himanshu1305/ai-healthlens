@@ -57,6 +57,10 @@ export const B12_HUB: NutrientHub = {
   parameterIntro:
     "A serum vitamin B12 test shows the level circulating in your blood. If you have a lab report, ReadMyReport explains what your result means.",
   parameterLinks: [{ slug: "vitamin-b12", label: "Understand your vitamin B12 result" }],
+  parameterSummary: {
+    picks: ["Beef liver", "Egg", "Cheese (cheddar)", "Cow's milk"],
+    note: "B12 comes almost entirely from animal foods; for vegetarians, dairy and eggs are the main natural sources.",
+  },
   faqs: [
     {
       q: "Which foods have the most vitamin B12?",

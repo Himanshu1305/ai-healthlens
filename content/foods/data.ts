@@ -7,7 +7,7 @@
  * truth — it is called by scripts/verify-content.ts AND tests/foods-model.test.ts,
  * so the guard and the pages can never drift.
  */
-import type { NutrientHub } from "@/content/foods/types";
+import type { NutrientHub, FoodRow } from "@/content/foods/types";
 import { validateHub } from "@/lib/foods/validate";
 import { IRON_HUB } from "@/content/foods/iron";
 import { B12_HUB } from "@/content/foods/b12";
@@ -26,4 +26,24 @@ export function publishedFoodHubs(): NutrientHub[] {
 
 export function getFoodHub(slug: string): NutrientHub | null {
   return FOOD_HUBS.find((h) => h.slug === slug) ?? null;
+}
+
+/**
+ * The Phase 6 food card for a PARAMETER page: find the published hub that links to
+ * this parameter slug, resolve its `parameterSummary.picks` to their already-cited
+ * FoodRows, and return them with the hub. Returns null when no matching published
+ * hub exists (so the card never shows on a parameter without a hub — Phase 6 test).
+ */
+export function foodSummaryForParameter(
+  parameterSlug: string,
+): { hub: NutrientHub; rows: FoodRow[]; note: string } | null {
+  const hub = publishedFoodHubs().find((h) =>
+    h.parameterLinks.some((l) => l.slug === parameterSlug),
+  );
+  if (!hub?.parameterSummary) return null;
+  const rows = hub.parameterSummary.picks
+    .map((name) => hub.foods.find((f) => f.food === name))
+    .filter((f): f is FoodRow => Boolean(f));
+  if (rows.length === 0) return null;
+  return { hub, rows, note: hub.parameterSummary.note };
 }

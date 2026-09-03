@@ -23,6 +23,8 @@ import {
   PANEL_BY_KEY,
 } from "@/content/parameters/data";
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
+import { foodSummaryForParameter } from "@/content/foods/data";
+import { FoodSummaryCard } from "@/components/FoodSummaryCard";
 import { findArticleBySlug } from "@/content/learn/articles";
 import {
   breadcrumbList,
@@ -105,6 +107,10 @@ export default async function ParameterPage({
 
   // Content V2 — the confusable counterpart (e.g. hs-CRP for CRP), if any.
   const comparedPage = p.comparedWith ? getParameterPage(p.comparedWith.slug) : null;
+
+  // FOODS Phase 6 — the prominent food card, shown only on the five parameters
+  // that have a matching published nutrient hub (iron→haemoglobin, etc.).
+  const foodCard = foodSummaryForParameter(p.slug);
 
   // Phase 3: inline glossary links. Page-scoped so each term links once (first
   // appearance), applied to the prose sections in reading order. The page's own
@@ -532,6 +538,14 @@ export default async function ParameterPage({
             )}
           </dl>
         </section>
+      )}
+
+      {/* FOODS Phase 6 — prominent, cited food card linking to the nutrient hub.
+          The page owns the top margin (D4: components carry no margin-top). */}
+      {foodCard && (
+        <div className="mt-8">
+          <FoodSummaryCard hub={foodCard.hub} rows={foodCard.rows} note={foodCard.note} />
+        </div>
       )}
 
       {p.factorsAffecting.length > 0 && (

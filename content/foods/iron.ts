@@ -78,6 +78,10 @@ export const IRON_HUB: NutrientHub = {
   parameterIntro:
     "Iron status shows up in several tests — haemoglobin, serum ferritin, serum iron and transferrin saturation. If you have a lab report, ReadMyReport explains what each of these means for you.",
   parameterLinks: [{ slug: "hemoglobin", label: "Understand your haemoglobin result" }],
+  parameterSummary: {
+    picks: ["Sesame seeds", "Pumpkin seeds", "Lentils (masoor)", "Spinach"],
+    note: "How much of this iron your body absorbs depends on what you eat alongside it — vitamin C helps, while tea and coffee reduce it.",
+  },
   faqs: [
     {
       q: "Which foods have the most iron?",

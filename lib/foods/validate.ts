@@ -40,6 +40,7 @@ function proseTexts(hub: NutrientHub): string[] {
     ...(hub.absorption ? [hub.absorption.intro, ...hub.absorption.points.map((p) => p.text)] : []),
     ...(hub.vegetarian ? [hub.vegetarian.body] : []),
     ...(hub.extra ? [hub.extra.body] : []),
+    ...(hub.parameterSummary ? [hub.parameterSummary.note] : []),
     ...hub.faqs.flatMap((f) => [f.q, f.a]),
   ];
 }
@@ -75,6 +76,20 @@ export function validateHub(hub: NutrientHub): string[] {
 
   // ≥1 link to the matching parameter page (the mesh + F9).
   if (hub.parameterLinks.length === 0) errs.push(at("no parameter link (mesh broken)"));
+
+  // Phase 6 — the parameter card reuses cited FoodRows: every pick must resolve to
+  // a real food in THIS hub (so the card can never introduce an uncited number),
+  // and the note must be figure-free (its numbers would be uncited prose).
+  if (hub.parameterSummary) {
+    const { picks, note } = hub.parameterSummary;
+    if (picks.length < 3 || picks.length > 5)
+      errs.push(at(`parameterSummary has ${picks.length} picks, need 3–5`));
+    for (const name of picks)
+      if (!hub.foods.some((f) => f.food === name))
+        errs.push(at(`parameterSummary pick "${name}" is not in the composition table`));
+    if (FIGURE_RE.test(note))
+      errs.push(at("parameterSummary note carries a figure (must be figure-free)"));
+  }
 
   // Sources section present.
   if (hub.sources.length === 0) errs.push(at("no sources listed"));

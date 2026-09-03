@@ -61,6 +61,10 @@ export const CALCIUM_HUB: NutrientHub = {
   parameterIntro:
     "A serum calcium test shows the level in your blood, which is tightly controlled and separate from what is stored in bone. If you have a lab report, ReadMyReport explains what your result means.",
   parameterLinks: [{ slug: "calcium", label: "Understand your calcium result" }],
+  parameterSummary: {
+    picks: ["Sesame seeds (til)", "Finger millet (ragi)", "Almonds", "Cheese (cheddar)", "Cow's milk"],
+    note: "Oxalates in some greens such as spinach bind calcium and lower how much of it is absorbed.",
+  },
   faqs: [
     {
       q: "Which foods are highest in calcium?",
