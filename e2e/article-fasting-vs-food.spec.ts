@@ -60,8 +60,8 @@ for (const vp of VIEWPORTS) {
       );
       expect(overflow, "horizontal overflow px").toBeLessThanOrEqual(1);
 
-      // h. nav shows "Health Library"
-      await expect(page.getByTestId("nav-learn")).toHaveText("Health Library");
+      // h. nav shows "Explore"
+      await expect(page.getByTestId("nav-learn")).toHaveText("Explore");
     });
 
     test("j. /learn lists the new article title", async ({ page }) => {

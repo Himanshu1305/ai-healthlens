@@ -9,7 +9,7 @@ export async function SiteFooter() {
 
   const product = [
     { href: "/analyze", label: t("linkAnalyze") },
-    { href: "/#how-it-works", label: t("linkHowItWorks") },
+    { href: "/how-it-works", label: t("linkHowItWorks") },
     { href: "/pricing", label: t("linkPricing") },
     { href: "/meera", label: t("linkMeera") },
     { href: "/why-readmyreport", label: t("linkWhy") },

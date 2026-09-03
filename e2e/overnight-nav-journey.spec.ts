@@ -2,8 +2,9 @@
  * e2e/overnight-nav-journey.spec.ts — OVERNIGHT nav journey, both viewports, with
  * a pageerror + console-error listener bound from step 1.
  *
- * Part 1 (signed-out): Privacy and Security in the nav → /privacy-first + /security;
- * back to the homepage; Compare → the comparison table; reload holds.
+ * Part 1 (signed-out): Why us + the Pricing dropdown in the nav; Privacy and
+ * Security reachable from the footer (NAV N2 moved them out of the nav); Compare
+ * reached via the Pricing dropdown → the comparison table; reload holds.
  * Part 2 (Pro): Ask Meera in the nav → /meera (SEO title + meta); sign out removes it.
  * Part 3 (Free): Ask Meera → the /meera upsell to /pricing.
  * Part 4 (articles): /learn lists an article; it opens with title, body, links.
@@ -69,7 +70,7 @@ for (const vp of [
     const navLink = (page: Page, desktopId: string, mobileId: string) =>
       page.getByTestId(isMobile ? mobileId : desktopId);
 
-    test("Part 1 — signed-out: Privacy, Security, Compare in the nav", async ({ page }) => {
+    test("Part 1 — signed-out: Why us + Pricing dropdown in nav; Security/Privacy in footer; Compare via dropdown", async ({ page }) => {
       const pageErrors: string[] = [];
       const consoleErrors: string[] = [];
       page.on("pageerror", (e) => pageErrors.push(e.message));
@@ -78,11 +79,11 @@ for (const vp of [
 
       await page.goto("/");
 
-      // 2 — Security and Why us visible in the nav (RANGES C8 moved Privacy to
-      // the footer and put Why us in the nav).
+      // 2 — Why us + the Pricing entry point are visible in the nav (NAV N2 moved
+      // How it works and Security to the footer; N4 made Pricing a dropdown).
       await openNav(page);
-      await expect(navLink(page, "nav-security", "mobile-nav-security")).toBeVisible();
       await expect(navLink(page, "nav-why", "mobile-nav-why")).toBeVisible();
+      await expect(navLink(page, "nav-pricing", "mobile-nav-plans")).toBeVisible();
 
       // 3 — Privacy is reachable from the footer, not the nav.
       await expect(page.locator('footer a[href="/privacy-first"]').first()).toBeVisible();
@@ -90,22 +91,21 @@ for (const vp of [
       await expect(page).toHaveURL(/\/privacy-first/);
       await expect(page.locator("h1")).toBeVisible();
 
-      // 4 — click Security → /security.
+      // 4 — Security is reachable from the footer (A7), not the nav.
       await page.goto("/");
-      await openNav(page);
-      await navLink(page, "nav-security", "mobile-nav-security").click();
+      await expect(page.locator('footer a[href="/security"]').first()).toBeVisible();
+      await page.locator('footer a[href="/security"]').first().click();
       await expect(page).toHaveURL(/\/security/);
       await expect(page.locator("h1")).toBeVisible();
 
       // 5 — back to the homepage renders.
-      await page.goBack();
-      await expect(page).toHaveURL(/\/$|\/security/); // goBack lands on / (opened via goto)
       await page.goto("/");
       await expect(page.locator("h1").first()).toBeVisible();
 
-      // 6 — Compare → the comparison table.
+      // 6 — Compare via the Pricing dropdown (desktop) / the mobile Pricing group.
       await openNav(page);
-      await navLink(page, "nav-compare", "mobile-nav-compare").click();
+      if (!isMobile) await page.getByTestId("nav-pricing").click();
+      await navLink(page, "nav-pricing-compare", "mobile-nav-compare").click();
       await expect(page).toHaveURL(/\/compare/);
       await expect(page.getByTestId("compare-table")).toBeVisible();
 

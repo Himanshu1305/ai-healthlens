@@ -79,7 +79,7 @@ export default function FoodsIndexPage() {
 
       <nav className="mt-12 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Related">
         <Link href="/parameters" className="text-brand hover:underline">Lab parameters</Link>
-        <Link href="/learn" className="text-brand hover:underline">Health Library</Link>
+        <Link href="/learn" className="text-brand hover:underline">Explore</Link>
         <Link href="/how-it-works" className="text-brand hover:underline">How it works</Link>
       </nav>
 

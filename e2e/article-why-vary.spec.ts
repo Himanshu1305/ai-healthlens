@@ -61,8 +61,8 @@ for (const vp of VIEWPORTS) {
       );
       expect(overflow, "horizontal overflow px").toBeLessThanOrEqual(1);
 
-      // nav shows "Health Library"
-      await expect(page.getByTestId("nav-learn")).toHaveText("Health Library");
+      // nav shows "Explore"
+      await expect(page.getByTestId("nav-learn")).toHaveText("Explore");
     });
   });
 }

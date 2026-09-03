@@ -12,6 +12,7 @@ import { useSignedIn } from "@/hooks/use-signed-in";
 import { usePlan } from "@/hooks/use-plan";
 import { proTagVisible, adminLinkVisible } from "@/lib/auth/plan-cookie";
 import { ProTag } from "@/components/ProTag";
+import { FOUNDING_WINDOW_ENDS, isFoundingWindowOpen } from "@/lib/payments/plans";
 
 const LEARN_LINKS = [
   ...Object.values(CATEGORIES).map((c) => ({
@@ -21,9 +22,24 @@ const LEARN_LINKS = [
 ];
 
 /**
- * Interactive site navigation (client island): Learn dropdown, primary links,
- * client-side search, the AuthNav auth island, and a full-screen mobile panel.
- * Uses only existing design tokens — no gradients, no new colours.
+ * The founding-price close date, derived from the SAME constant checkout uses
+ * (lib/payments/plans → FOUNDING_WINDOW_ENDS) — never hardcoded (N4). Formatted in
+ * IST because the window boundary is defined in IST. Computed at module load so
+ * server and client render the identical string (no hydration drift).
+ */
+const FOUNDING_DATE_LABEL = new Intl.DateTimeFormat("en-GB", {
+  day: "numeric",
+  month: "short",
+  year: "numeric",
+  timeZone: "Asia/Kolkata",
+}).format(new Date(FOUNDING_WINDOW_ENDS));
+const FOUNDING_OPEN = isFoundingWindowOpen();
+
+/**
+ * Interactive site navigation (client island): the Explore dropdown, Parameters,
+ * Why us, a Pricing dropdown (Plans + Compare), client-side search, the AuthNav
+ * island, and a full-screen mobile panel. Uses only existing design tokens — no
+ * gradients, no new colours. Red is never used in navigation.
  */
 export function HeaderNav() {
   const t = useTranslations("nav");
@@ -32,25 +48,41 @@ export function HeaderNav() {
   const showProTag = planReady && proTagVisible(plan);
   const showAdmin = planReady && adminLinkVisible(plan);
   const [learnOpen, setLearnOpen] = useState(false);
+  const [pricingOpen, setPricingOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const learnRef = useRef<HTMLDivElement>(null);
+  const pricingRef = useRef<HTMLDivElement>(null);
 
+  // A3 — dropdowns close on outside click and on Escape.
   useEffect(() => {
     function onClick(e: MouseEvent) {
       if (learnRef.current && !learnRef.current.contains(e.target as Node)) {
         setLearnOpen(false);
       }
+      if (pricingRef.current && !pricingRef.current.contains(e.target as Node)) {
+        setPricingOpen(false);
+      }
+    }
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") {
+        setLearnOpen(false);
+        setPricingOpen(false);
+      }
     }
     document.addEventListener("mousedown", onClick);
-    return () => document.removeEventListener("mousedown", onClick);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("mousedown", onClick);
+      document.removeEventListener("keydown", onKey);
+    };
   }, []);
 
   const learnMenu = [
     ...LEARN_LINKS,
     { href: "/learn/reading-your-report", label: t("readingYourReport") },
     { href: "/pregnancy", label: t("pregnancyTests") },
-    // FOODS — nutrient hubs sit in the Health Library alongside parameters and
-    // articles: they are educational content that complements the parameter pages.
+    // FOODS — nutrient hubs sit in Explore alongside parameters and articles:
+    // educational content that complements the parameter pages.
     { href: "/foods", label: t("foodsByNutrient") },
     { href: "/learn", label: t("allArticles") },
   ];
@@ -94,24 +126,58 @@ export function HeaderNav() {
         <Link href="/parameters" className="text-muted hover:text-ink">
           {t("parameters")}
         </Link>
-        <Link href="/how-it-works" className="text-muted hover:text-ink">
-          {t("howItWorks")}
-        </Link>
-        {/* Trust + differentiator pages in the nav, after How it works and before
-            Pricing. RANGES C8: "Why us" (the ChatGPT/Gemini comparison) is now in
-            the nav; /privacy-first moved to the footer. */}
-        <Link href="/security" data-testid="nav-security" className="text-muted hover:text-ink">
-          {t("security")}
-        </Link>
         <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
           {t("whyUs")}
         </Link>
-        <Link href="/pricing" className="text-muted hover:text-ink">
-          {t("pricing")}
-        </Link>
-        <Link href="/compare" data-testid="nav-compare" className="text-muted hover:text-ink">
-          {t("compare")}
-        </Link>
+
+        {/* Pricing dropdown (N4): Plans + Compare free vs Pro. */}
+        <div className="relative" ref={pricingRef}>
+          <button
+            type="button"
+            data-testid="nav-pricing"
+            aria-expanded={pricingOpen}
+            aria-haspopup="menu"
+            onClick={() => setPricingOpen((v) => !v)}
+            className="inline-flex items-center gap-1 text-muted hover:text-ink"
+          >
+            {t("pricing")}
+            <ChevronDown className="size-4" aria-hidden />
+          </button>
+          {pricingOpen && (
+            <div
+              role="menu"
+              data-testid="nav-pricing-menu"
+              className="absolute left-0 z-30 w-64 translate-y-2 rounded-xl border border-hairline bg-surface py-2 shadow-sm"
+            >
+              <Link
+                href="/pricing"
+                role="menuitem"
+                data-testid="nav-pricing-plans"
+                onClick={() => setPricingOpen(false)}
+                className="block px-4 py-2 text-sm text-ink hover:bg-paper"
+              >
+                <span>{t("plans")}</span>
+                {FOUNDING_OPEN && (
+                  <span
+                    data-testid="nav-pricing-founding-badge"
+                    className="ml-2 rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand"
+                  >
+                    {t("foundingUntil", { date: FOUNDING_DATE_LABEL })}
+                  </span>
+                )}
+              </Link>
+              <Link
+                href="/compare"
+                role="menuitem"
+                data-testid="nav-pricing-compare"
+                onClick={() => setPricingOpen(false)}
+                className="block px-4 py-2 text-sm text-ink hover:bg-paper"
+              >
+                {t("comparePlans")}
+              </Link>
+            </div>
+          )}
+        </div>
 
         <SiteSearch />
         <AuthNav />
@@ -194,23 +260,6 @@ export function HeaderNav() {
               </li>
               <li>
                 <Link
-                  href="/how-it-works"
-                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                >
-                  {t("howItWorks")}
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/security"
-                  data-testid="mobile-nav-security"
-                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                >
-                  {t("security")}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/why-readmyreport"
                   data-testid="mobile-nav-why"
                   className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
@@ -218,12 +267,26 @@ export function HeaderNav() {
                   {t("whyUs")}
                 </Link>
               </li>
+
+              {/* Pricing group (N4) — Plans + Compare, no hover needed. */}
+              <li className="mt-2 px-2 pt-1 text-xs font-medium uppercase tracking-wide text-muted">
+                {t("pricing")}
+              </li>
               <li>
                 <Link
                   href="/pricing"
-                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                  data-testid="mobile-nav-plans"
+                  className="flex min-h-11 items-center gap-2 rounded-md px-2 text-ink hover:bg-surface"
                 >
-                  {t("pricing")}
+                  {t("plans")}
+                  {FOUNDING_OPEN && (
+                    <span
+                      data-testid="mobile-nav-founding-badge"
+                      className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand"
+                    >
+                      {t("foundingUntil", { date: FOUNDING_DATE_LABEL })}
+                    </span>
+                  )}
                 </Link>
               </li>
               <li>
@@ -232,9 +295,10 @@ export function HeaderNav() {
                   data-testid="mobile-nav-compare"
                   className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                 >
-                  {t("compare")}
+                  {t("comparePlans")}
                 </Link>
               </li>
+
               {authView === "signed-in" ? (
                 <>
                   {showProTag && (

@@ -57,7 +57,7 @@
     "proTagAria": "Pro plan",
     "signOut": "Sign out",
     "analyzeCta": "Analyze a report (free)",
-    "learn": "Health Library",
+    "learn": "Explore",
     "allArticles": "All articles",
     "parameters": "Parameters",
     "readingYourReport": "Reading your report",
@@ -65,7 +65,10 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "whyUs": "Why us",
-    "foodsByNutrient": "Foods by nutrient"
+    "foodsByNutrient": "Foods by nutrient",
+    "plans": "Plans",
+    "comparePlans": "Compare free vs Pro",
+    "foundingUntil": "Founding price until {date}"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",

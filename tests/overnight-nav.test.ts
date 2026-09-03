@@ -15,32 +15,39 @@ const authNav = read("components/AuthNav.tsx");
 const footer = read("components/SiteFooter.tsx");
 const compare = read("app/compare/page.tsx");
 
-describe("Phase 3 — positive: nav additions", () => {
-  it("Security and Why us are in the main desktop nav, after How it works, before Pricing", () => {
-    // RANGES C8: Privacy moved to the footer; Why us (the ChatGPT/Gemini page) is
-    // now in the nav.
-    const iHow = header.indexOf('href="/how-it-works"');
-    const iSecurity = header.indexOf('data-testid="nav-security"');
-    const iWhy = header.indexOf('data-testid="nav-why"');
-    const iPricing = header.indexOf('href="/pricing"');
-    expect(iHow).toBeGreaterThan(-1);
-    expect(iSecurity).toBeGreaterThan(iHow);
-    expect(iWhy).toBeGreaterThan(iSecurity);
-    expect(iPricing).toBeGreaterThan(iWhy);
-    // Privacy is no longer a nav item.
+describe("Phase 3 — positive: nav additions (SUPERSEDED by NAV N2/N4)", () => {
+  // NAV.md N2 removed How it works + Security from the nav (→ footer); N4 folded
+  // Compare into a Pricing dropdown. These assertions are realigned to that final
+  // decision; the OVERNIGHT structure they replaced is in git history.
+  it("How it works and Security are NOT top-level nav items — they live in the footer", () => {
+    expect(header).not.toMatch(/data-testid="nav-security"/);
+    expect(header).not.toMatch(/data-testid="mobile-nav-security"/);
+    expect(header).not.toMatch(/href="\/how-it-works"/);
+    // …but both remain reachable from the footer (A7).
+    expect(footer).toMatch(/href: "\/how-it-works"/);
+    expect(footer).toMatch(/href: "\/security"/);
+    // Privacy is not a nav item either.
     expect(header).not.toMatch(/data-testid="nav-privacy"/);
   });
-  it("Compare is a main nav item (desktop) and stays in the footer", () => {
-    expect(header).toMatch(/data-testid="nav-compare"[\s\S]*?href="\/compare"|href="\/compare"[\s\S]*?data-testid="nav-compare"/);
+  it("Why us stays in the desktop nav, before the Pricing dropdown", () => {
+    const iWhy = header.indexOf('data-testid="nav-why"');
+    const iPricing = header.indexOf('data-testid="nav-pricing"');
+    expect(iWhy).toBeGreaterThan(-1);
+    expect(iPricing).toBeGreaterThan(iWhy);
+  });
+  it("Pricing is a dropdown with Plans → /pricing and Compare → /compare (N4)", () => {
+    expect(header).toMatch(/data-testid="nav-pricing-plans"[\s\S]*?href="\/pricing"|href="\/pricing"[\s\S]*?data-testid="nav-pricing-plans"/);
+    expect(header).toMatch(/data-testid="nav-pricing-compare"[\s\S]*?href="\/compare"|href="\/compare"[\s\S]*?data-testid="nav-pricing-compare"/);
     expect(footer).toMatch(/href: "\/compare"/);
   });
   it("Ask Meera is in the authenticated nav (signed-in only) → /meera", () => {
     expect(authNav).toMatch(/data-testid="nav-ask-meera"[\s\S]*?href="\/meera"|href="\/meera"[\s\S]*?data-testid="nav-ask-meera"/);
   });
-  it("the mobile menu carries Security, Why us, Compare and Ask Meera (below Dashboard)", () => {
-    expect(header).toMatch(/data-testid="mobile-nav-security"/);
+  it("the mobile menu carries Why us, Plans, Compare and Ask Meera (below Dashboard), but NOT Security", () => {
     expect(header).toMatch(/data-testid="mobile-nav-why"/);
+    expect(header).toMatch(/data-testid="mobile-nav-plans"/);
     expect(header).toMatch(/data-testid="mobile-nav-compare"/);
+    expect(header).not.toMatch(/data-testid="mobile-nav-security"/);
     expect(header).not.toMatch(/data-testid="mobile-nav-privacy"/);
     // Ask Meera sits immediately after Dashboard in the mobile authenticated list.
     expect(header).toMatch(/mobile-nav-dashboard[\s\S]*?mobile-nav-ask-meera/);
@@ -48,10 +55,10 @@ describe("Phase 3 — positive: nav additions", () => {
 });
 
 describe("Phase 3 — negative / edge", () => {
-  it("a signed-OUT user sees Security and Why us but Ask Meera is gated to signed-in", () => {
-    // nav-security/nav-why are unconditional links in the desktop nav.
-    expect(header).toMatch(/data-testid="nav-security"/);
+  it("a signed-OUT user sees Why us and the Pricing dropdown but Ask Meera is gated to signed-in", () => {
+    // nav-why + the Pricing dropdown are unconditional (auth-independent) in the nav.
     expect(header).toMatch(/data-testid="nav-why"/);
+    expect(header).toMatch(/data-testid="nav-pricing"/);
     // AuthNav only renders the Ask Meera link inside its signed-in branch — the
     // signed-out branch renders just the Sign in link.
     const signedOutBranch = authNav.slice(authNav.indexOf('view === "signed-out"'), authNav.indexOf('view === "signed-out"') + 400);

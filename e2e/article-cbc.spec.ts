@@ -1,7 +1,7 @@
 import { test, expect, type Page } from "@playwright/test";
 
 /**
- * Article 2 (cbc-blood-test-abbreviations) + the "Health Library" nav rename.
+ * Article 2 (cbc-blood-test-abbreviations) + the Explore nav rename.
  * Verified at both mobile (390) and desktop (1280). The Learn dropdown is a
  * desktop pattern; at mobile the primary nav lives behind the hamburger
  * (lesson #17), so the nav assertions branch by width.
@@ -26,7 +26,7 @@ function collectErrors(page: Page): string[] {
 }
 
 for (const vp of VIEWPORTS) {
-  test.describe(`cbc article + Health Library nav @ ${vp.name}`, () => {
+  test.describe(`cbc article + Explore nav @ ${vp.name}`, () => {
     test.use({ viewport: { width: vp.width, height: vp.height } });
 
     test("article page satisfies a–h", async ({ page }) => {
@@ -64,12 +64,12 @@ for (const vp of VIEWPORTS) {
       expect(overflow, "horizontal overflow px").toBeLessThanOrEqual(1);
     });
 
-    test("nav reads Health Library and links to /learn (i–k)", async ({ page }) => {
+    test("nav reads Explore and links to /learn (i–k)", async ({ page }) => {
       const errors = collectErrors(page);
       await page.goto("/");
 
-      // i. the Learn dropdown trigger now reads "Health Library", not "Learn".
-      await expect(page.getByTestId("nav-learn")).toHaveText("Health Library");
+      // i. the Learn dropdown trigger now reads "Explore", not "Learn".
+      await expect(page.getByTestId("nav-learn")).toHaveText("Explore");
 
       if (vp.width >= 768) {
         // j. clicking it opens the dropdown; k. dropdown links to /learn.
