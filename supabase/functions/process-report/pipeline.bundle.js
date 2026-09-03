@@ -479,8 +479,9 @@ var BAND_KEYWORDS = [
   "risk"
 ];
 function normalizeRangeText(s) {
-  return s.replace(/\s+to\s+/gi, " - ").replace(/[–—]/g, "-").replace(/>\s*\/\s*=/g, ">=").replace(/<\s*\/\s*=/g, "<=").replace(/≥/g, ">=").replace(/≤/g, "<=");
+  return s.replace(/\s+to\s+/gi, " - ").replace(/[–—]/g, "-").replace(/>\s*\/\s*=/g, ">=").replace(/<\s*\/\s*=/g, "<=").replace(/≥/g, ">=").replace(/≤/g, "<=").replace(/(\d)\s*-\s*(\d)/g, "$1 - $2");
 }
+var INTERP_MARKER_RE = /interpretation of results|result[s]?\b.*\binterpretation/i;
 function wordIndex(hay, needle) {
   const re = new RegExp("\\b" + needle.replace(/\s+/g, "\\s+") + "\\b", "i");
   const m = re.exec(hay);
@@ -488,9 +489,9 @@ function wordIndex(hay, needle) {
 }
 function parseBound(text) {
   const t = text.trim();
-  const lt = /<\s*=?\s*(\d+(?:\.\d+)?)/.exec(t);
-  const gt = />\s*=?\s*(\d+(?:\.\d+)?)/.exec(t);
-  const rng = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/.exec(t);
+  const lt = /<\s*=?\s*(-?\d+(?:\.\d+)?)/.exec(t);
+  const gt = />\s*=?\s*(-?\d+(?:\.\d+)?)/.exec(t);
+  const rng = /(-?\d+(?:\.\d+)?)\s*-\s*(-?\d+(?:\.\d+)?)/.exec(t);
   const cands = [];
   if (lt) cands.push([lt.index, { high: Number.parseFloat(lt[1]) }]);
   if (gt) cands.push([gt.index, { low: Number.parseFloat(gt[1]) }]);
@@ -503,7 +504,10 @@ function parseRange(raw) {
   if (raw == null) return {};
   const s0 = String(raw).trim();
   if (!s0) return {};
-  const s = normalizeRangeText(s0);
+  let s = normalizeRangeText(s0);
+  const interpAt = s.search(INTERP_MARKER_RE);
+  if (interpAt >= 0) s = s.slice(0, interpAt).trim();
+  if (!s) return {};
   const lower = s.toLowerCase();
   for (const kw of TARGET_BAND_KEYWORDS) {
     let searchFrom = 0;
@@ -555,8 +559,22 @@ function qualityFlags(rawValue, unit, range, confidence) {
   if (parseNumeric(rawValue) === null) flags.push("value_not_numeric");
   return flags;
 }
+var INDIAN_UNIT_CANON = {
+  "millions/cumm": "Millions/cumm",
+  "million/cumm": "Millions/cumm",
+  "mill/cumm": "Millions/cumm",
+  "mil/cumm": "Millions/cumm",
+  "lakhs/cumm": "Lakhs/cumm",
+  "lakh/cumm": "Lakhs/cumm",
+  "l/cumm": "Lakhs/cumm",
+  "cells/cumm": "cells/cumm",
+  "cell/cumm": "cells/cumm",
+  "k/cumm": "K/cumm"
+};
 function normalizeUnit(unit) {
-  return (unit ?? "").replace(/\s*\/\s*/g, "/").replace(/\s{2,}/g, " ").trim();
+  const collapsed = (unit ?? "").replace(/\s*\/\s*/g, "/").replace(/\s{2,}/g, " ").trim();
+  const canon = INDIAN_UNIT_CANON[collapsed.toLowerCase()];
+  return canon ?? collapsed;
 }
 function buildRow(rawName, rawValue, unit, rangeStr, confidence, sourceLocation) {
   const range = parseRange(rangeStr);
@@ -617,19 +635,115 @@ function extractFromFormFields(ocr) {
   return rows;
 }
 var LINE_RE = /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%][A-Za-zµ%.0-9^]*(?:\s*\/\s*[A-Za-zµ%.0-9^]+)*)?\s*(.*)$/;
-function extractFromRawText(ocr) {
-  const rows = [];
-  const lines = (ocr.rawText ?? "").split(/\r?\n/);
-  lines.forEach((line, i) => {
-    const m = line.match(LINE_RE);
-    if (!m) return;
-    const [, name, value, unit, range] = m;
-    if (!name.trim()) return;
-    rows.push(
-      buildRow(name, value, unit ?? "", range ?? "", ocr.avgConfidence, `rawText:line:${i}`)
-    );
+var VALUE_LINE_RE = /^\s*([<>]?\s*=?\s*-?\d+(?:\.\d+)?)\s*([A-Za-zµ%][A-Za-zµ%.0-9^]*(?:\s*\/\s*[A-Za-zµ%.0-9^]+)*)?\s*(.*)$/;
+var METHOD_RE = /^\s*method\b/i;
+var BAND_LINE_RE = /^\s*(?:low risk|high risk|very high|very low|desirable|optimal|target|normal|borderline|moderate|above|below|elevated|deficien\w*|insufficient|sufficient|undesirable|severe|mild|high|low|risk)\b/i;
+var startsWithNumber = (s) => /^\s*[<>]?\s*=?\s*-?\d/.test(s);
+var isMethodLine = (s) => METHOD_RE.test(s);
+var isInterpMarker = (s) => INTERP_MARKER_RE.test(s);
+var isBandLine = (s) => BAND_LINE_RE.test(s);
+function isNameLine(s) {
+  const t = s.trim();
+  return /^[A-Za-z]/.test(t) && !isBandLine(t) && !isMethodLine(t) && !isInterpMarker(t);
+}
+function joinContinuationLines(lines) {
+  const out = [];
+  for (let i = 0; i < lines.length; i++) {
+    let line = lines[i];
+    while (i + 1 < lines.length) {
+      const cur = line.trimEnd();
+      const next = lines[i + 1];
+      const nextTrim = next.trim();
+      if (/[/-]$/.test(cur) && /^[A-Za-zµ%]/.test(nextTrim) && !/\d/.test(nextTrim) && !isMethodLine(cur)) {
+        line = cur + nextTrim;
+        i++;
+      } else break;
+    }
+    out.push(line);
+  }
+  return out;
+}
+function assembleRawRecords(rawText) {
+  const lines = joinContinuationLines((rawText ?? "").split(/\r?\n/));
+  const records = [];
+  let cur = null;
+  const flush = () => {
+    if (cur && cur.name.trim() && cur.value != null) records.push(cur);
+    cur = null;
+  };
+  lines.forEach((raw, i) => {
+    const line = raw.trim();
+    if (!line) return;
+    if (isMethodLine(line)) return;
+    if (cur?.inInterp) {
+      if (isNameLine(line)) flush();
+      else {
+        cur.interp.push(line);
+        return;
+      }
+    }
+    if (isInterpMarker(line)) {
+      if (cur) {
+        cur.inInterp = true;
+        cur.interp.push(line);
+      }
+      return;
+    }
+    if (isBandLine(line)) {
+      if (cur && cur.value != null) cur.rangeParts.push(line);
+      return;
+    }
+    if (LINE_RE.test(line)) {
+      flush();
+      const m = line.match(LINE_RE);
+      cur = {
+        name: m[1].trim(),
+        value: m[2],
+        unit: m[3] ?? "",
+        rangeParts: m[4] ? [m[4]] : [],
+        interp: [],
+        inInterp: false,
+        line: i
+      };
+      return;
+    }
+    if (startsWithNumber(line)) {
+      if (cur && cur.value == null) {
+        const vm = line.match(VALUE_LINE_RE);
+        if (vm) {
+          cur.value = vm[1].replace(/\s+/g, "");
+          cur.unit = vm[2] ?? "";
+          if (vm[3]?.trim()) cur.rangeParts.push(vm[3].trim());
+        } else {
+          cur.rangeParts.push(line);
+        }
+      } else if (cur && cur.value != null) {
+        cur.rangeParts.push(line);
+      }
+      return;
+    }
+    flush();
+    cur = { name: line, value: null, unit: "", rangeParts: [], interp: [], inInterp: false, line: i };
   });
-  return rows;
+  flush();
+  return records;
+}
+function extractFromRawText(ocr) {
+  return assembleRawRecords(ocr.rawText ?? "").map((rec) => {
+    const row = buildRow(
+      rec.name,
+      rec.value ?? "",
+      rec.unit,
+      rec.rangeParts.join(" "),
+      ocr.avgConfidence,
+      `rawText:line:${rec.line}`
+    );
+    const interpRows = rec.interp.filter((l) => !INTERP_MARKER_RE.test(l));
+    if (interpRows.length) {
+      row.printedRangeText = [row.printedRangeText, ...interpRows].filter((s) => s && s.trim()).join(" \xB7 ");
+    }
+    return row;
+  });
 }
 function extractCandidateRows(ocrResult) {
   if (!ocrResult || !Array.isArray(ocrResult.pages)) return [];
@@ -853,10 +967,11 @@ function parseVisionResponse(text) {
       readableCount++;
     }
     const range = parseRange(rangeStr);
+    const cleanUnit = unit ? sanitizeUnit(normalizeUnit(unit)) || null : null;
     rows.push({
       rawName: name,
       rawValue: value,
-      unit,
+      unit: cleanUnit,
       printedRangeLow: range.low ?? null,
       printedRangeHigh: range.high ?? null,
       printedRangeText: (rangeStr ?? "").trim() || null,
@@ -1167,9 +1282,11 @@ function hasRange(m) {
 function conf(m) {
   return Number.isFinite(m.confidence) ? m.confidence : Number.NEGATIVE_INFINITY;
 }
+var rangeTextLen = (m) => (m.printedRangeText ?? "").trim().length;
 function morePreferred(cand, best) {
   if (hasUnit(cand) !== hasUnit(best)) return hasUnit(cand);
   if (hasRange(cand) !== hasRange(best)) return hasRange(cand);
+  if (rangeTextLen(cand) !== rangeTextLen(best)) return rangeTextLen(cand) > rangeTextLen(best);
   if (conf(cand) !== conf(best)) return conf(cand) > conf(best);
   const cs = cand.sourceLocation ?? "";
   const bs = best.sourceLocation ?? "";
@@ -1192,6 +1309,7 @@ function mergeInto(winner, other) {
     m.criticalHigh = other.criticalHigh;
     m.refSource = other.refSource;
   }
+  if (rangeTextLen(other) > rangeTextLen(m)) m.printedRangeText = other.printedRangeText;
   if (conf(other) > conf(m)) m.confidence = other.confidence;
   if (Array.isArray(m.qualityFlags) && m.qualityFlags.length) {
     m.qualityFlags = m.qualityFlags.filter(
@@ -1216,11 +1334,29 @@ function dedupeMatches(matches) {
     const loser = winner === existing ? row : existing;
     buckets.set(key, mergeInto(winner, loser));
   }
-  return order.map((key) => {
+  const survivors = order.map((key) => {
     const m = buckets.get(key);
     m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
     return m;
   });
+  const byIdentity = /* @__PURE__ */ new Map();
+  for (const m of survivors) {
+    const id = identityKey(m);
+    const g = byIdentity.get(id);
+    if (g) g.push(m);
+    else byIdentity.set(id, [m]);
+  }
+  for (const group of byIdentity.values()) {
+    if (group.length < 2) continue;
+    const distinctValues = new Set(group.map((g) => valueKey(g.canonicalValue)));
+    if (distinctValues.size < 2) continue;
+    for (const m of group) {
+      if (!m.qualityFlags.includes("value_mismatch")) {
+        m.qualityFlags = [...m.qualityFlags, "value_mismatch"];
+      }
+    }
+  }
+  return survivors;
 }
 
 // supabase/functions/_shared/document-gate.ts
