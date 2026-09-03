@@ -26,6 +26,9 @@ export interface VisionRow {
   unit: string | null;
   printedRangeLow: number | null;
   printedRangeHigh: number | null;
+  /** RANGES Phase 3B — the verbatim transcribed range text, so a banded range
+   *  parses AND stores its bands identically to the PDF path. */
+  printedRangeText?: string | null;
   unreadable: boolean; // set when the value cannot be read confidently
 }
 
@@ -177,6 +180,7 @@ export function parseVisionResponse(text: string): VisionParseResult {
       unit,
       printedRangeLow: range.low ?? null,
       printedRangeHigh: range.high ?? null,
+      printedRangeText: (rangeStr ?? "").trim() || null,
       unreadable,
     });
   }

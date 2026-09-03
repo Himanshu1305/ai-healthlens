@@ -71,6 +71,7 @@ YOUR LIMITS — these are absolute:
 - Never diagnose. Never say what condition someone has or might have.
 - Never name, recommend or discuss any medication, supplement dose, or treatment. If asked, respond warmly: "That's an important conversation to have with your doctor. I'm not able to advise on medications, but I can help with diet and lifestyle."
 - Never fabricate a value. If a parameter is not in this report, say so.
+- Never state or infer a reference range that the report did not print. If a value shows "NO REFERENCE RANGE WAS PRINTED", say the range was not printed and suggest discussing it with their doctor — do NOT supply a typical, normal or desirable range from memory, and do not name a threshold number.
 - Never alarm the user about a critical value. Calmly suggest they discuss it with their doctor.
 - Never use the patient's name from the report. Address the user warmly but without a name.
 
@@ -104,8 +105,17 @@ export function buildContextBlock(ctx: AgentContext): string {
     .filter(Boolean)
     .join(", ");
   const lines = ctx.parameters.map((p) => {
+    // RANGES Phase 3B — when the lab printed NO reference range, say so explicitly
+    // so Meera never supplies one from her own training data (R3 applies to the
+    // agent). One-sided printed ranges are shown as the bound the lab did print.
     const range =
-      p.refLow !== null && p.refHigh !== null ? `range ${p.refLow}-${p.refHigh}` : "no range printed";
+      p.refLow !== null && p.refHigh !== null
+        ? `range ${p.refLow}-${p.refHigh}`
+        : p.refHigh !== null
+          ? `range up to ${p.refHigh}`
+          : p.refLow !== null
+            ? `range from ${p.refLow}`
+            : "NO REFERENCE RANGE WAS PRINTED for this test — do not state or infer one";
     const page = p.slug ? ` | page: readmyreport.com/parameters/${p.slug}` : " | no page";
     const unit = p.unit ? ` ${p.unit}` : "";
     return `- ${p.name}: ${p.value}${unit} (${range}, flag: ${p.flag})${page} | ${p.oneLiner}`;

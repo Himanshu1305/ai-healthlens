@@ -46,6 +46,7 @@ import {
   type VisionExtraction,
 } from "@/supabase/functions/_shared/vision-extract";
 import { extractCandidateRows, normalizeUnit, parseNumeric } from "@/lib/pipeline/extract";
+import { sanitizeUnit } from "@/lib/results/unit";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { dedupeMatches } from "@/lib/pipeline/dedupe";
 import {
@@ -119,7 +120,9 @@ export function visionRowsToCandidates(rows: VisionExtraction["rows"]): Candidat
     if (r.unreadable) return; // never attribute a guessed value
     const name = (r.rawName ?? "").trim();
     if (!name) return;
-    const unit = normalizeUnit(r.unit ?? "");
+    // Parity with the PDF path (RANGES Phase 3B): strip any band label the model
+    // folded into the unit, and carry the verbatim range text for ref_text.
+    const unit = sanitizeUnit(normalizeUnit(r.unit ?? ""));
     const low = r.printedRangeLow;
     const high = r.printedRangeHigh;
     const qualityFlags: string[] = [];
@@ -132,6 +135,7 @@ export function visionRowsToCandidates(rows: VisionExtraction["rows"]): Candidat
       unit,
       printedRangeLow: low == null ? undefined : low,
       printedRangeHigh: high == null ? undefined : high,
+      printedRangeText: (r.printedRangeText ?? "").trim() || undefined,
       confidence: 1,
       sourceLocation: `vision:${i}`,
       qualityFlags,
