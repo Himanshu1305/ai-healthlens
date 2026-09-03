@@ -113,6 +113,13 @@ export interface CandidateRow {
   unit?: string;
   printedRangeLow?: number;
   printedRangeHigh?: number;
+  /**
+   * RANGES Phase 2 — the FULL printed range text as the lab wrote it, including
+   * every band ("Desirable: <200 · Borderline: 200–239 · High: ≥240"). Stored in
+   * report_parameters.ref_text so the results page can show all bands, not only
+   * the desirable one that becomes ref_low/ref_high.
+   */
+  printedRangeText?: string;
   confidence: number;
   sourceLocation: string;
   qualityFlags: string[];

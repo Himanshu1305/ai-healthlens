@@ -10,6 +10,7 @@
  * wrong with it; the PII stripper / canonicalizer drop or downgrade accordingly.
  */
 import type { CandidateRow, OcrResult } from "@/lib/types";
+import { sanitizeUnit } from "@/lib/results/unit";
 
 const LOW_CONFIDENCE = 0.6;
 
@@ -26,24 +27,106 @@ export function parseNumeric(raw: string | undefined | null): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-/** Parse a printed reference range → {low?, high?}. Handles "13-17", "< 5.7". */
+// The keywords that identify the DESIRABLE/target band in a multi-band range —
+// the band whose bound becomes the reference range (RANGES 2.3). Longest first so
+// "low risk" is matched before the bare word "low".
+const TARGET_BAND_KEYWORDS = ["low risk", "desirable", "optimal", "target", "normal"];
+// Any of these signal that the text is BANDED (named bands), so a bare number is
+// not a naive min–max. If a banded text has no identifiable target band, we parse
+// NO range rather than guess which band is "normal" (R3).
+const BAND_KEYWORDS = [
+  "desirable", "optimal", "target", "normal", "low risk", "high risk",
+  "borderline", "moderate", "above", "below", "very high", "very low",
+  "high", "low", "elevated", "deficiency", "deficient", "sufficient",
+  "insufficient", "undesirable", "severe", "mild", "risk",
+];
+
+/** Normalise dashes and non-standard operators so one code path handles them all. */
+function normalizeRangeText(s: string): string {
+  return s
+    .replace(/\s+to\s+/gi, " - ")
+    .replace(/[–—]/g, "-") // en-dash / em-dash → hyphen
+    .replace(/>\s*\/\s*=/g, ">=") // ">/=" → ">="
+    .replace(/<\s*\/\s*=/g, "<=") // "</=" → "<="
+    .replace(/≥/g, ">=")
+    .replace(/≤/g, "<=");
+}
+
+/** Word-boundary index of a (possibly multi-word) keyword; -1 if absent. */
+function wordIndex(hay: string, needle: string): number {
+  const re = new RegExp("\\b" + needle.replace(/\s+/g, "\\s+") + "\\b", "i");
+  const m = re.exec(hay);
+  return m ? m.index : -1;
+}
+
+/** Parse ONE band's bound expression → {low?, high?}. Takes the FIRST bound. */
+function parseBound(text: string): { low?: number; high?: number } {
+  const t = text.trim();
+  const lt = /<\s*=?\s*(\d+(?:\.\d+)?)/.exec(t); // < or <=  → upper bound
+  const gt = />\s*=?\s*(\d+(?:\.\d+)?)/.exec(t); // > or >=  → lower bound
+  const rng = /(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)/.exec(t); // N - N → both
+  const cands: Array<[number, { low?: number; high?: number }]> = [];
+  if (lt) cands.push([lt.index, { high: Number.parseFloat(lt[1]) }]);
+  if (gt) cands.push([gt.index, { low: Number.parseFloat(gt[1]) }]);
+  if (rng) cands.push([rng.index, { low: Number.parseFloat(rng[1]), high: Number.parseFloat(rng[2]) }]);
+  if (cands.length === 0) return {};
+  cands.sort((a, b) => a[0] - b[0]);
+  return cands[0][1];
+}
+
+/**
+ * Parse a printed reference range → {low?, high?}. Handles simple "13-17" and
+ * "< 5.7"; bounded "< 200" / ">= 240" / ">/= 240"; en-dash "200–239"; and
+ * multi-tier banded ranges where the DESIRABLE band's bound is the reference
+ * (RANGES Phase 2). Never invents a range: unparseable or ambiguously-banded
+ * text yields {} (R3).
+ */
 export function parseRange(
   raw: string | undefined | null,
 ): { low?: number; high?: number } {
   if (raw == null) return {};
-  const s = String(raw).trim();
-  if (!s) return {};
-  const cleaned = s.replace(/\s+to\s+/gi, " ").replace(/[–—]/g, "-");
-  // Lab ranges are non-negative; match unsigned numbers so the "13.0-17.0"
-  // separator dash is never mistaken for a negative sign.
-  const nums = cleaned.match(/\d+(?:\.\d+)?/g);
-  if (!nums || nums.length === 0) return {};
-  if (/^\s*[<≤]/.test(s)) return { high: Number.parseFloat(nums[0]) };
-  if (/^\s*[>≥]/.test(s)) return { low: Number.parseFloat(nums[0]) };
-  if (nums.length >= 2) {
-    return { low: Number.parseFloat(nums[0]), high: Number.parseFloat(nums[1]) };
+  const s0 = String(raw).trim();
+  if (!s0) return {};
+  const s = normalizeRangeText(s0);
+  const lower = s.toLowerCase();
+
+  // 1. A named TARGET band ("Desirable: < 200", "Low risk >= 40", "Normal: <150")
+  //    — parse ONLY that band's bound. Skip a "desirable" that is really part of
+  //    "Above/Below desirable" (a non-target band).
+  for (const kw of TARGET_BAND_KEYWORDS) {
+    let searchFrom = 0;
+    for (;;) {
+      const rel = wordIndex(lower.slice(searchFrom), kw);
+      if (rel < 0) break;
+      const idx = searchFrom + rel;
+      const before = lower.slice(Math.max(0, idx - 8), idx);
+      if (/(above|below|non|un)\s*-?\s*$/.test(before)) {
+        searchFrom = idx + kw.length; // this occurrence is a non-target band
+        continue;
+      }
+      // Take the text from after the keyword up to the next band keyword, so only
+      // THIS band's bound is read.
+      let rest = s.slice(idx + kw.length);
+      let cut = rest.length;
+      for (const bk of BAND_KEYWORDS) {
+        const bi = wordIndex(rest.toLowerCase(), bk);
+        if (bi > 0 && bi < cut) cut = bi;
+      }
+      rest = rest.slice(0, cut);
+      const b = parseBound(rest);
+      // A target band with a real bound wins; a target band with no bound → no
+      // range (do not fall back to another band).
+      return b.low !== undefined || b.high !== undefined ? b : {};
+    }
   }
-  return {};
+
+  // 2. Banded text with NO identifiable target band → do not guess (R3).
+  const isBanded = BAND_KEYWORDS.some((bk) => wordIndex(lower, bk) >= 0);
+  if (isBanded) return {};
+
+  // 3. Simple / bounded, optionally behind a non-band label ("Reference: 3.5-8.5").
+  const stripped = s.replace(/^[^0-9<>\-]*?:\s*/, "");
+  return parseBound(stripped || s);
 }
 
 interface ColumnMap {
@@ -110,13 +193,18 @@ function buildRow(
   sourceLocation: string,
 ): CandidateRow {
   const range = parseRange(rangeStr);
-  const cleanUnit = normalizeUnit(unit);
+  // RANGES Phase 2 — strip any reference-band label that the raw-text sweep folded
+  // into the unit ("mg/dL Low" → "mg/dL"), so it is clean at the SOURCE for every
+  // consumer (not only the results display). A genuine unit is never altered.
+  const cleanUnit = sanitizeUnit(normalizeUnit(unit));
+  const rangeText = (rangeStr ?? "").trim();
   return {
     rawName: rawName.trim(),
     rawValue: (rawValue ?? "").trim(),
     unit: cleanUnit,
     printedRangeLow: range.low,
     printedRangeHigh: range.high,
+    printedRangeText: rangeText || undefined,
     confidence: Number.isFinite(confidence) ? confidence : 0,
     sourceLocation,
     qualityFlags: qualityFlags((rawValue ?? "").trim(), cleanUnit, range, confidence),
@@ -174,8 +262,17 @@ function extractFromFormFields(ocr: OcrResult): CandidateRow[] {
 // than truncated to "Lakhs/". Each continuation token is letter/µ/%/slash-led,
 // so the unit never swallows the digit-led range that follows (BUG 6).
 // normalizeUnit() then collapses the whitespace back to "Lakhs/cumm".
+// RANGES Phase 2 — the trailing group now captures EVERYTHING after the unit, not
+// only a "digit-dash-digit" range, so banded/bounded printed ranges ("Low
+// (desirable): < 200 …") reach parseRange instead of being dropped. The unit is
+// sanitised in buildRow, so a band label that the unit token grabs ("mg/dL Low")
+// is stripped and its bound is still read from this trailing text.
+// The unit is a letter/µ/%-led token that may continue ACROSS a slash even when
+// OCR split it ("Lakhs/ cumm" → "Lakhs/cumm"), but NOT across a plain space — so a
+// reference-band label ("mg/dL Low", "mg/dL Normal") is left in the trailing range
+// text for parseRange instead of being swallowed into the unit (RANGES Phase 2).
 const LINE_RE =
-  /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*((?:[A-Za-zµ%/][A-Za-zµ%/.]*)(?:\s+[A-Za-zµ%/][A-Za-zµ%/.]*){0,2})?\s*([\d.]+\s*[-–]\s*[\d.]+)?/;
+  /^([A-Za-z][A-Za-z0-9 ()/.\-]{1,50}?)[\s:]+(-?\d+(?:\.\d+)?)\s*([A-Za-zµ%][A-Za-zµ%.0-9^]*(?:\s*\/\s*[A-Za-zµ%.0-9^]+)*)?\s*(.*)$/;
 
 function extractFromRawText(ocr: OcrResult): CandidateRow[] {
   const rows: CandidateRow[] = [];

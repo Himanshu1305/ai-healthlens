@@ -88,6 +88,9 @@ export async function storeResults(
     ref_low: m.refLow,
     ref_high: m.refHigh,
     ref_source: m.refSource,
+    // RANGES Phase 2 — the full printed band text, so the results page can show
+    // every band. Null when the lab printed a simple range or none.
+    ref_text: (m as { printedRangeText?: string }).printedRangeText || null,
     flag: m.flag,
     extraction_confidence: Number.isFinite(m.confidence) ? m.confidence : null,
     source_location: m.sourceLocation,
