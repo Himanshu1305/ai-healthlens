@@ -26,6 +26,8 @@ export interface DbReportParameter {
   ref_low: number | null;
   ref_high: number | null;
   ref_source: string | null;
+  /** RANGES Phase 3 — the full printed band text, for showing every band. */
+  ref_text?: string | null;
   flag: string;
   quality_flags?: string[] | null;
   // Embedded dictionary row (supabase select embed); null for unmatched rows.
@@ -48,6 +50,8 @@ export interface DisplayParam extends ParamLike {
   /** Does a usable reference range exist (drives whether we show the range row)? */
   hasRange: boolean;
   unparsedReason: UnparsedReason;
+  /** RANGES Phase 3 — the verbatim printed band text (for showing all bands). */
+  refText: string | null;
 }
 
 /** Mirror of the pipeline's usable-range test (see flagFromBounds). */
@@ -123,6 +127,7 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     matched,
     hasRange,
     unparsedReason,
+    refText: row.ref_text ?? null,
   };
 }
 

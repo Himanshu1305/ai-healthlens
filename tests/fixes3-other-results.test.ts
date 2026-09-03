@@ -23,6 +23,7 @@ function dp(canonical: string, flag = "normal"): DisplayParam {
     matched: true,
     hasRange: true,
     unparsedReason: null,
+    refText: null,
   };
 }
 

@@ -165,7 +165,7 @@ export default async function ResultsPage({
   const { data: paramRows } = await service
     .from("report_parameters")
     .select(
-      "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, flag, quality_flags, parameters(display_name, canonical_unit)",
+      "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit)",
     )
     .eq("report_id", id);
 

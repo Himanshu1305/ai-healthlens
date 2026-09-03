@@ -8,6 +8,7 @@ import { ValueLine } from "@/components/ValueLine";
 import { statusTone, type Tone } from "@/lib/results/summary";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
+import { parseDisplayBands } from "@/lib/results/bands";
 
 /**
  * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
@@ -60,6 +61,10 @@ export async function ParameterCard({
   const m = buildCardModel(p, analysisParam);
   const tone = statusTone(p.flag);
   const c = TONE[tone];
+  // RANGES Phase 3 — every band the lab printed, shown as plain text beneath the
+  // value line (never as extra markers — the visual stays simple). Empty for a
+  // simple single-band range, which the ValueLine already shows.
+  const bands = parseDisplayBands(p.refText);
   // An unreadable value has no real number to print (build.ts stores 0); a
   // no-range value IS numeric, so we still show it.
   const showValue = !(m.isUnparsed && p.unparsedReason === "unreadable");
@@ -115,6 +120,21 @@ export async function ParameterCard({
           rangeLabel={p.hasRange ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit }) : undefined}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
         />
+      )}
+
+      {/* RANGES Phase 3 — all the bands the lab printed, as one calm wrapping line
+          of text (not extra markers). Shown whenever the lab printed named bands. */}
+      {bands.length > 0 && (
+        <ul
+          data-testid="printed-bands"
+          className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted"
+        >
+          {bands.map((b) => (
+            <li key={b.label} className="whitespace-nowrap">
+              <span className="font-medium text-ink/70">{b.label}:</span> {b.text}
+            </li>
+          ))}
+        </ul>
       )}
 
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
