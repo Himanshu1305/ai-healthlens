@@ -78,13 +78,15 @@ for (const vp of [
 
       await page.goto("/");
 
-      // 2 — Privacy and Security visible in the nav.
+      // 2 — Security and Why us visible in the nav (RANGES C8 moved Privacy to
+      // the footer and put Why us in the nav).
       await openNav(page);
-      await expect(navLink(page, "nav-privacy", "mobile-nav-privacy")).toBeVisible();
       await expect(navLink(page, "nav-security", "mobile-nav-security")).toBeVisible();
+      await expect(navLink(page, "nav-why", "mobile-nav-why")).toBeVisible();
 
-      // 3 — click Privacy → /privacy-first.
-      await navLink(page, "nav-privacy", "mobile-nav-privacy").click();
+      // 3 — Privacy is reachable from the footer, not the nav.
+      await expect(page.locator('footer a[href="/privacy-first"]').first()).toBeVisible();
+      await page.locator('footer a[href="/privacy-first"]').first().click();
       await expect(page).toHaveURL(/\/privacy-first/);
       await expect(page.locator("h1")).toBeVisible();
 

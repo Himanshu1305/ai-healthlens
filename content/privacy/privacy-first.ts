@@ -160,11 +160,17 @@ export const PROMISES: string[] = [
   "Your name and identifying details never reach the AI — only an age band, sex, and the numeric values are sent.",
   "Your original file is deleted within seconds — always. If you consent to keep history, only the extracted values are stored, never the file.",
   "The AI providers operate under business API terms that prohibit training on your data.",
-  "Stored values are encrypted in transit, at rest, and again at the field level.",
   "Your data is never sold, and never shared with advertisers or data brokers.",
   "You can delete everything permanently, anytime.",
-  "The infrastructure our providers run on is SOC 2 Type II / ISO 27001-certified — that describes them, not a certification we claim for ourselves.",
 ];
+
+/**
+ * C9 — /privacy-first owns the step-by-step DATA JOURNEY; /security owns the
+ * technical stack. The encryption + provider-certification claims live on
+ * /security now, and this page points there instead of duplicating them.
+ */
+export const SECURITY_POINTER =
+  "For the technical detail — how your data is encrypted, the infrastructure we run on and our providers' independent certifications — see our Security page.";
 
 export const PRIVACY_FAQS: Faq[] = [
   {

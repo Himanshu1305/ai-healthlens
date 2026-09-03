@@ -15,6 +15,7 @@ import {
   PROMISES,
   PRIVACY_FAQS,
   DELETION_CALLOUT,
+  SECURITY_POINTER,
   type ComparisonRow,
 } from "@/content/privacy/privacy-first";
 import { faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
@@ -179,6 +180,13 @@ export default async function PrivacyFirstPage() {
             </li>
           ))}
         </ul>
+        {/* C9 — the technical stack lives on /security; point there, don't duplicate. */}
+        <p className="mt-4 text-sm text-muted" data-testid="security-pointer">
+          {SECURITY_POINTER}{" "}
+          <Link href="/security" className="font-medium text-brand hover:underline">
+            See Security →
+          </Link>
+        </p>
       </section>
 
       {/* Deletion + lawful retention (FIXES4 10.6) — a user told "everything is

@@ -94,13 +94,14 @@ export function HeaderNav() {
         <Link href="/how-it-works" className="text-muted hover:text-ink">
           {t("howItWorks")}
         </Link>
-        {/* Trust pages — our strongest differentiators — belong in the nav, after
-            How it works and before Pricing (OVERNIGHT Phase 3). */}
-        <Link href="/privacy-first" data-testid="nav-privacy" className="text-muted hover:text-ink">
-          {t("privacy")}
-        </Link>
+        {/* Trust + differentiator pages in the nav, after How it works and before
+            Pricing. RANGES C8: "Why us" (the ChatGPT/Gemini comparison) is now in
+            the nav; /privacy-first moved to the footer. */}
         <Link href="/security" data-testid="nav-security" className="text-muted hover:text-ink">
           {t("security")}
+        </Link>
+        <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
+          {t("whyUs")}
         </Link>
         <Link href="/pricing" className="text-muted hover:text-ink">
           {t("pricing")}
@@ -198,20 +199,20 @@ export function HeaderNav() {
               </li>
               <li>
                 <Link
-                  href="/privacy-first"
-                  data-testid="mobile-nav-privacy"
-                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                >
-                  {t("privacy")}
-                </Link>
-              </li>
-              <li>
-                <Link
                   href="/security"
                   data-testid="mobile-nav-security"
                   className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                 >
                   {t("security")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/why-readmyreport"
+                  data-testid="mobile-nav-why"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("whyUs")}
                 </Link>
               </li>
               <li>

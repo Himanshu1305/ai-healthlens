@@ -16,15 +16,19 @@ const footer = read("components/SiteFooter.tsx");
 const compare = read("app/compare/page.tsx");
 
 describe("Phase 3 — positive: nav additions", () => {
-  it("Privacy and Security are in the main desktop nav, after How it works, before Pricing", () => {
+  it("Security and Why us are in the main desktop nav, after How it works, before Pricing", () => {
+    // RANGES C8: Privacy moved to the footer; Why us (the ChatGPT/Gemini page) is
+    // now in the nav.
     const iHow = header.indexOf('href="/how-it-works"');
-    const iPrivacy = header.indexOf('data-testid="nav-privacy"');
     const iSecurity = header.indexOf('data-testid="nav-security"');
+    const iWhy = header.indexOf('data-testid="nav-why"');
     const iPricing = header.indexOf('href="/pricing"');
     expect(iHow).toBeGreaterThan(-1);
-    expect(iPrivacy).toBeGreaterThan(iHow);
-    expect(iSecurity).toBeGreaterThan(iPrivacy);
-    expect(iPricing).toBeGreaterThan(iSecurity);
+    expect(iSecurity).toBeGreaterThan(iHow);
+    expect(iWhy).toBeGreaterThan(iSecurity);
+    expect(iPricing).toBeGreaterThan(iWhy);
+    // Privacy is no longer a nav item.
+    expect(header).not.toMatch(/data-testid="nav-privacy"/);
   });
   it("Compare is a main nav item (desktop) and stays in the footer", () => {
     expect(header).toMatch(/data-testid="nav-compare"[\s\S]*?href="\/compare"|href="\/compare"[\s\S]*?data-testid="nav-compare"/);
@@ -33,20 +37,21 @@ describe("Phase 3 — positive: nav additions", () => {
   it("Ask Meera is in the authenticated nav (signed-in only) → /meera", () => {
     expect(authNav).toMatch(/data-testid="nav-ask-meera"[\s\S]*?href="\/meera"|href="\/meera"[\s\S]*?data-testid="nav-ask-meera"/);
   });
-  it("the mobile menu carries Privacy, Security, Compare and Ask Meera (below Dashboard)", () => {
-    expect(header).toMatch(/data-testid="mobile-nav-privacy"/);
+  it("the mobile menu carries Security, Why us, Compare and Ask Meera (below Dashboard)", () => {
     expect(header).toMatch(/data-testid="mobile-nav-security"/);
+    expect(header).toMatch(/data-testid="mobile-nav-why"/);
     expect(header).toMatch(/data-testid="mobile-nav-compare"/);
+    expect(header).not.toMatch(/data-testid="mobile-nav-privacy"/);
     // Ask Meera sits immediately after Dashboard in the mobile authenticated list.
     expect(header).toMatch(/mobile-nav-dashboard[\s\S]*?mobile-nav-ask-meera/);
   });
 });
 
 describe("Phase 3 — negative / edge", () => {
-  it("a signed-OUT user sees Privacy and Security but Ask Meera is gated to signed-in", () => {
-    // nav-privacy/nav-security are unconditional links in the desktop nav.
-    expect(header).toMatch(/data-testid="nav-privacy"/);
+  it("a signed-OUT user sees Security and Why us but Ask Meera is gated to signed-in", () => {
+    // nav-security/nav-why are unconditional links in the desktop nav.
     expect(header).toMatch(/data-testid="nav-security"/);
+    expect(header).toMatch(/data-testid="nav-why"/);
     // AuthNav only renders the Ask Meera link inside its signed-in branch — the
     // signed-out branch renders just the Sign in link.
     const signedOutBranch = authNav.slice(authNav.indexOf('view === "signed-out"'), authNav.indexOf('view === "signed-out"') + 400);

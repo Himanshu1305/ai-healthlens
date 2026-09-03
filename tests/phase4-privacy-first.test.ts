@@ -73,7 +73,9 @@ describe("phase 4 — privacy-first content", () => {
 
   it("has a 'what we will never say' honesty section and the T2 promises", () => {
     expect(NEVER_SAY.length).toBeGreaterThanOrEqual(3);
-    expect(PROMISES.length).toBeGreaterThanOrEqual(6);
+    // RANGES C9 — the encryption + provider-certification promises moved to
+    // /security, so /privacy-first keeps the journey-level promises only.
+    expect(PROMISES.length).toBeGreaterThanOrEqual(5);
   });
 
   it("has ≥6 FAQ including internet + the compliance (privacy-laws) question", () => {
