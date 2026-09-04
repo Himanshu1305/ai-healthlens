@@ -2834,6 +2834,25 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **BIGBATCH Part A — e2e consent sweep result (2026-09-04).** The consent-gate
+  seed sweep (added `seedOnboardingConsent` to 57 authenticated specs) fully cleared
+  the consent-gate failures: a full `test:e2e` run afterwards had **534 passed / 34
+  failed / 2 flaky / 2 skipped**, and **zero** of the 34 are a `/consent` or `/login`
+  bounce. The residual 34 are PRE-EXISTING, non-consent, local-environment failures
+  the consent gate was previously masking, in these categories (each verified NOT a
+  consent issue; per BIGBATCH 3.5 they are Open Items, assertions left untouched):
+  (1) the upload pipeline can't run in the local Playwright server (no edge function),
+  so specs that upload → wait for `processing-screen` / `dashboard-empty` / results
+  fail (docgate-journey, fixes3-journey-upload/pro, fixes4-upload/deletion-journey,
+  regressions-upload/dashboard/pro-journey, results.spec, results-no-pageerror,
+  question-engine); (2) seeded-data UI mismatches (fixes3 `results-tabs` count);
+  (3) STALE copy assertions predating RANGES — `public.spec` asserts the removed
+  "encrypted vault" trust line; (4) contention flake under the 2-worker/572-test full
+  run (camera-consent passes 3/3 in isolation); (5) geo/currency + signup-consent UI
+  (bugfix-currency, regressions-signup-journey, fixes4-consent — never swept). The
+  local server must be started with `.dev.vars` exported or the server-side Supabase
+  client 500s; Playwright's own webServer loads it via `playwright.config`.
+
 - **EXTRACTION session (all Indian lab report formats): BUILT & DEPLOYED
   (2026-09-03).** Decision 189, lesson 102; full write-up in `EXTRACTION_REPORT.md`.
   Fixed the four universal failure modes behind the founder's Medplus extraction
