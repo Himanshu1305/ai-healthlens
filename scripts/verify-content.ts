@@ -15,6 +15,7 @@ import { join, extname } from "node:path";
 import { REPO_ROOT } from "./_env";
 import { PARAMETER_PAGES } from "@/content/parameters/data";
 import { publishedFoodHubs, validateHub } from "@/content/foods/data";
+import { publishedFoodPages, validateFoodPage } from "@/content/foods/food-pages";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ARTICLES } from "@/content/learn/articles";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
@@ -930,6 +931,10 @@ function scanFoods(): ContentV2Hit[] {
   const hits: ContentV2Hit[] = [];
   for (const hub of publishedFoodHubs()) {
     for (const detail of validateHub(hub)) hits.push({ slug: `foods:${hub.slug}`, detail });
+  }
+  // BIGBATCH Part B — individual food pages (G1–G5).
+  for (const page of publishedFoodPages()) {
+    for (const detail of validateFoodPage(page)) hits.push({ slug: `foods:${page.slug}`, detail });
   }
   return hits;
 }

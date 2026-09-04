@@ -5,6 +5,8 @@ import { Leaf, FlaskConical, Sprout } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { getFoodHub, publishedFoodHubs } from "@/content/foods/data";
+import { getFoodPage, publishedFoodPages } from "@/content/foods/food-pages";
+import { FoodPageView } from "@/components/FoodPageView";
 import type { NutrientHub } from "@/content/foods/types";
 import { article, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
@@ -18,7 +20,10 @@ import { article, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld
 export const dynamic = "force-static";
 
 export function generateStaticParams() {
-  return publishedFoodHubs().map((h) => ({ slug: h.slug }));
+  return [
+    ...publishedFoodHubs().map((h) => ({ slug: h.slug })),
+    ...publishedFoodPages().map((p) => ({ slug: p.slug })),
+  ];
 }
 
 function base(): string {
@@ -32,15 +37,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const hub = getFoodHub(slug);
-  if (!hub) return {};
-  const url = `${base()}/foods/${hub.slug}`;
+  const foodPage = hub ? null : getFoodPage(slug);
+  const meta = hub
+    ? { title: hub.title, description: hub.metaDescription, path: hub.slug }
+    : foodPage
+      ? { title: foodPage.title, description: foodPage.metaDescription, path: foodPage.slug }
+      : null;
+  if (!meta) return {};
+  const url = `${base()}/foods/${meta.path}`;
   return {
-    title: hub.title,
-    description: hub.metaDescription,
+    title: meta.title,
+    description: meta.description,
     alternates: { canonical: url },
     openGraph: {
-      title: hub.title,
-      description: hub.metaDescription,
+      title: meta.title,
+      description: meta.description,
       url,
       images: [`${base()}/og-default.png`],
     },
@@ -64,7 +75,44 @@ export default async function FoodHubPage({
 }) {
   const { slug } = await params;
   const hub = getFoodHub(slug);
-  if (!hub || (hub.publishEnv ?? "production") !== "production") notFound();
+
+  // Individual FOOD page (BIGBATCH Part B) — served from the same /foods/[slug]
+  // route as the nutrient hubs; slugs never collide ("spinach" vs "iron-rich-foods").
+  if (!hub) {
+    const foodPage = getFoodPage(slug);
+    if (!foodPage || (foodPage.publishEnv ?? "production") !== "production") notFound();
+    const fUrl = `${base()}/foods/${foodPage.slug}`;
+    const fJsonLd = jsonLdString(
+      article({
+        headline: foodPage.h1,
+        description: foodPage.metaDescription,
+        url: fUrl,
+        datePublished: foodPage.lastReviewed,
+        dateModified: foodPage.lastReviewed,
+      }),
+      faqPage(foodPage.faqs.map((f) => ({ q: f.q, a: f.a }))),
+      breadcrumbList([
+        { name: "Home", url: `${base()}/` },
+        { name: "Foods", url: `${base()}/foods` },
+        { name: foodPage.name, url: fUrl },
+      ]),
+    );
+    return (
+      <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: fJsonLd }} />
+        <nav className="text-sm text-muted" aria-label="Breadcrumb">
+          <Link href="/" className="hover:text-ink">Home</Link>
+          <span className="px-1.5">/</span>
+          <Link href="/foods" className="hover:text-ink">Foods</Link>
+          <span className="px-1.5">/</span>
+          <span className="text-ink">{foodPage.name}</span>
+        </nav>
+        <FoodPageView page={foodPage} />
+      </div>
+    );
+  }
+
+  if ((hub.publishEnv ?? "production") !== "production") notFound();
 
   const url = `${base()}/foods/${hub.slug}`;
   const jsonLd = jsonLdString(

@@ -7,6 +7,7 @@ import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
+import { publishedFoodPages } from "@/content/foods/food-pages";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -41,6 +42,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: h.lastReviewed ? new Date(h.lastReviewed) : now,
       changeFrequency: "weekly",
       priority: 0.8,
+    });
+  }
+  for (const p of publishedFoodPages()) {
+    entries.push({
+      url: `${base}/foods/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.6,
     });
   }
   for (const path of ["/pricing", "/security"]) {
