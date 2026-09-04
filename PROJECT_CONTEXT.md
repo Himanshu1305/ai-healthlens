@@ -1885,6 +1885,42 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      the printed range, the content adds clinical context). Deployed: Worker
      d3aed065, Edge Function process-report **version 13**.
 
+190. **BIGBATCH — nav hover-intent, consent-gate e2e sweep, 48 Gemini food pages,
+     parameter food sections, Meera food context (2026-09-04).** A two-part session.
+     **Part A:** (1) the Parameters mega menu closed on the 8px trigger→panel gap —
+     since it closes on JS `onMouseLeave`, the fix is a 150ms close DELAY (cancelled
+     on re-entry), not a CSS bridge; added an "All parameters →" link at the top of
+     the mega menu AND the mobile accordion. (2) The search placeholder / "Email me
+     reminders" consent label / welcome-email copy were already correct (confirmed
+     with tests). (3) The e2e consent-gate sweep: ~57 specs authenticated a fresh user
+     but never recorded the onboarding `analysis` consent, so the middleware gate
+     bounced them off protected paths — added `seedOnboardingConsent(admin, uid)` (a
+     shared e2e/seed-consent.ts helper) after each createUser; a full run afterward had
+     0 consent/login bounces (see the Open Item for the pre-existing non-consent
+     residuals). Deployed Worker 02e673f2.
+     **Part B — the food content type + generator.** A NEW content type, the
+     individual FOOD PAGE (`content/foods/food-page-types.ts`; registry
+     `content/foods/food-pages.ts`; route dispatch in `app/foods/[slug]` — food slugs
+     never collide with hub slugs; `components/FoodPageView.tsx`). `scripts/
+     generate-food-pages.ts` calls Gemini (**gemini-flash-latest** — 1.5-flash and
+     2.5-flash are retired for new keys) for ONLY the cited nutrition table + FAQ;
+     everything structural (title ≤60, meta, opening, sources) is constructed in the
+     script, and the nutrient→parameter LINKS are built from `content/foods/
+     food-mesh.ts` (NUTRIENT_MESH + FOOD_LIST) so a page can NEVER invent a
+     food↔parameter connection (G2). `validateFoodPage` (lib/foods/, unscanned) gates
+     every page (≥8 cited nutrients, ≥5 FAQ, ≥1 real parameter link, banned-phrase +
+     cited-figure checks) before it is written; failures log + skip (G6). All 48 foods
+     generated, 0 validation failures, ≈$0.014 total. **Figure accuracy is
+     Gemini-sourced** ICMR-NIN/USDA — validated for citations, NOT for numeric
+     correctness; spot-check before a major content pass (as FOODS lesson 100). Food
+     sections extended to the iron-studies + vitamin/mineral parameters via
+     `content/foods/parameter-food-map.ts` (reusing the food pages' cited figures);
+     uric-acid gets an honest "Foods to be mindful of" note; parameters with no
+     connection get nothing (E3). Meera is food-aware: `agent-context` adds a
+     `foodHub` slug per parameter and the system prompt gained a FOOD QUESTIONS rule
+     (link + name foods, never "eat X to fix"). Deployed Worker d52a3143. verify:seo
+     264 pages; sitemap 53 food URLs (5 hubs + 48 pages).
+
 ## Numbered lessons
 
 1. **`SECURITY DEFINER` masks `current_user`.** A trigger meant to distinguish
@@ -2726,6 +2762,35 @@ _FIXES3 session — sign-in state, dashboard, toggles, pattern-layer summary
      `tests/extraction-fixtures.test.ts` against the verbatim text, exactly as RANGES
      proved its parser.
 
+103. **THE LOCAL E2E SERVER NEEDS .dev.vars, AND THE CONSENT GATE MASKS DEEPER
+     FAILURES (2026-09-04, BIGBATCH).** Two things about running the e2e suite
+     locally: (1) `npm run start` does NOT load `.dev.vars`, so the server-side
+     Supabase client 500s ("URL and Key are required") and EVERY authenticated spec
+     fails at login — Playwright's own webServer works because `playwright.config`
+     loads `.dev.vars` into `process.env`; when reusing a hand-started server
+     (`PW_REUSE_SERVER=1`), export `.dev.vars` first. (2) Once login works, the
+     REGRESSIONS consent gate is the next wall: a fresh user with no granted
+     `analysis` consent is bounced off protected paths. Seeding it (a granted
+     `user_consents` row whose `consent_versions.purpose="analysis"`) clears the gate —
+     but that only UNMASKS the pre-existing failures the gate was hiding (upload
+     pipeline can't run locally, seeded-data UI mismatches, stale copy). Reproduce the
+     actual redirect target before assuming "consent": a /login bounce is env, a
+     /consent bounce is the gate, a card-not-visible after both is a deeper issue.
+
+104. **GEMINI CONTENT AT SCALE: KEEP THE MODEL'S SURFACE SMALL AND VALIDATE HARD
+     (2026-09-04, BIGBATCH).** Generating 48 food pages cleanly (0 failures) came from
+     giving Gemini the SMALLEST possible job — only the cited nutrition table + FAQ —
+     and constructing everything structural (title/meta/opening/sources) and every
+     food↔parameter LINK in code from a curated mesh, so the model can't invent a
+     connection or drift the SEO shape. A strict `validateFoodPage` (≥8 cited
+     nutrients, ≥5 FAQ, ≥1 real parameter link, banned phrases, cited prose figures)
+     gates each page before it's written; the validator lives in `lib/` because it
+     spells out banned words ("cures"/"treats") that verify-content's `content/` scan
+     would flag. Model names churn: `gemini-1.5-flash` and `gemini-2.5-flash` are
+     retired for new keys — use `gemini-flash-latest`. The validator proves citations
+     EXIST, not that the NUMBER is right — Gemini figures still need a source-table
+     spot-check (same caveat as FOODS lesson 100).
+
 ## Runbook
 
 **Secrets:** local dev reads `.dev.vars` (gitignored). Full key list in
@@ -2833,6 +2898,18 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
   processor can also be deleted once the new pipeline has run for some days.
 
 ## Open items
+
+- **BIGBATCH: BUILT & DEPLOYED (2026-09-04).** Decision 190, lessons 103–104; full
+  write-up in `BIGBATCH_REPORT.md`. Part A (nav hover-intent + All Parameters, copy
+  confirmations, 57-spec consent sweep) deployed as Worker 02e673f2; Part B (48
+  Gemini food pages, parameter food sections, Meera food context) deployed as Worker
+  d52a3143. Gates: lint · tsc · verify:pii 22/22 · verify:content 0/0 · verify:seo
+  PASS (264) · verify:rls 7/7 · vitest 4 live-DB baseline · bigbatch unit + journey
+  specs green. Rollback tag `pre-bigbatch`. **Continuation / spot-check:** the 48
+  food-page nutrition figures are Gemini-sourced (validated for citations, not numeric
+  correctness) — spot-check against ICMR-NIN/USDA before a major content pass. Food
+  sections cover only the mapped nutrient/iron-studies parameters (E3 — most of the
+  145 have no food connection, by design).
 
 - **BIGBATCH Part A — e2e consent sweep result (2026-09-04).** The consent-gate
   seed sweep (added `seedOnboardingConsent` to 57 authenticated specs) fully cleared
