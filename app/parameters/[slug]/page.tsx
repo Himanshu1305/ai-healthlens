@@ -25,6 +25,8 @@ import {
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
+import { parameterFoodSection } from "@/content/foods/parameter-food-map";
+import { ParameterFoodSection } from "@/components/ParameterFoodSection";
 import { findArticleBySlug } from "@/content/learn/articles";
 import {
   breadcrumbList,
@@ -111,6 +113,7 @@ export default async function ParameterPage({
   // FOODS Phase 6 — the prominent food card, shown only on the five parameters
   // that have a matching published nutrient hub (iron→haemoglobin, etc.).
   const foodCard = foodSummaryForParameter(p.slug);
+  const foodSection = parameterFoodSection(p.slug);
 
   // Phase 3: inline glossary links. Page-scoped so each term links once (first
   // appearance), applied to the prose sections in reading order. The page's own
@@ -545,6 +548,15 @@ export default async function ParameterPage({
       {foodCard && (
         <div className="mt-8">
           <FoodSummaryCard hub={foodCard.hub} rows={foodCard.rows} note={foodCard.note} />
+        </div>
+      )}
+
+      {/* BIGBATCH Phase 7 — food section for the other nutrient parameters (iron
+          studies, vitamins, minerals). Disjoint from foodCard: a parameter never
+          shows two cards. */}
+      {!foodCard && foodSection && (
+        <div className="mt-8">
+          <ParameterFoodSection section={foodSection} />
         </div>
       )}
 
