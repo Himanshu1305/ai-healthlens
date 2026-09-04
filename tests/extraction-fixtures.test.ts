@@ -58,7 +58,6 @@ describe("Phase 6 — the full mandatory fixture suite", () => {
       const high = r.printedRangeHigh ?? null;
       const flag = flagFromBounds(Number(r.rawValue), low, high);
 
-      // eslint-disable-next-line no-console
       console.log(
         `[FIXTURE] ${f.id.padEnd(18)} value=${r.rawValue.padEnd(5)} unit=${(r.unit || "—").padEnd(14)} ` +
         `ref_low=${String(low).padEnd(5)} ref_high=${String(high).padEnd(5)} flag=${flag.padEnd(8)} ` +

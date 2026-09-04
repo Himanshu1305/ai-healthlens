@@ -20,6 +20,26 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
   const [active, setActive] = useState(0);
   const containerRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
+  // Hover-intent: this menu closes on JS onMouseLeave, and there is an 8px gap
+  // (translate-y-2) between the trigger and the panel. Without a delay the menu
+  // closes the instant the cursor crosses that gap on its way DOWN to a panel —
+  // the classic hover-intent bug. A short close DELAY (150ms, well under the 300ms
+  // ceiling) keeps the menu open while the cursor travels; re-entering cancels it.
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+  const openMenu = () => {
+    cancelClose();
+    setOpen(true);
+  };
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpen(false), 150);
+  };
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -38,6 +58,7 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
     return () => {
       document.removeEventListener("mousedown", onClick);
       document.removeEventListener("keydown", onKey);
+      cancelClose();
     };
   }, [open]);
 
@@ -65,8 +86,8 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
     <div
       className="relative hidden md:block"
       ref={containerRef}
-      onMouseEnter={() => setOpen(true)}
-      onMouseLeave={() => setOpen(false)}
+      onMouseEnter={openMenu}
+      onMouseLeave={scheduleClose}
     >
       <button
         ref={triggerRef}
@@ -86,8 +107,22 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
           role="navigation"
           aria-label="Parameters menu"
           data-testid="parameters-mega-menu"
-          className="absolute left-0 z-30 flex w-[640px] max-w-[90vw] translate-y-2 overflow-hidden rounded-xl border border-hairline bg-surface shadow-lg"
+          className="absolute left-0 z-30 flex w-[640px] max-w-[90vw] translate-y-2 flex-col overflow-hidden rounded-xl border border-hairline bg-surface shadow-lg"
         >
+          {/* A direct path to the full list, at the TOP before the panels (BIGBATCH
+              1.2) — for users who want every parameter rather than browsing by panel. */}
+          <div className="border-b border-hairline p-2">
+            <Link
+              href="/parameters"
+              data-testid="mega-all-parameters"
+              onClick={() => setOpen(false)}
+              className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-brand hover:bg-paper"
+            >
+              {t("allParameters")}
+            </Link>
+          </div>
+
+          <div className="flex min-h-0">
           {/* Left column — panels. */}
           <ul
             className="max-h-[60vh] w-56 shrink-0 overflow-y-auto border-r border-hairline p-2"
@@ -140,6 +175,7 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
                 {t("viewAllParameters")}
               </Link>
             </div>
+          </div>
           </div>
         </nav>
       )}

@@ -47,6 +47,18 @@ export function ParametersAccordion({
 
       {open && (
         <ul className="space-y-1 pt-1 pl-2" data-testid="mobile-panel-list">
+          {/* A direct path to the full list, at the top of the expanded accordion
+              (BIGBATCH 1.2) — matches the desktop mega menu. */}
+          <li>
+            <Link
+              href="/parameters"
+              data-testid="mega-all-parameters"
+              onClick={onNavigate}
+              className="flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-brand hover:bg-surface"
+            >
+              {t("allParameters")}
+            </Link>
+          </li>
           {panels.map((p) => {
             const isOpen = activePanel === p.key;
             return (
