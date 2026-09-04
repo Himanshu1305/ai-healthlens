@@ -43,7 +43,8 @@ const SOURCE_URL: Record<string, string> = {
 };
 
 function title(name: string): string {
-  return `${name}: nutrition facts, key nutrients and related lab tests`;
+  // ≤60 chars (verify-seo rule 1) even for the longest names ("Drumstick leaves").
+  return `${name}: nutrition facts and related lab tests`;
 }
 function metaDescription(food: FoodListEntry): string {
   const links = food.keyNutrients.map((n) => NUTRIENT_MESH[n]?.parameterLabel).filter(Boolean);
@@ -76,7 +77,9 @@ function parameterLinks(food: FoodListEntry): FoodParameterLink[] {
 }
 
 const genAI = DRY_RUN ? null : new GoogleGenerativeAI(process.env.GEMINI_API_KEY || process.env.VITE_GEMINI_API_KEY || "");
-const model = genAI?.getGenerativeModel({ model: "gemini-1.5-flash", systemInstruction: SYSTEM_PROMPT });
+// gemini-1.5-flash is retired; use the always-current cheap/fast Flash alias.
+const MODEL = process.env.GEMINI_MODEL || "gemini-flash-latest";
+const model = genAI?.getGenerativeModel({ model: MODEL, systemInstruction: SYSTEM_PROMPT });
 
 interface GeminiOut {
   nutrients: Array<{ nutrient: string; per100g: number; unit: string; source: string; note?: string }>;

@@ -4,6 +4,7 @@ import { Apple } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { publishedFoodHubs } from "@/content/foods/data";
+import { publishedFoodPages } from "@/content/foods/food-pages";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
@@ -31,6 +32,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function FoodsIndexPage() {
   const hubs = publishedFoodHubs();
+  const foods = publishedFoodPages().slice().sort((a, b) => a.name.localeCompare(b.name));
   const jsonLd = jsonLdString(
     breadcrumbList([
       { name: "Home", url: `${base()}/` },
@@ -75,6 +77,28 @@ export default function FoodsIndexPage() {
         <p className="mt-10 text-muted" data-testid="hub-list-empty">
           Nutrient pages are on the way.
         </p>
+      )}
+
+      {foods.length > 0 && (
+        <section className="mt-14" data-testid="food-index">
+          <h2 className="font-serif text-2xl font-semibold text-ink">Foods A–Z</h2>
+          <p className="mt-2 text-sm text-muted">
+            What each food contains and the lab parameters it relates to — every figure cited.
+          </p>
+          <ul className="mt-6 grid grid-cols-2 gap-x-4 gap-y-2 sm:grid-cols-3" data-testid="food-list">
+            {foods.map((f) => (
+              <li key={f.slug}>
+                <Link
+                  href={`/foods/${f.slug}`}
+                  data-testid="food-index-link"
+                  className="flex min-h-11 items-center rounded-md px-2 text-sm text-ink hover:bg-surface hover:text-brand"
+                >
+                  {f.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <nav className="mt-12 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Related">

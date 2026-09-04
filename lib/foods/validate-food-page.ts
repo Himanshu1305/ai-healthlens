@@ -44,7 +44,7 @@ export function validateFoodPage(page: FoodPage): string[] {
 
   // SEO shape.
   if (!page.slug || !/^[a-z0-9-]+$/.test(page.slug)) errs.push(at("invalid slug"));
-  if (page.title.length > 70) errs.push(at(`title ${page.title.length} chars > 70`));
+  if (page.title.length > 60) errs.push(at(`title ${page.title.length} chars > 60`));
   if (page.metaDescription.length < 120 || page.metaDescription.length > 155)
     errs.push(at(`meta description ${page.metaDescription.length} chars, need 120–155`));
   if (!page.h1.trim()) errs.push(at("empty H1"));

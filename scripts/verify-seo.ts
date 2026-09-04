@@ -38,6 +38,7 @@ import {
 } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
+import { publishedFoodPages } from "@/content/foods/food-pages";
 import {
   breadcrumbList,
   faqPage,
@@ -415,6 +416,32 @@ function pages(): SeoPage[] {
         ...hub.foods.map((f) => f.food),
       ].join(" "),
       enforceDensity: true,
+    });
+  }
+
+  // BIGBATCH — individual food pages (Article; full checks).
+  for (const page of publishedFoodPages()) {
+    const url = `${BASE}/foods/${page.slug}`;
+    const hubLinks = page.parameterLinks.filter((l) => l.hubSlug).length;
+    out.push({
+      url,
+      kind: "food",
+      h1: page.h1,
+      titleTag: page.title,
+      meta: page.metaDescription,
+      faqQuestions: page.faqs.map((f) => f.q),
+      citations: page.sources.map((s) => s.label),
+      // param-page links + hub links + breadcrumb (home + foods).
+      internalLinks: page.parameterLinks.length + hubLinks + 2,
+      lastReviewed: page.lastReviewed,
+      jsonld: [
+        articleLd({ headline: page.h1, description: page.metaDescription, url }),
+        faqPage(page.faqs),
+        bc([{ name: "Home", url: `${BASE}/` }, { name: "Foods", url: `${BASE}/foods` }, { name: page.name, url }]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: false,
     });
   }
 
