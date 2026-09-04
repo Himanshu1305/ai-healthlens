@@ -9,6 +9,18 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AgentContext, AgentParameter } from "@/lib/ai/agent";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { foodSummaryForParameter } from "@/content/foods/data";
+import { parameterFoodSection } from "@/content/foods/parameter-food-map";
+
+/** The nutrient-hub slug that relates to a parameter, or null (BIGBATCH — so Meera
+ *  can point to a cited food list). Covers the five hub-linked parameters and the
+ *  iron-studies group that map to a hub. */
+function foodHubFor(slug: string | null): string | null {
+  if (!slug) return null;
+  const card = foodSummaryForParameter(slug);
+  if (card) return card.hub.slug;
+  return parameterFoodSection(slug)?.hubSlug ?? null;
+}
 
 function labelDate(iso: string | null): string {
   if (!iso) return "";
@@ -76,6 +88,7 @@ export async function loadAgentContext(
         flag: (r.flag as string) ?? "unparsed",
         oneLiner: page?.inPlainWords ?? "",
         slug: page?.slug ?? null,
+        foodHub: foodHubFor(page?.slug ?? null),
       });
     }
 

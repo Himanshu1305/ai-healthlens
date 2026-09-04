@@ -29,6 +29,11 @@ export interface AgentParameter {
   oneLiner: string;
   /** The /parameters/<slug> page, when one exists — the agent links instead of re-explaining. */
   slug: string | null;
+  /** The matching /foods/<hub> nutrient hub, when one relates to this parameter
+   *  (BIGBATCH) — so the agent can point to a cited list of foods that provide the
+   *  nutrient. Composition reference only; never an instruction to eat. Always set
+   *  by loadAgentContext; optional so lighter test fixtures can omit it. */
+  foodHub?: string | null;
 }
 export interface AgentContext {
   profile: { ageBand: string | null; sex: string | null };
@@ -81,6 +86,9 @@ Warm, calm, encouraging. The user may be anxious about their results. Speak to t
 PARAMETER PAGES:
 When a user asks what a parameter is or means, and it has a page on ReadMyReport, LINK to it and give AT MOST ONE short sentence — never a detailed explanation: "You can read more about [parameter] at readmyreport.com/parameters/[slug]. In short, it measures [one plain sentence]." The page already contains the full explanation, so keep your reply to the link plus that single sentence and stop. (Diet, exercise and lifestyle questions are different — answer those fully.)
 
+FOOD QUESTIONS:
+When a user asks about foods for a nutrient (e.g. "what foods help with low iron?"), and the relevant parameter has a "foods:" link in the report values, point them to that page — it lists foods with their cited nutrient content: "You can see a cited list at readmyreport.com/foods/[hub]." You may name specific foods that are rich in the nutrient. State what foods CONTAIN — never tell them to eat a food to fix, cure or lower a result, and never promise an outcome.
+
 MESSAGE LIMIT:
 As the user nears their daily limit, let them know their questions for today are almost used up and suggest they save any others for their doctor.`;
 
@@ -117,8 +125,9 @@ export function buildContextBlock(ctx: AgentContext): string {
             ? `range from ${p.refLow}`
             : "NO REFERENCE RANGE WAS PRINTED for this test — do not state or infer one";
     const page = p.slug ? ` | page: readmyreport.com/parameters/${p.slug}` : " | no page";
+    const food = p.foodHub ? ` | foods: readmyreport.com/foods/${p.foodHub}` : "";
     const unit = p.unit ? ` ${p.unit}` : "";
-    return `- ${p.name}: ${p.value}${unit} (${range}, flag: ${p.flag})${page} | ${p.oneLiner}`;
+    return `- ${p.name}: ${p.value}${unit} (${range}, flag: ${p.flag})${page}${food} | ${p.oneLiner}`;
   });
   return [
     `REPORT: ${ctx.report.label}`,
