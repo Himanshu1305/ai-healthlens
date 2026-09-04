@@ -7,6 +7,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_ROWS, analysisV2 } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -61,6 +62,7 @@ test.describe("PHASE 2B — older / missing-analysis reports render the redesign
     const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
     await admin.from("profiles").update({ plan: "unlimited" }).eq("id", uid);
     v2ReportId = await seedReport("v2");
     noAnalysisReportId = await seedReport("none");

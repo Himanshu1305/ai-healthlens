@@ -12,6 +12,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Fixes6-Pay-Pw-1!z";
@@ -51,6 +52,7 @@ for (const vp of [
       const { data: created, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
       if (error) throw error;
       const uid = created.user!.id;
+      await seedOnboardingConsent(admin, uid);
       cleanup.push(async () => { await admin.auth.admin.deleteUser(uid); });
       await admin.from("profiles").update({ buyer_country: "IN", buyer_state: "Telangana", buyer_state_code: "36" }).eq("id", uid);
 

@@ -8,6 +8,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_V3_ANALYSIS, FOUNDER_ROWS } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -33,6 +34,7 @@ test.describe("PHASE 1 — results page no longer crashes on the v3 shape", () =
     });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
     // The founder is on `unlimited` — assert the real plan value, not just 'pro'.
     await admin.from("profiles").update({ plan: "unlimited" }).eq("id", uid);
 

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 /**
  * e2e/bugfix-auth-flow.spec.ts — BUG 2 (confirmation calm message) and BUG 3
@@ -65,6 +66,7 @@ test.describe("post-upload processing state (BUG 3)", () => {
     });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
   });
 
   test.afterAll(async () => {

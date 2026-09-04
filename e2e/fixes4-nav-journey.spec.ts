@@ -8,6 +8,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Fixes4-Nav-Pw-3!x";
@@ -17,6 +18,7 @@ async function seed(admin: SupabaseClient) {
   const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
   if (error) throw error;
   const uid = data.user!.id;
+  await seedOnboardingConsent(admin, uid);
   const rid = crypto.randomUUID();
   await admin.from("reports").insert({
     id: rid, owner_id: uid, report_type: "blood", status: "complete",

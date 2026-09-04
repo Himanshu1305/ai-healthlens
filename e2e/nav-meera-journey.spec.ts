@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 /**
  * e2e/nav-meera-journey.spec.ts — the /meera journey at both viewports, with a
@@ -80,6 +81,7 @@ test.describe("/meera signed-in journey (Supabase fixtures)", () => {
     const email = `nav-meera-${plan}-${Date.now()}-${Math.floor(Math.random() * 1e6)}@example.com`;
     const { data: u } = await admin.auth.admin.createUser({ email, password: PW, email_confirm: true });
     const uid = u.user!.id;
+    await seedOnboardingConsent(admin, uid);
     cleanup.push(async () => { await admin.auth.admin.deleteUser(uid).catch(() => {}); });
     await admin.from("profiles").update({ plan }).eq("id", uid);
     return email;

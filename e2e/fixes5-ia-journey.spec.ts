@@ -8,6 +8,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Fixes5-IA-Pw-2!k";
@@ -64,6 +65,7 @@ for (const vp of [
       const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
       if (error) throw error;
       const uid = data.user!.id;
+      await seedOnboardingConsent(admin, uid);
       uids.push(uid);
       // Pro (so the Profile family section shows) + a family member + reports.
       await admin.from("profiles").update({ plan: "pro" }).eq("id", uid);

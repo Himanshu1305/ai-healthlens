@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 /**
  * e2e/bugfix-units.spec.ts — BUG 6 end-to-end. A matched Platelet Count printed
@@ -37,6 +38,7 @@ test.describe("unit display (BUG 6)", () => {
     });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
 
     reportId = crypto.randomUUID();
     await admin.from("reports").insert({

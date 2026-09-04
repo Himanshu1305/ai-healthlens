@@ -7,6 +7,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_V3_ANALYSIS, FOUNDER_ROWS } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -29,6 +30,7 @@ test.describe("PHASE 4 — gated boxes grow to fit their content, never clip", (
     const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
 
     reportId = crypto.randomUUID();
     await admin.from("reports").insert({ id: reportId, owner_id: uid, report_type: "blood", status: "complete" });

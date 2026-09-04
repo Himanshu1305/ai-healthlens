@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(
   process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -25,6 +26,7 @@ async function seed(admin: SupabaseClient, plan: string, tag: string): Promise<S
   });
   if (error) throw error;
   const id = data.user!.id;
+  await seedOnboardingConsent(admin, id);
   await admin.from("profiles").update({ plan }).eq("id", id);
 
   let newest = "";

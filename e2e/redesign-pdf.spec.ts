@@ -7,6 +7,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { statSync } from "node:fs";
 import { FOUNDER_ROWS, FOUNDER_V3_ANALYSIS } from "../tests/fixtures/resultsfix";
 
@@ -29,6 +30,7 @@ test.describe("PHASE 6 — the doctor PDF really downloads", () => {
     const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
     await admin.from("profiles").update({ plan: "unlimited" }).eq("id", uid);
 
     reportId = crypto.randomUUID();

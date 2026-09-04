@@ -9,6 +9,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { statSync } from "node:fs";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -34,6 +35,7 @@ async function seed(admin: SupabaseClient) {
   const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
   if (error) throw error;
   const uid = data.user!.id;
+  await seedOnboardingConsent(admin, uid);
   await admin.from("profiles").update({ plan: "unlimited" }).eq("id", uid);
   const { data: dict } = await admin.from("parameters").select("id, display_name");
   const idByName = new Map((dict ?? []).map((p: { id: string; display_name: string }) => [p.display_name, p.id]));

@@ -8,6 +8,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Acct-List-Pw-3!w";
@@ -18,6 +19,7 @@ async function seed(admin: SupabaseClient) {
   const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
   if (error) throw error;
   const uid = data.user!.id;
+  await seedOnboardingConsent(admin, uid);
   const reportIds: string[] = [];
   // A report WITH a test date + a name; one WITHOUT a test date (upload-only)
   // and no name; one with a very long name.

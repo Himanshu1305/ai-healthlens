@@ -7,6 +7,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Acct-Cmp-Pw-7!m";
@@ -16,6 +17,7 @@ async function newUser(admin: SupabaseClient, plan = "unlimited") {
   const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
   if (error) throw error;
   const uid = data.user!.id;
+  await seedOnboardingConsent(admin, uid);
   await admin.from("profiles").update({ plan, display_name: "Kamlesh" }).eq("id", uid);
   return { uid, email };
 }

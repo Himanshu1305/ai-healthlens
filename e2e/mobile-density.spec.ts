@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { MOCK_REPORT_PARAMETERS, MOCK_DOCTOR_QUESTIONS } from "../fixtures/mock-report";
 
 /**
@@ -144,6 +145,7 @@ test.describe("mobile density — results & dashboard (DB)", () => {
     });
     if (uErr) throw uErr;
     uid = u.user!.id;
+    await seedOnboardingConsent(admin, uid);
     for (let i = 0; i < 3; i++) {
       const { data, error } = await admin
         .from("reports")

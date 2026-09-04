@@ -8,6 +8,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Account-Badge-Pw-4!z";
@@ -21,6 +22,7 @@ async function seed(admin: SupabaseClient, plan: string) {
   });
   if (error) throw error;
   const uid = data.user!.id;
+  await seedOnboardingConsent(admin, uid);
   if (plan !== "free") await admin.from("profiles").update({ plan }).eq("id", uid);
   return { uid, email };
 }

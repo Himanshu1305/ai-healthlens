@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 /**
  * e2e/bugfix-profile.spec.ts — BUG 8 (warm empty dashboard) and BUG 9 (profile
@@ -32,6 +33,7 @@ test.describe("dashboard empty state + profile", () => {
     });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
   });
 
   test.afterAll(async () => {

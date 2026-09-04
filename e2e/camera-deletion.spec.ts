@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const PASSWORD = "Camera-Del-E2E-9!x";
@@ -25,6 +26,7 @@ test.describe("camera: deletion attestation", () => {
     const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
     const { data: mem } = await admin
       .from("family_members")
       .insert({ owner_id: uid, label: "Dad", year_of_birth: 1965, sex: "male" })

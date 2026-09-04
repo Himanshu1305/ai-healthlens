@@ -11,6 +11,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { readFileSync, statSync } from "node:fs";
 import { extractText, getDocumentProxy } from "unpdf";
 
@@ -65,6 +66,7 @@ for (const vp of [
       const { data: created, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
       if (error) throw error;
       const uid = created.user!.id;
+      await seedOnboardingConsent(admin, uid);
       cleanup.push(async () => { await admin.auth.admin.deleteUser(uid); });
 
       // Seed a paid invoice on a DISPOSABLE series (never the real RMR counter).

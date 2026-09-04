@@ -1,5 +1,6 @@
 import { test, expect } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(
   process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -32,9 +33,11 @@ test.describe("admin (authenticated)", () => {
     const a = await admin.auth.admin.createUser({ email: adminEmail, password: PASSWORD, email_confirm: true });
     if (a.error) throw a.error;
     adminUid = a.data.user!.id;
+    await seedOnboardingConsent(admin, adminUid);
     const u = await admin.auth.admin.createUser({ email: userEmail, password: PASSWORD, email_confirm: true });
     if (u.error) throw u.error;
     userUid = u.data.user!.id;
+    await seedOnboardingConsent(admin, userUid);
     // Promote the admin user (service role bypasses the plan guard trigger).
     await admin.from("profiles").update({ plan: "admin" }).eq("id", adminUid);
   });

@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 /**
  * e2e/bugfix-summary.spec.ts — BUG 7. The results summary leads with the
@@ -34,6 +35,7 @@ test.describe("results summary leads with the outside count (BUG 7)", () => {
     });
     if (error) throw error;
     uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
 
     reportId = crypto.randomUUID();
     await admin.from("reports").insert({

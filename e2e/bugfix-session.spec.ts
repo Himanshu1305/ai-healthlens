@@ -1,5 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 
 /**
  * e2e/bugfix-session.spec.ts — proves the session-persistence fix (BUG 1).
@@ -58,6 +59,7 @@ for (const vp of [
       });
       if (error) throw error;
       uid = data.user!.id;
+      await seedOnboardingConsent(admin, uid);
     });
 
     test.afterAll(async () => {

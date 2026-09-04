@@ -5,6 +5,7 @@
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_V3_ANALYSIS, FOUNDER_ROWS } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
@@ -25,6 +26,7 @@ test.describe("PHASE 2 — report-level summary renders for paid, locked for fre
     const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     if (error) throw error;
     const uid = data.user!.id;
+    await seedOnboardingConsent(admin, uid);
     if (plan !== "free") await admin.from("profiles").update({ plan }).eq("id", uid);
     users[plan] = { uid, email };
 
