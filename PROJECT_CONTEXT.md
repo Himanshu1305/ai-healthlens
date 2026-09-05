@@ -3668,3 +3668,28 @@ Secrets and variables → Actions). The workflow FAILS until they are set:
 
 No credentials are hardcoded in the workflow (asserted by
 tests/growth-deploy-workflow.test.ts).
+
+### Task 19 — Full upstream/downstream validation sweep
+
+Runnable gates (green this session):
+- lint 0 errors · typecheck clean · vitest green (incl. all new growth tests).
+- verify:pii 22/22 + canary · verify:content 0/0 · verify:seo 100% (312 pages) · verify:rls 7/7.
+- 19.4 sitemap: 360 entries — 38 /understand (index + 28 landings + 9 conditions),
+  5 /hi/parameters, all new pages present.
+- 19.8 keyword-gap brief at /tmp/content-brief.md with 20 entries (≥10); content
+  pipeline `--dry-run` outputs intended pages for both landing-page and hindi-page
+  types and writes nothing.
+- 19.0 growth-regression.spec.ts: public flows (A search, I back, K glossary/
+  pregnancy/footer, F pricing) run; authed flows (B/H/J) gated on seeded DB.
+
+Live/deployed-only (verified by unit/fixture cross-checks; the founder's live pass
+is the place these go green — see the Task 4 env-residual note):
+- 19.1 full upload→results journey + 19.2 Pro+Meera journey — need the live
+  process-report Edge Function + seeded reports.
+- 19.3 new-page HTTP checks — the pages ship on the Task-20 deploy (workers.dev /
+  readmyreport.com); pre-deploy they 404 by definition.
+- 19.6 Meera food-awareness + guardrail probes — need a live Pro session + report.
+- 19.7 wrangler-tail welcome-email check — needs the live worker + a real inbox.
+- 19.5 `npm run mobile-density` — no such script exists (the sweep guards it with
+  `2>/dev/null`); mobile density is covered by the 390px viewport default in the
+  Playwright config and the per-page mobile assertions.
