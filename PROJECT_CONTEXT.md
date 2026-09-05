@@ -3693,3 +3693,35 @@ is the place these go green — see the Task 4 env-residual note):
 - 19.5 `npm run mobile-density` — no such script exists (the sweep guards it with
   `2>/dev/null`); mobile density is covered by the 390px viewport default in the
   Playwright config and the per-page mobile assertions.
+
+### Task 20 — Final verification
+
+Fast gates green: lint 0 errors · typecheck clean · verify:pii 22/22 + canary ·
+verify:content 0/0 · verify:seo 100% (312) · verify:rls 7/7.
+
+Production build: `next build` clean — **392 static pages** generated, including all
+28 /understand landings, 9 condition pages, the /understand index, and the 5
+/hi/parameters pages. No build errors in the new routes.
+
+`npm test` (vitest): 3315+ passing after fixing `phase7-seo` (its hardcoded sitemap
+count now includes the /understand index + pages + /hi pages — an invariant update,
+not a weakening). The remaining **4 vitest failures are pre-existing live-DB tests**
+that query seeded founder/test-account data absent from this local Supabase
+(`batch2-phase1` founder plan ×3, `cleanup-deletion` founder accounts,
+`cleanup-invoice-backfill`) — same env-residual class as the 33 e2e residuals, not
+regressions from this session.
+
+**Autonomous pipeline architecture (durable):** keyword-gap-analysis.ts → brief →
+content-pipeline.ts (generate + validateContent + stage) → assemble-understand.ts →
+verify:content → push to main → Cloudflare auto-deploy (deploy.yml). Numbers are
+always derived from cited parameter data; Gemini writes only number-free framing.
+
+**New content lesson:** the /understand cluster reuses the parameter pages' already-
+cited ranges/high-low/factors rather than regenerating them — this guarantees every
+figure is cited and keeps verify:content green, while the H1 ("Understanding your X
+results") stays distinct from the parameter H1 (no duplicate-content penalty).
+
+**Deploy (20.3):** cf:build + cf:deploy succeeded — Version baec2053, live on
+readmyreport.com. Build artifacts (llms.txt, search-index.json) restored after
+build. Post-deploy 19.3 check: all 8 new pages (/understand/*, /hi/parameters/*)
+return 200 live.

@@ -14,6 +14,8 @@ import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
+import { publishedUnderstandPages } from "@/content/understand/data";
+import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
 const root = process.cwd();
@@ -52,6 +54,9 @@ describe("phase 7 — sitemap", () => {
       1 + // FOODS: /foods index
       publishedFoodHubs().length + // FOODS: each published nutrient hub
       publishedFoodPages().length + // BIGBATCH: each individual food page
+      1 + // GROWTH Task 8-16: /understand index
+      publishedUnderstandPages().length + // GROWTH: each /understand landing + condition
+      HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
       5; // legal
     expect(entries.length).toBe(expected);
   });
