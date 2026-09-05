@@ -22,12 +22,23 @@ async function noHorizontalScroll(page: Page): Promise<boolean> {
   );
 }
 
+// OVERNIGHT2 Task 2 added nine hubs; the index now lists all 14. Updated from the
+// stale 5 (the expected value was outdated, not the product).
 const HUBS = [
   "iron-rich-foods",
   "vitamin-b12-rich-foods",
   "vitamin-d-rich-foods",
   "calcium-rich-foods",
   "magnesium-rich-foods",
+  "zinc-rich-foods",
+  "potassium-rich-foods",
+  "fibre-rich-foods",
+  "omega-3-rich-foods",
+  "protein-rich-foods",
+  "folate-rich-foods",
+  "vitamin-c-rich-foods",
+  "vitamin-a-rich-foods",
+  "selenium-rich-foods",
 ];
 
 for (const width of [390, 1280]) {
@@ -80,7 +91,7 @@ test("every nutrient hub renders with a table and sources", async ({ page }) => 
   }
 });
 
-test("the /foods index lists all five hubs", async ({ page }) => {
+test("the /foods index lists all hubs", async ({ page }) => {
   await page.goto("/foods");
   const links = page.getByTestId("hub-link");
   expect(await links.count()).toBe(HUBS.length);
