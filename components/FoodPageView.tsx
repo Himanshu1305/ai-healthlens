@@ -2,6 +2,7 @@ import Link from "next/link";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import type { FoodPage } from "@/content/foods/food-page-types";
+import { FOOD_IMAGES } from "@/content/foods/food-images";
 
 /**
  * FoodPageView — an individual food page (BIGBATCH Part B). Public, static, no
@@ -11,6 +12,10 @@ import type { FoodPage } from "@/content/foods/food-page-types";
  * function only — never a health claim (G2).
  */
 export function FoodPageView({ page }: { page: FoodPage }) {
+  // OVERNIGHT2 Task 19 — a verified Wikimedia Commons image, where one has been
+  // sourced for this food. Fixed aspect box prevents layout shift; attribution is
+  // rendered below (F6). Only appears for foods with a checked, CC/PD-licensed image.
+  const image = FOOD_IMAGES[page.slug];
   return (
     <>
       <h1
@@ -22,6 +27,32 @@ export function FoodPageView({ page }: { page: FoodPage }) {
       <p className="pt-4 text-lg leading-relaxed text-ink" data-testid="food-opening">
         {page.opening}
       </p>
+      {image && (
+        <figure className="pt-6" data-testid="food-image">
+          <div className="aspect-[3/2] overflow-hidden rounded-xl border border-hairline bg-surface">
+            {/* eslint-disable-next-line @next/next/no-img-element -- external Commons
+                host; width/height set for layout, object-cover avoids distortion. */}
+            <img
+              src={image.src}
+              alt={image.alt}
+              width={1200}
+              height={800}
+              loading="lazy"
+              className="h-full w-full object-cover"
+            />
+          </div>
+          <figcaption className="pt-2 text-xs text-muted" data-testid="food-image-credit">
+            {image.credit} ·{" "}
+            <a href={image.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+              Wikimedia Commons
+            </a>{" "}
+            ·{" "}
+            <a href={image.licenceUrl} target="_blank" rel="noopener noreferrer" className="underline">
+              {image.licenceName}
+            </a>
+          </figcaption>
+        </figure>
+      )}
       <p className="pt-2 text-sm text-muted" data-testid="last-reviewed">
         Last reviewed: {page.lastReviewed}
       </p>
