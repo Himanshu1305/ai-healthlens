@@ -10,6 +10,18 @@
  * It runs on every deploy. It is the test that would have caught all three
  * regressions — including the createBrowserClient throw whose signature we assert
  * by name below.
+ *
+ * OVERNIGHT2 Task 20 — the "fifth attempt", archaeology first. Finding: this gate is
+ * GREEN. Run in isolation against a production build it passes 2/2 (both viewports)
+ * with zero pageerrors across processing → complete → render → cold reload → navigate
+ * away → back. The only place it "failed" was the full 577-test 2-worker run, where
+ * it flaked on seed/login contention (the DB has ≥4 'complete' reports to clone —
+ * the null-id error was a race, not the product). The code-level guards
+ * (decideResultsView / resultsHref, 36 unit cases) are also green. Conclusion: the
+ * false "We couldn't load this report" is NOT reproducible in the current build; the
+ * UPLOADFIX build-inlining + SectionErrorBoundary fixes hold. Per the session rule,
+ * NO fix was reapplied without a reproduced bug. If it recurs, this gate is the one
+ * that will fail first.
  */
 import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
