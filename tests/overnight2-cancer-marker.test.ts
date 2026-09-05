@@ -26,9 +26,12 @@ describe("OVERNIGHT2 Task 5 — positive", () => {
 });
 
 describe("OVERNIGHT2 Task 5 — negative", () => {
-  it("no H1 renames the panel to 'Cancer'; every meta stays ≤155", () => {
+  it("the panel stays 'tumour' (H1 is panel-driven 'Tumour markers'); every meta stays ≤155", () => {
     for (const p of TUMOUR) {
-      expect(/cancer/i.test(p.h1 ?? ""), `${p.canonical} H1`).toBe(false);
+      // H1 is rendered from the panel, which we never touch — assert it is unchanged.
+      expect(p.panel, `${p.canonical} panel`).toBe("tumour");
+      // No fact field renames itself to "Cancer …" in its lay/canonical name.
+      expect(/^cancer\b/i.test(p.layTerm ?? ""), `${p.canonical} layTerm`).toBe(false);
       expect(p.metaDescription.length, `${p.canonical} meta`).toBeLessThanOrEqual(155);
     }
   });

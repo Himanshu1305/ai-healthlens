@@ -10,12 +10,23 @@ import type { ParameterFoodSection as Section } from "@/content/foods/parameter-
  * Carries no margin-top (D4); the page owns the spacing.
  */
 export function ParameterFoodSection({ section }: { section: Section }) {
-  if (section.framing === "mindful") {
+  if (section.framing === "mindful" || section.framing === "dietary") {
     return (
       <section data-testid="parameter-food-section">
         <div className="rounded-xl border-2 border-brand/30 bg-brand/5 p-4 sm:p-5">
           <h2 className="font-serif text-xl font-semibold text-brand">{section.heading}</h2>
           <p className="pt-2 leading-relaxed text-ink">{section.mindfulNote}</p>
+          {section.hubSlug ? (
+            <p className="pt-3 text-sm">
+              <Link
+                href={`/foods/${section.hubSlug}`}
+                data-testid="parameter-food-hub"
+                className="font-medium text-brand underline underline-offset-4"
+              >
+                See {section.hubLabel ?? section.nutrientLabel}-rich foods →
+              </Link>
+            </p>
+          ) : null}
         </div>
       </section>
     );

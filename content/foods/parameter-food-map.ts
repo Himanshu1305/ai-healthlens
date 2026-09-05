@@ -18,11 +18,15 @@ interface ParamFoodDef {
   nutrient: string;
   /** Display label for the heading ("iron", "vitamin C"). */
   nutrientLabel: string;
-  /** "provide" → foods that provide the nutrient; "mindful" → diet to be aware of. */
-  framing: "provide" | "mindful";
+  /**
+   * "provide" → foods that provide the nutrient; "mindful" → diet to be aware of;
+   * "dietary" → a cited "Dietary factors" note for a non-nutrient parameter whose
+   * result responds to diet (glucose, lipids, urea) — OVERNIGHT2 Task 6.
+   */
+  framing: "provide" | "mindful" | "dietary";
   /** The matching hub, where one exists. */
   hubSlug?: string;
-  /** For a "mindful" parameter (no nutrient list), the honest note to show. */
+  /** For a "mindful"/"dietary" parameter (no nutrient list), the cited note to show. */
   mindfulNote?: string;
   /**
    * Source the richest foods from the hub's own cited table rather than the food
@@ -75,6 +79,64 @@ const PARAM_FOOD: Record<string, ParamFoodDef> = {
       },
     ]),
   ),
+  // OVERNIGHT2 Task 6 — non-nutrient parameters whose result responds to diet.
+  // A cited "Dietary factors" note, framed as information (never "eat X to fix").
+  "fasting-glucose": {
+    nutrient: "",
+    nutrientLabel: "blood glucose",
+    framing: "dietary",
+    hubSlug: "fibre-rich-foods",
+    mindfulNote:
+      "Foods differ in how quickly they raise blood sugar. Slower-digesting foods — whole grains, legumes and most vegetables — raise it more gently, and dietary fibre slows the rise further [ADA, 2024; RSSDI, 2022]. This page explains what the number means; any change to your diet is a conversation for you and your doctor.",
+  },
+  hba1c: {
+    nutrient: "",
+    nutrientLabel: "blood glucose",
+    framing: "dietary",
+    hubSlug: "fibre-rich-foods",
+    mindfulNote:
+      "HbA1c reflects average blood sugar over about three months. Slower-digesting, higher-fibre foods raise blood sugar more gently than refined carbohydrate [ADA, 2024; RSSDI, 2022]. This page explains what the number means; any change to your diet is a conversation for you and your doctor.",
+  },
+  "total-cholesterol": {
+    nutrient: "",
+    nutrientLabel: "cholesterol",
+    framing: "dietary",
+    hubSlug: "fibre-rich-foods",
+    mindfulNote:
+      "Saturated fat and trans fat in the diet tend to raise LDL cholesterol, while soluble fibre is linked with lower LDL [ICMR-NIN, 2020; WHO, 2023]. This page explains what the number means; any change to your diet is a conversation for you and your doctor.",
+  },
+  "ldl-cholesterol": {
+    nutrient: "",
+    nutrientLabel: "LDL cholesterol",
+    framing: "dietary",
+    hubSlug: "fibre-rich-foods",
+    mindfulNote:
+      "Saturated fat and trans fat in the diet tend to raise LDL cholesterol, while soluble fibre is linked with lower LDL [ICMR-NIN, 2020; WHO, 2023]. This page explains what the number means; any change to your diet is a conversation for you and your doctor.",
+  },
+  triglycerides: {
+    nutrient: "",
+    nutrientLabel: "triglycerides",
+    framing: "dietary",
+    hubSlug: "omega-3-rich-foods",
+    mindfulNote:
+      "Triglycerides respond to diet: refined carbohydrate and alcohol tend to raise them, while omega-3 fats are linked with lower triglycerides [ICMR-NIN, 2020]. This page explains what the number means; any change to your diet is a conversation for you and your doctor.",
+  },
+  urea: {
+    nutrient: "",
+    nutrientLabel: "urea",
+    framing: "dietary",
+    hubSlug: "protein-rich-foods",
+    mindfulNote:
+      "Urea is a waste product the kidneys clear. A high-protein diet raises how much urea the body makes, and being well hydrated affects the reading [NICE, 2021]. These are context for the number, not a reason to change your diet without your doctor.",
+  },
+  creatinine: {
+    nutrient: "",
+    nutrientLabel: "creatinine",
+    framing: "dietary",
+    hubSlug: "protein-rich-foods",
+    mindfulNote:
+      "Creatinine reflects muscle turnover and how the kidneys clear it. A large meat (protein) intake and dehydration can nudge the reading up [NICE, 2021]. These are context for the number, not a reason to change your diet without your doctor.",
+  },
   // Diet-affected (foods to be mindful of), stated honestly — not "eat X".
   "uric-acid": {
     nutrient: "",
@@ -93,7 +155,7 @@ export interface ParameterFood {
   source: string;
 }
 export interface ParameterFoodSection {
-  framing: "provide" | "mindful";
+  framing: "provide" | "mindful" | "dietary";
   heading: string;
   nutrientLabel: string;
   hubSlug?: string;
@@ -101,6 +163,8 @@ export interface ParameterFoodSection {
   mindfulNote?: string;
   /** Cited lead sentence shown above the food list (thyroid ↔ selenium etc.). */
   lead?: string;
+  /** Lower-case hub nutrient for the "See X-rich foods →" link on a dietary note. */
+  hubLabel?: string;
 }
 
 /** The food section for a parameter, or null when it has no mapped food connection. */
@@ -108,12 +172,15 @@ export function parameterFoodSection(parameterSlug: string): ParameterFoodSectio
   const def = PARAM_FOOD[parameterSlug];
   if (!def) return null;
 
-  if (def.framing === "mindful") {
+  if (def.framing === "mindful" || def.framing === "dietary") {
+    const hubLabel = def.hubSlug ? getFoodHub(def.hubSlug)?.nutrient.toLowerCase() : undefined;
     return {
-      framing: "mindful",
-      heading: "Foods to be mindful of",
+      framing: def.framing,
+      heading: def.framing === "dietary" ? "Dietary factors" : "Foods to be mindful of",
       nutrientLabel: def.nutrientLabel,
       mindfulNote: def.mindfulNote,
+      hubSlug: def.hubSlug,
+      ...(hubLabel ? { hubLabel } : {}),
       foods: [],
     };
   }

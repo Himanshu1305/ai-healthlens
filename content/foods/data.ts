@@ -39,6 +39,22 @@ export function getFoodHub(slug: string): NutrientHub | null {
 }
 
 /**
+ * The five original hubs whose parameter is the nutrient's OWN test — these drive
+ * the prominent FoodSummaryCard on that parameter page (FOODS Phase 6). The
+ * OVERNIGHT2 Task 2 hubs also carry parameterLinks, but those are navigation /
+ * dietary-relationship links (e.g. fibre → LDL, folate → haemoglobin); they must NOT
+ * spawn a provide-card on a lipid or blood-count page. Those parameters instead show
+ * a "Foods that provide X" or a "Dietary factors" section from parameter-food-map.
+ */
+const SUMMARY_CARD_HUBS = new Set([
+  "iron-rich-foods",
+  "vitamin-b12-rich-foods",
+  "vitamin-d-rich-foods",
+  "calcium-rich-foods",
+  "magnesium-rich-foods",
+]);
+
+/**
  * The Phase 6 food card for a PARAMETER page: find the published hub that links to
  * this parameter slug, resolve its `parameterSummary.picks` to their already-cited
  * FoodRows, and return them with the hub. Returns null when no matching published
@@ -47,8 +63,8 @@ export function getFoodHub(slug: string): NutrientHub | null {
 export function foodSummaryForParameter(
   parameterSlug: string,
 ): { hub: NutrientHub; rows: FoodRow[]; note: string } | null {
-  const hub = publishedFoodHubs().find((h) =>
-    h.parameterLinks.some((l) => l.slug === parameterSlug),
+  const hub = publishedFoodHubs().find(
+    (h) => SUMMARY_CARD_HUBS.has(h.slug) && h.parameterLinks.some((l) => l.slug === parameterSlug),
   );
   if (!hub?.parameterSummary) return null;
   const rows = hub.parameterSummary.picks
