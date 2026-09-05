@@ -8,6 +8,7 @@ import { ALL_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
+import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -132,6 +133,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.publishedAt ? new Date(a.publishedAt) : now,
       changeFrequency: "weekly",
       priority: 0.8,
+    });
+  }
+
+  // Hindi parameter pages (GROWTH Tasks 6-7).
+  for (const p of HINDI_PARAMETERS) {
+    entries.push({
+      url: `${base}/hi/parameters/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "monthly",
+      priority: 0.7,
     });
   }
 
