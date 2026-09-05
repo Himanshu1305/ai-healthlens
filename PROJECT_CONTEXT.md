@@ -3650,3 +3650,21 @@ and no test was deleted (never-weaken rule). Breakdown by spec:
 **New GROWTH specs all pass** (growth-food-images ×3, growth-iron-food-sections ×2).
 The founder's live pass (deployed Edge Function + seeded prod data) remains the
 place these journeys go green — they are env residuals, not open bugs.
+
+### Task 5 — Cloudflare auto-deploy on push to main
+
+`.github/workflows/deploy.yml` deploys to Cloudflare on **push to `main` only**
+(develop is still deployed manually). Steps: checkout → node 22 → `npm ci` →
+`NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build` → restore committed build
+artifacts (`git checkout public/llms.txt public/search-index.json`, which
+cf:build regenerates) → `npm run cf:deploy`.
+
+**Founder action required — add these GitHub repository secrets** (Settings →
+Secrets and variables → Actions). The workflow FAILS until they are set:
+
+- `CF_API_TOKEN` — a Cloudflare API token with Workers/Pages deploy permission.
+  Mapped to `CLOUDFLARE_API_TOKEN` in the deploy step.
+- `CF_ACCOUNT_ID` — the Cloudflare account ID. Mapped to `CLOUDFLARE_ACCOUNT_ID`.
+
+No credentials are hardcoded in the workflow (asserted by
+tests/growth-deploy-workflow.test.ts).

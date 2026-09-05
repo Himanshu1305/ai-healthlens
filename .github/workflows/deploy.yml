@@ -1,0 +1,29 @@
+name: Deploy to Cloudflare
+
+# Auto-deploy on push to main ONLY. develop is deployed manually
+# (npm run cf:build && npm run cf:deploy) — never from this workflow.
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Build (OpenNext for Cloudflare)
+        run: NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build
+      # cf:build regenerates public/llms.txt and public/search-index.json; restore
+      # the committed artifacts so the deployed copies are the reviewed ones.
+      - name: Restore committed build artifacts
+        run: git checkout public/llms.txt public/search-index.json
+      - name: Deploy
+        run: npm run cf:deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
