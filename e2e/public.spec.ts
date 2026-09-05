@@ -23,8 +23,11 @@ const DISCLAIMER_PAGES = [
   "/legal/refunds",
 ];
 
+// OVERNIGHT2 Task 16a: the first line asserted the removed "encrypted vault" claim
+// (RANGES deleted that feature). Updated to a stable substring of the current honest
+// trust-strip copy — the expected value was stale, so this is a correction.
 const TRUST_LINES = [
-  "Your original report is deleted within seconds — unless you choose to save it to your encrypted vault.",
+  "Your original report is deleted within seconds",
   "Your name never reaches the AI.",
   "No ads in the app. Your data is never sold.",
 ];
