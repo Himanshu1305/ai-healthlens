@@ -30,12 +30,14 @@ export function UpgradePrompt({
     <div
       data-testid="upgrade-prompt"
       className={
-        // REGRESSIONS finding C: finding K's faint border + tint (a 5% wash on
-        // #faf7f2 paper) was effectively invisible — "faded lines." Give the card
-        // REAL definition against paper: a solid green left rail, a legible brand
-        // border, a brand-tinted surface and a proper shadow. Calm — never the
-        // critical-value alert colour, which is reserved for out-of-range values.
-        "rounded-xl border border-brand/40 border-l-4 border-l-brand bg-brand/10 text-ink shadow-md " +
+        // OVERNIGHT2 Task 8: the earlier `bg-brand/10` compiles to a 10% color-mix
+        // tint on #faf7f2 paper — technically present but so faint the founder read
+        // the block as invisible twice. Use a FIXED, opaque light green (#E8F5F0)
+        // that is unambiguously visible on paper, independent of any theme alpha
+        // resolution, plus a solid green left rail, a solid brand border and a real
+        // shadow. Calm — never the critical-value alert colour (reserved for
+        // out-of-range values).
+        "rounded-xl border border-brand border-l-4 border-l-brand bg-[#E8F5F0] text-ink shadow-md " +
         (compact ? "p-4" : "p-6")
       }
     >
@@ -43,7 +45,10 @@ export function UpgradePrompt({
         <Lock className="size-3.5" aria-hidden />
         Pro
       </p>
-      <h2 className="mb-2 font-serif text-xl font-semibold tracking-tight text-ink">
+      <h2
+        data-testid="upgrade-heading"
+        className="mb-2 font-serif text-xl font-semibold tracking-tight text-ink"
+      >
         {heading}
       </h2>
       <p className="mb-4 text-sm text-ink/80">{body}</p>

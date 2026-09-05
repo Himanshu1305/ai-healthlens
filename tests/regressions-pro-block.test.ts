@@ -25,8 +25,8 @@ const locked = stripComments(read("components/LockedSection.tsx"));
 describe("finding C — positive: the Pro block is legible against paper", () => {
   it("the card has real definition — a brand rail, a legible border, a tint and a shadow", () => {
     expect(prompt).toMatch(/border-l-4 border-l-brand/); // solid green rail
-    expect(prompt).toMatch(/border-brand\/40/); // legible border (was /30)
-    expect(prompt).toMatch(/bg-brand\/10/); // visible tint (was /5)
+    expect(prompt).toMatch(/border border-brand\b/); // solid brand border (OVERNIGHT2 T8, was /40)
+    expect(prompt).toMatch(/bg-\[#E8F5F0\]/); // fixed, opaque light green (OVERNIGHT2 T8, was bg-brand/10)
     expect(prompt).toMatch(/shadow-md/); // proper lift (was shadow-sm)
   });
 
@@ -68,7 +68,7 @@ describe("finding C — edge", () => {
   it("compact mode keeps the strengthened card (used inside LockedSection at 390px)", () => {
     expect(prompt).toMatch(/compact \? "p-4" : "p-6"/);
     // The strengthened classes are on the container regardless of compact.
-    expect(prompt).toMatch(/border-l-4 border-l-brand bg-brand\/10 text-ink shadow-md/);
+    expect(prompt).toMatch(/border-l-4 border-l-brand bg-\[#E8F5F0\] text-ink shadow-md/);
   });
 
   it("the CTA is a real, reachable link with a ≥44px target", () => {
