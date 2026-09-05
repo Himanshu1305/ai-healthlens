@@ -9,6 +9,7 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import { publishedUnderstandPages } from "@/content/understand/data";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -133,6 +134,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: a.publishedAt ? new Date(a.publishedAt) : now,
       changeFrequency: "weekly",
       priority: 0.8,
+    });
+  }
+
+  // Understand-your-results cluster (GROWTH Tasks 8-16).
+  entries.push({ url: `${base}/understand`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  for (const p of publishedUnderstandPages()) {
+    entries.push({
+      url: `${base}/understand/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: p.kind === "condition" ? 0.8 : 0.7,
     });
   }
 

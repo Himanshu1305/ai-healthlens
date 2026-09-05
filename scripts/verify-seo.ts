@@ -40,6 +40,16 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import {
+  publishedUnderstandPages,
+  derivedFactsFor,
+  landingFaqs,
+  landingSectionHeadings,
+  conditionMembers,
+  type UnderstandLanding,
+  type UnderstandCondition,
+} from "@/content/understand/data";
+import { getParameterPage } from "@/content/parameters/data";
+import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
@@ -443,6 +453,83 @@ function pages(): SeoPage[] {
       requireLastReviewed: true,
       requireMedicalWebPage: false,
     });
+  }
+
+  // GROWTH Tasks 8-16 — /understand cluster (Article pages; full checks). Every
+  // figure is derived from cited parameter data, so citations come from there.
+  const understand = publishedUnderstandPages();
+  const landingCount = understand.filter((p) => p.kind === "landing").length;
+  for (const page of understand) {
+    const url = `${BASE}/understand/${page.slug}`;
+    if (page.kind === "landing") {
+      const l = page as UnderstandLanding;
+      const facts = derivedFactsFor(l);
+      const faqs = landingFaqs(l);
+      // param link + up to 5 sibling landings + food hub.
+      const internalLinks = 1 + Math.min(5, Math.max(0, landingCount - 1)) + (l.foodHubSlug ? 1 : 0);
+      out.push({
+        url,
+        kind: "understand-landing",
+        h1: l.h1,
+        titleTag: l.title,
+        meta: l.metaDescription,
+        faqQuestions: faqs.map((f) => f.q),
+        sectionHeadings: landingSectionHeadings(l),
+        citations: facts ? [facts.citation] : [],
+        internalLinks,
+        lastReviewed: l.lastReviewed,
+        jsonld: [
+          articleLd({ headline: l.h1, description: l.metaDescription, url }),
+          faqPage(faqs),
+          bc([
+            { name: "Home", url: `${BASE}/` },
+            { name: "Understand results", url: `${BASE}/understand` },
+            { name: facts?.canonical ?? l.slug, url },
+          ]),
+        ],
+        requireCitation: true,
+        requireLastReviewed: true,
+        requireMedicalWebPage: false,
+        primaryKeyword: l.primaryKeyword,
+      });
+    } else {
+      const c = page as UnderstandCondition;
+      const members = conditionMembers(c);
+      const citations = Array.from(
+        new Set(
+          members
+            .map((m) => getParameterPage(m.paramSlug)?.citation)
+            .filter((x): x is string => !!x),
+        ),
+      );
+      const internalLinks =
+        members.length + (c.extraParamLinks?.length ?? 0) + c.foodHubSlugs.length + (c.externalLinks?.length ?? 0);
+      out.push({
+        url,
+        kind: "understand-condition",
+        h1: c.h1,
+        titleTag: c.title,
+        meta: c.metaDescription,
+        faqQuestions: c.faqs.map((f) => f.q),
+        sectionHeadings: ["Which tests are included, and what does each result mean?"],
+        citations,
+        internalLinks,
+        lastReviewed: c.lastReviewed,
+        jsonld: [
+          articleLd({ headline: c.h1, description: c.metaDescription, url }),
+          faqPage(c.faqs),
+          bc([
+            { name: "Home", url: `${BASE}/` },
+            { name: "Understand results", url: `${BASE}/understand` },
+            { name: c.h1, url },
+          ]),
+        ],
+        requireCitation: true,
+        requireLastReviewed: true,
+        requireMedicalWebPage: false,
+        primaryKeyword: c.primaryKeyword,
+      });
+    }
   }
 
   // (The /foods index is a hub-list page — reachable via the "/foods" section root

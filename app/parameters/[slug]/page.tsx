@@ -24,6 +24,7 @@ import {
 } from "@/content/parameters/data";
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { foodSummaryForParameter } from "@/content/foods/data";
+import { understandSlugForParam } from "@/content/understand/data";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
 import { parameterFoodSection } from "@/content/foods/parameter-food-map";
 import { ParameterFoodSection } from "@/components/ParameterFoodSection";
@@ -115,6 +116,10 @@ export default async function ParameterPage({
   const foodCard = foodSummaryForParameter(p.slug);
   const foodSection = parameterFoodSection(p.slug);
 
+  // GROWTH — result-intent cross-link: "just got this result?" → the /understand
+  // landing page, when a published one exists for this parameter.
+  const understandSlug = understandSlugForParam(p.slug);
+
   // Phase 3: inline glossary links. Page-scoped so each term links once (first
   // appearance), applied to the prose sections in reading order. The page's own
   // subject is excluded so a term never links to itself.
@@ -178,6 +183,15 @@ export default async function ParameterPage({
           {t("newToReportsLink")}
         </Link>
       </p>
+
+      {understandSlug && (
+        <p className="mt-2 text-sm" data-testid="understand-crosslink">
+          <span className="text-muted">Just got this result? </span>
+          <Link href={`/understand/${understandSlug}`} className="text-brand hover:underline">
+            Understanding your {p.canonical} results
+          </Link>
+        </p>
+      )}
 
       {/* Tumour markers (C1 + C4): the category banner AND what the marker CANNOT
           tell you are the FIRST substantive content — before what it measures or

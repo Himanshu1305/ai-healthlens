@@ -1,0 +1,209 @@
+/**
+ * scripts/assemble-understand.ts — GROWTH Tasks 8-16. Read reviewed Gemini prose
+ * (/tmp/understand-pages.json) + derive titles/meta/keywords, and emit the committed
+ * content/understand/landings.ts and content/understand/conditions.ts. No numbers are
+ * authored here — the built page derives every figure from cited parameter data.
+ */
+import { readFileSync, writeFileSync } from "node:fs";
+import { getParameterPage } from "@/content/parameters/data";
+
+const LAST_REVIEWED = "2026-09-06";
+
+interface Faq { q: string; a: string }
+interface LandingGen { intro: string; affects: string; faqs: Faq[] }
+interface ConditionGen { intro: string; faqs: Faq[] }
+
+// slug → paramSlug + optional food hub (landings).
+const LANDINGS: { slug: string; paramSlug: string; hub?: string }[] = [
+  { slug: "hemoglobin", paramSlug: "hemoglobin", hub: "iron-rich-foods" },
+  { slug: "wbc", paramSlug: "wbc" },
+  { slug: "platelets", paramSlug: "platelet-count" },
+  { slug: "hematocrit", paramSlug: "hematocrit-pcv" },
+  { slug: "rbc", paramSlug: "rbc" },
+  { slug: "hba1c", paramSlug: "hba1c", hub: "fibre-rich-foods" },
+  { slug: "fasting-glucose", paramSlug: "fasting-glucose", hub: "fibre-rich-foods" },
+  { slug: "insulin", paramSlug: "fasting-insulin" },
+  { slug: "c-peptide", paramSlug: "c-peptide" },
+  { slug: "tsh", paramSlug: "tsh", hub: "selenium-rich-foods" },
+  { slug: "t3", paramSlug: "total-t3", hub: "selenium-rich-foods" },
+  { slug: "t4", paramSlug: "total-t4", hub: "selenium-rich-foods" },
+  { slug: "anti-tpo", paramSlug: "anti-tpo-antibody", hub: "selenium-rich-foods" },
+  { slug: "alt", paramSlug: "alt-sgpt" },
+  { slug: "ast", paramSlug: "ast-sgot" },
+  { slug: "bilirubin", paramSlug: "total-bilirubin" },
+  { slug: "albumin", paramSlug: "albumin" },
+  { slug: "creatinine", paramSlug: "creatinine", hub: "protein-rich-foods" },
+  { slug: "urea", paramSlug: "urea", hub: "protein-rich-foods" },
+  { slug: "uric-acid", paramSlug: "uric-acid" },
+  { slug: "egfr", paramSlug: "egfr" },
+  { slug: "total-cholesterol", paramSlug: "total-cholesterol", hub: "fibre-rich-foods" },
+  { slug: "ldl", paramSlug: "ldl-cholesterol", hub: "fibre-rich-foods" },
+  { slug: "hdl", paramSlug: "hdl-cholesterol", hub: "omega-3-rich-foods" },
+  { slug: "triglycerides", paramSlug: "triglycerides", hub: "omega-3-rich-foods" },
+  { slug: "vitamin-d", paramSlug: "vitamin-d-25-oh", hub: "vitamin-d-rich-foods" },
+  { slug: "vitamin-b12", paramSlug: "vitamin-b12", hub: "vitamin-b12-rich-foods" },
+  { slug: "ferritin", paramSlug: "ferritin", hub: "iron-rich-foods" },
+];
+
+interface CondDef {
+  slug: string;
+  title: string; // "diabetes blood tests"
+  members: string[]; // landing slugs
+  extraParamLinks?: { label: string; paramSlug: string }[];
+  hubs: string[];
+  externalLinks?: { label: string; href: string }[];
+}
+const CONDITIONS: CondDef[] = [
+  { slug: "diabetes-tests", title: "diabetes blood tests", members: ["hba1c", "fasting-glucose", "insulin", "c-peptide"], hubs: ["fibre-rich-foods"] },
+  { slug: "thyroid-tests", title: "thyroid blood tests", members: ["tsh", "t3", "t4", "anti-tpo"], hubs: ["selenium-rich-foods"] },
+  { slug: "liver-tests", title: "liver function tests", members: ["alt", "ast", "bilirubin", "albumin"], hubs: [] },
+  { slug: "kidney-tests", title: "kidney function tests", members: ["creatinine", "urea", "uric-acid", "egfr"], hubs: ["protein-rich-foods"] },
+  { slug: "heart-health-tests", title: "heart-health blood tests", members: ["total-cholesterol", "ldl", "hdl", "triglycerides"], hubs: ["fibre-rich-foods", "omega-3-rich-foods"] },
+  {
+    slug: "anaemia-tests", title: "anaemia blood tests",
+    members: ["hemoglobin", "ferritin", "vitamin-b12"],
+    extraParamLinks: [{ label: "Serum Iron", paramSlug: "serum-iron" }, { label: "TIBC", paramSlug: "tibc" }, { label: "Folate", paramSlug: "folate" }],
+    hubs: ["iron-rich-foods", "vitamin-b12-rich-foods", "folate-rich-foods"],
+  },
+  {
+    slug: "vitamin-deficiency-tests", title: "vitamin deficiency blood tests",
+    members: ["vitamin-b12", "vitamin-d", "ferritin"],
+    extraParamLinks: [{ label: "Folate", paramSlug: "folate" }, { label: "Calcium", paramSlug: "calcium" }],
+    hubs: ["vitamin-b12-rich-foods", "vitamin-d-rich-foods", "iron-rich-foods", "folate-rich-foods", "calcium-rich-foods"],
+  },
+  {
+    slug: "pregnancy-tests", title: "pregnancy blood tests",
+    members: ["hemoglobin", "vitamin-d"],
+    extraParamLinks: [{ label: "Ferritin", paramSlug: "ferritin" }, { label: "Folate", paramSlug: "folate" }, { label: "Calcium", paramSlug: "calcium" }, { label: "TSH", paramSlug: "tsh" }],
+    hubs: ["iron-rich-foods", "folate-rich-foods", "calcium-rich-foods"],
+    externalLinks: [{ label: "Pregnancy blood tests, by trimester", href: "/pregnancy" }],
+  },
+  {
+    slug: "annual-health-checkup", title: "full body checkup blood tests",
+    members: ["hemoglobin", "rbc", "wbc", "platelets", "hba1c", "fasting-glucose", "total-cholesterol", "ldl", "hdl", "triglycerides", "creatinine", "urea", "alt", "tsh", "vitamin-d", "vitamin-b12"],
+    hubs: ["fibre-rich-foods", "iron-rich-foods"],
+  },
+];
+
+const raw = JSON.parse(readFileSync("/tmp/understand-pages.json", "utf8")) as {
+  landings: Record<string, LandingGen>;
+  conditions: Record<string, ConditionGen>;
+};
+
+// Per-task cumulative publish set (GROWTH ships /understand task-by-task). Unset =
+// all. LANDING_SLUGS / CONDITION_SLUGS are comma-separated slug lists.
+const landingFilter = process.env.LANDING_SLUGS?.split(",").map((s) => s.trim()).filter(Boolean);
+const conditionFilter = process.env.CONDITION_SLUGS?.split(",").map((s) => s.trim()).filter(Boolean);
+const pickLandings = landingFilter ? LANDINGS.filter((l) => landingFilter.includes(l.slug)) : LANDINGS;
+const pickConditions = conditionFilter ? CONDITIONS.filter((c) => conditionFilter.includes(c.slug)) : CONDITIONS;
+
+const q = (s: string) => JSON.stringify(s);
+
+/** Clamp a meta description to 120–155 chars, appending/ trimming safely. */
+function clampMeta(base: string, pad: string): string {
+  let m = base.trim();
+  while (m.length < 120) m = (m + " " + pad).trim();
+  if (m.length > 155) m = m.slice(0, 152).replace(/\s+\S*$/, "") + "…";
+  return m;
+}
+
+// ---- Landings ----
+const landingEntries = pickLandings.map((l) => {
+  const p = getParameterPage(l.paramSlug);
+  if (!p) throw new Error(`no parameter for ${l.paramSlug}`);
+  const gen = raw.landings[l.slug];
+  if (!gen) throw new Error(`no gen for landing ${l.slug}`);
+  const canon = p.canonical;
+  const h1 = `Understanding your ${canon} results`;
+  const title = h1.length <= 60 ? h1 : `Understanding ${canon} results`;
+  const primaryKeyword = `${canon} results`;
+  const meta = clampMeta(
+    `${canon} results explained: the normal range, what a high or low value can mean, and what your doctor will consider.`,
+    "A plain-language guide for Indian lab reports.",
+  );
+  const faqs = gen.faqs.map((f) => `      { q: ${q(f.q)}, a: ${q(f.a)} },`).join("\n");
+  const hubLine = l.hub ? `    foodHubSlug: ${q(l.hub)},\n` : "";
+  return `  {
+    kind: "landing",
+    slug: ${q(l.slug)},
+    paramSlug: ${q(l.paramSlug)},
+    h1: ${q(h1)},
+    title: ${q(title)},
+    metaDescription: ${q(meta)},
+    primaryKeyword: ${q(primaryKeyword)},
+    intro: ${q(gen.intro)},
+    affects: ${q(gen.affects)},
+${hubLine}    extraFaqs: [
+${faqs}
+    ],
+    lastReviewed: ${q(LAST_REVIEWED)},
+  },`;
+});
+
+// ---- Conditions ----
+const conditionEntries = pickConditions.map((c) => {
+  const gen = raw.conditions[c.slug];
+  if (!gen) throw new Error(`no gen for condition ${c.slug}`);
+  const h1 = `Understanding your ${c.title}`;
+  const title = h1.length <= 60 ? h1 : c.title.replace(/^./, (m) => m.toUpperCase());
+  const primaryKeyword = c.title;
+  const meta = clampMeta(
+    `Understanding your ${c.title}: what each test measures, what a high or low result can mean, and what your doctor will consider — in plain words.`,
+    "A guide for Indian lab reports.",
+  );
+  const faqs = gen.faqs.map((f) => `      { q: ${q(f.q)}, a: ${q(f.a)} },`).join("\n");
+  const members = `[${c.members.map(q).join(", ")}]`;
+  const extra = c.extraParamLinks
+    ? `\n    extraParamLinks: [${c.extraParamLinks.map((e) => `{ label: ${q(e.label)}, paramSlug: ${q(e.paramSlug)} }`).join(", ")}],`
+    : "";
+  const ext = c.externalLinks
+    ? `\n    externalLinks: [${c.externalLinks.map((e) => `{ label: ${q(e.label)}, href: ${q(e.href)} }`).join(", ")}],`
+    : "";
+  return `  {
+    kind: "condition",
+    slug: ${q(c.slug)},
+    h1: ${q(h1)},
+    title: ${q(title)},
+    metaDescription: ${q(meta)},
+    primaryKeyword: ${q(primaryKeyword)},
+    intro: ${q(gen.intro)},
+    memberLandingSlugs: ${members},${extra}
+    foodHubSlugs: [${c.hubs.map(q).join(", ")}],${ext}
+    faqs: [
+${faqs}
+    ],
+    lastReviewed: ${q(LAST_REVIEWED)},
+  },`;
+});
+
+writeFileSync(
+  "content/understand/landings.ts",
+  `/**
+ * content/understand/landings.ts — single-parameter "results explained" landing
+ * pages (GROWTH Tasks 8-12). AUTO-ASSEMBLED by scripts/assemble-understand.ts.
+ * Prose is Gemini-authored and carries NO numbers; every figure on the built page
+ * is derived from the cited parameter data (content/understand/data.ts).
+ */
+import type { UnderstandLanding } from "@/content/understand/types";
+
+export const UNDERSTAND_LANDINGS: UnderstandLanding[] = [
+${landingEntries.join("\n")}
+];
+`,
+);
+
+writeFileSync(
+  "content/understand/conditions.ts",
+  `/**
+ * content/understand/conditions.ts — condition overview pages (GROWTH Tasks 13-16).
+ * AUTO-ASSEMBLED by scripts/assemble-understand.ts. Prose carries NO numbers.
+ */
+import type { UnderstandCondition } from "@/content/understand/types";
+
+export const UNDERSTAND_CONDITIONS: UnderstandCondition[] = [
+${conditionEntries.join("\n")}
+];
+`,
+);
+
+process.stderr.write(`wrote landings (${landingEntries.length}) + conditions (${conditionEntries.length})\n`);
