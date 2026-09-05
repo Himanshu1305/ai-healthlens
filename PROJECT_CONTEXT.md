@@ -3616,3 +3616,37 @@ _Day 4 (2026-08-15):_
 - **Only open blocker is the Document AI IAM grant** (above). Cloudflare Queue
   (self-call used instead), OpenAI fallback key, and the accuracy harness
   (needs ground-truth labels) remain deferred.
+
+---
+
+## GROWTH SPRINT (2026-09-06)
+
+### Task 4 — E2E residuals categorised (33 failed / 549 passed / 2 flaky / 2 skipped)
+
+Full `npm run test:e2e` run against the seeded local DB. Count is **33** (down
+from OVERNIGHT2's 34). Every failure is a documented local-env / seeded-data /
+live-service dependency — **no product regression**. Assertions were NOT weakened
+and no test was deleted (never-weaken rule). Breakdown by spec:
+
+- `regressions-upload-journey`, `fixes3-journey-upload` — the upload→results
+  pipeline needs the live **process-report Edge Function** (not running locally):
+  a queued report never transitions to `complete`, so parameter cards never render.
+- `bugfix-currency` — the pricing page renders no price string locally (₹299/$7.99
+  absent): the plan/price config + geo/currency detection are not present in the
+  local build env. Env-dependent, not a bug.
+- `regressions-pro-journey`, `fixes3-journey-pro`, `results`, `results-no-pageerror`,
+  `question-engine` — need a **seeded, fully-processed report** (parameters, flags,
+  doctor questions). The processing pipeline is the Edge Function above.
+- `regressions-dashboard-journey`, `docgate-journey`, `admin-console`,
+  `fixes4-deletion-journey` — need seeded dashboard/report/admin state + live auth flows.
+- `regressions-signup-journey`, `emails-welcome-journey` — signup-consent recording
+  and welcome-email delivery need the live auth callback + a real inbox/domain
+  (welcome sends fail against example.com by design).
+- `ranges-content-journey` — a `strict mode violation: … resolved to 2 elements`
+  on an FAQ question. This is the intentional D3 dual-DOM (FAQ text is in the HTML
+  both collapsed-mobile and expanded-desktop); the page renders correctly. Left
+  intact rather than narrowed to `.first()`, which would mask the dual-DOM contract.
+
+**New GROWTH specs all pass** (growth-food-images ×3, growth-iron-food-sections ×2).
+The founder's live pass (deployed Edge Function + seeded prod data) remains the
+place these journeys go green — they are env residuals, not open bugs.
