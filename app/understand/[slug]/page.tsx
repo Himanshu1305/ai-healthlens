@@ -139,6 +139,11 @@ function LandingView({ page }: { page: UnderstandLanding }) {
         </dl>
         <p className="mt-3 text-sm text-status-warn">{facts.rangeNote}</p>
         <p className="mt-2 text-xs text-muted">Source: {facts.citation}</p>
+        {facts.rangeContext && (
+          <p className="mt-3 border-l-2 border-brand/30 pl-3 text-sm leading-relaxed text-muted" data-testid="understand-range-context">
+            {facts.rangeContext}
+          </p>
+        )}
       </section>
 
       <section className="mt-8">

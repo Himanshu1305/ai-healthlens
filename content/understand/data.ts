@@ -43,6 +43,8 @@ export interface DerivedFacts {
   rangeIndia: string;
   rangeGlobal: string;
   rangeNote: string;
+  /** The cited range-context note (e.g. HbA1c's ADA + RSSDI target note), if any. */
+  rangeContext?: string;
   citation: string;
   highMeans: string;
   lowMeans: string;
@@ -60,6 +62,7 @@ export function derivedFactsFor(landing: UnderstandLanding): DerivedFacts | null
     rangeIndia: p.normalRange.india,
     rangeGlobal: p.normalRange.global,
     rangeNote: p.normalRange.note,
+    rangeContext: p.rangeContext?.note,
     citation: p.citation,
     highMeans: p.highMeans,
     lowMeans: p.lowMeans,

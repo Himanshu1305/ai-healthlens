@@ -65,6 +65,17 @@ describe("GROWTH Tasks 8-16 — /understand landing pages", () => {
   });
 });
 
+describe("GROWTH Task 9 — HbA1c dual thresholds", () => {
+  it("the HbA1c landing surfaces both the ADA and RSSDI thresholds (when published)", () => {
+    const hba1c = landings.find((l) => l.slug === "hba1c");
+    if (!hba1c) return; // not in this task's slice yet
+    const facts = derivedFactsFor(hba1c)!;
+    const rangeBlob = `${facts.rangeGlobal} ${facts.rangeContext ?? ""}`;
+    expect(/ADA/.test(rangeBlob), "ADA threshold").toBe(true);
+    expect(/RSSDI/.test(rangeBlob), "RSSDI threshold").toBe(true);
+  });
+});
+
 describe("GROWTH Tasks 13-16 — /understand condition pages", () => {
   it("each condition groups ≥3 linked tests and has ≥4 FAQ", () => {
     for (const c of conditions) {
