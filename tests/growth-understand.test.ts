@@ -85,6 +85,13 @@ describe("GROWTH Tasks 13-16 — /understand condition pages", () => {
     }
   });
 
+  it("Task 16: annual checkup links ≥10 landings; pregnancy links /pregnancy", () => {
+    const annual = conditions.find((c) => c.slug === "annual-health-checkup");
+    if (annual) expect(conditionMembers(annual).length, "annual members").toBeGreaterThanOrEqual(10);
+    const preg = conditions.find((c) => c.slug === "pregnancy-tests");
+    if (preg) expect((preg.externalLinks ?? []).some((l) => l.href === "/pregnancy")).toBe(true);
+  });
+
   it("no diagnosis / health-claim framing on any condition", () => {
     for (const c of conditions) {
       const blob = [c.intro, ...c.faqs.flatMap((f) => [f.q, f.a])].join(" ").toLowerCase();
