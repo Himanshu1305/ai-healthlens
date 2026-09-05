@@ -11,6 +11,7 @@
  * intentionally absent here — a parameter never shows two food cards.
  */
 import { publishedFoodPages } from "@/content/foods/food-pages";
+import { getFoodHub } from "@/content/foods/data";
 
 interface ParamFoodDef {
   /** The nutrient name as it appears in a food page's table ("Iron", "Vitamin C"). */
@@ -23,6 +24,14 @@ interface ParamFoodDef {
   hubSlug?: string;
   /** For a "mindful" parameter (no nutrient list), the honest note to show. */
   mindfulNote?: string;
+  /**
+   * Source the richest foods from the hub's own cited table rather than the food
+   * pages (OVERNIGHT2 Task 3). Needed for nutrients no food page covers — e.g.
+   * selenium — so the card still reuses ICMR-NIN/USDA figures and never invents one.
+   */
+  sourceFromHub?: boolean;
+  /** An optional cited lead sentence explaining why the nutrient relates here. */
+  lead?: string;
 }
 
 const PARAM_FOOD: Record<string, ParamFoodDef> = {
@@ -33,14 +42,39 @@ const PARAM_FOOD: Record<string, ParamFoodDef> = {
   uibc: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
   transferrin: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
   "transferrin-saturation": { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
-  // Vitamins / minerals with a real dietary source.
-  folate: { nutrient: "Folate", nutrientLabel: "folate", framing: "provide" },
-  "vitamin-c": { nutrient: "Vitamin C", nutrientLabel: "vitamin C", framing: "provide" },
-  "vitamin-a": { nutrient: "Vitamin A", nutrientLabel: "vitamin A", framing: "provide" },
+  // Vitamins / minerals with a real dietary source. hubSlug wired now that the
+  // OVERNIGHT2 Task 2 hubs exist (folate, vitamin C/A, potassium, zinc, selenium).
+  folate: { nutrient: "Folate", nutrientLabel: "folate", framing: "provide", hubSlug: "folate-rich-foods" },
+  "vitamin-c": { nutrient: "Vitamin C", nutrientLabel: "vitamin C", framing: "provide", hubSlug: "vitamin-c-rich-foods" },
+  "vitamin-a": { nutrient: "Vitamin A", nutrientLabel: "vitamin A", framing: "provide", hubSlug: "vitamin-a-rich-foods" },
   "vitamin-e": { nutrient: "Vitamin E", nutrientLabel: "vitamin E", framing: "provide" },
-  potassium: { nutrient: "Potassium", nutrientLabel: "potassium", framing: "provide" },
-  zinc: { nutrient: "Zinc", nutrientLabel: "zinc", framing: "provide" },
+  potassium: { nutrient: "Potassium", nutrientLabel: "potassium", framing: "provide", hubSlug: "potassium-rich-foods" },
+  zinc: { nutrient: "Zinc", nutrientLabel: "zinc", framing: "provide", hubSlug: "zinc-rich-foods" },
   phosphorus: { nutrient: "Phosphorus", nutrientLabel: "phosphorus", framing: "provide" },
+  // Selenium and the thyroid tests — selenium is a component of the enzymes that
+  // activate thyroid hormone, a cited physiological link (not advice). No food page
+  // carries selenium, so the card sources the richest 4 from the selenium hub table.
+  selenium: {
+    nutrient: "Selenium",
+    nutrientLabel: "selenium",
+    framing: "provide",
+    hubSlug: "selenium-rich-foods",
+    sourceFromHub: true,
+    lead: "Selenium is a component of several of the body's antioxidant and thyroid-hormone enzymes [NIH ODS].",
+  },
+  ...Object.fromEntries(
+    ["tsh", "total-t3", "total-t4", "free-t3-ft3", "free-t4-ft4", "reverse-t3"].map((slug) => [
+      slug,
+      {
+        nutrient: "Selenium",
+        nutrientLabel: "selenium",
+        framing: "provide" as const,
+        hubSlug: "selenium-rich-foods",
+        sourceFromHub: true,
+        lead: "Selenium is a component of the deiodinase enzymes that convert thyroid hormone to its active form, so it has a documented role in thyroid physiology [NIH ODS]. Iodine is the other key nutrient the thyroid depends on [WHO].",
+      },
+    ]),
+  ),
   // Diet-affected (foods to be mindful of), stated honestly — not "eat X".
   "uric-acid": {
     nutrient: "",
@@ -65,6 +99,8 @@ export interface ParameterFoodSection {
   hubSlug?: string;
   foods: ParameterFood[];
   mindfulNote?: string;
+  /** Cited lead sentence shown above the food list (thyroid ↔ selenium etc.). */
+  lead?: string;
 }
 
 /** The food section for a parameter, or null when it has no mapped food connection. */
@@ -82,13 +118,25 @@ export function parameterFoodSection(parameterSlug: string): ParameterFoodSectio
     };
   }
 
-  // Pick the richest 4 food pages that carry this nutrient — real, cited figures.
   const key = def.nutrient.toLowerCase();
   const foods: ParameterFood[] = [];
-  for (const p of publishedFoodPages()) {
-    const row = p.nutrients.find((n) => n.nutrient.toLowerCase() === key);
-    if (row) foods.push({ name: p.name, slug: p.slug, per100g: row.per100g, unit: row.unit, source: row.source.body });
+
+  if (def.sourceFromHub && def.hubSlug) {
+    // Reuse the hub's own cited table (for nutrients no food page covers, e.g.
+    // selenium). Link a food to its page only when one exists — no dead links.
+    const hub = getFoodHub(def.hubSlug);
+    const pageSlug = new Map(publishedFoodPages().map((p) => [p.name.toLowerCase(), p.slug]));
+    for (const f of hub?.foods ?? []) {
+      foods.push({ name: f.food, slug: pageSlug.get(f.food.toLowerCase()) ?? "", per100g: f.per100g, unit: f.unit, source: f.source.body });
+    }
+  } else {
+    // Pick the richest 4 food pages that carry this nutrient — real, cited figures.
+    for (const p of publishedFoodPages()) {
+      const row = p.nutrients.find((n) => n.nutrient.toLowerCase() === key);
+      if (row) foods.push({ name: p.name, slug: p.slug, per100g: row.per100g, unit: row.unit, source: row.source.body });
+    }
   }
+
   foods.sort((a, b) => b.per100g - a.per100g);
   const top = foods.slice(0, 4);
   if (top.length === 0) return null;
@@ -99,5 +147,6 @@ export function parameterFoodSection(parameterSlug: string): ParameterFoodSectio
     nutrientLabel: def.nutrientLabel,
     hubSlug: def.hubSlug,
     foods: top,
+    ...(def.lead ? { lead: def.lead } : {}),
   };
 }

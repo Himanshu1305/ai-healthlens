@@ -34,7 +34,9 @@ describe("BIGBATCH Phase 7 — positive", () => {
 
 describe("BIGBATCH Phase 7 — negative (critical): no invented connection, no double card", () => {
   it("a parameter with NO food connection gets NO section (E3)", () => {
-    for (const slug of ["alt-sgpt", "tsh", "creatinine", "psa", "troponin-i", "urine-ph", "cortisol"]) {
+    // NOTE: tsh moved out — OVERNIGHT2 Task 3 gives the thyroid tests a cited
+    // selenium section (a real physiological link), so tsh is no longer connectionless.
+    for (const slug of ["alt-sgpt", "ggt", "ldh", "psa", "troponin-i", "urine-ph", "cortisol"]) {
       expect(parameterFoodSection(slug), slug).toBeNull();
     }
   });

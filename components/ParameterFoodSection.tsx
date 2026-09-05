@@ -29,6 +29,7 @@ export function ParameterFoodSection({ section }: { section: Section }) {
     <section data-testid="parameter-food-section">
       <div className="space-y-3 rounded-xl border-2 border-brand/30 bg-brand/5 p-4 sm:p-5">
         <h2 className="font-serif text-xl font-semibold text-brand">{section.heading}</h2>
+        {section.lead ? <p className="leading-relaxed text-ink">{section.lead}</p> : null}
         <p className="leading-relaxed text-ink">
           <span className="capitalize">
             {phrase.slice(0, -1).join(", ")}
@@ -39,16 +40,22 @@ export function ParameterFoodSection({ section }: { section: Section }) {
           <span className="text-muted">[{sources.join(", ")}]</span>.
         </p>
         <p className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
-          {section.foods.map((f) => (
-            <Link
-              key={f.slug}
-              href={`/foods/${f.slug}`}
-              data-testid="parameter-food-link"
-              className="font-medium text-brand underline underline-offset-4"
-            >
-              {f.name}
-            </Link>
-          ))}
+          {section.foods.map((f) =>
+            f.slug ? (
+              <Link
+                key={f.slug}
+                href={`/foods/${f.slug}`}
+                data-testid="parameter-food-link"
+                className="font-medium text-brand underline underline-offset-4"
+              >
+                {f.name}
+              </Link>
+            ) : (
+              <span key={f.name} data-testid="parameter-food-name" className="font-medium text-ink">
+                {f.name}
+              </span>
+            ),
+          )}
           {section.hubSlug ? (
             <Link
               href={`/foods/${section.hubSlug}`}
