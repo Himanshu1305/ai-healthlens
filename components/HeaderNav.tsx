@@ -80,14 +80,17 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
     };
   }, []);
 
-  const learnMenu = [
+  // The four canonical Explore destinations sit at the top (Task 7), followed by the
+  // article categories and the two guides. Each canonical item carries a testid so
+  // the dropdown contract (all four visible + navigable) is assertable.
+  const learnMenu: Array<{ href: string; label: string; testid?: string }> = [
+    { href: "/learn", label: t("allArticles"), testid: "explore-all-articles" },
+    { href: "/parameters", label: t("parameters"), testid: "explore-parameters" },
+    { href: "/foods", label: t("foodsByNutrient"), testid: "explore-foods" },
+    { href: "/glossary", label: t("glossary"), testid: "explore-glossary" },
     ...LEARN_LINKS,
     { href: "/learn/reading-your-report", label: t("readingYourReport") },
     { href: "/pregnancy", label: t("pregnancyTests") },
-    // FOODS — nutrient hubs sit in Explore alongside parameters and articles:
-    // educational content that complements the parameter pages.
-    { href: "/foods", label: t("foodsByNutrient") },
-    { href: "/learn", label: t("allArticles") },
   ];
 
   return (
@@ -116,6 +119,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                   key={l.href}
                   href={l.href}
                   role="menuitem"
+                  data-testid={l.testid}
                   onClick={() => setLearnOpen(false)}
                   className="block px-4 py-2 text-sm text-ink hover:bg-paper"
                 >
@@ -244,6 +248,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                 <li key={l.href}>
                   <Link
                     href={l.href}
+                    data-testid={l.testid ? `mobile-${l.testid}` : undefined}
                     className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                   >
                     {l.label}
