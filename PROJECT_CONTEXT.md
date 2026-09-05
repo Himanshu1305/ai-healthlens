@@ -2899,6 +2899,26 @@ disallows them. **Do NOT set `dynamicParams = false` on dynamic routes** — it
 
 ## Open items
 
+- **OVERNIGHT2: 27-task batch — BUILT (2026-09-06).** Full write-up in
+  `OVERNIGHT2_REPORT.md`; rollback tag `pre-overnight2`. Content: 5 gap-fill articles,
+  9 new nutrient hubs (→14), 2 food pages (→50), cancer-marker FAQ on the 12 tumour
+  pages, dietary sections on 6 diet-responsive params, selenium/thyroid food cards.
+  Product/SEO: Explore nav dropdown, Pro-upsell visibility via a new `--brand-wash`
+  token (globals.css + verify-content allowlist; also used on privacy + /meera
+  callouts), FAQPage JSON-LD audit, internal-linking backfill (105 hub links),
+  meta-description sweep, /why-readmyreport examples, privacy GDPR/DPDP section,
+  serif-font `preload:false`, 10 verified Wikimedia food images (infra appendable).
+  Verification: patient-name + MedPlus-range synthetic fixtures, HbA1c dual-threshold,
+  Gemini failover both paths, welcome-email trigger, annual-review toward-vs-away
+  movement, Meera context now carries `ref_text` (quotes printed ranges verbatim).
+  Gates: lint 0-err · tsc clean · vitest **3278 passed / 4 live-DB baseline** ·
+  verify:pii 22/22+canary · verify:content 0/0 · verify:seo 100% · verify:rls 7/7 ·
+  build 272 pages. **Task 20 archaeology** — the upload false error is NOT
+  reproducible: the permanent `results-no-pageerror` gate passes 2/2 in isolation
+  (the full-run flake was seed/login contention); NO fix reapplied. The 34 e2e
+  residuals are unchanged pre-existing local-env failures (no Edge Function, unseeded
+  DB, geo/currency, signup-consent), assertions left intact.
+
 - **BIGBATCH: BUILT & DEPLOYED (2026-09-04).** Decision 190, lessons 103–104; full
   write-up in `BIGBATCH_REPORT.md`. Part A (nav hover-intent + All Parameters, copy
   confirmations, 57-spec consent sweep) deployed as Worker 02e673f2; Part B (48
