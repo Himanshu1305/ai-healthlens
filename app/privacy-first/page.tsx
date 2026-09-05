@@ -15,6 +15,8 @@ import {
   PROMISES,
   PRIVACY_FAQS,
   DELETION_CALLOUT,
+  PRIVACY_LAWS,
+  PRIVACY_LAWS_TITLE,
   SECURITY_POINTER,
   type ComparisonRow,
 } from "@/content/privacy/privacy-first";
@@ -198,7 +200,7 @@ export default async function PrivacyFirstPage() {
         {/* C10 — the deletion controls as a distinct callout, not buried in prose. */}
         <div
           data-testid="deletion-callout"
-          className="mt-4 flex items-start gap-3 rounded-xl border border-brand/30 bg-brand/5 p-5"
+          className="mt-4 flex items-start gap-3 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-5"
         >
           <Check className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
           <div>
@@ -206,6 +208,35 @@ export default async function PrivacyFirstPage() {
             <p className="mt-1 leading-relaxed text-ink">{DELETION_CALLOUT.body}</p>
           </div>
         </div>
+      </section>
+
+      {/* OVERNIGHT2 Task 17 — the confident compliance section, as its own block. */}
+      <section className="mt-12" data-testid="privacy-laws">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{PRIVACY_LAWS_TITLE}</h2>
+        <ul className="mt-4 space-y-3">
+          {PRIVACY_LAWS.map((law) => (
+            <li
+              key={law.framework}
+              data-testid="privacy-law"
+              data-status={law.status}
+              className="rounded-xl border border-hairline bg-surface p-4"
+            >
+              <p className="font-semibold text-ink">
+                {law.framework}
+                <span
+                  className={`ml-2 rounded-full px-2 py-0.5 text-xs font-medium ${
+                    law.status === "applies"
+                      ? "bg-brand text-brand-foreground"
+                      : "border border-hairline text-muted"
+                  }`}
+                >
+                  {law.status === "applies" ? "Applies" : "Not applicable"}
+                </span>
+              </p>
+              <p className="mt-1 leading-relaxed text-muted">{law.body}</p>
+            </li>
+          ))}
+        </ul>
       </section>
 
       {/* FAQ */}
