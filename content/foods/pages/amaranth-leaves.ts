@@ -112,13 +112,15 @@ export const page: FoodPage = {
       "nutrient": "Vitamin C",
       "parameterSlug": "vitamin-c",
       "parameterLabel": "Vitamin C",
-      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO]."
+      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO].",
+      "hubSlug": "vitamin-c-rich-foods"
     },
     {
       "nutrient": "Vitamin A",
       "parameterSlug": "vitamin-a",
       "parameterLabel": "Vitamin A",
-      "fact": "Vitamin A supports vision, the immune system and the health of skin [WHO]."
+      "fact": "Vitamin A supports vision, the immune system and the health of skin [WHO].",
+      "hubSlug": "vitamin-a-rich-foods"
     }
   ],
   "vegNotes": "Amaranth leaves are a non-animal plant food suitable for vegetarian and vegan diets.",

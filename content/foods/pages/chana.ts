@@ -116,7 +116,8 @@ export const page: FoodPage = {
       "nutrient": "Folate",
       "parameterSlug": "folate",
       "parameterLabel": "Folate",
-      "fact": "Folate is needed to make and repair DNA and to form red blood cells [WHO]."
+      "fact": "Folate is needed to make and repair DNA and to form red blood cells [WHO].",
+      "hubSlug": "folate-rich-foods"
     },
     {
       "nutrient": "Magnesium",
@@ -129,7 +130,8 @@ export const page: FoodPage = {
       "nutrient": "Protein",
       "parameterSlug": "total-protein",
       "parameterLabel": "Total Protein",
-      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO]."
+      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO].",
+      "hubSlug": "protein-rich-foods"
     }
   ],
   "vegNotes": "Chana is a plant-derived pulse suitable for vegetarian and vegan diets and is naturally gluten-free.",

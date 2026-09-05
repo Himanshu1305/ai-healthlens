@@ -114,13 +114,15 @@ export const page: FoodPage = {
       "nutrient": "Potassium",
       "parameterSlug": "potassium",
       "parameterLabel": "Potassium",
-      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO]."
+      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO].",
+      "hubSlug": "potassium-rich-foods"
     },
     {
       "nutrient": "Protein",
       "parameterSlug": "total-protein",
       "parameterLabel": "Total Protein",
-      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO]."
+      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO].",
+      "hubSlug": "protein-rich-foods"
     }
   ],
   "vegNotes": "Walnuts are a raw plant-based food suitable for vegan and vegetarian diets, but they are tree nuts and represent a common food allergen.",

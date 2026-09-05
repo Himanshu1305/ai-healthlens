@@ -108,13 +108,15 @@ export const page: FoodPage = {
       "nutrient": "Vitamin C",
       "parameterSlug": "vitamin-c",
       "parameterLabel": "Vitamin C",
-      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO]."
+      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO].",
+      "hubSlug": "vitamin-c-rich-foods"
     },
     {
       "nutrient": "Potassium",
       "parameterSlug": "potassium",
       "parameterLabel": "Potassium",
-      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO]."
+      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO].",
+      "hubSlug": "potassium-rich-foods"
     }
   ],
   "vegNotes": "Lemon is a whole, raw plant fruit suitable for all vegetarian and vegan dietary patterns.",

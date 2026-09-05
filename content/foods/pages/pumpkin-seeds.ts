@@ -107,7 +107,8 @@ export const page: FoodPage = {
       "nutrient": "Zinc",
       "parameterSlug": "zinc",
       "parameterLabel": "Zinc",
-      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO]."
+      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO].",
+      "hubSlug": "zinc-rich-foods"
     },
     {
       "nutrient": "Iron",
@@ -127,7 +128,8 @@ export const page: FoodPage = {
       "nutrient": "Protein",
       "parameterSlug": "total-protein",
       "parameterLabel": "Total Protein",
-      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO]."
+      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO].",
+      "hubSlug": "protein-rich-foods"
     }
   ],
   "vegNotes": "Shelled pumpkin seeds are entirely plant-based, suitable for vegetarian and vegan diets, and naturally free of gluten.",

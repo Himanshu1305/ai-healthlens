@@ -121,7 +121,8 @@ export const page: FoodPage = {
       "nutrient": "Potassium",
       "parameterSlug": "potassium",
       "parameterLabel": "Potassium",
-      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO]."
+      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO].",
+      "hubSlug": "potassium-rich-foods"
     }
   ],
   "vegNotes": "Cane jaggery is a plant-derived product made from concentrated sugarcane juice and is naturally suitable for vegetarian and vegan diets.",

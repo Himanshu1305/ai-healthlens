@@ -130,13 +130,15 @@ export const page: FoodPage = {
       "nutrient": "Zinc",
       "parameterSlug": "zinc",
       "parameterLabel": "Zinc",
-      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO]."
+      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO].",
+      "hubSlug": "zinc-rich-foods"
     },
     {
       "nutrient": "Protein",
       "parameterSlug": "total-protein",
       "parameterLabel": "Total Protein",
-      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO]."
+      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO].",
+      "hubSlug": "protein-rich-foods"
     }
   ],
   "vegNotes": "Oats are an unprocessed plant grain suitable for vegetarian and vegan diets.",

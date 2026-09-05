@@ -107,13 +107,15 @@ export const page: FoodPage = {
       "nutrient": "Potassium",
       "parameterSlug": "potassium",
       "parameterLabel": "Potassium",
-      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO]."
+      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO].",
+      "hubSlug": "potassium-rich-foods"
     },
     {
       "nutrient": "Zinc",
       "parameterSlug": "zinc",
       "parameterLabel": "Zinc",
-      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO]."
+      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO].",
+      "hubSlug": "zinc-rich-foods"
     }
   ],
   "vegNotes": "Mushrooms are the fruiting bodies of fungi and are biologically distinct from plants and animals, fitting standard vegetarian and vegan dietary definitions.",

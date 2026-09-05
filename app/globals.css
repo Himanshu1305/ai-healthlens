@@ -22,6 +22,7 @@
   /* Brand */
   --brand: #1f6b4a; /* deep botanical green */
   --brand-foreground: #ffffff; /* text on brand */
+  --brand-wash: #e8f5f0; /* opaque light-green surface for calm brand panels (Pro upsell) */
 
   /* Semantic status (color is NEVER the only signal — always + icon + label) */
   --status-good: #2e7d52; /* in range */
@@ -54,6 +55,7 @@
   --color-muted: var(--muted);
   --color-brand: var(--brand);
   --color-brand-foreground: var(--brand-foreground);
+  --color-brand-wash: var(--brand-wash);
   --color-status-good: var(--status-good);
   --color-status-warn: var(--status-warn);
   --color-status-critical: var(--status-critical);

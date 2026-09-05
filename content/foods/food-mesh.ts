@@ -50,21 +50,25 @@ export const NUTRIENT_MESH: Record<string, NutrientMeshEntry> = {
   "vitamin c": {
     parameterSlug: "vitamin-c",
     parameterLabel: "Vitamin C",
+    hubSlug: "vitamin-c-rich-foods",
     fact: "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO].",
   },
   folate: {
     parameterSlug: "folate",
     parameterLabel: "Folate",
+    hubSlug: "folate-rich-foods",
     fact: "Folate is needed to make and repair DNA and to form red blood cells [WHO].",
   },
   potassium: {
     parameterSlug: "potassium",
     parameterLabel: "Potassium",
+    hubSlug: "potassium-rich-foods",
     fact: "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO].",
   },
   "vitamin a": {
     parameterSlug: "vitamin-a",
     parameterLabel: "Vitamin A",
+    hubSlug: "vitamin-a-rich-foods",
     fact: "Vitamin A supports vision, the immune system and the health of skin [WHO].",
   },
   "vitamin e": {
@@ -75,6 +79,7 @@ export const NUTRIENT_MESH: Record<string, NutrientMeshEntry> = {
   zinc: {
     parameterSlug: "zinc",
     parameterLabel: "Zinc",
+    hubSlug: "zinc-rich-foods",
     fact: "Zinc supports the immune system, wound healing and normal growth [WHO].",
   },
   phosphorus: {
@@ -85,6 +90,7 @@ export const NUTRIENT_MESH: Record<string, NutrientMeshEntry> = {
   protein: {
     parameterSlug: "total-protein",
     parameterLabel: "Total Protein",
+    hubSlug: "protein-rich-foods",
     fact: "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO].",
   },
 };

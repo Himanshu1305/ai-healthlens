@@ -116,13 +116,15 @@ export const page: FoodPage = {
       "nutrient": "Potassium",
       "parameterSlug": "potassium",
       "parameterLabel": "Potassium",
-      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO]."
+      "fact": "Potassium helps nerves and muscles work and helps balance the body's fluids [WHO].",
+      "hubSlug": "potassium-rich-foods"
     },
     {
       "nutrient": "Vitamin C",
       "parameterSlug": "vitamin-c",
       "parameterLabel": "Vitamin C",
-      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO]."
+      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO].",
+      "hubSlug": "vitamin-c-rich-foods"
     }
   ],
   "vegNotes": "Cucumber is an edible botanical fruit consumed as a culinary vegetable, suitable for vegetarian and vegan diets.",

@@ -128,7 +128,8 @@ export const page: FoodPage = {
       "nutrient": "Zinc",
       "parameterSlug": "zinc",
       "parameterLabel": "Zinc",
-      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO]."
+      "fact": "Zinc supports the immune system, wound healing and normal growth [WHO].",
+      "hubSlug": "zinc-rich-foods"
     }
   ],
   "vegNotes": "Sesame seeds are a plant-derived food suitable for vegetarian and vegan diets.",

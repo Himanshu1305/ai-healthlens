@@ -54,7 +54,7 @@ const BASE_ARTICLES: Article[] = [
   ],
   reviewed: true,
   publishedAt: "2026-08-18",
-  relatedParameters: [],
+  relatedParameters: ["Hemoglobin", "HbA1c", "Total Cholesterol", "Creatinine"],
   content: `
 <p><strong>A lab report shows your test result next to a reference range so you can see whether your value is typical. You read it by checking your observed value against the biological reference interval and looking for H or L flags. Each column gives you a different piece of context about your result.</strong></p>
 
@@ -1101,7 +1101,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     reviewed: true,
     publishedAt: "2026-08-14",
-    relatedParameters: [],
+    relatedParameters: ["Hemoglobin", "WBC", "Platelet Count", "HbA1c"],
     content: `
 <p><strong>The quickest way to read a blood test report is to look at each result next to its reference range. Anything marked H (high) or L (low) sits outside that lab's range.</strong> The reference range is the key to your report, not a single universal number. And it can differ from one lab to another.</p>
 
@@ -1142,7 +1142,7 @@ const BASE_ARTICLES: Article[] = [
     ],
     reviewed: true,
     publishedAt: "2026-08-14",
-    relatedParameters: [],
+    relatedParameters: ["HbA1c", "Total Cholesterol", "Hemoglobin"],
     content: `
 <p><strong>The most useful questions turn a result into a plan. Ask what a result means for you specifically. Ask whether it needs rechecking, and what could have affected it. Ask what you can change, and what the next step is.</strong> Write these down before your appointment. That helps you leave with clarity rather than more worry.</p>
 

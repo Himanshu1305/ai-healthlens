@@ -107,7 +107,8 @@ export const page: FoodPage = {
       "nutrient": "Vitamin C",
       "parameterSlug": "vitamin-c",
       "parameterLabel": "Vitamin C",
-      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO]."
+      "fact": "Vitamin C supports the immune system and helps the body absorb non-heme iron from plant foods [WHO].",
+      "hubSlug": "vitamin-c-rich-foods"
     },
     {
       "nutrient": "Iron",

@@ -31,13 +31,13 @@ export function UpgradePrompt({
       data-testid="upgrade-prompt"
       className={
         // OVERNIGHT2 Task 8: the earlier `bg-brand/10` compiles to a 10% color-mix
-        // tint on #faf7f2 paper — technically present but so faint the founder read
-        // the block as invisible twice. Use a FIXED, opaque light green (#E8F5F0)
-        // that is unambiguously visible on paper, independent of any theme alpha
-        // resolution, plus a solid green left rail, a solid brand border and a real
-        // shadow. Calm — never the critical-value alert colour (reserved for
-        // out-of-range values).
-        "rounded-xl border border-brand border-l-4 border-l-brand bg-[#E8F5F0] text-ink shadow-md " +
+        // tint on paper — technically present but so faint the founder read the block
+        // as invisible twice. Use the FIXED, opaque brand-wash surface token (a light
+        // green, defined in globals.css) that is unambiguously visible on paper,
+        // independent of any theme alpha resolution, plus a solid green left rail, a
+        // solid brand border and a real shadow. Calm — never the critical-value alert
+        // colour (reserved for out-of-range values).
+        "rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash text-ink shadow-md " +
         (compact ? "p-4" : "p-6")
       }
     >

@@ -85,6 +85,7 @@ const ALLOWED_HEX = new Set([
   "5b6673",
   "1f6b4a",
   "2e7d52",
+  "e8f5f0",
   "b45309",
   "b91c1c",
   // Google "G" logo — required exact brand colors (third-party asset, not part

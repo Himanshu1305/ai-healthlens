@@ -105,7 +105,8 @@ export const page: FoodPage = {
       "nutrient": "Protein",
       "parameterSlug": "total-protein",
       "parameterLabel": "Total Protein",
-      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO]."
+      "fact": "Dietary protein provides the amino acids the body uses to build and repair tissue [WHO].",
+      "hubSlug": "protein-rich-foods"
     },
     {
       "nutrient": "Phosphorus",
