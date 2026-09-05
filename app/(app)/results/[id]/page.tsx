@@ -67,6 +67,7 @@ interface ReviewMatch {
   refLow: number | null;
   refHigh: number | null;
   sourcePage?: number;
+  confidence?: number | null;
 }
 
 export default async function ResultsPage({
@@ -122,6 +123,7 @@ export default async function ResultsPage({
       rangeLow: m.refLow ?? null,
       rangeHigh: m.refHigh ?? null,
       page: m.sourcePage ?? 1,
+      confidence: m.confidence ?? null,
     }));
     return <ReviewStep reportId={id} candidates={candidates} />;
   }

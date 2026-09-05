@@ -15,7 +15,7 @@
 import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
-import { Check, Pencil } from "lucide-react";
+import { Check, Pencil, TriangleAlert } from "lucide-react";
 
 export interface ReviewCandidate {
   index: number;
@@ -25,7 +25,16 @@ export interface ReviewCandidate {
   rangeLow: number | null;
   rangeHigh: number | null;
   page: number;
+  /**
+   * The vision model's 0–1 confidence for this reading, when the pipeline recorded
+   * one. Below LOW_CONFIDENCE we surface a subtle warning so the user double-checks
+   * (OVERNIGHT2 Task 10). Absent for reports extracted before confidence was stored.
+   */
+  confidence?: number | null;
 }
+
+/** Below this the reading is flagged for a closer look. */
+const LOW_CONFIDENCE = 0.5;
 
 const NUMERIC_RE = /^[<>]?\s*-?\d+(\.\d+)?$/;
 
@@ -103,6 +112,15 @@ export function ReviewStep({
         </p>
       </div>
 
+      {candidates.length === 0 && (
+        <div
+          data-testid="review-empty"
+          className="rounded-lg border border-hairline bg-surface p-4 text-sm text-muted"
+        >
+          {t("emptyBody")}
+        </div>
+      )}
+
       <div className="space-y-6">
         {byPage.map(([page, rows]) => (
           <section key={page} data-testid="review-page" data-page={page} className="space-y-2">
@@ -139,11 +157,23 @@ export function ReviewStep({
                         {c.unit ? <span className="text-sm text-muted">{c.unit}</span> : null}
                       </div>
                     </div>
-                    <p className="text-xs text-muted">
-                      {c.rangeLow != null && c.rangeHigh != null
-                        ? t("rangeLabel", { low: c.rangeLow, high: c.rangeHigh, unit: c.unit ?? "" })
-                        : t("noRange")}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
+                      <span>
+                        {c.rangeLow != null && c.rangeHigh != null
+                          ? t("rangeLabel", { low: c.rangeLow, high: c.rangeHigh, unit: c.unit ?? "" })
+                          : t("noRange")}
+                      </span>
+                      <span data-testid="review-from-page">{t("fromPage", { n: c.page })}</span>
+                    </div>
+                    {c.confidence != null && c.confidence < LOW_CONFIDENCE && (
+                      <p
+                        className="flex items-center gap-1.5 text-xs text-status-warn"
+                        data-testid="review-low-confidence"
+                      >
+                        <TriangleAlert className="size-3.5 shrink-0" aria-hidden />
+                        {t("lowConfidence")}
+                      </p>
+                    )}
                     {changed && (
                       <p className="text-xs text-brand" data-testid="review-corrected">
                         {t("correctedNote")}
@@ -163,17 +193,22 @@ export function ReviewStep({
         </p>
       )}
 
-      <button
-        type="button"
-        data-testid="review-confirm"
-        onClick={onConfirm}
-        disabled={submitting}
-        aria-disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-base font-medium text-brand-foreground hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
-      >
-        <Check className="size-5" aria-hidden />
-        {submitting ? t("confirming") : t("confirm")}
-      </button>
+      <div className="space-y-2">
+        <button
+          type="button"
+          data-testid="review-confirm"
+          onClick={onConfirm}
+          disabled={submitting}
+          aria-disabled={submitting}
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-md bg-brand px-5 py-3 text-base font-medium text-brand-foreground hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <Check className="size-5" aria-hidden />
+          {submitting ? t("confirming") : t("confirm")}
+        </button>
+        <p className="text-center text-xs text-muted" data-testid="review-skip-hint">
+          {t("skipHint")}
+        </p>
+      </div>
     </div>
   );
 }

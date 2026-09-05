@@ -266,7 +266,7 @@
     "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents."
   },
   "review": {
-    "title": "Check your results before we explain them",
+    "title": "Check these values before we analyse",
     "intro": "We read these values from your photos. Please check they match your report — you can correct any that look off. It takes a moment and it's the one thing a photo can get wrong.",
     "pageLabel": "Page {n}",
     "rangeLabel": "Your lab's range: {low}–{high} {unit}",
@@ -276,7 +276,12 @@
     "correctedNote": "You corrected this",
     "nonNumeric": "Please enter a number.",
     "editAria": "Value for {name}",
-    "valuesHeading": "{count, plural, one {# value found} other {# values found}}"
+    "valuesHeading": "{count, plural, one {# value found} other {# values found}}",
+    "fromPage": "From page {n}",
+    "lowConfidence": "We're less sure we read this one correctly — please double-check it.",
+    "emptyTitle": "Nothing to review",
+    "emptyBody": "Nothing found on this page — was it a cover page or blank? You can go ahead and we will analyse what we have.",
+    "skipHint": "Nothing to change? This same button skips straight to your explanation."
   },
   "results": {
     "reportFor": "Report for {name}",
