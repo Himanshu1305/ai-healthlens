@@ -241,6 +241,11 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Understanding liver function tests (SGPT, SGOT and bilirubin): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-liver-function-tests-sgpt-sgot
 - What high uric acid means (and its link with gout): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-high-uric-acid-means-gout
 - Vitamin B12 deficiency in India: causes, testing and diet: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/vitamin-b12-deficiency-in-india
+- Understanding Your Lipid Profile: Cholesterol Explained: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-lipid-profile
+- What Does Low Haemoglobin Mean? Anaemia Explained: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-low-haemoglobin-mean
+- Understanding Your Kidney Function Test (KFT): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-kidney-function-test
+- What Does a High ESR Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-high-esr-mean
+- What Does a High Platelet Count Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-high-platelet-count-mean
 
 ## Reading your report (how to read a lab report)
 - How to Read a Blood Test Report: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report

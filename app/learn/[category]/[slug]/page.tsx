@@ -9,7 +9,21 @@ import { getAllArticles, getArticleBySlug } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { shouldShowDraftBanner } from "@/lib/publish";
 import { slugFromCanonical } from "@/lib/parameters/catalog";
-import { article as articleLd } from "@/lib/seo/jsonld";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { article as articleLd, faqPage, jsonLdString } from "@/lib/seo/jsonld";
+
+/** Extract FAQ Q&A from an article's "Frequently asked questions" H3/P pairs. */
+function extractArticleFaqs(html: string): Array<{ q: string; a: string }> {
+  const faqStart = html.search(/<h2[^>]*>\s*Frequently asked questions/i);
+  if (faqStart < 0) return [];
+  const section = html.slice(faqStart).split(/<h2[^>]*>\s*Sources/i)[0];
+  const strip = (s: string) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+  const out: Array<{ q: string; a: string }> = [];
+  const re = /<h3[^>]*>([\s\S]*?)<\/h3>\s*<p[^>]*>([\s\S]*?)<\/p>/gi;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(section)) !== null) out.push({ q: strip(m[1]), a: strip(m[2]) });
+  return out;
+}
 
 export function generateStaticParams() {
   return getAllArticles().map((a) => ({ category: a.category, slug: a.slug }));
@@ -59,22 +73,32 @@ export default async function ArticlePage({
   // Full Article schema with Organization author/publisher (name + URL + logo)
   // and genuine per-page dates (Phase 7). dateModified defaults to publishedAt
   // (the article has not been modified since) — never a build timestamp.
-  const jsonLd = articleLd({
-    headline: article.title,
-    description: article.description,
-    url: `${base}/learn/${article.category}/${article.slug}`,
-    datePublished: article.publishedAt,
-  });
+  // OVERNIGHT2 Task 1/12 — also emit FAQPage from the article's FAQ section so AI
+  // engines and Google rich results can cite the Q&A. Extracted from the H3/P pairs
+  // under the "Frequently asked questions" H2.
+  const faqPairs = extractArticleFaqs(article.content);
+  const jsonLd = jsonLdString(
+    articleLd({
+      headline: article.title,
+      description: article.description,
+      url: `${base}/learn/${article.category}/${article.slug}`,
+      datePublished: article.publishedAt,
+    }),
+    ...(faqPairs.length >= 2 ? [faqPage(faqPairs)] : []),
+  );
 
   const relatedParams = article.relatedParameters
-    .map((cn) => ({ cn, slug: slugFromCanonical(cn) }))
+    .map((cn) => ({
+      cn,
+      slug: slugFromCanonical(cn) ?? getParameterPageByCanonical(cn)?.slug ?? null,
+    }))
     .filter((p): p is { cn: string; slug: string } => p.slug !== null);
 
   return (
     <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">

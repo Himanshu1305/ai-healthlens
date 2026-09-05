@@ -8,6 +8,7 @@
  * No product/brand name in the body (brand comes from lib/brand.ts in chrome).
  */
 import { CATEGORIES, type CategorySlug } from "@/content/learn/categories";
+import { ARTICLES_OVERNIGHT2 } from "@/content/learn/articles-overnight2";
 
 export interface Article {
   slug: string;
@@ -30,7 +31,7 @@ export interface Article {
 // https://readmyreport.com/upload once DNS is live and
 // NEXT_PUBLIC_APP_URL is updated in wrangler.toml.
 // Tracked: "Update article CTA links to production domain"
-export const ARTICLES: Article[] = [
+const BASE_ARTICLES: Article[] = [
 {
   slug: "how-to-read-a-lab-report",
   category: "understanding-results",
@@ -1485,6 +1486,10 @@ export const ARTICLES: Article[] = [
 `,
   },
 ];
+
+// OVERNIGHT2 Task 1 — five gap-filling articles generated + validated by
+// scripts/generate-articles.ts, appended to the catalog.
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...ARTICLES_OVERNIGHT2];
 
 /** Day 8: every article carries populated keyword fields (default from keywords[]). */
 function withKeywordFields(a: Article): Article {
