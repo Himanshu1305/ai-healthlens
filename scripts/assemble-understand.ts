@@ -56,7 +56,7 @@ interface CondDef {
 const CONDITIONS: CondDef[] = [
   { slug: "diabetes-tests", title: "diabetes blood tests", members: ["hba1c", "fasting-glucose", "insulin", "c-peptide"], hubs: ["fibre-rich-foods"] },
   { slug: "thyroid-tests", title: "thyroid blood tests", members: ["tsh", "t3", "t4", "anti-tpo"], hubs: ["selenium-rich-foods"] },
-  { slug: "liver-tests", title: "liver function tests", members: ["alt", "ast", "bilirubin", "albumin"], hubs: [] },
+  { slug: "liver-tests", title: "liver function tests", members: ["alt", "ast", "bilirubin", "albumin"], hubs: ["protein-rich-foods"] },
   { slug: "kidney-tests", title: "kidney function tests", members: ["creatinine", "urea", "uric-acid", "egfr"], hubs: ["protein-rich-foods"] },
   { slug: "heart-health-tests", title: "heart-health blood tests", members: ["total-cholesterol", "ldl", "hdl", "triglycerides"], hubs: ["fibre-rich-foods", "omega-3-rich-foods"] },
   {
