@@ -45,16 +45,18 @@ import { page as f36 } from "@/content/foods/pages/pear";
 import { page as f37 } from "@/content/foods/pages/pineapple";
 import { page as f38 } from "@/content/foods/pages/pomegranate";
 import { page as f39 } from "@/content/foods/pages/pumpkin";
-import { page as f40 } from "@/content/foods/pages/ragi";
-import { page as f41 } from "@/content/foods/pages/rajma";
-import { page as f42 } from "@/content/foods/pages/sesame-seeds";
-import { page as f43 } from "@/content/foods/pages/spinach";
-import { page as f44 } from "@/content/foods/pages/sweet-potato";
-import { page as f45 } from "@/content/foods/pages/tomato";
-import { page as f46 } from "@/content/foods/pages/walnuts";
-import { page as f47 } from "@/content/foods/pages/watermelon";
+import { page as f40 } from "@/content/foods/pages/pumpkin-seeds";
+import { page as f41 } from "@/content/foods/pages/ragi";
+import { page as f42 } from "@/content/foods/pages/rajma";
+import { page as f43 } from "@/content/foods/pages/sesame-seeds";
+import { page as f44 } from "@/content/foods/pages/soybean";
+import { page as f45 } from "@/content/foods/pages/spinach";
+import { page as f46 } from "@/content/foods/pages/sweet-potato";
+import { page as f47 } from "@/content/foods/pages/tomato";
+import { page as f48 } from "@/content/foods/pages/walnuts";
+import { page as f49 } from "@/content/foods/pages/watermelon";
 
-export const FOOD_PAGES: FoodPage[] = [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45, f46, f47];
+export const FOOD_PAGES: FoodPage[] = [f0, f1, f2, f3, f4, f5, f6, f7, f8, f9, f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33, f34, f35, f36, f37, f38, f39, f40, f41, f42, f43, f44, f45, f46, f47, f48, f49];
 
 export { validateFoodPage };
 

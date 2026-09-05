@@ -162,4 +162,9 @@ export const FOOD_LIST: FoodListEntry[] = [
   { slug: "coconut", name: "Coconut", tier: 5, description: "the fruit of the coconut palm (nariyal)", keyNutrients: ["magnesium", "potassium", "iron"] },
   { slug: "lemon", name: "Lemon", tier: 5, description: "a sour citrus fruit (nimbu)", keyNutrients: ["vitamin c", "potassium"] },
   { slug: "pineapple", name: "Pineapple", tier: 5, description: "a tropical fruit (ananas)", keyNutrients: ["vitamin c", "potassium"] },
+
+  // OVERNIGHT2 Task 4 — the two gap foods that round the set to 50, both high-value
+  // sources feeding the new zinc / protein / iron hubs.
+  { slug: "soybean", name: "Soybean", tier: 1, description: "the soya bean (used for soya chunks, tofu and soy milk)", keyNutrients: ["protein", "iron", "calcium", "magnesium", "potassium", "folate"] },
+  { slug: "pumpkin-seeds", name: "Pumpkin seeds", tier: 1, description: "shelled pumpkin seeds (a common snack and topping)", keyNutrients: ["zinc", "iron", "magnesium", "protein"] },
 ];
