@@ -30,6 +30,9 @@ const CC_BY_3 = "https://creativecommons.org/licenses/by/3.0";
 const CC_BY_4 = "https://creativecommons.org/licenses/by/4.0";
 const CC_BY_SA_3 = "https://creativecommons.org/licenses/by-sa/3.0";
 const CC_BY_SA_4 = "https://creativecommons.org/licenses/by-sa/4.0";
+const CC_BY_SA_2 = "https://creativecommons.org/licenses/by-sa/2.0";
+const CC_BY_SA_25 = "https://creativecommons.org/licenses/by-sa/2.5";
+const CC_BY_25 = "https://creativecommons.org/licenses/by/2.5";
 const CC0 = "https://creativecommons.org/publicdomain/zero/1.0/";
 const PD = "https://creativecommons.org/publicdomain/mark/1.0/";
 const FILE = (name: string) => `https://commons.wikimedia.org/wiki/File:${name}`;
@@ -114,6 +117,89 @@ export const FOOD_IMAGES: Record<string, FoodImage> = {
     licenceName: "CC BY-SA 4.0",
     licenceUrl: CC_BY_SA_4,
     sourceUrl: FILE("Mangos_-_single_and_halved.jpg"),
+  },
+  // GROWTH Task 1 — 10 more food pages (Tier 1 first, then Tier 2). Every entry
+  // sourced from the Commons API and verified: commercial-use licence, real
+  // upload.wikimedia.org URL (HTTP 200), author + licence read from extmetadata.
+  pomegranate: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/1/15/Melagrane_%28Punica_granatum%29.jpg",
+    alt: "Whole pomegranates, one split open to show the packed red seeds inside",
+    credit: "Peter Forster (Wikimedia Commons)",
+    licenceName: "CC BY-SA 2.0",
+    licenceUrl: CC_BY_SA_2,
+    sourceUrl: FILE("Melagrane_(Punica_granatum).jpg"),
+  },
+  jaggery: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/0/09/Sa-indian-gud.jpg",
+    alt: "Blocks of golden-brown Indian jaggery (gur), an unrefined cane sugar",
+    credit: "Sanjay Acharya (Wikimedia Commons)",
+    licenceName: "CC BY-SA 3.0",
+    licenceUrl: CC_BY_SA_3,
+    sourceUrl: FILE("Sa-indian-gud.jpg"),
+  },
+  lentils: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/3/38/Masoor_dal.JPG",
+    alt: "A heap of split orange-red masoor lentils (dal)",
+    credit: "Rydia (Wikimedia Commons)",
+    licenceName: "CC BY-SA 2.5",
+    licenceUrl: CC_BY_SA_25,
+    sourceUrl: FILE("Masoor_dal.JPG"),
+  },
+  ragi: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/c/c6/Finger_millet_grains_of_mixed_color.jpg",
+    alt: "Finger millet (ragi) grains in mixed reddish-brown and pale shades",
+    credit: "Pamri (Wikimedia Commons)",
+    licenceName: "Public domain",
+    licenceUrl: PD,
+    sourceUrl: FILE("Finger_millet_grains_of_mixed_color.jpg"),
+  },
+  "drumstick-leaves": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/a/a8/Sonjna_%28Moringa_oleifera%29_leaves_with_flowers_at_Kolkata_W_IMG_2125.jpg",
+    alt: "Fresh green drumstick (moringa) leaves on the branch with small white flowers",
+    credit: "J.M.Garg (Wikimedia Commons)",
+    licenceName: "CC BY-SA 3.0",
+    licenceUrl: CC_BY_SA_3,
+    sourceUrl: FILE("Sonjna_(Moringa_oleifera)_leaves_with_flowers_at_Kolkata_W_IMG_2125.jpg"),
+  },
+  "amaranth-leaves": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/0/01/MCHICHA-MBOGA_ZA_MAJANI.jpg",
+    alt: "A bunch of fresh green amaranth leaves (chaulai) ready to be cooked",
+    credit: "Hussein.gd (Wikimedia Commons)",
+    licenceName: "CC BY-SA 4.0",
+    licenceUrl: CC_BY_SA_4,
+    sourceUrl: FILE("MCHICHA-MBOGA_ZA_MAJANI.jpg"),
+  },
+  "bitter-gourd": {
+    src: "https://upload.wikimedia.org/wikipedia/commons/9/9d/Taiwan_2009_Tainan_City_Organic_Farm_Bitter_Gourd_FRD_7956.jpg",
+    alt: "A ridged green bitter gourd (karela) hanging on the vine",
+    credit: "Fred Hsu (Wikimedia Commons)",
+    licenceName: "CC BY-SA 3.0",
+    licenceUrl: CC_BY_SA_3,
+    sourceUrl: FILE("Taiwan_2009_Tainan_City_Organic_Farm_Bitter_Gourd_FRD_7956.jpg"),
+  },
+  fenugreek: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/e/ed/Fenugreek_seed.JPG",
+    alt: "A small pile of hard, golden-yellow fenugreek (methi) seeds",
+    credit: "Miansari66 (Wikimedia Commons)",
+    licenceName: "Public domain",
+    licenceUrl: PD,
+    sourceUrl: FILE("Fenugreek_seed.JPG"),
+  },
+  jamun: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Ripe_jamun_fruits.jpg",
+    alt: "Ripe deep-purple jamun (Indian black plum) fruits in a cluster",
+    credit: "Rajesh Dangi (Wikimedia Commons)",
+    licenceName: "CC BY 2.5",
+    licenceUrl: CC_BY_25,
+    sourceUrl: FILE("Ripe_jamun_fruits.jpg"),
+  },
+  amla: {
+    src: "https://upload.wikimedia.org/wikipedia/commons/7/7f/Phyllanthus_officinalis.jpg",
+    alt: "Round, pale-green amla (Indian gooseberry) fruits growing on the branch",
+    credit: "L. Shyamal (Wikimedia Commons)",
+    licenceName: "CC BY 2.5",
+    licenceUrl: CC_BY_25,
+    sourceUrl: FILE("Phyllanthus_officinalis.jpg"),
   },
 };
 
