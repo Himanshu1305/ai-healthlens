@@ -36,16 +36,29 @@ interface ParamFoodDef {
   sourceFromHub?: boolean;
   /** An optional cited lead sentence explaining why the nutrient relates here. */
   lead?: string;
+  /**
+   * A cited note on absorption factors, shown below the food list (GROWTH Task 2).
+   * Composition/function facts only — how the body takes up the nutrient — never
+   * an instruction to eat or avoid anything.
+   */
+  absorptionNote?: string;
 }
+
+// GROWTH Task 2 — iron absorption factors, cited. Non-haem (plant) iron is taken
+// up less readily than haem (animal) iron; vitamin C in the same meal improves
+// non-haem uptake, while tea, coffee and calcium reduce it. Information about the
+// nutrient, not dietary advice.
+const IRON_ABSORPTION =
+  "The body absorbs iron from meat, fish and poultry (haem iron) more readily than iron from plant foods (non-haem iron). Vitamin C eaten in the same meal improves uptake of non-haem iron, while tea, coffee and calcium-rich foods reduce it [ICMR-NIN, 2020; WHO, 2020].";
 
 const PARAM_FOOD: Record<string, ParamFoodDef> = {
   // Iron studies — all relate to iron.
-  "serum-iron": { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
-  ferritin: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
-  tibc: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
-  uibc: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
-  transferrin: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
-  "transferrin-saturation": { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods" },
+  "serum-iron": { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods", absorptionNote: IRON_ABSORPTION },
+  ferritin: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods", absorptionNote: IRON_ABSORPTION },
+  tibc: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods", absorptionNote: IRON_ABSORPTION },
+  uibc: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods", absorptionNote: IRON_ABSORPTION },
+  transferrin: { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods", absorptionNote: IRON_ABSORPTION },
+  "transferrin-saturation": { nutrient: "Iron", nutrientLabel: "iron", framing: "provide", hubSlug: "iron-rich-foods", absorptionNote: IRON_ABSORPTION },
   // Vitamins / minerals with a real dietary source. hubSlug wired now that the
   // OVERNIGHT2 Task 2 hubs exist (folate, vitamin C/A, potassium, zinc, selenium).
   folate: { nutrient: "Folate", nutrientLabel: "folate", framing: "provide", hubSlug: "folate-rich-foods" },
@@ -163,6 +176,8 @@ export interface ParameterFoodSection {
   mindfulNote?: string;
   /** Cited lead sentence shown above the food list (thyroid ↔ selenium etc.). */
   lead?: string;
+  /** Cited note on absorption factors, shown below the food list (GROWTH Task 2). */
+  absorptionNote?: string;
   /** Lower-case hub nutrient for the "See X-rich foods →" link on a dietary note. */
   hubLabel?: string;
 }
@@ -215,5 +230,6 @@ export function parameterFoodSection(parameterSlug: string): ParameterFoodSectio
     hubSlug: def.hubSlug,
     foods: top,
     ...(def.lead ? { lead: def.lead } : {}),
+    ...(def.absorptionNote ? { absorptionNote: def.absorptionNote } : {}),
   };
 }

@@ -77,6 +77,14 @@ export function ParameterFoodSection({ section }: { section: Section }) {
             </Link>
           ) : null}
         </p>
+        {section.absorptionNote ? (
+          <p
+            className="leading-relaxed text-muted"
+            data-testid="parameter-food-absorption"
+          >
+            {section.absorptionNote}
+          </p>
+        ) : null}
       </div>
     </section>
   );
