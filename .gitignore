@@ -55,3 +55,6 @@ next-env.d.ts
 # stray unrelated dir (not part of this project)
 aajayanaitservices/
 fixtures/samples/
+
+# GROWTH Task 18 — content-pipeline staging artifacts (reviewed, then assembled)
+content/understand/_pipeline/

@@ -1,0 +1,172 @@
+/**
+ * scripts/content-pipeline.ts — GROWTH Task 18. The autonomous content pipeline:
+ * take the Task-17 brief and generate the pages it names.
+ *
+ *   npx tsx scripts/content-pipeline.ts --brief /tmp/content-brief.md \
+ *        --limit 10 --type landing-page [--dry-run]
+ *
+ * For each brief item (up to --limit, matching --type):
+ *   1. skip if the page already exists;
+ *   2. generate the number-free prose via Gemini (exponential backoff on failure);
+ *   3. validate with validateContent() — a failed validation NEVER writes a file;
+ *   4. write a reviewed staging artifact (content/understand/_pipeline/<slug>.json)
+ *      that scripts/assemble-understand.ts can ingest — mirrors the proven
+ *      gen → review → assemble flow, so a bad generation can never reach a route;
+ *   5. log every outcome (SKIP / WROTE / REJECTED / ERROR).
+ * --dry-run prints what it WOULD generate + write, and makes no Gemini call and no
+ * write. An empty brief prints a clear message and exits 0.
+ */
+import { loadDevVars } from "./_env";
+loadDevVars();
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join } from "node:path";
+import { REPO_ROOT } from "./_env";
+import { publishedParameterPages } from "@/content/parameters/data";
+import { publishedFoodPages } from "@/content/foods/food-pages";
+import { publishedFoodHubs } from "@/content/foods/data";
+import { publishedUnderstandPages } from "@/content/understand/data";
+import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+
+export interface BriefItem {
+  keyword: string;
+  volume: string;
+  competition: string;
+  url: string;
+  template: string;
+}
+
+/** Parse the markdown brief table into items. */
+export function parseBrief(md: string): BriefItem[] {
+  const out: BriefItem[] = [];
+  for (const line of md.split("\n")) {
+    if (!/^\|\s*\d+\s*\|/.test(line)) continue;
+    const c = line.split("|").map((x) => x.trim());
+    // | # | keyword | volume | competition | url | template |
+    out.push({ keyword: c[2], volume: c[3], competition: c[4], url: c[5], template: c[6] });
+  }
+  return out;
+}
+
+export function existingUrls(): Set<string> {
+  const urls = new Set<string>();
+  for (const p of publishedParameterPages()) urls.add(`/parameters/${p.slug}`);
+  for (const p of publishedFoodPages()) urls.add(`/foods/${p.slug}`);
+  for (const h of publishedFoodHubs()) urls.add(`/foods/${h.slug}`);
+  for (const p of publishedUnderstandPages()) urls.add(`/understand/${p.slug}`);
+  for (const p of HINDI_PARAMETERS) urls.add(`/hi/parameters/${p.slug}`);
+  return urls;
+}
+
+// A numeric medical threshold — must NOT appear in generated prose (figures are
+// derived from cited parameter data downstream). Its presence = an uncited figure.
+const THRESHOLD_RE = /\d+(?:\.\d+)?\s?(?:%|mg\/dL|mmol\/L|g\/dL|ng\/mL|pg\/mL|mIU\/L|IU\/L|U\/L)/i;
+const BANNED = ["diagnose", "cure", "you have", "widely considered", "screen for", "detect disease"];
+
+export interface GeneratedContent {
+  intro: string;
+  affects: string;
+  faqs: { q: string; a: string }[];
+}
+
+/** Validate generated prose. Returns [] when clean, else a list of reasons. */
+export function validateContent(g: GeneratedContent): string[] {
+  const errs: string[] = [];
+  if (!g.intro?.trim()) errs.push("empty intro");
+  if (!g.affects?.trim()) errs.push("empty affects");
+  if (!Array.isArray(g.faqs) || g.faqs.length < 3) errs.push("fewer than 3 FAQs");
+  const blob = [g.intro, g.affects, ...(g.faqs ?? []).flatMap((f) => [f.q, f.a])].join(" ");
+  if (THRESHOLD_RE.test(blob)) errs.push("contains an uncited numeric threshold");
+  const lower = blob.toLowerCase();
+  for (const b of BANNED) if (lower.includes(b)) errs.push(`banned phrase "${b}"`);
+  return errs;
+}
+
+interface Args { brief: string; limit: number; type: string; dryRun: boolean }
+function parseArgs(argv: string[]): Args {
+  const a: Args = { brief: "/tmp/content-brief.md", limit: 10, type: "landing-page", dryRun: false };
+  for (let i = 0; i < argv.length; i++) {
+    if (argv[i] === "--brief") a.brief = argv[++i];
+    else if (argv[i] === "--limit") a.limit = parseInt(argv[++i], 10);
+    else if (argv[i] === "--type") a.type = argv[++i];
+    else if (argv[i] === "--dry-run") a.dryRun = true;
+  }
+  return a;
+}
+
+const slugFromUrl = (url: string) => url.split("/").filter(Boolean).pop() ?? url;
+
+/** Gemini generation with exponential backoff. Returns null on repeated failure. */
+async function generate(keyword: string, url: string): Promise<GeneratedContent | null> {
+  const { callGemini } = await import("@/lib/ai/providers/gemini");
+  const prompt = `Write patient-education prose for the page targeting "${keyword}" (${url}).
+STRICT: no numbers/ranges/thresholds, no diagnosis, no "you have", no health claims,
+no medicine/dose, no "widely considered". Plain, calm English.
+Return STRICT JSON: {"intro":"2 sentences","affects":"1 sentence on what affects the result","faqs":[{"q":"","a":""}] (exactly 3)}`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const text = await callGemini(prompt, "flash");
+      const cleaned = text.replace(/^```(?:json)?/i, "").replace(/```\s*$/, "").trim();
+      return JSON.parse(cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1)) as GeneratedContent;
+    } catch (e) {
+      const delay = 500 * 2 ** attempt; // 0.5s, 1s, 2s, 4s
+      process.stderr.write(`  gemini attempt ${attempt + 1} failed (${(e as Error).message}); backoff ${delay}ms\n`);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+  return null;
+}
+
+async function main() {
+  const args = parseArgs(process.argv.slice(2));
+  if (!existsSync(args.brief)) {
+    console.log(`[pipeline] brief not found at ${args.brief} — run keyword-gap-analysis.ts first.`);
+    return;
+  }
+  const items = parseBrief(readFileSync(args.brief, "utf8")).filter((i) => i.template === args.type);
+  if (items.length === 0) {
+    console.log(`[pipeline] the brief has no "${args.type}" items — nothing to generate.`);
+    return;
+  }
+  const have = existingUrls();
+  const outDir = join(REPO_ROOT, "content/understand/_pipeline");
+  let wrote = 0, skipped = 0, rejected = 0, errored = 0;
+
+  for (const item of items.slice(0, args.limit)) {
+    const slug = slugFromUrl(item.url);
+    if (have.has(item.url)) {
+      console.log(`[SKIP]     ${item.url} — already exists`);
+      skipped++;
+      continue;
+    }
+    if (args.dryRun) {
+      console.log(`[DRY-RUN]  would generate ${item.template} for "${item.keyword}" → ${item.url}`);
+      continue;
+    }
+    const gen = await generate(item.keyword, item.url);
+    if (!gen) {
+      console.log(`[ERROR]    ${item.url} — generation failed after backoff`);
+      errored++;
+      continue;
+    }
+    const problems = validateContent(gen);
+    if (problems.length) {
+      console.log(`[REJECTED] ${item.url} — ${problems.join("; ")} (not written)`);
+      rejected++;
+      continue;
+    }
+    mkdirSync(outDir, { recursive: true });
+    writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, ...item, content: gen }, null, 2));
+    console.log(`[WROTE]    content/understand/_pipeline/${slug}.json`);
+    wrote++;
+    await new Promise((r) => setTimeout(r, 2000)); // rate-limit between items
+  }
+
+  console.log(`\n[pipeline] wrote=${wrote} skipped=${skipped} rejected=${rejected} errored=${errored}`);
+  if (!args.dryRun && wrote > 0) {
+    console.log(`[pipeline] review content/understand/_pipeline/*.json, then run assemble-understand.ts + verify:content.`);
+  }
+}
+
+// Only run when invoked directly (so tests can import the pure helpers).
+const invokedDirectly = process.argv[1]?.endsWith("content-pipeline.ts");
+if (invokedDirectly) main();
