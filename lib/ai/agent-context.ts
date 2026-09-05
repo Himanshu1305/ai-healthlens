@@ -58,7 +58,7 @@ export async function loadAgentContext(
 
     const { data: rows } = await supabase
       .from("report_parameters")
-      .select("parameter_id, canonical_value, value, unit, ref_low, ref_high, flag")
+      .select("parameter_id, canonical_value, value, unit, ref_low, ref_high, ref_text, flag")
       .eq("report_id", reportId);
     const paramRows = rows ?? [];
 
@@ -85,6 +85,7 @@ export async function loadAgentContext(
         unit: (r.unit as string) ?? "",
         refLow: (r.ref_low as number | null) ?? null,
         refHigh: (r.ref_high as number | null) ?? null,
+        refText: (r.ref_text as string | null) ?? null,
         flag: (r.flag as string) ?? "unparsed",
         oneLiner: page?.inPlainWords ?? "",
         slug: page?.slug ?? null,

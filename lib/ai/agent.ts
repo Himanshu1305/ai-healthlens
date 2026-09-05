@@ -25,6 +25,10 @@ export interface AgentParameter {
   unit: string;
   refLow: number | null;
   refHigh: number | null;
+  /** The VERBATIM printed range text (e.g. "1.5-4.0", "0-5.7"), when the report
+   *  carried one — so Meera can quote the exact printed range, banded formats
+   *  included, and never infer one (OVERNIGHT2 Task 26.5). */
+  refText?: string | null;
   flag: string;
   oneLiner: string;
   /** The /parameters/<slug> page, when one exists — the agent links instead of re-explaining. */
@@ -116,8 +120,10 @@ export function buildContextBlock(ctx: AgentContext): string {
     // RANGES Phase 3B — when the lab printed NO reference range, say so explicitly
     // so Meera never supplies one from her own training data (R3 applies to the
     // agent). One-sided printed ranges are shown as the bound the lab did print.
-    const range =
-      p.refLow !== null && p.refHigh !== null
+    const printed = p.refText?.trim();
+    const range = printed
+      ? `range ${printed} (as printed)`
+      : p.refLow !== null && p.refHigh !== null
         ? `range ${p.refLow}-${p.refHigh}`
         : p.refHigh !== null
           ? `range up to ${p.refHigh}`
