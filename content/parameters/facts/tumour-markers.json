@@ -137,7 +137,13 @@
         ]
       }
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "extraFaqs": [
+      {
+        "q": "Is PSA a cancer marker?",
+        "a": "PSA is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
+    ]
   },
   {
     "canonical": "Free PSA",
@@ -250,7 +256,13 @@
         ]
       }
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "extraFaqs": [
+      {
+        "q": "Is Free PSA a cancer marker?",
+        "a": "Free PSA is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
+    ]
   },
   {
     "canonical": "Free-to-Total PSA Ratio",
@@ -364,7 +376,13 @@
         ]
       }
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "extraFaqs": [
+      {
+        "q": "Is Free-to-Total PSA Ratio a cancer marker?",
+        "a": "Free-to-Total PSA Ratio is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
+    ]
   },
   {
     "canonical": "CA-125",
@@ -513,7 +531,13 @@
         ]
       }
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "extraFaqs": [
+      {
+        "q": "Is CA-125 a cancer marker?",
+        "a": "CA-125 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
+    ]
   },
   {
     "canonical": "CEA",
@@ -661,6 +685,12 @@
           "Do my result and examination together point to any next test?"
         ]
       }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is CEA a cancer marker?",
+        "a": "CEA is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
     ]
   },
   {
@@ -801,6 +831,12 @@
           "Do my result and imaging together point to any next step?"
         ]
       }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is CA 19-9 a cancer marker?",
+        "a": "CA 19-9 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
     ]
   },
   {
@@ -931,6 +967,12 @@
           "Do my result and imaging together point to any next step?"
         ]
       }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is AFP a cancer marker?",
+        "a": "AFP is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
     ]
   },
   {
@@ -1049,6 +1091,12 @@
           "Should HE4 and CA-125 be repeated together to show the trend?",
           "Do my markers and scan together point to any next step?"
         ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is HE4 a cancer marker?",
+        "a": "HE4 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
     ]
   },
@@ -1172,6 +1220,12 @@
           "Should the CA 15-3 be repeated at the same lab to show the trend?",
           "Do my result and imaging together point to any next step?"
         ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is CA 15-3 a cancer marker?",
+        "a": "CA 15-3 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
     ]
   },
@@ -1297,6 +1351,12 @@
           "Do my result and imaging together point to any next step?"
         ]
       }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is CA 27-29 a cancer marker?",
+        "a": "CA 27-29 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
     ]
   },
   {
@@ -1402,6 +1462,12 @@
           "Should Thyroglobulin and its antibodies be repeated at the same lab to show the trend?",
           "Do my Thyroglobulin result and any scan together point to a next step?"
         ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is Thyroglobulin a cancer marker?",
+        "a": "Thyroglobulin is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
     ]
   },
@@ -1509,6 +1575,12 @@
           "Should the Calcitonin be repeated to confirm a mild rise?",
           "Do my Calcitonin result and examination together point to a next step?"
         ]
+      }
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is Calcitonin a cancer marker?",
+        "a": "Calcitonin is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
     ]
   }

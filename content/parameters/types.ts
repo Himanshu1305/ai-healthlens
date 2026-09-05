@@ -168,6 +168,12 @@ export interface ParameterFact {
   /** Day 7: authored, grouped, uncapped doctor questions (optional override). */
   questionGroups?: QuestionGroup[];
   /**
+   * Extra authored FAQ pairs appended after the derived ones (OVERNIGHT2 Task 5 —
+   * the "Is X a cancer marker?" pair on the tumour markers). Rendered and emitted
+   * in FAQPage JSON-LD like any other FAQ.
+   */
+  extraFaqs?: Faq[];
+  /**
    * Optional cited note for parameters whose reference range means different
    * things for different people (see RangeContext). Authored centrally in
    * content/parameters/range-context.ts; optional per-fact override here.

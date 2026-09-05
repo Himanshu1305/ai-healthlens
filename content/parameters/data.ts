@@ -130,6 +130,7 @@ function buildFaqs(f: ParameterFact): Faq[] {
         .slice(0, 5)
         .join(", ")}.`,
     },
+    ...(f.extraFaqs ?? []),
   ];
 }
 
