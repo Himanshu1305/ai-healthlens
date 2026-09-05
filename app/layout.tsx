@@ -8,11 +8,18 @@ import { SiteFooter } from "@/components/SiteFooter";
 import "./globals.css";
 
 // Self-hosted (build-time inlined) subsets. Inter is banned by the design system.
+// OVERNIGHT2 Task 18: Fraunces is the SERIF/display face, used only for headings
+// (--font-serif). next/font preloads every family by default, so on body-heavy pages
+// the browser warned "preloaded with link preload was not used within a few seconds"
+// for the serif woff2. `preload: false` drops the eager <link rel=preload> — the face
+// still loads on demand and display:swap prevents invisible text. The BODY font
+// (Source Sans, used immediately) keeps its preload.
 const fraunces = Fraunces({
   subsets: ["latin"],
   variable: "--font-fraunces",
   display: "swap",
   axes: ["opsz"],
+  preload: false,
 });
 
 const sourceSans = Source_Sans_3({
