@@ -86,10 +86,13 @@ export default async function MeeraPage() {
       </h1>
       <p className="mt-2 text-lg font-medium text-ink">{t("heroSubtitle")}</p>
 
-      {/* Pro callout — in the hero, above the fold at 390px (N6.2, N8 copy). */}
+      {/* Pro callout — in the hero, above the fold at 390px (N6.2, N8 copy).
+          OVERNIGHT2 Task 24: bg-brand/5 read as a faint wash (the Task-8 lesson);
+          use the visible brand-wash surface + a solid rail so the callout is
+          unmistakable above the fold. */}
       <section
         data-testid="meera-upsell"
-        className="mt-4 rounded-xl border border-brand/30 bg-brand/5 p-4 sm:p-5"
+        className="mt-4 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
       >
         <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
           <HeartHandshake className="size-5 shrink-0 text-brand" aria-hidden />
