@@ -37,7 +37,7 @@ const BASE_ARTICLES: Article[] = [
   category: "understanding-results",
   title: "How to Read a Lab Report: What Every Column Means",
   description:
-    "Understand every column on your blood test report — observed value, biological reference interval, H/L flags, units, and method — explained in plain language.",
+    "Understand every column on your blood test report — observed value, reference interval, H/L flags, units and method — explained in plain language.",
   keywords: [
     "how to read blood test report",
     "biological reference interval meaning",
