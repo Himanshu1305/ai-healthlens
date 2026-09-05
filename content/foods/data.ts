@@ -14,9 +14,19 @@ import { B12_HUB } from "@/content/foods/b12";
 import { VITAMIN_D_HUB } from "@/content/foods/vitamin-d";
 import { CALCIUM_HUB } from "@/content/foods/calcium";
 import { MAGNESIUM_HUB } from "@/content/foods/magnesium";
+import { HUBS_OVERNIGHT2 } from "@/content/foods/hubs-overnight2";
 
-// Hubs are registered here as each is authored (Phase 2 iron, 3 B12, 4 D, 5 Ca/Mg).
-export const FOOD_HUBS: NutrientHub[] = [IRON_HUB, B12_HUB, VITAMIN_D_HUB, CALCIUM_HUB, MAGNESIUM_HUB];
+// Hubs are registered here as each is authored (Phase 2 iron, 3 B12, 4 D, 5 Ca/Mg;
+// OVERNIGHT2 Task 2 adds zinc, potassium, fibre, omega-3, protein, folate,
+// vitamin C, vitamin A, selenium).
+export const FOOD_HUBS: NutrientHub[] = [
+  IRON_HUB,
+  B12_HUB,
+  VITAMIN_D_HUB,
+  CALCIUM_HUB,
+  MAGNESIUM_HUB,
+  ...HUBS_OVERNIGHT2,
+];
 
 export { validateHub };
 
