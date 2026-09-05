@@ -199,6 +199,33 @@ export default async function WhyReadMyReportPage() {
         <p className="mt-4 text-ink">
           {"ReadMyReport strips your identity before analysis. It checks your values against the ranges your lab printed — not a model's approximation. And Google's paid API terms prohibit training on your data."}
         </p>
+
+        {/* Three concrete, verifiable examples (N3 — every figure/format is real).
+            The HbA1c and platelet examples link to the parameter pages that explain
+            them (Task 13 internal-linking invariant 5). */}
+        <div className="mt-6 space-y-3" data-testid="why-examples">
+          <div className="rounded-xl border border-hairline bg-surface p-4" data-testid="example-identity">
+            <p className="text-ink">
+              {"You paste a 14-page report into ChatGPT. It sees your name, your doctor's name and your patient ID, and estimates your cholesterol range from training data. On ReadMyReport your name never reaches the AI, and your cholesterol is checked against the range your specific lab printed."}
+            </p>
+          </div>
+          <div className="rounded-xl border border-hairline bg-surface p-4" data-testid="example-hba1c">
+            <p className="text-ink">
+              {"ChatGPT may not know your lab's HbA1c range. ReadMyReport read it straight from your report: 0–5.7%."}{" "}
+              <Link href="/parameters/hba1c" className="font-medium text-brand hover:underline">
+                See how we read HbA1c →
+              </Link>
+            </p>
+          </div>
+          <div className="rounded-xl border border-hairline bg-surface p-4" data-testid="example-platelet">
+            <p className="text-ink">
+              {"Your platelet count shows 1.5–4.0 Lakhs/cumm. ChatGPT doesn't recognise that Indian format. ReadMyReport parsed it correctly."}{" "}
+              <Link href="/parameters/platelet-count" className="font-medium text-brand hover:underline">
+                See how we read platelet count →
+              </Link>
+            </p>
+          </div>
+        </div>
       </section>
 
       {/* The honest section — builds trust */}
@@ -218,9 +245,17 @@ export default async function WhyReadMyReportPage() {
       <div className="mt-14 flex flex-col gap-3 sm:flex-row">
         <Link
           href="/privacy-first"
+          data-testid="why-privacy-link"
           className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
         >
           See exactly how ReadMyReport protects your data →
+        </Link>
+        <Link
+          href="/security"
+          data-testid="why-security-link"
+          className="inline-flex min-h-11 items-center justify-center rounded-md border border-hairline px-5 py-3 text-sm font-medium text-ink hover:border-ink/40"
+        >
+          Read our security practices →
         </Link>
         <Link
           href="/upload"
