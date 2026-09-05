@@ -37,6 +37,8 @@ export interface AnnualGroup {
   changes: AnnualChange[];
   /** How many members moved TOWARD their range (factual, no verdict). */
   towardCount: number;
+  /** How many members moved AWAY from their range (factual, no verdict). */
+  awayCount: number;
 }
 
 /**
@@ -73,6 +75,7 @@ export function groupAnnualChanges(changes: readonly AnnualChange[]): AnnualGrou
       relation: { label: rule.groupLabel, readTogether: rule.readTogether, citation: rule.source.body },
       changes: members,
       towardCount: members.filter((m) => movedTowardRange(m) === true).length,
+      awayCount: members.filter((m) => movedTowardRange(m) === false).length,
     });
   }
 
@@ -82,21 +85,31 @@ export function groupAnnualChanges(changes: readonly AnnualChange[]): AnnualGrou
       key: "other",
       changes: [...rest],
       towardCount: rest.filter((m) => movedTowardRange(m) === true).length,
+      awayCount: rest.filter((m) => movedTowardRange(m) === false).length,
     });
   }
   return groups;
 }
 
-/** A factual, verdict-free movement line for a related group (or "" for none). */
+/**
+ * A factual, verdict-free movement line for a related group (or "" for none).
+ * OVERNIGHT2 Task 23: states BOTH directions — what moved toward the range and what
+ * moved away — since both are what the reader actually wants to see over time. Still
+ * pure counts of the numbers, never a verdict on the reader (9.3, T2).
+ */
 export function groupMovementLine(g: AnnualGroup): string {
   if (!g.relation) return "";
   const n = g.changes.length;
   const names = g.changes.map((c) => c.canonical).join(", ");
-  const moved =
-    g.towardCount === n
-      ? `all ${n} have moved toward their range`
-      : g.towardCount > 0
-        ? `${g.towardCount} of the ${n} have moved toward their range`
-        : `these have moved`;
+  const toward = g.towardCount;
+  const away = g.awayCount;
+  let moved: string;
+  if (toward === n) moved = `all ${n} have moved toward their range`;
+  else if (toward > 0 && away > 0)
+    moved = `${toward} moved toward their range and ${away} moved away`;
+  else if (toward > 0) moved = `${toward} of the ${n} have moved toward their range`;
+  else if (away > 0)
+    moved = away === n ? `all ${n} have moved away from their range` : `${away} of the ${n} have moved away from their range`;
+  else moved = `these have moved`;
   return `${names} are ${g.relation.label}, read together ${g.relation.readTogether} [${g.relation.citation}] — ${moved}.`;
 }
