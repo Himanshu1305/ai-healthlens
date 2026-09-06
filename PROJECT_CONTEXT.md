@@ -3740,3 +3740,41 @@ at rest and cannot be shown directly). This is a bounded follow-up — it does n
 affect numeric correctness, the two TATA 1mg bugs, or any range. Logged per the
 "five attempts then log and continue" rule; the architecture change (Layers 0–4)
 is complete and validated.
+
+### EXTRACTION2 — the four-layer extraction architecture (deployed 2026-09-06)
+
+Replaced the band-aid regex-per-format approach with a schema-constrained pipeline
+(edge fn process-report v14 live; site Version 3cde47cb):
+
+- **Layer 0 — PII strip (frozen).** For the PDF text path, scrubForExtraction()
+  (lib/pipeline/structured-candidates) runs the FROZEN scrubNarrative redactor AND
+  redacts the code-extracted patient name BEFORE any model call, so the name never
+  reaches Gemini (X1). pii-strip.ts/scrub.ts/flagging.ts byte-identical.
+- **Layer 1 — schema-constrained extraction** (structured-extract.ts). Gemini reads
+  the scrubbed text and returns rows via responseMimeType application/json +
+  responseSchema (constrained decoding on @google/generative-ai@0.24.1 — no SDK
+  upgrade needed; responseSchema is the native structured-output primitive). FIELD
+  ORDER IS DELIBERATE: identity (name) → evidence (sourceText) → derived
+  (value/unit/range). Emission order controls correctness — grounding the value in
+  the copied source text before parsing it. propertyOrdering pins it. 3 attempts,
+  exponential backoff, provider key failover; returns null → Layer 4.
+- **Layer 2 — evidence validation** (evidence-validator.ts). Anti-hallucination:
+  sourceText must appear VERBATIM in the document (X3); the value must appear as a
+  number in sourceText (X4); non-null range bounds must appear in sourceText/refText
+  (X5 — no invented range); the name must clear the NOT_A_PARAMETER net (lab brands,
+  methods, panel headings, page furniture). A failing row is rejected, never stored.
+  KEY LESSON: a hyphen between two numbers is a range separator, not a negative sign
+  ("1.5-4.0" → [1.5,4.0]); mis-parsing it as -4.0 wrongly rejected valid ranges.
+- **Layer 3 — flagging (frozen).** Code computes the flag from the range. No range
+  → no flag. Untouched.
+- **Layer 4 — regex fallback (retained).** The existing parser runs only when
+  Layer 1 returns nothing or every row fails validation. Fast + correct on simple
+  formats; its tests still pass. Path logged [extract2][path=structured|regex].
+
+Fixture suite 20/20 (real Gemini); multi-lab 30/30 (MedPlus/TATA 1mg/SRL/Dr Lal/
+Thyrocare/Apollo). Both TATA 1mg bugs fixed. Cost: ~₹1.8 typical 13-page report,
+₹4.92 for a very dense 273-param report (output is dominated by verbatim sourceText
+— the evidence anchor); latency 15–60s within the Edge Function timeout.
+New capabilities: qualitative results + detection limits are EXTRACTED correctly;
+their card RENDERING is the one open item (see above — needs a plaintext display
+field since raw_value is encrypted).

@@ -1034,6 +1034,388 @@ Your previous response was rejected (${lastReason}). Respond again with ONLY the
   throw new VisionExtractError(lastReason);
 }
 
+// lib/pipeline/scrub.ts
+var REDACT = "[redacted]";
+var PATTERNS = [
+  // Emails
+  /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi,
+  // URLs
+  /\b(?:https?:\/\/|www\.)[^\s]+/gi,
+  // Aadhaar-like: 12 digits, optionally grouped 4-4-4
+  /\b\d{4}\s?\d{4}\s?\d{4}\b/g,
+  // PAN-like: AAAAA9999A
+  /\b[A-Z]{5}\d{4}[A-Z]\b/g,
+  // Phones: +country and/or Indian 10-digit (6-9 lead), common separators
+  /(?:\+?\d{1,3}[\s-]?)?(?:\(\d{2,4}\)[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g,
+  /\+\d{1,3}[\s-]?\d{6,12}\b/g,
+  // Dates of birth: dd/mm/yyyy, dd-mm-yyyy, yyyy-mm-dd, dd.mm.yyyy
+  /\b(?:\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}|\d{4}[/.\-]\d{1,2}[/.\-]\d{1,2})\b/g,
+  // Honorific + Name (Latin and/or Devanagari), up to 3 name words
+  /\b(?:Dr|Mr|Mrs|Ms|Miss|Shri|Smt|Prof)\.?(?:\s+(?:[A-Z][a-zA-Z]+|[ऀ-ॿ]+)){1,3}/g
+];
+var ADDRESS_LINE = /^.*(?:\b\d{6}\b|\bpin\b|\bpincode\b|\broad\b|\bstreet\b|\bnagar\b|\bcolony\b|\bsector\b|\bapt\b|\bapartment\b|\bfloor\b|\bblock\b).*$/gim;
+function stripZones(text, opts) {
+  if (!opts.headerLines && !opts.footerLines) return { text, removed: 0 };
+  const lines = text.split("\n");
+  const header = Math.max(0, opts.headerLines ?? 0);
+  const footer = Math.max(0, opts.footerLines ?? 0);
+  const start = Math.min(header, lines.length);
+  const end = Math.max(start, lines.length - footer);
+  const removed = start + (lines.length - end);
+  return { text: lines.slice(start, end).join("\n"), removed };
+}
+function scrubNarrative(text, opts = {}) {
+  if (!text) return { clean: "", removedCount: 0 };
+  let removedCount = 0;
+  const zoned = stripZones(text, opts);
+  let clean = zoned.text;
+  removedCount += zoned.removed;
+  clean = clean.replace(ADDRESS_LINE, () => {
+    removedCount += 1;
+    return REDACT;
+  });
+  for (const pattern of PATTERNS) {
+    clean = clean.replace(pattern, () => {
+      removedCount += 1;
+      return REDACT;
+    });
+  }
+  return { clean, removedCount };
+}
+
+// lib/pipeline/structured-extract.ts
+import { GoogleGenerativeAI as GoogleGenerativeAI2 } from "npm:@google/generative-ai@0.24.1";
+
+// lib/pipeline/extraction-schema.ts
+var EXTRACTION_SCHEMA = {
+  type: "object",
+  properties: {
+    parameters: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          // ---- IDENTITY (emitted first) ----
+          name: {
+            type: "string",
+            description: "The test name exactly as printed. NOT the lab name, NOT a section heading, NOT a method name."
+          },
+          // ---- EVIDENCE (emitted second — grounds everything below) ----
+          sourceText: {
+            type: "string",
+            description: "The exact contiguous text from the document that contains this parameter's name, value, unit and range. Copy it verbatim. Do not paraphrase or reformat."
+          },
+          // ---- DERIVED (emitted last, grounded in sourceText) ----
+          resultType: {
+            type: "string",
+            enum: ["numeric", "qualitative"],
+            description: "numeric = a measured number. qualitative = a text result such as Negative, Positive, Reactive, Non-Reactive, Not Detected, Absent, Present, Trace, Normal, Abnormal, Nil, Clear, Turbid."
+          },
+          value: {
+            type: "number",
+            nullable: true,
+            description: "The number, when resultType is numeric. Null when qualitative."
+          },
+          valueText: {
+            type: "string",
+            nullable: true,
+            description: "The result exactly as printed, when resultType is qualitative (e.g. 'Negative', 'Not Detected'). Also set for numerics printed with an operator such as '<0.10' or '>1000' \u2014 store the full string here AND the number in value."
+          },
+          valueOperator: {
+            type: "string",
+            enum: ["none", "lessThan", "greaterThan"],
+            description: "'<0.10' \u2192 lessThan with value 0.10. '>1000' \u2192 greaterThan with value 1000. Otherwise 'none'. Below/above detection limits are common and must never be stored as a plain number."
+          },
+          unit: { type: "string", nullable: true },
+          refLow: { type: "number", nullable: true },
+          refHigh: { type: "number", nullable: true },
+          refText: {
+            type: "string",
+            nullable: true,
+            description: "The full reference range text as printed, including every named band if the lab prints bands."
+          },
+          confidence: {
+            type: "string",
+            enum: ["high", "medium", "low"]
+          }
+        },
+        required: [
+          "name",
+          "sourceText",
+          "resultType",
+          "value",
+          "valueText",
+          "valueOperator",
+          "unit",
+          "refLow",
+          "refHigh",
+          "refText",
+          "confidence"
+        ],
+        propertyOrdering: [
+          "name",
+          "sourceText",
+          "resultType",
+          "value",
+          "valueText",
+          "valueOperator",
+          "unit",
+          "refLow",
+          "refHigh",
+          "refText",
+          "confidence"
+        ]
+      }
+    }
+  },
+  required: ["parameters"]
+};
+
+// lib/pipeline/structured-extract.ts
+var MODEL_IDS2 = { flash: "gemini-flash-latest", pro: "gemini-pro-latest" };
+var BACKOFF_MS2 = [500, 1e3, 2e3];
+var sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
+var SYSTEM_PROMPT = `You extract lab test results from a medical report.
+
+WHAT COUNTS AS A PARAMETER:
+A parameter is a measured test with a numeric result. Examples:
+Haemoglobin, Total Cholesterol, TSH, Vitamin D (25-OH).
+
+WHAT IS NOT A PARAMETER \u2014 never emit these as rows:
+- The laboratory's name or brand (e.g. "1mg", "TATA 1mg", "Medplus", "SRL", "Dr Lal PathLabs", "Thyrocare", "Apollo")
+- A method name (e.g. "HPLC", "Hexokinase", "Enzymatic", "HD focussed DC Detection")
+- A panel or section heading (e.g. "LIPID PROFILE", "COMPLETE BLOOD COUNT", "Interpretation of Results")
+- A page header, footer, address, phone number or accreditation mark
+- Anything without a numeric result
+
+REFERENCE RANGES \u2014 read what the lab printed:
+Labs print ranges in many shapes. All of these are valid ranges and you must parse the TARGET (healthy/normal/desirable) band:
+
+  "3.5 - 8.5"                          \u2192 refLow 3.5,  refHigh 8.5
+  "1.5-4.0"                            \u2192 refLow 1.5,  refHigh 4.0
+  "70-100"                             \u2192 refLow 70,   refHigh 100
+  "< 200"                              \u2192 refLow null, refHigh 200
+  ">= 40"                              \u2192 refLow 40,   refHigh null
+  ">/= 240"                            \u2192 refLow 240,  refHigh null
+  "200\u2013239" (en-dash)                  \u2192 refLow 200,  refHigh 239
+  "Deficiency:< 20, Insufficiency:20-29,
+   Sufficiency:30 - 100,
+   Toxicity possible:> 100"            \u2192 refLow 30,   refHigh 100 (Sufficiency is the target)
+  "Low (desirable): < 200,
+   Moderate: 200-239, High: >= 240"    \u2192 refLow null, refHigh 200 (desirable is the target)
+  "Normal: <150, Borderline: 150-199"  \u2192 refLow null, refHigh 150
+
+The target band is the one labelled: normal, desirable, sufficiency, optimal, low risk, target, or reference. When a lab prints several named bands, put the FULL band text in refText and the TARGET band's numbers in refLow/refHigh.
+
+A PLAIN two-number range "A - B" (or "A-B") always yields refLow A AND refHigh B \u2014 including when A is 0. Do NOT drop the lower bound:
+  "0-5.7"                              \u2192 refLow 0,    refHigh 5.7
+  "0 - 40"                             \u2192 refLow 0,    refHigh 40
+
+QUALITATIVE RESULTS \u2014 many tests are not numbers:
+Urine tests, serology, microbiology and several panels report text results. Set resultType "qualitative", value null, and put the printed result in valueText. Examples you will encounter:
+  "HIV I & II  Non-Reactive"     \u2192 qualitative, valueText "Non-Reactive"
+  "Urine Protein  Nil"           \u2192 qualitative, valueText "Nil"
+  "Blood Group  B Positive"      \u2192 qualitative, valueText "B Positive"
+  "Dengue NS1  Negative"         \u2192 qualitative, valueText "Negative"
+  "Urine Appearance  Clear"      \u2192 qualitative, valueText "Clear"
+Never coerce a qualitative result into a number. A dropped test is a silent failure the user will notice.
+
+DETECTION-LIMIT VALUES:
+Labs print "<0.10", ">1000", "<5" when a result is beyond the instrument's range. Set valueOperator accordingly and store BOTH the number in value and the printed string in valueText:
+  "TSH  <0.005 \xB5IU/mL"   \u2192 value 0.005, valueOperator lessThan, valueText "<0.005"
+  "D-Dimer  >10000 ng/mL" \u2192 value 10000, valueOperator greaterThan, valueText ">10000"
+A "<0.005" stored as plain 0.005 is a clinically material error.
+
+NUMBER FORMATTING:
+Indian reports may print thousands separators ("1,50,000" or "150,000"). Parse the numeric value correctly (150000). Decimal commas do not occur in Indian lab reports \u2014 a comma is always a separator, never a decimal point.
+
+REPEATED PARAMETERS:
+A report may print the same test twice \u2014 a summary page and a detail page, or a genuine repeat test at a different time. Emit BOTH rows with their own sourceText. Deduplication happens downstream in code, not here.
+
+WHEN THERE IS NO RANGE:
+If the lab printed no reference range for a parameter, set refLow null, refHigh null and refText null. Never supply a range from your own knowledge. A missing range is correct and safe; an invented one is a serious error.
+
+UNITS:
+Copy the unit as printed, joining it if the lab split it across lines ("Millions/" + "cumm" \u2192 "Millions/cumm"). Indian units such as Lakhs/cumm and Millions/cumm are valid \u2014 do not convert them.
+
+sourceText:
+For every row, copy the exact contiguous span of the document that contains that parameter. It must appear verbatim in the input. This is how the system verifies you did not invent anything.
+
+confidence:
+"high"   \u2014 name, value and range all unambiguous
+"medium" \u2014 value clear, range ambiguous or absent
+"low"    \u2014 you are unsure this is a parameter at all`;
+var realStructuredInvoke = async (key, system, documentText, model) => {
+  const genAI = new GoogleGenerativeAI2(key);
+  const client = genAI.getGenerativeModel({
+    model: MODEL_IDS2[model],
+    systemInstruction: system,
+    generationConfig: {
+      responseMimeType: "application/json",
+      responseSchema: EXTRACTION_SCHEMA
+    }
+  });
+  const result = await client.generateContent(documentText);
+  const usage = result.response.usageMetadata;
+  return {
+    text: result.response.text(),
+    tokensIn: usage?.promptTokenCount ?? 0,
+    tokensOut: usage?.candidatesTokenCount ?? 0
+  };
+};
+function parseRows(text) {
+  const parsed = JSON.parse(text);
+  if (!parsed || !Array.isArray(parsed.parameters)) {
+    throw new Error("response has no parameters array");
+  }
+  return parsed.parameters;
+}
+async function structuredExtract(documentText, invoke = realStructuredInvoke, model = "flash") {
+  if (!documentText || !documentText.trim()) return [];
+  let lastErr;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    try {
+      const { value, keyUsed } = await callWithKeyFailover(
+        (key) => invoke(key, SYSTEM_PROMPT, documentText, model),
+        `extract2:${model}`
+      );
+      const rows = parseRows(value.text);
+      console.log(
+        `[extract2] rows=${rows.length} tokensIn=${value.tokensIn} tokensOut=${value.tokensOut} key=${keyUsed} attempt=${attempt + 1}`
+      );
+      return rows;
+    } catch (err) {
+      lastErr = err;
+      console.error(`[extract2] attempt ${attempt + 1} failed: ${err?.message ?? "unknown"}`);
+      if (attempt < BACKOFF_MS2.length - 1) await sleep2(BACKOFF_MS2[attempt]);
+    }
+  }
+  console.error(
+    `[extract2] all 3 attempts failed \u2014 falling through to Layer 4 (regex). cause=${lastErr?.message ?? "unknown"}`
+  );
+  return null;
+}
+
+// lib/pipeline/evidence-validator.ts
+function normWs(s) {
+  return (s ?? "").replace(/\s+/g, " ").trim();
+}
+function numberTokens(text) {
+  const noCommas = (text ?? "").replace(/(\d),(?=\d)/g, "$1");
+  const spaced = noCommas.replace(/(\d)\s*-\s*(\d)/g, "$1 $2");
+  const out = [];
+  for (const m of spaced.matchAll(/-?\d+(?:\.\d+)?/g)) {
+    const n = Number.parseFloat(m[0]);
+    if (Number.isFinite(n)) out.push(n);
+  }
+  return out;
+}
+function numberPresent(value, text) {
+  return numberTokens(text).some((t) => Math.abs(t - value) <= 1e-9 * Math.max(1, Math.abs(value)));
+}
+var BRAND_RE = /\b(1\s?mg|tata|medplus|med\s?plus|srl|dr\.?\s*lal|lal\s*path\w*|thyrocare|apollo|metropolis|agilus|neuberg|vijaya|healthians|redcliffe)\b/i;
+var METHOD_RE2 = /^(hplc|hexokinase|enzymatic|clia|elisa|eclia|uricase|photometric|turbidimetric|immunoturbidimetric|colorimetric|nephelometry|spectrophotometry|chemiluminescence|hd\s+focussed|glucose\s+oxidase|ion\s+selective|jaffe|modified\s+jaffe)\b/i;
+var PANEL_RE = /^(lipid\s+profile|complete\s+blood\s+count|cbc\b|liver\s+function|kidney\s+function|renal\s+function|thyroid\s+profile|urine\s+routine|interpretation\s+of\s+results|result\s*\(%\))/i;
+var FURNITURE_RE = /^(page\s+\d+(\s+of\s+\d+)?|phone|tel|fax|email|e-mail|www\.|https?:)/i;
+var PHONE_RE = /^\+?\d[\d\s().-]{6,}$/;
+var ACCRED_RE = /\b(nabl|cap\s+accredit\w*|iso\s*\d|accredited)\b/i;
+function notAParameterReason(name) {
+  const n = normWs(name);
+  if (!n) return "empty name";
+  if (BRAND_RE.test(n)) return `looks like a lab brand ("${n}")`;
+  if (METHOD_RE2.test(n)) return `looks like a method name ("${n}")`;
+  if (PANEL_RE.test(n)) return `looks like a panel/section heading ("${n}")`;
+  if (FURNITURE_RE.test(n)) return `looks like page furniture ("${n}")`;
+  if (PHONE_RE.test(n)) return `looks like a phone/fax number ("${n}")`;
+  if (ACCRED_RE.test(n)) return `looks like an accreditation mark ("${n}")`;
+  return null;
+}
+function rejectionReason(row, docNorm) {
+  const nameReason = notAParameterReason(row.name);
+  if (nameReason) return nameReason;
+  const snippet = normWs(row.sourceText);
+  if (!snippet) return "empty sourceText";
+  if (!docNorm.includes(snippet)) return "sourceText not found verbatim in document (X3)";
+  if (row.resultType === "numeric") {
+    if (row.value === null || !Number.isFinite(row.value)) {
+      return "numeric row with no value";
+    }
+    if (!numberPresent(row.value, row.sourceText)) {
+      return `value ${row.value} does not appear in sourceText (X4 \u2014 hallucination)`;
+    }
+  }
+  const rangeHay = `${row.sourceText} ${row.refText ?? ""}`;
+  if (row.refLow !== null && !numberPresent(row.refLow, rangeHay)) {
+    return `refLow ${row.refLow} appears in neither sourceText nor refText (invented range)`;
+  }
+  if (row.refHigh !== null && !numberPresent(row.refHigh, rangeHay)) {
+    return `refHigh ${row.refHigh} appears in neither sourceText nor refText (invented range)`;
+  }
+  return null;
+}
+function validateEvidence(rows, documentText) {
+  const docNorm = normWs(documentText);
+  const valid = [];
+  const rejected = [];
+  for (const row of rows) {
+    const reason = rejectionReason(row, docNorm);
+    if (reason) {
+      rejected.push({ row, reason });
+      console.error(`[extract2][reject] name="${normWs(row.name).slice(0, 40)}" reason=${reason}`);
+    } else {
+      valid.push(row);
+    }
+  }
+  return { valid, rejected };
+}
+
+// lib/pipeline/structured-candidates.ts
+var CONFIDENCE_SCORE = {
+  high: 1,
+  medium: 0.8,
+  low: 0.5
+};
+function scrubForExtraction(rawText, patientName) {
+  let clean = scrubNarrative(rawText).clean;
+  const name = (patientName ?? "").trim();
+  if (name.length >= 3) {
+    const tokens = [name, ...name.split(/\s+/).filter((t) => t.length >= 3)];
+    for (const t of tokens) {
+      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      clean = clean.replace(re, "[redacted]");
+    }
+  }
+  return clean;
+}
+function toCandidateRow(row, index) {
+  const unit = sanitizeUnit(normalizeUnit(row.unit ?? ""));
+  const rawValue = (row.valueText ?? (row.value !== null ? String(row.value) : "")).trim();
+  const low = row.refLow;
+  const high = row.refHigh;
+  const qualityFlags2 = [];
+  if (!unit) qualityFlags2.push("missing_unit");
+  if (low == null && high == null) qualityFlags2.push("missing_range");
+  if (row.resultType === "qualitative" || row.value === null) qualityFlags2.push("qualitative");
+  return {
+    rawName: row.name.trim(),
+    rawValue,
+    unit,
+    printedRangeLow: low == null ? void 0 : low,
+    printedRangeHigh: high == null ? void 0 : high,
+    printedRangeText: (row.refText ?? "").trim() || void 0,
+    confidence: CONFIDENCE_SCORE[row.confidence] ?? 0.7,
+    sourceLocation: `structured:${index}`,
+    qualityFlags: qualityFlags2
+  };
+}
+async function extractStructuredRows(documentText, invoke) {
+  const rows = await structuredExtract(documentText, invoke);
+  if (rows === null) return null;
+  const { valid } = validateEvidence(rows, documentText);
+  if (valid.length === 0) return null;
+  return valid.map(toCandidateRow);
+}
+
 // lib/pipeline/canonicalize.ts
 import { distance } from "npm:fastest-levenshtein@1.0.16";
 
@@ -1703,8 +2085,8 @@ function routeModel(avgConfidence, failedModels = []) {
 // lib/ai/providers/openai.ts
 var MODEL = "gpt-4o-mini";
 var RETRIABLE2 = /* @__PURE__ */ new Set([429, 500, 503]);
-var BACKOFF_MS2 = [1e3, 2e3];
-var sleep2 = (ms) => new Promise((r) => setTimeout(r, ms));
+var BACKOFF_MS3 = [1e3, 2e3];
+var sleep3 = (ms) => new Promise((r) => setTimeout(r, ms));
 async function callOpenAI(prompt) {
   const key = process.env.OPENAI_API_KEY;
   if (!key) {
@@ -1714,7 +2096,7 @@ async function callOpenAI(prompt) {
     );
   }
   let lastErr;
-  for (let attempt = 0; attempt <= BACKOFF_MS2.length; attempt++) {
+  for (let attempt = 0; attempt <= BACKOFF_MS3.length; attempt++) {
     try {
       const res = await fetch("https://api.openai.com/v1/chat/completions", {
         method: "POST",
@@ -1728,9 +2110,9 @@ async function callOpenAI(prompt) {
         })
       });
       if (!res.ok) {
-        if (attempt < BACKOFF_MS2.length && RETRIABLE2.has(res.status)) {
+        if (attempt < BACKOFF_MS3.length && RETRIABLE2.has(res.status)) {
           console.warn(`[openai] retry ${attempt + 1} (status ${res.status})`);
-          await sleep2(BACKOFF_MS2[attempt]);
+          await sleep3(BACKOFF_MS3[attempt]);
           continue;
         }
         throw new Error(`openai-mini failed: status ${res.status}`);
@@ -1739,8 +2121,8 @@ async function callOpenAI(prompt) {
       return data.choices?.[0]?.message?.content ?? "";
     } catch (err) {
       lastErr = err;
-      if (attempt >= BACKOFF_MS2.length) break;
-      await sleep2(BACKOFF_MS2[attempt]);
+      if (attempt >= BACKOFF_MS3.length) break;
+      await sleep3(BACKOFF_MS3[attempt]);
     }
   }
   throw new Error(
@@ -3257,7 +3639,8 @@ function keepQualityMatch(m) {
   const hasValue = m.canonicalValue !== null && Number.isFinite(m.canonicalValue);
   const hasRange2 = m.refLow !== null || m.refHigh !== null;
   const hasUnit2 = !!(m.unit && m.unit.trim());
-  return hasValue && hasRange2 && hasUnit2;
+  const isQualitative = (m.qualityFlags ?? []).includes("qualitative") && !!(m.rawValue && m.rawValue.trim());
+  return isQualitative || hasValue && hasRange2 && hasUnit2;
 }
 function derivePanelSummary(matches) {
   const out = [];
@@ -3294,6 +3677,7 @@ async function runEdgePipeline(reportId, deps = {}) {
   const doExtractPdf = deps.extractPdf ?? extractPdfText;
   const doVision = deps.vision ?? extractFromImage;
   const doExtract = deps.extract ?? extractCandidateRows;
+  const doStructured = deps.structured ?? (deps.extract || deps.extractPdf ? void 0 : extractStructuredRows);
   const doCanon = deps.canonicalize ?? canonicalizeRows;
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
@@ -3416,7 +3800,23 @@ async function runEdgePipeline(reportId, deps = {}) {
         sex = as.sex;
         await deleteIntake(file.path);
         const ocr = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
-        rows = doExtract(ocr);
+        let structuredRows = null;
+        if (doStructured) {
+          try {
+            const scrubbed = scrubForExtraction(extracted.rawText, patientName);
+            structuredRows = await doStructured(scrubbed);
+          } catch (sErr) {
+            console.error(`[extract2] structured path threw report=${reportId}: ${sErr?.message}`);
+            structuredRows = null;
+          }
+        }
+        if (structuredRows && structuredRows.length > 0) {
+          rows = structuredRows;
+          console.log(`[extract2][path=structured] report=${reportId} rows=${rows.length}`);
+        } else {
+          rows = doExtract(ocr);
+          console.log(`[extract2][path=regex] report=${reportId} rows=${rows.length}`);
+        }
       } else if (kind === "image") {
         inputKind = "image";
         const perPage = [];

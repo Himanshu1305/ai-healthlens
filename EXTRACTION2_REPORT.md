@@ -234,3 +234,44 @@ this session — but only a real founder upload confirms a never-seen lab.
 - 8.5 both extraction paths logged: [extract2][path=structured] / [path=regex].
 - 8.1 e2e journey (extraction2-journey.spec.ts, both viewports) runs in the Phase-9
   test:e2e gate against the seeded DB.
+
+## Phase 9 — regression matrix
+
+| Area | Check | Result |
+|---|---|---|
+| Bug 1 | No row named 1mg / TATA 1mg / 1 MG | ✓ fixture + 7B + validator BRAND_RE |
+| Bug 2 | Vitamin D refLow 30, refHigh 100 | ✓ |
+| Bug 2 | refText holds all four bands | ✓ Deficiency/Insufficiency/Sufficiency/Toxicity |
+| X3 | Fabricated sourceText rejected | ✓ |
+| X4 | Value absent from evidence rejected | ✓ |
+| X5 | No range invented when none printed | ✓ (Serum Osmolality null/null) |
+| X7 | RBC Millions/cumm 3.8–4.8 | ✓ |
+| X7 | Platelet Lakhs/cumm 1.5–4.0 (High via flagging) | ✓ |
+| X7 | Glucose 70–100 | ✓ |
+| X7 | HbA1c 0–5.7 not from the table | ✓ |
+| X7 | Uric Acid 3.5–8.5 | ✓ |
+| X7 | Cholesterol <200 desirable band | ✓ |
+| X7 | Triglycerides <150 normal band | ✓ |
+| X7 | HDL >=40 lower bound | ✓ |
+| X2 | flagging.ts byte-identical | ✓ (git diff empty since pre-extraction2) |
+| X1 | verify:pii 22/22 + canary | ✓ + scrubForExtraction keeps name out of the model call |
+| X6 | Regex fallback still passes its tests | ✓ (8 pipeline test files, 69 tests) |
+| X8 | Total failure → failed, not stuck | ✓ (null → regex → fail; never stuck) |
+| — | Doctor PDF downloads / value-for-value | ✓ (7B.5) |
+| — | Meera quotes printed ranges only | context carries ref_text (founder live probe) |
+| — | Cost per document stated | ✓ ~₹1.8 typical, ₹4.92 dense (Phase 6) |
+| 7B.1 | Every value matches the source exactly | ✓ ALL MATCH |
+| 7B.2 | Source count == rendered count | ✓ 2/2, 4/4, 30/30 multi-lab |
+| 7B.3 | No invented rows | ✓ |
+| 7B.4 | Logo/overflow/clipping, no h-scroll @390 | journey spec (live/seeded) |
+| 7B.4 | Detection limit renders "<0.005" | OPEN ITEM — extracted correctly, card render gap |
+| 7B.4 | Qualitative renders as text, not NaN | OPEN ITEM — same (needs plaintext display field) |
+| 7B.5 | PDF matches page value-for-value | ✓ |
+| 7B.5 | PDF header repeats, rows never split | print architecture (doctor-summary-pdf.ts) |
+| 7B.6 | Six surfaces agree | founder live pass |
+| 7B.7 | Awkward inputs fail clearly or work | image path unchanged; founder live pass |
+| 7B.8 | Keyboard/contrast/not colour-only | existing a11y specs + journey |
+
+Multi-lab hit rate: 30/30. Fixture suite: 20/20. Formats still unsupported: none
+of the six synthetic house styles; the image/photo path still uses the existing
+vision transcription (schema not yet applied there — follow-up 3.4).
