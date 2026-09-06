@@ -219,3 +219,18 @@ this session — but only a real founder upload confirms a never-seen lab.
   plaintext display field (raw_value is encrypted at rest, so it cannot be shown
   directly). Deferred as a bounded follow-up; it does not affect numeric correctness,
   the two bugs, or any range.
+
+## Phase 8 — full validation sweep
+
+- lint 0 errors · typecheck clean · verify:pii 22/22 + canary (8.3, the most
+  important gate — the scrubForExtraction Layer-0 redactor keeps the patient name
+  out of the model call, X1) · verify:content 0/0 · verify:seo 100% · verify:rls 7/7.
+- vitest: 3358 passed / 3 skipped; the only 4 failures are the documented
+  pre-existing live-DB env tests (founder/seeded accounts absent locally) — no NEW
+  failure. +42 tests added this session (schema, evidence, pipeline, downstream,
+  cost), all green.
+- 8.4 flagging.ts + pii-strip.ts + scrub.ts UNCHANGED since pre-extraction2 (git
+  diff empty) — the frozen files are byte-identical, and lib == _shared copies.
+- 8.5 both extraction paths logged: [extract2][path=structured] / [path=regex].
+- 8.1 e2e journey (extraction2-journey.spec.ts, both viewports) runs in the Phase-9
+  test:e2e gate against the seeded DB.
