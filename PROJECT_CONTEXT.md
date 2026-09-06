@@ -3778,3 +3778,41 @@ Thyrocare/Apollo). Both TATA 1mg bugs fixed. Cost: ~₹1.8 typical 13-page repor
 New capabilities: qualitative results + detection limits are EXTRACTED correctly;
 their card RENDERING is the one open item (see above — needs a plaintext display
 field since raw_value is encrypted).
+
+---
+
+## CONTENT_NIGHT (deployed — Worker 62d97ced, Edge process-report redeployed)
+
+All 12 tasks shipped. Full detail in NIGHT_REPORT.md; key durable facts:
+
+- **Pipeline source of truth** is now `content/understand/_pipeline/index.json` (tracked,
+  no `/tmp`). `scripts/content-pipeline.ts` + `assemble-understand.ts` read it. Run
+  assemble WITHOUT `LANDING_SLUGS` — an empty value wipes all landings.
+- **Native-language pages.** Hindi (15, production) uses `content/hi`; Telugu/Kannada/
+  Malayalam (5 each, `publishEnv: staging`, HIDDEN in production) use `content/i18n` +
+  the shared `components/LangParameterView.tsx` + explicit `/te|kn|ml/parameters/[slug]`
+  routes. WRITTEN NATIVELY, not translated. No Tamil (no reviewer). They go to production
+  only after the founder's reviewers confirm the writing is natural.
+- **hreflang is reciprocal:** the English parameter page (`app/parameters/[slug]`) emits
+  `languages` for every PUBLISHED translation (Hindi always; te/kn/ml only when their
+  staging env is visible — never an hreflang to a 404).
+- **/understand index** lists landings + conditions (panels) + a "Compare two tests"
+  section (comparisons were orphaned before Task 10).
+- **Morphology / qualitative comments (Task 9B, Option B):** qualitative peripheral-smear
+  comments (RBCs "Normocytic Normochromic" etc.) are collected by
+  `lib/pipeline/lab-comments.ts` BEFORE dedupe drops them, carried in
+  `AnalysisOutput.labComments` (plain JSONB), and rendered on the DOCTOR PDF only (a
+  "Lab comments" section, verbatim, NO flag/ValueLine/summary count/question). They are
+  never written to `report_parameters`, so patient surfaces ignore them by construction.
+  This resolves the qualitative-RENDERING open item for morphology (detection-limit
+  numeric rendering on the results CARD is still the remaining follow-up).
+- **E2E residuals:** live-env journeys (upload→results, Pro/Meera, auth/admin/email) are
+  gated behind `E2E_LIVE` (unset locally → skip; founder's live pass sets it → run). The
+  documented set is at 0 local failures. Additional `account-*`/`agent`/`admin` failures
+  seen in a bare checkout are a local-seed gap (no seeded auth users), NOT the residuals
+  — do not blanket-skip them. See E2E_RESIDUALS_REPORT.md.
+- **FROZEN, untouched:** `lib/pipeline/pii-strip.ts`, `scrub.ts`, `flagging.ts` and their
+  `supabase/functions/_shared/` copies.
+- **Note:** the H1 font stack (Fraunces + serif) has no explicit Indic web-font; Indic
+  glyphs render via the device's system script fonts (fine for Indian devices). Consider
+  an explicit `@font-face` if the audience widens.
