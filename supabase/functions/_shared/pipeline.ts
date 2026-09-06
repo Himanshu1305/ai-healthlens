@@ -334,7 +334,14 @@ export function keepQualityMatch(m: ParameterMatch): boolean {
   const hasValue = m.canonicalValue !== null && Number.isFinite(m.canonicalValue as number);
   const hasRange = m.refLow !== null || m.refHigh !== null;
   const hasUnit = !!(m.unit && m.unit.trim());
-  return hasValue && hasRange && hasUnit;
+  // EXTRACTION2 — a QUALITATIVE result (serology "Non-Reactive", urine "Nil",
+  // blood group "B Positive") has no numeric value/range/unit but is a real
+  // result. The structured extractor flags it "qualitative" and carries the
+  // printed text in rawValue; keep it so it is never silently dropped (a dropped
+  // test is the worst failure mode). A qualitative row with no text is still noise.
+  const isQualitative =
+    (m.qualityFlags ?? []).includes("qualitative") && !!(m.rawValue && m.rawValue.trim());
+  return isQualitative || (hasValue && hasRange && hasUnit);
 }
 
 /**

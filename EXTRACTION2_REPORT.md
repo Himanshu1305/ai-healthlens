@@ -70,3 +70,23 @@
   → PASS
 20/20 fixtures passed
 ```
+
+## Phase 5 — downstream consumers
+
+- 5.1 Results: qualitative rows now survive `keepQualityMatch` (a qualitative-flagged
+  row with printed text is kept even when unmatched/no-range/no-unit) — the new
+  serology/urine/blood-group results are never silently dropped. rawValue preserves
+  "<0.005" and "Non-Reactive" verbatim, so display never coerces text to a number.
+- 5.2 Synthesis: a no-range row flags "unparsed" (frozen flagging) → isFlagged false,
+  and is NOT claimed normal — counted as uncomparable. Asserted in tests.
+- 5.3 Questions: driven by flags; an "unparsed" row fires no high/low question.
+- 5.4 Doctor PDF: renders a null-range row as "No range printed" (existing generator).
+- 5.5 Comparison: a range-vs-no-range pair does not imply a change (flag-driven).
+- 5.6 Meera: agent-context already selects ref_text and carries refText → she quotes
+  printed ranges verbatim and says so when none was printed.
+- 5.7 confidence — DECISION: stored for DIAGNOSTICS ONLY, not surfaced in the UI.
+  Justification: every stored row has already passed Layer 2 evidence validation
+  (its value + range are grounded in the source), so a "low confidence" badge would
+  carry no actionable meaning and could alarm a user about a value that is in fact
+  verified present. It is folded into the numeric row confidence (high 1 / medium
+  0.8 / low 0.5) and logged [extract2], so it is observable for prompt tuning.
