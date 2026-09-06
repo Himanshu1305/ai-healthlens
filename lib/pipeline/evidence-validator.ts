@@ -36,8 +36,12 @@ function normWs(s: string): string {
 /** Every numeric token in a text, comma separators stripped ("1,50,000" → 150000). */
 function numberTokens(text: string): number[] {
   const noCommas = (text ?? "").replace(/(\d),(?=\d)/g, "$1");
+  // A hyphen BETWEEN two numbers is a range separator, not a negative sign:
+  // "1.5-4.0" → "1.5 4.0" so refHigh 4.0 is not mis-read as -4.0 (which would make
+  // a valid range look invented). A genuine negative ("-2.5") is untouched.
+  const spaced = noCommas.replace(/(\d)\s*-\s*(\d)/g, "$1 $2");
   const out: number[] = [];
-  for (const m of noCommas.matchAll(/-?\d+(?:\.\d+)?/g)) {
+  for (const m of spaced.matchAll(/-?\d+(?:\.\d+)?/g)) {
     const n = Number.parseFloat(m[0]);
     if (Number.isFinite(n)) out.push(n);
   }

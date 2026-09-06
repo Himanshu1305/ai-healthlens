@@ -1,0 +1,72 @@
+# EXTRACTION2 Report
+
+## Phase 4 — full fixture output (structured path, real Gemini): 20/20 PASS
+
+```
+### 1mg-lab-name-not-a-parameter
+  ✓ name="Transferrin Saturation" type=numeric value=28.4 valueText=null op=none unit="%" refLow=20 refHigh=50 conf=high refText="20 - 50"
+  → PASS
+### 1mg-vitamin-d-named-bands
+  ✓ name="Vitamin D (25-OH)" type=numeric value=31.9 valueText=null op=none unit="ng/mL" refLow=30 refHigh=100 conf=high refText="Deficiency:< 20,\nInsufficiency:20-29,\nSufficiency:30 - 100,\n"
+  → PASS
+### medplus-split-unit-millions
+  ✓ name="RBC COUNT" type=numeric value=4.31 valueText=null op=none unit="Millions/cumm" refLow=3.8 refHigh=4.8 conf=high refText="3.8 - 4.8"
+  → PASS
+### medplus-lakhs-unspaced-hyphen
+  ✓ name="Platelet Count" type=numeric value=4.73 valueText=null op=none unit="Lakhs/cumm" refLow=1.5 refHigh=4 conf=high refText="1.5-4.0"
+  → PASS
+### medplus-inline-range
+  ✓ name="Glucose - Fasting" type=numeric value=122 valueText=null op=none unit="mg/dL" refLow=70 refHigh=100 conf=high refText="70-100"
+  → PASS
+### medplus-hba1c-interpretation-table
+  ✓ name="Hemoglobin A1c" type=numeric value=6.6 valueText=null op=none unit="%" refLow=0 refHigh=5.7 conf=high refText="0-5.7"
+  → PASS
+### uric-acid-simple
+  ✓ name="Uric Acid" type=numeric value=4.4 valueText=null op=none unit="mg/dL" refLow=3.5 refHigh=8.5 conf=high refText="3.5 - 8.5"
+  → PASS
+### cholesterol-desirable-band
+  ✓ name="Cholesterol - Total" type=numeric value=164 valueText=null op=none unit="mg/dL" refLow=null refHigh=200 conf=high refText="Low (desirable): < 200\nModerate (borderline) 200–239 mg/dL\nH"
+  → PASS
+### triglycerides-normal-band
+  ✓ name="Triglycerides" type=numeric value=83 valueText=null op=none unit="mg/dL" refLow=null refHigh=150 conf=high refText="Normal: <150,\nBorderline: 150 - 199,\nHigh:200-499,\nVery High"
+  → PASS
+### hdl-lower-bound
+  ✓ name="Cholesterol - HDL" type=numeric value=26 valueText=null op=none unit="mg/dL" refLow=40 refHigh=null conf=high refText="High risk <40mg/dL\nLow risk>=40mg/dL"
+  → PASS
+### qualitative-serology
+  ✓ name="HIV I & II Antibody" type=qualitative value=null valueText="Non-Reactive" op=none unit="null" refLow=null refHigh=null conf=high refText="Non-Reactive"
+  → PASS
+### qualitative-urine-panel
+  ✓ name="Colour" type=qualitative value=null valueText="Pale Yellow" op=none unit="null" refLow=null refHigh=null conf=medium refText=""
+  ✓ name="Appearance" type=qualitative value=null valueText="Clear" op=none unit="null" refLow=null refHigh=null conf=medium refText=""
+  ✓ name="Protein" type=qualitative value=null valueText="Nil" op=none unit="null" refLow=null refHigh=null conf=medium refText=""
+  ✓ name="Glucose" type=qualitative value=null valueText="Nil" op=none unit="null" refLow=null refHigh=null conf=medium refText=""
+  ✓ name="Pus Cells" type=qualitative value=null valueText="2-3" op=none unit="/hpf" refLow=null refHigh=null conf=medium refText=""
+  → PASS
+### qualitative-blood-group
+  ✓ name="Blood Group & Rh Typing" type=qualitative value=null valueText="B Positive" op=none unit="null" refLow=null refHigh=null conf=high refText=""
+  → PASS
+### detection-limit-below
+  ✓ name="TSH" type=numeric value=0.005 valueText="<0.005" op=lessThan unit="µIU/mL" refLow=0.35 refHigh=5.5 conf=high refText="0.35 - 5.50"
+  → PASS
+### detection-limit-above
+  ✓ name="D-Dimer" type=numeric value=10000 valueText=">10000" op=greaterThan unit="ng/mL" refLow=null refHigh=500 conf=high refText="< 500"
+  → PASS
+### indian-thousands-separator
+  ✓ name="Platelet Count" type=numeric value=150000 valueText=null op=none unit="/cumm" refLow=150000 refHigh=450000 conf=high refText="1,50,000 - 4,50,000"
+  → PASS
+### same-parameter-twice
+  ✓ name="Haemoglobin" type=numeric value=13.2 valueText=null op=none unit="null" refLow=null refHigh=null conf=medium refText=""
+  ✓ name="Haemoglobin" type=numeric value=13.2 valueText=null op=none unit="g/dL" refLow=13 refHigh=17 conf=high refText="13.0 - 17.0"
+  → PASS
+### very-long-parameter-name
+  ✓ name="25-Hydroxy Vitamin D (Cholecalciferol) Total, Serum" type=numeric value=31.9 valueText=null op=none unit="ng/mL" refLow=30 refHigh=100 conf=high refText="Sufficiency: 30 - 100"
+  → PASS
+### no-range-printed
+  ✓ name="Serum Osmolality" type=numeric value=289 valueText=null op=none unit="mOsm/kg" refLow=null refHigh=null conf=medium refText=""
+  → PASS
+### header-and-footer-noise
+  ✓ name="Haemoglobin" type=numeric value=13.2 valueText=null op=none unit="g/dL" refLow=13 refHigh=17 conf=high refText="13.0 - 17.0"
+  → PASS
+20/20 fixtures passed
+```

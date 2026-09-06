@@ -52,6 +52,10 @@ Labs print ranges in many shapes. All of these are valid ranges and you must par
 
 The target band is the one labelled: normal, desirable, sufficiency, optimal, low risk, target, or reference. When a lab prints several named bands, put the FULL band text in refText and the TARGET band's numbers in refLow/refHigh.
 
+A PLAIN two-number range "A - B" (or "A-B") always yields refLow A AND refHigh B — including when A is 0. Do NOT drop the lower bound:
+  "0-5.7"                              → refLow 0,    refHigh 5.7
+  "0 - 40"                             → refLow 0,    refHigh 40
+
 QUALITATIVE RESULTS — many tests are not numbers:
 Urine tests, serology, microbiology and several panels report text results. Set resultType "qualitative", value null, and put the printed result in valueText. Examples you will encounter:
   "HIV I & II  Non-Reactive"     → qualitative, valueText "Non-Reactive"
