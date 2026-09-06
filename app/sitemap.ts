@@ -9,6 +9,7 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import { allPublishedLangPages } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
 
 function baseUrl(): string {
@@ -155,6 +156,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
       changeFrequency: "monthly",
       priority: 0.7,
+    });
+  }
+  // Native staging languages (CONTENT_NIGHT Task 2) — only present in the sitemap
+  // in the staging env (publishedLangPages filters them out in production).
+  for (const { lang, page } of allPublishedLangPages()) {
+    entries.push({
+      url: `${base}/${lang}/parameters/${page.slug}`,
+      lastModified: page.lastReviewed ? new Date(page.lastReviewed) : now,
+      changeFrequency: "monthly",
+      priority: 0.6,
     });
   }
 
