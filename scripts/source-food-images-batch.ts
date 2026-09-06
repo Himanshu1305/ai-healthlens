@@ -70,3 +70,5 @@ async function main(){
   }
 }
 main();
+
+export {}; // module scope — keeps TARGETS out of the global script namespace (tsc)
