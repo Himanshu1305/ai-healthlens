@@ -1,16 +1,19 @@
 /**
  * scripts/assemble-understand.ts — GROWTH Tasks 8-16. Read reviewed Gemini prose
- * (/tmp/understand-pages.json) + derive titles/meta/keywords, and emit the committed
- * content/understand/landings.ts and content/understand/conditions.ts. No numbers are
- * authored here — the built page derives every figure from cited parameter data.
+ * (content/understand/_pipeline/index.json — VERSION-CONTROLLED since task-1) +
+ * derive titles/meta/keywords, and emit the committed content/understand/landings.ts
+ * and content/understand/conditions.ts. No numbers are authored here — the built
+ * page derives every figure from cited parameter data.
  */
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { REPO_ROOT } from "./_env";
 import { getParameterPage } from "@/content/parameters/data";
 
 const LAST_REVIEWED = "2026-09-06";
 
 interface Faq { q: string; a: string }
-// A landing entry in /tmp/understand-pages.json. The curated 28 carry only prose;
+// A landing entry in content/understand/_pipeline/index.json. The curated 28 carry only prose;
 // pipeline-added pages ALSO embed their metadata (paramSlug, optional hub) so the
 // assembler needs no hardcoded array entry for them.
 interface LandingGen { intro: string; affects: string; faqs: Faq[]; paramSlug?: string; hub?: string }
@@ -98,17 +101,27 @@ const CONDITIONS: CondDef[] = [
   },
 ];
 
-const raw = JSON.parse(readFileSync("/tmp/understand-pages.json", "utf8")) as {
-  landings: Record<string, LandingGen>;
-  conditions: Record<string, ConditionGen>;
-};
+// The version-controlled pipeline index (task-1). A MISSING file is CREATED empty
+// rather than crashing — the pipeline then re-populates it on its next run.
+const INDEX_PATH = join(REPO_ROOT, "content/understand/_pipeline/index.json");
+function readIndex(): { landings: Record<string, LandingGen>; conditions: Record<string, ConditionGen> } {
+  if (!existsSync(INDEX_PATH)) {
+    mkdirSync(dirname(INDEX_PATH), { recursive: true });
+    const empty = { landings: {}, conditions: {} };
+    writeFileSync(INDEX_PATH, JSON.stringify(empty, null, 2));
+    process.stderr.write(`created empty ${INDEX_PATH}\n`);
+    return empty;
+  }
+  return JSON.parse(readFileSync(INDEX_PATH, "utf8"));
+}
+const raw = readIndex();
 
 // Per-task cumulative publish set (GROWTH ships /understand task-by-task). Unset =
 // all. LANDING_SLUGS / CONDITION_SLUGS are comma-separated slug lists.
 const landingFilter = process.env.LANDING_SLUGS?.split(",").map((s) => s.trim()).filter(Boolean);
 const conditionFilter = process.env.CONDITION_SLUGS?.split(",").map((s) => s.trim()).filter(Boolean);
 
-// Landings are driven by the KEYS present in /tmp/understand-pages.json — every
+// Landings are driven by the KEYS present in content/understand/_pipeline/index.json — every
 // slug there becomes a page (so pipeline-added pages appear immediately). The
 // curated LANDINGS array is now only a METADATA LOOKUP (paramSlug + hub); a slug
 // not in it derives its metadata from the JSON entry (paramSlug ?? slug, hub).

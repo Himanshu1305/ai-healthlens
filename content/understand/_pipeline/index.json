@@ -1,0 +1,1023 @@
+{
+  "landings": {
+    "hemoglobin": {
+      "intro": "A hemoglobin test measures the protein inside your red blood cells that carries oxygen throughout your body. It helps healthcare providers understand how effectively your blood is delivering oxygen to your tissues.",
+      "affects": "Results can be influenced by daily fluid intake, nutritional habits, altitude, smoking, and recent blood loss.",
+      "faqs": [
+        {
+          "q": "What does a low hemoglobin result mean?",
+          "a": "When hemoglobin is lower than expected, a doctor will consider factors such as iron intake, recent blood loss, or red blood cell production. They will review this alongside your other blood markers to determine the cause."
+        },
+        {
+          "q": "What does a high hemoglobin result mean?",
+          "a": "Higher readings prompt a doctor to evaluate factors such as hydration levels, oxygen exposure, or lifestyle habits. Your healthcare provider will look at your overall medical history to understand the pattern."
+        },
+        {
+          "q": "Do I need to fast before a hemoglobin test?",
+          "a": "A basic hemoglobin check generally does not require fasting unless your doctor orders it alongside other tests that do. It is best to check the specific instructions provided by your lab."
+        }
+      ]
+    },
+    "wbc": {
+      "intro": "White blood cells are an essential part of your immune system that help your body fight off infections. This test measures the total number of these defense cells circulating in your bloodstream.",
+      "affects": "Recent infections, emotional stress, intense physical exercise, pregnancy, and regular daily rhythms can cause these levels to fluctuate naturally.",
+      "faqs": [
+        {
+          "q": "What does a high white blood cell count mean?",
+          "a": "A doctor will typically consider whether your body is reacting to an infection, physical stress, or inflammation. They will look at your symptoms and other test markers together to understand the context."
+        },
+        {
+          "q": "What does a low white blood cell count mean?",
+          "a": "Your doctor may check for recent viral illnesses, immune system changes, or bone marrow concerns when reviewing low levels. They will decide if this is a temporary change or something that needs monitoring."
+        },
+        {
+          "q": "Can stress or exercise change my test results?",
+          "a": "Yes, intense physical workouts and significant emotional stress can prompt your body to release more cells into circulation temporarily. Doctors take these lifestyle factors into account when interpreting your report."
+        }
+      ]
+    },
+    "platelets": {
+      "intro": "A platelet count measures tiny cell fragments in your blood that stick together to form clots and stop bleeding. It helps your healthcare team see how well your body manages bleeding and repairs tissue.",
+      "affects": "Recent viral fevers, heavy exercise, pregnancy, and common lifestyle factors can temporarily change your platelet levels.",
+      "faqs": [
+        {
+          "q": "What does it mean if my platelet count is low?",
+          "a": "When levels are lower than expected, your doctor will consider possibilities like recent viral infections, nutritional factors, or temporary bone marrow stress. They will usually check for other symptoms and may order a follow-up test."
+        },
+        {
+          "q": "What does a high platelet count mean?",
+          "a": "A higher reading often prompts a doctor to check for underlying inflammation, an ongoing infection, or tissue recovery. They will look at your overall health and other blood markers to determine the cause."
+        },
+        {
+          "q": "Why would my doctor ask me to repeat a platelet test?",
+          "a": "Platelet levels can change quickly, and platelets sometimes clump together inside the collection tube, leading to an artificially lower reading. A repeat sample helps your doctor confirm your true count."
+        }
+      ]
+    },
+    "hematocrit": {
+      "intro": "A hematocrit test, also known as a PCV test, measures the proportion of your blood made up of red blood cells. It shows how much space these oxygen-carrying cells take up compared to the liquid part of your blood.",
+      "affects": "Daily hydration levels, recent fluid loss, pregnancy, altitude, and temporary illness can all shift this result.",
+      "faqs": [
+        {
+          "q": "What does a low hematocrit result mean?",
+          "a": "When a result is low, a doctor will consider factors like nutritional intake, recent blood loss, or changes in how the body makes red blood cells. They will compare this with your symptoms and other blood markers to understand the full picture."
+        },
+        {
+          "q": "What does a high hematocrit result mean?",
+          "a": "A high result often prompts a doctor to check for dehydration, which concentrates red blood cells in the bloodstream. They may also evaluate lung function, heart health, or living at higher elevations."
+        },
+        {
+          "q": "Is hematocrit the same thing as hemoglobin?",
+          "a": "They are related but measure different things. Hemoglobin measures the amount of oxygen-carrying protein, while hematocrit measures the physical space red blood cells occupy in your blood."
+        }
+      ]
+    },
+    "rbc": {
+      "intro": "The RBC count test checks the total number of red blood cells carrying oxygen through your body. It gives doctors a general picture of your blood health and how well your tissues are supplied with oxygen.",
+      "affects": "Everyday factors such as your daily fluid intake, living at higher altitudes, recent illness, or smoking can influence your result.",
+      "faqs": [
+        {
+          "q": "What does a low RBC count mean?",
+          "a": "A lower count suggests that fewer red blood cells are circulating in your bloodstream. Your doctor will look at this alongside other blood markers to check for potential nutritional gaps or blood loss."
+        },
+        {
+          "q": "Why would my RBC count be high?",
+          "a": "A higher count means your body may be producing extra cells, which can happen if tissues need more oxygen or during dehydration. Your doctor will evaluate your fluid balance, lifestyle, and overall health to understand the cause."
+        },
+        {
+          "q": "Does an unusual RBC result confirm a medical condition?",
+          "a": "No, a single reading does not confirm any illness. Doctors evaluate your RBC count together with other routine blood tests and your personal medical history."
+        }
+      ]
+    },
+    "hba1c": {
+      "intro": "The HbA1c test measures the amount of sugar attached to your red blood cells over the past few months. It provides an overview of your general blood sugar balance rather than a single day's reading.",
+      "affects": "Conditions affecting red blood cells, such as certain anemias, recent blood loss, or pregnancy, can influence this result.",
+      "faqs": [
+        {
+          "q": "Do I need to fast before an HbA1c test?",
+          "a": "No, fasting is not needed for this test because food eaten on the day does not alter the long-term reading. You can usually have your blood drawn at any time."
+        },
+        {
+          "q": "Why does this result differ from my daily blood sugar reading?",
+          "a": "Daily finger-prick checks capture blood sugar at that exact moment, which shifts throughout the day. An HbA1c test looks across several months, so your doctor uses both to see the bigger picture."
+        },
+        {
+          "q": "What will a doctor consider if the HbA1c reading is elevated?",
+          "a": "Your doctor will evaluate your daily lifestyle, stress levels, and personal health history to understand what is driving the pattern. They may suggest additional checks or lifestyle adjustments before making any formal decisions."
+        }
+      ]
+    },
+    "fasting-glucose": {
+      "intro": "This test measures the amount of sugar circulating in your blood after a period without food or drink. It gives your healthcare provider a baseline view of how your body manages energy at rest.",
+      "affects": "Your reading can be affected by the length of your fast, poor sleep, emotional stress, recent illness, and the meals you ate the night before.",
+      "faqs": [
+        {
+          "q": "What does a high fasting blood sugar result mean?",
+          "a": "A higher reading shows that your body may be having trouble clearing sugar from the bloodstream while fasting. Your doctor will evaluate your general health, family history, and lifestyle before deciding if more testing is needed."
+        },
+        {
+          "q": "Why do I need to take this test early in the morning?",
+          "a": "Morning testing captures your baseline levels naturally after an overnight rest before food, daily activity, and work stress alter your blood chemistry. It provides the most consistent environment for your doctor to compare your results over time."
+        },
+        {
+          "q": "Can drinking plain water before the test ruin my results?",
+          "a": "Plain water does not contain carbohydrates or calories, so it will not alter your test reading. However, tea, coffee, and other morning drinks should be avoided because they can change how your body processes sugar."
+        }
+      ]
+    },
+    "insulin": {
+      "intro": "The fasting insulin test checks the amount of insulin in your bloodstream after an overnight fast. Insulin is a hormone made by the pancreas that helps your body manage energy from the food you eat.",
+      "affects": "Recent food intake, the duration of your fast, physical stress, acute illness, and sleep patterns can all affect your test results.",
+      "faqs": [
+        {
+          "q": "Why is fasting insulin tested alongside blood sugar?",
+          "a": "Blood sugar shows your current glucose level, while fasting insulin reveals how much effort your pancreas makes to maintain that balance. Your doctor reviews both results together to understand your overall metabolic health."
+        },
+        {
+          "q": "What will my doctor consider if my fasting insulin is high?",
+          "a": "A higher result often leads a doctor to evaluate whether your body's cells are responding effectively to insulin. They will assess this alongside your lifestyle, physical health, and related blood tests."
+        },
+        {
+          "q": "What does a lower fasting insulin result indicate?",
+          "a": "A lower level suggests that the pancreas is releasing smaller amounts of insulin into the bloodstream. Your doctor will look at your blood sugar readings and general symptoms to understand what this means for you."
+        }
+      ]
+    },
+    "c-peptide": {
+      "intro": "The C-peptide test measures how much natural insulin your pancreas is releasing into your blood. It helps doctors understand how well your body makes its own insulin.",
+      "affects": "Recent meals, kidney function, and temporary physical stress or illness can all influence your C-peptide levels.",
+      "faqs": [
+        {
+          "q": "Why is C-peptide tested instead of insulin?",
+          "a": "C-peptide stays in the blood longer than insulin and only comes from your own pancreas. This gives your doctor a clearer picture of your natural insulin output."
+        },
+        {
+          "q": "What does a low C-peptide level mean?",
+          "a": "A doctor will consider whether your pancreas is producing less insulin than usual. They will review this alongside your blood sugar results to understand how your body handles energy."
+        },
+        {
+          "q": "What does a high C-peptide level mean?",
+          "a": "A doctor will typically consider whether the body is producing extra insulin to keep blood sugar steady, often related to insulin resistance. They will look at your overall test profile to guide any next steps."
+        }
+      ]
+    },
+    "tsh": {
+      "intro": "The TSH test measures thyroid-stimulating hormone, a chemical messenger from your brain that tells your thyroid gland how much energy-regulating hormone to produce. Doctors use this test to understand how well your brain and thyroid are communicating with each other.",
+      "affects": "Your results can shift naturally based on the time of day, recent illness, stress, pregnancy, and certain dietary supplements.",
+      "faqs": [
+        {
+          "q": "What does a high TSH result mean?",
+          "a": "A higher result typically indicates your brain is sending stronger signals to prompt more thyroid activity. Your doctor will consider this alongside your daily symptoms and other thyroid markers to understand the full picture."
+        },
+        {
+          "q": "What does a low TSH result mean?",
+          "a": "A lower result suggests your brain is sending fewer signals, often because there is sufficient thyroid hormone circulating. Your doctor will review this pattern to evaluate how active the gland is."
+        },
+        {
+          "q": "Do I need treatment if my TSH is out of balance?",
+          "a": "An unusual result does not automatically mean you need medical treatment. Doctors often suggest a repeat test after a few weeks to see if the levels normalize on their own."
+        }
+      ]
+    },
+    "t3": {
+      "intro": "The Total T3 test measures the overall amount of triiodothyronine, an active thyroid hormone, circulating in your bloodstream. It reflects both the hormone bound to transport proteins and the unattached portion available to your body.",
+      "affects": "Results can vary based on factors such as pregnancy, changes in blood protein levels, acute illness, and recent nutritional shifts.",
+      "faqs": [
+        {
+          "q": "What does a high Total T3 level mean?",
+          "a": "When Total T3 is elevated, your doctor will consider whether your thyroid is producing excess hormone or if circulating protein levels have increased. They will look at this alongside other thyroid markers to understand your thyroid health."
+        },
+        {
+          "q": "What does a low Total T3 level mean?",
+          "a": "If your Total T3 is lower than expected, your doctor will evaluate possibilities such as sluggish thyroid activity, severe illness, or reduced carrier proteins. They will consider your general health and other lab markers before deciding on next steps."
+        },
+        {
+          "q": "Can I have a normal TSH with an abnormal Total T3?",
+          "a": "Yes, it is possible for these tests to show different patterns during early thyroid changes or when non-thyroid illnesses affect hormone conversion. Your doctor will review the complete thyroid panel to get a clear, accurate assessment."
+        }
+      ]
+    },
+    "t4": {
+      "intro": "The Total T4 test measures the entire amount of thyroxine hormone circulating in your bloodstream. This includes both the hormone stored on carrier proteins and the active portion available to your body.",
+      "affects": "Pregnancy, changes in blood protein levels, acute illness, and certain daily supplements can alter your Total T4 levels.",
+      "faqs": [
+        {
+          "q": "What is the difference between Total T4 and Free T4?",
+          "a": "Total T4 counts both bound and unbound thyroxine in your blood. Free T4 measures only the active, unbound hormone that enters your cells directly."
+        },
+        {
+          "q": "What does a high Total T4 result mean?",
+          "a": "When Total T4 is elevated, your doctor will consider whether your thyroid is producing too much hormone or if blood protein levels have shifted. They will review this alongside your symptoms and other thyroid panel results."
+        },
+        {
+          "q": "What does a low Total T4 result mean?",
+          "a": "A low result prompts your doctor to consider reduced thyroid gland activity or low levels of binding proteins. Your doctor will typically compare this reading with your TSH test to understand the full picture."
+        }
+      ]
+    },
+    "anti-tpo": {
+      "intro": "The anti-TPO test checks for proteins the immune system can produce against an enzyme in the thyroid gland. This helps show whether the immune system is reacting against thyroid tissue.",
+      "affects": "Recent illnesses, pregnancy, and other active immune conditions can influence these antibody levels.",
+      "faqs": [
+        {
+          "q": "What does a high thyroid antibody result mean?",
+          "a": "When levels are elevated, doctors consider whether an autoimmune response may be targeting the thyroid. A doctor will evaluate this alongside other thyroid hormone tests and current symptoms."
+        },
+        {
+          "q": "Can anti-TPO antibody levels go away?",
+          "a": "These antibodies often remain present over long periods, though their levels can fluctuate. Doctors usually focus on tracking overall thyroid function rather than trying to clear the antibodies."
+        },
+        {
+          "q": "Does a positive anti-TPO test mean treatment is necessary?",
+          "a": "A positive test shows immune activity, but it does not automatically mean medical treatment is needed. Your doctor will review your active thyroid hormone results to see if the gland is functioning properly."
+        }
+      ]
+    },
+    "alt": {
+      "intro": "The ALT or SGPT test measures an enzyme mainly found inside liver cells. When the liver experiences stress or irritation, this enzyme can spill into the bloodstream.",
+      "affects": "Recent intense physical exercise, alcohol consumption, temporary infections, and certain herbal supplements can influence this result.",
+      "faqs": [
+        {
+          "q": "What does a high ALT or SGPT result mean?",
+          "a": "A higher level shows that liver cells may be irritated or inflamed. Your doctor will consider your medical history, lifestyle factors, and other test results to understand what is happening."
+        },
+        {
+          "q": "Can short-term illness cause high ALT levels?",
+          "a": "Yes, common viral infections or brief illnesses can temporarily raise this enzyme. Healthcare providers often recommend repeating the test after some time to see if the levels settle."
+        },
+        {
+          "q": "Do I need to fast before an ALT test?",
+          "a": "Fasting is not always necessary for this test alone, but it is often ordered alongside other panels that require an empty stomach. Your lab or doctor will guide you on whether food should be avoided."
+        }
+      ]
+    },
+    "ast": {
+      "intro": "The AST, or SGOT, test measures an enzyme found primarily in your liver, heart, and muscles. When cells in these organs experience stress or irritation, this enzyme is released into your bloodstream.",
+      "affects": "Recent intense physical exercise, muscle trauma, alcohol consumption, and various herbal or dietary supplements can temporarily alter this result.",
+      "faqs": [
+        {
+          "q": "What does a high AST or SGOT result mean?",
+          "a": "A higher reading suggests possible strain or irritation in tissues like the liver, heart, or muscles. Your doctor will look at this alongside other blood markers and your medical history to understand the cause."
+        },
+        {
+          "q": "Can working out cause my AST levels to go up?",
+          "a": "Yes, strenuous workouts or heavy lifting can temporarily leak this enzyme from your muscles into the blood. Doctors often take recent exercise into account when reviewing your lab work."
+        },
+        {
+          "q": "Does this test only check the liver?",
+          "a": "No, this enzyme is present in several parts of the body, including your muscles, kidneys, and heart. Because it is not unique to the liver, doctors usually compare it with other enzymes to see where the change is coming from."
+        }
+      ]
+    },
+    "bilirubin": {
+      "intro": "Total bilirubin measures the amount of an orange-yellow pigment in your blood that forms during the normal breakdown of red blood cells. Your liver usually filters this substance and clears it, making the test a standard way to check liver and gallbladder health.",
+      "affects": "Levels can fluctuate based on prolonged fasting, dehydration, recent intense exercise, alcohol consumption, or temporary viral illnesses.",
+      "faqs": [
+        {
+          "q": "What does a high total bilirubin result mean?",
+          "a": "A higher reading suggests the liver may be clearing pigment more slowly, or that red blood cells are breaking down faster than usual. Your doctor will consider these factors alongside other liver panel markers to determine the context."
+        },
+        {
+          "q": "Does a high bilirubin level mean I have jaundice?",
+          "a": "Jaundice is the visible yellowing of the skin and eyes that happens when pigment builds up in tissues. A test can show an elevation before any visible color changes occur."
+        },
+        {
+          "q": "Can skipping meals affect my bilirubin test result?",
+          "a": "Yes, going without food for an extended period or being dehydrated can temporarily raise this marker. Your doctor will often ask about your fasting time to properly interpret your report."
+        }
+      ]
+    },
+    "albumin": {
+      "intro": "Albumin is the most common protein found in your blood, produced primarily by your liver. This test checks how well your body makes proteins and helps show your overall nutritional and organ health.",
+      "affects": "Hydration levels, daily protein intake, pregnancy, and recent illness or infection can influence this result.",
+      "faqs": [
+        {
+          "q": "What does a low albumin result mean?",
+          "a": "A low level usually prompts a doctor to evaluate liver function, kidney health, or daily nutrition. They will interpret this result alongside other blood tests and physical symptoms."
+        },
+        {
+          "q": "What does a high albumin result mean?",
+          "a": "High levels are uncommon and typically lead a doctor to check for dehydration. When the body loses fluids, the relative concentration of protein in the blood can appear higher."
+        },
+        {
+          "q": "Do I need to fast before an albumin test?",
+          "a": "Fasting is usually not required for an albumin test by itself. However, fasting may be necessary if your doctor ordered other tests at the same time."
+        }
+      ]
+    },
+    "creatinine": {
+      "intro": "A creatinine test measures the concentration of creatinine, a normal waste product created by muscle movement, found in the blood or urine. Healthcare providers use this assessment to understand how well the kidneys are filtering waste from the body.",
+      "affects": "Creatinine levels can vary based on individual muscle mass, hydration status, intense exercise, and dietary protein intake.",
+      "faqs": [
+        {
+          "q": "Why is a creatinine test ordered?",
+          "a": "The test is typically part of routine wellness panels or is used to help monitor general kidney function over time."
+        },
+        {
+          "q": "Can daily habits change creatinine readings?",
+          "a": "Yes, factors like dehydration, eating large amounts of meat, or engaging in strenuous physical activity before the test can temporarily shift the result."
+        },
+        {
+          "q": "How is a creatinine test performed?",
+          "a": "The evaluation is usually carried out using a standard blood draw from a vein, though it can also be measured through a timed urine collection."
+        }
+      ]
+    },
+    "urea": {
+      "intro": "This test measures the amount of urea in the blood, which is a natural waste product formed when the body digests protein. The kidneys filter this waste out through urine, making this test a helpful way to observe how well they are clearing waste.",
+      "affects": "Urea levels can change based on daily fluid intake, the amount of protein in recent meals, and temporary physical stress or illness.",
+      "faqs": [
+        {
+          "q": "What causes blood urea to be higher than expected?",
+          "a": "Your doctor will consider factors such as dehydration, a high-protein diet, or changes in how the kidneys clear waste. They typically review this result alongside other kidney markers to understand the overall picture."
+        },
+        {
+          "q": "Can drinking less water affect my blood urea result?",
+          "a": "Yes, being low on fluids can concentrate waste products in the bloodstream. Doctors often consider your hydration status when interpreting this test."
+        },
+        {
+          "q": "What is the difference between blood urea and BUN?",
+          "a": "Blood urea measures the entire waste compound, whereas BUN measures only the nitrogen part of that compound. Both tests provide doctors with similar insights into kidney function and protein metabolism."
+        }
+      ]
+    },
+    "uric-acid": {
+      "intro": "Uric acid is a natural waste product created when the body breaks down substances called purines, which are found in cells and everyday foods. It travels through the bloodstream to the kidneys, where it is filtered out and leaves the body during urination.",
+      "affects": "Blood levels can be influenced by daily diet, hydration status, alcohol intake, and how efficiently the kidneys filter waste.",
+      "faqs": [
+        {
+          "q": "Why is a uric acid test performed?",
+          "a": "A healthcare provider typically requests this test to observe how the body produces and clears this natural byproduct."
+        },
+        {
+          "q": "Which foods contain higher amounts of purines?",
+          "a": "Items such as red meat, organ meats, certain seafood, and beverages containing alcohol or sweetened syrups naturally contain higher amounts of purines."
+        },
+        {
+          "q": "Can daily habits alter uric acid levels?",
+          "a": "Routine variations in fluid intake, physical exertion, and recent meals can cause day-to-day shifts in measured levels."
+        }
+      ]
+    },
+    "egfr": {
+      "intro": "The eGFR test estimates how efficiently your kidneys filter waste from your bloodstream. It is calculated from a routine blood test using your age, sex, and natural waste levels.",
+      "affects": "Your result can be influenced by hydration levels, heavy physical exercise, high intake of cooked meat, or temporary infection.",
+      "faqs": [
+        {
+          "q": "What does a lower eGFR result mean?",
+          "a": "A lower result suggests the kidneys might be clearing waste more slowly. Your doctor will consider whether this reflects temporary dehydration or changes in overall kidney function."
+        },
+        {
+          "q": "Can an eGFR result fluctuate over time?",
+          "a": "Yes, this value can naturally rise and fall depending on daily fluid intake and muscle activity. Doctors usually monitor patterns over time rather than relying on an isolated test."
+        },
+        {
+          "q": "What will my doctor consider if my result is abnormal?",
+          "a": "Your doctor will evaluate your overall physical health, blood pressure, and urine tests. They will discuss whether follow-up testing or lifestyle adjustments are helpful for you."
+        }
+      ]
+    },
+    "total-cholesterol": {
+      "intro": "A total cholesterol test measures the overall amount of cholesterol and related fats circulating in your blood. It provides your doctor with a broad overview of your blood lipids alongside other specific markers.",
+      "affects": "Recent meals, acute illness, physical stress, pregnancy, and family background can all influence your total cholesterol reading on a given day.",
+      "faqs": [
+        {
+          "q": "What will my doctor consider if my total cholesterol is high?",
+          "a": "Your doctor will evaluate this reading alongside other lipid components, family medical history, and overall lifestyle rather than looking at it in isolation. This comprehensive review helps determine whether further testing or regular monitoring is useful."
+        },
+        {
+          "q": "Do I need to fast before a total cholesterol test?",
+          "a": "Many laboratories in India request an overnight fast before drawing blood for a lipid profile. Your ordering physician or the testing center will confirm whether you need to avoid food before your appointment."
+        },
+        {
+          "q": "Can a single test result confirm a long-term cholesterol issue?",
+          "a": "A single result does not provide a definitive long-term picture because blood fat levels can vary over short periods. Doctors typically review a full lipid profile and may suggest repeat testing over time."
+        }
+      ]
+    },
+    "ldl": {
+      "intro": "This test measures low-density lipoprotein, often called bad cholesterol, which carries fat particles through your bloodstream. Excess amounts can accumulate along the inner walls of blood vessels over time, making it a key marker for blood vessel health.",
+      "affects": "Recent dietary habits, family history, acute illnesses, exercise patterns, and fasting status can all influence this result.",
+      "faqs": [
+        {
+          "q": "Why is LDL called bad cholesterol?",
+          "a": "It gets this nickname because excess particles can gradually build up along blood vessel linings. Your doctor tracks this pattern to understand your overall blood circulation and heart health."
+        },
+        {
+          "q": "Do I need to fast before taking an LDL test?",
+          "a": "Fasting requirements depend on the specific panel your healthcare provider requests. Many clinics recommend an overnight fast to prevent food intake from altering your blood fat measurements."
+        },
+        {
+          "q": "What will my doctor consider if my LDL levels are high?",
+          "a": "Your doctor will evaluate your family medical history, lifestyle factors, and other blood markers rather than looking at this single test alone. They will use this full picture to recommend appropriate dietary adjustments or follow-up checks."
+        }
+      ]
+    },
+    "hdl": {
+      "intro": "An HDL test measures the amount of high-density lipoprotein cholesterol circulating in the blood. This type of cholesterol carries fats away from the arteries and returns them to the liver.",
+      "affects": "Physical activity levels, dietary patterns, smoking, genetics, and recent acute infections can all influence this result.",
+      "faqs": [
+        {
+          "q": "What does a lower HDL result mean?",
+          "a": "A lower reading is something your doctor will evaluate alongside your other lipid values and everyday habits. They will consider whether factors like movement, nutrition, or family history are contributing."
+        },
+        {
+          "q": "Can HDL cholesterol be too high?",
+          "a": "Doctors generally view higher HDL favorably, but unusually elevated levels will still be reviewed in context. Your doctor will assess your complete profile to ensure balanced metabolic health."
+        },
+        {
+          "q": "Do I need to fast before an HDL test?",
+          "a": "HDL is often checked as part of a full lipid panel, which typically involves an overnight fast. Your doctor or testing lab will confirm the exact instructions for your blood draw."
+        }
+      ]
+    },
+    "triglycerides": {
+      "intro": "A triglyceride test measures the amount of a common type of fat present in your bloodstream. Your body creates these fats from unused calories to store energy between meals.",
+      "affects": "Triglyceride levels can fluctuate based on recent meals, fasting duration, alcohol intake, physical activity, and temporary illness.",
+      "faqs": [
+        {
+          "q": "Why is fasting usually required for a triglyceride test?",
+          "a": "Eating food causes fat levels in the blood to rise temporarily. Fasting helps your doctor evaluate your baseline levels without interference from a recent meal."
+        },
+        {
+          "q": "What will my doctor consider if my triglycerides are high?",
+          "a": "Your doctor will review your overall diet, lifestyle patterns, family history, and other cholesterol markers. They may also look for related metabolic conditions or repeat the test to confirm the trend."
+        },
+        {
+          "q": "What happens if triglyceride levels are low?",
+          "a": "Low levels are less common and typically prompt your doctor to evaluate your general nutrition, dietary fat intake, and overall metabolic health."
+        }
+      ]
+    },
+    "vitamin-d": {
+      "intro": "This test measures the main storage form of vitamin D circulating in your bloodstream. It helps your doctor see how well your body absorbs and maintains this nutrient from sunlight and food.",
+      "affects": "Sunlight exposure, skin tone, seasonal changes, diet, and recent supplement use can all influence your test result.",
+      "faqs": [
+        {
+          "q": "What does it mean if my vitamin D level is low?",
+          "a": "A lower result suggests limited sun exposure or low intake through food and supplements. Your doctor will consider these results alongside your daily habits and bone health to decide if any lifestyle adjustments are helpful."
+        },
+        {
+          "q": "Can vitamin D levels be higher than expected?",
+          "a": "Higher levels can occur, most commonly when a person takes concentrated supplements over a long period. Your doctor will review your daily intake to ensure your levels stay within a safe balance."
+        },
+        {
+          "q": "Do I need to fast before taking a vitamin D test?",
+          "a": "Fasting is usually not required for a vitamin D test on its own. However, your doctor or laboratory may ask you to fast if other blood tests are being drawn at the same time."
+        }
+      ]
+    },
+    "vitamin-b12": {
+      "intro": "Vitamin B12 is an essential nutrient that supports nerve function, red blood cell development, and cellular energy processes. A vitamin B12 blood test measures the circulating amount of this nutrient to help healthcare providers evaluate overall nutritional status.",
+      "affects": "Daily dietary choices, digestive absorption efficiency, and the presence of underlying metabolic conditions can all influence test results.",
+      "faqs": [
+        {
+          "q": "What is the primary role of vitamin B12 in the body?",
+          "a": "Vitamin B12 helps maintain healthy nerve pathways, assists in the production of genetic material inside cells, and supports normal red blood cell formation."
+        },
+        {
+          "q": "How does the body obtain vitamin B12?",
+          "a": "Because the human body does not produce this nutrient naturally, it is absorbed through the digestive tract from foods like dairy, meat, eggs, and fortified products."
+        },
+        {
+          "q": "Why do healthcare providers order a vitamin B12 test?",
+          "a": "Clinicians typically evaluate these levels to investigate persistent fatigue, assess dietary intake, or check how effectively the digestive system absorbs vital nutrients."
+        }
+      ]
+    },
+    "ferritin": {
+      "intro": "A ferritin test measures a protein in your blood that stores iron inside your cells. It helps your doctor understand how much iron reserve your body has saved for future needs.",
+      "affects": "Recent infections, ongoing inflammation, liver conditions, and dietary changes can shift this result.",
+      "faqs": [
+        {
+          "q": "What does a low ferritin level mean?",
+          "a": "A low result suggests your body's iron reserves may be depleted. Your doctor will review this alongside other blood tests to understand the underlying cause."
+        },
+        {
+          "q": "Why would my ferritin result be high?",
+          "a": "Ferritin can rise when the body holds extra iron, but it also increases during periods of inflammation, infection, or liver stress. Your doctor will look at your overall health to interpret an elevated result."
+        },
+        {
+          "q": "How is ferritin different from a regular iron test?",
+          "a": "A standard iron test checks the iron currently traveling through your bloodstream. Ferritin shows the total reserve of iron stored away in your body."
+        }
+      ]
+    },
+    "esr": {
+      "intro": "An erythrocyte sedimentation rate test measures how quickly red blood cells settle at the bottom of a test tube over time. The findings serve as a general indicator of inflammation and help guide further discussions with a healthcare provider.",
+      "affects": "Everyday factors such as age, pregnancy, common infections, and underlying inflammatory processes can all alter the speed at which blood cells settle.",
+      "faqs": [
+        {
+          "q": "What does a faster settling rate suggest?",
+          "a": "A faster rate typically points to the presence of inflammation somewhere in the body, although it does not reveal the exact cause on its own."
+        },
+        {
+          "q": "Can this test confirm a specific condition?",
+          "a": "The test is non-specific, meaning it highlights general immune activity rather than identifying a single medical condition."
+        },
+        {
+          "q": "How do clinicians interpret these results?",
+          "a": "Healthcare providers review the results alongside reported symptoms, physical examination findings, and other laboratory work to form a complete picture of overall health."
+        }
+      ],
+      "paramSlug": "esr"
+    },
+    "crp": {
+      "intro": "A C-reactive protein test measures a specific protein produced by the liver that increases in response to inflammation in the body. Healthcare providers often request this simple blood test to evaluate overall immune activity or to follow the course of a healing process.",
+      "affects": "Recent viral or bacterial infections, physical trauma, intense exercise, and ongoing autoimmune conditions can all cause these levels to rise and fluctuate.",
+      "faqs": [
+        {
+          "q": "What does an elevated result generally indicate?",
+          "a": "A higher result typically suggests the presence of inflammation somewhere in the body, though the test itself does not pinpoint the exact location or specific cause."
+        },
+        {
+          "q": "Is fasting required before having the blood drawn?",
+          "a": "Fasting is usually not required for this test alone, though a doctor might advise it if other routine blood tests are being drawn during the same visit."
+        },
+        {
+          "q": "How should an individual review their report?",
+          "a": "A healthcare provider should evaluate the findings alongside personal symptoms, physical examinations, and other diagnostic tests to understand the complete clinical picture."
+        }
+      ],
+      "paramSlug": "crp"
+    },
+    "calcium": {
+      "intro": "A calcium blood test measures the amount of this essential mineral circulating in the bloodstream. Calcium plays an active role in maintaining bone health, muscle movement, and communication between nerve cells.",
+      "affects": "Blood calcium measurements can be influenced by hydration status, blood protein levels, kidney function, and the health of the parathyroid glands.",
+      "faqs": [
+        {
+          "q": "Why is blood calcium checked rather than bone calcium?",
+          "a": "A blood test reflects the mineral circulating throughout the body for daily functions, whereas specialized imaging scans evaluate the calcium stored structurally within the bones."
+        },
+        {
+          "q": "What is the difference between total and ionized calcium?",
+          "a": "Total calcium accounts for both the mineral attached to proteins in the blood and the unattached portion, while ionized calcium measures only the free, unbound form."
+        },
+        {
+          "q": "What happens if an unexpected result appears on a report?",
+          "a": "A healthcare provider typically reviews the finding in the context of other routine laboratory tests, overall wellness, and fluid balance to determine whether further evaluation is needed."
+        }
+      ],
+      "paramSlug": "calcium"
+    },
+    "serum-iron": {
+      "intro": "A serum iron test measures the amount of iron circulating through the bloodstream at the time of the blood draw. Healthcare providers often review this marker alongside other iron tests to evaluate how the body manages this essential mineral.",
+      "affects": "Recent meals, the time of day, and temporary bodily stress or inflammation can significantly shift circulating iron levels.",
+      "faqs": [
+        {
+          "q": "Why is a serum iron test rarely used on its own?",
+          "a": "Because circulating iron levels fluctuate naturally throughout the day, clinicians typically evaluate this test alongside measures of stored iron and transport capacity to see the complete picture."
+        },
+        {
+          "q": "Why are blood samples often taken in the morning?",
+          "a": "Iron levels follow a natural daily rhythm and generally peak in the morning hours, making early testing a common way to maintain consistency across repeat checks."
+        },
+        {
+          "q": "What happens after an unusual result is identified?",
+          "a": "A healthcare professional will typically review recent diet, overall health history, and companion blood tests before deciding whether additional testing or monitoring is appropriate."
+        }
+      ],
+      "paramSlug": "serum-iron"
+    },
+    "potassium": {
+      "intro": "A potassium blood test measures the amount of potassium, an essential mineral and electrolyte, circulating in the bloodstream. Healthcare professionals look at this marker to monitor how the body balances fluids and supports normal nerve and muscle activity.",
+      "affects": "Potassium levels can shift based on overall hydration, kidney function, dietary patterns, and how the blood sample was collected or handled.",
+      "faqs": [
+        {
+          "q": "What role does potassium play in the body?",
+          "a": "Potassium helps carry electrical signals that allow muscles to contract, supports a steady heart rhythm, and assists in keeping fluid levels balanced inside cells."
+        },
+        {
+          "q": "Can the blood collection process change the result?",
+          "a": "A temporary change can happen if red blood cells break open during or after a blood draw, which can release extra potassium into the fluid portion of the sample before it reaches the lab."
+        },
+        {
+          "q": "What happens after potassium results are ready?",
+          "a": "A clinician reviews the findings in the context of other routine tests, overall wellness, and personal history to determine if repeat testing or routine monitoring is appropriate."
+        }
+      ],
+      "paramSlug": "potassium"
+    },
+    "tibc": {
+      "intro": "A total iron-binding capacity test checks how well proteins in the blood can attach to and transport iron throughout the body. In India, clinicians frequently order this assessment as part of an iron profile to evaluate overall nutritional status and iron regulation.",
+      "affects": "Results can vary depending on dietary habits, protein nutrition, pregnancy, natural blood changes, and conditions that affect liver function or long-term inflammation.",
+      "faqs": [
+        {
+          "q": "Why is TIBC rarely evaluated on its own?",
+          "a": "TIBC offers an indirect look at iron carrying capacity, so doctors review it alongside markers like serum iron and ferritin to obtain a complete view of iron storage and transport."
+        },
+        {
+          "q": "Is fasting required before having a TIBC blood draw?",
+          "a": "Diagnostic laboratories often advise an overnight fast or an early morning sample, as recent meals and natural daily cycles can temporarily alter iron availability in the bloodstream."
+        },
+        {
+          "q": "What happens after the TIBC report arrives?",
+          "a": "A healthcare provider reviews the findings in the context of daily diet, physical wellbeing, and related lab panels to determine whether additional testing or routine monitoring is appropriate."
+        }
+      ],
+      "paramSlug": "tibc"
+    },
+    "sodium": {
+      "intro": "A sodium blood test measures the amount of sodium, an important electrolyte, circulating in the bloodstream. This test helps healthcare professionals understand fluid balance and check overall organ function.",
+      "affects": "Sodium levels can be influenced by daily fluid intake, overall hydration, sweating, kidney function, and changes in hormone balance.",
+      "faqs": [
+        {
+          "q": "What role does sodium play in the body?",
+          "a": "Sodium helps maintain the proper balance of fluids inside and outside cells while supporting normal nerve signaling and muscle contractions."
+        },
+        {
+          "q": "Why is a sodium test typically ordered?",
+          "a": "Healthcare providers often request this test during routine wellness exams or to evaluate symptoms related to dehydration, fluid retention, or confusion."
+        },
+        {
+          "q": "What does an unexpected sodium result mean?",
+          "a": "A result outside the standard reference pattern suggests an imbalance in body water or mineral levels, prompting a clinician to review symptoms and determine the cause."
+        }
+      ],
+      "paramSlug": "sodium"
+    },
+    "folate": {
+      "intro": "A folate test measures the amount of an essential B vitamin present in the bloodstream. Healthcare providers often review this marker alongside other nutritional indicators to gain insight into general wellness and red blood cell health.",
+      "affects": "Recent dietary choices, alcohol consumption, digestive variations, and individual absorption patterns can all influence the amount of folate detected in the blood.",
+      "faqs": [
+        {
+          "q": "Why is a folate test commonly requested?",
+          "a": "A clinician may request this test to evaluate overall nutritional status or to help explore underlying factors when changes are seen on a routine blood count."
+        },
+        {
+          "q": "Does eating before the blood draw change the result?",
+          "a": "Recent meals can temporarily alter circulating vitamin levels, which is why fasting is sometimes requested prior to the appointment."
+        },
+        {
+          "q": "Why are other nutrients often checked alongside folate?",
+          "a": "Folate works closely with other essential vitamins in the body, so reviewing them together helps provide a more complete assessment of nutritional balance."
+        }
+      ],
+      "paramSlug": "folate"
+    }
+  },
+  "conditions": {
+    "diabetes-tests": {
+      "intro": "These tests work together to show how your body manages sugar and how your pancreas produces insulin. While glucose and HbA1c track your current and recent blood sugar patterns, insulin and C-peptide show how hard your body is working to keep those levels stable. Reviewing them as a group helps your doctor understand the root cause of any blood sugar changes.",
+      "faqs": [
+        {
+          "q": "Why are insulin and C-peptide tested alongside blood sugar?",
+          "a": "Blood sugar tests show the amount of glucose circulating in your body, while insulin and C-peptide show your body's natural response to that sugar. Looking at both helps your doctor see whether your pancreas makes enough insulin or if your cells are having trouble using it."
+        },
+        {
+          "q": "What is the difference between fasting glucose and HbA1c?",
+          "a": "Fasting glucose gives a snapshot of your blood sugar at the exact moment of the test after not eating. In contrast, HbA1c reflects your average blood sugar trends over recent months."
+        },
+        {
+          "q": "Why is C-peptide useful if insulin is already measured?",
+          "a": "C-peptide is created at the same time as natural insulin and stays in the bloodstream longer, making it easier to measure accurately. It gives your doctor a dependable measure of how much insulin your pancreas is producing on its own."
+        },
+        {
+          "q": "Do I need to prepare before taking this group of tests?",
+          "a": "Yes, fasting tests require you to avoid food and drink except plain water for several hours beforehand. Your doctor or diagnostic lab will give you clear instructions on how to prepare for your blood draw."
+        }
+      ]
+    },
+    "thyroid-tests": {
+      "intro": "Your thyroid gland works closely with your brain to balance your body's energy and daily rhythm. Tests for TSH, T3, T4, and Anti-TPO antibodies look at both the signals sent to your thyroid and the hormones it releases. Checking them as a group helps your doctor see the full picture of your thyroid function and immune activity.",
+      "faqs": [
+        {
+          "q": "Why are TSH, T3, and T4 tested together?",
+          "a": "TSH is the messenger hormone from your brain, while T3 and T4 are the active hormones produced by your thyroid. Checking them together shows how well your brain and thyroid communicate with each other."
+        },
+        {
+          "q": "What is the purpose of an Anti-TPO test?",
+          "a": "The Anti-TPO test checks for proteins produced by your own immune system. It helps your doctor see if your immune system is interacting with your thyroid tissue."
+        },
+        {
+          "q": "Do I need to fast before a thyroid blood test?",
+          "a": "Fasting rules can vary depending on your lab and whether other tests are ordered at the same time. Check with your testing center or doctor for their specific morning instructions."
+        },
+        {
+          "q": "Why is a thyroid profile preferred over a single test?",
+          "a": "A single marker only shows one part of your body's hormonal response. A full panel gives your doctor the context needed to understand where any imbalance might be coming from."
+        }
+      ]
+    },
+    "liver-tests": {
+      "intro": "A liver function panel checks enzymes, proteins, and waste products to build an overall picture of liver wellness. Tests like ALT, AST, bilirubin, and albumin work together to show how the organ handles daily processing and clearance. Healthcare providers review these markers as a group because a pattern offers far more context than any single marker alone.",
+      "faqs": [
+        {
+          "q": "Why are ALT, AST, bilirubin, and albumin tested together?",
+          "a": "The liver handles multiple jobs, including building proteins, processing nutrients, and filtering waste. Testing enzymes and proteins in one blood draw helps your doctor see the balance between liver activity and its working capacity."
+        },
+        {
+          "q": "What is the difference between liver enzymes and proteins on this report?",
+          "a": "Enzymes like ALT and AST are primarily involved in the daily work of liver cells. Proteins like albumin and clearance markers like bilirubin show how well the organ is producing vital substances and removing waste."
+        },
+        {
+          "q": "Can daily habits affect my liver function test results?",
+          "a": "Yes, factors such as hydration, regular diet, exercise, and general health changes can naturally influence these markers. Your doctor evaluates your report alongside your overall medical history rather than reading the results by themselves."
+        },
+        {
+          "q": "Does a shift in liver markers mean serious trouble?",
+          "a": "Not necessarily, as temporary changes can occur for mild, short-term reasons. Doctors look at the entire combination of results and may suggest simple repeat testing to confirm the trend."
+        }
+      ]
+    },
+    "kidney-tests": {
+      "intro": "A kidney function test panel checks how well your kidneys filter natural waste from your blood. Tests like creatinine, urea, uric acid, and eGFR work together to provide a complete picture of kidney performance. Doctors order them as a set because looking at several markers together is more informative than any single result alone.",
+      "faqs": [
+        {
+          "q": "Why does my doctor test creatinine, urea, and eGFR together?",
+          "a": "Each marker reflects a different aspect of how your kidneys clean your blood and balance fluids. Looking at them together helps your doctor see the full picture rather than relying on one isolated signal."
+        },
+        {
+          "q": "What can cause kidney function test results to fluctuate?",
+          "a": "Everyday factors such as your hydration level, diet, physical activity, and temporary illness can cause these levels to shift. Your doctor will interpret these changes in the context of your overall wellbeing."
+        },
+        {
+          "q": "Does an unusual kidney test result mean permanent kidney damage?",
+          "a": "Not necessarily, as short-term changes often occur from simple dehydration, strenuous exercise, or minor infections. A doctor typically rechecks the blood sample over time before reaching any conclusions."
+        },
+        {
+          "q": "Do I need to prepare or fast before a kidney function test?",
+          "a": "Some laboratories suggest fasting or avoiding heavy meat meals before the blood draw, while others do not require special preparation. Your clinic or testing center will let you know the right steps to follow."
+        }
+      ]
+    },
+    "heart-health-tests": {
+      "intro": "A lipid panel measures different types of fats circulating in your bloodstream. Doctors evaluate total cholesterol, LDL, HDL, and triglycerides together because they give a combined picture of your cardiovascular health. Reviewing these markers side by side helps your healthcare provider understand how your body carries, uses, and stores fats.",
+      "faqs": [
+        {
+          "q": "Why are all these cholesterol tests ordered together?",
+          "a": "Different blood fats carry out distinct roles, from supplying energy to clearing excess buildup. Looking at them as a single group gives your doctor a complete view of how fats circulate in your body."
+        },
+        {
+          "q": "What is the difference between LDL and HDL cholesterol?",
+          "a": "LDL delivers cholesterol to your tissues, while HDL helps collect excess cholesterol and carry it back to your liver. Evaluating both helps show how well your body balances this process."
+        },
+        {
+          "q": "What do triglycerides show compared to cholesterol?",
+          "a": "Triglycerides measure stored energy from food that circulates in your blood, while cholesterol is used to build cells and hormones. Tracking both helps your doctor assess overall metabolic and heart wellness."
+        },
+        {
+          "q": "Do you need to fast before a lipid profile test?",
+          "a": "Recent meals can temporarily change fat levels in your blood, especially triglycerides. Your doctor or testing lab will let you know if fasting is needed before your blood draw."
+        }
+      ]
+    },
+    "anaemia-tests": {
+      "intro": "An anaemia test panel looks at the quality of your red blood cells alongside the key nutrients needed to produce them. It evaluates your oxygen-carrying capacity, current iron circulation, long-term iron storage, and essential vitamin levels together. Looking at these markers as a group helps your doctor understand the underlying pattern behind low energy or unusual blood counts.",
+      "faqs": [
+        {
+          "q": "Why does my doctor test iron and vitamins instead of just haemoglobin?",
+          "a": "Haemoglobin shows whether your blood cells are low, but it cannot tell why on its own. Checking iron stores, vitamin B12, and folate together helps your doctor see which specific nutrient deficiency might be driving the change."
+        },
+        {
+          "q": "What is the difference between serum iron and ferritin in my report?",
+          "a": "Serum iron shows the amount of iron currently moving through your bloodstream. Ferritin indicates how much iron your body has tucked away in reserve for the future."
+        },
+        {
+          "q": "Why is total iron binding capacity tested alongside iron?",
+          "a": "Total iron-binding capacity measures how much protein space is available in your blood to carry iron. Comparing this with your actual iron level helps your doctor evaluate how efficiently your body transports iron."
+        },
+        {
+          "q": "Why are vitamin B12 and folate included in an anaemia blood test?",
+          "a": "Your body requires adequate vitamin B12 and folate to build mature, properly shaped red blood cells. A shortfall in either vitamin can disrupt cell production even when your body has sufficient iron."
+        }
+      ]
+    },
+    "vitamin-deficiency-tests": {
+      "intro": "These tests look at essential vitamins and minerals that support your energy, blood formation, and bone health. Doctors often check vitamin B12, vitamin D, folate, and iron together because their roles in the body closely connect. Reviewing them as a group gives your healthcare team a complete picture of your nutritional foundation.",
+      "faqs": [
+        {
+          "q": "Why are vitamin B12, vitamin D, and iron tested together?",
+          "a": "Low energy, weakness, or body ache can be linked to any of these nutrients. Testing them as a panel helps your doctor spot the underlying gap without multiple separate blood draws."
+        },
+        {
+          "q": "What do vitamin deficiency blood test results show?",
+          "a": "They indicate whether your body has adequate stores of essential nutrients from your diet and sunlight. Your doctor reviews these results together to guide appropriate nutrition or lifestyle steps."
+        },
+        {
+          "q": "Do I need to fast for a vitamin blood test panel?",
+          "a": "Certain tests in this group, particularly iron profiles, usually require fasting overnight. Your lab or doctor will confirm whether you can eat before your sample collection."
+        },
+        {
+          "q": "What should I do after receiving my vitamin report?",
+          "a": "Share the full report with your doctor so they can interpret the markers in context. Avoid starting supplements on your own until you discuss the findings together."
+        }
+      ]
+    },
+    "pregnancy-tests": {
+      "intro": "During pregnancy, your body works harder to support your health and your baby's growth. This group of tests checks your red blood cells, iron stores, essential nutrients, and thyroid hormone together. Doctors review them as a panel to understand your overall nutrition, energy balance, and how well your body is adapting to pregnancy.",
+      "faqs": [
+        {
+          "q": "Why does my doctor order all these pregnancy blood tests together?",
+          "a": "Pregnancy affects your whole body at once, especially your blood volume, nutrient stores, and metabolism. Checking these markers together gives your doctor a complete picture of your health rather than just a single snapshot."
+        },
+        {
+          "q": "What do haemoglobin and ferritin tests show during pregnancy?",
+          "a": "Haemoglobin shows how much oxygen your blood can carry, while ferritin measures your backup iron reserves. Looking at both helps your doctor see if your body has enough iron to support you and your growing baby."
+        },
+        {
+          "q": "Why are folate and calcium checked in pregnancy blood tests?",
+          "a": "Folate supports early cell division and healthy tissue formation, while calcium is essential for developing strong bones and teeth. Testing both helps your healthcare team see if your daily nutrition is meeting the demands of pregnancy."
+        },
+        {
+          "q": "Why is a TSH test included in routine pregnancy checkups?",
+          "a": "TSH measures how your thyroid gland is working, which controls your metabolism and helps guide your baby's nervous system development. Monitoring this hormone helps ensure your thyroid stays balanced as your pregnancy progresses."
+        }
+      ]
+    },
+    "annual-health-checkup": {
+      "intro": "A full body checkup looks at several vital organs and systems at the same time to create an overall picture of your health. Together, tests for your blood counts, sugar, cholesterol, liver, kidneys, thyroid, and key vitamins show how your body functions day to day. Doctors order these tests as a panel to spot general patterns and guide routine wellness discussions.",
+      "faqs": [
+        {
+          "q": "Why are so many blood tests ordered together in a full body checkup?",
+          "a": "Testing multiple systems at once helps your doctor see how your organs interact rather than viewing one test in isolation. This broader view makes it easier to track general wellness and support preventive care."
+        },
+        {
+          "q": "What is the difference between fasting glucose and HbA1c in my report?",
+          "a": "Fasting glucose shows the amount of sugar in your blood at the exact moment of your blood draw. An HbA1c test reflects your average blood sugar balance over recent months."
+        },
+        {
+          "q": "Why do Indian health checkup packages check vitamin D and vitamin B12?",
+          "a": "These vitamins support bone strength, nerve function, and everyday energy levels. Routine screening helps your doctor evaluate whether your daily diet and sun exposure meet your body's needs."
+        },
+        {
+          "q": "What should I do once I receive my full body checkup results?",
+          "a": "Review the full report with your doctor so they can explain the findings alongside your personal medical history and lifestyle. Avoid interpreting individual markers or changing your daily routine without clinical guidance."
+        }
+      ]
+    },
+    "electrolyte-tests": {
+      "intro": "An electrolyte panel measures essential minerals in your blood that help manage fluid balance, nerve signaling, and muscle contractions. In Indian diagnostic centers, these tests are frequently evaluated during health screenings or when monitoring kidney function and hydration status. Reviewing these markers together provides a comprehensive picture of metabolic harmony.",
+      "faqs": [
+        {
+          "q": "What does an electrolyte test evaluate?",
+          "a": "An electrolyte panel checks the concentrations of vital charged minerals in your blood, including sodium, potassium, and chloride. These minerals help maintain appropriate water distribution across body tissues and support steady heart rhythms."
+        },
+        {
+          "q": "Why is an electrolyte panel commonly ordered?",
+          "a": "Doctors frequently advise an electrolyte test during episodes of severe dehydration, prolonged vomiting, weakness, or muscle twitches. It is also routinely requested alongside kidney health panels, during hospital admissions, or while monitoring blood pressure therapies."
+        },
+        {
+          "q": "Do I need to fast before an electrolyte test?",
+          "a": "A standalone electrolyte test generally does not require overnight fasting. However, if your doctor has scheduled it alongside fasting blood sugar or a renal function panel, fasting may be necessary as directed by the laboratory."
+        },
+        {
+          "q": "Can weather or illness change electrolyte readings?",
+          "a": "Yes, heavy sweating during intense summer heat, gastrointestinal infections, or low fluid intake can temporarily alter mineral concentrations in the bloodstream. Healthcare providers review these results in the context of your symptoms and hydration levels."
+        }
+      ],
+      "title": "Electrolyte Blood Tests",
+      "members": [
+        "sodium",
+        "potassium",
+        "calcium"
+      ],
+      "hubs": [
+        "potassium-rich-foods",
+        "calcium-rich-foods",
+        "magnesium-rich-foods"
+      ],
+      "extraParamLinks": [
+        {
+          "label": "Chloride",
+          "paramSlug": "chloride"
+        },
+        {
+          "label": "Bicarbonate",
+          "paramSlug": "bicarbonate"
+        },
+        {
+          "label": "Magnesium",
+          "paramSlug": "magnesium"
+        },
+        {
+          "label": "Phosphorus",
+          "paramSlug": "phosphorus"
+        }
+      ]
+    },
+    "fatty-liver-tests": {
+      "intro": "Fatty liver disease often develops quietly without noticeable symptoms, making routine blood investigations essential for evaluation. Doctors look at liver enzymes alongside metabolic markers such as blood sugar and lipid levels to assess liver health and metabolic balance. These tests provide helpful context that guides imaging studies and lifestyle discussions with your healthcare provider.",
+      "faqs": [
+        {
+          "q": "Why are liver enzymes checked for fatty liver?",
+          "a": "Enzymes like ALT and AST reflect cellular irritation or stress within liver tissue. While altered levels frequently lead clinicians to investigate liver fat, normal levels can also occur, which is why a broader set of tests is typically reviewed."
+        },
+        {
+          "q": "What role do cholesterol and blood sugar tests play?",
+          "a": "Fat accumulation in the liver is closely tied to overall metabolic health. Checking markers such as triglycerides, fasting glucose, and HbA1c helps healthcare providers understand how your body handles energy and fats."
+        },
+        {
+          "q": "Can blood tests alone confirm fatty liver?",
+          "a": "Blood tests show patterns of liver irritation and metabolic function, but they cannot show fat deposits directly. Clinicians generally pair laboratory results with abdominal imaging, such as an ultrasound, to get a clear picture."
+        },
+        {
+          "q": "How do doctors monitor fatty liver over time?",
+          "a": "Follow-up blood panels track changes in enzyme trends and metabolic parameters across visits. Comparing these markers over time helps clinicians evaluate how the liver responds to dietary and lifestyle adjustments."
+        }
+      ],
+      "title": "Fatty Liver Blood Tests",
+      "members": [
+        "alt",
+        "ast",
+        "bilirubin",
+        "albumin",
+        "triglycerides",
+        "fasting-glucose",
+        "hba1c"
+      ],
+      "hubs": [
+        "fibre-rich-foods",
+        "omega-3-rich-foods"
+      ],
+      "extraParamLinks": [
+        {
+          "label": "GGT",
+          "paramSlug": "ggt"
+        },
+        {
+          "label": "Alkaline Phosphatase",
+          "paramSlug": "alkaline-phosphatase-alp"
+        },
+        {
+          "label": "AST:ALT Ratio",
+          "paramSlug": "ast-alt-ratio"
+        }
+      ]
+    },
+    "pcos-tests": {
+      "intro": "Polycystic ovary syndrome involves a combination of hormonal and metabolic processes. Blood testing typically examines reproductive hormones, ovarian markers, and glucose regulation to understand these interrelated patterns. Evaluating these markers together helps healthcare providers distinguish PCOS from other conditions with similar symptoms.",
+      "faqs": [
+        {
+          "q": "Why are multiple blood tests needed to evaluate PCOS?",
+          "a": "PCOS is an endocrine condition that influences both reproductive hormones and metabolism. Looking at androgen markers, pituitary signals, and glucose regulators together provides a clearer and more comprehensive assessment than reviewing any single test alone."
+        },
+        {
+          "q": "Why are thyroid and prolactin levels often tested as well?",
+          "a": "Thyroid imbalances and altered prolactin levels can disrupt menstrual cycles and produce physical symptoms that mimic PCOS. Evaluating these markers allows healthcare providers to assess or exclude alternative endocrine causes."
+        },
+        {
+          "q": "Does the timing of the blood draw matter for hormone tests?",
+          "a": "Hormones like luteinizing hormone, follicle-stimulating hormone, and estradiol naturally shift across different phases of the menstrual cycle. Clinicians often specify a particular window of the cycle for testing so results can be evaluated against appropriate reference standards."
+        },
+        {
+          "q": "How do blood sugar and lipid tests relate to PCOS?",
+          "a": "Metabolic factors such as insulin resistance and lipid shifts are frequently linked with hormonal imbalances in PCOS. Assessing markers like fasting insulin, glucose, and triglycerides provides insight into broader metabolic health."
+        }
+      ],
+      "title": "PCOS Blood Test Overview",
+      "members": [
+        "fasting-glucose",
+        "insulin",
+        "hba1c",
+        "tsh",
+        "total-cholesterol",
+        "triglycerides"
+      ],
+      "hubs": [
+        "fibre-rich-foods",
+        "protein-rich-foods",
+        "vitamin-d-rich-foods"
+      ],
+      "extraParamLinks": [
+        {
+          "label": "LH (Luteinizing Hormone)",
+          "paramSlug": "lh"
+        },
+        {
+          "label": "FSH (Follicle-Stimulating Hormone)",
+          "paramSlug": "fsh"
+        },
+        {
+          "label": "Total Testosterone",
+          "paramSlug": "total-testosterone"
+        },
+        {
+          "label": "Free Testosterone",
+          "paramSlug": "free-testosterone"
+        },
+        {
+          "label": "DHEA-S",
+          "paramSlug": "dhea-s"
+        },
+        {
+          "label": "AMH",
+          "paramSlug": "amh"
+        },
+        {
+          "label": "SHBG",
+          "paramSlug": "shbg"
+        },
+        {
+          "label": "Prolactin",
+          "paramSlug": "prolactin"
+        },
+        {
+          "label": "HOMA-IR",
+          "paramSlug": "homa-ir"
+        }
+      ]
+    }
+  }
+}

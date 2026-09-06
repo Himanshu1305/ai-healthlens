@@ -2,7 +2,7 @@
  * scripts/content-pipeline.ts — GROWTH Task 18. The autonomous content pipeline:
  * take the Task-17 brief and generate the pages it names.
  *
- *   npx tsx scripts/content-pipeline.ts --brief /tmp/content-brief.md \
+ *   npx tsx scripts/content-pipeline.ts --brief content/understand/_pipeline/content-brief.md \
  *        --limit 10 --type landing-page [--dry-run]
  *
  * For each brief item (up to --limit, matching --type):
@@ -123,7 +123,7 @@ export function validateCondition(
 
 interface Args { brief: string; limit: number; type: string; dryRun: boolean }
 function parseArgs(argv: string[]): Args {
-  const a: Args = { brief: "/tmp/content-brief.md", limit: 10, type: "landing-page", dryRun: false };
+  const a: Args = { brief: join(REPO_ROOT, "content/understand/_pipeline/content-brief.md"), limit: 10, type: "landing-page", dryRun: false };
   for (let i = 0; i < argv.length; i++) {
     if (argv[i] === "--brief") a.brief = argv[++i];
     else if (argv[i] === "--limit") a.limit = parseInt(argv[++i], 10);
@@ -135,10 +135,13 @@ function parseArgs(argv: string[]): Args {
 
 const slugFromUrl = (url: string) => url.split("/").filter(Boolean).pop() ?? url;
 
-const UNDERSTAND_JSON = "/tmp/understand-pages.json";
+// The pipeline's source of truth, now VERSION-CONTROLLED (task-1) so it survives
+// a reboot and never drifts. content-pipeline writes it; assemble-understand reads it.
+const PIPELINE_DIR = join(REPO_ROOT, "content/understand/_pipeline");
+const UNDERSTAND_JSON = join(PIPELINE_DIR, "index.json");
 
 /**
- * Merge a generated landing into /tmp/understand-pages.json in the shape
+ * Merge a generated landing into content/understand/_pipeline/index.json in the shape
  * assemble-understand.ts reads ({ landings: { slug: { intro, affects, faqs,
  * paramSlug, hub } } }), so the next assemble run picks it up immediately. The
  * embedded paramSlug/hub mean the assembler needs no hardcoded array entry.
@@ -154,11 +157,12 @@ function mergeIntoUnderstandJson(slug: string, paramSlug: string, hub: string | 
     }
   }
   data.landings[slug] = { intro: gen.intro, affects: gen.affects, faqs: gen.faqs, paramSlug, ...(hub ? { hub } : {}) };
+  mkdirSync(PIPELINE_DIR, { recursive: true });
   writeFileSync(UNDERSTAND_JSON, JSON.stringify(data, null, 2));
 }
 
 /**
- * Merge a generated condition into /tmp/understand-pages.json under `conditions`,
+ * Merge a generated condition into content/understand/_pipeline/index.json under `conditions`,
  * carrying BOTH the prose (intro, faqs) AND the metadata (title, members,
  * extraParamLinks, hubs) the assembler needs — so assemble-understand.ts builds it
  * with no hardcoded CONDITIONS entry.
@@ -181,6 +185,7 @@ function mergeConditionIntoJson(slug: string, g: GeneratedCondition) {
     ...(g.extraParamLinks.length ? { extraParamLinks: g.extraParamLinks } : {}),
     hubs: g.hubs,
   };
+  mkdirSync(PIPELINE_DIR, { recursive: true });
   writeFileSync(UNDERSTAND_JSON, JSON.stringify(data, null, 2));
 }
 
@@ -294,7 +299,7 @@ async function main() {
       mkdirSync(outDir, { recursive: true });
       writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, ...item, content: cleaned }, null, 2));
       mergeConditionIntoJson(slug, cleaned);
-      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + /tmp/understand-pages.json (conditions.${slug})`);
+      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + content/understand/_pipeline/index.json (conditions.${slug})`);
       wrote++;
       await new Promise((r) => setTimeout(r, 2000));
       continue;
@@ -320,11 +325,11 @@ async function main() {
     }
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, ...item, content: gen }, null, 2));
-    // Also merge into /tmp/understand-pages.json so assemble-understand.ts picks it
+    // Also merge into content/understand/_pipeline/index.json so assemble-understand.ts picks it
     // up on the next run (landing pages only — conditions handled above, Hindi elsewhere).
     if (item.template === "landing-page") {
       mergeIntoUnderstandJson(slug, paramSlug, undefined, gen);
-      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + /tmp/understand-pages.json (landings.${slug})`);
+      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + content/understand/_pipeline/index.json (landings.${slug})`);
     } else {
       console.log(`[WROTE]    content/understand/_pipeline/${slug}.json`);
     }

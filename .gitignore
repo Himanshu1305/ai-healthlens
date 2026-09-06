@@ -57,4 +57,5 @@ aajayanaitservices/
 fixtures/samples/
 
 # GROWTH Task 18 — content-pipeline staging artifacts (reviewed, then assembled)
-content/understand/_pipeline/
+content/understand/_pipeline/*
+!content/understand/_pipeline/index.json
