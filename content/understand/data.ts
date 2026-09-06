@@ -9,10 +9,12 @@ import { getFoodHub } from "@/content/foods/data";
 import { filterPublished } from "@/lib/publish";
 import { UNDERSTAND_LANDINGS } from "@/content/understand/landings";
 import { UNDERSTAND_CONDITIONS } from "@/content/understand/conditions";
+import { UNDERSTAND_COMPARISONS } from "@/content/understand/comparisons";
 import type {
   UnderstandPage,
   UnderstandLanding,
   UnderstandCondition,
+  UnderstandComparison,
   UnderstandFaq,
 } from "@/content/understand/types";
 
@@ -20,12 +22,14 @@ export type {
   UnderstandPage,
   UnderstandLanding,
   UnderstandCondition,
+  UnderstandComparison,
   UnderstandFaq,
 } from "@/content/understand/types";
 
 export const UNDERSTAND_PAGES: UnderstandPage[] = [
   ...UNDERSTAND_LANDINGS,
   ...UNDERSTAND_CONDITIONS,
+  ...UNDERSTAND_COMPARISONS,
 ];
 
 export function publishedUnderstandPages(): UnderstandPage[] {

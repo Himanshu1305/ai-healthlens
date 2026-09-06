@@ -47,6 +47,7 @@ import {
   conditionMembers,
   type UnderstandLanding,
   type UnderstandCondition,
+  type UnderstandComparison,
 } from "@/content/understand/data";
 import { getParameterPage } from "@/content/parameters/data";
 import {
@@ -491,6 +492,40 @@ function pages(): SeoPage[] {
         requireLastReviewed: true,
         requireMedicalWebPage: false,
         primaryKeyword: l.primaryKeyword,
+      });
+    } else if (page.kind === "comparison") {
+      const cp = page as UnderstandComparison;
+      const citations = Array.from(
+        new Set(
+          [cp.paramA.paramSlug, cp.paramB.paramSlug]
+            .map((s) => getParameterPage(s)?.citation)
+            .filter((x): x is string => !!x),
+        ),
+      );
+      out.push({
+        url,
+        kind: "understand-comparison",
+        h1: cp.h1,
+        titleTag: cp.title,
+        meta: cp.metaDescription,
+        faqQuestions: cp.faqs.map((f) => f.q),
+        sectionHeadings: ["Why a doctor may order both"],
+        citations,
+        internalLinks: 3, // both parameter pages + the upload CTA
+        lastReviewed: cp.lastReviewed,
+        jsonld: [
+          articleLd({ headline: cp.h1, description: cp.metaDescription, url }),
+          faqPage(cp.faqs),
+          bc([
+            { name: "Home", url: `${BASE}/` },
+            { name: "Understand results", url: `${BASE}/understand` },
+            { name: cp.h1, url },
+          ]),
+        ],
+        requireCitation: true,
+        requireLastReviewed: true,
+        requireMedicalWebPage: false,
+        primaryKeyword: cp.primaryKeyword,
       });
     } else {
       const c = page as UnderstandCondition;

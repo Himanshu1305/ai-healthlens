@@ -16,6 +16,7 @@ import {
   hubLink,
   type UnderstandLanding,
   type UnderstandCondition,
+  type UnderstandComparison,
 } from "@/content/understand/data";
 import { getParameterPage } from "@/content/parameters/data";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
@@ -304,6 +305,86 @@ function ConditionView({ page }: { page: UnderstandCondition }) {
   );
 }
 
+function ComparisonView({ page }: { page: UnderstandComparison }) {
+  const base = baseUrl();
+  const url = `${base}/understand/${page.slug}`;
+  const jsonLd = jsonLdString(
+    articleLd({ headline: page.h1, description: page.metaDescription, url, datePublished: page.lastReviewed }),
+    faqPage(page.faqs),
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Understand results", url: `${base}/understand` },
+      { name: page.h1, url },
+    ]),
+  );
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <nav className="text-sm text-muted" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-ink">Home</Link>
+        <span className="px-1.5">/</span>
+        <Link href="/understand" className="hover:text-ink">Understand results</Link>
+      </nav>
+      <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid="understand-h1">
+        {page.h1}
+      </h1>
+      <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="understand-intro">{page.intro}</p>
+
+      {/* The comparison table scrolls INSIDE its container at 390px — the page never
+          scrolls horizontally. */}
+      <section className="mt-8 overflow-x-auto" data-testid="comparison-table">
+        <table className="w-full min-w-[20rem] border-collapse text-sm">
+          <thead>
+            <tr className="border-b border-hairline text-left">
+              <th scope="col" className="py-2 pr-3 font-medium text-ink"> </th>
+              <th scope="col" className="py-2 pr-3 font-medium text-ink">{page.paramA.label}</th>
+              <th scope="col" className="py-2 font-medium text-ink">{page.paramB.label}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {page.rows.map((r) => (
+              <tr key={r.aspect} className="border-b border-hairline/60 align-top">
+                <th scope="row" className="py-2 pr-3 font-normal text-ink">{r.aspect}</th>
+                <td className="py-2 pr-3 text-muted">{r.a}</td>
+                <td className="py-2 text-muted">{r.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </section>
+
+      <section className="mt-6">
+        <h2 className="font-serif text-xl font-semibold text-ink">Why a doctor may order both</h2>
+        <p className="mt-2 leading-relaxed text-muted">{page.whyBoth}</p>
+      </section>
+
+      <div className="mt-8">
+        <Disclosure title="Frequently asked questions" testId="understand-faq">
+          <dl className="space-y-4 pt-2">
+            {page.faqs.map((f) => (
+              <div key={f.q}>
+                <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
+                <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
+              </div>
+            ))}
+          </dl>
+        </Disclosure>
+      </div>
+
+      <RelatedContent
+        groups={[{
+          title: "Full reference guides",
+          links: [
+            { label: `${page.paramA.label} reference ranges`, href: `/parameters/${page.paramA.paramSlug}` },
+            { label: `${page.paramB.label} reference ranges`, href: `/parameters/${page.paramB.paramSlug}` },
+          ],
+        }]}
+      />
+      <CtaAndDisclaimer />
+    </div>
+  );
+}
+
 export default async function UnderstandPageRoute({
   params,
 }: {
@@ -312,5 +393,7 @@ export default async function UnderstandPageRoute({
   const { slug } = await params;
   const p = getUnderstandPage(slug);
   if (!p || !isPublished(p)) notFound();
-  return p.kind === "landing" ? <LandingView page={p} /> : <ConditionView page={p} />;
+  if (p.kind === "landing") return <LandingView page={p} />;
+  if (p.kind === "comparison") return <ComparisonView page={p} />;
+  return <ConditionView page={p} />;
 }

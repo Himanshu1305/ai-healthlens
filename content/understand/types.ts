@@ -63,4 +63,26 @@ export interface UnderstandCondition {
   publishEnv?: "staging" | "production";
 }
 
-export type UnderstandPage = UnderstandLanding | UnderstandCondition;
+/** A two-parameter comparison page (/understand/[a]-vs-[b]) — CONTENT_NIGHT Task 5. */
+export interface UnderstandComparison {
+  kind: "comparison";
+  slug: string;
+  /** H1 — "X vs Y: what's the difference?" */
+  h1: string;
+  title: string;
+  metaDescription: string;
+  primaryKeyword: string;
+  intro: string;
+  /** The two parameters compared (label + /parameters slug). */
+  paramA: { label: string; paramSlug: string };
+  paramB: { label: string; paramSlug: string };
+  /** How they differ — one row per aspect (no numbers/thresholds). */
+  rows: { aspect: string; a: string; b: string }[];
+  /** Why a doctor orders both. */
+  whyBoth: string;
+  faqs: UnderstandFaq[];
+  lastReviewed: string;
+  publishEnv?: "staging" | "production";
+}
+
+export type UnderstandPage = UnderstandLanding | UnderstandCondition | UnderstandComparison;
