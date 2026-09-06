@@ -21,7 +21,7 @@ loadDevVars();
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "./_env";
-import { publishedParameterPages } from "@/content/parameters/data";
+import { publishedParameterPages, getParameterPage } from "@/content/parameters/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
@@ -95,6 +95,28 @@ function parseArgs(argv: string[]): Args {
 
 const slugFromUrl = (url: string) => url.split("/").filter(Boolean).pop() ?? url;
 
+const UNDERSTAND_JSON = "/tmp/understand-pages.json";
+
+/**
+ * Merge a generated landing into /tmp/understand-pages.json in the shape
+ * assemble-understand.ts reads ({ landings: { slug: { intro, affects, faqs,
+ * paramSlug, hub } } }), so the next assemble run picks it up immediately. The
+ * embedded paramSlug/hub mean the assembler needs no hardcoded array entry.
+ */
+function mergeIntoUnderstandJson(slug: string, paramSlug: string, hub: string | undefined, gen: GeneratedContent) {
+  let data: { landings: Record<string, unknown>; conditions: Record<string, unknown> } = { landings: {}, conditions: {} };
+  if (existsSync(UNDERSTAND_JSON)) {
+    try {
+      const parsed = JSON.parse(readFileSync(UNDERSTAND_JSON, "utf8"));
+      data = { landings: parsed.landings ?? {}, conditions: parsed.conditions ?? {} };
+    } catch {
+      /* corrupt/missing — start fresh */
+    }
+  }
+  data.landings[slug] = { intro: gen.intro, affects: gen.affects, faqs: gen.faqs, paramSlug, ...(hub ? { hub } : {}) };
+  writeFileSync(UNDERSTAND_JSON, JSON.stringify(data, null, 2));
+}
+
 /** Gemini generation with exponential backoff. Returns null on repeated failure. */
 async function generate(keyword: string, url: string): Promise<GeneratedContent | null> {
   const { callGemini } = await import("@/lib/ai/providers/gemini");
@@ -149,6 +171,12 @@ async function main() {
       continue;
     }
     const problems = validateContent(gen);
+    // A landing page derives its cited figures from a parameter page; without one
+    // it cannot be built, so a missing parameter page is a validation failure.
+    const paramSlug = slug;
+    if (item.template === "landing-page" && !getParameterPage(paramSlug)) {
+      problems.push(`no parameter page "/parameters/${paramSlug}" to derive cited facts`);
+    }
     if (problems.length) {
       console.log(`[REJECTED] ${item.url} — ${problems.join("; ")} (not written)`);
       rejected++;
@@ -156,7 +184,14 @@ async function main() {
     }
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, ...item, content: gen }, null, 2));
-    console.log(`[WROTE]    content/understand/_pipeline/${slug}.json`);
+    // Also merge into /tmp/understand-pages.json so assemble-understand.ts picks it
+    // up on the next run (landing pages only — conditions/Hindi use other shapes).
+    if (item.template === "landing-page") {
+      mergeIntoUnderstandJson(slug, paramSlug, undefined, gen);
+      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + /tmp/understand-pages.json (landings.${slug})`);
+    } else {
+      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json`);
+    }
     wrote++;
     await new Promise((r) => setTimeout(r, 2000)); // rate-limit between items
   }

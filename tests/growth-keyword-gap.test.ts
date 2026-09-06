@@ -13,7 +13,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const BRIEF = "/tmp/content-brief.md";
 
 function run(): string {
-  execSync("npx tsx scripts/keyword-gap-analysis.ts", { cwd: root, stdio: "ignore" });
+  // --refresh rebuilds the existing-pages cache from live modules → deterministic.
+  execSync("npx tsx scripts/keyword-gap-analysis.ts --refresh", { cwd: root, stdio: "ignore" });
   return readFileSync(BRIEF, "utf8");
 }
 

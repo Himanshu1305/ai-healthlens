@@ -17,7 +17,7 @@
  * (research_keywords) can replace `loadVolumes()` later; if it is unavailable the
  * script falls back to this cache and never crashes.
  */
-import { writeFileSync } from "node:fs";
+import { writeFileSync, readFileSync, existsSync, rmSync } from "node:fs";
 import { publishedParameterPages } from "@/content/parameters/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { publishedFoodHubs } from "@/content/foods/data";
@@ -112,10 +112,32 @@ function existingUrls(): Set<string> {
   return urls;
 }
 
+// The "existing pages" snapshot is cached to disk so repeat runs are cheap. It can
+// go STALE after new pages are assembled — that is exactly what `--refresh` fixes:
+// it deletes the cache and rebuilds it from the live content modules, so freshly
+// assembled pages are recognised as existing and drop out of the gap list.
+const CACHE_PATH = "/tmp/keyword-gap-cache.json";
+
+function resolveExistingUrls(refresh: boolean): { have: Set<string>; cache: "hit" | "rebuilt" } {
+  if (refresh && existsSync(CACHE_PATH)) rmSync(CACHE_PATH);
+  if (!refresh && existsSync(CACHE_PATH)) {
+    try {
+      const { urls } = JSON.parse(readFileSync(CACHE_PATH, "utf8")) as { urls: string[] };
+      if (Array.isArray(urls)) return { have: new Set(urls), cache: "hit" };
+    } catch {
+      /* corrupt cache — fall through and rebuild */
+    }
+  }
+  const have = existingUrls();
+  writeFileSync(CACHE_PATH, JSON.stringify({ urls: [...have] }, null, 2));
+  return { have, cache: "rebuilt" };
+}
+
 function main() {
   const start = Date.now();
+  const refresh = process.argv.includes("--refresh");
   const { rows, source } = fetchVolumes();
-  const have = existingUrls();
+  const { have, cache } = resolveExistingUrls(refresh);
 
   // A keyword is a gap iff its suggested URL does not already exist.
   const gaps = rows.filter((r) => !have.has(r.url));
@@ -130,7 +152,7 @@ function main() {
   const lines: string[] = [];
   lines.push("# ReadMyReport — Content Gap Brief");
   lines.push("");
-  lines.push(`Source: ${source} · existing pages indexed: ${have.size} · gaps found: ${scored.length}`);
+  lines.push(`Source: ${source} · existing pages indexed: ${have.size} (cache ${cache}) · gaps found: ${scored.length}`);
   lines.push("");
   lines.push("Ranked by estimated monthly volume ÷ competition. Suggested URL and");
   lines.push("template are ready to feed to scripts/content-pipeline.ts.");
@@ -157,7 +179,7 @@ function main() {
   lines.push("");
 
   writeFileSync("/tmp/content-brief.md", lines.join("\n") + "\n");
-  process.stderr.write(`wrote /tmp/content-brief.md — ${top.length} gaps in ${Date.now() - start}ms\n`);
+  process.stderr.write(`wrote /tmp/content-brief.md — ${top.length} gaps (cache ${cache}) in ${Date.now() - start}ms\n`);
 }
 
 main();

@@ -10,7 +10,10 @@ import { getParameterPage } from "@/content/parameters/data";
 const LAST_REVIEWED = "2026-09-06";
 
 interface Faq { q: string; a: string }
-interface LandingGen { intro: string; affects: string; faqs: Faq[] }
+// A landing entry in /tmp/understand-pages.json. The curated 28 carry only prose;
+// pipeline-added pages ALSO embed their metadata (paramSlug, optional hub) so the
+// assembler needs no hardcoded array entry for them.
+interface LandingGen { intro: string; affects: string; faqs: Faq[]; paramSlug?: string; hub?: string }
 interface ConditionGen { intro: string; faqs: Faq[] }
 
 // slug → paramSlug + optional food hub (landings).
@@ -94,7 +97,15 @@ const raw = JSON.parse(readFileSync("/tmp/understand-pages.json", "utf8")) as {
 // all. LANDING_SLUGS / CONDITION_SLUGS are comma-separated slug lists.
 const landingFilter = process.env.LANDING_SLUGS?.split(",").map((s) => s.trim()).filter(Boolean);
 const conditionFilter = process.env.CONDITION_SLUGS?.split(",").map((s) => s.trim()).filter(Boolean);
-const pickLandings = landingFilter ? LANDINGS.filter((l) => landingFilter.includes(l.slug)) : LANDINGS;
+
+// Landings are driven by the KEYS present in /tmp/understand-pages.json — every
+// slug there becomes a page (so pipeline-added pages appear immediately). The
+// curated LANDINGS array is now only a METADATA LOOKUP (paramSlug + hub); a slug
+// not in it derives its metadata from the JSON entry (paramSlug ?? slug, hub).
+const LANDING_META = new Map(LANDINGS.map((l) => [l.slug, l]));
+const pickLandingSlugs = Object.keys(raw.landings).filter(
+  (slug) => !landingFilter || landingFilter.includes(slug),
+);
 const pickConditions = conditionFilter ? CONDITIONS.filter((c) => conditionFilter.includes(c.slug)) : CONDITIONS;
 
 const q = (s: string) => JSON.stringify(s);
@@ -108,11 +119,27 @@ function clampMeta(base: string, pad: string): string {
 }
 
 // ---- Landings ----
-const landingEntries = pickLandings.map((l) => {
-  const p = getParameterPage(l.paramSlug);
-  if (!p) throw new Error(`no parameter for ${l.paramSlug}`);
-  const gen = raw.landings[l.slug];
-  if (!gen) throw new Error(`no gen for landing ${l.slug}`);
+const landingEntries: string[] = [];
+for (const slug of pickLandingSlugs) {
+  const gen = raw.landings[slug];
+  const known = LANDING_META.get(slug);
+  // A well-formed landing entry has the prose shape. A foreign/legacy entry (e.g.
+  // a food-page slug that leaked into the landings dict) is skipped, not crashed on.
+  if (!gen || typeof gen.intro !== "string" || typeof gen.affects !== "string" || !Array.isArray(gen.faqs)) {
+    if (known) throw new Error(`curated landing "${slug}" has malformed content in the JSON`);
+    process.stderr.write(`  skip "${slug}": not a well-formed landing entry\n`);
+    continue;
+  }
+  const paramSlug = known?.paramSlug ?? gen.paramSlug ?? slug;
+  const hub = known?.hub ?? gen.hub;
+  const p = getParameterPage(paramSlug);
+  if (!p) {
+    // Curated slugs must resolve (real data error); unknown slugs (a food-page slug,
+    // a typo) are skipped so a contaminated scratch file never breaks the assemble.
+    if (known) throw new Error(`curated landing "${slug}" → no parameter "${paramSlug}"`);
+    process.stderr.write(`  skip "${slug}": no parameter page "${paramSlug}" to derive cited facts\n`);
+    continue;
+  }
   const canon = p.canonical;
   const h1 = `Understanding your ${canon} results`;
   const title = h1.length <= 60 ? h1 : `Understanding ${canon} results`;
@@ -122,11 +149,11 @@ const landingEntries = pickLandings.map((l) => {
     "A plain-language guide for Indian lab reports.",
   );
   const faqs = gen.faqs.map((f) => `      { q: ${q(f.q)}, a: ${q(f.a)} },`).join("\n");
-  const hubLine = l.hub ? `    foodHubSlug: ${q(l.hub)},\n` : "";
-  return `  {
+  const hubLine = hub ? `    foodHubSlug: ${q(hub)},\n` : "";
+  landingEntries.push(`  {
     kind: "landing",
-    slug: ${q(l.slug)},
-    paramSlug: ${q(l.paramSlug)},
+    slug: ${q(slug)},
+    paramSlug: ${q(paramSlug)},
     h1: ${q(h1)},
     title: ${q(title)},
     metaDescription: ${q(meta)},
@@ -137,8 +164,8 @@ ${hubLine}    extraFaqs: [
 ${faqs}
     ],
     lastReviewed: ${q(LAST_REVIEWED)},
-  },`;
-});
+  },`);
+}
 
 // ---- Conditions ----
 const conditionEntries = pickConditions.map((c) => {
