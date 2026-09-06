@@ -46,6 +46,7 @@ import {
   type VisionExtraction,
 } from "@/supabase/functions/_shared/vision-extract";
 import { extractCandidateRows, normalizeUnit, parseNumeric } from "@/lib/pipeline/extract";
+import { extractStructuredRows, scrubForExtraction } from "@/lib/pipeline/structured-candidates";
 import { sanitizeUnit } from "@/lib/results/unit";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { dedupeMatches } from "@/lib/pipeline/dedupe";
@@ -203,6 +204,9 @@ export interface PipelineDeps {
   extractPdf?: typeof extractPdfText;
   vision?: typeof extractFromImage;
   extract?: typeof extractCandidateRows;
+  /** Layer 1+2 (structured extraction). Injected in tests; skipped for tests that
+   *  drive the deterministic regex path via a custom extract/extractPdf. */
+  structured?: typeof extractStructuredRows;
   canonicalize?: typeof canonicalizeRows;
   analyze?: typeof analyzeReport;
   store?: typeof storeResults;
@@ -398,6 +402,12 @@ export async function runEdgePipeline(
   const doExtractPdf = deps.extractPdf ?? extractPdfText;
   const doVision = deps.vision ?? extractFromImage;
   const doExtract = deps.extract ?? extractCandidateRows;
+  // LAYER 1+2 (structured extraction + evidence validation) is the PRIMARY PDF path
+  // in production. A test that drives the deterministic regex path via a custom
+  // extract/extractPdf gets `undefined` here (so the live model call never fires);
+  // a test of the structured path injects `structured` explicitly.
+  const doStructured: typeof extractStructuredRows | undefined =
+    deps.structured ?? (deps.extract || deps.extractPdf ? undefined : extractStructuredRows);
   const doCanon = deps.canonicalize ?? canonicalizeRows;
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
@@ -591,7 +601,26 @@ export async function runEdgePipeline(
         sex = as.sex;
         await deleteIntake(file.path);
         const ocr: OcrResult = { rawText: extracted.rawText, pages: [], avgConfidence: 1 };
-        rows = doExtract(ocr);
+        // LAYER 0 → 1 → 2 → (4 fallback). Scrub PII from the raw text BEFORE the
+        // model call (X1), run schema-constrained extraction + evidence validation,
+        // and fall through to the regex parser only if nothing survives (X6).
+        let structuredRows: CandidateRow[] | null = null;
+        if (doStructured) {
+          try {
+            const scrubbed = scrubForExtraction(extracted.rawText, patientName);
+            structuredRows = await doStructured(scrubbed);
+          } catch (sErr) {
+            console.error(`[extract2] structured path threw report=${reportId}: ${(sErr as Error)?.message}`);
+            structuredRows = null;
+          }
+        }
+        if (structuredRows && structuredRows.length > 0) {
+          rows = structuredRows;
+          console.log(`[extract2][path=structured] report=${reportId} rows=${rows.length}`);
+        } else {
+          rows = doExtract(ocr);
+          console.log(`[extract2][path=regex] report=${reportId} rows=${rows.length}`);
+        }
       } else if (kind === "image") {
         inputKind = "image";
         // MULTIPAGE Part B — ONE vision call PER image (one image = one page). Each
