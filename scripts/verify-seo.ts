@@ -495,11 +495,14 @@ function pages(): SeoPage[] {
     } else {
       const c = page as UnderstandCondition;
       const members = conditionMembers(c);
+      // Citations come from every linked parameter — member landings AND the direct
+      // extraParamLinks (a condition like electrolytes links parameters directly).
       const citations = Array.from(
         new Set(
-          members
-            .map((m) => getParameterPage(m.paramSlug)?.citation)
-            .filter((x): x is string => !!x),
+          [
+            ...members.map((m) => getParameterPage(m.paramSlug)?.citation),
+            ...(c.extraParamLinks ?? []).map((l) => getParameterPage(l.paramSlug)?.citation),
+          ].filter((x): x is string => !!x),
         ),
       );
       const internalLinks =

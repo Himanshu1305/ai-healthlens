@@ -14,7 +14,17 @@ interface Faq { q: string; a: string }
 // pipeline-added pages ALSO embed their metadata (paramSlug, optional hub) so the
 // assembler needs no hardcoded array entry for them.
 interface LandingGen { intro: string; affects: string; faqs: Faq[]; paramSlug?: string; hub?: string }
-interface ConditionGen { intro: string; faqs: Faq[] }
+// The curated 9 carry only prose; pipeline-added conditions ALSO embed metadata
+// (title, members, extraParamLinks, hubs) so the assembler needs no CONDITIONS entry.
+interface ConditionGen {
+  intro: string;
+  faqs: Faq[];
+  title?: string;
+  members?: string[];
+  extraParamLinks?: { label: string; paramSlug: string }[];
+  hubs?: string[];
+  externalLinks?: { label: string; href: string }[];
+}
 
 // slug → paramSlug + optional food hub (landings).
 const LANDINGS: { slug: string; paramSlug: string; hub?: string }[] = [
@@ -106,7 +116,13 @@ const LANDING_META = new Map(LANDINGS.map((l) => [l.slug, l]));
 const pickLandingSlugs = Object.keys(raw.landings).filter(
   (slug) => !landingFilter || landingFilter.includes(slug),
 );
-const pickConditions = conditionFilter ? CONDITIONS.filter((c) => conditionFilter.includes(c.slug)) : CONDITIONS;
+// Conditions, like landings, are driven by the KEYS present in the JSON. The
+// curated CONDITIONS array is only a metadata lookup; a slug not in it derives its
+// metadata (title, members, hubs…) from the JSON entry the pipeline wrote.
+const CONDITION_META = new Map(CONDITIONS.map((c) => [c.slug, c]));
+const pickConditionSlugs = Object.keys(raw.conditions).filter(
+  (slug) => !conditionFilter || conditionFilter.includes(slug),
+);
 
 const q = (s: string) => JSON.stringify(s);
 
@@ -168,40 +184,56 @@ ${faqs}
 }
 
 // ---- Conditions ----
-const conditionEntries = pickConditions.map((c) => {
-  const gen = raw.conditions[c.slug];
-  if (!gen) throw new Error(`no gen for condition ${c.slug}`);
-  const h1 = `Understanding your ${c.title}`;
-  const title = h1.length <= 60 ? h1 : c.title.replace(/^./, (m) => m.toUpperCase());
-  const primaryKeyword = c.title;
+const conditionEntries: string[] = [];
+for (const slug of pickConditionSlugs) {
+  const gen = raw.conditions[slug];
+  const known = CONDITION_META.get(slug);
+  if (!gen || typeof gen.intro !== "string" || !Array.isArray(gen.faqs)) {
+    if (known) throw new Error(`curated condition "${slug}" has malformed content in the JSON`);
+    process.stderr.write(`  skip condition "${slug}": not a well-formed entry\n`);
+    continue;
+  }
+  const titleRaw = known?.title ?? gen.title;
+  if (!titleRaw) {
+    if (known) throw new Error(`curated condition "${slug}" has no title`);
+    process.stderr.write(`  skip condition "${slug}": no title\n`);
+    continue;
+  }
+  const members = known?.members ?? gen.members ?? [];
+  const extraParamLinks = known?.extraParamLinks ?? gen.extraParamLinks;
+  const hubs = known?.hubs ?? gen.hubs ?? [];
+  const externalLinks = known?.externalLinks ?? gen.externalLinks;
+  const h1 = `Understanding your ${titleRaw}`;
+  const title = h1.length <= 60 ? h1 : titleRaw.replace(/^./, (m) => m.toUpperCase());
+  const primaryKeyword = titleRaw;
   const meta = clampMeta(
-    `Understanding your ${c.title}: what each test measures, what a high or low result can mean, and what your doctor will consider — in plain words.`,
+    `Understanding your ${titleRaw}: what each test measures, what a high or low result can mean, and what your doctor will consider — in plain words.`,
     "A guide for Indian lab reports.",
   );
   const faqs = gen.faqs.map((f) => `      { q: ${q(f.q)}, a: ${q(f.a)} },`).join("\n");
-  const members = `[${c.members.map(q).join(", ")}]`;
-  const extra = c.extraParamLinks
-    ? `\n    extraParamLinks: [${c.extraParamLinks.map((e) => `{ label: ${q(e.label)}, paramSlug: ${q(e.paramSlug)} }`).join(", ")}],`
+  const membersStr = `[${members.map(q).join(", ")}]`;
+  const extra = extraParamLinks && extraParamLinks.length
+    ? `\n    extraParamLinks: [${extraParamLinks.map((e) => `{ label: ${q(e.label)}, paramSlug: ${q(e.paramSlug)} }`).join(", ")}],`
     : "";
-  const ext = c.externalLinks
-    ? `\n    externalLinks: [${c.externalLinks.map((e) => `{ label: ${q(e.label)}, href: ${q(e.href)} }`).join(", ")}],`
+  const ext = externalLinks && externalLinks.length
+    ? `\n    externalLinks: [${externalLinks.map((e) => `{ label: ${q(e.label)}, href: ${q(e.href)} }`).join(", ")}],`
     : "";
-  return `  {
+  conditionEntries.push(`  {
     kind: "condition",
-    slug: ${q(c.slug)},
+    slug: ${q(slug)},
     h1: ${q(h1)},
     title: ${q(title)},
     metaDescription: ${q(meta)},
     primaryKeyword: ${q(primaryKeyword)},
     intro: ${q(gen.intro)},
-    memberLandingSlugs: ${members},${extra}
-    foodHubSlugs: [${c.hubs.map(q).join(", ")}],${ext}
+    memberLandingSlugs: ${membersStr},${extra}
+    foodHubSlugs: [${hubs.map(q).join(", ")}],${ext}
     faqs: [
 ${faqs}
     ],
     lastReviewed: ${q(LAST_REVIEWED)},
-  },`;
-});
+  },`);
+}
 
 writeFileSync(
   "content/understand/landings.ts",

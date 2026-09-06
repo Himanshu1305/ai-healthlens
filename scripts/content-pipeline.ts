@@ -81,6 +81,46 @@ export function validateContent(g: GeneratedContent): string[] {
   return errs;
 }
 
+export interface GeneratedCondition {
+  title: string;
+  intro: string;
+  members: string[]; // /understand landing slugs
+  extraParamLinks: { label: string; paramSlug: string }[];
+  hubs: string[];
+  faqs: { q: string; a: string }[];
+}
+
+/**
+ * Validate + CLEAN a generated condition against the real page inventory. Members
+ * are filtered to existing /understand landings, extraParamLinks to existing
+ * parameter pages, hubs to existing nutrient hubs — so a condition can never link
+ * to a page that does not exist. Requires ≥3 links, ≥4 FAQ, a short title, and no
+ * uncited threshold / banned phrasing.
+ */
+export function validateCondition(
+  g: GeneratedCondition,
+  validLandings: Set<string>,
+  validParams: Set<string>,
+  validHubs: Set<string>,
+): { errs: string[]; cleaned: GeneratedCondition } {
+  const members = Array.from(new Set((g.members ?? []).filter((s) => validLandings.has(s))));
+  const extraParamLinks = (g.extraParamLinks ?? []).filter((l) => l && validParams.has(l.paramSlug));
+  const hubs = Array.from(new Set((g.hubs ?? []).filter((s) => validHubs.has(s))));
+  const cleaned: GeneratedCondition = { title: (g.title ?? "").trim(), intro: g.intro, members, extraParamLinks, hubs, faqs: g.faqs };
+  const errs: string[] = [];
+  if (!cleaned.title) errs.push("empty title");
+  else if (cleaned.title.length > 41) errs.push(`title too long (${cleaned.title.length} > 41, would overflow <title>)`);
+  if (!g.intro?.trim()) errs.push("empty intro");
+  if (!Array.isArray(g.faqs) || g.faqs.length < 4) errs.push("fewer than 4 FAQs");
+  if (members.length + extraParamLinks.length < 3)
+    errs.push(`fewer than 3 valid links (${members.length} members + ${extraParamLinks.length} params)`);
+  const blob = [cleaned.title, g.intro, ...(g.faqs ?? []).flatMap((f) => [f.q, f.a])].join(" ");
+  if (THRESHOLD_RE.test(blob)) errs.push("contains an uncited numeric threshold");
+  const lower = blob.toLowerCase();
+  for (const b of BANNED) if (lower.includes(b)) errs.push(`banned phrase "${b}"`);
+  return { errs, cleaned };
+}
+
 interface Args { brief: string; limit: number; type: string; dryRun: boolean }
 function parseArgs(argv: string[]): Args {
   const a: Args = { brief: "/tmp/content-brief.md", limit: 10, type: "landing-page", dryRun: false };
@@ -115,6 +155,76 @@ function mergeIntoUnderstandJson(slug: string, paramSlug: string, hub: string | 
   }
   data.landings[slug] = { intro: gen.intro, affects: gen.affects, faqs: gen.faqs, paramSlug, ...(hub ? { hub } : {}) };
   writeFileSync(UNDERSTAND_JSON, JSON.stringify(data, null, 2));
+}
+
+/**
+ * Merge a generated condition into /tmp/understand-pages.json under `conditions`,
+ * carrying BOTH the prose (intro, faqs) AND the metadata (title, members,
+ * extraParamLinks, hubs) the assembler needs — so assemble-understand.ts builds it
+ * with no hardcoded CONDITIONS entry.
+ */
+function mergeConditionIntoJson(slug: string, g: GeneratedCondition) {
+  let data: { landings: Record<string, unknown>; conditions: Record<string, unknown> } = { landings: {}, conditions: {} };
+  if (existsSync(UNDERSTAND_JSON)) {
+    try {
+      const parsed = JSON.parse(readFileSync(UNDERSTAND_JSON, "utf8"));
+      data = { landings: parsed.landings ?? {}, conditions: parsed.conditions ?? {} };
+    } catch {
+      /* corrupt/missing — start fresh */
+    }
+  }
+  data.conditions[slug] = {
+    intro: g.intro,
+    faqs: g.faqs,
+    title: g.title,
+    members: g.members,
+    ...(g.extraParamLinks.length ? { extraParamLinks: g.extraParamLinks } : {}),
+    hubs: g.hubs,
+  };
+  writeFileSync(UNDERSTAND_JSON, JSON.stringify(data, null, 2));
+}
+
+/** Generate a condition page via Gemini, constrained to the real page inventory. */
+async function generateCondition(keyword: string): Promise<GeneratedCondition | null> {
+  const { callGemini } = await import("@/lib/ai/providers/gemini");
+  const landings = publishedUnderstandPages()
+    .filter((p) => p.kind === "landing")
+    .map((p) => p.slug);
+  const params = publishedParameterPages().map((p) => p.slug);
+  const hubs = publishedFoodHubs().map((h) => h.slug);
+  const prompt = `Build a CONDITION overview page for the query "${keyword}" on an Indian lab-report explainer.
+It groups related tests. Pick the RELEVANT tests for this condition from these inventories ONLY.
+
+/understand landing slugs (use as "members" where one exists):
+${landings.join(", ")}
+
+parameter slugs (use as "extraParamLinks" when no landing exists — give a short display label):
+${params.join(", ")}
+
+nutrient hub slugs (use as "hubs" where relevant):
+${hubs.join(", ")}
+
+STRICT: no numbers/ranges/thresholds, no diagnosis, no "you have", no health claims,
+no medicine/dose, no "widely considered". Plain, calm English. Never invent a slug.
+Ensure members + extraParamLinks total AT LEAST 3. Keep "title" short (<= 40 chars,
+e.g. "PCOS blood tests").
+
+Return STRICT JSON:
+{"title":"short title","intro":"2-3 sentences, no numbers","members":["landing-slug",...],
+ "extraParamLinks":[{"label":"Sodium","paramSlug":"sodium"}],"hubs":["hub-slug",...],
+ "faqs":[{"q":"","a":""}] (exactly 4)}`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      const text = await callGemini(prompt, "flash");
+      const cleaned = text.replace(/^```(?:json)?/i, "").replace(/```\s*$/, "").trim();
+      return JSON.parse(cleaned.slice(cleaned.indexOf("{"), cleaned.lastIndexOf("}") + 1)) as GeneratedCondition;
+    } catch (e) {
+      const delay = 500 * 2 ** attempt;
+      process.stderr.write(`  gemini attempt ${attempt + 1} failed (${(e as Error).message}); backoff ${delay}ms\n`);
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+  return null;
 }
 
 /** Gemini generation with exponential backoff. Returns null on repeated failure. */
@@ -164,6 +274,32 @@ async function main() {
       console.log(`[DRY-RUN]  would generate ${item.template} for "${item.keyword}" → ${item.url}`);
       continue;
     }
+    // ---- Condition pages: grouped tests, so richer metadata (members/hubs/FAQs). ----
+    if (item.template === "condition-page") {
+      const cg = await generateCondition(item.keyword);
+      if (!cg) {
+        console.log(`[ERROR]    ${item.url} — generation failed after backoff`);
+        errored++;
+        continue;
+      }
+      const validLandings = new Set(publishedUnderstandPages().filter((p) => p.kind === "landing").map((p) => p.slug));
+      const validParams = new Set(publishedParameterPages().map((p) => p.slug));
+      const validHubs = new Set(publishedFoodHubs().map((h) => h.slug));
+      const { errs, cleaned } = validateCondition(cg, validLandings, validParams, validHubs);
+      if (errs.length) {
+        console.log(`[REJECTED] ${item.url} — ${errs.join("; ")} (not written)`);
+        rejected++;
+        continue;
+      }
+      mkdirSync(outDir, { recursive: true });
+      writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, ...item, content: cleaned }, null, 2));
+      mergeConditionIntoJson(slug, cleaned);
+      console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + /tmp/understand-pages.json (conditions.${slug})`);
+      wrote++;
+      await new Promise((r) => setTimeout(r, 2000));
+      continue;
+    }
+
     const gen = await generate(item.keyword, item.url);
     if (!gen) {
       console.log(`[ERROR]    ${item.url} — generation failed after backoff`);
@@ -185,7 +321,7 @@ async function main() {
     mkdirSync(outDir, { recursive: true });
     writeFileSync(join(outDir, `${slug}.json`), JSON.stringify({ slug, ...item, content: gen }, null, 2));
     // Also merge into /tmp/understand-pages.json so assemble-understand.ts picks it
-    // up on the next run (landing pages only — conditions/Hindi use other shapes).
+    // up on the next run (landing pages only — conditions handled above, Hindi elsewhere).
     if (item.template === "landing-page") {
       mergeIntoUnderstandJson(slug, paramSlug, undefined, gen);
       console.log(`[WROTE]    content/understand/_pipeline/${slug}.json + /tmp/understand-pages.json (landings.${slug})`);
