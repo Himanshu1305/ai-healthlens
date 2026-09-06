@@ -1018,6 +1018,163 @@
           "paramSlug": "homa-ir"
         }
       ]
+    },
+    "cbc-test": {
+      "intro": "A complete blood count is an essential blood panel that evaluates the overall balance of cells circulating throughout the body. Healthcare providers order these markers together because red blood cells, white blood cells, and platelets function as an interdependent system supporting oxygen transport, immune activity, and clotting. Viewing these components in a single panel provides a broad overview of general health and helps clinicians investigate underlying causes for non-specific symptoms.",
+      "faqs": [
+        {
+          "q": "What is a complete blood count panel and why is it ordered together?",
+          "a": "A complete blood count evaluates the major cellular elements of the blood in a single test. Clinicians order these measurements together because changes in one cell type often influence or provide context for another, offering a comprehensive look at general wellness, recovery, or systemic stress."
+        },
+        {
+          "q": "How do red blood cells, hemoglobin, and hematocrit work together?",
+          "a": "Red blood cells are the physical cells that carry oxygen throughout tissues, hemoglobin is the specialized protein within them that binds the oxygen, and hematocrit represents the percentage of blood volume taken up by these cells. Assessing the three markers together gives a clear picture of how well the blood can deliver oxygen."
+        },
+        {
+          "q": "What is the purpose of measuring white blood cells and platelets in this panel?",
+          "a": "White blood cells serve as part of the body's immune defenses against irritants and foreign invaders, while platelets are specialized cell fragments that help the blood clot normally. Monitoring both helps healthcare providers observe how the body is managing immune challenges and maintaining healthy bleeding control."
+        },
+        {
+          "q": "How are expected reference ranges interpreted for this test?",
+          "a": "Reference ranges represent standard baseline patterns established by the analyzing laboratory, and these intervals naturally shift based on age, sex, and individual circumstances. Clinicians review these markers as a complete pattern alongside personal history and physical exams rather than focusing on any single marker in isolation."
+        }
+      ],
+      "title": "CBC blood test",
+      "members": [
+        "hemoglobin",
+        "rbc",
+        "wbc",
+        "platelets",
+        "hematocrit"
+      ],
+      "hubs": [
+        "iron-rich-foods"
+      ]
+    },
+    "lipid-profile-test": {
+      "intro": "A lipid profile is a routine blood panel that measures various fats and fatty substances circulating in the bloodstream. Healthcare providers typically order these tests together because evaluating total cholesterol, LDL, HDL, and triglycerides collectively offers a more comprehensive perspective on cardiovascular health than checking any single marker in isolation. This unified panel helps clinicians track lipid metabolism and identify patterns to inform everyday lifestyle guidance.",
+      "faqs": [
+        {
+          "q": "What markers are measured in a standard lipid profile?",
+          "a": "A standard panel measures total cholesterol, low-density lipoprotein, high-density lipoprotein, and triglycerides. Each marker represents a specific type of circulating fat or carrier protein with its own unique role in biological transport and metabolism."
+        },
+        {
+          "q": "Why are LDL and HDL evaluated separately?",
+          "a": "These lipoproteins perform distinct transport functions throughout the body. LDL moves cholesterol outward to peripheral tissues, whereas HDL collects excess cholesterol and returns it to the liver for processing, making their relationship an important balance for clinicians to observe."
+        },
+        {
+          "q": "Why is it important to order these tests together as a panel?",
+          "a": "Lipid pathways are interconnected, meaning a change in one component often sheds light on another. Evaluating total cholesterol, triglycerides, and lipoprotein carriers simultaneously gives a clinician a clearer, contextual overview of overall fat transport across the vascular system."
+        },
+        {
+          "q": "How do healthcare providers interpret a lipid profile normal range?",
+          "a": "Reference intervals act as general guideposts rather than rigid cutoffs, as ideal patterns vary based on personal health background, family history, and lifestyle factors. A clinician reviews the entire group of markers together within the context of an individual's complete wellness profile."
+        }
+      ],
+      "title": "Lipid Profile test",
+      "members": [
+        "total-cholesterol",
+        "ldl",
+        "hdl",
+        "triglycerides"
+      ],
+      "hubs": [
+        "fibre-rich-foods",
+        "omega-3-rich-foods"
+      ]
+    },
+    "liver-function-test": {
+      "intro": "A liver function test is a panel of blood tests designed to evaluate the overall health and operational performance of the liver. Healthcare providers typically order these tests together because the liver performs many distinct tasks, from filtering waste to manufacturing vital proteins. Examining these markers simultaneously provides a comprehensive overview of liver activity that no single measurement could offer on its own.",
+      "faqs": [
+        {
+          "q": "What do ALT and AST indicate on a liver panel?",
+          "a": "Alanine aminotransferase (ALT) and aspartate aminotransferase (AST) are enzymes naturally found inside liver cells. When liver cells experience stress, irritation, or injury, these enzymes can pass into the bloodstream, serving as useful markers for cellular health."
+        },
+        {
+          "q": "What is the purpose of testing bilirubin?",
+          "a": "Bilirubin is an orange-yellow pigment formed during the routine breakdown of aging red blood cells. Because the liver processes bilirubin and helps clear it through the digestive tract, measuring it helps evaluate how smoothly the liver and bile pathways are handling waste."
+        },
+        {
+          "q": "Why is albumin included in a liver function test?",
+          "a": "Albumin is an essential protein synthesized by the liver that maintains fluid balance in blood vessels and carries hormones and nutrients. Testing albumin levels allows clinicians to assess the liver's ability to produce necessary proteins over a sustained period."
+        },
+        {
+          "q": "Why are these markers interpreted together rather than alone?",
+          "a": "Each test in the panel reflects a different aspect of liver activity, such as cellular integrity, waste processing, or protein synthesis. Evaluating the combination helps clinicians identify patterns of liver function and decide whether lifestyle discussions, monitoring, or further diagnostic evaluations are appropriate."
+        }
+      ],
+      "title": "Liver Function Test (LFT)",
+      "members": [
+        "alt",
+        "ast",
+        "bilirubin",
+        "albumin"
+      ],
+      "hubs": [
+        "protein-rich-foods"
+      ]
+    },
+    "kidney-function-test": {
+      "intro": "A kidney function test panel evaluates how effectively the kidneys filter waste and balance fluids in the blood. Healthcare providers order markers like creatinine, urea, uric acid, and estimated glomerular filtration rate together to obtain a comprehensive view of renal clearance and metabolic processing. Reviewing these measurements side by side provides a clearer overall picture of organ performance than relying on any single marker alone.",
+      "faqs": [
+        {
+          "q": "Why are creatinine and eGFR evaluated together?",
+          "a": "Creatinine is a natural waste product generated by muscle movement that the kidneys continuously clear from circulation. The estimated glomerular filtration rate uses this creatinine level, combined with demographic factors such as age and sex, to calculate how efficiently the kidneys are filtering waste."
+        },
+        {
+          "q": "What role does urea play in a kidney function test?",
+          "a": "Urea is formed when the liver breaks down proteins, and it travels through the bloodstream until the kidneys excrete it. Measuring urea alongside other waste products helps clinicians evaluate protein metabolism, fluid balance, and kidney excretion capacity."
+        },
+        {
+          "q": "Why is uric acid included in this panel?",
+          "a": "Uric acid is produced during the natural breakdown of cellular components and certain foods. Because the kidneys are the primary route for removing uric acid from the body, its level provides additional context on renal filtration efficiency and cellular turnover."
+        },
+        {
+          "q": "Why do clinicians prefer a combined panel over individual tests?",
+          "a": "Individual test results can be temporarily influenced by everyday factors such as hydration levels, recent diet, or physical exertion. Looking at creatinine, urea, uric acid, and estimated filtration rate simultaneously helps clinicians see consistent patterns and assess overall kidney health more accurately."
+        }
+      ],
+      "title": "Kidney Function Test (KFT)",
+      "members": [
+        "creatinine",
+        "urea",
+        "uric-acid",
+        "egfr"
+      ],
+      "hubs": [
+        "protein-rich-foods"
+      ]
+    },
+    "thyroid-profile-test": {
+      "intro": "A thyroid profile test evaluates how well the thyroid gland functions by measuring key hormones and immune proteins involved in metabolism regulation. Healthcare providers typically order TSH, T3, T4, and Anti-TPO together because these markers operate in a coordinated feedback loop that is best interpreted as a whole. Reviewing this complete panel helps clinicians distinguish between routine hormonal fluctuations and underlying autoimmune activity.",
+      "faqs": [
+        {
+          "q": "Why are TSH, T3, and T4 tested at the same time?",
+          "a": "The brain releases thyroid-stimulating hormone (TSH) to prompt the thyroid to produce triiodothyronine (T3) and thyroxine (T4). Because these hormones directly influence and respond to one another, testing them together clarifies whether a metabolic change stems from the thyroid gland itself or from the regulatory signals sent to it."
+        },
+        {
+          "q": "What is the purpose of including Anti-TPO in the profile?",
+          "a": "Anti-TPO tests for antibodies directed against thyroid peroxidase, an enzyme essential for producing thyroid hormones. Checking this marker alongside hormone levels helps determine whether immune system activity is influencing thyroid performance or contributing to inflammation."
+        },
+        {
+          "q": "How do clinicians evaluate thyroid profile test results?",
+          "a": "Clinicians analyze the collective pattern across all four markers rather than viewing any single result in isolation. Comparing the relationship between pituitary signaling, circulating thyroid hormones, and antibody status provides a clear picture of whether thyroid activity is elevated, reduced, or stable."
+        },
+        {
+          "q": "Can outside factors influence the results of this panel?",
+          "a": "Yes, temporary physical stress, acute illnesses, pregnancy, and certain over-the-counter supplements can shift hormone and antibody levels. Healthcare providers take these lifestyle and health factors into account to ensure the panel reflects true baseline function."
+        }
+      ],
+      "title": "Thyroid Profile test",
+      "members": [
+        "tsh",
+        "t3",
+        "t4",
+        "anti-tpo"
+      ],
+      "hubs": [
+        "selenium-rich-foods"
+      ]
     }
   }
 }
