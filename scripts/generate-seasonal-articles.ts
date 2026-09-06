@@ -139,7 +139,7 @@ function stripHtml(html: string): string {
   return html.replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").replace(/\s+/g, " ").trim();
 }
 
-function validate(t: Topic, g: Gen, content: string): string[] {
+function validate(g: Gen): string[] {
   const errs: string[] = [];
   if (!g.faqs || g.faqs.length < 5) errs.push(`only ${g.faqs?.length ?? 0} FAQ (<5)`);
   if (!g.sections || g.sections.length < 5) errs.push(`only ${g.sections?.length ?? 0} sections (<5)`);
@@ -202,7 +202,7 @@ async function main() {
       try {
         const g = await callGemini(buildPrompt(t, feedback));
         const content = assemble(t, g);
-        const errs = validate(t, g, content);
+        const errs = validate(g);
         if (errs.length === 0) {
           done.push({ t, content });
           const words = stripHtml([...g.sections.map((s) => s.body)].join(" ")).split(/\s+/).length;

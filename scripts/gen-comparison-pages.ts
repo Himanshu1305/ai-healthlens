@@ -25,21 +25,22 @@ Return STRICT JSON:
  "whyBoth":"1-2 sentences on why a doctor may order both",
  "faqs":[{"q":"search-style question","a":"1-2 sentence answer, no numbers"} exactly 4]}`;
 }
-function ex(t: string){const c=t.replace(/^```(?:json)?/i,"").replace(/```\s*$/,"").trim();return JSON.parse(c.slice(c.indexOf("{"),c.lastIndexOf("}")+1));}
+interface CmpGen { intro: string; whyBoth: string; rows: { aspect: string; a: string; b: string }[]; faqs: { q: string; a: string }[] }
+function ex(t: string): CmpGen {const c=t.replace(/^```(?:json)?/i,"").replace(/```\s*$/,"").trim();return JSON.parse(c.slice(c.indexOf("{"),c.lastIndexOf("}")+1)) as CmpGen;}
 async function main(){
   const entries: string[] = [];
   for (const c of CMP){
     const pa = getParameterPage(c.a)!, pb = getParameterPage(c.b)!;
     process.stderr.write(`${c.slug}...\n`);
-    let g:any=null;
+    let g:CmpGen|null=null;
     for(let a=0;a<3&&!g;a++){ try{ g=ex(await callGemini(prompt(pa.canonical,pb.canonical),"flash")); }catch{ await new Promise(r=>setTimeout(r,2000)); } }
     if(!g){ console.error("FAILED",c.slug); continue; }
     const h1 = `${pa.canonical} vs ${pb.canonical}: what's the difference?`;
     const title = `${pa.canonical} vs ${pb.canonical}`;
     let meta = `${pa.canonical} vs ${pb.canonical}: what each blood test measures, how they differ, and why a doctor may order both together — a plain-language guide for your report.`;
     if (meta.length > 154) meta = meta.slice(0,153).replace(/\s+\S*$/,"")+"…";
-    const rows = g.rows.map((r:any)=>`      { aspect: ${q(r.aspect)}, a: ${q(r.a)}, b: ${q(r.b)} },`).join("\n");
-    const faqs = g.faqs.map((f:any)=>`      { q: ${q(f.q)}, a: ${q(f.a)} },`).join("\n");
+    const rows = g.rows.map((r)=>`      { aspect: ${q(r.aspect)}, a: ${q(r.a)}, b: ${q(r.b)} },`).join("\n");
+    const faqs = g.faqs.map((f)=>`      { q: ${q(f.q)}, a: ${q(f.a)} },`).join("\n");
     entries.push(`  {
     kind: "comparison",
     slug: ${q(c.slug)},

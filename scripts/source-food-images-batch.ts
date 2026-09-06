@@ -38,16 +38,20 @@ const ALLOWED = /^(CC BY|CC BY-SA|CC0|Public domain|CC-BY)/i;
 const DEED: Record<string,string> = {"CC BY 4.0":"https://creativecommons.org/licenses/by/4.0","CC BY-SA 4.0":"https://creativecommons.org/licenses/by-sa/4.0","CC BY 3.0":"https://creativecommons.org/licenses/by/3.0","CC BY-SA 3.0":"https://creativecommons.org/licenses/by-sa/3.0","CC BY 2.0":"https://creativecommons.org/licenses/by/2.0","CC BY-SA 2.0":"https://creativecommons.org/licenses/by-sa/2.0","CC BY 2.5":"https://creativecommons.org/licenses/by/2.5","CC BY-SA 2.5":"https://creativecommons.org/licenses/by-sa/2.5","CC0":"https://creativecommons.org/publicdomain/zero/1.0/","Public domain":"https://creativecommons.org/publicdomain/mark/1.0/"};
 const strip=(s:string)=>s.replace(/<[^>]+>/g," ").replace(/&amp;/g,"&").replace(/&[a-z]+;/gi," ").replace(/\s+/g," ").trim();
 function deedFor(l:string,u?:string){const k=Object.keys(DEED).find(k=>l.toLowerCase().startsWith(k.toLowerCase()));if(k)return DEED[k];if(u&&/^https:\/\//.test(u))return u;return DEED["Public domain"];}
+interface ExtMeta { value?: string }
+interface ImageInfo { url:string; mime:string; extmetadata?:Record<string,ExtMeta> }
+interface ImagePage { title:string; imageinfo?:ImageInfo[] }
 async function search(query:string){
   const api="https://commons.wikimedia.org/w/api.php?action=query&format=json&generator=search&gsrnamespace=6&gsrlimit=40&gsrsearch="+encodeURIComponent(`filetype:bitmap ${query}`)+"&prop=imageinfo&iiprop=url|extmetadata|mime";
-  let data:any=null;
+  let data:unknown=null;
   for(let att=0;att<3;att++){
     const res=await fetch(api,{headers:{"User-Agent":"ReadMyReport/1.0 (food image sourcing)"}});
     if(res.ok){ data=await res.json(); break; }
     await new Promise(r=>setTimeout(r,1500));
   }
   if(!data)return null;
-  for(const p of Object.values(data?.query?.pages??{}) as any[]){
+  const pages=(data as {query?:{pages?:Record<string,ImagePage>}})?.query?.pages??{};
+  for(const p of Object.values(pages)){
     const ii=p.imageinfo?.[0]; if(!ii)continue;
     if(!/^image\/(jpeg|png)$/.test(ii.mime))continue;
     const em=ii.extmetadata??{}; const lic=(em.LicenseShortName?.value??"").trim();

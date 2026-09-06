@@ -19,14 +19,15 @@ function prompt(p: typeof PANELS[number]): string {
 STRICT: NO numbers/ranges/thresholds, NO diagnosis, NO "you have", NO health claims, NO medicine/dose, NO "widely considered". Explain what the panel is FOR and why a doctor orders it together. Plain calm English.
 Return STRICT JSON: {"intro":"2-3 sentences, no numbers","faqs":[{"q":"","a":""}] (exactly 4)}`;
 }
-function ex(t: string){const c=t.replace(/^```(?:json)?/i,"").replace(/```\s*$/,"").trim();return JSON.parse(c.slice(c.indexOf("{"),c.lastIndexOf("}")+1));}
+interface PanelGen { intro: string; faqs: { q: string; a: string }[] }
+function ex(t: string): PanelGen {const c=t.replace(/^```(?:json)?/i,"").replace(/```\s*$/,"").trim();return JSON.parse(c.slice(c.indexOf("{"),c.lastIndexOf("}")+1)) as PanelGen;}
 async function main(){
   const idxPath = join(REPO_ROOT, "content/understand/_pipeline/index.json");
   const idx = JSON.parse(readFileSync(idxPath,"utf8"));
   for (const p of PANELS){
     process.stderr.write(`panel ${p.slug}...\n`);
-    let gen:any=null;
-    for(let a=0;a<3&&!gen;a++){ try{ gen=ex(await callGemini(prompt(p),"flash")); }catch(e){ await new Promise(r=>setTimeout(r,2000)); } }
+    let gen:PanelGen|null=null;
+    for(let a=0;a<3&&!gen;a++){ try{ gen=ex(await callGemini(prompt(p),"flash")); }catch{ await new Promise(r=>setTimeout(r,2000)); } }
     if(!gen){ console.error("FAILED",p.slug); continue; }
     idx.conditions[p.slug]={ intro: gen.intro, faqs: gen.faqs, title: p.title, members: p.members, hubs: p.hubs };
     await new Promise(r=>setTimeout(r,2000));
