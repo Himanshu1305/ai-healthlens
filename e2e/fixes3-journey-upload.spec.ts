@@ -15,6 +15,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Fixes3-Up-Pw-9!v";
 const PDF_STUB = Buffer.from("%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF");
 // A minimal valid PNG (1×1) — the client validates MIME/size, not pixels.
@@ -54,6 +55,7 @@ for (const vp of [
 ]) {
   test.describe(`FIXES3 upload journey — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs an authenticated session (redirects to /login locally)");
     let admin: SupabaseClient;
     let uid = "";
     let email = "";

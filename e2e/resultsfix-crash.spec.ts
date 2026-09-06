@@ -12,10 +12,12 @@ import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_V3_ANALYSIS, FOUNDER_ROWS } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Resultsfix-E2E-Pw-7!v";
 
 test.describe("PHASE 1 — results page no longer crashes on the v3 shape", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs the /upload -> /results flow against a seeded, owned report");
 
   let admin: SupabaseClient;
   let uid = "";

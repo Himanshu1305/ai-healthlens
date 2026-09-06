@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { planAmountsForDisplay } from "../lib/payments/plans";
 
 /**
  * e2e/bugfix-currency.spec.ts — BUG 4/5. The pricing page shows ONLY the
@@ -6,6 +7,14 @@ import { test, expect } from "@playwright/test";
  * cacheability, has no "≈ other currency" line, and shows the toggle only to
  * admins (a non-admin visitor here never sees it).
  */
+
+// The displayed monthly price is derived from the SAME window-aware source of
+// truth the page uses (planAmountsForDisplay), so this stays correct on both
+// sides of the founding window (₹199/$4.99 founding → ₹299/$7.99 standard after
+// 30 Sep 2026) — never a hardcoded amount that goes stale.
+const DISPLAY = planAmountsForDisplay();
+const INR_MONTHLY = `₹${Math.round(DISPLAY.amounts.INR.monthly / 100)}`;
+const USD_MONTHLY = `$${(DISPLAY.amounts.USD.monthly / 100).toFixed(2)}`;
 
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 844 },
@@ -35,8 +44,8 @@ for (const vp of VIEWPORTS) {
       await expect(page.getByTestId("amount-USD").first()).toBeHidden();
       // The VISIBLE text (innerText excludes display:none) has ₹, never $.
       const visible = await page.locator("body").innerText();
-      expect(visible).toContain("₹299");
-      expect(visible).not.toContain("$7.99");
+      expect(visible).toContain(INR_MONTHLY);
+      expect(visible).not.toContain(USD_MONTHLY);
       // Both currencies remain in the DOM (cacheability).
       expect(await page.getByTestId("amount-INR").count()).toBeGreaterThan(0);
       expect(await page.getByTestId("amount-USD").count()).toBeGreaterThan(0);
@@ -67,8 +76,8 @@ for (const vp of VIEWPORTS) {
       await expect(page.getByTestId("amount-USD").first()).toBeVisible();
       await expect(page.getByTestId("amount-INR").first()).toBeHidden();
       const visible = await page.locator("body").innerText();
-      expect(visible).toContain("$7.99");
-      expect(visible).not.toContain("₹299");
+      expect(visible).toContain(USD_MONTHLY);
+      expect(visible).not.toContain(INR_MONTHLY);
       await expect(page.getByTestId("currency-toggle")).toHaveCount(0);
       await context.close();
     });

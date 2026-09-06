@@ -2,6 +2,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
@@ -14,6 +15,7 @@ function trackErrors(page: Page): string[] {
 
 test.describe("day7 report-derived questions on the results page", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs a fully-processed report so doctor-question rows render");
   let admin: SupabaseClient;
   let reportId = "";
 

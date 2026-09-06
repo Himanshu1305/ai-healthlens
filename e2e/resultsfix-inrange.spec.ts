@@ -9,10 +9,12 @@ import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_V3_ANALYSIS, FOUNDER_ROWS } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Resultsfix-Inr-Pw-7!v";
 
 test.describe("PHASE 3 — in-range parameters render their explanation", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs a fully-processed report seeded for an owned session");
 
   let admin: SupabaseClient;
   let uid = "";

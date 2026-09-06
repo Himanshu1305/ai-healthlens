@@ -8,6 +8,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Regr-Pro-Pw-1!z";
 
 async function login(page: Page, email: string) {
@@ -24,6 +25,7 @@ for (const vp of [
 ]) {
   test.describe(`regressions pro journey — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs a seeded auth user + password login");
     let admin: SupabaseClient;
     const cleanup: Array<() => Promise<void>> = [];
     test.beforeAll(() => {

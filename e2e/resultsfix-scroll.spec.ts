@@ -11,10 +11,12 @@ import { seedOnboardingConsent } from "./seed-consent";
 import { FOUNDER_V3_ANALYSIS, FOUNDER_ROWS } from "../tests/fixtures/resultsfix";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Resultsfix-Scr-Pw-7!v";
 
 test.describe("PHASE 4 — gated boxes grow to fit their content, never clip", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs a fully-processed, plan-gated report (the gated panel needs a free/paid session)");
 
   let admin: SupabaseClient;
   let uid = "";

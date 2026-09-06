@@ -14,6 +14,7 @@ import { planAmountsForDisplay } from "../lib/payments/plans";
 import { formatMinor } from "../lib/pricing";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Regr-Dash-Pw-1!z";
 
 async function login(page: Page, email: string) {
@@ -30,6 +31,7 @@ for (const vp of [
 ]) {
   test.describe(`regressions dashboard journey — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs an authenticated session (redirects to /login locally)");
     let admin: SupabaseClient;
     const cleanup: Array<() => Promise<void>> = [];
     test.beforeAll(() => {

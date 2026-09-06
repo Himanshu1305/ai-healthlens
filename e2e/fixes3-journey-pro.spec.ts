@@ -13,6 +13,7 @@ import { seedOnboardingConsent } from "./seed-consent";
 import { statSync } from "node:fs";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Fixes3-Pro-Pw-9!v";
 
 // The founder's CBC shape incl. the three page-less absolute counts (finding 9)
@@ -115,6 +116,7 @@ for (const vp of [
 ]) {
   test.describe(`FIXES3 pro journey — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs an authenticated session (redirects to /login locally)");
     let admin: SupabaseClient;
     let ctx: { uid: string; email: string; reportIds: string[] };
 

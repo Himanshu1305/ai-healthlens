@@ -15,6 +15,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Docgate-Journey-Pw-7!z";
 
 async function makeFreeUser(admin: SupabaseClient) {
@@ -52,6 +53,7 @@ for (const vp of [
 ]) {
   test.describe(`docgate journey — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs an authenticated session + seeded rejected-document state");
     let admin: SupabaseClient;
     const uids: string[] = [];
 

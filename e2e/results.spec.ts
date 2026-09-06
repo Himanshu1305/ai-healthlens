@@ -5,9 +5,11 @@ import { MOCK_REPORT_PARAMETERS, MOCK_DOCTOR_QUESTIONS } from "../fixtures/mock-
 const hasDb = !!(
   process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY
 );
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 
 test.describe("results page (mobile 390x844)", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs a fully-processed, plan-gated report (summary/flags/questions render only for an owned, paid analysis)");
 
   let admin: SupabaseClient;
   const ids: Record<string, string> = {};

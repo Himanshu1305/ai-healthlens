@@ -10,6 +10,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Fixes4-Del-Pw-10!z";
 
 async function signIn(page: Page, email: string) {
@@ -22,6 +23,7 @@ async function signIn(page: Page, email: string) {
 
 test.describe("Phase 10 deletion journey", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs an authenticated session + seeded account state");
   let admin: SupabaseClient;
   // CLEANUP 1.3 — a safety net so a UI self-deletion that does not fully complete
   // can never leak the created auth account into production (which is how the

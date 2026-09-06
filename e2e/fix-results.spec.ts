@@ -8,6 +8,7 @@ import { test, expect } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 
 // [displayName, value, refLow, refHigh, flag]. Flags are the frozen-correct
 // results (Calcium/LDL land in the 5% borderline band).
@@ -48,6 +49,7 @@ const PARAMS: Array<[string, number | null, number | null, number | null, string
 
 test.describe("PHASE 4 — results render corrected flags without contradictions", () => {
   test.skip(!hasDb, "requires Supabase service credentials");
+  test.skip(!liveEnv, "needs a fully-processed report so corrected flags render");
 
   let admin: SupabaseClient;
   let reportId = "";

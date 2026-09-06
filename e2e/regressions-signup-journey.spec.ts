@@ -12,6 +12,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Regr-Signup-Pw-1!z";
 
 async function findUser(admin: SupabaseClient, email: string): Promise<string | null> {
@@ -32,6 +33,7 @@ for (const vp of [
 ]) {
   test.describe(`regressions signup journey — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs the live signup + email-confirm flow");
     let admin: SupabaseClient;
     const cleanup: Array<() => Promise<void>> = [];
     test.beforeAll(() => {

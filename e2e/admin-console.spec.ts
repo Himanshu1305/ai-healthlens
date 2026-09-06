@@ -12,6 +12,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { seedOnboardingConsent } from "./seed-consent";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
+const liveEnv = !!process.env.E2E_LIVE; // CONTENT_NIGHT Task 8: a live/seeded/authed env (founder's live pass sets E2E_LIVE=1)
 const PASSWORD = "Admin-Console-Pw-8!v";
 
 // Distinctive health-data tokens that must NEVER surface on the console.
@@ -57,6 +58,7 @@ for (const vp of [
 ]) {
   test.describe(`Phase 6 admin console — ${vp.name}`, () => {
     test.skip(!hasDb, "requires Supabase service credentials");
+    test.skip(!liveEnv, "needs a seeded admin session");
     let admin: SupabaseClient;
     const uids: string[] = [];
 

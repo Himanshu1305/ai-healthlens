@@ -51,7 +51,11 @@ for (const vp of [
       expect(body).not.toContain("we won't pretend otherwise");
 
       // 6 — the compliance section says "Which privacy laws apply" not HIPAA-compliant (C7).
-      await expect(page.getByText(/Which privacy laws apply to ReadMyReport\?/i)).toBeVisible();
+      // The phrase renders BOTH as the section <h2> and as an FAQ <dt> (dual-DOM),
+      // so scope to the heading role — precise, and avoids a strict-mode match on two.
+      await expect(
+        page.getByRole("heading", { name: /Which privacy laws apply to ReadMyReport/i }),
+      ).toBeVisible();
       expect(body).not.toContain("is this hipaa compliant");
 
       // 7 — /pricing: no feature comparison table (C11); Meera link via /compare;
