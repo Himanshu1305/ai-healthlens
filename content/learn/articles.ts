@@ -9,6 +9,7 @@
  */
 import { CATEGORIES, type CategorySlug } from "@/content/learn/categories";
 import { ARTICLES_OVERNIGHT2 } from "@/content/learn/articles-overnight2";
+import { ARTICLES_SEASONAL } from "@/content/learn/articles-seasonal";
 
 export interface Article {
   slug: string;
@@ -1489,7 +1490,7 @@ const BASE_ARTICLES: Article[] = [
 
 // OVERNIGHT2 Task 1 — five gap-filling articles generated + validated by
 // scripts/generate-articles.ts, appended to the catalog.
-export const ARTICLES: Article[] = [...BASE_ARTICLES, ...ARTICLES_OVERNIGHT2];
+export const ARTICLES: Article[] = [...BASE_ARTICLES, ...ARTICLES_OVERNIGHT2, ...ARTICLES_SEASONAL];
 
 /** Day 8: every article carries populated keyword fields (default from keywords[]). */
 function withKeywordFields(a: Article): Article {

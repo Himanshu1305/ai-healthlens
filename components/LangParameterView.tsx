@@ -33,47 +33,49 @@ export function LangParameterView({
   );
 
   return (
-    <div lang={config.htmlLang} className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    // D4 single-margin convention: vertical rhythm via space-y (never mt-*).
+    <div lang={config.htmlLang} className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
-      <p className="text-sm" data-testid="lang-english-link">
-        <Link href={`/parameters/${page.enSlug}`} className="text-brand hover:underline">
-          {labels.readInEnglish} →
-        </Link>
-      </p>
+      <div className="space-y-3">
+        <p className="text-sm" data-testid="lang-english-link">
+          <Link href={`/parameters/${page.enSlug}`} className="text-brand hover:underline">
+            {labels.readInEnglish} →
+          </Link>
+        </p>
+        <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid="lang-h1">
+          {page.h1}
+        </h1>
+        <p className="text-lg leading-relaxed text-ink" data-testid="lang-intro">{page.intro}</p>
+      </div>
 
-      <h1 className="mt-3 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid="lang-h1">
-        {page.h1}
-      </h1>
-      <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="lang-intro">{page.intro}</p>
-
-      <section className="mt-8">
+      <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.whatItMeasures}</h2>
-        <p className="mt-2 leading-relaxed text-muted">{page.whatItMeasures}</p>
+        <p className="leading-relaxed text-muted">{page.whatItMeasures}</p>
       </section>
 
-      <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-range">
+      <section className="space-y-2 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-range">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.normalRange}</h2>
-        <p className="mt-2 text-ink tabular-nums">{page.rangeFact}</p>
-        <p className="mt-2 text-xs text-muted">{labels.source}: {page.citation}</p>
-        <p className="mt-2 text-sm text-status-warn">{labels.labsVary}</p>
+        <p className="text-ink tabular-nums">{page.rangeFact}</p>
+        <p className="text-xs text-muted">{labels.source}: {page.citation}</p>
+        <p className="text-sm text-status-warn">{labels.labsVary}</p>
       </section>
 
-      <section className="mt-6">
+      <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.lowMeans}</h2>
-        <p className="mt-2 leading-relaxed text-muted">{page.lowMeans}</p>
+        <p className="leading-relaxed text-muted">{page.lowMeans}</p>
       </section>
-      <section className="mt-6">
+      <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.highMeans}</h2>
-        <p className="mt-2 leading-relaxed text-muted">{page.highMeans}</p>
+        <p className="leading-relaxed text-muted">{page.highMeans}</p>
       </section>
 
       {page.foodsNote && (
-        <section className="mt-6" data-testid="lang-foods">
+        <section className="space-y-2" data-testid="lang-foods">
           <h2 className="font-serif text-xl font-semibold text-ink">{labels.foods}</h2>
-          <p className="mt-2 leading-relaxed text-muted">{page.foodsNote}</p>
+          <p className="leading-relaxed text-muted">{page.foodsNote}</p>
           {page.foodHubSlug && (
-            <p className="mt-3 text-sm">
+            <p className="text-sm">
               <Link href={`/foods/${page.foodHubSlug}`} data-testid="lang-food-hub" className="font-medium text-brand underline underline-offset-4">
                 /foods/{page.foodHubSlug} →
               </Link>
@@ -82,32 +84,32 @@ export function LangParameterView({
         </section>
       )}
 
-      <div className="mt-8">
+      <div>
         <Disclosure title={labels.faq} testId="lang-faq">
           <dl className="space-y-4 pt-2">
             {page.faqs.map((f) => (
-              <div key={f.q}>
+              <div key={f.q} className="space-y-1">
                 <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
-                <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
+                <dd className="leading-relaxed text-muted">{f.a}</dd>
               </div>
             ))}
           </dl>
         </Disclosure>
       </div>
 
-      <section className="mt-10 rounded-xl border border-hairline bg-surface p-5">
+      <section className="space-y-4 rounded-xl border border-hairline bg-surface p-5">
         <p className="text-sm text-muted">
           {labels.fullInfoEnglish}:{" "}
           <Link href={`/parameters/${page.enSlug}`} className="text-brand hover:underline">
             {page.testName} (English)
           </Link>
         </p>
-        <Link href="/upload" className="mt-4 inline-flex rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-95">
+        <Link href="/upload" className="inline-flex rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-95">
           {brand.name} →
         </Link>
       </section>
 
-      <div className="mt-10"><MedicalDisclaimer /></div>
+      <div><MedicalDisclaimer /></div>
     </div>
   );
 }

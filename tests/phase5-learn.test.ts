@@ -12,9 +12,10 @@ const CITATION_RE = /\[[^\]]+,\s*\d{4}\]/;
 
 describe("learn articles — data", () => {
   it("has the launch articles plus the how-to-read-a-lab-report article, all with valid categories", () => {
-    // 10 earlier articles + the 5 OVERNIGHT Content V2 articles (creatinine,
-    // blood-test prep, liver function tests, uric acid, vitamin B12).
-    expect(ARTICLES).toHaveLength(20);
+    // 10 earlier articles + 5 OVERNIGHT Content V2 articles (creatinine, blood-test
+    // prep, liver function tests, uric acid, vitamin B12) + 3 CONTENT_NIGHT seasonal
+    // articles (monsoon fever, winter vitamin D, summer dehydration).
+    expect(ARTICLES).toHaveLength(23);
     for (const a of ARTICLES) {
       expect(a.category in CATEGORIES).toBe(true);
     }

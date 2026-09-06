@@ -50,9 +50,10 @@ describe("interlinking — edge", () => {
     expect(links.length).toBeGreaterThanOrEqual(1);
   });
   it("a parameter with no related articles → empty, but still has a parameter page", () => {
-    // Sodium is not referenced by any article's relatedParameters (Creatinine now
-    // links to the OVERNIGHT creatinine article, so it is no longer a good example).
-    expect(getArticlesForParameter("Sodium", "low")).toEqual([]);
-    expect(getParameterPageUrl("Sodium")).toBe("/parameters/sodium");
+    // Basophils is not referenced by any article's relatedParameters (Sodium now
+    // links to the CONTENT_NIGHT summer-dehydration article, so it is no longer a
+    // good example — as Creatinine stopped being one before it).
+    expect(getArticlesForParameter("Basophils", "low")).toEqual([]);
+    expect(getParameterPageUrl("Basophils")).toBe("/parameters/basophils");
   });
 });

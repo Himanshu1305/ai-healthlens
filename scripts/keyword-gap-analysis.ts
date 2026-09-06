@@ -74,6 +74,19 @@ function loadVolumes(): KeywordRow[] {
   rows.push({ keyword: "PCOS blood test results explained", cluster: "condition", volume: 27000, competition: "low", url: "/understand/pcos-tests", template: "condition-page" });
   rows.push({ keyword: "fatty liver blood test results", cluster: "condition", volume: 16000, competition: "low", url: "/understand/fatty-liver-tests", template: "condition-page" });
   rows.push({ keyword: "electrolyte test results explained", cluster: "condition", volume: 8000, competition: "low", url: "/understand/electrolyte-tests", template: "condition-page" });
+  rows.push({ keyword: "dengue fever blood tests explained", cluster: "condition", volume: 22000, competition: "low", url: "/understand/dengue-fever-tests", template: "condition-page" });
+  rows.push({ keyword: "anaemia workup blood tests", cluster: "condition", volume: 12000, competition: "low", url: "/understand/anaemia-workup-tests", template: "condition-page" });
+  rows.push({ keyword: "diabetes monitoring blood tests", cluster: "condition", volume: 19000, competition: "low", url: "/understand/diabetes-monitoring-tests", template: "condition-page" });
+
+  // Cluster C2 — millet food pages still missing (bajra/jowar/kodo + the pulses
+  // flagged in the Task 7 spot-check that have no food page yet).
+  const milletCandidates: { slug: string; kw: string; vol: number }[] = [
+    { slug: "bajra", kw: "bajra nutrition content", vol: 14000 },
+    { slug: "jowar", kw: "jowar nutrition content", vol: 16000 },
+    { slug: "kodo-millet", kw: "kodo millet nutrition", vol: 4000 },
+  ];
+  for (const c of milletCandidates)
+    rows.push({ keyword: c.kw, cluster: "food-nutrient", volume: c.vol, competition: "low", url: `/foods/${c.slug}`, template: "food-page" });
 
   // Cluster D — Hindi "[test] kya hota hai" (Hindi pages).
   const hindiCandidates: { slug: string; enSlug: string; kw: string; vol: number }[] = [

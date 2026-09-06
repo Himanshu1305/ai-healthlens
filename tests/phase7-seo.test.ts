@@ -16,6 +16,7 @@ import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { publishedUnderstandPages } from "@/content/understand/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import { allPublishedLangPages } from "@/content/i18n/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
 const root = process.cwd();
@@ -57,6 +58,7 @@ describe("phase 7 — sitemap", () => {
       1 + // GROWTH Task 8-16: /understand index
       publishedUnderstandPages().length + // GROWTH: each /understand landing + condition
       HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
+      allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
       5; // legal
     expect(entries.length).toBe(expected);
   });
