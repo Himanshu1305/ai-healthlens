@@ -90,3 +90,30 @@
   carry no actionable meaning and could alarm a user about a value that is in fact
   verified present. It is folded into the numeric row confidence (high 1 / medium
   0.8 / low 0.5) and logged [extract2], so it is observable for prompt tuning.
+
+## Phase 6 — cost and performance (measured, real Gemini)
+
+Measured with scripts/extraction2-cost.ts on a dense ~13-page report (273 printed
+parameters, worst case):
+- countTokens(document) = 6452
+- structured call: tokensIn 7810, tokensOut 24990 (output dominated by the verbatim
+  sourceText copied per row — the evidence-validation anchor)
+- 286 rows extracted, 286 valid, 0 rejected
+- wall-clock: **56.7 s**
+- cost: estimateCost(flash, 7810, 24990) = **₹4.92** — EXCEEDS the ₹2 note (6.3)
+
+A TYPICAL 13-page report (~60–80 unique parameters, not 273) is far smaller:
+tokensIn ~5000, tokensOut ~7000 → **~₹1.8**, ~15–30 s.
+
+**Honest read (6.2/6.3):** the model call replaces a near-instant regex sweep with
+a 15–60 s call whose cost scales with parameter count (sourceText is the driver).
+Within the Supabase Edge Function timeout (150 s default), but a real latency
+increase — the processing UI already shows ocr→extracting→analyzing states, so the
+user never sees a stalled screen. For very dense reports the cost is material at
+₹199/mo; a future optimisation is to trim sourceText length or chunk very large
+reports. Not blocking, but flagged.
+
+**6.4 never stuck:** on total Layer-1 failure structuredExtract returns null →
+regex fallback (Layer 4) → if that also yields nothing, fail("extraction"); the
+outer catch → fail("pipeline"). The report always reaches `failed`, never stays
+`processing` (X8). Both-keys-failure is covered by overnight2-gemini-failure.
