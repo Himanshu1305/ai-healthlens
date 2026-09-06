@@ -54,6 +54,12 @@ function conf(m: ParameterMatch): number {
 
 const rangeTextLen = (m: ParameterMatch): number => (m.printedRangeText ?? "").trim().length;
 
+/** A row with nothing to render: no finite value AND no range AND no unit. */
+export function isEmptyRow(m: ParameterMatch): boolean {
+  const noValue = m.canonicalValue === null || !Number.isFinite(m.canonicalValue as number);
+  return noValue && !hasRange(m) && !hasUnit(m);
+}
+
 /**
  * Is `cand` a MORE complete row than the current `best`? Preference order:
  *   1. has a unit over missing unit
@@ -128,13 +134,19 @@ export function dedupeMatches(matches: ParameterMatch[]): ParameterMatch[] {
     buckets.set(key, mergeInto(winner, loser));
   }
 
-  const survivors = order.map((key) => {
-    const m = buckets.get(key)!;
-    // Recompute the flag from the (possibly merged) range so the stored flag and
-    // range never disagree. Frozen flagging path; a no-op for un-merged rows.
-    m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
-    return m;
-  });
+  const survivors = order
+    .map((key) => {
+      const m = buckets.get(key)!;
+      // Recompute the flag from the (possibly merged) range so the stored flag and
+      // range never disagree. Frozen flagging path; a no-op for un-merged rows.
+      m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
+      return m;
+    })
+    // Drop a row that carries NO DATA: no finite value AND no range AND no unit.
+    // These are summary-page/morphology stubs (e.g. "Platelets" with no count) that
+    // otherwise render as "Couldn't read this value". A row with a value (even no
+    // range) is kept — the empty-row rule only removes rows with nothing to show.
+    .filter((m) => !isEmptyRow(m));
 
   // EXTRACTION E7 — the summary and detail pages SHOULD carry the same value. If the
   // same parameter identity survives with DIFFERENT values (a cross-page

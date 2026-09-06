@@ -9,7 +9,6 @@
  * code-extracted patient name token (a bare name with no honorific).
  */
 import type { CandidateRow } from "@/lib/types";
-import { scrubNarrative } from "@/lib/pipeline/scrub";
 import { normalizeUnit } from "@/lib/pipeline/extract";
 import { sanitizeUnit } from "@/lib/results/unit";
 import { structuredExtract, type StructuredInvoke } from "@/lib/pipeline/structured-extract";
@@ -22,15 +21,36 @@ const CONFIDENCE_SCORE: Record<ExtractedRow["confidence"], number> = {
   low: 0.5,
 };
 
+const REDACT = "[redacted]";
+// PII patterns for the extraction path that CANNOT collide with a numeric lab
+// value/range (alphabetic identifiers only). Deliberately EXCLUDES the narrative
+// scrubber's numeric patterns (date dd-mm-yy, phone, Aadhaar 12-digit, PAN),
+// because a reference range like "8.8-10.6" reads as a date to the date regex and
+// gets corrupted to "[redacted].6". Structured numeric data must NOT pass through
+// the narrative scrubber (it is validated instead by the Layer 2 evidence check).
+const EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
+const URL_RE = /\b(?:https?:\/\/|www\.)[^\s]+/gi;
+const HONORIFIC_NAME_RE = /\b(?:Dr|Mr|Mrs|Ms|Miss|Shri|Smt|Prof)\.?(?:\s+(?:[A-Z][a-zA-Z]+|[ऀ-ॿ]+)){1,3}/g;
+
 /**
- * LAYER 0 (text path). Redact PII from the raw report text before any model call.
- * scrubNarrative (frozen) removes emails, URLs, Aadhaar/PAN, phones, DOB,
- * honorific-prefixed names and address lines; we ALSO redact the code-extracted
- * patient name (which may be printed with no honorific) so it can never reach
- * Gemini. Lab values, units and ranges are untouched.
+ * LAYER 0 (text path). Redact the PATIENT NAME (X1) + emails/URLs/honorific names
+ * from the raw report text before the model call. It does NOT run the frozen
+ * narrative scrubber's NUMERIC patterns over the document, because those corrupt
+ * reference ranges (a decimal range reads as a date). This cannot leak PII into
+ * stored data: (1) the patient name is redacted here; (2) every stored structured
+ * field (value/refLow/refHigh) is a NUMBER that Layer 2 verifies is grounded
+ * verbatim in the source, so a name/phone/ID/DOB can never become a numeric field;
+ * (3) any row whose NAME is a phone/ID/brand is rejected by the Layer 2
+ * NOT_A_PARAMETER net and a no-value/no-range/no-unit row is dropped in dedupe;
+ * (4) the downstream analysis/Meera payload is built by the FROZEN pii-strip
+ * allowlist (verify:pii 22/22, unchanged). Residual header numbers the transcription
+ * call sees are the SAME accepted position as the vision path (it sends the raw image).
  */
 export function scrubForExtraction(rawText: string, patientName: string | null): string {
-  let clean = scrubNarrative(rawText).clean;
+  let clean = (rawText ?? "")
+    .replace(EMAIL_RE, REDACT)
+    .replace(URL_RE, REDACT)
+    .replace(HONORIFIC_NAME_RE, REDACT);
   const name = (patientName ?? "").trim();
   if (name.length >= 3) {
     // Redact the whole name and each of its word tokens (case-insensitive), so a
@@ -38,7 +58,7 @@ export function scrubForExtraction(rawText: string, patientName: string | null):
     const tokens = [name, ...name.split(/\s+/).filter((t) => t.length >= 3)];
     for (const t of tokens) {
       const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-      clean = clean.replace(re, "[redacted]");
+      clean = clean.replace(re, REDACT);
     }
   }
   return clean;

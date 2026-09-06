@@ -45,15 +45,18 @@ describe("Phase 3 — converter + Layer 0 scrub (unit)", () => {
     expect(c.rawValue).toBe("Non-Reactive");
     expect(c.qualityFlags).toContain("qualitative");
   });
-  it("scrubForExtraction removes name, phone, email, honorific, address BEFORE any model call (X1)", () => {
-    const raw = "Dr Anil Sharma\nPatient: RAMESH KUMAR\nPhone: 9876543210\nemail: ramesh@example.com\n12 MG Road, 560001\nHaemoglobin 13.2 g/dL 13.0 - 17.0";
+  it("scrubForExtraction redacts name/email/honorific but PRESERVES numeric ranges (X1 + BUG 1)", () => {
+    const raw = "Dr Anil Sharma\nPatient: RAMESH KUMAR\nemail: ramesh@example.com\nCalcium 8.5 mg/dL 8.8-10.6\nHaemoglobin 13.2 g/dL 13.0 - 17.0";
     const clean = scrubForExtraction(raw, "RAMESH KUMAR");
+    // Name + honorific + email are redacted (they cannot collide with a number).
     expect(clean).not.toMatch(/RAMESH/i);
-    expect(clean).not.toMatch(/9876543210/);
-    expect(clean).not.toMatch(/ramesh@example\.com/i);
     expect(clean).not.toMatch(/Anil Sharma/i);
-    // The lab value survives — scrubbing never touches the numbers.
-    expect(clean).toMatch(/Haemoglobin 13\.2 g\/dL 13\.0 - 17\.0/);
+    expect(clean).not.toMatch(/ramesh@example\.com/i);
+    // The reference ranges survive intact — the narrative scrubber's date pattern
+    // no longer corrupts "8.8-10.6" to "[redacted].6".
+    expect(clean).toMatch(/8\.8-10\.6/);
+    expect(clean).toMatch(/13\.0 - 17\.0/);
+    expect(clean).not.toMatch(/redacted].6/);
   });
 });
 
