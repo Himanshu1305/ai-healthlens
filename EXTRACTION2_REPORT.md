@@ -117,3 +117,64 @@ reports. Not blocking, but flagged.
 regex fallback (Layer 4) → if that also yields nothing, fail("extraction"); the
 outer catch → fail("pipeline"). The report always reaches `failed`, never stays
 `processing` (X8). Both-keys-failure is covered by overnight2-gemini-failure.
+
+## Phase 7 — multi-lab format validation (synthetic house styles, real Gemini)
+
+```
+### MedPlus (vertical, split units, method lines)
+  printed=6 extracted(valid)=6 rejected=0
+   ✓ Haemoglobin = 13.4 g/dL [13, 17]
+   ✓ RBC Count = 4.31 Millions/cumm [3.8, 4.8]
+   ✓ Platelet Count = 1.85 Lakhs/cumm [1.5, 4]
+   ✓ Total Leukocyte Count = 9800 /cumm [4000, 11000]
+   ✓ Glucose - Fasting = 122 mg/dL [70, 100]
+   ✓ Hemoglobin A1c = 6.6 % [0, 5.7]
+### TATA 1mg (name value unit, banded vitamin D, lab-name header)
+  printed=4 extracted(valid)=4 rejected=0
+   ✓ Transferrin Saturation = 28.4 % [20, 50]
+   ✓ Serum Ferritin = 45.2 ng/mL [30, 400]
+   ✓ Vitamin D (25-OH) = 31.9 ng/mL [30, 100]
+   ✓ Vitamin B12 = 512 pg/mL [211, 911]
+### SRL Diagnostics (tabular, footer noise)
+  printed=5 extracted(valid)=5 rejected=0
+   ✓ Total Cholesterol = 164 mg/dL [null, 200]
+   ✓ Triglycerides = 130 mg/dL [null, 150]
+   ✓ HDL Cholesterol = 38 mg/dL [40, null]
+   ✓ LDL Cholesterol = 118 mg/dL [null, 100]
+   ✓ VLDL Cholesterol = 26 mg/dL [null, 30]
+### Dr Lal PathLabs (method column, en-dash ranges)
+  printed=5 extracted(valid)=5 rejected=0
+   ✓ Bilirubin Total = 0.8 mg/dL [0.3, 1.2]
+   ✓ SGOT (AST) = 28 U/L [15, 40]
+   ✓ SGPT (ALT) = 32 U/L [10, 49]
+   ✓ Alkaline Phosphatase = 96 U/L [40, 129]
+   ✓ Total Protein = 7.2 g/dL [6.4, 8.3]
+### Thyrocare (thyroid panel, detection limit, interpretation note)
+  printed=4 extracted(valid)=4 rejected=0
+   ✓ Triiodothyronine (T3) = 1.15 ng/mL [0.6, 1.81]
+   ✓ Thyroxine (T4) = 8.9 µg/dL [4.5, 12.6]
+   ✓ TSH - Ultrasensitive = 0.005 µIU/mL [0.35, 5.5]
+   ✓ Anti TPO = 12.4 IU/mL [null, 34]
+### Apollo (mixed numeric + qualitative + urine panel)
+  printed=6 extracted(valid)=6 rejected=0
+   ✓ Blood Group & Rh Typing = B Positive  [null, null]
+   ✓ HIV I & II Antibody = Non-Reactive  [null, null]
+   ✓ HBsAg = Non-Reactive  [null, null]
+   ✓ Colour = Pale Yellow  [null, null]
+   ✓ Albumin = Nil  [null, null]
+   ✓ Pus Cells = 2-3 /hpf [null, null]
+hit rate: 30/30 printed parameters extracted
+```
+
+Hit rate: **30/30** printed parameters across MedPlus, TATA 1mg, SRL, Dr Lal
+PathLabs, Thyrocare and Apollo house styles (split units, banded ranges, en-dash,
+detection limits, qualitative + urine, tabular + footer/method noise). 0 rejected,
+0 invented rows (lab names/methods/headings/page furniture all excluded).
+
+**Known gaps (7.3, honest):** these are synthetic STRUCTURAL patterns, not scans.
+The image/photo path still uses the existing vision transcription (review-paused
+for the human check) — the structured schema is applied to the PDF-text path;
+extending the same schema to the vision call is a follow-up (3.4). A genuinely
+novel PRINTED format not represented here is handled by the architecture (schema
++ evidence validation + regex fallback) without a new regex rule — the point of
+this session — but only a real founder upload confirms a never-seen lab.
