@@ -1034,55 +1034,6 @@ Your previous response was rejected (${lastReason}). Respond again with ONLY the
   throw new VisionExtractError(lastReason);
 }
 
-// lib/pipeline/scrub.ts
-var REDACT = "[redacted]";
-var PATTERNS = [
-  // Emails
-  /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi,
-  // URLs
-  /\b(?:https?:\/\/|www\.)[^\s]+/gi,
-  // Aadhaar-like: 12 digits, optionally grouped 4-4-4
-  /\b\d{4}\s?\d{4}\s?\d{4}\b/g,
-  // PAN-like: AAAAA9999A
-  /\b[A-Z]{5}\d{4}[A-Z]\b/g,
-  // Phones: +country and/or Indian 10-digit (6-9 lead), common separators
-  /(?:\+?\d{1,3}[\s-]?)?(?:\(\d{2,4}\)[\s-]?)?[6-9]\d{4}[\s-]?\d{5}\b/g,
-  /\+\d{1,3}[\s-]?\d{6,12}\b/g,
-  // Dates of birth: dd/mm/yyyy, dd-mm-yyyy, yyyy-mm-dd, dd.mm.yyyy
-  /\b(?:\d{1,2}[/.\-]\d{1,2}[/.\-]\d{2,4}|\d{4}[/.\-]\d{1,2}[/.\-]\d{1,2})\b/g,
-  // Honorific + Name (Latin and/or Devanagari), up to 3 name words
-  /\b(?:Dr|Mr|Mrs|Ms|Miss|Shri|Smt|Prof)\.?(?:\s+(?:[A-Z][a-zA-Z]+|[ऀ-ॿ]+)){1,3}/g
-];
-var ADDRESS_LINE = /^.*(?:\b\d{6}\b|\bpin\b|\bpincode\b|\broad\b|\bstreet\b|\bnagar\b|\bcolony\b|\bsector\b|\bapt\b|\bapartment\b|\bfloor\b|\bblock\b).*$/gim;
-function stripZones(text, opts) {
-  if (!opts.headerLines && !opts.footerLines) return { text, removed: 0 };
-  const lines = text.split("\n");
-  const header = Math.max(0, opts.headerLines ?? 0);
-  const footer = Math.max(0, opts.footerLines ?? 0);
-  const start = Math.min(header, lines.length);
-  const end = Math.max(start, lines.length - footer);
-  const removed = start + (lines.length - end);
-  return { text: lines.slice(start, end).join("\n"), removed };
-}
-function scrubNarrative(text, opts = {}) {
-  if (!text) return { clean: "", removedCount: 0 };
-  let removedCount = 0;
-  const zoned = stripZones(text, opts);
-  let clean = zoned.text;
-  removedCount += zoned.removed;
-  clean = clean.replace(ADDRESS_LINE, () => {
-    removedCount += 1;
-    return REDACT;
-  });
-  for (const pattern of PATTERNS) {
-    clean = clean.replace(pattern, () => {
-      removedCount += 1;
-      return REDACT;
-    });
-  }
-  return { clean, removedCount };
-}
-
 // lib/pipeline/structured-extract.ts
 import { GoogleGenerativeAI as GoogleGenerativeAI2 } from "npm:@google/generative-ai@0.24.1";
 
@@ -1375,14 +1326,18 @@ var CONFIDENCE_SCORE = {
   medium: 0.8,
   low: 0.5
 };
+var REDACT = "[redacted]";
+var EMAIL_RE = /[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/gi;
+var URL_RE = /\b(?:https?:\/\/|www\.)[^\s]+/gi;
+var HONORIFIC_NAME_RE = /\b(?:Dr|Mr|Mrs|Ms|Miss|Shri|Smt|Prof)\.?(?:\s+(?:[A-Z][a-zA-Z]+|[ऀ-ॿ]+)){1,3}/g;
 function scrubForExtraction(rawText, patientName) {
-  let clean = scrubNarrative(rawText).clean;
+  let clean = (rawText ?? "").replace(EMAIL_RE, REDACT).replace(URL_RE, REDACT).replace(HONORIFIC_NAME_RE, REDACT);
   const name = (patientName ?? "").trim();
   if (name.length >= 3) {
     const tokens = [name, ...name.split(/\s+/).filter((t) => t.length >= 3)];
     for (const t of tokens) {
       const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
-      clean = clean.replace(re, "[redacted]");
+      clean = clean.replace(re, REDACT);
     }
   }
   return clean;
@@ -1665,6 +1620,10 @@ function conf(m) {
   return Number.isFinite(m.confidence) ? m.confidence : Number.NEGATIVE_INFINITY;
 }
 var rangeTextLen = (m) => (m.printedRangeText ?? "").trim().length;
+function isEmptyRow(m) {
+  const noValue = m.canonicalValue === null || !Number.isFinite(m.canonicalValue);
+  return noValue && !hasRange(m) && !hasUnit(m);
+}
 function morePreferred(cand, best) {
   if (hasUnit(cand) !== hasUnit(best)) return hasUnit(cand);
   if (hasRange(cand) !== hasRange(best)) return hasRange(cand);
@@ -1720,7 +1679,7 @@ function dedupeMatches(matches) {
     const m = buckets.get(key);
     m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
     return m;
-  });
+  }).filter((m) => !isEmptyRow(m));
   const byIdentity = /* @__PURE__ */ new Map();
   for (const m of survivors) {
     const id = identityKey(m);
