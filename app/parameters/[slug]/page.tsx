@@ -23,6 +23,8 @@ import {
   PANEL_BY_KEY,
 } from "@/content/parameters/data";
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
+import { getHindiParameter } from "@/content/hi/parameters";
+import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
@@ -68,11 +70,21 @@ export async function generateMetadata({
   const p = getParameterPage(slug);
   if (!p) return {};
   const url = `${baseUrl()}/parameters/${p.slug}`;
+  // CONTENT_NIGHT Task 10 (10.5): reciprocal hreflang — the English page points back
+  // to every PUBLISHED translation (Hindi is production; te/kn/ml only when their
+  // staging env is visible, so we never emit an hreflang to a page that 404s).
+  const languages: Record<string, string> = { en: url, "x-default": url };
+  if (getHindiParameter(p.slug)) languages.hi = `${baseUrl()}/hi/parameters/${p.slug}`;
+  for (const code of LANG_CODES) {
+    if (publishedLangPages(code).some((lp) => lp.enSlug === p.slug || lp.slug === p.slug)) {
+      languages[code] = `${baseUrl()}/${code}/parameters/${p.slug}`;
+    }
+  }
   return {
     title: `${p.title} | ${brand.name}`,
     description: p.metaDescription,
     keywords: p.keywords,
-    alternates: { canonical: url },
+    alternates: { canonical: url, languages },
     openGraph: {
       title: p.title,
       description: p.metaDescription,
