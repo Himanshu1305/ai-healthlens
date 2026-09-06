@@ -50,6 +50,7 @@ import { extractStructuredRows, scrubForExtraction } from "@/lib/pipeline/struct
 import { sanitizeUnit } from "@/lib/results/unit";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { dedupeMatches } from "@/lib/pipeline/dedupe";
+import { collectLabComments, type LabComment } from "@/lib/pipeline/lab-comments";
 import {
   checkLabReportStructure,
   imageHeuristicGate,
@@ -175,6 +176,8 @@ export function visionExtractionToText(extraction: VisionExtraction): string {
 interface ReviewCandidates {
   matches: ParameterMatch[];
   visionUsage?: VisionExtraction["usage"] | null;
+  /** Task 9B — qualitative morphology comments, preserved across a review pause. */
+  labComments?: LabComment[];
 }
 
 interface ReportRow {
@@ -485,6 +488,7 @@ export async function runEdgePipeline(
     matches: ParameterMatch[],
     ctxMeta: { ageBand: string | null; sex: string | null },
     visionUsage: VisionExtraction["usage"] | null | undefined,
+    labComments: LabComment[] = [],
   ): Promise<PipelineResult> => {
     await setStatus("analyzing");
     let analysis;
@@ -498,11 +502,18 @@ export async function runEdgePipeline(
       return await fail("analysis");
     }
 
+    // Task 9B (Option B): carry qualitative morphology comments to the doctor PDF
+    // only. They are never in report_parameters, so no patient surface shows them.
+    const analysisOutput = {
+      ...(analysis.output as AnalysisOutput),
+      ...(labComments.length ? { labComments } : {}),
+    } as AnalysisOutput;
+
     await doStore(supabase, {
       reportId,
       ownerId: r.owner_id,
       matches,
-      analysisOutput: analysis.output as AnalysisOutput,
+      analysisOutput,
       modelUsed: analysis.meta.model_used,
       tokensIn: analysis.meta.tokens_in,
       tokensOut: analysis.meta.tokens_out,
@@ -553,6 +564,7 @@ export async function runEdgePipeline(
       matches,
       { ageBand: r.age_band ?? null, sex: r.sex ?? null },
       rc?.visionUsage ?? null,
+      rc?.labComments ?? [],
     );
   }
 
@@ -734,9 +746,12 @@ export async function runEdgePipeline(
     // multi-column report is MORE likely to yield duplicates) → code flags.
     await setStatus("extracting");
     let matches: ParameterMatch[];
+    let labComments: LabComment[] = [];
     let panelSummary: string[] = [];
     try {
       const allMatches = await doCanon(rows, supabase, region);
+      // Collect qualitative morphology comments BEFORE dedupe drops them (9B).
+      labComments = collectLabComments(allMatches.filter(keepQualityMatch));
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");
       panelSummary = derivePanelSummary(matches);
@@ -772,14 +787,14 @@ export async function runEdgePipeline(
       await supabase
         .from("reports")
         .update({
-          review_candidates: { matches, visionUsage: visionUsage ?? null },
+          review_candidates: { matches, visionUsage: visionUsage ?? null, labComments },
           status: "review",
         })
         .eq("id", reportId);
       return { ok: true, status: "review" };
     }
 
-    return await analyzeAndComplete(matches, { ageBand, sex }, visionUsage);
+    return await analyzeAndComplete(matches, { ageBand, sex }, visionUsage, labComments);
   } catch (err) {
     console.error(`[edge] unexpected failure report=${reportId}: ${(err as Error)?.message}`);
     return await fail("pipeline");

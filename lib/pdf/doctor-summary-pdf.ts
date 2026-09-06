@@ -360,6 +360,26 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     }
   }
 
+  // Section 3b — Lab comments (Task 9B): qualitative morphology findings, verbatim.
+  // No status column — there is nothing numeric to compare against. The table helper
+  // wraps long comments and paginates like any other section.
+  if (data.labComments.length > 0) {
+    heading(ctx, "Lab comments");
+    paragraph(ctx, "Qualitative notes printed on the report (no reference range applies).", {
+      size: 9,
+      color: GREY,
+      gap: 4,
+    });
+    table(
+      ctx,
+      [
+        { header: "Test", width: 150 },
+        { header: "Comment", width: 349 },
+      ],
+      data.labComments.map((c) => [safe(c.name), safe(c.text)]),
+    );
+  }
+
   // Section 4 — all results.
   heading(ctx, "All results");
   table(

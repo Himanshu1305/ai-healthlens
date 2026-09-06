@@ -195,6 +195,8 @@ export async function GET(
     hasTumourMarkers: view.params.some(
       (p) => getParameterPageByCanonical(p.canonical)?.isTumourMarker === true,
     ),
+    // Task 9B — qualitative morphology comments (doctor-facing only).
+    labComments: analysis?.labComments ?? [],
   });
 
   // Redesign Phase 6: render the PDF IN-RUNTIME (pdf-lib) — no external Browser

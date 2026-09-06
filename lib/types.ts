@@ -232,5 +232,10 @@ export interface AnalysisOutput {
   // Day 7 (analysis-v2): unlimited grouped doctor questions, ordered by
   // importance. Optional so pre-Day-7 fixtures/consumers remain valid.
   questionGroups?: QuestionGroup[];
+  // CONTENT_NIGHT Task 9B (Option B): qualitative peripheral-smear / morphology
+  // comments (e.g. RBCs "Normocytic Normochromic") — carried to the DOCTOR PDF
+  // only, verbatim. NEVER a flag, ValueLine, summary count or doctor question:
+  // there is nothing numeric to compare against. Absent when the report has none.
+  labComments?: Array<{ name: string; text: string }>;
   language: "en" | "hi";
 }

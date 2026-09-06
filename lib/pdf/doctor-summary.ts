@@ -68,6 +68,13 @@ export interface DoctorSummaryData {
   changes: DoctorSummaryChange[];
   /** Grouped, ordered questions (Section 3). */
   questionGroups: DoctorSummaryQuestionGroup[];
+  /**
+   * CONTENT_NIGHT Task 9B (Option B) — qualitative peripheral-smear / morphology
+   * comments (e.g. RBCs "Normocytic Normochromic"), verbatim. Doctor-facing only.
+   * Rendered as a plain list with NO status word, flag or ValueLine — there is
+   * nothing numeric to compare against. Empty when the report has none.
+   */
+  labComments: Array<{ name: string; text: string }>;
   /** The date the document was generated (footer). */
   generatedOn: string;
   /**
@@ -260,6 +267,29 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     </section>`
       : "";
 
+  // Section 3b — Lab comments (Task 9B): qualitative morphology findings, verbatim.
+  // No status word, no ValueLine — nothing numeric to compare against.
+  const labCommentsSection =
+    data.labComments.length > 0
+      ? `<section data-testid="pdf-lab-comments">
+      <h2>Lab comments</h2>
+      <p class="note">Qualitative notes printed on the report (no reference range applies).</p>
+      <table>
+        <thead><tr><th>Test</th><th>Comment</th></tr></thead>
+        <tbody>
+        ${data.labComments
+          .map(
+            (c) => `<tr data-lab-comment="1">
+            <td>${esc(c.name)}</td>
+            <td>${esc(c.text)}</td>
+          </tr>`,
+          )
+          .join("")}
+        </tbody>
+      </table>
+    </section>`
+      : "";
+
   // Section 4 — All results (every parameter).
   const section4 = `<section>
     <h2>All results</h2>
@@ -321,6 +351,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   ${section1}
   ${section2}
   ${section3}
+  ${labCommentsSection}
   ${section4}
 
   <footer>
@@ -371,6 +402,8 @@ export function buildDoctorSummaryData(input: {
   generatedOn: string;
   /** Part B (13.2) — true when the report contains any tumour marker. */
   hasTumourMarkers?: boolean;
+  /** Task 9B — qualitative morphology comments carried to the doctor PDF. */
+  labComments?: Array<{ name: string; text: string }>;
 }): DoctorSummaryData {
   const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
   const changes: DoctorSummaryChange[] = [];
@@ -405,6 +438,7 @@ export function buildDoctorSummaryData(input: {
     patientName: input.patientName ?? null,
     generatedOn: input.generatedOn,
     tumourBanner: input.hasTumourMarkers ? TUMOUR_MARKER_BANNER : undefined,
+    labComments: (input.labComments ?? []).filter((c) => c && c.name && c.text),
     summary: buildReportSummary(synthParams),
     params: input.params.map((p) => ({
       name: p.canonical,

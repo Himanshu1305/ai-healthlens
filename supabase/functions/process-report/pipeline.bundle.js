@@ -1700,6 +1700,31 @@ function dedupeMatches(matches) {
   return survivors;
 }
 
+// lib/pipeline/lab-comments.ts
+function hasNumericContext(m) {
+  const hasValue = m.canonicalValue !== null && Number.isFinite(m.canonicalValue);
+  const hasUnit2 = !!(m.unit && String(m.unit).trim());
+  const hasRange2 = m.refLow !== null || m.refHigh !== null;
+  return hasValue || hasUnit2 || hasRange2;
+}
+function collectLabComments(matches) {
+  const out = [];
+  const seen = /* @__PURE__ */ new Set();
+  for (const m of matches ?? []) {
+    if (!m) continue;
+    if (!(m.qualityFlags ?? []).includes("qualitative")) continue;
+    const text = (m.rawValue ?? "").trim();
+    if (!text) continue;
+    if (hasNumericContext(m)) continue;
+    const name = (m.rawName ?? "").trim() || "Comment";
+    const key = `${name.toLowerCase()}|${text.toLowerCase()}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    out.push({ name, text });
+  }
+  return out;
+}
+
 // supabase/functions/_shared/document-gate.ts
 var SLASH_UNIT_RE = /(mg\/dl|mg\/l|g\/dl|gm\/dl|µg\/dl|ug\/dl|ng\/ml|ng\/dl|pg\/ml|µg\/l|ug\/l|mmol\/l|µmol\/l|umol\/l|miu\/ml|µiu\/ml|uiu\/ml|miu\/l|iu\/l|u\/l|meq\/l|ml\/min|cells\/µl|cells\/ul|million\/µl|million\/ul|lakh[s]?\/µl|lakh[s]?\/ul|\/µl|\/ul|\/hpf|\/cumm|\/cmm)/gi;
 var BARE_UNIT_RE = /(\bfl\b|\bpg\b|\bfemtoliters?\b|%)/gi;
@@ -3669,7 +3694,7 @@ async function runEdgePipeline(reportId, deps = {}) {
     for (const p of intakePaths) await deleteIntake(p);
     return { ok: false, status: "failed", failure_stage: "document_type" };
   };
-  const analyzeAndComplete = async (matches, ctxMeta, visionUsage) => {
+  const analyzeAndComplete = async (matches, ctxMeta, visionUsage, labComments = []) => {
     await setStatus("analyzing");
     let analysis;
     try {
@@ -3681,11 +3706,15 @@ async function runEdgePipeline(reportId, deps = {}) {
       console.error(`[edge] analysis failed report=${reportId}: ${err?.message}`);
       return await fail("analysis");
     }
+    const analysisOutput = {
+      ...analysis.output,
+      ...labComments.length ? { labComments } : {}
+    };
     await doStore(supabase, {
       reportId,
       ownerId: r.owner_id,
       matches,
-      analysisOutput: analysis.output,
+      analysisOutput,
       modelUsed: analysis.meta.model_used,
       tokensIn: analysis.meta.tokens_in,
       tokensOut: analysis.meta.tokens_out,
@@ -3722,7 +3751,8 @@ async function runEdgePipeline(reportId, deps = {}) {
     return await analyzeAndComplete(
       matches,
       { ageBand: r.age_band ?? null, sex: r.sex ?? null },
-      rc?.visionUsage ?? null
+      rc?.visionUsage ?? null,
+      rc?.labComments ?? []
     );
   }
   try {
@@ -3856,9 +3886,11 @@ async function runEdgePipeline(reportId, deps = {}) {
     }
     await setStatus("extracting");
     let matches;
+    let labComments = [];
     let panelSummary = [];
     try {
       const allMatches = await doCanon(rows, supabase, region);
+      labComments = collectLabComments(allMatches.filter(keepQualityMatch));
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");
       panelSummary = derivePanelSummary(matches);
@@ -3878,12 +3910,12 @@ async function runEdgePipeline(reportId, deps = {}) {
     }).eq("id", reportId);
     if (inputKind === "image") {
       await supabase.from("reports").update({
-        review_candidates: { matches, visionUsage: visionUsage ?? null },
+        review_candidates: { matches, visionUsage: visionUsage ?? null, labComments },
         status: "review"
       }).eq("id", reportId);
       return { ok: true, status: "review" };
     }
-    return await analyzeAndComplete(matches, { ageBand: ageBand2, sex }, visionUsage);
+    return await analyzeAndComplete(matches, { ageBand: ageBand2, sex }, visionUsage, labComments);
   } catch (err) {
     console.error(`[edge] unexpected failure report=${reportId}: ${err?.message}`);
     return await fail("pipeline");
