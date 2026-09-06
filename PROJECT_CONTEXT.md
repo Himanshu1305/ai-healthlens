@@ -3725,3 +3725,18 @@ results") stays distinct from the parameter H1 (no duplicate-content penalty).
 readmyreport.com. Build artifacts (llms.txt, search-index.json) restored after
 build. Post-deploy 19.3 check: all 8 new pages (/understand/*, /hi/parameters/*)
 return 200 live.
+
+### EXTRACTION2 — Open Item (Phase 7B.4): detection-limit / qualitative RENDERING
+
+The structured extractor correctly EXTRACTS detection-limit values (valueText
+"<0.005", valueOperator lessThan, value 0.005) and qualitative results
+(resultType qualitative, valueText "Non-Reactive", value null) — proven by the
+fixture suite (20/20) and multi-lab suite (30/30). `keepQualityMatch` now retains
+qualitative rows downstream. BUT the results card (components/ParameterCard.tsx)
+renders the numeric `value`, so a detection-limit shows "0.005" not "<0.005", and
+a qualitative row (value null) has no numeric to display. Surfacing the printed
+string needs a PLAINTEXT display field on report_parameters (raw_value is encrypted
+at rest and cannot be shown directly). This is a bounded follow-up — it does not
+affect numeric correctness, the two TATA 1mg bugs, or any range. Logged per the
+"five attempts then log and continue" rule; the architecture change (Layers 0–4)
+is complete and validated.

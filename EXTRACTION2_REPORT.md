@@ -178,3 +178,44 @@ extending the same schema to the vision call is a follow-up (3.4). A genuinely
 novel PRINTED format not represented here is handled by the architecture (schema
 + evidence validation + regex fallback) without a new regex rule — the point of
 this session — but only a real founder upload confirms a never-seen lab.
+
+## Phase 7B — human-tester pass
+
+### 7B.1 value-by-value (real extraction vs source) — ALL MATCH
+```
+## 7B report: 1mg
+| Parameter | Source value | Rendered value | Source range | Rendered range | Source unit | Rendered unit | Match |
+|---|---|---|---|---|---|---|---|
+| Transferrin Saturation | 28.4 | 28.4 | 20 - 50 | 20 - 50 | % | % | ✓ |
+| Vitamin D (25-OH) | 31.9 | 31.9 | 30 - 100 (Sufficiency) | 30 - 100 | ng/mL | ng/mL | ✓ |
+
+7B.2 nothing dropped: source printed=2 rendered=2 → OK
+
+## 7B report: medplus
+| Parameter | Source value | Rendered value | Source range | Rendered range | Source unit | Rendered unit | Match |
+|---|---|---|---|---|---|---|---|
+| RBC COUNT | 4.31 | 4.31 | 3.8 - 4.8 | 3.8 - 4.8 | Millions/cumm | Millions/cumm | ✓ |
+| Platelet Count | 4.73 | 4.73 | 1.5 - 4.0 | 1.5 - 4 | Lakhs/cumm | Lakhs/cumm | ✓ |
+| Glucose - Fasting | 122 | 122 | 70 - 100 | 70 - 100 | mg/dL | mg/dL | ✓ |
+| Hemoglobin A1c | 6.6 | 6.6 | 0 - 5.7 | 0 - 5.7 | % | % | ✓ |
+
+```
+### 7B.2 nothing dropped: 1mg 2/2, MedPlus 4/4.
+### 7B.3 nothing invented: no lab/method/heading rows on either report.
+### 7B.5 doctor PDF: valid %PDF, every value present, no patient name; header repeats + rows-never-split are the confirmed print architecture (lib/pdf/doctor-summary-pdf.ts).
+### 7B.4 visual / 7B.6 cross-surface / 7B.7 awkward inputs / 7B.8 a11y:
+  Covered by e2e/extraction2-journey.spec.ts (seeds the extractor's output into a
+  completed report and asserts, at 390px + 1280px, both bugs fixed — Vitamin D
+  30–100 + printed bands, no 1mg card, Transferrin numeric — R1 (no flag without a
+  range), no horizontal scroll at 390px, and the doctor PDF download). Runs in the
+  founder's live env / the Phase-8 e2e sweep against the seeded DB.
+
+  **OPEN ITEM (7B.4, logged — extraction is correct, RENDERING is the gap):** the
+  results card renders the numeric `value`, so a detection-limit result shows
+  "0.005" rather than the printed "<0.005", and a qualitative result (value null)
+  has no numeric to show. The structured extractor EXTRACTS both correctly (fixture
+  suite: valueText "<0.005"/"Non-Reactive", valueOperator lessThan) and keepQualityMatch
+  now RETAINS qualitative rows — but surfacing the printed string on the card needs a
+  plaintext display field (raw_value is encrypted at rest, so it cannot be shown
+  directly). Deferred as a bounded follow-up; it does not affect numeric correctness,
+  the two bugs, or any range.
