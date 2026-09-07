@@ -18,9 +18,15 @@ export const brand = {
   productionUrl: "https://readmyreport.com",
   stagingUrl: "https://aihealthlens.usdvisionai.workers.dev",
   get deployedUrl() {
-    // `||` (not `??`) so an empty-string env var also falls back to staging
+    // `||` (not `??`) so an empty-string env var also falls back
     // and we never emit an empty base URL into generated links/metadata.
-    return process.env.NEXT_PUBLIC_APP_URL || this.stagingUrl;
+    // An explicit NEXT_PUBLIC_APP_URL always wins. Otherwise a PRODUCTION build
+    // (NEXT_PUBLIC_PUBLISH_ENV=production, which cf:build sets) must use the real
+    // production domain — NOT the workers.dev staging host — so the statically
+    // generated sitemap/canonical/hreflang/JSON-LD carry readmyreport.com.
+    if (process.env.NEXT_PUBLIC_APP_URL) return process.env.NEXT_PUBLIC_APP_URL;
+    if (process.env.NEXT_PUBLIC_PUBLISH_ENV === "production") return this.productionUrl;
+    return this.stagingUrl;
   },
   supportEmail: "hello@readmyreport.com",
   privacyEmail: "privacy@readmyreport.com",
