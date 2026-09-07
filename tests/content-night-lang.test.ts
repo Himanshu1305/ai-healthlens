@@ -51,10 +51,10 @@ describe("Task 2 — native-language pages (positive)", () => {
       }
     });
   }
-  it("te/kn/ml carry in-language labels and are STAGING", () => {
+  it("te/kn/ml carry in-language labels and are now PRODUCTION (reviewer-approved go-live)", () => {
     for (const code of ["te", "kn", "ml"]) {
       expect(langLabels(code)).not.toBeNull();
-      expect(langPagesAll(code).every((p) => p.publishEnv === "staging")).toBe(true);
+      expect(langPagesAll(code).every((p) => p.publishEnv === "production")).toBe(true);
     }
   });
   it("Hindi haemoglobin keeps its iron-foods section", () => {

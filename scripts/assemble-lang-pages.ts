@@ -2,7 +2,7 @@
  * scripts/assemble-lang-pages.ts — CONTENT_NIGHT Task 2. Assemble reviewed native
  * generation (content/understand/_pipeline/lang-<code>.json) into committed content.
  *   hi → content/hi/parameters.ts (HindiParameterPage, production)
- *   te|kn|ml → content/i18n/<code>.ts (LangParameterPage[], publishEnv 'staging')
+ *   te|kn|ml → content/i18n/<code>.ts (LangParameterPage[], publishEnv 'production')
  *
  *   npx tsx scripts/assemble-lang-pages.ts <hi|te|kn|ml>
  */
@@ -115,7 +115,7 @@ ${foods}${hub}    faqs: [
 ${faqBlock(c.faqs)}
     ],
     lastReviewed: ${q(LAST_REVIEWED)},
-    publishEnv: "staging",
+    publishEnv: "production",
   },`;
   });
   writeFileSync(join(REPO_ROOT, `content/i18n/${code}.ts`), `/** content/i18n/${code}.ts — AUTO-ASSEMBLED by scripts/assemble-lang-pages.ts (${code}, staging). */
