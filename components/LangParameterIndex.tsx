@@ -44,12 +44,13 @@ export function LangParameterIndex({
   }, [query, items]);
 
   return (
+    // D4 single-margin convention: vertical rhythm via space-y (never mt-*).
     <div
       lang={lang}
       dir={dir}
-      className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14"
+      className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 sm:py-14"
     >
-      {/* Breadcrumb: Home → Languages → [Language] → All parameters */}
+      {/* Breadcrumb: Home → Languages → [Language] */}
       <nav className="text-sm text-muted" aria-label="Breadcrumb" data-testid="lang-index-breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>
         <span className="px-1.5">/</span>
@@ -59,14 +60,14 @@ export function LangParameterIndex({
       </nav>
 
       <h1
-        className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
+        className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
         data-testid="lang-index-h1"
       >
         {heading}
       </h1>
 
       {/* Client-side search — first focusable element after the H1. No API. */}
-      <div className="mt-6">
+      <div>
         <label className="sr-only" htmlFor="lang-index-search">{searchPlaceholder}</label>
         <input
           id="lang-index-search"
@@ -82,28 +83,28 @@ export function LangParameterIndex({
       </div>
 
       {filtered.length === 0 ? (
-        <p className="mt-8 text-muted" data-testid="lang-index-no-results">{noResults}</p>
+        <p className="text-muted" data-testid="lang-index-no-results">{noResults}</p>
       ) : (
-        <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {filtered.map((it) => (
             <li key={it.slug}>
               <Link
                 href={`/${lang}/parameters/${it.slug}`}
                 data-testid="param-card"
                 data-slug={it.slug}
-                className="block h-full rounded-xl border border-hairline bg-surface p-4 hover:border-brand/40"
+                className="flex h-full flex-col gap-1 rounded-xl border border-hairline bg-surface p-4 hover:border-brand/40"
               >
-                <span className="block break-words font-medium leading-snug text-ink" data-testid="param-card-native">
+                <span className="break-words font-medium leading-snug text-ink" data-testid="param-card-native">
                   {it.h1}
                 </span>
-                <span className="mt-1 block text-sm text-muted">{it.testName}</span>
+                <span className="text-sm text-muted">{it.testName}</span>
               </Link>
             </li>
           ))}
         </ul>
       )}
 
-      <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <Link href="/languages" className="text-brand hover:underline" data-testid="lang-index-back-languages">
           ← Back to all languages
         </Link>

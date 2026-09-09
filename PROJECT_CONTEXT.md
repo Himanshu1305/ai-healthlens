@@ -3889,3 +3889,40 @@ Indian languages. All `publishEnv: "production"` — live immediately.
   (`cura`/`trata`), so the generator forbids those letter sequences outright (even
   inside words) and retries; natural Spanish/Portuguese health copy avoids them
   ("se trata de"→rephrased). All four languages: 0 grep hits.
+
+## LANG_INDEX (2026-09-09 — per-language parameter index pages + search)
+
+Added a `/[lang]/parameters` index for all 9 languages, client-side search on both
+the index and the per-parameter hub, and fixed `/languages` cards to link to the
+index (not a specific parameter).
+
+- **Routing gotcha (important):** each language has a LITERAL `app/{lang}/parameters/`
+  directory (with `[slug]/page.tsx`), which SHADOWS any dynamic `app/[lang]/parameters/page.tsx`
+  in Next.js routing. So the index is a real `page.tsx` inside each of the 9 literal
+  dirs (`app/hi|te|kn|ml|ta|es|pt|bn|ar/parameters/page.tsx`), each a thin server
+  wrapper over the shared `components/LangParameterIndex.tsx`. A single dynamic
+  `[lang]` route would 404 for these because the literal segment always wins.
+- **Search is client-side only (no API):** `components/LangParameterIndex.tsx` and
+  `components/HubLanguageSearch.tsx` are `"use client"` with `useState`/`useMemo`
+  filtering — no fetch/Supabase/Gemini. The index filters on native H1 + English
+  testName + SLUG (slug carries the American keyword so "hem" matches the British
+  "Haemoglobin"). The hub filters live cards on native + English label.
+- **Hindi data source:** `content/i18n/index-meta.ts` `langIndexItems(lang)` reads
+  HINDI_PARAMETERS for `hi` (separate module) and `publishedLangPages(lang)` for the
+  8 LANG_CODES. Per-language native heading + native search placeholder + native
+  "no results" live in `LANG_INDEX_META` (headings are the exact strings supplied in
+  the prompt — used directly, deterministic, no Gemini call needed).
+- **Arabic RTL:** the index passes `dir="rtl"` to the wrapper; the search input
+  inherits it. No Arabic-Indic numerals.
+- **Sitemap:** `app/sitemap.ts` now emits the 9 `/{lang}/parameters` index URLs
+  (`["hi", ...LANG_CODES]`); `tests/phase7-seo.ts` count bumped by 9.
+- **Hub Coming Soon:** now ALWAYS rendered (was guarded to hide when COMING_SOON is
+  empty) so search never hides it; shows a "More languages are on the way." note
+  when the list is empty (`data-testid="hub-coming-soon-note"`).
+- **D4 convention:** components must use `space-y`, never `mt-*`
+  (`tests/day7-mobile-density.ts` greps components/). LangParameterIndex uses
+  `space-y-6` + flex-col cards.
+- **Pre-existing failures (NOT this session):** `npm test` still shows 4 `live DB`
+  failures (`batch2-phase1` ×3, `cleanup-deletion`) + `cleanup-invoice-backfill` —
+  they need live Supabase state, touch none of this code. `sessionA-verify` passes
+  in isolation (12/12) but can flake under parallel run. 3508 pass / 3 skip.
