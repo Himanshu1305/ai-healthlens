@@ -1,0 +1,15 @@
+/**
+ * sentry.edge.config.ts — FINAL task-7. Edge/Workers-runtime Sentry init. Inert
+ * until NEXT_PUBLIC_SENTRY_DSN is set. PII stripped by beforeSend.
+ */
+import * as Sentry from "@sentry/nextjs";
+import { scrubEvent } from "@/lib/sentry/scrub";
+
+if (process.env.NEXT_PUBLIC_SENTRY_DSN) {
+  Sentry.init({
+    dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+    tracesSampleRate: 0.1,
+    sendDefaultPii: false,
+    beforeSend: (event) => scrubEvent(event as never),
+  });
+}

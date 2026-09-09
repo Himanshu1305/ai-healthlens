@@ -3981,3 +3981,31 @@ need a gh-authenticated run. The workflows are validated for structure + valid Y
 (tests/final-content-cron.ts) and the gap script was run locally (13 gaps ≥ 5,
 brief table written to /tmp/content-brief.md). Founder: trigger once from the
 Actions tab to confirm the PR is created end to end.
+
+### Task 7 — Sentry error monitoring (scaffolding merged, DSN pending)
+
+`@sentry/nextjs` (v10) is installed and wired, but INERT until a DSN is set:
+- `sentry.server.config.ts` / `sentry.edge.config.ts` / `sentry.client.config.ts`
+  — each calls `Sentry.init` ONLY when `process.env.NEXT_PUBLIC_SENTRY_DSN` is set.
+- `instrumentation.ts` + `instrumentation-client.ts` — load Sentry only when the
+  DSN is present (dynamic import), so with no DSN Sentry never runs and cannot
+  affect the OpenNext/Cloudflare Workers build or the request path.
+- `lib/sentry/scrub.ts` — the `beforeSend` PII scrubber (unit-tested): drops
+  request bodies + cookies + auth headers; removes patient_name / raw_value /
+  canonical_value (+ camelCase) keys anywhere in the event; redacts email /
+  Aadhaar / PAN / Indian-phone / long-id strings (mirrors the frozen pii-strip
+  patterns). Fails CLOSED (drops the event) on any scrubber error. `sendDefaultPii:
+  false` everywhere.
+
+The Sentry wizard was NOT run (interactive; needs the founder's org/project/DSN).
+`next.config.ts` is deliberately NOT wrapped with `withSentryConfig` (that couples
+source-map upload to the build and risks the OpenNext build) — source maps are a
+founder follow-up.
+
+**Founder one-time Sentry setup:**
+1. Create a Sentry project (Next.js platform); copy its DSN.
+2. Add `NEXT_PUBLIC_SENTRY_DSN` to the Cloudflare Worker env vars (and, for local,
+   `.dev.vars`). Sentry activates automatically on the next deploy.
+3. (Optional, for readable stack traces) run `npx @sentry/wizard@latest -i nextjs`
+   or add `withSentryConfig` + `SENTRY_AUTH_TOKEN` to upload source maps at build.
+4. Set alerts in Sentry: new error type, and error rate > 5/min.
