@@ -21,6 +21,10 @@ jobs:
         run: npm run typecheck
       - name: Unit tests
         run: npm test
+        env:
+          FIELD_ENCRYPTION_KEY: ${{ secrets.FIELD_ENCRYPTION_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          INTERNAL_API_SECRET: ${{ secrets.INTERNAL_API_SECRET }}
       - name: PII gauntlet (safety-critical)
         run: npm run verify:pii
       - name: Content guardrails (banned terms + palette)
