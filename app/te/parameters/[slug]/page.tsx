@@ -24,7 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${p.h1} | ${brand.name}`,
     description: p.metaDescription,
-    alternates: { canonical: url, languages: { [LANG]: url, en: enUrl, "x-default": enUrl } },
+    alternates: { canonical: url, languages: { [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
     openGraph: { title: p.h1, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };
 }

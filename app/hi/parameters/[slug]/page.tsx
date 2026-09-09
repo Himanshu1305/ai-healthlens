@@ -37,7 +37,9 @@ export async function generateMetadata({
     description: p.metaDescription,
     alternates: {
       canonical: url,
-      languages: { hi: url, en: enUrl, "x-default": enUrl },
+      // Language Hub: x-default points to the per-parameter hub (the fallback for
+      // unmatched languages); en points to the English page — reciprocal cluster.
+      languages: { hi: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` },
     },
     openGraph: { title: p.h1, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };
