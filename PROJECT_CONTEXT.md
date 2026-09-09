@@ -4040,3 +4040,48 @@ parallel load) — none are regressions.
 
 See FINAL_SPRINT_REPORT.md for the founder's remaining manual tasks (migration 0028
 + edge redeploy, develop→main, Google service account, Sentry DSN, language reviews).
+
+## PANELS (2026-09-09 — CBC/LFT/KFT/Lipid parameter language expansion)
+
+Filled the language gap for the four most common Indian panels: **261 new pages
+(29 slugs × 9 languages)**. Every language went from 15 → **44** parameter pages
+(hi/te/kn/ml/ta/es/pt/bn/ar).
+
+- **Slugs added:** CBC (rbc, wbc, hematocrit-pcv, mcv, mch, mchc, neutrophils,
+  lymphocytes, monocytes, eosinophils, basophils); LFT (sgot-ast,
+  alkaline-phosphatase, ggt, bilirubin, albumin, total-protein, globulin);
+  KFT (egfr, sodium, potassium, chloride, phosphorus, bicarbonate);
+  Lipid (ldl-cholesterol, hdl-cholesterol, triglycerides, vldl, non-hdl-cholesterol).
+- **enSlug ≠ slug for 4:** the native slug matches the PANELS prompt (so
+  /[lang]/parameters/sgot-ast resolves) but links to the real English page via
+  enSlug: sgot-ast→ast-sgot, alkaline-phosphatase→alkaline-phosphatase-alp,
+  bilirubin→total-bilirubin, vldl→vldl-cholesterol. All 29 English targets verified
+  present in publishedParameterPages() before generating.
+- **Generator:** `scripts/add-panel-lang-params.ts` (modeled on
+  add-extra-lang-params.ts). Handles all 9 langs incl. Hindi's separate
+  HindiParameterPage type (content/hi/parameters.ts, no lang/publishEnv field) vs
+  the i18n LangParameterPage (content/i18n/<code>.ts, with lang + publishEnv:
+  "production"). Reference ranges are FIXED verbatim from prompts/PANELS.md — the
+  model never invents a figure (validator requires rangeFact verbatim in
+  whatItMeasures). Validates ≥5 FAQs, citation present, panel name mentioned, zero
+  banned substrings per language, and NO Arabic-Indic (٠-٩) / Bengali (০-৯)
+  numerals. Cache: content/understand/_pipeline/lang-panels.json (resume-safe).
+  Run per panel: `--panel cbc|lft|kft|lipid`. 261/261 generated, 0 failures.
+- **Data-driven routing:** appended pages auto-appear on the /[lang]/parameters
+  index (langIndexItems) and /[lang]/parameters/[slug] detail (generateStaticParams
+  over langPagesAll / HINDI_PARAMETERS) — no route changes needed.
+- **Derived params state they are calculated:** globulin (Total Protein − Albumin),
+  eGFR (from creatinine/age/sex), VLDL (TG÷5), non-HDL (Total − HDL). HDL states
+  higher-is-better. Percentage differentials (neutrophils 40–70% etc.) are framed
+  as a share of WBC, not a concentration.
+- **Validation:** mandatory Playwright journey e2e/panel-pages.spec.ts passes at
+  390 + 1280 (CBC-hi discovery, LFT-es SGOT/AST, KFT-te eGFR derived, Lipid-bn HDL,
+  Lipid-ar LDL RTL + Western digits, hi index = 44 cards, signed-out ar). Banned
+  grep: 0 hits all 9 langs. Range spot-check: all match. verify:pii 22/22 + canary,
+  verify:content 0/0, verify:seo 100% (333), typecheck clean, lint 0 errors.
+  Stale "15"-count test assertions bumped to 44 (content-night-lang, final-hindi-count,
+  lang-ar/bn/es/pt, lang-index, languages-index); one Hindi egfr meta padded 119→138
+  (growth-hindi needs 120–155). npm test: 3543 pass, only the 4 documented live-DB
+  env-residuals fail.
+- **Deploy:** cf:build + cf:deploy — Version 922de16c, live on readmyreport.com.
+  All 9 langs × {rbc, ldl-cholesterol} return 200.
