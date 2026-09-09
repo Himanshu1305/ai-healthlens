@@ -3,9 +3,9 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { brand } from "@/lib/brand";
 import { publishedParameterPages, getParameterPage } from "@/content/parameters/data";
+import { HubLanguageSearch } from "@/components/HubLanguageSearch";
 import {
   liveLanguagesFor,
-  languageCountFor,
   parametersWithLanguages,
   COMING_SOON,
 } from "@/content/i18n/hub";
@@ -96,39 +96,20 @@ export default async function LanguageHubPage({
         reference ranges are the same across all languages.
       </p>
 
-      {/* LIVE languages */}
+      {/* LIVE languages, with a client-side search box (LANG_INDEX Task 2). */}
       <section className="mt-8" data-testid="hub-live">
         <h2 className="font-serif text-xl font-semibold text-ink">Available now</h2>
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {live.map((l) => (
-            <li key={l.code}>
-              <Link
-                href={l.href}
-                data-testid="live-lang-card"
-                data-lang={l.code}
-                className="flex items-center justify-between gap-3 rounded-xl border border-hairline bg-surface p-4 hover:border-brand/40"
-              >
-                <span className="min-w-0">
-                  <span className="block break-words text-lg font-medium text-ink" data-testid="live-lang-native">
-                    {l.native}
-                  </span>
-                  <span className="block text-sm text-muted">{l.english}</span>
-                </span>
-                <span className="shrink-0 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand">
-                  Live
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-4">
+          <HubLanguageSearch live={live} />
+        </div>
       </section>
 
-      {/* COMING SOON — static placeholders, NOT links (must not be clickable).
-          Rendered only when a language is announced-but-not-built (currently none:
-          es/pt/bn/ar all shipped in LANG_EXPAND). */}
-      {COMING_SOON.length > 0 && (
-        <section className="mt-8" data-testid="hub-coming-soon">
-          <h2 className="font-serif text-xl font-semibold text-ink">Coming soon</h2>
+      {/* COMING SOON — ALWAYS visible below the search (never hidden by search).
+          Shows announced-but-not-built languages as static, non-clickable cards; a
+          muted note when none remain (es/pt/bn/ar all shipped in LANG_EXPAND). */}
+      <section className="mt-8" data-testid="hub-coming-soon">
+        <h2 className="font-serif text-xl font-semibold text-ink">Coming soon</h2>
+        {COMING_SOON.length > 0 ? (
           <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
             {COMING_SOON.map((l) => (
               <li
@@ -147,8 +128,12 @@ export default async function LanguageHubPage({
               </li>
             ))}
           </ul>
-        </section>
-      )}
+        ) : (
+          <p className="mt-3 text-sm text-muted" data-testid="hub-coming-soon-note">
+            More languages are on the way.
+          </p>
+        )}
+      </section>
 
       {/* Other parameters that also have language versions (chip row). */}
       {otherParams.length > 0 && (
