@@ -60,6 +60,7 @@ describe("phase 7 — sitemap", () => {
       publishedUnderstandPages().length + // GROWTH: each /understand landing + condition
       HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
       allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
+      9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)
       5; // legal
     expect(entries.length).toBe(expected);
   });

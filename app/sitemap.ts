@@ -9,7 +9,7 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
-import { allPublishedLangPages } from "@/content/i18n/data";
+import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
 
 function baseUrl(): string {
@@ -168,6 +168,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: page.lastReviewed ? new Date(page.lastReviewed) : now,
       changeFrequency: "monthly",
       priority: 0.6,
+    });
+  }
+  // Per-language parameter INDEX pages (LANG_INDEX Task 1) — one per language
+  // (Hindi + the 8 LANG_CODES). Each lists all parameters for that language.
+  for (const lang of ["hi", ...LANG_CODES]) {
+    entries.push({
+      url: `${base}/${lang}/parameters`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.7,
     });
   }
 
