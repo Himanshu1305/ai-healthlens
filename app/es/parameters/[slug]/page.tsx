@@ -1,0 +1,36 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { brand } from "@/lib/brand";
+import { isPublished } from "@/lib/publish";
+import { LangParameterView } from "@/components/LangParameterView";
+import { langPagesAll, getLangPage, langLabels, langConfig } from "@/content/i18n/data";
+
+// es parameter pages (LANG_EXPAND — native Spanish, production).
+const LANG = "es";
+
+export function generateStaticParams() {
+  return langPagesAll(LANG).map((p) => ({ slug: p.slug }));
+}
+function baseUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+}
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params;
+  const p = getLangPage(LANG, slug);
+  if (!p) return {};
+  const base = baseUrl();
+  const url = `${base}/${LANG}/parameters/${p.slug}`;
+  const enUrl = `${base}/parameters/${p.enSlug}`;
+  return {
+    title: `${p.h1} | ${brand.name}`,
+    description: p.metaDescription,
+    alternates: { canonical: url, languages: { [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
+    openGraph: { title: p.h1, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
+  };
+}
+export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params;
+  const p = getLangPage(LANG, slug);
+  if (!p || !isPublished(p)) notFound();
+  return <LangParameterView page={p} labels={langLabels(LANG)!} config={langConfig(LANG)!} baseUrl={baseUrl()} />;
+}

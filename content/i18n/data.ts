@@ -9,12 +9,13 @@ import { TE_PAGES, TE_LABELS } from "@/content/i18n/te";
 import { KN_PAGES, KN_LABELS } from "@/content/i18n/kn";
 import { ML_PAGES, ML_LABELS } from "@/content/i18n/ml";
 import { TA_PAGES, TA_LABELS } from "@/content/i18n/ta";
+import { ES_PAGES, ES_LABELS } from "@/content/i18n/es";
 
 export type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export { LANG_CONFIG, LANG_CODES } from "@/content/i18n/config";
 
-const PAGES: Record<string, LangParameterPage[]> = { te: TE_PAGES, kn: KN_PAGES, ml: ML_PAGES, ta: TA_PAGES };
-const LABELS: Record<string, LangLabels> = { te: TE_LABELS, kn: KN_LABELS, ml: ML_LABELS, ta: TA_LABELS };
+const PAGES: Record<string, LangParameterPage[]> = { te: TE_PAGES, kn: KN_PAGES, ml: ML_PAGES, ta: TA_PAGES, es: ES_PAGES };
+const LABELS: Record<string, LangLabels> = { te: TE_LABELS, kn: KN_LABELS, ml: ML_LABELS, ta: TA_LABELS, es: ES_LABELS };
 
 export function langLabels(lang: string): LangLabels | null {
   return LABELS[lang] ?? null;

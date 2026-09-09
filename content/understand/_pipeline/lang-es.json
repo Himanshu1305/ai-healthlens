@@ -1,0 +1,458 @@
+{
+  "hemoglobin": {
+    "h1": "Haemoglobin en análisis de sangre: qué significa tu resultado",
+    "metaDescription": "Revisa qué evalúa el análisis de Haemoglobin en sangre, sus valores de referencia y cómo interpreta los niveles tu equipo médico.",
+    "intro": "El análisis de Haemoglobin mide la proteína presente en los glóbulos rojos responsable del transporte de oxígeno hacia todo el cuerpo. Esta cifra ayuda a comprender la oxigenación celular y el estado general del sistema circulatorio. Un profesional de la salud evalúa este parámetro en conjunto con otros datos clínicos para valorar tu bienestar.",
+    "whatItMeasures": "Esta prueba determina la concentración de la proteína que traslada el oxígeno en la sangre. Los intervalos de referencia establecidos son: Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL [ICMR-NIN, 2020]. Estos márgenes sirven como guía de comparación frente a las muestras analizadas en el laboratorio.",
+    "lowMeans": "Un número por debajo del estándar habitual indica que los tejidos podrían estar recibiendo menor aporte de oxígeno. Ante este hallazgo, el médico suele indagar posibles pérdidas de sangre, deficiencias en ciertos nutrientes o desequilibrios en la producción de células sanguíneas antes de determinar una conclusión clínica [ICMR-NIN, 2020].",
+    "highMeans": "Un valor elevado refleja una concentración superior a lo esperado en la muestra. El personal médico valorará factores como la deshidratación temporal, el hábito de fumar, la exposición a grandes altitudes o alteraciones en la médula ósea para interpretar este patrón adecuadamente [ICMR-NIN, 2020].",
+    "foodsNote": "Desde el punto de vista nutricional, existen alimentos con un aporte destacado de hierro, tales como las lentejas, los vegetales de hoja verde y el jaggery (panela o azúcar no refinada de caña) [ICMR-NIN, 2020]. La literatura científica reconoce estos productos por su contenido mineral en planes de alimentación equilibrados.",
+    "faqs": [
+      {
+        "q": "¿Qué significa tener la Haemoglobin baja?",
+        "a": "Refleja una cantidad menor de glóbulos rojos funcionales para movilizar oxígeno. El médico analizará si se debe a falta de hierro u otros factores fisiológicos [ICMR-NIN, 2020]."
+      },
+      {
+        "q": "¿Por qué sube la Haemoglobin en la sangre?",
+        "a": "Puede elevarse por condiciones como deshidratación, vivir a gran altura o respuestas pulmonares específicas. El especialista revisa cada caso de forma individual [ICMR-NIN, 2020]."
+      },
+      {
+        "q": "¿Cuáles son los valores normales de Haemoglobin?",
+        "a": "Según los estándares oficiales, se ubican en Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL [ICMR-NIN, 2020]. Cualquier variación debe ser comentada en consulta médica."
+      },
+      {
+        "q": "¿El resultado de Haemoglobin varía entre hombres y mujeres?",
+        "a": "Sí, las diferencias fisiológicas y hormonales hacen que los rangos estándar sean distintos según el sexo biológico [ICMR-NIN, 2020]."
+      },
+      {
+        "q": "¿Qué alimentos contienen hierro según las guías nutricionales?",
+        "a": "Las investigaciones señalan a las lentejas, el jaggery y las verduras de hoja verde como fuentes notables de este mineral [ICMR-NIN, 2020]."
+      }
+    ]
+  },
+  "vitamin-d": {
+    "h1": "¿Qué significa mi resultado de Vitamin D (25-OH) en sangre?",
+    "metaDescription": "Explicación clara sobre los valores de Vitamin D (25-OH) en tu análisis de sangre, rangos de referencia y qué evalúa el profesional de salud.",
+    "intro": "El análisis de Vitamin D (25-OH) refleja la cantidad total de esta vitamina presente en el organismo. Este nutriente cumple un rol fundamental en el bienestar óseo y en el funcionamiento del sistema inmune. Contar con este dato permite conocer si los niveles corporales se encuentran en equilibrio.",
+    "whatItMeasures": "Esta prueba mide la concentración sérica de 25-hidroxivitamina D, la forma principal de almacenamiento circulante. Los rangos de referencia oficiales establecen lo siguiente: Deficiency <12 ng/mL, Insufficiency 12–20 ng/mL, Sufficiency >20 ng/mL [ICMR, 2020]. El médico utiliza estos valores para comparar tu resultado con los parámetros poblacionales esperados.",
+    "lowMeans": "Un valor por debajo de lo esperado sugiere reservas insuficientes en el cuerpo. Ante un hallazgo así, el profesional médico suele investigar factores como escasa exposición solar, absorción digestiva limitada o una ingesta reducida en la dieta, evaluando el cuadro general de salud.",
+    "highMeans": "Una cifra elevada se sitúa por encima de los límites de suficiencia habituales y puede asociarse a una suplementación excesiva en el tiempo. Frente a este escenario, el equipo médico revisará el uso de complementos nutricionales y solicitará pruebas adicionales de calcio o función renal para vigilar tu organismo.",
+    "foodsNote": "La síntesis cutánea generada por la luz solar directa aporta gran parte de este nutriente, mientras que fuentes dietéticas clave abarcan pescados grasos, yema de huevo y alimentos fortificados [ICMR, 2020].",
+    "faqs": [
+      {
+        "q": "¿por que piden el estudio de Vitamin D (25-OH)?",
+        "a": "Los médicos solicitan esta prueba para revisar la salud de los huesos, examinar molestias musculares o vigilar la asimilación de nutrientes en personas con poca exposición al sol."
+      },
+      {
+        "q": "¿cuales son los valores normales de Vitamin D (25-OH)?",
+        "a": "Según los lineamientos internacionales, un nivel superior a 20 ng/mL se considera suficiente en adultos [ICMR, 2020]. Su médico interpretará su cifra personal según su situación individual."
+      },
+      {
+        "q": "¿como prepararse para el analisis de Vitamin D (25-OH)?",
+        "a": "Generalmente se realiza mediante una extracción de sangre venosa de rutina. Algunos laboratorios solicitan unas horas de ayuno previo, por lo que conviene confirmar las indicaciones del centro clínico."
+      },
+      {
+        "q": "¿que factores bajan la Vitamin D (25-OH) en sangre?",
+        "a": "Una baja exposición a los rayos solares, piel con alta pigmentación, problemas de absorción intestinal o ingesta dietética escasa pueden reducir sus concentraciones corporales [ICMR, 2020]."
+      },
+      {
+        "q": "¿el sol es suficiente para mantener la Vitamin D (25-OH)?",
+        "a": "La exposición al sol estimula la producción natural de esta vitamina en la piel, aunque factores como la estación del año, el uso de protectores y la dieta también influyen en los niveles finales [ICMR, 2020]."
+      }
+    ]
+  },
+  "hba1c": {
+    "h1": "¿Qué significa el resultado de mi examen HbA1c?",
+    "metaDescription": "Entiende qué indica tu prueba de HbA1c, cuáles son los valores de referencia según [ADA, 2024] y qué aspectos evaluará tu médico.",
+    "intro": "El examen de HbA1c refleja el nivel promedio de glucosa en sangre durante los últimos dos o tres meses. Este análisis es fundamental porque muestra una visión continua del control glucémico en lugar de una foto fija del día. Con este dato en mano, los profesionales de salud pueden comprender mejor tu metabolismo a lo largo del tiempo [ADA, 2024].",
+    "whatItMeasures": "Esta prueba calcula el porcentaje de hemoglobina unida al azúcar en los glóbulos rojos. Para interpretar los resultados, las guías clínicas señalan estos parámetros: <5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with a diabetes diagnosis) [ADA, 2024].",
+    "lowMeans": "Una cifra por debajo de los rangos habituales no siempre indica un problema, pero requiere revisión clínica. Tu médico examinará factores como anemias particulares, alteraciones en los glóbulos rojos o episodios recientes de bajas de azúcar para comprender el origen de este número [ADA, 2024].",
+    "highMeans": "Un valor elevado sugiere una acumulación mayor de glucosa en el torrente sanguíneo durante las semanas previas. Frente a este hallazgo, el equipo médico analizará tu historial, solicitará pruebas complementarias y evaluará tus hábitos cotidianos para definir los pasos a seguir [ADA, 2024].",
+    "faqs": [
+      {
+        "q": "¿Es necesario ir en ayunas para la prueba HbA1c?",
+        "a": "No, por lo general no se requiere ayuno porque el resultado mide el promedio de varios meses y una comida reciente no altera la cifra [ADA, 2024]. Aun así, confirma con tu laboratorio si te realizarán otras pruebas conjuntas."
+      },
+      {
+        "q": "¿Cada cuánto tiempo se debe repetir el examen HbA1c?",
+        "a": "La frecuencia depende de tu estado de salud y los objetivos fijados por el personal médico, variando habitualmente entre dos y cuatro veces al año [ADA, 2024]."
+      },
+      {
+        "q": "¿Puede salir alterada la HbA1c por el estrés o un resfriado?",
+        "a": "El estrés temporal o una infección breve tienen un impacto mínimo en este valor, ya que refleja un periodo extenso de unos tres meses [ADA, 2024]."
+      },
+      {
+        "q": "¿Por qué mi glucosa diaria es distinta a mi HbA1c?",
+        "a": "La punción capilar diaria muestra la glucosa exacta de ese instante, mientras que la HbA1c ofrece un promedio acumulado a largo plazo [ADA, 2024]."
+      },
+      {
+        "q": "¿Qué situaciones pueden falsear el resultado de HbA1c?",
+        "a": "Condiciones que afectan la vida útil de los glóbulos rojos, como ciertas variantes de hemoglobina o pérdidas de sangre recientes, pueden modificar el valor final sin reflejar la glucosa real [ADA, 2024]."
+      }
+    ]
+  },
+  "tsh": {
+    "h1": "¿Cómo interpretar los valores de TSH en un análisis de sangre?",
+    "metaDescription": "Revisa qué mide la prueba de TSH, sus valores de referencia normales y qué evalúa el personal médico ante cifras altas o bajas.",
+    "intro": "La hormona estimulante de la tiroides, conocida como TSH, ayuda a regular el funcionamiento del tiroides en el organismo. Este análisis permite conocer si la glándula tiroidea está trabajando a un ritmo adecuado, acelerado o lento. Su lectura brinda información valiosa para que tu médico analice tu salud metabólica general.",
+    "whatItMeasures": "Esta prueba cuantifica los niveles de la tirotropina en el torrente sanguíneo, una señal enviada por la hipófisis para activar la producción hormonal en el tiroides. El rango de referencia comúnmente aceptado es 0.4–4.0 mIU/L (adults) [ATA, 2014]. Los límites específicos pueden variar levemente según la edad, el embarazo o el laboratorio que procesa la muestra.",
+    "lowMeans": "Una cifra por debajo del intervalo establecido sugiere que el tiroides podría hallarse hiperactivo, produciendo un exceso de hormonas que inhibe la liberación de TSH. Frente a este hallazgo, un profesional de la salud evaluará signos clínicos como pérdida de peso involuntaria, palpitaciones o intolerancia al calor, y podrá solicitar estudios complementarios de T3 y T4 libre [ATA, 2014].",
+    "highMeans": "Un nivel superior al rango normal suele indicar que la hipófisis envía más estímulo porque la glándula tiroidea trabaja con lentitud. En estos casos, el equipo médico considerará posibles factores como fatiga persistente, aumento de peso, piel seca o sensibilidad al frío, además de revisar si existen antecedentes familiares o variaciones temporales [ATA, 2014].",
+    "faqs": [
+      {
+        "q": "¿Tengo que ir en ayunas a hacerme el análisis de TSH?",
+        "a": "Muchos laboratorios sugieren un ayuno de 8 horas, preferiblemente a primera hora de la mañana, ya que las concentraciones hormonales fluctúan a lo largo del día [ATA, 2014]. Sigue siempre las indicaciones previas de tu centro médico."
+      },
+      {
+        "q": "¿El estrés puede alterar los valores de TSH?",
+        "a": "El estrés agudo o prolongado puede provocar oscilaciones temporales en las hormonas del cuerpo, influyendo en los resultados de sangre [ATA, 2014]. Es conveniente comentar cualquier situación de tensión física o emocional con tu médico."
+      },
+      {
+        "q": "¿Qué diferencia hay entre TSH y T4 libre?",
+        "a": "La TSH es la hormona hipofisaria que da la orden al tiroides, mientras que la T4 libre es la hormona que el propio tiroides produce y vierte a la sangre [ATA, 2014]. Ambas se analizan en conjunto para una visión global del metabolismo."
+      },
+      {
+        "q": "¿Cambian los valores normales de TSH durante el embarazo?",
+        "a": "Sí, durante la gestación la demanda metabólica cambia y los niveles de referencia suelen ser distintos a los de la población general adulta [ATA, 2014]. Tu especialista revisará las tablas adecuadas para cada trimestre de gestación."
+      },
+      {
+        "q": "¿Con qué frecuencia se debe repetir el estudio de TSH?",
+        "a": "El intervalo depende del criterio clínico de tu médico y de si estás bajo observación por variaciones previas [ATA, 2014]. En revisiones generales, suele solicitarse de manera periódica según la edad y los síntomas."
+      }
+    ]
+  },
+  "lipid-profile": {
+    "h1": "¿Qué significa el resultado de Total Cholesterol en mi análisis de sangre?",
+    "metaDescription": "Explicación clara sobre el examen de Total Cholesterol, sus valores de referencia y qué revisa el médico tras recibir tu análisis.",
+    "intro": "El análisis de Total Cholesterol evalúa la cantidad global de sustancias lipídicas presentes en el torrente sanguíneo. Esta cifra refleja tanto las partículas de baja densidad como las de alta densidad que circulan por el organismo. Su monitoreo permite a los profesionales de la salud valorar el estado metabólico general de cada individuo [NCEP ATP III, 2002].",
+    "whatItMeasures": "Este examen cuantifica la suma de las distintas fracciones lipídicas circulantes en sangre, incluyendo las formas asociadas a lipoproteínas diversas. Para interpretar los hallazgos de laboratorio se emplean los siguientes intervalos estandarizados: Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL [NCEP ATP III, 2002].",
+    "lowMeans": "Una cifra inferior al rango esperado no constituye una conclusión definitiva por sí sola. Frente a este hallazgo, el médico suele analizar posibles deficiencias nutricionales, alteraciones en la absorción intestinal, hiperactividad tiroidea o variaciones genéticas particulares. El profesional siempre evalúa este dato en conjunto con el historial clínico completo y otros exámenes complementarios [NCEP ATP III, 2002].",
+    "highMeans": "Un valor por encima de los límites recomendados sugiere una mayor concentración de lípidos en el organismo. Ante este reporte, el personal médico indagará sobre hábitos alimentarios, antecedentes familiares, función hepática y estilo de vida para comprender el origen del incremento, determinando si amerita seguimiento periódico o revisiones adicionales [NCEP ATP III, 2002].",
+    "foodsNote": "Desde el punto de vista nutricional, la fibra soluble se encuentra en alimentos como cereales integrales y frutas, mientras que las grasas saturadas y trans están presentes en productos procesados, frituras o cortes grasos [NCEP ATP III, 2002]. Estas distinciones forman parte del conocimiento biológico sobre cómo interactúan los nutrientes con el metabolismo lipídico [NCEP ATP III, 2002].",
+    "faqs": [
+      {
+        "q": "total cholesterol alto que significa",
+        "a": "Indica que la concentración total de lípidos en sangre sobrepasa los niveles deseables según las tablas de referencia. El médico examinará el perfil lipídico detallado para orientar los siguientes pasos de control [NCEP ATP III, 2002]."
+      },
+      {
+        "q": "cuanto es lo normal de total cholesterol en adultos",
+        "a": "De acuerdo con las guías estándar, una concentración menor a 200 mg/dL se considera deseable para la población adulta [NCEP ATP III, 2002]. Su profesional de salud interpretará este número según su condición individual."
+      },
+      {
+        "q": "tengo que ir en ayunas para la prueba de total cholesterol",
+        "a": "Generalmente se solicita un ayuno de 9 a 12 horas previo a la extracción sanguínea, especialmente si el laboratorio incluye triglicéridos en la misma orden [NCEP ATP III, 2002]. Consulte siempre las instrucciones específicas de su centro médico."
+      },
+      {
+        "q": "que diferencia hay entre total cholesterol y ldl",
+        "a": "Total Cholesterol abarca todas las fracciones de lípidos en sangre, mientras que LDL corresponde exclusivamente a las lipoproteínas de baja densidad [NCEP ATP III, 2002]. El médico revisa ambos datos para obtener una visión completa."
+      },
+      {
+        "q": "por que sale bajo el total cholesterol en el examen",
+        "a": "Valores inusualmente bajos pueden vincularse a factores genéticos, desnutrición o problemas en el funcionamiento del tiroides o del hígado [NCEP ATP III, 2002]. Su equipo de salud revisará su historial para valorar si requiere estudios adicionales."
+      }
+    ]
+  },
+  "uric-acid": {
+    "h1": "¿Qué significa el nivel de Uric Acid en mi análisis de sangre?",
+    "metaDescription": "Aprende qué indica el nivel de Uric Acid en tu análisis de sangre, sus rangos de referencia y qué aspectos evalúa el profesional de la salud.",
+    "intro": "El análisis de Uric Acid mide la cantidad de este compuesto químico en el torrente sanguíneo, el cual se genera cuando el cuerpo descompone unas sustancias llamadas purinas. La mayor parte se disuelve en la sangre, viaja a los riñones y sale del organismo a través de la orina. Conocer sus cifras ayuda a los profesionales de la salud a vigilar el metabolismo y el bienestar de los riñones.",
+    "whatItMeasures": "Esta prueba evalúa la concentración del producto final de la degradación de las purinas en el plasma sanguíneo. Los rangos de referencia comúnmente aceptados son: Men: 3.5–7.2 mg/dL; Women: 2.6–6.0 mg/dL [American College of Rheumatology, 2020]. Mantenerse en estos parámetros refleja un balance adecuado entre la producción de este residuo orgánico y su eliminación renal.",
+    "lowMeans": "Un valor por debajo de lo habitual es poco común, pero un médico puede revisar posibles motivos vinculados. El personal clínico suele considerar factores como un bajo consumo de proteínas en la dieta, alteraciones hepáticas específicas o particularidades en la reabsorción renal. Este resultado se analiza en conjunto con otros parámetros clínicos para comprender el estado general.",
+    "highMeans": "Cuando las cifras sobrepasan el límite superior, una condición conocida como hiperuricemia, el médico evalúa diferentes posibilidades. El profesional observará si existe una mayor producción corporal o una menor capacidad renal para expulsarlo. También considerará la presencia de molestias articulares o la formación de piedras renales [American College of Rheumatology, 2020].",
+    "faqs": [
+      {
+        "q": "¿Por qué sube el Uric Acid en la sangre?",
+        "a": "Puede elevarse por consumir carnes rojas, mariscos o bebidas alcohólicas, así como por una eliminación renal disminuida. Un médico analizará tus hábitos y tu función renal para comprender el origen [American College of Rheumatology, 2020]."
+      },
+      {
+        "q": "¿Tener el Uric Acid alto siempre produce molestias en las articulaciones?",
+        "a": "No necesariamente, ya que bastantes personas con cifras elevadas no refieren molestias corporales. El equipo de salud valorará si existen depósitos de cristales antes de indicar los pasos convenientes."
+      },
+      {
+        "q": "¿Se necesita ayuno para la prueba de Uric Acid?",
+        "a": "Por lo general se aconseja un ayuno de 8 a 12 horas previo a la extracción sanguínea. Conviene seguir de forma estricta las indicaciones que brinde el laboratorio clínico."
+      },
+      {
+        "q": "¿Qué alimentos influyen en los niveles de Uric Acid?",
+        "a": "Los productos con jarabe de maíz rico en fructosa, las bebidas con alcohol y ciertos mariscos elevan sus cifras. Beber agua en cantidad suficiente facilita que los riñones procesen esta sustancia."
+      },
+      {
+        "q": "¿Cómo evalúa el médico un resultado alterado de Uric Acid?",
+        "a": "El profesional revisará tu historial clínico, tus hábitos diarios y puede solicitar estudios complementarios de orina o sangre si lo considera oportuno."
+      }
+    ]
+  },
+  "creatinine": {
+    "h1": "¿Qué significa el nivel de Creatinine en mi análisis de sangre?",
+    "metaDescription": "Comprende tus resultados de Creatinine en sangre, los valores de referencia según KDIGO y qué aspectos evalúa tu médico especialista.",
+    "intro": "El examen de Creatinine evalúa la cantidad de este desecho químico en el torrente sanguíneo, originado por el desgaste normal de los músculos. Unos riñones saludables filtran esta sustancia y la expulsan del cuerpo mediante la orina. Por ello, observar sus cifras permite a los profesionales de la salud revisar cómo están desempeñando su labor los filtros renales.",
+    "whatItMeasures": "Esta prueba cuantifica la tasa de un subproducto generado por el metabolismo energético muscular continuo. Los rangos estándar de referencia son: Men: 0.7–1.3 mg/dL; Women: 0.6–1.1 mg/dL [KDIGO, 2024]. Es habitual que los hombres presenten cifras ligeramente más elevadas debido a que poseen una mayor proporción de masa muscular en comparación con las mujeres.",
+    "lowMeans": "Si el reporte muestra un número inferior al rango regular, un médico suele valorar factores como una baja masa muscular, cambios en la nutrición con escaso aporte proteico o variaciones durante el embarazo. El profesional de la salud indagará sobre la contextura física, hábitos diarios o pérdida de peso involuntaria antes de determinar si se requiere alguna exploración complementaria.",
+    "highMeans": "Un hallazgo por encima de lo esperado motiva a que el médico analice diversas posibilidades, tales como deshidratación temporal, consumo elevado de carnes rojas, uso de suplementos con creatina o sobreesfuerzo en el gimnasio. Asimismo, evaluará si existe alguna disminución en la capacidad de filtración renal para guiar los pasos de seguimiento pertinentes.",
+    "faqs": [
+      {
+        "q": "¿por qué sube la Creatinine en un análisis?",
+        "a": "Puede elevarse por deshidratación, ejercicio físico muy intenso, ingesta abundante de proteínas o menor eficacia en los filtros de los riñones [KDIGO, 2024]. El personal médico revisará tus antecedentes para comprender el motivo específico."
+      },
+      {
+        "q": "¿debo estar en ayunas para el examen de Creatinine?",
+        "a": "Generalmente se aconseja un ayuno de varias horas y evitar consumir carne roja la noche anterior, ya que esto puede alterar la cifra temporalmente. Sigue siempre las indicaciones dadas por el laboratorio donde te realizarás la toma."
+      },
+      {
+        "q": "¿tener la Creatinine baja es peligroso?",
+        "a": "Rara vez representa un problema grave por sí solo; con frecuencia refleja poca masa muscular, dietas estrictas vegetarianas o pérdida de peso [KDIGO, 2024]. Tu doctor revisará el panorama clínico general para contextualizar el valor."
+      },
+      {
+        "q": "¿el ejercicio pesado altera los niveles de Creatinine?",
+        "a": "Sí, el esfuerzo físico intenso y los entrenamientos de fuerza generan mayor descomposición de tejido muscular, liberando más de esta sustancia al torrente sanguíneo [KDIGO, 2024]. Es prudente mencionar estas actividades a tu médico al revisar el reporte."
+      },
+      {
+        "q": "¿cómo saber si mis riñones están funcionando bien con la Creatinine?",
+        "a": "Los médicos no usan este número de manera aislada, sino que calculan la tasa de filtrado glomerular combinándolo con tu edad, sexo y peso [KDIGO, 2024]. Esa estimación ofrece una perspectiva mucho más precisa de la salud renal."
+      }
+    ]
+  },
+  "vitamin-b12": {
+    "h1": "¿Qué significa el resultado de mi examen de Vitamin B12?",
+    "metaDescription": "Aprende a interpretar tus valores de Vitamin B12 en sangre según pautas internacionales y conoce qué aspectos revisa el personal médico.",
+    "intro": "El análisis de Vitamin B12 evalúa la cantidad circulante de este nutriente vital en el torrente sanguíneo. Esta vitamina hidrosoluble participa activamente en la formación de glóbulos rojos y en el funcionamiento adecuado del sistema nervioso. Conocer este valor ayuda a su equipo de salud a entender el estado nutricional general de su organismo.",
+    "whatItMeasures": "Este análisis de laboratorio cuantifica la concentración sérica del nutriente en la sangre. Los rangos de referencia oficiales establecen: Normal: 200–900 pg/mL; Deficiency: <200 pg/mL [WHO, 2015].",
+    "lowMeans": "Cuando el nivel se ubica por debajo del rango habitual, el profesional de salud suele investigar posibles causas de absorción deficiente, cambios en la alimentación o problemas gástricos. Asimismo, el médico observará si existen manifestaciones asociadas a la fatiga o alteraciones neurológicas leves para determinar el origen de la carencia observada [WHO, 2015].",
+    "highMeans": "Un valor por encima del límite superior no siempre indica un problema grave. En muchas ocasiones se asocia al consumo reciente de suplementos vitamínicos, aunque el médico también puede revisar la función del hígado o los riñones para descartar cualquier alteración metabólica subyacente [WHO, 2015].",
+    "foodsNote": "En la nutrición humana, las fuentes naturales de este componente incluyen lácteos, huevos, pescado y carne, además de ciertos cereales enriquecidos disponibles en el mercado [WHO, 2015].",
+    "faqs": [
+      {
+        "q": "¿Por qué me piden un examen de Vitamin B12?",
+        "a": "El médico suele solicitarlo si usted presenta cansancio persistente, debilidad o ciertas señales neurológicas. También es frecuente en revisiones de rutina para personas con dietas vegetarianas o con problemas digestivos [WHO, 2015]."
+      },
+      {
+        "q": "¿Qué pasa si tengo la Vitamin B12 baja?",
+        "a": "Un nivel bajo sugiere que las reservas corporales están disminuidas, lo cual puede vincularse con anemia o debilidad general. Su médico revisará su historial clínico para definir los pasos a seguir [WHO, 2015]."
+      },
+      {
+        "q": "¿Se necesita ayuno para la prueba de Vitamin B12?",
+        "a": "La mayoría de los laboratorios sugiere un ayuno de 6 a 8 horas antes de la toma de muestra de sangre. Consulte siempre las instrucciones previas específicas que brinde su laboratorio [WHO, 2015]."
+      },
+      {
+        "q": "¿Los valores altos de Vitamin B12 son peligrosos?",
+        "a": "Tener un valor elevado frecuentemente refleja el uso de complementos nutricionales orales o inyectables. No obstante, su médico valorará el cuadro completo para descartar otras causas metabólicas [WHO, 2015]."
+      },
+      {
+        "q": "¿Cuánto tarda en normalizarse la Vitamin B12?",
+        "a": "El tiempo de recuperación varía según la causa particular y la respuesta corporal de cada individuo. La evolución del nivel debe ser supervisada periódicamente por un médico [WHO, 2015]."
+      }
+    ]
+  },
+  "calcium": {
+    "h1": "¿Qué significa el nivel de Calcium en mi análisis de sangre?",
+    "metaDescription": "Descubre qué indica la prueba de Calcium en sangre, sus valores normales de referencia y cómo interpreta un médico tus resultados clínicos.",
+    "intro": "El análisis de Calcium mide la cantidad total de este mineral fundamental presente en el torrente sanguíneo. Desempeña un papel clave en la salud ósea, la contracción muscular y la señalización nerviosa. Conocer este valor ayuda a los profesionales de la salud a evaluar el equilibrio metabólico de tu organismo.",
+    "whatItMeasures": "Esta prueba cuantifica tanto el ion libre como el unido a proteínas en la circulación sanguínea. El rango de referencia comúnmente aceptado es 8.5–10.5 mg/dL [Endocrine Society, 2015]. Los valores dentro de este intervalo suelen reflejar una adecuada regulación mineral entre los huesos, los riñones y el sistema digestivo.",
+    "lowMeans": "Un nivel inferior al rango estándar sugiere hipocalcemia. Ante este hallazgo, el equipo médico suele considerar factores como alteraciones en la hormona paratiroidea, deficiencia de vitamina D, problemas renales o baja albúmina sérica. El profesional de la salud solicitará análisis complementarios para comprender el contexto individual sin emitir conclusiones apresuradas.",
+    "highMeans": "Un resultado por encima de los límites normales se asocia con hipercalcemia. En este escenario, el médico suele valorar causas potenciales como el hiperparatiroidismo primario, un exceso de suplementación o la presencia de ciertas afecciones metabólicas sistémicas. Siempre se requiere una revisión médica detallada junto con otros marcadores clínicos para una valoración integral.",
+    "foodsNote": "Diversas fuentes nutricionales aportan este mineral esencial en la dieta diaria, entre las cuales destacan la leche (milk), el yogur o cuajada (curd), el queso fresco o paneer, las semillas de sésamo (sesame), el mijo ragi y las verduras de hoja verde (leafy greens) [Endocrine Society, 2015].",
+    "faqs": [
+      {
+        "q": "¿Por qué me pidieron un estudio de Calcium en sangre?",
+        "a": "Los profesionales médicos solicitan esta prueba para revisar el estado de los huesos, los riñones o cuando hay síntomas como calambres musculares o fatiga inexplicable."
+      },
+      {
+        "q": "¿El ayuno es necesario antes de hacer la prueba de Calcium?",
+        "a": "Por lo general, no se requiere un ayuno estricto para medir este elemento solo, aunque si se combina con un panel metabólico completo, el laboratorio podría pedir entre 8 y 12 horas sin alimentos."
+      },
+      {
+        "q": "¿Qué relación existe entre la vitamina D y el Calcium?",
+        "a": "La vitamina D resulta indispensable para que el intestino absorba de forma eficiente este mineral desde los alimentos hacia el flujo sanguíneo."
+      },
+      {
+        "q": "¿Un nivel alterado de Calcium produce síntomas inmediatos?",
+        "a": "Las variaciones leves con frecuencia pasan desapercibidas y no provocan molestias evidentes. Sin embargo, cambios significativos pueden generar debilidad, sed excesiva o espasmos musculares."
+      },
+      {
+        "q": "¿Puede la deshidratación modificar el resultado de Calcium?",
+        "a": "Sí, una disminución del volumen de líquidos corporales puede elevar ligeramente la concentración medida en el reporte sin que exista un exceso real en el cuerpo."
+      }
+    ]
+  },
+  "platelet-count": {
+    "h1": "¿Qué significa el resultado de Platelet Count en mi análisis de sangre?",
+    "metaDescription": "Descubre qué indica el examen de Platelet Count en sangre, cuáles son sus valores de referencia y cómo interpreta un médico tus resultados.",
+    "intro": "El análisis de Platelet Count mide la cantidad de plaquetas presentes en una muestra sanguínea. Estos pequeños fragmentos celulares son fundamentales para la coagulación y para evitar pérdidas excesivas de sangre ante cualquier herida. Conocer su nivel ayuda a los profesionales de la salud a valorar el estado general de tu sistema circulatorio.",
+    "whatItMeasures": "Esta prueba cuantifica las plaquetas circulantes por microlitro de sangre completa. Un intervalo estándar reportado en los laboratorios clínicos es 1,50,000–4,00,000 /µL [CLSI, 2010]. Estar dentro de estos parámetros sugiere una capacidad de coagulación equilibrada frente a cortaduras o contusiones cotidianas.",
+    "lowMeans": "Una cifra por debajo del límite habitual sugiere trombocitopenia. Ante este hallazgo, el médico suele evaluar posibles causas como infecciones recientes, deficiencias nutricionales de folato o vitamina B12, o alteraciones en la médula ósea. Asimismo, indagará sobre la presencia de moretones sin motivo aparente o sangrados inusuales en encías y nariz para decidir los pasos clínicos a seguir.",
+    "highMeans": "Un recuento por encima de los límites normales se asocia con trombocitosis. Frente a esto, el personal médico buscará determinar si corresponde a una respuesta reactiva ante inflamación, falta de hierro o recuperación tras una cirugía, o bien a un desorden hematológico primario. El equipo de salud integrará esta cifra con tu historial personal y otros estudios de laboratorio.",
+    "faqs": [
+      {
+        "q": "¿Por qué bajan las plaquetas en un examen de sangre?",
+        "a": "Pueden descender por múltiples factores, desde infecciones virales pasajeras hasta desnutrición o respuestas del sistema inmunitario. Un médico revisará tu hemograma completo para determinar el origen."
+      },
+      {
+        "q": "¿Tener el Platelet Count alto es peligroso?",
+        "a": "Un número elevado eleva la posibilidad de formar coágulos no deseados en los vasos sanguíneos, aunque a menudo solo refleja un proceso inflamatorio temporal. El profesional de salud valorará tu caso individual."
+      },
+      {
+        "q": "¿Qué debo hacer si mis plaquetas salieron fuera de rango?",
+        "a": "Lo más aconsejable es mostrar el reporte a tu médico sin entrar en pánico. Muchas variaciones son transitorias y se resuelven o aclaran con una simple repetición del análisis semanas después."
+      },
+      {
+        "q": "¿Se necesita ayuno para la prueba de Platelet Count?",
+        "a": "Por lo general, un hemograma básico no exige ayuno estricto, a menos que se soliciten otros análisis simultáneos como glucosa o perfil lipídico. Sigue siempre las instrucciones específicas de tu laboratorio."
+      },
+      {
+        "q": "¿El ejercicio intenso puede alterar el resultado de plaquetas?",
+        "a": "Sí, una sesión de entrenamiento físico muy demandante previa a la extracción puede elevar de forma pasajera el recuento plaquetario. Si realizaste deporte extenuante, comunícaselo al personal de salud."
+      }
+    ]
+  },
+  "esr": {
+    "h1": "¿Qué significa el resultado de ESR en mi análisis de sangre?",
+    "metaDescription": "Descubre qué indica el valor de ESR en tu analítica, sus valores normales según ICSH y qué factores valora el personal médico.",
+    "intro": "La prueba de ESR mide la rapidez con la que los glóbulos rojos caen al fondo de un tubo durante una hora. Este dato ayuda a saber si existe algún proceso inflamatorio activo en el organismo. Su análisis permite al equipo médico vigilar la evolución de diversas situaciones de salud [ICSH, 2017].",
+    "whatItMeasures": "Este parámetro cuantifica la sedimentación globular como reflejo indirecto de proteínas inflamatorias en sangre. El intervalo habitual de referencia corresponde a: Men: 0–15 mm/hr; Women: 0–20 mm/hr (Westergren method) [ICSH, 2017].",
+    "lowMeans": "Tener una cifra muy baja suele ser común y en muchos casos no suscita inquietud. No obstante, el personal de salud podría valorar alteraciones en la forma de las células sanguíneas, cambios en la densidad de la sangre o variaciones en las proteínas plasmáticas [ICSH, 2017].",
+    "highMeans": "Un nivel por encima de lo previsto sugiere la presencia de inflamación o respuesta inmune en el cuerpo. Ante este hallazgo, el médico buscará el origen evaluando posibles infecciones, afecciones articulares, alteraciones autoinmunes o factores temporales como el embarazo [ICSH, 2017].",
+    "faqs": [
+      {
+        "q": "esr alto en sangre que significa",
+        "a": "Señala que los eritrocitos decantan más rápido debido a una mayor concentración de proteínas en plasma. Esto suele asociarse a inflamación, infecciones o procesos reumatológicos que un profesional médico debe explorar [ICSH, 2017]."
+      },
+      {
+        "q": "que puede alterar el resultado de esr",
+        "a": "Aspectos como la edad avanzada, el ciclo menstrual, el embarazo o la anemia leve pueden elevar sus cifras. Por ello, el resultado siempre se interpreta junto con otros signos y pruebas complementarias [ICSH, 2017]."
+      },
+      {
+        "q": "es necesario estar en ayunas para la prueba esr",
+        "a": "Con frecuencia se solicita un ayuno breve de unas horas, en especial si la extracción incluye glucosa o perfil lipídico. Lo más conveniente es confirmar las instrucciones previas con el laboratorio o el centro de salud [ICSH, 2017]."
+      },
+      {
+        "q": "cual es la diferencia entre esr y pcr",
+        "a": "Ambas pruebas detectan inflamación, pero la PCR reacciona de forma inmediata ante estímulos agudos. El marcador ESR cambia de manera más gradual y resulta útil para observar procesos prolongados en el tiempo [ICSH, 2017]."
+      },
+      {
+        "q": "tener esr normal descarta cualquier problema",
+        "a": "No necesariamente, ya que algunas situaciones clínicas transcurren sin alterar este parámetro. Su médico siempre revisará el conjunto de sus síntomas y el resto de los estudios clínicos [ICSH, 2017]."
+      }
+    ]
+  },
+  "crp": {
+    "h1": "¿Qué significa el resultado de CRP en mi análisis de sangre?",
+    "metaDescription": "Aprende qué indica el valor de CRP en tu análisis de sangre, cuáles son los niveles habituales según la OMS y cómo interpreta tu médico este examen.",
+    "intro": "La prueba de CRP permite detectar la presencia de inflamación en el cuerpo. Este estudio mide una proteína producida por el hígado cuando ocurre una respuesta inmunitaria o una infección. Conocer este valor ayuda a que el personal de salud evalúe tu estado general de manera oportuna.",
+    "whatItMeasures": "Este análisis cuantifica la proteína C reactiva en el torrente sanguíneo, la cual se eleva con rapidez ante procesos inflamatorios agudos. En personas sanas sin inflamación activa, el intervalo de referencia estándar se sitúa en <10 mg/L for conventional CRP assays [WHO, 2014]. Los valores pueden cambiar según el método empleado en el laboratorio.",
+    "lowMeans": "Tener una cifra reducida o indetectable suele sugerir la ausencia de una inflamación activa de importancia en el organismo. Ante este hallazgo, el médico suele valorar que los sistemas corporales se encuentran en equilibrio fisiológico basal, aunque siempre revisará este dato junto con tus síntomas físicos y tu historia clínica completa.",
+    "highMeans": "Un nivel elevado señala que existe un proceso inflamatorio activo que el organismo intenta responder. Frente a una cifra alta, un profesional médico considerará factores como infecciones recientes, lesiones tisulares o condiciones autoinmunes, solicitando estudios complementarios para identificar el origen exacto del malestar.",
+    "faqs": [
+      {
+        "q": "¿Tener la CRP alta es grave?",
+        "a": "No siempre representa una emergencia médica. Una elevación puede deberse a un resfriado común o un esfuerzo físico intenso, por lo que el médico analizará el contexto para emitir una valoración precisa."
+      },
+      {
+        "q": "¿Cómo se hace el examen de CRP?",
+        "a": "Se realiza mediante una extracción estándar de sangre en el brazo. El proceso toma apenas unos minutos y por lo general no requiere preparaciones complejas, salvo indicación previa de tu centro de salud."
+      },
+      {
+        "q": "¿Se necesita ayuno para la prueba de CRP?",
+        "a": "Por lo regular no es indispensable estar en ayunas solo para medir la CRP. Sin embargo, si la orden médica incluye glucosa o perfil lipídico, deberás abstenerte de ingerir alimentos según las horas que te indiquen."
+      },
+      {
+        "q": "¿Qué diferencia hay entre CRP y eritrosedimentación?",
+        "a": "Ambos son marcadores inflamatorios, pero la CRP responde más rápido a los cambios biológicos del cuerpo. Tu médico puede solicitar uno o ambos exámenes para observar la evolución temporal de una respuesta corporal."
+      },
+      {
+        "q": "¿El estrés puede subir los niveles de CRP?",
+        "a": "Situaciones de estrés físico prolongado, falta de sueño o traumatismos leves pueden generar elevaciones moderadas en esta proteína. El especialista tomará en cuenta tu estilo de vida antes de llegar a conclusiones clínicas."
+      }
+    ]
+  },
+  "sgpt-alt": {
+    "h1": "Valores de SGPT (ALT) en sangre: ¿qué significan mis resultados?",
+    "metaDescription": "Comprende qué significa el nivel de SGPT (ALT) en tu análisis de sangre, sus rangos normales y cuándo consultar con un profesional de la salud.",
+    "intro": "La prueba de SGPT (ALT) mide la concentración de una enzima presente principalmente en las células del hígado. Cuando este órgano sufre alguna alteración o sobrecarga, libera mayores cantidades de dicha proteína al torrente sanguíneo. Por eso, este análisis ayuda a vigilar el bienestar hepático de forma rápida y sencilla.",
+    "whatItMeasures": "Este examen cuantifica la alanina aminotransferasa en sangre, un marcador clave para revisar la integridad de los hepatocitos. Los intervalos de referencia establecidos son: Men: 7–56 U/L; Women: 7–45 U/L [AASLD, 2023]. Valores dentro de este rango suelen reflejar una función celular hepática estable.",
+    "lowMeans": "Tener niveles por debajo de lo habitual rara vez genera preocupación clínica. En una consulta de control, el personal médico suele considerar estos valores como normales o vinculados a estados nutricionales específicos, deficiencias leves de vitamina B6 o variaciones biológicas individuales [AASLD, 2023].",
+    "highMeans": "Un resultado elevado sugiere que las células del hígado podrían haber liberado más enzima de lo esperado. Ante esto, el médico valorará factores cotidianos como el consumo de alcohol, el esfuerzo muscular intenso, el uso de ciertos productos de farmacia o posibles procesos inflamatorios antes de definir pasos complementarios [AASLD, 2023].",
+    "faqs": [
+      {
+        "q": "¿por que sale alto el SGPT ALT?",
+        "a": "Un valor por encima del rango puede asociarse a sobrepeso, ingesta de alcohol, actividad física extenuante o inflamación hepática [AASLD, 2023]. Un profesional médico revisará tu historial clínico global para evaluar la causa."
+      },
+      {
+        "q": "¿como bajar el SGPT ALT rapido?",
+        "a": "No existen soluciones inmediatas ni fórmulas mágicas; cualquier plan debe enfocarse en hábitos saludables guiados por tu médico [AASLD, 2023]. Mejorar la alimentación, reducir bebidas alcohólicas y hacer ejercicio regular suelen ser las recomendaciones habituales."
+      },
+      {
+        "q": "¿es peligroso tener SGPT ALT alto?",
+        "a": "Un nivel alto no indica una emergencia por sí solo, pero sí requiere seguimiento profesional para entender su origen [AASLD, 2023]. La gravedad depende de cuánto se eleve y de otros marcadores de laboratorio."
+      },
+      {
+        "q": "¿que diferencia hay entre SGPT ALT y SGOT AST?",
+        "a": "Ambas son enzimas hepáticas, pero la SGPT es mucho más específica del tejido del hígado [AASLD, 2023]. La SGOT también se localiza en el corazón y los músculos, por lo que suelen solicitarse juntas para comparar."
+      },
+      {
+        "q": "¿se necesita ayuno para la prueba de SGPT ALT?",
+        "a": "Por lo general, los laboratorios solicitan un ayuno de 8 a 12 horas antes de la extracción sanguínea [AASLD, 2023]. Sigue siempre las indicaciones previas que te haya dado tu centro de salud."
+      }
+    ]
+  },
+  "urea": {
+    "h1": "¿Qué significa tener la Urea alta o baja en un análisis de sangre?",
+    "metaDescription": "Entiende qué indica el nivel de Urea en sangre, sus valores normales y cuándo conviene hablar con tu médico para revisar tus riñones.",
+    "intro": "El examen de Urea en sangre permite evaluar el funcionamiento de tus riñones y cómo tu cuerpo procesa las proteínas. Cuando las células descomponen proteínas, generan amoníaco, que el hígado transforma en este residuo orgánico para luego filtrarlo a través de la orina. Por eso, sus cifras en el informe clínico ofrecen pistas valiosas sobre la salud renal y el balance hídrico general.",
+    "whatItMeasures": "Esta prueba cuantifica la concentración del principal producto de degradación proteica que circula en el torrente sanguíneo antes de ser eliminado por los riñones. De acuerdo con las guías clínicas internacionales, el rango habitual de referencia se ubica en 15–40 mg/dL [KDIGO, 2024]. Variaciones fuera de esta escala pueden sugerir cambios en la función de filtrado o alteraciones en la hidratación corporal.",
+    "lowMeans": "Si el informe muestra una cifra por debajo de los valores previstos, el personal médico suele contemplar factores cotidianos y nutricionales. Un resultado bajo puede vincularse con una dieta muy pobre en proteínas, un exceso de líquidos en el cuerpo (hiperhidratación) o un ritmo hepático disminuido, ya que el hígado es el órgano responsable de generar esta sustancia. El equipo de salud valorará tu historia clínica y tus hábitos alimenticios para entender el motivo.",
+    "highMeans": "Un valor elevado generalmente motiva al profesional de salud a verificar el estado de los riñones, evaluando si están filtrando la sangre con la debida eficacia. Entre las causas frecuentes que un médico suele revisar figuran la deshidratación severa, el consumo abundante de alimentos proteicos, hemorragias digestivas o dificultades renales. El especialista siempre comparará este dato con otros marcadores, como la creatinina, antes de plantear un abordaje integral.",
+    "faqs": [
+      {
+        "q": "¿Por qué sube la Urea si tomo poca agua?",
+        "a": "La deshidratación reduce el volumen de sangre que llega a los riñones, provocando que estos concentren los desechos y retengan más cantidad de este compuesto en la sangre. Beber suficiente líquido restablece el equilibrio habitual."
+      },
+      {
+        "q": "¿Qué diferencia existe entre Urea y Creatinina?",
+        "a": "Ambas sustancias sirven para revisar la función de los riñones, pero la creatinina proviene del desgaste muscular y varía poco con la dieta, mientras que los niveles del otro residuo fluctúan bastante según el agua que bebes y las proteínas que consumes."
+      },
+      {
+        "q": "¿Tener la Urea alta significa daño en los riñones?",
+        "a": "No necesariamente. Aunque puede indicar una menor filtración renal, situaciones temporales como hacer ejercicio físico intenso, consumir mucha carne o beber poca agua también elevan su concentración. Tu médico analizará el contexto global de tus análisis."
+      },
+      {
+        "q": "¿Cómo debo prepararme para el análisis de Urea?",
+        "a": "Habitualmente se requiere un ayuno de 8 a 12 horas antes de la extracción de sangre. Asimismo, conviene evitar comidas excesivamente ricas en carne o esfuerzos físicos extenuantes durante la jornada previa para evitar alteraciones en los resultados."
+      },
+      {
+        "q": "¿El embarazo puede cambiar los niveles de Urea?",
+        "a": "Sí, durante el periodo de gestación el volumen de líquidos corporales aumenta y los riñones filtran a mayor velocidad. Por esta razón, es habitual observar cifras más bajas en las analíticas de mujeres embarazadas sin que signifique un problema."
+      }
+    ]
+  },
+  "thyroid-profile": {
+    "h1": "¿Cómo entender los resultados de tu examen de Thyroid Profile?",
+    "metaDescription": "Revisa los valores de tu examen Thyroid Profile, qué evalúan TSH, Total T3 y Total T4, y qué factores revisará el médico en tu análisis.",
+    "intro": "El estudio de Thyroid Profile analiza las sustancias químicas producidas por la glándula tiroides para conocer su funcionamiento general. Estas hormonas regulan el ritmo del metabolismo, la energía diaria y diversas funciones corporales. Contar con estos datos le brinda al personal médico una guía inicial para revisar tu bienestar metabólico.",
+    "whatItMeasures": "Este análisis cuantifica la presencia de la hormona estimulante de la tiroides junto con las formas circulantes de triyodotironina y tiroxina en el torrente sanguíneo. Los rangos de referencia comúnmente observados corresponden a: TSH 0.4–4.0 mIU/L; Total T3 80–200 ng/dL; Total T4 5.0–12.0 µg/dL [ATA, 2014]. Cada laboratorio puede presentar variaciones ligeras en sus estándares analíticos.",
+    "lowMeans": "Un valor por debajo de los límites de referencia en TSH, Total T3 o Total T4 puede reflejar diferentes estados en el ritmo endocrino. Frente a un hallazgo bajo, un médico suele considerar factores como la respuesta hipofisaria, etapas de fatiga glandular, variaciones nutricionales o interacciones con suplementos antes de sugerir evaluaciones adicionales.",
+    "highMeans": "Cifras elevadas en estas hormonas o en la reguladora TSH indican patrones que requieren revisión clínica minuciosa. Un profesional de la salud evaluará el contexto general del paciente, analizando posibles aumentos en el ritmo tiroideo, niveles de estrés fisiológico o requerimientos especiales del metabolismo en ese periodo.",
+    "foodsNote": "Nutrientes como el yodo y el selenio contribuyen al equilibrio de las hormonas tiroideas normales, encontrándose de forma natural en la sal yodada, cereales integrales y lácteos [ATA, 2014]. Esta información nutricional describe el papel biológico de tales elementos en la química corporal, sin representar una indicación dietética particular.",
+    "faqs": [
+      {
+        "q": "por que sale la TSH alta en el Thyroid Profile",
+        "a": "Un nivel alto de TSH suele reflejar un esfuerzo adicional del cuerpo para estimular la glándula. Un profesional médico evaluará estos resultados junto con Total T3 y Total T4 para comprender el cuadro global."
+      },
+      {
+        "q": "que significa tener Total T3 y Total T4 bajos",
+        "a": "Tener cifras disminuidas en Total T3 o Total T4 sugiere una menor disponibilidad hormonal en circulación [ATA, 2014]. El personal de salud revisará tu caso para determinar si se requieren pruebas de seguimiento."
+      },
+      {
+        "q": "se necesita ayuno para la prueba de Thyroid Profile",
+        "a": "Muchos laboratorios sugieren acudir en ayunas y durante las primeras horas de la mañana, ya que las concentraciones hormonales presentan fluctuaciones a lo largo del día. Es recomendable confirmar las instrucciones con tu centro de toma de muestras."
+      },
+      {
+        "q": "puede el estres alterar los valores de Thyroid Profile",
+        "a": "El estrés físico severo y procesos metabólicos intensos pueden influir de forma temporal en la secreción hormonal. Por esta razón, el médico valora el contexto físico integral al momento de interpretar los números."
+      },
+      {
+        "q": "que relacion tienen el yodo y el selenio con la tiroides",
+        "a": "El yodo y el selenio son minerales fundamentales para la formación normal de Total T3 y Total T4 dentro del organismo [ATA, 2014]. La presencia equilibrada de ambos minerales apoya la función fisiológica sin sustituir la orientación médica."
+      }
+    ]
+  }
+}
