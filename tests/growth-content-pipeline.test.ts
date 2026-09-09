@@ -1,3 +1,4 @@
+import fs from "node:fs";
 /**
  * tests/growth-content-pipeline.test.ts — GROWTH Task 18. The autonomous pipeline:
  * validateContent gates generation (rejects uncited figures + banned phrasing),
@@ -62,7 +63,6 @@ describe("GROWTH Task 18 — content pipeline", () => {
   });
 
   it("--dry-run outputs intended pages and writes nothing", () => {
-    const fs = require("node:fs");
     if (!fs.existsSync("/tmp/content-brief.md")) {
       fs.writeFileSync("/tmp/content-brief.md", [
         "# Test Brief",
