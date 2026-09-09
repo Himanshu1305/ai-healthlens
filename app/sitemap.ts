@@ -33,6 +33,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   entries.push({ url: `${base}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   entries.push({ url: `${base}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  // Language Hub — the global /languages index of every supported language.
+  entries.push({ url: `${base}/languages`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   // OVERNIGHT Phase 2 — the indexed, SEO-optimised Meera page (N6).
   entries.push({ url: `${base}/meera`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // OVERNIGHT Phase 8 — the ChatGPT/Gemini comparison page (indexed, N6).

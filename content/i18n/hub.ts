@@ -14,7 +14,7 @@
 import { LANG_CODES } from "@/content/i18n/config";
 import { publishedLangPages } from "@/content/i18n/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
-import { publishedParameterPages } from "@/content/parameters/data";
+import { publishedParameterPages, getParameterPage } from "@/content/parameters/data";
 
 /** Native + English display names for every supported language. NO flags. */
 export const LANG_NAMES: Record<string, { native: string; english: string }> = {
@@ -82,4 +82,52 @@ export function parametersWithLanguages(): string[] {
   return publishedParameterPages()
     .map((p) => p.slug)
     .filter((slug) => languageCountFor(slug) > 1);
+}
+
+/**
+ * How many parameters each language covers — the count shown on the /languages
+ * index. Single source of truth so the index and the cross-surface check agree.
+ * NOTE: Hindi lives in content/hi (a separate module from the te/kn/ml/ta staging
+ * langs), so its canonical count comes from HINDI_PARAMETERS, not publishedLangPages.
+ */
+export function parameterCountFor(code: string): number {
+  if (code === "en") return publishedParameterPages().length;
+  if (code === "hi") return HINDI_PARAMETERS.length;
+  if (LANG_CODES.includes(code)) return publishedLangPages(code).length;
+  return 0; // es/pt — coming soon
+}
+
+/** The three most-searched parameters, as ENGLISH slugs (native slugs may differ). */
+export const POPULAR_EN_SLUGS = ["hemoglobin", "vitamin-d-25-oh", "hba1c"] as const;
+
+export interface ParamLink {
+  label: string;
+  href: string;
+}
+
+/**
+ * Links to a language's top-3 popular parameter pages (haemoglobin, vitamin-d,
+ * hba1c). Resolves the correct per-language slug (English "vitamin-d-25-oh" ↔
+ * native "vitamin-d"); skips any the language does not have.
+ */
+export function topParameterLinksFor(code: string): ParamLink[] {
+  const out: ParamLink[] = [];
+  for (const enSlug of POPULAR_EN_SLUGS) {
+    const en = getParameterPage(enSlug);
+    const label = en?.canonical ?? enSlug;
+    if (code === "en") {
+      if (en) out.push({ label, href: `/parameters/${enSlug}` });
+      continue;
+    }
+    if (code === "hi") {
+      const hp = HINDI_PARAMETERS.find((p) => p.slug === enSlug || p.enSlug === enSlug);
+      if (hp) out.push({ label, href: `/hi/parameters/${hp.slug}` });
+      continue;
+    }
+    if (LANG_CODES.includes(code)) {
+      const lp = publishedLangPages(code).find((p) => p.slug === enSlug || p.enSlug === enSlug);
+      if (lp) out.push({ label, href: `/${code}/parameters/${lp.slug}` });
+    }
+  }
+  return out;
 }

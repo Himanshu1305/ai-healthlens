@@ -34,6 +34,7 @@ export async function SiteFooter() {
     { href: "/learn/reading-your-report", label: t("linkReadingReport") },
     { href: "/glossary", label: t("linkGlossary") },
     { href: "/pregnancy", label: t("linkPregnancy") },
+    { href: "/languages", label: t("linkLanguages") },
     { href: "/privacy-first", label: t("linkPrivacyFirst") },
   ];
 
