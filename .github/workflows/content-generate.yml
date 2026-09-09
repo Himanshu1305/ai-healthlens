@@ -1,0 +1,71 @@
+name: Generate Content from Brief
+
+# When an approved content-brief PR (branch content/auto-*) is MERGED into develop,
+# run the content pipeline, verify the gates, commit the generated pages, and ping
+# Search Console. Never runs on an unmerged/closed PR or a non-content branch.
+on:
+  pull_request:
+    types: [closed]
+    branches: [develop]
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    if: >-
+      github.event.pull_request.merged == true &&
+      startsWith(github.event.pull_request.head.ref, 'content/auto-')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      # The approved brief was committed by the cron PR under content/briefs/.
+      - name: Locate the approved brief
+        id: brief
+        run: |
+          latest=$(ls -1 content/briefs/brief-*.md 2>/dev/null | sort | tail -1)
+          if [ -z "$latest" ]; then echo "No brief found — exiting."; echo "found=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+          cp "$latest" /tmp/content-brief.md
+          echo "found=1" >> "$GITHUB_OUTPUT"
+          echo "Using brief $latest"
+
+      - name: Run content pipeline
+        if: steps.brief.outputs.found == '1'
+        run: |
+          npx tsx scripts/content-pipeline.ts \
+            --brief /tmp/content-brief.md \
+            --limit 20 \
+            --type landing-page
+          npx tsx scripts/assemble-understand.ts
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      - name: Verify content gates
+        if: steps.brief.outputs.found == '1'
+        run: npm run verify:content && npm run verify:seo
+
+      - name: Commit generated pages
+        if: steps.brief.outputs.found == '1'
+        run: |
+          git config user.name "ReadMyReport Bot"
+          git config user.email "bot@readmyreport.com"
+          git add content/
+          git commit -m "content: auto-generated from approved brief" || exit 0
+          git push origin develop
+
+      # Ping Google's Indexing API for the newly-suggested URLs. No-op (exit 0) if
+      # GOOGLE_SERVICE_ACCOUNT_KEY is not yet configured.
+      - name: Submit new URLs to Search Console
+        if: steps.brief.outputs.found == '1'
+        run: npx tsx scripts/submit-to-search-console.ts --brief /tmp/content-brief.md
+        env:
+          GOOGLE_SERVICE_ACCOUNT_KEY: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY }}
+          NEXT_PUBLIC_APP_URL: https://readmyreport.com

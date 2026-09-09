@@ -3950,3 +3950,34 @@ production branch was not safe.
 
 `develop` continues to be deployed manually this session via
 `NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build && npm run cf:deploy` (Task 8).
+
+### Task 6 — Autonomous content pipeline cron (workflows shipped)
+
+Two GitHub Actions + a submitter script:
+- `.github/workflows/content-cron.yml` — schedule (every 3 days, `0 2 */3 * *`) +
+  manual dispatch ONLY (never on push). Runs `keyword-gap-analysis.ts --refresh`,
+  copies the brief into `content/briefs/brief-<date>.md`, and opens a PR
+  (`content/auto-<date>` → develop) via peter-evans/create-pull-request. Zero gaps
+  → exits cleanly, no empty PR (guarded on the gap count).
+- `.github/workflows/content-generate.yml` — on a MERGED `content/auto-*` PR to
+  develop: runs `content-pipeline.ts` + `assemble-understand.ts`, `verify:content`
+  + `verify:seo`, commits generated pages, then pings Search Console.
+- `scripts/submit-to-search-console.ts` — dependency-free Google Indexing API
+  client (signs the service-account JWT with Node `crypto`). NO-OP + exit 0 when
+  `GOOGLE_SERVICE_ACCOUNT_KEY` is absent, so the workflow never fails pre-setup.
+  Sends ONLY URLs, ≤200/run.
+
+**Founder one-time Google setup (for Search Console submission):**
+1. Google Cloud → create a service account; enable the **Indexing API**.
+2. Create a JSON key for that service account.
+3. Search Console → the `readmyreport.com` property → Settings → Users and
+   permissions → add the service account's email as an **Owner**.
+4. GitHub → repo Secrets → add `GOOGLE_SERVICE_ACCOUNT_KEY` = the full JSON key.
+   (Until then the submit step logs "skipping" and passes.)
+
+**Could NOT be executed this session (no authenticated GitHub CLI / GH_TOKEN):**
+the 6.4 manual-trigger test and journey Part 9 (Run workflow → assert a PR appears)
+need a gh-authenticated run. The workflows are validated for structure + valid YAML
+(tests/final-content-cron.ts) and the gap script was run locally (13 gaps ≥ 5,
+brief table written to /tmp/content-brief.md). Founder: trigger once from the
+Actions tab to confirm the PR is created end to end.

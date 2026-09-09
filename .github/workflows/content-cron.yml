@@ -1,0 +1,61 @@
+name: Autonomous Content Pipeline
+
+# Runs on a schedule (every 3 days) and on manual dispatch ONLY — never on a push
+# to develop/main (that would spam PRs). Discovers keyword gaps, writes a content
+# brief into the repo, and opens a PR for a human to approve before generation.
+on:
+  schedule:
+    - cron: '0 2 */3 * *' # every 3 days at 02:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  content:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+
+      - name: Compute run metadata
+        id: meta
+        run: echo "date=$(date '+%Y%m%d')" >> "$GITHUB_OUTPUT"
+
+      - name: Discover keyword gaps
+        run: npx tsx scripts/keyword-gap-analysis.ts --refresh
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+      # Copy the brief into the repo so the PR has a real diff to commit, and count
+      # the gap rows in the brief's table (each starts "| <n> | ").
+      - name: Stage brief + count gaps
+        id: brief
+        run: |
+          mkdir -p content/briefs
+          cp /tmp/content-brief.md "content/briefs/brief-${{ steps.meta.outputs.date }}.md"
+          gaps=$(grep -cE '^\| [0-9]+ \|' /tmp/content-brief.md || true)
+          echo "gaps=$gaps" >> "$GITHUB_OUTPUT"
+          echo "Found $gaps keyword gaps."
+
+      # Zero gaps → exit cleanly, no empty PR.
+      - name: No gaps — exit cleanly
+        if: steps.brief.outputs.gaps == '0'
+        run: echo "No keyword gaps found this run — nothing to propose. Exiting without a PR."
+
+      - name: Create content brief PR
+        if: steps.brief.outputs.gaps != '0'
+        uses: peter-evans/create-pull-request@v6
+        with:
+          title: "Content brief — ${{ steps.meta.outputs.date }}"
+          body-path: /tmp/content-brief.md
+          branch: content/auto-${{ steps.meta.outputs.date }}
+          base: develop
+          add-paths: content/briefs
+          commit-message: "chore: automated content brief ${{ steps.meta.outputs.date }}"
+          delete-branch: true
