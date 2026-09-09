@@ -26,6 +26,8 @@ export const LANG_NAMES: Record<string, { native: string; english: string }> = {
   ta: { native: "தமிழ்", english: "Tamil" },
   es: { native: "Español", english: "Spanish" },
   pt: { native: "Português", english: "Portuguese" },
+  bn: { native: "বাংলা", english: "Bengali" },
+  ar: { native: "العربية", english: "Arabic" },
 };
 
 /** Languages that are announced but not yet built — static placeholders only. */

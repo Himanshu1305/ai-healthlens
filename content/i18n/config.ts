@@ -11,6 +11,7 @@ export const LANG_CONFIG: Record<string, LangConfig> = {
   es: { code: "es", htmlLang: "es", name: "Spanish", script: "Latin" },
   pt: { code: "pt", htmlLang: "pt-BR", name: "Portuguese", script: "Latin" },
   bn: { code: "bn", htmlLang: "bn", name: "Bengali", script: "Bengali" },
+  ar: { code: "ar", htmlLang: "ar", name: "Arabic", script: "Arabic" },
 };
 
 export const LANG_CODES = Object.keys(LANG_CONFIG);

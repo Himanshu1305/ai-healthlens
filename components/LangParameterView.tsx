@@ -23,6 +23,10 @@ export function LangParameterView({
 }) {
   const url = `${baseUrl}/${config.code}/parameters/${page.slug}`;
   const enUrl = `${baseUrl}/parameters/${page.enSlug}`;
+  // RTL scripts (Arabic) need dir="rtl" on the wrapper or the layout breaks —
+  // headings/links flip to the correct side. The numeric range stays dir="ltr"
+  // below so the scientific scale always reads low→high left-to-right.
+  const dir = config.code === "ar" ? "rtl" : "ltr";
   const jsonLd = jsonLdString(
     { ...articleLd({ headline: page.h1, description: page.metaDescription, url, datePublished: page.lastReviewed }), inLanguage: config.htmlLang },
     faqPage(page.faqs),
@@ -34,7 +38,7 @@ export function LangParameterView({
 
   return (
     // D4 single-margin convention: vertical rhythm via space-y (never mt-*).
-    <div lang={config.htmlLang} className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
+    <div lang={config.htmlLang} dir={dir} className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <div className="space-y-3">
@@ -56,7 +60,9 @@ export function LangParameterView({
 
       <section className="space-y-2 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-range">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.normalRange}</h2>
-        <p className="text-ink tabular-nums">{page.rangeFact}</p>
+        {/* The range is a scientific scale — always LTR (low→high), even on an
+            RTL page, so Western digits and units read left-to-right. */}
+        <p dir="ltr" className="text-ink tabular-nums" data-testid="lang-range-value">{page.rangeFact}</p>
         <p className="text-xs text-muted">{labels.source}: {page.citation}</p>
         <p className="text-sm text-status-warn">{labels.labsVary}</p>
       </section>
