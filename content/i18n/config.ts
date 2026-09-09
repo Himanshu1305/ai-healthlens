@@ -9,6 +9,7 @@ export const LANG_CONFIG: Record<string, LangConfig> = {
   ml: { code: "ml", htmlLang: "ml", name: "Malayalam", script: "Malayalam" },
   ta: { code: "ta", htmlLang: "ta", name: "Tamil", script: "Tamil" },
   es: { code: "es", htmlLang: "es", name: "Spanish", script: "Latin" },
+  pt: { code: "pt", htmlLang: "pt-BR", name: "Portuguese", script: "Latin" },
 };
 
 export const LANG_CODES = Object.keys(LANG_CONFIG);
