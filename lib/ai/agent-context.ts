@@ -56,10 +56,23 @@ export async function loadAgentContext(
       age_band: string | null; sex: string | null;
     };
 
-    const { data: rows } = await supabase
-      .from("report_parameters")
-      .select("parameter_id, canonical_value, value, unit, ref_low, ref_high, ref_text, flag")
-      .eq("report_id", reportId);
+    // FINAL task-2 — pull value_text/value_operator so Meera can quote a
+    // detection-limit "<0.005". Selected DEFENSIVELY: if migration 0028 is not yet
+    // applied the extended select errors and we fall back to the base columns.
+    const AGENT_BASE = "parameter_id, canonical_value, value, unit, ref_low, ref_high, ref_text, flag";
+    let rows: Record<string, unknown>[] | null = null;
+    {
+      const ext = await supabase
+        .from("report_parameters")
+        .select(`${AGENT_BASE}, value_text, value_operator`)
+        .eq("report_id", reportId);
+      if (ext.error) {
+        const base = await supabase.from("report_parameters").select(AGENT_BASE).eq("report_id", reportId);
+        rows = (base.data as Record<string, unknown>[] | null) ?? null;
+      } else {
+        rows = (ext.data as Record<string, unknown>[] | null) ?? null;
+      }
+    }
     const paramRows = rows ?? [];
 
     const paramIds = Array.from(new Set(paramRows.map((r) => r.parameter_id).filter(Boolean))) as string[];
@@ -79,6 +92,13 @@ export async function loadAgentContext(
       if (!name) continue;
       const value = (r.canonical_value ?? r.value) as number | null;
       const page = getParameterPageByCanonical(name);
+      // FINAL task-2 — the printed display form ("<0.005"/"Non-Reactive"), when it
+      // differs from the bare number. From value_text, or reconstructed from the
+      // operator + numeric value.
+      const op =
+        r.value_operator === "lessThan" ? "<" : r.value_operator === "greaterThan" ? ">" : "";
+      const vt = ((r.value_text as string | null) ?? "").trim();
+      const displayValue = vt || (op && value !== null ? `${op}${value}` : null);
       parameters.push({
         name,
         value: value ?? 0,
@@ -87,6 +107,7 @@ export async function loadAgentContext(
         refHigh: (r.ref_high as number | null) ?? null,
         refText: (r.ref_text as string | null) ?? null,
         flag: (r.flag as string) ?? "unparsed",
+        displayValue,
         oneLiner: page?.inPlainWords ?? "",
         slug: page?.slug ?? null,
         foodHub: foodHubFor(page?.slug ?? null),

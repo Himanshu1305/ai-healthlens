@@ -30,6 +30,10 @@ export interface DbReportParameter {
   ref_text?: string | null;
   flag: string;
   quality_flags?: string[] | null;
+  /** FINAL task-2 — the value exactly as printed ("<0.005", "Non-Reactive"). */
+  value_text?: string | null;
+  /** FINAL task-2 — printed operator: 'none' | 'lessThan' | 'greaterThan'. */
+  value_operator?: string | null;
   // Embedded dictionary row (supabase select embed); null for unmatched rows.
   parameters?: { display_name?: string | null; canonical_unit?: string | null } | null;
 }
@@ -52,6 +56,16 @@ export interface DisplayParam extends ParamLike {
   unparsedReason: UnparsedReason;
   /** RANGES Phase 3 — the verbatim printed band text (for showing all bands). */
   refText: string | null;
+  /**
+   * FINAL task-2 — the value to SHOW when it differs from the bare number:
+   *   - detection limit → "<0.005" / ">10000"
+   *   - qualitative     → "Non-Reactive"
+   * undefined for an ordinary numeric (render `value` as before).
+   */
+  displayValue?: string;
+  /** FINAL task-2 — a qualitative result: render as text, no ValueLine, no flag.
+   *  Optional so hand-built fixtures/tests default it to false (undefined). */
+  isQualitative?: boolean;
 }
 
 /** Mirror of the pipeline's usable-range test (see flagFromBounds). */
@@ -115,6 +129,21 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     unparsedReason = valueNumeric && !hasRange ? "no_range" : "unreadable";
   }
 
+  // FINAL task-2 — detection-limit / qualitative DISPLAY. The printed form is the
+  // plaintext value_text; the operator drives a reconstructed "<"/">" prefix if
+  // value_text is somehow absent. An ordinary numeric leaves displayValue
+  // undefined so the card renders `value` exactly as before.
+  const isQualitative = (row.quality_flags ?? []).includes("qualitative");
+  const op =
+    row.value_operator === "lessThan" ? "<" : row.value_operator === "greaterThan" ? ">" : "";
+  const vt = (row.value_text ?? "").trim();
+  let displayValue: string | undefined;
+  if (isQualitative) {
+    displayValue = vt || undefined; // the qualitative word ("Non-Reactive")
+  } else if (op) {
+    displayValue = vt || (valueNumeric ? `${op}${rawVal}` : undefined); // "<0.005"
+  }
+
   return {
     canonical,
     value: valueNumeric ? (rawVal as number) : 0,
@@ -128,6 +157,8 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     hasRange,
     unparsedReason,
     refText: row.ref_text ?? null,
+    displayValue,
+    isQualitative,
   };
 }
 

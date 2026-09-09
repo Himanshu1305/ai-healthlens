@@ -30,6 +30,10 @@ export interface AgentParameter {
    *  included, and never infer one (OVERNIGHT2 Task 26.5). */
   refText?: string | null;
   flag: string;
+  /** FINAL task-2 — the value EXACTLY as printed ("<0.005", "Non-Reactive") when
+   *  it differs from the bare number, so Meera quotes the detection-limit operator
+   *  and never reads "<0.005" as a precise "0.005". undefined = ordinary numeric. */
+  displayValue?: string | null;
   oneLiner: string;
   /** The /parameters/<slug> page, when one exists — the agent links instead of re-explaining. */
   slug: string | null;
@@ -133,7 +137,10 @@ export function buildContextBlock(ctx: AgentContext): string {
     const page = p.slug ? ` | page: readmyreport.com/parameters/${p.slug}` : " | no page";
     const food = p.foodHub ? ` | foods: readmyreport.com/foods/${p.foodHub}` : "";
     const unit = p.unit ? ` ${p.unit}` : "";
-    return `- ${p.name}: ${p.value}${unit} (${range}, flag: ${p.flag})${page}${food} | ${p.oneLiner}`;
+    // FINAL task-2 — quote the printed form ("<0.005") when present, so Meera
+    // never reports a below-detection-limit result as a precise number.
+    const shown = p.displayValue ?? String(p.value);
+    return `- ${p.name}: ${shown}${unit} (${range}, flag: ${p.flag})${page}${food} | ${p.oneLiner}`;
   });
   return [
     `REPORT: ${ctx.report.label}`,

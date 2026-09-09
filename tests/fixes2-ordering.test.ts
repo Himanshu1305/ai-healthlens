@@ -72,7 +72,9 @@ describe("FIXES2 Phase 1 — negative: no rendered surface places explanation be
   it("ParameterCard renders name+value (rows 1-2) before the one-liner and AI prose", () => {
     const src = readFileSync("components/ParameterCard.tsx", "utf8");
     const iName = src.indexOf("{p.canonical}");
-    const iValue = src.indexOf("{p.value} {p.unit}");
+    // FINAL task-2: the value slot now renders {valueLabel} (detection-limit /
+    // qualitative aware) under data-testid="card-value" — still rows 1-2.
+    const iValue = src.indexOf('data-testid="card-value"');
     const iOneLiner = src.indexOf('data-testid="param-oneliner"');
     const iMeaning = src.indexOf('data-testid="ai-explanation"');
     expect(iName).toBeGreaterThan(-1);

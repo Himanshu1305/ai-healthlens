@@ -322,7 +322,7 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
       ],
       flagged.map((p) => [
         p.explanation ? `${p.name} — ${p.explanation}` : p.name,
-        `${p.value} ${p.unit}`,
+        `${p.valueDisplay ?? p.value} ${p.unit}`,
         rangeText(p),
         { statusFlag: p.flag },
       ]),
@@ -391,7 +391,7 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
       { header: "Range", width: 105 },
       { header: "Status", width: 79 },
     ],
-    data.params.map((p) => [p.name, String(p.value), p.unit, rangeText(p), { statusFlag: p.flag }]),
+    data.params.map((p) => [p.name, p.valueDisplay ?? String(p.value), p.unit, rangeText(p), { statusFlag: p.flag }]),
   );
 
   // Footer — disclaimer + generated date, on the current page.

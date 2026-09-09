@@ -78,6 +78,15 @@ export function toCandidateRow(row: ExtractedRow, index: number): CandidateRow {
   if (!unit) qualityFlags.push("missing_unit");
   if (low == null && high == null) qualityFlags.push("missing_range");
   if (row.resultType === "qualitative" || row.value === null) qualityFlags.push("qualitative");
+  // Display fields (FINAL task-2): keep the printed form + operator as PLAINTEXT
+  // so the card can show "<0.005" / "Non-Reactive". A qualitative row carries its
+  // word; a plain numeric leaves valueText null and operator "none".
+  const isQualitative = row.resultType === "qualitative" || row.value === null;
+  const valueText = isQualitative
+    ? ((row.valueText ?? "").trim() || null)
+    : row.valueOperator && row.valueOperator !== "none"
+      ? ((row.valueText ?? "").trim() || null)
+      : null;
   return {
     rawName: row.name.trim(),
     rawValue,
@@ -88,6 +97,8 @@ export function toCandidateRow(row: ExtractedRow, index: number): CandidateRow {
     confidence: CONFIDENCE_SCORE[row.confidence] ?? 0.7,
     sourceLocation: `structured:${index}`,
     qualityFlags,
+    valueText,
+    valueOperator: row.valueOperator ?? "none",
   };
 }
 

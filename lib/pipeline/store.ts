@@ -95,6 +95,10 @@ export async function storeResults(
     extraction_confidence: Number.isFinite(m.confidence) ? m.confidence : null,
     source_location: m.sourceLocation,
     quality_flags: m.qualityFlags ?? [],
+    // EXTRACTION2 display fields (FINAL task-2) — plaintext printed form + operator,
+    // so the card renders "<0.005" / "Non-Reactive". Non-PII (a value, not a name).
+    value_text: (m as { valueText?: string | null }).valueText ?? null,
+    value_operator: (m as { valueOperator?: string }).valueOperator ?? "none",
   }));
 
   if (rows.length) {

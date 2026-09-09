@@ -71,12 +71,20 @@ export async function GET(
   }
 
   // Load parameters + analysis (same sources as the results page).
-  const { data: paramRows } = await service
-    .from("report_parameters")
-    .select(
-      "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, flag, quality_flags, parameters(display_name, canonical_unit)",
-    )
-    .eq("report_id", id);
+  // FINAL task-2 — value_text/value_operator (detection-limit + qualitative) are
+  // selected DEFENSIVELY so the PDF still generates before migration 0028 is applied.
+  const PDF_BASE =
+    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, flag, quality_flags, parameters(display_name, canonical_unit)";
+  let paramRows: unknown[] | null = null;
+  {
+    const ext = await service.from("report_parameters").select(`${PDF_BASE}, value_text, value_operator`).eq("report_id", id);
+    if (ext.error) {
+      const base = await service.from("report_parameters").select(PDF_BASE).eq("report_id", id);
+      paramRows = base.data ?? null;
+    } else {
+      paramRows = ext.data ?? null;
+    }
+  }
 
   const { data: analysisRow } = await service
     .from("analyses")
@@ -160,6 +168,7 @@ export async function GET(
     refHigh: p.hasRange ? p.refHigh : null,
     hasRange: p.hasRange,
     flag: p.flag,
+    valueDisplay: p.displayValue,
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,

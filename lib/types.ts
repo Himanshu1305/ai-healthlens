@@ -130,6 +130,16 @@ export interface CandidateRow {
    * canonicalisation on ParameterMatch.
    */
   sourcePage?: number;
+  /**
+   * EXTRACTION2 display fields (FINAL task-2). The value EXACTLY as printed
+   * ("<0.005", "Non-Reactive") and its operator. Plaintext, non-PII (a number
+   * with an operator, or a qualitative word — Layer 2 grounds it verbatim in the
+   * source). Persisted to report_parameters.value_text / value_operator so the
+   * results card can show a detection-limit `<0.005` (not a bare `0.005`) and a
+   * qualitative result as text. `valueOperator: "none"` = an ordinary numeric.
+   */
+  valueText?: string | null;
+  valueOperator?: "none" | "lessThan" | "greaterThan";
 }
 
 // --- OCR (Document AI) output shapes (Day 4). ---------------------------------

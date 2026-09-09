@@ -33,6 +33,9 @@ export interface DoctorSummaryParam {
   flag: string;
   /** One-line plain explanation (already validated banned-free); optional. */
   explanation?: string;
+  /** FINAL task-2 — the value EXACTLY as printed ("<0.005", "Non-Reactive") when
+   *  it differs from the bare number; the PDF prints this instead of `value`. */
+  valueDisplay?: string;
 }
 
 export interface DoctorSummaryChange {
@@ -218,7 +221,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
           .map(
             (p) => `<tr>
               <td><strong>${esc(p.name)}</strong>${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
-              <td class="num">${esc(String(p.value))} ${esc(p.unit)}</td>
+              <td class="num">${esc(p.valueDisplay ?? String(p.value))} ${esc(p.unit)}</td>
               <td class="num">${esc(rangeText(p))}</td>
               <td>${statusCell(p.flag)}</td>
             </tr>`,
@@ -382,6 +385,8 @@ export interface DoctorSummaryParamInput {
   /** Redesign Phase 2: the cited one-liner (what it does in the body), so the
    * PDF's report reading explains "so what?", not just the numbers. */
   bodyRole?: string;
+  /** FINAL task-2 — the value exactly as printed ("<0.005", "Non-Reactive"). */
+  valueDisplay?: string;
 }
 
 /**
@@ -449,6 +454,7 @@ export function buildDoctorSummaryData(input: {
       hasRange: p.hasRange,
       flag: p.flag,
       explanation: p.explanation,
+      valueDisplay: p.valueDisplay,
     })),
     changes,
     questionGroups: input.questionGroups

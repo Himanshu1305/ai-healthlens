@@ -68,6 +68,13 @@ export async function ParameterCard({
   // An unreadable value has no real number to print (build.ts stores 0); a
   // no-range value IS numeric, so we still show it.
   const showValue = !(m.isUnparsed && p.unparsedReason === "unreadable");
+  // FINAL task-2 — what to print in the value slot:
+  //   - qualitative → the printed word ("Non-Reactive"), no unit, no ValueLine
+  //   - detection limit → displayValue "<0.005"/">10000" WITH the unit
+  //   - ordinary numeric → the number + unit, exactly as before
+  const valueLabel = p.isQualitative
+    ? p.displayValue ?? ""
+    : `${p.displayValue ?? p.value}${p.unit ? ` ${p.unit}` : ""}`;
 
   return (
     <div
@@ -94,16 +101,24 @@ export async function ParameterCard({
       {/* Row 1 — name + value */}
       <div className="flex items-baseline justify-between gap-3">
         <h3 className="font-medium text-ink">{p.canonical}</h3>
-        {showValue && (
-          <span className="whitespace-nowrap tabular-nums font-semibold text-ink" data-numeric>
-            {p.value} {p.unit}
+        {(showValue || p.isQualitative) && (
+          <span
+            className="whitespace-nowrap tabular-nums font-semibold text-ink"
+            data-numeric
+            data-testid="card-value"
+          >
+            {valueLabel}
           </span>
         )}
       </div>
 
       {/* Row 2 — the number line (or an honest note for an unparsed value). The
-          ValueLine renders the range + the colour/icon/text status label itself. */}
-      {m.isUnparsed ? (
+          ValueLine renders the range + the colour/icon/text status label itself.
+          FINAL task-2: a QUALITATIVE result (e.g. "Non-Reactive") is a word, not a
+          measurement — it gets NO ValueLine and NO flag/status (there is no scale
+          to place it on). A detection-limit value ("<0.005") is still numeric, so
+          it keeps its ValueLine + flag against the lab's range. */}
+      {p.isQualitative ? null : m.isUnparsed ? (
         <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted">
           <HelpCircle className="size-4 shrink-0" aria-hidden />
           {t((p.unparsedReason === "no_range" ? "status_no_range" : "status_unparsed") as "status_normal")}

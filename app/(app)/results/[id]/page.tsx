@@ -165,12 +165,24 @@ export default async function ResultsPage({
   // Real data: deterministic parameter rows (flag + range) + AI analysis (prose).
   // We display canonical_value / value (plaintext) — raw_value stays encrypted
   // and is never read here, so no decryption is needed.
-  const { data: paramRows } = await service
-    .from("report_parameters")
-    .select(
-      "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit)",
-    )
-    .eq("report_id", id);
+  // FINAL task-2 — the results query wants value_text/value_operator (detection
+  // limit + qualitative display). Those columns arrive with migration 0028; select
+  // them DEFENSIVELY so deploying this code BEFORE the migration is applied never
+  // breaks the results page (fall back to the base column set on an undefined-column
+  // error). Once 0028 is applied the extended select simply succeeds.
+  const BASE_COLS =
+    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit)";
+  const EXT_COLS = `${BASE_COLS}, value_text, value_operator`;
+  let paramRows: unknown[] | null = null;
+  {
+    const ext = await service.from("report_parameters").select(EXT_COLS).eq("report_id", id);
+    if (ext.error) {
+      const base = await service.from("report_parameters").select(BASE_COLS).eq("report_id", id);
+      paramRows = base.data ?? null;
+    } else {
+      paramRows = ext.data ?? null;
+    }
+  }
 
   const { data: analysisRow } = await service
     .from("analyses")
