@@ -3,7 +3,7 @@ import { brand } from "@/lib/brand";
 import { LangParameterIndex } from "@/components/LangParameterIndex";
 import { langIndexItems, LANG_INDEX_META } from "@/content/i18n/index-meta";
 import { LANG_NAMES } from "@/content/i18n/hub";
-import { langFontClass } from "@/content/i18n/fonts";
+import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
 
 // es parameter index (LANG_INDEX Task 1) — lists every parameter for this
 // language with a client-side search. Placed in the literal language directory
@@ -46,6 +46,7 @@ export default function Page() {
       noResults={meta.noResults}
       items={langIndexItems(LANG)}
       fontClassName={langFontClass(LANG)}
+      fontStyle={langFontStyle(LANG)}
     />
   );
 }

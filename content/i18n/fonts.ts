@@ -12,6 +12,7 @@
  * Only the script subset is loaded (no "latin") — English test names (HbA1c, TSH)
  * fall back to the system stack; the native script uses Noto.
  */
+import type { CSSProperties } from "react";
 import {
   Noto_Sans_Devanagari,
   Noto_Sans_Telugu,
@@ -30,18 +31,38 @@ const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], weight: ["400", "600"], disp
 const bengali = Noto_Sans_Bengali({ subsets: ["bengali"], weight: ["400", "600"], display: "swap" });
 const arabic = Noto_Naskh_Arabic({ subsets: ["arabic"], weight: ["400", "600"], display: "swap" });
 
-/** BCP-47 code → the generated font className for that script. English absent. */
-export const LANG_FONT_CLASS: Record<string, string> = {
-  hi: devanagari.className,
-  te: telugu.className,
-  kn: kannada.className,
-  ml: malayalam.className,
-  ta: tamil.className,
-  bn: bengali.className,
-  ar: arabic.className,
+/** BCP-47 code → { className, fontFamily } for that script. English absent. */
+export const LANG_FONT: Record<string, { className: string; fontFamily: string }> = {
+  hi: { className: devanagari.className, fontFamily: devanagari.style.fontFamily },
+  te: { className: telugu.className, fontFamily: telugu.style.fontFamily },
+  kn: { className: kannada.className, fontFamily: kannada.style.fontFamily },
+  ml: { className: malayalam.className, fontFamily: malayalam.style.fontFamily },
+  ta: { className: tamil.className, fontFamily: tamil.style.fontFamily },
+  bn: { className: bengali.className, fontFamily: bengali.style.fontFamily },
+  ar: { className: arabic.className, fontFamily: arabic.style.fontFamily },
 };
 
 /** The Noto font class for a language, or "" for English / unknown codes. */
 export function langFontClass(code: string): string {
-  return LANG_FONT_CLASS[code] ?? "";
+  return LANG_FONT[code]?.className ?? "";
+}
+
+/**
+ * Inline style that repoints the brand font tokens (--font-serif / --font-sans) to
+ * the language's Noto family, so headings (`font-serif`) and body (`font-sans`) —
+ * which otherwise resolve to Fraunces/Source-Sans (Latin only) — render in Noto for
+ * the whole native subtree. {} for English / unknown (brand stack unchanged).
+ */
+export function langFontStyle(code: string): CSSProperties {
+  const fam = LANG_FONT[code]?.fontFamily;
+  if (!fam) return {};
+  // Tailwind v4 compiles .font-serif → var(--font-fraunces) and .font-sans →
+  // var(--font-source-sans) (the raw next/font vars), so overriding those two on
+  // the wrapper makes BOTH headings and body render in Noto for the native subtree.
+  return {
+    "--font-fraunces": fam,
+    "--font-source-sans": fam,
+    "--font-serif": fam,
+    "--font-sans": fam,
+  } as CSSProperties;
 }

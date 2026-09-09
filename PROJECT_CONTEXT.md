@@ -4009,3 +4009,34 @@ founder follow-up.
 3. (Optional, for readable stack traces) run `npx @sentry/wizard@latest -i nextjs`
    or add `withSentryConfig` + `SENTRY_AUTH_TOKEN` to upload source maps at build.
 4. Set alerts in Sentry: new error type, and error rate > 5/min.
+
+### Task 8 — Final validation sweep + mandatory journey
+
+Gates green: lint 0 errors · typecheck clean · verify:pii 22/22 + canary ·
+verify:content 0/0 · verify:seo 100% (333 pages) · verify:rls 7/7 · next build
+clean · cf:build + cf:deploy succeeded. vitest 3542 pass / 3 skip; the only
+failures are the documented env-residual set (4 `live DB` tests) + the
+`agent-guardrails` real-Gemini probe (passes in isolation 7/7, flakes under
+parallel load) — none are regressions.
+
+- **Mandatory journey** `e2e/final-sprint.spec.ts`, both viewports (390/1280),
+  pageerror + console-error listeners. Parts 3/4/5/8 (search placeholder, Hindi
+  count, per-language Noto fonts, signed-out public pages) run everywhere and PASS.
+  Parts 1/2/6/7 (detection-limit card + doctor PDF + Meera + dashboard + free user)
+  are gated behind `hasDb && E2E_LIVE` (the founder's live pass) — the same
+  convention every upload/results journey uses. Part 9 (content-cron trigger) needs
+  a gh-authenticated Actions run.
+- **Task-4 font fix found during the sweep:** Tailwind v4 compiles `.font-serif`→
+  `var(--font-fraunces)` and `.font-sans`→`var(--font-source-sans)` (the raw
+  next/font vars), so a native page wrapper must override `--font-fraunces` +
+  `--font-source-sans` (not `--font-serif`/`--font-sans`) for headings AND body to
+  render in Noto. `langFontStyle(code)` in `content/i18n/fonts.ts` sets all four;
+  applied on LangParameterView, LangParameterIndex (via a `fontStyle` prop from each
+  route), and the Hindi route. Verified: Telugu H1 computes "Noto Sans Telugu…",
+  English H1 stays "Fraunces…".
+- **The `/languages` live-card count is 10** (en + hi/te/kn/ml/ta/es/pt/bn/ar), not
+  the 9 the FINAL prompt guessed — Spanish/Portuguese shipped in LANG_EXPAND. The
+  journey asserts 10.
+
+See FINAL_SPRINT_REPORT.md for the founder's remaining manual tasks (migration 0028
++ edge redeploy, develop→main, Google service account, Sentry DSN, language reviews).

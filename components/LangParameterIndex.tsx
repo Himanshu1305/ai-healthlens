@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
 import type { IndexItem } from "@/content/i18n/index-meta";
 
@@ -19,6 +19,7 @@ export function LangParameterIndex({
   noResults,
   items,
   fontClassName = "",
+  fontStyle,
 }: {
   lang: string;
   dir: "ltr" | "rtl";
@@ -30,6 +31,8 @@ export function LangParameterIndex({
   items: IndexItem[];
   /** FINAL task-4 — the per-language Noto font class, from the server route. */
   fontClassName?: string;
+  /** FINAL task-4 — repoints --font-serif/--font-sans to the Noto family. */
+  fontStyle?: CSSProperties;
 }) {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
@@ -51,6 +54,7 @@ export function LangParameterIndex({
     <div
       lang={lang}
       dir={dir}
+      style={fontStyle}
       className={`${fontClassName} mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 sm:py-14`}
     >
       {/* Breadcrumb: Home → Languages → [Language] */}
