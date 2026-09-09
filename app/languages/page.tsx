@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
-import {
-  LANG_NAMES,
-  parameterCountFor,
-  topParameterLinksFor,
-} from "@/content/i18n/hub";
+import { LANG_NAMES, parameterCountFor } from "@/content/i18n/hub";
 
 /**
  * app/languages/page.tsx — the global index of every language ReadMyReport
@@ -55,16 +51,13 @@ export default function LanguagesIndexPage() {
       <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {LIVE_ORDER.map((code) => {
           const count = parameterCountFor(code);
-          const links = topParameterLinksFor(code);
-          // The whole card links to this language's most popular parameter page
-          // (haemoglobin). The three popular-parameter labels below are shown as
-          // non-interactive tags — nesting <a> inside the card <a> is invalid HTML.
-          const hemoglobinHref =
-            code === "en" ? "/parameters/hemoglobin" : `/${code}/parameters/hemoglobin`;
+          // Each card links to that language's PARAMETER INDEX (LANG_INDEX Task 3),
+          // not a specific parameter. English uses the English index at /parameters.
+          const indexHref = code === "en" ? "/parameters" : `/${code}/parameters`;
           return (
             <li key={code} data-testid="language-card" data-lang={code} data-status="live">
               <Link
-                href={hemoglobinHref}
+                href={indexHref}
                 data-testid="language-card-link"
                 className="block rounded-xl border border-hairline bg-surface p-5 hover:border-brand/40"
               >
@@ -82,21 +75,10 @@ export default function LanguagesIndexPage() {
                     Live
                   </span>
                 </div>
-                <p className="mt-3 text-sm text-muted" data-testid="language-count">
-                  {count} parameters available
+                {/* Clear call to action: opens the language's full parameter index. */}
+                <p className="mt-3 text-sm font-medium text-brand" data-testid="language-count">
+                  {count} parameters available →
                 </p>
-                {links.length > 0 && (
-                  <div className="mt-3 flex flex-wrap gap-2">
-                    {links.map((l) => (
-                      <span
-                        key={l.href}
-                        className="rounded-full border border-hairline bg-paper px-3 py-1.5 text-sm text-muted"
-                      >
-                        {l.label}
-                      </span>
-                    ))}
-                  </div>
-                )}
               </Link>
             </li>
           );
