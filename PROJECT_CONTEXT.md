@@ -3855,3 +3855,37 @@ native-language versions. Durable facts:
   accounts, backfilled invoices, deleted test accounts) not reproducible in a bare
   checkout, and touch none of the language-hub code. 3469 pass / 3 skip. Logged per
   the "five attempts then move on" rule; unrelated to the language hub.
+
+## LANG_EXPAND (2026-09-09 — Spanish, Portuguese, Bengali, Arabic)
+
+Added 4 languages × 15 parameters (60 native pages), matching the existing 5
+Indian languages. All `publishEnv: "production"` — live immediately.
+
+- **Generator:** `scripts/generate-lang-pages.ts <es|pt|bn|ar>` — natively WRITES
+  (never translates) via Gemini `flash`, using the verbatim LANG_EXPAND system
+  prompt. Ranges/citations are FIXED seeds copied from the English/Hindi pages
+  (never invented). Validates ≥5 FAQs, rangeFact verbatim in `whatItMeasures`,
+  citation present, **substring** banned-phrase check, and **no native-script
+  numerals** (Bengali ০-৯ / Arabic-Indic ٠-٩ rejected → Western digits only).
+  Cached to `content/understand/_pipeline/lang-<code>.json` (resume-safe), then
+  assembles the whole `content/i18n/<code>.ts` (labels + 15 pages).
+- **Config-driven:** adding a code to `content/i18n/config.ts` LANG_CONFIG makes it
+  a LANG_CODE, which auto-wires: English-page hreflang (Task 6 — **no code change**),
+  `parameterCountFor`, the per-parameter hub's live list, and the sitemap. Also add
+  the import + PAGES/LABELS entry in `content/i18n/data.ts`, `LANG_NAMES` in
+  `content/i18n/hub.ts`, and a `app/<code>/parameters/[slug]/page.tsx` route (copy
+  of te, change LANG).
+- **Arabic RTL:** `components/LangParameterView.tsx` sets `dir="rtl"` on the wrapper
+  when `config.code === "ar"`; the range value `<p data-testid="lang-range-value">`
+  is pinned `dir="ltr"` so the scientific scale reads low→high left-to-right and
+  Western digits/units stay LTR even on the RTL page. There is NO ValueLine bar in
+  this view — the range is cited text; the RTL requirement is met by the LTR range.
+- **/languages:** all 10 languages now Live (`LIVE_ORDER` in `app/languages/page.tsx`);
+  `COMING_SOON` in hub.ts is now `[]` (the per-parameter hub's coming-soon section is
+  guarded to render only when non-empty). Stale Language-Hub tests/e2e were updated
+  from 6→10 live and es/pt "coming soon"→"Live" (tests/language-hub, languages-index,
+  globe-button; e2e/language-hub).
+- **Banned-phrase note (es/pt):** the deploy-gate greps are substring
+  (`cura`/`trata`), so the generator forbids those letter sequences outright (even
+  inside words) and retries; natural Spanish/Portuguese health copy avoids them
+  ("se trata de"→rephrased). All four languages: 0 grep hits.

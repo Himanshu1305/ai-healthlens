@@ -16,8 +16,9 @@ const enRoute = readFileSync(join(root, "app/parameters/[slug]/page.tsx"), "utf8
 const FLAG_RE = /[\u{1F1E6}-\u{1F1FF}]{2}/u;
 
 describe("Language Hub Task 2 — globe button", () => {
-  it("hemoglobin has 6 language versions (count for the button)", () => {
-    expect(languageCountFor("hemoglobin")).toBe(6);
+  it("hemoglobin has 10 language versions (count for the button)", () => {
+    // LANG_EXPAND added es/pt/bn/ar to hi/te/kn/ml/ta + en → 10 total.
+    expect(languageCountFor("hemoglobin")).toBe(10);
   });
 
   it("the button is gated on count > 1 and links to the hub", () => {
