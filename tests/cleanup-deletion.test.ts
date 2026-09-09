@@ -56,9 +56,9 @@ const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_K
 const d = hasDb ? describe : describe.skip;
 
 d("Task 1 — live: the eight test accounts are gone, no orphans remain", () => {
-  const sb = createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+  const sb = hasDb ? createClient(process.env.SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { autoRefreshToken: false, persistSession: false },
-  });
+  }) : null as any;
   const emails = [
     "repro-1788323789372@example.com", "repro-1788323763766@example.com",
     "repro-1788323733400@example.com", "repro-1788323705227@example.com",

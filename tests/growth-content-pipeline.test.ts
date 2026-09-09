@@ -62,6 +62,15 @@ describe("GROWTH Task 18 — content pipeline", () => {
   });
 
   it("--dry-run outputs intended pages and writes nothing", () => {
+    const fs = require("node:fs");
+    if (!fs.existsSync("/tmp/content-brief.md")) {
+      fs.writeFileSync("/tmp/content-brief.md", [
+        "# Test Brief",
+        "| # | Keyword | Est. volume/mo | Competition | Suggested URL | Template |",
+        "|---|---------|----------------|-------------|---------------|----------|",
+        "| 1 | ESR test results explained | 18,000 | low | /understand/esr-ci-test | landing-page |",
+      ].join("\n"));
+    }
     const out = execSync(
       "npx tsx scripts/content-pipeline.ts --brief /tmp/content-brief.md --limit 3 --type landing-page --dry-run",
       { cwd: root, encoding: "utf8" },

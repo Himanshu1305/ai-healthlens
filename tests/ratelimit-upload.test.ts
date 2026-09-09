@@ -218,8 +218,8 @@ function service(): SupabaseClient {
 }
 
 describe.runIf(hasDb)("rate-limit — atomic DB function (live)", () => {
-  const sql = postgres(process.env.SUPABASE_DB_URL!, { max: 4, ssl: "require", onnotice: () => {} });
-  const svc = service();
+  const sql = hasDb ? postgres(process.env.SUPABASE_DB_URL!, { max: 4, ssl: "require", onnotice: () => {} }) : null as any;
+  const svc = hasDb ? service() : null as any;
   const stamp = `${Date.now()}-${Math.floor(Math.random() * 1e6)}`;
   const usedHashes: string[] = [];
   let throwawayUserId = "";
