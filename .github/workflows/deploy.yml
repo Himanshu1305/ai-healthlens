@@ -15,7 +15,7 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      - run: npm install
       - name: Build (OpenNext for Cloudflare)
         run: NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build
       # cf:build regenerates public/llms.txt and public/search-index.json; restore
