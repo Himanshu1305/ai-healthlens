@@ -3,6 +3,7 @@ import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import { brand } from "@/lib/brand";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { langFontClass } from "@/content/i18n/fonts";
 import type { LangParameterPage, LangLabels, LangConfig } from "@/content/i18n/types";
 
 /**
@@ -38,7 +39,8 @@ export function LangParameterView({
 
   return (
     // D4 single-margin convention: vertical rhythm via space-y (never mt-*).
-    <div lang={config.htmlLang} dir={dir} className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 sm:py-14">
+    // FINAL task-4: the per-language Noto script font (empty for English).
+    <div lang={config.htmlLang} dir={dir} className={`${langFontClass(config.code)} mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-6 sm:py-14`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <div className="space-y-3">

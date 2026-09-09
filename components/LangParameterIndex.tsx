@@ -18,6 +18,7 @@ export function LangParameterIndex({
   searchPlaceholder,
   noResults,
   items,
+  fontClassName = "",
 }: {
   lang: string;
   dir: "ltr" | "rtl";
@@ -27,6 +28,8 @@ export function LangParameterIndex({
   searchPlaceholder: string;
   noResults: string;
   items: IndexItem[];
+  /** FINAL task-4 — the per-language Noto font class, from the server route. */
+  fontClassName?: string;
 }) {
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
@@ -48,7 +51,7 @@ export function LangParameterIndex({
     <div
       lang={lang}
       dir={dir}
-      className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 sm:py-14"
+      className={`${fontClassName} mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 sm:py-14`}
     >
       {/* Breadcrumb: Home → Languages → [Language] */}
       <nav className="text-sm text-muted" aria-label="Breadcrumb" data-testid="lang-index-breadcrumb">

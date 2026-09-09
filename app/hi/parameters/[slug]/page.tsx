@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import { HINDI_PARAMETERS, getHindiParameter } from "@/content/hi/parameters";
+import { langFontClass } from "@/content/i18n/fonts";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
@@ -68,7 +69,7 @@ export default async function HindiParameterPage({
   );
 
   return (
-    <div lang="hi" className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div lang="hi" className={`${langFontClass("hi")} mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       {/* English-version link (hreflang counterpart), visible at the top. */}
