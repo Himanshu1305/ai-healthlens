@@ -25,6 +25,7 @@ import {
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
+import { languageCountFor } from "@/content/i18n/hub";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
@@ -73,7 +74,12 @@ export async function generateMetadata({
   // CONTENT_NIGHT Task 10 (10.5): reciprocal hreflang — the English page points back
   // to every PUBLISHED translation (Hindi is production; te/kn/ml only when their
   // staging env is visible, so we never emit an hreflang to a page that 404s).
-  const languages: Record<string, string> = { en: url, "x-default": url };
+  // Language Hub: x-default points to the per-parameter hub (the fallback for any
+  // unmatched language), NOT the English page.
+  const languages: Record<string, string> = {
+    en: url,
+    "x-default": `${baseUrl()}/parameters/${p.slug}/languages`,
+  };
   if (getHindiParameter(p.slug)) languages.hi = `${baseUrl()}/hi/parameters/${p.slug}`;
   for (const code of LANG_CODES) {
     if (publishedLangPages(code).some((lp) => lp.enSlug === p.slug || lp.slug === p.slug)) {
@@ -107,6 +113,10 @@ export default async function ParameterPage({
   const base = baseUrl();
   const url = `${base}/parameters/${p.slug}`;
   const panel = PANEL_BY_KEY[p.panel];
+
+  // Language Hub — count of live language versions INCLUDING English. When >1 a
+  // small globe link to the per-parameter hub is shown just below the H1.
+  const languageCount = languageCountFor(p.slug);
 
   // Day 8: unit converter samples — prefer the exact band values where present.
   const bandValues = Array.from(
@@ -187,6 +197,37 @@ export default async function ParameterPage({
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {p.title}
       </h1>
+
+      {/* Language availability — small, muted, secondary. Only when a native
+          version exists (count > 1). Links to the per-parameter language hub.
+          Tabler "world" glyph as an inline SVG — never a flag/emoji. */}
+      {languageCount > 1 && (
+        <p className="mt-3 text-sm" data-testid="globe-languages">
+          <Link
+            href={`/parameters/${p.slug}/languages`}
+            className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
+            aria-label={`Available in ${languageCount} languages`}
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              className="h-4 w-4"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={2}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M3.6 9h16.8M3.6 15h16.8" />
+              <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18" />
+            </svg>
+            <span>Available in {languageCount} languages</span>
+            <span aria-hidden="true">→</span>
+          </Link>
+        </p>
+      )}
 
       {/* New to reading lab reports? Link to the report-mechanics pillar. */}
       <p className="mt-3 text-sm" data-testid="reading-report-link">
