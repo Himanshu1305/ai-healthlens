@@ -56,44 +56,48 @@ export default function LanguagesIndexPage() {
         {LIVE_ORDER.map((code) => {
           const count = parameterCountFor(code);
           const links = topParameterLinksFor(code);
+          // The whole card links to this language's most popular parameter page
+          // (haemoglobin). The three popular-parameter labels below are shown as
+          // non-interactive tags — nesting <a> inside the card <a> is invalid HTML.
+          const hemoglobinHref =
+            code === "en" ? "/parameters/hemoglobin" : `/${code}/parameters/hemoglobin`;
           return (
-            <li
-              key={code}
-              data-testid="language-card"
-              data-lang={code}
-              data-status="live"
-              className="rounded-xl border border-hairline bg-surface p-5"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0">
-                  <p className="break-words text-2xl font-semibold text-ink">
-                    {LANG_NAMES[code].native}
-                  </p>
-                  <p className="text-sm text-muted">{LANG_NAMES[code].english}</p>
+            <li key={code} data-testid="language-card" data-lang={code} data-status="live">
+              <Link
+                href={hemoglobinHref}
+                data-testid="language-card-link"
+                className="block rounded-xl border border-hairline bg-surface p-5 hover:border-brand/40"
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="break-words text-2xl font-semibold text-ink">
+                      {LANG_NAMES[code].native}
+                    </p>
+                    <p className="text-sm text-muted">{LANG_NAMES[code].english}</p>
+                  </div>
+                  <span
+                    data-testid="language-status"
+                    className="shrink-0 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand"
+                  >
+                    Live
+                  </span>
                 </div>
-                <span
-                  data-testid="language-status"
-                  className="shrink-0 rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand"
-                >
-                  Live
-                </span>
-              </div>
-              <p className="mt-3 text-sm text-muted" data-testid="language-count">
-                {count} parameters available
-              </p>
-              {links.length > 0 && (
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {links.map((l) => (
-                    <Link
-                      key={l.href}
-                      href={l.href}
-                      className="rounded-full border border-hairline bg-paper px-3 py-1.5 text-sm text-ink hover:border-brand/40"
-                    >
-                      {l.label}
-                    </Link>
-                  ))}
-                </div>
-              )}
+                <p className="mt-3 text-sm text-muted" data-testid="language-count">
+                  {count} parameters available
+                </p>
+                {links.length > 0 && (
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {links.map((l) => (
+                      <span
+                        key={l.href}
+                        className="rounded-full border border-hairline bg-paper px-3 py-1.5 text-sm text-muted"
+                      >
+                        {l.label}
+                      </span>
+                    ))}
+                  </div>
+                )}
+              </Link>
             </li>
           );
         })}
