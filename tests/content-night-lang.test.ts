@@ -33,9 +33,9 @@ function blob(p: { h1: string; intro: string; whatItMeasures: string; lowMeans: 
 const HI = HINDI_PARAMETERS.map((p) => ({ ...p, lang: "hi" }));
 const LANGS: { code: string; count: number; pages: (LangParameterPage | (typeof HI)[number])[] }[] = [
   { code: "hi", count: 15, pages: HI },
-  { code: "te", count: 5, pages: langPagesAll("te") },
-  { code: "kn", count: 5, pages: langPagesAll("kn") },
-  { code: "ml", count: 5, pages: langPagesAll("ml") },
+  { code: "te", count: 15, pages: langPagesAll("te") },
+  { code: "kn", count: 15, pages: langPagesAll("kn") },
+  { code: "ml", count: 15, pages: langPagesAll("ml") },
 ];
 
 describe("Task 2 — native-language pages (positive)", () => {
