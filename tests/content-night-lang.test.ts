@@ -32,10 +32,10 @@ function blob(p: { h1: string; intro: string; whatItMeasures: string; lowMeans: 
 // Normalise the lang page shape (Hindi model lacks `lang`; add it for iteration).
 const HI = HINDI_PARAMETERS.map((p) => ({ ...p, lang: "hi" }));
 const LANGS: { code: string; count: number; pages: (LangParameterPage | (typeof HI)[number])[] }[] = [
-  { code: "hi", count: 15, pages: HI },
-  { code: "te", count: 15, pages: langPagesAll("te") },
-  { code: "kn", count: 15, pages: langPagesAll("kn") },
-  { code: "ml", count: 15, pages: langPagesAll("ml") },
+  { code: "hi", count: 44, pages: HI },
+  { code: "te", count: 44, pages: langPagesAll("te") },
+  { code: "kn", count: 44, pages: langPagesAll("kn") },
+  { code: "ml", count: 44, pages: langPagesAll("ml") },
 ];
 
 describe("Task 2 — native-language pages (positive)", () => {

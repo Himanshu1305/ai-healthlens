@@ -23,8 +23,8 @@ const LATIN = /[A-Za-zÁÉÍÓÚÑáéíóúñ¿¡]/;
 describe("LANG_EXPAND Task 1 — Spanish (es)", () => {
   const pages = langPagesAll("es");
 
-  it("has exactly 15 pages, one per expected slug", () => {
-    expect(pages.length).toBe(15);
+  it("has exactly 44 pages, one per expected slug", () => {
+    expect(pages.length).toBe(44);
     for (const s of EXPECTED_SLUGS) expect(getLangPage("es", s), s).toBeTruthy();
   });
 

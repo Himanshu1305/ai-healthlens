@@ -23,8 +23,8 @@ const BANNED = ["নিরাময় করে", "ওষুধ", "রোগ �
 describe("LANG_EXPAND Task 3 — Bengali (bn)", () => {
   const pages = langPagesAll("bn");
 
-  it("has exactly 15 pages", () => {
-    expect(pages.length).toBe(15);
+  it("has exactly 44 pages", () => {
+    expect(pages.length).toBe(44);
     for (const s of EXPECTED_SLUGS) expect(getLangPage("bn", s), s).toBeTruthy();
   });
 

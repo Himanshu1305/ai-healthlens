@@ -34,10 +34,10 @@ describe("LANG_INDEX Task 1 — positive", () => {
   it("index item count matches langPagesAll for the 8 staging langs, HINDI_PARAMETERS for hi", () => {
     for (const lang of LANG_CODES) {
       expect(langIndexItems(lang).length, lang).toBe(langPagesAll(lang).length);
-      expect(langIndexItems(lang).length, lang).toBe(15);
+      expect(langIndexItems(lang).length, lang).toBe(44);
     }
     expect(langIndexItems("hi").length).toBe(HINDI_PARAMETERS.length);
-    expect(langIndexItems("hi").length).toBe(15);
+    expect(langIndexItems("hi").length).toBe(44);
   });
 
   it("each heading + search placeholder is in the correct native script", () => {
@@ -104,9 +104,9 @@ describe("LANG_INDEX Task 1 — edge (search behaviour)", () => {
     expect(filter(te, nativeWord).some((i) => i.slug === "hemoglobin")).toBe(true);
   });
 
-  it('"zzz" returns nothing; empty shows all 15', () => {
+  it('"zzz" returns nothing; empty shows all 44', () => {
     expect(filter(te, "zzz").length).toBe(0);
-    expect(filter(te, "").length).toBe(15);
+    expect(filter(te, "").length).toBe(44);
   });
 
   it("Arabic search on testName works (TSH)", () => {
