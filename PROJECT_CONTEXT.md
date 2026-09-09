@@ -3926,3 +3926,27 @@ index (not a specific parameter).
   failures (`batch2-phase1` ×3, `cleanup-deletion`) + `cleanup-invoice-backfill` —
   they need live Supabase state, touch none of this code. `sessionA-verify` passes
   in isolation (12/12) but can flake under parallel run. 3508 pass / 3 skip.
+
+## FINAL SPRINT (2026-09-09 — last development session)
+
+### Task 5 — develop → main merge: DEFERRED to the founder (manual)
+
+The merge to `main` (which triggers `.github/workflows/deploy.yml`) was NOT
+performed this session. The environment has no authenticated GitHub CLI and no
+`GH_TOKEN`/`GITHUB_TOKEN`, so I could neither (a) verify the required repo secrets
+`CF_API_TOKEN` + `CF_ACCOUNT_ID` exist, nor (b) watch the Actions run to confirm a
+successful deploy. The FINAL guardrails forbid merging to main if those secrets are
+missing or if the auto-deploy workflow would fail, so merging blind to the
+production branch was not safe.
+
+**Founder manual steps (one time):**
+1. GitHub → Settings → Secrets and variables → Actions → confirm `CF_API_TOKEN`
+   (Cloudflare API token, Workers/Pages deploy scope) and `CF_ACCOUNT_ID` exist.
+   Add them if missing (the workflow maps them to `CLOUDFLARE_API_TOKEN` /
+   `CLOUDFLARE_ACCOUNT_ID`).
+2. `git checkout main && git merge develop --ff-only && git push origin main`
+3. Watch Actions → "Deploy to Cloudflare" go green; confirm the live site 200s.
+4. `git tag v1.0.0-content && git push origin v1.0.0-content`
+
+`develop` continues to be deployed manually this session via
+`NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build && npm run cf:deploy` (Task 8).
