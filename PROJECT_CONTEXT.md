@@ -3816,3 +3816,42 @@ All 12 tasks shipped. Full detail in NIGHT_REPORT.md; key durable facts:
 - **Note:** the H1 font stack (Fraunces + serif) has no explicit Indic web-font; Indic
   glyphs render via the device's system script fonts (fine for Indian devices). Consider
   an explicit `@font-face` if the audience widens.
+
+## LANGUAGE HUB (2026-09-09 — the language-discovery layer)
+
+All 5 tasks shipped. Users on an English parameter page can now discover its
+native-language versions. Durable facts:
+
+- **Single source of truth:** `content/i18n/hub.ts`. `liveLanguagesFor(slug)`
+  (English first, then hi/te/kn/ml/ta where published), `languageCountFor(slug)`,
+  `parameterCountFor(code)`, `topParameterLinksFor(code)`, `parametersWithLanguages()`.
+  The hub page, the globe button, `/languages` and the tests ALL import from here so
+  counts never drift across surfaces. Native names only — **NO flag emoji** (a hard
+  rule; a `verify-content`-style guard in `tests/phase5-engagement.ts` also bans the
+  word "badge" in app code, so status pills use `data-testid="language-status"`).
+- **Slug matching:** an English param slug and a native page's slug can differ
+  (English `vitamin-d-25-oh` ↔ te `vitamin-d`). Both Hindi and te/kn/ml/ta are
+  matched on `slug === s || enSlug === s`; the link uses the native page's own slug.
+- **Per-parameter hub** `app/parameters/[slug]/languages/page.tsx`: Live section,
+  Coming-soon (Español/Português, static, NOT links), other-params chip row, back
+  link. `generateStaticParams` covers every English param; a slug with only English
+  (`live.length <= 1`) `redirect()`s to the English page (never an empty hub / 404).
+- **Globe button** on `app/parameters/[slug]/page.tsx`: inline Tabler "world" SVG
+  (never a flag/emoji), "Available in N languages", gated on `languageCount > 1`,
+  just below the H1. `/languages` index + footer link + sitemap entry added.
+- **hreflang cluster is reciprocal (fixed this session):** every language route
+  (hi/te/kn/ml/ta) and the English page now set `x-default` → the per-parameter HUB
+  (the fallback for unmatched languages), `en` → the English page. Verified for
+  hub/en/hi/te/ta. Do NOT revert x-default back to the English URL.
+- **Hindi count caveat (cross-surface check, Task 4.4):** `publishedLangPages("hi")`
+  returns **0** — Hindi lives in `content/hi` (separate module), NOT in the
+  te/kn/ml/ta `PAGES` map. The canonical Hindi count is `HINDI_PARAMETERS.length`
+  (**15**); `parameterCountFor("hi")` returns 15 and `/languages` shows 15 (matches
+  Telugu's 15). Any Hindi-count assertion must use the canonical source, not
+  `publishedLangPages("hi")`.
+- **Pre-existing test failures (NOT this session):** `npm test` shows 4 failing
+  `live DB` tests — `batch2-phase1` (founder plan ×3) and `cleanup-deletion` /
+  `cleanup-invoice-backfill` (1 each). They require live Supabase state (founder
+  accounts, backfilled invoices, deleted test accounts) not reproducible in a bare
+  checkout, and touch none of the language-hub code. 3469 pass / 3 skip. Logged per
+  the "five attempts then move on" rule; unrelated to the language hub.
