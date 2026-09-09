@@ -123,28 +123,32 @@ export default async function LanguageHubPage({
         </ul>
       </section>
 
-      {/* COMING SOON — static placeholders, NOT links (must not be clickable). */}
-      <section className="mt-8" data-testid="hub-coming-soon">
-        <h2 className="font-serif text-xl font-semibold text-ink">Coming soon</h2>
-        <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {COMING_SOON.map((l) => (
-            <li
-              key={l.code}
-              data-testid="coming-soon-card"
-              data-lang={l.code}
-              className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-hairline bg-transparent p-4 opacity-70"
-            >
-              <span className="min-w-0">
-                <span className="block break-words text-lg font-medium text-muted">{l.native}</span>
-                <span className="block text-sm text-muted">{l.english}</span>
-              </span>
-              <span className="shrink-0 rounded-full bg-hairline/60 px-2.5 py-0.5 text-xs font-medium text-muted">
-                Coming soon
-              </span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* COMING SOON — static placeholders, NOT links (must not be clickable).
+          Rendered only when a language is announced-but-not-built (currently none:
+          es/pt/bn/ar all shipped in LANG_EXPAND). */}
+      {COMING_SOON.length > 0 && (
+        <section className="mt-8" data-testid="hub-coming-soon">
+          <h2 className="font-serif text-xl font-semibold text-ink">Coming soon</h2>
+          <ul className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            {COMING_SOON.map((l) => (
+              <li
+                key={l.code}
+                data-testid="coming-soon-card"
+                data-lang={l.code}
+                className="flex items-center justify-between gap-3 rounded-xl border border-dashed border-hairline bg-transparent p-4 opacity-70"
+              >
+                <span className="min-w-0">
+                  <span className="block break-words text-lg font-medium text-muted">{l.native}</span>
+                  <span className="block text-sm text-muted">{l.english}</span>
+                </span>
+                <span className="shrink-0 rounded-full bg-hairline/60 px-2.5 py-0.5 text-xs font-medium text-muted">
+                  Coming soon
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {/* Other parameters that also have language versions (chip row). */}
       {otherParams.length > 0 && (

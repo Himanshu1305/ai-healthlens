@@ -30,11 +30,14 @@ export const LANG_NAMES: Record<string, { native: string; english: string }> = {
   ar: { native: "العربية", english: "Arabic" },
 };
 
-/** Languages that are announced but not yet built — static placeholders only. */
-export const COMING_SOON: Array<{ code: string; native: string; english: string }> = [
-  { code: "es", native: LANG_NAMES.es.native, english: LANG_NAMES.es.english },
-  { code: "pt", native: LANG_NAMES.pt.native, english: LANG_NAMES.pt.english },
-];
+/**
+ * Languages that are announced but not yet built — static placeholders only.
+ * LANG_EXPAND: Spanish, Portuguese, Bengali and Arabic are now LIVE (each with 15
+ * parameters), so there are no coming-soon languages. Kept as an (empty) export so
+ * the hub's coming-soon section reappears automatically if a future language is
+ * announced before it is built.
+ */
+export const COMING_SOON: Array<{ code: string; native: string; english: string }> = [];
 
 export interface LiveLanguage {
   /** BCP-47 code (en | hi | te | kn | ml | ta). */

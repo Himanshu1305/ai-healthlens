@@ -37,12 +37,13 @@ const NATIVE_SCRIPT = {
 };
 
 describe("Language Hub Task 1 — positive", () => {
-  it("hemoglobin shows English + all 5 Indian languages, English first", () => {
+  it("hemoglobin shows English + all 9 other live languages, English first", () => {
     const live = liveLanguagesFor("hemoglobin");
     const codes = live.map((l) => l.code);
     expect(codes[0]).toBe("en");
-    for (const c of ["en", "hi", "te", "kn", "ml", "ta"]) expect(codes).toContain(c);
-    expect(languageCountFor("hemoglobin")).toBe(6);
+    // LANG_EXPAND: es/pt/bn/ar joined hi/te/kn/ml/ta → 10 live languages total.
+    for (const c of ["en", "hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"]) expect(codes).toContain(c);
+    expect(languageCountFor("hemoglobin")).toBe(10);
   });
 
   it("each live language has a correct href", () => {
@@ -67,10 +68,8 @@ describe("Language Hub Task 1 — positive", () => {
     expect(hubRoute).toMatch(/canonical:\s*hub/);
   });
 
-  it("coming-soon is Spanish + Portuguese (native names, no check needed)", () => {
-    expect(COMING_SOON.map((l) => l.code).sort()).toEqual(["es", "pt"]);
-    expect(COMING_SOON.find((l) => l.code === "es")!.native).toBe("Español");
-    expect(COMING_SOON.find((l) => l.code === "pt")!.native).toBe("Português");
+  it("no coming-soon languages remain — es/pt/bn/ar all shipped (LANG_EXPAND)", () => {
+    expect(COMING_SOON).toEqual([]);
   });
 
   it("the hub renders a back link to the English parameter page", () => {

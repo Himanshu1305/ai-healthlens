@@ -14,8 +14,8 @@ import { test, expect, type Page } from "@playwright/test";
  *
  * Counts are cross-checked WITHIN the rendered pages (e.g. Hindi count === Telugu
  * count, both 15) rather than importing app modules, since Playwright specs do not
- * resolve the "@/" path alias. hemoglobin has 6 live languages: en, hi, te, kn,
- * ml, ta.
+ * resolve the "@/" path alias. After LANG_EXPAND hemoglobin has 10 live languages:
+ * en, hi, te, kn, ml, ta, es, pt, bn, ar (no coming-soon remain).
  */
 
 const VIEWPORTS = [
@@ -57,11 +57,12 @@ for (const vp of VIEWPORTS) {
       await page.locator('a[href="/parameters/hemoglobin"]').first().click();
       await expect(page).toHaveURL(/\/parameters\/hemoglobin$/);
 
-      // step 2/3: globe button visible with correct count (en + 5 Indian = 6).
+      // step 2/3: globe button visible with correct count (en + 9 others = 10
+      // after LANG_EXPAND added es/pt/bn/ar).
       const globe = page.getByTestId("globe-languages");
       await expect(globe).toBeVisible();
       await expect(globe).toContainText("languages");
-      await expect(globe).toContainText("6");
+      await expect(globe).toContainText("10");
 
       // step 4: click the globe → the hub.
       await globe.getByRole("link").click();
@@ -76,9 +77,9 @@ for (const vp of VIEWPORTS) {
       await expect(crumb).toContainText("All languages");
 
       // ---- Part 2 — hub page content ----
-      // step 7: exactly 6 live cards (en, hi, te, kn, ml, ta).
+      // step 7: exactly 10 live cards (en, hi, te, kn, ml, ta, es, pt, bn, ar).
       const liveCards = page.getByTestId("live-lang-card");
-      await expect(liveCards).toHaveCount(6);
+      await expect(liveCards).toHaveCount(10);
 
       // step 8: every live card has a visible native name + a working href.
       const cards = await liveCards.all();
@@ -102,16 +103,11 @@ for (const vp of VIEWPORTS) {
       await page.goBack();
       await expect(page).toHaveURL(/\/parameters\/hemoglobin\/languages$/);
 
-      // step 9: Spanish + Portuguese in Coming soon, visible, NOT clickable.
-      const coming = page.getByTestId("coming-soon-card");
-      await expect(coming).toHaveCount(2);
-      await expect(page.locator('[data-testid="coming-soon-card"][data-lang="es"]')).toBeVisible();
-      await expect(page.locator('[data-testid="coming-soon-card"][data-lang="pt"]')).toBeVisible();
-      for (const card of await coming.all()) {
-        const isLink = await card.evaluate(
-          (el) => el.tagName.toLowerCase() === "a" || !!el.querySelector("a") || !!el.closest("a"),
-        );
-        expect(isLink, "coming-soon card must not be a link").toBe(false);
+      // step 9: LANG_EXPAND — es/pt/bn/ar are now LIVE (clickable) cards, and no
+      // coming-soon cards remain on the hub.
+      await expect(page.getByTestId("coming-soon-card")).toHaveCount(0);
+      for (const code of ["es", "pt", "bn", "ar"]) {
+        await expect(page.locator(`[data-testid="live-lang-card"][data-lang="${code}"]`)).toBeVisible();
       }
 
       // step 10: back link visible + resolves.
@@ -157,7 +153,7 @@ for (const vp of VIEWPORTS) {
       await expect(page.getByTestId("languages-h1")).toBeVisible();
       // step 21: iterate all language cards — each has a count + status badge.
       const langCards = page.getByTestId("language-card");
-      await expect(langCards).toHaveCount(8); // en, hi, te, kn, ml, ta + es, pt
+      await expect(langCards).toHaveCount(10); // en, hi, te, kn, ml, ta, es, pt, bn, ar
       for (const card of await langCards.all()) {
         await expect(card.getByTestId("language-count")).toBeVisible();
         await expect(card.getByTestId("language-status")).toBeVisible();
@@ -169,13 +165,12 @@ for (const vp of VIEWPORTS) {
       const teCount = await cardCount(page, "te");
       expect(hiCount).toBeGreaterThan(0);
       expect(hiCount).toBe(teCount);
-      // step 23: Spanish + Portuguese show Coming soon.
-      await expect(
-        page.locator('[data-testid="language-card"][data-lang="es"] [data-testid="language-status"]'),
-      ).toContainText("Coming soon");
-      await expect(
-        page.locator('[data-testid="language-card"][data-lang="pt"] [data-testid="language-status"]'),
-      ).toContainText("Coming soon");
+      // step 23: LANG_EXPAND — es/pt/bn/ar now show "Live" (no longer coming soon).
+      for (const code of ["es", "pt", "bn", "ar"]) {
+        await expect(
+          page.locator(`[data-testid="language-card"][data-lang="${code}"] [data-testid="language-status"]`),
+        ).toContainText("Live");
+      }
       // step 24: reload — still renders.
       await page.reload();
       await expect(page.getByTestId("languages-h1")).toBeVisible();

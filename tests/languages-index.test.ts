@@ -1,7 +1,7 @@
 /**
- * tests/languages-index.test.ts — Language Hub Task 3. The /languages index:
- * every Indian language shows Live with a correct parameter count, Spanish +
- * Portuguese show Coming soon, no flag emoji, the page is in the sitemap, and the
+ * tests/languages-index.test.ts — the /languages index (Language Hub + LANG_EXPAND).
+ * Every language shows Live with a correct parameter count (es/pt/bn/ar now shipped,
+ * so no coming-soon remains), no flag emoji, the page is in the sitemap, and the
  * footer carries a Languages link.
  */
 import { describe, it, expect } from "vitest";
@@ -29,32 +29,33 @@ describe("Language Hub Task 3 — /languages index", () => {
     expect(parameterCountFor("en")).toBeGreaterThan(0);
   });
 
-  it("coming-soon languages report 0 parameters", () => {
-    expect(parameterCountFor("es")).toBe(0);
-    expect(parameterCountFor("pt")).toBe(0);
+  it("es/pt/bn/ar are now LIVE with 15 parameters each (LANG_EXPAND)", () => {
+    for (const code of ["es", "pt", "bn", "ar"]) {
+      expect(parameterCountFor(code), code).toBe(publishedLangPages(code).length);
+      expect(parameterCountFor(code), code).toBe(15);
+    }
   });
 
   it("each live language has top-3 popular parameter links", () => {
-    for (const code of ["en", "hi", "te", "kn", "ml", "ta"]) {
+    for (const code of ["en", "hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"]) {
       const links = topParameterLinksFor(code);
       expect(links.length, `${code} popular links`).toBe(3);
       for (const l of links) expect(l.href).toContain("/parameters/");
     }
-    // Hindi links go to /hi/parameters/*, Tamil to /ta/parameters/*.
+    // Native links route under their own prefix.
     expect(topParameterLinksFor("hi").every((l) => l.href.startsWith("/hi/parameters/"))).toBe(true);
-    expect(topParameterLinksFor("ta").every((l) => l.href.startsWith("/ta/parameters/"))).toBe(true);
+    expect(topParameterLinksFor("ar").every((l) => l.href.startsWith("/ar/parameters/"))).toBe(true);
   });
 
-  it("renders the H1, live cards, coming-soon cards, and status badges", () => {
+  it("renders the H1, live cards and status badges (no coming-soon remaining)", () => {
     expect(page).toMatch(/ReadMyReport in your language/);
     expect(page).toMatch(/data-status="live"/);
-    expect(page).toMatch(/data-status="coming-soon"/);
-    expect(page).toMatch(/Coming soon/);
+    expect(page).not.toMatch(/data-status="coming-soon"/);
     expect(page).toMatch(/parameters available/);
   });
 
-  it("language order is English, Hindi, Telugu, Kannada, Malayalam, Tamil", () => {
-    expect(page).toMatch(/LIVE_ORDER\s*=\s*\["en",\s*"hi",\s*"te",\s*"kn",\s*"ml",\s*"ta"\]/);
+  it("language order lists all 10 live languages, English first", () => {
+    expect(page).toMatch(/LIVE_ORDER\s*=\s*\["en",\s*"hi",\s*"te",\s*"kn",\s*"ml",\s*"ta",\s*"es",\s*"pt",\s*"bn",\s*"ar"\]/);
   });
 
   it("/languages is in the sitemap", () => {

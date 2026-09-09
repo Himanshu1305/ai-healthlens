@@ -34,9 +34,9 @@ export function generateMetadata(): Metadata {
   };
 }
 
-// English, Hindi, Telugu, Kannada, Malayalam, Tamil — then coming soon.
-const LIVE_ORDER = ["en", "hi", "te", "kn", "ml", "ta"] as const;
-const COMING_ORDER = ["es", "pt"] as const;
+// All live: English, then the 5 Indian languages, then es/pt/bn/ar (LANG_EXPAND).
+// No coming-soon languages remain — Spanish/Portuguese/Bengali/Arabic all shipped.
+const LIVE_ORDER = ["en", "hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"] as const;
 
 export default function LanguagesIndexPage() {
   return (
@@ -48,8 +48,8 @@ export default function LanguagesIndexPage() {
         ReadMyReport in your language
       </h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-muted" data-testid="languages-intro">
-        Blood test results explained natively in Indian languages, with Spanish
-        and Portuguese coming soon. Each page is written fresh — not translated.
+        Blood test results explained natively in Indian languages, plus Spanish,
+        Portuguese, Bengali and Arabic. Each page is written fresh — not translated.
       </p>
 
       <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -101,34 +101,6 @@ export default function LanguagesIndexPage() {
             </li>
           );
         })}
-
-        {COMING_ORDER.map((code) => (
-          <li
-            key={code}
-            data-testid="language-card"
-            data-lang={code}
-            data-status="coming-soon"
-            className="rounded-xl border border-dashed border-hairline bg-transparent p-5 opacity-70"
-          >
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="break-words text-2xl font-semibold text-muted">
-                  {LANG_NAMES[code].native}
-                </p>
-                <p className="text-sm text-muted">{LANG_NAMES[code].english}</p>
-              </div>
-              <span
-                data-testid="language-status"
-                className="shrink-0 rounded-full bg-hairline/60 px-2.5 py-0.5 text-xs font-medium text-muted"
-              >
-                Coming soon
-              </span>
-            </div>
-            <p className="mt-3 text-sm text-muted" data-testid="language-count">
-              0 parameters available
-            </p>
-          </li>
-        ))}
       </ul>
     </div>
   );
