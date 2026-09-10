@@ -167,6 +167,9 @@ export default async function ParameterPage({
       // dateModified = the genuine per-page review date; datePublished defaults
       // to it (no distinct original date is tracked for parameter pages).
       dateModified: p.lastReviewed,
+      // Session 2 Task 4 — the cited sources behind the page + the language.
+      citation: p.sources.map((s) => `${s.body}${s.year ? `, ${s.year}` : ""}`),
+      inLanguage: "en",
     }),
     faqPage(p.faqs),
     breadcrumbList([
