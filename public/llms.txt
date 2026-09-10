@@ -9,6 +9,9 @@
 - Sources and method: https://readmyreport.com/about/methodology
 - Medical safety and limits: https://readmyreport.com/about/medical-safety
 
+## Allowed
+All public content: /, /analyze, /learn/*, /parameters/*, /parameters/panels/*, /patterns/*, /conditions/*, /understand/*, /pregnancy/*, /glossary, /compare, /about/methodology, /about/medical-safety, /privacy-first, /how-it-works, /pricing, /security, /legal/*. This site is informational only — not medical advice.
+
 ## Privacy (honest summary)
 Reports are sent over the internet to Google Document AI (to read the text) and Google Gemini (to explain anonymous numbers). Identifying details are removed before analysis, the original file is deleted within seconds by default, stored values are encrypted, and the AI providers are barred by business terms from training on the data. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.
 
@@ -94,7 +97,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Spanish (Español): 44 parameters — https://readmyreport.com/es/parameters
 - All languages: https://readmyreport.com/languages
 
-## All parameters (161 pages), by panel
+## All parameters (160 pages), by panel
 ### Complete Blood Count (CBC)
 - Hemoglobin: https://readmyreport.com/parameters/hemoglobin
 - RBC: https://readmyreport.com/parameters/rbc
@@ -250,7 +253,6 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Cortisol: https://readmyreport.com/parameters/cortisol
 - DHEA-S: https://readmyreport.com/parameters/dhea-s
 - AMH: https://readmyreport.com/parameters/amh
-- Beta-hCG: https://readmyreport.com/parameters/beta-hcg
 - SHBG: https://readmyreport.com/parameters/shbg
 - 17-OH Progesterone: https://readmyreport.com/parameters/17-oh-progesterone
 - Aldosterone: https://readmyreport.com/parameters/aldosterone

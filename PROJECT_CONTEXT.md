@@ -4173,3 +4173,88 @@ tripped the anti-gamification grep (phase5-engagement) → renamed to chip/tag
 **Known residuals (pre-existing, NOT from this session):** batch2-phase1 (founder
 profile row), cleanup-invoice-backfill, cleanup-deletion — all "(live DB)" tests
 asserting specific seeded production rows absent from this environment.
+
+---
+
+## SESSION 2 — SEO/AEO/GEO Improvements (2026-09-10)
+
+Nine tasks making the content the most extractable/citable, each its own commit,
+T2 line held on every new page (verified by tests + verify:content). Pattern and
+condition content is authored DETERMINISTICALLY from the cited combination rules
+(no Gemini) — safer for T2 and fully testable.
+
+- **Task 1 — answer-first blocks (all 151 params).** `ParameterPageContent.answerBlock`,
+  assembled in `data.ts` from name/aliases/range/citation/direction (no model). 40–90
+  words, cited inline, distinct from inPlainWords/whatItIs/answerLede. Rendered as the
+  first meaningful text (before the H1) on `/parameters/[slug]` (`answer-block`). Banded
+  or inference-carrying ranges (HbA1c, CRP, PSA, lipids) fall back to a concise cited
+  form so the block never crosses T2 or blows the word budget.
+- **Task 2 — 20 pattern pages** (`/patterns/[slug]` + index). `content/patterns/`:
+  self-contained cited definitions (params, patternName, whyTogether, source, nextTests,
+  cannotDetermine, ≥4 FAQs, panel+condition links). H1 describes the combination; title
+  ≤60; meta 120–155; ≤60-word cited answer. Registered in sitemap + verify-seo (full
+  checks incl. MedicalWebPage). Footer link makes `/patterns` reachable.
+- **Task 3 — 8 condition pages** (`/conditions/[slug]` + index). All 8 conditions
+  already exist as result-intent `/understand/*-tests`; the new pages are the distinct
+  PRE-test "which tests when evaluating X" angle, linking to the understand counterpart
+  (no duplication). H1 = "Blood tests commonly used when evaluating [X]" — "evaluating",
+  never "diagnose"/"diagnos". PCOS page explicitly never says "you have PCOS". Bare verb
+  "diagnose" is a banned term (verify-content) — reworded to "confirm"/"identify"
+  everywhere (the noun "diagnosis" is allowed).
+- **Task 4 — MedicalWebPage schema.** Enhanced the shared `medicalWebPage()` builder
+  (auto-applies to parameter, pattern, condition pages): `reviewedBy` (Organization
+  content team, honest), `medicalAudience` (Patient), `inLanguage` (default en),
+  `usedToDiagnose: []` on MedicalTest (never diagnose; omitted for MedicalCondition),
+  `citation`. Added `MedicalOrganization` (Laboratory Medicine) to the homepage. Language
+  pages already carry `inLanguage`; Arabic already `dir="rtl"`.
+- **Task 5 — Romanised Hindi FAQ.** `content/hi/romanized.ts` injects one Latin-script
+  search-query FAQ ("<Test> test kya hota hai aur normal range kya hai?") with a
+  Devanagari answer at the render + FAQ-schema layer of `/hi/parameters/[slug]` — so the
+  source `HINDI_PARAMETERS` keeps its Devanagari-only-question invariant (growth-hindi).
+  Applied to all 44 Hindi pages.
+- **Task 6 — editorial pages.** `/about/methodology` (source hierarchy, ranges, what AI
+  does/does not do, human oversight, conflicting guidelines, updates, report-an-error,
+  the T2 line) and `/about/medical-safety` (does/does-not, a carefully worded
+  when-to-seek-care list, privacy). Footer links + sitemap. No T2, verify:content clean.
+- **Task 7 — extended llms.txt.** Rewrote `scripts/build-llms.ts`: intro blockquote,
+  editorial standards (source hierarchy + methodology URL), Allowed/Privacy, core guides,
+  panels, top-20 parameters with descriptions, pattern pages, conditions, languages,
+  "what this site does not do", full enumeration. Production domain (readmyreport.com).
+  Kept "## Allowed"/"## Disallowed"/"informational only"/"/analyze" for existing tests.
+- **Task 8 — internal linking.** `lib/parameters/related-network.ts` derives read-together
+  params (from combination rules + patterns), relevant patterns, and relevant conditions
+  for a parameter; `RelatedParameters` renders them below the FAQ (`related-parameters`).
+  Standalone markers with no pattern/condition (e.g. uric acid) correctly show no section.
+- **Task 8B — Playwright journey** `e2e/session2.spec.ts`: all 37 steps, both viewports,
+  ALL PUBLIC (no auth) — **ran green locally against a dev server (2 passed)**. Covers
+  answer blocks (first + cited + ≤90 words), pattern pages, condition "evaluating"
+  framing + no "you have PCOS", MedicalWebPage schema (reviewedBy/lastReviewed/inLanguage),
+  Hindi Romanised FAQ, internal linking (ferritin click-through), editorial pages + llms.txt.
+  Duplicate-title check as a unit test (zero dupes across parameters/patterns/conditions).
+
+### Regression matrix
+| Check | Result |
+|---|---|
+| Answer blocks on all 151 parameter pages | PASS |
+| 20 pattern pages live, all 200 | PASS (built + e2e) |
+| 8 condition pages live, all 200 | PASS (built + e2e) |
+| MedicalWebPage schema on parameter/pattern/condition pages | PASS |
+| Romanised FAQ on all Hindi pages (44) | PASS |
+| Methodology + medical-safety pages live | PASS |
+| llms.txt updated + accessible | PASS |
+| Internal linking on parameter pages | PASS |
+| verify:pii 22/22 + canary | PASS |
+| verify:content 0/0 | PASS |
+| verify:seo 100% (361 pages) | PASS |
+| No T2 violations anywhere (new content) | PASS |
+| Zero duplicate titles across new pages | PASS |
+| Playwright journey passes at 390px + 1280px | PASS (dev server) |
+| Signed-out methodology + safety readable | PASS |
+| Schema: MedicalWebPage + lastReviewed + reviewedBy + inLanguage | PASS |
+| Sitemap includes all new pages | PASS |
+| lint 0 errors / typecheck clean / cf:build | PASS |
+| npm test | 3648 pass, 3 skipped; only 4 known live external residuals fail |
+
+**Known residuals (pre-existing, NOT from this session):** batch2-phase1, cleanup-deletion,
+cleanup-invoice-backfill (live-DB rows absent in this env) and agent-guardrails
+"against real Gemini" (needs a live Gemini API key). None involve this session's code.

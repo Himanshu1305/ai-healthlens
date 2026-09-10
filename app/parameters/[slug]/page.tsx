@@ -707,7 +707,9 @@ export default async function ParameterPage({
 
       {/* Session 2 Task 8 — the knowledge-graph block: read-together parameters,
           relevant patterns, and relevant condition pages. */}
-      <RelatedParameters network={relatedNetworkFor(p.canonical, p.slug)} />
+      <div className="mt-10">
+        <RelatedParameters network={relatedNetworkFor(p.canonical, p.slug)} />
+      </div>
 
       {/* Sources */}
       <div className="mt-8">

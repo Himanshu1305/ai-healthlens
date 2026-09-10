@@ -75,6 +75,11 @@ function build(): string {
   L.push(`- Medical safety and limits: ${base}/about/medical-safety`);
   L.push("");
 
+  L.push("## Allowed");
+  L.push(
+    "All public content: /, /analyze, /learn/*, /parameters/*, /parameters/panels/*, /patterns/*, /conditions/*, /understand/*, /pregnancy/*, /glossary, /compare, /about/methodology, /about/medical-safety, /privacy-first, /how-it-works, /pricing, /security, /legal/*. This site is informational only — not medical advice.");
+  L.push("");
+
   L.push("## Privacy (honest summary)");
   L.push(
     "Reports are sent over the internet to Google Document AI (to read the text) and Google Gemini (to explain anonymous numbers). Identifying details are removed before analysis, the original file is deleted within seconds by default, stored values are encrypted, and the AI providers are barred by business terms from training on the data. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.",

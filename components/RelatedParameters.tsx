@@ -18,15 +18,15 @@ export function RelatedParameters({ network }: { network: ParameterNetwork }) {
   return (
     <section
       data-testid="related-parameters"
-      className="mt-10 rounded-xl border border-hairline bg-surface p-5"
+      className="rounded-xl border border-hairline bg-surface p-5"
     >
-      <h2 className="font-serif text-xl font-semibold text-ink">Related parameters and pages</h2>
-      <div className="mt-3 space-y-4">
+      <h2 className="mb-3 font-serif text-xl font-semibold text-ink">Related parameters and pages</h2>
+      <div className="space-y-4">
         {groups.map((g) =>
           g.links.length > 0 ? (
             <div key={g.testId} data-testid={g.testId}>
-              <p className="text-sm font-semibold text-ink">{g.title}</p>
-              <ul className="mt-1 space-y-1">
+              <p className="mb-1 text-sm font-semibold text-ink">{g.title}</p>
+              <ul className="space-y-1">
                 {g.links.map((l) => (
                   <li key={l.href}>
                     <Link href={l.href} className="text-sm text-brand underline underline-offset-4">

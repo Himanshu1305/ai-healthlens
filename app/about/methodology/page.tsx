@@ -62,7 +62,7 @@ export default function MethodologyPage() {
         <p>
           We prefer an India-specific interval where a national body publishes one, and otherwise a
           widely used international range, stated honestly as such. We always note that the range
-          printed on your own report — set by your laboratory's method and equipment — is the one
+          printed on your own report — set by your laboratory&rsquo;s method and equipment — is the one
           that applies to your result.
         </p>
       </Section>

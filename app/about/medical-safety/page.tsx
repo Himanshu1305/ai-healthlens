@@ -60,7 +60,7 @@ export default function MedicalSafetyPage() {
       <Section heading="What ReadMyReport does not do">
         <p>
           It does not identify or confirm a medical condition, does not recommend medicines or treatments, and
-          does not replace a clinician's judgement. It cannot account for your symptoms, history or
+          does not replace a clinician&rsquo;s judgement. It cannot account for your symptoms, history or
           examination — only your doctor can bring those together.
         </p>
       </Section>
