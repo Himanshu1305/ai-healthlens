@@ -21,6 +21,40 @@ import {
   diagnosticInferenceViolations,
   predictionViolations,
 } from "@/lib/content/synthesis-safety";
+import { getPatternPage } from "@/content/patterns/data";
+
+/**
+ * Session 3 Task 7 — combination-rule id → pattern-page slug. Curated (the ids
+ * and slugs differ), so a fired Part B statement can offer a "Learn more →" link
+ * to the matching pattern page. A rule with no matching pattern is simply absent.
+ */
+const RULE_ID_TO_PATTERN_SLUG: Record<string, string> = {
+  "b12-mcv": "low-hemoglobin-high-mcv",
+  "ferritin-hb": "low-hemoglobin-low-mcv",
+  "tg-hdl": "high-ldl-high-triglycerides-low-hdl",
+  "alt-ggt": "high-alt-high-ggt",
+  "tsh-ft4": "high-tsh-normal-ft4",
+  "creatinine-egfr": "high-creatinine-low-egfr",
+  "normocytic-anaemia": "low-hemoglobin-normal-mcv",
+  "hb-mcv-ferritin-iron-deficiency": "low-hemoglobin-low-mcv",
+  "hb-mcv-macrocytic": "low-hemoglobin-high-mcv",
+  "hb-rdw-anisocytosis": "low-hemoglobin-high-rdw",
+  "wbc-neutrophils-neutrophilia": "high-wbc-high-neutrophils",
+  "tsh-ft4-overt-hypothyroid": "high-tsh-low-ft4",
+  "tsh-ft4-hyperthyroid": "low-tsh-high-ft4",
+  "tsh-antitpo-autoimmune": "high-tsh-high-anti-tpo",
+  "hba1c-tg-hdl-metabolic": "high-hba1c-high-triglycerides-low-hdl",
+  "glucose-hba1c-acute-vs-chronic": "high-fasting-glucose-normal-hba1c",
+  "alt-ast-bilirubin-hepatocellular": "high-alt-high-ast-high-bilirubin",
+  "alp-ggt-cholestatic": "high-alp-high-ggt",
+  "creatinine-normal-egfr-low": "normal-creatinine-low-egfr",
+};
+
+/** Session 3 Task 7 — the published pattern-page slug for a rule id, or undefined. */
+export function patternSlugForRule(ruleId: string): string | undefined {
+  const slug = RULE_ID_TO_PATTERN_SLUG[ruleId];
+  return slug && getPatternPage(slug) ? slug : undefined;
+}
 
 export interface SynthParam {
   canonical: string;
@@ -49,6 +83,12 @@ export interface PartBStatement {
   citation: string;
   /** Canonical names involved, in rule order. */
   params: string[];
+  /**
+   * Session 3 Task 7 — the /patterns/[slug] page for this rule, when one exists,
+   * so the summary can offer a "Learn more →" link. Absent when no pattern page
+   * matches the rule.
+   */
+  patternPageSlug?: string;
 }
 
 export interface ReportSummary {
@@ -270,6 +310,7 @@ export function buildSynthesisPartB(params: readonly SynthParam[]): PartBStateme
       text,
       citation: rule.source.body,
       params: involved.map((p) => p.canonical),
+      patternPageSlug: patternSlugForRule(rule.id),
     });
   }
   return out;

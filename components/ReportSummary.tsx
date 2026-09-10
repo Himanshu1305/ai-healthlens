@@ -111,7 +111,24 @@ export function ReportSummary({
           </p>
           <ul className="space-y-2 text-ink/85">
             {summary.partB.map((b) => (
-              <li key={b.ruleId}>{b.text}</li>
+              <li key={b.ruleId}>
+                {b.text}
+                {/* Session 3 Task 7 — a calm "Learn more →" to the pattern page.
+                    Neutral link text (never the pattern name) so it never reads
+                    as a diagnosis. */}
+                {b.patternPageSlug && (
+                  <>
+                    {" "}
+                    <a
+                      href={`/patterns/${b.patternPageSlug}`}
+                      data-testid="partb-pattern-link"
+                      className="whitespace-nowrap font-medium text-brand underline underline-offset-4"
+                    >
+                      Learn more →
+                    </a>
+                  </>
+                )}
+              </li>
             ))}
           </ul>
         </div>
