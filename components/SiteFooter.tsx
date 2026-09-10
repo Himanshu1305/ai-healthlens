@@ -30,6 +30,7 @@ export async function SiteFooter() {
     { href: "/parameters", label: t("linkParameters") },
     { href: "/understand", label: t("linkUnderstand") },
     { href: "/patterns", label: t("linkPatterns") },
+    { href: "/conditions", label: t("linkConditions") },
     { href: "/foods", label: t("linkFoods") },
     { href: "/parameters/panels/cbc", label: t("linkPanels") },
     { href: "/learn/reading-your-report", label: t("linkReadingReport") },

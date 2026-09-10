@@ -57,6 +57,12 @@ import {
   patternMeta,
 } from "@/content/patterns/data";
 import {
+  publishedConditionPages,
+  conditionH1,
+  conditionTitle,
+  conditionMeta,
+} from "@/content/conditions/data";
+import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
@@ -601,6 +607,38 @@ function pages(): SeoPage[] {
           { name: "Home", url: `${BASE}/` },
           { name: "Patterns", url: `${BASE}/patterns` },
           { name: patternTitle(p), url },
+        ]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: true,
+      primaryKeyword: p.primaryKeyword,
+    });
+  }
+
+  // Session 2 Task 3 — /conditions cluster (MedicalWebPage; full checks).
+  for (const p of publishedConditionPages()) {
+    const url = `${BASE}/conditions/${p.slug}`;
+    const h1 = conditionH1(p);
+    const meta = conditionMeta(p);
+    const internalLinks = p.tests.length + p.relatedPatternSlugs.length + 1 /* understand */;
+    out.push({
+      url,
+      kind: "condition",
+      h1,
+      titleTag: conditionTitle(p),
+      meta,
+      faqQuestions: p.faqs.map((f) => f.q),
+      citations: [p.citationBody],
+      internalLinks,
+      lastReviewed: p.lastReviewed,
+      jsonld: [
+        medicalWebPage({ name: conditionTitle(p), description: meta, url, aboutName: p.label, aboutType: "MedicalCondition", lastReviewed: p.lastReviewed }),
+        faqPage(p.faqs),
+        bc([
+          { name: "Home", url: `${BASE}/` },
+          { name: "Conditions", url: `${BASE}/conditions` },
+          { name: conditionTitle(p), url },
         ]),
       ],
       requireCitation: true,

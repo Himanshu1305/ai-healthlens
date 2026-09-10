@@ -12,6 +12,7 @@ import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
 import { publishedPatternPages } from "@/content/patterns/data";
+import { publishedConditionPages } from "@/content/conditions/data";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -157,6 +158,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const p of publishedPatternPages()) {
     entries.push({
       url: `${base}/patterns/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
+  // Condition pages (Session 2 Task 3) — pre-test "which tests" intent.
+  entries.push({ url: `${base}/conditions`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  for (const p of publishedConditionPages()) {
+    entries.push({
+      url: `${base}/conditions/${p.slug}`,
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
       changeFrequency: "weekly",
       priority: 0.8,
