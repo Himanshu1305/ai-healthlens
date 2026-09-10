@@ -205,6 +205,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  // Editorial / safety (Session 2 Task 6).
+  for (const path of ["/about/methodology", "/about/medical-safety"]) {
+    entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+  }
+
   // Legal
   for (const path of [
     "/legal/privacy",

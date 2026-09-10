@@ -38,6 +38,8 @@ export async function SiteFooter() {
     { href: "/pregnancy", label: t("linkPregnancy") },
     { href: "/languages", label: t("linkLanguages") },
     { href: "/privacy-first", label: t("linkPrivacyFirst") },
+    { href: "/about/methodology", label: t("linkMethodology") },
+    { href: "/about/medical-safety", label: t("linkMedicalSafety") },
   ];
 
   return (
