@@ -9,6 +9,7 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
 import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
 import { publishedPatternPages } from "@/content/patterns/data";
@@ -172,6 +173,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
       changeFrequency: "weekly",
       priority: 0.8,
+    });
+  }
+
+  // Hindi pattern pages (Session 4 Task 7) — top 10.
+  entries.push({ url: `${base}/hi/patterns`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+  for (const p of HINDI_PATTERN_PAGES) {
+    entries.push({
+      url: `${base}/hi/patterns/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "monthly",
+      priority: 0.6,
     });
   }
 

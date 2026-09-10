@@ -18,6 +18,7 @@ import { PANELS } from "@/content/parameters/types";
 import { medicalWebPage, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
 import { foodSummaryForHub } from "@/content/foods/data";
+import { getHindiPatternPage } from "@/content/hi/patterns";
 import { HeartPulse } from "lucide-react";
 
 export function generateStaticParams() {
@@ -48,10 +49,15 @@ export async function generateMetadata({
   const url = `${baseUrl()}/patterns/${p.slug}`;
   const title = patternTitle(p);
   const description = patternMeta(p);
+  // Session 4 Task 7 — reciprocal hreflang to the Hindi pattern page when one exists.
+  const hasHindi = getHindiPatternPage(p.slug) != null;
+  const languages = hasHindi
+    ? { en: url, hi: `${baseUrl()}/hi/patterns/${p.slug}`, "x-default": url }
+    : undefined;
   return {
     title: `${title} | ${brand.name}`,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, ...(languages ? { languages } : {}) },
     openGraph: { title, description, url, images: [`${baseUrl()}/og-default.png`] },
   };
 }
