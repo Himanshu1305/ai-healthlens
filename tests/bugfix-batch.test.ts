@@ -139,6 +139,46 @@ describe("fix-4 — cannot-tell-us section has a chevron, teaser + opens on crit
   });
 });
 
+describe("fix-5 — range label rendered once (no doubled 'Your lab's range')", () => {
+  const root = fileURLToPath(new URL("..", import.meta.url));
+  const valueLine = readFileSync(join(root, "components/ValueLine.tsx"), "utf8");
+  const en = JSON.parse(readFileSync(join(root, "locales/en.json"), "utf8"));
+
+  it("the rangeLabel template carries the label exactly once", () => {
+    for (const tpl of [en.results.rangeLabel, en.review.rangeLabel]) {
+      const occurrences = (tpl.match(/Your lab's range/g) ?? []).length;
+      expect(occurrences).toBe(1);
+    }
+  });
+
+  it("the sr-only sentence no longer prepends the label onto the labelled range", () => {
+    // The old bug: `Your lab's range is ${rangeText}` where rangeText already began
+    // "Your lab's range:". The sr-only must not contain that framing any more.
+    expect(valueLine).not.toMatch(/Your lab's range is \$\{rangeText\}/);
+    expect(valueLine).not.toMatch(/Your lab's range is \$\{rangeSentence\}/);
+    // The visible chip is the single source of the range label.
+    expect(valueLine).toMatch(/tabular-nums">\{rangeText\}<\/span>/);
+  });
+});
+
+describe("fix-6 — one-sided printed ranges render as < or > (not em-dash)", () => {
+  it("PDF rangeText: null low → '<high', null high → '>low'", async () => {
+    const { buildDoctorSummaryData, buildDoctorSummaryHtml } = await import("@/lib/pdf/doctor-summary");
+    const data = buildDoctorSummaryData(
+      baseInput({
+        params: [
+          param({ canonical: "GGT", value: 80, unit: "U/L", flag: "high", refLow: null, refHigh: 55, hasRange: true }),
+          param({ canonical: "LDL Cholesterol", value: 140, unit: "mg/dL", flag: "high", refLow: null, refHigh: 100, hasRange: true }),
+        ],
+      }),
+    );
+    const html = buildDoctorSummaryHtml(data);
+    expect(html).toContain("&lt;55 U/L");
+    expect(html).toContain("&lt;100 mg/dL");
+    expect(html).not.toMatch(/—–55|—-55|null/);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {

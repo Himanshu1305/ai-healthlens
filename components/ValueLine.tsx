@@ -79,10 +79,15 @@ export function ValueLine({
 
   return (
     <div data-testid="value-line" data-vl-flag={flag} className="flex flex-col gap-2">
+      {/* FIX-5 — the visible range chip below already renders the localised
+          rangeLabel ("Your lab's range: …") and is not aria-hidden, so screen
+          readers announce it. The old sr-only sentence prepended "Your lab's range
+          is" onto that same labelled value, producing "Your lab's range is Your
+          lab's range: 9–10.2 mg/dL" AND making the phrase appear twice in the DOM.
+          The sr-only now carries only value + status; the range comes from the
+          single visible chip. */}
       <p className="sr-only">
-        {parameterName}: {m.valueDisplay}.{" "}
-        {rangeText ? `Your lab's range is ${rangeText}. ` : ""}
-        {label}.
+        {parameterName}: {m.valueDisplay}. {label}.
       </p>
 
       {/* The visual bar — decorative; meaning lives in the sentence + chip above/below.
