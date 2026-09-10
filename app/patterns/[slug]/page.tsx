@@ -16,6 +16,9 @@ import {
 } from "@/content/patterns/data";
 import { PANELS } from "@/content/parameters/types";
 import { medicalWebPage, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { FoodSummaryCard } from "@/components/FoodSummaryCard";
+import { foodSummaryForHub } from "@/content/foods/data";
+import { HeartPulse } from "lucide-react";
 
 export function generateStaticParams() {
   return publishedPatternPages().map((p) => ({ slug: p.slug }));
@@ -85,6 +88,7 @@ export default async function PatternPageRoute({
     ]),
   );
 
+  const food = p.foodHubSlug ? foodSummaryForHub(p.foodHubSlug) : null;
   const paramLinks = p.params.map((x) => ({ label: x.label, href: `/parameters/${x.paramSlug}` }));
   const relatedLinks = [
     ...(panel ? [{ label: `${panel.name} panel`, href: `/parameters/panels/${panel.slug}` }] : []),
@@ -115,22 +119,47 @@ export default async function PatternPageRoute({
         {h1}
       </h1>
 
-      {/* Answer block — what the combination is + why read together, cited. */}
+      {/* 1. Comfort note — the emotional landing. First, prominent, calm; a soft
+          brand tint, never a warning colour. */}
       <p
-        data-testid="pattern-answer"
-        className="mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
+        data-testid="pattern-comfort-note"
+        className="mt-4 rounded-xl border border-brand/20 bg-brand/5 p-4 text-lg leading-relaxed text-ink sm:p-5"
       >
-        {patternAnswer(p)}
+        {p.comfortNote}
       </p>
 
-      {/* What doctors look at — the named tests, each linked to its page. */}
-      <section className="mt-8" data-testid="pattern-look-at">
+      {/* 2. What this combination means — the cited answer + why read together. */}
+      <section className="mt-8" data-testid="pattern-meaning">
         <h2 className="font-serif text-xl font-semibold text-ink">
-          What does a doctor look at together?
+          What this combination means
         </h2>
+        <p className="mt-2 leading-relaxed text-ink/90" data-testid="pattern-answer">
+          {patternAnswer(p)}
+        </p>
         <p className="mt-2 leading-relaxed text-muted">
           Doctors read these together because {p.whyTogether} [{p.source.body}].
         </p>
+      </section>
+
+      {/* 3. Common reasons — benign causes first, each cited. Never "diagnoses". */}
+      <section className="mt-8" data-testid="pattern-common-causes">
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          Common reasons doctors see this pattern
+        </h2>
+        <ul className="mt-3 space-y-2 text-muted">
+          {p.commonCauses.map((c, i) => (
+            <li key={i} data-testid="pattern-common-cause">
+              {c.cause} [{c.source.body}]
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* 4. What doctors look at — the named tests + next tests. */}
+      <section className="mt-8" data-testid="pattern-look-at">
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          What doctors look at
+        </h2>
         <ul className="mt-3 space-y-2">
           {paramLinks.map((l) => (
             <li key={l.href}>
@@ -144,9 +173,35 @@ export default async function PatternPageRoute({
             </li>
           ))}
         </ul>
+        <p className="mt-3 leading-relaxed text-muted" data-testid="pattern-next-tests">
+          {p.nextTests.charAt(0).toUpperCase() + p.nextTests.slice(1)} are the usual next steps when
+          this pattern appears, to understand the cause [{p.nextTestsSource.body}].
+        </p>
       </section>
 
-      {/* What this pattern cannot determine — explicit, never a diagnosis. */}
+      {/* 5. Food hub card — only when the pattern names a relevant hub. */}
+      {food && (
+        <div className="mt-8">
+          <FoodSummaryCard hub={food.hub} rows={food.rows} note={food.note} />
+        </div>
+      )}
+
+      {/* 6. Lifestyle note — only when set. Cited inline; movement icon. */}
+      {p.lifestyleNote && (
+        <section className="mt-8" data-testid="pattern-lifestyle">
+          <h2 className="flex items-center gap-2 font-serif text-xl font-semibold text-ink">
+            <HeartPulse className="size-5 text-brand" aria-hidden />
+            Lifestyle factors worth knowing
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">
+            {p.lifestyleNote}
+            {p.lifestyleSource ? ` [${p.lifestyleSource.body}]` : ""}
+          </p>
+        </section>
+      )}
+
+      {/* 7. What this cannot determine — after food/lifestyle so it does not lead
+          with limitation. Important for trust. */}
       <section className="mt-8" data-testid="pattern-cannot-determine">
         <h2 className="font-serif text-xl font-semibold text-ink">
           What this pattern cannot determine
@@ -154,17 +209,7 @@ export default async function PatternPageRoute({
         <p className="mt-2 leading-relaxed text-muted">{p.cannotDetermine}</p>
       </section>
 
-      {/* Next tests a doctor may consider. */}
-      <section className="mt-6" data-testid="pattern-next-tests">
-        <h2 className="font-serif text-xl font-semibold text-ink">
-          Next tests a doctor may consider
-        </h2>
-        <p className="mt-2 leading-relaxed text-muted">
-          {p.nextTests.charAt(0).toUpperCase() + p.nextTests.slice(1)} are the usual next steps when
-          this pattern appears, to understand the cause [{p.nextTestsSource.body}].
-        </p>
-      </section>
-
+      {/* 8. FAQs — patient-perspective. */}
       <div className="mt-8">
         <Disclosure title="Frequently asked questions" testId="pattern-faq">
           <dl className="space-y-4 pt-2">
