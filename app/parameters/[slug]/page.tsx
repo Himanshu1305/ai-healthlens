@@ -25,7 +25,8 @@ import {
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
-import { languageCountFor } from "@/content/i18n/hub";
+import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
+import { LanguagePreferenceBanner } from "@/components/LanguagePreferenceBanner";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
@@ -214,6 +215,16 @@ export default async function ParameterPage({
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {p.title}
       </h1>
+
+      {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
+          has a language preference AND this page exists in it. User-initiated,
+          never an auto-redirect; dismissible per session. */}
+      <LanguagePreferenceBanner
+        slug={p.slug}
+        available={liveLanguagesFor(p.slug)
+          .filter((l) => l.code !== "en")
+          .map((l) => ({ code: l.code, native: l.native, href: l.href }))}
+      />
 
       {/* Language availability — small, muted, secondary. Only when a native
           version exists (count > 1). Links to the per-parameter language hub.

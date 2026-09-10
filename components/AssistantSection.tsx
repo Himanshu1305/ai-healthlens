@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { SUGGESTED_PROMPTS, type AssistantIntent } from "@/lib/ai/assistant";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 
 /**
  * The bounded assistant UI: three suggested prompts (no free-text-first design),
@@ -21,6 +22,7 @@ export function AssistantSection({
   available: boolean;
 }) {
   const t = useTranslations("assistant");
+  const { lang: langPref } = useLanguagePreference();
   const [target, setTarget] = useState(parameters[0] ?? "");
   const [freeText, setFreeText] = useState("");
   const [message, setMessage] = useState<string | null>(null);
@@ -38,6 +40,8 @@ export function AssistantSection({
           question,
           intent,
           targetParameter: intent === "doctor_questions" ? undefined : target,
+          // Session 4 Task 2.4 — Meera notes the reader's remembered language.
+          langPref: langPref === "en" ? undefined : langPref,
         }),
       });
       const data = await res.json();
