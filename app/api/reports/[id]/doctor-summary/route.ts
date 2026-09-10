@@ -107,15 +107,19 @@ export async function GET(
 
   // Previous report (for the "what has changed" section + comparison questions).
   let priorReports: PriorReport[] = [];
+  let previousReportDate: string | null = null;
   const { data: prev } = await service
     .from("reports")
-    .select("id")
+    .select("id, report_date, created_at")
     .eq("owner_id", user.id)
     .eq("status", "complete")
     .neq("id", id)
     .order("created_at", { ascending: false })
     .limit(1);
   if (prev && prev.length) {
+    const prevRow = prev[0] as { id: string; report_date?: string | null; created_at?: string | null };
+    previousReportDate =
+      (prevRow.report_date as string | null) ?? (prevRow.created_at ? prevRow.created_at.slice(0, 10) : null);
     const { data: prevParams } = await service
       .from("report_parameters")
       .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
@@ -192,6 +196,7 @@ export async function GET(
   const data = buildDoctorSummaryData({
     params: paramInputs,
     priorParams: priorReports[0]?.params ?? [],
+    previousReportDate,
     questionGroups,
     reportDate: report.report_date ?? null,
     uploadDate: (report.created_at as string).slice(0, 10),
