@@ -60,7 +60,7 @@ export function LanguagePreferenceBanner({
     <div
       data-testid="lang-pref-banner"
       data-lang={match.code}
-      className="mt-4 flex items-center justify-between gap-3 rounded-lg border border-brand/20 bg-brand/5 p-3 text-sm"
+      className="flex items-center justify-between gap-3 rounded-lg border border-brand/20 bg-brand/5 p-3 text-sm"
     >
       <span className="flex items-center gap-2 text-ink/80">
         <Languages className="size-4 shrink-0 text-brand" aria-hidden />

@@ -129,8 +129,8 @@ export function LangParameterIndex({
       {/* Session 4 Task 2.3 — change-language picker. Keyboard-accessible native
           <details>; each option remembers the choice and navigates. */}
       <details data-testid="lang-picker" className="rounded-xl border border-hairline bg-surface p-4">
-        <summary className="cursor-pointer text-sm font-medium text-brand">Change language</summary>
-        <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        <summary className="mb-3 cursor-pointer text-sm font-medium text-brand">Change language</summary>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {pickerLangs.map((code) => (
             <li key={code}>
               <button

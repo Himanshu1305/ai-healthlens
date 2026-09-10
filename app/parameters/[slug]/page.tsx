@@ -218,13 +218,18 @@ export default async function ParameterPage({
 
       {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
           has a language preference AND this page exists in it. User-initiated,
-          never an auto-redirect; dismissible per session. */}
-      <LanguagePreferenceBanner
-        slug={p.slug}
-        available={liveLanguagesFor(p.slug)
+          never an auto-redirect; dismissible per session. The wrapper (which owns
+          the top margin, D4) renders only when a non-English version exists. */}
+      {(() => {
+        const langVersions = liveLanguagesFor(p.slug)
           .filter((l) => l.code !== "en")
-          .map((l) => ({ code: l.code, native: l.native, href: l.href }))}
-      />
+          .map((l) => ({ code: l.code, native: l.native, href: l.href }));
+        return langVersions.length > 0 ? (
+          <div className="mt-4">
+            <LanguagePreferenceBanner slug={p.slug} available={langVersions} />
+          </div>
+        ) : null;
+      })()}
 
       {/* Language availability — small, muted, secondary. Only when a native
           version exists (count > 1). Links to the per-parameter language hub.
