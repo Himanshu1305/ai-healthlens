@@ -25,6 +25,7 @@ import {
 import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
 import { buildAppointmentGuide, type AppointmentGuide } from "@/lib/results/appointment-guide";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import type { ProgressSummary } from "@/lib/results/progress";
 
 export interface DoctorSummaryParam {
   name: string;
@@ -122,6 +123,8 @@ export interface DoctorSummaryData {
   factorNotes: Array<{ name: string; note: string }>;
   timeNotes: Array<{ name: string; note: string }>;
   familyNotes: Array<{ name: string; note: string }>;
+  /** Session 4 Task 6 — the progress narrative, present only with 3+ reports. */
+  progress?: ProgressSummary;
 }
 
 const ESCALATION = "Worth discussing with your doctor.";
@@ -357,6 +360,15 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
           .map((n) => `<li><strong>${esc(n.name)}:</strong> ${esc(n.note)}</li>`)
           .join("")}</ul></section>`
       : "";
+  // Session 4 Task 6 — the progress narrative (3+ reports).
+  const pr = data.progress;
+  const progressGroup = (label: string, items: { trendSentence: string }[]) =>
+    items.length > 0 ? `<p><strong>${esc(label)}</strong></p><ul>${items.map((i) => `<li>${esc(i.trendSentence)}</li>`).join("")}</ul>` : "";
+  const progressSection =
+    pr && pr.hasContent
+      ? `<section data-testid="pdf-progress"><h2>Progress across your reports</h2>${progressGroup("What has improved", pr.improved)}${progressGroup("Moving in the right direction", pr.improving)}${progressGroup("Worth keeping an eye on", pr.needsAttention)}${progressGroup("Staying steady", pr.stable)}</section>`
+      : "";
+
   const factorSection = noteBlock("Factors that can affect these tests", "pdf-factor-notes", data.factorNotes);
   const timeSection = noteBlock("How quickly these typically change", "pdf-time-notes", data.timeNotes);
   const familySection = noteBlock("Worth knowing for your family", "pdf-family-notes", data.familyNotes);
@@ -458,6 +470,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   ${section2}
   ${trendSection}
   ${section3}
+  ${progressSection}
   ${factorSection}
   ${timeSection}
   ${familySection}
@@ -521,6 +534,8 @@ export function buildDoctorSummaryData(input: {
   hasTumourMarkers?: boolean;
   /** Task 9B — qualitative morphology comments carried to the doctor PDF. */
   labComments?: Array<{ name: string; text: string }>;
+  /** Session 4 Task 6 — the progress narrative, when 3+ reports exist. */
+  progress?: ProgressSummary;
 }): DoctorSummaryData {
   const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
   const changes: DoctorSummaryChange[] = [];
@@ -603,6 +618,7 @@ export function buildDoctorSummaryData(input: {
     familyNotes: input.params
       .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.familyContext }))
       .filter((x): x is { name: string; note: string } => !!x.note),
+    progress: input.progress,
     params: input.params.map((p) => ({
       name: p.canonical,
       value: p.value,

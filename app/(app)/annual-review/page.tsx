@@ -11,6 +11,8 @@ import {
   type AnnualChange,
 } from "@/lib/engagement/annual-review-groups";
 import { ValueLine } from "@/components/ValueLine";
+import { ProgressSection } from "@/components/ProgressSection";
+import { buildProgress, type ProgressReading } from "@/lib/results/progress";
 
 export const metadata = {
   title: "Your year in review",
@@ -81,6 +83,16 @@ export default async function AnnualReviewPage() {
   });
   const changeGroups = groupAnnualChanges(changes);
 
+  // Session 4 Task 6 — the plain-language progress narrative (3+ reports only).
+  const progressSeries = new Map<string, ProgressReading[]>();
+  for (const [canonical, readings] of data.seriesByCanonical) {
+    progressSeries.set(
+      canonical,
+      readings.map((r) => ({ value: r.value, refLow: r.refLow, refHigh: r.refHigh, dateISO: r.dateISO })),
+    );
+  }
+  const progress = buildProgress(progressSeries, review.reportsUploaded);
+
   const stats: { label: string; value: number; Icon: typeof FileText }[] = [
     { label: t("reportsUploaded"), value: review.reportsUploaded, Icon: FileText },
     { label: t("parametersTracked"), value: review.parametersTracked, Icon: Activity },
@@ -108,6 +120,13 @@ export default async function AnnualReviewPage() {
           </div>
         ))}
       </div>
+
+      {/* Session 4 Task 6 — progress narrative ABOVE the compare/changes table. */}
+      {progress.hasContent && (
+        <div className="mt-8">
+          <ProgressSection progress={progress} />
+        </div>
+      )}
 
       {singleReport ? (
         <section

@@ -23,6 +23,8 @@ import {
 import { renderDoctorSummaryPdf } from "@/lib/pdf/doctor-summary-pdf";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { recordDoctorPdfUsage } from "@/lib/pdf/metering";
+import { loadEngagementData } from "@/lib/engagement/load";
+import { buildProgress, type ProgressReading } from "@/lib/results/progress";
 import type { AnalysisOutput } from "@/lib/types";
 
 /**
@@ -193,10 +195,29 @@ export async function GET(
     personName = (member?.label as string | undefined) ?? null;
   }
 
+  // Session 4 Task 6 — the progress narrative when 3+ reports exist. Loaded from
+  // the user's report series (same source as the annual review), computed
+  // deterministically; undefined below 3 reports.
+  let progress: Awaited<ReturnType<typeof buildProgress>> | undefined;
+  try {
+    const eng = await loadEngagementData(supabase, user.id);
+    const series = new Map<string, ProgressReading[]>();
+    for (const [canonical, readings] of eng.seriesByCanonical) {
+      series.set(
+        canonical,
+        readings.map((r) => ({ value: r.value, refLow: r.refLow, refHigh: r.refHigh, dateISO: r.dateISO })),
+      );
+    }
+    progress = buildProgress(series, eng.reports.length);
+  } catch {
+    progress = undefined;
+  }
+
   const data = buildDoctorSummaryData({
     params: paramInputs,
     priorParams: priorReports[0]?.params ?? [],
     previousReportDate,
+    progress,
     questionGroups,
     reportDate: report.report_date ?? null,
     uploadDate: (report.created_at as string).slice(0, 10),

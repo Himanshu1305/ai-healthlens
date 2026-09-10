@@ -384,6 +384,21 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     }
   }
 
+  // Session 4 Task 6 — the progress narrative (3+ reports).
+  if (data.progress && data.progress.hasContent) {
+    const pr = data.progress;
+    heading(ctx, "Progress across your reports");
+    const pg = (label: string, items: { trendSentence: string }[]) => {
+      if (items.length === 0) return;
+      paragraph(ctx, label, { font: bold, size: 9.5 });
+      for (const i of items) paragraph(ctx, `-  ${i.trendSentence}`, { indent: 6 });
+    };
+    pg("What has improved", pr.improved);
+    pg("Moving in the right direction", pr.improving);
+    pg("Worth keeping an eye on", pr.needsAttention);
+    pg("Staying steady", pr.stable);
+  }
+
   // Session 4 Task 4/5 — per-parameter care notes (factors, timing, family).
   const careSection = (title: string, notes: Array<{ name: string; note: string }>) => {
     if (notes.length === 0) return;
