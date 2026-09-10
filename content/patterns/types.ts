@@ -49,6 +49,31 @@ export interface PatternPage {
   relatedPanelSlug: string;
   /** The condition page this relates to (/conditions/[slug]), when one applies. */
   relatedConditionSlug?: string;
+  /**
+   * Session 3 Task 1 — opening comfort note: 1–2 sentences acknowledging that
+   * seeing flagged results feels worrying, normalising the pattern as common, and
+   * reassuring the reader without any clinical claim. Second person, plain, calm.
+   * Passes the T2 line (no diagnosis, no prediction).
+   */
+  comfortNote: string;
+  /**
+   * Session 3 Task 1 — benign/common causes listed FIRST (the key ordering
+   * decision). Each is plain-language and cited. Serious conditions are NEVER
+   * listed here — this field is for reassurance only.
+   */
+  commonCauses: Array<{ cause: string; source: PatternSource }>;
+  /**
+   * Session 3 Task 1 — the food hub slug this pattern connects to, when a relevant
+   * hub exists (links to /foods/[slug] via FoodSummaryCard). Absent = no food card.
+   */
+  foodHubSlug?: string;
+  /**
+   * Session 3 Task 1 — an evidence-backed lifestyle note (1–2 sentences), with a
+   * named source. Only set where strong evidence exists; never prescriptive; never
+   * set for CBC, thyroid or (most) kidney patterns where evidence is weak/complex.
+   */
+  lifestyleNote?: string;
+  lifestyleSource?: PatternSource;
   faqs: PatternFaq[];
   lastReviewed: string;
   publishEnv?: "staging" | "production";
