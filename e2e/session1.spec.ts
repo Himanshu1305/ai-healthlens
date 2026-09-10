@@ -156,7 +156,7 @@ for (const vp of [
       await openFirstReport(page);
 
       // 4) Opener — a number + "results".
-      const opener = page.getByTestId("summary-opener");
+      const opener = page.getByTestId("summary-headline");
       await expect(opener).toBeVisible();
       await expect(opener).toContainText(/\d+/);
       await expect(opener).toContainText(/results/i);
@@ -182,7 +182,7 @@ for (const vp of [
 
       // 9) Reload — every summary section still renders.
       await page.reload();
-      await expect(page.getByTestId("summary-opener")).toBeVisible();
+      await expect(page.getByTestId("summary-headline")).toBeVisible();
       await expect(page.getByTestId("summary-part-a")).toBeVisible();
       await expect(page.getByTestId("summary-part-b")).toBeVisible();
       await expect(page.getByTestId("summary-reassuring")).toBeVisible();
@@ -243,7 +243,7 @@ for (const vp of [
       await signIn(page, free.email);
       await openFirstReport(page);
       // Free users still see the summary.
-      await expect(page.getByTestId("summary-opener")).toBeVisible();
+      await expect(page.getByTestId("summary-headline")).toBeVisible();
       await expect(page.getByTestId("summary-part-a")).toBeVisible();
       await expect(page.getByTestId("summary-part-b")).toBeVisible();
       // ...and a Pro upsell somewhere on the page.

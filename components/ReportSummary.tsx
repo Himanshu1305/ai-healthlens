@@ -92,13 +92,13 @@ export function ReportSummary({
           the opener. A nudge toward a conversation, never a medical alert. */}
       <TriageSignal summary={summary} />
 
-      {/* Session 1 Task 1 — the aggregate opener. Calm, muted, understated: it
-          gives scale before Part A names a single value. Deterministic text. */}
-      {summary.opener && (
-        <p data-testid="summary-opener" className="text-ink/70">
-          {summary.opener}
-        </p>
-      )}
+      {/* FIX-8 — the aggregate opener is NOT rendered here. Root cause: the same
+          scale ("N of M results are outside…") is already shown by the page-level
+          summary-headline ABOVE this whole block (and above the triage signal),
+          so a Pro reader saw the count twice — once in the headline, once here
+          just before Part A. The headline is the single source of the opener; Part
+          A now follows the triage signal directly. (`summary.opener` is retained
+          on the data for callers/tests that read the field.) */}
 
       {showStandOut && (
         <div data-testid="summary-part-a">

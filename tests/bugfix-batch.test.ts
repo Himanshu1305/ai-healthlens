@@ -220,6 +220,20 @@ describe("fix-7 — PDF lists all flagged params; screen shows an anchor", () =>
   });
 });
 
+describe("fix-8 — the aggregate opener is not duplicated in the summary", () => {
+  const src = readFileSync(join(fileURLToPath(new URL(".", import.meta.url)), "../components/ReportSummary.tsx"), "utf8");
+  it("ReportSummary no longer renders a summary-opener (headline is the one source)", () => {
+    expect(src).not.toMatch(/data-testid="summary-opener"/);
+  });
+  it("the opener field is still computed on the data (callers/tests may read it)", async () => {
+    const { buildReportSummary } = await import("@/lib/results/synthesis");
+    const s = buildReportSummary([
+      { canonical: "HbA1c", value: 6.9, unit: "%", flag: "high", refLow: 4, refHigh: 5.6 },
+    ]);
+    expect(s.opener).toMatch(/outside your lab's reference range/);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {
