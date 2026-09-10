@@ -23,6 +23,7 @@ import {
   type SynthParam,
 } from "@/lib/results/synthesis";
 import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
+import { buildAppointmentGuide, type AppointmentGuide } from "@/lib/results/appointment-guide";
 
 export interface DoctorSummaryParam {
   name: string;
@@ -112,6 +113,8 @@ export interface DoctorSummaryData {
    * conservative framing the results page does.
    */
   tumourBanner?: string;
+  /** Session 4 Task 3 — the appointment preparation guide (A–D). */
+  appointmentGuide: AppointmentGuide;
 }
 
 const ESCALATION = "Worth discussing with your doctor.";
@@ -340,6 +343,17 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     </section>`
       : "";
 
+  // Session 4 Task 3 — the appointment preparation guide (A–D).
+  const ag = data.appointmentGuide;
+  const agList = (items: string[]) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  const appointmentSection = `<section data-testid="pdf-appointment-guide">
+      <h2>Prepare for your appointment</h2>
+      <h3>What to bring</h3>${agList(ag.whatToBring)}
+      <h3>What to tell your doctor</h3>${agList(ag.whatToTell)}
+      ${ag.questions.length > 0 ? `<h3>Your questions</h3>${agList(ag.questions)}` : ""}
+      <h3>What your doctor may check next</h3>${agList(ag.nextChecks)}
+    </section>`;
+
   // Section 3b — Lab comments (Task 9B): qualitative morphology findings, verbatim.
   // No status word, no ValueLine — nothing numeric to compare against.
   const labCommentsSection =
@@ -426,6 +440,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   ${section2}
   ${trendSection}
   ${section3}
+  ${appointmentSection}
   ${cannotDetermineSection}
   ${labCommentsSection}
   ${section4}
@@ -550,6 +565,12 @@ export function buildDoctorSummaryData(input: {
     trends,
     previousReportDate: input.previousReportDate ?? null,
     summary: buildReportSummary(synthParams),
+    // Session 4 Task 3 — the appointment guide, from this report's params +
+    // its already-generated patient-perspective questions.
+    appointmentGuide: buildAppointmentGuide({
+      params: input.params.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+      questions: input.questionGroups.flatMap((g) => g.questions),
+    }),
     params: input.params.map((p) => ({
       name: p.canonical,
       value: p.value,

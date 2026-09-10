@@ -384,6 +384,22 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     }
   }
 
+  // Session 4 Task 3 — the appointment preparation guide (A–D).
+  {
+    const ag = data.appointmentGuide;
+    heading(ctx, "Prepare for your appointment");
+    paragraph(ctx, "What to bring", { font: bold, size: 9.5 });
+    for (const b of ag.whatToBring) paragraph(ctx, `-  ${b}`, { indent: 6 });
+    paragraph(ctx, "What to tell your doctor", { font: bold, size: 9.5 });
+    for (const b of ag.whatToTell) paragraph(ctx, `-  ${b}`, { indent: 6 });
+    if (ag.questions.length > 0) {
+      paragraph(ctx, "Your questions", { font: bold, size: 9.5 });
+      ag.questions.forEach((q, i) => paragraph(ctx, `${i + 1}.  ${q}`, { indent: 6 }));
+    }
+    paragraph(ctx, "What your doctor may check next", { font: bold, size: 9.5 });
+    for (const b of ag.nextChecks) paragraph(ctx, `-  ${b}`, { indent: 6 });
+  }
+
   // Session 1 Task 7, Section 3 — what this report cannot determine (Task 3).
   if (s.cannotDetermine.length > 0) {
     heading(ctx, "What this report cannot determine");

@@ -36,6 +36,8 @@ import {
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { AppointmentGuide } from "@/components/AppointmentGuide";
+import { buildAppointmentGuide } from "@/lib/results/appointment-guide";
 import { AssistantSection } from "@/components/AssistantSection";
 import { AgentChat, type AgentReportOption } from "@/components/AgentChat";
 import { AGENT_MESSAGE_CAP } from "@/lib/ai/agent";
@@ -293,6 +295,12 @@ export default async function ResultsPage({
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
   }));
   const reportSummary = buildReportSummary(synthParams);
+  // Session 4 Task 3 — the appointment preparation guide. Deterministic, and
+  // educational (NOT Pro), so it renders outside the gated summary below.
+  const appointmentGuide = buildAppointmentGuide({
+    params: engineParams.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+    questions: singleReportQuestions.flatMap((grp) => grp.questions),
+  });
   const summaryLabels = {
     heading: t("summaryReadingHeading"),
     standOut: t("summaryStandOut"),
@@ -565,6 +573,12 @@ export default async function ResultsPage({
           </LockedSection>
         </div>
       )}
+
+      {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
+          free users too), so it sits OUTSIDE the Pro-gated summary above. */}
+      <div className="mt-6" data-testid="appointment-guide-slot">
+        <AppointmentGuide guide={appointmentGuide} />
+      </div>
 
       {/* SECTION 3 — Results needing attention. Every out-of-range (non-critical)
           parameter is a FULL expanded card — number line, one-liner, explanation —
