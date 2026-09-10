@@ -4288,3 +4288,84 @@ must hold the T2 line (no diagnosis, no prediction, no prescription) if built.
 - **Language preference** — a localStorage-based language preference: user picks once,
   remembered; a banner on parameter pages ("View in Telugu →") offers a one-click
   switch. No server state; honours the existing hreflang set.
+
+---
+
+## SESSION 3 — Patient-First Pattern Pages + Lifestyle + Food (2026-09-10)
+
+Ten tasks making the pattern/parameter experience patient-first. Each its own
+commit; the T2 line held on every new string (synthesis-safety run on every
+comfortNote, commonCause, triageText, lifestyleNote and question template — tests
++ verify:content). Pattern/lifestyle content is authored DETERMINISTICALLY (no
+Gemini) — safer for T2 and fully testable.
+
+- **Task 1 — PatternPage comfort/causes/food/lifestyle.** Added `comfortNote`,
+  `commonCauses` (benign-first, cited, no serious condition), optional `foodHubSlug`
+  and optional `lifestyleNote`+`lifestyleSource` to all 20 patterns. Lifestyle set
+  ONLY where evidence is strong (lipid/diabetes/metabolic + the KDIGO hydration note
+  on normal-creatinine-low-egfr); never on CBC/thyroid.
+- **Task 2 — patient-first pattern UI.** Rewrote `app/patterns/[slug]/page.tsx`:
+  comfortNote first (calm brand tint, no warning colour) → what-it-means → common
+  reasons → what-doctors-look-at → FoodSummaryCard (via `foodSummaryForHub`) →
+  lifestyle → cannotDetermine (moved AFTER food/lifestyle) → FAQs → related.
+- **Task 3 — patient-perspective FAQs.** All 20 patterns' FAQs rewritten: Q1 always
+  "Should I be worried?", first-person, no unit/number in questions, answers <50
+  words, non-prescriptive, cited; anaemia patterns include "Should I take iron
+  supplements on my own?" (answer: not before the cause is known).
+- **Task 4 — worry triage signal.** `ReportSummary.triageLevel` (all-clear/routine/
+  timely) + `triageText`, deterministic from flags (borderline-only → routine; any
+  critical → timely). Rendered at the top of the summary and in the doctor PDF; never
+  red (timely = amber status-warn), never "urgent/danger/serious".
+- **Task 5 — borderline context.** `lib/results/borderline.ts` (CLSI 95% reference-
+  interval note). Rendered on parameter cards ONLY for borderline flags, and once in
+  the doctor PDF when any flagged value is borderline.
+- **Task 6 — lifestyleNote on 8 parameters.** `content/parameters/lifestyle-notes.ts`
+  (LDL, HDL, triglycerides, non-HDL, HbA1c, fasting-glucose, vitamin-d, uric-acid),
+  merged in data.ts; rendered below the food card, above the FAQ. Never on thyroid/
+  kidney/CBC.
+- **Task 7 — Part B → pattern links.** `PartBStatement.patternPageSlug` via a curated
+  rule-id→slug map (`patternSlugForRule`); "Learn more →" (neutral text) in the
+  summary when a pattern page matches.
+- **Task 8 — patient-perspective doctor questions.** Combination questions now lead
+  with the experience and the plain groupLabel ("Two of my results came back flagged
+  together — the lipid markers…"), never numbers; individual questions rewritten
+  ("My iron store result came back below range…"). `actionable.ts` no longer takes a
+  value/unit; direction/severity conveyed in words. Updated the fixes2/fixes4/day7
+  question tests + synthesis-downstream to the no-units invariant.
+- **Task 9 — backlog** documented under "FUTURE SESSIONS".
+- **Task 10 — validation.** `e2e/session3.spec.ts` — all 71 steps, both viewports,
+  split into a PUBLIC journey (patterns, lifestyle/food, Hindi/Arabic, signed-out,
+  screenshots) that **ran green locally (2 passed)** and a gated AUTHENTICATED
+  journey (triage, borderline, questions, doctor PDF, Meera cross-surface, compare,
+  free user). Two 390px pattern screenshots captured and visually inspected:
+  comfortNote first, food card on iron / none on thyroid, no overflow, no red.
+
+### Regression matrix
+| Check | Result |
+|---|---|
+| comfortNote first on all 20 pattern pages | PASS |
+| commonCauses render, benign only, cited | PASS |
+| FoodSummaryCard on iron/lipid/vitamin patterns | PASS |
+| lifestyleNote on LDL/HDL/triglycerides/HbA1c/VitD (+ fasting-glucose, non-HDL, uric-acid) | PASS |
+| Triage signal all-clear/routine/timely | PASS |
+| Triage: no red, no "urgent", no T2 | PASS |
+| Borderline context on borderline flags only | PASS |
+| Part B links to pattern pages | PASS |
+| FAQ/questions contain no units (g/dL, fL) | PASS |
+| Questions describe experience not numbers | PASS |
+| Zero synthesis-safety violations | PASS |
+| verify:pii 22/22 + canary | PASS |
+| verify:content 0/0 | PASS |
+| verify:seo 100% (361) | PASS |
+| Playwright public journey 390 + 1280 | PASS (dev server) |
+| Screenshots: comfortNote first, no red, no overflow | PASS (inspected) |
+| Doctor PDF: triage text + no-unit questions | PASS (unit-level) |
+| Hindi renders, Arabic RTL not broken | PASS |
+| lint 0 errors / typecheck clean / cf:build | PASS |
+| npm test | 3690 pass, 3 skipped; only the known live-external residuals fail |
+
+**Known residuals (pre-existing, NOT this session):** batch2-phase1, cleanup-deletion,
+cleanup-invoice-backfill (live-DB rows absent here) and, intermittently,
+agent-guardrails "against real Gemini" (needs a live API key). None involve this
+session's code. The authenticated Playwright journey + Meera cross-surface run only
+with SUPABASE creds + E2E_LIVE (a seeded, AI-backed env), as with Sessions 1–2.
