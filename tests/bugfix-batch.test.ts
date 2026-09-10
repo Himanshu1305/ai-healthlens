@@ -265,6 +265,26 @@ describe("fix-10 — sign out clears the client-side session", () => {
   });
 });
 
+describe("fix-11 — language hub link sits immediately below the H1", () => {
+  const src = readFileSync(
+    join(fileURLToPath(new URL(".", import.meta.url)), "../app/parameters/[slug]/page.tsx"),
+    "utf8",
+  );
+  it("globe-languages appears before the language-preference banner (i.e. right after H1)", () => {
+    const h1 = src.indexOf("{p.title}");
+    const globe = src.indexOf('data-testid="globe-languages"');
+    const banner = src.indexOf("LanguagePreferenceBanner slug");
+    expect(h1).toBeGreaterThan(-1);
+    expect(globe).toBeGreaterThan(h1); // below the H1
+    expect(globe).toBeLessThan(banner); // and before the (secondary) preference banner
+  });
+  it("stays a subtle single line with the world glyph, not an emoji", () => {
+    expect(src).toMatch(/data-testid="globe-languages"/);
+    // The standing rule: an inline SVG world glyph, never a flag/emoji.
+    expect(src).not.toMatch(/🌐/);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {

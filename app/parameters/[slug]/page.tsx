@@ -216,26 +216,13 @@ export default async function ParameterPage({
         {p.title}
       </h1>
 
-      {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
-          has a language preference AND this page exists in it. User-initiated,
-          never an auto-redirect; dismissible per session. The wrapper (which owns
-          the top margin, D4) renders only when a non-English version exists. */}
-      {(() => {
-        const langVersions = liveLanguagesFor(p.slug)
-          .filter((l) => l.code !== "en")
-          .map((l) => ({ code: l.code, native: l.native, href: l.href }));
-        return langVersions.length > 0 ? (
-          <div className="mt-4">
-            <LanguagePreferenceBanner slug={p.slug} available={langVersions} />
-          </div>
-        ) : null;
-      })()}
-
-      {/* Language availability — small, muted, secondary. Only when a native
-          version exists (count > 1). Links to the per-parameter language hub.
-          Tabler "world" glyph as an inline SVG — never a flag/emoji. */}
+      {/* FIX-11 — the language-hub link is the FIRST element below the H1: a subtle
+          single line so a non-English reader sees straight away that the page is
+          available in their language. Only when a native version exists (count > 1).
+          Links to the per-parameter language hub. Tabler "world" glyph as an inline
+          SVG — never a flag/emoji (the standing design rule). */}
       {languageCount > 1 && (
-        <p className="mt-3 text-sm" data-testid="globe-languages">
+        <p className="mt-2 text-sm" data-testid="globe-languages">
           <Link
             href={`/parameters/${p.slug}/languages`}
             className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
@@ -261,6 +248,21 @@ export default async function ParameterPage({
           </Link>
         </p>
       )}
+
+      {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
+          has a language preference AND this page exists in it. User-initiated,
+          never an auto-redirect; dismissible per session. The wrapper (which owns
+          the top margin, D4) renders only when a non-English version exists. */}
+      {(() => {
+        const langVersions = liveLanguagesFor(p.slug)
+          .filter((l) => l.code !== "en")
+          .map((l) => ({ code: l.code, native: l.native, href: l.href }));
+        return langVersions.length > 0 ? (
+          <div className="mt-4">
+            <LanguagePreferenceBanner slug={p.slug} available={langVersions} />
+          </div>
+        ) : null;
+      })()}
 
       {/* New to reading lab reports? Link to the report-mechanics pillar. */}
       <p className="mt-3 text-sm" data-testid="reading-report-link">
