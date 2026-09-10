@@ -242,6 +242,13 @@ export interface ParameterFact {
    */
   lifestyleNote?: string;
   lifestyleSource?: CitationRef;
+  /** Session 4 Tasks 4/5 — per-fact overrides (usually supplied centrally). */
+  medicationNote?: string;
+  medicationSource?: CitationRef;
+  timeContext?: string;
+  timeContextSource?: CitationRef;
+  familyContext?: string;
+  familyContextSource?: CitationRef;
 }
 
 export interface Faq {
@@ -350,6 +357,17 @@ export interface ParameterPageContent {
   /** Session 3 Task 6 — evidence-backed lifestyle note + its named source. */
   lifestyleNote?: string;
   lifestyleSource?: CitationRef;
+  /** Session 4 Task 4 — factors (medications/supplements/timing) that can affect
+   * this test. Educational and non-prescriptive; names the interfering agent so a
+   * reader can mention it to their doctor. Cited. */
+  medicationNote?: string;
+  medicationSource?: CitationRef;
+  /** Session 4 Task 5 — how quickly this typically changes, + a family-context
+   * note. Both cited, both never a prognosis or a genetic diagnosis. */
+  timeContext?: string;
+  timeContextSource?: CitationRef;
+  familyContext?: string;
+  familyContextSource?: CitationRef;
 }
 
 /**

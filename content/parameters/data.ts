@@ -23,6 +23,7 @@ import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
 import { RANGE_CONTEXT } from "@/content/parameters/range-context";
 import { CANNOT_TELL_YOU } from "@/content/parameters/cannot-tell-you";
 import { LIFESTYLE_NOTES } from "@/content/parameters/lifestyle-notes";
+import { MEDICATION_NOTES } from "@/content/parameters/medication-notes";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 import { diagnosticInferenceViolations } from "@/lib/content/synthesis-safety";
@@ -477,6 +478,12 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
         : LIFESTYLE_NOTES[f.canonical]?.note,
     lifestyleSource:
       f.lifestyleSource ?? (f.lifestyleNote ? undefined : LIFESTYLE_NOTES[f.canonical]?.source),
+    // Session 4 Task 4 — medication/supplement interference (central map wins-back
+    // like the others; a per-fact note still overrides).
+    medicationNote:
+      f.medicationNote && f.medicationNote.trim() ? f.medicationNote.trim() : MEDICATION_NOTES[f.canonical]?.note,
+    medicationSource:
+      f.medicationSource ?? (f.medicationNote ? undefined : MEDICATION_NOTES[f.canonical]?.source),
   };
 }
 

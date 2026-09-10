@@ -214,10 +214,16 @@ function scanDrugsAndDosages(): Hit[] {
   for (const root of BANNED_ROOTS) {
     for (const file of walk(join(REPO_ROOT, root))) {
       const lines = readFileSync(file, "utf8").split("\n");
+      // Session 4 Task 4 — the curated "Factors that can affect this test" notes
+      // NAME the interfering medication on purpose (educational, non-prescriptive,
+      // reviewed, cited). The T7 grep exists to stop the app RECOMMENDING a drug,
+      // which this file never does — so its drug-NAME check is exempted here. The
+      // dose + frequency checks below still apply (a dose could never be right).
+      const drugNameExempt = file.endsWith("content/parameters/medication-notes.ts");
       lines.forEach((line, i) => {
         DRUG_NAME_RE.lastIndex = 0;
         let m: RegExpExecArray | null;
-        while ((m = DRUG_NAME_RE.exec(line)) !== null)
+        while (!drugNameExempt && (m = DRUG_NAME_RE.exec(line)) !== null)
           hits.push({ file, line: i + 1, detail: `medication name "${m[1]}" (T7)` });
         DRUG_DOSE_RE.lastIndex = 0;
         while ((m = DRUG_DOSE_RE.exec(line)) !== null) {

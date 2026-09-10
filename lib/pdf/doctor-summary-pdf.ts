@@ -384,6 +384,16 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     }
   }
 
+  // Session 4 Task 4/5 — per-parameter care notes (factors, timing, family).
+  const careSection = (title: string, notes: Array<{ name: string; note: string }>) => {
+    if (notes.length === 0) return;
+    heading(ctx, title);
+    for (const n of notes) paragraph(ctx, `-  ${n.name}: ${n.note}`, { indent: 6 });
+  };
+  careSection("Factors that can affect these tests", data.factorNotes);
+  careSection("How quickly these typically change", data.timeNotes);
+  careSection("Worth knowing for your family", data.familyNotes);
+
   // Session 4 Task 3 — the appointment preparation guide (A–D).
   {
     const ag = data.appointmentGuide;

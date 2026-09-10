@@ -24,6 +24,7 @@ import {
 } from "@/lib/results/synthesis";
 import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
 import { buildAppointmentGuide, type AppointmentGuide } from "@/lib/results/appointment-guide";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
 
 export interface DoctorSummaryParam {
   name: string;
@@ -115,6 +116,12 @@ export interface DoctorSummaryData {
   tumourBanner?: string;
   /** Session 4 Task 3 — the appointment preparation guide (A–D). */
   appointmentGuide: AppointmentGuide;
+  /** Session 4 Task 4/5 — per-parameter "factors that can affect this test",
+   * how-quickly-it-changes and family-context notes, for report parameters that
+   * carry them. Empty arrays when none. */
+  factorNotes: Array<{ name: string; note: string }>;
+  timeNotes: Array<{ name: string; note: string }>;
+  familyNotes: Array<{ name: string; note: string }>;
 }
 
 const ESCALATION = "Worth discussing with your doctor.";
@@ -343,6 +350,17 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     </section>`
       : "";
 
+  // Session 4 Task 4/5 — per-parameter care notes (factors, timing, family).
+  const noteBlock = (title: string, testId: string, notes: Array<{ name: string; note: string }>) =>
+    notes.length > 0
+      ? `<section data-testid="${testId}"><h2>${esc(title)}</h2><ul>${notes
+          .map((n) => `<li><strong>${esc(n.name)}:</strong> ${esc(n.note)}</li>`)
+          .join("")}</ul></section>`
+      : "";
+  const factorSection = noteBlock("Factors that can affect these tests", "pdf-factor-notes", data.factorNotes);
+  const timeSection = noteBlock("How quickly these typically change", "pdf-time-notes", data.timeNotes);
+  const familySection = noteBlock("Worth knowing for your family", "pdf-family-notes", data.familyNotes);
+
   // Session 4 Task 3 — the appointment preparation guide (A–D).
   const ag = data.appointmentGuide;
   const agList = (items: string[]) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
@@ -440,6 +458,9 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   ${section2}
   ${trendSection}
   ${section3}
+  ${factorSection}
+  ${timeSection}
+  ${familySection}
   ${appointmentSection}
   ${cannotDetermineSection}
   ${labCommentsSection}
@@ -571,6 +592,17 @@ export function buildDoctorSummaryData(input: {
       params: input.params.map((p) => ({ canonical: p.canonical, flag: p.flag })),
       questions: input.questionGroups.flatMap((g) => g.questions),
     }),
+    // Session 4 Task 4/5 — per-parameter care notes for report parameters that
+    // carry them (medication interference, time-to-change, family context).
+    factorNotes: input.params
+      .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.medicationNote }))
+      .filter((x): x is { name: string; note: string } => !!x.note),
+    timeNotes: input.params
+      .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.timeContext }))
+      .filter((x): x is { name: string; note: string } => !!x.note),
+    familyNotes: input.params
+      .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.familyContext }))
+      .filter((x): x is { name: string; note: string } => !!x.note),
     params: input.params.map((p) => ({
       name: p.canonical,
       value: p.value,

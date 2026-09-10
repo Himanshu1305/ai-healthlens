@@ -714,6 +714,18 @@ export default async function ParameterPage({
         </section>
       )}
 
+      {/* Session 4 Task 4 — factors that can affect this test (medications,
+          supplements, timing). Below cannotTellYou, above the FAQ. Informational
+          only — an info tone, never a warning, never prescriptive. */}
+      {p.medicationNote && (
+        <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="medication-note">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            Factors that can affect this test
+          </h2>
+          <p className="mt-2 leading-relaxed text-ink/80">{p.medicationNote}</p>
+        </section>
+      )}
+
       {/* FAQ block (FAQPage schema above). D3: collapsed on mobile, expanded on
           desktop; content is always in the HTML for crawlers/AI engines. */}
       <div className="mt-8">
