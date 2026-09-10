@@ -56,3 +56,25 @@ The automated foundation is GREEN. No product-code regression found in the suite
 gates. Bugs found in Task 1 (if any surface in the live founder pass) are fixed in
 Task 8; none were found in the automated baseline. Session 4 features are built on
 top of this verified state.
+
+---
+
+## Task 8 — upstream regression fixes: NONE required
+
+Task 1's baseline found zero product-code bugs. Task 8 re-verified the specific
+"most likely candidate" areas the session spec flagged, and each is covered by
+passing tests:
+
+| Candidate area | Verified by | Result |
+|---|---|---|
+| Photo/image upload edge cases | `camera-display`, `camera-consent`, `docgate-image` | PASS |
+| Multi-page deduplication (no param twice) | `fix-downstream-dupfix` | PASS |
+| Family member → Meera context (patient name never reaches the model) | `verify:pii` (22/22 + canary), `synthesis-account` | PASS |
+| Calm error messages (not technical), invalid/rejected files | `docgate-rejection`, `docgate-pdf`, `ratelimit-message` | PASS |
+| Extraction: Calcium range not redacted, `<0.005` operator kept | `extraction2-range-scrub` | PASS |
+
+No fixes were needed. The full suite (3690 tests) passes apart from the 4 documented
+live-DB environmental residuals, which are not product bugs. The new Session-4
+features were also confirmed not to regress the doctor PDF or parameter pages for
+reports/parameters that lack the new optional fields (all new fields are optional
+and gated). This file is the evidence the foundation is stable.
