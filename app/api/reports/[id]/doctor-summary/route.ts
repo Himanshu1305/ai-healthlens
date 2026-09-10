@@ -226,6 +226,10 @@ export async function GET(
     personName,
     // Whose report — decrypted for display only, NEVER sent to the AI.
     patientName: decryptName((report as { patient_name: string | null }).patient_name),
+    // FIX-2 — age band + sex from the report (already loaded above), shown in the
+    // PDF header. Age is the stored coarse band, never an exact age.
+    patientAge: (report as { age_band?: string | null }).age_band ?? null,
+    patientSex: (report as { sex?: string | null }).sex ?? null,
     generatedOn: new Date().toISOString().slice(0, 10),
     // Part B (13.2) — carry the C4 banner when the report has any tumour marker.
     hasTumourMarkers: view.params.some(

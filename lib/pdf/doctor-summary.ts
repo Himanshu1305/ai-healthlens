@@ -85,6 +85,15 @@ export interface DoctorSummaryData {
    * when the report printed no readable name.
    */
   patientName: string | null;
+  /**
+   * FIX-2 — the patient's age BAND ("40-49") and sex, as extracted from the report
+   * and already stored on `reports` (migration 0023). Age is deliberately a coarse
+   * band, never the exact printed age: the privacy architecture (frozen pii-strip)
+   * never stores exact age. Shown in the PDF header alongside name + date; null
+   * when the report printed no demographics. See the FIX-2 diagnosis note below.
+   */
+  patientAge: string | null;
+  patientSex: string | null;
   /** ALL parameters (Section 4). */
   params: DoctorSummaryParam[];
   /** Cross-report changes (Section 2); empty when there is no previous report. */
@@ -194,6 +203,20 @@ function statusColor(flag: string): string {
   return "#5b6673";
 }
 
+/** FIX-2 — "40-49" → "40–49 years"; "under 18"/"80+" kept as-is + " years". */
+export function formatAgeBand(band: string): string {
+  const t = band.trim();
+  if (!t) return t;
+  if (/^\d+-\d+$/.test(t)) return `${t.replace("-", "–")} years`;
+  return t.includes("year") ? t : `${t} years`;
+}
+
+/** Title-case a single word ("male" → "Male", "M" left as printed by extractor). */
+export function titleCase(s: string): string {
+  const t = s.trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
+}
+
 function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
   // FIX-6 — a one-sided printed range renders as "<high" / ">low", never "—–high".
   if (p.hasRange && p.refLow === null && p.refHigh !== null) return `<${p.refHigh} ${p.unit}`.trim();
@@ -258,6 +281,8 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     dateLabel,
     data.labName ? `Lab: ${esc(data.labName)}` : "",
     data.patientName ? `Patient: ${esc(data.patientName)}` : "",
+    data.patientAge ? `Age: ${esc(formatAgeBand(data.patientAge))}` : "",
+    data.patientSex ? `Sex: ${esc(titleCase(data.patientSex))}` : "",
     data.personName ? `Person: ${esc(data.personName)}` : "",
   ]
     .filter(Boolean)
@@ -557,6 +582,18 @@ export function buildDoctorSummaryData(input: {
   labName: string | null;
   personName: string | null;
   patientName?: string | null;
+  /**
+   * FIX-2 ROOT CAUSE: age + sex are NOT missing from extraction — the vision
+   * extractor reads them (vision-extract.ts age/sex), the pipeline bands the age
+   * and stores age_band + sex (migration 0023), the doctor route loads them, and
+   * Meera's context block already includes "age band X, sex Y". The one place they
+   * never surfaced was the doctor PDF header. So this is a DISPLAY fix, not an
+   * extraction/storage one — and it uses the stored age BAND, not an exact age,
+   * because the product deliberately never stores exact age (frozen pii-strip). No
+   * new migration (0023 already added the columns).
+   */
+  patientAge?: string | null;
+  patientSex?: string | null;
   generatedOn: string;
   /** Session 1 Task 7 — the previous report's date, for the trend "since" line. */
   previousReportDate?: string | null;
@@ -625,6 +662,8 @@ export function buildDoctorSummaryData(input: {
     labName: input.labName,
     personName: input.personName,
     patientName: input.patientName ?? null,
+    patientAge: input.patientAge ?? null,
+    patientSex: input.patientSex ?? null,
     generatedOn: input.generatedOn,
     tumourBanner: input.hasTumourMarkers ? TUMOUR_MARKER_BANNER : undefined,
     labComments: (input.labComments ?? []).filter((c) => c && c.name && c.text),

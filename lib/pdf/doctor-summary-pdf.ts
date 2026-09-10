@@ -17,7 +17,7 @@
  */
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
 import { brand } from "@/lib/brand";
-import { statusWord, changeClassLabel, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+import { statusWord, changeClassLabel, formatAgeBand, titleCase, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
@@ -274,6 +274,9 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     data.reportDate ? `Report date: ${data.reportDate}` : `Uploaded: ${data.uploadDate} (report printed no date)`,
     data.labName ? `Lab: ${data.labName}` : "",
     data.patientName ? `Patient: ${data.patientName}` : "",
+    // FIX-2 — age band + sex (stored on the report; age is a privacy-safe band).
+    data.patientAge ? `Age: ${formatAgeBand(data.patientAge)}` : "",
+    data.patientSex ? `Sex: ${titleCase(data.patientSex)}` : "",
   ]
     .filter(Boolean)
     .join("  ·  ");
