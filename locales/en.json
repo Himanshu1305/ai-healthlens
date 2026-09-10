@@ -305,6 +305,8 @@
     "urgentTitle": "Seek urgent medical attention",
     "urgentBody": "One or more results are in a critical range. Please contact a doctor or emergency services now.",
     "rangeLabel": "Your lab's range: {low} – {high} {unit}",
+    "rangeLabelMax": "Your lab's range: <{high} {unit}",
+    "rangeLabelMin": "Your lab's range: >{low} {unit}",
     "noRangePrinted": "No reference range printed",
     "status_normal": "Within range",
     "status_borderline": "Slightly outside typical range",

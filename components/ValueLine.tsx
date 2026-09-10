@@ -56,9 +56,17 @@ export function ValueLine({
   const label = statusLabel ?? defaultStatusLabel(flag);
   const lowText = refLow !== null && Number.isFinite(refLow) ? String(refLow) : "";
   const highText = refHigh !== null && Number.isFinite(refHigh) ? String(refHigh) : "";
-  const rangeText =
-    rangeLabel ??
-    (lowText || highText ? `${lowText || "—"} – ${highText || "—"} ${unit}`.trim() : "");
+  // FIX-6 — when no localised rangeLabel is supplied, build the fallback so a
+  // one-sided printed range reads "<high" / ">low" (never "— – 55", the old
+  // em-dash-and-empty-side output when one bound was null).
+  const fallbackRange = lowText && highText
+    ? `${lowText} – ${highText} ${unit}`.trim()
+    : highText
+      ? `<${highText} ${unit}`.trim()
+      : lowText
+        ? `>${lowText} ${unit}`.trim()
+        : "";
+  const rangeText = rangeLabel ?? fallbackRange;
 
   // No usable range → an honest note, never a broken zero-width line.
   if (!m.hasRange) {

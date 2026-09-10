@@ -67,6 +67,17 @@ export async function ParameterCard({
   // value line (never as extra markers — the visual stays simple). Empty for a
   // simple single-band range, which the ValueLine already shows.
   const bands = parseDisplayBands(p.refText);
+  // FIX-6 — a one-sided printed range must read "<high" / ">low", never "—–55":
+  // the two-bound rangeLabel template renders a null bound as an empty side plus a
+  // bare dash. Pick the matching template from the bounds the lab actually printed.
+  const hasBound = (n: number | null) => n !== null && Number.isFinite(n);
+  const rangeLabelText = !p.hasRange
+    ? undefined
+    : !hasBound(p.refLow) && hasBound(p.refHigh)
+      ? t("rangeLabelMax", { high: p.refHigh as number, unit: p.unit })
+      : hasBound(p.refLow) && !hasBound(p.refHigh)
+        ? t("rangeLabelMin", { low: p.refLow as number, unit: p.unit })
+        : t("rangeLabel", { low: p.refLow as number, high: p.refHigh as number, unit: p.unit });
   // An unreadable value has no real number to print (build.ts stores 0); a
   // no-range value IS numeric, so we still show it.
   const showValue = !(m.isUnparsed && p.unparsedReason === "unreadable");
@@ -134,7 +145,7 @@ export async function ParameterCard({
           refHigh={p.hasRange ? p.refHigh : null}
           flag={p.flag}
           statusLabel={t(statusKey(p.flag) as "status_normal")}
-          rangeLabel={p.hasRange ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit }) : undefined}
+          rangeLabel={rangeLabelText}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
         />
       )}

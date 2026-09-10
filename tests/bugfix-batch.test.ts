@@ -177,6 +177,20 @@ describe("fix-6 — one-sided printed ranges render as < or > (not em-dash)", ()
     expect(html).toContain("&lt;100 mg/dL");
     expect(html).not.toMatch(/—–55|—-55|null/);
   });
+
+  it("locale carries one-sided range templates; card + value-line use them", () => {
+    const root = fileURLToPath(new URL("..", import.meta.url));
+    const en = JSON.parse(readFileSync(join(root, "locales/en.json"), "utf8"));
+    expect(en.results.rangeLabelMax).toContain("<{high}");
+    expect(en.results.rangeLabelMin).toContain(">{low}");
+    const card = readFileSync(join(root, "components/ParameterCard.tsx"), "utf8");
+    expect(card).toMatch(/rangeLabelMax/);
+    expect(card).toMatch(/rangeLabelMin/);
+    const vl = readFileSync(join(root, "components/ValueLine.tsx"), "utf8");
+    // The fallback builds "<high" / ">low", not an em-dash with an empty side.
+    expect(vl).toMatch(/`<\$\{highText\} \$\{unit\}`/);
+    expect(vl).toMatch(/`>\$\{lowText\} \$\{unit\}`/);
+  });
 });
 
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
