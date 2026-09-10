@@ -1,5 +1,33 @@
 import { Layers, Check } from "lucide-react";
-import type { CompareChangeSummary } from "@/lib/compare/summary";
+import type { CompareChangeSummary, ChangeClass } from "@/lib/compare/summary";
+
+/**
+ * Session 1 Task 4 — the classification badge. Calm, design-system tokens only.
+ * "worsened" is NEVER the critical-red token — it is the same amber as a standard
+ * out-of-range flag, so a trend away from range is noticed but never alarming.
+ */
+const CHANGE_BADGE: Record<ChangeClass, { label: string; className: string } | null> = {
+  new: { label: "New", className: "bg-brand/10 text-brand" },
+  persistent: { label: "Persistent", className: "bg-status-warn/10 text-status-warn" },
+  resolved: { label: "Resolved", className: "bg-status-good/10 text-status-good" },
+  improved: { label: "Improved", className: "bg-status-good/10 text-status-good" },
+  worsened: { label: "Worsened", className: "bg-status-warn/10 text-status-warn" },
+  stable: null,
+};
+
+function ChangeBadge({ changeClass }: { changeClass: ChangeClass }) {
+  const badge = CHANGE_BADGE[changeClass];
+  if (!badge) return null;
+  return (
+    <span
+      data-testid="change-class-badge"
+      data-change-class={changeClass}
+      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}
+    >
+      {badge.label}
+    </span>
+  );
+}
 
 /**
  * CompareSummary — the deterministic "what changed since your last report"
@@ -32,7 +60,10 @@ export function CompareSummary({
           <p className="mb-2 text-sm text-muted">{countLabel}</p>
           <ul className="space-y-2 text-ink/85">
             {summary.changes.map((c, i) => (
-              <li key={`${c.canonical}-${i}`}>{c.text}</li>
+              <li key={`${c.canonical}-${i}`} className="flex flex-wrap items-baseline gap-2">
+                <ChangeBadge changeClass={c.changeClass} />
+                <span>{c.text}</span>
+              </li>
             ))}
           </ul>
         </div>

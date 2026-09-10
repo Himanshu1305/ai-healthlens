@@ -28,6 +28,23 @@ const FLAGGED: ReadonlySet<string> = new Set([
   "critical_high",
 ]);
 
+/**
+ * Session 1 Task 4 — how a changed parameter relates to the previous report:
+ * - new: flagged now, was within range before (or no previous value)
+ * - persistent: flagged both now and before, with no movement
+ * - resolved: within range now, was flagged before
+ * - improved: flagged both reports, but moved toward range
+ * - worsened: flagged both reports, moved away from range
+ * - stable: within range in both reports (a moved-but-normal value; no badge)
+ */
+export type ChangeClass =
+  | "new"
+  | "persistent"
+  | "resolved"
+  | "improved"
+  | "worsened"
+  | "stable";
+
 export interface CompareChange {
   canonical: string;
   from: number;
@@ -36,8 +53,11 @@ export interface CompareChange {
   direction: "up" | "down";
   /** Is the CURRENT (newest) value out of range? Used to order the reading. */
   currentFlagged: boolean;
-  /** The factual movement sentence. FIXES3 finding 14: NO body-role one-liner
-   * appended — that duplicates the one-liner the compare table already shows. */
+  /** Session 1 Task 4 — classification relative to the previous report. */
+  changeClass: ChangeClass;
+  /** The factual movement sentence, followed (when classified) by the plain
+   * new/persistent/resolved/improved/worsened sentence. FIXES3 finding 14: NO
+   * body-role one-liner appended — the compare table already shows that. */
   text: string;
 }
 
@@ -58,6 +78,50 @@ export interface CompareChangeSummary {
 }
 
 export const MAX_COMPARE_CHANGES = 6;
+
+const HIGH_SIDE: ReadonlySet<string> = new Set(["high", "borderline_high", "critical_high"]);
+const LOW_SIDE: ReadonlySet<string> = new Set(["low", "borderline_low", "critical_low"]);
+
+/**
+ * Session 1 Task 4 — classify a changed parameter from the current vs previous
+ * flag and the movement direction (arrow, relative to the previous value). Pure;
+ * no diagnosis, purely the relationship of the two readings to the lab's range.
+ */
+export function classifyChange(
+  currentFlag: string,
+  previousFlag: string | null,
+  arrow: "up" | "down" | null,
+): ChangeClass {
+  const currentFlagged = FLAGGED.has(currentFlag);
+  const previousFlagged = previousFlag !== null && FLAGGED.has(previousFlag);
+  if (!currentFlagged) return previousFlagged ? "resolved" : "stable";
+  // Flagged now.
+  if (!previousFlagged) return "new"; // was within range, or no previous value
+  // Flagged in both reports.
+  if (arrow === null) return "persistent";
+  const towardRange =
+    (HIGH_SIDE.has(currentFlag) && arrow === "down") ||
+    (LOW_SIDE.has(currentFlag) && arrow === "up");
+  return towardRange ? "improved" : "worsened";
+}
+
+/** Session 1 Task 4 — the plain classification sentence (never a diagnosis). */
+export function changeClassSentence(changeClass: ChangeClass, canonical: string): string {
+  switch (changeClass) {
+    case "new":
+      return `Your ${canonical} is outside your lab's range for the first time in this comparison.`;
+    case "persistent":
+      return `Your ${canonical} has been outside your lab's range in both reports.`;
+    case "resolved":
+      return `Your ${canonical} has returned to your lab's reference range.`;
+    case "improved":
+      return `Your ${canonical} is still outside your lab's range but has moved toward it.`;
+    case "worsened":
+      return `Your ${canonical} has moved further from your lab's range.`;
+    case "stable":
+      return "";
+  }
+}
 
 /**
  * Build the change summary from a comparison. A value is "changed" when the
@@ -87,26 +151,46 @@ export function buildCompareChangeSummary(
       refHigh: newest.refHigh ?? null,
     });
 
-    if (newest.arrow === null) continue;
     // The value it is being compared against: the next older column with a value.
-    let from: number | null = null;
+    let prevValue: number | null = null;
+    let prevFlag: string | null = null;
     for (let j = 1; j < row.cells.length; j += 1) {
       if (row.cells[j].value !== null) {
-        from = row.cells[j].value;
+        prevValue = row.cells[j].value;
+        prevFlag = row.cells[j].flag;
         break;
       }
     }
-    if (from === null) continue;
+
+    const moved = newest.arrow !== null && prevValue !== null;
+    const changeClass = classifyChange(newest.flag, prevFlag, newest.arrow);
+
+    // What enters the change list: anything that MOVED (preserves the existing
+    // movement reading), plus flagged states worth surfacing on their own — a
+    // value that is newly or persistently out of range even if it didn't move.
+    // A "stable" value that merely moved within range is still shown (movement
+    // only); a steady-and-within-range value is not a change.
+    if (!moved && changeClass !== "persistent" && changeClass !== "new") continue;
 
     const verb = newest.arrow === "up" ? "rose" : "fell";
+    const movementSentence = moved
+      ? `Your ${row.canonical} ${verb} from ${prevValue} to ${newest.value} ${row.unit}`.trim() + "."
+      : "";
+    const classSentence = changeClassSentence(changeClass, row.canonical);
+    const text =
+      movementSentence && classSentence
+        ? `${movementSentence} ${classSentence}`
+        : movementSentence || classSentence;
+
     raw.push({
       canonical: row.canonical,
-      from,
+      from: prevValue ?? newest.value,
       to: newest.value,
       unit: row.unit,
-      direction: newest.arrow,
+      direction: newest.arrow === "down" ? "down" : "up",
       currentFlagged: FLAGGED.has(newest.flag),
-      text: `Your ${row.canonical} ${verb} from ${from} to ${newest.value} ${row.unit}`.trim() + ".",
+      changeClass,
+      text,
     });
   }
 
