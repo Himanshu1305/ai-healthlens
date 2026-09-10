@@ -4369,3 +4369,46 @@ cleanup-invoice-backfill (live-DB rows absent here) and, intermittently,
 agent-guardrails "against real Gemini" (needs a live API key). None involve this
 session's code. The authenticated Playwright journey + Meera cross-surface run only
 with SUPABASE creds + E2E_LIVE (a seeded, AI-backed env), as with Sessions 1–2.
+
+---
+
+## MANUAL TASKS REQUIRING FOUNDER CREDENTIALS (Session 4 Task 9)
+
+These cannot be completed from the codebase — they need the founder's accounts/
+credentials. Exact steps below.
+
+### 9.1 — Cloudflare API token (deploy error 10000 = wrong permissions)
+1. dash.cloudflare.com → My Profile → API Tokens → Create Token.
+2. Use the **"Edit Cloudflare Workers"** template.
+3. Under Zone Resources, **Include → All zones** (or the readmyreport.com zone).
+4. Create → copy the token.
+5. GitHub → repo → Settings → Secrets and variables → Actions → update
+   **`CF_API_TOKEN`** with the new value.
+6. Re-run the deploy workflow (or push to `develop`).
+
+### 9.2 — Google service account (Indexing API; submit-to-search-console.ts is a no-op)
+1. Google Cloud Console → create a project (or reuse one).
+2. APIs & Services → Enable the **Indexing API**.
+3. IAM & Admin → Service Accounts → Create service account → create a **JSON key**,
+   download it.
+4. Google Search Console → the readmyreport.com property → Settings → Users and
+   permissions → add the service account email as an **Owner**.
+5. GitHub → add the JSON key contents as the secret **`GOOGLE_SERVICE_ACCOUNT_KEY`**.
+6. `scripts/submit-to-search-console.ts` then submits new/updated URLs on deploy.
+
+### 9.3 — Sentry DSN (scaffolding present, DSN unset)
+1. sentry.io → create a **Next.js** project.
+2. Copy the **DSN**.
+3. Cloudflare dashboard → the Worker (aihealthlens) → Settings → Variables → add
+   **`NEXT_PUBLIC_SENTRY_DSN`** = the DSN (and re-deploy).
+
+### 9.4 — Founder verification tests (manual, in a real browser/inbox)
+- Upload the **TATA 1mg** report → confirm `<0.005` renders WITH the `<` operator,
+  not as a plain `0.005`.
+- Upload the **MedPlus 13-page** report → Calcium shows `8.8-10.6`, and there is no
+  "Couldn't read this value" card.
+- Register a **fresh account** → the welcome email arrives in the inbox.
+- Open **annual review with 3+ reports** → the progress tracker (Session 4 Task 6)
+  shows above the compare table.
+- Open the **appointment guide on mobile** (390px) → all four sections readable and
+  printable.
