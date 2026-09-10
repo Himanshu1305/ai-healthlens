@@ -2,11 +2,11 @@ import { Layers, Check } from "lucide-react";
 import type { CompareChangeSummary, ChangeClass } from "@/lib/compare/summary";
 
 /**
- * Session 1 Task 4 — the classification badge. Calm, design-system tokens only.
+ * Session 1 Task 4 — the classification chip. Calm, design-system tokens only.
  * "worsened" is NEVER the critical-red token — it is the same amber as a standard
  * out-of-range flag, so a trend away from range is noticed but never alarming.
  */
-const CHANGE_BADGE: Record<ChangeClass, { label: string; className: string } | null> = {
+const CHANGE_TAG: Record<ChangeClass, { label: string; className: string } | null> = {
   new: { label: "New", className: "bg-brand/10 text-brand" },
   persistent: { label: "Persistent", className: "bg-status-warn/10 text-status-warn" },
   resolved: { label: "Resolved", className: "bg-status-good/10 text-status-good" },
@@ -15,16 +15,16 @@ const CHANGE_BADGE: Record<ChangeClass, { label: string; className: string } | n
   stable: null,
 };
 
-function ChangeBadge({ changeClass }: { changeClass: ChangeClass }) {
-  const badge = CHANGE_BADGE[changeClass];
-  if (!badge) return null;
+function ChangeTag({ changeClass }: { changeClass: ChangeClass }) {
+  const tag = CHANGE_TAG[changeClass];
+  if (!tag) return null;
   return (
     <span
-      data-testid="change-class-badge"
+      data-testid="change-class-tag"
       data-change-class={changeClass}
-      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${badge.className}`}
+      className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${tag.className}`}
     >
-      {badge.label}
+      {tag.label}
     </span>
   );
 }
@@ -61,7 +61,7 @@ export function CompareSummary({
           <ul className="space-y-2 text-ink/85">
             {summary.changes.map((c, i) => (
               <li key={`${c.canonical}-${i}`} className="flex flex-wrap items-baseline gap-2">
-                <ChangeBadge changeClass={c.changeClass} />
+                <ChangeTag changeClass={c.changeClass} />
                 <span>{c.text}</span>
               </li>
             ))}

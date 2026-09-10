@@ -35,7 +35,7 @@ const FLAGGED: ReadonlySet<string> = new Set([
  * - resolved: within range now, was flagged before
  * - improved: flagged both reports, but moved toward range
  * - worsened: flagged both reports, moved away from range
- * - stable: within range in both reports (a moved-but-normal value; no badge)
+ * - stable: within range in both reports (a moved-but-normal value; not tagged)
  */
 export type ChangeClass =
   | "new"

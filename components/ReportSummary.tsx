@@ -42,7 +42,7 @@ export function ReportSummary({
     >
       <h2 className="font-serif text-xl font-semibold text-ink">{labels.heading}</h2>
 
-      {/* Session 1 Task 1 — the aggregate opener. Calm, muted, not a badge: it
+      {/* Session 1 Task 1 — the aggregate opener. Calm, muted, understated: it
           gives scale before Part A names a single value. Deterministic text. */}
       {summary.opener && (
         <p data-testid="summary-opener" className="text-ink/70">
@@ -112,7 +112,7 @@ export function ReportSummary({
             <HelpCircle className="size-4 text-muted" aria-hidden />
             {labels.cannotTell}
           </summary>
-          <ul className="mt-3 space-y-2 text-ink/70">
+          <ul className="space-y-2 pt-3 text-ink/70">
             {summary.cannotDetermine.map((s, i) => (
               <li key={i}>{s}</li>
             ))}
