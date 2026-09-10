@@ -4258,3 +4258,33 @@ condition content is authored DETERMINISTICALLY from the cited combination rules
 **Known residuals (pre-existing, NOT from this session):** batch2-phase1, cleanup-deletion,
 cleanup-invoice-backfill (live-DB rows absent in this env) and agent-guardrails
 "against real Gemini" (needs a live Gemini API key). None involve this session's code.
+
+---
+
+## FUTURE SESSIONS — backlog (Session 3 Task 9)
+
+Documented-but-not-built ideas, captured so a later session can pick them up. Each
+must hold the T2 line (no diagnosis, no prediction, no prescription) if built.
+
+- **Appointment preparation guide** — a dedicated patient-facing screen/page that
+  aggregates, for a report: what to bring, what to tell the doctor upfront, the top
+  questions from this report, and what the doctor will likely do next. Patient-facing,
+  not doctor-facing (distinct from the doctor PDF).
+- **Medication and supplement interference** — a `medicationNote` field on parameter
+  pages listing common medications/supplements that affect the test: biotin → TSH,
+  metformin → B12, NSAIDs → creatinine, exercise → ALT, dehydration → creatinine.
+  Informational ("can affect this test"), never advice to start/stop anything.
+- **Progress tracker** — when a user has 3+ reports, a timeline with a plain-language
+  reading of the trend ("Your HbA1c has dropped from 7.2 to 6.8 over six months — a
+  meaningful improvement at this pace"). Factual movement only, never good/bad framing
+  beyond the neutral direction.
+- **Family context notes** — a `familyNote` field suggesting, where evidence supports
+  it, whether family members might consider testing for a parameter. Never alarming.
+- **Time context** — a `timeContext` field, e.g. "Iron stores typically take several
+  months to rebuild even with treatment [BSH]." Sets realistic expectations; cited.
+- **Pattern pages in Hindi and Spanish** — the top 10 patterns in Hindi first, then
+  Spanish. Native writing via Gemini, reviewed; same comfortNote/commonCauses/
+  cannotDetermine structure, all cited, no diagnosis.
+- **Language preference** — a localStorage-based language preference: user picks once,
+  remembered; a banner on parameter pages ("View in Telugu →") offers a one-click
+  switch. No server state; honours the existing hreflang set.
