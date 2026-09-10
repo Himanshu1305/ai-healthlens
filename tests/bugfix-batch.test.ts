@@ -328,6 +328,33 @@ describe("fix-12 — Meera context carries family/time/medication notes for flag
   });
 });
 
+describe("fix-13 — Meera replies never start with a lowercase letter", () => {
+  it("capitalizeReply fixes a dropped leading capital", async () => {
+    const { capitalizeReply } = await import("@/lib/ai/agent");
+    expect(capitalizeReply("hat is a thoughtful question.")).toBe("Hat is a thoughtful question.");
+    expect(capitalizeReply("  that's fine")).toBe("  That's fine");
+    expect(capitalizeReply("Already capital")).toBe("Already capital");
+    expect(capitalizeReply("123 then text")).toBe("123 Then text");
+  });
+
+  it("the whole agent turn capitalises the model reply", async () => {
+    const { runAgentTurn } = await import("@/lib/ai/agent");
+    const ctx = {
+      profile: { ageBand: null, sex: null },
+      report: { label: "r" },
+      patternSummary: null,
+      parameters: [],
+    };
+    const res = await runAgentTurn(ctx, [], "hi", async () => "hat is a thoughtful question about your results.");
+    expect(res.message[0]).toBe("H");
+  });
+
+  it("the system prompt instructs against lowercase sentence starts", async () => {
+    const { AGENT_SYSTEM_PROMPT } = await import("@/lib/ai/agent");
+    expect(AGENT_SYSTEM_PROMPT).toMatch(/capital letter/i);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {
