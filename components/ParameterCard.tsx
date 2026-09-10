@@ -9,6 +9,7 @@ import { statusTone, type Tone } from "@/lib/results/summary";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
 import { parseDisplayBands } from "@/lib/results/bands";
+import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 /**
  * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
@@ -135,6 +136,15 @@ export async function ParameterCard({
           rangeLabel={p.hasRange ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit }) : undefined}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
         />
+      )}
+
+      {/* Session 3 Task 5 — borderline context. Only on a borderline flag: a calm,
+          medically-accurate note that reference ranges cover 95% of healthy people.
+          Never shown on high/low/critical/normal. Informational, never alarming. */}
+      {isBorderline(p.flag) && (
+        <p data-testid="borderline-context" className="text-sm text-muted">
+          {BORDERLINE_CONTEXT}
+        </p>
       )}
 
       {/* RANGES Phase 3 — all the bands the lab printed, as one calm wrapping line

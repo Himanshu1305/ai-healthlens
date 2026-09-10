@@ -18,6 +18,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
 import { brand } from "@/lib/brand";
 import { statusWord, changeClassLabel, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
@@ -332,6 +333,11 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
         { statusFlag: p.flag },
       ]),
     );
+    // Session 3 Task 5 — the borderline context note, once, when any flagged
+    // value is borderline (calm, reassuring, reference-interval fact).
+    if (flagged.some((p) => isBorderline(p.flag))) {
+      paragraph(ctx, BORDERLINE_CONTEXT, { size: 8.5, color: GREY, gap: 2 });
+    }
   } else {
     paragraph(ctx, "All of your results are within your lab's reference ranges.");
   }
