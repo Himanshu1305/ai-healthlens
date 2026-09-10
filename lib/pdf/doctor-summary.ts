@@ -23,7 +23,7 @@ import {
   type SynthParam,
 } from "@/lib/results/synthesis";
 import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
-import { buildAppointmentGuide, type AppointmentGuide } from "@/lib/results/appointment-guide";
+import { buildAppointmentGuide, readTogetherNames, type AppointmentGuide } from "@/lib/results/appointment-guide";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import type { ProgressSummary } from "@/lib/results/progress";
@@ -645,6 +645,16 @@ export function buildDoctorSummaryData(input: {
     });
   }
 
+  // FIX-9 — decide which parameters may carry a medication (factor) note in the
+  // PDF: flagged, or part of a fired "read together" combination rule.
+  const readTogether = readTogetherNames(
+    input.params.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+  );
+  const isFlaggedFlag = (f: string) =>
+    f === "low" || f === "high" || f.startsWith("borderline") || f.startsWith("critical");
+  const showFactorNote = (name: string, flag: string) =>
+    isFlaggedFlag(flag) || readTogether.has(name);
+
   // Deterministic report summary (Phase 8.1) — same builder as the results page.
   const synthParams: SynthParam[] = input.params.map((p) => ({
     canonical: p.canonical,
@@ -680,7 +690,12 @@ export function buildDoctorSummaryData(input: {
     }),
     // Session 4 Task 4/5 — per-parameter care notes for report parameters that
     // carry them (medication interference, time-to-change, family context).
+    // FIX-9 — medication (factor) notes belong in the PDF only for a FLAGGED
+    // parameter, or one the doctor is reading together with others. A note on a
+    // within-range value (e.g. B12 311 pg/mL, normal) is noise on a doctor sheet;
+    // it still shows on the educational parameter PAGE regardless of flag.
     factorNotes: input.params
+      .filter((p) => showFactorNote(p.canonical, p.flag))
       .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.medicationNote }))
       .filter((x): x is { name: string; note: string } => !!x.note),
     timeNotes: input.params

@@ -54,6 +54,25 @@ export interface GuideParam {
 }
 
 /**
+ * FIX-9 — the canonical names that appear in a combination rule that FIRES on
+ * these params ("what's read together"). The doctor PDF uses this, with the
+ * flagged set, to decide which per-parameter care notes belong there — a note on
+ * a within-range parameter the doctor isn't discussing is just noise.
+ */
+export function readTogetherNames(params: GuideParam[]): Set<string> {
+  const flagByName = new Map(params.map((p) => [p.canonical, p.flag]));
+  const names = new Set<string>();
+  for (const rule of COMBINATION_RULES) {
+    const fired = rule.params.every((rp) => {
+      const f = flagByName.get(rp.canonical);
+      return f != null && matches(f, rp.pattern);
+    });
+    if (fired) for (const rp of rule.params) names.add(rp.canonical);
+  }
+  return names;
+}
+
+/**
  * Build the guide for one report. `questions` are the already-generated patient-
  * perspective questions (top 4 used). The MOST RECENT report's params are passed;
  * in a comparison the caller supplies the newest.

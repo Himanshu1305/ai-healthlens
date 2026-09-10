@@ -234,6 +234,28 @@ describe("fix-8 — the aggregate opener is not duplicated in the summary", () =
   });
 });
 
+describe("fix-9 — PDF medication notes only for flagged / read-together params", () => {
+  it("a within-range param with a medication note is excluded from the PDF", () => {
+    const data = buildDoctorSummaryData(
+      baseInput({
+        params: [
+          param({ canonical: "Vitamin B12", value: 311, unit: "pg/mL", flag: "normal", refLow: 211, refHigh: 911 }),
+        ],
+      }),
+    );
+    expect(data.factorNotes.some((n) => n.name === "Vitamin B12")).toBe(false);
+  });
+
+  it("a flagged param with a medication note is included", () => {
+    const data = buildDoctorSummaryData(
+      baseInput({
+        params: [param({ canonical: "TSH", value: 6, unit: "mIU/L", flag: "high", refLow: 0.4, refHigh: 4 })],
+      }),
+    );
+    expect(data.factorNotes.some((n) => n.name === "TSH")).toBe(true);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {
