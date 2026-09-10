@@ -4412,3 +4412,66 @@ credentials. Exact steps below.
   shows above the compare table.
 - Open the **appointment guide on mobile** (390px) → all four sections readable and
   printable.
+
+## SESSION 4 — FINAL FEATURE SESSION (2026-09-10 — deployed)
+
+The last development session. Ten tasks, each its own commit; full detail +
+commit table in `FINAL_FEATURE_REPORT.md`. Deployed to production (Worker
+`aihealthlens`, Version `2bfa25f0-81a3-420d-8407-7a3a72ceeb59`; edge
+`process-report` redeployed). The T2 line held on every new string (synthesis-
+safety in each task test + `verify:content`); all new content is deterministic
+(no Gemini); FROZEN files untouched.
+
+- **Task 1/8 — upstream regression.** Baseline verified (all upload paths, family
+  selector, consent, error states, concurrent sessions); no regressions. Evidence
+  in `UPSTREAM_REGRESSION_REPORT.md` (baseline + Task-8 "NONE required" table).
+- **Task 2 — language preference.** `hooks/useLanguagePreference.ts` (`rmr_lang_pref`,
+  SSR-safe, fallback `en`). Dismissible, **never-auto-redirect** banner on English
+  parameter pages that have a live version in the preferred language; picker on
+  `/[lang]/parameters`; Meera preference-aware. The banner's top margin lives at the
+  page call site (D4: no `mt-*` in `components/`), gated so it only renders when a
+  non-English version exists.
+- **Task 3 — appointment guide.** `lib/results/appointment-guide.ts`; deterministic
+  4-section guide; free-visible (OUTSIDE the Pro gate), printable, in the doctor PDF,
+  Meera-referenced.
+- **Task 4 — medication/supplement interference notes.** `medicationNote` on 10
+  params (verbatim, cited), merged in `data.ts`; "Factors that can affect this test".
+  `content/parameters/medication-notes.ts` is exempted from the verify-content
+  drug-NAME scan only (e.g. "metformin" is a banned name); dose/freq scans still run.
+- **Task 5 — time & family context.** `timeContext` (7) + `familyContext` (5),
+  cited, no prognosis/genetic-diagnosis language; in the doctor PDF; Meera-aware.
+- **Task 6 — progress tracker (3+ reports).** `lib/results/progress.ts`; surfaced in
+  `/annual-review` ABOVE the compare table, only at 3+ reports; **never red** on
+  worsening (amber at most); in the doctor PDF; Meera-aware.
+- **Task 7 — Hindi pattern pages (top 10).** `/hi/patterns/[slug]` + index, native
+  Hindi, Q1 "क्या मुझे चिंता करनी चाहिए?", `inLanguage: hi`, reciprocal hreflang,
+  sitemap. `phase7-seo` entry count updated (+1 index +10 pages).
+- **Task 9 — manual tasks** logged above ("MANUAL TASKS REQUIRING FOUNDER
+  CREDENTIALS").
+- **Task 10 — 80-step Playwright journey.** `e2e/session4.spec.ts`, both viewports,
+  PUBLIC + credentialed AUTHENTICATED journeys (3-report Pro + 1-report free). **4
+  passed.** Deployed after full gates.
+
+### Session 4 regression matrix (2026-09-10)
+
+| Gate | Result |
+|---|---|
+| typecheck (`tsc --noEmit`) | clean |
+| lint (`eslint`) | 0 errors (14 pre-existing warnings) |
+| unit/integration (`vitest`) | 3725 passed · 3 skipped · 4 failed = known live-DB residuals only |
+| `verify:pii` | PASS ✅ |
+| `verify:content` | PASS ✅ (synthesis T2 hits: 0) |
+| `verify:seo` | PASS ✅ (361 pages) |
+| `next build` / `cf:build` | success |
+| `cf:deploy` | 1007 assets · Version `2bfa25f0-81a3-420d-8407-7a3a72ceeb59` |
+| `deploy:edge` | `process-report` deployed |
+| Playwright `session4` (80 steps) | 4 passed (public + authed × mobile + desktop) |
+
+Known residuals (pre-existing, environmental — require a live Supabase + seeded
+prod data): `batch2-phase1` ×3, `cleanup-invoice-backfill`, `cleanup-deletion`.
+
+**Two spec-only fixes found by the journey (shipped behaviour unchanged):** (1)
+`addInitScript` re-runs on every navigation, so the Part-2 `removeItem` was being
+overwritten — fixed with a later clearing init script; (2) `summary-triage` is
+Pro-gated interpretation, so the Part-8 free-user step now asserts the Pro unlock
+panel + gated-text-absent, with the free-visible appointment guide as the proof.
