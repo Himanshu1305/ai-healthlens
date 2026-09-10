@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import { HINDI_PARAMETERS, getHindiParameter } from "@/content/hi/parameters";
+import { hindiFaqsWithRomanized } from "@/content/hi/romanized";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
@@ -59,9 +60,13 @@ export default async function HindiParameterPage({
   const url = `${base}/hi/parameters/${p.slug}`;
   const enUrl = `${base}/parameters/${p.enSlug}`;
 
+  // Session 2 Task 5 — surface the common Romanised (Latin-script) search query
+  // as an FAQ with a Devanagari answer, on the page and in the FAQ schema.
+  const faqs = hindiFaqsWithRomanized(p);
+
   const jsonLd = jsonLdString(
     { ...articleLd({ headline: p.h1, description: p.metaDescription, url, datePublished: p.lastReviewed }), inLanguage: "hi" },
-    faqPage(p.faqs),
+    faqPage(faqs),
     breadcrumbList([
       { name: "Home", url: `${base}/` },
       { name: p.testName, url },
@@ -136,8 +141,8 @@ export default async function HindiParameterPage({
       <div className="mt-8">
         <Disclosure title="अक्सर पूछे जाने वाले सवाल" testId="hi-faq">
           <dl className="space-y-4 pt-2">
-            {p.faqs.map((f) => (
-              <div key={f.q}>
+            {faqs.map((f) => (
+              <div key={f.q} data-testid="hi-faq-item">
                 <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
                 <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
               </div>
