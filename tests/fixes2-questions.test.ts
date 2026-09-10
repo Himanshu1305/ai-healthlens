@@ -43,7 +43,7 @@ describe("FIXES2 Phase 5 — positive", () => {
     );
     const sexQ = qs.find((q) => /woman/.test(q));
     expect(sexQ).toBeTruthy();
-    expect(sexQ).toContain("10.5 g/dL");
+    expect(sexQ).not.toMatch(/g\/dL|\d/); // Session 3 Task 8: no number/unit in the question
     expect(sexQ).toMatch(/\[WHO\]/); // carries its citation
   });
 });

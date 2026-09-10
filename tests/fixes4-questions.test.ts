@@ -27,30 +27,33 @@ const P = (canonical: string, value: number, unit: string, flag: string, refLow:
 });
 
 describe("FIXES4 P8 positive (M): actionable questions using age/sex where citable", () => {
-  it("an LDL question uses age and asks what to do, cited", () => {
+  it("an LDL question uses age and asks what to do, cited, with NO number/unit (Session 3 Task 8)", () => {
     const q = buildActionableQuestion(
-      { canonical: "LDL Cholesterol", value: 160, unit: "mg/dL", flag: "high" },
+      { canonical: "LDL Cholesterol", flag: "high" },
       { sexNoun: null, hasAge: true },
     )!;
-    expect(q).toContain("160 mg/dL");
+    expect(q).not.toMatch(/mg\/dL|g\/dL|\d/); // no number or unit
+    expect(q).toMatch(/came back above range/); // plain description
     expect(q).toMatch(/at my age/);
-    expect(q).toMatch(/would you recommend|worth discussing/); // what to do
+    expect(q).toMatch(/what would you suggest|would you recommend/); // what to do
     expect(q).toMatch(/\[ACC\/AHA\]/); // cited
   });
 
-  it("an HDL question uses sex context and asks what CAN I DO (not what it means)", () => {
+  it("an HDL question uses sex context and asks what to do, with no number", () => {
     const q = buildActionableQuestion(
-      { canonical: "HDL Cholesterol", value: 31, unit: "mg/dL", flag: "low" },
+      { canonical: "HDL Cholesterol", flag: "low" },
       { sexNoun: "man", hasAge: false },
     )!;
-    expect(q).toContain("31 mg/dL");
+    expect(q).not.toMatch(/mg\/dL|\d/);
     expect(q).toMatch(/men and women/);
-    expect(q).toMatch(/what can I do/i);
+    expect(q).toMatch(/anything I could do/i);
   });
 
   it("a question asks what to do rather than what a number means", () => {
     const qs = flat(generateReportQuestions([P("Calcium", 8.2, "mg/dL", "low", 8.5, 10.5)]));
-    expect(qs.some((q) => /would you recommend|what can I do|what would help/i.test(q))).toBe(true);
+    expect(
+      qs.some((q) => /would you recommend|would you want|anything you would suggest|look for a cause/i.test(q)),
+    ).toBe(true);
   });
 });
 
@@ -66,8 +69,11 @@ describe("FIXES4 P8 positive (N): HbA1c shows both thresholds, cited; the questi
   });
 
   it("the HbA1c question presents BOTH framings and never decides which the reader is", () => {
-    const q = buildHba1cQuestion({ canonical: "HbA1c", value: 6.9, unit: "%", flag: "high" })!;
-    expect(q).toContain("6.9 %");
+    const q = buildHba1cQuestion({ canonical: "HbA1c", flag: "high" })!;
+    // No value or unit (the name "HbA1c" is fine; a measurement is not).
+    expect(q).not.toMatch(/\d+(\.\d+)?\s*%/);
+    expect(q).not.toContain("6.9");
+    expect(q).toMatch(/came back (a little |well )?above range/);
     expect(q).toMatch(/not been diagnosed/i); // undiagnosed framing
     expect(q).toMatch(/if I have/i); // diagnosed framing
     expect(q).toMatch(/\[ADA; RSSDI\]/);
@@ -108,19 +114,19 @@ describe("FIXES4 P8 negative (critical)", () => {
 describe("FIXES4 P8 edge", () => {
   it("with no age or sex, the question omits them (never implied)", () => {
     const q = buildActionableQuestion(
-      { canonical: "LDL Cholesterol", value: 160, unit: "mg/dL", flag: "high" },
+      { canonical: "LDL Cholesterol", flag: "high" },
       { sexNoun: null, hasAge: false },
     )!;
     expect(q).not.toMatch(/at my age/);
     const hdl = buildActionableQuestion(
-      { canonical: "HDL Cholesterol", value: 31, unit: "mg/dL", flag: "low" },
+      { canonical: "HDL Cholesterol", flag: "low" },
       { sexNoun: null, hasAge: false },
     )!;
     expect(hdl).not.toMatch(/men and women/);
   });
 
   it("a parameter with no curated rule falls back to the generic prompt (no crash)", () => {
-    expect(buildActionableQuestion({ canonical: "MCV", value: 70, unit: "fL", flag: "low" }, { sexNoun: null, hasAge: false })).toBeNull();
+    expect(buildActionableQuestion({ canonical: "MCV", flag: "low" }, { sexNoun: null, hasAge: false })).toBeNull();
     const qs = flat(generateReportQuestions([P("MCV", 70, "fL", "low", 80, 100)]));
     expect(qs.length).toBeGreaterThan(0); // generic what-to-do prompts still appear
   });

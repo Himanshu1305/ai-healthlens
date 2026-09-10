@@ -21,15 +21,20 @@ const P = (
 ): EngineParam => ({ canonical, value, unit, flag, refLow, refHigh });
 
 describe("day7 question engine — cross-parameter combinations (positive)", () => {
-  it("low B12 + high MCV generates the combination question naming both numbers", () => {
+  it("low B12 + high MCV generates a plain-language combination question, NO numbers (Session 3 Task 8)", () => {
     const groups = generateReportQuestions([
       P("Vitamin B12", 150, "pg/mL", "low", 200, 900),
       P("MCV", 104, "fL", "high", 80, 100),
     ]);
-    const q = flat(groups).find((x) => /B12/.test(x) && /MCV/.test(x));
+    // The connection question describes what came back flagged together, in plain
+    // words (the rule's groupLabel), never the values.
+    const q = flat(groups).find((x) => /came back flagged together/.test(x));
     expect(q).toBeTruthy();
-    expect(q).toContain("150 pg/mL");
-    expect(q).toContain("104 fL");
+    expect(q).toMatch(/vitamin B12 and red-cell size/);
+    // No value or unit (the parameter NAME "B12" is fine; a measurement is not).
+    expect(q).not.toMatch(/\d+(\.\d+)?\s*(pg\/mL|fL|mg\/dL|g\/dL)/);
+    expect(q).not.toContain("150");
+    expect(q).not.toContain("104");
   });
 
   it("a combination rule does NOT fire when only one of its parameters is flagged", () => {
@@ -53,7 +58,8 @@ describe("day7 question engine — cross-report change (finding 12)", () => {
     // Finding 12: the value-restating "changed from A to B — what would you
     // suggest?" is removed from the single-report set (report-reading).
     expect(flat(groups).some((x) => /changed from/.test(x))).toBe(false);
-    expect(flat(groups).some((x) => /what would you suggest/i.test(x))).toBe(false);
+    // The changed VALUES themselves are never read back to the doctor.
+    expect(flat(groups).every((x) => !x.includes("148") && !x.includes("118"))).toBe(true);
   });
 
   it("generateComparisonQuestions names the changed test WITHOUT reading its values", () => {
@@ -149,12 +155,14 @@ describe("day7 question engine — edge cases", () => {
     for (const q of qs) expect(q).not.toMatch(/what does that mean for me/i);
   });
 
-  it("a sex-specific flagged value names the real number in a citable question", () => {
+  it("a sex-specific flagged value is citable and plain-language — woman + [WHO], no number (Session 3 Task 8)", () => {
     const groups = generateReportQuestions([P("Hemoglobin", 10.5, "g/dL", "low", 12, 15)], {
       sex: "Female",
     });
     const qs = flat(groups);
-    expect(qs.some((x) => x.includes("10.5 g/dL") && /woman/.test(x) && /\[WHO\]/.test(x))).toBe(true);
+    const sexQ = qs.find((x) => /woman/.test(x) && /\[WHO\]/.test(x));
+    expect(sexQ).toBeTruthy();
+    expect(sexQ).not.toMatch(/g\/dL|\d/); // no number or unit in the question
   });
 
   it("a 40-parameter report does not produce an unusable wall (capped at 6, ordered)", () => {

@@ -10,6 +10,8 @@
 import type { QuestionGroup, QuestionGroupKey } from "@/lib/types";
 import { COMBINATION_RULES, type FlagPattern } from "@/lib/questions/combinations";
 import { buildActionableQuestion, buildHba1cQuestion } from "@/lib/questions/actionable";
+import { patternSlugForRule } from "@/lib/results/synthesis";
+import { getPatternPage } from "@/content/patterns/data";
 
 export interface EngineParam {
   canonical: string;
@@ -162,15 +164,35 @@ export function generateReportQuestions(
   const bigger: string[] = [];
 
   // 1) Cross-parameter combination questions (high value — read together).
-  for (const rule of COMBINATION_RULES) {
-    const matched = rule.params.map((rp) => {
+  //    Session 3 Task 8: the question leads with the patient's EXPERIENCE and a
+  //    PLAIN description of what came back flagged together (the rule's groupLabel),
+  //    never the numbers — the doctor can see those. Four templates: a connection
+  //    question per fired pattern, then one next-steps, one lifestyle (only when
+  //    the pattern has a food/lifestyle angle) and one timeline question.
+  const firedRules = COMBINATION_RULES.filter((rule) =>
+    rule.params.every((rp) => {
       const p = byName.get(rp.canonical);
-      return p && matchesPattern(p.flag, rp.pattern) ? p : null;
-    });
-    if (matched.every((m) => m !== null)) {
-      const vals = (matched as EngineParam[]).map((p) => ({ value: p.value, unit: p.unit }));
-      aboutThis.push(rule.question(vals));
+      return p != null && matchesPattern(p.flag, rp.pattern);
+    }),
+  );
+  for (const rule of firedRules) {
+    aboutThis.push(
+      `Two of my results came back flagged together — ${rule.groupLabel}. Could these be connected, and is there something I should look into?`,
+    );
+  }
+  if (firedRules.length > 0) {
+    const first = firedRules[0];
+    whatNext.push(
+      `What would the next step usually be when ${first.groupLabel} show up flagged together?`,
+    );
+    const slug = patternSlugForRule(first.id);
+    const pattern = slug ? getPatternPage(slug) : null;
+    if (pattern && (pattern.foodHubSlug || pattern.lifestyleNote)) {
+      whatNext.push(
+        `Is there anything I could try in terms of diet or activity that might help with ${first.groupLabel}?`,
+      );
     }
+    bigger.push(`Is this the kind of thing that changes quickly, or is it usually slow-moving?`);
   }
 
   // 2) ACTIONABLE, report-derived questions (FIXES4 M): WHAT TO DO, in the
@@ -186,12 +208,12 @@ export function generateReportQuestions(
   for (const p of flagged) {
     // HbA1c reads differently for a diagnosed vs undiagnosed reader — present
     // BOTH, never decide which the reader is (finding N).
-    const hba1c = buildHba1cQuestion(p);
+    const hba1c = buildHba1cQuestion({ canonical: p.canonical, flag: p.flag });
     if (hba1c) {
       whatNext.push(hba1c);
       continue;
     }
-    const q = buildActionableQuestion(p, actionCtx);
+    const q = buildActionableQuestion({ canonical: p.canonical, flag: p.flag }, actionCtx);
     if (q) whatNext.push(q);
   }
 
