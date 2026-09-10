@@ -64,6 +64,14 @@ export interface ReportSummary {
   flaggedCount: number;
   /** Session 1 Task 1 — total parameters with a range to compare against. */
   comparableCount: number;
+  /**
+   * Session 1 Task 2 — "What is reassuring": up to 3 named parameters that are
+   * within range AND clinically meaningful to a reader (not trivial red-cell
+   * indices like RDW/MCHC/MPV). Distinct from partC, which is one general
+   * sentence. Each entry is "Your [parameter] ([value] [unit]) is within your
+   * lab's range." Empty when no comparable, meaningful within-range value exists.
+   */
+  reassuring: string[];
   /** "What stands out" — up to 4 sentences naming out-of-range values, ordered. */
   partA: string[];
   /** "What is read together" — cited cross-parameter statements. */
@@ -252,6 +260,76 @@ export function buildSynthesisPartB(params: readonly SynthParam[]): PartBStateme
   return out;
 }
 
+/**
+ * Session 1 Task 2 — parameters a reader recognises and cares about, in the order
+ * we would surface them as reassuring. Membership here IS the "clinically
+ * meaningful" gate: a within-range value is only offered as reassurance if it is
+ * on this list, so trivial indices (RDW, MCHC, MCH, MPV, MCV …) never appear.
+ * Canonical names match the content model (see lib/questions/combinations.ts).
+ */
+export const REASSURING_PRIORITY: readonly string[] = [
+  "HbA1c",
+  "Fasting Glucose",
+  "Creatinine",
+  "eGFR",
+  "TSH",
+  "Free T4 (FT4)",
+  "LDL Cholesterol",
+  "HDL Cholesterol",
+  "Total Cholesterol",
+  "Triglycerides",
+  "Hemoglobin",
+  "Ferritin",
+  "Vitamin D (25-OH)",
+  "Vitamin B12",
+  "Calcium",
+  "Uric Acid",
+  "CRP",
+  "ALT (SGPT)",
+  "AST (SGOT)",
+  "Total Bilirubin",
+  "Albumin",
+  "Platelet Count",
+  "WBC",
+  "Sodium",
+  "Potassium",
+  "GGT",
+  "ALP",
+];
+const REASSURING_INDEX = new Map(REASSURING_PRIORITY.map((n, i) => [n, i]));
+
+/** Session 1 Task 2 — how many reassuring parameters the summary names at most. */
+export const MAX_REASSURING = 3;
+
+/**
+ * Session 1 Task 2 — build the "What is reassuring" list. Deterministic: CODE
+ * picks which within-range parameters are worth naming (the clinically-meaningful
+ * set), preferring those with a cited bodyRole, capped at 3. Factual only — it
+ * states the value sits within the lab's range, never that the reader is "fine".
+ */
+export function buildSynthesisReassuring(params: readonly SynthParam[]): string[] {
+  const candidates = params.filter(
+    (p) => p.flag === "normal" && isComparable(p) && REASSURING_INDEX.has(p.canonical),
+  );
+  const ordered = candidates
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => {
+      // Prefer parameters that carry a cited one-liner (bodyRole) — a reader
+      // recognises them — then the curated priority order, then input order.
+      const br = Number(Boolean(b.p.bodyRole)) - Number(Boolean(a.p.bodyRole));
+      if (br !== 0) return br;
+      const pr =
+        (REASSURING_INDEX.get(a.p.canonical) ?? Infinity) -
+        (REASSURING_INDEX.get(b.p.canonical) ?? Infinity);
+      if (pr !== 0) return pr;
+      return a.i - b.i;
+    })
+    .map((x) => x.p);
+  return ordered
+    .slice(0, MAX_REASSURING)
+    .map((p) => `Your ${p.canonical} (${fmt(p.value, p.unit)}) is within your lab's range.`);
+}
+
 /** Part C — "What is steady". One calm sentence on within-range values. */
 export function buildSynthesisPartC(params: readonly SynthParam[]): string {
   const total = params.length;
@@ -306,15 +384,18 @@ export function buildReportSummary(params: readonly SynthParam[]): ReportSummary
   const comparableCount = comparable.length;
   const flaggedCount = comparable.filter((p) => isFlagged(p.flag)).length;
   const opener = buildSummaryOpener(flaggedCount, comparableCount);
+  const reassuring = buildSynthesisReassuring(params);
   return {
     opener,
     flaggedCount,
     comparableCount,
+    reassuring,
     partA,
     partB,
     partC,
     orderedFlagged,
-    hasContent: partA.length > 0 || partB.length > 0 || partC.trim().length > 0,
+    hasContent:
+      partA.length > 0 || partB.length > 0 || partC.trim().length > 0 || reassuring.length > 0,
   };
 }
 

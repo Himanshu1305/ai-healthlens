@@ -297,6 +297,7 @@ export default async function ResultsPage({
     heading: t("summaryReadingHeading"),
     standOut: t("summaryStandOut"),
     readTogether: t("summaryReadTogether"),
+    reassuring: t("summaryReassuring"),
     steady: t("summarySteady"),
   };
   // Calm, pre-translated fallbacks for the per-section error boundaries (Phase 1).

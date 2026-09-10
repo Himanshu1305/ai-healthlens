@@ -27,6 +27,8 @@ export function ReportSummary({
     standOut: string;
     readTogether: string;
     steady: string;
+    /** Session 1 Task 2 — "What's reassuring" section label. */
+    reassuring: string;
   };
 }) {
   if (!summary.hasContent) return null;
@@ -69,6 +71,22 @@ export function ReportSummary({
           <ul className="space-y-2 text-ink/85">
             {summary.partB.map((b) => (
               <li key={b.ruleId}>{b.text}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      {/* Session 1 Task 2 — "What's reassuring": named within-range values a
+          reader recognises. Calm, check icon; only shown when it has entries. */}
+      {summary.reassuring.length > 0 && (
+        <div data-testid="summary-reassuring">
+          <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
+            <Check className="size-4 text-status-good" aria-hidden />
+            {labels.reassuring}
+          </p>
+          <ul className="space-y-2 text-ink/85">
+            {summary.reassuring.map((s, i) => (
+              <li key={i}>{s}</li>
             ))}
           </ul>
         </div>

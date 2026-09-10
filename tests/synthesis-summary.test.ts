@@ -9,6 +9,8 @@ import { describe, it, expect } from "vitest";
 import {
   buildReportSummary,
   buildSummaryOpener,
+  buildSynthesisReassuring,
+  MAX_REASSURING,
   buildSynthesisPartA,
   buildSynthesisPartB,
   buildSynthesisPartC,
@@ -207,6 +209,78 @@ describe("Task 1 — summary opener (aggregate count)", () => {
     expect(buildSummaryOpener(1, 13)).toBe(
       "1 of 13 results is outside your lab's reference range.",
     );
+  });
+});
+
+describe("Task 2 — reassuring findings section", () => {
+  const norm = (canonical: string, value: number, unit: string): SynthParam =>
+    P({ canonical, value, unit, flag: "normal", refLow: 0, refHigh: 100, bodyRole: "does a thing" });
+
+  it("positive: names up to 3 clinically meaningful within-range parameters", () => {
+    const params = [
+      norm("HbA1c", 5.2, "%"),
+      norm("Creatinine", 0.9, "mg/dL"),
+      norm("TSH", 2.1, "mIU/L"),
+      norm("LDL Cholesterol", 90, "mg/dL"),
+    ];
+    const r = buildSynthesisReassuring(params);
+    expect(r.length).toBe(MAX_REASSURING);
+    expect(r[0]).toBe("Your HbA1c (5.2 %) is within your lab's range.");
+    expect(r.every((s) => s.includes("within your lab's range"))).toBe(true);
+  });
+
+  it("negative: does not surface trivial markers (RDW, MCHC, MPV)", () => {
+    const params = [
+      norm("RDW", 13, "%"),
+      norm("MCHC", 33, "g/dL"),
+      norm("MPV", 10, "fL"),
+    ];
+    expect(buildSynthesisReassuring(params)).toHaveLength(0);
+  });
+
+  it("negative: does not surface flagged parameters as reassuring", () => {
+    const params = [
+      P({ canonical: "HbA1c", value: 9, unit: "%", flag: "high", refLow: 0, refHigh: 5.6 }),
+      norm("Creatinine", 0.9, "mg/dL"),
+    ];
+    const r = buildSynthesisReassuring(params);
+    expect(r.some((s) => s.includes("HbA1c"))).toBe(false);
+    expect(r.some((s) => s.includes("Creatinine"))).toBe(true);
+  });
+
+  it("negative: absent when no comparable within-range parameter exists", () => {
+    const params = [
+      P({ canonical: "HbA1c", value: 5.2, unit: "%", flag: "normal", refLow: null, refHigh: null }),
+    ];
+    expect(buildSynthesisReassuring(params)).toHaveLength(0);
+  });
+
+  it("edge: all parameters flagged → no reassuring section", () => {
+    const params = [
+      P({ canonical: "HbA1c", value: 9, unit: "%", flag: "high", refLow: 0, refHigh: 5.6 }),
+      P({ canonical: "LDL Cholesterol", value: 200, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 100 }),
+    ];
+    expect(buildReportSummary(params).reassuring).toHaveLength(0);
+  });
+
+  it("edge: 1 within-range meaningful → shows 1; more than 3 → shows only 3", () => {
+    expect(buildSynthesisReassuring([norm("TSH", 2, "mIU/L")])).toHaveLength(1);
+    const many = [
+      norm("HbA1c", 5, "%"),
+      norm("TSH", 2, "mIU/L"),
+      norm("Creatinine", 0.9, "mg/dL"),
+      norm("LDL Cholesterol", 90, "mg/dL"),
+      norm("Hemoglobin", 14, "g/dL"),
+    ];
+    expect(buildSynthesisReassuring(many)).toHaveLength(3);
+  });
+
+  it("negative: reassuring sentences carry no T2/T3 violation", () => {
+    const params = [norm("HbA1c", 5, "%"), norm("Creatinine", 0.9, "mg/dL"), norm("TSH", 2, "mIU/L")];
+    for (const s of buildSynthesisReassuring(params)) {
+      expect(diagnosticInferenceViolations(s)).toHaveLength(0);
+      expect(predictionViolations(s)).toHaveLength(0);
+    }
   });
 });
 
