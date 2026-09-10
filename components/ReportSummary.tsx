@@ -110,6 +110,20 @@ export function ReportSummary({
             {summary.partA.map((s, i) => (
               <p key={i}>{s}</p>
             ))}
+            {/* FIX-7 — the overflow beyond the Part A cap is a clickable anchor that
+                scrolls to the flagged cards below, replacing the old plain-text
+                "…listed below." which never explained WHERE "below" was. Inside the
+                space-y wrapper so it inherits rhythm (no mt-* utility, D4). */}
+            {summary.partAOverflow > 0 && (
+              <a
+                href="#attention-section"
+                data-testid="summary-part-a-more"
+                className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
+              >
+                Another {summary.partAOverflow}{" "}
+                {summary.partAOverflow === 1 ? "flagged result is" : "flagged results are"} shown in the cards below ↓
+              </a>
+            )}
           </div>
         </div>
       )}

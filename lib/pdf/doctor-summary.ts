@@ -669,7 +669,9 @@ export function buildDoctorSummaryData(input: {
     labComments: (input.labComments ?? []).filter((c) => c && c.name && c.text),
     trends,
     previousReportDate: input.previousReportDate ?? null,
-    summary: buildReportSummary(synthParams),
+    // FIX-7 — uncapped Part A: the PDF lists EVERY flagged parameter (no cards to
+    // scroll to), so there is no "another N … listed below" line.
+    summary: buildReportSummary(synthParams, { partACap: Infinity }),
     // Session 4 Task 3 — the appointment guide, from this report's params +
     // its already-generated patient-perspective questions.
     appointmentGuide: buildAppointmentGuide({

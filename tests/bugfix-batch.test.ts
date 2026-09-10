@@ -193,6 +193,33 @@ describe("fix-6 — one-sided printed ranges render as < or > (not em-dash)", ()
   });
 });
 
+describe("fix-7 — PDF lists all flagged params; screen shows an anchor", () => {
+  it("PDF (uncapped) lists every flagged param; screen caps + overflows", async () => {
+    const { buildReportSummary, MAX_PART_A_SENTENCES } = await import("@/lib/results/synthesis");
+    const params = Array.from({ length: 9 }, (_, i) => ({
+      canonical: `P${i}`,
+      value: 100,
+      unit: "u",
+      flag: "high",
+      refLow: 0,
+      refHigh: 10,
+    }));
+    const pdf = buildReportSummary(params, { partACap: Infinity });
+    expect(pdf.partA.length).toBe(9);
+    expect(pdf.partAOverflow).toBe(0);
+    const screen = buildReportSummary(params);
+    expect(screen.partA.length).toBe(MAX_PART_A_SENTENCES);
+    expect(screen.partAOverflow).toBe(9 - MAX_PART_A_SENTENCES);
+  });
+
+  it("the screen renders the overflow as a clickable anchor to the cards", () => {
+    const src = readFileSync(join(fileURLToPath(new URL(".", import.meta.url)), "../components/ReportSummary.tsx"), "utf8");
+    expect(src).toMatch(/data-testid="summary-part-a-more"/);
+    expect(src).toMatch(/href="#attention-section"/);
+    expect(src).toMatch(/partAOverflow > 0/);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {

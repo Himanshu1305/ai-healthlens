@@ -585,7 +585,9 @@ export default async function ResultsPage({
           visible without any interaction. This is where visual-search efficiency
           comes from. Each card is its own error boundary. */}
       {triage.attention.length > 0 && (
-        <section data-testid="attention-section" className="mt-8">
+        // FIX-7 — id is the scroll target for Part A's "shown in the cards below"
+        // anchor; scroll-mt keeps the heading clear of the sticky header.
+        <section id="attention-section" data-testid="attention-section" className="mt-8 scroll-mt-24">
           <h2 className="mb-block font-serif text-xl font-semibold text-ink">
             {t("attentionHeading")}
           </h2>

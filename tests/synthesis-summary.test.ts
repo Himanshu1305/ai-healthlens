@@ -386,9 +386,13 @@ describe("edge cases", () => {
     for (let i = 0; i < 40; i++)
       params.push(P({ canonical: `P${i}`, value: 100 + i, flag: "high", refLow: 0, refHigh: 10 }));
     const summary = buildReportSummary(params);
-    // Part A: at most the cap + one overflow line.
-    expect(summary.partA.length).toBeLessThanOrEqual(MAX_PART_A_SENTENCES + 1);
+    // FIX-7 — Part A holds only the capped named sentences; the overflow is a
+    // structured count rendered as an anchor on screen (no "listed below" line).
+    expect(summary.partA.length).toBeLessThanOrEqual(MAX_PART_A_SENTENCES);
     expect(summary.partB.length).toBeLessThanOrEqual(MAX_PART_B_STATEMENTS);
-    expect(summary.partA.join(" ")).toMatch(/Another \d+ values are outside/);
+    expect(summary.partAOverflow).toBe(40 - MAX_PART_A_SENTENCES);
+    // The uncapped PDF path lists every flagged parameter, no overflow.
+    expect(buildReportSummary(params, { partACap: Infinity }).partAOverflow).toBe(0);
+    expect(buildReportSummary(params, { partACap: Infinity }).partA.length).toBe(40);
   });
 });

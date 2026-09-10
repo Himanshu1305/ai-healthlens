@@ -127,8 +127,12 @@ export interface ReportSummary {
    * sentence that always appears. Never invented; only existing cited content.
    */
   cannotDetermine: string[];
-  /** "What stands out" — up to 4 sentences naming out-of-range values, ordered. */
+  /** "What stands out" — up to `cap` sentences naming out-of-range values, ordered. */
   partA: string[];
+  /** FIX-7 — flagged parameters beyond the Part A cap (shown as cards below). 0 in
+   *  the PDF (uncapped) and when nothing overflowed. Drives the "shown below ↓"
+   *  anchor on the results screen. */
+  partAOverflow: number;
   /** "What is read together" — cited cross-parameter statements. */
   partB: PartBStatement[];
   /** "What is steady" — one sentence on what is within range (may be ""). */
@@ -252,25 +256,33 @@ export function orderFlaggedForSummary(params: readonly SynthParam[]): SynthPara
  * inventing nothing (2.4). Keeping one entry per parameter preserves the cap so a
  * 40-parameter report never becomes a wall of text.
  */
-export function buildSynthesisPartA(params: readonly SynthParam[]): string[] {
+export function buildSynthesisPartA(
+  params: readonly SynthParam[],
+  // FIX-7 — the cap is a display concern of the results SCREEN (the overflow
+  // parameters sit in cards below). The doctor PDF passes Infinity so it lists
+  // EVERY flagged parameter — there are no cards to scroll to in a PDF.
+  cap: number = MAX_PART_A_SENTENCES,
+): string[] {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
-  const named = ordered.slice(0, MAX_PART_A_SENTENCES);
-  const sentences = named.map((p) => {
-    // FINDING 7 — Part A no longer appends the parameter's `bodyRole` one-liner:
-    // that is verbatim the text the parameter CARD shows below, so the summary
-    // was reading the report twice. Part A is now just the anchor (name + value
-    // + where it sits); the "so what" comes from Part B (the pattern) — the thing
-    // only visible by reading the whole report, which no single card can say.
-    return `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`;
-  });
-  const remaining = ordered.length - named.length;
-  if (remaining > 0) {
-    sentences.push(
-      `Another ${remaining} ${remaining === 1 ? "value is" : "values are"} outside your lab's range, listed below.`,
-    );
-  }
-  return sentences;
+  const named = ordered.slice(0, cap);
+  // FINDING 7 — Part A no longer appends the parameter's `bodyRole` one-liner:
+  // that is verbatim the text the parameter CARD shows below, so the summary
+  // was reading the report twice. Part A is now just the anchor (name + value
+  // + where it sits); the "so what" comes from Part B (the pattern) — the thing
+  // only visible by reading the whole report, which no single card can say.
+  // FIX-7 — the "another N …" overflow line is NO LONGER appended here; it is a
+  // structured count (partAOverflow) so the screen can render it as a clickable
+  // anchor to the cards below, and the PDF (uncapped) omits it entirely.
+  return named.map((p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`);
+}
+
+/** FIX-7 — how many flagged parameters were left out of Part A by the cap. */
+export function partAOverflowCount(
+  params: readonly SynthParam[],
+  cap: number = MAX_PART_A_SENTENCES,
+): number {
+  return Math.max(0, orderFlaggedForSummary(params).length - cap);
 }
 
 /** Part B — "What is read together". Cited cross-parameter statements. */
@@ -489,8 +501,15 @@ export function buildTriage(params: readonly SynthParam[]): {
  * model has rephrased Part A into a calmer opening, is NOT used here — this is
  * the source of truth the model is constrained to. See lib/ai for the v3 path.
  */
-export function buildReportSummary(params: readonly SynthParam[]): ReportSummary {
-  const partA = buildSynthesisPartA(params);
+export function buildReportSummary(
+  params: readonly SynthParam[],
+  // FIX-7 — the doctor PDF passes { partACap: Infinity } to list every flagged
+  // parameter; the results screen uses the default cap + the overflow anchor.
+  opts: { partACap?: number } = {},
+): ReportSummary {
+  const cap = opts.partACap ?? MAX_PART_A_SENTENCES;
+  const partA = buildSynthesisPartA(params, cap);
+  const partAOverflow = partAOverflowCount(params, cap);
   const partB = buildSynthesisPartB(params);
   const partC = buildSynthesisPartC(params);
   const orderedFlagged = orderFlaggedForSummary(params).map((p) => p.canonical);
@@ -511,6 +530,7 @@ export function buildReportSummary(params: readonly SynthParam[]): ReportSummary
     reassuring,
     cannotDetermine,
     partA,
+    partAOverflow,
     partB,
     partC,
     orderedFlagged,
