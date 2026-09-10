@@ -256,6 +256,15 @@ describe("fix-9 — PDF medication notes only for flagged / read-together params
   });
 });
 
+describe("fix-10 — sign out clears the client-side session", () => {
+  const src = readFileSync(join(fileURLToPath(new URL(".", import.meta.url)), "../components/AuthNav.tsx"), "utf8");
+  it("signOut calls the browser client's auth.signOut() before navigating", () => {
+    expect(src).toMatch(/createClient\(\)\.auth\.signOut\(\)/);
+    expect(src).toMatch(/fetch\("\/api\/auth\/signout"/);
+    expect(src).toMatch(/window\.location\.href = "\/"/);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {

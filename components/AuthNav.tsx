@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { createClient } from "@/lib/supabase/client";
 import { useSignedIn } from "@/hooks/use-signed-in";
 import { usePlan } from "@/hooks/use-plan";
 import { proTagVisible, adminLinkVisible } from "@/lib/auth/plan-cookie";
@@ -39,6 +40,19 @@ export function AuthNav() {
   }, []);
 
   async function signOut() {
+    // FIX-10 ROOT CAUSE: the server route cleared the httpOnly Supabase cookies
+    // and the readable rmr_auth flag, but the BROWSER Supabase client persists its
+    // own session in localStorage. That survived the server sign-out, so on the
+    // next load onAuthStateChange fired with the stale session and RE-PROMOTED the
+    // header to signed-in (useSignedIn promotes on any session?.user). Incognito
+    // had no persisted session, which is why it "worked" there. Clear the client
+    // session first (fires SIGNED_OUT → the dropdown disappears immediately), then
+    // the server session, then hard-navigate so every RSC re-reads the cleared state.
+    try {
+      await createClient().auth.signOut();
+    } catch {
+      /* ignore — still clear the server session below */
+    }
     try {
       await fetch("/api/auth/signout", { method: "POST" });
     } catch {
