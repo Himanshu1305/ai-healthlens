@@ -4475,3 +4475,67 @@ prod data): `batch2-phase1` ×3, `cleanup-invoice-backfill`, `cleanup-deletion`.
 overwritten — fixed with a later clearing init script; (2) `summary-triage` is
 Pro-gated interpretation, so the Part-8 free-user step now asserts the Pro unlock
 panel + gated-text-absent, with the free-visible appointment guide as the proof.
+
+## BUGFIX SESSION (2026-09-11 — deployed)
+
+13 bugs fixed (root cause diagnosed + stated in a code comment before any code),
+then a comprehensive E2E regression suite (`e2e/full-regression.spec.ts`) driven
+green. Each fix its own commit; full detail + commit table in
+`BUGFIX_REPORT_2026-09-11.md`. Deployed (Worker Version
+`acd3ff66-d319-4d12-a06f-40ebaa889acd`; edge `process-report` redeployed). T2 held
+on every new string (`tests/bugfix-batch.test.ts` + `verify:content`); FROZEN
+files untouched.
+
+- **fix-1 named bands** — `bandIndexForValue()` + `components/BandedScale.tsx` mark
+  the reader's value on the correct band (HbA1c/cholesterol/vitamin D); doctor PDF
+  (both renderers) gains a named-band table.
+- **fix-2 age/sex** — a DISPLAY fix, not extraction: age (banded, privacy) + sex are
+  already extracted/stored (migration 0023) and in Meera's context; only the PDF
+  header omitted them. No new migration; exact age is never stored.
+- **fix-3 combination rules** — added `ldl-high-hdl-low`, `non-hdl-high-hdl-low`
+  (NCEP, real canonicals); enhanced the existing `alt-ggt` liver rule with a
+  pattern + nextTests so it feeds the appointment guide. Rule count 22 → 24.
+- **fix-4 cannot-tell teaser** — ReportSummary `<details>` gains a chevron + an
+  80-char first-sentence teaser (collapsed) and opens by default on a critical flag.
+- **fix-5 duplicate range label** — ValueLine sr-only no longer re-labels the range
+  ("Your lab's range is Your lab's range:…"); the visible chip is the one source.
+- **fix-6 one-sided range** — `rangeLabelMax`/`rangeLabelMin` + ValueLine/PDF render
+  "<55" / ">40" instead of "—–55".
+- **fix-7 PDF cap / anchor** — `buildReportSummary(params,{partACap:Infinity})` lists
+  every flagged param in the PDF; the screen shows a clickable overflow anchor
+  (`partAOverflow`) to `#attention-section`.
+- **fix-8 duplicate opener** — dropped the component `summary-opener` render; the
+  page-level `summary-headline` is the single opener (it was never inside Part A).
+- **fix-9 PDF med notes** — `factorNotes` gated to flagged / read-together
+  (`readTogetherNames()`); the parameter page still shows all notes.
+- **fix-10 sign out** — AuthNav clears the browser client's localStorage session
+  (client `auth.signOut()`) before the server route + hard nav; fixes the
+  works-only-in-incognito bug.
+- **fix-11 language link** — the "Available in N languages" link is now the first
+  element below the H1 (kept the world-glyph SVG, never an emoji).
+- **fix-12 Meera context** — family/time/medication cited notes for flagged params
+  flow into a CARE CONTEXT block in `buildContextBlock`.
+- **fix-13 Meera capitalisation** — prompt instruction + deterministic
+  `capitalizeReply()` so replies never start lowercase.
+- **fix-14 E2E** — `e2e/full-regression.spec.ts` (20 parts, public + gated authed,
+  both viewports; MedPlus/TATA seeded fixtures). **6 passed.** Five spec-selector
+  mismatches found + fixed during the run (product unchanged): English /parameters
+  uses links not param-card; mobile search collapses; param-oneliner is a card
+  testid; agent chat mounts behind a tab; sign-out hard-nav raced the next goto.
+
+### BUGFIX regression matrix (2026-09-11)
+
+| Gate | Result |
+|---|---|
+| eslint | 0 errors (14 pre-existing warnings) |
+| tsc --noEmit | clean |
+| vitest | 3757 passed · 3 skipped · 4 failed = known live-DB residuals only |
+| verify:pii / content / seo | PASS / PASS (T2 hits 0) / PASS |
+| verify:rls | 7/7 |
+| next build / cf:build | success |
+| cf:deploy | Version `acd3ff66-d319-4d12-a06f-40ebaa889acd` |
+| deploy:edge | `process-report` deployed |
+| playwright full-regression | 6 passed |
+
+Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
+`cleanup-invoice-backfill`, `cleanup-deletion`.
