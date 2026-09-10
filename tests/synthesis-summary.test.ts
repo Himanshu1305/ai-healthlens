@@ -11,6 +11,8 @@ import {
   buildSummaryOpener,
   buildSynthesisReassuring,
   MAX_REASSURING,
+  buildCannotDetermine,
+  GLOBAL_CANNOT_DETERMINE,
   buildSynthesisPartA,
   buildSynthesisPartB,
   buildSynthesisPartC,
@@ -25,6 +27,7 @@ import {
   diagnosticInferenceViolations,
   predictionViolations,
 } from "@/lib/content/synthesis-safety";
+import { COMBINATION_RULES } from "@/lib/questions/combinations";
 
 const P = (over: Partial<SynthParam> & { canonical: string; flag: string }): SynthParam => ({
   value: 1,
@@ -280,6 +283,80 @@ describe("Task 2 — reassuring findings section", () => {
     for (const s of buildSynthesisReassuring(params)) {
       expect(diagnosticInferenceViolations(s)).toHaveLength(0);
       expect(predictionViolations(s)).toHaveLength(0);
+    }
+  });
+});
+
+describe("Task 3 — what this report cannot determine", () => {
+  it("positive: includes the fired rule's cannotConclude AND the global sentence", () => {
+    const s = buildReportSummary(lipidReport);
+    expect(s.partB.some((b) => b.ruleId === "tg-hdl")).toBe(true);
+    expect(s.cannotDetermine.some((c) => c.includes("balance of your cholesterol numbers"))).toBe(true);
+    expect(s.cannotDetermine).toContain(GLOBAL_CANNOT_DETERMINE);
+  });
+
+  it("positive: the global limitation sentence always appears", () => {
+    const allNormal = [
+      P({ canonical: "TSH", flag: "normal", refLow: 0, refHigh: 4 }),
+    ];
+    const s = buildReportSummary(allNormal);
+    expect(s.cannotDetermine).toContain(GLOBAL_CANNOT_DETERMINE);
+  });
+
+  it("edge: no combination rules fired → only the global sentence", () => {
+    const single = [
+      P({ canonical: "LDL Cholesterol", value: 160, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 100 }),
+    ];
+    const s = buildReportSummary(single);
+    expect(s.partB).toHaveLength(0);
+    expect(s.cannotDetermine).toEqual([GLOBAL_CANNOT_DETERMINE]);
+  });
+
+  it("edge: multiple rules fire → deduplicated, global appears exactly once", () => {
+    const params: SynthParam[] = [
+      P({ canonical: "Triglycerides", value: 220, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 150 }),
+      P({ canonical: "HDL Cholesterol", value: 32, unit: "mg/dL", flag: "low", refLow: 40, refHigh: 60 }),
+      P({ canonical: "Ferritin", value: 5, unit: "ng/mL", flag: "low", refLow: 30, refHigh: 300 }),
+      P({ canonical: "Hemoglobin", value: 9, unit: "g/dL", flag: "low", refLow: 12, refHigh: 16 }),
+    ];
+    const s = buildReportSummary(params);
+    const globals = s.cannotDetermine.filter((c) => c === GLOBAL_CANNOT_DETERMINE);
+    expect(globals).toHaveLength(1);
+    expect(new Set(s.cannotDetermine).size).toBe(s.cannotDetermine.length);
+  });
+
+  it("negative: no cannotDetermine sentence crosses T2/T3, no medication named as advice", () => {
+    const params: SynthParam[] = [
+      P({ canonical: "Triglycerides", value: 220, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 150 }),
+      P({ canonical: "HDL Cholesterol", value: 32, unit: "mg/dL", flag: "low", refLow: 40, refHigh: 60 }),
+      P({ canonical: "Fasting Glucose", value: 140, unit: "mg/dL", flag: "high", refLow: 70, refHigh: 99 }),
+      P({ canonical: "HbA1c", value: 7, unit: "%", flag: "high", refLow: 4, refHigh: 5.6 }),
+    ];
+    for (const c of buildReportSummary(params).cannotDetermine) {
+      expect(diagnosticInferenceViolations(c), c).toHaveLength(0);
+      expect(predictionViolations(c), c).toHaveLength(0);
+    }
+  });
+
+  it("buildCannotDetermine works directly on a PartB list", () => {
+    const partB = buildSynthesisPartB(lipidReport);
+    const list = buildCannotDetermine(partB);
+    expect(list[list.length - 1]).toBe(GLOBAL_CANNOT_DETERMINE);
+  });
+
+  it("every rule's cannotConclude + the global sentence pass the T2/T3 line", () => {
+    expect(diagnosticInferenceViolations(GLOBAL_CANNOT_DETERMINE)).toHaveLength(0);
+    expect(predictionViolations(GLOBAL_CANNOT_DETERMINE)).toHaveLength(0);
+    for (const rule of COMBINATION_RULES) {
+      if (!rule.cannotConclude) continue;
+      expect(diagnosticInferenceViolations(rule.cannotConclude), rule.id).toHaveLength(0);
+      expect(predictionViolations(rule.cannotConclude), rule.id).toHaveLength(0);
+    }
+  });
+
+  it("every named pattern rule carries a cannotConclude (Task 3 contract)", () => {
+    for (const rule of COMBINATION_RULES) {
+      if (rule.patternName) expect(rule.cannotConclude, rule.id).toBeTruthy();
     }
   });
 });

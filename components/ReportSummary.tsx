@@ -1,4 +1,4 @@
-import { Sparkles, Layers, Check } from "lucide-react";
+import { Sparkles, Layers, Check, HelpCircle } from "lucide-react";
 import type { ReportSummary } from "@/lib/results/synthesis";
 
 /**
@@ -29,6 +29,8 @@ export function ReportSummary({
     steady: string;
     /** Session 1 Task 2 — "What's reassuring" section label. */
     reassuring: string;
+    /** Session 1 Task 3 — collapsible "What this report cannot tell us" label. */
+    cannotTell: string;
   };
 }) {
   if (!summary.hasContent) return null;
@@ -99,6 +101,23 @@ export function ReportSummary({
             {summary.partC}
           </p>
         </div>
+      )}
+
+      {/* Session 1 Task 3 — "What this report cannot tell us". A collapsible
+          section, closed by default; calm and informational, never alarming.
+          Native <details> so the toggle is keyboard- and screen-reader-friendly. */}
+      {summary.cannotDetermine.length > 0 && (
+        <details data-testid="summary-cannot-determine" className="border-t border-hairline pt-4">
+          <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink/80 marker:content-['']">
+            <HelpCircle className="size-4 text-muted" aria-hidden />
+            {labels.cannotTell}
+          </summary>
+          <ul className="mt-3 space-y-2 text-ink/70">
+            {summary.cannotDetermine.map((s, i) => (
+              <li key={i}>{s}</li>
+            ))}
+          </ul>
+        </details>
       )}
     </section>
   );

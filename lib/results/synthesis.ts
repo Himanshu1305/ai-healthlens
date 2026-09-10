@@ -72,6 +72,13 @@ export interface ReportSummary {
    * lab's range." Empty when no comparable, meaningful within-range value exists.
    */
   reassuring: string[];
+  /**
+   * Session 1 Task 3 — "What this report cannot determine": the limits of what
+   * can be concluded from these values alone. Deterministic, code-assembled from
+   * the combination rules that fired (their cannotConclude field) plus a global
+   * sentence that always appears. Never invented; only existing cited content.
+   */
+  cannotDetermine: string[];
   /** "What stands out" — up to 4 sentences naming out-of-range values, ordered. */
   partA: string[];
   /** "What is read together" — cited cross-parameter statements. */
@@ -330,6 +337,31 @@ export function buildSynthesisReassuring(params: readonly SynthParam[]): string[
     .map((p) => `Your ${p.canonical} (${fmt(p.value, p.unit)}) is within your lab's range.`);
 }
 
+/**
+ * Session 1 Task 3 — the global limitation, always appended. Factual: it names
+ * what the summary does NOT account for (symptoms, medications, history) and
+ * hands interpretation to the doctor. Never a diagnosis, never a prediction.
+ */
+export const GLOBAL_CANNOT_DETERMINE =
+  "This summary is based on the values in your report. It does not account for your symptoms, medications, or medical history — your doctor interprets results with all of that context.";
+
+/**
+ * Session 1 Task 3 — build "What this report cannot determine" from the Part B
+ * rules that fired (their cannotConclude, in fire order) plus the global sentence
+ * that always ends the list. Deduplicated, order-preserving.
+ */
+export function buildCannotDetermine(partB: readonly PartBStatement[]): string[] {
+  const byId = new Map(COMBINATION_RULES.map((r) => [r.id, r]));
+  const out: string[] = [];
+  for (const b of partB) {
+    const rule = byId.get(b.ruleId);
+    if (rule?.cannotConclude) out.push(rule.cannotConclude);
+  }
+  out.push(GLOBAL_CANNOT_DETERMINE);
+  // Deduplicate while preserving first-appearance order.
+  return [...new Set(out)];
+}
+
 /** Part C — "What is steady". One calm sentence on within-range values. */
 export function buildSynthesisPartC(params: readonly SynthParam[]): string {
   const total = params.length;
@@ -385,11 +417,13 @@ export function buildReportSummary(params: readonly SynthParam[]): ReportSummary
   const flaggedCount = comparable.filter((p) => isFlagged(p.flag)).length;
   const opener = buildSummaryOpener(flaggedCount, comparableCount);
   const reassuring = buildSynthesisReassuring(params);
+  const cannotDetermine = buildCannotDetermine(partB);
   return {
     opener,
     flaggedCount,
     comparableCount,
     reassuring,
+    cannotDetermine,
     partA,
     partB,
     partC,
@@ -418,7 +452,14 @@ export function reportSummaryOpening(analysis: unknown): string | undefined {
  */
 export function summarySafetyViolations(summary: ReportSummary): string[] {
   const out: string[] = [];
-  const texts = [...summary.partA, ...summary.partB.map((b) => b.text), summary.partC];
+  const texts = [
+    ...summary.partA,
+    ...summary.partB.map((b) => b.text),
+    summary.partC,
+    // Session 1 Tasks 2 & 3 — the new summary strings are held to the same line.
+    ...summary.reassuring,
+    ...summary.cannotDetermine,
+  ];
   for (const t of texts) {
     for (const v of diagnosticInferenceViolations(t)) out.push(`T2: ${v}`);
     for (const v of predictionViolations(t)) out.push(`T3: ${v}`);

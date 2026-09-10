@@ -59,6 +59,15 @@ export interface CombinationRule {
    */
   nextTests?: string;
   nextTestsSource?: Source;
+  /**
+   * Session 1 Task 3 — what a doctor CANNOT conclude from this combination alone.
+   * Required whenever `patternName` is set (a named pattern must say what it does
+   * NOT mean). Plain language, no jargon, and — critically — it must never cross
+   * the T2 line: it describes the limits of the values, never a diagnosis. Used to
+   * build the summary's "What this report cannot tell us" section.
+   */
+  cannotConclude?: string;
+  cannotConcludeSource?: Source;
 }
 
 const fmt = (v: ComboValue) => `${v.value} ${v.unit}`.trim();
@@ -80,6 +89,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
       year: "2014",
     },
+    cannotConclude:
+      "A low B12 alongside larger red cells does not by itself explain the cause — that depends on diet, absorption and further tests your doctor may order.",
   },
   {
     id: "ferritin-hb",
@@ -99,6 +110,14 @@ export const COMBINATION_RULES: CombinationRule[] = [
     },
     patternName: "iron-deficiency anaemia",
     patternSource: {
+      body: "BSH",
+      detail:
+        "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013",
+    },
+    cannotConclude:
+      "Low iron stores with a low blood count describe a pattern, not its cause — confirming what is behind it needs the full iron studies and your history.",
+    cannotConcludeSource: {
       body: "BSH",
       detail:
         "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
@@ -128,6 +147,14 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
       year: "2002",
     },
+    cannotConclude:
+      "This lipid pattern describes the balance of your cholesterol numbers, not your overall heart risk, which a doctor weighs with blood pressure, history and other factors.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail:
+        "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
+      year: "2002",
+    },
   },
   {
     id: "alt-ggt",
@@ -145,6 +172,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
       year: "2017",
     },
+    cannotConclude:
+      "Raised liver enzymes show the liver is being stressed but not why — alcohol, medication, diet and further tests all feed into the answer.",
   },
   {
     id: "tsh-ft4",
@@ -176,6 +205,14 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
       year: "2014",
     },
+    cannotConclude:
+      "An early thyroid pattern like this does not settle whether anything needs treatment — that is decided with repeat testing, antibodies and how you feel.",
+    cannotConcludeSource: {
+      body: "ATA",
+      detail:
+        "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014",
+    },
   },
   {
     id: "glucose-hba1c",
@@ -192,6 +229,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
       detail: "American Diabetes Association, Standards of Care in Diabetes",
       year: "2024",
     },
+    cannotConclude:
+      "A single set of sugar readings describes your numbers on that day, not a conclusion — confirming blood-sugar control needs repeat testing and your doctor's review.",
   },
   {
     id: "vitd-calcium",
@@ -209,6 +248,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "Endocrine Society, Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
       year: "2011",
     },
+    cannotConclude:
+      "Low vitamin D alongside low calcium does not establish the cause on its own — diet, sunlight, absorption and further tests all matter here.",
   },
   {
     id: "creatinine-egfr",
@@ -226,6 +267,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
       year: "2012",
     },
+    cannotConclude:
+      "A single raised creatinine and low eGFR reflect one moment in time, not long-term kidney health, which needs repeat testing over several weeks.",
   },
   {
     // FIXES3 Phase 10 — the founder's own report shape (haemoglobin + RBC below
@@ -260,6 +303,14 @@ export const COMBINATION_RULES: CombinationRule[] = [
       detail:
         "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
       year: "2014",
+    },
+    cannotConclude:
+      "This red-cell pattern describes the shape of the blood count, not its cause — a doctor looks at iron, B12, folate and your history to understand why.",
+    cannotConcludeSource: {
+      body: "WHO",
+      detail:
+        "WHO, Nutritional anaemias: tools for effective prevention and control (morphological classification by red-cell size)",
+      year: "2017",
     },
   },
 ];

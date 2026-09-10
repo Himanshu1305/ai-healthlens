@@ -299,6 +299,7 @@ export default async function ResultsPage({
     readTogether: t("summaryReadTogether"),
     reassuring: t("summaryReassuring"),
     steady: t("summarySteady"),
+    cannotTell: t("summaryCannotTell"),
   };
   // Calm, pre-translated fallbacks for the per-section error boundaries (Phase 1).
   const sectionErrorSummary = t("sectionErrorSummary");
