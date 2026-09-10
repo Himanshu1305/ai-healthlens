@@ -69,7 +69,9 @@ describe("8.2 — synthesis and questions do not duplicate", () => {
   it("the same pairing yields a STATEMENT in Part B and a QUESTION in the engine", () => {
     const partB = buildSynthesisPartB(synth).find((b) => b.ruleId === "tg-hdl");
     const questions = generateReportQuestions(engine).flatMap((g) => g.questions);
-    const combinationQ = questions.find((q) => /triglyceride/i.test(q) && /HDL/i.test(q));
+    // Session 3 Task 8: the combination question now describes the pattern in
+    // plain language (the rule's groupLabel), never the parameter values.
+    const combinationQ = questions.find((q) => /came back flagged together/.test(q) && /lipid markers/i.test(q));
 
     expect(partB).toBeTruthy();
     expect(combinationQ).toBeTruthy();

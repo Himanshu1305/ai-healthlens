@@ -30,7 +30,7 @@ function TriageSignal({ summary }: { summary: ReportSummary }) {
       data-triage-level={summary.triageLevel}
       className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${s.className}`}
     >
-      <Icon className={`mt-0.5 size-4 shrink-0 ${iconTone}`} aria-hidden />
+      <Icon className={`size-4 shrink-0 translate-y-0.5 ${iconTone}`} aria-hidden />
       <span>{summary.triageText}</span>
     </div>
   );

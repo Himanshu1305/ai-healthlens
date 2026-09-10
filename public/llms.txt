@@ -97,7 +97,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Spanish (Español): 44 parameters — https://readmyreport.com/es/parameters
 - All languages: https://readmyreport.com/languages
 
-## All parameters (160 pages), by panel
+## All parameters (161 pages), by panel
 ### Complete Blood Count (CBC)
 - Hemoglobin: https://readmyreport.com/parameters/hemoglobin
 - RBC: https://readmyreport.com/parameters/rbc
@@ -253,6 +253,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Cortisol: https://readmyreport.com/parameters/cortisol
 - DHEA-S: https://readmyreport.com/parameters/dhea-s
 - AMH: https://readmyreport.com/parameters/amh
+- Beta-hCG: https://readmyreport.com/parameters/beta-hcg
 - SHBG: https://readmyreport.com/parameters/shbg
 - 17-OH Progesterone: https://readmyreport.com/parameters/17-oh-progesterone
 - Aldosterone: https://readmyreport.com/parameters/aldosterone
