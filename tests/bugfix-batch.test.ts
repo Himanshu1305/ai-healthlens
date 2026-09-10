@@ -285,6 +285,49 @@ describe("fix-11 — language hub link sits immediately below the H1", () => {
   });
 });
 
+describe("fix-12 — Meera context carries family/time/medication notes for flagged params", () => {
+  it("buildContextBlock emits a CARE CONTEXT section from the flagged params' notes", async () => {
+    const { buildContextBlock } = await import("@/lib/ai/agent");
+    const block = buildContextBlock({
+      profile: { ageBand: null, sex: null },
+      report: { label: "MedPlus · 2026-08-01" },
+      patternSummary: null,
+      parameters: [
+        {
+          name: "HbA1c",
+          value: 6.9,
+          unit: "%",
+          refLow: 4,
+          refHigh: 5.6,
+          flag: "high",
+          oneLiner: "average blood sugar",
+          slug: "hba1c",
+          familyContext: "Type 2 diabetes clusters in families [ICMR, 2018].",
+          timeContext: "HbA1c reflects ~3 months [ADA, 2024].",
+          medicationNote: "Biotin can affect some assays [ATA, 2019].",
+        },
+      ],
+    });
+    expect(block).toMatch(/CARE CONTEXT/);
+    expect(block).toMatch(/Family context for HbA1c/);
+    expect(block).toMatch(/How quickly HbA1c typically changes/);
+    expect(block).toMatch(/Factors that can affect HbA1c/);
+  });
+
+  it("omits care context when no flagged param carries a note", async () => {
+    const { buildContextBlock } = await import("@/lib/ai/agent");
+    const block = buildContextBlock({
+      profile: { ageBand: null, sex: null },
+      report: { label: "r" },
+      patternSummary: null,
+      parameters: [
+        { name: "Calcium", value: 9, unit: "mg/dL", refLow: 8.5, refHigh: 10.5, flag: "normal", oneLiner: "", slug: null },
+      ],
+    });
+    expect(block).not.toMatch(/CARE CONTEXT/);
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {
