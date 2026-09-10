@@ -4,6 +4,9 @@
  * as each fix lands so the suite is the green baseline for the session.
  */
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import {
   buildDoctorSummaryData,
   buildDoctorSummaryHtml,
@@ -117,6 +120,22 @@ describe("fix-3 — new lipid + liver combination rules", () => {
         expect(predictionViolations(s), `${id}:${s}`).toEqual([]);
       }
     }
+  });
+});
+
+describe("fix-4 — cannot-tell-us section has a chevron, teaser + opens on critical", () => {
+  const src = readFileSync(join(fileURLToPath(new URL(".", import.meta.url)), "../components/ReportSummary.tsx"), "utf8");
+  it("renders a chevron indicator", () => {
+    expect(src).toMatch(/ChevronDown/);
+    expect(src).toMatch(/data-testid="cannot-determine-chevron"/);
+  });
+  it("shows a collapsed teaser of the first item", () => {
+    expect(src).toMatch(/data-testid="cannot-determine-teaser"/);
+    expect(src).toMatch(/group-open:hidden/);
+    expect(src).toMatch(/cannotDetermineTeaser/);
+  });
+  it("opens by default only when a critical flag is present (triageLevel timely)", () => {
+    expect(src).toMatch(/open=\{summary\.triageLevel === "timely"\}/);
   });
 });
 

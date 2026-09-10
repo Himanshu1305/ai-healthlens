@@ -1,5 +1,16 @@
-import { Sparkles, Layers, Check, HelpCircle, CalendarCheck, CalendarClock } from "lucide-react";
+import { Sparkles, Layers, Check, HelpCircle, CalendarCheck, CalendarClock, ChevronDown } from "lucide-react";
 import type { ReportSummary } from "@/lib/results/synthesis";
+
+/**
+ * FIX-4 — a collapsed preview of the "cannot tell us" section: the first sentence
+ * of the first item, truncated to ~80 chars so the reader knows more sits inside.
+ */
+function cannotDetermineTeaser(first: string | undefined): string {
+  const text = (first ?? "").trim();
+  if (!text) return "";
+  const firstSentence = text.split(/(?<=\.)\s/)[0] ?? text;
+  return firstSentence.length > 80 ? `${firstSentence.slice(0, 80).trimEnd()}…` : firstSentence;
+}
 
 /**
  * Session 3 Task 4 — the calm triage signal. Design-system tokens only: never the
@@ -159,15 +170,32 @@ export function ReportSummary({
         </div>
       )}
 
-      {/* Session 1 Task 3 — "What this report cannot tell us". A collapsible
-          section, closed by default; calm and informational, never alarming.
-          Native <details> so the toggle is keyboard- and screen-reader-friendly. */}
+      {/* Session 1 Task 3 + FIX-4 — "What this report cannot tell us". Root cause:
+          the section was a bare <details> with no chevron and no preview, so a
+          reader who didn't think to click never knew content was inside. Now: a
+          chevron indicator, a one-line teaser visible while collapsed, and the
+          section opens by default when the report carries a critical flag
+          (triageLevel "timely" ⟺ any critical_high/critical_low). Still calm,
+          still keyboard/screen-reader-friendly (native <details>). */}
       {summary.cannotDetermine.length > 0 && (
-        <details data-testid="summary-cannot-determine" className="border-t border-hairline pt-4">
+        <details
+          data-testid="summary-cannot-determine"
+          open={summary.triageLevel === "timely"}
+          className="group border-t border-hairline pt-4"
+        >
           <summary className="flex cursor-pointer items-center gap-2 text-sm font-semibold text-ink/80 marker:content-['']">
-            <HelpCircle className="size-4 text-muted" aria-hidden />
-            {labels.cannotTell}
+            <HelpCircle className="size-4 shrink-0 text-muted" aria-hidden />
+            <span>{labels.cannotTell}</span>
+            <ChevronDown
+              data-testid="cannot-determine-chevron"
+              className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180"
+              aria-hidden
+            />
           </summary>
+          {/* Teaser — first sentence of the first item, ~80 chars, collapsed only. */}
+          <p data-testid="cannot-determine-teaser" className="pt-2 text-sm text-muted group-open:hidden">
+            {cannotDetermineTeaser(summary.cannotDetermine[0])}
+          </p>
           <ul className="space-y-2 pt-3 text-ink/70">
             {summary.cannotDetermine.map((s, i) => (
               <li key={i}>{s}</li>
