@@ -109,7 +109,10 @@ for (const vp of [
       await page.reload(); // 12
       await expect(page).toHaveURL(/\/te\/parameters\/hemoglobin/);
       // 14 — clearing the preference removes the banner on English pages.
-      await page.evaluate(() => window.localStorage.removeItem("rmr_lang_pref"));
+      // The step-9 addInitScript re-seeds "te" on every navigation, so a bare
+      // removeItem would be overwritten by the next goto. Register a LATER init
+      // script (they run in registration order) that clears the key after it.
+      await page.addInitScript(() => window.localStorage.removeItem("rmr_lang_pref"));
       await page.goto("/parameters/hemoglobin"); // 13 (English-pref → no banner)
       await expect(page.getByTestId("lang-pref-banner")).toHaveCount(0);
 
@@ -266,8 +269,12 @@ for (const vp of [
       await page.goto("/logout").catch(() => {}); // 59
       await signIn(page, free.email);
       await openFirstReport(page); // 60
-      await expect(page.getByTestId("summary-triage")).toBeVisible(); // 61 free triage
-      await expect(page.getByTestId("appointment-guide")).toBeVisible(); // 62 free guide
+      // 61 — the report-level reading (which contains summary-triage) is Pro-gated
+      // interpretation: a free user sees the unlock panel, never the gated text.
+      // The data band above it ("N of M results outside range") stays visible.
+      await expect(page.getByTestId("report-summary-lock")).toBeVisible(); // 61 free sees the Pro gate
+      await expect(page.getByTestId("summary-triage")).toHaveCount(0); // gated text withheld from the DOM
+      await expect(page.getByTestId("appointment-guide")).toBeVisible(); // 62 free guide (shown outside the gate)
       // 63 — language banner works for free users.
       await page.evaluate(() => window.localStorage.setItem("rmr_lang_pref", "te"));
       await page.goto("/parameters/hemoglobin");
