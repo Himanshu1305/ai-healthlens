@@ -234,6 +234,14 @@ export interface ParameterFact {
   seriousCauses?: Array<{ cause: string; source: CitationRef }>;
   /** C3 — a single reading without context is incomplete; trends matter more. */
   trendNote?: string;
+  /**
+   * Session 3 Task 6 — an evidence-backed lifestyle note (1–2 sentences) with a
+   * named source. Only where strong evidence exists from a named body; never
+   * prescriptive; never set for parameters where lifestyle evidence is weak or
+   * complex (thyroid, kidney, most CBC). Usually supplied centrally.
+   */
+  lifestyleNote?: string;
+  lifestyleSource?: CitationRef;
 }
 
 export interface Faq {
@@ -339,6 +347,9 @@ export interface ParameterPageContent {
   benignCauses?: Array<{ cause: string; source: CitationRef }>;
   seriousCauses?: Array<{ cause: string; source: CitationRef }>;
   trendNote?: string;
+  /** Session 3 Task 6 — evidence-backed lifestyle note + its named source. */
+  lifestyleNote?: string;
+  lifestyleSource?: CitationRef;
 }
 
 /**

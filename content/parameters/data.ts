@@ -22,6 +22,7 @@ import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/di
 import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
 import { RANGE_CONTEXT } from "@/content/parameters/range-context";
 import { CANNOT_TELL_YOU } from "@/content/parameters/cannot-tell-you";
+import { LIFESTYLE_NOTES } from "@/content/parameters/lifestyle-notes";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 import { diagnosticInferenceViolations } from "@/lib/content/synthesis-safety";
@@ -468,6 +469,14 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     benignCauses: f.benignCauses && f.benignCauses.length ? f.benignCauses : undefined,
     seriousCauses: f.seriousCauses && f.seriousCauses.length ? f.seriousCauses : undefined,
     trendNote: f.trendNote && f.trendNote.trim() ? f.trendNote.trim() : undefined,
+    // Session 3 Task 6 — a per-fact lifestyleNote still wins; otherwise the central
+    // map supplies it for the parameters with strong, named lifestyle evidence.
+    lifestyleNote:
+      f.lifestyleNote && f.lifestyleNote.trim()
+        ? f.lifestyleNote.trim()
+        : LIFESTYLE_NOTES[f.canonical]?.note,
+    lifestyleSource:
+      f.lifestyleSource ?? (f.lifestyleNote ? undefined : LIFESTYLE_NOTES[f.canonical]?.source),
   };
 }
 

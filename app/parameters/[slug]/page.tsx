@@ -644,6 +644,19 @@ export default async function ParameterPage({
         </div>
       )}
 
+      {/* Session 3 Task 6 — evidence-backed lifestyle note, below the food card and
+          above the FAQ. Only for the parameters with a named-body lifestyle factor;
+          cited inline, never prescriptive. */}
+      {p.lifestyleNote && (
+        <section className="mt-8" data-testid="parameter-lifestyle">
+          <h2 className="font-serif text-xl font-semibold text-ink">Lifestyle factors</h2>
+          <p className="mt-2 leading-relaxed text-muted">
+            {p.lifestyleNote}
+            {p.lifestyleSource ? ` [${p.lifestyleSource.body}]` : ""}
+          </p>
+        </section>
+      )}
+
       {p.factorsAffecting.length > 0 && (
         <section className="mt-6">
           <h2 className="font-serif text-xl font-semibold text-ink">
