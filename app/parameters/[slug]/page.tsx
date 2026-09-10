@@ -38,6 +38,8 @@ import {
   medicalWebPage,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { RelatedParameters } from "@/components/RelatedParameters";
+import { relatedNetworkFor } from "@/lib/parameters/related-network";
 
 // NOTE: no `dynamicParams = false`. On OpenNext/Cloudflare Workers a fully-static
 // dynamic segment 404s prerendered params at the edge; leaving dynamicParams at
@@ -702,6 +704,10 @@ export default async function ParameterPage({
           </dl>
         </Disclosure>
       </div>
+
+      {/* Session 2 Task 8 — the knowledge-graph block: read-together parameters,
+          relevant patterns, and relevant condition pages. */}
+      <RelatedParameters network={relatedNetworkFor(p.canonical, p.slug)} />
 
       {/* Sources */}
       <div className="mt-8">
