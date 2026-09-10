@@ -21,6 +21,7 @@ import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
 import { RANGE_CONTEXT } from "@/content/parameters/range-context";
+import { CANNOT_TELL_YOU } from "@/content/parameters/cannot-tell-you";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 
@@ -386,7 +387,13 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     // verifier enforces C1 (cannotTellYou first + cited), C2 (benign before
     // serious, each cited), C4 banner and the no-band honesty.
     isTumourMarker: f.isTumourMarker === true ? true : undefined,
-    cannotTellYou: f.cannotTellYou && f.cannotTellYou.trim() ? f.cannotTellYou.trim() : undefined,
+    // Session 1 Task 5 — a per-fact cannotTellYou still wins (tumour markers);
+    // otherwise the central map supplies it for the top clinical parameters so
+    // regular pages/cards can surface "what this test alone cannot tell you".
+    cannotTellYou:
+      f.cannotTellYou && f.cannotTellYou.trim()
+        ? f.cannotTellYou.trim()
+        : CANNOT_TELL_YOU[f.canonical]?.trim() || undefined,
     benignCauses: f.benignCauses && f.benignCauses.length ? f.benignCauses : undefined,
     seriousCauses: f.seriousCauses && f.seriousCauses.length ? f.seriousCauses : undefined,
     trendNote: f.trendNote && f.trendNote.trim() ? f.trendNote.trim() : undefined,

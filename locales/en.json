@@ -343,6 +343,7 @@
     "summaryCannotTell": "What this report cannot tell us",
     "learnAbout": "Learn about {name}",
     "noDescriptionYet": "We don't have a plain-language description for this test yet.",
+    "cannotTellYouLabel": "What this test alone cannot tell you",
     "relatedReadingTitle": "Related reading",
     "saveTitle": "Want to track how your results change?",
     "saveBody": "Saving takes 30 seconds.",

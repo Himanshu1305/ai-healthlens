@@ -171,6 +171,19 @@ export async function ParameterCard({
         </p>
       )}
 
+      {/* Session 1 Task 5 — "What this test alone cannot tell you". For a regular
+          parameter this sits below the explanation (a tumour marker already leads
+          with its own cited version at the top). Informational, never alarming. */}
+      {!m.isTumourMarker && m.cannotTellYou && (
+        <div data-testid="card-cannot-tell-you" className="rounded-md bg-ink/[0.03] p-3">
+          <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink/70">
+            <HelpCircle className="size-3.5 text-muted" aria-hidden />
+            {t("cannotTellYouLabel")}
+          </p>
+          <p className="text-sm text-ink/70">{m.cannotTellYou}</p>
+        </div>
+      )}
+
       {/* Direction chip (educational; never red, never replaces the flag). */}
       {m.direction && (
         <DirectionChip direction={m.direction} labels={directionLabels} className="self-start" />
