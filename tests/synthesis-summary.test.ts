@@ -8,6 +8,7 @@
 import { describe, it, expect } from "vitest";
 import {
   buildReportSummary,
+  buildSummaryOpener,
   buildSynthesisPartA,
   buildSynthesisPartB,
   buildSynthesisPartC,
@@ -142,6 +143,70 @@ describe("safety — the T2/T3 line", () => {
       P({ canonical: "GGT", flag: "high" }),
     ];
     expect(summarySafetyViolations(buildReportSummary(params))).toHaveLength(0);
+  });
+});
+
+describe("Task 1 — summary opener (aggregate count)", () => {
+  const comparable = (flag: string, i: number): SynthParam =>
+    P({ canonical: `C${i}`, value: flag === "normal" ? 1 : 5, flag, refLow: 0, refHigh: 2 });
+
+  it("positive: '2 of 13 results are outside' when 2 flagged, 13 comparable", () => {
+    const params: SynthParam[] = [];
+    for (let i = 0; i < 11; i++) params.push(comparable("normal", i));
+    params.push(comparable("high", 100), comparable("low", 101));
+    const s = buildReportSummary(params);
+    expect(s.comparableCount).toBe(13);
+    expect(s.flaggedCount).toBe(2);
+    expect(s.opener).toBe("2 of 13 results are outside your lab's reference ranges.");
+  });
+
+  it("negative: opener absent when comparableCount === 0", () => {
+    const qualitative = [
+      P({ canonical: "X", flag: "unparsed", refLow: null, refHigh: null }),
+      P({ canonical: "Y", flag: "normal", refLow: null, refHigh: null }),
+    ];
+    const s = buildReportSummary(qualitative);
+    expect(s.comparableCount).toBe(0);
+    expect(s.opener).toBeUndefined();
+  });
+
+  it("negative: 'All N' when flaggedCount === 0", () => {
+    const params = [comparable("normal", 0), comparable("normal", 1), comparable("normal", 2)];
+    const s = buildReportSummary(params);
+    expect(s.flaggedCount).toBe(0);
+    expect(s.opener).toBe("All 3 results with a reference range are within your lab's ranges.");
+  });
+
+  it("negative: a qualitative result (no range) does not count", () => {
+    const params = [
+      comparable("normal", 0),
+      comparable("high", 1),
+      P({ canonical: "Qual", flag: "normal", refLow: null, refHigh: null }),
+    ];
+    const s = buildReportSummary(params);
+    expect(s.comparableCount).toBe(2);
+    expect(s.flaggedCount).toBe(1);
+  });
+
+  it("edge: a single comparable parameter", () => {
+    expect(buildSummaryOpener(1, 1)).toBe("1 of 1 results is outside your lab's reference range.");
+    expect(buildSummaryOpener(0, 1)).toBe(
+      "All 1 results with a reference range are within your lab's ranges.",
+    );
+  });
+
+  it("edge: all comparable parameters flagged", () => {
+    const params = [comparable("high", 0), comparable("low", 1), comparable("critical_high", 2)];
+    const s = buildReportSummary(params);
+    expect(s.flaggedCount).toBe(3);
+    expect(s.comparableCount).toBe(3);
+    expect(s.opener).toBe("3 of 3 results are outside your lab's reference ranges.");
+  });
+
+  it("edge: singular phrasing for exactly 1 flagged", () => {
+    expect(buildSummaryOpener(1, 13)).toBe(
+      "1 of 13 results is outside your lab's reference range.",
+    );
   });
 });
 

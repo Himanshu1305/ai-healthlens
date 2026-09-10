@@ -52,6 +52,18 @@ export interface PartBStatement {
 }
 
 export interface ReportSummary {
+  /**
+   * Session 1 Task 1 — the aggregate opener, e.g. "29 of 32 results are within
+   * your lab's reference ranges." Gives the reader a sense of scale BEFORE Part A
+   * names a single flagged value (is this 1 of 1 problems, or 1 of 30?). Built
+   * deterministically from flaggedCount/comparableCount. Absent (undefined) when
+   * there is nothing comparable to count (no parameter carries a range).
+   */
+  opener?: string;
+  /** Session 1 Task 1 — count of flagged parameters that have a reference range. */
+  flaggedCount: number;
+  /** Session 1 Task 1 — total parameters with a range to compare against. */
+  comparableCount: number;
   /** "What stands out" — up to 4 sentences naming out-of-range values, ordered. */
   partA: string[];
   /** "What is read together" — cited cross-parameter statements. */
@@ -254,6 +266,32 @@ export function buildSynthesisPartC(params: readonly SynthParam[]): string {
 }
 
 /**
+ * A parameter is COMPARABLE when the lab printed a range to read it against
+ * (refLow or refHigh). Session 1 Task 1 counts only these in the opener — a
+ * qualitative result or a parameter with no printed range is not "N of M".
+ */
+function isComparable(p: SynthParam): boolean {
+  return p.refLow !== null || p.refHigh !== null;
+}
+
+/**
+ * Session 1 Task 1 — the deterministic aggregate opener. No model involvement;
+ * the wording is fixed and only the counts vary. Returns undefined when there is
+ * nothing comparable to count (the page then opens straight into Part A/C).
+ */
+export function buildSummaryOpener(
+  flaggedCount: number,
+  comparableCount: number,
+): string | undefined {
+  if (comparableCount === 0) return undefined;
+  if (flaggedCount === 0)
+    return `All ${comparableCount} results with a reference range are within your lab's ranges.`;
+  if (flaggedCount === 1)
+    return `1 of ${comparableCount} results is outside your lab's reference range.`;
+  return `${flaggedCount} of ${comparableCount} results are outside your lab's reference ranges.`;
+}
+
+/**
  * Build the whole report summary deterministically. `analysisSummary`, when a
  * model has rephrased Part A into a calmer opening, is NOT used here — this is
  * the source of truth the model is constrained to. See lib/ai for the v3 path.
@@ -263,7 +301,15 @@ export function buildReportSummary(params: readonly SynthParam[]): ReportSummary
   const partB = buildSynthesisPartB(params);
   const partC = buildSynthesisPartC(params);
   const orderedFlagged = orderFlaggedForSummary(params).map((p) => p.canonical);
+  // Session 1 Task 1 — aggregate counts over COMPARABLE parameters only.
+  const comparable = params.filter(isComparable);
+  const comparableCount = comparable.length;
+  const flaggedCount = comparable.filter((p) => isFlagged(p.flag)).length;
+  const opener = buildSummaryOpener(flaggedCount, comparableCount);
   return {
+    opener,
+    flaggedCount,
+    comparableCount,
     partA,
     partB,
     partC,

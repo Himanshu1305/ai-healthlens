@@ -38,6 +38,14 @@ export function ReportSummary({
     >
       <h2 className="font-serif text-xl font-semibold text-ink">{labels.heading}</h2>
 
+      {/* Session 1 Task 1 — the aggregate opener. Calm, muted, not a badge: it
+          gives scale before Part A names a single value. Deterministic text. */}
+      {summary.opener && (
+        <p data-testid="summary-opener" className="text-ink/70">
+          {summary.opener}
+        </p>
+      )}
+
       {showStandOut && (
         <div data-testid="summary-part-a">
           <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
