@@ -51,6 +51,12 @@ import {
 } from "@/content/understand/data";
 import { getParameterPage } from "@/content/parameters/data";
 import {
+  publishedPatternPages,
+  patternH1,
+  patternTitle,
+  patternMeta,
+} from "@/content/patterns/data";
+import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
@@ -568,6 +574,40 @@ function pages(): SeoPage[] {
         primaryKeyword: c.primaryKeyword,
       });
     }
+  }
+
+  // Session 2 Task 2 — /patterns cluster (MedicalWebPage; full checks).
+  for (const p of publishedPatternPages()) {
+    const url = `${BASE}/patterns/${p.slug}`;
+    const h1 = patternH1(p);
+    const meta = patternMeta(p);
+    const internalLinks =
+      p.params.length + 1 /* panel */ + (p.relatedConditionSlug ? 1 : 0);
+    out.push({
+      url,
+      kind: "pattern",
+      h1,
+      titleTag: patternTitle(p),
+      meta,
+      faqQuestions: p.faqs.map((f) => f.q),
+      sectionHeadings: ["What does a doctor look at together?"],
+      citations: [p.source.body, p.nextTestsSource.body],
+      internalLinks,
+      lastReviewed: p.lastReviewed,
+      jsonld: [
+        medicalWebPage({ name: patternTitle(p), description: meta, url, aboutName: p.patternName, lastReviewed: p.lastReviewed }),
+        faqPage(p.faqs),
+        bc([
+          { name: "Home", url: `${BASE}/` },
+          { name: "Patterns", url: `${BASE}/patterns` },
+          { name: patternTitle(p), url },
+        ]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: true,
+      primaryKeyword: p.primaryKeyword,
+    });
   }
 
   // (The /foods index is a hub-list page — reachable via the "/foods" section root

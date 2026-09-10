@@ -11,6 +11,7 @@ import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
+import { publishedPatternPages } from "@/content/patterns/data";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -148,6 +149,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
       changeFrequency: "weekly",
       priority: p.kind === "condition" ? 0.8 : 0.7,
+    });
+  }
+
+  // Pattern pages (Session 2 Task 2) — multi-parameter combinations.
+  entries.push({ url: `${base}/patterns`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  for (const p of publishedPatternPages()) {
+    entries.push({
+      url: `${base}/patterns/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
     });
   }
 

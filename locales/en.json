@@ -100,7 +100,11 @@
     "rightsReserved": "All rights reserved.",
     "linkFoods": "Foods by nutrient",
     "linkUnderstand": "Understand your results",
-    "linkLanguages": "Languages"
+    "linkLanguages": "Languages",
+    "linkPatterns": "Test patterns",
+    "linkConditions": "Tests by condition",
+    "linkMethodology": "Editorial methodology",
+    "linkMedicalSafety": "Medical safety"
   },
   "meera": {
     "metaTitle": "Ask Meera — Your AI Health Guide",
