@@ -18,6 +18,7 @@
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
 import { brand } from "@/lib/brand";
 import { statusWord, changeClassLabel, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 const PAGE_W = 595.28;
@@ -239,6 +240,9 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
 }
 
 function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
+  // FIX-6 — a one-sided printed range renders as "<high" / ">low", never "—-high".
+  if (p.hasRange && p.refLow === null && p.refHigh !== null) return `<${p.refHigh} ${p.unit}`.trim();
+  if (p.hasRange && p.refHigh === null && p.refLow !== null) return `>${p.refLow} ${p.unit}`.trim();
   if (!p.hasRange || p.refLow === null || p.refHigh === null) return "No range printed";
   return `${p.refLow}-${p.refHigh} ${p.unit}`.trim();
 }
@@ -333,6 +337,18 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
         { statusFlag: p.flag },
       ]),
     );
+    // FIX-1 — for a flagged multi-band parameter (HbA1c, cholesterol, vitamin D),
+    // list every printed band and mark the one the patient's value falls in, so
+    // the doctor sees the full context, not just the normal-band boundary.
+    for (const p of flagged) {
+      const bands = parseDisplayBands(p.refText);
+      if (bands.length < 2) continue;
+      const active = bandIndexForValue(bands, p.value);
+      const line = bands
+        .map((b, i) => `${b.label} ${b.text}${i === active ? " (your result)" : ""}`)
+        .join("  ·  ");
+      paragraph(ctx, `${p.name} bands: ${line}`, { size: 8.5, color: GREY, gap: 2 });
+    }
     // Session 3 Task 5 — the borderline context note, once, when any flagged
     // value is borderline (calm, reassuring, reference-interval fact).
     if (flagged.some((p) => isBorderline(p.flag))) {

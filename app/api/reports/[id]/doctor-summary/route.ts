@@ -175,6 +175,7 @@ export async function GET(
     hasRange: p.hasRange,
     flag: p.flag,
     valueDisplay: p.displayValue,
+    refText: p.refText,
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,

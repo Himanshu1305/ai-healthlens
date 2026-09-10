@@ -43,11 +43,35 @@ describe("Phase 3 — positive: every band is shown", () => {
     expect(parseDisplayBands("13-17")).toEqual([]);
   });
 
-  it("the card renders the bands beneath the value line, wrapping on mobile", () => {
+  it("the card renders the bands beneath the value line as a marked scale", () => {
+    const scale = readFileSync(join(root, "components/BandedScale.tsx"), "utf8");
     expect(card).toMatch(/const bands = parseDisplayBands\(p\.refText\)/);
-    expect(card).toMatch(/data-testid="printed-bands"/);
     expect(card).toMatch(/bands\.length > 0 &&/);
-    expect(card).toMatch(/flex-wrap/); // wraps rather than overflowing at 390px
+    expect(card).toMatch(/<BandedScale/);
+    // FIX-1 — the scale keeps the printed-bands testid and marks the user's value.
+    expect(scale).toMatch(/data-testid="printed-bands"/);
+    expect(scale).toMatch(/bandIndexForValue/);
+    expect(scale).toMatch(/min-w-0/); // segments shrink rather than overflow at 390px
+  });
+});
+
+describe("Phase 3 + FIX-1 — value placement", () => {
+  it("marks HbA1c 6.9% on the Diabetes band", async () => {
+    const { bandIndexForValue } = await import("@/lib/results/bands");
+    const bands = parseDisplayBands("Normal: <5.7 Prediabetes: 5.7-6.4 Diabetes: >=6.5");
+    expect(bands.map((b) => b.label)).toEqual(["Normal", "Prediabetes", "Diabetes"]);
+    expect(bandIndexForValue(bands, 6.9)).toBe(2);
+    expect(bandIndexForValue(bands, 5.5)).toBe(0);
+    expect(bandIndexForValue(bands, 6.0)).toBe(1);
+  });
+
+  it("marks vitamin D 25.3 on the insufficiency band", async () => {
+    const { bandIndexForValue } = await import("@/lib/results/bands");
+    const bands = parseDisplayBands(
+      "Deficiency: <20 Insufficiency: 20-29 Sufficiency: 30-100 Toxicity: >150",
+    );
+    expect(bands.length).toBe(4);
+    expect(bandIndexForValue(bands, 25.3)).toBe(1);
   });
 });
 

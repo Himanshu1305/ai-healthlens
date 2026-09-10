@@ -9,6 +9,7 @@ import { statusTone, type Tone } from "@/lib/results/summary";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
 import { parseDisplayBands } from "@/lib/results/bands";
+import { BandedScale } from "@/components/BandedScale";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 /**
@@ -147,19 +148,12 @@ export async function ParameterCard({
         </p>
       )}
 
-      {/* RANGES Phase 3 — all the bands the lab printed, as one calm wrapping line
-          of text (not extra markers). Shown whenever the lab printed named bands. */}
-      {bands.length > 0 && (
-        <ul
-          data-testid="printed-bands"
-          className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted"
-        >
-          {bands.map((b) => (
-            <li key={b.label} className="whitespace-nowrap">
-              <span className="font-medium text-ink/70">{b.label}:</span> {b.text}
-            </li>
-          ))}
-        </ul>
+      {/* RANGES Phase 3 + FIX-1 — every band the lab printed, now as a labelled
+          scale that marks where the reader's own value falls (not just a flat
+          list). Shown whenever the lab printed named bands; a simple single-range
+          param has bands.length === 0 and keeps only the ValueLine above. */}
+      {bands.length > 0 && !p.isQualitative && (
+        <BandedScale bands={bands} value={p.value} unit={p.unit} />
       )}
 
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}

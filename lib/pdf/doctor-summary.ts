@@ -25,6 +25,7 @@ import {
 import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
 import { buildAppointmentGuide, type AppointmentGuide } from "@/lib/results/appointment-guide";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import type { ProgressSummary } from "@/lib/results/progress";
 
 export interface DoctorSummaryParam {
@@ -40,6 +41,9 @@ export interface DoctorSummaryParam {
   /** FINAL task-2 — the value EXACTLY as printed ("<0.005", "Non-Reactive") when
    *  it differs from the bare number; the PDF prints this instead of `value`. */
   valueDisplay?: string;
+  /** FIX-1 — the verbatim printed reference text, so the PDF can show the full
+   *  named-band table for multi-band params (HbA1c, cholesterol, vitamin D). */
+  refText?: string | null;
 }
 
 export interface DoctorSummaryChange {
@@ -191,8 +195,30 @@ function statusColor(flag: string): string {
 }
 
 function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
+  // FIX-6 — a one-sided printed range renders as "<high" / ">low", never "—–high".
+  if (p.hasRange && p.refLow === null && p.refHigh !== null) return `<${p.refHigh} ${p.unit}`.trim();
+  if (p.hasRange && p.refHigh === null && p.refLow !== null) return `>${p.refLow} ${p.unit}`.trim();
   if (!p.hasRange || p.refLow === null || p.refHigh === null) return "No range printed";
   return `${p.refLow}–${p.refHigh} ${p.unit}`.trim();
+}
+
+/**
+ * FIX-1 — the full named-band table for a multi-band parameter, marking the band
+ * the patient's value falls in. Empty string for a simple single-range param.
+ */
+function bandsCell(p: DoctorSummaryParam): string {
+  const bands = parseDisplayBands(p.refText);
+  if (bands.length < 2) return "";
+  const active = bandIndexForValue(bands, p.value);
+  const rows = bands
+    .map(
+      (b, i) =>
+        `<tr${i === active ? ' style="font-weight:600"' : ""}><td>${esc(b.label)}${
+          i === active ? " ◄" : ""
+        }</td><td class="num">${esc(b.text)}</td></tr>`,
+    )
+    .join("");
+  return `<table class="bands"><tbody>${rows}</tbody></table>`;
 }
 
 function statusCell(flag: string): string {
@@ -278,7 +304,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
             (p) => `<tr>
               <td><strong>${esc(p.name)}</strong>${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
               <td class="num">${esc(p.valueDisplay ?? String(p.value))} ${esc(p.unit)}</td>
-              <td class="num">${esc(rangeText(p))}</td>
+              <td class="num">${esc(rangeText(p))}${bandsCell(p)}</td>
               <td>${statusCell(p.flag)}</td>
             </tr>`,
           )
@@ -450,6 +476,8 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #e7e0d6; vertical-align: top; }
   th { font-size: 9pt; text-transform: uppercase; letter-spacing: .03em; color: #5b6673; }
   td.num { white-space: nowrap; }
+  table.bands { width: auto; margin-top: 4px; }
+  table.bands td { border-bottom: none; padding: 1px 8px 1px 0; font-size: 8.5pt; color: #5b6673; }
   .note { color: #5b6673; font-size: 9pt; margin-top: 2px; }
   ol { margin: 4px 0 4px 18px; padding: 0; }
   li { margin-bottom: 3px; }
@@ -510,6 +538,8 @@ export interface DoctorSummaryParamInput {
   bodyRole?: string;
   /** FINAL task-2 — the value exactly as printed ("<0.005", "Non-Reactive"). */
   valueDisplay?: string;
+  /** FIX-1 — verbatim printed reference text, for the named-band table. */
+  refText?: string | null;
 }
 
 /**
@@ -629,6 +659,7 @@ export function buildDoctorSummaryData(input: {
       flag: p.flag,
       explanation: p.explanation,
       valueDisplay: p.valueDisplay,
+      refText: p.refText ?? null,
     })),
     changes,
     questionGroups: input.questionGroups

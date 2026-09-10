@@ -69,3 +69,41 @@ export function parseDisplayBands(refText: string | null | undefined): DisplayBa
   }
   return bands.length >= 2 ? bands : [];
 }
+
+/**
+ * FIX-1 ROOT CAUSE: parseDisplayBands already returns every named band, and
+ * ParameterCard already rendered them — but only as a flat text list, with no
+ * indication of WHICH band the reader's own value falls in. A user at HbA1c 6.9%
+ * saw "Normal · Prediabetes · Diabetes" but nothing tying 6.9% to the Diabetes
+ * band. This helper parses the human-readable bound text back into numeric
+ * bounds so a banded scale can mark the value on the correct segment.
+ *
+ * Bounds are read from the display `text` produced by formatBound():
+ *   "under 200" / "200 or under" → max only
+ *   "over 40"   / "40 and above" → min only
+ *   "200–239"                     → min + max
+ * First-match order resolves boundary overlaps (bands are printed low→high).
+ */
+function bandBounds(text: string): { min: number | null; max: number | null } {
+  let m: RegExpMatchArray | null;
+  if ((m = text.match(/^under\s+([\d.]+)/i))) return { min: null, max: Number(m[1]) };
+  if ((m = text.match(/^([\d.]+)\s+or under/i))) return { min: null, max: Number(m[1]) };
+  if ((m = text.match(/^over\s+([\d.]+)/i))) return { min: Number(m[1]), max: null };
+  if ((m = text.match(/^([\d.]+)\s+and above/i))) return { min: Number(m[1]), max: null };
+  if ((m = text.match(/^([\d.]+)\s*[–-]\s*([\d.]+)/))) return { min: Number(m[1]), max: Number(m[2]) };
+  return { min: null, max: null };
+}
+
+/** Index of the band the value falls in, or -1 if none matches. */
+export function bandIndexForValue(bands: DisplayBand[], value: number): number {
+  if (!Number.isFinite(value)) return -1;
+  for (let i = 0; i < bands.length; i++) {
+    const { min, max } = bandBounds(bands[i].text);
+    if (min === null && max === null) continue;
+    const okMin = min === null || value >= min;
+    // "under X" is exclusive; a closed "X–Y" band is inclusive of Y.
+    const okMax = max === null || (min === null ? value < max : value <= max);
+    if (okMin && okMax) return i;
+  }
+  return -1;
+}
