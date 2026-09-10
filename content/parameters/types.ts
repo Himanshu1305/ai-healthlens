@@ -284,6 +284,15 @@ export interface ParameterPageContent {
   openingNote?: string;
   /** Answer-first page lede — distinct from inPlainWords/whatItIs/whyTested. */
   answerLede: string;
+  /**
+   * Session 2 Task 1 — the 60–90-word answer-first block rendered at the very top
+   * of the page (before the H1 context). Assembled DETERMINISTICALLY from already
+   * cited data (name, aliases, range, citation, direction) — no model, no invented
+   * figure. Answers the most common question immediately and carries the range's
+   * source inline, so it is the most extractable/citable text on the page. Stays on
+   * the factual side of the T2 line: never a diagnosis, never a condition inferred.
+   */
+  answerBlock: string;
   whatItIs: string;
   whyItMatters: string;
   whyTested: string;

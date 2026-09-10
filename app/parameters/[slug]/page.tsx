@@ -194,6 +194,18 @@ export default async function ParameterPage({
         </Link>
       </nav>
 
+      {/* Session 2 Task 1 — the answer-first block. The first meaningful text on
+          the page (before the H1 context): a direct, cited, 60–90-word answer so
+          AI engines and readers get the answer immediately. Deterministic, safe. */}
+      {p.answerBlock && (
+        <p
+          data-testid="answer-block"
+          className="mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
+        >
+          {p.answerBlock}
+        </p>
+      )}
+
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {p.title}
       </h1>
