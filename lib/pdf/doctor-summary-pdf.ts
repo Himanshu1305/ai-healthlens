@@ -287,8 +287,13 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     paragraph(ctx, data.tumourBanner, { size: 9, color: GREY, gap: 4 });
   }
 
-  // Section 0 — the reading of the report.
+  // Session 3 Task 4 — the calm triage line, at the top of the reading.
   const s = data.summary;
+  if (s.triageText) {
+    paragraph(ctx, s.triageText, { size: 9, color: GREY, gap: 4 });
+  }
+
+  // Section 0 — the reading of the report.
   if (s.hasContent) {
     heading(ctx, "Reading of your report");
     if (s.partA.length > 0) {

@@ -231,6 +231,10 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   // hand a doctor: what stands out, what is read together (cited), what is steady.
   const s = data.summary;
   const showStandOut = s.partA.length > 0;
+  // Session 3 Task 4 — the calm triage line at the top of the reading.
+  const triageBlock = s.triageText
+    ? `<section><p class="note" data-testid="pdf-triage">${esc(s.triageText)}</p></section>`
+    : "";
   const section0 = s.hasContent
     ? `<section>
       <h2>Reading of your report</h2>
@@ -416,6 +420,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   </header>
 
   ${data.tumourBanner ? `<section><p class="note" data-testid="pdf-tumour-banner">${esc(data.tumourBanner)}</p></section>` : ""}
+  ${triageBlock}
   ${section0}
   ${section1}
   ${section2}

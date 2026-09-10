@@ -1,5 +1,40 @@
-import { Sparkles, Layers, Check, HelpCircle } from "lucide-react";
+import { Sparkles, Layers, Check, HelpCircle, CalendarCheck, CalendarClock } from "lucide-react";
 import type { ReportSummary } from "@/lib/results/synthesis";
+
+/**
+ * Session 3 Task 4 — the calm triage signal. Design-system tokens only: never the
+ * critical-red token. `timely` uses the amber status-warn at most; `routine` is
+ * muted; `all-clear` is the good/green tone. An icon plus one sentence.
+ */
+const TRIAGE_STYLE: Record<
+  ReportSummary["triageLevel"],
+  { className: string; Icon: typeof Check }
+> = {
+  "all-clear": { className: "border-status-good/30 bg-status-good/5 text-ink/80", Icon: Check },
+  routine: { className: "border-hairline bg-ink/[0.03] text-ink/80", Icon: CalendarCheck },
+  timely: { className: "border-status-warn/30 bg-status-warn/5 text-ink/80", Icon: CalendarClock },
+};
+
+function TriageSignal({ summary }: { summary: ReportSummary }) {
+  const s = TRIAGE_STYLE[summary.triageLevel];
+  const Icon = s.Icon;
+  const iconTone =
+    summary.triageLevel === "all-clear"
+      ? "text-status-good"
+      : summary.triageLevel === "timely"
+        ? "text-status-warn"
+        : "text-muted";
+  return (
+    <div
+      data-testid="summary-triage"
+      data-triage-level={summary.triageLevel}
+      className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${s.className}`}
+    >
+      <Icon className={`mt-0.5 size-4 shrink-0 ${iconTone}`} aria-hidden />
+      <span>{summary.triageText}</span>
+    </div>
+  );
+}
 
 /**
  * ReportSummary — the report-level reading. Renders the deterministic Part A / B
@@ -41,6 +76,10 @@ export function ReportSummary({
       className="space-y-5 rounded-xl border border-hairline bg-surface p-card"
     >
       <h2 className="font-serif text-xl font-semibold text-ink">{labels.heading}</h2>
+
+      {/* Session 3 Task 4 — the calm worry-triage signal, at the very top before
+          the opener. A nudge toward a conversation, never a medical alert. */}
+      <TriageSignal summary={summary} />
 
       {/* Session 1 Task 1 — the aggregate opener. Calm, muted, understated: it
           gives scale before Part A names a single value. Deterministic text. */}

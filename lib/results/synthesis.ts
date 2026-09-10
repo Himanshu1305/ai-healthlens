@@ -53,6 +53,14 @@ export interface PartBStatement {
 
 export interface ReportSummary {
   /**
+   * Session 3 Task 4 — a calm triage signal, one of three states computed
+   * deterministically from the flags. It is a nudge toward a conversation, never
+   * a medical alert: never red, never the words "urgent"/"danger"/"serious", and
+   * never a diagnosis. `timely` (any critical flag) is amber at most.
+   */
+  triageLevel: "all-clear" | "routine" | "timely";
+  triageText: string;
+  /**
    * Session 1 Task 1 — the aggregate opener, e.g. "29 of 32 results are within
    * your lab's reference ranges." Gives the reader a sense of scale BEFORE Part A
    * names a single flagged value (is this 1 of 1 problems, or 1 of 30?). Built
@@ -402,6 +410,40 @@ export function buildSummaryOpener(
 }
 
 /**
+ * Session 3 Task 4 — the calm worry-triage signal. Deterministic from flags:
+ *   timely   — any critical_high / critical_low is present
+ *   routine  — 1+ flagged (borderline/low/high) but nothing critical
+ *   all-clear — nothing flagged
+ * Borderline-only reports are `routine`, never `timely` (the spec's edge case).
+ * The wording carries no "urgent/danger/serious/alarming", no "you have", no
+ * diagnosis and no prediction — it holds the T2 line.
+ */
+export const TRIAGE_TEXT: Record<ReportSummary["triageLevel"], string> = {
+  "all-clear":
+    "All results with a reference range are within your lab's ranges. Worth keeping for your next routine check-up.",
+  routine:
+    "Some results are worth mentioning at your next routine appointment. There is no need to rush.",
+  timely:
+    "One or more results are significantly outside your lab's range. Consider contacting your doctor this week rather than waiting for your next routine appointment.",
+};
+
+export function buildTriage(params: readonly SynthParam[]): {
+  level: ReportSummary["triageLevel"];
+  text: string;
+} {
+  const hasCritical = params.some(
+    (p) => p.flag === "critical_high" || p.flag === "critical_low",
+  );
+  const anyFlagged = params.some((p) => isFlagged(p.flag));
+  const level: ReportSummary["triageLevel"] = hasCritical
+    ? "timely"
+    : anyFlagged
+      ? "routine"
+      : "all-clear";
+  return { level, text: TRIAGE_TEXT[level] };
+}
+
+/**
  * Build the whole report summary deterministically. `analysisSummary`, when a
  * model has rephrased Part A into a calmer opening, is NOT used here — this is
  * the source of truth the model is constrained to. See lib/ai for the v3 path.
@@ -418,7 +460,10 @@ export function buildReportSummary(params: readonly SynthParam[]): ReportSummary
   const opener = buildSummaryOpener(flaggedCount, comparableCount);
   const reassuring = buildSynthesisReassuring(params);
   const cannotDetermine = buildCannotDetermine(partB);
+  const triage = buildTriage(params);
   return {
+    triageLevel: triage.level,
+    triageText: triage.text,
     opener,
     flaggedCount,
     comparableCount,
@@ -459,6 +504,8 @@ export function summarySafetyViolations(summary: ReportSummary): string[] {
     // Session 1 Tasks 2 & 3 — the new summary strings are held to the same line.
     ...summary.reassuring,
     ...summary.cannotDetermine,
+    // Session 3 Task 4 — the triage signal is held to the same T2/T3 line.
+    summary.triageText,
   ];
   for (const t of texts) {
     for (const v of diagnosticInferenceViolations(t)) out.push(`T2: ${v}`);
