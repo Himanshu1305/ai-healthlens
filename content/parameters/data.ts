@@ -24,6 +24,7 @@ import { RANGE_CONTEXT } from "@/content/parameters/range-context";
 import { CANNOT_TELL_YOU } from "@/content/parameters/cannot-tell-you";
 import { LIFESTYLE_NOTES } from "@/content/parameters/lifestyle-notes";
 import { MEDICATION_NOTES } from "@/content/parameters/medication-notes";
+import { TIME_CONTEXT, FAMILY_CONTEXT } from "@/content/parameters/time-family-context";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
 import { diagnosticInferenceViolations } from "@/lib/content/synthesis-safety";
@@ -484,6 +485,14 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
       f.medicationNote && f.medicationNote.trim() ? f.medicationNote.trim() : MEDICATION_NOTES[f.canonical]?.note,
     medicationSource:
       f.medicationSource ?? (f.medicationNote ? undefined : MEDICATION_NOTES[f.canonical]?.source),
+    // Session 4 Task 5 — time-to-change + family-context notes (central maps).
+    timeContext: f.timeContext && f.timeContext.trim() ? f.timeContext.trim() : TIME_CONTEXT[f.canonical]?.note,
+    timeContextSource:
+      f.timeContextSource ?? (f.timeContext ? undefined : TIME_CONTEXT[f.canonical]?.source),
+    familyContext:
+      f.familyContext && f.familyContext.trim() ? f.familyContext.trim() : FAMILY_CONTEXT[f.canonical]?.note,
+    familyContextSource:
+      f.familyContextSource ?? (f.familyContext ? undefined : FAMILY_CONTEXT[f.canonical]?.source),
   };
 }
 

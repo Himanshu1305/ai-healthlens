@@ -726,6 +726,18 @@ export default async function ParameterPage({
         </section>
       )}
 
+      {/* Session 4 Task 5 — how quickly this typically changes. Below the
+          medication note, above the FAQ. Realistic expectations, never a
+          prognosis about the reader. */}
+      {p.timeContext && (
+        <section className="mt-6" data-testid="time-context">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            How quickly does this typically change?
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.timeContext}</p>
+        </section>
+      )}
+
       {/* FAQ block (FAQPage schema above). D3: collapsed on mobile, expanded on
           desktop; content is always in the HTML for crawlers/AI engines. */}
       <div className="mt-8">
@@ -740,6 +752,15 @@ export default async function ParameterPage({
           </dl>
         </Disclosure>
       </div>
+
+      {/* Session 4 Task 5 — worth knowing for your family. After the FAQ, subtle,
+          never alarming, never a genetic diagnosis. */}
+      {p.familyContext && (
+        <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="family-context">
+          <h2 className="font-serif text-xl font-semibold text-ink">Worth knowing for your family</h2>
+          <p className="mt-2 leading-relaxed text-ink/80">{p.familyContext}</p>
+        </section>
+      )}
 
       {/* Session 2 Task 8 — the knowledge-graph block: read-together parameters,
           relevant patterns, and relevant condition pages. */}
