@@ -84,6 +84,42 @@ describe("fix-2 — patient age + sex in the PDF header (display fix, banded age
   });
 });
 
+describe("fix-3 — new lipid + liver combination rules", () => {
+  it("ldl-high-hdl-low fires on LDL high + HDL low and feeds Section D", async () => {
+    const { COMBINATION_RULES } = await import("@/lib/questions/combinations");
+    const { buildAppointmentGuide } = await import("@/lib/results/appointment-guide");
+    const rule = COMBINATION_RULES.find((r) => r.id === "ldl-high-hdl-low");
+    expect(rule).toBeTruthy();
+    expect(rule!.nextTests).toBeTruthy();
+    const guide = buildAppointmentGuide({
+      params: [
+        { canonical: "LDL Cholesterol", flag: "high" },
+        { canonical: "HDL Cholesterol", flag: "low" },
+      ],
+      questions: [],
+    });
+    expect(guide.nextChecks.some((c) => /lipid profile/i.test(c))).toBe(true);
+  });
+
+  it("liver rule (alt-ggt) now carries a pattern + nextTests", async () => {
+    const { COMBINATION_RULES } = await import("@/lib/questions/combinations");
+    const rule = COMBINATION_RULES.find((r) => r.id === "alt-ggt");
+    expect(rule!.patternName).toBeTruthy();
+    expect(rule!.nextTests).toBeTruthy();
+  });
+
+  it("every new rule's Part B strings stay behind the T2 line", async () => {
+    const { COMBINATION_RULES } = await import("@/lib/questions/combinations");
+    for (const id of ["ldl-high-hdl-low", "non-hdl-high-hdl-low", "alt-ggt"]) {
+      const r = COMBINATION_RULES.find((x) => x.id === id)!;
+      for (const s of [r.groupLabel, r.readTogether, r.patternName ?? "", r.nextTests ?? "", r.cannotConclude ?? ""]) {
+        expect(diagnosticInferenceViolations(s), `${id}:${s}`).toEqual([]);
+        expect(predictionViolations(s), `${id}:${s}`).toEqual([]);
+      }
+    }
+  });
+});
+
 describe("BUGFIX — new display strings stay behind the T2 line", () => {
   it("age/band display strings carry no diagnostic/prediction language", () => {
     for (const s of ["40–49 years", "Prediabetes", "Diabetes", "↑ Your result"]) {

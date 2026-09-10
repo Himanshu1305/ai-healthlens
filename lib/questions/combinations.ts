@@ -157,6 +157,88 @@ export const COMBINATION_RULES: CombinationRule[] = [
     },
   },
   {
+    // FIX-3 ROOT CAUSE: the report asked for a "High LDL + Low HDL" rule and a
+    // "Non-HDL high + HDL low" rule that the existing set lacked — the only lipid
+    // rule was tg-hdl, which needs Triglycerides HIGH (in the MedPlus/TATA reports
+    // Triglycerides is in range while LDL/Non-HDL are high and HDL is low, so no
+    // rule fired). These two rules cover that common pattern, using the real
+    // canonicals ("LDL Cholesterol", "HDL Cholesterol", "Non-HDL Cholesterol").
+    id: "ldl-high-hdl-low",
+    params: [
+      { canonical: "LDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: () =>
+      `My LDL came back above range and my HDL below — what does that combination mean for me, and is there anything I should look into?`,
+    groupLabel: "the LDL and HDL cholesterol markers",
+    readTogether:
+      "because a doctor reads LDL and HDL together — they have opposing effects, so the balance matters more than either number alone",
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    patternName: "an unfavourable lipid balance",
+    patternSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    cannotConclude:
+      "LDL and HDL together describe the balance of your cholesterol numbers, not your overall cardiovascular risk, which a doctor weighs with blood pressure, age, history and other factors.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+  },
+  {
+    id: "non-hdl-high-hdl-low",
+    params: [
+      { canonical: "Non-HDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: () =>
+      `My non-HDL came back above range and my HDL below — what does that combination mean for me?`,
+    groupLabel: "the non-HDL and HDL cholesterol markers",
+    readTogether:
+      "because non-HDL gathers every cholesterol fraction thought to trouble the vessels while HDL offsets it",
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    patternName: "an unfavourable lipid balance",
+    patternSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    nextTests: "a full fasting lipid profile",
+    nextTestsSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    cannotConclude:
+      "These values describe the shape of your cholesterol balance, not your overall cardiovascular risk.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+  },
+  {
+    // FIX-3 — the liver-enzyme pairing already existed (ALT + GGT both high) but
+    // carried no patternName/nextTests, so it never fed the appointment guide's
+    // "what your doctor may check next". Adding both (correct canonicals, ACG
+    // citation) makes the liver pattern surface in Section D as the report asked.
     id: "alt-ggt",
     params: [
       { canonical: "ALT (SGPT)", pattern: "high" },
@@ -172,8 +254,28 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
       year: "2017",
     },
+    patternName: "a liver enzyme pattern",
+    patternSource: {
+      body: "ACG",
+      detail:
+        "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017",
+    },
+    nextTests: "a full liver panel and an ultrasound of the abdomen",
+    nextTestsSource: {
+      body: "ACG",
+      detail:
+        "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017",
+    },
     cannotConclude:
       "Raised liver enzymes show the liver is being stressed but not why — alcohol, medication, diet and further tests all feed into the answer.",
+    cannotConcludeSource: {
+      body: "ACG",
+      detail:
+        "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017",
+    },
   },
   {
     id: "tsh-ft4",
