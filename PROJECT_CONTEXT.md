@@ -4574,7 +4574,14 @@ Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
   green on both checks; no Node 20 annotation on either job. Left for the founder
   to review + merge (the merge triggers Deploy to Cloudflare, the first deploy on
   checkout@v5/setup-node@v5).
-- **Not changed (founder to decide):** `peter-evans/create-pull-request@v6` in
-  `content-cron.yml` also declares `using: node20` (latest is v8.1.1). Newer majors
-  also exist for the bumped actions (`checkout` v7.0.1, `setup-node` v7.0.0); v5 was
-  chosen as the minimal Node 24 bump.
+- **`peter-evans/create-pull-request@v6 → @v8`** in `content-cron.yml` (commit
+  `70d0383`): v6 declared `using: node20`, v8 declares `using: node24`. Checked the
+  v6→v8.1.1 changelog first — the breaking changes (`git-token` → `branch-token`,
+  `pull-request-operation` output returning `none`, `PULL_REQUEST_NUMBER` env var
+  removed, self-hosted runner ≥ v2.327.1) touch nothing we use; our inputs
+  (`title`, `body-path`, `branch`, `base`, `add-paths`, `commit-message`,
+  `delete-branch`) are unchanged in name and default. PR #2 `verify` green after the
+  bump. Caveat: CI does not execute `content-cron.yml` (schedule/dispatch only), so
+  v8's first real exercise is the next scheduled run or a manual dispatch.
+- Newer majors also exist for the bumped actions (`checkout` v7.0.1, `setup-node`
+  v7.0.0); v5 was chosen as the minimal Node 24 bump.
