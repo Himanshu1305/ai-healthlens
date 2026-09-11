@@ -29,6 +29,8 @@ export async function SiteFooter() {
     { href: "/learn", label: t("linkAllArticles") },
     { href: "/parameters", label: t("linkParameters") },
     { href: "/understand", label: t("linkUnderstand") },
+    { href: "/patterns", label: t("linkPatterns") },
+    { href: "/conditions", label: t("linkConditions") },
     { href: "/foods", label: t("linkFoods") },
     { href: "/parameters/panels/cbc", label: t("linkPanels") },
     { href: "/learn/reading-your-report", label: t("linkReadingReport") },
@@ -36,6 +38,8 @@ export async function SiteFooter() {
     { href: "/pregnancy", label: t("linkPregnancy") },
     { href: "/languages", label: t("linkLanguages") },
     { href: "/privacy-first", label: t("linkPrivacyFirst") },
+    { href: "/about/methodology", label: t("linkMethodology") },
+    { href: "/about/medical-safety", label: t("linkMedicalSafety") },
   ];
 
   return (

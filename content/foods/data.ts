@@ -73,3 +73,21 @@ export function foodSummaryForParameter(
   if (rows.length === 0) return null;
   return { hub, rows, note: hub.parameterSummary.note };
 }
+
+/**
+ * Session 3 Task 2 — the food card for a PATTERN page, resolved directly from a
+ * hub SLUG the pattern explicitly names (not via a parameter link). Returns the
+ * same { hub, rows, note } shape FoodSummaryCard consumes, or null when the hub
+ * has no usable summary — so the card never renders empty.
+ */
+export function foodSummaryForHub(
+  hubSlug: string,
+): { hub: NutrientHub; rows: FoodRow[]; note: string } | null {
+  const hub = publishedFoodHubs().find((h) => h.slug === hubSlug);
+  if (!hub?.parameterSummary) return null;
+  const rows = hub.parameterSummary.picks
+    .map((name) => hub.foods.find((f) => f.food === name))
+    .filter((f): f is FoodRow => Boolean(f));
+  if (rows.length === 0) return null;
+  return { hub, rows, note: hub.parameterSummary.note };
+}

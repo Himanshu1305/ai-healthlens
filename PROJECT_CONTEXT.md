@@ -4040,3 +4040,502 @@ parallel load) — none are regressions.
 
 See FINAL_SPRINT_REPORT.md for the founder's remaining manual tasks (migration 0028
 + edge redeploy, develop→main, Google service account, Sentry DSN, language reviews).
+
+## PANELS (2026-09-09 — CBC/LFT/KFT/Lipid parameter language expansion)
+
+Filled the language gap for the four most common Indian panels: **261 new pages
+(29 slugs × 9 languages)**. Every language went from 15 → **44** parameter pages
+(hi/te/kn/ml/ta/es/pt/bn/ar).
+
+- **Slugs added:** CBC (rbc, wbc, hematocrit-pcv, mcv, mch, mchc, neutrophils,
+  lymphocytes, monocytes, eosinophils, basophils); LFT (sgot-ast,
+  alkaline-phosphatase, ggt, bilirubin, albumin, total-protein, globulin);
+  KFT (egfr, sodium, potassium, chloride, phosphorus, bicarbonate);
+  Lipid (ldl-cholesterol, hdl-cholesterol, triglycerides, vldl, non-hdl-cholesterol).
+- **enSlug ≠ slug for 4:** the native slug matches the PANELS prompt (so
+  /[lang]/parameters/sgot-ast resolves) but links to the real English page via
+  enSlug: sgot-ast→ast-sgot, alkaline-phosphatase→alkaline-phosphatase-alp,
+  bilirubin→total-bilirubin, vldl→vldl-cholesterol. All 29 English targets verified
+  present in publishedParameterPages() before generating.
+- **Generator:** `scripts/add-panel-lang-params.ts` (modeled on
+  add-extra-lang-params.ts). Handles all 9 langs incl. Hindi's separate
+  HindiParameterPage type (content/hi/parameters.ts, no lang/publishEnv field) vs
+  the i18n LangParameterPage (content/i18n/<code>.ts, with lang + publishEnv:
+  "production"). Reference ranges are FIXED verbatim from prompts/PANELS.md — the
+  model never invents a figure (validator requires rangeFact verbatim in
+  whatItMeasures). Validates ≥5 FAQs, citation present, panel name mentioned, zero
+  banned substrings per language, and NO Arabic-Indic (٠-٩) / Bengali (০-৯)
+  numerals. Cache: content/understand/_pipeline/lang-panels.json (resume-safe).
+  Run per panel: `--panel cbc|lft|kft|lipid`. 261/261 generated, 0 failures.
+- **Data-driven routing:** appended pages auto-appear on the /[lang]/parameters
+  index (langIndexItems) and /[lang]/parameters/[slug] detail (generateStaticParams
+  over langPagesAll / HINDI_PARAMETERS) — no route changes needed.
+- **Derived params state they are calculated:** globulin (Total Protein − Albumin),
+  eGFR (from creatinine/age/sex), VLDL (TG÷5), non-HDL (Total − HDL). HDL states
+  higher-is-better. Percentage differentials (neutrophils 40–70% etc.) are framed
+  as a share of WBC, not a concentration.
+- **Validation:** mandatory Playwright journey e2e/panel-pages.spec.ts passes at
+  390 + 1280 (CBC-hi discovery, LFT-es SGOT/AST, KFT-te eGFR derived, Lipid-bn HDL,
+  Lipid-ar LDL RTL + Western digits, hi index = 44 cards, signed-out ar). Banned
+  grep: 0 hits all 9 langs. Range spot-check: all match. verify:pii 22/22 + canary,
+  verify:content 0/0, verify:seo 100% (333), typecheck clean, lint 0 errors.
+  Stale "15"-count test assertions bumped to 44 (content-night-lang, final-hindi-count,
+  lang-ar/bn/es/pt, lang-index, languages-index); one Hindi egfr meta padded 119→138
+  (growth-hindi needs 120–155). npm test: 3543 pass, only the 4 documented live-DB
+  env-residuals fail.
+- **Deploy:** cf:build + cf:deploy — Version 922de16c, live on readmyreport.com.
+  All 9 langs × {rbc, ldl-cholesterol} return 200.
+
+---
+
+## SESSION 1 — Product Intelligence Improvements (2026-09-10)
+
+Eight tasks on the deterministic report-summary intelligence layer, each its own
+commit, T2 line (no diagnosis/prediction) held throughout. All new summary strings
+pass `diagnosticInferenceViolations()` + `predictionViolations()`.
+
+- **Task 1 — summary opener (aggregate count).** `ReportSummary` gains
+  `opener?`, `flaggedCount`, `comparableCount`. `buildSummaryOpener()` is
+  deterministic: comparableCount 0 → no opener; 0 flagged → "All N results with a
+  reference range are within your lab's ranges."; 1 → singular; else "[f] of [c]
+  results are outside…". Counts ONLY params with a printed range (refLow/refHigh);
+  qualitative/no-range excluded. Rendered muted before Part A (`summary-opener`).
+- **Task 2 — reassuring findings.** `reassuring: string[]` — up to 3 within-range
+  clinically-meaningful params ("Your X (v u) is within your lab's range."), gated
+  by a curated `REASSURING_PRIORITY` set (trivial RDW/MCHC/MCH/MPV/MCV excluded),
+  preferring those with a bodyRole. Section after Part B (`summary-reassuring`).
+- **Task 3 — what this report cannot determine.** `cannotDetermine: string[]` +
+  `CombinationRule.cannotConclude`/`cannotConcludeSource` (populated on all 9
+  existing rules). Built from fired Part B rules' cannotConclude + a global
+  sentence (symptoms/medications/history → your doctor), deduped. Collapsible
+  `<details>` closed by default (`summary-cannot-determine`).
+- **Task 4 — comparison new/persistent/resolved.** `CompareChange.changeClass`
+  (new|persistent|resolved|improved|worsened|stable) via `classifyChange(current,
+  previous, arrow)`. Class sentence appended to the movement text; a calm chip
+  (`change-class-tag`, never red for worsened — amber status-warn). Existing
+  "moved" gating preserved so the exact-match compare tests still pass; persistent
+  /new-without-history rows additionally surfaced.
+- **Task 5 — cannotTellYou on regular pages.** Only tumour markers had it. Added a
+  central `content/parameters/cannot-tell-you.ts` (20 clinical params: HbA1c, TSH,
+  ALT, creatinine, eGFR, LDL, ferritin, vit D, B12, uric acid, CRP, bilirubin,
+  albumin, Na, K, Ca, phosphorus, bicarbonate, GGT, ALP), merged in data.ts (a
+  per-fact value still wins). Surfaced on `ParameterCard` (`card-cannot-tell-you`,
+  non-tumour) and the parameter page (`cannot-tell-you`, below explanation, above
+  FAQ). Not S1–S8/C1-cited-scanned (non-tumour), but all pass T2/T3.
+- **Task 6 — new combination rules.** 13 genuinely-new rules added (22 total). Two
+  of the prompt's fifteen — High TSH + normal FT4 (subclinical hypothyroid) and
+  High ALT + high GGT — ALREADY existed as `tsh-ft4`/`alt-ggt`, so they were NOT
+  duplicated (a second identical rule would double-fire Part B). New: iron-deficiency
+  triad, macrocytic, anisocytosis, neutrophilia, low-plt+low-MPV (CBC/BSH/ICMR-NIN);
+  overt-hypothyroid, hyperthyroid, anti-TPO (ATA/AACE-ATA); metabolic triad,
+  acute-vs-chronic glucose (ADA/RSSDI); hepatocellular, cholestatic (AASLD);
+  normal-creatinine+low-eGFR (KDIGO). Every rule cited; named patterns carry
+  cannotConclude; all pass scanSynthesis (verify:content synthesis 0 hits).
+- **Task 7 — doctor PDF.** `DoctorSummaryData` gains `trends` (Task-4 class per
+  mover, prev flag read against the current range when the prior row carries none)
+  + `previousReportDate`. New sections in BOTH the HTML builder and the pdf-lib
+  renderer: "Trend since last report", existing "Questions", "What this report
+  cannot determine"; footer line "This summary was generated by ReadMyReport
+  (readmyreport.com). It is educational and not a clinical diagnosis." Route passes
+  previousReportDate.
+- **Task 8 — validation.** Mandatory Playwright journey `e2e/session1.spec.ts`
+  (5 parts × 2 viewports, pageerror+console listeners, gated hasDb+E2E_LIVE like
+  the other fixtured journeys): Pro summary flow (opener/Part A/Part B-cited/
+  reassuring/collapsible cannot-determine/reload/390px), cross-surface cannotTellYou
+  (card + public page), Ask Meera references report params & no diagnosis (live-AI
+  gated), doctor PDF %PDF download, compare change-class tags, free-user summary +
+  upsell, dashboard + annual-review, signed-out public page.
+
+**Two guard-test regressions found & fixed during Task 8:** the word "badge"
+tripped the anti-gamification grep (phase5-engagement) → renamed to chip/tag
+(`change-class-tag`); a `mt-3` tripped the margin-top-only-forbidden rule
+(day7-mobile-density) → `pt-3`.
+
+### Regression matrix
+| Check | Result |
+|---|---|
+| Summary opener shows correct count | PASS (unit) |
+| Reassuring section shows named parameters | PASS (unit) |
+| Cannot determine section present, collapsible | PASS (unit + e2e) |
+| 13 new combination rules fire correctly (2 pre-existed) | PASS |
+| Comparison shows new/persistent/resolved | PASS (unit) |
+| cannotTellYou on parameter pages | PASS |
+| Doctor PDF has trends + questions + limitations | PASS (unit, %PDF render) |
+| Zero T2 violations in new content | PASS |
+| verify:pii 22/22 + canary | PASS |
+| verify:content 0/0 | PASS |
+| verify:seo (333 pages) | PASS |
+| verify:rls 7/7 | PASS |
+| lint 0 errors / typecheck clean | PASS |
+| cf:build (production) | PASS |
+| npm test | 3599 pass, 3 skipped; only the 4 known live-DB env-residuals fail |
+
+**Known residuals (pre-existing, NOT from this session):** batch2-phase1 (founder
+profile row), cleanup-invoice-backfill, cleanup-deletion — all "(live DB)" tests
+asserting specific seeded production rows absent from this environment.
+
+---
+
+## SESSION 2 — SEO/AEO/GEO Improvements (2026-09-10)
+
+Nine tasks making the content the most extractable/citable, each its own commit,
+T2 line held on every new page (verified by tests + verify:content). Pattern and
+condition content is authored DETERMINISTICALLY from the cited combination rules
+(no Gemini) — safer for T2 and fully testable.
+
+- **Task 1 — answer-first blocks (all 151 params).** `ParameterPageContent.answerBlock`,
+  assembled in `data.ts` from name/aliases/range/citation/direction (no model). 40–90
+  words, cited inline, distinct from inPlainWords/whatItIs/answerLede. Rendered as the
+  first meaningful text (before the H1) on `/parameters/[slug]` (`answer-block`). Banded
+  or inference-carrying ranges (HbA1c, CRP, PSA, lipids) fall back to a concise cited
+  form so the block never crosses T2 or blows the word budget.
+- **Task 2 — 20 pattern pages** (`/patterns/[slug]` + index). `content/patterns/`:
+  self-contained cited definitions (params, patternName, whyTogether, source, nextTests,
+  cannotDetermine, ≥4 FAQs, panel+condition links). H1 describes the combination; title
+  ≤60; meta 120–155; ≤60-word cited answer. Registered in sitemap + verify-seo (full
+  checks incl. MedicalWebPage). Footer link makes `/patterns` reachable.
+- **Task 3 — 8 condition pages** (`/conditions/[slug]` + index). All 8 conditions
+  already exist as result-intent `/understand/*-tests`; the new pages are the distinct
+  PRE-test "which tests when evaluating X" angle, linking to the understand counterpart
+  (no duplication). H1 = "Blood tests commonly used when evaluating [X]" — "evaluating",
+  never "diagnose"/"diagnos". PCOS page explicitly never says "you have PCOS". Bare verb
+  "diagnose" is a banned term (verify-content) — reworded to "confirm"/"identify"
+  everywhere (the noun "diagnosis" is allowed).
+- **Task 4 — MedicalWebPage schema.** Enhanced the shared `medicalWebPage()` builder
+  (auto-applies to parameter, pattern, condition pages): `reviewedBy` (Organization
+  content team, honest), `medicalAudience` (Patient), `inLanguage` (default en),
+  `usedToDiagnose: []` on MedicalTest (never diagnose; omitted for MedicalCondition),
+  `citation`. Added `MedicalOrganization` (Laboratory Medicine) to the homepage. Language
+  pages already carry `inLanguage`; Arabic already `dir="rtl"`.
+- **Task 5 — Romanised Hindi FAQ.** `content/hi/romanized.ts` injects one Latin-script
+  search-query FAQ ("<Test> test kya hota hai aur normal range kya hai?") with a
+  Devanagari answer at the render + FAQ-schema layer of `/hi/parameters/[slug]` — so the
+  source `HINDI_PARAMETERS` keeps its Devanagari-only-question invariant (growth-hindi).
+  Applied to all 44 Hindi pages.
+- **Task 6 — editorial pages.** `/about/methodology` (source hierarchy, ranges, what AI
+  does/does not do, human oversight, conflicting guidelines, updates, report-an-error,
+  the T2 line) and `/about/medical-safety` (does/does-not, a carefully worded
+  when-to-seek-care list, privacy). Footer links + sitemap. No T2, verify:content clean.
+- **Task 7 — extended llms.txt.** Rewrote `scripts/build-llms.ts`: intro blockquote,
+  editorial standards (source hierarchy + methodology URL), Allowed/Privacy, core guides,
+  panels, top-20 parameters with descriptions, pattern pages, conditions, languages,
+  "what this site does not do", full enumeration. Production domain (readmyreport.com).
+  Kept "## Allowed"/"## Disallowed"/"informational only"/"/analyze" for existing tests.
+- **Task 8 — internal linking.** `lib/parameters/related-network.ts` derives read-together
+  params (from combination rules + patterns), relevant patterns, and relevant conditions
+  for a parameter; `RelatedParameters` renders them below the FAQ (`related-parameters`).
+  Standalone markers with no pattern/condition (e.g. uric acid) correctly show no section.
+- **Task 8B — Playwright journey** `e2e/session2.spec.ts`: all 37 steps, both viewports,
+  ALL PUBLIC (no auth) — **ran green locally against a dev server (2 passed)**. Covers
+  answer blocks (first + cited + ≤90 words), pattern pages, condition "evaluating"
+  framing + no "you have PCOS", MedicalWebPage schema (reviewedBy/lastReviewed/inLanguage),
+  Hindi Romanised FAQ, internal linking (ferritin click-through), editorial pages + llms.txt.
+  Duplicate-title check as a unit test (zero dupes across parameters/patterns/conditions).
+
+### Regression matrix
+| Check | Result |
+|---|---|
+| Answer blocks on all 151 parameter pages | PASS |
+| 20 pattern pages live, all 200 | PASS (built + e2e) |
+| 8 condition pages live, all 200 | PASS (built + e2e) |
+| MedicalWebPage schema on parameter/pattern/condition pages | PASS |
+| Romanised FAQ on all Hindi pages (44) | PASS |
+| Methodology + medical-safety pages live | PASS |
+| llms.txt updated + accessible | PASS |
+| Internal linking on parameter pages | PASS |
+| verify:pii 22/22 + canary | PASS |
+| verify:content 0/0 | PASS |
+| verify:seo 100% (361 pages) | PASS |
+| No T2 violations anywhere (new content) | PASS |
+| Zero duplicate titles across new pages | PASS |
+| Playwright journey passes at 390px + 1280px | PASS (dev server) |
+| Signed-out methodology + safety readable | PASS |
+| Schema: MedicalWebPage + lastReviewed + reviewedBy + inLanguage | PASS |
+| Sitemap includes all new pages | PASS |
+| lint 0 errors / typecheck clean / cf:build | PASS |
+| npm test | 3648 pass, 3 skipped; only 4 known live external residuals fail |
+
+**Known residuals (pre-existing, NOT from this session):** batch2-phase1, cleanup-deletion,
+cleanup-invoice-backfill (live-DB rows absent in this env) and agent-guardrails
+"against real Gemini" (needs a live Gemini API key). None involve this session's code.
+
+---
+
+## FUTURE SESSIONS — backlog (Session 3 Task 9)
+
+Documented-but-not-built ideas, captured so a later session can pick them up. Each
+must hold the T2 line (no diagnosis, no prediction, no prescription) if built.
+
+- **Appointment preparation guide** — a dedicated patient-facing screen/page that
+  aggregates, for a report: what to bring, what to tell the doctor upfront, the top
+  questions from this report, and what the doctor will likely do next. Patient-facing,
+  not doctor-facing (distinct from the doctor PDF).
+- **Medication and supplement interference** — a `medicationNote` field on parameter
+  pages listing common medications/supplements that affect the test: biotin → TSH,
+  metformin → B12, NSAIDs → creatinine, exercise → ALT, dehydration → creatinine.
+  Informational ("can affect this test"), never advice to start/stop anything.
+- **Progress tracker** — when a user has 3+ reports, a timeline with a plain-language
+  reading of the trend ("Your HbA1c has dropped from 7.2 to 6.8 over six months — a
+  meaningful improvement at this pace"). Factual movement only, never good/bad framing
+  beyond the neutral direction.
+- **Family context notes** — a `familyNote` field suggesting, where evidence supports
+  it, whether family members might consider testing for a parameter. Never alarming.
+- **Time context** — a `timeContext` field, e.g. "Iron stores typically take several
+  months to rebuild even with treatment [BSH]." Sets realistic expectations; cited.
+- **Pattern pages in Hindi and Spanish** — the top 10 patterns in Hindi first, then
+  Spanish. Native writing via Gemini, reviewed; same comfortNote/commonCauses/
+  cannotDetermine structure, all cited, no diagnosis.
+- **Language preference** — a localStorage-based language preference: user picks once,
+  remembered; a banner on parameter pages ("View in Telugu →") offers a one-click
+  switch. No server state; honours the existing hreflang set.
+
+---
+
+## SESSION 3 — Patient-First Pattern Pages + Lifestyle + Food (2026-09-10)
+
+Ten tasks making the pattern/parameter experience patient-first. Each its own
+commit; the T2 line held on every new string (synthesis-safety run on every
+comfortNote, commonCause, triageText, lifestyleNote and question template — tests
++ verify:content). Pattern/lifestyle content is authored DETERMINISTICALLY (no
+Gemini) — safer for T2 and fully testable.
+
+- **Task 1 — PatternPage comfort/causes/food/lifestyle.** Added `comfortNote`,
+  `commonCauses` (benign-first, cited, no serious condition), optional `foodHubSlug`
+  and optional `lifestyleNote`+`lifestyleSource` to all 20 patterns. Lifestyle set
+  ONLY where evidence is strong (lipid/diabetes/metabolic + the KDIGO hydration note
+  on normal-creatinine-low-egfr); never on CBC/thyroid.
+- **Task 2 — patient-first pattern UI.** Rewrote `app/patterns/[slug]/page.tsx`:
+  comfortNote first (calm brand tint, no warning colour) → what-it-means → common
+  reasons → what-doctors-look-at → FoodSummaryCard (via `foodSummaryForHub`) →
+  lifestyle → cannotDetermine (moved AFTER food/lifestyle) → FAQs → related.
+- **Task 3 — patient-perspective FAQs.** All 20 patterns' FAQs rewritten: Q1 always
+  "Should I be worried?", first-person, no unit/number in questions, answers <50
+  words, non-prescriptive, cited; anaemia patterns include "Should I take iron
+  supplements on my own?" (answer: not before the cause is known).
+- **Task 4 — worry triage signal.** `ReportSummary.triageLevel` (all-clear/routine/
+  timely) + `triageText`, deterministic from flags (borderline-only → routine; any
+  critical → timely). Rendered at the top of the summary and in the doctor PDF; never
+  red (timely = amber status-warn), never "urgent/danger/serious".
+- **Task 5 — borderline context.** `lib/results/borderline.ts` (CLSI 95% reference-
+  interval note). Rendered on parameter cards ONLY for borderline flags, and once in
+  the doctor PDF when any flagged value is borderline.
+- **Task 6 — lifestyleNote on 8 parameters.** `content/parameters/lifestyle-notes.ts`
+  (LDL, HDL, triglycerides, non-HDL, HbA1c, fasting-glucose, vitamin-d, uric-acid),
+  merged in data.ts; rendered below the food card, above the FAQ. Never on thyroid/
+  kidney/CBC.
+- **Task 7 — Part B → pattern links.** `PartBStatement.patternPageSlug` via a curated
+  rule-id→slug map (`patternSlugForRule`); "Learn more →" (neutral text) in the
+  summary when a pattern page matches.
+- **Task 8 — patient-perspective doctor questions.** Combination questions now lead
+  with the experience and the plain groupLabel ("Two of my results came back flagged
+  together — the lipid markers…"), never numbers; individual questions rewritten
+  ("My iron store result came back below range…"). `actionable.ts` no longer takes a
+  value/unit; direction/severity conveyed in words. Updated the fixes2/fixes4/day7
+  question tests + synthesis-downstream to the no-units invariant.
+- **Task 9 — backlog** documented under "FUTURE SESSIONS".
+- **Task 10 — validation.** `e2e/session3.spec.ts` — all 71 steps, both viewports,
+  split into a PUBLIC journey (patterns, lifestyle/food, Hindi/Arabic, signed-out,
+  screenshots) that **ran green locally (2 passed)** and a gated AUTHENTICATED
+  journey (triage, borderline, questions, doctor PDF, Meera cross-surface, compare,
+  free user). Two 390px pattern screenshots captured and visually inspected:
+  comfortNote first, food card on iron / none on thyroid, no overflow, no red.
+
+### Regression matrix
+| Check | Result |
+|---|---|
+| comfortNote first on all 20 pattern pages | PASS |
+| commonCauses render, benign only, cited | PASS |
+| FoodSummaryCard on iron/lipid/vitamin patterns | PASS |
+| lifestyleNote on LDL/HDL/triglycerides/HbA1c/VitD (+ fasting-glucose, non-HDL, uric-acid) | PASS |
+| Triage signal all-clear/routine/timely | PASS |
+| Triage: no red, no "urgent", no T2 | PASS |
+| Borderline context on borderline flags only | PASS |
+| Part B links to pattern pages | PASS |
+| FAQ/questions contain no units (g/dL, fL) | PASS |
+| Questions describe experience not numbers | PASS |
+| Zero synthesis-safety violations | PASS |
+| verify:pii 22/22 + canary | PASS |
+| verify:content 0/0 | PASS |
+| verify:seo 100% (361) | PASS |
+| Playwright public journey 390 + 1280 | PASS (dev server) |
+| Screenshots: comfortNote first, no red, no overflow | PASS (inspected) |
+| Doctor PDF: triage text + no-unit questions | PASS (unit-level) |
+| Hindi renders, Arabic RTL not broken | PASS |
+| lint 0 errors / typecheck clean / cf:build | PASS |
+| npm test | 3690 pass, 3 skipped; only the known live-external residuals fail |
+
+**Known residuals (pre-existing, NOT this session):** batch2-phase1, cleanup-deletion,
+cleanup-invoice-backfill (live-DB rows absent here) and, intermittently,
+agent-guardrails "against real Gemini" (needs a live API key). None involve this
+session's code. The authenticated Playwright journey + Meera cross-surface run only
+with SUPABASE creds + E2E_LIVE (a seeded, AI-backed env), as with Sessions 1–2.
+
+---
+
+## MANUAL TASKS REQUIRING FOUNDER CREDENTIALS (Session 4 Task 9)
+
+These cannot be completed from the codebase — they need the founder's accounts/
+credentials. Exact steps below.
+
+### 9.1 — Cloudflare API token (deploy error 10000 = wrong permissions)
+1. dash.cloudflare.com → My Profile → API Tokens → Create Token.
+2. Use the **"Edit Cloudflare Workers"** template.
+3. Under Zone Resources, **Include → All zones** (or the readmyreport.com zone).
+4. Create → copy the token.
+5. GitHub → repo → Settings → Secrets and variables → Actions → update
+   **`CF_API_TOKEN`** with the new value.
+6. Re-run the deploy workflow (or push to `develop`).
+
+### 9.2 — Google service account (Indexing API; submit-to-search-console.ts is a no-op)
+1. Google Cloud Console → create a project (or reuse one).
+2. APIs & Services → Enable the **Indexing API**.
+3. IAM & Admin → Service Accounts → Create service account → create a **JSON key**,
+   download it.
+4. Google Search Console → the readmyreport.com property → Settings → Users and
+   permissions → add the service account email as an **Owner**.
+5. GitHub → add the JSON key contents as the secret **`GOOGLE_SERVICE_ACCOUNT_KEY`**.
+6. `scripts/submit-to-search-console.ts` then submits new/updated URLs on deploy.
+
+### 9.3 — Sentry DSN (scaffolding present, DSN unset)
+1. sentry.io → create a **Next.js** project.
+2. Copy the **DSN**.
+3. Cloudflare dashboard → the Worker (aihealthlens) → Settings → Variables → add
+   **`NEXT_PUBLIC_SENTRY_DSN`** = the DSN (and re-deploy).
+
+### 9.4 — Founder verification tests (manual, in a real browser/inbox)
+- Upload the **TATA 1mg** report → confirm `<0.005` renders WITH the `<` operator,
+  not as a plain `0.005`.
+- Upload the **MedPlus 13-page** report → Calcium shows `8.8-10.6`, and there is no
+  "Couldn't read this value" card.
+- Register a **fresh account** → the welcome email arrives in the inbox.
+- Open **annual review with 3+ reports** → the progress tracker (Session 4 Task 6)
+  shows above the compare table.
+- Open the **appointment guide on mobile** (390px) → all four sections readable and
+  printable.
+
+## SESSION 4 — FINAL FEATURE SESSION (2026-09-10 — deployed)
+
+The last development session. Ten tasks, each its own commit; full detail +
+commit table in `FINAL_FEATURE_REPORT.md`. Deployed to production (Worker
+`aihealthlens`, Version `2bfa25f0-81a3-420d-8407-7a3a72ceeb59`; edge
+`process-report` redeployed). The T2 line held on every new string (synthesis-
+safety in each task test + `verify:content`); all new content is deterministic
+(no Gemini); FROZEN files untouched.
+
+- **Task 1/8 — upstream regression.** Baseline verified (all upload paths, family
+  selector, consent, error states, concurrent sessions); no regressions. Evidence
+  in `UPSTREAM_REGRESSION_REPORT.md` (baseline + Task-8 "NONE required" table).
+- **Task 2 — language preference.** `hooks/useLanguagePreference.ts` (`rmr_lang_pref`,
+  SSR-safe, fallback `en`). Dismissible, **never-auto-redirect** banner on English
+  parameter pages that have a live version in the preferred language; picker on
+  `/[lang]/parameters`; Meera preference-aware. The banner's top margin lives at the
+  page call site (D4: no `mt-*` in `components/`), gated so it only renders when a
+  non-English version exists.
+- **Task 3 — appointment guide.** `lib/results/appointment-guide.ts`; deterministic
+  4-section guide; free-visible (OUTSIDE the Pro gate), printable, in the doctor PDF,
+  Meera-referenced.
+- **Task 4 — medication/supplement interference notes.** `medicationNote` on 10
+  params (verbatim, cited), merged in `data.ts`; "Factors that can affect this test".
+  `content/parameters/medication-notes.ts` is exempted from the verify-content
+  drug-NAME scan only (e.g. "metformin" is a banned name); dose/freq scans still run.
+- **Task 5 — time & family context.** `timeContext` (7) + `familyContext` (5),
+  cited, no prognosis/genetic-diagnosis language; in the doctor PDF; Meera-aware.
+- **Task 6 — progress tracker (3+ reports).** `lib/results/progress.ts`; surfaced in
+  `/annual-review` ABOVE the compare table, only at 3+ reports; **never red** on
+  worsening (amber at most); in the doctor PDF; Meera-aware.
+- **Task 7 — Hindi pattern pages (top 10).** `/hi/patterns/[slug]` + index, native
+  Hindi, Q1 "क्या मुझे चिंता करनी चाहिए?", `inLanguage: hi`, reciprocal hreflang,
+  sitemap. `phase7-seo` entry count updated (+1 index +10 pages).
+- **Task 9 — manual tasks** logged above ("MANUAL TASKS REQUIRING FOUNDER
+  CREDENTIALS").
+- **Task 10 — 80-step Playwright journey.** `e2e/session4.spec.ts`, both viewports,
+  PUBLIC + credentialed AUTHENTICATED journeys (3-report Pro + 1-report free). **4
+  passed.** Deployed after full gates.
+
+### Session 4 regression matrix (2026-09-10)
+
+| Gate | Result |
+|---|---|
+| typecheck (`tsc --noEmit`) | clean |
+| lint (`eslint`) | 0 errors (14 pre-existing warnings) |
+| unit/integration (`vitest`) | 3725 passed · 3 skipped · 4 failed = known live-DB residuals only |
+| `verify:pii` | PASS ✅ |
+| `verify:content` | PASS ✅ (synthesis T2 hits: 0) |
+| `verify:seo` | PASS ✅ (361 pages) |
+| `next build` / `cf:build` | success |
+| `cf:deploy` | 1007 assets · Version `2bfa25f0-81a3-420d-8407-7a3a72ceeb59` |
+| `deploy:edge` | `process-report` deployed |
+| Playwright `session4` (80 steps) | 4 passed (public + authed × mobile + desktop) |
+
+Known residuals (pre-existing, environmental — require a live Supabase + seeded
+prod data): `batch2-phase1` ×3, `cleanup-invoice-backfill`, `cleanup-deletion`.
+
+**Two spec-only fixes found by the journey (shipped behaviour unchanged):** (1)
+`addInitScript` re-runs on every navigation, so the Part-2 `removeItem` was being
+overwritten — fixed with a later clearing init script; (2) `summary-triage` is
+Pro-gated interpretation, so the Part-8 free-user step now asserts the Pro unlock
+panel + gated-text-absent, with the free-visible appointment guide as the proof.
+
+## BUGFIX SESSION (2026-09-11 — deployed)
+
+13 bugs fixed (root cause diagnosed + stated in a code comment before any code),
+then a comprehensive E2E regression suite (`e2e/full-regression.spec.ts`) driven
+green. Each fix its own commit; full detail + commit table in
+`BUGFIX_REPORT_2026-09-11.md`. Deployed (Worker Version
+`acd3ff66-d319-4d12-a06f-40ebaa889acd`; edge `process-report` redeployed). T2 held
+on every new string (`tests/bugfix-batch.test.ts` + `verify:content`); FROZEN
+files untouched.
+
+- **fix-1 named bands** — `bandIndexForValue()` + `components/BandedScale.tsx` mark
+  the reader's value on the correct band (HbA1c/cholesterol/vitamin D); doctor PDF
+  (both renderers) gains a named-band table.
+- **fix-2 age/sex** — a DISPLAY fix, not extraction: age (banded, privacy) + sex are
+  already extracted/stored (migration 0023) and in Meera's context; only the PDF
+  header omitted them. No new migration; exact age is never stored.
+- **fix-3 combination rules** — added `ldl-high-hdl-low`, `non-hdl-high-hdl-low`
+  (NCEP, real canonicals); enhanced the existing `alt-ggt` liver rule with a
+  pattern + nextTests so it feeds the appointment guide. Rule count 22 → 24.
+- **fix-4 cannot-tell teaser** — ReportSummary `<details>` gains a chevron + an
+  80-char first-sentence teaser (collapsed) and opens by default on a critical flag.
+- **fix-5 duplicate range label** — ValueLine sr-only no longer re-labels the range
+  ("Your lab's range is Your lab's range:…"); the visible chip is the one source.
+- **fix-6 one-sided range** — `rangeLabelMax`/`rangeLabelMin` + ValueLine/PDF render
+  "<55" / ">40" instead of "—–55".
+- **fix-7 PDF cap / anchor** — `buildReportSummary(params,{partACap:Infinity})` lists
+  every flagged param in the PDF; the screen shows a clickable overflow anchor
+  (`partAOverflow`) to `#attention-section`.
+- **fix-8 duplicate opener** — dropped the component `summary-opener` render; the
+  page-level `summary-headline` is the single opener (it was never inside Part A).
+- **fix-9 PDF med notes** — `factorNotes` gated to flagged / read-together
+  (`readTogetherNames()`); the parameter page still shows all notes.
+- **fix-10 sign out** — AuthNav clears the browser client's localStorage session
+  (client `auth.signOut()`) before the server route + hard nav; fixes the
+  works-only-in-incognito bug.
+- **fix-11 language link** — the "Available in N languages" link is now the first
+  element below the H1 (kept the world-glyph SVG, never an emoji).
+- **fix-12 Meera context** — family/time/medication cited notes for flagged params
+  flow into a CARE CONTEXT block in `buildContextBlock`.
+- **fix-13 Meera capitalisation** — prompt instruction + deterministic
+  `capitalizeReply()` so replies never start lowercase.
+- **fix-14 E2E** — `e2e/full-regression.spec.ts` (20 parts, public + gated authed,
+  both viewports; MedPlus/TATA seeded fixtures). **6 passed.** Five spec-selector
+  mismatches found + fixed during the run (product unchanged): English /parameters
+  uses links not param-card; mobile search collapses; param-oneliner is a card
+  testid; agent chat mounts behind a tab; sign-out hard-nav raced the next goto.
+
+### BUGFIX regression matrix (2026-09-11)
+
+| Gate | Result |
+|---|---|
+| eslint | 0 errors (14 pre-existing warnings) |
+| tsc --noEmit | clean |
+| vitest | 3757 passed · 3 skipped · 4 failed = known live-DB residuals only |
+| verify:pii / content / seo | PASS / PASS (T2 hits 0) / PASS |
+| verify:rls | 7/7 |
+| next build / cf:build | success |
+| cf:deploy | Version `acd3ff66-d319-4d12-a06f-40ebaa889acd` |
+| deploy:edge | `process-report` deployed |
+| playwright full-regression | 6 passed |
+
+Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
+`cleanup-invoice-backfill`, `cleanup-deletion`.

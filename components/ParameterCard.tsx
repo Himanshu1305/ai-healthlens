@@ -9,6 +9,8 @@ import { statusTone, type Tone } from "@/lib/results/summary";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
 import { parseDisplayBands } from "@/lib/results/bands";
+import { BandedScale } from "@/components/BandedScale";
+import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 /**
  * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
@@ -65,6 +67,17 @@ export async function ParameterCard({
   // value line (never as extra markers — the visual stays simple). Empty for a
   // simple single-band range, which the ValueLine already shows.
   const bands = parseDisplayBands(p.refText);
+  // FIX-6 — a one-sided printed range must read "<high" / ">low", never "—–55":
+  // the two-bound rangeLabel template renders a null bound as an empty side plus a
+  // bare dash. Pick the matching template from the bounds the lab actually printed.
+  const hasBound = (n: number | null) => n !== null && Number.isFinite(n);
+  const rangeLabelText = !p.hasRange
+    ? undefined
+    : !hasBound(p.refLow) && hasBound(p.refHigh)
+      ? t("rangeLabelMax", { high: p.refHigh as number, unit: p.unit })
+      : hasBound(p.refLow) && !hasBound(p.refHigh)
+        ? t("rangeLabelMin", { low: p.refLow as number, unit: p.unit })
+        : t("rangeLabel", { low: p.refLow as number, high: p.refHigh as number, unit: p.unit });
   // An unreadable value has no real number to print (build.ts stores 0); a
   // no-range value IS numeric, so we still show it.
   const showValue = !(m.isUnparsed && p.unparsedReason === "unreadable");
@@ -132,24 +145,26 @@ export async function ParameterCard({
           refHigh={p.hasRange ? p.refHigh : null}
           flag={p.flag}
           statusLabel={t(statusKey(p.flag) as "status_normal")}
-          rangeLabel={p.hasRange ? t("rangeLabel", { low: p.refLow, high: p.refHigh, unit: p.unit }) : undefined}
+          rangeLabel={rangeLabelText}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
         />
       )}
 
-      {/* RANGES Phase 3 — all the bands the lab printed, as one calm wrapping line
-          of text (not extra markers). Shown whenever the lab printed named bands. */}
-      {bands.length > 0 && (
-        <ul
-          data-testid="printed-bands"
-          className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted"
-        >
-          {bands.map((b) => (
-            <li key={b.label} className="whitespace-nowrap">
-              <span className="font-medium text-ink/70">{b.label}:</span> {b.text}
-            </li>
-          ))}
-        </ul>
+      {/* Session 3 Task 5 — borderline context. Only on a borderline flag: a calm,
+          medically-accurate note that reference ranges cover 95% of healthy people.
+          Never shown on high/low/critical/normal. Informational, never alarming. */}
+      {isBorderline(p.flag) && (
+        <p data-testid="borderline-context" className="text-sm text-muted">
+          {BORDERLINE_CONTEXT}
+        </p>
+      )}
+
+      {/* RANGES Phase 3 + FIX-1 — every band the lab printed, now as a labelled
+          scale that marks where the reader's own value falls (not just a flat
+          list). Shown whenever the lab printed named bands; a simple single-range
+          param has bands.length === 0 and keeps only the ValueLine above. */}
+      {bands.length > 0 && !p.isQualitative && (
+        <BandedScale bands={bands} value={p.value} unit={p.unit} />
       )}
 
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
@@ -169,6 +184,19 @@ export async function ParameterCard({
         <p data-testid="ai-explanation" className="text-sm text-ink/70">
           {m.valueMeaning}
         </p>
+      )}
+
+      {/* Session 1 Task 5 — "What this test alone cannot tell you". For a regular
+          parameter this sits below the explanation (a tumour marker already leads
+          with its own cited version at the top). Informational, never alarming. */}
+      {!m.isTumourMarker && m.cannotTellYou && (
+        <div data-testid="card-cannot-tell-you" className="rounded-md bg-ink/[0.03] p-3">
+          <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ink/70">
+            <HelpCircle className="size-3.5 text-muted" aria-hidden />
+            {t("cannotTellYouLabel")}
+          </p>
+          <p className="text-sm text-ink/70">{m.cannotTellYou}</p>
+        </div>
       )}
 
       {/* Direction chip (educational; never red, never replaces the flag). */}

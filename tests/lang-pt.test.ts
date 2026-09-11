@@ -22,8 +22,8 @@ const LATIN = /[A-Za-zÁÂÃÀÉÊÍÓÔÕÚÇáâãàéêíóôõúç¿?]/;
 describe("LANG_EXPAND Task 2 — Portuguese (pt)", () => {
   const pages = langPagesAll("pt");
 
-  it("has exactly 15 pages, one per expected slug", () => {
-    expect(pages.length).toBe(15);
+  it("has exactly 44 pages, one per expected slug", () => {
+    expect(pages.length).toBe(44);
     for (const s of EXPECTED_SLUGS) expect(getLangPage("pt", s), s).toBeTruthy();
   });
 

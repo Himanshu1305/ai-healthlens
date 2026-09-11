@@ -138,7 +138,8 @@ describe("fixes3 pattern summary — edges", () => {
       P({ canonical: `Param${i}`, value: 20, unit: "u", flag: "high", refLow: 0, refHigh: 10 }),
     );
     const s = buildReportSummary(many);
-    expect(s.partA.length).toBeLessThanOrEqual(5); // 4 named + 1 "another N" line
+    expect(s.partA.length).toBeLessThanOrEqual(4); // fix-7: capped named sentences only
+    expect(s.partAOverflow).toBe(36); // the rest surface as cards / an anchor
     expect(s.partB.length).toBeLessThanOrEqual(4);
   });
 });

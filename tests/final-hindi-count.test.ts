@@ -23,7 +23,7 @@ describe("FINAL task-3 — Hindi parameter count", () => {
 
   it("/languages Hindi count uses the canonical HINDI_PARAMETERS length (15)", () => {
     expect(parameterCountFor("hi")).toBe(HINDI_PARAMETERS.length);
-    expect(parameterCountFor("hi")).toBe(15);
+    expect(parameterCountFor("hi")).toBe(44);
   });
 
   it("the /languages page derives every count via parameterCountFor (not publishedLangPages)", () => {
@@ -41,7 +41,7 @@ describe("FINAL task-3 — Hindi parameter count", () => {
   it("no other language's count is affected", () => {
     for (const code of ["te", "kn", "ml", "ta", "es", "pt", "bn", "ar"]) {
       expect(parameterCountFor(code)).toBe(publishedLangPages(code).length);
-      expect(parameterCountFor(code)).toBe(15);
+      expect(parameterCountFor(code)).toBe(44);
     }
   });
 });

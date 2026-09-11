@@ -234,6 +234,21 @@ export interface ParameterFact {
   seriousCauses?: Array<{ cause: string; source: CitationRef }>;
   /** C3 — a single reading without context is incomplete; trends matter more. */
   trendNote?: string;
+  /**
+   * Session 3 Task 6 — an evidence-backed lifestyle note (1–2 sentences) with a
+   * named source. Only where strong evidence exists from a named body; never
+   * prescriptive; never set for parameters where lifestyle evidence is weak or
+   * complex (thyroid, kidney, most CBC). Usually supplied centrally.
+   */
+  lifestyleNote?: string;
+  lifestyleSource?: CitationRef;
+  /** Session 4 Tasks 4/5 — per-fact overrides (usually supplied centrally). */
+  medicationNote?: string;
+  medicationSource?: CitationRef;
+  timeContext?: string;
+  timeContextSource?: CitationRef;
+  familyContext?: string;
+  familyContextSource?: CitationRef;
 }
 
 export interface Faq {
@@ -284,6 +299,15 @@ export interface ParameterPageContent {
   openingNote?: string;
   /** Answer-first page lede — distinct from inPlainWords/whatItIs/whyTested. */
   answerLede: string;
+  /**
+   * Session 2 Task 1 — the 60–90-word answer-first block rendered at the very top
+   * of the page (before the H1 context). Assembled DETERMINISTICALLY from already
+   * cited data (name, aliases, range, citation, direction) — no model, no invented
+   * figure. Answers the most common question immediately and carries the range's
+   * source inline, so it is the most extractable/citable text on the page. Stays on
+   * the factual side of the T2 line: never a diagnosis, never a condition inferred.
+   */
+  answerBlock: string;
   whatItIs: string;
   whyItMatters: string;
   whyTested: string;
@@ -330,6 +354,20 @@ export interface ParameterPageContent {
   benignCauses?: Array<{ cause: string; source: CitationRef }>;
   seriousCauses?: Array<{ cause: string; source: CitationRef }>;
   trendNote?: string;
+  /** Session 3 Task 6 — evidence-backed lifestyle note + its named source. */
+  lifestyleNote?: string;
+  lifestyleSource?: CitationRef;
+  /** Session 4 Task 4 — factors (medications/supplements/timing) that can affect
+   * this test. Educational and non-prescriptive; names the interfering agent so a
+   * reader can mention it to their doctor. Cited. */
+  medicationNote?: string;
+  medicationSource?: CitationRef;
+  /** Session 4 Task 5 — how quickly this typically changes, + a family-context
+   * note. Both cited, both never a prognosis or a genetic diagnosis. */
+  timeContext?: string;
+  timeContextSource?: CitationRef;
+  familyContext?: string;
+  familyContextSource?: CitationRef;
 }
 
 /**

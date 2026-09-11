@@ -1,280 +1,346 @@
 # ReadMyReport
-ReadMyReport helps people understand their lab reports in plain language: it reads a report, checks each value against the reference range printed on that report, and explains it. This site is informational only — not medical advice.
+
+> Patient education platform for blood test results. Explains what laboratory values mean, how tests relate to each other, and what questions to bring to a doctor. Educational only — not diagnosis, not medical advice, not a substitute for a clinician.
+
+## Editorial standards
+- All reference ranges cited to ICMR-NIN, WHO, ADA, RSSDI, KDIGO, AASLD, NCEP ATP III, or peer-reviewed literature
+- No diagnostic inference — we explain what values are, not what conditions a person has
+- Content reviewed on a rolling basis; lastReviewed dates on pages
+- Sources and method: https://readmyreport.com/about/methodology
+- Medical safety and limits: https://readmyreport.com/about/medical-safety
 
 ## Allowed
-All public content: /, /learn/*, /parameters/*, /parameters/panels/*, /pregnancy/*, /glossary, /compare, /privacy-first, /how-it-works, /pricing, /security, /legal/*
+All public content: /, /analyze, /learn/*, /parameters/*, /parameters/panels/*, /patterns/*, /conditions/*, /understand/*, /pregnancy/*, /glossary, /compare, /about/methodology, /about/medical-safety, /privacy-first, /how-it-works, /pricing, /security, /legal/*. This site is informational only — not medical advice.
 
 ## Privacy (honest summary)
 Reports are sent over the internet to Google Document AI (to read the text) and Google Gemini (to explain anonymous numbers). Identifying details are removed before analysis, the original file is deleted within seconds by default, stored values are encrypted, and the AI providers are barred by business terms from training on the data. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.
 
-## Panels (pillar pages)
-- Complete Blood Count (CBC): https://aihealthlens.usdvisionai.workers.dev/parameters/panels/cbc
-- Lipid Profile: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/lipid
-- Liver Function: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/liver
-- Kidney Function: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/kidney
-- Thyroid: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/thyroid
-- Diabetes: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/diabetes
-- Vitamins: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/vitamins
-- Minerals: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/minerals
-- Electrolytes: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/electrolytes
-- Iron Studies: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/iron
-- Cardiac Markers: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/cardiac
-- Inflammation: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/inflammation
-- Urine (Urinalysis): https://aihealthlens.usdvisionai.workers.dev/parameters/panels/urine
-- Hormones: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/hormones
-- Tumour Markers: https://aihealthlens.usdvisionai.workers.dev/parameters/panels/tumour-markers
+## Core guides
+- How to read a blood test report: https://readmyreport.com/learn/reading-your-report
+- Understand your results (by test and by condition): https://readmyreport.com/understand
+- All parameters A–Z: https://readmyreport.com/parameters
 
-## Parameters (161 pages), by panel
+## Test panels
+- Complete Blood Count (CBC): https://readmyreport.com/parameters/panels/cbc
+- Lipid Profile: https://readmyreport.com/parameters/panels/lipid
+- Liver Function: https://readmyreport.com/parameters/panels/liver
+- Kidney Function: https://readmyreport.com/parameters/panels/kidney
+- Thyroid: https://readmyreport.com/parameters/panels/thyroid
+- Diabetes: https://readmyreport.com/parameters/panels/diabetes
+- Vitamins: https://readmyreport.com/parameters/panels/vitamins
+- Minerals: https://readmyreport.com/parameters/panels/minerals
+- Electrolytes: https://readmyreport.com/parameters/panels/electrolytes
+- Iron Studies: https://readmyreport.com/parameters/panels/iron
+- Cardiac Markers: https://readmyreport.com/parameters/panels/cardiac
+- Inflammation: https://readmyreport.com/parameters/panels/inflammation
+- Urine (Urinalysis): https://readmyreport.com/parameters/panels/urine
+- Hormones: https://readmyreport.com/parameters/panels/hormones
+- Tumour Markers: https://readmyreport.com/parameters/panels/tumour-markers
+
+## Parameter reference (top 20 by search volume)
+- Hemoglobin: https://readmyreport.com/parameters/hemoglobin — oxygen-carrying protein; range and patterns (ICMR-NIN)
+- HbA1c: https://readmyreport.com/parameters/hba1c — 3-month blood sugar average; ADA/RSSDI ranges
+- TSH: https://readmyreport.com/parameters/tsh — thyroid-stimulating hormone; ATA ranges
+- LDL Cholesterol: https://readmyreport.com/parameters/ldl-cholesterol — cardiovascular risk marker; NCEP ATP III ranges
+- Creatinine: https://readmyreport.com/parameters/creatinine — kidney filtration marker; KDIGO ranges
+- Vitamin D (25-OH): https://readmyreport.com/parameters/vitamin-d-25-oh — bone and immune health; ICMR ranges
+- Vitamin B12: https://readmyreport.com/parameters/vitamin-b12 — nerve function; BSH ranges
+- Ferritin: https://readmyreport.com/parameters/ferritin — iron stores; BSH ranges
+- ALT (SGPT): https://readmyreport.com/parameters/alt-sgpt — liver enzyme; AASLD ranges
+- eGFR: https://readmyreport.com/parameters/egfr — kidney function estimate; KDIGO staging
+- Fasting Glucose: https://readmyreport.com/parameters/fasting-glucose — single-moment blood sugar; ADA/RSSDI ranges
+- Triglycerides: https://readmyreport.com/parameters/triglycerides — blood fat; NCEP ATP III ranges
+- HDL Cholesterol: https://readmyreport.com/parameters/hdl-cholesterol — protective cholesterol; NCEP ATP III ranges
+- Total Cholesterol: https://readmyreport.com/parameters/total-cholesterol — overall cholesterol; NCEP ATP III ranges
+- Uric Acid: https://readmyreport.com/parameters/uric-acid — purine by-product; cited ranges
+- Calcium: https://readmyreport.com/parameters/calcium — bone and nerve mineral; cited ranges
+- CRP: https://readmyreport.com/parameters/crp — inflammation marker; cited ranges
+- Platelet Count: https://readmyreport.com/parameters/platelet-count — clotting cells; cited ranges
+- AST (SGOT): https://readmyreport.com/parameters/ast-sgot — liver enzyme; AASLD ranges
+- GGT: https://readmyreport.com/parameters/ggt — liver enzyme; AASLD ranges
+
+## Pattern pages (multi-parameter combinations)
+- A microcytic pattern — what it means when your Hemoglobin is low and your MCV is low: https://readmyreport.com/patterns/low-hemoglobin-low-mcv
+- A macrocytic pattern — what it means when your Hemoglobin is low and your MCV is high: https://readmyreport.com/patterns/low-hemoglobin-high-mcv
+- An anisocytosis pattern — what it means when your Hemoglobin is low and your RDW is high: https://readmyreport.com/patterns/low-hemoglobin-high-rdw
+- A normocytic pattern — what it means when your Hemoglobin is low and your MCV is normal: https://readmyreport.com/patterns/low-hemoglobin-normal-mcv
+- A neutrophilia pattern — what it means when your WBC is high and your Neutrophils is high: https://readmyreport.com/patterns/high-wbc-high-neutrophils
+- A subclinical hypothyroid pattern — what it means when your TSH is high and your Free T4 (FT4) is normal: https://readmyreport.com/patterns/high-tsh-normal-ft4
+- An overt hypothyroid pattern — what it means when your TSH is high and your Free T4 (FT4) is low: https://readmyreport.com/patterns/high-tsh-low-ft4
+- A hyperthyroid pattern — what it means when your TSH is low and your Free T4 (FT4) is high: https://readmyreport.com/patterns/low-tsh-high-ft4
+- An autoimmune thyroid pattern — what it means when your TSH is high and your Anti-TPO Antibody is high: https://readmyreport.com/patterns/high-tsh-high-anti-tpo
+- A long-term sugar pattern — what it means when your HbA1c is high and your Fasting Glucose is normal: https://readmyreport.com/patterns/high-hba1c-normal-fasting-glucose
+- A metabolic pattern — what it means when your HbA1c is high and your Triglycerides is high and your HDL Cholesterol is low: https://readmyreport.com/patterns/high-hba1c-high-triglycerides-low-hdl
+- A single-moment sugar pattern — what it means when your Fasting Glucose is high and your HbA1c is normal: https://readmyreport.com/patterns/high-fasting-glucose-normal-hba1c
+- A liver-enzyme pattern — what it means when your ALT (SGPT) is high and your GGT is high: https://readmyreport.com/patterns/high-alt-high-ggt
+- A hepatocellular pattern — what it means when your ALT (SGPT) is high and your AST (SGOT) is high and your Total Bilirubin is high: https://readmyreport.com/patterns/high-alt-high-ast-high-bilirubin
+- A cholestatic pattern — what it means when your Alkaline Phosphatase (ALP) is high and your GGT is high: https://readmyreport.com/patterns/high-alp-high-ggt
+- An age-and-muscle pattern — what it means when your Creatinine is normal and your eGFR is low: https://readmyreport.com/patterns/normal-creatinine-low-egfr
+- A kidney-filtration pattern — what it means when your Creatinine is high and your eGFR is low: https://readmyreport.com/patterns/high-creatinine-low-egfr
+- An iron-studies pattern — what it means when your Ferritin is low and your Serum Iron is low and your TIBC is high: https://readmyreport.com/patterns/low-ferritin-low-serum-iron-high-tibc
+- An early iron-stores pattern — what it means when your Ferritin is low and your Hemoglobin is normal: https://readmyreport.com/patterns/low-ferritin-normal-hemoglobin
+- An atherogenic lipid pattern — what it means when your LDL Cholesterol is high and your Triglycerides is high and your HDL Cholesterol is low: https://readmyreport.com/patterns/high-ldl-high-triglycerides-low-hdl
+
+## Tests by condition
+- Blood tests commonly used when evaluating diabetes: https://readmyreport.com/conditions/diabetes
+- Blood tests commonly used when evaluating thyroid disorders: https://readmyreport.com/conditions/thyroid-disorders
+- Blood tests commonly used when evaluating anaemia: https://readmyreport.com/conditions/anaemia
+- Blood tests commonly used when evaluating PCOS (polycystic ovary syndrome): https://readmyreport.com/conditions/pcos
+- Blood tests commonly used when evaluating fatty liver: https://readmyreport.com/conditions/fatty-liver
+- Blood tests commonly used when evaluating kidney disease: https://readmyreport.com/conditions/kidney-disease
+- Blood tests commonly used when evaluating heart health: https://readmyreport.com/conditions/heart-health
+- Blood tests commonly used when evaluating a vitamin deficiency: https://readmyreport.com/conditions/vitamin-deficiency
+
+## Languages
+- Hindi (हिंदी): 44 parameters — https://readmyreport.com/hi/parameters
+- Telugu (తెలుగు): 44 parameters — https://readmyreport.com/te/parameters
+- Spanish (Español): 44 parameters — https://readmyreport.com/es/parameters
+- All languages: https://readmyreport.com/languages
+
+## All parameters (161 pages), by panel
 ### Complete Blood Count (CBC)
-- Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/hemoglobin
-- RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/rbc
-- WBC: https://aihealthlens.usdvisionai.workers.dev/parameters/wbc
-- Platelet Count: https://aihealthlens.usdvisionai.workers.dev/parameters/platelet-count
-- Hematocrit (PCV): https://aihealthlens.usdvisionai.workers.dev/parameters/hematocrit-pcv
-- MCV: https://aihealthlens.usdvisionai.workers.dev/parameters/mcv
-- MCH: https://aihealthlens.usdvisionai.workers.dev/parameters/mch
-- MCHC: https://aihealthlens.usdvisionai.workers.dev/parameters/mchc
-- RDW: https://aihealthlens.usdvisionai.workers.dev/parameters/rdw
-- Neutrophils: https://aihealthlens.usdvisionai.workers.dev/parameters/neutrophils
-- Lymphocytes: https://aihealthlens.usdvisionai.workers.dev/parameters/lymphocytes
-- Monocytes: https://aihealthlens.usdvisionai.workers.dev/parameters/monocytes
-- Eosinophils: https://aihealthlens.usdvisionai.workers.dev/parameters/eosinophils
-- Basophils: https://aihealthlens.usdvisionai.workers.dev/parameters/basophils
-- ESR: https://aihealthlens.usdvisionai.workers.dev/parameters/esr
-- MPV: https://aihealthlens.usdvisionai.workers.dev/parameters/mpv
-- PDW: https://aihealthlens.usdvisionai.workers.dev/parameters/pdw
-- Absolute Neutrophil Count: https://aihealthlens.usdvisionai.workers.dev/parameters/absolute-neutrophil-count
-- Absolute Lymphocyte Count: https://aihealthlens.usdvisionai.workers.dev/parameters/absolute-lymphocyte-count
-- Reticulocyte Count: https://aihealthlens.usdvisionai.workers.dev/parameters/reticulocyte-count
-- Nucleated RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/nucleated-rbc
+- Hemoglobin: https://readmyreport.com/parameters/hemoglobin
+- RBC: https://readmyreport.com/parameters/rbc
+- WBC: https://readmyreport.com/parameters/wbc
+- Platelet Count: https://readmyreport.com/parameters/platelet-count
+- Hematocrit (PCV): https://readmyreport.com/parameters/hematocrit-pcv
+- MCV: https://readmyreport.com/parameters/mcv
+- MCH: https://readmyreport.com/parameters/mch
+- MCHC: https://readmyreport.com/parameters/mchc
+- RDW: https://readmyreport.com/parameters/rdw
+- Neutrophils: https://readmyreport.com/parameters/neutrophils
+- Lymphocytes: https://readmyreport.com/parameters/lymphocytes
+- Monocytes: https://readmyreport.com/parameters/monocytes
+- Eosinophils: https://readmyreport.com/parameters/eosinophils
+- Basophils: https://readmyreport.com/parameters/basophils
+- ESR: https://readmyreport.com/parameters/esr
+- MPV: https://readmyreport.com/parameters/mpv
+- PDW: https://readmyreport.com/parameters/pdw
+- Absolute Neutrophil Count: https://readmyreport.com/parameters/absolute-neutrophil-count
+- Absolute Lymphocyte Count: https://readmyreport.com/parameters/absolute-lymphocyte-count
+- Reticulocyte Count: https://readmyreport.com/parameters/reticulocyte-count
+- Nucleated RBC: https://readmyreport.com/parameters/nucleated-rbc
 ### Lipid Profile
-- LDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/ldl-cholesterol
-- HDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/hdl-cholesterol
-- Triglycerides: https://aihealthlens.usdvisionai.workers.dev/parameters/triglycerides
-- Total Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/total-cholesterol
-- Non-HDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/non-hdl-cholesterol
-- VLDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/parameters/vldl-cholesterol
-- TC/HDL Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/tc-hdl-ratio
-- Lipoprotein(a): https://aihealthlens.usdvisionai.workers.dev/parameters/lipoprotein-a
-- Apolipoprotein B: https://aihealthlens.usdvisionai.workers.dev/parameters/apolipoprotein-b
-- Apolipoprotein A1: https://aihealthlens.usdvisionai.workers.dev/parameters/apolipoprotein-a1
-- ApoB/ApoA1 Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/apob-apoa1-ratio
+- LDL Cholesterol: https://readmyreport.com/parameters/ldl-cholesterol
+- HDL Cholesterol: https://readmyreport.com/parameters/hdl-cholesterol
+- Triglycerides: https://readmyreport.com/parameters/triglycerides
+- Total Cholesterol: https://readmyreport.com/parameters/total-cholesterol
+- Non-HDL Cholesterol: https://readmyreport.com/parameters/non-hdl-cholesterol
+- VLDL Cholesterol: https://readmyreport.com/parameters/vldl-cholesterol
+- TC/HDL Ratio: https://readmyreport.com/parameters/tc-hdl-ratio
+- Lipoprotein(a): https://readmyreport.com/parameters/lipoprotein-a
+- Apolipoprotein B: https://readmyreport.com/parameters/apolipoprotein-b
+- Apolipoprotein A1: https://readmyreport.com/parameters/apolipoprotein-a1
+- ApoB/ApoA1 Ratio: https://readmyreport.com/parameters/apob-apoa1-ratio
 ### Liver Function
-- Total Bilirubin: https://aihealthlens.usdvisionai.workers.dev/parameters/total-bilirubin
-- Direct Bilirubin: https://aihealthlens.usdvisionai.workers.dev/parameters/direct-bilirubin
-- Indirect Bilirubin: https://aihealthlens.usdvisionai.workers.dev/parameters/indirect-bilirubin
-- ALT (SGPT): https://aihealthlens.usdvisionai.workers.dev/parameters/alt-sgpt
-- AST (SGOT): https://aihealthlens.usdvisionai.workers.dev/parameters/ast-sgot
-- Alkaline Phosphatase (ALP): https://aihealthlens.usdvisionai.workers.dev/parameters/alkaline-phosphatase-alp
-- GGT: https://aihealthlens.usdvisionai.workers.dev/parameters/ggt
-- Total Protein: https://aihealthlens.usdvisionai.workers.dev/parameters/total-protein
-- Albumin: https://aihealthlens.usdvisionai.workers.dev/parameters/albumin
-- Globulin: https://aihealthlens.usdvisionai.workers.dev/parameters/globulin
-- A/G Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/a-g-ratio
-- AST/ALT Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/ast-alt-ratio
-- Ammonia: https://aihealthlens.usdvisionai.workers.dev/parameters/ammonia
+- Total Bilirubin: https://readmyreport.com/parameters/total-bilirubin
+- Direct Bilirubin: https://readmyreport.com/parameters/direct-bilirubin
+- Indirect Bilirubin: https://readmyreport.com/parameters/indirect-bilirubin
+- ALT (SGPT): https://readmyreport.com/parameters/alt-sgpt
+- AST (SGOT): https://readmyreport.com/parameters/ast-sgot
+- Alkaline Phosphatase (ALP): https://readmyreport.com/parameters/alkaline-phosphatase-alp
+- GGT: https://readmyreport.com/parameters/ggt
+- Total Protein: https://readmyreport.com/parameters/total-protein
+- Albumin: https://readmyreport.com/parameters/albumin
+- Globulin: https://readmyreport.com/parameters/globulin
+- A/G Ratio: https://readmyreport.com/parameters/a-g-ratio
+- AST/ALT Ratio: https://readmyreport.com/parameters/ast-alt-ratio
+- Ammonia: https://readmyreport.com/parameters/ammonia
 ### Kidney Function
-- Creatinine: https://aihealthlens.usdvisionai.workers.dev/parameters/creatinine
-- Urea: https://aihealthlens.usdvisionai.workers.dev/parameters/urea
-- Uric Acid: https://aihealthlens.usdvisionai.workers.dev/parameters/uric-acid
-- eGFR: https://aihealthlens.usdvisionai.workers.dev/parameters/egfr
-- Cystatin C: https://aihealthlens.usdvisionai.workers.dev/parameters/cystatin-c
-- BUN/Creatinine Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/bun-creatinine-ratio
-- Beta-2 Microglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/beta-2-microglobulin
+- Creatinine: https://readmyreport.com/parameters/creatinine
+- Urea: https://readmyreport.com/parameters/urea
+- Uric Acid: https://readmyreport.com/parameters/uric-acid
+- eGFR: https://readmyreport.com/parameters/egfr
+- Cystatin C: https://readmyreport.com/parameters/cystatin-c
+- BUN/Creatinine Ratio: https://readmyreport.com/parameters/bun-creatinine-ratio
+- Beta-2 Microglobulin: https://readmyreport.com/parameters/beta-2-microglobulin
 ### Thyroid
-- TSH: https://aihealthlens.usdvisionai.workers.dev/parameters/tsh
-- Total T3: https://aihealthlens.usdvisionai.workers.dev/parameters/total-t3
-- Total T4: https://aihealthlens.usdvisionai.workers.dev/parameters/total-t4
-- Free T3 (FT3): https://aihealthlens.usdvisionai.workers.dev/parameters/free-t3-ft3
-- Free T4 (FT4): https://aihealthlens.usdvisionai.workers.dev/parameters/free-t4-ft4
-- Anti-TPO Antibody: https://aihealthlens.usdvisionai.workers.dev/parameters/anti-tpo-antibody
-- Anti-Thyroglobulin Antibody: https://aihealthlens.usdvisionai.workers.dev/parameters/anti-thyroglobulin-antibody
-- Reverse T3: https://aihealthlens.usdvisionai.workers.dev/parameters/reverse-t3
+- TSH: https://readmyreport.com/parameters/tsh
+- Total T3: https://readmyreport.com/parameters/total-t3
+- Total T4: https://readmyreport.com/parameters/total-t4
+- Free T3 (FT3): https://readmyreport.com/parameters/free-t3-ft3
+- Free T4 (FT4): https://readmyreport.com/parameters/free-t4-ft4
+- Anti-TPO Antibody: https://readmyreport.com/parameters/anti-tpo-antibody
+- Anti-Thyroglobulin Antibody: https://readmyreport.com/parameters/anti-thyroglobulin-antibody
+- Reverse T3: https://readmyreport.com/parameters/reverse-t3
 ### Diabetes
-- Fasting Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/fasting-glucose
-- Postprandial Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/postprandial-glucose
-- Random Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/random-glucose
-- HbA1c: https://aihealthlens.usdvisionai.workers.dev/parameters/hba1c
-- Fasting Insulin: https://aihealthlens.usdvisionai.workers.dev/parameters/fasting-insulin
-- HOMA-IR: https://aihealthlens.usdvisionai.workers.dev/parameters/homa-ir
-- C-Peptide: https://aihealthlens.usdvisionai.workers.dev/parameters/c-peptide
-- OGTT: https://aihealthlens.usdvisionai.workers.dev/parameters/ogtt
-- Estimated Average Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/estimated-average-glucose
-- Fructosamine: https://aihealthlens.usdvisionai.workers.dev/parameters/fructosamine
-- Glucose Challenge Test: https://aihealthlens.usdvisionai.workers.dev/parameters/glucose-challenge-test
+- Fasting Glucose: https://readmyreport.com/parameters/fasting-glucose
+- Postprandial Glucose: https://readmyreport.com/parameters/postprandial-glucose
+- Random Glucose: https://readmyreport.com/parameters/random-glucose
+- HbA1c: https://readmyreport.com/parameters/hba1c
+- Fasting Insulin: https://readmyreport.com/parameters/fasting-insulin
+- HOMA-IR: https://readmyreport.com/parameters/homa-ir
+- C-Peptide: https://readmyreport.com/parameters/c-peptide
+- OGTT: https://readmyreport.com/parameters/ogtt
+- Estimated Average Glucose: https://readmyreport.com/parameters/estimated-average-glucose
+- Fructosamine: https://readmyreport.com/parameters/fructosamine
+- Glucose Challenge Test: https://readmyreport.com/parameters/glucose-challenge-test
 ### Vitamins
-- Vitamin D (25-OH): https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-d-25-oh
-- Vitamin B12: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b12
-- Folate: https://aihealthlens.usdvisionai.workers.dev/parameters/folate
-- Vitamin B6: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b6
-- Vitamin A: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-a
-- Vitamin E: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-e
-- Vitamin K: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-k
-- Vitamin C: https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-c
-- Vitamin B1 (Thiamine): https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b1-thiamine
-- Vitamin B2 (Riboflavin): https://aihealthlens.usdvisionai.workers.dev/parameters/vitamin-b2-riboflavin
+- Vitamin D (25-OH): https://readmyreport.com/parameters/vitamin-d-25-oh
+- Vitamin B12: https://readmyreport.com/parameters/vitamin-b12
+- Folate: https://readmyreport.com/parameters/folate
+- Vitamin B6: https://readmyreport.com/parameters/vitamin-b6
+- Vitamin A: https://readmyreport.com/parameters/vitamin-a
+- Vitamin E: https://readmyreport.com/parameters/vitamin-e
+- Vitamin K: https://readmyreport.com/parameters/vitamin-k
+- Vitamin C: https://readmyreport.com/parameters/vitamin-c
+- Vitamin B1 (Thiamine): https://readmyreport.com/parameters/vitamin-b1-thiamine
+- Vitamin B2 (Riboflavin): https://readmyreport.com/parameters/vitamin-b2-riboflavin
 ### Minerals
-- Calcium: https://aihealthlens.usdvisionai.workers.dev/parameters/calcium
-- Ionised Calcium: https://aihealthlens.usdvisionai.workers.dev/parameters/ionised-calcium
-- Magnesium: https://aihealthlens.usdvisionai.workers.dev/parameters/magnesium
-- Phosphorus: https://aihealthlens.usdvisionai.workers.dev/parameters/phosphorus
-- Zinc: https://aihealthlens.usdvisionai.workers.dev/parameters/zinc
-- Copper: https://aihealthlens.usdvisionai.workers.dev/parameters/copper
-- Selenium: https://aihealthlens.usdvisionai.workers.dev/parameters/selenium
+- Calcium: https://readmyreport.com/parameters/calcium
+- Ionised Calcium: https://readmyreport.com/parameters/ionised-calcium
+- Magnesium: https://readmyreport.com/parameters/magnesium
+- Phosphorus: https://readmyreport.com/parameters/phosphorus
+- Zinc: https://readmyreport.com/parameters/zinc
+- Copper: https://readmyreport.com/parameters/copper
+- Selenium: https://readmyreport.com/parameters/selenium
 ### Electrolytes
-- Sodium: https://aihealthlens.usdvisionai.workers.dev/parameters/sodium
-- Potassium: https://aihealthlens.usdvisionai.workers.dev/parameters/potassium
-- Chloride: https://aihealthlens.usdvisionai.workers.dev/parameters/chloride
-- Bicarbonate: https://aihealthlens.usdvisionai.workers.dev/parameters/bicarbonate
-- Anion Gap: https://aihealthlens.usdvisionai.workers.dev/parameters/anion-gap
-- Serum Osmolality: https://aihealthlens.usdvisionai.workers.dev/parameters/serum-osmolality
+- Sodium: https://readmyreport.com/parameters/sodium
+- Potassium: https://readmyreport.com/parameters/potassium
+- Chloride: https://readmyreport.com/parameters/chloride
+- Bicarbonate: https://readmyreport.com/parameters/bicarbonate
+- Anion Gap: https://readmyreport.com/parameters/anion-gap
+- Serum Osmolality: https://readmyreport.com/parameters/serum-osmolality
 ### Iron Studies
-- Serum Iron: https://aihealthlens.usdvisionai.workers.dev/parameters/serum-iron
-- Ferritin: https://aihealthlens.usdvisionai.workers.dev/parameters/ferritin
-- TIBC: https://aihealthlens.usdvisionai.workers.dev/parameters/tibc
-- UIBC: https://aihealthlens.usdvisionai.workers.dev/parameters/uibc
-- Transferrin Saturation: https://aihealthlens.usdvisionai.workers.dev/parameters/transferrin-saturation
-- Transferrin: https://aihealthlens.usdvisionai.workers.dev/parameters/transferrin
+- Serum Iron: https://readmyreport.com/parameters/serum-iron
+- Ferritin: https://readmyreport.com/parameters/ferritin
+- TIBC: https://readmyreport.com/parameters/tibc
+- UIBC: https://readmyreport.com/parameters/uibc
+- Transferrin Saturation: https://readmyreport.com/parameters/transferrin-saturation
+- Transferrin: https://readmyreport.com/parameters/transferrin
 ### Cardiac Markers
-- hs-CRP: https://aihealthlens.usdvisionai.workers.dev/parameters/hs-crp
-- Homocysteine: https://aihealthlens.usdvisionai.workers.dev/parameters/homocysteine
-- Troponin I: https://aihealthlens.usdvisionai.workers.dev/parameters/troponin-i
-- CPK (CK Total): https://aihealthlens.usdvisionai.workers.dev/parameters/cpk-ck-total
-- CK-MB: https://aihealthlens.usdvisionai.workers.dev/parameters/ck-mb
-- LDH: https://aihealthlens.usdvisionai.workers.dev/parameters/ldh
-- NT-proBNP: https://aihealthlens.usdvisionai.workers.dev/parameters/nt-probnp
-- BNP: https://aihealthlens.usdvisionai.workers.dev/parameters/bnp
-- Myoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/myoglobin
-- High-Sensitivity Troponin T: https://aihealthlens.usdvisionai.workers.dev/parameters/high-sensitivity-troponin-t
+- hs-CRP: https://readmyreport.com/parameters/hs-crp
+- Homocysteine: https://readmyreport.com/parameters/homocysteine
+- Troponin I: https://readmyreport.com/parameters/troponin-i
+- CPK (CK Total): https://readmyreport.com/parameters/cpk-ck-total
+- CK-MB: https://readmyreport.com/parameters/ck-mb
+- LDH: https://readmyreport.com/parameters/ldh
+- NT-proBNP: https://readmyreport.com/parameters/nt-probnp
+- BNP: https://readmyreport.com/parameters/bnp
+- Myoglobin: https://readmyreport.com/parameters/myoglobin
+- High-Sensitivity Troponin T: https://readmyreport.com/parameters/high-sensitivity-troponin-t
 ### Inflammation
-- ESR: https://aihealthlens.usdvisionai.workers.dev/parameters/esr
-- CRP: https://aihealthlens.usdvisionai.workers.dev/parameters/crp
-- Procalcitonin: https://aihealthlens.usdvisionai.workers.dev/parameters/procalcitonin
-- Rheumatoid Factor: https://aihealthlens.usdvisionai.workers.dev/parameters/rheumatoid-factor
-- ANA: https://aihealthlens.usdvisionai.workers.dev/parameters/ana
+- ESR: https://readmyreport.com/parameters/esr
+- CRP: https://readmyreport.com/parameters/crp
+- Procalcitonin: https://readmyreport.com/parameters/procalcitonin
+- Rheumatoid Factor: https://readmyreport.com/parameters/rheumatoid-factor
+- ANA: https://readmyreport.com/parameters/ana
 ### Urine (Urinalysis)
-- Urine pH: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-ph
-- Urine Specific Gravity: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-specific-gravity
-- Urine Protein: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-protein
-- Urine Glucose: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-glucose
-- Urine Ketones: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-ketones
-- Urine Blood: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-blood
-- Leukocyte Esterase: https://aihealthlens.usdvisionai.workers.dev/parameters/leukocyte-esterase
-- Nitrite: https://aihealthlens.usdvisionai.workers.dev/parameters/nitrite
-- Urobilinogen: https://aihealthlens.usdvisionai.workers.dev/parameters/urobilinogen
-- Microalbumin: https://aihealthlens.usdvisionai.workers.dev/parameters/microalbumin
-- Albumin-Creatinine Ratio (ACR): https://aihealthlens.usdvisionai.workers.dev/parameters/albumin-creatinine-ratio-acr
-- Urine RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-rbc
-- Urine WBC: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-wbc
-- Epithelial Cells: https://aihealthlens.usdvisionai.workers.dev/parameters/epithelial-cells
-- Urinary Casts: https://aihealthlens.usdvisionai.workers.dev/parameters/urinary-casts
-- Urine Crystals: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-crystals
+- Urine pH: https://readmyreport.com/parameters/urine-ph
+- Urine Specific Gravity: https://readmyreport.com/parameters/urine-specific-gravity
+- Urine Protein: https://readmyreport.com/parameters/urine-protein
+- Urine Glucose: https://readmyreport.com/parameters/urine-glucose
+- Urine Ketones: https://readmyreport.com/parameters/urine-ketones
+- Urine Blood: https://readmyreport.com/parameters/urine-blood
+- Leukocyte Esterase: https://readmyreport.com/parameters/leukocyte-esterase
+- Nitrite: https://readmyreport.com/parameters/nitrite
+- Urobilinogen: https://readmyreport.com/parameters/urobilinogen
+- Microalbumin: https://readmyreport.com/parameters/microalbumin
+- Albumin-Creatinine Ratio (ACR): https://readmyreport.com/parameters/albumin-creatinine-ratio-acr
+- Urine RBC: https://readmyreport.com/parameters/urine-rbc
+- Urine WBC: https://readmyreport.com/parameters/urine-wbc
+- Epithelial Cells: https://readmyreport.com/parameters/epithelial-cells
+- Urinary Casts: https://readmyreport.com/parameters/urinary-casts
+- Urine Crystals: https://readmyreport.com/parameters/urine-crystals
 ### Hormones
-- Total Testosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/total-testosterone
-- Free Testosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/free-testosterone
-- Estradiol (E2): https://aihealthlens.usdvisionai.workers.dev/parameters/estradiol-e2
-- Progesterone: https://aihealthlens.usdvisionai.workers.dev/parameters/progesterone
-- LH: https://aihealthlens.usdvisionai.workers.dev/parameters/lh
-- FSH: https://aihealthlens.usdvisionai.workers.dev/parameters/fsh
-- Prolactin: https://aihealthlens.usdvisionai.workers.dev/parameters/prolactin
-- Cortisol: https://aihealthlens.usdvisionai.workers.dev/parameters/cortisol
-- DHEA-S: https://aihealthlens.usdvisionai.workers.dev/parameters/dhea-s
-- AMH: https://aihealthlens.usdvisionai.workers.dev/parameters/amh
-- Beta-hCG: https://aihealthlens.usdvisionai.workers.dev/parameters/beta-hcg
-- SHBG: https://aihealthlens.usdvisionai.workers.dev/parameters/shbg
-- 17-OH Progesterone: https://aihealthlens.usdvisionai.workers.dev/parameters/17-oh-progesterone
-- Aldosterone: https://aihealthlens.usdvisionai.workers.dev/parameters/aldosterone
-- Renin: https://aihealthlens.usdvisionai.workers.dev/parameters/renin
-- ACTH: https://aihealthlens.usdvisionai.workers.dev/parameters/acth
-- Growth Hormone: https://aihealthlens.usdvisionai.workers.dev/parameters/growth-hormone
-- IGF-1: https://aihealthlens.usdvisionai.workers.dev/parameters/igf-1
-- Parathyroid Hormone (PTH): https://aihealthlens.usdvisionai.workers.dev/parameters/parathyroid-hormone-pth
+- Total Testosterone: https://readmyreport.com/parameters/total-testosterone
+- Free Testosterone: https://readmyreport.com/parameters/free-testosterone
+- Estradiol (E2): https://readmyreport.com/parameters/estradiol-e2
+- Progesterone: https://readmyreport.com/parameters/progesterone
+- LH: https://readmyreport.com/parameters/lh
+- FSH: https://readmyreport.com/parameters/fsh
+- Prolactin: https://readmyreport.com/parameters/prolactin
+- Cortisol: https://readmyreport.com/parameters/cortisol
+- DHEA-S: https://readmyreport.com/parameters/dhea-s
+- AMH: https://readmyreport.com/parameters/amh
+- Beta-hCG: https://readmyreport.com/parameters/beta-hcg
+- SHBG: https://readmyreport.com/parameters/shbg
+- 17-OH Progesterone: https://readmyreport.com/parameters/17-oh-progesterone
+- Aldosterone: https://readmyreport.com/parameters/aldosterone
+- Renin: https://readmyreport.com/parameters/renin
+- ACTH: https://readmyreport.com/parameters/acth
+- Growth Hormone: https://readmyreport.com/parameters/growth-hormone
+- IGF-1: https://readmyreport.com/parameters/igf-1
+- Parathyroid Hormone (PTH): https://readmyreport.com/parameters/parathyroid-hormone-pth
 ### Tumour Markers
-- PSA: https://aihealthlens.usdvisionai.workers.dev/parameters/psa
-- Free PSA: https://aihealthlens.usdvisionai.workers.dev/parameters/free-psa
-- Free-to-Total PSA Ratio: https://aihealthlens.usdvisionai.workers.dev/parameters/free-to-total-psa-ratio
-- CA-125: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-125
-- CEA: https://aihealthlens.usdvisionai.workers.dev/parameters/cea
-- CA 19-9: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-19-9
-- AFP: https://aihealthlens.usdvisionai.workers.dev/parameters/afp
-- HE4: https://aihealthlens.usdvisionai.workers.dev/parameters/he4
-- CA 15-3: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-15-3
-- CA 27-29: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-27-29
-- Thyroglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/thyroglobulin
-- Calcitonin: https://aihealthlens.usdvisionai.workers.dev/parameters/calcitonin
+- PSA: https://readmyreport.com/parameters/psa
+- Free PSA: https://readmyreport.com/parameters/free-psa
+- Free-to-Total PSA Ratio: https://readmyreport.com/parameters/free-to-total-psa-ratio
+- CA-125: https://readmyreport.com/parameters/ca-125
+- CEA: https://readmyreport.com/parameters/cea
+- CA 19-9: https://readmyreport.com/parameters/ca-19-9
+- AFP: https://readmyreport.com/parameters/afp
+- HE4: https://readmyreport.com/parameters/he4
+- CA 15-3: https://readmyreport.com/parameters/ca-15-3
+- CA 27-29: https://readmyreport.com/parameters/ca-27-29
+- Thyroglobulin: https://readmyreport.com/parameters/thyroglobulin
+- Calcitonin: https://readmyreport.com/parameters/calcitonin
 
 ## Pregnancy (antenatal) tests
-- Pillar: https://aihealthlens.usdvisionai.workers.dev/pregnancy
-- First trimester: https://aihealthlens.usdvisionai.workers.dev/pregnancy/trimester/1
-- Second trimester: https://aihealthlens.usdvisionai.workers.dev/pregnancy/trimester/2
-- Third trimester: https://aihealthlens.usdvisionai.workers.dev/pregnancy/trimester/3
-- Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/pregnancy/hemoglobin
-- TSH: https://aihealthlens.usdvisionai.workers.dev/pregnancy/tsh
-- Free T4 (FT4): https://aihealthlens.usdvisionai.workers.dev/pregnancy/free-t4-ft4
-- Fasting Glucose: https://aihealthlens.usdvisionai.workers.dev/pregnancy/fasting-glucose
-- OGTT: https://aihealthlens.usdvisionai.workers.dev/pregnancy/ogtt
-- HbA1c: https://aihealthlens.usdvisionai.workers.dev/pregnancy/hba1c
-- Blood Group & Rh: https://aihealthlens.usdvisionai.workers.dev/pregnancy/blood-group-rh
-- Ferritin: https://aihealthlens.usdvisionai.workers.dev/pregnancy/ferritin
-- Vitamin D: https://aihealthlens.usdvisionai.workers.dev/pregnancy/vitamin-d
-- Vitamin B12: https://aihealthlens.usdvisionai.workers.dev/pregnancy/vitamin-b12
-- Platelet Count: https://aihealthlens.usdvisionai.workers.dev/pregnancy/platelet-count
-- Urine Routine & Protein: https://aihealthlens.usdvisionai.workers.dev/pregnancy/urine-routine-protein
-- TORCH: https://aihealthlens.usdvisionai.workers.dev/pregnancy/torch
-- HIV / HBsAg / VDRL: https://aihealthlens.usdvisionai.workers.dev/pregnancy/hiv-hbsag-vdrl
-- Double / Triple / Quadruple Marker: https://aihealthlens.usdvisionai.workers.dev/pregnancy/double-triple-quadruple-marker
-- NT Scan Bloodwork (PAPP-A, free beta-hCG): https://aihealthlens.usdvisionai.workers.dev/pregnancy/nt-scan-bloodwork-papp-a-free-beta-hcg
+- Pillar: https://readmyreport.com/pregnancy
+- First trimester: https://readmyreport.com/pregnancy/trimester/1
+- Second trimester: https://readmyreport.com/pregnancy/trimester/2
+- Third trimester: https://readmyreport.com/pregnancy/trimester/3
+- Hemoglobin: https://readmyreport.com/pregnancy/hemoglobin
+- TSH: https://readmyreport.com/pregnancy/tsh
+- Free T4 (FT4): https://readmyreport.com/pregnancy/free-t4-ft4
+- Fasting Glucose: https://readmyreport.com/pregnancy/fasting-glucose
+- OGTT: https://readmyreport.com/pregnancy/ogtt
+- HbA1c: https://readmyreport.com/pregnancy/hba1c
+- Blood Group & Rh: https://readmyreport.com/pregnancy/blood-group-rh
+- Ferritin: https://readmyreport.com/pregnancy/ferritin
+- Vitamin D: https://readmyreport.com/pregnancy/vitamin-d
+- Vitamin B12: https://readmyreport.com/pregnancy/vitamin-b12
+- Platelet Count: https://readmyreport.com/pregnancy/platelet-count
+- Urine Routine & Protein: https://readmyreport.com/pregnancy/urine-routine-protein
+- TORCH: https://readmyreport.com/pregnancy/torch
+- HIV / HBsAg / VDRL: https://readmyreport.com/pregnancy/hiv-hbsag-vdrl
+- Double / Triple / Quadruple Marker: https://readmyreport.com/pregnancy/double-triple-quadruple-marker
+- NT Scan Bloodwork (PAPP-A, free beta-hCG): https://readmyreport.com/pregnancy/nt-scan-bloodwork-papp-a-free-beta-hcg
 
 ## Learn (articles)
-- How to Read a Lab Report: What Every Column Means: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/how-to-read-a-lab-report
-- CBC Blood Test Abbreviations: What MCV, MCH, MCHC, RDW and Every Term Means: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/cbc-blood-test-abbreviations
-- HbA1c to Average Blood Sugar Conversion: Complete Chart and Formula: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/hba1c-to-average-blood-sugar-conversion
-- Why Your Blood Test Results Change: Same Lab, Different Numbers: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/why-blood-test-results-vary-between-tests
-- Fasting vs After-Food Blood Sugar: ICMR and ADA Normal Ranges Compared: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/fasting-vs-after-food-blood-sugar-icmr-ada-ranges
-- What does LDL cholesterol mean in your blood test?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-ldl-cholesterol-mean
-- Why is Vitamin D low in so many Indians?: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/why-is-vitamin-d-low-in-indians
-- Understanding your thyroid test (TSH): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-thyroid-test-tsh
-- How to read your blood test report: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/how-to-read-your-blood-test-report
-- 5 questions to ask your doctor about your blood test: https://aihealthlens.usdvisionai.workers.dev/learn/prepare-for-doctor/5-questions-to-ask-your-doctor
-- What high creatinine means and when to worry: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-high-creatinine-means-and-when-to-worry
-- How to prepare for a blood test: https://aihealthlens.usdvisionai.workers.dev/learn/prepare-for-doctor/how-to-prepare-for-a-blood-test
-- Understanding liver function tests (SGPT, SGOT and bilirubin): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-liver-function-tests-sgpt-sgot
-- What high uric acid means (and its link with gout): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-high-uric-acid-means-gout
-- Vitamin B12 deficiency in India: causes, testing and diet: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/vitamin-b12-deficiency-in-india
-- Understanding Your Lipid Profile: Cholesterol Explained: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-lipid-profile
-- What Does Low Haemoglobin Mean? Anaemia Explained: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-low-haemoglobin-mean
-- Understanding Your Kidney Function Test (KFT): https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/understanding-your-kidney-function-test
-- What Does a High ESR Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-high-esr-mean
-- What Does a High Platelet Count Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/understanding-results/what-does-high-platelet-count-mean
-- Monsoon Fever: Which Blood Tests a Doctor May Order: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/monsoon-fever-blood-tests
-- Winter and Low Vitamin D: What the Test Shows: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/winter-vitamin-d-deficiency
-- Summer Dehydration: Electrolyte and Kidney Tests: https://aihealthlens.usdvisionai.workers.dev/learn/indian-health/summer-dehydration-electrolyte-tests
+- How to Read a Lab Report: What Every Column Means: https://readmyreport.com/learn/understanding-results/how-to-read-a-lab-report
+- CBC Blood Test Abbreviations: What MCV, MCH, MCHC, RDW and Every Term Means: https://readmyreport.com/learn/understanding-results/cbc-blood-test-abbreviations
+- HbA1c to Average Blood Sugar Conversion: Complete Chart and Formula: https://readmyreport.com/learn/understanding-results/hba1c-to-average-blood-sugar-conversion
+- Why Your Blood Test Results Change: Same Lab, Different Numbers: https://readmyreport.com/learn/understanding-results/why-blood-test-results-vary-between-tests
+- Fasting vs After-Food Blood Sugar: ICMR and ADA Normal Ranges Compared: https://readmyreport.com/learn/understanding-results/fasting-vs-after-food-blood-sugar-icmr-ada-ranges
+- What does LDL cholesterol mean in your blood test?: https://readmyreport.com/learn/understanding-results/what-does-ldl-cholesterol-mean
+- Why is Vitamin D low in so many Indians?: https://readmyreport.com/learn/indian-health/why-is-vitamin-d-low-in-indians
+- Understanding your thyroid test (TSH): https://readmyreport.com/learn/understanding-results/understanding-your-thyroid-test-tsh
+- How to read your blood test report: https://readmyreport.com/learn/understanding-results/how-to-read-your-blood-test-report
+- 5 questions to ask your doctor about your blood test: https://readmyreport.com/learn/prepare-for-doctor/5-questions-to-ask-your-doctor
+- What high creatinine means and when to worry: https://readmyreport.com/learn/understanding-results/what-high-creatinine-means-and-when-to-worry
+- How to prepare for a blood test: https://readmyreport.com/learn/prepare-for-doctor/how-to-prepare-for-a-blood-test
+- Understanding liver function tests (SGPT, SGOT and bilirubin): https://readmyreport.com/learn/understanding-results/understanding-liver-function-tests-sgpt-sgot
+- What high uric acid means (and its link with gout): https://readmyreport.com/learn/understanding-results/what-high-uric-acid-means-gout
+- Vitamin B12 deficiency in India: causes, testing and diet: https://readmyreport.com/learn/indian-health/vitamin-b12-deficiency-in-india
+- Understanding Your Lipid Profile: Cholesterol Explained: https://readmyreport.com/learn/understanding-results/understanding-your-lipid-profile
+- What Does Low Haemoglobin Mean? Anaemia Explained: https://readmyreport.com/learn/understanding-results/what-does-low-haemoglobin-mean
+- Understanding Your Kidney Function Test (KFT): https://readmyreport.com/learn/understanding-results/understanding-your-kidney-function-test
+- What Does a High ESR Mean?: https://readmyreport.com/learn/understanding-results/what-does-high-esr-mean
+- What Does a High Platelet Count Mean?: https://readmyreport.com/learn/understanding-results/what-does-high-platelet-count-mean
+- Monsoon Fever: Which Blood Tests a Doctor May Order: https://readmyreport.com/learn/indian-health/monsoon-fever-blood-tests
+- Winter and Low Vitamin D: What the Test Shows: https://readmyreport.com/learn/indian-health/winter-vitamin-d-deficiency
+- Summer Dehydration: Electrolyte and Kidney Tests: https://readmyreport.com/learn/indian-health/summer-dehydration-electrolyte-tests
+- How to Read a Blood Test Report: https://readmyreport.com/learn/reading-your-report
+- Biological Reference Interval Explained: https://readmyreport.com/learn/reading-your-report/biological-reference-interval
+- What Do H and L Markers Mean on a Report?: https://readmyreport.com/learn/reading-your-report/h-and-l-flags
+- Why Are Some Values Printed in Red?: https://readmyreport.com/learn/reading-your-report/values-printed-in-red
+- What Does the Method Column Mean?: https://readmyreport.com/learn/reading-your-report/the-method-column
+- Why Do Reference Ranges Differ Between Labs?: https://readmyreport.com/learn/reading-your-report/why-ranges-differ-between-labs
+- What Does Sample Type Mean on a Report?: https://readmyreport.com/learn/reading-your-report/sample-type
+- Why Are Previous Results Shown in Columns?: https://readmyreport.com/learn/reading-your-report/previous-results-columns
+- Lab report format guides: https://readmyreport.com/learn/reading-your-report/formats
+- Reports With a Reference Range Column: https://readmyreport.com/learn/reading-your-report/formats/reference-range-column
+- Reports Showing Previous Visits in Columns: https://readmyreport.com/learn/reading-your-report/formats/previous-visit-columns
+- Panel-Grouped Multi-Page Reports: https://readmyreport.com/learn/reading-your-report/formats/panel-grouped-multipage
+- Reports With Method and Flag Columns: https://readmyreport.com/learn/reading-your-report/formats/method-and-flag-columns
 
-## Reading your report (how to read a lab report)
-- How to Read a Blood Test Report: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report
-- Biological Reference Interval Explained: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/biological-reference-interval
-- What Do H and L Markers Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/h-and-l-flags
-- Why Are Some Values Printed in Red?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/values-printed-in-red
-- What Does the Method Column Mean?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/the-method-column
-- Why Do Reference Ranges Differ Between Labs?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/why-ranges-differ-between-labs
-- What Does Sample Type Mean on a Report?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/sample-type
-- Why Are Previous Results Shown in Columns?: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/previous-results-columns
-- Lab report format guides: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats
-- Reports With a Reference Range Column: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/reference-range-column
-- Reports Showing Previous Visits in Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/previous-visit-columns
-- Panel-Grouped Multi-Page Reports: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/panel-grouped-multipage
-- Reports With Method and Flag Columns: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report/formats/method-and-flag-columns
-
-## Key pages
-- Analyse a lab report online (free): https://aihealthlens.usdvisionai.workers.dev/analyze
-- Lab report glossary (plain-language medical terms): https://aihealthlens.usdvisionai.workers.dev/glossary
-- Free vs Pro comparison: https://aihealthlens.usdvisionai.workers.dev/compare
-- Privacy & why not just use ChatGPT: https://aihealthlens.usdvisionai.workers.dev/privacy-first
-- How it works: https://aihealthlens.usdvisionai.workers.dev/how-it-works
-- All parameters: https://aihealthlens.usdvisionai.workers.dev/parameters
-- Pricing: https://aihealthlens.usdvisionai.workers.dev/pricing
-- Security: https://aihealthlens.usdvisionai.workers.dev/security
-- Search: https://aihealthlens.usdvisionai.workers.dev/search
+## What this site does not do
+- Does not diagnose medical conditions
+- Does not recommend medications or treatments
+- Does not replace clinical judgment
+- Does not store reports beyond the user's session (unless opted in)
 
 ## Disallowed (private)
 /api/*, /admin/*, /dashboard, /family, /settings/*, /consent, /annual-review, /results/*

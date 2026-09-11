@@ -25,8 +25,8 @@ const BANNED = ["يشفي", "علاج", "دواء", "تشخيص", "سيشفيك"
 describe("LANG_EXPAND Task 4 — Arabic (ar, RTL)", () => {
   const pages = langPagesAll("ar");
 
-  it("has exactly 15 pages", () => {
-    expect(pages.length).toBe(15);
+  it("has exactly 44 pages", () => {
+    expect(pages.length).toBe(44);
     for (const s of EXPECTED_SLUGS) expect(getLangPage("ar", s), s).toBeTruthy();
   });
 

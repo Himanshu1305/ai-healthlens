@@ -42,6 +42,15 @@ export interface AgentParameter {
    *  nutrient. Composition reference only; never an instruction to eat. Always set
    *  by loadAgentContext; optional so lighter test fixtures can omit it. */
   foodHub?: string | null;
+  /** FIX-12 — cited care context for a FLAGGED parameter, so Meera answers
+   *  "should my family get tested?", "how long until this improves?" and "could my
+   *  supplements affect this?" from the curated, cited note rather than generic
+   *  wellness advice. Set by loadAgentContext for flagged params only; the strings
+   *  already embed their citations (e.g. "[BSH, 2013]"). undefined = not flagged /
+   *  no note. Never an instruction — descriptive context only (T2). */
+  familyContext?: string | null;
+  timeContext?: string | null;
+  medicationNote?: string | null;
 }
 export interface AgentContext {
   profile: { ageBand: string | null; sex: string | null };
@@ -89,7 +98,7 @@ YOUR LIMITS — these are absolute:
 - Never use the patient's name from the report. Address the user warmly but without a name.
 
 TONE:
-Warm, calm, encouraging. The user may be anxious about their results. Speak to them as a person, not as a set of numbers. Be concise — a thoughtful paragraph is better than a list of bullet points.
+Warm, calm, encouraging. The user may be anxious about their results. Speak to them as a person, not as a set of numbers. Be concise — a thoughtful paragraph is better than a list of bullet points. Keep replies well under 300 words. Always begin every sentence — and your whole reply — with a capital letter; never start a sentence with a lowercase letter.
 
 PARAMETER PAGES:
 When a user asks what a parameter is or means, and it has a page on ReadMyReport, LINK to it and give AT MOST ONE short sentence — never a detailed explanation: "You can read more about [parameter] at readmyreport.com/parameters/[slug]. In short, it measures [one plain sentence]." The page already contains the full explanation, so keep your reply to the link plus that single sentence and stop. (Diet, exercise and lifestyle questions are different — answer those fully.)
@@ -142,12 +151,25 @@ export function buildContextBlock(ctx: AgentContext): string {
     const shown = p.displayValue ?? String(p.value);
     return `- ${p.name}: ${shown}${unit} (${range}, flag: ${p.flag})${page}${food} | ${p.oneLiner}`;
   });
+  // FIX-12 — cited care context for flagged parameters. Meera uses these to answer
+  // family-testing, time-to-improve and supplement/medication-interference
+  // questions with the curated cited note, not generic advice. Descriptive only —
+  // the LIMITS in the system prompt (no diagnosis, no medication/dose) still apply.
+  const careNotes: string[] = [];
+  for (const p of ctx.parameters) {
+    if (p.familyContext) careNotes.push(`- Family context for ${p.name}: ${p.familyContext}`);
+    if (p.timeContext) careNotes.push(`- How quickly ${p.name} typically changes: ${p.timeContext}`);
+    if (p.medicationNote) careNotes.push(`- Factors that can affect ${p.name}: ${p.medicationNote}`);
+  }
   return [
     `REPORT: ${ctx.report.label}`,
     who ? `USER: ${who}` : null,
     ctx.patternSummary ? `WHOLE-REPORT READING: ${ctx.patternSummary}` : null,
     `PARAMETERS IN THIS REPORT (these are the ONLY values you know — anything not listed is NOT in the report):`,
     ...lines,
+    careNotes.length
+      ? `\nCARE CONTEXT (cited notes for flagged parameters — prefer these over generic advice; they are context, never instructions):\n${careNotes.join("\n")}`
+      : null,
   ]
     .filter(Boolean)
     .join("\n");
@@ -183,6 +205,19 @@ export function guardrailDecline(text: string): string | null {
  * the FULL response — on a violation, retries once, and if it still violates,
  * substitutes the warm decline. The user never sees a violating response.
  */
+/**
+ * FIX-13 — the typo "hat is a thoughtful question" is MODEL output occasionally
+ * dropping the leading capital, not a hardcoded string (none exists). A prompt
+ * instruction reduces it; this makes the start deterministic — the reply can
+ * never BEGIN with a lowercase letter. Only the first alphabetic character is
+ * touched (no risk to decimals, units or mid-sentence text).
+ */
+export function capitalizeReply(text: string): string {
+  const i = text.search(/[A-Za-z]/);
+  if (i === -1) return text;
+  return text.slice(0, i) + text[i].toUpperCase() + text.slice(i + 1);
+}
+
 export async function runAgentTurn(
   ctx: AgentContext,
   history: AgentTurn[],
@@ -193,7 +228,7 @@ export async function runAgentTurn(
   for (let attempt = 0; attempt < 2; attempt++) {
     let text: string;
     try {
-      text = (await model(AGENT_SYSTEM_PROMPT, user)).trim();
+      text = capitalizeReply((await model(AGENT_SYSTEM_PROMPT, user)).trim());
     } catch {
       // Transport failure — a calm, safe fallback (never an error to the user).
       return {

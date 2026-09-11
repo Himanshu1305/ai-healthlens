@@ -166,9 +166,9 @@ describe("PHASE 2 — edges", () => {
     for (let i = 0; i < 40; i++)
       params.push(P({ canonical: `P${i}`, value: 100 + i, flag: "high", refLow: 0, refHigh: 10 }));
     const s = buildReportSummary(params);
-    // One entry per named parameter, capped, plus at most one overflow line.
-    expect(s.partA.length).toBeLessThanOrEqual(MAX_PART_A_SENTENCES + 1);
+    // FIX-7 — one entry per named parameter, capped; overflow is a structured count.
+    expect(s.partA.length).toBeLessThanOrEqual(MAX_PART_A_SENTENCES);
     expect(s.partB.length).toBeLessThanOrEqual(MAX_PART_B_STATEMENTS);
-    expect(s.partA.join(" ")).toMatch(/Another \d+ values are outside/);
+    expect(s.partAOverflow).toBeGreaterThan(0);
   });
 });

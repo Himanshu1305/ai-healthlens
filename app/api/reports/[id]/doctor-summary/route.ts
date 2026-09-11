@@ -23,6 +23,8 @@ import {
 import { renderDoctorSummaryPdf } from "@/lib/pdf/doctor-summary-pdf";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { recordDoctorPdfUsage } from "@/lib/pdf/metering";
+import { loadEngagementData } from "@/lib/engagement/load";
+import { buildProgress, type ProgressReading } from "@/lib/results/progress";
 import type { AnalysisOutput } from "@/lib/types";
 
 /**
@@ -107,15 +109,19 @@ export async function GET(
 
   // Previous report (for the "what has changed" section + comparison questions).
   let priorReports: PriorReport[] = [];
+  let previousReportDate: string | null = null;
   const { data: prev } = await service
     .from("reports")
-    .select("id")
+    .select("id, report_date, created_at")
     .eq("owner_id", user.id)
     .eq("status", "complete")
     .neq("id", id)
     .order("created_at", { ascending: false })
     .limit(1);
   if (prev && prev.length) {
+    const prevRow = prev[0] as { id: string; report_date?: string | null; created_at?: string | null };
+    previousReportDate =
+      (prevRow.report_date as string | null) ?? (prevRow.created_at ? prevRow.created_at.slice(0, 10) : null);
     const { data: prevParams } = await service
       .from("report_parameters")
       .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
@@ -169,6 +175,7 @@ export async function GET(
     hasRange: p.hasRange,
     flag: p.flag,
     valueDisplay: p.displayValue,
+    refText: p.refText,
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,
@@ -189,9 +196,29 @@ export async function GET(
     personName = (member?.label as string | undefined) ?? null;
   }
 
+  // Session 4 Task 6 — the progress narrative when 3+ reports exist. Loaded from
+  // the user's report series (same source as the annual review), computed
+  // deterministically; undefined below 3 reports.
+  let progress: Awaited<ReturnType<typeof buildProgress>> | undefined;
+  try {
+    const eng = await loadEngagementData(supabase, user.id);
+    const series = new Map<string, ProgressReading[]>();
+    for (const [canonical, readings] of eng.seriesByCanonical) {
+      series.set(
+        canonical,
+        readings.map((r) => ({ value: r.value, refLow: r.refLow, refHigh: r.refHigh, dateISO: r.dateISO })),
+      );
+    }
+    progress = buildProgress(series, eng.reports.length);
+  } catch {
+    progress = undefined;
+  }
+
   const data = buildDoctorSummaryData({
     params: paramInputs,
     priorParams: priorReports[0]?.params ?? [],
+    previousReportDate,
+    progress,
     questionGroups,
     reportDate: report.report_date ?? null,
     uploadDate: (report.created_at as string).slice(0, 10),
@@ -199,6 +226,10 @@ export async function GET(
     personName,
     // Whose report — decrypted for display only, NEVER sent to the AI.
     patientName: decryptName((report as { patient_name: string | null }).patient_name),
+    // FIX-2 — age band + sex from the report (already loaded above), shown in the
+    // PDF header. Age is the stored coarse band, never an exact age.
+    patientAge: (report as { age_band?: string | null }).age_band ?? null,
+    patientSex: (report as { sex?: string | null }).sex ?? null,
     generatedOn: new Date().toISOString().slice(0, 10),
     // Part B (13.2) — carry the C4 banner when the report has any tumour marker.
     hasTumourMarkers: view.params.some(

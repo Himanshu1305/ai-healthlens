@@ -25,7 +25,8 @@ import {
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
-import { languageCountFor } from "@/content/i18n/hub";
+import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
+import { LanguagePreferenceBanner } from "@/components/LanguagePreferenceBanner";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
 import { FoodSummaryCard } from "@/components/FoodSummaryCard";
@@ -38,6 +39,8 @@ import {
   medicalWebPage,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { RelatedParameters } from "@/components/RelatedParameters";
+import { relatedNetworkFor } from "@/lib/parameters/related-network";
 
 // NOTE: no `dynamicParams = false`. On OpenNext/Cloudflare Workers a fully-static
 // dynamic segment 404s prerendered params at the edge; leaving dynamicParams at
@@ -167,6 +170,9 @@ export default async function ParameterPage({
       // dateModified = the genuine per-page review date; datePublished defaults
       // to it (no distinct original date is tracked for parameter pages).
       dateModified: p.lastReviewed,
+      // Session 2 Task 4 — the cited sources behind the page + the language.
+      citation: p.sources.map((s) => `${s.body}${s.year ? `, ${s.year}` : ""}`),
+      inLanguage: "en",
     }),
     faqPage(p.faqs),
     breadcrumbList([
@@ -194,15 +200,29 @@ export default async function ParameterPage({
         </Link>
       </nav>
 
+      {/* Session 2 Task 1 — the answer-first block. The first meaningful text on
+          the page (before the H1 context): a direct, cited, 60–90-word answer so
+          AI engines and readers get the answer immediately. Deterministic, safe. */}
+      {p.answerBlock && (
+        <p
+          data-testid="answer-block"
+          className="mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
+        >
+          {p.answerBlock}
+        </p>
+      )}
+
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {p.title}
       </h1>
 
-      {/* Language availability — small, muted, secondary. Only when a native
-          version exists (count > 1). Links to the per-parameter language hub.
-          Tabler "world" glyph as an inline SVG — never a flag/emoji. */}
+      {/* FIX-11 — the language-hub link is the FIRST element below the H1: a subtle
+          single line so a non-English reader sees straight away that the page is
+          available in their language. Only when a native version exists (count > 1).
+          Links to the per-parameter language hub. Tabler "world" glyph as an inline
+          SVG — never a flag/emoji (the standing design rule). */}
       {languageCount > 1 && (
-        <p className="mt-3 text-sm" data-testid="globe-languages">
+        <p className="mt-2 text-sm" data-testid="globe-languages">
           <Link
             href={`/parameters/${p.slug}/languages`}
             className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
@@ -228,6 +248,21 @@ export default async function ParameterPage({
           </Link>
         </p>
       )}
+
+      {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
+          has a language preference AND this page exists in it. User-initiated,
+          never an auto-redirect; dismissible per session. The wrapper (which owns
+          the top margin, D4) renders only when a non-English version exists. */}
+      {(() => {
+        const langVersions = liveLanguagesFor(p.slug)
+          .filter((l) => l.code !== "en")
+          .map((l) => ({ code: l.code, native: l.native, href: l.href }));
+        return langVersions.length > 0 ? (
+          <div className="mt-4">
+            <LanguagePreferenceBanner slug={p.slug} available={langVersions} />
+          </div>
+        ) : null;
+      })()}
 
       {/* New to reading lab reports? Link to the report-mechanics pillar. */}
       <p className="mt-3 text-sm" data-testid="reading-report-link">
@@ -627,6 +662,19 @@ export default async function ParameterPage({
         </div>
       )}
 
+      {/* Session 3 Task 6 — evidence-backed lifestyle note, below the food card and
+          above the FAQ. Only for the parameters with a named-body lifestyle factor;
+          cited inline, never prescriptive. */}
+      {p.lifestyleNote && (
+        <section className="mt-8" data-testid="parameter-lifestyle">
+          <h2 className="font-serif text-xl font-semibold text-ink">Lifestyle factors</h2>
+          <p className="mt-2 leading-relaxed text-muted">
+            {p.lifestyleNote}
+            {p.lifestyleSource ? ` [${p.lifestyleSource.body}]` : ""}
+          </p>
+        </section>
+      )}
+
       {p.factorsAffecting.length > 0 && (
         <section className="mt-6">
           <h2 className="font-serif text-xl font-semibold text-ink">
@@ -657,6 +705,46 @@ export default async function ParameterPage({
         />
       </div>
 
+      {/* Session 1 Task 5 — "What this test alone cannot tell you" for a regular
+          parameter, below the explanation and above the FAQ. A tumour marker
+          already leads with its own cited version at the top, so this is for
+          non-tumour pages only. Informational tone, never alarming. */}
+      {!isTumourMarkerPage(p) && p.cannotTellYou && (
+        <section
+          className="mt-8 rounded-xl border border-hairline bg-surface p-5"
+          data-testid="cannot-tell-you"
+        >
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            What this test alone cannot tell you
+          </h2>
+          <p className="mt-2 leading-relaxed text-ink/80">{p.cannotTellYou}</p>
+        </section>
+      )}
+
+      {/* Session 4 Task 4 — factors that can affect this test (medications,
+          supplements, timing). Below cannotTellYou, above the FAQ. Informational
+          only — an info tone, never a warning, never prescriptive. */}
+      {p.medicationNote && (
+        <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="medication-note">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            Factors that can affect this test
+          </h2>
+          <p className="mt-2 leading-relaxed text-ink/80">{p.medicationNote}</p>
+        </section>
+      )}
+
+      {/* Session 4 Task 5 — how quickly this typically changes. Below the
+          medication note, above the FAQ. Realistic expectations, never a
+          prognosis about the reader. */}
+      {p.timeContext && (
+        <section className="mt-6" data-testid="time-context">
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            How quickly does this typically change?
+          </h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.timeContext}</p>
+        </section>
+      )}
+
       {/* FAQ block (FAQPage schema above). D3: collapsed on mobile, expanded on
           desktop; content is always in the HTML for crawlers/AI engines. */}
       <div className="mt-8">
@@ -670,6 +758,21 @@ export default async function ParameterPage({
             ))}
           </dl>
         </Disclosure>
+      </div>
+
+      {/* Session 4 Task 5 — worth knowing for your family. After the FAQ, subtle,
+          never alarming, never a genetic diagnosis. */}
+      {p.familyContext && (
+        <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="family-context">
+          <h2 className="font-serif text-xl font-semibold text-ink">Worth knowing for your family</h2>
+          <p className="mt-2 leading-relaxed text-ink/80">{p.familyContext}</p>
+        </section>
+      )}
+
+      {/* Session 2 Task 8 — the knowledge-graph block: read-together parameters,
+          relevant patterns, and relevant condition pages. */}
+      <div className="mt-10">
+        <RelatedParameters network={relatedNetworkFor(p.canonical, p.slug)} />
       </div>
 
       {/* Sources */}

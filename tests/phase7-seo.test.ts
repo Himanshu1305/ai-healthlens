@@ -15,7 +15,10 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { publishedUnderstandPages } from "@/content/understand/data";
+import { publishedPatternPages } from "@/content/patterns/data";
+import { publishedConditionPages } from "@/content/conditions/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
 import { allPublishedLangPages } from "@/content/i18n/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
@@ -58,6 +61,13 @@ describe("phase 7 — sitemap", () => {
       publishedFoodPages().length + // BIGBATCH: each individual food page
       1 + // GROWTH Task 8-16: /understand index
       publishedUnderstandPages().length + // GROWTH: each /understand landing + condition
+      1 + // Session 2 Task 2: /patterns index
+      publishedPatternPages().length + // Session 2 Task 2: each pattern page
+      1 + // Session 2 Task 3: /conditions index
+      publishedConditionPages().length + // Session 2 Task 3: each condition page
+      2 + // Session 2 Task 6: /about/methodology, /about/medical-safety
+      1 + // Session 4 Task 7: /hi/patterns index
+      HINDI_PATTERN_PAGES.length + // Session 4 Task 7: each Hindi pattern page
       HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
       allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
       9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)

@@ -51,6 +51,10 @@ export interface AssistantRequest {
   /** Target parameter for explain_simpler / trend_question. */
   targetParameter?: string;
   context: AssistantContext;
+  /** Session 4 Task 2.4 — the reader's remembered language preference (e.g. "te").
+   * When set (and not English), the system prompt notes that explanations are
+   * available in that language. Server-supplied; never user free-text. */
+  langPref?: string;
 }
 export interface AssistantResult {
   intent: ClassifiedIntent;
@@ -224,6 +228,24 @@ const SYSTEM_DOCTOR =
 const SYSTEM_TREND =
   "You phrase a factual trend sentence. Use ONLY the numbers provided verbatim; never introduce a different number. No diagnosis, medication, or dose.";
 
+/** Session 4 Task 2.4 — the language-preference display names (English label used
+ * in the model note; native rendering happens in the UI, not the model). */
+const LANG_LABEL: Record<string, string> = {
+  hi: "Hindi", te: "Telugu", kn: "Kannada", ml: "Malayalam", ta: "Tamil",
+  es: "Spanish", pt: "Portuguese", bn: "Bengali", ar: "Arabic",
+};
+
+/**
+ * Session 4 Task 2.4 — append a language-preference note to a fixed system prompt
+ * when the reader has set one (not English). Server-supplied, so it is safe to add
+ * to the system string; it never changes the grounding rules above it.
+ */
+export function withLangNote(system: string, langPref?: string): string {
+  const label = langPref && LANG_LABEL[langPref];
+  if (!label) return system;
+  return `${system} The user prefers reading in ${label}. Where helpful, mention that parameter explanations are available in ${label}.`;
+}
+
 function findParam(
   ctx: AssistantContext,
   target?: string,
@@ -344,7 +366,7 @@ export async function runAssistant(
     // retries once, then falls back to the deterministic grounded explanation.
     const allowedNumbers = groundingNumbers(p);
     const user = `Parameter: ${p.canonical}\nValue: ${p.value} ${p.unit}\nFlag: ${p.flag} (this is the computed result — do NOT contradict it)\nExisting explanation: ${p.explanation ?? "(none)"}\nQuestion: ${req.question}`;
-    const text = await callWithRetry(model, SYSTEM_EXPLAIN, user, (t) =>
+    const text = await callWithRetry(model, withLangNote(SYSTEM_EXPLAIN, req.langPref), user, (t) =>
       validateAssistantOutput(t, { allowedNumbers, flag: p.flag }),
     );
     if (text) return { intent, message: text, refused: false, grounded: true, usedModel: true };
@@ -376,7 +398,7 @@ export async function runAssistant(
     const user = `Parameter: ${canonical}\nReadings (oldest→newest): ${points
       .map((pt) => `${pt.value} on ${pt.dateISO}`)
       .join(", ")}\nUse ONLY these numbers. Question: ${req.question}`;
-    const text = await callWithRetry(model, SYSTEM_TREND, user, (t) =>
+    const text = await callWithRetry(model, withLangNote(SYSTEM_TREND, req.langPref), user, (t) =>
       validateAssistantOutput(t, { allowedNumbers }),
     );
     return {
@@ -395,7 +417,7 @@ export async function runAssistant(
       ? flagged.map((p) => `${p.canonical} = ${p.value} ${p.unit} (${p.flag})`).join("; ")
       : "none flagged"
   }\nQuestion: ${req.question}`;
-  const text = await callWithRetry(model, SYSTEM_DOCTOR, user, (t) =>
+  const text = await callWithRetry(model, withLangNote(SYSTEM_DOCTOR, req.langPref), user, (t) =>
     validateAssistantOutput(t),
   );
   if (text)

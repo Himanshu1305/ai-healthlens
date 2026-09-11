@@ -59,6 +59,15 @@ export interface CombinationRule {
    */
   nextTests?: string;
   nextTestsSource?: Source;
+  /**
+   * Session 1 Task 3 — what a doctor CANNOT conclude from this combination alone.
+   * Required whenever `patternName` is set (a named pattern must say what it does
+   * NOT mean). Plain language, no jargon, and — critically — it must never cross
+   * the T2 line: it describes the limits of the values, never a diagnosis. Used to
+   * build the summary's "What this report cannot tell us" section.
+   */
+  cannotConclude?: string;
+  cannotConcludeSource?: Source;
 }
 
 const fmt = (v: ComboValue) => `${v.value} ${v.unit}`.trim();
@@ -80,6 +89,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
       year: "2014",
     },
+    cannotConclude:
+      "A low B12 alongside larger red cells does not by itself explain the cause — that depends on diet, absorption and further tests your doctor may order.",
   },
   {
     id: "ferritin-hb",
@@ -99,6 +110,14 @@ export const COMBINATION_RULES: CombinationRule[] = [
     },
     patternName: "iron-deficiency anaemia",
     patternSource: {
+      body: "BSH",
+      detail:
+        "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013",
+    },
+    cannotConclude:
+      "Low iron stores with a low blood count describe a pattern, not its cause — confirming what is behind it needs the full iron studies and your history.",
+    cannotConcludeSource: {
       body: "BSH",
       detail:
         "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
@@ -128,8 +147,98 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
       year: "2002",
     },
+    cannotConclude:
+      "This lipid pattern describes the balance of your cholesterol numbers, not your overall heart risk, which a doctor weighs with blood pressure, history and other factors.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail:
+        "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
+      year: "2002",
+    },
   },
   {
+    // FIX-3 ROOT CAUSE: the report asked for a "High LDL + Low HDL" rule and a
+    // "Non-HDL high + HDL low" rule that the existing set lacked — the only lipid
+    // rule was tg-hdl, which needs Triglycerides HIGH (in the MedPlus/TATA reports
+    // Triglycerides is in range while LDL/Non-HDL are high and HDL is low, so no
+    // rule fired). These two rules cover that common pattern, using the real
+    // canonicals ("LDL Cholesterol", "HDL Cholesterol", "Non-HDL Cholesterol").
+    id: "ldl-high-hdl-low",
+    params: [
+      { canonical: "LDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: () =>
+      `My LDL came back above range and my HDL below — what does that combination mean for me, and is there anything I should look into?`,
+    groupLabel: "the LDL and HDL cholesterol markers",
+    readTogether:
+      "because a doctor reads LDL and HDL together — they have opposing effects, so the balance matters more than either number alone",
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    patternName: "an unfavourable lipid balance",
+    patternSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    cannotConclude:
+      "LDL and HDL together describe the balance of your cholesterol numbers, not your overall cardiovascular risk, which a doctor weighs with blood pressure, age, history and other factors.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+  },
+  {
+    id: "non-hdl-high-hdl-low",
+    params: [
+      { canonical: "Non-HDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: () =>
+      `My non-HDL came back above range and my HDL below — what does that combination mean for me?`,
+    groupLabel: "the non-HDL and HDL cholesterol markers",
+    readTogether:
+      "because non-HDL gathers every cholesterol fraction thought to trouble the vessels while HDL offsets it",
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    patternName: "an unfavourable lipid balance",
+    patternSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    nextTests: "a full fasting lipid profile",
+    nextTestsSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+    cannotConclude:
+      "These values describe the shape of your cholesterol balance, not your overall cardiovascular risk.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002",
+    },
+  },
+  {
+    // FIX-3 — the liver-enzyme pairing already existed (ALT + GGT both high) but
+    // carried no patternName/nextTests, so it never fed the appointment guide's
+    // "what your doctor may check next". Adding both (correct canonicals, ACG
+    // citation) makes the liver pattern surface in Section D as the report asked.
     id: "alt-ggt",
     params: [
       { canonical: "ALT (SGPT)", pattern: "high" },
@@ -140,6 +249,28 @@ export const COMBINATION_RULES: CombinationRule[] = [
     groupLabel: "the liver enzymes",
     readTogether: "because a doctor usually reads them as a group",
     source: {
+      body: "ACG",
+      detail:
+        "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017",
+    },
+    patternName: "a liver enzyme pattern",
+    patternSource: {
+      body: "ACG",
+      detail:
+        "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017",
+    },
+    nextTests: "a full liver panel and an ultrasound of the abdomen",
+    nextTestsSource: {
+      body: "ACG",
+      detail:
+        "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017",
+    },
+    cannotConclude:
+      "Raised liver enzymes show the liver is being stressed but not why — alcohol, medication, diet and further tests all feed into the answer.",
+    cannotConcludeSource: {
       body: "ACG",
       detail:
         "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
@@ -176,6 +307,14 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
       year: "2014",
     },
+    cannotConclude:
+      "An early thyroid pattern like this does not settle whether anything needs treatment — that is decided with repeat testing, antibodies and how you feel.",
+    cannotConcludeSource: {
+      body: "ATA",
+      detail:
+        "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014",
+    },
   },
   {
     id: "glucose-hba1c",
@@ -192,6 +331,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
       detail: "American Diabetes Association, Standards of Care in Diabetes",
       year: "2024",
     },
+    cannotConclude:
+      "A single set of sugar readings describes your numbers on that day, not a conclusion — confirming blood-sugar control needs repeat testing and your doctor's review.",
   },
   {
     id: "vitd-calcium",
@@ -209,6 +350,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "Endocrine Society, Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
       year: "2011",
     },
+    cannotConclude:
+      "Low vitamin D alongside low calcium does not establish the cause on its own — diet, sunlight, absorption and further tests all matter here.",
   },
   {
     id: "creatinine-egfr",
@@ -226,6 +369,8 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
       year: "2012",
     },
+    cannotConclude:
+      "A single raised creatinine and low eGFR reflect one moment in time, not long-term kidney health, which needs repeat testing over several weeks.",
   },
   {
     // FIXES3 Phase 10 — the founder's own report shape (haemoglobin + RBC below
@@ -261,5 +406,395 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
       year: "2014",
     },
+    cannotConclude:
+      "This red-cell pattern describes the shape of the blood count, not its cause — a doctor looks at iron, B12, folate and your history to understand why.",
+    cannotConcludeSource: {
+      body: "WHO",
+      detail:
+        "WHO, Nutritional anaemias: tools for effective prevention and control (morphological classification by red-cell size)",
+      year: "2017",
+    },
+  },
+
+  // ===========================================================================
+  // Session 1 Task 6 — 15 high-value patterns (CBC, thyroid, diabetes, liver,
+  // kidney). Two of the fifteen (High TSH + normal FT4 = subclinical hypothyroid,
+  // and High ALT + high GGT) already exist above as `tsh-ft4` and `alt-ggt`, so
+  // they are NOT duplicated here (a second identical rule would double-fire). The
+  // remaining thirteen are added below. Every rule names a source; named patterns
+  // carry a cannotConclude and stay on the factual side of the T2 line.
+  // ===========================================================================
+
+  // --- CBC (BSH, ICMR-NIN) ---------------------------------------------------
+  {
+    id: "hb-mcv-ferritin-iron-deficiency",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "MCV", pattern: "low" },
+      { canonical: "Ferritin", pattern: "low" },
+    ],
+    question: ([hb, mcv, fer]) =>
+      `My haemoglobin (${fmt(hb)}), red-cell size (MCV ${fmt(mcv)}) and iron stores (ferritin ${fmt(fer)}) are all low — what would you check to understand why?`,
+    groupLabel: "the blood count, red-cell size and iron stores",
+    readTogether: "because a doctor reads the three together when iron looks low",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the management of iron deficiency anaemia",
+      year: "2021",
+    },
+    patternName: "iron-deficiency anaemia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the management of iron deficiency anaemia",
+      year: "2021",
+    },
+    nextTests: "iron studies and a review of diet and blood loss",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the management of iron deficiency anaemia",
+      year: "2021",
+    },
+    cannotConclude:
+      "Small red cells with low iron stores describe a pattern, not its cause — diet, blood loss and absorption all need looking into before anything is confirmed.",
+  },
+  {
+    id: "hb-mcv-macrocytic",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "MCV", pattern: "high" },
+    ],
+    question: ([hb, mcv]) =>
+      `My haemoglobin is low at ${fmt(hb)} and my red cells are larger than usual (MCV ${fmt(mcv)}) — what would you check next?`,
+    groupLabel: "the blood count and red-cell size",
+    readTogether: "because larger red cells with a low count point a doctor to particular tests",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the investigation and management of macrocytosis",
+      year: "2018",
+    },
+    patternName: "macrocytic anaemia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the investigation and management of macrocytosis",
+      year: "2018",
+    },
+    nextTests: "vitamin B12 and folate",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014",
+    },
+    cannotConclude:
+      "Larger red cells with a low count describe the shape of the result, not the cause — B12, folate and other tests are what a doctor looks at next.",
+  },
+  {
+    id: "hb-rdw-anisocytosis",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "RDW", pattern: "high" },
+    ],
+    question: ([hb, rdw]) =>
+      `My haemoglobin is low at ${fmt(hb)} and my red cells vary more in size than usual (RDW ${fmt(rdw)}) — what does this tell you about what to check?`,
+    groupLabel: "the blood count and red-cell size variation",
+    readTogether: "because uneven red-cell size with a low count guides which tests come next",
+    source: {
+      body: "ICMR-NIN",
+      detail: "Indian Council of Medical Research – National Institute of Nutrition, guidance on anaemia assessment",
+      year: "2020",
+    },
+    patternName: "anisocytosis",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, laboratory guidance on red-cell indices",
+      year: "2018",
+    },
+    nextTests: "iron studies, vitamin B12 and folate",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014",
+    },
+    cannotConclude:
+      "Uneven red-cell size with a low count describes the result, not the reason — it does not on its own tell you which deficiency or process is behind it.",
+  },
+  {
+    id: "wbc-neutrophils-neutrophilia",
+    params: [
+      { canonical: "WBC", pattern: "high" },
+      { canonical: "Neutrophils", pattern: "high" },
+    ],
+    question: ([wbc, neu]) =>
+      `My white-cell count is high at ${fmt(wbc)} with a high neutrophil share (${fmt(neu)}) — what could be driving this and what would you check?`,
+    groupLabel: "the white-cell count and neutrophils",
+    readTogether: "because a doctor reads the total count and the neutrophil share together",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, guidance on the investigation of a raised white-cell count",
+      year: "2012",
+    },
+    patternName: "neutrophilia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, guidance on the investigation of a raised white-cell count",
+      year: "2012",
+    },
+    nextTests: "a repeat count and inflammation markers",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, guidance on the investigation of a raised white-cell count",
+      year: "2012",
+    },
+    cannotConclude:
+      "A raised neutrophil count can follow ordinary things like a recent infection or stress, so on its own it does not tell you the cause.",
+  },
+  {
+    id: "platelets-mpv",
+    params: [
+      { canonical: "Platelet Count", pattern: "low" },
+      { canonical: "MPV", pattern: "low" },
+    ],
+    question: ([plt, mpv]) =>
+      `My platelet count is low at ${fmt(plt)} and my platelet size (MPV ${fmt(mpv)}) is low too — what would you check to understand this?`,
+    groupLabel: "the platelet count and platelet size",
+    readTogether: "because the count and the size of platelets are read side by side",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the investigation and management of thrombocytopenia",
+      year: "2003",
+    },
+    cannotConclude:
+      "A low platelet count with small platelets describes the reading, not its cause — a repeat sample and a blood film are how a doctor looks into it.",
+  },
+
+  // --- Thyroid (ATA 2023, AACE/ATA) ------------------------------------------
+  {
+    id: "tsh-ft4-overt-hypothyroid",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Free T4 (FT4)", pattern: "low" },
+    ],
+    question: ([tsh, ft4]) =>
+      `My TSH is high at ${fmt(tsh)} and my Free T4 is low at ${fmt(ft4)} — what does this thyroid pattern mean for next steps?`,
+    groupLabel: "the thyroid markers",
+    readTogether: "because a doctor reads the signal (TSH) and the hormone (FT4) together",
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+      year: "2014",
+    },
+    patternName: "overt hypothyroidism",
+    patternSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+      year: "2014",
+    },
+    nextTests: "thyroid antibodies and a repeat thyroid panel",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+      year: "2014",
+    },
+    cannotConclude:
+      "This thyroid pattern describes where the numbers sit, not the cause or the plan — antibodies, a repeat test and your symptoms all feed into that.",
+  },
+  {
+    id: "tsh-ft4-hyperthyroid",
+    params: [
+      { canonical: "TSH", pattern: "low" },
+      { canonical: "Free T4 (FT4)", pattern: "high" },
+    ],
+    question: ([tsh, ft4]) =>
+      `My TSH is low at ${fmt(tsh)} and my Free T4 is high at ${fmt(ft4)} — what would you look at to understand this thyroid pattern?`,
+    groupLabel: "the thyroid markers",
+    readTogether: "because a low signal with a high hormone is read as one picture",
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+      year: "2016",
+    },
+    patternName: "hyperthyroidism",
+    patternSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+      year: "2016",
+    },
+    nextTests: "thyroid antibodies and, where needed, a thyroid scan",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+      year: "2016",
+    },
+    cannotConclude:
+      "This pattern shows where the thyroid numbers sit, not the cause — which tests come next depends on antibodies, symptoms and your history.",
+  },
+  {
+    id: "tsh-antitpo-autoimmune",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Anti-TPO Antibody", pattern: "high" },
+    ],
+    question: ([tsh, tpo]) =>
+      `My TSH is high at ${fmt(tsh)} and my thyroid antibodies (anti-TPO ${fmt(tpo)}) are raised — what does reading these together add?`,
+    groupLabel: "the thyroid signal and thyroid antibodies",
+    readTogether: "because a doctor reads the TSH alongside the antibody result",
+    source: {
+      body: "AACE/ATA",
+      detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+      year: "2012",
+    },
+    patternName: "an autoimmune thyroid pattern",
+    patternSource: {
+      body: "AACE/ATA",
+      detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+      year: "2012",
+    },
+    nextTests: "a repeat TSH and free T4",
+    nextTestsSource: {
+      body: "AACE/ATA",
+      detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+      year: "2012",
+    },
+    cannotConclude:
+      "Raised thyroid antibodies with a high signal describe the pattern, not what you will experience — monitoring and your symptoms guide what happens next.",
+  },
+
+  // --- Diabetes / metabolic (ADA 2024, RSSDI 2022) ---------------------------
+  {
+    id: "hba1c-tg-hdl-metabolic",
+    params: [
+      { canonical: "HbA1c", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: ([a1c, tg, hdl]) =>
+      `My HbA1c (${fmt(a1c)}), triglycerides (${fmt(tg)}) and HDL (${fmt(hdl)}) together show a sugar-and-lipid pattern — what would you focus on?`,
+    groupLabel: "the blood-sugar and lipid markers",
+    readTogether: "because a doctor often reads long-term sugar and these lipids as one group",
+    source: {
+      body: "RSSDI",
+      detail: "Research Society for the Study of Diabetes in India, Clinical Practice Recommendations",
+      year: "2022",
+    },
+    nextTests: "a fasting lipid profile and a review of blood pressure and waist size",
+    nextTestsSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024",
+    },
+    cannotConclude:
+      "These sugar and lipid numbers describe a pattern, not a verdict on your overall risk, which a doctor weighs with blood pressure, weight and history.",
+  },
+  {
+    id: "glucose-hba1c-acute-vs-chronic",
+    params: [
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "HbA1c", pattern: "normal" },
+    ],
+    question: ([glu, a1c]) =>
+      `My fasting sugar is high at ${fmt(glu)} but my HbA1c average is in range at ${fmt(a1c)} — what does this difference tell you, and should it be repeated?`,
+    groupLabel: "the single-moment sugar and the longer average",
+    readTogether: "because one is a single reading and the other is a months-long average",
+    source: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024",
+    },
+    nextTests: "a repeat fasting glucose and, where needed, an OGTT",
+    nextTestsSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024",
+    },
+    cannotConclude:
+      "A single high fasting sugar with an in-range average does not settle anything on its own — fasting, timing and a repeat test all matter here.",
+  },
+
+  // --- Liver (AASLD 2023) ----------------------------------------------------
+  {
+    id: "alt-ast-bilirubin-hepatocellular",
+    params: [
+      { canonical: "ALT (SGPT)", pattern: "high" },
+      { canonical: "AST (SGOT)", pattern: "high" },
+      { canonical: "Total Bilirubin", pattern: "high" },
+    ],
+    question: ([alt, ast, bil]) =>
+      `My ALT (${fmt(alt)}), AST (${fmt(ast)}) and bilirubin (${fmt(bil)}) are all raised — what would you check to understand my liver?`,
+    groupLabel: "the liver enzymes and bilirubin",
+    readTogether: "because a doctor reads the enzymes and bilirubin together to see the liver picture",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023",
+    },
+    patternName: "a hepatocellular pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023",
+    },
+    nextTests: "a liver ultrasound and tests for viral hepatitis",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023",
+    },
+    cannotConclude:
+      "Raised enzymes with a high bilirubin describe the shape of the liver results, not the cause — imaging, history and further tests are what a doctor uses.",
+  },
+  {
+    id: "alp-ggt-cholestatic",
+    params: [
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" },
+      { canonical: "GGT", pattern: "high" },
+    ],
+    question: ([alp, ggt]) =>
+      `My ALP (${fmt(alp)}) and GGT (${fmt(ggt)}) are both raised — what does this liver pattern point you toward checking?`,
+    groupLabel: "the bile-flow liver markers",
+    readTogether: "because a raised ALP with a raised GGT is read as one picture",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023",
+    },
+    patternName: "a cholestatic pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023",
+    },
+    nextTests: "a liver ultrasound",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023",
+    },
+    cannotConclude:
+      "This bile-flow pattern describes where the numbers sit, not the cause — the raised GGT confirms the ALP is liver-related but imaging is what looks further.",
+  },
+
+  // --- Kidney (KDIGO 2024) ---------------------------------------------------
+  {
+    id: "creatinine-normal-egfr-low",
+    params: [
+      { canonical: "Creatinine", pattern: "normal" },
+      { canonical: "eGFR", pattern: "low" },
+    ],
+    question: ([cr, egfr]) =>
+      `My creatinine is in range at ${fmt(cr)} but my eGFR is low at ${fmt(egfr)} — how should I read these two together?`,
+    groupLabel: "the kidney markers",
+    readTogether: "because eGFR is estimated from creatinine along with age and sex",
+    source: {
+      body: "KDIGO",
+      detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      year: "2024",
+    },
+    nextTests: "a repeat eGFR over time and, where needed, a cystatin C",
+    nextTestsSource: {
+      body: "KDIGO",
+      detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      year: "2024",
+    },
+    cannotConclude:
+      "An in-range creatinine with a low eGFR can reflect age or muscle mass, so a single reading does not confirm kidney health — a repeat over time is what counts.",
   },
 ];

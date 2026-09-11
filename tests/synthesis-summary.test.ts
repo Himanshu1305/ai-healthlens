@@ -8,6 +8,11 @@
 import { describe, it, expect } from "vitest";
 import {
   buildReportSummary,
+  buildSummaryOpener,
+  buildSynthesisReassuring,
+  MAX_REASSURING,
+  buildCannotDetermine,
+  GLOBAL_CANNOT_DETERMINE,
   buildSynthesisPartA,
   buildSynthesisPartB,
   buildSynthesisPartC,
@@ -22,6 +27,7 @@ import {
   diagnosticInferenceViolations,
   predictionViolations,
 } from "@/lib/content/synthesis-safety";
+import { COMBINATION_RULES } from "@/lib/questions/combinations";
 
 const P = (over: Partial<SynthParam> & { canonical: string; flag: string }): SynthParam => ({
   value: 1,
@@ -145,6 +151,216 @@ describe("safety — the T2/T3 line", () => {
   });
 });
 
+describe("Task 1 — summary opener (aggregate count)", () => {
+  const comparable = (flag: string, i: number): SynthParam =>
+    P({ canonical: `C${i}`, value: flag === "normal" ? 1 : 5, flag, refLow: 0, refHigh: 2 });
+
+  it("positive: '2 of 13 results are outside' when 2 flagged, 13 comparable", () => {
+    const params: SynthParam[] = [];
+    for (let i = 0; i < 11; i++) params.push(comparable("normal", i));
+    params.push(comparable("high", 100), comparable("low", 101));
+    const s = buildReportSummary(params);
+    expect(s.comparableCount).toBe(13);
+    expect(s.flaggedCount).toBe(2);
+    expect(s.opener).toBe("2 of 13 results are outside your lab's reference ranges.");
+  });
+
+  it("negative: opener absent when comparableCount === 0", () => {
+    const qualitative = [
+      P({ canonical: "X", flag: "unparsed", refLow: null, refHigh: null }),
+      P({ canonical: "Y", flag: "normal", refLow: null, refHigh: null }),
+    ];
+    const s = buildReportSummary(qualitative);
+    expect(s.comparableCount).toBe(0);
+    expect(s.opener).toBeUndefined();
+  });
+
+  it("negative: 'All N' when flaggedCount === 0", () => {
+    const params = [comparable("normal", 0), comparable("normal", 1), comparable("normal", 2)];
+    const s = buildReportSummary(params);
+    expect(s.flaggedCount).toBe(0);
+    expect(s.opener).toBe("All 3 results with a reference range are within your lab's ranges.");
+  });
+
+  it("negative: a qualitative result (no range) does not count", () => {
+    const params = [
+      comparable("normal", 0),
+      comparable("high", 1),
+      P({ canonical: "Qual", flag: "normal", refLow: null, refHigh: null }),
+    ];
+    const s = buildReportSummary(params);
+    expect(s.comparableCount).toBe(2);
+    expect(s.flaggedCount).toBe(1);
+  });
+
+  it("edge: a single comparable parameter", () => {
+    expect(buildSummaryOpener(1, 1)).toBe("1 of 1 results is outside your lab's reference range.");
+    expect(buildSummaryOpener(0, 1)).toBe(
+      "All 1 results with a reference range are within your lab's ranges.",
+    );
+  });
+
+  it("edge: all comparable parameters flagged", () => {
+    const params = [comparable("high", 0), comparable("low", 1), comparable("critical_high", 2)];
+    const s = buildReportSummary(params);
+    expect(s.flaggedCount).toBe(3);
+    expect(s.comparableCount).toBe(3);
+    expect(s.opener).toBe("3 of 3 results are outside your lab's reference ranges.");
+  });
+
+  it("edge: singular phrasing for exactly 1 flagged", () => {
+    expect(buildSummaryOpener(1, 13)).toBe(
+      "1 of 13 results is outside your lab's reference range.",
+    );
+  });
+});
+
+describe("Task 2 — reassuring findings section", () => {
+  const norm = (canonical: string, value: number, unit: string): SynthParam =>
+    P({ canonical, value, unit, flag: "normal", refLow: 0, refHigh: 100, bodyRole: "does a thing" });
+
+  it("positive: names up to 3 clinically meaningful within-range parameters", () => {
+    const params = [
+      norm("HbA1c", 5.2, "%"),
+      norm("Creatinine", 0.9, "mg/dL"),
+      norm("TSH", 2.1, "mIU/L"),
+      norm("LDL Cholesterol", 90, "mg/dL"),
+    ];
+    const r = buildSynthesisReassuring(params);
+    expect(r.length).toBe(MAX_REASSURING);
+    expect(r[0]).toBe("Your HbA1c (5.2 %) is within your lab's range.");
+    expect(r.every((s) => s.includes("within your lab's range"))).toBe(true);
+  });
+
+  it("negative: does not surface trivial markers (RDW, MCHC, MPV)", () => {
+    const params = [
+      norm("RDW", 13, "%"),
+      norm("MCHC", 33, "g/dL"),
+      norm("MPV", 10, "fL"),
+    ];
+    expect(buildSynthesisReassuring(params)).toHaveLength(0);
+  });
+
+  it("negative: does not surface flagged parameters as reassuring", () => {
+    const params = [
+      P({ canonical: "HbA1c", value: 9, unit: "%", flag: "high", refLow: 0, refHigh: 5.6 }),
+      norm("Creatinine", 0.9, "mg/dL"),
+    ];
+    const r = buildSynthesisReassuring(params);
+    expect(r.some((s) => s.includes("HbA1c"))).toBe(false);
+    expect(r.some((s) => s.includes("Creatinine"))).toBe(true);
+  });
+
+  it("negative: absent when no comparable within-range parameter exists", () => {
+    const params = [
+      P({ canonical: "HbA1c", value: 5.2, unit: "%", flag: "normal", refLow: null, refHigh: null }),
+    ];
+    expect(buildSynthesisReassuring(params)).toHaveLength(0);
+  });
+
+  it("edge: all parameters flagged → no reassuring section", () => {
+    const params = [
+      P({ canonical: "HbA1c", value: 9, unit: "%", flag: "high", refLow: 0, refHigh: 5.6 }),
+      P({ canonical: "LDL Cholesterol", value: 200, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 100 }),
+    ];
+    expect(buildReportSummary(params).reassuring).toHaveLength(0);
+  });
+
+  it("edge: 1 within-range meaningful → shows 1; more than 3 → shows only 3", () => {
+    expect(buildSynthesisReassuring([norm("TSH", 2, "mIU/L")])).toHaveLength(1);
+    const many = [
+      norm("HbA1c", 5, "%"),
+      norm("TSH", 2, "mIU/L"),
+      norm("Creatinine", 0.9, "mg/dL"),
+      norm("LDL Cholesterol", 90, "mg/dL"),
+      norm("Hemoglobin", 14, "g/dL"),
+    ];
+    expect(buildSynthesisReassuring(many)).toHaveLength(3);
+  });
+
+  it("negative: reassuring sentences carry no T2/T3 violation", () => {
+    const params = [norm("HbA1c", 5, "%"), norm("Creatinine", 0.9, "mg/dL"), norm("TSH", 2, "mIU/L")];
+    for (const s of buildSynthesisReassuring(params)) {
+      expect(diagnosticInferenceViolations(s)).toHaveLength(0);
+      expect(predictionViolations(s)).toHaveLength(0);
+    }
+  });
+});
+
+describe("Task 3 — what this report cannot determine", () => {
+  it("positive: includes the fired rule's cannotConclude AND the global sentence", () => {
+    const s = buildReportSummary(lipidReport);
+    expect(s.partB.some((b) => b.ruleId === "tg-hdl")).toBe(true);
+    expect(s.cannotDetermine.some((c) => c.includes("balance of your cholesterol numbers"))).toBe(true);
+    expect(s.cannotDetermine).toContain(GLOBAL_CANNOT_DETERMINE);
+  });
+
+  it("positive: the global limitation sentence always appears", () => {
+    const allNormal = [
+      P({ canonical: "TSH", flag: "normal", refLow: 0, refHigh: 4 }),
+    ];
+    const s = buildReportSummary(allNormal);
+    expect(s.cannotDetermine).toContain(GLOBAL_CANNOT_DETERMINE);
+  });
+
+  it("edge: no combination rules fired → only the global sentence", () => {
+    const single = [
+      P({ canonical: "LDL Cholesterol", value: 160, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 100 }),
+    ];
+    const s = buildReportSummary(single);
+    expect(s.partB).toHaveLength(0);
+    expect(s.cannotDetermine).toEqual([GLOBAL_CANNOT_DETERMINE]);
+  });
+
+  it("edge: multiple rules fire → deduplicated, global appears exactly once", () => {
+    const params: SynthParam[] = [
+      P({ canonical: "Triglycerides", value: 220, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 150 }),
+      P({ canonical: "HDL Cholesterol", value: 32, unit: "mg/dL", flag: "low", refLow: 40, refHigh: 60 }),
+      P({ canonical: "Ferritin", value: 5, unit: "ng/mL", flag: "low", refLow: 30, refHigh: 300 }),
+      P({ canonical: "Hemoglobin", value: 9, unit: "g/dL", flag: "low", refLow: 12, refHigh: 16 }),
+    ];
+    const s = buildReportSummary(params);
+    const globals = s.cannotDetermine.filter((c) => c === GLOBAL_CANNOT_DETERMINE);
+    expect(globals).toHaveLength(1);
+    expect(new Set(s.cannotDetermine).size).toBe(s.cannotDetermine.length);
+  });
+
+  it("negative: no cannotDetermine sentence crosses T2/T3, no medication named as advice", () => {
+    const params: SynthParam[] = [
+      P({ canonical: "Triglycerides", value: 220, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 150 }),
+      P({ canonical: "HDL Cholesterol", value: 32, unit: "mg/dL", flag: "low", refLow: 40, refHigh: 60 }),
+      P({ canonical: "Fasting Glucose", value: 140, unit: "mg/dL", flag: "high", refLow: 70, refHigh: 99 }),
+      P({ canonical: "HbA1c", value: 7, unit: "%", flag: "high", refLow: 4, refHigh: 5.6 }),
+    ];
+    for (const c of buildReportSummary(params).cannotDetermine) {
+      expect(diagnosticInferenceViolations(c), c).toHaveLength(0);
+      expect(predictionViolations(c), c).toHaveLength(0);
+    }
+  });
+
+  it("buildCannotDetermine works directly on a PartB list", () => {
+    const partB = buildSynthesisPartB(lipidReport);
+    const list = buildCannotDetermine(partB);
+    expect(list[list.length - 1]).toBe(GLOBAL_CANNOT_DETERMINE);
+  });
+
+  it("every rule's cannotConclude + the global sentence pass the T2/T3 line", () => {
+    expect(diagnosticInferenceViolations(GLOBAL_CANNOT_DETERMINE)).toHaveLength(0);
+    expect(predictionViolations(GLOBAL_CANNOT_DETERMINE)).toHaveLength(0);
+    for (const rule of COMBINATION_RULES) {
+      if (!rule.cannotConclude) continue;
+      expect(diagnosticInferenceViolations(rule.cannotConclude), rule.id).toHaveLength(0);
+      expect(predictionViolations(rule.cannotConclude), rule.id).toHaveLength(0);
+    }
+  });
+
+  it("every named pattern rule carries a cannotConclude (Task 3 contract)", () => {
+    for (const rule of COMBINATION_RULES) {
+      if (rule.patternName) expect(rule.cannotConclude, rule.id).toBeTruthy();
+    }
+  });
+});
+
 describe("edge cases", () => {
   it("a single-parameter report still produces a valid summary", () => {
     const one = [P({ canonical: "LDL Cholesterol", value: 160, unit: "mg/dL", flag: "high", refLow: 0, refHigh: 100 })];
@@ -170,9 +386,13 @@ describe("edge cases", () => {
     for (let i = 0; i < 40; i++)
       params.push(P({ canonical: `P${i}`, value: 100 + i, flag: "high", refLow: 0, refHigh: 10 }));
     const summary = buildReportSummary(params);
-    // Part A: at most the cap + one overflow line.
-    expect(summary.partA.length).toBeLessThanOrEqual(MAX_PART_A_SENTENCES + 1);
+    // FIX-7 — Part A holds only the capped named sentences; the overflow is a
+    // structured count rendered as an anchor on screen (no "listed below" line).
+    expect(summary.partA.length).toBeLessThanOrEqual(MAX_PART_A_SENTENCES);
     expect(summary.partB.length).toBeLessThanOrEqual(MAX_PART_B_STATEMENTS);
-    expect(summary.partA.join(" ")).toMatch(/Another \d+ values are outside/);
+    expect(summary.partAOverflow).toBe(40 - MAX_PART_A_SENTENCES);
+    // The uncapped PDF path lists every flagged parameter, no overflow.
+    expect(buildReportSummary(params, { partACap: Infinity }).partAOverflow).toBe(0);
+    expect(buildReportSummary(params, { partACap: Infinity }).partA.length).toBe(40);
   });
 });

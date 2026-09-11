@@ -53,6 +53,19 @@ export function faqPage(faqs: { q: string; a: string }[]) {
   };
 }
 
+/**
+ * Session 2 Task 4 — the named reviewing entity for YMYL health content. HONEST:
+ * there is no individual medical reviewer, so the reviewer is the Organization's
+ * content team, never a fabricated person. Points at the published methodology.
+ */
+export function medicalReviewerNode() {
+  return {
+    "@type": "Organization",
+    name: `${brand.name} Medical Content Team`,
+    url: `${brand.deployedUrl}/about/methodology`,
+  };
+}
+
 export function medicalWebPage(args: {
   name: string;
   description: string;
@@ -62,24 +75,42 @@ export function medicalWebPage(args: {
   lastReviewed?: string;
   datePublished?: string;
   dateModified?: string;
+  /** Session 2 Task 4 — the cited sources behind the page (named bodies). */
+  citation?: string[];
+  /** Session 2 Task 4 — BCP-47 language code; defaults to "en". */
+  inLanguage?: string;
 }) {
   // dateModified defaults to the genuine last-reviewed date (never a build
   // timestamp); datePublished defaults to the same when no distinct original
   // date is supplied.
   const dateModified = args.dateModified ?? args.lastReviewed;
   const datePublished = args.datePublished ?? args.lastReviewed;
+  const aboutType = args.aboutType ?? "MedicalTest";
   return {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
     name: args.name,
     description: args.description,
-    about: { "@type": args.aboutType ?? "MedicalTest", name: args.aboutName },
+    // Session 2 Task 4 — for a MedicalTest, we NEVER diagnose, so usedToDiagnose
+    // is explicitly the empty set. (Only emitted for MedicalTest, where the
+    // property is defined.)
+    about: {
+      "@type": aboutType,
+      name: args.aboutName,
+      ...(aboutType === "MedicalTest" ? { usedToDiagnose: [] } : {}),
+    },
+    // Session 2 Task 4 — the YMYL signals AI engines check: who reviewed it and
+    // who it is for. The reviewer is the Organization's content team (honest).
+    reviewedBy: medicalReviewerNode(),
+    medicalAudience: { "@type": "MedicalAudience", audienceType: "Patient" },
+    inLanguage: args.inLanguage ?? "en",
     author: organizationNode(),
     publisher: organizationNode(),
     mainEntityOfPage: args.url,
     ...(args.lastReviewed ? { lastReviewed: args.lastReviewed } : {}),
     ...(datePublished ? { datePublished } : {}),
     ...(dateModified ? { dateModified } : {}),
+    ...(args.citation && args.citation.length ? { citation: args.citation } : {}),
   };
 }
 

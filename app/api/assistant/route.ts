@@ -49,6 +49,7 @@ export async function POST(req: Request) {
     question?: string;
     intent?: string;
     targetParameter?: string;
+    langPref?: string;
   };
   try {
     body = await req.json();
@@ -63,6 +64,10 @@ export async function POST(req: Request) {
       ? (body.intent as AssistantIntent)
       : undefined;
   const targetParameter = body.targetParameter ? String(body.targetParameter) : undefined;
+  // Session 4 Task 2.4 — the reader's remembered language preference, allowlisted.
+  const SUPPORTED_LANGS = new Set(["hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"]);
+  const langPref =
+    body.langPref && SUPPORTED_LANGS.has(String(body.langPref)) ? String(body.langPref) : undefined;
 
   if (!reportId || !question) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
@@ -70,7 +75,7 @@ export async function POST(req: Request) {
 
   const context = await loadAssistantContext(supabase, user.id, reportId);
   const result = await runAssistant(
-    { question, intent, targetParameter, context },
+    { question, intent, targetParameter, context, langPref },
     callGeminiText,
   );
 

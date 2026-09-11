@@ -56,9 +56,17 @@ export function ValueLine({
   const label = statusLabel ?? defaultStatusLabel(flag);
   const lowText = refLow !== null && Number.isFinite(refLow) ? String(refLow) : "";
   const highText = refHigh !== null && Number.isFinite(refHigh) ? String(refHigh) : "";
-  const rangeText =
-    rangeLabel ??
-    (lowText || highText ? `${lowText || "—"} – ${highText || "—"} ${unit}`.trim() : "");
+  // FIX-6 — when no localised rangeLabel is supplied, build the fallback so a
+  // one-sided printed range reads "<high" / ">low" (never "— – 55", the old
+  // em-dash-and-empty-side output when one bound was null).
+  const fallbackRange = lowText && highText
+    ? `${lowText} – ${highText} ${unit}`.trim()
+    : highText
+      ? `<${highText} ${unit}`.trim()
+      : lowText
+        ? `>${lowText} ${unit}`.trim()
+        : "";
+  const rangeText = rangeLabel ?? fallbackRange;
 
   // No usable range → an honest note, never a broken zero-width line.
   if (!m.hasRange) {
@@ -79,10 +87,15 @@ export function ValueLine({
 
   return (
     <div data-testid="value-line" data-vl-flag={flag} className="flex flex-col gap-2">
+      {/* FIX-5 — the visible range chip below already renders the localised
+          rangeLabel ("Your lab's range: …") and is not aria-hidden, so screen
+          readers announce it. The old sr-only sentence prepended "Your lab's range
+          is" onto that same labelled value, producing "Your lab's range is Your
+          lab's range: 9–10.2 mg/dL" AND making the phrase appear twice in the DOM.
+          The sr-only now carries only value + status; the range comes from the
+          single visible chip. */}
       <p className="sr-only">
-        {parameterName}: {m.valueDisplay}.{" "}
-        {rangeText ? `Your lab's range is ${rangeText}. ` : ""}
-        {label}.
+        {parameterName}: {m.valueDisplay}. {label}.
       </p>
 
       {/* The visual bar — decorative; meaning lives in the sentence + chip above/below.

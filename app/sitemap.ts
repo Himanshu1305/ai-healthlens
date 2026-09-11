@@ -9,8 +9,11 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
 import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
+import { publishedPatternPages } from "@/content/patterns/data";
+import { publishedConditionPages } from "@/content/conditions/data";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -151,6 +154,39 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
+  // Pattern pages (Session 2 Task 2) — multi-parameter combinations.
+  entries.push({ url: `${base}/patterns`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  for (const p of publishedPatternPages()) {
+    entries.push({
+      url: `${base}/patterns/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
+  // Condition pages (Session 2 Task 3) — pre-test "which tests" intent.
+  entries.push({ url: `${base}/conditions`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  for (const p of publishedConditionPages()) {
+    entries.push({
+      url: `${base}/conditions/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    });
+  }
+
+  // Hindi pattern pages (Session 4 Task 7) — top 10.
+  entries.push({ url: `${base}/hi/patterns`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+  for (const p of HINDI_PATTERN_PAGES) {
+    entries.push({
+      url: `${base}/hi/patterns/${p.slug}`,
+      lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
+
   // Hindi parameter pages (GROWTH Tasks 6-7).
   for (const p of HINDI_PARAMETERS) {
     entries.push({
@@ -179,6 +215,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.7,
     });
+  }
+
+  // Editorial / safety (Session 2 Task 6).
+  for (const path of ["/about/methodology", "/about/medical-safety"]) {
+    entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
   }
 
   // Legal

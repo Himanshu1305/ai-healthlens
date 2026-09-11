@@ -22,6 +22,11 @@ import {
   type ReportSummary,
   type SynthParam,
 } from "@/lib/results/synthesis";
+import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
+import { buildAppointmentGuide, readTogetherNames, type AppointmentGuide } from "@/lib/results/appointment-guide";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
+import type { ProgressSummary } from "@/lib/results/progress";
 
 export interface DoctorSummaryParam {
   name: string;
@@ -36,6 +41,9 @@ export interface DoctorSummaryParam {
   /** FINAL task-2 — the value EXACTLY as printed ("<0.005", "Non-Reactive") when
    *  it differs from the bare number; the PDF prints this instead of `value`. */
   valueDisplay?: string;
+  /** FIX-1 — the verbatim printed reference text, so the PDF can show the full
+   *  named-band table for multi-band params (HbA1c, cholesterol, vitamin D). */
+  refText?: string | null;
 }
 
 export interface DoctorSummaryChange {
@@ -49,6 +57,18 @@ export interface DoctorSummaryChange {
 export interface DoctorSummaryQuestionGroup {
   title: string;
   questions: string[];
+}
+
+/**
+ * Session 1 Task 7 — the trend line for one parameter since the previous report,
+ * carrying the Task 4 new/persistent/resolved/improved/worsened classification.
+ */
+export interface DoctorSummaryTrend {
+  name: string;
+  value: number;
+  unit: string;
+  valueDisplay?: string;
+  changeClass: ChangeClass;
 }
 
 export interface DoctorSummaryData {
@@ -65,10 +85,27 @@ export interface DoctorSummaryData {
    * when the report printed no readable name.
    */
   patientName: string | null;
+  /**
+   * FIX-2 — the patient's age BAND ("40-49") and sex, as extracted from the report
+   * and already stored on `reports` (migration 0023). Age is deliberately a coarse
+   * band, never the exact printed age: the privacy architecture (frozen pii-strip)
+   * never stores exact age. Shown in the PDF header alongside name + date; null
+   * when the report printed no demographics. See the FIX-2 diagnosis note below.
+   */
+  patientAge: string | null;
+  patientSex: string | null;
   /** ALL parameters (Section 4). */
   params: DoctorSummaryParam[];
   /** Cross-report changes (Section 2); empty when there is no previous report. */
   changes: DoctorSummaryChange[];
+  /**
+   * Session 1 Task 7 — trend since the previous report with the Task 4
+   * classification, for parameters that are flagged now or newly within range.
+   * Empty when there is no previous report.
+   */
+  trends: DoctorSummaryTrend[];
+  /** Session 1 Task 7 — the previous report's date, for the trend "since" line. */
+  previousReportDate: string | null;
   /** Grouped, ordered questions (Section 3). */
   questionGroups: DoctorSummaryQuestionGroup[];
   /**
@@ -91,6 +128,16 @@ export interface DoctorSummaryData {
    * conservative framing the results page does.
    */
   tumourBanner?: string;
+  /** Session 4 Task 3 — the appointment preparation guide (A–D). */
+  appointmentGuide: AppointmentGuide;
+  /** Session 4 Task 4/5 — per-parameter "factors that can affect this test",
+   * how-quickly-it-changes and family-context notes, for report parameters that
+   * carry them. Empty arrays when none. */
+  factorNotes: Array<{ name: string; note: string }>;
+  timeNotes: Array<{ name: string; note: string }>;
+  familyNotes: Array<{ name: string; note: string }>;
+  /** Session 4 Task 6 — the progress narrative, present only with 3+ reports. */
+  progress?: ProgressSummary;
 }
 
 const ESCALATION = "Worth discussing with your doctor.";
@@ -156,9 +203,45 @@ function statusColor(flag: string): string {
   return "#5b6673";
 }
 
+/** FIX-2 — "40-49" → "40–49 years"; "under 18"/"80+" kept as-is + " years". */
+export function formatAgeBand(band: string): string {
+  const t = band.trim();
+  if (!t) return t;
+  if (/^\d+-\d+$/.test(t)) return `${t.replace("-", "–")} years`;
+  return t.includes("year") ? t : `${t} years`;
+}
+
+/** Title-case a single word ("male" → "Male", "M" left as printed by extractor). */
+export function titleCase(s: string): string {
+  const t = s.trim();
+  return t ? t.charAt(0).toUpperCase() + t.slice(1).toLowerCase() : t;
+}
+
 function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
+  // FIX-6 — a one-sided printed range renders as "<high" / ">low", never "—–high".
+  if (p.hasRange && p.refLow === null && p.refHigh !== null) return `<${p.refHigh} ${p.unit}`.trim();
+  if (p.hasRange && p.refHigh === null && p.refLow !== null) return `>${p.refLow} ${p.unit}`.trim();
   if (!p.hasRange || p.refLow === null || p.refHigh === null) return "No range printed";
   return `${p.refLow}–${p.refHigh} ${p.unit}`.trim();
+}
+
+/**
+ * FIX-1 — the full named-band table for a multi-band parameter, marking the band
+ * the patient's value falls in. Empty string for a simple single-range param.
+ */
+function bandsCell(p: DoctorSummaryParam): string {
+  const bands = parseDisplayBands(p.refText);
+  if (bands.length < 2) return "";
+  const active = bandIndexForValue(bands, p.value);
+  const rows = bands
+    .map(
+      (b, i) =>
+        `<tr${i === active ? ' style="font-weight:600"' : ""}><td>${esc(b.label)}${
+          i === active ? " ◄" : ""
+        }</td><td class="num">${esc(b.text)}</td></tr>`,
+    )
+    .join("");
+  return `<table class="bands"><tbody>${rows}</tbody></table>`;
 }
 
 function statusCell(flag: string): string {
@@ -167,6 +250,24 @@ function statusCell(flag: string): string {
 
 function directionWord(d: DoctorSummaryChange["direction"]): string {
   return d === "up" ? "Up ▲" : d === "down" ? "Down ▼" : "No change –";
+}
+
+/** Session 1 Task 7 — the plain label for a change classification. */
+export function changeClassLabel(c: ChangeClass): string {
+  switch (c) {
+    case "new":
+      return "New";
+    case "persistent":
+      return "Persistent";
+    case "resolved":
+      return "Resolved";
+    case "improved":
+      return "Improved";
+    case "worsened":
+      return "Worsened";
+    case "stable":
+      return "Stable";
+  }
 }
 
 /** Build the full doctor-summary HTML document. */
@@ -180,6 +281,8 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     dateLabel,
     data.labName ? `Lab: ${esc(data.labName)}` : "",
     data.patientName ? `Patient: ${esc(data.patientName)}` : "",
+    data.patientAge ? `Age: ${esc(formatAgeBand(data.patientAge))}` : "",
+    data.patientSex ? `Sex: ${esc(titleCase(data.patientSex))}` : "",
     data.personName ? `Person: ${esc(data.personName)}` : "",
   ]
     .filter(Boolean)
@@ -192,6 +295,10 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   // hand a doctor: what stands out, what is read together (cited), what is steady.
   const s = data.summary;
   const showStandOut = s.partA.length > 0;
+  // Session 3 Task 4 — the calm triage line at the top of the reading.
+  const triageBlock = s.triageText
+    ? `<section><p class="note" data-testid="pdf-triage">${esc(s.triageText)}</p></section>`
+    : "";
   const section0 = s.hasContent
     ? `<section>
       <h2>Reading of your report</h2>
@@ -222,7 +329,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
             (p) => `<tr>
               <td><strong>${esc(p.name)}</strong>${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
               <td class="num">${esc(p.valueDisplay ?? String(p.value))} ${esc(p.unit)}</td>
-              <td class="num">${esc(rangeText(p))}</td>
+              <td class="num">${esc(rangeText(p))}${bandsCell(p)}</td>
               <td>${statusCell(p.flag)}</td>
             </tr>`,
           )
@@ -255,6 +362,33 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
     </section>`
       : "";
 
+  // Session 1 Task 7, Section 1 — Trend since last report (classification per
+  // flagged parameter). Only when a previous report exists (trends non-empty).
+  const sinceDate = data.previousReportDate ? ` since ${esc(data.previousReportDate)}` : "";
+  const trendSection =
+    data.trends.length > 0
+      ? `<section data-testid="pdf-trend">
+      <h2>Trend since last report</h2>
+      <ul>
+        ${data.trends
+          .map(
+            (t) =>
+              `<li><strong>${esc(t.name)}</strong>: ${esc(t.valueDisplay ?? String(t.value))} ${esc(t.unit)} — ${esc(changeClassLabel(t.changeClass))}${sinceDate}</li>`,
+          )
+          .join("")}
+      </ul>
+    </section>`
+      : "";
+
+  // Session 1 Task 7, Section 3 — What this report cannot determine (Task 3).
+  const cannotDetermineSection =
+    s.cannotDetermine.length > 0
+      ? `<section data-testid="pdf-cannot-determine">
+      <h2>What this report cannot determine</h2>
+      <ul>${s.cannotDetermine.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+    </section>`
+      : "";
+
   // Section 3 — Questions to ask.
   const section3 =
     data.questionGroups.length > 0
@@ -269,6 +403,37 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
         .join("")}
     </section>`
       : "";
+
+  // Session 4 Task 4/5 — per-parameter care notes (factors, timing, family).
+  const noteBlock = (title: string, testId: string, notes: Array<{ name: string; note: string }>) =>
+    notes.length > 0
+      ? `<section data-testid="${testId}"><h2>${esc(title)}</h2><ul>${notes
+          .map((n) => `<li><strong>${esc(n.name)}:</strong> ${esc(n.note)}</li>`)
+          .join("")}</ul></section>`
+      : "";
+  // Session 4 Task 6 — the progress narrative (3+ reports).
+  const pr = data.progress;
+  const progressGroup = (label: string, items: { trendSentence: string }[]) =>
+    items.length > 0 ? `<p><strong>${esc(label)}</strong></p><ul>${items.map((i) => `<li>${esc(i.trendSentence)}</li>`).join("")}</ul>` : "";
+  const progressSection =
+    pr && pr.hasContent
+      ? `<section data-testid="pdf-progress"><h2>Progress across your reports</h2>${progressGroup("What has improved", pr.improved)}${progressGroup("Moving in the right direction", pr.improving)}${progressGroup("Worth keeping an eye on", pr.needsAttention)}${progressGroup("Staying steady", pr.stable)}</section>`
+      : "";
+
+  const factorSection = noteBlock("Factors that can affect these tests", "pdf-factor-notes", data.factorNotes);
+  const timeSection = noteBlock("How quickly these typically change", "pdf-time-notes", data.timeNotes);
+  const familySection = noteBlock("Worth knowing for your family", "pdf-family-notes", data.familyNotes);
+
+  // Session 4 Task 3 — the appointment preparation guide (A–D).
+  const ag = data.appointmentGuide;
+  const agList = (items: string[]) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
+  const appointmentSection = `<section data-testid="pdf-appointment-guide">
+      <h2>Prepare for your appointment</h2>
+      <h3>What to bring</h3>${agList(ag.whatToBring)}
+      <h3>What to tell your doctor</h3>${agList(ag.whatToTell)}
+      ${ag.questions.length > 0 ? `<h3>Your questions</h3>${agList(ag.questions)}` : ""}
+      <h3>What your doctor may check next</h3>${agList(ag.nextChecks)}
+    </section>`;
 
   // Section 3b — Lab comments (Task 9B): qualitative morphology findings, verbatim.
   // No status word, no ValueLine — nothing numeric to compare against.
@@ -336,6 +501,8 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   th, td { text-align: left; padding: 5px 6px; border-bottom: 1px solid #e7e0d6; vertical-align: top; }
   th { font-size: 9pt; text-transform: uppercase; letter-spacing: .03em; color: #5b6673; }
   td.num { white-space: nowrap; }
+  table.bands { width: auto; margin-top: 4px; }
+  table.bands td { border-bottom: none; padding: 1px 8px 1px 0; font-size: 8.5pt; color: #5b6673; }
   .note { color: #5b6673; font-size: 9pt; margin-top: 2px; }
   ol { margin: 4px 0 4px 18px; padding: 0; }
   li { margin-bottom: 3px; }
@@ -350,15 +517,24 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   </header>
 
   ${data.tumourBanner ? `<section><p class="note" data-testid="pdf-tumour-banner">${esc(data.tumourBanner)}</p></section>` : ""}
+  ${triageBlock}
   ${section0}
   ${section1}
   ${section2}
+  ${trendSection}
   ${section3}
+  ${progressSection}
+  ${factorSection}
+  ${timeSection}
+  ${familySection}
+  ${appointmentSection}
+  ${cannotDetermineSection}
   ${labCommentsSection}
   ${section4}
 
   <footer>
     <p>${esc(DISCLAIMER)}</p>
+    <p data-testid="pdf-footer-attribution">This summary was generated by ${brand.name} (readmyreport.com). It is educational and not a clinical diagnosis.</p>
     <p>The reference ranges shown come from your own lab report. Generated on ${esc(data.generatedOn)}.</p>
   </footer>
 </body>
@@ -387,6 +563,8 @@ export interface DoctorSummaryParamInput {
   bodyRole?: string;
   /** FINAL task-2 — the value exactly as printed ("<0.005", "Non-Reactive"). */
   valueDisplay?: string;
+  /** FIX-1 — verbatim printed reference text, for the named-band table. */
+  refText?: string | null;
 }
 
 /**
@@ -397,18 +575,34 @@ export interface DoctorSummaryParamInput {
  */
 export function buildDoctorSummaryData(input: {
   params: DoctorSummaryParamInput[];
-  priorParams: { canonical: string; value: number; unit: string }[];
+  priorParams: { canonical: string; value: number; unit: string; flag?: string }[];
   questionGroups: { group: string; questions: string[] }[];
   reportDate: string | null;
   uploadDate: string;
   labName: string | null;
   personName: string | null;
   patientName?: string | null;
+  /**
+   * FIX-2 ROOT CAUSE: age + sex are NOT missing from extraction — the vision
+   * extractor reads them (vision-extract.ts age/sex), the pipeline bands the age
+   * and stores age_band + sex (migration 0023), the doctor route loads them, and
+   * Meera's context block already includes "age band X, sex Y". The one place they
+   * never surfaced was the doctor PDF header. So this is a DISPLAY fix, not an
+   * extraction/storage one — and it uses the stored age BAND, not an exact age,
+   * because the product deliberately never stores exact age (frozen pii-strip). No
+   * new migration (0023 already added the columns).
+   */
+  patientAge?: string | null;
+  patientSex?: string | null;
   generatedOn: string;
+  /** Session 1 Task 7 — the previous report's date, for the trend "since" line. */
+  previousReportDate?: string | null;
   /** Part B (13.2) — true when the report contains any tumour marker. */
   hasTumourMarkers?: boolean;
   /** Task 9B — qualitative morphology comments carried to the doctor PDF. */
   labComments?: Array<{ name: string; text: string }>;
+  /** Session 4 Task 6 — the progress narrative, when 3+ reports exist. */
+  progress?: ProgressSummary;
 }): DoctorSummaryData {
   const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
   const changes: DoctorSummaryChange[] = [];
@@ -423,6 +617,43 @@ export function buildDoctorSummaryData(input: {
       direction: p.value > prior.value ? "up" : "down",
     });
   }
+
+  // Session 1 Task 7 — trend since the previous report with the Task 4
+  // classification. The previous flag is read against THIS report's range (a
+  // same-lab assumption, as the compare view makes) when the prior row did not
+  // carry its own flag. Only parameters that are flagged now, or newly back in
+  // range (resolved), are surfaced — the doctor-relevant movers.
+  const trends: DoctorSummaryTrend[] = [];
+  for (const p of input.params) {
+    const prior = priorByName.get(p.canonical);
+    if (!prior) continue;
+    const arrow: "up" | "down" | null =
+      p.value > prior.value ? "up" : p.value < prior.value ? "down" : null;
+    let previousFlag: string | null = prior.flag ?? null;
+    if (previousFlag == null && p.hasRange && p.refLow !== null && p.refHigh !== null) {
+      previousFlag =
+        prior.value < p.refLow ? "low" : prior.value > p.refHigh ? "high" : "normal";
+    }
+    const changeClass = classifyChange(p.flag, previousFlag, arrow);
+    if (changeClass === "stable") continue;
+    trends.push({
+      name: p.canonical,
+      value: p.value,
+      unit: p.unit,
+      valueDisplay: p.valueDisplay,
+      changeClass,
+    });
+  }
+
+  // FIX-9 — decide which parameters may carry a medication (factor) note in the
+  // PDF: flagged, or part of a fired "read together" combination rule.
+  const readTogether = readTogetherNames(
+    input.params.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+  );
+  const isFlaggedFlag = (f: string) =>
+    f === "low" || f === "high" || f.startsWith("borderline") || f.startsWith("critical");
+  const showFactorNote = (name: string, flag: string) =>
+    isFlaggedFlag(flag) || readTogether.has(name);
 
   // Deterministic report summary (Phase 8.1) — same builder as the results page.
   const synthParams: SynthParam[] = input.params.map((p) => ({
@@ -441,10 +672,39 @@ export function buildDoctorSummaryData(input: {
     labName: input.labName,
     personName: input.personName,
     patientName: input.patientName ?? null,
+    patientAge: input.patientAge ?? null,
+    patientSex: input.patientSex ?? null,
     generatedOn: input.generatedOn,
     tumourBanner: input.hasTumourMarkers ? TUMOUR_MARKER_BANNER : undefined,
     labComments: (input.labComments ?? []).filter((c) => c && c.name && c.text),
-    summary: buildReportSummary(synthParams),
+    trends,
+    previousReportDate: input.previousReportDate ?? null,
+    // FIX-7 — uncapped Part A: the PDF lists EVERY flagged parameter (no cards to
+    // scroll to), so there is no "another N … listed below" line.
+    summary: buildReportSummary(synthParams, { partACap: Infinity }),
+    // Session 4 Task 3 — the appointment guide, from this report's params +
+    // its already-generated patient-perspective questions.
+    appointmentGuide: buildAppointmentGuide({
+      params: input.params.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+      questions: input.questionGroups.flatMap((g) => g.questions),
+    }),
+    // Session 4 Task 4/5 — per-parameter care notes for report parameters that
+    // carry them (medication interference, time-to-change, family context).
+    // FIX-9 — medication (factor) notes belong in the PDF only for a FLAGGED
+    // parameter, or one the doctor is reading together with others. A note on a
+    // within-range value (e.g. B12 311 pg/mL, normal) is noise on a doctor sheet;
+    // it still shows on the educational parameter PAGE regardless of flag.
+    factorNotes: input.params
+      .filter((p) => showFactorNote(p.canonical, p.flag))
+      .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.medicationNote }))
+      .filter((x): x is { name: string; note: string } => !!x.note),
+    timeNotes: input.params
+      .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.timeContext }))
+      .filter((x): x is { name: string; note: string } => !!x.note),
+    familyNotes: input.params
+      .map((p) => ({ name: p.canonical, note: getParameterPageByCanonical(p.canonical)?.familyContext }))
+      .filter((x): x is { name: string; note: string } => !!x.note),
+    progress: input.progress,
     params: input.params.map((p) => ({
       name: p.canonical,
       value: p.value,
@@ -455,6 +715,7 @@ export function buildDoctorSummaryData(input: {
       flag: p.flag,
       explanation: p.explanation,
       valueDisplay: p.valueDisplay,
+      refText: p.refText ?? null,
     })),
     changes,
     questionGroups: input.questionGroups

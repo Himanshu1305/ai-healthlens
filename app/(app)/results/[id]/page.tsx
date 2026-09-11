@@ -36,6 +36,8 @@ import {
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { AppointmentGuide } from "@/components/AppointmentGuide";
+import { buildAppointmentGuide } from "@/lib/results/appointment-guide";
 import { AssistantSection } from "@/components/AssistantSection";
 import { AgentChat, type AgentReportOption } from "@/components/AgentChat";
 import { AGENT_MESSAGE_CAP } from "@/lib/ai/agent";
@@ -293,11 +295,19 @@ export default async function ResultsPage({
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
   }));
   const reportSummary = buildReportSummary(synthParams);
+  // Session 4 Task 3 — the appointment preparation guide. Deterministic, and
+  // educational (NOT Pro), so it renders outside the gated summary below.
+  const appointmentGuide = buildAppointmentGuide({
+    params: engineParams.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+    questions: singleReportQuestions.flatMap((grp) => grp.questions),
+  });
   const summaryLabels = {
     heading: t("summaryReadingHeading"),
     standOut: t("summaryStandOut"),
     readTogether: t("summaryReadTogether"),
+    reassuring: t("summaryReassuring"),
     steady: t("summarySteady"),
+    cannotTell: t("summaryCannotTell"),
   };
   // Calm, pre-translated fallbacks for the per-section error boundaries (Phase 1).
   const sectionErrorSummary = t("sectionErrorSummary");
@@ -564,12 +574,20 @@ export default async function ResultsPage({
         </div>
       )}
 
+      {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
+          free users too), so it sits OUTSIDE the Pro-gated summary above. */}
+      <div className="mt-6" data-testid="appointment-guide-slot">
+        <AppointmentGuide guide={appointmentGuide} />
+      </div>
+
       {/* SECTION 3 — Results needing attention. Every out-of-range (non-critical)
           parameter is a FULL expanded card — number line, one-liner, explanation —
           visible without any interaction. This is where visual-search efficiency
           comes from. Each card is its own error boundary. */}
       {triage.attention.length > 0 && (
-        <section data-testid="attention-section" className="mt-8">
+        // FIX-7 — id is the scroll target for Part A's "shown in the cards below"
+        // anchor; scroll-mt keeps the heading clear of the sticky header.
+        <section id="attention-section" data-testid="attention-section" className="mt-8 scroll-mt-24">
           <h2 className="mb-block font-serif text-xl font-semibold text-ink">
             {t("attentionHeading")}
           </h2>

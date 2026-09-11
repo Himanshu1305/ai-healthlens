@@ -20,6 +20,22 @@ import {
 import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { brand } from "@/lib/brand";
+import { jsonLdString } from "@/lib/seo/jsonld";
+
+// Session 2 Task 4 — MedicalOrganization schema identifies the publisher as a
+// laboratory-medicine patient-education entity (a YMYL authority signal).
+function medicalOrganizationJsonLd(): string {
+  const base = brand.deployedUrl;
+  return jsonLdString({
+    "@context": "https://schema.org",
+    "@type": "MedicalOrganization",
+    name: brand.name,
+    url: base,
+    logo: { "@type": "ImageObject", url: `${base}/og-default.png` },
+    description: "Patient education platform for blood test results",
+    medicalSpecialty: "Laboratory Medicine",
+  });
+}
 
 export default async function LandingPage() {
   const t = await getTranslations("landing");
@@ -62,6 +78,10 @@ export default async function LandingPage() {
 
   return (
     <div>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: medicalOrganizationJsonLd() }}
+      />
       {/* Hero */}
       <section className="mx-auto max-w-5xl px-4 pt-14 pb-8 sm:px-6 sm:pt-20">
         <p className="text-sm font-medium uppercase tracking-wide text-brand">

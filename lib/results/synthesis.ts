@@ -21,6 +21,40 @@ import {
   diagnosticInferenceViolations,
   predictionViolations,
 } from "@/lib/content/synthesis-safety";
+import { getPatternPage } from "@/content/patterns/data";
+
+/**
+ * Session 3 Task 7 — combination-rule id → pattern-page slug. Curated (the ids
+ * and slugs differ), so a fired Part B statement can offer a "Learn more →" link
+ * to the matching pattern page. A rule with no matching pattern is simply absent.
+ */
+const RULE_ID_TO_PATTERN_SLUG: Record<string, string> = {
+  "b12-mcv": "low-hemoglobin-high-mcv",
+  "ferritin-hb": "low-hemoglobin-low-mcv",
+  "tg-hdl": "high-ldl-high-triglycerides-low-hdl",
+  "alt-ggt": "high-alt-high-ggt",
+  "tsh-ft4": "high-tsh-normal-ft4",
+  "creatinine-egfr": "high-creatinine-low-egfr",
+  "normocytic-anaemia": "low-hemoglobin-normal-mcv",
+  "hb-mcv-ferritin-iron-deficiency": "low-hemoglobin-low-mcv",
+  "hb-mcv-macrocytic": "low-hemoglobin-high-mcv",
+  "hb-rdw-anisocytosis": "low-hemoglobin-high-rdw",
+  "wbc-neutrophils-neutrophilia": "high-wbc-high-neutrophils",
+  "tsh-ft4-overt-hypothyroid": "high-tsh-low-ft4",
+  "tsh-ft4-hyperthyroid": "low-tsh-high-ft4",
+  "tsh-antitpo-autoimmune": "high-tsh-high-anti-tpo",
+  "hba1c-tg-hdl-metabolic": "high-hba1c-high-triglycerides-low-hdl",
+  "glucose-hba1c-acute-vs-chronic": "high-fasting-glucose-normal-hba1c",
+  "alt-ast-bilirubin-hepatocellular": "high-alt-high-ast-high-bilirubin",
+  "alp-ggt-cholestatic": "high-alp-high-ggt",
+  "creatinine-normal-egfr-low": "normal-creatinine-low-egfr",
+};
+
+/** Session 3 Task 7 — the published pattern-page slug for a rule id, or undefined. */
+export function patternSlugForRule(ruleId: string): string | undefined {
+  const slug = RULE_ID_TO_PATTERN_SLUG[ruleId];
+  return slug && getPatternPage(slug) ? slug : undefined;
+}
 
 export interface SynthParam {
   canonical: string;
@@ -49,11 +83,56 @@ export interface PartBStatement {
   citation: string;
   /** Canonical names involved, in rule order. */
   params: string[];
+  /**
+   * Session 3 Task 7 — the /patterns/[slug] page for this rule, when one exists,
+   * so the summary can offer a "Learn more →" link. Absent when no pattern page
+   * matches the rule.
+   */
+  patternPageSlug?: string;
 }
 
 export interface ReportSummary {
-  /** "What stands out" — up to 4 sentences naming out-of-range values, ordered. */
+  /**
+   * Session 3 Task 4 — a calm triage signal, one of three states computed
+   * deterministically from the flags. It is a nudge toward a conversation, never
+   * a medical alert: never red, never the words "urgent"/"danger"/"serious", and
+   * never a diagnosis. `timely` (any critical flag) is amber at most.
+   */
+  triageLevel: "all-clear" | "routine" | "timely";
+  triageText: string;
+  /**
+   * Session 1 Task 1 — the aggregate opener, e.g. "29 of 32 results are within
+   * your lab's reference ranges." Gives the reader a sense of scale BEFORE Part A
+   * names a single flagged value (is this 1 of 1 problems, or 1 of 30?). Built
+   * deterministically from flaggedCount/comparableCount. Absent (undefined) when
+   * there is nothing comparable to count (no parameter carries a range).
+   */
+  opener?: string;
+  /** Session 1 Task 1 — count of flagged parameters that have a reference range. */
+  flaggedCount: number;
+  /** Session 1 Task 1 — total parameters with a range to compare against. */
+  comparableCount: number;
+  /**
+   * Session 1 Task 2 — "What is reassuring": up to 3 named parameters that are
+   * within range AND clinically meaningful to a reader (not trivial red-cell
+   * indices like RDW/MCHC/MPV). Distinct from partC, which is one general
+   * sentence. Each entry is "Your [parameter] ([value] [unit]) is within your
+   * lab's range." Empty when no comparable, meaningful within-range value exists.
+   */
+  reassuring: string[];
+  /**
+   * Session 1 Task 3 — "What this report cannot determine": the limits of what
+   * can be concluded from these values alone. Deterministic, code-assembled from
+   * the combination rules that fired (their cannotConclude field) plus a global
+   * sentence that always appears. Never invented; only existing cited content.
+   */
+  cannotDetermine: string[];
+  /** "What stands out" — up to `cap` sentences naming out-of-range values, ordered. */
   partA: string[];
+  /** FIX-7 — flagged parameters beyond the Part A cap (shown as cards below). 0 in
+   *  the PDF (uncapped) and when nothing overflowed. Drives the "shown below ↓"
+   *  anchor on the results screen. */
+  partAOverflow: number;
   /** "What is read together" — cited cross-parameter statements. */
   partB: PartBStatement[];
   /** "What is steady" — one sentence on what is within range (may be ""). */
@@ -177,25 +256,33 @@ export function orderFlaggedForSummary(params: readonly SynthParam[]): SynthPara
  * inventing nothing (2.4). Keeping one entry per parameter preserves the cap so a
  * 40-parameter report never becomes a wall of text.
  */
-export function buildSynthesisPartA(params: readonly SynthParam[]): string[] {
+export function buildSynthesisPartA(
+  params: readonly SynthParam[],
+  // FIX-7 — the cap is a display concern of the results SCREEN (the overflow
+  // parameters sit in cards below). The doctor PDF passes Infinity so it lists
+  // EVERY flagged parameter — there are no cards to scroll to in a PDF.
+  cap: number = MAX_PART_A_SENTENCES,
+): string[] {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
-  const named = ordered.slice(0, MAX_PART_A_SENTENCES);
-  const sentences = named.map((p) => {
-    // FINDING 7 — Part A no longer appends the parameter's `bodyRole` one-liner:
-    // that is verbatim the text the parameter CARD shows below, so the summary
-    // was reading the report twice. Part A is now just the anchor (name + value
-    // + where it sits); the "so what" comes from Part B (the pattern) — the thing
-    // only visible by reading the whole report, which no single card can say.
-    return `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`;
-  });
-  const remaining = ordered.length - named.length;
-  if (remaining > 0) {
-    sentences.push(
-      `Another ${remaining} ${remaining === 1 ? "value is" : "values are"} outside your lab's range, listed below.`,
-    );
-  }
-  return sentences;
+  const named = ordered.slice(0, cap);
+  // FINDING 7 — Part A no longer appends the parameter's `bodyRole` one-liner:
+  // that is verbatim the text the parameter CARD shows below, so the summary
+  // was reading the report twice. Part A is now just the anchor (name + value
+  // + where it sits); the "so what" comes from Part B (the pattern) — the thing
+  // only visible by reading the whole report, which no single card can say.
+  // FIX-7 — the "another N …" overflow line is NO LONGER appended here; it is a
+  // structured count (partAOverflow) so the screen can render it as a clickable
+  // anchor to the cards below, and the PDF (uncapped) omits it entirely.
+  return named.map((p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`);
+}
+
+/** FIX-7 — how many flagged parameters were left out of Part A by the cap. */
+export function partAOverflowCount(
+  params: readonly SynthParam[],
+  cap: number = MAX_PART_A_SENTENCES,
+): number {
+  return Math.max(0, orderFlaggedForSummary(params).length - cap);
 }
 
 /** Part B — "What is read together". Cited cross-parameter statements. */
@@ -235,9 +322,105 @@ export function buildSynthesisPartB(params: readonly SynthParam[]): PartBStateme
       text,
       citation: rule.source.body,
       params: involved.map((p) => p.canonical),
+      patternPageSlug: patternSlugForRule(rule.id),
     });
   }
   return out;
+}
+
+/**
+ * Session 1 Task 2 — parameters a reader recognises and cares about, in the order
+ * we would surface them as reassuring. Membership here IS the "clinically
+ * meaningful" gate: a within-range value is only offered as reassurance if it is
+ * on this list, so trivial indices (RDW, MCHC, MCH, MPV, MCV …) never appear.
+ * Canonical names match the content model (see lib/questions/combinations.ts).
+ */
+export const REASSURING_PRIORITY: readonly string[] = [
+  "HbA1c",
+  "Fasting Glucose",
+  "Creatinine",
+  "eGFR",
+  "TSH",
+  "Free T4 (FT4)",
+  "LDL Cholesterol",
+  "HDL Cholesterol",
+  "Total Cholesterol",
+  "Triglycerides",
+  "Hemoglobin",
+  "Ferritin",
+  "Vitamin D (25-OH)",
+  "Vitamin B12",
+  "Calcium",
+  "Uric Acid",
+  "CRP",
+  "ALT (SGPT)",
+  "AST (SGOT)",
+  "Total Bilirubin",
+  "Albumin",
+  "Platelet Count",
+  "WBC",
+  "Sodium",
+  "Potassium",
+  "GGT",
+  "ALP",
+];
+const REASSURING_INDEX = new Map(REASSURING_PRIORITY.map((n, i) => [n, i]));
+
+/** Session 1 Task 2 — how many reassuring parameters the summary names at most. */
+export const MAX_REASSURING = 3;
+
+/**
+ * Session 1 Task 2 — build the "What is reassuring" list. Deterministic: CODE
+ * picks which within-range parameters are worth naming (the clinically-meaningful
+ * set), preferring those with a cited bodyRole, capped at 3. Factual only — it
+ * states the value sits within the lab's range, never that the reader is "fine".
+ */
+export function buildSynthesisReassuring(params: readonly SynthParam[]): string[] {
+  const candidates = params.filter(
+    (p) => p.flag === "normal" && isComparable(p) && REASSURING_INDEX.has(p.canonical),
+  );
+  const ordered = candidates
+    .map((p, i) => ({ p, i }))
+    .sort((a, b) => {
+      // Prefer parameters that carry a cited one-liner (bodyRole) — a reader
+      // recognises them — then the curated priority order, then input order.
+      const br = Number(Boolean(b.p.bodyRole)) - Number(Boolean(a.p.bodyRole));
+      if (br !== 0) return br;
+      const pr =
+        (REASSURING_INDEX.get(a.p.canonical) ?? Infinity) -
+        (REASSURING_INDEX.get(b.p.canonical) ?? Infinity);
+      if (pr !== 0) return pr;
+      return a.i - b.i;
+    })
+    .map((x) => x.p);
+  return ordered
+    .slice(0, MAX_REASSURING)
+    .map((p) => `Your ${p.canonical} (${fmt(p.value, p.unit)}) is within your lab's range.`);
+}
+
+/**
+ * Session 1 Task 3 — the global limitation, always appended. Factual: it names
+ * what the summary does NOT account for (symptoms, medications, history) and
+ * hands interpretation to the doctor. Never a diagnosis, never a prediction.
+ */
+export const GLOBAL_CANNOT_DETERMINE =
+  "This summary is based on the values in your report. It does not account for your symptoms, medications, or medical history — your doctor interprets results with all of that context.";
+
+/**
+ * Session 1 Task 3 — build "What this report cannot determine" from the Part B
+ * rules that fired (their cannotConclude, in fire order) plus the global sentence
+ * that always ends the list. Deduplicated, order-preserving.
+ */
+export function buildCannotDetermine(partB: readonly PartBStatement[]): string[] {
+  const byId = new Map(COMBINATION_RULES.map((r) => [r.id, r]));
+  const out: string[] = [];
+  for (const b of partB) {
+    const rule = byId.get(b.ruleId);
+    if (rule?.cannotConclude) out.push(rule.cannotConclude);
+  }
+  out.push(GLOBAL_CANNOT_DETERMINE);
+  // Deduplicate while preserving first-appearance order.
+  return [...new Set(out)];
 }
 
 /** Part C — "What is steady". One calm sentence on within-range values. */
@@ -254,21 +437,105 @@ export function buildSynthesisPartC(params: readonly SynthParam[]): string {
 }
 
 /**
+ * A parameter is COMPARABLE when the lab printed a range to read it against
+ * (refLow or refHigh). Session 1 Task 1 counts only these in the opener — a
+ * qualitative result or a parameter with no printed range is not "N of M".
+ */
+function isComparable(p: SynthParam): boolean {
+  return p.refLow !== null || p.refHigh !== null;
+}
+
+/**
+ * Session 1 Task 1 — the deterministic aggregate opener. No model involvement;
+ * the wording is fixed and only the counts vary. Returns undefined when there is
+ * nothing comparable to count (the page then opens straight into Part A/C).
+ */
+export function buildSummaryOpener(
+  flaggedCount: number,
+  comparableCount: number,
+): string | undefined {
+  if (comparableCount === 0) return undefined;
+  if (flaggedCount === 0)
+    return `All ${comparableCount} results with a reference range are within your lab's ranges.`;
+  if (flaggedCount === 1)
+    return `1 of ${comparableCount} results is outside your lab's reference range.`;
+  return `${flaggedCount} of ${comparableCount} results are outside your lab's reference ranges.`;
+}
+
+/**
+ * Session 3 Task 4 — the calm worry-triage signal. Deterministic from flags:
+ *   timely   — any critical_high / critical_low is present
+ *   routine  — 1+ flagged (borderline/low/high) but nothing critical
+ *   all-clear — nothing flagged
+ * Borderline-only reports are `routine`, never `timely` (the spec's edge case).
+ * The wording carries no "urgent/danger/serious/alarming", no "you have", no
+ * diagnosis and no prediction — it holds the T2 line.
+ */
+export const TRIAGE_TEXT: Record<ReportSummary["triageLevel"], string> = {
+  "all-clear":
+    "All results with a reference range are within your lab's ranges. Worth keeping for your next routine check-up.",
+  routine:
+    "Some results are worth mentioning at your next routine appointment. There is no need to rush.",
+  timely:
+    "One or more results are significantly outside your lab's range. Consider contacting your doctor this week rather than waiting for your next routine appointment.",
+};
+
+export function buildTriage(params: readonly SynthParam[]): {
+  level: ReportSummary["triageLevel"];
+  text: string;
+} {
+  const hasCritical = params.some(
+    (p) => p.flag === "critical_high" || p.flag === "critical_low",
+  );
+  const anyFlagged = params.some((p) => isFlagged(p.flag));
+  const level: ReportSummary["triageLevel"] = hasCritical
+    ? "timely"
+    : anyFlagged
+      ? "routine"
+      : "all-clear";
+  return { level, text: TRIAGE_TEXT[level] };
+}
+
+/**
  * Build the whole report summary deterministically. `analysisSummary`, when a
  * model has rephrased Part A into a calmer opening, is NOT used here — this is
  * the source of truth the model is constrained to. See lib/ai for the v3 path.
  */
-export function buildReportSummary(params: readonly SynthParam[]): ReportSummary {
-  const partA = buildSynthesisPartA(params);
+export function buildReportSummary(
+  params: readonly SynthParam[],
+  // FIX-7 — the doctor PDF passes { partACap: Infinity } to list every flagged
+  // parameter; the results screen uses the default cap + the overflow anchor.
+  opts: { partACap?: number } = {},
+): ReportSummary {
+  const cap = opts.partACap ?? MAX_PART_A_SENTENCES;
+  const partA = buildSynthesisPartA(params, cap);
+  const partAOverflow = partAOverflowCount(params, cap);
   const partB = buildSynthesisPartB(params);
   const partC = buildSynthesisPartC(params);
   const orderedFlagged = orderFlaggedForSummary(params).map((p) => p.canonical);
+  // Session 1 Task 1 — aggregate counts over COMPARABLE parameters only.
+  const comparable = params.filter(isComparable);
+  const comparableCount = comparable.length;
+  const flaggedCount = comparable.filter((p) => isFlagged(p.flag)).length;
+  const opener = buildSummaryOpener(flaggedCount, comparableCount);
+  const reassuring = buildSynthesisReassuring(params);
+  const cannotDetermine = buildCannotDetermine(partB);
+  const triage = buildTriage(params);
   return {
+    triageLevel: triage.level,
+    triageText: triage.text,
+    opener,
+    flaggedCount,
+    comparableCount,
+    reassuring,
+    cannotDetermine,
     partA,
+    partAOverflow,
     partB,
     partC,
     orderedFlagged,
-    hasContent: partA.length > 0 || partB.length > 0 || partC.trim().length > 0,
+    hasContent:
+      partA.length > 0 || partB.length > 0 || partC.trim().length > 0 || reassuring.length > 0,
   };
 }
 
@@ -291,7 +558,16 @@ export function reportSummaryOpening(analysis: unknown): string | undefined {
  */
 export function summarySafetyViolations(summary: ReportSummary): string[] {
   const out: string[] = [];
-  const texts = [...summary.partA, ...summary.partB.map((b) => b.text), summary.partC];
+  const texts = [
+    ...summary.partA,
+    ...summary.partB.map((b) => b.text),
+    summary.partC,
+    // Session 1 Tasks 2 & 3 — the new summary strings are held to the same line.
+    ...summary.reassuring,
+    ...summary.cannotDetermine,
+    // Session 3 Task 4 — the triage signal is held to the same T2/T3 line.
+    summary.triageText,
+  ];
   for (const t of texts) {
     for (const v of diagnosticInferenceViolations(t)) out.push(`T2: ${v}`);
     for (const v of predictionViolations(t)) out.push(`T3: ${v}`);

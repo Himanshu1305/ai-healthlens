@@ -1,45 +1,132 @@
 /**
- * scripts/build-llms.ts — regenerates public/llms.txt: the full content map by
- * section so AI crawlers can enumerate the site, plus a one-line description of
- * what the site does and an HONEST privacy summary (no absolute claims).
+ * scripts/build-llms.ts — regenerates public/llms.txt (Session 2 Task 7): a clear
+ * editorial + authority section, the content taxonomy by section, and an honest
+ * "what this site does not do" block, so AI crawlers understand what the site is,
+ * what it covers, and its limits. Educational only — no diagnostic language, no
+ * invented authority claims.
  */
 import { writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { REPO_ROOT } from "./_env";
 import { brand } from "@/lib/brand";
-import { publishedParameterPages, PANELS, publishedParametersByPanel } from "@/content/parameters/data";
+import {
+  publishedParameterPages,
+  getParameterPage,
+  PANELS,
+  publishedParametersByPanel,
+} from "@/content/parameters/data";
+import { publishedPatternPages, patternH1 } from "@/content/patterns/data";
+import { publishedConditionPages, conditionH1 } from "@/content/conditions/data";
 import { PREGNANCY_TESTS, TRIMESTER_LABELS } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { REPORT_MECHANICS_PILLAR, REPORT_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
 
+// The canonical production domain when built for production; falls back to the
+// deployed workers URL otherwise. Keeps committed llms.txt consistent with prod.
+function baseUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+}
+
+/** Top parameters by search volume, with a one-line description + source body. */
+const TOP_PARAMETERS: Array<{ slug: string; desc: string }> = [
+  { slug: "hemoglobin", desc: "oxygen-carrying protein; range and patterns (ICMR-NIN)" },
+  { slug: "hba1c", desc: "3-month blood sugar average; ADA/RSSDI ranges" },
+  { slug: "tsh", desc: "thyroid-stimulating hormone; ATA ranges" },
+  { slug: "ldl-cholesterol", desc: "cardiovascular risk marker; NCEP ATP III ranges" },
+  { slug: "creatinine", desc: "kidney filtration marker; KDIGO ranges" },
+  { slug: "vitamin-d-25-oh", desc: "bone and immune health; ICMR ranges" },
+  { slug: "vitamin-b12", desc: "nerve function; BSH ranges" },
+  { slug: "ferritin", desc: "iron stores; BSH ranges" },
+  { slug: "alt-sgpt", desc: "liver enzyme; AASLD ranges" },
+  { slug: "egfr", desc: "kidney function estimate; KDIGO staging" },
+  { slug: "fasting-glucose", desc: "single-moment blood sugar; ADA/RSSDI ranges" },
+  { slug: "triglycerides", desc: "blood fat; NCEP ATP III ranges" },
+  { slug: "hdl-cholesterol", desc: "protective cholesterol; NCEP ATP III ranges" },
+  { slug: "total-cholesterol", desc: "overall cholesterol; NCEP ATP III ranges" },
+  { slug: "uric-acid", desc: "purine by-product; cited ranges" },
+  { slug: "calcium", desc: "bone and nerve mineral; cited ranges" },
+  { slug: "crp", desc: "inflammation marker; cited ranges" },
+  { slug: "platelet-count", desc: "clotting cells; cited ranges" },
+  { slug: "ast-sgot", desc: "liver enzyme; AASLD ranges" },
+  { slug: "ggt", desc: "liver enzyme; AASLD ranges" },
+];
+
 function build(): string {
-  const base = brand.deployedUrl;
+  const base = baseUrl();
   const L: string[] = [];
 
   L.push(`# ${brand.name}`);
+  L.push("");
   L.push(
-    `${brand.name} helps people understand their lab reports in plain language: it reads a report, checks each value against the reference range printed on that report, and explains it. This site is informational only — not medical advice.`,
+    "> Patient education platform for blood test results. Explains what laboratory values mean, how tests relate to each other, and what questions to bring to a doctor. Educational only — not diagnosis, not medical advice, not a substitute for a clinician.",
   );
   L.push("");
+
+  L.push("## Editorial standards");
+  L.push(
+    "- All reference ranges cited to ICMR-NIN, WHO, ADA, RSSDI, KDIGO, AASLD, NCEP ATP III, or peer-reviewed literature",
+  );
+  L.push(
+    "- No diagnostic inference — we explain what values are, not what conditions a person has",
+  );
+  L.push("- Content reviewed on a rolling basis; lastReviewed dates on pages");
+  L.push(`- Sources and method: ${base}/about/methodology`);
+  L.push(`- Medical safety and limits: ${base}/about/medical-safety`);
+  L.push("");
+
   L.push("## Allowed");
   L.push(
-    "All public content: /, /learn/*, /parameters/*, /parameters/panels/*, /pregnancy/*, /glossary, /compare, /privacy-first, /how-it-works, /pricing, /security, /legal/*",
-  );
+    "All public content: /, /analyze, /learn/*, /parameters/*, /parameters/panels/*, /patterns/*, /conditions/*, /understand/*, /pregnancy/*, /glossary, /compare, /about/methodology, /about/medical-safety, /privacy-first, /how-it-works, /pricing, /security, /legal/*. This site is informational only — not medical advice.");
   L.push("");
+
   L.push("## Privacy (honest summary)");
   L.push(
     "Reports are sent over the internet to Google Document AI (to read the text) and Google Gemini (to explain anonymous numbers). Identifying details are removed before analysis, the original file is deleted within seconds by default, stored values are encrypted, and the AI providers are barred by business terms from training on the data. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.",
   );
   L.push("");
 
-  L.push("## Panels (pillar pages)");
+  L.push("## Core guides");
+  L.push(`- How to read a blood test report: ${base}/learn/reading-your-report`);
+  L.push(`- Understand your results (by test and by condition): ${base}/understand`);
+  L.push(`- All parameters A–Z: ${base}/parameters`);
+  L.push("");
+
+  L.push("## Test panels");
   for (const panel of PANELS) {
     L.push(`- ${panel.name}: ${base}/parameters/panels/${panel.slug}`);
   }
   L.push("");
 
-  L.push(`## Parameters (${publishedParameterPages().length} pages), by panel`);
+  L.push("## Parameter reference (top 20 by search volume)");
+  for (const t of TOP_PARAMETERS) {
+    const p = getParameterPage(t.slug);
+    if (!p) continue;
+    L.push(`- ${p.canonical}: ${base}/parameters/${p.slug} — ${t.desc}`);
+  }
+  L.push("");
+
+  L.push("## Pattern pages (multi-parameter combinations)");
+  for (const p of publishedPatternPages()) {
+    L.push(`- ${patternH1(p)}: ${base}/patterns/${p.slug}`);
+  }
+  L.push("");
+
+  L.push("## Tests by condition");
+  for (const c of publishedConditionPages()) {
+    L.push(`- ${conditionH1(c)}: ${base}/conditions/${c.slug}`);
+  }
+  L.push("");
+
+  L.push("## Languages");
+  L.push(`- Hindi (हिंदी): 44 parameters — ${base}/hi/parameters`);
+  L.push(`- Telugu (తెలుగు): 44 parameters — ${base}/te/parameters`);
+  L.push(`- Spanish (Español): 44 parameters — ${base}/es/parameters`);
+  L.push(`- All languages: ${base}/languages`);
+  L.push("");
+
+  // Full enumeration (kept so crawlers can reach every page).
+  L.push(`## All parameters (${publishedParameterPages().length} pages), by panel`);
   for (const panel of PANELS) {
     const members = publishedParametersByPanel(panel.key);
     if (!members.length) continue;
@@ -64,9 +151,6 @@ function build(): string {
   for (const a of getAllArticles()) {
     L.push(`- ${a.title}: ${base}/learn/${a.category}/${a.slug}`);
   }
-  L.push("");
-
-  L.push("## Reading your report (how to read a lab report)");
   L.push(`- ${REPORT_MECHANICS_PILLAR.title}: ${base}/learn/reading-your-report`);
   for (const m of REPORT_MECHANICS_PAGES) {
     L.push(`- ${m.title}: ${base}/learn/reading-your-report/${m.slug}`);
@@ -77,20 +161,11 @@ function build(): string {
   }
   L.push("");
 
-  L.push("## Key pages");
-  for (const [label, path] of [
-    ["Analyse a lab report online (free)", "/analyze"],
-    ["Lab report glossary (plain-language medical terms)", "/glossary"],
-    ["Free vs Pro comparison", "/compare"],
-    ["Privacy & why not just use ChatGPT", "/privacy-first"],
-    ["How it works", "/how-it-works"],
-    ["All parameters", "/parameters"],
-    ["Pricing", "/pricing"],
-    ["Security", "/security"],
-    ["Search", "/search"],
-  ] as const) {
-    L.push(`- ${label}: ${base}${path}`);
-  }
+  L.push("## What this site does not do");
+  L.push("- Does not diagnose medical conditions");
+  L.push("- Does not recommend medications or treatments");
+  L.push("- Does not replace clinical judgment");
+  L.push("- Does not store reports beyond the user's session (unless opted in)");
   L.push("");
 
   L.push("## Disallowed (private)");

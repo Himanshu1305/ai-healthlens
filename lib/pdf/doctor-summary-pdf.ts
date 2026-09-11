@@ -17,7 +17,9 @@
  */
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
 import { brand } from "@/lib/brand";
-import { statusWord, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+import { statusWord, changeClassLabel, formatAgeBand, titleCase, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
+import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 const PAGE_W = 595.28;
 const PAGE_H = 841.89;
@@ -238,6 +240,9 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
 }
 
 function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
+  // FIX-6 — a one-sided printed range renders as "<high" / ">low", never "—-high".
+  if (p.hasRange && p.refLow === null && p.refHigh !== null) return `<${p.refHigh} ${p.unit}`.trim();
+  if (p.hasRange && p.refHigh === null && p.refLow !== null) return `>${p.refLow} ${p.unit}`.trim();
   if (!p.hasRange || p.refLow === null || p.refHigh === null) return "No range printed";
   return `${p.refLow}-${p.refHigh} ${p.unit}`.trim();
 }
@@ -269,6 +274,9 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     data.reportDate ? `Report date: ${data.reportDate}` : `Uploaded: ${data.uploadDate} (report printed no date)`,
     data.labName ? `Lab: ${data.labName}` : "",
     data.patientName ? `Patient: ${data.patientName}` : "",
+    // FIX-2 — age band + sex (stored on the report; age is a privacy-safe band).
+    data.patientAge ? `Age: ${formatAgeBand(data.patientAge)}` : "",
+    data.patientSex ? `Sex: ${titleCase(data.patientSex)}` : "",
   ]
     .filter(Boolean)
     .join("  ·  ");
@@ -287,8 +295,13 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     paragraph(ctx, data.tumourBanner, { size: 9, color: GREY, gap: 4 });
   }
 
-  // Section 0 — the reading of the report.
+  // Session 3 Task 4 — the calm triage line, at the top of the reading.
   const s = data.summary;
+  if (s.triageText) {
+    paragraph(ctx, s.triageText, { size: 9, color: GREY, gap: 4 });
+  }
+
+  // Section 0 — the reading of the report.
   if (s.hasContent) {
     heading(ctx, "Reading of your report");
     if (s.partA.length > 0) {
@@ -327,6 +340,23 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
         { statusFlag: p.flag },
       ]),
     );
+    // FIX-1 — for a flagged multi-band parameter (HbA1c, cholesterol, vitamin D),
+    // list every printed band and mark the one the patient's value falls in, so
+    // the doctor sees the full context, not just the normal-band boundary.
+    for (const p of flagged) {
+      const bands = parseDisplayBands(p.refText);
+      if (bands.length < 2) continue;
+      const active = bandIndexForValue(bands, p.value);
+      const line = bands
+        .map((b, i) => `${b.label} ${b.text}${i === active ? " (your result)" : ""}`)
+        .join("  ·  ");
+      paragraph(ctx, `${p.name} bands: ${line}`, { size: 8.5, color: GREY, gap: 2 });
+    }
+    // Session 3 Task 5 — the borderline context note, once, when any flagged
+    // value is borderline (calm, reassuring, reference-interval fact).
+    if (flagged.some((p) => isBorderline(p.flag))) {
+      paragraph(ctx, BORDERLINE_CONTEXT, { size: 8.5, color: GREY, gap: 2 });
+    }
   } else {
     paragraph(ctx, "All of your results are within your lab's reference ranges.");
   }
@@ -351,6 +381,19 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     );
   }
 
+  // Session 1 Task 7, Section 1 — trend since last report (Task 4 classification).
+  if (data.trends.length > 0) {
+    heading(ctx, "Trend since last report");
+    const since = data.previousReportDate ? ` since ${data.previousReportDate}` : "";
+    for (const t of data.trends) {
+      paragraph(
+        ctx,
+        `-  ${t.name}: ${t.valueDisplay ?? t.value} ${t.unit} — ${changeClassLabel(t.changeClass)}${since}`,
+        { indent: 6 },
+      );
+    }
+  }
+
   // Section 3 — questions.
   if (data.questionGroups.length > 0) {
     heading(ctx, "Questions to ask your doctor");
@@ -358,6 +401,53 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
       paragraph(ctx, g.title, { font: bold, size: 9.5 });
       g.questions.forEach((q, i) => paragraph(ctx, `${i + 1}.  ${q}`, { indent: 6 }));
     }
+  }
+
+  // Session 4 Task 6 — the progress narrative (3+ reports).
+  if (data.progress && data.progress.hasContent) {
+    const pr = data.progress;
+    heading(ctx, "Progress across your reports");
+    const pg = (label: string, items: { trendSentence: string }[]) => {
+      if (items.length === 0) return;
+      paragraph(ctx, label, { font: bold, size: 9.5 });
+      for (const i of items) paragraph(ctx, `-  ${i.trendSentence}`, { indent: 6 });
+    };
+    pg("What has improved", pr.improved);
+    pg("Moving in the right direction", pr.improving);
+    pg("Worth keeping an eye on", pr.needsAttention);
+    pg("Staying steady", pr.stable);
+  }
+
+  // Session 4 Task 4/5 — per-parameter care notes (factors, timing, family).
+  const careSection = (title: string, notes: Array<{ name: string; note: string }>) => {
+    if (notes.length === 0) return;
+    heading(ctx, title);
+    for (const n of notes) paragraph(ctx, `-  ${n.name}: ${n.note}`, { indent: 6 });
+  };
+  careSection("Factors that can affect these tests", data.factorNotes);
+  careSection("How quickly these typically change", data.timeNotes);
+  careSection("Worth knowing for your family", data.familyNotes);
+
+  // Session 4 Task 3 — the appointment preparation guide (A–D).
+  {
+    const ag = data.appointmentGuide;
+    heading(ctx, "Prepare for your appointment");
+    paragraph(ctx, "What to bring", { font: bold, size: 9.5 });
+    for (const b of ag.whatToBring) paragraph(ctx, `-  ${b}`, { indent: 6 });
+    paragraph(ctx, "What to tell your doctor", { font: bold, size: 9.5 });
+    for (const b of ag.whatToTell) paragraph(ctx, `-  ${b}`, { indent: 6 });
+    if (ag.questions.length > 0) {
+      paragraph(ctx, "Your questions", { font: bold, size: 9.5 });
+      ag.questions.forEach((q, i) => paragraph(ctx, `${i + 1}.  ${q}`, { indent: 6 }));
+    }
+    paragraph(ctx, "What your doctor may check next", { font: bold, size: 9.5 });
+    for (const b of ag.nextChecks) paragraph(ctx, `-  ${b}`, { indent: 6 });
+  }
+
+  // Session 1 Task 7, Section 3 — what this report cannot determine (Task 3).
+  if (s.cannotDetermine.length > 0) {
+    heading(ctx, "What this report cannot determine");
+    for (const c of s.cannotDetermine) paragraph(ctx, `-  ${c}`, { indent: 6 });
   }
 
   // Section 3b — Lab comments (Task 9B): qualitative morphology findings, verbatim.
@@ -407,6 +497,12 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   // Brand tagline (from lib/brand — single source), then the disclaimer, which
   // stays exactly as it was (6.3). The tagline is one compact line.
   paragraph(ctx, brand.tagline, { size: 8, font: bold, color: BRAND, gap: 2 });
+  // Session 1 Task 7 — the required attribution line (readmyreport.com).
+  paragraph(
+    ctx,
+    `This summary was generated by ${brand.name} (readmyreport.com). It is educational and not a clinical diagnosis.`,
+    { size: 7.5, color: GREY },
+  );
   paragraph(ctx, DISCLAIMER, { size: 7.5, color: GREY });
   paragraph(ctx, `The reference ranges shown come from your own lab report. Generated on ${data.generatedOn}.`, {
     size: 7.5,

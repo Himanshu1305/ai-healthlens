@@ -2,7 +2,11 @@
 
 import { useMemo, useState, type CSSProperties } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import type { IndexItem } from "@/content/i18n/index-meta";
+import { LANG_NAMES } from "@/content/i18n/hub";
+import { LANG_CODES } from "@/content/i18n/config";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 
 /**
  * LangParameterIndex — the /[lang]/parameters index body (LANG_INDEX Task 1).
@@ -34,6 +38,17 @@ export function LangParameterIndex({
   /** FINAL task-4 — repoints --font-serif/--font-sans to the Noto family. */
   fontStyle?: CSSProperties;
 }) {
+  const router = useRouter();
+  const { setLang } = useLanguagePreference();
+  // Session 4 Task 2.3 — every language offered by the picker: English, Hindi,
+  // then the native staging languages. Selecting one remembers the choice and
+  // navigates to that language's index (English → /parameters).
+  const pickerLangs = ["en", "hi", ...LANG_CODES];
+  const chooseLanguage = (code: string) => {
+    setLang(code);
+    router.push(code === "en" ? "/parameters" : `/${code}/parameters`);
+  };
+
   const [query, setQuery] = useState("");
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -110,6 +125,28 @@ export function LangParameterIndex({
           ))}
         </ul>
       )}
+
+      {/* Session 4 Task 2.3 — change-language picker. Keyboard-accessible native
+          <details>; each option remembers the choice and navigates. */}
+      <details data-testid="lang-picker" className="rounded-xl border border-hairline bg-surface p-4">
+        <summary className="mb-3 cursor-pointer text-sm font-medium text-brand">Change language</summary>
+        <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {pickerLangs.map((code) => (
+            <li key={code}>
+              <button
+                type="button"
+                onClick={() => chooseLanguage(code)}
+                data-testid="lang-picker-option"
+                data-lang={code}
+                className="w-full rounded-md border border-hairline px-3 py-2 text-left text-sm text-ink hover:border-brand/40"
+              >
+                <span lang={code} className="font-medium">{LANG_NAMES[code]?.native ?? code}</span>
+                <span className="block text-xs text-muted">{LANG_NAMES[code]?.english ?? code}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </details>
 
       <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <Link href="/languages" className="text-brand hover:underline" data-testid="lang-index-back-languages">

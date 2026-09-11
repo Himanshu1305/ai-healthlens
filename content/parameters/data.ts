@@ -21,8 +21,13 @@ import type { QuestionGroup } from "@/lib/types";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
 import { RANGE_CONTEXT } from "@/content/parameters/range-context";
+import { CANNOT_TELL_YOU } from "@/content/parameters/cannot-tell-you";
+import { LIFESTYLE_NOTES } from "@/content/parameters/lifestyle-notes";
+import { MEDICATION_NOTES } from "@/content/parameters/medication-notes";
+import { TIME_CONTEXT, FAMILY_CONTEXT } from "@/content/parameters/time-family-context";
 import { filterPublished } from "@/lib/publish";
 import { VALUE_BANDS, SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
+import { diagnosticInferenceViolations } from "@/lib/content/synthesis-safety";
 
 import cbc from "./facts/cbc.json";
 import lipidIron from "./facts/lipid-iron.json";
@@ -103,6 +108,74 @@ function buildMeta(f: ParameterFact, sit?: { bodies: string[] }): string {
     );
   }
   return out;
+}
+
+/**
+ * Session 2 Task 1 — strip a trailing source parenthetical "(ICMR-NIN 2020)" from
+ * a range string so the answer block can carry ONE clean inline citation marker.
+ */
+function stripRangeSource(range: string): string {
+  // The citation is appended separately, so drop any trailing "(…source…)".
+  return range.replace(/\s*\([^)]*\)\s*$/, "").trim();
+}
+
+/** Session 2 Task 1 — the lay term as a short noun phrase (no "test"/sample words),
+ * used as the object of "reports your … result" so it never copies the prose of
+ * inPlainWords/whatItIs. */
+function measuresTerm(f: ParameterFact): string {
+  const core = f.layTerm
+    .replace(/\b(blood|urine|serum)\b/gi, "")
+    .replace(/\btests?\b/gi, "")
+    .replace(/\bcount\b/gi, "count")
+    .replace(/\s+/g, " ")
+    .trim();
+  return core.length > 0 ? core : f.canonical;
+}
+
+/**
+ * Session 2 Task 1 — the range sentence. A clean numeric range is embedded
+ * verbatim with its source; but a banded/diagnostic range (which carries band
+ * prose like "consistent with diabetes" and runs long) would both blow the word
+ * budget and cross the T2 line, so for those the block states that the cited
+ * ranges apply without embedding the raw banded text. Never invents a figure.
+ */
+function rangeClause(f: ParameterFact, citation: string, primaryBody: string): string {
+  const raw = stripRangeSource(f.hasIndiaRange ? f.rangeIndia : f.rangeGlobal);
+  const tooLongOrBanded =
+    raw.split(/\s+/).length > 14 || diagnosticInferenceViolations(raw).length > 0;
+  if (f.hasIndiaRange) {
+    return tooLongOrBanded
+      ? `In most Indian laboratories, reference values for ${f.canonical} are defined by ${primaryBody} ${citation}, and the range printed on your own report applies to your result.`
+      : `In most Indian laboratories, the adult reference range for ${f.canonical} is ${raw} ${citation}.`;
+  }
+  return tooLongOrBanded
+    ? `No India-specific interval is published for ${f.canonical}; reference values are defined by ${primaryBody} ${citation}, so your lab's printed range is the best comparison.`
+    : `No India-specific interval is published for ${f.canonical}; a commonly used adult range is ${raw} ${citation}.`;
+}
+
+/**
+ * Session 2 Task 1 — the deterministic answer-first block (60–90 words). Answers
+ * "what is it + what is the range + what does outside-range prompt" immediately,
+ * with the range's source inline. No model, no invented numbers, no diagnosis.
+ */
+function buildAnswerBlock(f: ParameterFact, citation: string, primaryBody: string): string {
+  const aka = (f.aka ?? []).filter((a) => a && a.trim() && a !== f.canonical).slice(0, 2);
+  const akaClause = aka.length ? ` (also written as ${aka.join(", ")})` : "";
+  const sampleLower = f.sampleType === "urine" ? "urine" : "blood";
+  const s1 = `${f.canonical}${akaClause} is a ${sampleLower} test that reports your ${measuresTerm(f)} result.`;
+
+  const s2 = rangeClause(f, citation, primaryBody);
+
+  const dir = DIRECTION_OVERRIDES[f.canonical]?.direction;
+  let s3: string;
+  if (dir === "higher_is_better")
+    s3 = `For ${f.canonical}, a higher result is generally considered better; your doctor interprets any value with your symptoms, history and related tests.`;
+  else if (dir === "lower_is_better")
+    s3 = `For ${f.canonical}, a lower result is generally considered better; your doctor interprets any value with your symptoms, history and related tests.`;
+  else
+    s3 = `A value outside this range is interpreted by your doctor together with your symptoms, history and related tests.`;
+
+  return `${s1} ${s2} ${s3}`.replace(/\s+/g, " ").trim();
 }
 
 function relatedInPanel(f: ParameterFact, all: ParameterFact[]): string[] {
@@ -338,6 +411,8 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     inPlainWords: f.inPlainWords ?? "",
     openingNote: f.openingNote && f.openingNote.trim() ? f.openingNote : undefined,
     answerLede: (f.answerLede ?? ANSWER_LEDES[f.canonical] ?? "").trim(),
+    // Session 2 Task 1 — the answer-first block, assembled from cited data above.
+    answerBlock: buildAnswerBlock(f, citation, primary.body),
     whatItIs: f.whatItIs,
     whyItMatters: f.whyTested,
     whyTested: f.whyTested,
@@ -386,10 +461,38 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     // verifier enforces C1 (cannotTellYou first + cited), C2 (benign before
     // serious, each cited), C4 banner and the no-band honesty.
     isTumourMarker: f.isTumourMarker === true ? true : undefined,
-    cannotTellYou: f.cannotTellYou && f.cannotTellYou.trim() ? f.cannotTellYou.trim() : undefined,
+    // Session 1 Task 5 — a per-fact cannotTellYou still wins (tumour markers);
+    // otherwise the central map supplies it for the top clinical parameters so
+    // regular pages/cards can surface "what this test alone cannot tell you".
+    cannotTellYou:
+      f.cannotTellYou && f.cannotTellYou.trim()
+        ? f.cannotTellYou.trim()
+        : CANNOT_TELL_YOU[f.canonical]?.trim() || undefined,
     benignCauses: f.benignCauses && f.benignCauses.length ? f.benignCauses : undefined,
     seriousCauses: f.seriousCauses && f.seriousCauses.length ? f.seriousCauses : undefined,
     trendNote: f.trendNote && f.trendNote.trim() ? f.trendNote.trim() : undefined,
+    // Session 3 Task 6 — a per-fact lifestyleNote still wins; otherwise the central
+    // map supplies it for the parameters with strong, named lifestyle evidence.
+    lifestyleNote:
+      f.lifestyleNote && f.lifestyleNote.trim()
+        ? f.lifestyleNote.trim()
+        : LIFESTYLE_NOTES[f.canonical]?.note,
+    lifestyleSource:
+      f.lifestyleSource ?? (f.lifestyleNote ? undefined : LIFESTYLE_NOTES[f.canonical]?.source),
+    // Session 4 Task 4 — medication/supplement interference (central map wins-back
+    // like the others; a per-fact note still overrides).
+    medicationNote:
+      f.medicationNote && f.medicationNote.trim() ? f.medicationNote.trim() : MEDICATION_NOTES[f.canonical]?.note,
+    medicationSource:
+      f.medicationSource ?? (f.medicationNote ? undefined : MEDICATION_NOTES[f.canonical]?.source),
+    // Session 4 Task 5 — time-to-change + family-context notes (central maps).
+    timeContext: f.timeContext && f.timeContext.trim() ? f.timeContext.trim() : TIME_CONTEXT[f.canonical]?.note,
+    timeContextSource:
+      f.timeContextSource ?? (f.timeContext ? undefined : TIME_CONTEXT[f.canonical]?.source),
+    familyContext:
+      f.familyContext && f.familyContext.trim() ? f.familyContext.trim() : FAMILY_CONTEXT[f.canonical]?.note,
+    familyContextSource:
+      f.familyContextSource ?? (f.familyContext ? undefined : FAMILY_CONTEXT[f.canonical]?.source),
   };
 }
 

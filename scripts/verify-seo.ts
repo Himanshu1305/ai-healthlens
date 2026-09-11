@@ -51,6 +51,18 @@ import {
 } from "@/content/understand/data";
 import { getParameterPage } from "@/content/parameters/data";
 import {
+  publishedPatternPages,
+  patternH1,
+  patternTitle,
+  patternMeta,
+} from "@/content/patterns/data";
+import {
+  publishedConditionPages,
+  conditionH1,
+  conditionTitle,
+  conditionMeta,
+} from "@/content/conditions/data";
+import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
@@ -568,6 +580,72 @@ function pages(): SeoPage[] {
         primaryKeyword: c.primaryKeyword,
       });
     }
+  }
+
+  // Session 2 Task 2 — /patterns cluster (MedicalWebPage; full checks).
+  for (const p of publishedPatternPages()) {
+    const url = `${BASE}/patterns/${p.slug}`;
+    const h1 = patternH1(p);
+    const meta = patternMeta(p);
+    const internalLinks =
+      p.params.length + 1 /* panel */ + (p.relatedConditionSlug ? 1 : 0);
+    out.push({
+      url,
+      kind: "pattern",
+      h1,
+      titleTag: patternTitle(p),
+      meta,
+      faqQuestions: p.faqs.map((f) => f.q),
+      sectionHeadings: ["What does a doctor look at together?"],
+      citations: [p.source.body, p.nextTestsSource.body],
+      internalLinks,
+      lastReviewed: p.lastReviewed,
+      jsonld: [
+        medicalWebPage({ name: patternTitle(p), description: meta, url, aboutName: p.patternName, lastReviewed: p.lastReviewed }),
+        faqPage(p.faqs),
+        bc([
+          { name: "Home", url: `${BASE}/` },
+          { name: "Patterns", url: `${BASE}/patterns` },
+          { name: patternTitle(p), url },
+        ]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: true,
+      primaryKeyword: p.primaryKeyword,
+    });
+  }
+
+  // Session 2 Task 3 — /conditions cluster (MedicalWebPage; full checks).
+  for (const p of publishedConditionPages()) {
+    const url = `${BASE}/conditions/${p.slug}`;
+    const h1 = conditionH1(p);
+    const meta = conditionMeta(p);
+    const internalLinks = p.tests.length + p.relatedPatternSlugs.length + 1 /* understand */;
+    out.push({
+      url,
+      kind: "condition",
+      h1,
+      titleTag: conditionTitle(p),
+      meta,
+      faqQuestions: p.faqs.map((f) => f.q),
+      citations: [p.citationBody],
+      internalLinks,
+      lastReviewed: p.lastReviewed,
+      jsonld: [
+        medicalWebPage({ name: conditionTitle(p), description: meta, url, aboutName: p.label, aboutType: "MedicalCondition", lastReviewed: p.lastReviewed }),
+        faqPage(p.faqs),
+        bc([
+          { name: "Home", url: `${BASE}/` },
+          { name: "Conditions", url: `${BASE}/conditions` },
+          { name: conditionTitle(p), url },
+        ]),
+      ],
+      requireCitation: true,
+      requireLastReviewed: true,
+      requireMedicalWebPage: true,
+      primaryKeyword: p.primaryKeyword,
+    });
   }
 
   // (The /foods index is a hub-list page — reachable via the "/foods" section root

@@ -99,6 +99,10 @@ export async function loadAgentContext(
         r.value_operator === "lessThan" ? "<" : r.value_operator === "greaterThan" ? ">" : "";
       const vt = ((r.value_text as string | null) ?? "").trim();
       const displayValue = vt || (op && value !== null ? `${op}${value}` : null);
+      // FIX-12 — a parameter is "flagged" for care-context purposes when its flag
+      // is anything other than normal / unparsed (low/high/critical/borderline).
+      const flag = (r.flag as string) ?? "unparsed";
+      const agentFlagged = flag !== "normal" && flag !== "unparsed" && flag !== "";
       parameters.push({
         name,
         value: value ?? 0,
@@ -111,6 +115,12 @@ export async function loadAgentContext(
         oneLiner: page?.inPlainWords ?? "",
         slug: page?.slug ?? null,
         foodHub: foodHubFor(page?.slug ?? null),
+        // FIX-12 — cited care context, only for FLAGGED params (the ones a reader
+        // asks about), so Meera answers family/time/supplement questions from the
+        // curated note. Within-range params omit them to keep the prompt focused.
+        familyContext: agentFlagged ? page?.familyContext ?? null : null,
+        timeContext: agentFlagged ? page?.timeContext ?? null : null,
+        medicationNote: agentFlagged ? page?.medicationNote ?? null : null,
       });
     }
 
