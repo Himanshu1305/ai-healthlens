@@ -4557,3 +4557,24 @@ Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
   the deprecated Node 20 runtime and are force-run on Node 24.
 - `gh` CLI is now installed + authenticated locally (Himanshu1305), so future
   merges/deploy watches can run from the agent.
+
+## GITHUB ACTIONS NODE 24 BUMP (2026-09-11 — on develop, PR #2 open, not merged)
+
+- **Why:** GitHub is deprecating the Node 20 *action runtime*. `actions/checkout@v4`
+  and `actions/setup-node@v4` declare `using: node20`, so every run carried the
+  "Node.js 20 is deprecated" annotation (first noted on deploy run 34572093070).
+- **Change (commit `59ecb20`):** `actions/checkout@v4 → @v5` and
+  `actions/setup-node@v4 → @v5` in all four workflows — `ci.yml`, `deploy.yml`,
+  `content-cron.yml`, `content-generate.yml`. Both v5 tags declare
+  `using: node24` (verified from their `action.yml`).
+- **App runtime unchanged:** `node-version: 22` is untouched in every workflow —
+  this bumps the runtime the *actions themselves* execute on, not the Node the app
+  builds/tests with.
+- **CI:** PR #2 (https://github.com/Himanshu1305/ai-healthlens/pull/2) `verify`
+  green on both checks; no Node 20 annotation on either job. Left for the founder
+  to review + merge (the merge triggers Deploy to Cloudflare, the first deploy on
+  checkout@v5/setup-node@v5).
+- **Not changed (founder to decide):** `peter-evans/create-pull-request@v6` in
+  `content-cron.yml` also declares `using: node20` (latest is v8.1.1). Newer majors
+  also exist for the bumped actions (`checkout` v7.0.1, `setup-node` v7.0.0); v5 was
+  chosen as the minimal Node 24 bump.
