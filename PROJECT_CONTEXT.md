@@ -4539,3 +4539,49 @@ files untouched.
 
 Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
 `cleanup-invoice-backfill`, `cleanup-deletion`.
+
+## PRODUCTION MERGE (2026-09-11 — develop → main, auto-deploy verified)
+
+- **develop merged into main** on 2026-09-11 via PR #1
+  (https://github.com/Himanshu1305/ai-healthlens/pull/1), merge commit `b76d7a5`
+  (`--merge`, develop kept). main had 0 unique commits; 66 develop commits landed.
+  PR CI (`verify`) green before merge. Resolves FINAL SPRINT Task 5 (deferred merge).
+- **Cloudflare API token rotated** by the founder — fixes deploy error 10000 (the
+  old `CF_API_TOKEN` lacked the correct Account Resources scope). Resolves manual
+  task 9.1.
+- **Deploy to Cloudflare workflow succeeded** on the push to main: run
+  https://github.com/Himanshu1305/ai-healthlens/actions/runs/34572093070 (4m05s),
+  Worker `aihealthlens` Version `2105981f-4a43-4378-83d8-24319bc84612`. First green
+  auto-deploy with the rotated token.
+- Annotation (non-blocking): `actions/checkout@v4` + `actions/setup-node@v4` target
+  the deprecated Node 20 runtime and are force-run on Node 24.
+- `gh` CLI is now installed + authenticated locally (Himanshu1305), so future
+  merges/deploy watches can run from the agent.
+
+## GITHUB ACTIONS NODE 24 BUMP (2026-09-11 — on develop, PR #2 open, not merged)
+
+- **Why:** GitHub is deprecating the Node 20 *action runtime*. `actions/checkout@v4`
+  and `actions/setup-node@v4` declare `using: node20`, so every run carried the
+  "Node.js 20 is deprecated" annotation (first noted on deploy run 34572093070).
+- **Change (commit `59ecb20`):** `actions/checkout@v4 → @v5` and
+  `actions/setup-node@v4 → @v5` in all four workflows — `ci.yml`, `deploy.yml`,
+  `content-cron.yml`, `content-generate.yml`. Both v5 tags declare
+  `using: node24` (verified from their `action.yml`).
+- **App runtime unchanged:** `node-version: 22` is untouched in every workflow —
+  this bumps the runtime the *actions themselves* execute on, not the Node the app
+  builds/tests with.
+- **CI:** PR #2 (https://github.com/Himanshu1305/ai-healthlens/pull/2) `verify`
+  green on both checks; no Node 20 annotation on either job. Left for the founder
+  to review + merge (the merge triggers Deploy to Cloudflare, the first deploy on
+  checkout@v5/setup-node@v5).
+- **`peter-evans/create-pull-request@v6 → @v8`** in `content-cron.yml` (commit
+  `70d0383`): v6 declared `using: node20`, v8 declares `using: node24`. Checked the
+  v6→v8.1.1 changelog first — the breaking changes (`git-token` → `branch-token`,
+  `pull-request-operation` output returning `none`, `PULL_REQUEST_NUMBER` env var
+  removed, self-hosted runner ≥ v2.327.1) touch nothing we use; our inputs
+  (`title`, `body-path`, `branch`, `base`, `add-paths`, `commit-message`,
+  `delete-branch`) are unchanged in name and default. PR #2 `verify` green after the
+  bump. Caveat: CI does not execute `content-cron.yml` (schedule/dispatch only), so
+  v8's first real exercise is the next scheduled run or a manual dispatch.
+- Newer majors also exist for the bumped actions (`checkout` v7.0.1, `setup-node`
+  v7.0.0); v5 was chosen as the minimal Node 24 bump.
