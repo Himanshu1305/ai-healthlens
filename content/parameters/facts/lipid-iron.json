@@ -316,7 +316,11 @@
     "panel": "lipid",
     "unit": "ratio",
     "sampleType": "blood",
-    "aka": ["LDL/HDL Ratio", "LDL:HDL", "Bad-to-good cholesterol ratio"],
+    "aka": [
+      "LDL/HDL Ratio",
+      "LDL:HDL",
+      "Bad-to-good cholesterol ratio"
+    ],
     "layTerm": "LDL-to-HDL ratio",
     "answerLede": "Your LDL : HDL Ratio is worked out, not measured — software divides one cholesterol result by the other, so it shifts when either does.",
     "inPlainWords": "This compares your harmful LDL against your protective HDL as a single balance figure.",
@@ -333,9 +337,20 @@
     "extraSources": [],
     "highMeans": "A higher ratio means the balance leans towards the harmful side. It is generally viewed as less favourable and is worth discussing with your doctor.",
     "lowMeans": "A lower ratio means the balance leans towards the protective side, which is generally viewed more favourably.",
-    "factors": ["Diet quality and fat type", "Physical activity level", "Body composition", "Smoking status", "Whether the sample was fasting"],
+    "factors": [
+      "Diet quality and fat type",
+      "Physical activity level",
+      "Body composition",
+      "Smoking status",
+      "Whether the sample was fasting"
+    ],
     "indiaContext": "",
-    "relatedParameterCanonicals": ["TC/HDL Ratio", "LDL Cholesterol", "HDL Cholesterol", "Non-HDL Cholesterol"],
+    "relatedParameterCanonicals": [
+      "TC/HDL Ratio",
+      "LDL Cholesterol",
+      "HDL Cholesterol",
+      "Non-HDL Cholesterol"
+    ],
     "purpose": "A single cholesterol number can hide whether the good kind is keeping pace. This ratio captures that balance in one figure [Lipid Association of India, 2024]. Because it is calculated, it shifts whenever either input shifts."
   },
   {
@@ -574,7 +589,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Ferritin",
+      "TIBC",
+      "Transferrin Saturation"
+    ],
+    "cannotTellYou": "This is read as part of the iron-studies pattern, not alone — serum iron, TIBC, transferrin saturation and ferritin are interpreted together [BSH, 2013]."
   },
   {
     "canonical": "Ferritin",
@@ -670,6 +691,11 @@
           "year": "2010"
         }
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Serum Iron",
+      "TIBC",
+      "Transferrin Saturation"
     ]
   },
   {
@@ -722,7 +748,13 @@
         "url": "https://b-s-h.org.uk/guidelines/"
       },
       "difference": "TIBC measures your blood's total capacity to carry iron. Transferrin is the actual carrier protein behind that capacity. The two track each other closely and mean much the same thing [British Journal of Haematology, 2021]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Ferritin",
+      "Serum Iron",
+      "Transferrin Saturation"
+    ],
+    "cannotTellYou": "This is read as part of the iron-studies pattern, not alone — a single value is interpreted alongside serum iron, transferrin saturation and ferritin [BSH, 2013]."
   },
   {
     "canonical": "UIBC",
@@ -802,7 +834,13 @@
     ],
     "indiaContext": "",
     "purpose": "This percentage tells you how many of your iron carriers are actually loaded versus riding empty. A low share means little iron is reaching hungry tissues. A very high one can warn the body is holding too much [WHO, 2007].",
-    "analogy": "Transferrin saturation is like checking how many seats on the iron bus are taken versus empty."
+    "analogy": "Transferrin saturation is like checking how many seats on the iron bus are taken versus empty.",
+    "relatedParameterCanonicals": [
+      "Ferritin",
+      "Serum Iron",
+      "TIBC"
+    ],
+    "cannotTellYou": "Transferrin saturation is CALCULATED from serum iron and TIBC, so if either input moves, the ratio moves too; it is read as part of the whole iron-studies pattern, not alone [BSH, 2013]."
   },
   {
     "canonical": "Transferrin",

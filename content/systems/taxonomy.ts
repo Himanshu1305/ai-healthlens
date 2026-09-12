@@ -115,6 +115,12 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   "Absolute Monocyte Count": ["inflammation-immunity"],
   "Absolute Eosinophil Count": ["inflammation-immunity"],
   "Absolute Basophil Count": ["inflammation-immunity"],
+  // NIGHT23 Task 11 — iron panel cross-lists to vitamins-minerals.
+  "Serum Iron": ["vitamins-minerals"],
+  TIBC: ["vitamins-minerals"],
+  "Transferrin Saturation": ["vitamins-minerals"],
+  // NIGHT23 Task 12 — Folate primary vitamins-minerals (panel default), cross to blood.
+  Folate: ["blood-haemoglobin"],
   "Parathyroid Hormone (PTH)": ["bone-calcium"],
   "Beta-hCG": ["cancer-markers"],
   Thyroglobulin: ["thyroid"],
