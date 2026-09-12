@@ -284,6 +284,19 @@ export interface ComparedWith {
 export interface ParameterPageContent {
   canonical: string;
   slug: string;
+  /**
+   * NIGHT1 Task 5 — when true, the page (and all 9 language variants) is served
+   * with robots noindex and excluded from the sitemap, while REMAINING in the
+   * taxonomy (llms.txt) and fully navigable/followed. A per-page review switch for
+   * freshly-added content before its human review pass. Ships unset (indexed) on
+   * every page; default/absent = indexed.
+   */
+  reviewPending?: boolean;
+  /** NIGHT1B task-9 — body-system taxonomy (many-to-many). Exactly one primary
+   *  (breadcrumb + canonical grouping); zero or more secondaries (cross-listing).
+   *  Attached in generate() from content/systems/taxonomy.ts. */
+  primarySystem: string;
+  secondarySystems: string[];
   group: string; // display group (from panel)
   panel: PanelKey;
   panels: PanelKey[]; // primary + extra

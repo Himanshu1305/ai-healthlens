@@ -30,6 +30,9 @@ export interface VisionRow {
   /** RANGES Phase 3B — the verbatim transcribed range text, so a banded range
    *  parses AND stores its bands identically to the PDF path. */
   printedRangeText?: string | null;
+  /** NIGHT1B task-3 — the assay method printed for this row (HPLC, CMIA, …), or
+   *  null. Captured verbatim; never inferred. */
+  method?: string | null;
   unreadable: boolean; // set when the value cannot be read confidently
 }
 
@@ -71,7 +74,7 @@ export const VISION_SYSTEM_PROMPT = `You are a precise OCR transcriber for a pri
 Return ONLY a JSON object of this exact shape:
 {
   "rows": [
-    { "name": string, "value": string, "unit": string|null, "reference_range": string|null, "unreadable": boolean }
+    { "name": string, "value": string, "unit": string|null, "reference_range": string|null, "method": string|null, "unreadable": boolean }
   ],
   "report_date": string|null,
   "lab_name": string|null,
@@ -90,6 +93,7 @@ Rules:
 - "patient_name" is the person the report is for, or null if not printed.
 - "age" is the patient's printed age exactly as printed (e.g. "46 years", "46 Y"), or null if not printed.
 - "sex" is the patient's printed sex/gender exactly as printed (e.g. "Male", "M", "Female"), or null if not printed.
+- "method" is the assay/method printed for that row EXACTLY as printed (e.g. "HPLC", "CMIA", "Enzymatic", "GOD-POD", "Calculated"), or null if none is printed for that row. NEVER infer or guess a method; if it is not printed, use null.
 - NEVER say whether a value is high, low, normal or abnormal. NEVER add commentary, analysis, notes or interpretation of any kind. Output the JSON object and nothing else.`;
 
 /** Verdict / interpretation language that must never appear in a transcription. */
@@ -101,6 +105,7 @@ interface RawRow {
   value?: unknown;
   unit?: unknown;
   reference_range?: unknown;
+  method?: unknown;
   unreadable?: unknown;
 }
 
@@ -187,6 +192,8 @@ export function parseVisionResponse(text: string): VisionParseResult {
       printedRangeLow: range.low ?? null,
       printedRangeHigh: range.high ?? null,
       printedRangeText: (rangeStr ?? "").trim() || null,
+      // NIGHT1B task-3 — the printed method verbatim, or null. Never inferred.
+      method: (asStringOrNull(r.method) ?? "").trim() || null,
       unreadable,
     });
   }

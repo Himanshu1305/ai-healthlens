@@ -176,6 +176,7 @@ export async function GET(
     flag: p.flag,
     valueDisplay: p.displayValue,
     refText: p.refText,
+    method: p.method,
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,
@@ -200,6 +201,9 @@ export async function GET(
   // the user's report series (same source as the annual review), computed
   // deterministically; undefined below 3 reports.
   let progress: Awaited<ReturnType<typeof buildProgress>> | undefined;
+  // NIGHT1B task-12 — prior readings (most-recent-first, current report excluded)
+  // per canonical, each carrying the range as printed THEN, for the PDF table.
+  const priorReadings = new Map<string, { value: number; refLow: number | null; refHigh: number | null }[]>();
   try {
     const eng = await loadEngagementData(supabase, user.id);
     const series = new Map<string, ProgressReading[]>();
@@ -207,6 +211,12 @@ export async function GET(
       series.set(
         canonical,
         readings.map((r) => ({ value: r.value, refLow: r.refLow, refHigh: r.refHigh, dateISO: r.dateISO })),
+      );
+      // Sort newest-first, drop the current report's own reading (index 0), keep 3.
+      const sorted = [...readings].sort((a, b) => (a.dateISO < b.dateISO ? 1 : -1));
+      priorReadings.set(
+        canonical,
+        sorted.slice(1, 4).map((r) => ({ value: r.value, refLow: r.refLow, refHigh: r.refHigh })),
       );
     }
     progress = buildProgress(series, eng.reports.length);
@@ -219,6 +229,7 @@ export async function GET(
     priorParams: priorReports[0]?.params ?? [],
     previousReportDate,
     progress,
+    priorReadings,
     questionGroups,
     reportDate: report.report_date ?? null,
     uploadDate: (report.created_at as string).slice(0, 10),

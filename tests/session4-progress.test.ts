@@ -46,15 +46,12 @@ describe("Task 6 — progress tracker", () => {
     expect(good.trendSentence).toMatch(/remained within your lab's reference range/);
   });
 
-  it("gated: fewer than 3 reports → no content; 3+ → content", () => {
+  it("gated: fewer than 2 reports → no content; 2+ → content (NIGHT1B Task 12)", () => {
     const series = new Map<string, ProgressReading[]>([
       ["Ferritin", [R(8, "2026-01-01", 30, 300), R(45, "2026-08-01", 30, 300)]],
     ]);
-    expect(buildProgress(series, 2).hasContent).toBe(false);
-    const series3 = new Map<string, ProgressReading[]>([
-      ["Ferritin", [R(8, "2026-01-01", 30, 300), R(20, "2026-04-01", 30, 300), R(45, "2026-08-01", 30, 300)]],
-    ]);
-    const s = buildProgress(series3, 3);
+    expect(buildProgress(series, 1).hasContent).toBe(false); // 1 report → nothing to trend
+    const s = buildProgress(series, 2); // 2 reports → content now
     expect(s.hasContent).toBe(true);
     expect(s.improved.map((p) => p.canonical)).toContain("Ferritin");
   });
@@ -79,7 +76,9 @@ describe("Task 6 — progress tracker", () => {
 
   it("the annual review renders progress ABOVE the changes table, and never red on attention", () => {
     const page = readFileSync(join(root, "app/(app)/annual-review/page.tsx"), "utf8");
-    expect(page.indexOf("ProgressSection")).toBeGreaterThan(-1);
+    // NIGHT1B Task 12 — the section is now rendered via ProgressWithRange (the
+    // time-range wrapper), which renders ProgressSection internally.
+    expect(page.indexOf("ProgressWithRange")).toBeGreaterThan(-1);
     expect(page.indexOf("progress.hasContent")).toBeLessThan(page.indexOf('data-testid="annual-changed"'));
     const comp = readFileSync(join(root, "components/ProgressSection.tsx"), "utf8");
     expect(comp).not.toMatch(/status-critical|text-red|bg-red/);

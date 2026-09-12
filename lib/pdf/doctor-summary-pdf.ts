@@ -19,6 +19,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB }
 import { brand } from "@/lib/brand";
 import { statusWord, changeClassLabel, formatAgeBand, titleCase, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
+import { valueBandScale } from "@/lib/results/value-band-scale";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 const PAGE_W = 595.28;
@@ -239,6 +240,25 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
   ctx.y -= 4;
 }
 
+/** NIGHT1B task-12 — "prev 6.7 (4-5.6) · prev 7.1 (4-5.6)" for up to 3 priors. */
+function priorLines(p: { priorReadings?: { value: number; refLow: number | null; refHigh: number | null }[] }): string {
+  const priors = p.priorReadings ?? [];
+  if (priors.length === 0) return "";
+  return priors
+    .map((r) => {
+      const range =
+        r.refLow !== null && r.refHigh !== null
+          ? ` (${r.refLow}-${r.refHigh})`
+          : r.refHigh !== null
+            ? ` (<${r.refHigh})`
+            : r.refLow !== null
+              ? ` (>${r.refLow})`
+              : "";
+      return `prev ${r.value}${range}`;
+    })
+    .join(" · ");
+}
+
 function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange: boolean; unit: string }): string {
   // FIX-6 — a one-sided printed range renders as "<high" / ">low", never "—-high".
   if (p.hasRange && p.refLow === null && p.refHigh !== null) return `<${p.refHigh} ${p.unit}`.trim();
@@ -290,6 +310,15 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   });
   ctx.y -= 6;
 
+  // NIGHT1B task-12 — the two-part framing: Part 1 is the clinically significant
+  // summary below; Part 2 ("All results") lists every parameter. State plainly that
+  // this is a generated summary, to be read alongside the original report.
+  paragraph(
+    ctx,
+    "Part 1 — clinically significant summary. This is an automatically generated summary, to be read alongside the original lab report and correlated clinically. Part 2 below lists all parameters.",
+    { size: 8.5, color: GREY, gap: 4 },
+  );
+
   // Part B (13.2) — the C4 tumour-marker banner, when the report has any marker.
   if (data.tumourBanner) {
     paragraph(ctx, data.tumourBanner, { size: 9, color: GREY, gap: 4 });
@@ -334,8 +363,13 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
         { header: "Status", width: 89 },
       ],
       flagged.map((p) => [
-        p.explanation ? `${p.name} — ${p.explanation}` : p.name,
-        `${p.valueDisplay ?? p.value} ${p.unit}`,
+        // NIGHT1B task-3 — append the printed method to the test cell when present.
+        [p.explanation ? `${p.name} — ${p.explanation}` : p.name, p.method ? `Method: ${p.method}` : ""]
+          .filter(Boolean)
+          .join("\n"),
+        // NIGHT1B task-12 — current value, then up to 3 priors with the range as
+        // printed then ("prev 6.7 (4-5.6)") so the comparison is honest.
+        [`${p.valueDisplay ?? p.value} ${p.unit}`, priorLines(p)].filter(Boolean).join("\n"),
         rangeText(p),
         { statusFlag: p.flag },
       ]),
@@ -344,9 +378,16 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     // list every printed band and mark the one the patient's value falls in, so
     // the doctor sees the full context, not just the normal-band boundary.
     for (const p of flagged) {
-      const bands = parseDisplayBands(p.refText);
-      if (bands.length < 2) continue;
-      const active = bandIndexForValue(bands, p.value);
+      // Lab's own printed bands first; else the published scale (KDIGO/ADA) — task-13.
+      const printed = parseDisplayBands(p.refText);
+      let bands = printed;
+      let active = bandIndexForValue(printed, p.value);
+      if (printed.length < 2) {
+        const scale = valueBandScale(p.name, p.value);
+        if (!scale || scale.activeIndex < 0) continue;
+        bands = scale.bands;
+        active = scale.activeIndex;
+      }
       const line = bands
         .map((b, i) => `${b.label} ${b.text}${i === active ? " (your result)" : ""}`)
         .join("  ·  ");
@@ -471,7 +512,7 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   }
 
   // Section 4 — all results.
-  heading(ctx, "All results");
+  heading(ctx, "Part 2 — All results");
   table(
     ctx,
     [
@@ -481,7 +522,13 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
       { header: "Range", width: 105 },
       { header: "Status", width: 79 },
     ],
-    data.params.map((p) => [p.name, p.valueDisplay ?? String(p.value), p.unit, rangeText(p), { statusFlag: p.flag }]),
+    data.params.map((p) => [
+      p.name,
+      [p.valueDisplay ?? String(p.value), priorLines(p)].filter(Boolean).join("\n"),
+      p.unit,
+      rangeText(p),
+      { statusFlag: p.flag },
+    ]),
   );
 
   // Footer — disclaimer + generated date, on the current page.

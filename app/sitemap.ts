@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/lib/brand";
-import { publishedParameterPages, PANELS } from "@/content/parameters/data";
+import { publishedParameterPages, PANELS, getParameterPage } from "@/content/parameters/data";
+import { isReviewPending } from "@/lib/parameters/review-pending";
+import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
@@ -81,7 +83,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     });
   }
-  for (const p of publishedParameterPages()) {
+  // NIGHT1B Task 10 — body-system hub pages (index + 13 systems). These are NEW
+  // URLs; no existing /parameters/[slug] URL changes.
+  entries.push({ url: `${base}/systems`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  for (const slug of SYSTEM_SLUGS) {
+    entries.push({ url: `${base}/systems/${slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  }
+
+  // NIGHT1 Task 5 — reviewPending pages are excluded from the sitemap (still in
+  // llms.txt, still followed). Ships with zero flagged, so this is a no-op today.
+  for (const p of publishedParameterPages().filter((p) => !isReviewPending(p))) {
     entries.push({
       url: `${base}/parameters/${p.slug}`,
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
@@ -187,8 +198,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     });
   }
 
-  // Hindi parameter pages (GROWTH Tasks 6-7).
-  for (const p of HINDI_PARAMETERS) {
+  // Hindi parameter pages (GROWTH Tasks 6-7). NIGHT1 Task 5 — excluded when the
+  // English source page is reviewPending (no-op today; nothing flagged).
+  for (const p of HINDI_PARAMETERS.filter((p) => !isReviewPending(getParameterPage(p.enSlug)))) {
     entries.push({
       url: `${base}/hi/parameters/${p.slug}`,
       lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
@@ -198,7 +210,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   // Native staging languages (CONTENT_NIGHT Task 2) — only present in the sitemap
   // in the staging env (publishedLangPages filters them out in production).
-  for (const { lang, page } of allPublishedLangPages()) {
+  for (const { lang, page } of allPublishedLangPages().filter(
+    ({ page }) => !isReviewPending(getParameterPage(page.slug)),
+  )) {
     entries.push({
       url: `${base}/${lang}/parameters/${page.slug}`,
       lastModified: page.lastReviewed ? new Date(page.lastReviewed) : now,

@@ -182,7 +182,8 @@ export interface ParameterMatch extends CandidateRow {
   criticalHigh: number | null;
   refSource: string; // 'printed_range' | 'ICMR' | 'WHO' | 'none'
   flag: Flag;
-  matchMethod: "exact" | "synonym" | "fuzzy" | "unmatched";
+  // NIGHT1 Task 1 — "alias" sits between exact and synonym: a curated alias→canonical map.
+  matchMethod: "exact" | "alias" | "synonym" | "fuzzy" | "unmatched";
 }
 
 export interface SanitizedContext {

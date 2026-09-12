@@ -26,6 +26,8 @@ import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
+import { robotsFor } from "@/lib/parameters/review-pending";
+import { BODY_SYSTEMS, type SystemSlug } from "@/content/systems/taxonomy";
 import { LanguagePreferenceBanner } from "@/components/LanguagePreferenceBanner";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
@@ -93,6 +95,8 @@ export async function generateMetadata({
     title: `${p.title} | ${brand.name}`,
     description: p.metaDescription,
     keywords: p.keywords,
+    // NIGHT1 Task 5 — noindex a reviewPending page (still followed); else indexed.
+    robots: robotsFor(p),
     alternates: { canonical: url, languages },
     openGraph: {
       title: p.title,
@@ -193,7 +197,10 @@ export default async function ParameterPage({
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">{t("breadcrumbHome")}</Link>
         <span className="px-1.5">/</span>
-        <Link href="/parameters" className="hover:text-ink">{t("breadcrumbParameters")}</Link>
+        {/* NIGHT1B Task 10 — system breadcrumb (does not change this page's URL). */}
+        <Link href={`/systems/${p.primarySystem}`} className="hover:text-ink" data-testid="param-system-crumb">
+          {BODY_SYSTEMS[p.primarySystem as SystemSlug]?.name ?? "Body systems"}
+        </Link>
         <span className="px-1.5">/</span>
         <Link href={`/parameters/panels/${panel.slug}`} className="hover:text-ink">
           {panel.name}
