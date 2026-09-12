@@ -193,7 +193,11 @@ function pages(): SeoPage[] {
   const bc = (crumbs: Crumb[]) => breadcrumbList(crumbs);
 
   // Parameters
+  // NIGHT1 Task 5 — a reviewPending page is intentionally noindex + out of the
+  // sitemap, so it must NOT be counted as an indexed page here (and must not fail
+  // the gate for being absent from the sitemap). Ships with zero flagged.
   for (const p of PARAMETER_PAGES) {
+    if (p.reviewPending) continue;
     const url = `${BASE}/parameters/${p.slug}`;
     const relatedParams = p.relatedParameterCanonicals.filter((c) =>
       getParameterPageByCanonical(c),

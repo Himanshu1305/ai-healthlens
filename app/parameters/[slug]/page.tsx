@@ -26,6 +26,7 @@ import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
+import { robotsFor } from "@/lib/parameters/review-pending";
 import { LanguagePreferenceBanner } from "@/components/LanguagePreferenceBanner";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
@@ -93,6 +94,8 @@ export async function generateMetadata({
     title: `${p.title} | ${brand.name}`,
     description: p.metaDescription,
     keywords: p.keywords,
+    // NIGHT1 Task 5 — noindex a reviewPending page (still followed); else indexed.
+    robots: robotsFor(p),
     alternates: { canonical: url, languages },
     openGraph: {
       title: p.title,
