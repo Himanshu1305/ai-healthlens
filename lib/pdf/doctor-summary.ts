@@ -44,6 +44,9 @@ export interface DoctorSummaryParam {
   /** FIX-1 — the verbatim printed reference text, so the PDF can show the full
    *  named-band table for multi-band params (HbA1c, cholesterol, vitamin D). */
   refText?: string | null;
+  /** NIGHT1B task-3 — the printed assay method, or null. Shown as a small note
+   *  under the test name; never invented. */
+  method?: string | null;
 }
 
 export interface DoctorSummaryChange {
@@ -327,7 +330,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
         ${flagged
           .map(
             (p) => `<tr>
-              <td><strong>${esc(p.name)}</strong>${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
+              <td><strong>${esc(p.name)}</strong>${p.method ? `<div class="note">Method: ${esc(p.method)}</div>` : ""}${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
               <td class="num">${esc(p.valueDisplay ?? String(p.value))} ${esc(p.unit)}</td>
               <td class="num">${esc(rangeText(p))}${bandsCell(p)}</td>
               <td>${statusCell(p.flag)}</td>
@@ -467,7 +470,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
       ${data.params
         .map(
           (p) => `<tr data-param="1">
-            <td>${esc(p.name)}</td>
+            <td>${esc(p.name)}${p.method ? `<div class="note">Method: ${esc(p.method)}</div>` : ""}</td>
             <td class="num">${esc(String(p.value))}</td>
             <td>${esc(p.unit)}</td>
             <td class="num">${esc(rangeText(p))}</td>
@@ -565,6 +568,8 @@ export interface DoctorSummaryParamInput {
   valueDisplay?: string;
   /** FIX-1 — verbatim printed reference text, for the named-band table. */
   refText?: string | null;
+  /** NIGHT1B task-3 — printed assay method, or null. */
+  method?: string | null;
 }
 
 /**
@@ -716,6 +721,7 @@ export function buildDoctorSummaryData(input: {
       explanation: p.explanation,
       valueDisplay: p.valueDisplay,
       refText: p.refText ?? null,
+      method: p.method ?? null,
     })),
     changes,
     questionGroups: input.questionGroups

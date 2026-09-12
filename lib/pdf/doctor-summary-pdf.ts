@@ -334,7 +334,10 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
         { header: "Status", width: 89 },
       ],
       flagged.map((p) => [
-        p.explanation ? `${p.name} — ${p.explanation}` : p.name,
+        // NIGHT1B task-3 — append the printed method to the test cell when present.
+        [p.explanation ? `${p.name} — ${p.explanation}` : p.name, p.method ? `Method: ${p.method}` : ""]
+          .filter(Boolean)
+          .join("\n"),
         `${p.valueDisplay ?? p.value} ${p.unit}`,
         rangeText(p),
         { statusFlag: p.flag },

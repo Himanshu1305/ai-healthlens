@@ -34,6 +34,10 @@ export interface DbReportParameter {
   value_text?: string | null;
   /** FINAL task-2 — printed operator: 'none' | 'lessThan' | 'greaterThan'. */
   value_operator?: string | null;
+  /** NIGHT1B task-3 — the assay method printed for this parameter (HPLC, CMIA,
+   *  Enzymatic, …), captured verbatim during extraction. null/absent when the lab
+   *  printed none — NEVER invented or carried over from another parameter. */
+  method?: string | null;
   // Embedded dictionary row (supabase select embed); null for unmatched rows.
   parameters?: { display_name?: string | null; canonical_unit?: string | null } | null;
 }
@@ -66,6 +70,9 @@ export interface DisplayParam extends ParamLike {
   /** FINAL task-2 — a qualitative result: render as text, no ValueLine, no flag.
    *  Optional so hand-built fixtures/tests default it to false (undefined). */
   isQualitative?: boolean;
+  /** NIGHT1B task-3 — the printed assay method, or null when absent. Display-only
+   *  secondary metadata; never invented. */
+  method?: string | null;
 }
 
 /** Mirror of the pipeline's usable-range test (see flagFromBounds). */
@@ -159,6 +166,8 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     refText: row.ref_text ?? null,
     displayValue,
     isQualitative,
+    // NIGHT1B task-3 — carry the printed method through; trim, null when blank.
+    method: row.method?.trim() ? row.method.trim() : null,
   };
 }
 

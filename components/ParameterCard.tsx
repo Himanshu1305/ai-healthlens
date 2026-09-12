@@ -167,6 +167,14 @@ export async function ParameterCard({
         <BandedScale bands={bands} value={p.value} unit={p.unit} />
       )}
 
+      {/* NIGHT1B task-3 — the printed assay method as calm secondary metadata.
+          Only when the lab actually printed one; never invented, never "N/A". */}
+      {p.method && (
+        <p data-testid="param-method" className="text-xs text-muted">
+          Method: <span className="text-ink/70">{p.method}</span>
+        </p>
+      )}
+
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
       {m.rangeContextNote && <RangeContextNote note={m.rangeContextNote} />}
 
