@@ -292,6 +292,11 @@ export interface ParameterPageContent {
    * every page; default/absent = indexed.
    */
   reviewPending?: boolean;
+  /** NIGHT1B task-9 — body-system taxonomy (many-to-many). Exactly one primary
+   *  (breadcrumb + canonical grouping); zero or more secondaries (cross-listing).
+   *  Attached in generate() from content/systems/taxonomy.ts. */
+  primarySystem: string;
+  secondarySystems: string[];
   group: string; // display group (from panel)
   panel: PanelKey;
   panels: PanelKey[]; // primary + extra

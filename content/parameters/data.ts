@@ -18,6 +18,7 @@ import {
   type Faq,
 } from "@/content/parameters/types";
 import type { QuestionGroup } from "@/lib/types";
+import { systemsFor } from "@/content/systems/taxonomy";
 import { DIRECTION_OVERRIDES, balanceExplanation } from "@/content/parameters/directions";
 import { ANSWER_LEDES } from "@/content/parameters/answer-ledes";
 import { RANGE_CONTEXT } from "@/content/parameters/range-context";
@@ -385,9 +386,14 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     ? `${f.canonical} Normal Range — ${sitValid.bodies.join(" & ")} Thresholds`
     : `${f.canonical} — What It Means in Your ${sampleWord(f.sampleType)} Test`;
 
+  // NIGHT1B task-9 — attach the body-system taxonomy (one primary + cross-listings).
+  const systems = systemsFor(f.canonical, f.panel);
+
   return {
     canonical: f.canonical,
     slug: slugifyParameter(f.canonical),
+    primarySystem: systems.primarySystem,
+    secondarySystems: systems.secondarySystems,
     group: PANEL_BY_KEY[f.panel].name,
     panel: f.panel,
     panels,
