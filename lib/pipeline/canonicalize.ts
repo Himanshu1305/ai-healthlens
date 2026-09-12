@@ -12,6 +12,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CandidateRow, ParameterMatch, Flag } from "@/lib/types";
 import { computeFlag } from "@/lib/pipeline/flagging";
 import { parseNumeric } from "@/lib/pipeline/extract";
+import { resolveAlias } from "@/lib/parameters/aliases";
 
 export type Region = "IN" | "GLOBAL";
 
@@ -214,9 +215,20 @@ export async function canonicalizeRows(
     let paramId: string | null = null;
     let matchMethod: ParameterMatch["matchMethod"] = "unmatched";
 
+    // NIGHT1 Task 1 — curated alias map runs between exact and synonym matching,
+    // BEFORE the unmatched branch. Resolves printed variants ("SGOT (Aspartate
+    // Aminotransferase)", "S. Creatinine", "Thyroid Stimulating Hormone -
+    // Ultrasensitive") to the canonical display_name; BUN is deliberately NOT an
+    // alias of Urea (distinct analytes), so it still falls through to logging.
+    const aliasCanonical = resolveAlias(row.rawName);
+    const aliasKey = aliasCanonical ? normalize(aliasCanonical) : null;
+
     if (canonicalKeys.has(norm)) {
       paramId = canonicalKeys.get(norm)!;
       matchMethod = "exact";
+    } else if (aliasKey && canonicalKeys.has(aliasKey)) {
+      paramId = canonicalKeys.get(aliasKey)!;
+      matchMethod = "alias";
     } else if (synonymKeys.has(norm)) {
       paramId = synonymKeys.get(norm)!;
       matchMethod = "synonym";
