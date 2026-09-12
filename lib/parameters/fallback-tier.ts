@@ -18,6 +18,20 @@ export function tier3Message(parameterName: string): string {
   return `${parameterName} — we don't recognise this test in our library yet. Make a note to ask your doctor what it measures and whether your value is in the expected range for you.`;
 }
 
+/**
+ * NIGHT23 Task 7 — the set of parameters still UNEXPLAINED (Tier 3): no content
+ * page AND no fallback description. A parameter that gained a Tier-2 description is
+ * excluded, so any "we couldn't explain these" count/teaser reflects Tier 3 only.
+ */
+export function unexplainedParameters(
+  params: { canonical: string; hasPage: boolean }[],
+  fallbackByCanonical: Map<string, string>,
+): string[] {
+  return params
+    .filter((p) => !p.hasPage && !(fallbackByCanonical.get(p.canonical)?.trim()))
+    .map((p) => p.canonical);
+}
+
 export function fallbackTier(args: {
   parameterName: string;
   oneLiner?: string | null;
