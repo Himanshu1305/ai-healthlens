@@ -18,7 +18,7 @@ import { shouldShowDraftBanner } from "@/lib/publish";
 
 // Phase 0.3 baseline was 151; FIXES2 Part B adds 3 net-new tumour markers
 // (Free PSA, Free-to-Total PSA Ratio, CA-125 — PSA already existed as staging).
-const BASELINE_PARAM_COUNT = 161; // +7 FIXES5 tumour markers
+const BASELINE_PARAM_COUNT = 164; // +3 NIGHT1B (LDL:HDL Ratio, %B, %S)
 
 const savedEnv = process.env.NEXT_PUBLIC_PUBLISH_ENV;
 afterEach(() => {

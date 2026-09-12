@@ -100,6 +100,11 @@ export const APPROVED_CITATION_BODIES: string[] = [
   "European Association for the Study of the Liver",
   "IMWG", // International Myeloma Working Group
   "International Myeloma Working Group",
+  // --- NIGHT1B (ratio + insulin pages) -------------------------------------
+  "Lipid Association of India", // LAI Consensus Statement IV
+  "LAI",
+  "University of Oxford (HOMA2)", // Oxford HOMA2 model
+  "University of Oxford",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
