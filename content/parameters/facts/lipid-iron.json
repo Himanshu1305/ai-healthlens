@@ -829,5 +829,33 @@
       },
       "difference": "Transferrin is the protein that carries iron in your blood. TIBC measures how much iron that protein could carry in total. They move together, so labs often report one or the other [British Journal of Haematology, 2021]."
     }
+  },
+  {
+    "canonical": "LDL : HDL Ratio",
+    "panel": "lipid",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": ["LDL/HDL Ratio", "LDL:HDL", "Bad-to-good cholesterol ratio"],
+    "layTerm": "LDL-to-HDL ratio",
+    "answerLede": "This is worked out, not measured — software divides one of your cholesterol results by the other. Change an input and the figure changes with it.",
+    "inPlainWords": "This compares your harmful LDL against your protective HDL as a single balance figure.",
+    "whatItIs": "LDL : HDL Ratio is your LDL cholesterol divided by your HDL cholesterol. It is calculated from those two results, not measured on its own, so it moves whenever either of them moves.",
+    "whyTested": "A doctor reads it as a quick summary of the balance between the harmful and protective cholesterol, alongside the individual numbers.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Lower is generally considered more favourable; interpreted alongside the full lipid profile",
+    "primarySource": {
+      "body": "Lipid Association of India",
+      "detail": "Lipid Association of India, Consensus Statement IV",
+      "year": "2024",
+      "url": "https://lipidassociationofindia.com/"
+    },
+    "extraSources": [],
+    "highMeans": "A higher ratio means the balance leans towards the harmful side. It is generally viewed as less favourable and is worth discussing with your doctor.",
+    "lowMeans": "A lower ratio means the balance leans towards the protective side, which is generally viewed more favourably.",
+    "factors": ["Diet quality and fat type", "Physical activity level", "Body composition", "Smoking status", "Whether the sample was fasting"],
+    "indiaContext": "",
+    "relatedParameterCanonicals": ["TC/HDL Ratio", "LDL Cholesterol", "HDL Cholesterol", "Non-HDL Cholesterol"],
+    "purpose": "A single cholesterol number can hide whether the good kind is keeping pace. This ratio captures that balance in one figure [Lipid Association of India, 2024]. Because it is calculated, it shifts whenever either input shifts."
   }
 ]
