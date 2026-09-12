@@ -84,6 +84,9 @@ const PRIMARY_OVERRIDE: Record<string, SystemSlug> = {
   // pancreas primaries
   "Fasting Insulin": "pancreas",
   "C-Peptide": "pancreas",
+  // NIGHT23 Task 10 — LDH is a general tissue-turnover enzyme; read under liver,
+  // cross-listed to inflammation + cancer-markers.
+  LDH: "liver",
   // infection primaries
   Procalcitonin: "infection",
   Nitrite: "infection",
@@ -119,7 +122,7 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   PSA: ["hormones"],
   "Free PSA": ["hormones"],
   "Free-to-Total PSA Ratio": ["hormones"],
-  LDH: ["cancer-markers"],
+  LDH: ["inflammation-immunity", "cancer-markers"],
   Procalcitonin: ["inflammation-immunity"],
   Nitrite: ["kidney"],
   "Leukocyte Esterase": ["kidney"],
