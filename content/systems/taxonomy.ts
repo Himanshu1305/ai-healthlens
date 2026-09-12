@@ -88,6 +88,9 @@ const PRIMARY_OVERRIDE: Record<string, SystemSlug> = {
   Procalcitonin: "infection",
   Nitrite: "infection",
   "Leukocyte Esterase": "infection",
+  // NIGHT23 Task 9 — ESR is primarily an inflammation marker (cbc panel default
+  // would put it under blood-haemoglobin); it cross-lists back to blood.
+  ESR: "inflammation-immunity",
 };
 
 /** Canonical → secondary systems (cross-listing). Never includes the primary. */
@@ -102,7 +105,13 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   "Uric Acid": ["inflammation-immunity"],
   "Vitamin D (25-OH)": ["bone-calcium"],
   Ferritin: ["inflammation-immunity"],
-  ESR: ["inflammation-immunity"],
+  ESR: ["blood-haemoglobin"],
+  // NIGHT23 Task 4/8 — absolute differential counts cross-list to immunity.
+  "Absolute Neutrophil Count": ["inflammation-immunity"],
+  "Absolute Lymphocyte Count": ["inflammation-immunity"],
+  "Absolute Monocyte Count": ["inflammation-immunity"],
+  "Absolute Eosinophil Count": ["inflammation-immunity"],
+  "Absolute Basophil Count": ["inflammation-immunity"],
   "Parathyroid Hormone (PTH)": ["bone-calcium"],
   "Beta-hCG": ["cancer-markers"],
   Thyroglobulin: ["thyroid"],

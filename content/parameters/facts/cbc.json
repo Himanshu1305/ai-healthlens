@@ -970,5 +970,110 @@
       "Certain blood conditions"
     ],
     "indiaContext": ""
+  },
+  {
+    "canonical": "Absolute Monocyte Count",
+    "panel": "cbc",
+    "unit": "/µL",
+    "sampleType": "blood",
+    "aka": [
+      "AMC",
+      "Absolute Monocyte Count",
+      "Monocyte Absolute"
+    ],
+    "layTerm": "AMC absolute monocyte count",
+    "inPlainWords": "Monocytes are the clean-up cells of your immune system.",
+    "whatItIs": "It is derived from your white cell count and the monocyte share, giving a real cell number rather than a proportion.",
+    "whyTested": "Your doctor reads it alongside the rest of the white cell counts to see how the different cell lines are balanced.",
+    "purpose": "Monocytes clear away debris and worn-out cells and help co-ordinate the longer immune response [British Journal of Haematology, 2017]. Counting the actual cells, not just their share, gives a steadier read than the percentage alone. A doctor reads it with the other white cell lines.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "200–950 /µL",
+    "primarySource": {
+      "body": "CLSI",
+      "detail": "Clinical and Laboratory Standards Institute EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+      "year": "2010"
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-usual count can accompany recovery from infection or ongoing inflammation. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count is read alongside the rest of the blood count. It is worth discussing with your doctor.",
+    "factors": [
+      "Recent or resolving infection",
+      "Chronic inflammation",
+      "Bone marrow activity",
+      "Certain medicines"
+    ],
+    "indiaContext": "",
+    "answerLede": "Your Absolute Monocyte Count reports the monocytes themselves, not the percentage — a steadier figure when the total white count shifts."
+  },
+  {
+    "canonical": "Absolute Eosinophil Count",
+    "panel": "cbc",
+    "unit": "/µL",
+    "sampleType": "blood",
+    "aka": [
+      "AEC",
+      "Absolute Eosinophil Count",
+      "Eosinophil Absolute"
+    ],
+    "layTerm": "AEC absolute eosinophil count",
+    "inPlainWords": "Eosinophils are white cells that respond to allergies and some parasites.",
+    "whatItIs": "It is derived from your white cell count and the eosinophil share, giving a real cell number rather than a proportion.",
+    "whyTested": "Your doctor reads it when allergy, asthma or a parasitic cause is being considered, alongside the rest of the count.",
+    "purpose": "Eosinophils rise as part of the body's response to allergens and some parasites [British Journal of Haematology, 2017]. The absolute number is steadier than the percentage when the total white count shifts. A doctor reads it in the context of symptoms and the other counts.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "30–500 /µL",
+    "primarySource": {
+      "body": "CLSI",
+      "detail": "Clinical and Laboratory Standards Institute EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+      "year": "2010"
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-usual count can accompany allergies, asthma or a parasitic cause. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count is common and is read alongside the rest of the blood count. It is worth discussing with your doctor.",
+    "factors": [
+      "Allergies and asthma",
+      "Parasitic infection",
+      "Skin conditions",
+      "Certain medicines"
+    ],
+    "indiaContext": "",
+    "answerLede": "Your Absolute Eosinophil Count reports the eosinophils themselves, not the percentage share."
+  },
+  {
+    "canonical": "Absolute Basophil Count",
+    "panel": "cbc",
+    "unit": "/µL",
+    "sampleType": "blood",
+    "aka": [
+      "ABC",
+      "Absolute Basophil Count",
+      "Basophil Absolute"
+    ],
+    "layTerm": "ABC absolute basophil count",
+    "inPlainWords": "Basophils are the rarest white cells, taking part in allergic responses.",
+    "whatItIs": "It is derived from your white cell count and the basophil share, giving a real cell number rather than a proportion.",
+    "whyTested": "Your doctor reads it alongside the other white cell counts as part of the full differential.",
+    "purpose": "Basophils take part in allergic and inflammatory responses and are the least common white cell [British Journal of Haematology, 2017]. Because they are so few, the absolute number is read together with the rest of the count rather than alone. A doctor interprets it in context.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "0–200 /µL",
+    "primarySource": {
+      "body": "CLSI",
+      "detail": "Clinical and Laboratory Standards Institute EP28-A3c: Defining, Establishing, and Verifying Reference Intervals in the Clinical Laboratory",
+      "year": "2010"
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-usual count is uncommon and is read alongside the rest of the blood count. It is worth discussing with your doctor.",
+    "lowMeans": "A lower-than-usual count has little standalone meaning and is read with the rest of the count. It is worth discussing with your doctor.",
+    "factors": [
+      "Allergic responses",
+      "Chronic inflammation",
+      "Bone marrow activity",
+      "Certain medicines"
+    ],
+    "indiaContext": "",
+    "answerLede": "Your Absolute Basophil Count reports the basophils themselves, not the percentage share."
   }
 ]

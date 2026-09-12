@@ -96,8 +96,13 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Absolute Neutrophil Count (ANC)", "Absolute Neutrophil Count"],
   ["ALC", "Absolute Lymphocyte Count"],
   ["Absolute Lymphocyte Count (ALC)", "Absolute Lymphocyte Count"],
-  // AMC / AEC / ABC aliases are added in Task 4 alongside their new content pages
-  // (adding them before the canonical exists would break the Task-2 integrity guard).
+  // ── NIGHT23 Task 4 — absolute differential counts (pages created this task) ──
+  ["AMC", "Absolute Monocyte Count"],
+  ["Absolute Monocyte Count (AMC)", "Absolute Monocyte Count"],
+  ["AEC", "Absolute Eosinophil Count"],
+  ["Absolute Eosinophil Count (AEC)", "Absolute Eosinophil Count"],
+  ["ABC", "Absolute Basophil Count"],
+  ["Absolute Basophil Count (ABC)", "Absolute Basophil Count"],
 ];
 
 export const ALIAS_TO_CANONICAL: Map<string, string> = new Map(
