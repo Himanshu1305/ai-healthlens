@@ -39,6 +39,7 @@ import cardiacInflammation from "./facts/cardiac-inflammation.json";
 import hormones from "./facts/hormones.json";
 import urine from "./facts/urine.json";
 import tumourMarkers from "./facts/tumour-markers.json";
+import coagulation from "./facts/coagulation.json";
 
 export type { ParameterPageContent, PanelKey, Source } from "@/content/parameters/types";
 export { PANELS, PANEL_BY_KEY } from "@/content/parameters/types";
@@ -61,6 +62,7 @@ const FACTS: ParameterFact[] = [
   ...(hormones as unknown as ParameterFact[]),
   ...(urine as unknown as ParameterFact[]),
   ...(tumourMarkers as unknown as ParameterFact[]),
+  ...(coagulation as unknown as ParameterFact[]),
 ];
 
 /** Article cluster links keyed by canonical (falls back to the how-to-read guide). */

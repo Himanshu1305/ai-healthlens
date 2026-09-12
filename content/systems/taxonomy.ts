@@ -71,6 +71,7 @@ const PANEL_PRIMARY: Record<PanelKey, SystemSlug> = {
   urine: "kidney",
   hormones: "hormones",
   tumour: "cancer-markers",
+  coagulation: "blood-haemoglobin",
 };
 
 /** Canonical → primary system, where the panel default is wrong. Also guarantees

@@ -103,6 +103,16 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Absolute Eosinophil Count (AEC)", "Absolute Eosinophil Count"],
   ["ABC", "Absolute Basophil Count"],
   ["Absolute Basophil Count (ABC)", "Absolute Basophil Count"],
+  // ── NIGHT23 Task 13 — coagulation panel ──
+  ["PT", "PT (Prothrombin Time)"],
+  ["Prothrombin Time", "PT (Prothrombin Time)"],
+  ["International Normalised Ratio", "INR"],
+  ["International Normalized Ratio", "INR"],
+  ["APTT", "aPTT"],
+  ["Activated Partial Thromboplastin Time", "aPTT"],
+  ["PTT", "aPTT"],
+  ["D dimer", "D-dimer"],
+  ["D-Dimer", "D-dimer"],
 ];
 
 export const ALIAS_TO_CANONICAL: Map<string, string> = new Map(
