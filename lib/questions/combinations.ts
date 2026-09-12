@@ -1031,4 +1031,37 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "This metabolic triad describes three markers moving together, not a cause or a diagnosis.", IDF),
     ];
   })(),
+
+  // ===== NIGHT23 Task 26 — liver / kidney / cardiac cross-system rules =====
+  ...((): CombinationRule[] => {
+    const SP: Source = { body: "StatPearls", detail: "StatPearls, metabolic dysfunction-associated steatotic liver disease (MASLD)", year: "2023" };
+    const KD: Source = { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" };
+    const AASLD: Source = { body: "AASLD", detail: "American Association for the Study of Liver Diseases, evaluation of abnormal liver chemistries", year: "2017" };
+    const NCEP: Source = { body: "NCEP ATP III", detail: "National Cholesterol Education Program, Adult Treatment Panel III", year: "2002" };
+    const mk = (id: string, params: RuleParam[], group: string, read: string, cannot: string, src: Source, pattern?: string, next?: string): CombinationRule => ({
+      id, params,
+      question: () => "Results across a few systems were flagged together — what does that combination describe?",
+      groupLabel: group, readTogether: read, source: src,
+      ...(pattern ? { patternName: pattern, patternSource: src } : {}),
+      ...(next ? { nextTests: next, nextTestsSource: src } : {}),
+      cannotConclude: cannot, ...(pattern ? { cannotConcludeSource: src } : {}),
+    });
+    return [
+      mk("xsys-alt-ggt-tg-glucose-masld", [{canonical:"ALT (SGPT)",pattern:"high"},{canonical:"GGT",pattern:"high"},{canonical:"Triglycerides",pattern:"high"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the liver and metabolic markers", "because raised liver enzymes alongside a metabolic picture are read together",
+        "This describes a metabolic-plus-liver-enzyme picture; confirming fatty liver needs imaging and a doctor's assessment, not these values alone.", SP, "a metabolic fatty-liver (MASLD) context", "a liver ultrasound and a full metabolic review"),
+      mk("xsys-albumin-bili-deritis-liver", [{canonical:"Albumin",pattern:"low"},{canonical:"Total Bilirubin",pattern:"high"},{canonical:"AST/ALT Ratio",pattern:"high"}],
+        "the liver-function markers", "because a low albumin, a raised bilirubin and a higher AST/ALT ratio are read together as more than an isolated enzyme change",
+        "These three together point a doctor to look more closely at liver function, but the cause and severity need imaging, history and further tests.", AASLD, "a liver-dysfunction pattern", "a full liver panel and imaging"),
+      mk("xsys-creat-egfr-urate-kidney", [{canonical:"Creatinine",pattern:"high"},{canonical:"eGFR",pattern:"low"},{canonical:"Uric Acid",pattern:"high"}],
+        "the kidney markers", "because creatinine, eGFR and urate are read together for kidney function and gout risk",
+        "This describes kidney-function markers with a raised urate; what it means needs repeat testing and clinical context.", KD, "a kidney-function and gout-risk cluster", "a repeat eGFR and a urate review"),
+      mk("xsys-hscrp-ldl-hdl-inflammatory", [{canonical:"hs-CRP",pattern:"high"},{canonical:"LDL Cholesterol",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"}],
+        "the inflammation and cholesterol markers", "because a raised inflammation marker with an atherogenic lipid balance is read together",
+        "This describes an inflammatory-plus-atherogenic combination, not overall cardiovascular risk, which a doctor weighs with other factors.", NCEP),
+      mk("xsys-egfr-bun-creat-ratio", [{canonical:"eGFR",pattern:"low"},{canonical:"BUN/Creatinine Ratio",pattern:"high"}],
+        "the kidney markers", "because a low eGFR with a high BUN-to-creatinine ratio is noted together for a doctor's review",
+        "Reduced filtering affects how metabolites are cleared, but a single set cannot tell you why — this is a note for discussion with your doctor, not a conclusion.", KD),
+    ];
+  })(),
 ];
