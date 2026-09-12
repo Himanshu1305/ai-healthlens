@@ -16,6 +16,8 @@ import { decryptName } from "@/lib/profile/name";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { ParameterCard } from "@/components/ParameterCard";
 import { PanelGroup } from "@/components/PanelGroup";
+import { SystemResults } from "@/components/SystemResults";
+import { groupResultsBySystem } from "@/lib/results/system-groups";
 import { Tabs } from "@/components/Tabs";
 import { triageParams } from "@/lib/results/triage";
 import { PANEL_BY_KEY } from "@/content/parameters/types";
@@ -632,6 +634,14 @@ export default async function ResultsPage({
           </div>
         </section>
       )}
+
+      {/* NIGHT1B Task 11 — the same results grouped by BODY SYSTEM: a triplet
+          (tested / out of range / within range), per-system out-of-range fraction,
+          and a completeness-only "not tested" list. Additive to the attention +
+          panel sections above (which stay the primary, heavily-tested layout). */}
+      <div className="mt-8">
+        <SystemResults grouped={groupResultsBySystem(view.params)} />
+      </div>
 
       {/* SECTION 4 — Results within range, collapsed by panel group. The header
           answers "what will I find?" (panel name + count + "all within range") so
