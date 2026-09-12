@@ -797,4 +797,84 @@ export const COMBINATION_RULES: CombinationRule[] = [
     cannotConclude:
       "An in-range creatinine with a low eGFR can reflect age or muscle mass, so a single reading does not confirm kidney health — a repeat over time is what counts.",
   },
+
+  // --- NIGHT1B Task 8 — ratio-parameter combinations (24 → 28) ---------------
+  {
+    // Both cholesterol ratios elevated. Dormant until the "LDL : HDL Ratio" page
+    // (Task 6) exists; authored now so it fires the moment that canonical lands.
+    id: "tc-hdl-ldl-hdl-ratio",
+    params: [
+      { canonical: "TC/HDL Ratio", pattern: "high" },
+      { canonical: "LDL : HDL Ratio", pattern: "high" },
+    ],
+    question: () =>
+      `Both of my cholesterol ratios came back above range — what does that combination tell you, and is there anything worth looking into?`,
+    groupLabel: "the cholesterol ratios",
+    readTogether: "because a doctor reads the ratios together — they summarise the balance between your harmful and protective cholesterol",
+    source: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    patternName: "a lipid ratio pattern",
+    patternSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    cannotConclude:
+      "Ratios summarise the balance of your cholesterol numbers, not your overall cardiovascular risk, which a doctor weighs with blood pressure, age, history and other factors.",
+    cannotConcludeSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+  },
+  {
+    id: "hdl-nonhdl-ratio-atherogenic",
+    params: [
+      { canonical: "HDL Cholesterol", pattern: "low" },
+      { canonical: "Non-HDL Cholesterol", pattern: "high" },
+      { canonical: "TC/HDL Ratio", pattern: "high" },
+    ],
+    question: () =>
+      `My HDL is low, my non-HDL is high and my cholesterol ratio is above range — together, what does this picture mean for me?`,
+    groupLabel: "the HDL, non-HDL and ratio markers",
+    readTogether: "because a doctor reads them as one picture — a low HDL with a high non-HDL and ratio describes the overall balance, which the Lipid Association of India notes a low HDL-C is a common part of in the Indian population",
+    source: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    patternName: "an unfavourable lipid balance",
+    patternSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    cannotConclude:
+      "These values describe the shape of your cholesterol balance, not your overall cardiovascular risk.",
+    cannotConcludeSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+  },
+  {
+    id: "insulin-homair-glucose-resistance",
+    params: [
+      { canonical: "Fasting Insulin", pattern: "high" },
+      { canonical: "HOMA-IR", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "normal" },
+    ],
+    question: () =>
+      `My fasting insulin and HOMA-IR are both above range while my fasting glucose is still in range — how do these fit together?`,
+    groupLabel: "the insulin markers",
+    readTogether: "because a doctor reads fasting insulin and HOMA-IR alongside glucose — the body can keep glucose in range for a while by making more insulin",
+    source: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+    patternName: "an insulin resistance pattern",
+    patternSource: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+    nextTests: "a repeat fasting insulin and glucose over time, alongside the lipid profile",
+    nextTestsSource: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+    cannotConclude:
+      "A raised insulin with in-range glucose describes the pattern, not a diagnosis — confirming what it means needs repeat testing and your doctor's assessment.",
+    cannotConcludeSource: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+  },
+  {
+    // Context-note rule (no pattern name): reassures that the low ratio with normal
+    // kidney markers is usually a dietary/protein-intake context, not kidney-driven.
+    id: "bun-creatinine-ratio-context",
+    params: [
+      { canonical: "BUN/Creatinine Ratio", pattern: "low" },
+      { canonical: "Creatinine", pattern: "normal" },
+      { canonical: "eGFR", pattern: "normal" },
+    ],
+    question: () =>
+      `My BUN-to-creatinine ratio is a little low while my creatinine and eGFR are both in range — is that something to worry about?`,
+    groupLabel: "the kidney markers read together",
+    readTogether: "because the ratio is read alongside creatinine and eGFR — when those two are in range, a low ratio usually reflects everyday factors like protein intake or hydration",
+    source: { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" },
+    cannotConclude:
+      "A low ratio alongside an in-range creatinine and eGFR describes the numbers, not a problem — diet, hydration and recent meals all feed into it.",
+  },
 ];
