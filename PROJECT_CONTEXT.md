@@ -4616,3 +4616,82 @@ hold the T2 line (no diagnosis, no prediction, no prescription) if built.
    2026): the tool "did not see anything wrong" even when it missed explaining some
    parameters — preserve that safe behavior while making the gap feel less like a
    dead end.
+
+## NIGHT 1 — FOUNDATION + ARCHITECTURE (2026-09-12 — PARTIAL, on branch night1-foundation)
+
+Branch `night1-foundation` off `develop`; PR to `main` (not merged). This is an
+HONEST partial of the 13-task NIGHT1 prompt. The prompt is explicitly "Night 1 of
+3" and each task carries a 7-step protocol (Playwright journeys + screenshots at
+two viewports + 9-language regression + cross-surface per task). I completed the
+self-contained FOUNDATION tasks to that unit-test/evidence bar with zero
+regressions, and did NOT fake verification on the large interdependent tasks.
+
+**Baseline (`BASELINE_NIGHT1.md`):** vitest 3757 pass / 4 known live-DB residuals;
+pii/content/seo PASS; 361 indexed pages.
+**After these tasks:** vitest **3783 pass** / same 4 residuals (no regression);
+pii/content/seo PASS; 361 pages unchanged.
+
+### Completed + verified (own commit each, before/after evidence in the message)
+
+- **Task 1 — parameter alias canonicalization.** `lib/parameters/aliases.ts`
+  (alias→canonical + `resolveAlias`/`normalizeAlias`), applied in
+  `lib/pipeline/canonicalize.ts` between exact and synonym matching (new `alias`
+  matchMethod). CRITICAL: BUN is deliberately NOT an alias of Urea (distinct
+  analytes) — it falls through to logging; BUN↔Urea and the three Bilirubin
+  subtypes are kept distinct via `CROSS_REFERENCES`. 8 tests (POS/NEG/EDGE).
+- **Task 2 — no printed reference range.** Verify-and-lock-in: the current code is
+  already correct (`flagFromBounds` returns `unparsed` on both-null bounds, never
+  coercing null→0; summary buckets it `uncomparable`; synthesis excludes it from
+  Part A and the opener). No production change; 6 tests lock it in, incl. the
+  distinction from the one-sided fix-6 case.
+- **Task 4 — missing-parameter logging.** `lib/parameters/missing-log.ts`
+  (anonymized `{ name }`-only payload; fire-and-forget RPC, never throws if the
+  table is absent) + `NOTES_MISSING_PARAMETERS.sql` (DDL for manual Studio
+  execution; name+count+timestamps only, RLS service-role-only). 7 tests; the key
+  NEGATIVE asserts the payload has exactly one key. Dormant until the DDL is run.
+- **Task 5 — noindex per-page mechanism.** `reviewPending?: boolean` on
+  `ParameterPageContent`; `lib/parameters/review-pending.ts` (`robotsFor` /
+  `isReviewPending`) drives `generateMetadata` robots (English + Hindi keyed off
+  the English source → all 9 variants in lockstep), sitemap exclusion, and a
+  verify-seo skip. **Ships ZERO flagged** → today a no-op (361 pages, verify:seo
+  PASS), proving the switch without changing current indexing. `build-llms` keeps
+  reviewPending pages (unchanged). 13 tests incl. phase7-seo count unchanged.
+
+### Carried forward (NOT done — for the remainder of Night 1 / Nights 2–3)
+
+Honest status so the next session starts clean, not from a false "done":
+
+- **Task 3 (Method column)** — not started. Needs a `method` field captured in
+  extraction + shown on the card and PDF table; never invented.
+- **Task 6 (12 derived/calculated pages)** + **Task 7 (Insulin/HOMA IR)** — not
+  started. Large content authoring at the existing 151-page quality bar. NOTE:
+  facts JSON already exist for several (eGFR, BUN/Creatinine Ratio, AST/ALT Ratio,
+  Fasting Insulin, the three Bilirubins) — check what is already published before
+  authoring.
+- **Task 8 (4 combination rules)** — not started; DEPENDS on Tasks 6/7 canonicals
+  (Cholesterol:HDL / LDL:HDL ratios, HOMA IR, Fasting Insulin). Current rule count
+  is **24** (the prompt's "28" is stale). Target +4 = 28.
+- **Task 9 (13-system taxonomy data)** + **Task 10 (hub pages ×9 langs)** +
+  **Task 11 (results grouped by system)** — not started. The prompt's own
+  highest-risk batch (touches `ReportSummary.tsx`/`ParameterCard.tsx`). Deferred
+  rather than rushed on the most-tested surface.
+- **Task 12 (longitudinal layer: 2-report gate, previous value+range in PDF,
+  two-part PDF, time-range selector)** — not started.
+- **Task 13 (named bands: eGFR KDIGO, fasting glucose ADA)** — partially in place
+  ALREADY: `VALUE_BANDS` in `content/parameters/value-bands.ts` already contains
+  eGFR (KDIGO) and Fasting Glucose, rendered on parameter pages via `ValueBands`.
+  The remaining work is rendering them via `BandedScale` on the results CARD + PDF
+  with the value marked, plus the explicit T2 label audit (highest T2 risk in
+  Night 1 — every band label must read "your value falls in the range KDIGO/ADA
+  labels X", never "you have X"). Not done; needs the careful label pass the
+  prompt flags.
+
+### Design decisions recorded
+
+- `matchMethod` union gains `"alias"`, ordered exact → alias → synonym → fuzzy →
+  unmatched (curated map is higher-confidence than fuzzy, lower than exact).
+- noindex lives on the English source page and governs every language variant, so
+  a flag can never apply to only some languages. Flip it by setting
+  `reviewPending: true` on the page's content object.
+- DDL (missing_parameters table + RPC) is in `NOTES_MISSING_PARAMETERS.sql` for
+  manual execution, per the standing "never run migrations from code" rule.
