@@ -28,6 +28,7 @@ import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
 import { robotsFor } from "@/lib/parameters/review-pending";
 import { BODY_SYSTEMS, type SystemSlug } from "@/content/systems/taxonomy";
+import { conditionsForParameter } from "@/content/parameters/condition-links";
 import { LanguagePreferenceBanner } from "@/components/LanguagePreferenceBanner";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
@@ -104,6 +105,12 @@ export async function generateMetadata({
       url,
       images: [`${baseUrl()}/og-default.png`],
     },
+    // NIGHT23 Task 1 — the layout default set twitter.title to the brand name on
+    // every page; override it per page so the card inherits the page title.
+    twitter: {
+      title: p.title,
+      description: p.metaDescription,
+    },
   };
 }
 
@@ -177,6 +184,9 @@ export default async function ParameterPage({
       // Session 2 Task 4 — the cited sources behind the page + the language.
       citation: p.sources.map((s) => `${s.body}${s.year ? `, ${s.year}` : ""}`),
       inLanguage: "en",
+      // NIGHT23 Task 1 — associated conditions (about array) + speakable block.
+      conditions: conditionsForParameter(p.canonical),
+      speakableSelectors: [".answer-first-block", ".parameter-summary"],
     }),
     faqPage(p.faqs),
     breadcrumbList([
@@ -213,7 +223,7 @@ export default async function ParameterPage({
       {p.answerBlock && (
         <p
           data-testid="answer-block"
-          className="mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
+          className="answer-first-block mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
         >
           {p.answerBlock}
         </p>

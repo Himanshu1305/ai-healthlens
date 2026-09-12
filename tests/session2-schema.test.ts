@@ -32,7 +32,8 @@ describe("Task 4 — MedicalWebPage schema", () => {
   });
 
   it("usedToDiagnose is always the empty set for a MedicalTest (we never diagnose)", () => {
-    const about = node.about as Record<string, unknown>;
+    // NIGHT23 Task 1 — `about` is now an array (test entity + associated conditions).
+    const about = (node.about as Record<string, unknown>[])[0];
     expect(about["@type"]).toBe("MedicalTest");
     expect(about.usedToDiagnose).toEqual([]);
   });
@@ -46,7 +47,7 @@ describe("Task 4 — MedicalWebPage schema", () => {
       aboutType: "MedicalCondition",
       lastReviewed: "2026-09-10",
     }) as Record<string, unknown>;
-    const about = cond.about as Record<string, unknown>;
+    const about = (cond.about as Record<string, unknown>[])[0];
     expect(about["@type"]).toBe("MedicalCondition");
     expect("usedToDiagnose" in about).toBe(false);
   });

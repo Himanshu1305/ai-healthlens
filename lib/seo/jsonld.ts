@@ -79,6 +79,11 @@ export function medicalWebPage(args: {
   citation?: string[];
   /** Session 2 Task 4 — BCP-47 language code; defaults to "en". */
   inLanguage?: string;
+  /** NIGHT23 Task 1 — named conditions this test is associated with. Added to the
+   *  `about` array as MedicalCondition entities (never "diagnoses" — association). */
+  conditions?: string[];
+  /** NIGHT23 Task 1 — CSS selectors for the answer-ready content (Speakable). */
+  speakableSelectors?: string[];
 }) {
   // dateModified defaults to the genuine last-reviewed date (never a build
   // timestamp); datePublished defaults to the same when no distinct original
@@ -94,11 +99,25 @@ export function medicalWebPage(args: {
     // Session 2 Task 4 — for a MedicalTest, we NEVER diagnose, so usedToDiagnose
     // is explicitly the empty set. (Only emitted for MedicalTest, where the
     // property is defined.)
-    about: {
-      "@type": aboutType,
-      name: args.aboutName,
-      ...(aboutType === "MedicalTest" ? { usedToDiagnose: [] } : {}),
-    },
+    // NIGHT23 Task 1 — `about` is the test entity plus any associated conditions
+    // as MedicalCondition entities (association only — usedToDiagnose stays empty).
+    about: [
+      {
+        "@type": aboutType,
+        name: args.aboutName,
+        ...(aboutType === "MedicalTest" ? { usedToDiagnose: [] } : {}),
+      },
+      ...(args.conditions ?? []).map((name) => ({ "@type": "MedicalCondition", name })),
+    ],
+    // NIGHT23 Task 1 — Speakable points voice/AI engines at the answer-first block.
+    ...(args.speakableSelectors && args.speakableSelectors.length
+      ? {
+          speakable: {
+            "@type": "SpeakableSpecification",
+            cssSelector: args.speakableSelectors,
+          },
+        }
+      : {}),
     // Session 2 Task 4 — the YMYL signals AI engines check: who reviewed it and
     // who it is for. The reviewer is the Organization's content team (honest).
     reviewedBy: medicalReviewerNode(),
