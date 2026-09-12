@@ -11,7 +11,7 @@ import {
   type AnnualChange,
 } from "@/lib/engagement/annual-review-groups";
 import { ValueLine } from "@/components/ValueLine";
-import { ProgressSection } from "@/components/ProgressSection";
+import { ProgressWithRange } from "@/components/ProgressWithRange";
 import { buildProgress, type ProgressReading } from "@/lib/results/progress";
 
 export const metadata = {
@@ -121,10 +121,15 @@ export default async function AnnualReviewPage() {
         ))}
       </div>
 
-      {/* Session 4 Task 6 — progress narrative ABOVE the compare/changes table. */}
+      {/* Session 4 Task 6 + NIGHT1B Task 12 — progress narrative ABOVE the compare
+          table, now with a 3M/6M/1Y/All time-range selector. Shown at 2+ reports. */}
       {progress.hasContent && (
         <div className="mt-8">
-          <ProgressSection progress={progress} />
+          <ProgressWithRange
+            series={Object.fromEntries(progressSeries)}
+            reportCount={review.reportsUploaded}
+            nowISO={new Date().toISOString().slice(0, 10)}
+          />
         </div>
       )}
 

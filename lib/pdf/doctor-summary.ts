@@ -48,6 +48,16 @@ export interface DoctorSummaryParam {
   /** NIGHT1B task-3 — the printed assay method, or null. Shown as a small note
    *  under the test name; never invented. */
   method?: string | null;
+  /** NIGHT1B task-12 — up to 3 PRIOR readings (most-recent-first), each with the
+   *  reference range AS PRINTED THEN, so the comparison is honest across labs. */
+  priorReadings?: PriorReading[];
+}
+
+export interface PriorReading {
+  value: number;
+  refLow: number | null;
+  refHigh: number | null;
+  unit?: string;
 }
 
 export interface DoctorSummaryChange {
@@ -230,6 +240,27 @@ function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange:
 }
 
 /**
+ * NIGHT1B task-12 — previous value(s) with the range as printed then, beneath the
+ * current value: "prev 6.7 (4–5.6)". Honest across labs — the range moves too.
+ */
+function priorCell(p: DoctorSummaryParam): string {
+  const priors = p.priorReadings ?? [];
+  if (priors.length === 0) return "";
+  const lines = priors.map((r) => {
+    const range =
+      r.refLow !== null && r.refHigh !== null
+        ? ` (${r.refLow}–${r.refHigh})`
+        : r.refHigh !== null
+          ? ` (<${r.refHigh})`
+          : r.refLow !== null
+            ? ` (>${r.refLow})`
+            : "";
+    return `prev ${r.value}${range}`;
+  });
+  return `<div class="note">${esc(lines.join(" · "))}</div>`;
+}
+
+/**
  * FIX-1 — the full named-band table for a multi-band parameter, marking the band
  * the patient's value falls in. Empty string for a simple single-range param.
  */
@@ -340,7 +371,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
           .map(
             (p) => `<tr>
               <td><strong>${esc(p.name)}</strong>${p.method ? `<div class="note">Method: ${esc(p.method)}</div>` : ""}${p.explanation ? `<div class="note">${esc(p.explanation)}</div>` : `<div class="note">${esc(ESCALATION)}</div>`}</td>
-              <td class="num">${esc(p.valueDisplay ?? String(p.value))} ${esc(p.unit)}</td>
+              <td class="num">${esc(p.valueDisplay ?? String(p.value))} ${esc(p.unit)}${priorCell(p)}</td>
               <td class="num">${esc(rangeText(p))}${bandsCell(p)}</td>
               <td>${statusCell(p.flag)}</td>
             </tr>`,
@@ -615,8 +646,11 @@ export function buildDoctorSummaryData(input: {
   hasTumourMarkers?: boolean;
   /** Task 9B — qualitative morphology comments carried to the doctor PDF. */
   labComments?: Array<{ name: string; text: string }>;
-  /** Session 4 Task 6 — the progress narrative, when 3+ reports exist. */
+  /** Session 4 Task 6 — the progress narrative, when 2+ reports exist. */
   progress?: ProgressSummary;
+  /** NIGHT1B task-12 — prior readings (most-recent-first, already excludes the
+   *  current report) per canonical, each with the range as printed then. */
+  priorReadings?: Map<string, PriorReading[]>;
 }): DoctorSummaryData {
   const priorByName = new Map(input.priorParams.map((p) => [p.canonical, p]));
   const changes: DoctorSummaryChange[] = [];
@@ -731,6 +765,8 @@ export function buildDoctorSummaryData(input: {
       valueDisplay: p.valueDisplay,
       refText: p.refText ?? null,
       method: p.method ?? null,
+      // NIGHT1B task-12 — up to 3 prior readings with their then-printed range.
+      priorReadings: (input.priorReadings?.get(p.canonical) ?? []).slice(0, 3),
     })),
     changes,
     questionGroups: input.questionGroups

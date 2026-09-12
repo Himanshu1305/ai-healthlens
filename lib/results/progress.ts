@@ -26,6 +26,29 @@ export interface ProgressReading {
   dateISO: string;
 }
 
+/** NIGHT1B Task 12 — the time-range selector options on the progress charts. */
+export type ProgressRange = "3M" | "6M" | "1Y" | "All";
+export const PROGRESS_RANGES: ProgressRange[] = ["3M", "6M", "1Y", "All"];
+
+/**
+ * Keep only readings within `range` of `nowISO` (YYYY-MM-DD). "All" returns every
+ * reading. Pure + deterministic — the cutoff is derived from the passed nowISO, so
+ * no hidden clock. A reading exactly on the cutoff date is kept.
+ */
+export function filterReadingsByRange(
+  readings: ProgressReading[],
+  range: ProgressRange,
+  nowISO: string,
+): ProgressReading[] {
+  if (range === "All") return readings;
+  const months = range === "3M" ? 3 : range === "6M" ? 6 : 12;
+  const now = new Date(`${nowISO}T00:00:00Z`);
+  const cutoff = new Date(now);
+  cutoff.setUTCMonth(cutoff.getUTCMonth() - months);
+  const cutoffISO = cutoff.toISOString().slice(0, 10);
+  return readings.filter((r) => r.dateISO >= cutoffISO);
+}
+
 export interface ParameterProgress {
   canonical: string;
   trend: ProgressTrend;
@@ -125,7 +148,9 @@ export function buildProgress(
   const needsAttention: ParameterProgress[] = [];
   const stable: ParameterProgress[] = [];
 
-  if (reportCount >= 3) {
+  // NIGHT1B Task 12 — the progress narrative now opens at 2+ reports (was 3+).
+  // A single report has nothing to trend against; two is enough for a first read.
+  if (reportCount >= 2) {
     for (const [canonical, readings] of seriesByCanonical) {
       const p = buildParameterProgress(canonical, readings);
       if (!p) continue;
@@ -142,7 +167,7 @@ export function buildProgress(
     needsAttention,
     stable,
     hasContent:
-      reportCount >= 3 &&
+      reportCount >= 2 &&
       improved.length + improving.length + needsAttention.length + stable.length > 0,
   };
 }
