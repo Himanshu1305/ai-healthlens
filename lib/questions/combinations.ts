@@ -877,4 +877,61 @@ export const COMBINATION_RULES: CombinationRule[] = [
     cannotConclude:
       "A low ratio alongside an in-range creatinine and eGFR describes the numbers, not a problem — diet, hydration and recent meals all feed into it.",
   },
+
+  // ===== NIGHT23 Task 22 — anaemia subtype rules (Wintrobe/WHO MCV classes) =====
+  ...((): CombinationRule[] => {
+    const WHO: Source = { body: "WHO", detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity", year: "2011" };
+    const BSH: Source = { body: "BSH", detail: "British Society for Haematology, iron deficiency and anaemia guidelines", year: "2021" };
+    const ctx = (read: string, cannot: string, id: string, params: RuleParam[], group: string, pattern?: string, next?: string): CombinationRule => ({
+      id, params,
+      question: () => "Several of my blood-count results were flagged together — what does this combination describe, and what would you look at next?",
+      groupLabel: group, readTogether: read, source: WHO,
+      ...(pattern ? { patternName: pattern, patternSource: BSH } : {}),
+      ...(next ? { nextTests: next, nextTestsSource: BSH } : {}),
+      cannotConclude: cannot,
+      ...(pattern ? { cannotConcludeSource: BSH } : {}),
+    });
+    return [
+      ctx("because a doctor reads haemoglobin, red-cell size and iron stores together to describe the shape of an anaemia",
+        "This pattern describes low iron stores with small red cells; confirming the cause still needs the full iron studies and your history.",
+        "anaemia-micro-low-ferritin", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"low"},{canonical:"Ferritin",pattern:"low"}],
+        "the blood count and iron stores", "an iron-deficiency pattern", "a full iron panel and a review of possible sources of loss"),
+      ctx("because small red cells with iron stores that are not low point a doctor away from simple iron deficiency",
+        "Small red cells with a ferritin that is not low do not fit simple iron deficiency — a doctor considers thalassaemia trait or anaemia of chronic disease, which need other tests.",
+        "anaemia-micro-high-ferritin", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"low"},{canonical:"Ferritin",pattern:"high"}],
+        "the blood count and iron stores", undefined, "haemoglobin electrophoresis and inflammatory markers"),
+      ctx("because large red cells alongside a low B12 are read together as a possible cause of the anaemia",
+        "Large red cells with a low B12 describe a pattern; the cause and whether folate is also involved need further tests.",
+        "anaemia-macro-b12", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"high"},{canonical:"Vitamin B12",pattern:"low"}],
+        "the blood count, red-cell size and B12", "a B12-related megaloblastic pattern", "folate, and tests for the cause of low B12"),
+      ctx("because large red cells alongside a low folate are read together as a possible cause of the anaemia",
+        "Large red cells with a low folate describe a pattern; the B12 result is needed too, since the two deficiencies look identical.",
+        "anaemia-macro-folate", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"high"},{canonical:"Folate",pattern:"low"}],
+        "the blood count, red-cell size and folate", "a folate-related megaloblastic pattern", "a B12 level to complete the picture"),
+      ctx("because when both B12 and folate are low they are addressed together",
+        "A low B12 and a low folate together both need addressing; which contributes more is a clinical judgement with further tests.",
+        "anaemia-macro-b12-folate", [{canonical:"Vitamin B12",pattern:"low"},{canonical:"Folate",pattern:"low"},{canonical:"MCV",pattern:"high"}],
+        "B12, folate and red-cell size", "a combined B12 and folate pattern", "review of diet, absorption and the cause of each deficiency"),
+      ctx("because a normal average cell size with a wide spread can hide two problems at once",
+        "A normal MCV with a high RDW can mask a mix of deficiencies (for example iron plus B12 or folate); the individual studies are what separate them.",
+        "anaemia-normo-high-rdw", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"normal"},{canonical:"RDW",pattern:"high"}],
+        "the blood count, red-cell size and spread", undefined, "iron studies plus B12 and folate"),
+      ctx("because an anaemia with normal-sized cells and normal iron and vitamin studies is read as a starting point for more tests",
+        "A normal-sized-cell anaemia with normal iron and B12/folate describes the picture so far, not the cause — a reticulocyte count may be the next step.",
+        "anaemia-normo-normal-studies", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"normal"},{canonical:"Ferritin",pattern:"normal"}],
+        "the blood count and iron stores", undefined, "a reticulocyte count and a review of other causes"),
+      ctx("because iron stores can fall before the blood count does",
+        "A low ferritin with a normal haemoglobin describes early iron depletion — stores are low before the blood count drops, which is worth a doctor's note.",
+        "iron-depletion-pre-anaemia", [{canonical:"Ferritin",pattern:"low"},{canonical:"Hemoglobin",pattern:"normal"}],
+        "iron stores and the blood count", undefined, "a review of iron intake and any sources of loss"),
+      ctx("because the iron studies are read as a set to describe iron status",
+        "Low iron with a high iron-binding capacity and low stores describes an iron-deficiency pattern across the studies; the source still needs looking into.",
+        "iron-studies-deficiency", [{canonical:"Serum Iron",pattern:"low"},{canonical:"TIBC",pattern:"high"},{canonical:"Ferritin",pattern:"low"}],
+        "the iron studies", "an iron-deficiency pattern", "a review of possible sources of iron loss"),
+      ctx("because iron that is low while stores are not, with a low binding capacity, points a doctor away from simple iron deficiency",
+        "Low iron with a normal-or-high ferritin and a low binding capacity fits anaemia of chronic disease rather than iron deficiency — the distinction needs clinical context.",
+        "iron-studies-chronic-disease", [{canonical:"Serum Iron",pattern:"low"},{canonical:"TIBC",pattern:"low"},{canonical:"Ferritin",pattern:"high"}],
+        "the iron studies", undefined, "inflammatory markers and a review of any long-term condition"),
+    ];
+  })(),
 ];
