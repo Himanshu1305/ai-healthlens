@@ -4540,7 +4540,6 @@ files untouched.
 Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
 `cleanup-invoice-backfill`, `cleanup-deletion`.
 
-<<<<<<< Updated upstream
 ## PRODUCTION MERGE (2026-09-11 — develop → main, auto-deploy verified)
 
 - **develop merged into main** on 2026-09-11 via PR #1
@@ -4586,7 +4585,6 @@ Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
   v8's first real exercise is the next scheduled run or a manual dispatch.
 - Newer majors also exist for the bumped actions (`checkout` v7.0.1, `setup-node`
   v7.0.0); v5 was chosen as the minimal Node 24 bump.
-=======
 ## CODE BACKLOG
 
 Documented-but-not-built engineering work, captured for a later session. Each must
@@ -4618,4 +4616,3 @@ hold the T2 line (no diagnosis, no prediction, no prescription) if built.
    2026): the tool "did not see anything wrong" even when it missed explaining some
    parameters — preserve that safe behavior while making the gap feel less like a
    dead end.
->>>>>>> Stashed changes
