@@ -23,7 +23,7 @@ const DIAGNOSIS_RE =
 describe("contentv2 phase 2 — purpose (positive)", () => {
   it("all 154 parameters have a non-empty purpose", () => {
     // 151 baseline + 3 FIXES2 tumour markers.
-    expect(PARAMETER_PAGES.length).toBe(171);
+    expect(PARAMETER_PAGES.length).toBe(172);
     for (const p of PARAMETER_PAGES) {
       expect(p.purpose.trim().length, `${p.canonical} purpose empty`).toBeGreaterThan(0);
     }

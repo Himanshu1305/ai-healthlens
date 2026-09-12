@@ -95,7 +95,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Pancreas & insulin (2 tests): https://aihealthlens.usdvisionai.workers.dev/systems/pancreas
 - Inflammation & immunity (5 tests): https://aihealthlens.usdvisionai.workers.dev/systems/inflammation-immunity
 - Hormones (19 tests): https://aihealthlens.usdvisionai.workers.dev/systems/hormones
-- Tumour markers (12 tests): https://aihealthlens.usdvisionai.workers.dev/systems/cancer-markers
+- Tumour markers (13 tests): https://aihealthlens.usdvisionai.workers.dev/systems/cancer-markers
 - Infection (3 tests): https://aihealthlens.usdvisionai.workers.dev/systems/infection
 
 ## Tests by condition
@@ -114,7 +114,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Spanish (Español): 44 parameters — https://aihealthlens.usdvisionai.workers.dev/es/parameters
 - All languages: https://aihealthlens.usdvisionai.workers.dev/languages
 
-## All parameters (171 pages), by panel
+## All parameters (172 pages), by panel
 ### Complete Blood Count (CBC)
 - Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/hemoglobin
 - RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/rbc
@@ -298,6 +298,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - CA 27-29: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-27-29
 - Thyroglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/thyroglobulin
 - Calcitonin: https://aihealthlens.usdvisionai.workers.dev/parameters/calcitonin
+- CA 72-4: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-72-4
 ### Coagulation Panel
 - PT (Prothrombin Time): https://aihealthlens.usdvisionai.workers.dev/parameters/pt-prothrombin-time
 - INR: https://aihealthlens.usdvisionai.workers.dev/parameters/inr

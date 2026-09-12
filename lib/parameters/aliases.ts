@@ -113,6 +113,10 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["PTT", "aPTT"],
   ["D dimer", "D-dimer"],
   ["D-Dimer", "D-dimer"],
+  // ── NIGHT23 Task 21 — CA 72-4 ──
+  ["CA72-4", "CA 72-4"],
+  ["TAG-72", "CA 72-4"],
+  ["Cancer Antigen 72-4", "CA 72-4"],
 ];
 
 export const ALIAS_TO_CANONICAL: Map<string, string> = new Map(

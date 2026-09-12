@@ -17,7 +17,7 @@ import { sharedConsecutiveWordRun, longSentences } from "@/lib/content/plain-lan
 // CA-125) + 7 FIXES5 tumour markers (CEA, CA 19-9, AFP, HE4, CA 15-3, CA 27-29,
 // Calcitonin; Thyroglobulin MOVED from thyroid so it is not net-new). This is a
 // no-deletion guard: it rises when pages are intentionally added.
-const PARAM_COUNT = 171; // +4 NIGHT23 coag (PT, INR, aPTT, D-dimer)
+const PARAM_COUNT = 172; // +1 NIGHT23 CA 72-4
 const CITATION_BASELINE = 234; // "body" markers across facts/*.json (Phase 0).
 
 /** The four page-rendered prose fields the PAGE-DUP rule holds apart. */

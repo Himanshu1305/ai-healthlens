@@ -1589,5 +1589,118 @@
         "a": "Calcitonin is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
     ]
+  },
+  {
+    "canonical": "CA 72-4",
+    "panel": "tumour",
+    "unit": "U/mL",
+    "sampleType": "blood",
+    "aka": [
+      "CA 72-4",
+      "CA72-4",
+      "TAG-72",
+      "Cancer Antigen 72-4"
+    ],
+    "layTerm": "CA 72-4 tumour marker",
+    "reviewPending": true,
+    "isTumourMarker": true,
+    "answerLede": "CA 72-4 is a tumour-associated marker, not a tumour-specific one. A raised result does not mean cancer, and a normal one does not rule it out.",
+    "inPlainWords": "This is a substance a lab can measure that some conditions raise.",
+    "whatItIs": "It is a protein-sugar complex (TAG-72) measured in the blood. Many ordinary conditions can raise it, so it is read in full context.",
+    "whyTested": "A specialist uses it mainly to follow a known condition over time, usually as part of a panel rather than alone.",
+    "purpose": "This marker can rise with several conditions, most of them not cancer [NACB, 2008]. Because its standalone sensitivity and specificity vary, it is usually ordered alongside other markers. The trend across readings matters more than one value.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "See lab report reference range — varies by laboratory and method",
+    "primarySource": {
+      "body": "NACB",
+      "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+      "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+      "year": "2008"
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-usual value has many ordinary causes and is read in full clinical context by a specialist. It is worth discussing with your doctor.",
+    "lowMeans": "A normal or low value is read alongside the rest of the picture. It is worth discussing with your doctor.",
+    "factors": [
+      "Inflammation of the pancreas (pancreatitis)",
+      "Liver cirrhosis",
+      "Rheumatoid arthritis",
+      "Ovarian cysts",
+      "Benign lung disease"
+    ],
+    "indiaContext": "",
+    "cannotTellYou": "CA 72-4 is tumour-associated, not tumour-specific — a raised value does not mean cancer and a normal value does not rule it out [NACB, 2008]. It is usually read as part of a panel, not alone, because its standalone sensitivity and specificity vary.",
+    "benignCauses": [
+      {
+        "cause": "Inflammation of the pancreas (pancreatitis)",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Liver cirrhosis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Rheumatoid arthritis",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Ovarian cysts",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Benign lung disease",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Gastric (stomach) cancer, the primary monitoring use",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Colorectal, ovarian and pancreatic cancers, where it is sometimes followed",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers",
+          "year": "2008"
+        }
+      }
+    ],
+    "trendNote": "Clinicians read CA 72-4 as a trend across several readings, not a single value.",
+    "relatedParameterCanonicals": [
+      "CEA",
+      "CA 19-9"
+    ]
   }
 ]
