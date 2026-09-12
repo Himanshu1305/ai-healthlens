@@ -231,7 +231,9 @@ export default async function LandingPage() {
           {t("personaTitle")}
         </h2>
         <p className="mt-2 max-w-xl text-muted">{t("personaLede")}</p>
-        <PersonaTiles labels={personaLabels} />
+        <div className="mt-6">
+          <PersonaTiles labels={personaLabels} />
+        </div>
       </section>
 
       {/* NIGHT23 Task 35 — lab-agnostic + no-test-selling positioning. Stated

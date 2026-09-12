@@ -712,7 +712,7 @@
     "inPlainWords": "This is a sugar-protein some cells release, and blocked bile or inflammation can raise it.",
     "answerLede": "A raised CA 19-9 often comes from a bile blockage rather than cancer, and some people never make it at all. A specialist reads it beside a scan.",
     "purpose": "The value of CA 19-9 lies in its trend. A specialist watches whether it falls and stays low while managing a known pancreas or bile-duct problem. Blocked bile alone lifts it, so it is paired with a scan [ASCO, 2006].",
-    "cannotTellYou": "CA 19-9 is not a screening test for cancer. Blocked bile and inflammation raise it, about one person in ten cannot make it at all, and a normal result does not rule cancer out. A doctor reads it with imaging and your history [NACB, 2010]. About 5–10% of people do not make the Lewis antigen needed to produce CA 19-9, so their level stays undetectable whatever their health.",
+    "cannotTellYou": "CA 19-9 is not a screening test for cancer. Blocked bile and inflammation raise it, about one person in ten cannot make it at all, and a normal result does not rule cancer out. A doctor reads it with imaging and your history [NACB, 2010]. This happens because some people do not make the Lewis antigen needed to produce CA 19-9, so their level stays undetectable whatever their health.",
     "whatItIs": "CA 19-9 is a carbohydrate marker carried on proteins from the pancreas and bile ducts. When bile cannot drain, or these organs are inflamed, more appears in the blood. You will often see it listed as a cancer marker, which is simply another name for a tumour marker.",
     "whyTested": "You may have this test to keep an eye on an already-identified pancreas or bile problem, or within a specialist's assessment. It is read with a scan.",
     "benignCauses": [
@@ -1605,7 +1605,7 @@
     "reviewPending": true,
     "isTumourMarker": true,
     "answerLede": "CA 72-4 is a tumour-associated marker, not a tumour-specific one. A raised result does not mean cancer, and a normal one does not rule it out.",
-    "inPlainWords": "This is a substance a lab can measure that some conditions raise.",
+    "inPlainWords": "This is a cancer marker, a substance many ordinary conditions raise, not just cancer.",
     "whatItIs": "It is a protein-sugar complex (TAG-72) measured in the blood. Many ordinary conditions can raise it, so it is read in full context.",
     "whyTested": "A specialist uses it mainly to follow a known condition over time, usually as part of a panel rather than alone.",
     "purpose": "This marker can rise with several conditions, most of them not cancer [NACB, 2008]. Because its standalone sensitivity and specificity vary, it is usually ordered alongside other markers. The trend across readings matters more than one value.",
@@ -1701,6 +1701,12 @@
     "relatedParameterCanonicals": [
       "CEA",
       "CA 19-9"
+    ],
+    "extraFaqs": [
+      {
+        "q": "Is CA 72-4 a cancer marker?",
+        "a": "CA 72-4 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
+      }
     ]
   }
 ]

@@ -35,7 +35,7 @@ export function PersonaTiles({ labels }: { labels: Record<PersonaContext, string
 
   return (
     <ul
-      className="mt-6 grid gap-3 sm:grid-cols-3 lg:grid-cols-5"
+      className="grid gap-3 sm:grid-cols-3 lg:grid-cols-5"
       data-testid="persona-tiles"
     >
       {PERSONA_CONTEXTS.map((ctx) => {
