@@ -1,5 +1,6 @@
 import { Sparkles, Layers, Check, HelpCircle, CalendarCheck, CalendarClock, ChevronDown } from "lucide-react";
 import type { ReportSummary } from "@/lib/results/synthesis";
+import { ContextFramingNote } from "@/components/ContextFramingNote";
 
 /**
  * FIX-4 — a collapsed preview of the "cannot tell us" section: the first sentence
@@ -87,6 +88,10 @@ export function ReportSummary({
       className="space-y-5 rounded-xl border border-hairline bg-surface p-card"
     >
       <h2 className="font-serif text-xl font-semibold text-ink">{labels.heading}</h2>
+
+      {/* NIGHT23 Task 34 — optional, session-only framing line (persona hint).
+          Renders nothing unless the visitor chose a persona on the homepage. */}
+      <ContextFramingNote />
 
       {/* Session 3 Task 4 — the calm worry-triage signal, at the very top before
           the opener. A nudge toward a conversation, never a medical alert. */}

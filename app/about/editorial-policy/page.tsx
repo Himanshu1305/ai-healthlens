@@ -36,7 +36,7 @@ export default function EditorialPolicyPage() {
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">Editorial policy</h1>
       <p className="mt-4 text-lg leading-relaxed text-ink">
         Everything we publish is written to help you understand a lab result — never to
-        diagnose, predict an outcome, or sell you anything.
+        give a diagnosis, predict an outcome, or sell you anything.
       </p>
       <Section heading="How our content is written">
         <p>Every parameter page opens with a direct, plain-language answer, then explains what the test measures and why a doctor orders it. We hold a strict safety line: we explain values, we never tell you what condition you have, and we never predict what will happen to you.</p>
