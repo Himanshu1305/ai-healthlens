@@ -4695,3 +4695,76 @@ Honest status so the next session starts clean, not from a false "done":
   `reviewPending: true` on the page's content object.
 - DDL (missing_parameters table + RPC) is in `NOTES_MISSING_PARAMETERS.sql` for
   manual execution, per the standing "never run migrations from code" rule.
+
+## NIGHT 1B — ARCHITECTURE + CONTENT (2026-09-12 — branch night1-foundation)
+
+The 9 carried-forward tasks, all completed. Baseline→final: vitest **3783 → 3853
+pass** (same 4 known live-DB residuals — zero regressions); verify:pii / content /
+seo / rls all PASS; build OK; E2E 10 passed (night1b + full-regression, both
+viewports, free + Pro). Each task its own commit + POS/NEG/EDGE tests.
+
+- **Task 3 — Method column.** `method` threaded extractor→model→card→doctor PDF
+  (both renderers); never invented; DDL for the column in `NOTES_METHOD_COLUMN.sql`
+  (display is live once the column + data exist; extraction never breaks meanwhile).
+- **Task 6 — derived pages.** 9 of the 12 already existed; added the 3 genuinely
+  missing: **LDL : HDL Ratio, Beta Cell Function (%B), Insulin Sensitivity (%S)**
+  (161 → 164 param pages), full template + "calculated, moves with its inputs"
+  framing + citations (LAI, Oxford HOMA2).
+- **Task 7 — insulin cluster.** Fasting Insulin + HOMA-IR (existing) + %B + %S link
+  4-way (related-params, both directions); HOMA2 validity range (2.9–57.6 µU/mL /
+  54.1–450.5 mg/dL) + exogenous-insulin caveat on every HOMA2-derived page.
+- **Task 8 — ratio combination rules.** 24 → **28** (the documented 28 was wrong;
+  real was 24). Added tc-hdl-ldl-hdl-ratio (dormant until Task-6 LDL:HDL landed —
+  now live), hdl-nonhdl-ratio-atherogenic (LAI), insulin-homair-glucose-resistance
+  (ADA), bun-creatinine-ratio-context (KDIGO). T2-audited.
+- **Task 9 — 13-system taxonomy.** `content/systems/taxonomy.ts` — MANY-TO-MANY:
+  `primarySystem` (exactly one; breadcrumb + canonical grouping) + `secondarySystems`
+  (cross-listing, never contains the primary). Panel default + PRIMARY_OVERRIDE +
+  SECONDARY maps cover all 164 params; a build-guard test fails CI if any param is
+  unmapped; overrides guarantee bone-calcium/pancreas/infection each have a primary.
+  Patterns (20) + conditions (8) tagged too.
+- **Task 10 — system hub pages.** `/systems` index + `/systems/[slug]` × 13
+  (English), breadcrumb on parameter pages, sitemap + llms.txt. A test fails if any
+  existing `/parameters/[slug]` URL changes. DEFERRED: the 9 language variants
+  (`/[lang]/systems`) need a native-translation pass (not machine-translated here).
+- **Task 11 — results grouped by system.** `groupResultsBySystem` (pure): buckets
+  (out-of-range / within / uncomparable), per-system fraction, header triplet,
+  positive chip, completeness-only "not tested" block (no commercial language).
+  Added as a section after the attention list — the existing attention + panel
+  layout (most-tested surface) left intact to avoid destabilising it.
+- **Task 12 — longitudinal.** Progress gate **3+ → 2+**; doctor PDF shows up to 3
+  prior values each with the range AS PRINTED THEN ('prev 6.7 (4–5.6)'); two-part
+  PDF framing note (Part 1 significant summary / Part 2 all results); 3M/6M/1Y/All
+  time-range selector (`ProgressWithRange` + pure `filterReadingsByRange`).
+- **Task 13 — BandedScale wiring + T2 audit.** eGFR (KDIGO) + fasting glucose (ADA)
+  VALUE_BANDS now render via `BandedScale` on the results card + doctor PDF (was
+  parameter-page only). `valueBandScale` places the value with [low,high) bounds.
+  **T2 LABEL AUDIT (highest risk): all 20+ band labels across HbA1c, glucose, eGFR,
+  LDL, Vitamin D, Triglycerides PASS** — every label names the published
+  range/category ('Diabetes range', 'Normal or high (G1)'), none says 'you have X';
+  all pass diagnosticInferenceViolations + predictionViolations.
+
+### Design decisions
+
+- `matchMethod` union gained `"alias"` (Night 1); taxonomy is many-to-many with a
+  single primary; noindex (`reviewPending`) lives on the English source page and
+  governs all language variants.
+- Combination rule count is **28** (corrected from the stale 28→actually-24→now-28).
+- Two DDL files await manual Supabase Studio execution:
+  `NOTES_MISSING_PARAMETERS.sql` (Night 1) and `NOTES_METHOD_COLUMN.sql` (Task 3).
+
+### Regressions found at final verification (all fixed, none logged-and-skipped)
+
+The +3 parameter pages broke 8 tests (hardcoded counts + a bare-domain citation
+URL + two unrecognised citation bodies + the lipid clinical order + the answer-lede
+keyword rule). All fixed: approved-bodies list extended (LAI, Oxford HOMA2), LAI
+url dropped, answer-ledes reworded to carry the canonical, LDL:HDL repositioned in
+lipid-iron.json to its clinical slot, count baselines bumped 161 → 164. Back to the
+4 known live-DB residuals.
+
+### Deferred / not done (honest)
+
+- Task 10 language variants (`/[lang]/systems` × 9) — need native translation.
+- The 4 live-DB residual tests (batch2-phase1 ×3, cleanup-deletion,
+  cleanup-invoice-backfill) remain — they require a seeded production DB, unchanged
+  from baseline.
