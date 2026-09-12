@@ -136,6 +136,16 @@ export default async function LandingPage() {
         </p>
       </section>
 
+      {/* NIGHT23 Task 33 — compact privacy trust strip, homepage-visible (design-
+          system icons, not emoji — consistent with the no-flag/no-emoji rule). */}
+      <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" data-testid="privacy-trust-strip">
+        <ul className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-center sm:gap-8">
+          <li className="flex items-center gap-2"><Lock className="size-4 shrink-0 text-brand" aria-hidden /> Your file is never stored or sold</li>
+          <li className="flex items-center gap-2"><Ban className="size-4 shrink-0 text-brand" aria-hidden /> Not used to train AI</li>
+          <li className="flex items-center gap-2"><ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden /> DPDP Act 2023 compliant</li>
+        </ul>
+      </section>
+
       {/* Security trust strip (OVERNIGHT Phase 7) — a distinct, bold section that
           adds to (does not replace) the hero's three trust bullets. */}
       <section
