@@ -967,4 +967,38 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "A higher AMH with a higher LH is an ovarian-reserve context note only."),
     ];
   })(),
+
+  // ===== NIGHT23 Task 24 — thyroid antibody combination rules =====
+  ...((): CombinationRule[] => {
+    const ATA: Source = { body: "ATA", detail: "American Thyroid Association, guidelines for hypothyroidism in adults", year: "2014" };
+    const mk = (id: string, params: RuleParam[], read: string, cannot: string, pattern?: string, next?: string): CombinationRule => ({
+      id, params,
+      question: () => "My thyroid results were flagged together — what does this combination describe, and what would you check next?",
+      groupLabel: "the thyroid markers", readTogether: read, source: ATA,
+      ...(pattern ? { patternName: pattern, patternSource: ATA } : {}),
+      ...(next ? { nextTests: next, nextTestsSource: ATA } : {}),
+      cannotConclude: cannot, ...(pattern ? { cannotConcludeSource: ATA } : {}),
+    });
+    return [
+      mk("tsh-ft4-tpo-subclinical-autoimmune", [{canonical:"TSH",pattern:"high"},{canonical:"Free T4 (FT4)",pattern:"normal"},{canonical:"Anti-TPO Antibody",pattern:"high"}],
+        "because a raised TSH with a normal free T4 and positive antibodies are read together",
+        "This describes a subclinical picture with antibodies present; whether and when it progresses is a clinical judgement over time, not something a single set can tell you.",
+        "a subclinical hypothyroid pattern with an autoimmune component", "a repeat TSH and free T4 over time"),
+      mk("tsh-ft4-no-tpo-subclinical", [{canonical:"TSH",pattern:"high"},{canonical:"Free T4 (FT4)",pattern:"normal"},{canonical:"Anti-TPO Antibody",pattern:"normal"}],
+        "because a raised TSH with a normal free T4 and negative antibodies describe a different trajectory from the autoimmune form",
+        "A subclinical picture without antibodies tends to follow a different course; only repeat testing over time clarifies it.",
+        "a subclinical hypothyroid pattern without an autoimmune component", "a repeat TSH over a few months"),
+      mk("tsh-normal-tpo-euthyroid-autoimmune", [{canonical:"TSH",pattern:"normal"},{canonical:"Free T4 (FT4)",pattern:"normal"},{canonical:"Anti-TPO Antibody",pattern:"high"}],
+        "because normal thyroid function with positive antibodies is read as antibodies present while function is currently normal",
+        "Antibodies present with normal function describe current thyroid activity, not a future course — monitoring over time is how a doctor follows it.",
+        "euthyroid autoimmune thyroiditis", "periodic TSH monitoring"),
+      mk("tsh-ft4-tpo-overt-autoimmune", [{canonical:"TSH",pattern:"high"},{canonical:"Free T4 (FT4)",pattern:"low"},{canonical:"Anti-TPO Antibody",pattern:"high"}],
+        "because a raised TSH with a low free T4 and positive antibodies are read together",
+        "This describes an overt picture with antibodies present; the management is a clinical decision for your doctor, not something these numbers settle alone.",
+        "an overt hypothyroid pattern with an autoimmune component", "a clinical review with your doctor"),
+      mk("tsh-hscrp-inflammation", [{canonical:"TSH",pattern:"high"},{canonical:"hs-CRP",pattern:"high"}],
+        "because a raised TSH alongside a raised inflammation marker is noted together",
+        "Inflammation can occur alongside a subclinical thyroid picture, but which came first, or whether they are related at all, cannot be told from these values alone."),
+    ];
+  })(),
 ];
