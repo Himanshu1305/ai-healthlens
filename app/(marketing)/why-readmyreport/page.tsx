@@ -241,6 +241,27 @@ export default async function WhyReadMyReportPage() {
         </ul>
       </section>
 
+      {/* NIGHT23 Task 35 — lab-agnostic + no-test-selling positioning, mirrored
+          from the homepage so the claim is consistent wherever we compare. */}
+      <section
+        className="mt-14 rounded-xl border border-hairline bg-surface p-6"
+        data-testid="why-positioning"
+      >
+        <h2 className="font-serif text-2xl font-semibold text-ink">
+          Built around your lab, not ours
+        </h2>
+        <ul className="mt-4 space-y-3 text-ink">
+          <li>
+            We read any lab&apos;s report and check every value against that same
+            lab&apos;s printed reference range. We are not tied to one laboratory.
+          </li>
+          <li>
+            We do not sell lab tests and we do not earn commission on any test.
+            Nothing here is an ad for a test you should buy.
+          </li>
+        </ul>
+      </section>
+
       {/* CTAs */}
       <div className="mt-14 flex flex-col gap-3 sm:flex-row">
         <Link
