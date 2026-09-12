@@ -51,9 +51,9 @@ function paramsFor(id: string): SynthParam[] {
 }
 
 describe("Task 6 — the 13 new rules exist and fire", () => {
-  it("all 13 new rule ids are present (38 rules total)", () => {
+  it("all 13 new rule ids are present (43 rules total)", () => {
     for (const id of NEW_IDS) expect(byId.has(id), id).toBe(true);
-    expect(COMBINATION_RULES.length).toBe(38); // NIGHT23 Task 22 +10 anaemia
+    expect(COMBINATION_RULES.length).toBe(43); // +5 PCOS
   });
 
   it("positive: each new rule fires when all its params match", () => {

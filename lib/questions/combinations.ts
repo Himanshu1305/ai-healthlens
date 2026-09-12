@@ -934,4 +934,37 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "the iron studies", undefined, "inflammatory markers and a review of any long-term condition"),
     ];
   })(),
+
+  // ===== NIGHT23 Task 23 — PCOS panel rules (CONTEXT NOTES ONLY) =====
+  ...((): CombinationRule[] => {
+    const R: Source = { body: "ESHRE/ASRM", detail: "Rotterdam ESHRE/ASRM-Sponsored PCOS Consensus Workshop", year: "2004" };
+    // Every rule is a context note: PCOS needs the Rotterdam criteria (two of three —
+    // irregular ovulation, raised androgens, polycystic ovaries on ultrasound) that a
+    // blood test alone cannot confirm. No patternName → no diagnosis framing.
+    const pcos = (id: string, params: RuleParam[], group: string, read: string, cannot: string): CombinationRule => ({
+      id, params,
+      question: () => "A few of my hormone results were flagged together — what does that combination describe, and what would you look at next?",
+      groupLabel: group,
+      readTogether: `${read}, as a context note only — a blood test alone cannot confirm PCOS, which needs the Rotterdam criteria`,
+      source: R,
+      cannotConclude: `${cannot} These values are a context note, not a diagnosis: PCOS is confirmed by the Rotterdam criteria (two of three — irregular ovulation, raised androgens, polycystic ovaries on ultrasound), which a blood test cannot establish.`,
+    });
+    return [
+      pcos("pcos-androgen-excess", [{canonical:"LH",pattern:"high"},{canonical:"Total Testosterone",pattern:"high"},{canonical:"DHEA-S",pattern:"high"}],
+        "the reproductive and adrenal hormones", "because a doctor reads LH alongside the androgens, where a higher LH relative to FSH and raised androgens are read together",
+        "Raised androgens with a higher LH describe one hormonal picture, not a cause."),
+      pcos("pcos-insulin-hormonal", [{canonical:"Fasting Insulin",pattern:"high"},{canonical:"HOMA-IR",pattern:"high"},{canonical:"LH",pattern:"high"}],
+        "the insulin and reproductive-hormone markers", "because insulin resistance and a higher LH are often read together in this setting",
+        "A raised insulin with a higher LH describes an insulin-resistance-plus-hormonal picture, not a cause."),
+      pcos("pcos-bioavailable-androgen", [{canonical:"SHBG",pattern:"low"},{canonical:"Free Testosterone",pattern:"high"},{canonical:"Total Testosterone",pattern:"high"}],
+        "the androgen and binding-protein markers", "because a low SHBG leaves more free androgen available, so it is read with the testosterone results",
+        "A low SHBG with raised free and total testosterone describes more bioavailable androgen, not a cause."),
+      pcos("pcos-adrenal-consideration", [{canonical:"Total Testosterone",pattern:"high"},{canonical:"LH",pattern:"normal"},{canonical:"FSH",pattern:"normal"}],
+        "the androgen and pituitary-hormone markers", "because raised testosterone with normal pituitary hormones prompts a doctor to weigh an adrenal source alongside an ovarian one",
+        "Raised testosterone with normal LH and FSH suggests an adrenal source should be considered alongside an ovarian one — it is not itself a PCOS finding."),
+      pcos("pcos-ovarian-reserve", [{canonical:"AMH",pattern:"high"},{canonical:"LH",pattern:"high"}],
+        "the ovarian-reserve and reproductive-hormone markers", "because a higher AMH with a higher LH is noted together as an ovarian-reserve context",
+        "A higher AMH with a higher LH is an ovarian-reserve context note only."),
+    ];
+  })(),
 ];
