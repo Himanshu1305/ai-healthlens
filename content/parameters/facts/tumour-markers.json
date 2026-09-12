@@ -16,7 +16,7 @@
     "inPlainWords": "This is a protein from the prostate gland that a man's blood carries in small amounts.",
     "answerLede": "A raised PSA is common and usually has a harmless cause. A doctor reads it with your history, an examination and other tests — never on its own.",
     "purpose": "Doctors use PSA to keep an eye on the prostate, the small gland below a man's bladder. Many ordinary things nudge the number up, so it is read in context and its trend over time matters more than one reading [AUA, 2023].",
-    "cannotTellYou": "PSA is not a test for cancer. It measures a prostate protein, and many things other than cancer raise it. A high PSA does not mean cancer is present, and a normal PSA does not rule it out. Your doctor uses it alongside other information [AUA, 2023].",
+    "cannotTellYou": "PSA is not a test for cancer. It measures a prostate protein, and many things other than cancer raise it. A high PSA does not mean cancer is present, and a normal PSA does not rule it out. Your doctor uses it alongside other information [AUA, 2023]. Finasteride and dutasteride roughly halve PSA values, so current medicines should always be noted when a PSA is read.",
     "whatItIs": "PSA is a protein produced by cells of the prostate. A small amount normally passes into the bloodstream, and several prostate conditions can increase how much appears. You may see it grouped with the so-called cancer markers — people also call these tumour markers, and the two names mean the same thing.",
     "whyTested": "You may have this test to look into urinary symptoms, or as part of a shared decision about prostate health. It is read with an examination and your history.",
     "benignCauses": [
@@ -712,7 +712,7 @@
     "inPlainWords": "This is a sugar-protein some cells release, and blocked bile or inflammation can raise it.",
     "answerLede": "A raised CA 19-9 often comes from a bile blockage rather than cancer, and some people never make it at all. A specialist reads it beside a scan.",
     "purpose": "The value of CA 19-9 lies in its trend. A specialist watches whether it falls and stays low while managing a known pancreas or bile-duct problem. Blocked bile alone lifts it, so it is paired with a scan [ASCO, 2006].",
-    "cannotTellYou": "CA 19-9 is not a screening test for cancer. Blocked bile and inflammation raise it, about one person in ten cannot make it at all, and a normal result does not rule cancer out. A doctor reads it with imaging and your history [NACB, 2010].",
+    "cannotTellYou": "CA 19-9 is not a screening test for cancer. Blocked bile and inflammation raise it, about one person in ten cannot make it at all, and a normal result does not rule cancer out. A doctor reads it with imaging and your history [NACB, 2010]. About 5–10% of people do not make the Lewis antigen needed to produce CA 19-9, so their level stays undetectable whatever their health.",
     "whatItIs": "CA 19-9 is a carbohydrate marker carried on proteins from the pancreas and bile ducts. When bile cannot drain, or these organs are inflamed, more appears in the blood. You will often see it listed as a cancer marker, which is simply another name for a tumour marker.",
     "whyTested": "You may have this test to keep an eye on an already-identified pancreas or bile problem, or within a specialist's assessment. It is read with a scan.",
     "benignCauses": [
