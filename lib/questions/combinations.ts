@@ -68,6 +68,9 @@ export interface CombinationRule {
    */
   cannotConclude?: string;
   cannotConcludeSource?: Source;
+  /** NIGHT23 Task 27 — reviewer-gated: the rule is wired but NOT surfaced in the
+   *  summary until a clinician signs it off. buildSynthesisPartB skips these. */
+  reviewPending?: boolean;
 }
 
 const fmt = (v: ComboValue) => `${v.value} ${v.unit}`.trim();
@@ -1064,4 +1067,28 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "Reduced filtering affects how metabolites are cleared, but a single set cannot tell you why — this is a note for discussion with your doctor, not a conclusion.", KD),
     ];
   })(),
+
+  // ===== NIGHT23 Task 27 — oncology supportive rules (REVIEWER-GATED: reviewPending) =====
+  // Wired but NOT surfaced in the summary until a clinician signs off. Non-specific
+  // markers only; no condition is named; T2 reviewed line by line.
+  {
+    id: "onco-anc-esr-context",
+    params: [{ canonical: "Absolute Neutrophil Count", pattern: "low" }, { canonical: "ESR", pattern: "high" }],
+    question: () => "Two of my results were flagged together — what should I do with them?",
+    groupLabel: "the neutrophil count and the inflammation marker",
+    readTogether: "because a low neutrophil count alongside a raised inflammation marker is worth bringing to your treating team's attention together",
+    source: { body: "BSH", detail: "British Society for Haematology, laboratory haematology guidance", year: "2021" },
+    cannotConclude: "A low neutrophil count with a raised inflammation marker is a context note only; please bring both values to your treating team's attention at your next appointment, who will interpret them with your clinical picture.",
+    reviewPending: true,
+  },
+  {
+    id: "onco-ldh-hb-esr-context",
+    params: [{ canonical: "LDH", pattern: "high" }, { canonical: "Hemoglobin", pattern: "low" }, { canonical: "ESR", pattern: "high" }],
+    question: () => "A few of my results were flagged together — what does that mean for me?",
+    groupLabel: "the LDH, haemoglobin and inflammation markers",
+    readTogether: "because these markers are sometimes looked at together, though many ordinary things move them",
+    source: { body: "BSH", detail: "British Society for Haematology, laboratory haematology guidance", year: "2021" },
+    cannotConclude: "This combination of markers can arise in many conditions; your treating team will interpret them together with your clinical picture, and a single set cannot tell you the cause.",
+    reviewPending: true,
+  },
 ];
