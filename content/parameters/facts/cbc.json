@@ -757,7 +757,8 @@
       "Pregnancy",
       "Long-lasting infection or inflammation"
     ],
-    "indiaContext": "ESR is widely used in India as a low-cost test. It helps track conditions such as tuberculosis, which is a heavy health burden here."
+    "indiaContext": "ESR is widely used in India as a low-cost test. It helps track conditions such as tuberculosis, which is a heavy health burden here.",
+    "cannotTellYou": "ESR is non-specific: it rises with infections, autoimmune conditions, anaemia, some cancers, and in pregnancy, so a raised ESR on its own does not point to any single cause [CLSI, 2011]. The reference range also depends on whether the Westergren or Wintrobe method was used."
   },
   {
     "canonical": "MPV",
