@@ -1001,4 +1001,34 @@ export const COMBINATION_RULES: CombinationRule[] = [
         "Inflammation can occur alongside a subclinical thyroid picture, but which came first, or whether they are related at all, cannot be told from these values alone."),
     ];
   })(),
+
+  // ===== NIGHT23 Task 25 — metabolic syndrome cluster rules (context notes) =====
+  ...((): CombinationRule[] => {
+    const IDF: Source = { body: "IDF", detail: "International Diabetes Federation, consensus definition of the metabolic syndrome", year: "2006" };
+    const LAI: Source = { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" };
+    const mk = (id: string, params: RuleParam[], group: string, read: string, cannot: string, src: Source, pattern?: string): CombinationRule => ({
+      id, params,
+      question: () => "Several metabolic results were flagged together — what does this combination describe for me?",
+      groupLabel: group, readTogether: read, source: src,
+      ...(pattern ? { patternName: pattern, patternSource: src } : {}),
+      cannotConclude: cannot, ...(pattern ? { cannotConcludeSource: src } : {}),
+    });
+    return [
+      mk("metsyn-tg-hdl-glucose-homa", [{canonical:"Triglycerides",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"},{canonical:"Fasting Glucose",pattern:"high"},{canonical:"HOMA-IR",pattern:"high"}],
+        "the metabolic markers", "because a doctor reads triglycerides, HDL, glucose and insulin resistance together as a cluster",
+        "This cluster of markers describes a metabolic picture; the metabolic syndrome is defined by clinical criteria (IDF), so these values are a context note, not a diagnosis.", IDF, "a metabolic syndrome marker cluster"),
+      mk("metsyn-tg-hdl-hscrp", [{canonical:"Triglycerides",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"},{canonical:"hs-CRP",pattern:"high"}],
+        "the lipid and inflammation markers", "because an atherogenic lipid balance and a raised inflammation marker are read together",
+        "A high-triglyceride, low-HDL balance with raised inflammation describes a combination, not a cause or a risk figure.", IDF),
+      mk("metsyn-ldl-nonhdl-hdl-glucose", [{canonical:"LDL Cholesterol",pattern:"high"},{canonical:"Non-HDL Cholesterol",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the cholesterol and glucose markers", "because these cardiovascular markers are read together, as the Lipid Association of India describes for the Indian population",
+        "This combination describes the shape of several cardiovascular markers, not overall risk, which a doctor weighs with blood pressure, age and history.", LAI, "a combined cardiovascular-risk marker pattern"),
+      mk("metsyn-hba1c-insulin-homa-glucose", [{canonical:"HbA1c",pattern:"high"},{canonical:"Fasting Insulin",pattern:"high"},{canonical:"HOMA-IR",pattern:"high"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the glycaemic and insulin markers", "because average sugar, fasting glucose and insulin resistance are read together",
+        "This describes an insulin-resistance-plus-glycaemic picture; what it means for you is a clinical judgement with repeat testing.", IDF, "an insulin resistance and glycaemic pattern"),
+      mk("metsyn-urate-tg-glucose-triad", [{canonical:"Uric Acid",pattern:"high"},{canonical:"Triglycerides",pattern:"high"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the urate, lipid and glucose markers", "because raised urate, triglycerides and glucose are a combination a doctor commonly sees together, including in Indian males",
+        "This metabolic triad describes three markers moving together, not a cause or a diagnosis.", IDF),
+    ];
+  })(),
 ];
