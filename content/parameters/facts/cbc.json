@@ -861,7 +861,8 @@
       "Bone marrow suppression",
       "Viral illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "cannotTellYou": "This count is commonly watched during chemotherapy, but a single reading on its own — without your treating team's clinical context — is hard to interpret [British Journal of Haematology, 2017]."
   },
   {
     "canonical": "Absolute Lymphocyte Count",
