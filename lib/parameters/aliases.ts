@@ -82,6 +82,22 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Bilirubin - Indirect", "Indirect Bilirubin"],
   ["Bilirubin Indirect", "Indirect Bilirubin"],
   ["Unconjugated Bilirubin", "Indirect Bilirubin"],
+  // ── NIGHT23 Task 3 — CBC Indian-lab names → existing canonicals ──
+  // normalizeAlias lowercases, strips a trailing "(…)", S./Serum/Plasma prefixes
+  // and punctuation — so "TLC", "tlc", "TLC." and "S. TLC" all reach "tlc".
+  ["TLC", "WBC"],
+  ["Total Leukocyte Count", "WBC"],
+  ["Total Leucocyte Count", "WBC"],
+  ["Total Leukocyte Count (TLC)", "WBC"],
+  ["PCV", "Hematocrit (PCV)"],
+  ["Packed Cell Volume", "Hematocrit (PCV)"],
+  ["Packed Cell Volume (PCV)", "Hematocrit (PCV)"],
+  ["ANC", "Absolute Neutrophil Count"],
+  ["Absolute Neutrophil Count (ANC)", "Absolute Neutrophil Count"],
+  ["ALC", "Absolute Lymphocyte Count"],
+  ["Absolute Lymphocyte Count (ALC)", "Absolute Lymphocyte Count"],
+  // AMC / AEC / ABC aliases are added in Task 4 alongside their new content pages
+  // (adding them before the canonical exists would break the Task-2 integrity guard).
 ];
 
 export const ALIAS_TO_CANONICAL: Map<string, string> = new Map(
