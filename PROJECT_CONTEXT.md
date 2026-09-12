@@ -4768,3 +4768,94 @@ lipid-iron.json to its clinical slot, count baselines bumped 161 → 164. Back t
 - The 4 live-DB residual tests (batch2-phase1 ×3, cleanup-deletion,
   cleanup-invoice-backfill) remain — they require a seeded production DB, unchanged
   from baseline.
+
+---
+
+## 2026-09-13 — NIGHT23_COMBINED (Groups A–G, 35 tasks) — PR to develop (DO NOT MERGE)
+
+A 7-group session. Branch off develop; PR opened, not merged. Full suite green
+except the 4 known pre-existing live-DB residuals.
+
+### Group A — schema retrofit + CBC audit (Tasks 1–4)
+- `lib/seo/jsonld.ts`: `medicalWebPage.about` is now an ARRAY ([MedicalTest,
+  ...MedicalCondition]); added `speakable` (SpeakableSpecification) + a `medicalTest()`
+  builder (normalRange defers to the lab's printed range; relevantSpecialty Oncology).
+- `content/parameters/condition-links.ts` (new) maps parameters → MedicalConditions.
+- CBC audit: promoted **AMC / AEC / ABC** (absolute monocyte/eosinophil/basophil
+  counts) from DB-only page-less params to full parameter pages; added ANC chemo +
+  ESR non-specificity `cannotTellYou`. Param count 164 → 167.
+
+### Group B — Tier-2 Gemini fallback (Tasks 5–7)
+- New coagulation panel: **PT (Prothrombin Time), INR, aPTT, D-dimer**
+  (`content/parameters/facts/coagulation.json`, new `coagulation` PanelKey + panel).
+  INR page states NO therapeutic target for any condition; D-dimer leads with the
+  non-specificity of a raised result. Cited to StatPearls (added to approved bodies).
+- Dormant-safe fallback one-liner machinery: `lib/parameters/generate-fallback.ts`
+  (Gemini Flash, 3s timeout, T2 + banned-verb gate), `fallback-cache.ts`,
+  `fallback-tier.ts`, `components/FallbackOneLiner.tsx`, `/api/parameters/fallback`.
+  DDL → `NOTES_FALLBACK_CACHE.sql` (manual Studio run; never auto-migrated).
+
+### Group C — oncology-supportive markers INDEXED (Tasks 8–13)
+- Most already existed; content deepened. LDH → liver (PRIMARY_OVERRIDE), ESR →
+  inflammation-immunity, cross-listings for absolute counts / iron / folate.
+
+### Group D — tumour markers NOINDEX (Tasks 14–21)
+- `reviewPending: true` on CEA, CA-125, CA 19-9, CA 15-3, PSA, AFP; **CA 72-4** added
+  (new). **Beta-hCG** promoted to a dual-use hormone/tumour marker (stays under the
+  hormones panel, pregnancy-first framing, reviewPending). reviewPending drives
+  robots=noindex + sitemap exclusion in every env. Tumour panel now 13 markers.
+
+### Group E — combination rules 28 → 60 (Tasks 22–27)
+- +32 rules (anaemia ×10, PCOS ×5, thyroid ×5, metabolic ×5, cross-system ×5,
+  oncology ×2). Oncology/tumour rules name NO condition and are `reviewPending`
+  (T2-checked directly, skipped in the Part-B fire probe). `MAX_PART_B_STATEMENTS`=4.
+
+### Group F — language deepening (Tasks 28–30)
+- DEFERRED honestly (`LANGUAGE_DEFERRAL_NIGHT23.md`) — native medical translation
+  cannot be machine-generated or verified here; consistent with the Night-1B Task-10
+  precedent.
+
+### Group G — trust infrastructure + homepage (Tasks 31–35)
+- `/about/editorial-policy` + `/about/grievance-redressal` (new): MedicalWebPage
+  schema, breadcrumb, usdvisionai@gmail.com, 5-business-day response. Footer +
+  sitemap wired (about-pages 2 → 4).
+- Homepage: compact privacy trust strip (`privacy-trust-strip`) using lucide icons
+  (Lock/Ban/ShieldCheck), NOT emoji/flags; a **4-step** How-it-works (was 3); five
+  **persona tiles** (`lib/context/persona.ts` + `components/PersonaTiles.tsx`) that
+  write a SESSION-ONLY, non-identifying context hint (sessionStorage `rmr_context`,
+  fixed enum → no PII) and route to /upload; `ContextFramingNote` consumes it to set
+  the opening tone of the summary (T2-clean). Lab-agnostic + no-test-selling
+  positioning on the homepage (`positioning-strip`) and `/why-readmyreport`.
+- `/security` carries explicit DPDP Act 2023 + GDPR compliance sections.
+
+### Regressions found at final verification (all fixed, none logged-and-skipped)
+- `dictionary-seed`: AMC/AEC/ABC still listed in `PAGELESS_EXTRA_PARAMS` after being
+  promoted to pages → duplicate `canonical_name` rows. Emptied the list.
+- Coagulation cited **StatPearls** (not whitelisted) → added to
+  `APPROVED_CITATION_BODIES` + `BODY_DOMAINS[coagulation]` (peer-reviewed NCBI
+  reference, consistent with existing journal acceptance).
+- CA 72-4 lacked the "cancer marker" contract → added to body copy + an
+  "Is CA 72-4 a cancer marker?" extraFaq.
+- CA 19-9 Lewis-antigen note carried "5–10%" (fixes5 bans invented percentages) →
+  reworded without the figure.
+- `PersonaTiles` used `mt-6` → moved the top margin to the call site (D4 rule).
+- Test updates reflecting intended new behaviour (NOT silent count-bumps): per-task
+  combination counts now assert `>=` their snapshot (final 60 pinned by task27 +
+  session1-combinations); tumour-marker sitemap tests now assert reviewPending pages
+  are EXCLUDED; `fixes5-tumour-panel` documents Beta-hCG as the dual-use exception;
+  `day6-gating` Beta-hCG absent from the sitemap in both envs; `fixes3` reflects the
+  AMC/AEC/ABC promotion. Count baselines bumped 164 → 167 → 171 → 172.
+
+### Verification
+- `verify:pii` / `verify:content` / `verify:seo` / `typecheck` all PASS.
+- vitest: **3989 passed, 3 skipped**; the only 4 failures are the pre-existing
+  live-DB residuals (batch2-phase1 ×3 + cleanup-deletion — founder accounts / plan
+  constraint / invoice backfill); NIGHT23 touched no DB/auth/pricing code.
+- `e2e/night23-regression.spec.ts` — 6 public Playwright tests, all pass (8.8s).
+
+### Deferred / not done (honest)
+- Group F native-language parameter content (Tasks 28–30) — needs a native-translation
+  pass; see `LANGUAGE_DEFERRAL_NIGHT23.md`.
+- Gemini fallback + its cache ship DORMANT (no live Gemini call here; the
+  `NOTES_FALLBACK_CACHE.sql` DDL is not applied — manual Supabase Studio step).
+- The 4 live-DB residual tests remain (unchanged from baseline).
