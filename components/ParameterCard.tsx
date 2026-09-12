@@ -10,6 +10,7 @@ import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
 import { parseDisplayBands } from "@/lib/results/bands";
 import { BandedScale } from "@/components/BandedScale";
+import { valueBandScale } from "@/lib/results/value-band-scale";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 /**
@@ -67,6 +68,9 @@ export async function ParameterCard({
   // value line (never as extra markers — the visual stays simple). Empty for a
   // simple single-band range, which the ValueLine already shows.
   const bands = parseDisplayBands(p.refText);
+  // NIGHT1B task-13 — the published (KDIGO/ADA/…) scale for this parameter, used
+  // only when the lab printed no bands of its own and the value is placeable.
+  const authoredScale = p.isQualitative ? null : valueBandScale(p.canonical, p.value);
   // FIX-6 — a one-sided printed range must read "<high" / ">low", never "—–55":
   // the two-bound rangeLabel template renders a null bound as an empty side plus a
   // bare dash. Pick the matching template from the bounds the lab actually printed.
@@ -165,6 +169,20 @@ export async function ParameterCard({
           param has bands.length === 0 and keeps only the ValueLine above. */}
       {bands.length > 0 && !p.isQualitative && (
         <BandedScale bands={bands} value={p.value} unit={p.unit} />
+      )}
+
+      {/* NIGHT1B task-13 — when the lab printed NO named bands of its own, but a
+          published scale exists for this parameter (KDIGO eGFR, ADA fasting
+          glucose, …), show THAT scale and mark where the value falls. Display only:
+          the label names the published range, never a diagnosis. */}
+      {bands.length === 0 && !p.isQualitative && authoredScale && authoredScale.activeIndex >= 0 && (
+        <BandedScale
+          bands={authoredScale.bands}
+          value={p.value}
+          unit={p.unit}
+          activeIndex={authoredScale.activeIndex}
+          sourceNote={authoredScale.source}
+        />
       )}
 
       {/* NIGHT1B task-3 — the printed assay method as calm secondary metadata.

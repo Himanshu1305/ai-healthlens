@@ -26,6 +26,7 @@ import { classifyChange, type ChangeClass } from "@/lib/compare/summary";
 import { buildAppointmentGuide, readTogetherNames, type AppointmentGuide } from "@/lib/results/appointment-guide";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
+import { valueBandScale } from "@/lib/results/value-band-scale";
 import type { ProgressSummary } from "@/lib/results/progress";
 
 export interface DoctorSummaryParam {
@@ -233,9 +234,17 @@ function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange:
  * the patient's value falls in. Empty string for a simple single-range param.
  */
 function bandsCell(p: DoctorSummaryParam): string {
-  const bands = parseDisplayBands(p.refText);
-  if (bands.length < 2) return "";
-  const active = bandIndexForValue(bands, p.value);
+  // Prefer the lab's own printed bands; else fall back to the published scale
+  // (KDIGO eGFR, ADA fasting glucose, …) — NIGHT1B task-13.
+  const printed = parseDisplayBands(p.refText);
+  let bands = printed;
+  let active = bandIndexForValue(printed, p.value);
+  if (printed.length < 2) {
+    const scale = valueBandScale(p.name, p.value);
+    if (!scale || scale.activeIndex < 0) return "";
+    bands = scale.bands;
+    active = scale.activeIndex;
+  }
   const rows = bands
     .map(
       (b, i) =>

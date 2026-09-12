@@ -19,6 +19,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB }
 import { brand } from "@/lib/brand";
 import { statusWord, changeClassLabel, formatAgeBand, titleCase, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
+import { valueBandScale } from "@/lib/results/value-band-scale";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 const PAGE_W = 595.28;
@@ -347,9 +348,16 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     // list every printed band and mark the one the patient's value falls in, so
     // the doctor sees the full context, not just the normal-band boundary.
     for (const p of flagged) {
-      const bands = parseDisplayBands(p.refText);
-      if (bands.length < 2) continue;
-      const active = bandIndexForValue(bands, p.value);
+      // Lab's own printed bands first; else the published scale (KDIGO/ADA) — task-13.
+      const printed = parseDisplayBands(p.refText);
+      let bands = printed;
+      let active = bandIndexForValue(printed, p.value);
+      if (printed.length < 2) {
+        const scale = valueBandScale(p.name, p.value);
+        if (!scale || scale.activeIndex < 0) continue;
+        bands = scale.bands;
+        active = scale.activeIndex;
+      }
       const line = bands
         .map((b, i) => `${b.label} ${b.text}${i === active ? " (your result)" : ""}`)
         .join("  ·  ");
