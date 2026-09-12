@@ -453,6 +453,9 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     // `reviewed` field is retained for internal tracking and stays overridable so
     // a future fact can ship reviewed:false and still surface a draft in staging.
     reviewed: f.reviewed ?? true,
+    // NIGHT23 Group D — tumour markers ship noindex (reviewPending); passes through
+    // from the fact so Task 5's robots/sitemap/verify-seo machinery applies.
+    reviewPending: f.reviewPending,
     // Content V2 (Phase 2–6): pass the authored "so what?" layer straight through.
     // `purpose` is always present on a generated page; verify-content enforces it
     // is non-empty, S1–S8-clean and distinct from the four related prose fields.

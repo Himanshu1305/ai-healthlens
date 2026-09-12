@@ -40,6 +40,7 @@ import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
+  medicalTest,
   jsonLdString,
 } from "@/lib/seo/jsonld";
 import { RelatedParameters } from "@/components/RelatedParameters";
@@ -189,6 +190,10 @@ export default async function ParameterPage({
       speakableSelectors: [".answer-first-block", ".parameter-summary"],
     }),
     faqPage(p.faqs),
+    // NIGHT23 Group D Rule 7 — MedicalTest schema node for tumour markers.
+    ...(isTumourMarkerPage(p)
+      ? [medicalTest({ name: p.canonical, alternateName: p.alsoKnownAs })]
+      : []),
     breadcrumbList([
       { name: t("breadcrumbHome"), url: `${base}/` },
       { name: t("breadcrumbParameters"), url: `${base}/parameters` },
@@ -313,6 +318,26 @@ export default async function ParameterPage({
               What {p.canonical} cannot tell you
             </h2>
             <p className="mt-2 leading-relaxed text-ink/80">{p.cannotTellYou}</p>
+          </section>
+          {/* NIGHT23 Group D Rule 3 — lab-comparability standing block (same on
+              every tumour-marker page) + Rule 4 — trend over a single reading. */}
+          <section
+            className="rounded-xl border border-hairline bg-surface p-5"
+            data-testid="lab-comparability"
+          >
+            <p className="leading-relaxed text-ink/80">
+              Results for this marker are not directly comparable between different
+              laboratories. No international reference standard materials exist for{" "}
+              {p.canonical}, meaning a result from one lab and a result from another
+              lab using a different method cannot be treated as equivalent — even if
+              the numbers look similar. If your results are being tracked over time,
+              use the same laboratory throughout where possible. If you change labs,
+              tell your doctor so the comparison can be interpreted correctly.
+            </p>
+            <p className="mt-2 leading-relaxed text-ink/80">
+              Clinicians read this marker as a trend across several readings over
+              time, not as a single value.
+            </p>
           </section>
         </div>
       )}

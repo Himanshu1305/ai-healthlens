@@ -143,7 +143,8 @@
         "q": "Is PSA a cancer marker?",
         "a": "PSA is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
-    ]
+    ],
+    "reviewPending": true
   },
   {
     "canonical": "Free PSA",
@@ -537,7 +538,8 @@
         "q": "Is CA-125 a cancer marker?",
         "a": "CA-125 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
-    ]
+    ],
+    "reviewPending": true
   },
   {
     "canonical": "CEA",
@@ -691,7 +693,8 @@
         "q": "Is CEA a cancer marker?",
         "a": "CEA is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
-    ]
+    ],
+    "reviewPending": true
   },
   {
     "canonical": "CA 19-9",
@@ -837,7 +840,8 @@
         "q": "Is CA 19-9 a cancer marker?",
         "a": "CA 19-9 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
-    ]
+    ],
+    "reviewPending": true
   },
   {
     "canonical": "AFP",
@@ -973,7 +977,8 @@
         "q": "Is AFP a cancer marker?",
         "a": "AFP is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
-    ]
+    ],
+    "reviewPending": true
   },
   {
     "canonical": "HE4",
@@ -1227,7 +1232,8 @@
         "q": "Is CA 15-3 a cancer marker?",
         "a": "CA 15-3 is sometimes called a cancer marker, though it is more precisely a tumour marker. A doctor reads it alongside your history, imaging and other tests — never as proof of cancer on its own."
       }
-    ]
+    ],
+    "reviewPending": true
   },
   {
     "canonical": "CA 27-29",

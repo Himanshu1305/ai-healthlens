@@ -199,6 +199,9 @@ export interface ParameterFact {
    * as a draft (banner shows in staging, still suppressed in production).
    */
   reviewed?: boolean;
+  /** NIGHT23 Group D — when true, the generated page is noindex + out of the
+   *  sitemap (Task 5 machinery). Set on tumour-marker facts. */
+  reviewPending?: boolean;
 
   // --- Content V2 (Phase 2–6): the "so what?" layer -------------------------
   /**

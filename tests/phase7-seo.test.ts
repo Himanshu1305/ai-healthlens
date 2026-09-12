@@ -47,7 +47,7 @@ describe("phase 7 — sitemap", () => {
       2 + // login, signup
       1 + // /parameters
       PANELS.length +
-      PARAMETER_PAGES.length +
+      PARAMETER_PAGES.filter((p) => !p.reviewPending).length + // NIGHT23: noindex tumour markers are out of the sitemap
       1 + // /pregnancy
       3 + // trimesters
       PREGNANCY_TESTS.length +

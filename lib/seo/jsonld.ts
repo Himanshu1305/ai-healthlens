@@ -133,6 +133,26 @@ export function medicalWebPage(args: {
   };
 }
 
+/**
+ * NIGHT23 Group D Rule 7 — MedicalTest schema for a tumour-marker page.
+ * normalRange is the standing "see your lab" string, NEVER a bare number.
+ */
+export function medicalTest(args: {
+  name: string;
+  alternateName?: string[];
+  relevantSpecialty?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalTest",
+    name: args.name,
+    ...(args.alternateName && args.alternateName.length ? { alternateName: args.alternateName } : {}),
+    usedToDiagnose: [],
+    normalRange: "See lab report reference range — varies by laboratory and method",
+    relevantSpecialty: { "@type": "MedicalSpecialty", name: args.relevantSpecialty ?? "Oncology" },
+  };
+}
+
 export function article(args: {
   headline: string;
   description: string;
