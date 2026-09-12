@@ -19,6 +19,7 @@ import { publishedPatternPages } from "@/content/patterns/data";
 import { publishedConditionPages } from "@/content/conditions/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
+import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { allPublishedLangPages } from "@/content/i18n/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
@@ -71,6 +72,8 @@ describe("phase 7 — sitemap", () => {
       HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
       allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
       9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)
+      1 + // NIGHT1B Task 10: /systems index
+      SYSTEM_SLUGS.length + // NIGHT1B Task 10: each /systems/[slug] hub (13)
       5; // legal
     expect(entries.length).toBe(expected);
   });

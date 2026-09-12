@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { brand } from "@/lib/brand";
 import { publishedParameterPages, PANELS, getParameterPage } from "@/content/parameters/data";
 import { isReviewPending } from "@/lib/parameters/review-pending";
+import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { getAllArticles } from "@/content/learn/articles";
 import { CATEGORIES } from "@/content/learn/categories";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
@@ -82,6 +83,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     });
   }
+  // NIGHT1B Task 10 — body-system hub pages (index + 13 systems). These are NEW
+  // URLs; no existing /parameters/[slug] URL changes.
+  entries.push({ url: `${base}/systems`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  for (const slug of SYSTEM_SLUGS) {
+    entries.push({ url: `${base}/systems/${slug}`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  }
+
   // NIGHT1 Task 5 — reviewPending pages are excluded from the sitemap (still in
   // llms.txt, still followed). Ships with zero flagged, so this is a no-op today.
   for (const p of publishedParameterPages().filter((p) => !isReviewPending(p))) {

@@ -16,6 +16,7 @@ import {
   publishedParametersByPanel,
 } from "@/content/parameters/data";
 import { publishedPatternPages, patternH1 } from "@/content/patterns/data";
+import { SYSTEM_INDEX } from "@/content/systems/data";
 import { publishedConditionPages, conditionH1 } from "@/content/conditions/data";
 import { PREGNANCY_TESTS, TRIMESTER_LABELS } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
@@ -109,6 +110,14 @@ function build(): string {
   L.push("## Pattern pages (multi-parameter combinations)");
   for (const p of publishedPatternPages()) {
     L.push(`- ${patternH1(p)}: ${base}/patterns/${p.slug}`);
+  }
+  L.push("");
+
+  // NIGHT1B Task 10 — body-system hubs in the taxonomy.
+  L.push("## Tests by body system");
+  L.push(`- All body systems: ${base}/systems`);
+  for (const s of SYSTEM_INDEX) {
+    L.push(`- ${s.name} (${s.primaryCount} tests): ${base}/systems/${s.slug}`);
   }
   L.push("");
 
