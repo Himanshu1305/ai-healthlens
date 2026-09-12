@@ -4540,6 +4540,7 @@ files untouched.
 Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
 `cleanup-invoice-backfill`, `cleanup-deletion`.
 
+<<<<<<< Updated upstream
 ## PRODUCTION MERGE (2026-09-11 — develop → main, auto-deploy verified)
 
 - **develop merged into main** on 2026-09-11 via PR #1
@@ -4585,3 +4586,36 @@ Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
   v8's first real exercise is the next scheduled run or a manual dispatch.
 - Newer majors also exist for the bumped actions (`checkout` v7.0.1, `setup-node`
   v7.0.0); v5 was chosen as the minimal Node 24 bump.
+=======
+## CODE BACKLOG
+
+Documented-but-not-built engineering work, captured for a later session. Each must
+hold the T2 line (no diagnosis, no prediction, no prescription) if built.
+
+### Cancer/oncology report feedback (from user testing, Sep 2026)
+
+1. **Missing-parameter frequency logging** — log every case where the extraction
+   pipeline finds a parameter with no matching content page (anonymized: parameter
+   name and frequency only, no PII, no values). Goal: build a ranked list of
+   real-world content gaps instead of guessing. Reuse the existing extraction
+   pipeline; add a logging insert on the "no content match" path.
+2. **Parameter name canonicalization** — before treating an extracted parameter as
+   "unknown," normalize aliases (e.g. "S. Creatinine," "Serum Creatinine," "Creat."
+   → the existing Creatinine page) via a lookup table or a cheap LLM classification
+   call. Likely resolves a chunk of "cannot tell us" cases without new content.
+3. **Oncology/tumor-marker content batch** — add parameter pages for the
+   likely-missing cancer-monitoring cluster: tumor markers (CEA, CA-125, CA 19-9,
+   CA 15-3, PSA, AFP, Beta-hCG, CA 72-4, CYFRA 21-1, NSE, Chromogranin A), LDH,
+   Beta-2 microglobulin, Immunoglobulins (IgG/IgA/IgM), coagulation panel (PT, INR,
+   aPTT, Fibrinogen, D-dimer), and full WBC differential with absolute counts.
+   HIGHER STAKES than routine content — tumor markers are non-specific (elevated ≠
+   cancer, normal ≠ no cancer), so T2-line review (`diagnosticInferenceViolations`,
+   `predictionViolations`) needs extra scrutiny on this batch specifically, not just
+   the standard pass.
+4. **"Cannot tell us" UX review** — check whether the current "cannot tell us"
+   section gives actionable next-step guidance (e.g. "bring this up with your
+   doctor") versus just silently naming the parameter. Real user feedback (Sep
+   2026): the tool "did not see anything wrong" even when it missed explaining some
+   parameters — preserve that safe behavior while making the gap feel less like a
+   dead end.
+>>>>>>> Stashed changes
