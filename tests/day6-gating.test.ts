@@ -65,7 +65,11 @@ describe("Phase 7 — production gate hides them", () => {
     expect(publishedParameterPages().length).toBe(PARAMETER_PAGES.length);
   });
 
-  it("production: absent from the sitemap; staging: present", () => {
+  it("absent from the sitemap in BOTH envs (staging-gated AND reviewPending)", () => {
+    // NIGHT23 Task 20 promoted Beta-hCG to a tumour marker and flagged it
+    // reviewPending (noindex). reviewPending pages are excluded from the sitemap
+    // regardless of env, so Beta-hCG — previously only staging-gated — is now
+    // absent from the sitemap in staging too, not just production.
     setEnv("production");
     const prodUrls = sitemap().map((e) => e.url);
     for (const slug of GATED_SLUGS)
@@ -74,7 +78,7 @@ describe("Phase 7 — production gate hides them", () => {
     setEnv("staging");
     const stgUrls = sitemap().map((e) => e.url);
     for (const slug of GATED_SLUGS)
-      expect(stgUrls.some((u) => u.endsWith(`/parameters/${slug}`)), slug).toBe(true);
+      expect(stgUrls.some((u) => u.endsWith(`/parameters/${slug}`)), slug).toBe(false);
   });
 
   it("production: disallowed in robots.txt; staging: not disallowed", () => {

@@ -291,6 +291,8 @@ export function buildSynthesisPartB(params: readonly SynthParam[]): PartBStateme
   const out: PartBStatement[] = [];
   for (const rule of COMBINATION_RULES) {
     if (out.length >= MAX_PART_B_STATEMENTS) break;
+    // NIGHT23 Task 27 — reviewer-gated rules are wired but not surfaced yet.
+    if (rule.reviewPending) continue;
     const matched = rule.params.map((rp) => {
       const p = byName.get(rp.canonical);
       return p && matchesPattern(p.flag, rp.pattern) ? p : null;

@@ -639,6 +639,7 @@
     "whatItIs": "Your pancreas releases insulin to usher sugar from the bloodstream into cells. Measured after an overnight fast, this reading reflects the steady background amount the pancreas puts out when no meal is being handled.",
     "whyTested": "This test looks at how much insulin your body makes, and helps estimate how well your cells respond.",
     "purpose": "Insulin ushers sugar from your bloodstream into cells for fuel. This resting reading shows the steady baseline your pancreas keeps flowing between meals. A high figure can hint that cells are answering the hormone less well, which affects your blood sugar over time [ADA, 2024].",
+    "relatedParameterCanonicals": ["HOMA-IR", "Fasting Glucose", "Beta Cell Function (%B)", "Insulin Sensitivity (%S)"],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "2–25 µU/mL (reference varies by laboratory; typical fasting reference)",
@@ -676,7 +677,8 @@
     "inPlainWords": "This score estimates how well your cells are listening to insulin, the hormone that manages blood sugar.",
     "whatItIs": "This score combines your fasting sugar and fasting insulin into a single figure. When cells respond poorly, the pancreas pumps out extra insulin to hold sugar down, and that mismatch pushes the score up.",
     "whyTested": "This score estimates insulin resistance from two blood values you may already have, with no extra procedure.",
-    "purpose": "When your cells answer insulin poorly, the pancreas works harder and floods the blood with extra hormone. This score pairs your resting sugar and insulin to capture that strain in one figure. It matters to you because insulin resistance shapes long-term blood sugar control [RSSDI, 2022].",
+    "purpose": "When your cells answer insulin poorly, the pancreas works harder and floods the blood with extra hormone. This score pairs your resting sugar and insulin to capture that strain in one figure. It matters to you because insulin resistance shapes long-term blood sugar control [RSSDI, 2022]. The HOMA2 calculator is valid only for fasting insulin of 2.9–57.6 µU/mL and glucose of 54.1–450.5 mg/dL, and not for anyone on injected insulin.",
+    "relatedParameterCanonicals": ["Fasting Insulin", "Fasting Glucose", "Beta Cell Function (%B)", "Insulin Sensitivity (%S)"],
     "questionGroups": [
       {
         "group": "about_this_result",
@@ -1080,5 +1082,61 @@
       "some medicines"
     ],
     "indiaContext": "In India, FOGSI and the DIPSI approach describe the glucose challenge as an early, convenient pregnancy screen that needs no fasting [DIPSI]."
+  },
+  {
+    "canonical": "Beta Cell Function (%B)",
+    "panel": "diabetes",
+    "unit": "%",
+    "sampleType": "blood",
+    "aka": ["%B", "HOMA2-%B", "HOMA Beta Cell Function"],
+    "layTerm": "beta-cell function estimate",
+    "answerLede": "Your Beta Cell Function (%B) is worked out by the HOMA2 model, not measured. It rises and falls with the two results feeding it.",
+    "inPlainWords": "This estimates how much insulin your pancreas is putting out, worked out from two other results.",
+    "whatItIs": "The HOMA2 calculator produces it from your fasting glucose and fasting insulin. Being derived rather than measured directly, it moves whenever either input moves.",
+    "whyTested": "A doctor reads it alongside insulin sensitivity to describe how the pancreas and the body's response are balancing, never on its own.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Reported as a percentage relative to a reference population; read in context, not as a pass/fail cut-off",
+    "primarySource": {
+      "body": "University of Oxford (HOMA2)",
+      "detail": "HOMA2 model, Oxford Centre for Diabetes, Endocrinology and Metabolism",
+      "year": "2004",
+      "url": "https://www.rdm.ox.ac.uk/about/our-clinical-facilities-and-units/DTU/software/homa"
+    },
+    "extraSources": [],
+    "highMeans": "A higher figure suggests the estimate of insulin output is above the reference. A doctor reads it with the other insulin markers rather than alone.",
+    "lowMeans": "A lower figure suggests the estimate of insulin output is below the reference. It is interpreted with your glucose and insulin, not on its own.",
+    "factors": ["Fasting glucose value", "Fasting insulin value", "Whether the sample was truly fasting", "Any insulin or glucose-lowering medication"],
+    "indiaContext": "",
+    "relatedParameterCanonicals": ["Fasting Insulin", "HOMA-IR", "Insulin Sensitivity (%S)", "Fasting Glucose"],
+    "purpose": "Insulin and glucose each tell only part of the story. The HOMA2 model combines them to estimate how hard the pancreas is working [University of Oxford, 2004]. Being calculated, it shifts when either input shifts. The calculator is valid only for fasting insulin of 2.9–57.6 µU/mL and glucose of 54.1–450.5 mg/dL, and not for anyone on injected insulin."
+  },
+  {
+    "canonical": "Insulin Sensitivity (%S)",
+    "panel": "diabetes",
+    "unit": "%",
+    "sampleType": "blood",
+    "aka": ["%S", "HOMA2-%S", "HOMA Insulin Sensitivity"],
+    "layTerm": "insulin sensitivity estimate",
+    "answerLede": "Your Insulin Sensitivity (%S) is worked out by the HOMA2 model, not measured. It rises and falls with the two results feeding it.",
+    "inPlainWords": "This estimates how well your body responds to insulin, worked out from two other results.",
+    "whatItIs": "The HOMA2 calculator produces it from your fasting glucose and fasting insulin. It is the inverse side of insulin resistance — derived, not measured, so it moves whenever either input moves.",
+    "whyTested": "A doctor reads it alongside beta-cell function to describe the balance between how much insulin is made and how well the body uses it.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Reported as a percentage relative to a reference population; read in context, not as a pass/fail cut-off",
+    "primarySource": {
+      "body": "University of Oxford (HOMA2)",
+      "detail": "HOMA2 model, Oxford Centre for Diabetes, Endocrinology and Metabolism",
+      "year": "2004",
+      "url": "https://www.rdm.ox.ac.uk/about/our-clinical-facilities-and-units/DTU/software/homa"
+    },
+    "extraSources": [],
+    "highMeans": "A higher figure suggests the body is responding to insulin more readily, relative to the reference. It is read with the other insulin markers.",
+    "lowMeans": "A lower figure suggests the body is responding less readily to insulin. A doctor interprets it with your glucose and insulin together, not alone.",
+    "factors": ["Fasting glucose value", "Fasting insulin value", "Physical activity and body composition", "Whether the sample was truly fasting"],
+    "indiaContext": "",
+    "relatedParameterCanonicals": ["Fasting Insulin", "HOMA-IR", "Beta Cell Function (%B)", "Fasting Glucose"],
+    "purpose": "A body's response to insulin is not something one test shows directly. The HOMA2 model estimates it by combining fasting glucose and insulin [University of Oxford, 2004]. Being calculated, it shifts when either input shifts. The calculator is valid only for fasting insulin of 2.9–57.6 µU/mL and glucose of 54.1–450.5 mg/dL, and not for anyone on injected insulin."
   }
 ]

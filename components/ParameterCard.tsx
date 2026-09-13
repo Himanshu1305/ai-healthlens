@@ -10,6 +10,8 @@ import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
 import { parseDisplayBands } from "@/lib/results/bands";
 import { BandedScale } from "@/components/BandedScale";
+import { valueBandScale } from "@/lib/results/value-band-scale";
+import { FallbackOneLiner } from "@/components/FallbackOneLiner";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 /**
@@ -48,9 +50,13 @@ function statusKey(flag: string): string {
 export async function ParameterCard({
   p,
   analysisParam,
+  fallbackDescription,
 }: {
   p: DisplayParam;
   analysisParam: AnalysisParam | undefined;
+  /** NIGHT23 Task 6 — a cached Tier-2 one-liner for a parameter with no content
+   *  page. null/absent → Tier 3 (the rewritten ask-your-doctor message). */
+  fallbackDescription?: string | null;
 }) {
   const t = await getTranslations("results");
   const tp = await getTranslations("parameters");
@@ -67,6 +73,9 @@ export async function ParameterCard({
   // value line (never as extra markers — the visual stays simple). Empty for a
   // simple single-band range, which the ValueLine already shows.
   const bands = parseDisplayBands(p.refText);
+  // NIGHT1B task-13 — the published (KDIGO/ADA/…) scale for this parameter, used
+  // only when the lab printed no bands of its own and the value is placeable.
+  const authoredScale = p.isQualitative ? null : valueBandScale(p.canonical, p.value);
   // FIX-6 — a one-sided printed range must read "<high" / ">low", never "—–55":
   // the two-bound rangeLabel template renders a null bound as an empty side plus a
   // bare dash. Pick the matching template from the bounds the lab actually printed.
@@ -167,6 +176,28 @@ export async function ParameterCard({
         <BandedScale bands={bands} value={p.value} unit={p.unit} />
       )}
 
+      {/* NIGHT1B task-13 — when the lab printed NO named bands of its own, but a
+          published scale exists for this parameter (KDIGO eGFR, ADA fasting
+          glucose, …), show THAT scale and mark where the value falls. Display only:
+          the label names the published range, never a diagnosis. */}
+      {bands.length === 0 && !p.isQualitative && authoredScale && authoredScale.activeIndex >= 0 && (
+        <BandedScale
+          bands={authoredScale.bands}
+          value={p.value}
+          unit={p.unit}
+          activeIndex={authoredScale.activeIndex}
+          sourceNote={authoredScale.source}
+        />
+      )}
+
+      {/* NIGHT1B task-3 — the printed assay method as calm secondary metadata.
+          Only when the lab actually printed one; never invented, never "N/A". */}
+      {p.method && (
+        <p data-testid="param-method" className="text-xs text-muted">
+          Method: <span className="text-ink/70">{p.method}</span>
+        </p>
+      )}
+
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
       {m.rangeContextNote && <RangeContextNote note={m.rangeContextNote} />}
 
@@ -174,9 +205,17 @@ export async function ParameterCard({
           (the founder's point 1 + finding 9). When neither a content page nor a
           page-less one-liner exists, an honest note is shown rather than a blank —
           so no card on the page is ever without an explanation. */}
-      <p data-testid="param-oneliner" className="text-sm text-ink/80">
-        {m.oneLiner || t("noDescriptionYet")}
-      </p>
+      {/* NIGHT23 Task 6 — three-tier display. Tier 1: content-page one-liner.
+          Tier 2: cached Gemini fallback. Tier 3: rewritten ask-your-doctor message
+          (never the old flat dead-end). The value + range above render regardless,
+          so nothing here blocks on the fallback. */}
+      {m.oneLiner ? (
+        <p data-testid="param-oneliner" data-tier={1} className="text-sm text-ink/80">
+          {m.oneLiner}
+        </p>
+      ) : (
+        <FallbackOneLiner canonical={p.canonical} initialDescription={fallbackDescription} />
+      )}
       {!m.oneLiner && <span className="sr-only" data-testid="param-oneliner-fallback" />}
 
       {/* What THIS value means — the model's prose, when present. */}

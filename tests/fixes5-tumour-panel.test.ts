@@ -38,8 +38,13 @@ describe("fixes5 tumour panel — positive", () => {
 
 describe("fixes5 tumour panel — negative", () => {
   it("NO tumour marker sits under an unrelated panel", () => {
+    // NIGHT23 Task 20 — Beta-hCG is a dual-use marker: primarily a pregnancy
+    // hormone (so it lives under the hormones panel with pregnancy-first framing)
+    // AND a recognised tumour marker. It is the single documented exception; no
+    // OTHER tumour marker may sit outside the tumour panel.
+    const DUAL_USE = new Set(["Beta-hCG"]);
     const misplaced = PARAMETER_PAGES.filter(
-      (p) => isTumourMarkerPage(p) && p.panel !== "tumour",
+      (p) => isTumourMarkerPage(p) && p.panel !== "tumour" && !DUAL_USE.has(p.canonical),
     ).map((p) => p.canonical);
     expect(misplaced).toEqual([]);
   });

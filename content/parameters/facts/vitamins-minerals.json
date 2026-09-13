@@ -132,7 +132,10 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Folate"
+    ]
   },
   {
     "canonical": "Folate",
@@ -190,7 +193,11 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B12"
+    ],
+    "cannotTellYou": "A low folate reading on its own cannot be fully interpreted without the vitamin B12 result — the two deficiencies produce an identical anaemia appearance, so they are read together [BSH, 2014]."
   },
   {
     "canonical": "Vitamin B6",

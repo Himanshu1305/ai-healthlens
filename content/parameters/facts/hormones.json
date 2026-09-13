@@ -417,11 +417,11 @@
     "unit": "mIU/mL",
     "sampleType": "blood",
     "aka": [
-      "Beta human chorionic gonadotropin",
+      "Beta-hCG",
+      "Human Chorionic Gonadotropin",
+      "hCG",
       "β-hCG",
-      "Quantitative hCG",
-      "Serum hCG",
-      "Pregnancy hormone"
+      "Beta Human Chorionic Gonadotropin"
     ],
     "layTerm": "Pregnancy hormone level",
     "inPlainWords": "This is the pregnancy hormone that rises soon after a fertilized egg settles in the womb.",
@@ -445,7 +445,60 @@
       "The lab method used",
       "Certain rare growths, which can raise it outside pregnancy"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "isTumourMarker": true,
+    "reviewPending": true,
+    "cannotTellYou": "Beta-hCG is tumour-associated, not tumour-specific: a raised result does not mean cancer, and a normal result does not rule it out. It is the pregnancy hormone, so in a woman of reproductive age a raised result calls for a pregnancy test before any other interpretation; in men, a raised beta-hCG always warrants investigation [NACB, 2008].",
+    "benignCauses": [
+      {
+        "cause": "Pregnancy — the primary physiological source; in a woman of reproductive age a raised beta-hCG is most commonly explained by pregnancy, not malignancy",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "A recent pregnancy or miscarriage, while the level settles",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Pituitary production of small amounts in perimenopausal women",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2008"
+        }
+      }
+    ],
+    "seriousCauses": [
+      {
+        "cause": "Germ-cell tumours (testicular, ovarian, or extragonadal), where it is monitored",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2008"
+        }
+      },
+      {
+        "cause": "Gestational trophoblastic disease",
+        "source": {
+          "body": "NACB",
+          "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
+          "year": "2008"
+        }
+      }
+    ],
+    "trendNote": "Clinicians read beta-hCG as a trend across several readings over time, not as a single value."
   },
   {
     "canonical": "SHBG",

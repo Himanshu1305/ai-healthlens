@@ -19,12 +19,19 @@ export function BandedScale({
   bands,
   value,
   unit,
+  activeIndex: activeIndexProp,
+  sourceNote,
 }: {
   bands: DisplayBand[];
   value: number;
   unit: string;
+  /** NIGHT1B task-13 — explicit active band (authored VALUE_BANDS scale, computed
+   *  from numeric [low,high) bounds). When omitted, parsed from the band text. */
+  activeIndex?: number;
+  /** NIGHT1B task-13 — governing body for a compact "Scale: KDIGO" caption. */
+  sourceNote?: string | null;
 }) {
-  const activeIndex = bandIndexForValue(bands, value);
+  const activeIndex = activeIndexProp ?? bandIndexForValue(bands, value);
   const unitSuffix = unit ? ` ${unit}` : "";
   return (
     <div data-testid="printed-bands" className="flex flex-col gap-1.5">
@@ -50,6 +57,9 @@ export function BandedScale({
         <p data-testid="band-marker" className="text-xs font-medium text-brand">
           ↑ Your result: <span className="tabular-nums">{value}{unitSuffix}</span> — {bands[activeIndex].label}
         </p>
+      )}
+      {sourceNote && (
+        <p data-testid="band-source" className="text-[11px] text-muted">Scale: {sourceNote}</p>
       )}
     </div>
   );

@@ -142,6 +142,7 @@ export const LIPID_CLINICAL_ORDER: string[] = [
   "Non-HDL Cholesterol",
   "VLDL Cholesterol",
   "TC/HDL Ratio",
+  "LDL : HDL Ratio",
   "Lipoprotein(a)",
   "Apolipoprotein B",
   "Apolipoprotein A1",

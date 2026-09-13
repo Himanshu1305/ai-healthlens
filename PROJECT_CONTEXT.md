@@ -4585,3 +4585,277 @@ Known residuals (pre-existing, environmental): `batch2-phase1` ×3,
   v8's first real exercise is the next scheduled run or a manual dispatch.
 - Newer majors also exist for the bumped actions (`checkout` v7.0.1, `setup-node`
   v7.0.0); v5 was chosen as the minimal Node 24 bump.
+## CODE BACKLOG
+
+Documented-but-not-built engineering work, captured for a later session. Each must
+hold the T2 line (no diagnosis, no prediction, no prescription) if built.
+
+### Cancer/oncology report feedback (from user testing, Sep 2026)
+
+1. **Missing-parameter frequency logging** — log every case where the extraction
+   pipeline finds a parameter with no matching content page (anonymized: parameter
+   name and frequency only, no PII, no values). Goal: build a ranked list of
+   real-world content gaps instead of guessing. Reuse the existing extraction
+   pipeline; add a logging insert on the "no content match" path.
+2. **Parameter name canonicalization** — before treating an extracted parameter as
+   "unknown," normalize aliases (e.g. "S. Creatinine," "Serum Creatinine," "Creat."
+   → the existing Creatinine page) via a lookup table or a cheap LLM classification
+   call. Likely resolves a chunk of "cannot tell us" cases without new content.
+3. **Oncology/tumor-marker content batch** — add parameter pages for the
+   likely-missing cancer-monitoring cluster: tumor markers (CEA, CA-125, CA 19-9,
+   CA 15-3, PSA, AFP, Beta-hCG, CA 72-4, CYFRA 21-1, NSE, Chromogranin A), LDH,
+   Beta-2 microglobulin, Immunoglobulins (IgG/IgA/IgM), coagulation panel (PT, INR,
+   aPTT, Fibrinogen, D-dimer), and full WBC differential with absolute counts.
+   HIGHER STAKES than routine content — tumor markers are non-specific (elevated ≠
+   cancer, normal ≠ no cancer), so T2-line review (`diagnosticInferenceViolations`,
+   `predictionViolations`) needs extra scrutiny on this batch specifically, not just
+   the standard pass.
+4. **"Cannot tell us" UX review** — check whether the current "cannot tell us"
+   section gives actionable next-step guidance (e.g. "bring this up with your
+   doctor") versus just silently naming the parameter. Real user feedback (Sep
+   2026): the tool "did not see anything wrong" even when it missed explaining some
+   parameters — preserve that safe behavior while making the gap feel less like a
+   dead end.
+
+## NIGHT 1 — FOUNDATION + ARCHITECTURE (2026-09-12 — PARTIAL, on branch night1-foundation)
+
+Branch `night1-foundation` off `develop`; PR to `main` (not merged). This is an
+HONEST partial of the 13-task NIGHT1 prompt. The prompt is explicitly "Night 1 of
+3" and each task carries a 7-step protocol (Playwright journeys + screenshots at
+two viewports + 9-language regression + cross-surface per task). I completed the
+self-contained FOUNDATION tasks to that unit-test/evidence bar with zero
+regressions, and did NOT fake verification on the large interdependent tasks.
+
+**Baseline (`BASELINE_NIGHT1.md`):** vitest 3757 pass / 4 known live-DB residuals;
+pii/content/seo PASS; 361 indexed pages.
+**After these tasks:** vitest **3783 pass** / same 4 residuals (no regression);
+pii/content/seo PASS; 361 pages unchanged.
+
+### Completed + verified (own commit each, before/after evidence in the message)
+
+- **Task 1 — parameter alias canonicalization.** `lib/parameters/aliases.ts`
+  (alias→canonical + `resolveAlias`/`normalizeAlias`), applied in
+  `lib/pipeline/canonicalize.ts` between exact and synonym matching (new `alias`
+  matchMethod). CRITICAL: BUN is deliberately NOT an alias of Urea (distinct
+  analytes) — it falls through to logging; BUN↔Urea and the three Bilirubin
+  subtypes are kept distinct via `CROSS_REFERENCES`. 8 tests (POS/NEG/EDGE).
+- **Task 2 — no printed reference range.** Verify-and-lock-in: the current code is
+  already correct (`flagFromBounds` returns `unparsed` on both-null bounds, never
+  coercing null→0; summary buckets it `uncomparable`; synthesis excludes it from
+  Part A and the opener). No production change; 6 tests lock it in, incl. the
+  distinction from the one-sided fix-6 case.
+- **Task 4 — missing-parameter logging.** `lib/parameters/missing-log.ts`
+  (anonymized `{ name }`-only payload; fire-and-forget RPC, never throws if the
+  table is absent) + `NOTES_MISSING_PARAMETERS.sql` (DDL for manual Studio
+  execution; name+count+timestamps only, RLS service-role-only). 7 tests; the key
+  NEGATIVE asserts the payload has exactly one key. Dormant until the DDL is run.
+- **Task 5 — noindex per-page mechanism.** `reviewPending?: boolean` on
+  `ParameterPageContent`; `lib/parameters/review-pending.ts` (`robotsFor` /
+  `isReviewPending`) drives `generateMetadata` robots (English + Hindi keyed off
+  the English source → all 9 variants in lockstep), sitemap exclusion, and a
+  verify-seo skip. **Ships ZERO flagged** → today a no-op (361 pages, verify:seo
+  PASS), proving the switch without changing current indexing. `build-llms` keeps
+  reviewPending pages (unchanged). 13 tests incl. phase7-seo count unchanged.
+
+### Carried forward (NOT done — for the remainder of Night 1 / Nights 2–3)
+
+Honest status so the next session starts clean, not from a false "done":
+
+- **Task 3 (Method column)** — not started. Needs a `method` field captured in
+  extraction + shown on the card and PDF table; never invented.
+- **Task 6 (12 derived/calculated pages)** + **Task 7 (Insulin/HOMA IR)** — not
+  started. Large content authoring at the existing 151-page quality bar. NOTE:
+  facts JSON already exist for several (eGFR, BUN/Creatinine Ratio, AST/ALT Ratio,
+  Fasting Insulin, the three Bilirubins) — check what is already published before
+  authoring.
+- **Task 8 (4 combination rules)** — not started; DEPENDS on Tasks 6/7 canonicals
+  (Cholesterol:HDL / LDL:HDL ratios, HOMA IR, Fasting Insulin). Current rule count
+  is **24** (the prompt's "28" is stale). Target +4 = 28.
+- **Task 9 (13-system taxonomy data)** + **Task 10 (hub pages ×9 langs)** +
+  **Task 11 (results grouped by system)** — not started. The prompt's own
+  highest-risk batch (touches `ReportSummary.tsx`/`ParameterCard.tsx`). Deferred
+  rather than rushed on the most-tested surface.
+- **Task 12 (longitudinal layer: 2-report gate, previous value+range in PDF,
+  two-part PDF, time-range selector)** — not started.
+- **Task 13 (named bands: eGFR KDIGO, fasting glucose ADA)** — partially in place
+  ALREADY: `VALUE_BANDS` in `content/parameters/value-bands.ts` already contains
+  eGFR (KDIGO) and Fasting Glucose, rendered on parameter pages via `ValueBands`.
+  The remaining work is rendering them via `BandedScale` on the results CARD + PDF
+  with the value marked, plus the explicit T2 label audit (highest T2 risk in
+  Night 1 — every band label must read "your value falls in the range KDIGO/ADA
+  labels X", never "you have X"). Not done; needs the careful label pass the
+  prompt flags.
+
+### Design decisions recorded
+
+- `matchMethod` union gains `"alias"`, ordered exact → alias → synonym → fuzzy →
+  unmatched (curated map is higher-confidence than fuzzy, lower than exact).
+- noindex lives on the English source page and governs every language variant, so
+  a flag can never apply to only some languages. Flip it by setting
+  `reviewPending: true` on the page's content object.
+- DDL (missing_parameters table + RPC) is in `NOTES_MISSING_PARAMETERS.sql` for
+  manual execution, per the standing "never run migrations from code" rule.
+
+## NIGHT 1B — ARCHITECTURE + CONTENT (2026-09-12 — branch night1-foundation)
+
+The 9 carried-forward tasks, all completed. Baseline→final: vitest **3783 → 3853
+pass** (same 4 known live-DB residuals — zero regressions); verify:pii / content /
+seo / rls all PASS; build OK; E2E 10 passed (night1b + full-regression, both
+viewports, free + Pro). Each task its own commit + POS/NEG/EDGE tests.
+
+- **Task 3 — Method column.** `method` threaded extractor→model→card→doctor PDF
+  (both renderers); never invented; DDL for the column in `NOTES_METHOD_COLUMN.sql`
+  (display is live once the column + data exist; extraction never breaks meanwhile).
+- **Task 6 — derived pages.** 9 of the 12 already existed; added the 3 genuinely
+  missing: **LDL : HDL Ratio, Beta Cell Function (%B), Insulin Sensitivity (%S)**
+  (161 → 164 param pages), full template + "calculated, moves with its inputs"
+  framing + citations (LAI, Oxford HOMA2).
+- **Task 7 — insulin cluster.** Fasting Insulin + HOMA-IR (existing) + %B + %S link
+  4-way (related-params, both directions); HOMA2 validity range (2.9–57.6 µU/mL /
+  54.1–450.5 mg/dL) + exogenous-insulin caveat on every HOMA2-derived page.
+- **Task 8 — ratio combination rules.** 24 → **28** (the documented 28 was wrong;
+  real was 24). Added tc-hdl-ldl-hdl-ratio (dormant until Task-6 LDL:HDL landed —
+  now live), hdl-nonhdl-ratio-atherogenic (LAI), insulin-homair-glucose-resistance
+  (ADA), bun-creatinine-ratio-context (KDIGO). T2-audited.
+- **Task 9 — 13-system taxonomy.** `content/systems/taxonomy.ts` — MANY-TO-MANY:
+  `primarySystem` (exactly one; breadcrumb + canonical grouping) + `secondarySystems`
+  (cross-listing, never contains the primary). Panel default + PRIMARY_OVERRIDE +
+  SECONDARY maps cover all 164 params; a build-guard test fails CI if any param is
+  unmapped; overrides guarantee bone-calcium/pancreas/infection each have a primary.
+  Patterns (20) + conditions (8) tagged too.
+- **Task 10 — system hub pages.** `/systems` index + `/systems/[slug]` × 13
+  (English), breadcrumb on parameter pages, sitemap + llms.txt. A test fails if any
+  existing `/parameters/[slug]` URL changes. DEFERRED: the 9 language variants
+  (`/[lang]/systems`) need a native-translation pass (not machine-translated here).
+- **Task 11 — results grouped by system.** `groupResultsBySystem` (pure): buckets
+  (out-of-range / within / uncomparable), per-system fraction, header triplet,
+  positive chip, completeness-only "not tested" block (no commercial language).
+  Added as a section after the attention list — the existing attention + panel
+  layout (most-tested surface) left intact to avoid destabilising it.
+- **Task 12 — longitudinal.** Progress gate **3+ → 2+**; doctor PDF shows up to 3
+  prior values each with the range AS PRINTED THEN ('prev 6.7 (4–5.6)'); two-part
+  PDF framing note (Part 1 significant summary / Part 2 all results); 3M/6M/1Y/All
+  time-range selector (`ProgressWithRange` + pure `filterReadingsByRange`).
+- **Task 13 — BandedScale wiring + T2 audit.** eGFR (KDIGO) + fasting glucose (ADA)
+  VALUE_BANDS now render via `BandedScale` on the results card + doctor PDF (was
+  parameter-page only). `valueBandScale` places the value with [low,high) bounds.
+  **T2 LABEL AUDIT (highest risk): all 20+ band labels across HbA1c, glucose, eGFR,
+  LDL, Vitamin D, Triglycerides PASS** — every label names the published
+  range/category ('Diabetes range', 'Normal or high (G1)'), none says 'you have X';
+  all pass diagnosticInferenceViolations + predictionViolations.
+
+### Design decisions
+
+- `matchMethod` union gained `"alias"` (Night 1); taxonomy is many-to-many with a
+  single primary; noindex (`reviewPending`) lives on the English source page and
+  governs all language variants.
+- Combination rule count is **28** (corrected from the stale 28→actually-24→now-28).
+- Two DDL files await manual Supabase Studio execution:
+  `NOTES_MISSING_PARAMETERS.sql` (Night 1) and `NOTES_METHOD_COLUMN.sql` (Task 3).
+
+### Regressions found at final verification (all fixed, none logged-and-skipped)
+
+The +3 parameter pages broke 8 tests (hardcoded counts + a bare-domain citation
+URL + two unrecognised citation bodies + the lipid clinical order + the answer-lede
+keyword rule). All fixed: approved-bodies list extended (LAI, Oxford HOMA2), LAI
+url dropped, answer-ledes reworded to carry the canonical, LDL:HDL repositioned in
+lipid-iron.json to its clinical slot, count baselines bumped 161 → 164. Back to the
+4 known live-DB residuals.
+
+### Deferred / not done (honest)
+
+- Task 10 language variants (`/[lang]/systems` × 9) — need native translation.
+- The 4 live-DB residual tests (batch2-phase1 ×3, cleanup-deletion,
+  cleanup-invoice-backfill) remain — they require a seeded production DB, unchanged
+  from baseline.
+
+---
+
+## 2026-09-13 — NIGHT23_COMBINED (Groups A–G, 35 tasks) — PR to develop (DO NOT MERGE)
+
+A 7-group session. Branch off develop; PR opened, not merged. Full suite green
+except the 4 known pre-existing live-DB residuals.
+
+### Group A — schema retrofit + CBC audit (Tasks 1–4)
+- `lib/seo/jsonld.ts`: `medicalWebPage.about` is now an ARRAY ([MedicalTest,
+  ...MedicalCondition]); added `speakable` (SpeakableSpecification) + a `medicalTest()`
+  builder (normalRange defers to the lab's printed range; relevantSpecialty Oncology).
+- `content/parameters/condition-links.ts` (new) maps parameters → MedicalConditions.
+- CBC audit: promoted **AMC / AEC / ABC** (absolute monocyte/eosinophil/basophil
+  counts) from DB-only page-less params to full parameter pages; added ANC chemo +
+  ESR non-specificity `cannotTellYou`. Param count 164 → 167.
+
+### Group B — Tier-2 Gemini fallback (Tasks 5–7)
+- New coagulation panel: **PT (Prothrombin Time), INR, aPTT, D-dimer**
+  (`content/parameters/facts/coagulation.json`, new `coagulation` PanelKey + panel).
+  INR page states NO therapeutic target for any condition; D-dimer leads with the
+  non-specificity of a raised result. Cited to StatPearls (added to approved bodies).
+- Dormant-safe fallback one-liner machinery: `lib/parameters/generate-fallback.ts`
+  (Gemini Flash, 3s timeout, T2 + banned-verb gate), `fallback-cache.ts`,
+  `fallback-tier.ts`, `components/FallbackOneLiner.tsx`, `/api/parameters/fallback`.
+  DDL → `NOTES_FALLBACK_CACHE.sql` (manual Studio run; never auto-migrated).
+
+### Group C — oncology-supportive markers INDEXED (Tasks 8–13)
+- Most already existed; content deepened. LDH → liver (PRIMARY_OVERRIDE), ESR →
+  inflammation-immunity, cross-listings for absolute counts / iron / folate.
+
+### Group D — tumour markers NOINDEX (Tasks 14–21)
+- `reviewPending: true` on CEA, CA-125, CA 19-9, CA 15-3, PSA, AFP; **CA 72-4** added
+  (new). **Beta-hCG** promoted to a dual-use hormone/tumour marker (stays under the
+  hormones panel, pregnancy-first framing, reviewPending). reviewPending drives
+  robots=noindex + sitemap exclusion in every env. Tumour panel now 13 markers.
+
+### Group E — combination rules 28 → 60 (Tasks 22–27)
+- +32 rules (anaemia ×10, PCOS ×5, thyroid ×5, metabolic ×5, cross-system ×5,
+  oncology ×2). Oncology/tumour rules name NO condition and are `reviewPending`
+  (T2-checked directly, skipped in the Part-B fire probe). `MAX_PART_B_STATEMENTS`=4.
+
+### Group F — language deepening (Tasks 28–30)
+- DEFERRED honestly (`LANGUAGE_DEFERRAL_NIGHT23.md`) — native medical translation
+  cannot be machine-generated or verified here; consistent with the Night-1B Task-10
+  precedent.
+
+### Group G — trust infrastructure + homepage (Tasks 31–35)
+- `/about/editorial-policy` + `/about/grievance-redressal` (new): MedicalWebPage
+  schema, breadcrumb, usdvisionai@gmail.com, 5-business-day response. Footer +
+  sitemap wired (about-pages 2 → 4).
+- Homepage: compact privacy trust strip (`privacy-trust-strip`) using lucide icons
+  (Lock/Ban/ShieldCheck), NOT emoji/flags; a **4-step** How-it-works (was 3); five
+  **persona tiles** (`lib/context/persona.ts` + `components/PersonaTiles.tsx`) that
+  write a SESSION-ONLY, non-identifying context hint (sessionStorage `rmr_context`,
+  fixed enum → no PII) and route to /upload; `ContextFramingNote` consumes it to set
+  the opening tone of the summary (T2-clean). Lab-agnostic + no-test-selling
+  positioning on the homepage (`positioning-strip`) and `/why-readmyreport`.
+- `/security` carries explicit DPDP Act 2023 + GDPR compliance sections.
+
+### Regressions found at final verification (all fixed, none logged-and-skipped)
+- `dictionary-seed`: AMC/AEC/ABC still listed in `PAGELESS_EXTRA_PARAMS` after being
+  promoted to pages → duplicate `canonical_name` rows. Emptied the list.
+- Coagulation cited **StatPearls** (not whitelisted) → added to
+  `APPROVED_CITATION_BODIES` + `BODY_DOMAINS[coagulation]` (peer-reviewed NCBI
+  reference, consistent with existing journal acceptance).
+- CA 72-4 lacked the "cancer marker" contract → added to body copy + an
+  "Is CA 72-4 a cancer marker?" extraFaq.
+- CA 19-9 Lewis-antigen note carried "5–10%" (fixes5 bans invented percentages) →
+  reworded without the figure.
+- `PersonaTiles` used `mt-6` → moved the top margin to the call site (D4 rule).
+- Test updates reflecting intended new behaviour (NOT silent count-bumps): per-task
+  combination counts now assert `>=` their snapshot (final 60 pinned by task27 +
+  session1-combinations); tumour-marker sitemap tests now assert reviewPending pages
+  are EXCLUDED; `fixes5-tumour-panel` documents Beta-hCG as the dual-use exception;
+  `day6-gating` Beta-hCG absent from the sitemap in both envs; `fixes3` reflects the
+  AMC/AEC/ABC promotion. Count baselines bumped 164 → 167 → 171 → 172.
+
+### Verification
+- `verify:pii` / `verify:content` / `verify:seo` / `typecheck` all PASS.
+- vitest: **3989 passed, 3 skipped**; the only 4 failures are the pre-existing
+  live-DB residuals (batch2-phase1 ×3 + cleanup-deletion — founder accounts / plan
+  constraint / invoice backfill); NIGHT23 touched no DB/auth/pricing code.
+- `e2e/night23-regression.spec.ts` — 6 public Playwright tests, all pass (8.8s).
+
+### Deferred / not done (honest)
+- Group F native-language parameter content (Tasks 28–30) — needs a native-translation
+  pass; see `LANGUAGE_DEFERRAL_NIGHT23.md`.
+- Gemini fallback + its cache ship DORMANT (no live Gemini call here; the
+  `NOTES_FALLBACK_CACHE.sql` DDL is not applied — manual Supabase Studio step).
+- The 4 live-DB residual tests remain (unchanged from baseline).

@@ -30,7 +30,9 @@ export type PanelKey =
   // FIXES5 Part B — tumour markers get their OWN pillar, not "hormones": these
   // tests share a category standard (C1–C6) and must not sit under an unrelated
   // panel where their calm, cited framing would be lost.
-  | "tumour";
+  | "tumour"
+  // NIGHT23 Task 13 — coagulation panel (PT, INR, aPTT, D-dimer).
+  | "coagulation";
 
 export interface Source {
   body: string;
@@ -197,6 +199,9 @@ export interface ParameterFact {
    * as a draft (banner shows in staging, still suppressed in production).
    */
   reviewed?: boolean;
+  /** NIGHT23 Group D — when true, the generated page is noindex + out of the
+   *  sitemap (Task 5 machinery). Set on tumour-marker facts. */
+  reviewPending?: boolean;
 
   // --- Content V2 (Phase 2–6): the "so what?" layer -------------------------
   /**
@@ -284,6 +289,19 @@ export interface ComparedWith {
 export interface ParameterPageContent {
   canonical: string;
   slug: string;
+  /**
+   * NIGHT1 Task 5 — when true, the page (and all 9 language variants) is served
+   * with robots noindex and excluded from the sitemap, while REMAINING in the
+   * taxonomy (llms.txt) and fully navigable/followed. A per-page review switch for
+   * freshly-added content before its human review pass. Ships unset (indexed) on
+   * every page; default/absent = indexed.
+   */
+  reviewPending?: boolean;
+  /** NIGHT1B task-9 — body-system taxonomy (many-to-many). Exactly one primary
+   *  (breadcrumb + canonical grouping); zero or more secondaries (cross-listing).
+   *  Attached in generate() from content/systems/taxonomy.ts. */
+  primarySystem: string;
+  secondarySystems: string[];
   group: string; // display group (from panel)
   panel: PanelKey;
   panels: PanelKey[]; // primary + extra
@@ -597,6 +615,18 @@ export const PANELS: PanelDef[] = [
       "This group measures proteins and other substances — such as CEA, CA 19-9, AFP, CA 15-3 and CA-125 — that can rise with certain conditions. Many everyday things raise them, so a single value is only part of the picture.",
     whyOrdered:
       "They are most often ordered to follow a known condition over time, or to help a specialist alongside an examination, imaging and other tests — rarely to screen a person with no symptoms. The trend across several readings matters more than one result.",
+  },
+  {
+    key: "coagulation",
+    slug: "coagulation",
+    name: "Coagulation Panel",
+    layTitle: "Coagulation (clotting) blood tests",
+    blurb:
+      "The coagulation panel measures how your blood forms clots — tests like PT, INR, aPTT and D-dimer that describe different parts of the clotting process.",
+    whatItMeasures:
+      "It measures the time blood takes to clot along different pathways (PT and aPTT), the standardised INR derived from PT, and D-dimer, a fragment left after a clot breaks down.",
+    whyOrdered:
+      "It is ordered before some procedures, to look into unusual bleeding or bruising, to monitor certain medicines, or when a clot is being considered — always read alongside the clinical picture.",
   },
 ];
 

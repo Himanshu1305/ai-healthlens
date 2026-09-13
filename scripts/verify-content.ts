@@ -953,12 +953,26 @@ function scanSynthesis(): SynthHit[] {
   // Probe each rule in isolation so the display cap (MAX_PART_B_STATEMENTS) can
   // never mask a rule that fails to render.
   for (const rule of COMBINATION_RULES) {
+    // NIGHT23 Task 27 — reviewer-gated rules are deliberately not surfaced in Part B
+    // (buildSynthesisPartB skips them), so the fire-probe does not apply. Their
+    // strings are still T2-checked below.
+    const gated = rule.reviewPending === true;
     if (!rule.source?.body?.trim())
       hits.push({ where: `combination:${rule.id}`, detail: "no citation body" });
     if (!rule.groupLabel?.trim())
       hits.push({ where: `combination:${rule.id}`, detail: "no groupLabel" });
     if (!rule.readTogether?.trim())
       hits.push({ where: `combination:${rule.id}`, detail: "no readTogether clause" });
+    if (gated) {
+      // T2-check the rule's own strings directly (it never renders in Part B).
+      for (const s of [rule.readTogether, rule.cannotConclude ?? "", rule.question([])]) {
+        for (const v of diagnosticInferenceViolations(s))
+          hits.push({ where: `combination:${rule.id}`, detail: `names a condition as an inference (T2): "${v}"` });
+        for (const v of predictionViolations(s))
+          hits.push({ where: `combination:${rule.id}`, detail: `prediction phrasing (T3): "${v}"` });
+      }
+      continue;
+    }
     const partB = buildSynthesisPartB(probeParamsForRule(rule));
     const b = partB.find((x) => x.ruleId === rule.id);
     if (!b) {

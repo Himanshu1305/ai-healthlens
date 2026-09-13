@@ -80,11 +80,21 @@ describe("parameter pages — content quality", () => {
   }
 });
 
-describe("sitemap includes all parameter pages", () => {
+describe("sitemap includes all indexable parameter pages", () => {
   const urls = sitemap().map((e) => e.url);
-  for (const p of PARAMETER_PAGES) {
+  // NIGHT23 Group D — reviewPending pages (the tumour/oncology markers) are
+  // noindex and deliberately excluded from the sitemap. Every OTHER parameter
+  // page must still appear.
+  for (const p of PARAMETER_PAGES.filter((p) => !p.reviewPending)) {
     it(`sitemap has /parameters/${p.slug}`, () => {
       expect(urls.some((u) => u.endsWith(`/parameters/${p.slug}`))).toBe(true);
     });
   }
+  it("excludes every reviewPending (noindex) parameter page", () => {
+    const flagged = PARAMETER_PAGES.filter((p) => p.reviewPending);
+    expect(flagged.length).toBeGreaterThan(0); // tumour markers are flagged
+    for (const p of flagged) {
+      expect(urls.some((u) => u.endsWith(`/parameters/${p.slug}`)), p.slug).toBe(false);
+    }
+  });
 });

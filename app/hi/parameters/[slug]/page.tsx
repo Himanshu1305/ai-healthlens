@@ -5,6 +5,8 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import { HINDI_PARAMETERS, getHindiParameter } from "@/content/hi/parameters";
+import { getParameterPage } from "@/content/parameters/data";
+import { robotsFor } from "@/lib/parameters/review-pending";
 import { hindiFaqsWithRomanized } from "@/content/hi/romanized";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
@@ -37,6 +39,9 @@ export async function generateMetadata({
   return {
     title: `${p.h1} | ${brand.name}`,
     description: p.metaDescription,
+    // NIGHT1 Task 5 — the noindex switch lives on the English source page and
+    // governs every language variant, so the Hindi page noindexes in lockstep.
+    robots: robotsFor(getParameterPage(p.enSlug)),
     alternates: {
       canonical: url,
       // Language Hub: x-default points to the per-parameter hub (the fallback for

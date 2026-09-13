@@ -251,7 +251,8 @@
       "Hard exercise can briefly raise LDH",
       "Some cancers and blood disorders go with a markedly high LDH"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "cannotTellYou": "A raised LDH tells you cells somewhere are being damaged — it cannot tell you which cells, where, or why without further investigation [StatPearls, 2023]. It rises with many ordinary causes (viral infection, haemolysis, muscle injury or strenuous exercise, liver disease, heavy alcohol intake) and is also watched in some cancers; a single reading is not interpretable on its own."
   },
   {
     "canonical": "NT-proBNP",

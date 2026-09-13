@@ -77,7 +77,7 @@ describe("OVERNIGHT2 Task 26 — cross-task content sits together", () => {
   it("50 food pages, 12 tumour markers all naming 'cancer marker', dietary sections present", () => {
     expect(publishedFoodPages().length).toBeGreaterThanOrEqual(50);
     const tumour = publishedParameterPages().filter((p) => p.panel === "tumour");
-    expect(tumour.length).toBe(12);
+    expect(tumour.length).toBe(13); // NIGHT23 Task 21 added CA 72-4
     for (const p of tumour) {
       const body = [p.purpose, p.inPlainWords, p.whatItIs].filter(Boolean).join(" ");
       expect(/cancer marker/i.test(body), p.canonical).toBe(true);

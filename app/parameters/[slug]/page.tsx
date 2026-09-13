@@ -26,6 +26,9 @@ import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
+import { robotsFor } from "@/lib/parameters/review-pending";
+import { BODY_SYSTEMS, type SystemSlug } from "@/content/systems/taxonomy";
+import { conditionsForParameter } from "@/content/parameters/condition-links";
 import { LanguagePreferenceBanner } from "@/components/LanguagePreferenceBanner";
 import { foodSummaryForParameter } from "@/content/foods/data";
 import { understandSlugForParam } from "@/content/understand/data";
@@ -37,6 +40,7 @@ import {
   breadcrumbList,
   faqPage,
   medicalWebPage,
+  medicalTest,
   jsonLdString,
 } from "@/lib/seo/jsonld";
 import { RelatedParameters } from "@/components/RelatedParameters";
@@ -93,12 +97,20 @@ export async function generateMetadata({
     title: `${p.title} | ${brand.name}`,
     description: p.metaDescription,
     keywords: p.keywords,
+    // NIGHT1 Task 5 — noindex a reviewPending page (still followed); else indexed.
+    robots: robotsFor(p),
     alternates: { canonical: url, languages },
     openGraph: {
       title: p.title,
       description: p.metaDescription,
       url,
       images: [`${baseUrl()}/og-default.png`],
+    },
+    // NIGHT23 Task 1 — the layout default set twitter.title to the brand name on
+    // every page; override it per page so the card inherits the page title.
+    twitter: {
+      title: p.title,
+      description: p.metaDescription,
     },
   };
 }
@@ -173,8 +185,15 @@ export default async function ParameterPage({
       // Session 2 Task 4 — the cited sources behind the page + the language.
       citation: p.sources.map((s) => `${s.body}${s.year ? `, ${s.year}` : ""}`),
       inLanguage: "en",
+      // NIGHT23 Task 1 — associated conditions (about array) + speakable block.
+      conditions: conditionsForParameter(p.canonical),
+      speakableSelectors: [".answer-first-block", ".parameter-summary"],
     }),
     faqPage(p.faqs),
+    // NIGHT23 Group D Rule 7 — MedicalTest schema node for tumour markers.
+    ...(isTumourMarkerPage(p)
+      ? [medicalTest({ name: p.canonical, alternateName: p.alsoKnownAs })]
+      : []),
     breadcrumbList([
       { name: t("breadcrumbHome"), url: `${base}/` },
       { name: t("breadcrumbParameters"), url: `${base}/parameters` },
@@ -193,7 +212,10 @@ export default async function ParameterPage({
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">{t("breadcrumbHome")}</Link>
         <span className="px-1.5">/</span>
-        <Link href="/parameters" className="hover:text-ink">{t("breadcrumbParameters")}</Link>
+        {/* NIGHT1B Task 10 — system breadcrumb (does not change this page's URL). */}
+        <Link href={`/systems/${p.primarySystem}`} className="hover:text-ink" data-testid="param-system-crumb">
+          {BODY_SYSTEMS[p.primarySystem as SystemSlug]?.name ?? "Body systems"}
+        </Link>
         <span className="px-1.5">/</span>
         <Link href={`/parameters/panels/${panel.slug}`} className="hover:text-ink">
           {panel.name}
@@ -206,7 +228,7 @@ export default async function ParameterPage({
       {p.answerBlock && (
         <p
           data-testid="answer-block"
-          className="mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
+          className="answer-first-block mt-4 rounded-xl border border-hairline bg-surface p-4 leading-relaxed text-ink/90"
         >
           {p.answerBlock}
         </p>
@@ -296,6 +318,26 @@ export default async function ParameterPage({
               What {p.canonical} cannot tell you
             </h2>
             <p className="mt-2 leading-relaxed text-ink/80">{p.cannotTellYou}</p>
+          </section>
+          {/* NIGHT23 Group D Rule 3 — lab-comparability standing block (same on
+              every tumour-marker page) + Rule 4 — trend over a single reading. */}
+          <section
+            className="rounded-xl border border-hairline bg-surface p-5"
+            data-testid="lab-comparability"
+          >
+            <p className="leading-relaxed text-ink/80">
+              Results for this marker are not directly comparable between different
+              laboratories. No international reference standard materials exist for{" "}
+              {p.canonical}, meaning a result from one lab and a result from another
+              lab using a different method cannot be treated as equivalent — even if
+              the numbers look similar. If your results are being tracked over time,
+              use the same laboratory throughout where possible. If you change labs,
+              tell your doctor so the comparison can be interpreted correctly.
+            </p>
+            <p className="mt-2 leading-relaxed text-ink/80">
+              Clinicians read this marker as a trend across several readings over
+              time, not as a single value.
+            </p>
           </section>
         </div>
       )}

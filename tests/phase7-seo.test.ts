@@ -19,6 +19,7 @@ import { publishedPatternPages } from "@/content/patterns/data";
 import { publishedConditionPages } from "@/content/conditions/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
+import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { allPublishedLangPages } from "@/content/i18n/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
 
@@ -46,7 +47,7 @@ describe("phase 7 — sitemap", () => {
       2 + // login, signup
       1 + // /parameters
       PANELS.length +
-      PARAMETER_PAGES.length +
+      PARAMETER_PAGES.filter((p) => !p.reviewPending).length + // NIGHT23: noindex tumour markers are out of the sitemap
       1 + // /pregnancy
       3 + // trimesters
       PREGNANCY_TESTS.length +
@@ -65,12 +66,14 @@ describe("phase 7 — sitemap", () => {
       publishedPatternPages().length + // Session 2 Task 2: each pattern page
       1 + // Session 2 Task 3: /conditions index
       publishedConditionPages().length + // Session 2 Task 3: each condition page
-      2 + // Session 2 Task 6: /about/methodology, /about/medical-safety
+      4 + // Session 2 Task 6 + NIGHT23 Task 31: /about/{methodology,medical-safety,editorial-policy,grievance-redressal}
       1 + // Session 4 Task 7: /hi/patterns index
       HINDI_PATTERN_PAGES.length + // Session 4 Task 7: each Hindi pattern page
       HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
       allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
       9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)
+      1 + // NIGHT1B Task 10: /systems index
+      SYSTEM_SLUGS.length + // NIGHT1B Task 10: each /systems/[slug] hub (13)
       5; // legal
     expect(entries.length).toBe(expected);
   });

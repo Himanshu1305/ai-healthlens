@@ -40,6 +40,9 @@ export async function SiteFooter() {
     { href: "/privacy-first", label: t("linkPrivacyFirst") },
     { href: "/about/methodology", label: t("linkMethodology") },
     { href: "/about/medical-safety", label: t("linkMedicalSafety") },
+    // NIGHT23 Task 31 — trust pages.
+    { href: "/about/editorial-policy", label: "Editorial policy" },
+    { href: "/about/grievance-redressal", label: "Grievance redressal" },
   ];
 
   return (
