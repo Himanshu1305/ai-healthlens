@@ -16,9 +16,13 @@ import {
 const root = process.cwd();
 const read = (rel: string) => readFileSync(join(root, rel), "utf8");
 
+// The landing namespace is a flat map of copy keys → strings; typing it this way
+// lets the tests index it dynamically (e.g. how1Title…how4Title) without `any`.
+const landing = (en as { landing: Record<string, string> }).landing;
+
 describe("Task 34 — 4-step explainer + persona tiles + session context flag", () => {
   it("POSITIVE: the how-it-works explainer has four steps (was three)", () => {
-    const l = (en as any).landing;
+    const l = landing;
     for (const k of ["how1Title", "how2Title", "how3Title", "how4Title"]) {
       expect(l[k], k).toBeTruthy();
     }
@@ -72,7 +76,7 @@ describe("Task 34 — 4-step explainer + persona tiles + session context flag", 
     const tiles = read("components/PersonaTiles.tsx");
     // no text input / textarea / contentEditable — only enum buttons
     expect(tiles).not.toMatch(/<input|<textarea|contentEditable/i);
-    const lede = (en as any).landing.personaLede as string;
+    const lede = landing.personaLede;
     expect(lede.toLowerCase()).toMatch(/never saved|never sent/);
   });
 });
@@ -83,7 +87,7 @@ describe("Task 35 — lab-agnostic + no-test-selling positioning", () => {
     expect(page).toMatch(/data-testid="positioning-strip"/);
     expect(page).toMatch(/positionLabAgnostic/);
     expect(page).toMatch(/positionNoSelling/);
-    const l = (en as any).landing;
+    const l = landing;
     expect(l.positionLabAgnostic.toLowerCase()).toMatch(/not tied to one lab/);
     expect(l.positionNoSelling.toLowerCase()).toMatch(/do not sell|no commission|not earn/);
   });
@@ -96,7 +100,7 @@ describe("Task 35 — lab-agnostic + no-test-selling positioning", () => {
   });
 
   it("SAFETY: positioning copy is T2-clean (no diagnosis, no prediction)", () => {
-    const l = (en as any).landing;
+    const l = landing;
     for (const s of [l.positionLabAgnostic, l.positionNoSelling]) {
       expect(diagnosticInferenceViolations(s), s).toHaveLength(0);
       expect(predictionViolations(s), s).toHaveLength(0);
