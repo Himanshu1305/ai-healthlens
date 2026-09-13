@@ -417,11 +417,11 @@
     "unit": "mIU/mL",
     "sampleType": "blood",
     "aka": [
-      "Beta human chorionic gonadotropin",
+      "Beta-hCG",
+      "Human Chorionic Gonadotropin",
+      "hCG",
       "β-hCG",
-      "Quantitative hCG",
-      "Serum hCG",
-      "Pregnancy hormone"
+      "Beta Human Chorionic Gonadotropin"
     ],
     "layTerm": "Pregnancy hormone level",
     "inPlainWords": "This is the pregnancy hormone that rises soon after a fertilized egg settles in the womb.",
@@ -451,7 +451,7 @@
     "cannotTellYou": "Beta-hCG is tumour-associated, not tumour-specific: a raised result does not mean cancer, and a normal result does not rule it out. It is the pregnancy hormone, so in a woman of reproductive age a raised result calls for a pregnancy test before any other interpretation; in men, a raised beta-hCG always warrants investigation [NACB, 2008].",
     "benignCauses": [
       {
-        "cause": "Pregnancy — the main physiological source of beta-hCG",
+        "cause": "Pregnancy — the primary physiological source; in a woman of reproductive age a raised beta-hCG is most commonly explained by pregnancy, not malignancy",
         "source": {
           "body": "NACB",
           "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Testicular, Prostate, Colorectal, Breast, and Ovarian Cancers",
