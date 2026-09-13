@@ -25,6 +25,9 @@ export interface HindiParameterPage {
   citation: string;
   lowMeans: string;
   highMeans: string;
+  /** NIGHT4 — plain-Hindi "what this test alone cannot tell you" note. Optional so
+   *  the 44 pre-existing pages keep their exact shape; rendered when present. */
+  cannotTellYou?: string;
   /** Iron-foods nutrition note (haemoglobin), cited. */
   foodsNote?: string;
   /** The nutrient hub the foods note links to (English hub). */

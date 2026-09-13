@@ -36,8 +36,8 @@ describe("LANG_INDEX Task 1 — positive", () => {
       expect(langIndexItems(lang).length, lang).toBe(langPagesAll(lang).length);
       expect(langIndexItems(lang).length, lang).toBe(44);
     }
+    // NIGHT4 — Hindi expanded beyond 44; count follows HINDI_PARAMETERS length.
     expect(langIndexItems("hi").length).toBe(HINDI_PARAMETERS.length);
-    expect(langIndexItems("hi").length).toBe(44);
   });
 
   it("each heading + search placeholder is in the correct native script", () => {

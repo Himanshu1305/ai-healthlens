@@ -371,7 +371,26 @@
     "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents.",
     "sectionErrorSummary": "We couldn't display this part of your report just now. Your results are still shown below.",
     "sectionErrorParameter": "We couldn't display this result just now. Your other results are shown below.",
-    "fileDeleted": "Your original file has been deleted."
+    "fileDeleted": "Your original file has been deleted.",
+    "triageAllClear": "All results with a reference range are within your lab's ranges. Worth keeping for your next routine check-up.",
+    "triageRoutine": "Some results are worth mentioning at your next routine appointment. There is no need to rush.",
+    "triageTimely": "One or more results are significantly outside your lab's range. Consider contacting your doctor this week rather than waiting for your next routine appointment.",
+    "partAMore": "{count, plural, one {Another # flagged result is shown in the cards below ↓} other {Another # flagged results are shown in the cards below ↓}}",
+    "learnMoreArrow": "Learn more →",
+    "compareLink": "Compare with your last 3 reports →",
+    "srReportResults": "Your report results",
+    "methodLabel": "Method",
+    "borderlineContext": "Reference ranges are set to include 95% of healthy people — 1 in 20 people in good health will have a result just outside the range. A borderline result is usually discussed at a routine appointment.",
+    "systemHeading": "Your results by body system",
+    "systemTested": "tested",
+    "systemTripletOut": "out of range",
+    "systemTripletWithin": "within range",
+    "systemWithinHealthy": "{count, plural, one {# parameter within healthy range} other {# parameters within healthy range}}",
+    "systemFraction": "{out}/{tested} out of range",
+    "systemGroupOut": "Out of range",
+    "systemGroupWithin": "Within range",
+    "systemGroupNotTested": "Not tested in this report",
+    "systemNotTestedNote": "For completeness — these tests in this group were not part of this report."
   },
   "errors": {
     "genericTitle": "Something went wrong",
@@ -1044,5 +1063,15 @@
     "disclaimerTitle": "Medical Disclaimer",
     "cookiesTitle": "Cookie Policy",
     "refundsTitle": "Refund Policy"
+  },
+  "compare": {
+    "heading": "What changed since your last report",
+    "countChanged": "{count, plural, one {# result changed since your previous report.} other {# results changed since your previous report.}}",
+    "readTogether": "What these results read as together",
+    "new": "New",
+    "persistent": "Persistent",
+    "resolved": "Resolved",
+    "improved": "Improved",
+    "worsened": "Worsened"
   }
 }

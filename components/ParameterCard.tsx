@@ -12,7 +12,7 @@ import { parseDisplayBands } from "@/lib/results/bands";
 import { BandedScale } from "@/components/BandedScale";
 import { valueBandScale } from "@/lib/results/value-band-scale";
 import { FallbackOneLiner } from "@/components/FallbackOneLiner";
-import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
+import { isBorderline } from "@/lib/results/borderline";
 
 /**
  * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
@@ -51,15 +51,21 @@ export async function ParameterCard({
   p,
   analysisParam,
   fallbackDescription,
+  locale,
 }: {
   p: DisplayParam;
   analysisParam: AnalysisParam | undefined;
   /** NIGHT23 Task 6 — a cached Tier-2 one-liner for a parameter with no content
    *  page. null/absent → Tier 3 (the rewritten ask-your-doctor message). */
   fallbackDescription?: string | null;
+  /** NIGHT4 — the reader's locale (from rmr_lang_pref, resolved on the results
+   *  page). Absent → the English default; only static UI labels localise, never
+   *  the lab's own values/ranges/names. */
+  locale?: string;
 }) {
-  const t = await getTranslations("results");
-  const tp = await getTranslations("parameters");
+  const loc = locale ?? "en";
+  const t = await getTranslations({ locale: loc, namespace: "results" });
+  const tp = await getTranslations({ locale: loc, namespace: "parameters" });
   const directionLabels = {
     higher_is_better: tp("directionHigher"),
     lower_is_better: tp("directionLower"),
@@ -164,7 +170,7 @@ export async function ParameterCard({
           Never shown on high/low/critical/normal. Informational, never alarming. */}
       {isBorderline(p.flag) && (
         <p data-testid="borderline-context" className="text-sm text-muted">
-          {BORDERLINE_CONTEXT}
+          {t("borderlineContext" as "blurb_normal")}
         </p>
       )}
 
@@ -194,7 +200,7 @@ export async function ParameterCard({
           Only when the lab actually printed one; never invented, never "N/A". */}
       {p.method && (
         <p data-testid="param-method" className="text-xs text-muted">
-          Method: <span className="text-ink/70">{p.method}</span>
+          {t("methodLabel" as "blurb_normal")}: <span className="text-ink/70">{p.method}</span>
         </p>
       )}
 

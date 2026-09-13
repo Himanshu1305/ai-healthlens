@@ -63,16 +63,25 @@ describe("Task 11 — results grouped by system", () => {
   });
 
   it("NEGATIVE: the 'not tested' block carries NO commercial / order language (literal strings)", () => {
-    const comp = readFileSync(
-      join(fileURLToPath(new URL(".", import.meta.url)), "../components/SystemResults.tsx"),
-      "utf8",
-    );
+    const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
+    const comp = readFileSync(join(root, "components/SystemResults.tsx"), "utf8");
+    // NIGHT4 — the block's copy now lives in locales/en.json (i18n-wired), so scan
+    // BOTH the component and the results message strings for commercial language.
+    const en = JSON.parse(readFileSync(join(root, "locales/en.json"), "utf8"));
+    const systemStrings = Object.entries(en.results)
+      .filter(([k]) => k.startsWith("system"))
+      .map(([, v]) => v)
+      .join(" ");
+    const hay = `${comp} ${systemStrings}`;
     for (const banned of [/\border (a|this|the)?\s?test/i, /add test/i, /book/i, /buy/i, /get tested/i, /recommend/i]) {
-      expect(banned.test(comp), `commercial language: ${banned}`).toBe(false);
+      expect(banned.test(hay), `commercial language: ${banned}`).toBe(false);
     }
-    // the not-tested block exists and is framed as completeness only
-    expect(comp).toMatch(/Not tested in this report/);
-    expect(comp).toMatch(/completeness/i);
+    // the not-tested block still exists and is framed as completeness only —
+    // now sourced from en.json and rendered via labels.groupNotTested/notTestedNote.
+    expect(comp).toContain("labels.groupNotTested");
+    expect(comp).toContain("labels.notTestedNote");
+    expect(en.results.systemGroupNotTested).toMatch(/Not tested in this report/);
+    expect(en.results.systemNotTestedNote).toMatch(/completeness/i);
   });
 
   it("EDGE: zero out-of-range, everything out-of-range, and one-parameter reports", () => {

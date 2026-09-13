@@ -55,7 +55,12 @@ describe("Task 7 — link pattern pages from Part B", () => {
   it("negative: the link text is neutral ('Learn more'), not the pattern name", () => {
     const src = readFileSync(join(root, "components/ReportSummary.tsx"), "utf8");
     const block = src.slice(src.indexOf("partb-pattern-link") - 300, src.indexOf("partb-pattern-link") + 200);
-    expect(block).toContain("Learn more");
+    // NIGHT4 — the neutral link text is now i18n-wired (labels.learnMore, sourced
+    // from results.learnMoreArrow in en.json), so assert both the wiring and the
+    // English value — still neutral, still never the pattern name.
+    expect(block).toContain("labels.learnMore");
     expect(block).not.toMatch(/patternName|\{b\.text\}\s*pattern/);
+    const en = JSON.parse(readFileSync(join(root, "locales/en.json"), "utf8"));
+    expect(en.results.learnMoreArrow).toMatch(/^Learn more/);
   });
 });
