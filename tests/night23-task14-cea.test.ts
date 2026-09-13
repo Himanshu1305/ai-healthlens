@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { medicalTest } from "@/lib/seo/jsonld";
 import { robotsFor } from "@/lib/parameters/review-pending";
@@ -35,7 +37,7 @@ describe("Task 14 — CEA (Group D)", () => {
     expect(checked).toBeGreaterThanOrEqual(8); // count checked + passed, per Rule 5
   });
   it("the page renders the lab-comparability standing block + MedicalTest node", () => {
-    const src = require("node:fs").readFileSync(require("node:path").join(process.cwd(), "app/parameters/[slug]/page.tsx"), "utf8");
+    const src = readFileSync(join(process.cwd(), "app/parameters/[slug]/page.tsx"), "utf8");
     expect(src).toMatch(/data-testid="lab-comparability"/);
     expect(src).toMatch(/not directly comparable between different/);
     expect(src).toMatch(/medicalTest\(\{ name: p\.canonical/);
