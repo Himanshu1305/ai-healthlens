@@ -11,6 +11,7 @@ import { buildCardModel } from "@/lib/results/parameter-card";
 import { parseDisplayBands } from "@/lib/results/bands";
 import { BandedScale } from "@/components/BandedScale";
 import { valueBandScale } from "@/lib/results/value-band-scale";
+import { FallbackOneLiner } from "@/components/FallbackOneLiner";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
 
 /**
@@ -49,9 +50,13 @@ function statusKey(flag: string): string {
 export async function ParameterCard({
   p,
   analysisParam,
+  fallbackDescription,
 }: {
   p: DisplayParam;
   analysisParam: AnalysisParam | undefined;
+  /** NIGHT23 Task 6 — a cached Tier-2 one-liner for a parameter with no content
+   *  page. null/absent → Tier 3 (the rewritten ask-your-doctor message). */
+  fallbackDescription?: string | null;
 }) {
   const t = await getTranslations("results");
   const tp = await getTranslations("parameters");
@@ -200,9 +205,17 @@ export async function ParameterCard({
           (the founder's point 1 + finding 9). When neither a content page nor a
           page-less one-liner exists, an honest note is shown rather than a blank —
           so no card on the page is ever without an explanation. */}
-      <p data-testid="param-oneliner" className="text-sm text-ink/80">
-        {m.oneLiner || t("noDescriptionYet")}
-      </p>
+      {/* NIGHT23 Task 6 — three-tier display. Tier 1: content-page one-liner.
+          Tier 2: cached Gemini fallback. Tier 3: rewritten ask-your-doctor message
+          (never the old flat dead-end). The value + range above render regardless,
+          so nothing here blocks on the fallback. */}
+      {m.oneLiner ? (
+        <p data-testid="param-oneliner" data-tier={1} className="text-sm text-ink/80">
+          {m.oneLiner}
+        </p>
+      ) : (
+        <FallbackOneLiner canonical={p.canonical} initialDescription={fallbackDescription} />
+      )}
       {!m.oneLiner && <span className="sr-only" data-testid="param-oneliner-fallback" />}
 
       {/* What THIS value means — the model's prose, when present. */}

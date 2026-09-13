@@ -38,15 +38,16 @@ const FOUNDER_PARAMS = [
 
 describe("fixes3 other results — page-less one-liners", () => {
   it("positive: the three absolute counts now get a one-liner", () => {
+    // NIGHT23 Task 4 promoted AMC/AEC/ABC from DB-only page-less params to full
+    // parameter pages. They still show a one-liner — now sourced from the page's
+    // own content (Tier 1), which takes priority over the page-less fallback.
     for (const name of [
       "Absolute Monocyte Count",
       "Absolute Eosinophil Count",
       "Absolute Basophil Count",
     ]) {
-      expect(getParameterPageByCanonical(name)).toBeNull(); // genuinely page-less
-      const line = extraOneLinerFor(name);
-      expect(line).toBeTruthy();
-      expect(buildCardModel(dp(name), undefined).oneLiner).toBe(line);
+      expect(getParameterPageByCanonical(name)).not.toBeNull(); // now a real page
+      expect(buildCardModel(dp(name), undefined).oneLiner).toBeTruthy();
     }
   });
 
@@ -69,10 +70,19 @@ describe("fixes3 other results — page-less one-liners", () => {
     expect(buildCardModel(dp("Zorblax Assay"), undefined).oneLiner).toBe("");
   });
 
-  it("edge: a page-less one-liner never fabricates a Learn link", () => {
+  it("edge: a now-promoted absolute count links to its own page", () => {
+    // Post Task 4 these have real pages, so the card SHOULD link to them.
     const m = buildCardModel(dp("Absolute Monocyte Count"), undefined);
     expect(m.oneLiner).toBeTruthy();
-    expect(m.learnUrl).toBeNull();
+    expect(m.learnUrl).not.toBeNull();
+  });
+
+  it("edge: the page-less one-liner mechanism still never fabricates a Learn link", () => {
+    // The safety net itself is unchanged: extraOneLinerFor yields copy with no
+    // page, so a genuinely page-less param would render a one-liner and no link.
+    expect(extraOneLinerFor("Absolute Monocyte Count")).toBeTruthy();
+    expect(getParameterPageByCanonical("Zorblax Assay")).toBeNull();
+    expect(buildCardModel(dp("Zorblax Assay"), undefined).learnUrl).toBeNull();
   });
 
   it("one-liners hold to the plain-language shape (no digits, no parens, ≤20 words)", () => {

@@ -105,6 +105,12 @@ export const APPROVED_CITATION_BODIES: string[] = [
   "LAI",
   "University of Oxford (HOMA2)", // Oxford HOMA2 model
   "University of Oxford",
+  // --- NIGHT23 Task 5-7 (coagulation panel) --------------------------------
+  // StatPearls — peer-reviewed clinical reference (NCBI Bookshelf), used ONLY
+  // for factual/educational coagulation explanations, never prognostically.
+  // Consistent with the existing acceptance of peer-reviewed journals above
+  // (British Journal of Haematology, Diabetes Care).
+  "StatPearls",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
@@ -176,6 +182,8 @@ export const BODY_DOMAINS: Record<string, string[]> = {
   RCOG: ["pregnancy"],
   ISSHP: ["pregnancy"],
   "Fetal Medicine Foundation": ["pregnancy"],
+  // NIGHT23 Task 5-7 — StatPearls governs the coagulation panel only.
+  StatPearls: ["coagulation"],
 };
 
 /**

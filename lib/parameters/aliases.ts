@@ -82,6 +82,41 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Bilirubin - Indirect", "Indirect Bilirubin"],
   ["Bilirubin Indirect", "Indirect Bilirubin"],
   ["Unconjugated Bilirubin", "Indirect Bilirubin"],
+  // ── NIGHT23 Task 3 — CBC Indian-lab names → existing canonicals ──
+  // normalizeAlias lowercases, strips a trailing "(…)", S./Serum/Plasma prefixes
+  // and punctuation — so "TLC", "tlc", "TLC." and "S. TLC" all reach "tlc".
+  ["TLC", "WBC"],
+  ["Total Leukocyte Count", "WBC"],
+  ["Total Leucocyte Count", "WBC"],
+  ["Total Leukocyte Count (TLC)", "WBC"],
+  ["PCV", "Hematocrit (PCV)"],
+  ["Packed Cell Volume", "Hematocrit (PCV)"],
+  ["Packed Cell Volume (PCV)", "Hematocrit (PCV)"],
+  ["ANC", "Absolute Neutrophil Count"],
+  ["Absolute Neutrophil Count (ANC)", "Absolute Neutrophil Count"],
+  ["ALC", "Absolute Lymphocyte Count"],
+  ["Absolute Lymphocyte Count (ALC)", "Absolute Lymphocyte Count"],
+  // ── NIGHT23 Task 4 — absolute differential counts (pages created this task) ──
+  ["AMC", "Absolute Monocyte Count"],
+  ["Absolute Monocyte Count (AMC)", "Absolute Monocyte Count"],
+  ["AEC", "Absolute Eosinophil Count"],
+  ["Absolute Eosinophil Count (AEC)", "Absolute Eosinophil Count"],
+  ["ABC", "Absolute Basophil Count"],
+  ["Absolute Basophil Count (ABC)", "Absolute Basophil Count"],
+  // ── NIGHT23 Task 13 — coagulation panel ──
+  ["PT", "PT (Prothrombin Time)"],
+  ["Prothrombin Time", "PT (Prothrombin Time)"],
+  ["International Normalised Ratio", "INR"],
+  ["International Normalized Ratio", "INR"],
+  ["APTT", "aPTT"],
+  ["Activated Partial Thromboplastin Time", "aPTT"],
+  ["PTT", "aPTT"],
+  ["D dimer", "D-dimer"],
+  ["D-Dimer", "D-dimer"],
+  // ── NIGHT23 Task 21 — CA 72-4 ──
+  ["CA72-4", "CA 72-4"],
+  ["TAG-72", "CA 72-4"],
+  ["Cancer Antigen 72-4", "CA 72-4"],
 ];
 
 export const ALIAS_TO_CANONICAL: Map<string, string> = new Map(

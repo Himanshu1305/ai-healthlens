@@ -16,9 +16,12 @@ import {
   Ban,
   Building2,
   BadgeDollarSign,
+  MessagesSquare,
+  FlaskConical,
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { PersonaTiles } from "@/components/PersonaTiles";
 import { brand } from "@/lib/brand";
 import { jsonLdString } from "@/lib/seo/jsonld";
 
@@ -40,11 +43,22 @@ function medicalOrganizationJsonLd(): string {
 export default async function LandingPage() {
   const t = await getTranslations("landing");
 
+  // NIGHT23 Task 34 — a 4-step explainer (was 3). "Understand" and "Prepare"
+  // are now distinct steps so the promise is explicit end-to-end.
   const steps = [
     { icon: Upload, title: t("how1Title"), body: t("how1Body") },
     { icon: ScanLine, title: t("how2Title"), body: t("how2Body") },
     { icon: ClipboardList, title: t("how3Title"), body: t("how3Body") },
+    { icon: MessagesSquare, title: t("how4Title"), body: t("how4Body") },
   ];
+
+  const personaLabels = {
+    routine: t("persona1Label"),
+    managing: t("persona2Label"),
+    pregnancy: t("persona3Label"),
+    caregiver: t("persona4Label"),
+    firsttime: t("persona5Label"),
+  } as const;
 
   const trust = [
     { icon: Trash2, text: t("trust1") },
@@ -136,6 +150,16 @@ export default async function LandingPage() {
         </p>
       </section>
 
+      {/* NIGHT23 Task 33 — compact privacy trust strip, homepage-visible (design-
+          system icons, not emoji — consistent with the no-flag/no-emoji rule). */}
+      <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" data-testid="privacy-trust-strip">
+        <ul className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-center sm:gap-8">
+          <li className="flex items-center gap-2"><Lock className="size-4 shrink-0 text-brand" aria-hidden /> Your file is never stored or sold</li>
+          <li className="flex items-center gap-2"><Ban className="size-4 shrink-0 text-brand" aria-hidden /> Not used to train AI</li>
+          <li className="flex items-center gap-2"><ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden /> DPDP Act 2023 compliant</li>
+        </ul>
+      </section>
+
       {/* Security trust strip (OVERNIGHT Phase 7) — a distinct, bold section that
           adds to (does not replace) the hero's three trust bullets. */}
       <section
@@ -176,7 +200,10 @@ export default async function LandingPage() {
         <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
           {t("howTitle")}
         </h2>
-        <ol className="mt-6 grid gap-6 sm:grid-cols-3">
+        <ol
+          className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          data-testid="how-it-works-steps"
+        >
           {steps.map(({ icon: Icon, title, body }, i) => (
             <li key={title} className="rounded-lg border border-hairline bg-surface p-5">
               <div className="flex items-center gap-3">
@@ -192,6 +219,42 @@ export default async function LandingPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* NIGHT23 Task 34 — persona entry tiles. A session-only context hint (no
+          PII, cleared on tab close) that only frames the opening of the result. */}
+      <section
+        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
+        data-testid="persona-section"
+      >
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("personaTitle")}
+        </h2>
+        <p className="mt-2 max-w-xl text-muted">{t("personaLede")}</p>
+        <div className="mt-6">
+          <PersonaTiles labels={personaLabels} />
+        </div>
+      </section>
+
+      {/* NIGHT23 Task 35 — lab-agnostic + no-test-selling positioning. Stated
+          plainly on the homepage (mirrored on /why-readmyreport). */}
+      <section
+        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
+        data-testid="positioning-strip"
+      >
+        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
+          {t("positionTitle")}
+        </h2>
+        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
+          <li className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink">
+            <FlaskConical className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+            <span>{t("positionLabAgnostic")}</span>
+          </li>
+          <li className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink">
+            <Ban className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+            <span>{t("positionNoSelling")}</span>
+          </li>
+        </ul>
       </section>
 
       {/* Report-analyzer intent (Day 8) — natural phrasing + the existing CTA. */}

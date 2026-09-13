@@ -70,34 +70,14 @@ const EXTRA_SYNONYMS: Record<string, string[]> = {
 };
 
 /**
- * Absolute differential counts Indian CBC reports print that have NO parameter
- * page yet. Seeded DB-only so they FLAG correctly (the printed range + Phase 1),
- * just without enrichment (no direction chip / "Learn about" link). Deliberately
- * no thin content pages — see PROJECT_CONTEXT open item.
+ * Absolute differential counts Indian CBC reports print. AMC/AEC/ABC previously
+ * lived here as DB-only pageless params; NIGHT23 Task 4 promoted them to full
+ * parameter pages (content/parameters/facts/cbc.json), so they now flow through
+ * PARAMETER_PAGES below and must NOT be duplicated here — seeding them twice
+ * produces two rows for one canonical_name. The list is retained (empty) as the
+ * seam for any future print-only parameter that genuinely has no page.
  */
-export const PAGELESS_EXTRA_PARAMS: DictionarySeedParam[] = [
-  {
-    canonical_name: "absolute_monocyte_count",
-    display_name: "Absolute Monocyte Count",
-    category: "cbc",
-    canonical_unit: "/µL",
-    synonyms: ["AMC", "Monocyte Absolute"],
-  },
-  {
-    canonical_name: "absolute_eosinophil_count",
-    display_name: "Absolute Eosinophil Count",
-    category: "cbc",
-    canonical_unit: "/µL",
-    synonyms: ["AEC", "Eosinophil Absolute"],
-  },
-  {
-    canonical_name: "absolute_basophil_count",
-    display_name: "Absolute Basophil Count",
-    category: "cbc",
-    canonical_unit: "/µL",
-    synonyms: ["ABC", "Basophil Absolute"],
-  },
-];
+export const PAGELESS_EXTRA_PARAMS: DictionarySeedParam[] = [];
 
 /** Normalise the way canonicalize does, for uniqueness bookkeeping. */
 function normSyn(s: string): string {

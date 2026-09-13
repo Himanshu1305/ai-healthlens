@@ -24,9 +24,12 @@ describe("Task 5 — noindex per-page mechanism", () => {
     expect(robotsFor(undefined)).toEqual({ index: true, follow: true });
   });
 
-  it("SHIP STATE: zero parameter pages are flagged reviewPending today", () => {
+  it("SHIP STATE: only the NIGHT23 Group-D tumour markers are flagged reviewPending", () => {
+    // Night 1 shipped zero flagged; NIGHT23 Group D deliberately noindexes the
+    // tumour markers. Every flagged page must be a tumour marker (never a routine one).
     const flagged = PARAMETER_PAGES.filter((p) => p.reviewPending);
-    expect(flagged.map((p) => p.slug)).toEqual([]);
+    expect(flagged.length).toBeGreaterThan(0);
+    for (const p of flagged) expect(p.isTumourMarker, p.slug).toBe(true);
   });
 
   it("sitemap excludes a reviewPending page while indexed pages remain (pure filter)", () => {

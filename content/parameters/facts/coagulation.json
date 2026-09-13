@@ -1,0 +1,157 @@
+[
+  {
+    "canonical": "PT (Prothrombin Time)",
+    "panel": "coagulation",
+    "unit": "seconds",
+    "sampleType": "blood",
+    "aka": [
+      "PT",
+      "Prothrombin Time",
+      "Pro-time"
+    ],
+    "layTerm": "prothrombin time",
+    "answerLede": "Your PT (Prothrombin Time) is the number of seconds your blood takes to clot along one of the clotting pathways, measured in the lab.",
+    "inPlainWords": "This times how quickly your blood forms a clot along one pathway.",
+    "whatItIs": "Prothrombin Time measures the seconds your plasma takes to clot when a standard trigger is added. It reflects several clotting proteins working in sequence.",
+    "whyTested": "A doctor uses it before some procedures, to look into bleeding, or to monitor certain medicines, read alongside the INR.",
+    "purpose": "Clotting depends on proteins acting in a set order, and this test times one of those sequences [StatPearls, 2023]. A longer time means the sequence is taking longer than usual. It is read with the INR and the clinical picture, never alone.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Typically about 11–13.5 seconds; varies by lab reagent",
+    "primarySource": {
+      "body": "StatPearls",
+      "detail": "StatPearls, Prothrombin Time",
+      "year": "2023"
+    },
+    "extraSources": [],
+    "highMeans": "A longer-than-usual time is read alongside the INR and your medicines. It is worth discussing with your doctor.",
+    "lowMeans": "A shorter-than-usual time is read in context with the rest of the panel. It is worth discussing with your doctor.",
+    "factors": [
+      "Anticoagulant medicines",
+      "Vitamin K level",
+      "Liver function",
+      "The lab reagent used"
+    ],
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "INR",
+      "aPTT"
+    ]
+  },
+  {
+    "canonical": "INR",
+    "panel": "coagulation",
+    "unit": "ratio",
+    "sampleType": "blood",
+    "aka": [
+      "INR",
+      "International Normalised Ratio",
+      "International Normalized Ratio"
+    ],
+    "layTerm": "INR clotting ratio",
+    "answerLede": "Your INR is a standardised number derived from your PT so that clotting results can be compared across different labs.",
+    "inPlainWords": "This is a standardised version of your clotting time, comparable between labs.",
+    "whatItIs": "International Normalised Ratio applies a correction factor to the prothrombin time, so a result means the same thing whatever reagent a lab uses.",
+    "whyTested": "A doctor uses it to compare clotting over time and between labs, and to monitor some blood-thinning medicines.",
+    "purpose": "Prothrombin times shift with the reagent each lab uses, which makes raw seconds hard to compare; the INR corrects for that [StatPearls, 2023]. Being calculated from the PT, it moves whenever the PT does. It is read with the clinical picture and current medicines.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "About 0.8–1.2 for someone NOT on anticoagulants",
+    "primarySource": {
+      "body": "StatPearls",
+      "detail": "StatPearls, International Normalized Ratio",
+      "year": "2023"
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-usual value is read in the context of any blood-thinning medicines and your clinical picture. It is worth discussing with your doctor.",
+    "lowMeans": "A lower value is read alongside the rest of the panel. It is worth discussing with your doctor.",
+    "factors": [
+      "Anticoagulant medicines (e.g. warfarin)",
+      "Vitamin K level",
+      "Liver function",
+      "Diet"
+    ],
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "PT (Prothrombin Time)",
+      "aPTT"
+    ],
+    "cannotTellYou": "The reference range printed on the report is for people NOT taking blood-thinning medicines. For someone on an anticoagulant, the intended INR is set by their own treating team and differs from that range — this page cannot tell you what your target should be."
+  },
+  {
+    "canonical": "aPTT",
+    "panel": "coagulation",
+    "unit": "seconds",
+    "sampleType": "blood",
+    "aka": [
+      "aPTT",
+      "APTT",
+      "Activated Partial Thromboplastin Time",
+      "PTT"
+    ],
+    "layTerm": "aPTT clotting time",
+    "answerLede": "Your aPTT is the number of seconds your blood takes to clot along a second clotting pathway, measured in the lab.",
+    "inPlainWords": "This times clotting along a different pathway from the PT.",
+    "whatItIs": "It measures the seconds plasma needs along the contact-activation pathway before a clot forms, when a standard trigger is added.",
+    "whyTested": "A doctor uses it before some procedures, to look into bleeding, and to monitor certain medicines such as heparin.",
+    "purpose": "It checks a different arm of the clotting sequence from the PT, so the two together map more of the process [StatPearls, 2023]. A longer time means that arm is taking longer than usual. It is read with the rest of the panel and the clinical picture.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Typically about 25–35 seconds; varies by lab reagent",
+    "primarySource": {
+      "body": "StatPearls",
+      "detail": "StatPearls, Partial Thromboplastin Time",
+      "year": "2023"
+    },
+    "extraSources": [],
+    "highMeans": "A longer-than-usual time is read alongside the PT and your medicines. It is worth discussing with your doctor.",
+    "lowMeans": "A shorter-than-usual time is read in context with the rest of the panel. It is worth discussing with your doctor.",
+    "factors": [
+      "Heparin and some other medicines",
+      "Clotting-protein levels",
+      "Liver function",
+      "The lab reagent used"
+    ],
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "PT (Prothrombin Time)",
+      "INR"
+    ]
+  },
+  {
+    "canonical": "D-dimer",
+    "panel": "coagulation",
+    "unit": "ng/mL",
+    "sampleType": "blood",
+    "aka": [
+      "D-dimer",
+      "D dimer",
+      "Fibrin degradation fragment"
+    ],
+    "layTerm": "D-dimer test",
+    "answerLede": "Your D-dimer measures a fragment left when a blood clot breaks down, used by labs to help rule a clot in or out.",
+    "inPlainWords": "This picks up a fragment the body releases as it breaks a clot down.",
+    "whatItIs": "It is a protein fragment that appears when the body breaks down a clot; the test measures how much is circulating.",
+    "whyTested": "A doctor uses it mainly to help rule OUT a clot when suspicion is low — a normal D-dimer is more informative than a raised one.",
+    "purpose": "When a clot forms and is broken down, fragments enter the blood, and this test picks them up [StatPearls, 2023]. It is very sensitive but not specific, so it rises with many ordinary things. A normal result is the more useful answer.",
+    "hasIndiaRange": false,
+    "rangeIndia": "",
+    "rangeGlobal": "Often below about 500 ng/mL FEU; varies by assay and rises with age",
+    "primarySource": {
+      "body": "StatPearls",
+      "detail": "StatPearls, D-dimer",
+      "year": "2023"
+    },
+    "extraSources": [],
+    "highMeans": "A higher-than-usual value has many ordinary causes and is read with the clinical picture. It is worth discussing with your doctor.",
+    "lowMeans": "A normal or low value makes a recent clot less likely and is often the more useful result. It is worth discussing with your doctor.",
+    "factors": [
+      "Recent surgery",
+      "Infection",
+      "Pregnancy",
+      "Older age"
+    ],
+    "indiaContext": "",
+    "cannotTellYou": "A raised D-dimer cannot tell you what is causing it — surgery, infection, pregnancy and normal ageing all raise it, so on its own a high value needs further investigation rather than a conclusion."
+  }
+]

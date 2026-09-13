@@ -71,6 +71,7 @@ const PANEL_PRIMARY: Record<PanelKey, SystemSlug> = {
   urine: "kidney",
   hormones: "hormones",
   tumour: "cancer-markers",
+  coagulation: "blood-haemoglobin",
 };
 
 /** Canonical → primary system, where the panel default is wrong. Also guarantees
@@ -84,10 +85,16 @@ const PRIMARY_OVERRIDE: Record<string, SystemSlug> = {
   // pancreas primaries
   "Fasting Insulin": "pancreas",
   "C-Peptide": "pancreas",
+  // NIGHT23 Task 10 — LDH is a general tissue-turnover enzyme; read under liver,
+  // cross-listed to inflammation + cancer-markers.
+  LDH: "liver",
   // infection primaries
   Procalcitonin: "infection",
   Nitrite: "infection",
   "Leukocyte Esterase": "infection",
+  // NIGHT23 Task 9 — ESR is primarily an inflammation marker (cbc panel default
+  // would put it under blood-haemoglobin); it cross-lists back to blood.
+  ESR: "inflammation-immunity",
 };
 
 /** Canonical → secondary systems (cross-listing). Never includes the primary. */
@@ -102,7 +109,19 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   "Uric Acid": ["inflammation-immunity"],
   "Vitamin D (25-OH)": ["bone-calcium"],
   Ferritin: ["inflammation-immunity"],
-  ESR: ["inflammation-immunity"],
+  ESR: ["blood-haemoglobin"],
+  // NIGHT23 Task 4/8 — absolute differential counts cross-list to immunity.
+  "Absolute Neutrophil Count": ["inflammation-immunity"],
+  "Absolute Lymphocyte Count": ["inflammation-immunity"],
+  "Absolute Monocyte Count": ["inflammation-immunity"],
+  "Absolute Eosinophil Count": ["inflammation-immunity"],
+  "Absolute Basophil Count": ["inflammation-immunity"],
+  // NIGHT23 Task 11 — iron panel cross-lists to vitamins-minerals.
+  "Serum Iron": ["vitamins-minerals"],
+  TIBC: ["vitamins-minerals"],
+  "Transferrin Saturation": ["vitamins-minerals"],
+  // NIGHT23 Task 12 — Folate primary vitamins-minerals (panel default), cross to blood.
+  Folate: ["blood-haemoglobin"],
   "Parathyroid Hormone (PTH)": ["bone-calcium"],
   "Beta-hCG": ["cancer-markers"],
   Thyroglobulin: ["thyroid"],
@@ -110,7 +129,7 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   PSA: ["hormones"],
   "Free PSA": ["hormones"],
   "Free-to-Total PSA Ratio": ["hormones"],
-  LDH: ["cancer-markers"],
+  LDH: ["inflammation-immunity", "cancer-markers"],
   Procalcitonin: ["inflammation-immunity"],
   Nitrite: ["kidney"],
   "Leukocyte Esterase": ["kidney"],

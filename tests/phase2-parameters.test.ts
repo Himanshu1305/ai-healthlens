@@ -95,8 +95,10 @@ describe("phase 2 — parameters (positive)", () => {
 
 describe("phase 2 — parameters (negative)", () => {
   const urls = sitemap().map((e) => e.url);
-  it("sitemap contains every parameter and panel URL", () => {
-    for (const p of PARAMETER_PAGES) {
+  it("sitemap contains every indexable parameter and panel URL", () => {
+    // NIGHT23 Group D — reviewPending (noindex) tumour markers are excluded from
+    // the sitemap by design; every other parameter page must still appear.
+    for (const p of PARAMETER_PAGES.filter((p) => !p.reviewPending)) {
       expect(urls.some((u) => u.endsWith(`/parameters/${p.slug}`))).toBe(true);
     }
     for (const slug of ALL_PANEL_SLUGS) {

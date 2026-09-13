@@ -68,6 +68,9 @@ export interface CombinationRule {
    */
   cannotConclude?: string;
   cannotConcludeSource?: Source;
+  /** NIGHT23 Task 27 — reviewer-gated: the rule is wired but NOT surfaced in the
+   *  summary until a clinician signs it off. buildSynthesisPartB skips these. */
+  reviewPending?: boolean;
 }
 
 const fmt = (v: ComboValue) => `${v.value} ${v.unit}`.trim();
@@ -876,5 +879,216 @@ export const COMBINATION_RULES: CombinationRule[] = [
     source: { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" },
     cannotConclude:
       "A low ratio alongside an in-range creatinine and eGFR describes the numbers, not a problem — diet, hydration and recent meals all feed into it.",
+  },
+
+  // ===== NIGHT23 Task 22 — anaemia subtype rules (Wintrobe/WHO MCV classes) =====
+  ...((): CombinationRule[] => {
+    const WHO: Source = { body: "WHO", detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity", year: "2011" };
+    const BSH: Source = { body: "BSH", detail: "British Society for Haematology, iron deficiency and anaemia guidelines", year: "2021" };
+    const ctx = (read: string, cannot: string, id: string, params: RuleParam[], group: string, pattern?: string, next?: string): CombinationRule => ({
+      id, params,
+      question: () => "Several of my blood-count results were flagged together — what does this combination describe, and what would you look at next?",
+      groupLabel: group, readTogether: read, source: WHO,
+      ...(pattern ? { patternName: pattern, patternSource: BSH } : {}),
+      ...(next ? { nextTests: next, nextTestsSource: BSH } : {}),
+      cannotConclude: cannot,
+      ...(pattern ? { cannotConcludeSource: BSH } : {}),
+    });
+    return [
+      ctx("because a doctor reads haemoglobin, red-cell size and iron stores together to describe the shape of an anaemia",
+        "This pattern describes low iron stores with small red cells; confirming the cause still needs the full iron studies and your history.",
+        "anaemia-micro-low-ferritin", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"low"},{canonical:"Ferritin",pattern:"low"}],
+        "the blood count and iron stores", "an iron-deficiency pattern", "a full iron panel and a review of possible sources of loss"),
+      ctx("because small red cells with iron stores that are not low point a doctor away from simple iron deficiency",
+        "Small red cells with a ferritin that is not low do not fit simple iron deficiency — a doctor considers thalassaemia trait or anaemia of chronic disease, which need other tests.",
+        "anaemia-micro-high-ferritin", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"low"},{canonical:"Ferritin",pattern:"high"}],
+        "the blood count and iron stores", undefined, "haemoglobin electrophoresis and inflammatory markers"),
+      ctx("because large red cells alongside a low B12 are read together as a possible cause of the anaemia",
+        "Large red cells with a low B12 describe a pattern; the cause and whether folate is also involved need further tests.",
+        "anaemia-macro-b12", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"high"},{canonical:"Vitamin B12",pattern:"low"}],
+        "the blood count, red-cell size and B12", "a B12-related megaloblastic pattern", "folate, and tests for the cause of low B12"),
+      ctx("because large red cells alongside a low folate are read together as a possible cause of the anaemia",
+        "Large red cells with a low folate describe a pattern; the B12 result is needed too, since the two deficiencies look identical.",
+        "anaemia-macro-folate", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"high"},{canonical:"Folate",pattern:"low"}],
+        "the blood count, red-cell size and folate", "a folate-related megaloblastic pattern", "a B12 level to complete the picture"),
+      ctx("because when both B12 and folate are low they are addressed together",
+        "A low B12 and a low folate together both need addressing; which contributes more is a clinical judgement with further tests.",
+        "anaemia-macro-b12-folate", [{canonical:"Vitamin B12",pattern:"low"},{canonical:"Folate",pattern:"low"},{canonical:"MCV",pattern:"high"}],
+        "B12, folate and red-cell size", "a combined B12 and folate pattern", "review of diet, absorption and the cause of each deficiency"),
+      ctx("because a normal average cell size with a wide spread can hide two problems at once",
+        "A normal MCV with a high RDW can mask a mix of deficiencies (for example iron plus B12 or folate); the individual studies are what separate them.",
+        "anaemia-normo-high-rdw", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"normal"},{canonical:"RDW",pattern:"high"}],
+        "the blood count, red-cell size and spread", undefined, "iron studies plus B12 and folate"),
+      ctx("because an anaemia with normal-sized cells and normal iron and vitamin studies is read as a starting point for more tests",
+        "A normal-sized-cell anaemia with normal iron and B12/folate describes the picture so far, not the cause — a reticulocyte count may be the next step.",
+        "anaemia-normo-normal-studies", [{canonical:"Hemoglobin",pattern:"low"},{canonical:"MCV",pattern:"normal"},{canonical:"Ferritin",pattern:"normal"}],
+        "the blood count and iron stores", undefined, "a reticulocyte count and a review of other causes"),
+      ctx("because iron stores can fall before the blood count does",
+        "A low ferritin with a normal haemoglobin describes early iron depletion — stores are low before the blood count drops, which is worth a doctor's note.",
+        "iron-depletion-pre-anaemia", [{canonical:"Ferritin",pattern:"low"},{canonical:"Hemoglobin",pattern:"normal"}],
+        "iron stores and the blood count", undefined, "a review of iron intake and any sources of loss"),
+      ctx("because the iron studies are read as a set to describe iron status",
+        "Low iron with a high iron-binding capacity and low stores describes an iron-deficiency pattern across the studies; the source still needs looking into.",
+        "iron-studies-deficiency", [{canonical:"Serum Iron",pattern:"low"},{canonical:"TIBC",pattern:"high"},{canonical:"Ferritin",pattern:"low"}],
+        "the iron studies", "an iron-deficiency pattern", "a review of possible sources of iron loss"),
+      ctx("because iron that is low while stores are not, with a low binding capacity, points a doctor away from simple iron deficiency",
+        "Low iron with a normal-or-high ferritin and a low binding capacity fits anaemia of chronic disease rather than iron deficiency — the distinction needs clinical context.",
+        "iron-studies-chronic-disease", [{canonical:"Serum Iron",pattern:"low"},{canonical:"TIBC",pattern:"low"},{canonical:"Ferritin",pattern:"high"}],
+        "the iron studies", undefined, "inflammatory markers and a review of any long-term condition"),
+    ];
+  })(),
+
+  // ===== NIGHT23 Task 23 — PCOS panel rules (CONTEXT NOTES ONLY) =====
+  ...((): CombinationRule[] => {
+    const R: Source = { body: "ESHRE/ASRM", detail: "Rotterdam ESHRE/ASRM-Sponsored PCOS Consensus Workshop", year: "2004" };
+    // Every rule is a context note: PCOS needs the Rotterdam criteria (two of three —
+    // irregular ovulation, raised androgens, polycystic ovaries on ultrasound) that a
+    // blood test alone cannot confirm. No patternName → no diagnosis framing.
+    const pcos = (id: string, params: RuleParam[], group: string, read: string, cannot: string): CombinationRule => ({
+      id, params,
+      question: () => "A few of my hormone results were flagged together — what does that combination describe, and what would you look at next?",
+      groupLabel: group,
+      readTogether: `${read}, as a context note only — a blood test alone cannot confirm PCOS, which needs the Rotterdam criteria`,
+      source: R,
+      cannotConclude: `${cannot} These values are a context note, not a diagnosis: PCOS is confirmed by the Rotterdam criteria (two of three — irregular ovulation, raised androgens, polycystic ovaries on ultrasound), which a blood test cannot establish.`,
+    });
+    return [
+      pcos("pcos-androgen-excess", [{canonical:"LH",pattern:"high"},{canonical:"Total Testosterone",pattern:"high"},{canonical:"DHEA-S",pattern:"high"}],
+        "the reproductive and adrenal hormones", "because a doctor reads LH alongside the androgens, where a higher LH relative to FSH and raised androgens are read together",
+        "Raised androgens with a higher LH describe one hormonal picture, not a cause."),
+      pcos("pcos-insulin-hormonal", [{canonical:"Fasting Insulin",pattern:"high"},{canonical:"HOMA-IR",pattern:"high"},{canonical:"LH",pattern:"high"}],
+        "the insulin and reproductive-hormone markers", "because insulin resistance and a higher LH are often read together in this setting",
+        "A raised insulin with a higher LH describes an insulin-resistance-plus-hormonal picture, not a cause."),
+      pcos("pcos-bioavailable-androgen", [{canonical:"SHBG",pattern:"low"},{canonical:"Free Testosterone",pattern:"high"},{canonical:"Total Testosterone",pattern:"high"}],
+        "the androgen and binding-protein markers", "because a low SHBG leaves more free androgen available, so it is read with the testosterone results",
+        "A low SHBG with raised free and total testosterone describes more bioavailable androgen, not a cause."),
+      pcos("pcos-adrenal-consideration", [{canonical:"Total Testosterone",pattern:"high"},{canonical:"LH",pattern:"normal"},{canonical:"FSH",pattern:"normal"}],
+        "the androgen and pituitary-hormone markers", "because raised testosterone with normal pituitary hormones prompts a doctor to weigh an adrenal source alongside an ovarian one",
+        "Raised testosterone with normal LH and FSH suggests an adrenal source should be considered alongside an ovarian one — it is not itself a PCOS finding."),
+      pcos("pcos-ovarian-reserve", [{canonical:"AMH",pattern:"high"},{canonical:"LH",pattern:"high"}],
+        "the ovarian-reserve and reproductive-hormone markers", "because a higher AMH with a higher LH is noted together as an ovarian-reserve context",
+        "A higher AMH with a higher LH is an ovarian-reserve context note only."),
+    ];
+  })(),
+
+  // ===== NIGHT23 Task 24 — thyroid antibody combination rules =====
+  ...((): CombinationRule[] => {
+    const ATA: Source = { body: "ATA", detail: "American Thyroid Association, guidelines for hypothyroidism in adults", year: "2014" };
+    const mk = (id: string, params: RuleParam[], read: string, cannot: string, pattern?: string, next?: string): CombinationRule => ({
+      id, params,
+      question: () => "My thyroid results were flagged together — what does this combination describe, and what would you check next?",
+      groupLabel: "the thyroid markers", readTogether: read, source: ATA,
+      ...(pattern ? { patternName: pattern, patternSource: ATA } : {}),
+      ...(next ? { nextTests: next, nextTestsSource: ATA } : {}),
+      cannotConclude: cannot, ...(pattern ? { cannotConcludeSource: ATA } : {}),
+    });
+    return [
+      mk("tsh-ft4-tpo-subclinical-autoimmune", [{canonical:"TSH",pattern:"high"},{canonical:"Free T4 (FT4)",pattern:"normal"},{canonical:"Anti-TPO Antibody",pattern:"high"}],
+        "because a raised TSH with a normal free T4 and positive antibodies are read together",
+        "This describes a subclinical picture with antibodies present; whether and when it progresses is a clinical judgement over time, not something a single set can tell you.",
+        "a subclinical hypothyroid pattern with an autoimmune component", "a repeat TSH and free T4 over time"),
+      mk("tsh-ft4-no-tpo-subclinical", [{canonical:"TSH",pattern:"high"},{canonical:"Free T4 (FT4)",pattern:"normal"},{canonical:"Anti-TPO Antibody",pattern:"normal"}],
+        "because a raised TSH with a normal free T4 and negative antibodies describe a different trajectory from the autoimmune form",
+        "A subclinical picture without antibodies tends to follow a different course; only repeat testing over time clarifies it.",
+        "a subclinical hypothyroid pattern without an autoimmune component", "a repeat TSH over a few months"),
+      mk("tsh-normal-tpo-euthyroid-autoimmune", [{canonical:"TSH",pattern:"normal"},{canonical:"Free T4 (FT4)",pattern:"normal"},{canonical:"Anti-TPO Antibody",pattern:"high"}],
+        "because normal thyroid function with positive antibodies is read as antibodies present while function is currently normal",
+        "Antibodies present with normal function describe current thyroid activity, not a future course — monitoring over time is how a doctor follows it.",
+        "euthyroid autoimmune thyroiditis", "periodic TSH monitoring"),
+      mk("tsh-ft4-tpo-overt-autoimmune", [{canonical:"TSH",pattern:"high"},{canonical:"Free T4 (FT4)",pattern:"low"},{canonical:"Anti-TPO Antibody",pattern:"high"}],
+        "because a raised TSH with a low free T4 and positive antibodies are read together",
+        "This describes an overt picture with antibodies present; the management is a clinical decision for your doctor, not something these numbers settle alone.",
+        "an overt hypothyroid pattern with an autoimmune component", "a clinical review with your doctor"),
+      mk("tsh-hscrp-inflammation", [{canonical:"TSH",pattern:"high"},{canonical:"hs-CRP",pattern:"high"}],
+        "because a raised TSH alongside a raised inflammation marker is noted together",
+        "Inflammation can occur alongside a subclinical thyroid picture, but which came first, or whether they are related at all, cannot be told from these values alone."),
+    ];
+  })(),
+
+  // ===== NIGHT23 Task 25 — metabolic syndrome cluster rules (context notes) =====
+  ...((): CombinationRule[] => {
+    const IDF: Source = { body: "IDF", detail: "International Diabetes Federation, consensus definition of the metabolic syndrome", year: "2006" };
+    const LAI: Source = { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" };
+    const mk = (id: string, params: RuleParam[], group: string, read: string, cannot: string, src: Source, pattern?: string): CombinationRule => ({
+      id, params,
+      question: () => "Several metabolic results were flagged together — what does this combination describe for me?",
+      groupLabel: group, readTogether: read, source: src,
+      ...(pattern ? { patternName: pattern, patternSource: src } : {}),
+      cannotConclude: cannot, ...(pattern ? { cannotConcludeSource: src } : {}),
+    });
+    return [
+      mk("metsyn-tg-hdl-glucose-homa", [{canonical:"Triglycerides",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"},{canonical:"Fasting Glucose",pattern:"high"},{canonical:"HOMA-IR",pattern:"high"}],
+        "the metabolic markers", "because a doctor reads triglycerides, HDL, glucose and insulin resistance together as a cluster",
+        "This cluster of markers describes a metabolic picture; the metabolic syndrome is defined by clinical criteria (IDF), so these values are a context note, not a diagnosis.", IDF, "a metabolic syndrome marker cluster"),
+      mk("metsyn-tg-hdl-hscrp", [{canonical:"Triglycerides",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"},{canonical:"hs-CRP",pattern:"high"}],
+        "the lipid and inflammation markers", "because an atherogenic lipid balance and a raised inflammation marker are read together",
+        "A high-triglyceride, low-HDL balance with raised inflammation describes a combination, not a cause or a risk figure.", IDF),
+      mk("metsyn-ldl-nonhdl-hdl-glucose", [{canonical:"LDL Cholesterol",pattern:"high"},{canonical:"Non-HDL Cholesterol",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the cholesterol and glucose markers", "because these cardiovascular markers are read together, as the Lipid Association of India describes for the Indian population",
+        "This combination describes the shape of several cardiovascular markers, not overall risk, which a doctor weighs with blood pressure, age and history.", LAI, "a combined cardiovascular-risk marker pattern"),
+      mk("metsyn-hba1c-insulin-homa-glucose", [{canonical:"HbA1c",pattern:"high"},{canonical:"Fasting Insulin",pattern:"high"},{canonical:"HOMA-IR",pattern:"high"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the glycaemic and insulin markers", "because average sugar, fasting glucose and insulin resistance are read together",
+        "This describes an insulin-resistance-plus-glycaemic picture; what it means for you is a clinical judgement with repeat testing.", IDF, "an insulin resistance and glycaemic pattern"),
+      mk("metsyn-urate-tg-glucose-triad", [{canonical:"Uric Acid",pattern:"high"},{canonical:"Triglycerides",pattern:"high"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the urate, lipid and glucose markers", "because raised urate, triglycerides and glucose are a combination a doctor commonly sees together, including in Indian males",
+        "This metabolic triad describes three markers moving together, not a cause or a diagnosis.", IDF),
+    ];
+  })(),
+
+  // ===== NIGHT23 Task 26 — liver / kidney / cardiac cross-system rules =====
+  ...((): CombinationRule[] => {
+    const SP: Source = { body: "StatPearls", detail: "StatPearls, metabolic dysfunction-associated steatotic liver disease (MASLD)", year: "2023" };
+    const KD: Source = { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" };
+    const AASLD: Source = { body: "AASLD", detail: "American Association for the Study of Liver Diseases, evaluation of abnormal liver chemistries", year: "2017" };
+    const NCEP: Source = { body: "NCEP ATP III", detail: "National Cholesterol Education Program, Adult Treatment Panel III", year: "2002" };
+    const mk = (id: string, params: RuleParam[], group: string, read: string, cannot: string, src: Source, pattern?: string, next?: string): CombinationRule => ({
+      id, params,
+      question: () => "Results across a few systems were flagged together — what does that combination describe?",
+      groupLabel: group, readTogether: read, source: src,
+      ...(pattern ? { patternName: pattern, patternSource: src } : {}),
+      ...(next ? { nextTests: next, nextTestsSource: src } : {}),
+      cannotConclude: cannot, ...(pattern ? { cannotConcludeSource: src } : {}),
+    });
+    return [
+      mk("xsys-alt-ggt-tg-glucose-masld", [{canonical:"ALT (SGPT)",pattern:"high"},{canonical:"GGT",pattern:"high"},{canonical:"Triglycerides",pattern:"high"},{canonical:"Fasting Glucose",pattern:"high"}],
+        "the liver and metabolic markers", "because raised liver enzymes alongside a metabolic picture are read together",
+        "This describes a metabolic-plus-liver-enzyme picture; confirming fatty liver needs imaging and a doctor's assessment, not these values alone.", SP, "a metabolic fatty-liver (MASLD) context", "a liver ultrasound and a full metabolic review"),
+      mk("xsys-albumin-bili-deritis-liver", [{canonical:"Albumin",pattern:"low"},{canonical:"Total Bilirubin",pattern:"high"},{canonical:"AST/ALT Ratio",pattern:"high"}],
+        "the liver-function markers", "because a low albumin, a raised bilirubin and a higher AST/ALT ratio are read together as more than an isolated enzyme change",
+        "These three together point a doctor to look more closely at liver function, but the cause and severity need imaging, history and further tests.", AASLD, "a liver-dysfunction pattern", "a full liver panel and imaging"),
+      mk("xsys-creat-egfr-urate-kidney", [{canonical:"Creatinine",pattern:"high"},{canonical:"eGFR",pattern:"low"},{canonical:"Uric Acid",pattern:"high"}],
+        "the kidney markers", "because creatinine, eGFR and urate are read together for kidney function and gout risk",
+        "This describes kidney-function markers with a raised urate; what it means needs repeat testing and clinical context.", KD, "a kidney-function and gout-risk cluster", "a repeat eGFR and a urate review"),
+      mk("xsys-hscrp-ldl-hdl-inflammatory", [{canonical:"hs-CRP",pattern:"high"},{canonical:"LDL Cholesterol",pattern:"high"},{canonical:"HDL Cholesterol",pattern:"low"}],
+        "the inflammation and cholesterol markers", "because a raised inflammation marker with an atherogenic lipid balance is read together",
+        "This describes an inflammatory-plus-atherogenic combination, not overall cardiovascular risk, which a doctor weighs with other factors.", NCEP),
+      mk("xsys-egfr-bun-creat-ratio", [{canonical:"eGFR",pattern:"low"},{canonical:"BUN/Creatinine Ratio",pattern:"high"}],
+        "the kidney markers", "because a low eGFR with a high BUN-to-creatinine ratio is noted together for a doctor's review",
+        "Reduced filtering affects how metabolites are cleared, but a single set cannot tell you why — this is a note for discussion with your doctor, not a conclusion.", KD),
+    ];
+  })(),
+
+  // ===== NIGHT23 Task 27 — oncology supportive rules (REVIEWER-GATED: reviewPending) =====
+  // Wired but NOT surfaced in the summary until a clinician signs off. Non-specific
+  // markers only; no condition is named; T2 reviewed line by line.
+  {
+    id: "onco-anc-esr-context",
+    params: [{ canonical: "Absolute Neutrophil Count", pattern: "low" }, { canonical: "ESR", pattern: "high" }],
+    question: () => "Two of my results were flagged together — what should I do with them?",
+    groupLabel: "the neutrophil count and the inflammation marker",
+    readTogether: "because a low neutrophil count alongside a raised inflammation marker is worth bringing to your treating team's attention together",
+    source: { body: "BSH", detail: "British Society for Haematology, laboratory haematology guidance", year: "2021" },
+    cannotConclude: "A low neutrophil count with a raised inflammation marker is a context note only; please bring both values to your treating team's attention at your next appointment, who will interpret them with your clinical picture.",
+    reviewPending: true,
+  },
+  {
+    id: "onco-ldh-hb-esr-context",
+    params: [{ canonical: "LDH", pattern: "high" }, { canonical: "Hemoglobin", pattern: "low" }, { canonical: "ESR", pattern: "high" }],
+    question: () => "A few of my results were flagged together — what does that mean for me?",
+    groupLabel: "the LDH, haemoglobin and inflammation markers",
+    readTogether: "because these markers are sometimes looked at together, though many ordinary things move them",
+    source: { body: "BSH", detail: "British Society for Haematology, laboratory haematology guidance", year: "2021" },
+    cannotConclude: "This combination of markers can arise in many conditions; your treating team will interpret them together with your clinical picture, and a single set cannot tell you the cause.",
+    reviewPending: true,
   },
 ];

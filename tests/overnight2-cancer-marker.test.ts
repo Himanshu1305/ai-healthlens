@@ -11,7 +11,8 @@ const TUMOUR = publishedParameterPages().filter((p) => p.panel === "tumour");
 
 describe("OVERNIGHT2 Task 5 — positive", () => {
   it("all 12 tumour markers are present", () => {
-    expect(TUMOUR.length).toBe(12);
+    // NIGHT23 Task 21 added CA 72-4 to the tumour panel → 13 markers.
+    expect(TUMOUR.length).toBe(13);
   });
 
   it("each names 'cancer marker' in body copy and in a dedicated FAQ", () => {
