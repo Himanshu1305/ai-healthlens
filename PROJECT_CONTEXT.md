@@ -4859,3 +4859,114 @@ except the 4 known pre-existing live-DB residuals.
 - Gemini fallback + its cache ship DORMANT (no live Gemini call here; the
   `NOTES_FALLBACK_CACHE.sql` DDL is not applied — manual Supabase Studio step).
 - The 4 live-DB residual tests remain (unchanged from baseline).
+
+---
+
+## 2026-09-14 — NIGHT4_HINDI (Hindi pages + Meera in Hindi + results i18n) — PR to develop (DO NOT MERGE)
+
+Branch `night4-hindi` off `develop`. 8 tasks in strict sequence (Discovery → Group
+A → Group B → Group C → final). Baseline→final: vitest **3998 → 4015 pass**
+(+17 new tests; the SAME 4 pre-existing live-DB residuals — zero regressions);
+verify:pii / content / seo all PASS; typecheck clean; lint 0 errors; production
+build OK (1097 static pages); public E2E green both viewports.
+
+### Discovery (determines exact scope)
+- **i18n:** next-intl v4, `useTranslations`/`getTranslations("ns")`, nested keys,
+  single default locale (no URL routing), messages in `locales/<locale>.json`.
+- **Meera langPref already plumbed** (Path 1): useLanguagePreference → AssistantSection
+  → /api/assistant → assistant.ts `withLangNote`. The agent ("Ask Meera" tab) did
+  NOT receive langPref (Path 2).
+- **Results page + ParameterCard already used getTranslations**; SystemResults +
+  CompareSummary + a handful of stragglers were still hardcoded English.
+- **Hindi pages** are a data-driven `/hi/parameters/[slug]` route over
+  `HINDI_PARAMETERS` (was 44). Gap vs English = 121; the prompt's expected set = 35.
+
+### Group A — 35 native Hindi parameter pages (44 → 79), 4 cluster commits
+- Derived/calculated (10): tc-hdl-ratio, ldl-hdl-ratio, apob-apoa1-ratio, a-g-ratio,
+  ast-alt-ratio, bun-creatinine-ratio, transferrin-saturation, estimated-average-glucose,
+  anion-gap, albumin-creatinine-ratio-acr. Each states in plain Hindi that the value
+  is CALCULATED from other results and moves with its inputs.
+- HOMA/insulin (4): homa-ir, fasting-insulin, beta-cell-function-b (%B),
+  insulin-sensitivity-s (%S).
+- CBC (10): rdw, mpv, pdw, absolute neutrophil/lymphocyte/monocyte/eosinophil/basophil
+  counts, reticulocyte-count, nucleated-rbc — benign-before-serious in low/high means.
+- Oncology-supportive + iron + coagulation (11): ldh, serum-iron, ferritin, tibc, uibc,
+  transferrin, folate, pt-prothrombin-time, inr, aptt, d-dimer. Benign-before-serious
+  in EVERY language (D-dimer leads with its non-specificity; LDH with sample/exercise/
+  muscle-liver); INR carries NO therapeutic-target number (target set by the doctor).
+- **Content authoring:** delegated to subagents from exact English source facts, then
+  gate-validated by me: schema, meta 120–155, ≥4 Devanagari FAQs, cited range +
+  citation VERBATIM from the English source (0 mismatches), enSlug resolves, no dup
+  slugs. **T2 gate** on all 35: `diagnosticInferenceViolations` + `predictionViolations`
+  (English regex — clean) PLUS a manual Devanagari/English diagnostic-phrase scan
+  (banned "इसका मतलब है कि आपको …" etc.) — **0 violations across 35 pages**.
+- **Route additive schema:** `medicalWebPage` (inLanguage hi + lastReviewed) +
+  Speakable (points at the Hindi answer block) + an optional `cannotTellYou` section
+  (new type field, rendered when present) — benefits all Hindi pages, existing 44 kept.
+- Romanised search FAQ is auto-generated per page by `content/hi/romanized.ts`, so new
+  pages get one automatically (no per-page edit needed).
+- **Count baselines** made DYNAMIC (were frozen at 44): final-hindi-count, lang-index,
+  content-night-lang now follow `HINDI_PARAMETERS.length`; e2e panel-pages + session4
+  derive the Hindi card count from `HINDI_PARAMETERS.length`. Other 8 langs stay 44.
+
+### Group B — Meera responds in Hindi (both surfaces)
+- **Assistant (Path 1):** `withLangNote` now, for `hi`, appends `HINDI_MEERA_NOTE` —
+  "respond entirely in Hindi" + Hindi safety guardrail ("never state a diagnosis in any
+  language / never इसका मतलब है कि आपको [condition] है", with a Hindi safe-fallback
+  line). Non-hi langs keep the prior availability note; en/unset leave the prompt
+  unchanged. The note is itself T2-clean.
+- **Agent / "Ask Meera" tab (Path 2, additive):** langPref threaded AgentChat
+  (useLanguagePreference) → /api/agent (server-validated) → `runAgentTurn(...,langPref)`
+  appends the SAME `HINDI_MEERA_NOTE` to the VERBATIM `AGENT_SYSTEM_PROMPT` (LIMITS
+  unchanged); the Latin-only capitalisation guard is skipped for Hindi replies.
+- Tests: `tests/night4-meera-hindi.test.ts` POS/NEG/EDGE for BOTH surfaces; existing
+  agent + session4-language-pref suites unchanged and green.
+
+### Group C — results page i18n wiring + Hindi switch
+- **Mechanism (scoped; English byte-identical):** `i18n/request.ts` now honours an
+  explicitly-requested locale and DEEP-MERGES the translated file over English (any
+  untranslated key falls back to English — no missing-key breakage). An ordinary
+  render resolves to `en` and returns the untouched English messages. Reading a cookie
+  in the GLOBAL config was deliberately AVOIDED (it would force every static page
+  dynamic); instead the results page (already dynamic via Supabase auth) reads the
+  `rmr_lang_pref` cookie itself, computes the locale, and calls
+  `getTranslations({ locale, namespace })` + passes `locale` to ParameterCard.
+  `LangCookieSync` mirrors the localStorage pref → cookie and `router.refresh()`es on
+  change so SSR picks it up. `lib/i18n.ts` gained `MESSAGE_LOCALES = {hi}`.
+- **Strings:** extracted the remaining hardcoded English into `locales/en.json`
+  (triage sentences anchored to `TRIAGE_TEXT`, borderline anchored to
+  `BORDERLINE_CONTEXT`, system group labels + fraction, Part-A overflow, Learn more,
+  compare link, sr-only h1, Method) and translated the full results/compare/gating/
+  parameters/common/nav set into `locales/hi.json` (250 keys, native Hindi, ICU +
+  placeholders preserved, Western digits, T2-clean).
+- CompareSummary made i18n-ready (optional change-class labels + read-together
+  heading, English defaults → zero regression); the compare page passes Hindi when
+  the cookie is set.
+- **No data-flow change:** lib/results, lib/questions, lib/compare, flagging untouched.
+  Two source-string tests (night1-task11 "not tested" no-commercial, session3-partb
+  neutral link) updated to assert the new i18n source of truth (en.json) — same intent.
+- **Doctor PDF stays English** (documented follow-up; `BORDERLINE_CONTEXT` shared
+  constant unchanged so the PDF wording never drifts).
+
+### Verification
+- `verify:pii` (22/22 + canary) / `verify:content` (0 hits) / `verify:seo`
+  (365 pages) all PASS; typecheck clean; lint 0 errors.
+- vitest **4015 passed, 3 skipped**; only 4 failures = the pre-existing live-DB
+  residuals (batch2-phase1 ×3 + cleanup-deletion). NIGHT4 touched no DB/auth/pricing.
+  `tests/sessionA-refunds.test.ts` intermittently times out in its `afterAll`
+  (`sql.end()` on a live Postgres pool) — an environmental live-DB teardown, all 9 of
+  its tests PASS; not a code regression.
+- Production build OK (1097 static pages incl. 79 `/hi/parameters/[slug]`).
+- `e2e/night4-regression.spec.ts` — public parts pass both viewports; Devanagari at
+  390×844 screenshotted (`screenshots/night4-hi-*`), checked, clean. Authenticated
+  Hindi results + Meera parts gated on Supabase creds + E2E_LIVE (mirror session4).
+- `e2e/full-regression.spec.ts` + `e2e/panel-pages.spec.ts` public journeys green
+  both viewports.
+
+### Deferred / not done (honest)
+- Authenticated Hindi results-page + live Meera-Hindi E2E require E2E_LIVE + a seeded
+  report (structurally verified via build + unit + public E2E; live assertions gated).
+- Doctor PDF localisation intentionally NOT attempted — English PDF is correct here.
+- Other 8 languages' Meera responses + results i18n not attempted (Hindi-first, the
+  pattern is now established).
+- The 4 live-DB residual tests remain (unchanged from baseline).

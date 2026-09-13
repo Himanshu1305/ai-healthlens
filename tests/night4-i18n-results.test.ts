@@ -30,7 +30,6 @@ const ICU = /\{[a-zA-Z]+,\s*plural,/g;
 const setOf = (s: string, re: RegExp) => [...(s.match(re) || [])].sort().join("|");
 
 const NS = ["results", "compare", "gating", "parameters", "common", "nav"] as const;
-type EN = typeof en;
 
 describe("NIGHT4 Group C — hi.json parity, ICU + T2 safety", () => {
   it("POSITIVE: hi.json translates every key in the wired namespaces (parity)", () => {
