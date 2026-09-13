@@ -57,7 +57,7 @@ export default async function SecurityPage() {
         <section className="rounded-lg border border-hairline bg-surface p-4" data-testid="security-compliance">
           <h2 className="text-lg font-semibold text-ink">Data protection compliance</h2>
           <p className="mt-1 text-muted">
-            ReadMyReport is built to comply with India's Digital Personal Data
+            ReadMyReport is built to comply with India&apos;s Digital Personal Data
             Protection Act, 2023 (DPDP). We process your report only to produce your
             explanation, we do not sell your data, and we do not use your report to
             train AI models. You can ask us to delete your data at any time.
