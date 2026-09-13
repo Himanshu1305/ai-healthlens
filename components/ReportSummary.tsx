@@ -27,7 +27,7 @@ const TRIAGE_STYLE: Record<
   timely: { className: "border-status-warn/30 bg-status-warn/5 text-ink/80", Icon: CalendarClock },
 };
 
-function TriageSignal({ summary }: { summary: ReportSummary }) {
+function TriageSignal({ summary, triageText }: { summary: ReportSummary; triageText: string }) {
   const s = TRIAGE_STYLE[summary.triageLevel];
   const Icon = s.Icon;
   const iconTone =
@@ -43,7 +43,9 @@ function TriageSignal({ summary }: { summary: ReportSummary }) {
       className={`flex items-start gap-2 rounded-lg border p-3 text-sm ${s.className}`}
     >
       <Icon className={`size-4 shrink-0 translate-y-0.5 ${iconTone}`} aria-hidden />
-      <span>{summary.triageText}</span>
+      {/* NIGHT4 — the localised triage sentence (level-keyed), falling back to the
+          builder's English text when the caller passes none. */}
+      <span>{triageText || summary.triageText}</span>
     </div>
   );
 }
@@ -78,6 +80,13 @@ export function ReportSummary({
     reassuring: string;
     /** Session 1 Task 3 — collapsible "What this report cannot tell us" label. */
     cannotTell: string;
+    /** NIGHT4 — localised triage sentence (level-keyed by the caller). */
+    triageText: string;
+    /** NIGHT4 — localised "Another N flagged results…" overflow line (already
+     *  pluralised + count-filled by the caller). */
+    partAMore: string;
+    /** NIGHT4 — localised "Learn more →" link text. */
+    learnMore: string;
   };
 }) {
   if (!summary.hasContent) return null;
@@ -95,7 +104,7 @@ export function ReportSummary({
 
       {/* Session 3 Task 4 — the calm worry-triage signal, at the very top before
           the opener. A nudge toward a conversation, never a medical alert. */}
-      <TriageSignal summary={summary} />
+      <TriageSignal summary={summary} triageText={labels.triageText} />
 
       {/* FIX-8 — the aggregate opener is NOT rendered here. Root cause: the same
           scale ("N of M results are outside…") is already shown by the page-level
@@ -125,8 +134,7 @@ export function ReportSummary({
                 data-testid="summary-part-a-more"
                 className="inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline"
               >
-                Another {summary.partAOverflow}{" "}
-                {summary.partAOverflow === 1 ? "flagged result is" : "flagged results are"} shown in the cards below ↓
+                {labels.partAMore}
               </a>
             )}
           </div>
@@ -154,7 +162,7 @@ export function ReportSummary({
                       data-testid="partb-pattern-link"
                       className="whitespace-nowrap font-medium text-brand underline underline-offset-4"
                     >
-                      Learn more →
+                      {labels.learnMore}
                     </a>
                   </>
                 )}

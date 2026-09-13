@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
@@ -167,10 +168,16 @@ export default async function ComparePage({
     }
   }
   const changeSummary = buildCompareChangeSummary(comparison);
-  const changeCountLabel =
-    changeSummary.changedCount === 1
-      ? "1 result changed since your previous report."
-      : `${changeSummary.changedCount} results changed since your previous report.`;
+  // NIGHT4 — localise the compare reading via the reader's rmr_lang_pref (the page
+  // is already dynamic/auth-gated). Unset/en → English, byte-identical to before.
+  const localePref = (await cookies()).get("rmr_lang_pref")?.value;
+  const locale = localePref === "hi" ? "hi" : "en";
+  const c = await getTranslations({ locale, namespace: "compare" });
+  const changeCountLabel = c("countChanged", { count: changeSummary.changedCount });
+  const changeLabels = {
+    new: c("new"), persistent: c("persistent"), resolved: c("resolved"),
+    improved: c("improved"), worsened: c("worsened"),
+  };
 
   const entitlements = await getUserEntitlements(supabase, user.id);
   const g = await getTranslations("gating");
@@ -224,8 +231,10 @@ export default async function ComparePage({
             >
               <CompareSummary
                 summary={changeSummary}
-                heading="What changed since your last report"
+                heading={c("heading")}
                 countLabel={changeCountLabel}
+                changeLabels={changeLabels}
+                readTogetherLabel={c("readTogether")}
               />
             </SectionErrorBoundary>
           </LockedSection>

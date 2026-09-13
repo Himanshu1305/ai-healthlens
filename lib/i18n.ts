@@ -6,6 +6,11 @@
  * on later without changing how copy is authored (everything goes through
  * message keys in `locales/<locale>.json`). Locale !== region (see lib/region).
  */
-export const locales = ["en"] as const;
+export const locales = ["en", "hi"] as const;
 export type Locale = (typeof locales)[number];
 export const defaultLocale: Locale = "en";
+
+/** NIGHT4 — locales that ship a `locales/<code>.json` message file the results
+ *  page may switch to via the reader's `rmr_lang_pref`. English is the default and
+ *  the fallback for every untranslated key (deep-merge in i18n/request.ts). */
+export const MESSAGE_LOCALES = new Set<string>(["hi"]);
