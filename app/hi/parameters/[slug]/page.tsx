@@ -9,6 +9,7 @@ import { getParameterPage } from "@/content/parameters/data";
 import { robotsFor } from "@/lib/parameters/review-pending";
 import { hindiFaqsWithRomanized } from "@/content/hi/romanized";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import { article as articleLd, faqPage, breadcrumbList, medicalWebPage, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
@@ -110,6 +111,15 @@ export default async function HindiParameterPage({
       <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="hi-intro">
         {p.intro}
       </p>
+
+      {/* NIGHT5 Task 21 — WhatsApp share in the page language (Hindi message). */}
+      <div className="mt-3">
+        <WhatsAppShareButton
+          lang="hi"
+          message={`${brand.name} — ${p.testName} के बारे में सरल भाषा में जानें: ${base.replace(/^https?:\/\//, "").replace(/\/$/, "")}/hi/parameters/${p.slug}`}
+          label="WhatsApp पर शेयर करें"
+        />
+      </div>
 
       <section className="mt-8" data-testid="hi-answer">
         <h2 className="font-serif text-xl font-semibold text-ink">यह टेस्ट क्या मापता है?</h2>
