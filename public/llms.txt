@@ -117,6 +117,18 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Blood tests commonly used when evaluating kidney disease: https://aihealthlens.usdvisionai.workers.dev/conditions/kidney-disease
 - Blood tests commonly used when evaluating heart health: https://aihealthlens.usdvisionai.workers.dev/conditions/heart-health
 - Blood tests commonly used when evaluating a vitamin deficiency: https://aihealthlens.usdvisionai.workers.dev/conditions/vitamin-deficiency
+- Blood tests commonly used when evaluating metabolic syndrome: https://aihealthlens.usdvisionai.workers.dev/conditions/metabolic-syndrome
+- Blood tests commonly used when evaluating fatty liver (NAFLD / MASLD): https://aihealthlens.usdvisionai.workers.dev/conditions/nafld-masld
+- Blood tests commonly used when evaluating hypothyroidism (an underactive thyroid): https://aihealthlens.usdvisionai.workers.dev/conditions/hypothyroidism
+- Blood tests commonly used when evaluating hyperthyroidism (an overactive thyroid): https://aihealthlens.usdvisionai.workers.dev/conditions/hyperthyroidism
+- Blood tests commonly used when evaluating iron deficiency anaemia: https://aihealthlens.usdvisionai.workers.dev/conditions/iron-deficiency-anaemia
+- Blood tests commonly used when evaluating a vitamin B12 deficiency: https://aihealthlens.usdvisionai.workers.dev/conditions/vitamin-b12-deficiency
+- Blood tests commonly used when evaluating a vitamin D deficiency: https://aihealthlens.usdvisionai.workers.dev/conditions/vitamin-d-deficiency
+- Blood tests commonly used when evaluating chronic kidney disease: https://aihealthlens.usdvisionai.workers.dev/conditions/chronic-kidney-disease
+- Blood tests commonly used when evaluating gout: https://aihealthlens.usdvisionai.workers.dev/conditions/gout
+- Blood tests commonly used when evaluating abnormal cholesterol (dyslipidaemia): https://aihealthlens.usdvisionai.workers.dev/conditions/dyslipidaemia
+- Blood tests commonly used when evaluating pre-diabetes: https://aihealthlens.usdvisionai.workers.dev/conditions/pre-diabetes
+- Blood tests commonly used when evaluating insulin resistance: https://aihealthlens.usdvisionai.workers.dev/conditions/insulin-resistance
 
 ## Languages
 - Hindi (हिंदी): 44 parameters — https://aihealthlens.usdvisionai.workers.dev/hi/parameters

@@ -213,4 +213,17 @@ export const CONDITION_SYSTEMS: Record<string, ParameterSystems> = {
   "kidney-disease": { primarySystem: "kidney", secondarySystems: [] },
   "heart-health": { primarySystem: "heart-cholesterol", secondarySystems: ["inflammation-immunity"] },
   "vitamin-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  // NIGHT5 Task 19 — 12 new condition pages.
+  "metabolic-syndrome": { primarySystem: "blood-sugar", secondarySystems: ["heart-cholesterol"] },
+  "nafld-masld": { primarySystem: "liver", secondarySystems: ["heart-cholesterol"] },
+  hypothyroidism: { primarySystem: "thyroid", secondarySystems: [] },
+  hyperthyroidism: { primarySystem: "thyroid", secondarySystems: [] },
+  "iron-deficiency-anaemia": { primarySystem: "blood-haemoglobin", secondarySystems: ["vitamins-minerals"] },
+  "vitamin-b12-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["blood-haemoglobin"] },
+  "vitamin-d-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  "chronic-kidney-disease": { primarySystem: "kidney", secondarySystems: [] },
+  gout: { primarySystem: "heart-cholesterol", secondarySystems: ["kidney"] },
+  dyslipidaemia: { primarySystem: "heart-cholesterol", secondarySystems: [] },
+  "pre-diabetes": { primarySystem: "blood-sugar", secondarySystems: [] },
+  "insulin-resistance": { primarySystem: "blood-sugar", secondarySystems: ["pancreas"] },
 };

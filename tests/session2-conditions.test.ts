@@ -21,7 +21,7 @@ import {
 
 describe("Task 3 — condition pages", () => {
   it("there are 8 conditions", () => {
-    expect(CONDITION_PAGES.length).toBe(8);
+    expect(CONDITION_PAGES.length).toBe(20); // NIGHT5 Task 19 +12
   });
 
   it("H1 contains 'evaluating' and never 'diagnos'", () => {
