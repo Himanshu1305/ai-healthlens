@@ -15,9 +15,23 @@
  * colour + a marker + a WORD (greyscale-legible — the word always carries the
  * meaning), red only for a genuine critical value (S5), the same S-6 disclaimer.
  */
+// NIGHT5 Task 4 — @pdf-lib/fontkit's complex-script (Indic) shaper uses async
+// generators and needs a `regeneratorRuntime` global; importing this shim provides
+// it. Required ONLY for the Hindi (Devanagari) path; harmless for English.
+import "regenerator-runtime/runtime.js";
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
 import { brand } from "@/lib/brand";
-import { statusWord, changeClassLabel, formatAgeBand, titleCase, type DoctorSummaryData } from "@/lib/pdf/doctor-summary";
+import {
+  statusWord,
+  changeClassLabel,
+  formatAgeBand,
+  titleCase,
+  EN_PDF_LABELS,
+  type DoctorPdfLabels,
+  type DoctorSummaryData,
+} from "@/lib/pdf/doctor-summary";
+import { NOTO_DEVANAGARI } from "@/lib/pdf/devanagari-font";
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import { valueBandScale } from "@/lib/results/value-band-scale";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
@@ -50,6 +64,21 @@ function safe(s: unknown): string {
     .replace(/≥/g, ">=")
     .replace(/×/g, "x")
     .replace(/[^\x20-\x7E]/g, "");
+}
+
+/** NIGHT5 Task 4 — the Hindi sanitiser: keep Devanagari (U+0900–097F) + joiners and
+ * the Rupee sign (the embedded Noto Sans Devanagari covers Latin + Devanagari), map
+ * only the glyphs Noto lacks. Used when the PDF renders in a Devanagari locale. */
+function safeDevanagari(s: unknown): string {
+  return String(s ?? "")
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[µμ]/g, "u")
+    .replace(/≤/g, "<=")
+    .replace(/≥/g, ">=")
+    .replace(/×/g, "x")
+    // keep ASCII, Latin-1, the Devanagari block, ZWNJ/ZWJ, en/em dashes, bullet, ₹
+    .replace(/[^\x20-\x7E -ÿऀ-ॿ‌‍–—•₹]/g, "");
 }
 
 function statusColor(flag: string): RGB {
@@ -98,6 +127,11 @@ interface Ctx {
   bold: PDFFont;
   page: PDFPage;
   y: number;
+  /** NIGHT5 Task 4 — locale-aware text sanitiser (Helvetica-ASCII for English,
+   *  Devanagari-preserving for Hindi). */
+  sanitize: (s: unknown) => string;
+  /** The user-facing labels for headings / status words / framing. */
+  labels: DoctorPdfLabels;
 }
 
 function addPage(ctx: Ctx) {
@@ -109,8 +143,8 @@ function ensure(ctx: Ctx, h: number) {
   if (ctx.y - h < MY) addPage(ctx);
 }
 
-function wrap(text: string, font: PDFFont, size: number, width: number): string[] {
-  const words = safe(text).split(/\s+/).filter(Boolean);
+function wrap(text: string, font: PDFFont, size: number, width: number, sanitize: (s: unknown) => string = safe): string[] {
+  const words = sanitize(text).split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let cur = "";
   for (const w of words) {
@@ -136,7 +170,7 @@ function paragraph(
   const color = opts.color ?? INK;
   const indent = opts.indent ?? 0;
   const lh = size * 1.35;
-  for (const line of wrap(text, font, size, CONTENT_W - indent)) {
+  for (const line of wrap(text, font, size, CONTENT_W - indent, ctx.sanitize)) {
     ensure(ctx, lh);
     ctx.page.drawText(line, { x: MX + indent, y: ctx.y - size, size, font, color });
     ctx.y -= lh;
@@ -147,7 +181,7 @@ function paragraph(
 function heading(ctx: Ctx, text: string) {
   ctx.y -= 8;
   ensure(ctx, 20);
-  ctx.page.drawText(safe(text), { x: MX, y: ctx.y - 12, size: 12.5, font: ctx.bold, color: INK });
+  ctx.page.drawText(ctx.sanitize(text), { x: MX, y: ctx.y - 12, size: 12.5, font: ctx.bold, color: INK });
   ctx.y -= 18;
 }
 
@@ -166,7 +200,9 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
     ensure(ctx, lh + 6);
     let x = MX;
     for (const c of cols) {
-      ctx.page.drawText(safe(c.header).toUpperCase(), {
+      // Devanagari has no upper/lower case; upper-casing only the English headers.
+      const header = ctx.labels.lang === "en" ? ctx.sanitize(c.header).toUpperCase() : ctx.sanitize(c.header);
+      ctx.page.drawText(header, {
         x: x + pad,
         y: ctx.y - size,
         size: 7.5,
@@ -192,7 +228,7 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
     let maxLines = 1;
     row.forEach((cell, i) => {
       if (typeof cell === "string") {
-        maxLines = Math.max(maxLines, wrap(cell, ctx.font, size, cols[i].width - 2 * pad).length);
+        maxLines = Math.max(maxLines, wrap(cell, ctx.font, size, cols[i].width - 2 * pad, ctx.sanitize).length);
       }
     });
     const rowH = maxLines * lh + 4;
@@ -204,7 +240,7 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
     let x = MX;
     row.forEach((cell, i) => {
       if (typeof cell === "string") {
-        const lines = wrap(cell, ctx.font, size, cols[i].width - 2 * pad);
+        const lines = wrap(cell, ctx.font, size, cols[i].width - 2 * pad, ctx.sanitize);
         lines.forEach((line, li) => {
           ctx.page.drawText(line, {
             x: x + pad,
@@ -219,7 +255,7 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
         const color = statusColor(cell.statusFlag);
         const cy = rowTop - size + 2.5;
         ctx.page.drawCircle({ x: x + pad + 2.5, y: cy, size: 2.5, color });
-        ctx.page.drawText(safe(statusWord(cell.statusFlag)), {
+        ctx.page.drawText(ctx.sanitize(statusWord(cell.statusFlag, ctx.labels)), {
           x: x + pad + 9,
           y: rowTop - size,
           size,
@@ -267,22 +303,44 @@ function rangeText(p: { refLow: number | null; refHigh: number | null; hasRange:
   return `${p.refLow}-${p.refHigh} ${p.unit}`.trim();
 }
 
-/** Render the doctor-visit summary PDF. Pure (no I/O, no network). */
-export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<Uint8Array> {
+/** Render the doctor-visit summary PDF. Pure (no I/O, no network).
+ *
+ * NIGHT5 Task 4 — when `labels.lang` is a Devanagari locale (hi), the section
+ * headings / flag words / triage / framing render in Hindi using an embedded Noto
+ * Sans Devanagari font (fontkit shapes conjuncts + matras). Parameter names,
+ * values, units and ranges stay in the lab's own English form. Default labels →
+ * English + Helvetica, byte-identical to before. */
+export async function renderDoctorSummaryPdf(
+  data: DoctorSummaryData,
+  labels: DoctorPdfLabels = EN_PDF_LABELS,
+): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  const font = await doc.embedFont(StandardFonts.Helvetica);
-  const bold = await doc.embedFont(StandardFonts.HelveticaBold);
-  const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY };
+  const isDevanagari = labels.lang === "hi";
+  let font: PDFFont;
+  let bold: PDFFont;
+  if (isDevanagari) {
+    doc.registerFontkit(fontkit);
+    // The subset ships Regular only; Hindi bold reuses Regular (still legible) so
+    // the document never mixes a Latin bold with Devanagari body text.
+    font = await doc.embedFont(NOTO_DEVANAGARI, { subset: true });
+    bold = font;
+  } else {
+    font = await doc.embedFont(StandardFonts.Helvetica);
+    bold = await doc.embedFont(StandardFonts.HelveticaBold);
+  }
+  const sanitize = isDevanagari ? safeDevanagari : safe;
+  const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY, sanitize, labels };
+  const L = labels;
 
   // Header — the mark on the left, then the wordmark. The mark sits within the
   // existing header line, so it consumes no clinical vertical space.
   drawMark(ctx.page, MX, ctx.y, 18, BRAND);
-  ctx.page.drawText(safe(brand.name), { x: MX + 24, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
+  ctx.page.drawText(sanitize(brand.name), { x: MX + 24, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
   ctx.y -= 22;
   const whose = data.patientName || data.personName;
   // Finding 4: this sheet is not a summary of a visit that happened — it is what
   // you take INTO one. Named "For your doctor", consistent with the tab/button.
-  ctx.page.drawText(safe(`For your doctor${whose ? ` — ${whose}` : ""}`), {
+  ctx.page.drawText(sanitize(`${L.forYourDoctor}${whose ? ` — ${whose}` : ""}`), {
     x: MX,
     y: ctx.y - 10,
     size: 10,
@@ -300,7 +358,7 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   ]
     .filter(Boolean)
     .join("  ·  ");
-  ctx.page.drawText(safe(meta), { x: MX, y: ctx.y - 8, size: 8.5, font, color: GREY });
+  ctx.page.drawText(sanitize(meta), { x: MX, y: ctx.y - 8, size: 8.5, font, color: GREY });
   ctx.y -= 12;
   ctx.page.drawLine({
     start: { x: MX, y: ctx.y },
@@ -313,32 +371,31 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   // NIGHT1B task-12 — the two-part framing: Part 1 is the clinically significant
   // summary below; Part 2 ("All results") lists every parameter. State plainly that
   // this is a generated summary, to be read alongside the original report.
-  paragraph(
-    ctx,
-    "Part 1 — clinically significant summary. This is an automatically generated summary, to be read alongside the original lab report and correlated clinically. Part 2 below lists all parameters.",
-    { size: 8.5, color: GREY, gap: 4 },
-  );
+  paragraph(ctx, L.part1Framing, { size: 8.5, color: GREY, gap: 4 });
 
   // Part B (13.2) — the C4 tumour-marker banner, when the report has any marker.
   if (data.tumourBanner) {
     paragraph(ctx, data.tumourBanner, { size: 9, color: GREY, gap: 4 });
   }
 
-  // Session 3 Task 4 — the calm triage line, at the top of the reading.
+  // Session 3 Task 4 — the calm triage line, at the top of the reading. In a
+  // translated locale the route supplies the level-appropriate localised sentence
+  // (L.triageText); English falls back to the builder's own text.
   const s = data.summary;
-  if (s.triageText) {
-    paragraph(ctx, s.triageText, { size: 9, color: GREY, gap: 4 });
+  const triageLine = L.triageText || s.triageText;
+  if (triageLine) {
+    paragraph(ctx, triageLine, { size: 9, color: GREY, gap: 4 });
   }
 
   // Section 0 — the reading of the report.
   if (s.hasContent) {
-    heading(ctx, "Reading of your report");
+    heading(ctx, L.readingOfReport);
     if (s.partA.length > 0) {
-      paragraph(ctx, "What stands out", { font: bold, size: 9.5 });
+      paragraph(ctx, L.whatStandsOut, { font: bold, size: 9.5 });
       for (const x of s.partA) paragraph(ctx, `-  ${x}`, { indent: 6 });
     }
     if (s.partB.length > 0) {
-      paragraph(ctx, "What is read together", { font: bold, size: 9.5 });
+      paragraph(ctx, L.whatReadTogether, { font: bold, size: 9.5 });
       for (const b of s.partB) paragraph(ctx, `-  ${b.text}`, { indent: 6 });
     }
     if (s.partC.trim()) paragraph(ctx, s.partC);
@@ -352,15 +409,15 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
       p.flag.startsWith("borderline") ||
       p.flag.startsWith("critical"),
   );
-  heading(ctx, "Values worth discussing");
+  heading(ctx, L.valuesWorthDiscussing);
   if (flagged.length > 0) {
     table(
       ctx,
       [
-        { header: "Test", width: 200 },
-        { header: "Your value", width: 90 },
-        { header: "Your lab's range", width: 120 },
-        { header: "Status", width: 89 },
+        { header: L.colTest, width: 200 },
+        { header: L.colYourValue, width: 90 },
+        { header: L.colYourLabRange, width: 120 },
+        { header: L.colStatus, width: 89 },
       ],
       flagged.map((p) => [
         // NIGHT1B task-3 — append the printed method to the test cell when present.
@@ -399,37 +456,37 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
       paragraph(ctx, BORDERLINE_CONTEXT, { size: 8.5, color: GREY, gap: 2 });
     }
   } else {
-    paragraph(ctx, "All of your results are within your lab's reference ranges.");
+    paragraph(ctx, L.allWithinRanges);
   }
 
   // Section 2 — changes since the previous report.
   if (data.changes.length > 0) {
-    heading(ctx, "What has changed since your previous report");
+    heading(ctx, L.whatChanged);
     table(
       ctx,
       [
-        { header: "Test", width: 200 },
-        { header: "Previous", width: 100 },
-        { header: "Current", width: 100 },
-        { header: "Direction", width: 99 },
+        { header: L.colTest, width: 200 },
+        { header: L.colPrevious, width: 100 },
+        { header: L.colCurrent, width: 100 },
+        { header: L.colDirection, width: 99 },
       ],
       data.changes.map((c) => [
         c.name,
         `${c.previous} ${c.unit}`,
         `${c.current} ${c.unit}`,
-        c.direction === "up" ? "Up" : c.direction === "down" ? "Down" : "No change",
+        c.direction === "up" ? L.dir_up : c.direction === "down" ? L.dir_down : L.dir_none,
       ]),
     );
   }
 
   // Session 1 Task 7, Section 1 — trend since last report (Task 4 classification).
   if (data.trends.length > 0) {
-    heading(ctx, "Trend since last report");
+    heading(ctx, L.trendSinceLast);
     const since = data.previousReportDate ? ` since ${data.previousReportDate}` : "";
     for (const t of data.trends) {
       paragraph(
         ctx,
-        `-  ${t.name}: ${t.valueDisplay ?? t.value} ${t.unit} — ${changeClassLabel(t.changeClass)}${since}`,
+        `-  ${t.name}: ${t.valueDisplay ?? t.value} ${t.unit} — ${changeClassLabel(t.changeClass, L)}${since}`,
         { indent: 6 },
       );
     }
@@ -437,7 +494,7 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
 
   // Section 3 — questions.
   if (data.questionGroups.length > 0) {
-    heading(ctx, "Questions to ask your doctor");
+    heading(ctx, L.questions);
     for (const g of data.questionGroups) {
       paragraph(ctx, g.title, { font: bold, size: 9.5 });
       g.questions.forEach((q, i) => paragraph(ctx, `${i + 1}.  ${q}`, { indent: 6 }));
@@ -447,16 +504,16 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   // Session 4 Task 6 — the progress narrative (3+ reports).
   if (data.progress && data.progress.hasContent) {
     const pr = data.progress;
-    heading(ctx, "Progress across your reports");
+    heading(ctx, L.progress);
     const pg = (label: string, items: { trendSentence: string }[]) => {
       if (items.length === 0) return;
       paragraph(ctx, label, { font: bold, size: 9.5 });
       for (const i of items) paragraph(ctx, `-  ${i.trendSentence}`, { indent: 6 });
     };
-    pg("What has improved", pr.improved);
-    pg("Moving in the right direction", pr.improving);
-    pg("Worth keeping an eye on", pr.needsAttention);
-    pg("Staying steady", pr.stable);
+    pg(L.progImproved, pr.improved);
+    pg(L.progImproving, pr.improving);
+    pg(L.progNeedsAttention, pr.needsAttention);
+    pg(L.progStable, pr.stable);
   }
 
   // Session 4 Task 4/5 — per-parameter care notes (factors, timing, family).
@@ -465,29 +522,29 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
     heading(ctx, title);
     for (const n of notes) paragraph(ctx, `-  ${n.name}: ${n.note}`, { indent: 6 });
   };
-  careSection("Factors that can affect these tests", data.factorNotes);
-  careSection("How quickly these typically change", data.timeNotes);
-  careSection("Worth knowing for your family", data.familyNotes);
+  careSection(L.factorNotes, data.factorNotes);
+  careSection(L.timeNotes, data.timeNotes);
+  careSection(L.familyNotes, data.familyNotes);
 
   // Session 4 Task 3 — the appointment preparation guide (A–D).
   {
     const ag = data.appointmentGuide;
-    heading(ctx, "Prepare for your appointment");
-    paragraph(ctx, "What to bring", { font: bold, size: 9.5 });
+    heading(ctx, L.appointment);
+    paragraph(ctx, L.whatToBring, { font: bold, size: 9.5 });
     for (const b of ag.whatToBring) paragraph(ctx, `-  ${b}`, { indent: 6 });
-    paragraph(ctx, "What to tell your doctor", { font: bold, size: 9.5 });
+    paragraph(ctx, L.whatToTell, { font: bold, size: 9.5 });
     for (const b of ag.whatToTell) paragraph(ctx, `-  ${b}`, { indent: 6 });
     if (ag.questions.length > 0) {
-      paragraph(ctx, "Your questions", { font: bold, size: 9.5 });
+      paragraph(ctx, L.yourQuestions, { font: bold, size: 9.5 });
       ag.questions.forEach((q, i) => paragraph(ctx, `${i + 1}.  ${q}`, { indent: 6 }));
     }
-    paragraph(ctx, "What your doctor may check next", { font: bold, size: 9.5 });
+    paragraph(ctx, L.nextChecks, { font: bold, size: 9.5 });
     for (const b of ag.nextChecks) paragraph(ctx, `-  ${b}`, { indent: 6 });
   }
 
   // Session 1 Task 7, Section 3 — what this report cannot determine (Task 3).
   if (s.cannotDetermine.length > 0) {
-    heading(ctx, "What this report cannot determine");
+    heading(ctx, L.cannotDetermine);
     for (const c of s.cannotDetermine) paragraph(ctx, `-  ${c}`, { indent: 6 });
   }
 
@@ -495,32 +552,28 @@ export async function renderDoctorSummaryPdf(data: DoctorSummaryData): Promise<U
   // No status column — there is nothing numeric to compare against. The table helper
   // wraps long comments and paginates like any other section.
   if (data.labComments.length > 0) {
-    heading(ctx, "Lab comments");
-    paragraph(ctx, "Qualitative notes printed on the report (no reference range applies).", {
-      size: 9,
-      color: GREY,
-      gap: 4,
-    });
+    heading(ctx, L.labComments);
+    paragraph(ctx, L.labCommentsNote, { size: 9, color: GREY, gap: 4 });
     table(
       ctx,
       [
-        { header: "Test", width: 150 },
-        { header: "Comment", width: 349 },
+        { header: L.colTest, width: 150 },
+        { header: L.colComment, width: 349 },
       ],
-      data.labComments.map((c) => [safe(c.name), safe(c.text)]),
+      data.labComments.map((c) => [sanitize(c.name), sanitize(c.text)]),
     );
   }
 
   // Section 4 — all results.
-  heading(ctx, "Part 2 — All results");
+  heading(ctx, L.allResults);
   table(
     ctx,
     [
-      { header: "Test", width: 170 },
-      { header: "Value", width: 75 },
-      { header: "Unit", width: 70 },
-      { header: "Range", width: 105 },
-      { header: "Status", width: 79 },
+      { header: L.colTest, width: 170 },
+      { header: L.colValue, width: 75 },
+      { header: L.colUnit, width: 70 },
+      { header: L.colRange, width: 105 },
+      { header: L.colStatus, width: 79 },
     ],
     data.params.map((p) => [
       p.name,

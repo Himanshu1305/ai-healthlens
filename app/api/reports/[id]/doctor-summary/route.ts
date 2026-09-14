@@ -1,5 +1,8 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { cookies } from "next/headers";
+import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { pdfLabelsFromMessages, EN_PDF_LABELS } from "@/lib/pdf/doctor-summary";
 import { decryptName } from "@/lib/profile/name";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { effectivePlanLabel } from "@/lib/upload/gate";
@@ -254,9 +257,25 @@ export async function GET(
   // Rendering service, so no dependency on secrets that were never configured (the
   // real cause of the broken button). On any failure we return a clear, typed
   // error, NEVER HTML masquerading as a PDF.
+  // NIGHT5 Task 4 — render section headings / flag words / triage / framing in the
+  // reader's language when rmr_lang_pref is a Devanagari locale (hi). Parameter
+  // names, values, units and ranges stay English (set in `data`, never here).
+  const localePref = (await cookies()).get("rmr_lang_pref")?.value;
+  const pdfLocale = localePref === "hi" ? "hi" : "en";
+  let labels = EN_PDF_LABELS;
+  if (pdfLocale !== "en") {
+    const tPdf = await getTranslations({ locale: pdfLocale, namespace: "pdf" });
+    labels = pdfLabelsFromMessages(pdfLocale, (k) => tPdf(k as "readingOfReport"));
+    // The triage sentence is level-keyed in the `results` namespace (Night 4).
+    const tRes = await getTranslations({ locale: pdfLocale, namespace: "results" });
+    const lvl = data.summary.triageLevel;
+    const triageKey = lvl === "all-clear" ? "triageAllClear" : lvl === "timely" ? "triageTimely" : "triageRoutine";
+    labels = { ...labels, triageText: tRes(triageKey as "triageAllClear") };
+  }
+
   let bytes: Uint8Array;
   try {
-    bytes = await renderDoctorSummaryPdf(data);
+    bytes = await renderDoctorSummaryPdf(data, labels);
   } catch (err) {
     console.error(`[doctor-summary] PDF generation failed for report ${id}: ${String(err)}`);
     return NextResponse.json(

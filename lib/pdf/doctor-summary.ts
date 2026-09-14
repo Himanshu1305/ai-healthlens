@@ -178,25 +178,78 @@ function isFlagged(flag: string): boolean {
 }
 
 /** Human status WORD — never colour alone. Greyscale-safe. */
-export function statusWord(flag: string): string {
-  switch (flag) {
-    case "critical_high":
-      return "Critical – high";
-    case "critical_low":
-      return "Critical – low";
-    case "high":
-      return "High";
-    case "low":
-      return "Low";
-    case "borderline_high":
-      return "Borderline high";
-    case "borderline_low":
-      return "Borderline low";
-    case "normal":
-      return "Within range";
-    default:
-      return "Not compared";
+/**
+ * NIGHT5 Task 4 — the doctor PDF's user-facing labels (section headings, flag
+ * words, triage, framing). `lang` selects the embedded font in the pdf-lib
+ * renderer. Parameter names, values, units and ranges are NEVER in here — they
+ * stay in the lab's own (English) form regardless of language. English defaults
+ * reproduce the previous hardcoded strings verbatim, so the English PDF is
+ * byte-identical and every existing caller/test is unaffected.
+ */
+export type DoctorPdfLabels = { lang: string } & Record<string, string>;
+
+export const EN_PDF_LABELS: DoctorPdfLabels = {
+  lang: "en",
+  readingOfReport: "Reading of your report",
+  valuesWorthDiscussing: "Values worth discussing",
+  whatChanged: "What has changed since your previous report",
+  trendSinceLast: "Trend since last report",
+  questions: "Questions to ask your doctor",
+  progress: "Progress across your reports",
+  factorNotes: "Factors that can affect these tests",
+  timeNotes: "How quickly these typically change",
+  familyNotes: "Worth knowing for your family",
+  appointment: "Prepare for your appointment",
+  cannotDetermine: "What this report cannot determine",
+  labComments: "Lab comments",
+  allResults: "Part 2 — All results",
+  whatStandsOut: "What stands out",
+  whatReadTogether: "What is read together",
+  progImproved: "What has improved",
+  progImproving: "Moving in the right direction",
+  progNeedsAttention: "Worth keeping an eye on",
+  progStable: "Staying steady",
+  whatToBring: "What to bring",
+  whatToTell: "What to tell your doctor",
+  yourQuestions: "Your questions",
+  nextChecks: "What your doctor may check next",
+  part1Framing:
+    "Part 1 — clinically significant summary. This is an automatically generated summary, to be read alongside the original lab report and correlated clinically. Part 2 below lists all parameters.",
+  forYourDoctor: "For your doctor",
+  allWithinRanges: "All of your results are within your lab's reference ranges.",
+  labCommentsNote: "Qualitative notes printed on the report (no reference range applies).",
+  colTest: "Test", colYourValue: "Your value", colYourLabRange: "Your lab's range",
+  colStatus: "Status", colPrevious: "Previous", colCurrent: "Current",
+  colDirection: "Direction", colValue: "Value", colUnit: "Unit",
+  colRange: "Range", colComment: "Comment",
+  st_critical_high: "Critical – high", st_critical_low: "Critical – low",
+  st_high: "High", st_low: "Low",
+  st_borderline_high: "Borderline high", st_borderline_low: "Borderline low",
+  st_normal: "Within range", st_not_compared: "Not compared",
+  cc_new: "New", cc_persistent: "Persistent", cc_resolved: "Resolved",
+  cc_improved: "Improved", cc_worsened: "Worsened", cc_stable: "Stable",
+  dir_up: "Up", dir_down: "Down", dir_none: "No change",
+};
+
+/** Build labels from a next-intl translator for the "pdf" namespace (route side). */
+export function pdfLabelsFromMessages(lang: string, t: (key: string) => string): DoctorPdfLabels {
+  const out: DoctorPdfLabels = { lang };
+  for (const key of Object.keys(EN_PDF_LABELS)) {
+    if (key === "lang") continue;
+    out[key] = t(key);
   }
+  return out;
+}
+
+const STATUS_KEY: Record<string, string> = {
+  critical_high: "st_critical_high", critical_low: "st_critical_low",
+  high: "st_high", low: "st_low",
+  borderline_high: "st_borderline_high", borderline_low: "st_borderline_low",
+  normal: "st_normal",
+};
+
+export function statusWord(flag: string, labels: DoctorPdfLabels = EN_PDF_LABELS): string {
+  return labels[STATUS_KEY[flag] ?? "st_not_compared"] ?? EN_PDF_LABELS[STATUS_KEY[flag] ?? "st_not_compared"];
 }
 
 /** A greyscale-legible icon glyph paired with the word (never colour alone). */
@@ -295,22 +348,10 @@ function directionWord(d: DoctorSummaryChange["direction"]): string {
   return d === "up" ? "Up ▲" : d === "down" ? "Down ▼" : "No change –";
 }
 
-/** Session 1 Task 7 — the plain label for a change classification. */
-export function changeClassLabel(c: ChangeClass): string {
-  switch (c) {
-    case "new":
-      return "New";
-    case "persistent":
-      return "Persistent";
-    case "resolved":
-      return "Resolved";
-    case "improved":
-      return "Improved";
-    case "worsened":
-      return "Worsened";
-    case "stable":
-      return "Stable";
-  }
+/** Session 1 Task 7 — the plain label for a change classification (localisable). */
+export function changeClassLabel(c: ChangeClass, labels: DoctorPdfLabels = EN_PDF_LABELS): string {
+  const key = `cc_${c}`;
+  return labels[key] ?? EN_PDF_LABELS[key];
 }
 
 /** Build the full doctor-summary HTML document. */
