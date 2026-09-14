@@ -27,6 +27,7 @@ import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
 import { LangCookieSync } from "@/components/LangCookieSync";
+import { MESSAGE_LOCALES } from "@/lib/i18n";
 import {
   buildReportSummary,
   type SynthParam,
@@ -144,7 +145,7 @@ export default async function ResultsPage({
   // this adds no static-rendering cost. Untranslated keys fall back to English
   // (deep-merge in i18n/request.ts), so the English path is byte-identical.
   const localePref = (await cookies()).get("rmr_lang_pref")?.value;
-  const locale = localePref === "hi" ? "hi" : "en";
+  const locale = localePref && MESSAGE_LOCALES.has(localePref) ? localePref : "en";
 
   const t = await getTranslations({ locale, namespace: "results" });
 

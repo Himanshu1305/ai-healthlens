@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 import { cookies } from "next/headers";
+import { MESSAGE_LOCALES } from "@/lib/i18n";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { decryptName } from "@/lib/profile/name";
@@ -171,7 +172,7 @@ export default async function ComparePage({
   // NIGHT4 — localise the compare reading via the reader's rmr_lang_pref (the page
   // is already dynamic/auth-gated). Unset/en → English, byte-identical to before.
   const localePref = (await cookies()).get("rmr_lang_pref")?.value;
-  const locale = localePref === "hi" ? "hi" : "en";
+  const locale = localePref && MESSAGE_LOCALES.has(localePref) ? localePref : "en";
   const c = await getTranslations({ locale, namespace: "compare" });
   const changeCountLabel = c("countChanged", { count: changeSummary.changedCount });
   const changeLabels = {

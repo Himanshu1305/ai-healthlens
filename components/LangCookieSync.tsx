@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { MESSAGE_LOCALES } from "@/lib/i18n";
 
 /**
  * LangCookieSync — NIGHT4. The reader's language preference lives in localStorage
@@ -31,8 +32,8 @@ export function LangCookieSync() {
 
   useEffect(() => {
     if (!ready) return;
-    // Only Hindi is a switchable message locale today; everything else → English.
-    const desired = lang === "hi" ? "hi" : "";
+    // Switchable message locales (hi/te/ta/kn); everything else → English.
+    const desired = MESSAGE_LOCALES.has(lang) ? lang : "";
     const current = readCookie();
     if (current === desired) {
       lastSynced.current = desired;
