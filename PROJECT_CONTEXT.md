@@ -4970,3 +4970,31 @@ build OK (1097 static pages); public E2E green both viewports.
 - Other 8 languages' Meera responses + results i18n not attempted (Hindi-first, the
   pattern is now established).
 - The 4 live-DB residual tests remain (unchanged from baseline).
+
+---
+
+## 2026-09-14 — NIGHT5 Task 27: content-cron.yml run + pre-session infra status
+
+**content-cron.yml (`Autonomous Content Pipeline`, cron `0 2 */3 * *`).** Checked via
+`gh run list --workflow=content-cron.yml`. The two most recent scheduled runs BOTH
+FAILED, before reaching the `create-pull-request@v8` step, so **no PR was opened**:
+- run 34744792112 — 2026-09-13, failure (21s)
+- run 34448289726 — 2026-09-11, failure (23s)
+
+**Exact error** (`gh run view 34744792112 --log-failed`): the `npm ci` step fails with
+`npm error code EUSAGE — 'npm ci' can only install packages when your package.json and
+package-lock.json are in sync … Missing: @swc/helpers@0.5.23, esbuild@0.28.2,
+@esbuild/*@0.28.2 from lock file`. This is a **pre-existing package-lock drift on
+develop** (unrelated to Night 5 code — it predates this branch; both failing runs are
+before it). Fix: run `npm install` on develop and commit the refreshed
+`package-lock.json`, or change the workflow's `npm ci` to `npm install`. Left for the
+founder to action on develop (not fixed here — out of scope for a report task, and the
+lockfile lives on develop, not this feature branch).
+
+**Pre-session infra checks (manual — dashboard credentials required; NOT doable from
+Claude Code):**
+- Sentry DSN (`NEXT_PUBLIC_SENTRY_DSN` in Cloudflare vars) — NOT completed here.
+- Google Search Console service account (`GOOGLE_SERVICE_ACCOUNT_KEY` in GitHub
+  Secrets + Indexing API) — NOT completed here.
+Both require the founder's Sentry/Cloudflare/Google Cloud logins; flagged for manual
+completion.
