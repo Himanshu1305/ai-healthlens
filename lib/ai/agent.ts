@@ -14,7 +14,7 @@
  * model slips. Pure + injectable model, so vitest never calls the live API.
  */
 import { scanBannedPatterns } from "@/lib/ai/validate";
-import { HINDI_MEERA_NOTE } from "@/lib/ai/assistant";
+import { meeraResponseNote } from "@/lib/ai/assistant";
 import {
   diagnosticInferenceViolations,
   predictionViolations,
@@ -230,10 +230,12 @@ export async function runAgentTurn(
   langPref?: string,
 ): Promise<AgentResult> {
   const user = buildUserPrompt(ctx, history, message);
-  // NIGHT4 — capitalisation guard is Latin-only; a Hindi reply has no leading
-  // Latin letter to fix, so skip it (Devanagari has no upper/lower case).
-  const system = langPref === "hi" ? `${AGENT_SYSTEM_PROMPT} ${HINDI_MEERA_NOTE}` : AGENT_SYSTEM_PROMPT;
-  const finish = (t: string) => (langPref === "hi" ? t.trim() : capitalizeReply(t.trim()));
+  // NIGHT4/NIGHT5 — for a response-language (hi/te/ta/kn) Meera answers entirely in
+  // that language; the capitalisation guard is Latin-only, so skip it for a
+  // non-Latin reply (those scripts have no upper/lower case).
+  const langNote = meeraResponseNote(langPref);
+  const system = langNote ? `${AGENT_SYSTEM_PROMPT} ${langNote}` : AGENT_SYSTEM_PROMPT;
+  const finish = (t: string) => (langNote ? t.trim() : capitalizeReply(t.trim()));
   for (let attempt = 0; attempt < 2; attempt++) {
     let text: string;
     try {
