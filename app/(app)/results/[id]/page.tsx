@@ -40,6 +40,7 @@ import {
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { ShareWithDoctorButton } from "@/components/ShareWithDoctorButton";
 import { AppointmentGuide } from "@/components/AppointmentGuide";
 import { buildAppointmentGuide } from "@/lib/results/appointment-guide";
 import { AssistantSection } from "@/components/AssistantSection";
@@ -925,6 +926,13 @@ export default async function ResultsPage({
                     </LockedSection>
                   ) : (
                     <p className="text-muted">{t("tabDoctorSignedOut")}</p>
+                  )}
+
+                  {/* NIGHT5 Task 20 — a 72-hour read-only share link for a doctor. */}
+                  {user && rep.owner_id && (
+                    <div data-testid="share-with-doctor-slot">
+                      <ShareWithDoctorButton reportId={id} />
+                    </div>
                   )}
                 </div>
               ),
