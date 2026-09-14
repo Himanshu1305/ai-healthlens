@@ -4998,3 +4998,97 @@ Claude Code):**
   Secrets + Indexing API) — NOT completed here.
 Both require the founder's Sentry/Cloudflare/Google Cloud logins; flagged for manual
 completion.
+
+---
+
+## 2026-09-14 — NIGHT5_COMPLETE (8 groups, 28 tasks) — PR to develop (DO NOT MERGE)
+
+Branch `night5-complete` off develop **after the Night 4 merge** (PR #6), so Tasks
+4/23/24 could extend Night 4's hi.json / Meera-Hindi / results-i18n. Baseline→final:
+vitest **4015 → 4111 pass** (+96 tests; same 4 pre-existing live-DB residuals — zero
+regressions); verify:pii / content / seo all PASS; typecheck clean; production build
+OK (1097 → 1161 static pages); public E2E green both viewports.
+
+### Group A — bug fixes (Tasks 1-3)
+- **Task 1** results Part A no longer capped at 4 — the page passes
+  `buildReportSummary(synthParams, { partACap: Infinity })`; partAOverflow 0 → no
+  "Another N …" anchor (both open PROJECT_CONTEXT items resolved).
+- **Task 2** HbA1c named bands verified via `valueBandScale` at every boundary
+  (5.6/5.7/6.4/6.5) + T2 gate on band labels — durable test, item closed.
+- **Task 3** user-facing LanguageSelector (10 langs, native names) in the desktop
+  nav, mobile panel, and /languages hub. Pure `languageEquivalentPath` helper;
+  records rmr_lang_pref + jumps to the equivalent page (parameter detail/index) or
+  stays put. RTL-safe.
+
+### Group B — doctor PDF in Hindi (Task 4)
+- The served PDF is pdf-lib (in-runtime). Embedded **Noto Sans Devanagari** (subset,
+  base64, bundled like dejavu-font) + `@pdf-lib/fontkit` + a **regenerator-runtime**
+  shim (its Indic shaper needs `regeneratorRuntime`) → conjuncts/matras shape
+  correctly (verified by rasterising). New `pdf` i18n namespace (en+hi, 55 keys):
+  section headings, columns, flag/status words, change labels, framing, triage.
+  Parameter names/values/units/ranges + footer stay English. English path
+  byte-identical (69 existing PDF tests pass). **RISK: the regenerator shim +
+  fontkit Indic shaper run on Cloudflare Workers at deploy — verify the Hindi PDF
+  renders in production (worked locally; the codebase warns about local≠prod).**
+
+### Group C — oncology batch 2 (Tasks 5-11), all reviewPending/noindex
+- IgG/IgA/IgM, SPEP, Free Light Chains (inflammation-immunity); CYFRA 21-1, NSE,
+  Chromogranin A (cancer-markers, isTumourMarker); Beta-2 Microglobulin re-homed
+  kidney→inflammation-immunity. NSE leads with haemolysis, Chromogranin A with PPI,
+  FLC/B2M with kidney clearance, SPEP with MGUS-before-myeloma. 172 → 180 params.
+
+### Group D — combination rules 60 → 80 (Tasks 12-15)
+- +20 rules (61-80), cited to approved bodies, T2-safe, 9 with patternName. The
+  4-param cholestatic rule renamed alp-ggt-alt-ast-cholestatic (2-param existed).
+
+### Group E — pattern pages (Tasks 16-18)
+- English 20 → 30 (+10, wired to Group-D rules via RULE_ID_TO_PATTERN_SLUG). Native
+  Spanish + Portuguese (10 each) — new LangPatternPage type + LangPatternView +
+  /es/patterns + /pt/patterns routes (detail + index), sitemap wired.
+
+### Group F — condition pages 8 → 20 (Task 19)
+- +12 ('Blood tests commonly used when evaluating X'); PCOS already existed so
+  insulin-resistance took the 12th slot (noted). CONDITION_SYSTEMS-tagged, T2-clean.
+
+### Group G — product features (Tasks 20-22)
+- **Task 20** 72h read-only doctor share link. `/api/share` mints a UUID token
+  (shared_links, DDL in **NOTES_SHARED_LINKS.sql — MANUAL, dormant-safe**);
+  /share/[token] renders a read-only summary exposing NO patient name/owner/plan/
+  upload/account nav (verify:pii PASS). Copy + WhatsApp share.
+- **Task 21** WhatsApp share (wa.me link) on every parameter page — English + the 8
+  shared-lang pages + a Devanagari message on /hi.
+- **Task 22** @media print: hides chrome + data-print-hide (Tabs/save/back), prints
+  the deterministic results; Print button beside the Doctor PDF.
+
+### Group H — language + infra (Tasks 23-28)
+- **Task 23** Meera responds in te/ta/kn (+hi) via meeraResponseNote, both surfaces.
+- **Task 24** results i18n te/ta/kn — te.json/ta.json/kn.json (250 keys each, native,
+  ICU preserved, T2-clean); MESSAGE_LOCALES={hi,te,ta,kn}; results/compare/
+  LangCookieSync switch on any.
+- **Task 25** workflow_dispatch added to deploy.yml.
+- **Task 26** Languages link in nav (desktop + mobile), all-locale label.
+- **Task 27** content-cron.yml — both recent scheduled runs FAILED at `npm ci`
+  (package-lock out of sync on develop: Missing esbuild@0.28.2/@swc/helpers/@esbuild/*),
+  before the PR step, so no PR opened. Pre-existing develop lockfile drift; fix =
+  `npm install` + commit lock on develop (left for founder). Sentry DSN + GSC
+  service-account infra checks require dashboard creds — not done here.
+- **Task 28** 3 bridge patterns (pcos-markers, thyroid-antibody, anaemia-subtypes),
+  English patterns 30 → 33.
+
+### Counts (final)
+- Parameters 180 (8 + Group C reviewPending); combination rules 80; English patterns
+  33; es/pt patterns 10 each; condition pages 20; locale files en/hi/te/ta/kn (+ es/pt
+  pattern content). Content pages (verify:seo) 365 → 389.
+
+### Regressions found at final verification (all fixed, none logged-and-skipped)
+- LangPatternView/ShareWithDoctorButton used `mt-*` (D4) → space-y; share 'badge'
+  testid → 'share-readonly' (anti-gamification grep); worry-Q1 FAQ prepended to the
+  13 new patterns (session3-pattern-faqs); fixes4-annual-review 'unrelated' pair
+  switched Vitamin D+TSH → Vitamin D+Sodium (vitd-tsh is now a cited rule by design).
+
+### Deferred / not done (honest)
+- Doctor PDF Hindi shaping on Cloudflare Workers unverified in prod (see RISK above).
+- Authenticated results E2E (Part A cap, Telugu results, share-view, print) gated on
+  E2E_LIVE + a seeded report — verified via build + unit + public E2E.
+- Native-speaker review still needed for es/pt patterns before main (per prompt).
+- The 4 live-DB residual tests + develop lockfile drift (Task 27) remain.
