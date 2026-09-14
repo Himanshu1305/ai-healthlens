@@ -2,9 +2,12 @@ name: Deploy to Cloudflare
 
 # Auto-deploy on push to main ONLY. develop is deployed manually
 # (npm run cf:build && npm run cf:deploy) — never from this workflow.
+# NIGHT5 Task 25 — workflow_dispatch adds a manual "Run workflow" button in the
+# GitHub Actions tab, so a deploy can be triggered without a push to main.
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   deploy:
