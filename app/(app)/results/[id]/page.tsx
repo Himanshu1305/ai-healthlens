@@ -41,6 +41,7 @@ import {
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
 import { ShareWithDoctorButton } from "@/components/ShareWithDoctorButton";
+import { PrintButton } from "@/components/PrintButton";
 import { AppointmentGuide } from "@/components/AppointmentGuide";
 import { buildAppointmentGuide } from "@/lib/results/appointment-guide";
 import { AssistantSection } from "@/components/AssistantSection";
@@ -445,6 +446,7 @@ export default async function ResultsPage({
         <Link
           href={backHref}
           data-testid="back-to-reports"
+          data-print-hide
           className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
         >
           <ArrowLeft className="size-4" aria-hidden />
@@ -471,7 +473,7 @@ export default async function ResultsPage({
         {t("fileDeleted")}
       </p>
 
-      <div className="mt-4">
+      <div className="mt-4" data-print-hide>
         <SaveResultsBanner authed={!!user} />
       </div>
 
@@ -766,7 +768,7 @@ export default async function ResultsPage({
           noted was "almost not visible"). Tabs are NEVER used for the parameters
           themselves: those are always visible above. Gating is unchanged — a free
           user sees the tab with a LockedSection inside, not a hidden tab. */}
-      <div className="mt-10">
+      <div className="mt-10" data-print-hide>
         <Tabs
           ariaLabel={t("tabsAriaLabel")}
           testId="results-tabs"
@@ -930,8 +932,9 @@ export default async function ResultsPage({
 
                   {/* NIGHT5 Task 20 — a 72-hour read-only share link for a doctor. */}
                   {user && rep.owner_id && (
-                    <div data-testid="share-with-doctor-slot">
+                    <div data-testid="share-with-doctor-slot" className="flex flex-wrap items-center gap-3">
                       <ShareWithDoctorButton reportId={id} />
+                      <PrintButton />
                     </div>
                   )}
                 </div>
