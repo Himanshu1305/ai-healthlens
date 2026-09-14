@@ -306,7 +306,12 @@ export default async function ResultsPage({
     // Undefined for an unmatched parameter → Part A names it plainly (2.4).
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
   }));
-  const reportSummary = buildReportSummary(synthParams);
+  // NIGHT5 Task 1 — the results screen now lists EVERY flagged parameter in Part A,
+  // matching the doctor PDF (which already passes Infinity). The old 4-item cap +
+  // "Another N values listed below ↓" overflow anchor are removed: with no cap,
+  // partAOverflow is 0, so ReportSummary renders no overflow link. (Prior behaviour:
+  // buildReportSummary(synthParams) capped Part A at MAX_PART_A_SENTENCES = 4.)
+  const reportSummary = buildReportSummary(synthParams, { partACap: Infinity });
   // Session 4 Task 3 — the appointment preparation guide. Deterministic, and
   // educational (NOT Pro), so it renders outside the gated summary below.
   const appointmentGuide = buildAppointmentGuide({
