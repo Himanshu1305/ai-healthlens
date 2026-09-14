@@ -132,6 +132,10 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </div>
 
         <ParametersMegaMenu panels={navPanels} />
+        {/* NIGHT5 Task 26 — the Languages hub, sitting beside Parameters. */}
+        <Link href="/languages" data-testid="nav-languages" className="text-muted hover:text-ink">
+          {t("languages")}
+        </Link>
         <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
           {t("whyUs")}
         </Link>
@@ -275,6 +279,15 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                   panels={navPanels}
                   onNavigate={() => setMobileOpen(false)}
                 />
+              </li>
+              <li>
+                <Link
+                  href="/languages"
+                  data-testid="mobile-nav-languages"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("languages")}
+                </Link>
               </li>
               <li>
                 <Link

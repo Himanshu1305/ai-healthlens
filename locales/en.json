@@ -71,7 +71,8 @@
     "foundingUntil": "Founding price until {date}",
     "viewAllParameters": "View all parameters →",
     "allParameters": "All parameters →",
-    "glossary": "Glossary"
+    "glossary": "Glossary",
+    "languages": "Languages"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",
