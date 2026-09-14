@@ -81,6 +81,16 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - An iron-studies pattern — what it means when your Ferritin is low and your Serum Iron is low and your TIBC is high: https://aihealthlens.usdvisionai.workers.dev/patterns/low-ferritin-low-serum-iron-high-tibc
 - An early iron-stores pattern — what it means when your Ferritin is low and your Hemoglobin is normal: https://aihealthlens.usdvisionai.workers.dev/patterns/low-ferritin-normal-hemoglobin
 - An atherogenic lipid pattern — what it means when your LDL Cholesterol is high and your Triglycerides is high and your HDL Cholesterol is low: https://aihealthlens.usdvisionai.workers.dev/patterns/high-ldl-high-triglycerides-low-hdl
+- A low-bone-nutrient pattern — what it means when your Vitamin D (25-OH) is low and your Calcium is low: https://aihealthlens.usdvisionai.workers.dev/patterns/low-vitamin-d-low-calcium
+- An insulin-resistance pattern — what it means when your Fasting Insulin is high and your HOMA-IR is high: https://aihealthlens.usdvisionai.workers.dev/patterns/high-fasting-insulin-high-homa-ir
+- A metabolic-liver pattern — what it means when your ALT (SGPT) is high and your GGT is high and your Triglycerides is high: https://aihealthlens.usdvisionai.workers.dev/patterns/high-alt-high-ggt-high-triglycerides
+- A metabolic pattern — what it means when your Uric Acid is high and your Triglycerides is high: https://aihealthlens.usdvisionai.workers.dev/patterns/high-uric-acid-high-triglycerides
+- A low-neutrophil-with-inflammation pattern — what it means when your Absolute Neutrophil Count is low and your ESR is high: https://aihealthlens.usdvisionai.workers.dev/patterns/low-anc-high-esr
+- A liver-function-strain pattern — what it means when your Albumin is low and your Total Bilirubin is high and your AST/ALT Ratio is high: https://aihealthlens.usdvisionai.workers.dev/patterns/low-albumin-high-bilirubin-high-de-ritis
+- A non-specific systemic pattern — what it means when your LDH is high and your Hemoglobin is low and your ESR is high: https://aihealthlens.usdvisionai.workers.dev/patterns/high-ldh-low-hemoglobin-high-esr
+- A cholestatic pattern — what it means when your Alkaline Phosphatase (ALP) is high and your GGT is high and your ALT (SGPT) is normal and your AST (SGOT) is normal: https://aihealthlens.usdvisionai.workers.dev/patterns/high-alp-high-ggt-normal-transaminases
+- A disordered-bone-metabolism pattern — what it means when your Vitamin D (25-OH) is low and your Calcium is low and your Alkaline Phosphatase (ALP) is high: https://aihealthlens.usdvisionai.workers.dev/patterns/low-vitamin-d-low-calcium-high-alp
+- A raised-ferritin-with-lipids pattern — what it means when your Ferritin is high and your Triglycerides is high and your LDL Cholesterol is high: https://aihealthlens.usdvisionai.workers.dev/patterns/high-ferritin-high-triglycerides-high-ldl
 
 ## Tests by body system
 - All body systems: https://aihealthlens.usdvisionai.workers.dev/systems

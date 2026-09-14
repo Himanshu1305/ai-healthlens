@@ -190,6 +190,17 @@ export const PATTERN_SYSTEMS: Record<string, ParameterSystems> = {
   "low-ferritin-low-serum-iron-high-tibc": { primarySystem: "blood-haemoglobin", secondarySystems: [] },
   "low-ferritin-normal-hemoglobin": { primarySystem: "blood-haemoglobin", secondarySystems: [] },
   "high-ldl-high-triglycerides-low-hdl": { primarySystem: "heart-cholesterol", secondarySystems: [] },
+  // NIGHT5 Task 16 — 10 new pattern pages.
+  "low-vitamin-d-low-calcium": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  "high-fasting-insulin-high-homa-ir": { primarySystem: "blood-sugar", secondarySystems: ["pancreas"] },
+  "high-alt-high-ggt-high-triglycerides": { primarySystem: "liver", secondarySystems: ["heart-cholesterol"] },
+  "high-uric-acid-high-triglycerides": { primarySystem: "heart-cholesterol", secondarySystems: ["kidney"] },
+  "low-anc-high-esr": { primarySystem: "inflammation-immunity", secondarySystems: ["blood-haemoglobin"] },
+  "low-albumin-high-bilirubin-high-de-ritis": { primarySystem: "liver", secondarySystems: [] },
+  "high-ldh-low-hemoglobin-high-esr": { primarySystem: "blood-haemoglobin", secondarySystems: ["inflammation-immunity"] },
+  "high-alp-high-ggt-normal-transaminases": { primarySystem: "liver", secondarySystems: ["bone-calcium"] },
+  "low-vitamin-d-low-calcium-high-alp": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  "high-ferritin-high-triglycerides-high-ldl": { primarySystem: "heart-cholesterol", secondarySystems: ["blood-haemoglobin"] },
 };
 
 /** Condition slug → systems (for hub cross-links). */

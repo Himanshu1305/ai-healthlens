@@ -726,6 +726,713 @@ export const PATTERN_PAGES: PatternPage[] = [
     ],
     lastReviewed: LAST_REVIEWED,
   },
+
+  // ---- NIGHT5 Group E (Task 16) — 10 new patterns ----
+{
+  slug: "low-vitamin-d-low-calcium",
+  patternName: "a low-bone-nutrient pattern",
+  params: [
+    { label: "Vitamin D (25-OH)", direction: "low", paramSlug: "vitamin-d-25-oh" },
+    { label: "Calcium", direction: "low", paramSlug: "calcium" },
+  ],
+  primaryKeyword: "low vitamin D low calcium",
+  whyTogether: "a doctor reads vitamin D alongside calcium because vitamin D helps the body take in calcium, so the two are looked at together to see the shape of the result",
+  source: {
+    body: "Endocrine Society",
+    detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+    year: "2011",
+  },
+  nextTests: "repeat vitamin D and calcium, and a review of diet, sunlight exposure and any symptoms",
+  nextTestsSource: {
+    body: "Endocrine Society",
+    detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+    year: "2011",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the two values are low, which depends on diet, sunlight, absorption and your history.",
+  relatedPanelSlug: "vitamins",
+  comfortNote: "Seeing two values flagged together can feel worrying. Low vitamin D is one of the most commonly seen findings in Indian reports, and it frequently has straightforward, addressable reasons.",
+  commonCauses: [
+    {
+      cause: "Limited sunlight exposure from indoor routines or covering up",
+      source: {
+        body: "Endocrine Society",
+        detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+        year: "2011",
+      },
+    },
+    {
+      cause: "Lower vitamin D and calcium from an everyday diet",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Nutrient Requirements for Indians",
+        year: "2020",
+      },
+    },
+    {
+      cause: "Higher needs during pregnancy, breastfeeding or growth",
+      source: {
+        body: "WHO",
+        detail: "WHO, guidance on vitamin and mineral nutrition",
+        year: "2013",
+      },
+    },
+  ],
+  foodHubSlug: "vitamin-d-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This is a very commonly seen pattern and it usually has ordinary reasons such as limited sunlight or lower dietary intake [Endocrine Society]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Could my diet or lifestyle be causing this?",
+      a: "It can be. Limited sunlight and lower dietary vitamin D and calcium are among the common reasons for this pattern [Endocrine Society]. Foods that carry these nutrients are worth knowing about, and your doctor can advise on what fits you.",
+    },
+    {
+      q: "Should I take vitamin D or calcium on my own?",
+      a: "It is best not to before the cause and the right approach are known. Your doctor confirms what is going on first and advises on any steps that suit you.",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat vitamin D and calcium and review your diet, sunlight and any symptoms, to understand what is behind the pattern [Endocrine Society].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "high-fasting-insulin-high-homa-ir",
+  patternName: "an insulin-resistance pattern",
+  params: [
+    { label: "Fasting Insulin", direction: "high", paramSlug: "fasting-insulin" },
+    { label: "HOMA-IR", direction: "high", paramSlug: "homa-ir" },
+  ],
+  primaryKeyword: "high fasting insulin high HOMA-IR",
+  whyTogether: "a doctor reads fasting insulin together with HOMA-IR because HOMA-IR is worked out from insulin, so the two are looked at together to see the shape of the result",
+  source: {
+    body: "ADA",
+    detail: "American Diabetes Association, Standards of Care in Diabetes",
+    year: "2023",
+  },
+  nextTests: "fasting glucose and HbA1c, and a review of weight, activity and diet",
+  nextTestsSource: {
+    body: "ADA",
+    detail: "American Diabetes Association, Standards of Care in Diabetes",
+    year: "2023",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why insulin is higher, which depends on weight, activity, diet, sleep and your history.",
+  relatedPanelSlug: "diabetes",
+  comfortNote: "Seeing insulin-related values flagged can feel unsettling. This is a commonly seen pattern, and it often responds to everyday changes your doctor can guide you through.",
+  commonCauses: [
+    {
+      cause: "Lower physical activity in day-to-day routines",
+      source: {
+        body: "ADA",
+        detail: "American Diabetes Association, Standards of Care in Diabetes",
+        year: "2023",
+      },
+    },
+    {
+      cause: "Carrying extra weight, especially around the middle",
+      source: {
+        body: "ADA",
+        detail: "American Diabetes Association, Standards of Care in Diabetes",
+        year: "2023",
+      },
+    },
+    {
+      cause: "Everyday diet patterns high in refined carbohydrates",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Dietary Guidelines for Indians",
+        year: "2024",
+      },
+    },
+  ],
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This is a commonly seen pattern and it often relates to everyday factors such as activity and weight [ADA]. It is a starting point, not a diagnosis — your doctor works out what it means for you.",
+    },
+    {
+      q: "Could my lifestyle be causing this?",
+      a: "It can be. Lower activity, extra weight and refined-carbohydrate-heavy eating are among the common reasons for this pattern [ADA]. Your doctor can advise on changes that fit you.",
+    },
+    {
+      q: "Does this mean I have diabetes?",
+      a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at glucose, HbA1c and your history together before drawing any conclusion [ADA].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to check fasting glucose and HbA1c and review weight, activity and diet, to understand what is behind the pattern [ADA].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "high-alt-high-ggt-high-triglycerides",
+  patternName: "a metabolic-liver pattern",
+  params: [
+    { label: "ALT (SGPT)", direction: "high", paramSlug: "alt-sgpt" },
+    { label: "GGT", direction: "high", paramSlug: "ggt" },
+    { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+  ],
+  primaryKeyword: "high ALT high GGT high triglycerides",
+  whyTogether: "a doctor reads the liver enzymes together with triglycerides because these results are often looked at side by side to see the shape of the result",
+  source: {
+    body: "AASLD",
+    detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+    year: "2023",
+  },
+  nextTests: "repeat liver enzymes, a lipid profile and a liver ultrasound, with a review of weight, alcohol and diet",
+  nextTestsSource: {
+    body: "AASLD",
+    detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+    year: "2023",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are raised, which depends on weight, alcohol, diet, medicines and your history.",
+  relatedPanelSlug: "liver",
+  relatedConditionSlug: "fatty-liver",
+  comfortNote: "Seeing several liver and lipid values flagged together can feel worrying. This is a commonly seen pattern, and it frequently has addressable reasons your doctor can guide you through.",
+  commonCauses: [
+    {
+      cause: "Carrying extra weight, especially around the middle",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+    {
+      cause: "Everyday diet patterns high in refined carbohydrates or sugars",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Dietary Guidelines for Indians",
+        year: "2024",
+      },
+    },
+    {
+      cause: "Regular alcohol intake",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+  ],
+  foodHubSlug: "omega-3-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This is a commonly seen pattern and it often relates to everyday factors such as weight and diet [AASLD]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Could my diet or weight be causing this?",
+      a: "It can be. Extra weight, refined-carbohydrate-heavy eating and alcohol are among the common reasons for this pattern [AASLD]. Your doctor can advise on changes that fit you.",
+    },
+    {
+      q: "Does this mean my liver is damaged?",
+      a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, an ultrasound and your history together before drawing any conclusion [AASLD].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat the liver enzymes and lipid profile and consider an ultrasound, to understand what is behind the pattern [AASLD].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "high-uric-acid-high-triglycerides",
+  patternName: "a metabolic pattern",
+  params: [
+    { label: "Uric Acid", direction: "high", paramSlug: "uric-acid" },
+    { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+  ],
+  primaryKeyword: "high uric acid high triglycerides",
+  whyTogether: "a doctor reads uric acid alongside triglycerides because these results often move together, so they are looked at side by side to see the shape of the result",
+  source: {
+    body: "EULAR",
+    detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+    year: "2016",
+  },
+  nextTests: "repeat uric acid and a lipid profile, with a review of weight, alcohol and diet",
+  nextTestsSource: {
+    body: "EULAR",
+    detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+    year: "2016",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are raised, which depends on weight, alcohol, diet and your history.",
+  relatedPanelSlug: "lipid",
+  comfortNote: "Seeing two values flagged together can feel worrying. This is a commonly seen pairing, and it frequently has everyday reasons your doctor can guide you through.",
+  commonCauses: [
+    {
+      cause: "Carrying extra weight, especially around the middle",
+      source: {
+        body: "EULAR",
+        detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+        year: "2016",
+      },
+    },
+    {
+      cause: "Everyday diet patterns high in refined carbohydrates or sugary drinks",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Dietary Guidelines for Indians",
+        year: "2024",
+      },
+    },
+    {
+      cause: "Regular alcohol intake",
+      source: {
+        body: "EULAR",
+        detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+        year: "2016",
+      },
+    },
+  ],
+  foodHubSlug: "fibre-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This is a commonly seen pairing and it often relates to everyday factors such as weight and diet [EULAR]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Could my diet be causing this?",
+      a: "It can be. Extra weight, sugary drinks and alcohol are among the common reasons for this pattern [EULAR]. Your doctor can advise on changes that fit you.",
+    },
+    {
+      q: "Does this mean I have gout?",
+      a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, symptoms and your history together before drawing any conclusion [EULAR].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat uric acid and a lipid profile and review weight, alcohol and diet, to understand what is behind the pattern [EULAR].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "low-anc-high-esr",
+  patternName: "a low-neutrophil-with-inflammation pattern",
+  params: [
+    { label: "Absolute Neutrophil Count", direction: "low", paramSlug: "absolute-neutrophil-count" },
+    { label: "ESR", direction: "high", paramSlug: "esr" },
+  ],
+  primaryKeyword: "low neutrophil count high ESR",
+  whyTogether: "a doctor reads the neutrophil count alongside ESR because a marker of inflammation is read together with the white-cell count to see the shape of the result",
+  source: {
+    body: "BSH",
+    detail: "British Society for Haematology guidelines",
+    year: "2021",
+  },
+  nextTests: "a repeat full blood count with differential and a blood film, and a review of any recent illness and medicines",
+  nextTestsSource: {
+    body: "BSH",
+    detail: "British Society for Haematology guidelines",
+    year: "2021",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the neutrophils are lower or the ESR raised, which depends on recent illness, medicines and your history.",
+  relatedPanelSlug: "cbc",
+  comfortNote: "Seeing two blood count values flagged can feel worrying. These values often shift with everyday causes such as a recent viral illness, and a repeat test usually helps clarify the picture.",
+  commonCauses: [
+    {
+      cause: "A recent viral infection temporarily lowering neutrophils",
+      source: {
+        body: "BSH",
+        detail: "British Society for Haematology guidelines",
+        year: "2021",
+      },
+    },
+    {
+      cause: "Everyday inflammation raising the ESR after an infection or minor illness",
+      source: {
+        body: "BSH",
+        detail: "British Society for Haematology guidelines",
+        year: "2021",
+      },
+    },
+    {
+      cause: "Some common medicines affecting the neutrophil count",
+      source: {
+        body: "BSH",
+        detail: "British Society for Haematology guidelines",
+        year: "2021",
+      },
+    },
+  ],
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "These values often shift with everyday causes such as a recent viral illness [BSH]. It is a starting point, not a diagnosis — your doctor works out what it means for you.",
+    },
+    {
+      q: "Could a recent illness explain this?",
+      a: "It can. A recent viral infection commonly lowers neutrophils for a while, and everyday inflammation can raise the ESR [BSH]. Your doctor may repeat the test to see how it changes.",
+    },
+    {
+      q: "Is this a sign of something serious?",
+      a: "This pattern shows the shape of the result, not a diagnosis. Your doctor looks at a repeat count, a blood film and your history together before drawing any conclusion [BSH].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want a repeat full blood count with a differential and a blood film, and to review any recent illness and medicines, to understand what is behind the pattern [BSH].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "low-albumin-high-bilirubin-high-de-ritis",
+  patternName: "a liver-function-strain pattern",
+  params: [
+    { label: "Albumin", direction: "low", paramSlug: "albumin" },
+    { label: "Total Bilirubin", direction: "high", paramSlug: "total-bilirubin" },
+    { label: "AST/ALT Ratio", direction: "high", paramSlug: "ast-alt-ratio" },
+  ],
+  primaryKeyword: "low albumin high bilirubin high AST ALT ratio",
+  whyTogether: "a doctor reads albumin, bilirubin and the AST/ALT ratio together because these results reflect different aspects of how the liver is working and are looked at side by side to see the shape of the result",
+  source: {
+    body: "AASLD",
+    detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+    year: "2023",
+  },
+  nextTests: "repeat liver function tests, clotting tests and a liver ultrasound, with a review of alcohol, medicines and your history",
+  nextTestsSource: {
+    body: "AASLD",
+    detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+    year: "2023",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are shifted, which depends on nutrition, alcohol, medicines and your history.",
+  relatedPanelSlug: "liver",
+  comfortNote: "Seeing several liver values flagged together can feel worrying. Some of these values shift with everyday factors, and repeat testing usually helps your doctor clarify the picture.",
+  commonCauses: [
+    {
+      cause: "Lower protein intake or reduced appetite affecting albumin",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Nutrient Requirements for Indians",
+        year: "2020",
+      },
+    },
+    {
+      cause: "Regular alcohol intake",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+    {
+      cause: "Some common medicines affecting liver values",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+  ],
+  foodHubSlug: "omega-3-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "Some of these values shift with everyday factors such as diet or alcohol [AASLD]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Could my diet or alcohol be involved?",
+      a: "They can be. Lower protein intake can affect albumin, and regular alcohol can affect liver values [AASLD]. Your doctor can advise on what fits you.",
+    },
+    {
+      q: "Does this mean my liver is failing?",
+      a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, clotting tests, an ultrasound and your history together before drawing any conclusion [AASLD].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat liver function and clotting tests and consider an ultrasound, to understand what is behind the pattern [AASLD].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "high-ldh-low-hemoglobin-high-esr",
+  patternName: "a non-specific systemic pattern",
+  params: [
+    { label: "LDH", direction: "high", paramSlug: "ldh" },
+    { label: "Hemoglobin", direction: "low", paramSlug: "hemoglobin" },
+    { label: "ESR", direction: "high", paramSlug: "esr" },
+  ],
+  primaryKeyword: "high LDH low hemoglobin high ESR",
+  whyTogether: "a doctor reads LDH, haemoglobin and ESR together because these are broad, non-specific markers that are looked at side by side to see the shape of the result",
+  source: {
+    body: "NACB",
+    detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+    year: "2011",
+  },
+  nextTests: "a repeat full blood count with a blood film, iron studies and a review of your symptoms and history",
+  nextTestsSource: {
+    body: "NACB",
+    detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+    year: "2011",
+  },
+  cannotDetermine: "These are broad, non-specific markers that describe a picture, not a cause. LDH and ESR rise in many everyday situations and haemoglobin shifts for many reasons, so this combination cannot on its own tell you what is behind the numbers — that depends on repeat testing, your symptoms and your history.",
+  relatedPanelSlug: "cbc",
+  comfortNote: "Seeing several general markers flagged together can feel worrying. These are non-specific values that move with many ordinary causes, and repeat testing usually helps your doctor clarify the picture.",
+  commonCauses: [
+    {
+      cause: "A recent infection or minor illness raising ESR and LDH",
+      source: {
+        body: "NACB",
+        detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+        year: "2011",
+      },
+    },
+    {
+      cause: "Lower iron from food contributing to a lower haemoglobin",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Nutrient Requirements for Indians",
+        year: "2020",
+      },
+    },
+    {
+      cause: "Everyday sample handling factors that can raise LDH",
+      source: {
+        body: "NACB",
+        detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+        year: "2011",
+      },
+    },
+  ],
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "These are broad, non-specific markers that move with many ordinary causes such as a recent illness [NACB]. It is a starting point, not a diagnosis — your doctor works out what it means for you.",
+    },
+    {
+      q: "What does a non-specific pattern mean?",
+      a: "It means these values describe a picture rather than pointing to one cause. LDH and ESR rise in many everyday situations, so your doctor uses repeat tests and your history to make sense of them [NACB].",
+    },
+    {
+      q: "Is this a sign of something serious?",
+      a: "This pattern shows the shape of the result, not a diagnosis. Your doctor looks at a repeat count, a blood film and your history together before drawing any conclusion [NACB].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want a repeat full blood count with a blood film and iron studies, and to review your symptoms, to understand what is behind the pattern [NACB].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "high-alp-high-ggt-normal-transaminases",
+  patternName: "a cholestatic pattern",
+  params: [
+    { label: "Alkaline Phosphatase (ALP)", direction: "high", paramSlug: "alkaline-phosphatase-alp" },
+    { label: "GGT", direction: "high", paramSlug: "ggt" },
+    { label: "ALT (SGPT)", direction: "normal", paramSlug: "alt-sgpt" },
+    { label: "AST (SGOT)", direction: "normal", paramSlug: "ast-sgot" },
+  ],
+  primaryKeyword: "high ALP GGT normal ALT AST",
+  whyTogether: "a doctor reads ALP together with GGT because GGT helps show whether a raised ALP is coming from the liver, and the transaminases are read alongside them to see the shape of the result",
+  source: {
+    body: "AASLD",
+    detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+    year: "2023",
+  },
+  nextTests: "repeat liver function tests and a liver ultrasound, with a review of medicines and your history",
+  nextTestsSource: {
+    body: "AASLD",
+    detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+    year: "2023",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why ALP and GGT are raised while the transaminases are normal, which depends on medicines, imaging and your history.",
+  relatedPanelSlug: "liver",
+  comfortNote: "Seeing liver-related values flagged together can feel worrying. This pattern has several everyday explanations, and repeat testing usually helps your doctor clarify the picture.",
+  commonCauses: [
+    {
+      cause: "Some common medicines raising ALP and GGT",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+    {
+      cause: "Regular alcohol intake raising GGT",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+    {
+      cause: "Everyday fatty-liver-related changes affecting these enzymes",
+      source: {
+        body: "AASLD",
+        detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+        year: "2023",
+      },
+    },
+  ],
+  foodHubSlug: "omega-3-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This pattern has several everyday explanations such as medicines or alcohol [AASLD]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Why are ALP and GGT read together?",
+      a: "Because GGT helps show whether a raised ALP is coming from the liver rather than elsewhere, your doctor reads them side by side [AASLD].",
+    },
+    {
+      q: "Does this mean something is blocking my liver?",
+      a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, an ultrasound and your history together before drawing any conclusion [AASLD].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat liver function tests and consider an ultrasound, and review your medicines, to understand what is behind the pattern [AASLD].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "low-vitamin-d-low-calcium-high-alp",
+  patternName: "a disordered-bone-metabolism pattern",
+  params: [
+    { label: "Vitamin D (25-OH)", direction: "low", paramSlug: "vitamin-d-25-oh" },
+    { label: "Calcium", direction: "low", paramSlug: "calcium" },
+    { label: "Alkaline Phosphatase (ALP)", direction: "high", paramSlug: "alkaline-phosphatase-alp" },
+  ],
+  primaryKeyword: "low vitamin D low calcium high ALP",
+  whyTogether: "a doctor reads vitamin D, calcium and ALP together because these results reflect how the body handles bone minerals and are looked at side by side to see the shape of the result",
+  source: {
+    body: "Endocrine Society",
+    detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+    year: "2011",
+  },
+  nextTests: "repeat vitamin D, calcium and ALP, with a review of diet, sunlight and any symptoms",
+  nextTestsSource: {
+    body: "Endocrine Society",
+    detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+    year: "2011",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are shifted, which depends on diet, sunlight, absorption, growth and your history.",
+  relatedPanelSlug: "vitamins",
+  comfortNote: "Seeing three related values flagged together can feel worrying. Low vitamin D is very commonly seen in Indian reports, and this pattern frequently has straightforward, addressable reasons.",
+  commonCauses: [
+    {
+      cause: "Limited sunlight exposure from indoor routines or covering up",
+      source: {
+        body: "Endocrine Society",
+        detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+        year: "2011",
+      },
+    },
+    {
+      cause: "Lower vitamin D and calcium from an everyday diet",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Nutrient Requirements for Indians",
+        year: "2020",
+      },
+    },
+    {
+      cause: "Naturally higher ALP during growth, pregnancy or breastfeeding",
+      source: {
+        body: "Endocrine Society",
+        detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+        year: "2011",
+      },
+    },
+  ],
+  foodHubSlug: "vitamin-d-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This pattern frequently has straightforward reasons such as limited sunlight or lower dietary intake [Endocrine Society]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Why is ALP read with vitamin D and calcium?",
+      a: "Because ALP relates to how bone minerals are handled, your doctor reads it alongside vitamin D and calcium to see the fuller shape of the result [Endocrine Society].",
+    },
+    {
+      q: "Should I take vitamin D or calcium on my own?",
+      a: "It is best not to before the cause and the right approach are known. Your doctor confirms what is going on first and advises on any steps that suit you.",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat vitamin D, calcium and ALP and review your diet, sunlight and any symptoms, to understand what is behind the pattern [Endocrine Society].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
+{
+  slug: "high-ferritin-high-triglycerides-high-ldl",
+  patternName: "a raised-ferritin-with-lipids pattern",
+  params: [
+    { label: "Ferritin", direction: "high", paramSlug: "ferritin" },
+    { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+    { label: "LDL Cholesterol", direction: "high", paramSlug: "ldl-cholesterol" },
+  ],
+  primaryKeyword: "high ferritin high triglycerides high LDL",
+  whyTogether: "a doctor reads ferritin alongside the lipid values because these results can move together, so they are looked at side by side to see the shape of the result",
+  source: {
+    body: "American Heart Association",
+    detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+    year: "2021",
+  },
+  nextTests: "a repeat lipid profile, repeat ferritin with inflammation markers, and a review of weight, alcohol and diet",
+  nextTestsSource: {
+    body: "American Heart Association",
+    detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+    year: "2021",
+  },
+  cannotDetermine: "This combination describes the shape of the result, not its cause. Ferritin also rises with everyday inflammation, so this cannot on its own tell you why the values are raised, which depends on repeat testing, weight, alcohol, diet and your history.",
+  relatedPanelSlug: "lipid",
+  comfortNote: "Seeing ferritin and lipid values flagged together can feel worrying. Ferritin often rises with ordinary factors such as recent inflammation, and repeat testing usually helps your doctor clarify the picture.",
+  commonCauses: [
+    {
+      cause: "Everyday inflammation, such as after a recent illness, raising ferritin",
+      source: {
+        body: "American Heart Association",
+        detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+        year: "2021",
+      },
+    },
+    {
+      cause: "Carrying extra weight, especially around the middle",
+      source: {
+        body: "American Heart Association",
+        detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+        year: "2021",
+      },
+    },
+    {
+      cause: "Everyday diet patterns high in saturated fat or refined carbohydrates",
+      source: {
+        body: "ICMR-NIN",
+        detail: "Indian Council of Medical Research – National Institute of Nutrition, Dietary Guidelines for Indians",
+        year: "2024",
+      },
+    },
+  ],
+  foodHubSlug: "omega-3-rich-foods",
+  faqs: [
+    {
+      q: "Should I be worried about these results?",
+      a: "This pattern often relates to everyday factors, and ferritin in particular rises with ordinary inflammation [American Heart Association]. It is a starting point, not a diagnosis — your doctor works out the cause.",
+    },
+    {
+      q: "Why might ferritin be raised here?",
+      a: "Ferritin goes up with everyday inflammation as well as with iron stores, so a raised value on its own is not specific. Your doctor may repeat it with inflammation markers to make sense of it [American Heart Association].",
+    },
+    {
+      q: "Does this mean I have heart disease?",
+      a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, your overall risk and your history together before drawing any conclusion [American Heart Association].",
+    },
+    {
+      q: "What happens next?",
+      a: "Your doctor may want to repeat the lipid profile and ferritin with inflammation markers, and review weight, alcohol and diet, to understand what is behind the pattern [American Heart Association].",
+    },
+  ],
+  lastReviewed: "2026-09-14",
+},
 ];
 
 export function publishedPatternPages(): PatternPage[] {

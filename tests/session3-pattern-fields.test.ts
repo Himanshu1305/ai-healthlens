@@ -29,7 +29,7 @@ const hubSlugs = new Set(publishedFoodHubs().map((h) => h.slug));
 
 describe("Task 1 — comfort, common causes, food, lifestyle", () => {
   it("all 20 pattern pages have a comfortNote and ≥2 commonCauses", () => {
-    expect(PATTERN_PAGES.length).toBe(20);
+    expect(PATTERN_PAGES.length).toBe(30); // NIGHT5 Task 16 +10
     for (const p of PATTERN_PAGES) {
       expect(p.comfortNote.trim().length, p.slug).toBeGreaterThan(0);
       expect(p.commonCauses.length, p.slug).toBeGreaterThanOrEqual(2);
