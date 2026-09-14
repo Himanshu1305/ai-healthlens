@@ -15,6 +15,7 @@ import { ProTag } from "@/components/ProTag";
 import { FOUNDING_WINDOW_ENDS, isFoundingWindowOpen } from "@/lib/payments/plans";
 import { ParametersMegaMenu } from "@/components/ParametersMegaMenu";
 import { ParametersAccordion } from "@/components/ParametersAccordion";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import type { NavPanel } from "@/lib/nav-panels";
 
 const LEARN_LINKS = [
@@ -185,6 +186,8 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </div>
 
         <SiteSearch />
+        {/* NIGHT5 Task 3 — user-facing language switcher (localStorage rmr_lang_pref). */}
+        <LanguageSelector />
         <AuthNav />
         <Link
           href="/upload"
@@ -236,6 +239,17 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
             >
               <X className="size-5" aria-hidden />
             </button>
+          </div>
+
+          {/* NIGHT5 Task 3 — language switcher at the top of the mobile panel. In
+              its own container (stops the panel's close-on-click) so the dropdown
+              can open; choosing a language closes the panel via onChoose. */}
+          <div
+            className="border-b border-hairline px-4 py-3"
+            onClick={(e) => e.stopPropagation()}
+            data-testid="mobile-language-row"
+          >
+            <LanguageSelector onChoose={() => setMobileOpen(false)} />
           </div>
 
           <nav
