@@ -1433,6 +1433,305 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   lastReviewed: "2026-09-14",
 },
+
+  // ---- NIGHT5 Task 28 — 3 bridge pattern pages ----
+{
+  slug: "pcos-markers",
+  patternName: "a PCOS marker pattern",
+  params: [
+   {
+    label: "LH",
+    direction: "high",
+    paramSlug: "lh",
+   },
+   {
+    label: "FSH",
+    direction: "normal",
+    paramSlug: "fsh",
+   },
+   {
+    label: "Total Testosterone",
+    direction: "high",
+    paramSlug: "total-testosterone",
+   },
+  ],
+  primaryKeyword: "PCOS marker",
+  whyTogether:
+   "a doctor reads LH alongside FSH and testosterone together, because the balance between these hormones — an LH that sits higher than FSH with a raised androgen — is one recognised shape of result, not a single value on its own",
+  source: {
+   body: "American Society for Reproductive Medicine",
+   detail:
+    "American Society for Reproductive Medicine, evaluation of androgen excess and ovulatory dysfunction",
+   year: "2018",
+  },
+  nextTests:
+   "a pelvic ultrasound and a review of your cycle history",
+  nextTestsSource: {
+   body: "American Society for Reproductive Medicine",
+   detail:
+    "American Society for Reproductive Medicine, guidance on assessing ovulatory dysfunction",
+   year: "2018",
+  },
+  cannotDetermine:
+   "Blood markers alone cannot confirm PCOS. The Rotterdam criteria require at least two of three findings — irregular ovulation, elevated androgens, and polycystic ovaries on ultrasound. An elevated androgen together with an LH:FSH ratio is one criterion, not a complete picture, so this pattern describes the shape of the result and not its cause.",
+  relatedPanelSlug: "hormones",
+  relatedConditionSlug: "pcos",
+  comfortNote:
+   "Seeing hormone values flagged together can feel unsettling. This is a commonly seen pattern, and it has several possible explanations — PCOS is only one of them, and this result is a starting point for a conversation with your doctor, never a conclusion.",
+  commonCauses: [
+   {
+    cause:
+     "Normal variation between individuals and across the menstrual cycle, since these hormones shift naturally through the month",
+    source: {
+     body: "American Society for Reproductive Medicine",
+     detail:
+      "American Society for Reproductive Medicine, on cyclical variation in reproductive hormones",
+     year: "2018",
+    },
+   },
+   {
+    cause:
+     "Ordinary ovarian function that produces a higher LH relative to FSH without any underlying condition",
+    source: {
+     body: "Endocrine Society",
+     detail:
+      "Endocrine Society clinical practice guideline on androgen excess",
+     year: "2018",
+    },
+   },
+   {
+    cause:
+     "Adrenal sources of androgens, which can raise testosterone independently of the ovaries",
+    source: {
+     body: "Endocrine Society",
+     detail:
+      "Endocrine Society clinical practice guideline on evaluating androgen excess",
+     year: "2018",
+    },
+   },
+   {
+    cause:
+     "Thyroid or prolactin differences, which can affect the balance of these hormones and are checked separately",
+    source: {
+     body: "Endocrine Society",
+     detail:
+      "Endocrine Society guidance on the workup of menstrual and androgen concerns",
+     year: "2018",
+    },
+   },
+  ],
+  faqs: [
+   {
+    q: "Does this pattern mean I have PCOS?",
+    a: "No. Blood markers on their own cannot confirm PCOS — the Rotterdam criteria need at least two of three findings, including an ultrasound and a picture of your cycles [American Society for Reproductive Medicine]. This is one criterion, not a diagnosis, and your doctor puts it together with the rest.",
+   },
+   {
+    q: "Why are LH and FSH read together?",
+    a: "The balance between them matters more than either value alone — an LH that sits higher than FSH is one recognised shape of result, but it is only meaningful alongside your androgen level, cycle history and an ultrasound [American Society for Reproductive Medicine].",
+   },
+   {
+    q: "Could there be another explanation for a raised testosterone?",
+    a: "Yes. Androgens can come from the adrenal glands as well as the ovaries, and there is also normal variation between people, so a single raised value has several possible explanations that your doctor works through [Endocrine Society].",
+   },
+   {
+    q: "What happens next?",
+    a: "Your doctor may suggest a pelvic ultrasound and a review of your cycle history to understand what is behind the pattern [American Society for Reproductive Medicine]. These are steps to gather more information, not treatment.",
+   },
+   {
+    q: "Should I start any treatment based on this result?",
+    a: "No. This pattern is a starting point, not a diagnosis, so the sensible next step is understanding the cause with your doctor rather than acting on the numbers alone [Endocrine Society].",
+   },
+  ],
+  lastReviewed: "2026-09-14",
+ },
+ {
+  slug: "thyroid-antibody",
+  patternName: "a thyroid-antibody pattern",
+  params: [
+   {
+    label: "Anti-TPO Antibody",
+    direction: "high",
+    paramSlug: "anti-tpo-antibody",
+   },
+   {
+    label: "TSH",
+    direction: "normal",
+    paramSlug: "tsh",
+   },
+  ],
+  primaryKeyword: "thyroid antibody",
+  whyTogether:
+   "a doctor reads thyroid antibodies alongside the TSH, because the antibodies describe an immune process while the TSH shows how the thyroid is currently working — the two answer different questions and are read side by side",
+  source: {
+   body: "ATA",
+   detail:
+    "American Thyroid Association guidelines on thyroid antibodies and autoimmune thyroid disease",
+   year: "2016",
+  },
+  nextTests:
+   "periodic TSH monitoring over time",
+  nextTestsSource: {
+   body: "ATA",
+   detail:
+    "American Thyroid Association guidance on monitoring thyroid function",
+   year: "2016",
+  },
+  cannotDetermine:
+   "Antibodies present with a normal TSH cannot say whether or when thyroid function will change. That question can only be answered by monitoring over time, so this pattern describes the shape of the result and not what will happen next.",
+  relatedPanelSlug: "thyroid",
+  relatedConditionSlug: "thyroid-disorders",
+  comfortNote:
+   "Having thyroid antibodies does not mean your thyroid is currently malfunctioning. Many people with positive antibodies have normal thyroid function for years. Antibodies indicate an autoimmune process — the body producing antibodies against thyroid tissue — while a normal TSH shows the thyroid is working within its usual range for now. Over time, doctors watch the TSH to see whether that picture stays steady.",
+  commonCauses: [
+   {
+    cause:
+     "A common and often stable autoimmune tendency, since positive thyroid antibodies are frequently found in people whose thyroid keeps working normally",
+    source: {
+     body: "ATA",
+     detail:
+      "American Thyroid Association, on the prevalence of thyroid antibodies in the general population",
+     year: "2016",
+    },
+   },
+   {
+    cause:
+     "A family or personal history of autoimmune conditions, which is a recognised reason antibodies may be present",
+    source: {
+     body: "ATA",
+     detail:
+      "American Thyroid Association guidance on autoimmune thyroid disease",
+     year: "2016",
+    },
+   },
+   {
+    cause:
+     "An earlier immune response that has left antibodies detectable while thyroid function remains within its usual range",
+    source: {
+     body: "ATA",
+     detail:
+      "American Thyroid Association, on antibody positivity with normal thyroid function",
+     year: "2016",
+    },
+   },
+  ],
+  faqs: [
+   {
+    q: "Do thyroid antibodies mean my thyroid is not working?",
+    a: "No. Antibodies point to an autoimmune process, but many people with positive antibodies keep normal thyroid function for years, which is why a normal TSH alongside them is reassuring [ATA].",
+   },
+   {
+    q: "What is the difference between the antibodies and the TSH?",
+    a: "They answer different questions: the antibodies describe an immune process, while the TSH shows how the thyroid is currently working [ATA]. That is why a doctor reads them together rather than either one alone.",
+   },
+   {
+    q: "Will my thyroid definitely change over time?",
+    a: "Not necessarily. Antibodies present with a normal TSH cannot say whether or when function will change — only monitoring over time can show that, so this is watched rather than predicted [ATA].",
+   },
+   {
+    q: "What do doctors do about this pattern?",
+    a: "They typically keep an eye on it with periodic TSH monitoring, so any change is noticed early [ATA]. This is observation to gather information, not treatment.",
+   },
+   {
+    q: "Should I be worried about these results?",
+    a: "This is a commonly seen pattern, and positive antibodies with a normal TSH often stay stable for a long time [ATA]. It is a reason to monitor, not a diagnosis, and your doctor guides what fits you.",
+   },
+  ],
+  lastReviewed: "2026-09-14",
+ },
+ {
+  slug: "anaemia-subtypes",
+  patternName: "an anaemia-subtype pattern",
+  params: [
+   {
+    label: "Hemoglobin",
+    direction: "low",
+    paramSlug: "hemoglobin",
+   },
+   {
+    label: "MCV",
+    direction: "low",
+    paramSlug: "mcv",
+   },
+  ],
+  primaryKeyword: "anaemia subtype MCV",
+  whyTogether:
+   "a doctor reads the haemoglobin together with the MCV, because the red-cell size sorts a low haemoglobin into subtypes — small cells, normal-sized cells, or large cells — and that sorting points to which investigations come next",
+  source: {
+   body: "British Society for Haematology",
+   detail:
+    "British Society for Haematology guidelines on the investigation of anaemia",
+   year: "2021",
+  },
+  nextTests:
+   "iron studies, and vitamin B12 and folate levels",
+  nextTestsSource: {
+   body: "British Society for Haematology",
+   detail:
+    "British Society for Haematology guidance on investigating the cause of anaemia",
+   year: "2021",
+  },
+  cannotDetermine:
+   "MCV sorts anaemia by red-cell size but not by its cause. Confirming why the cells are the size they are needs iron studies, vitamin B12 and folate, and your history, so this pattern describes the shape of the result and not its cause.",
+  relatedPanelSlug: "cbc",
+  relatedConditionSlug: "anaemia",
+  comfortNote:
+   "Seeing a low haemoglobin with a red-cell size flagged can feel worrying. The MCV is helpful because it groups a low haemoglobin into subtypes — microcytic with small cells (low MCV, often related to iron), normocytic with normal-sized cells, and macrocytic with large cells (high MCV, often related to vitamin B12 or folate). Each subtype simply points to a different next investigative step, and this is a very commonly seen pattern with straightforward things to check.",
+  commonCauses: [
+   {
+    cause:
+     "Lower iron availability, the most common reason for small cells (a low MCV) with a low haemoglobin",
+    source: {
+     body: "British Society for Haematology",
+     detail:
+      "British Society for Haematology guidelines on iron deficiency and microcytic anaemia",
+     year: "2021",
+    },
+   },
+   {
+    cause:
+     "Increased iron needs during pregnancy or growth, which can shift red cells towards the small end",
+    source: {
+     body: "WHO",
+     detail:
+      "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
+     year: "2011",
+    },
+   },
+   {
+    cause:
+     "Lower vitamin B12 or folate, a common reason for large cells (a high MCV) that is checked with the same next tests",
+    source: {
+     body: "British Society for Haematology",
+     detail:
+      "British Society for Haematology guidelines on the investigation of macrocytosis",
+     year: "2021",
+    },
+   },
+  ],
+  faqs: [
+   {
+    q: "What does the MCV tell my doctor?",
+    a: "It sorts a low haemoglobin by red-cell size into subtypes — microcytic (small cells), normocytic (normal-sized), and macrocytic (large cells) — which points to the next investigations, but it does not by itself give the cause [British Society for Haematology].",
+   },
+   {
+    q: "Does a low MCV mean I am iron deficient?",
+    a: "Not on its own. Small cells with a low haemoglobin are often related to iron, but that has to be confirmed with iron studies rather than assumed from the size alone [British Society for Haematology].",
+   },
+   {
+    q: "What about the other MCV bands?",
+    a: "Normal-sized cells (a normal MCV) and large cells (a high MCV) each suggest different next steps; large cells are often related to vitamin B12 or folate, which is why those are checked [British Society for Haematology].",
+   },
+   {
+    q: "What tests come next?",
+    a: "Your doctor may check iron studies along with vitamin B12 and folate, and review your history, to understand what is behind the pattern [British Society for Haematology]. These are steps to find the cause, not treatment.",
+   },
+   {
+    q: "Should I be worried about these results?",
+    a: "This is one of the most commonly seen patterns in blood reports, and it usually has ordinary, checkable causes [WHO]. It is a starting point for finding the cause, not a diagnosis.",
+   },
+  ],
+  lastReviewed: "2026-09-14",
+ },
 ];
 
 export function publishedPatternPages(): PatternPage[] {

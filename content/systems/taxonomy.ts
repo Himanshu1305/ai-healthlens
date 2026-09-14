@@ -201,6 +201,9 @@ export const PATTERN_SYSTEMS: Record<string, ParameterSystems> = {
   "high-alp-high-ggt-normal-transaminases": { primarySystem: "liver", secondarySystems: ["bone-calcium"] },
   "low-vitamin-d-low-calcium-high-alp": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
   "high-ferritin-high-triglycerides-high-ldl": { primarySystem: "heart-cholesterol", secondarySystems: ["blood-haemoglobin"] },
+  "pcos-markers": { primarySystem: "hormones", secondarySystems: ["blood-sugar"] },
+  "thyroid-antibody": { primarySystem: "thyroid", secondarySystems: ["inflammation-immunity"] },
+  "anaemia-subtypes": { primarySystem: "blood-haemoglobin", secondarySystems: ["vitamins-minerals"] },
 };
 
 /** Condition slug → systems (for hub cross-links). */

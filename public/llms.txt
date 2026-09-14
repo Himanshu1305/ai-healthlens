@@ -91,6 +91,9 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - A cholestatic pattern — what it means when your Alkaline Phosphatase (ALP) is high and your GGT is high and your ALT (SGPT) is normal and your AST (SGOT) is normal: https://aihealthlens.usdvisionai.workers.dev/patterns/high-alp-high-ggt-normal-transaminases
 - A disordered-bone-metabolism pattern — what it means when your Vitamin D (25-OH) is low and your Calcium is low and your Alkaline Phosphatase (ALP) is high: https://aihealthlens.usdvisionai.workers.dev/patterns/low-vitamin-d-low-calcium-high-alp
 - A raised-ferritin-with-lipids pattern — what it means when your Ferritin is high and your Triglycerides is high and your LDL Cholesterol is high: https://aihealthlens.usdvisionai.workers.dev/patterns/high-ferritin-high-triglycerides-high-ldl
+- A PCOS marker pattern — what it means when your LH is high and your FSH is normal and your Total Testosterone is high: https://aihealthlens.usdvisionai.workers.dev/patterns/pcos-markers
+- A thyroid-antibody pattern — what it means when your Anti-TPO Antibody is high and your TSH is normal: https://aihealthlens.usdvisionai.workers.dev/patterns/thyroid-antibody
+- An anaemia-subtype pattern — what it means when your Hemoglobin is low and your MCV is low: https://aihealthlens.usdvisionai.workers.dev/patterns/anaemia-subtypes
 
 ## Tests by body system
 - All body systems: https://aihealthlens.usdvisionai.workers.dev/systems
