@@ -779,6 +779,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "vitamin-d-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This is a very commonly seen pattern and it usually has ordinary reasons such as limited sunlight or lower dietary intake [Endocrine Society]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -848,6 +849,7 @@ export const PATTERN_PAGES: PatternPage[] = [
     },
   ],
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This is a commonly seen pattern and it often relates to everyday factors such as activity and weight [ADA]. It is a starting point, not a diagnosis — your doctor works out what it means for you.",
@@ -920,6 +922,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "omega-3-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This is a commonly seen pattern and it often relates to everyday factors such as weight and diet [AASLD]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -990,6 +993,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "fibre-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This is a commonly seen pairing and it often relates to everyday factors such as weight and diet [EULAR]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -1059,6 +1063,7 @@ export const PATTERN_PAGES: PatternPage[] = [
     },
   ],
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "These values often shift with everyday causes such as a recent viral illness [BSH]. It is a starting point, not a diagnosis — your doctor works out what it means for you.",
@@ -1130,6 +1135,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "omega-3-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "Some of these values shift with everyday factors such as diet or alcohol [AASLD]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -1200,6 +1206,7 @@ export const PATTERN_PAGES: PatternPage[] = [
     },
   ],
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "These are broad, non-specific markers that move with many ordinary causes such as a recent illness [NACB]. It is a starting point, not a diagnosis — your doctor works out what it means for you.",
@@ -1272,6 +1279,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "omega-3-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This pattern has several everyday explanations such as medicines or alcohol [AASLD]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -1343,6 +1351,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "vitamin-d-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This pattern frequently has straightforward reasons such as limited sunlight or lower dietary intake [Endocrine Society]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -1414,6 +1423,7 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   foodHubSlug: "omega-3-rich-foods",
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
     {
       q: "Should I be worried about these results?",
       a: "This pattern often relates to everyday factors, and ferritin in particular rises with ordinary inflammation [American Heart Association]. It is a starting point, not a diagnosis — your doctor works out the cause.",
@@ -1521,6 +1531,7 @@ export const PATTERN_PAGES: PatternPage[] = [
    },
   ],
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
    {
     q: "Does this pattern mean I have PCOS?",
     a: "No. Blood markers on their own cannot confirm PCOS — the Rotterdam criteria need at least two of three findings, including an ultrasound and a picture of your cycles [American Society for Reproductive Medicine]. This is one criterion, not a diagnosis, and your doctor puts it together with the rest.",
@@ -1615,6 +1626,7 @@ export const PATTERN_PAGES: PatternPage[] = [
    },
   ],
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
    {
     q: "Do thyroid antibodies mean my thyroid is not working?",
     a: "No. Antibodies point to an autoimmune process, but many people with positive antibodies keep normal thyroid function for years, which is why a normal TSH alongside them is reassuring [ATA].",
@@ -1709,6 +1721,7 @@ export const PATTERN_PAGES: PatternPage[] = [
    },
   ],
   faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis — your doctor works out the cause." },
    {
     q: "What does the MCV tell my doctor?",
     a: "It sorts a low haemoglobin by red-cell size into subtypes — microcytic (small cells), normocytic (normal-sized), and macrocytic (large cells) — which points to the next investigations, but it does not by itself give the cause [British Society for Haematology].",

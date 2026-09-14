@@ -67,7 +67,7 @@ export function ShareWithDoctorButton({ reportId }: { reportId: string }) {
   }
 
   return (
-    <div>
+    <div className="space-y-2">
       <button
         type="button"
         onClick={generate}
@@ -79,7 +79,7 @@ export function ShareWithDoctorButton({ reportId }: { reportId: string }) {
         {state === "loading" ? "Creating link…" : "Share with doctor"}
       </button>
       {state === "error" && (
-        <p data-testid="share-link-error" className="mt-2 text-sm text-status-warn">
+        <p data-testid="share-link-error" className="text-sm text-status-warn">
           We couldn&apos;t create a share link just now. Please try again.
         </p>
       )}

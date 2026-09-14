@@ -40,36 +40,36 @@ export function LangPatternView({
   testPrefix: string;
 }) {
   return (
-    <div lang={lang} className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div lang={lang} className="mx-auto max-w-3xl space-y-6 px-4 py-10 sm:px-6 sm:py-14">
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href={indexHref} className="hover:text-ink">{labels.breadcrumb}</Link>
       </nav>
 
-      <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid={`${testPrefix}-h1`}>
+      <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid={`${testPrefix}-h1`}>
         {pattern.h1}
       </h1>
 
-      <p data-testid={`${testPrefix}-comfort`} className="mt-4 rounded-xl border border-brand/20 bg-brand/5 p-4 text-lg leading-relaxed text-ink sm:p-5">
+      <p data-testid={`${testPrefix}-comfort`} className="rounded-xl border border-brand/20 bg-brand/5 p-4 text-lg leading-relaxed text-ink sm:p-5">
         {pattern.comfortNote}
       </p>
 
-      <section className="mt-8">
+      <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.whyTogether}</h2>
-        <p className="mt-2 leading-relaxed text-muted">{pattern.whyTogether} [{en.source.body}].</p>
+        <p className="leading-relaxed text-muted">{pattern.whyTogether} [{en.source.body}].</p>
       </section>
 
-      <section className="mt-8" data-testid={`${testPrefix}-common-causes`}>
+      <section className="space-y-2" data-testid={`${testPrefix}-common-causes`}>
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.commonCauses}</h2>
-        <ul className="mt-3 space-y-2 text-muted">
+        <ul className="space-y-2 text-muted">
           {pattern.commonCauses.map((c, i) => (
             <li key={i}>{c.cause} [{c.sourceBody}]</li>
           ))}
         </ul>
       </section>
 
-      <section className="mt-8">
+      <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.whatDoctorsLookAt}</h2>
-        <ul className="mt-3 space-y-2">
+        <ul className="space-y-2">
           {en.params.map((x) => (
             <li key={x.paramSlug}>
               <Link href={paramHref(x.paramSlug)} data-testid={`${testPrefix}-param-link`} className="font-medium text-brand underline underline-offset-4">
@@ -80,31 +80,31 @@ export function LangPatternView({
         </ul>
       </section>
 
-      <section className="mt-8" data-testid={`${testPrefix}-cannot-determine`}>
+      <section className="space-y-2" data-testid={`${testPrefix}-cannot-determine`}>
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.cannotDetermine}</h2>
-        <p className="mt-2 leading-relaxed text-muted">{pattern.cannotDetermine}</p>
+        <p className="leading-relaxed text-muted">{pattern.cannotDetermine}</p>
       </section>
 
-      <div className="mt-8">
+      <div>
         <Disclosure title={labels.faq} testId={`${testPrefix}-faq`}>
           <dl className="space-y-4 pt-2">
             {pattern.faqs.map((f) => (
-              <div key={f.q}>
+              <div key={f.q} className="space-y-1">
                 <dt className="font-serif text-base font-semibold text-ink">{f.q}</dt>
-                <dd className="mt-1 leading-relaxed text-muted">{f.a}</dd>
+                <dd className="leading-relaxed text-muted">{f.a}</dd>
               </div>
             ))}
           </dl>
         </Disclosure>
       </div>
 
-      <p className="mt-8 text-sm">
+      <p className="text-sm">
         <Link href={`/patterns/${pattern.slug}`} data-testid={`${testPrefix}-english-link`} className="text-brand hover:underline">
           {labels.englishLink}
         </Link>
       </p>
 
-      <div className="mt-10">
+      <div>
         <MedicalDisclaimer />
       </div>
     </div>

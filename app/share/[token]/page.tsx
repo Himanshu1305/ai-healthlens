@@ -124,7 +124,7 @@ export default async function SharedReportPage({
 
   return (
     <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6" data-testid="shared-report">
-      <p className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 text-xs text-muted" data-testid="share-badge">
+      <p className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 text-xs text-muted" data-testid="share-readonly">
         <Check className="size-3.5 text-status-good" aria-hidden /> Shared summary — read-only
       </p>
       <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">A blood test summary to discuss</h1>
