@@ -87,15 +87,15 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Heart & cholesterol (20 tests): https://aihealthlens.usdvisionai.workers.dev/systems/heart-cholesterol
 - Blood sugar (11 tests): https://aihealthlens.usdvisionai.workers.dev/systems/blood-sugar
 - Liver (14 tests): https://aihealthlens.usdvisionai.workers.dev/systems/liver
-- Kidney (27 tests): https://aihealthlens.usdvisionai.workers.dev/systems/kidney
+- Kidney (26 tests): https://aihealthlens.usdvisionai.workers.dev/systems/kidney
 - Thyroid (8 tests): https://aihealthlens.usdvisionai.workers.dev/systems/thyroid
 - Blood & haemoglobin (33 tests): https://aihealthlens.usdvisionai.workers.dev/systems/blood-haemoglobin
 - Vitamins & minerals (14 tests): https://aihealthlens.usdvisionai.workers.dev/systems/vitamins-minerals
 - Bone & calcium (3 tests): https://aihealthlens.usdvisionai.workers.dev/systems/bone-calcium
 - Pancreas & insulin (2 tests): https://aihealthlens.usdvisionai.workers.dev/systems/pancreas
-- Inflammation & immunity (5 tests): https://aihealthlens.usdvisionai.workers.dev/systems/inflammation-immunity
+- Inflammation & immunity (11 tests): https://aihealthlens.usdvisionai.workers.dev/systems/inflammation-immunity
 - Hormones (19 tests): https://aihealthlens.usdvisionai.workers.dev/systems/hormones
-- Tumour markers (13 tests): https://aihealthlens.usdvisionai.workers.dev/systems/cancer-markers
+- Tumour markers (16 tests): https://aihealthlens.usdvisionai.workers.dev/systems/cancer-markers
 - Infection (3 tests): https://aihealthlens.usdvisionai.workers.dev/systems/infection
 
 ## Tests by condition
@@ -114,7 +114,7 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Spanish (Español): 44 parameters — https://aihealthlens.usdvisionai.workers.dev/es/parameters
 - All languages: https://aihealthlens.usdvisionai.workers.dev/languages
 
-## All parameters (172 pages), by panel
+## All parameters (180 pages), by panel
 ### Complete Blood Count (CBC)
 - Hemoglobin: https://aihealthlens.usdvisionai.workers.dev/parameters/hemoglobin
 - RBC: https://aihealthlens.usdvisionai.workers.dev/parameters/rbc
@@ -248,6 +248,11 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Procalcitonin: https://aihealthlens.usdvisionai.workers.dev/parameters/procalcitonin
 - Rheumatoid Factor: https://aihealthlens.usdvisionai.workers.dev/parameters/rheumatoid-factor
 - ANA: https://aihealthlens.usdvisionai.workers.dev/parameters/ana
+- IgG (Immunoglobulin G): https://aihealthlens.usdvisionai.workers.dev/parameters/igg-immunoglobulin-g
+- IgA (Immunoglobulin A): https://aihealthlens.usdvisionai.workers.dev/parameters/iga-immunoglobulin-a
+- IgM (Immunoglobulin M): https://aihealthlens.usdvisionai.workers.dev/parameters/igm-immunoglobulin-m
+- Serum Protein Electrophoresis (SPEP): https://aihealthlens.usdvisionai.workers.dev/parameters/serum-protein-electrophoresis-spep
+- Free Light Chains (Kappa/Lambda): https://aihealthlens.usdvisionai.workers.dev/parameters/free-light-chains-kappa-lambda
 ### Urine (Urinalysis)
 - Urine pH: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-ph
 - Urine Specific Gravity: https://aihealthlens.usdvisionai.workers.dev/parameters/urine-specific-gravity
@@ -299,6 +304,9 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - Thyroglobulin: https://aihealthlens.usdvisionai.workers.dev/parameters/thyroglobulin
 - Calcitonin: https://aihealthlens.usdvisionai.workers.dev/parameters/calcitonin
 - CA 72-4: https://aihealthlens.usdvisionai.workers.dev/parameters/ca-72-4
+- CYFRA 21-1: https://aihealthlens.usdvisionai.workers.dev/parameters/cyfra-21-1
+- NSE (Neuron-Specific Enolase): https://aihealthlens.usdvisionai.workers.dev/parameters/nse-neuron-specific-enolase
+- Chromogranin A: https://aihealthlens.usdvisionai.workers.dev/parameters/chromogranin-a
 ### Coagulation Panel
 - PT (Prothrombin Time): https://aihealthlens.usdvisionai.workers.dev/parameters/pt-prothrombin-time
 - INR: https://aihealthlens.usdvisionai.workers.dev/parameters/inr

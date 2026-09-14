@@ -95,6 +95,9 @@ const PRIMARY_OVERRIDE: Record<string, SystemSlug> = {
   // NIGHT23 Task 9 — ESR is primarily an inflammation marker (cbc panel default
   // would put it under blood-haemoglobin); it cross-lists back to blood.
   ESR: "inflammation-immunity",
+  // NIGHT5 Task 11 — Beta-2 Microglobulin reads as an inflammation/immunity +
+  // prognostic marker (its kidney panel default hides that); cross-listed below.
+  "Beta-2 Microglobulin": "inflammation-immunity",
 };
 
 /** Canonical → secondary systems (cross-listing). Never includes the primary. */
@@ -143,6 +146,13 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   "C-Peptide": ["blood-sugar"],
   "HOMA-IR": ["pancreas"],
   "Estimated Average Glucose": ["blood-sugar"],
+  // NIGHT5 Group C — oncology batch 2 (all reviewPending / noindex).
+  "IgG (Immunoglobulin G)": ["infection"],
+  "IgA (Immunoglobulin A)": ["infection"],
+  "IgM (Immunoglobulin M)": ["infection"],
+  "Serum Protein Electrophoresis (SPEP)": ["cancer-markers"],
+  "Free Light Chains (Kappa/Lambda)": ["cancer-markers", "kidney"],
+  "Beta-2 Microglobulin": ["cancer-markers", "kidney"],
 };
 
 export interface ParameterSystems {

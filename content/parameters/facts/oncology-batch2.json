@@ -1,0 +1,977 @@
+[
+ {
+  "canonical": "IgG (Immunoglobulin G)",
+  "reviewPending": true,
+  "publishEnv": "production",
+  "panel": "inflammation",
+  "unit": "g/L",
+  "sampleType": "blood",
+  "aka": [
+   "Immunoglobulin G",
+   "IgG antibody",
+   "Serum IgG"
+  ],
+  "layTerm": "IgG antibody level",
+  "inPlainWords": "This measures the main antibody your body keeps in the blood for long-term protection against germs it has met before.",
+  "answerLede": "IgG shifts up and down for many everyday reasons, and one reading rarely means anything worrying. It is read beside your history and the other antibody levels, and its trend matters most.",
+  "whatItIs": "IgG, or immunoglobulin G, is the most plentiful antibody class in the blood. It carries lasting immunity built up from past infections and vaccinations, and it is the antibody that crosses the placenta to protect a newborn.",
+  "whyTested": "You may have this checked to look into repeated infections, a suspected immune problem, or a raised total protein. It is read as one piece of a wider picture alongside your symptoms and other results.",
+  "purpose": "Clinicians order this measure chiefly to weigh how well the immune system builds lasting antibodies [IMWG, 2014]. It also helps sort out a protein abnormality flagged on other bloodwork. A rise here can be spread across many clones or concentrated in a single one. Telling those apart needs further steps.",
+  "cannotTellYou": "A single elevated immunoglobulin cannot identify which condition is causing it without further investigation, including protein electrophoresis and the full clinical context. A normal IgG also does not rule out an immune problem on its own [British Society for Haematology, 2014].",
+  "benignCauses": [
+   {
+    "cause": "Long-standing (chronic) infection, where the body keeps making antibodies over months or years",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin G (IgG) — physiology and interpretation of raised levels in chronic infection",
+     "document": "StatPearls: Immunoglobulin G",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Autoimmune conditions, such as rheumatoid arthritis or lupus, which drive broad antibody production",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin G (IgG) — polyclonal elevation in autoimmune disease",
+     "document": "StatPearls: Immunoglobulin G",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Liver disease, such as chronic hepatitis or cirrhosis, which commonly raises gammaglobulins",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin G (IgG) — chronic liver disease and polyclonal gammopathy",
+     "document": "StatPearls: Immunoglobulin G",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Ongoing (chronic) inflammation of any cause, which lifts several antibody classes together",
+    "source": {
+     "body": "British Society for Haematology",
+     "detail": "British Society for Haematology guidelines on the investigation of a polyclonal rise in immunoglobulins",
+     "document": "BSH Guidelines: Investigation of Newly Detected M-Proteins and Immunoglobulin Abnormalities",
+     "year": "2014"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "A single-clone (monoclonal) rise, which is followed in the monitoring of conditions such as myeloma or lymphoma — considered only after benign causes and in full clinical context",
+    "source": {
+     "body": "IMWG",
+     "detail": "International Myeloma Working Group criteria distinguishing polyclonal from monoclonal immunoglobulin elevation",
+     "document": "International Myeloma Working Group Updated Criteria for the Diagnosis of Multiple Myeloma",
+     "year": "2014"
+    }
+   }
+  ],
+  "trendNote": "One IgG value tells you little by itself. Doctors watch how it moves across several tests. They always read it beside the other antibody classes and your clinical picture [British Society for Haematology, 2014].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "A widely used adult reference is roughly 7.0–16.0 g/L, but the figure varies by laboratory and assay — always use the range printed on your own report [StatPearls, 2023]",
+  "highMeans": "A higher-than-usual IgG most often reflects a benign cause such as a long-standing infection, autoimmune disease or liver disease. Your doctor weighs these first and looks at whether the rise is spread across many clones or a single one.",
+  "lowMeans": "A lower-than-usual IgG can reflect reduced antibody production and is read alongside your infection history and the other immunoglobulin classes. It is context for your doctor, not a diagnosis.",
+  "factors": [
+   "Long-standing infection",
+   "Autoimmune conditions",
+   "Chronic liver disease",
+   "Ongoing inflammation",
+   "The laboratory method and assay — results vary between labs"
+  ],
+  "relatedParameterCanonicals": [
+   "IgA (Immunoglobulin A)",
+   "IgM (Immunoglobulin M)",
+   "Serum Protein Electrophoresis (SPEP)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Does a high IgG mean I have an infection right now?",
+    "a": "Not necessarily. IgG reflects longer-term antibody stores rather than a brand-new infection, and many benign conditions raise it. Your doctor reads it alongside your symptoms and other tests."
+   },
+   {
+    "q": "What is the difference between IgG, IgA and IgM?",
+    "a": "They are different antibody classes with different jobs — IgG for lasting immunity, IgA at mucosal surfaces, IgM as the first responder. Doctors usually look at all three together."
+   },
+   {
+    "q": "Should I worry if my IgG is slightly outside the range?",
+    "a": "A small difference from the printed range is common and often harmless. What matters is the trend over time and the full clinical picture, which your doctor will weigh."
+   }
+  ],
+  "primarySource": {
+   "body": "StatPearls",
+   "detail": "StatPearls: Immunoglobulin G (IgG) — physiology and interpretation of raised levels in chronic infection",
+   "year": "2023"
+  },
+  "extraSources": [],
+  "primaryKeyword": "IgG"
+ },
+ {
+  "canonical": "IgA (Immunoglobulin A)",
+  "reviewPending": true,
+  "publishEnv": "production",
+  "panel": "inflammation",
+  "unit": "g/L",
+  "sampleType": "blood",
+  "aka": [
+   "Immunoglobulin A",
+   "IgA antibody",
+   "Serum IgA"
+  ],
+  "layTerm": "IgA antibody level",
+  "inPlainWords": "This measures the main antibody that guards moist surfaces like the gut and airways.",
+  "answerLede": "IgA moves with many ordinary conditions, and a single reading seldom means anything alarming. It is read beside your history and the other antibody levels, with the trend mattering most.",
+  "whatItIs": "IgA, or immunoglobulin A, is the antibody class that dominates at mucosal surfaces — the lining of the gut, the respiratory tract and other secretions. A smaller amount also circulates in the blood, which is what this test measures.",
+  "whyTested": "You may have this checked to look into repeated gut or chest infections, a suspected immune problem, or an abnormal total protein. It is read as one part of a broader assessment with your symptoms and other results.",
+  "purpose": "Clinicians request this reading mainly to gauge mucosal antibody defence and to help interpret a protein abnormality seen on other tests [IMWG, 2014]. Because a rise can be broad across many clones or narrow to one, distinguishing the two calls for further work.",
+  "cannotTellYou": "A single elevated immunoglobulin cannot identify which condition is causing it without further investigation, including protein electrophoresis and the full clinical context. A normal or low IgA is also common and does not, on its own, confirm a problem [British Society for Haematology, 2014].",
+  "benignCauses": [
+   {
+    "cause": "Long-standing (chronic) infection, especially of the gut or airways where IgA is most active",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin A (IgA) — physiology and raised levels in chronic mucosal infection",
+     "document": "StatPearls: Immunoglobulin A Deficiency and IgA physiology",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Autoimmune conditions, which can broadly raise antibody production",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin A (IgA) — polyclonal elevation in autoimmune disease",
+     "document": "StatPearls: Immunoglobulin A Deficiency and IgA physiology",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Liver disease, such as alcohol-related liver disease or cirrhosis, which classically lifts IgA",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin A (IgA) — elevation in chronic liver disease",
+     "document": "StatPearls: Immunoglobulin A Deficiency and IgA physiology",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Ongoing (chronic) inflammation of any cause, which raises several antibody classes together",
+    "source": {
+     "body": "British Society for Haematology",
+     "detail": "British Society for Haematology guidelines on the investigation of a polyclonal rise in immunoglobulins",
+     "document": "BSH Guidelines: Investigation of Newly Detected M-Proteins and Immunoglobulin Abnormalities",
+     "year": "2014"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "A single-clone (monoclonal) IgA rise, which is followed in the monitoring of conditions such as myeloma or lymphoma — considered only after benign causes and in full clinical context",
+    "source": {
+     "body": "IMWG",
+     "detail": "International Myeloma Working Group criteria for monoclonal immunoglobulin monitoring including IgA paraproteins",
+     "document": "International Myeloma Working Group Updated Criteria for the Diagnosis of Multiple Myeloma",
+     "year": "2014"
+    }
+   }
+  ],
+  "trendNote": "A lone IgA reading means little. Doctors track how it changes across tests and read it beside the other antibody classes and your clinical picture [British Society for Haematology, 2014].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "A widely used adult reference is roughly 0.7–4.0 g/L, but the figure varies by laboratory and assay — always use the range printed on your own report [StatPearls, 2023]",
+  "highMeans": "A higher-than-usual IgA most often reflects a benign cause such as chronic infection, autoimmune disease or liver disease. Your doctor weighs these first and considers whether the rise is polyclonal or from a single clone.",
+  "lowMeans": "A low IgA is fairly common and is sometimes an isolated finding of no consequence. It is still read alongside your infection history and the other antibody classes. It is context for your doctor, not a diagnosis.",
+  "factors": [
+   "Long-standing gut or chest infection",
+   "Autoimmune conditions",
+   "Chronic liver disease",
+   "Ongoing inflammation",
+   "The laboratory method and assay — results vary between labs"
+  ],
+  "relatedParameterCanonicals": [
+   "IgG (Immunoglobulin G)",
+   "IgM (Immunoglobulin M)",
+   "Serum Protein Electrophoresis (SPEP)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Why is IgA linked to the gut and airways?",
+    "a": "IgA is the main antibody at mucosal surfaces — the linings of the gut, nose and lungs — where it helps stop germs entering. The blood level this test reports is only part of the picture."
+   },
+   {
+    "q": "Is a low IgA something to worry about?",
+    "a": "A low IgA is quite common and is often harmless, though sometimes it links to more frequent infections. Your doctor reads it with your history and the other antibody classes."
+   },
+   {
+    "q": "Can liver problems affect IgA?",
+    "a": "Yes, long-standing liver disease is a well-recognised benign reason for a raised IgA. It is one of several everyday causes a doctor considers before anything more."
+   }
+  ],
+  "primarySource": {
+   "body": "StatPearls",
+   "detail": "StatPearls: Immunoglobulin A (IgA) — physiology and raised levels in chronic mucosal infection",
+   "year": "2023"
+  },
+  "extraSources": [],
+  "primaryKeyword": "IgA"
+ },
+ {
+  "canonical": "IgM (Immunoglobulin M)",
+  "reviewPending": true,
+  "publishEnv": "production",
+  "panel": "inflammation",
+  "unit": "g/L",
+  "sampleType": "blood",
+  "aka": [
+   "Immunoglobulin M",
+   "IgM antibody",
+   "Serum IgM"
+  ],
+  "layTerm": "IgM antibody level",
+  "inPlainWords": "This measures the antibody your body makes first, in the early days of meeting a new germ.",
+  "answerLede": "IgM often rises simply because the body has recently met an infection, and one reading rarely means anything worrying. It is read beside your history and the other antibody levels, with the trend mattering most.",
+  "whatItIs": "IgM, or immunoglobulin M, is the first antibody class the body produces when it encounters something new. It appears early in an infection and usually fades as longer-lasting IgG takes over.",
+  "whyTested": "You may have this checked to look into a recent or current infection, a suspected immune problem, or an abnormal total protein. It is read as one strand of a wider assessment with your symptoms and other results.",
+  "purpose": "Clinicians order this measure largely to catch an early or recent immune response [IMWG, 2014]. It also helps make sense of a protein abnormality found elsewhere on bloodwork. A rise can be spread across many clones or focused in a single one. Separating those needs further steps.",
+  "cannotTellYou": "A single elevated immunoglobulin cannot identify which condition is causing it without further investigation, including protein electrophoresis and the full clinical context. A raised IgM often just reflects a recent infection, and one reading cannot tell benign from significant on its own [British Society for Haematology, 2014].",
+  "benignCauses": [
+   {
+    "cause": "A recent or current viral infection, the commonest reason for a temporarily raised IgM",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin M (IgM) — early-response antibody and acute viral infection",
+     "document": "StatPearls: Immunoglobulin M",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Long-standing (chronic) infection, which can keep IgM elevated",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin M (IgM) — elevation in chronic infection",
+     "document": "StatPearls: Immunoglobulin M",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Autoimmune conditions, such as primary biliary cholangitis, which characteristically raise IgM",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Immunoglobulin M (IgM) — autoimmune disease and primary biliary cholangitis",
+     "document": "StatPearls: Immunoglobulin M",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Liver disease and other causes of ongoing (chronic) inflammation, which lift antibody levels broadly",
+    "source": {
+     "body": "British Society for Haematology",
+     "detail": "British Society for Haematology guidelines on the investigation of a polyclonal rise in immunoglobulins",
+     "document": "BSH Guidelines: Investigation of Newly Detected M-Proteins and Immunoglobulin Abnormalities",
+     "year": "2014"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "A single-clone (monoclonal) IgM rise, which — after benign and acute-viral causes are considered — can be seen in Waldenstrom macroglobulinaemia and is followed only in full clinical context",
+    "source": {
+     "body": "British Journal of Haematology",
+     "detail": "British Journal of Haematology consensus on the diagnosis and management of Waldenstrom macroglobulinaemia and IgM paraproteins",
+     "document": "Guidelines on the Diagnosis and Management of Waldenstrom Macroglobulinaemia",
+     "year": "2014"
+    }
+   },
+   {
+    "cause": "A monoclonal IgM followed in the monitoring of lymphoma or related conditions, considered only after benign causes and in full clinical context",
+    "source": {
+     "body": "IMWG",
+     "detail": "International Myeloma Working Group context for monoclonal immunoglobulin monitoring including IgM clones",
+     "document": "International Myeloma Working Group Updated Criteria for the Diagnosis of Multiple Myeloma",
+     "year": "2014"
+    }
+   }
+  ],
+  "trendNote": "A single IgM value means little by itself. A recent infection commonly lifts it and it usually settles. Doctors watch the change across tests and read it beside your clinical picture [British Society for Haematology, 2014].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "A widely used adult reference is roughly 0.4–2.3 g/L, but the figure varies by laboratory and assay — always use the range printed on your own report [StatPearls, 2023]",
+  "highMeans": "A higher-than-usual IgM most often reflects a benign cause, above all a recent infection, or an autoimmune or liver condition. Your doctor weighs these first and considers whether the rise is polyclonal or from a single clone.",
+  "lowMeans": "A lower-than-usual IgM can reflect reduced early-response antibody output and is read alongside your infection history and the other immunoglobulin classes. It is context for your doctor, not a diagnosis.",
+  "factors": [
+   "A recent or current viral infection",
+   "Long-standing infection",
+   "Autoimmune conditions",
+   "Chronic liver disease and inflammation",
+   "The laboratory method and assay — results vary between labs"
+  ],
+  "relatedParameterCanonicals": [
+   "IgG (Immunoglobulin G)",
+   "IgA (Immunoglobulin A)",
+   "Serum Protein Electrophoresis (SPEP)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Why does IgM go up after an infection?",
+    "a": "IgM is the first antibody the body makes when it meets a new germ, so a recent infection commonly lifts it. The level usually settles as the body switches to longer-lasting IgG."
+   },
+   {
+    "q": "My IgM is raised — is that serious?",
+    "a": "Most often it is not. A recent infection is the commonest reason, with autoimmune and liver conditions next. Your doctor considers these benign causes first and reads the result in full context."
+   },
+   {
+    "q": "Do I need more tests if IgM is high?",
+    "a": "Sometimes a doctor will repeat the test or add others, such as protein electrophoresis, to see whether the rise is broad or from a single clone. This is routine follow-up, not a diagnosis."
+   }
+  ],
+  "primarySource": {
+   "body": "StatPearls",
+   "detail": "StatPearls: Immunoglobulin M (IgM) — early-response antibody and acute viral infection",
+   "year": "2023"
+  },
+  "extraSources": [],
+  "primaryKeyword": "IgM"
+ },
+ {
+  "canonical": "Serum Protein Electrophoresis (SPEP)",
+  "reviewPending": true,
+  "publishEnv": "production",
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "SPEP",
+   "Serum protein electrophoresis",
+   "Protein electrophoresis",
+   "SPE"
+  ],
+  "layTerm": "protein electrophoresis pattern",
+  "inPlainWords": "This spreads your blood proteins into bands so a doctor reads the overall pattern.",
+  "answerLede": "SPEP shows a pattern of protein bands, and most patterns reflect benign, everyday conditions. Any striking band is read alongside your history and other tests, never on its own.",
+  "whatItIs": "Serum protein electrophoresis separates the proteins in blood into bands — albumin, alpha-1, alpha-2, beta and gamma. It is the overall pattern across these bands, rather than any single band, that a doctor interprets.",
+  "whyTested": "You may have this done to look into a raised total protein, unexplained symptoms, or as part of investigating the immune and kidney systems. It is read as one element of a wider workup with your symptoms and other results.",
+  "purpose": "Laboratories run this separation chiefly to reveal the shape of the protein bands [IMWG, 2014]. It checks whether the gamma region is broadly raised or shows one sharp peak. That distinction is what guides whether anything further is needed. A spread-out rise differs from a single narrow spike.",
+  "cannotTellYou": "An M-spike seen on electrophoresis requires follow-up testing to determine its significance. This means serum free light chains, and a bone marrow biopsy in some cases. SPEP alone cannot do this. Nor can the pattern name a diagnosis without your clinical context [British Society for Haematology, 2014].",
+  "benignCauses": [
+   {
+    "cause": "Dehydration, which concentrates the blood and raises all the protein bands together",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Protein Electrophoresis — effect of dehydration on protein bands",
+     "document": "StatPearls: Protein Electrophoresis",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Chronic infection, which broadly raises the gamma (antibody) region",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Protein Electrophoresis — polyclonal gamma rise in chronic infection",
+     "document": "StatPearls: Protein Electrophoresis",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Liver disease, which alters several bands and can produce a broad gamma rise with beta-gamma bridging",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Protein Electrophoresis — cirrhosis, beta-gamma bridging and polyclonal gammopathy",
+     "document": "StatPearls: Protein Electrophoresis",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Pregnancy, which typically raises the alpha-2 band",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Protein Electrophoresis — physiological alpha-2 changes in pregnancy",
+     "document": "StatPearls: Protein Electrophoresis",
+     "year": "2023"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "A single narrow band (an M-protein or paraprotein, seen as an M-spike). Far and away the commonest reason for this is MGUS (Monoclonal Gammopathy of Undetermined Significance), a benign finding that is often picked up by chance and simply monitored — it is much more common than multiple myeloma",
+    "source": {
+     "body": "British Society for Haematology",
+     "detail": "British Society for Haematology guidelines noting MGUS as far more common than myeloma and the recommended monitoring of an incidental M-protein",
+     "document": "BSH Guidelines: Investigation of Newly Detected M-Proteins and Management of MGUS",
+     "year": "2014"
+    }
+   },
+   {
+    "cause": "Multiple myeloma or a related condition, which is considered only after MGUS and benign causes and only alongside further testing and full clinical context",
+    "source": {
+     "body": "IMWG",
+     "detail": "International Myeloma Working Group criteria for the diagnosis of multiple myeloma from an M-protein",
+     "document": "International Myeloma Working Group Updated Criteria for the Diagnosis of Multiple Myeloma",
+     "year": "2014"
+    }
+   }
+  ],
+  "trendNote": "A single electrophoresis result is a snapshot. When a small M-protein is found, doctors usually repeat the test over time to see whether it is stable. They always read it beside your other results [British Society for Haematology, 2014].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "There is no single numeric range — this is a qualitative pattern of bands, and each laboratory reports and interprets the bands its own way. Use your report's own commentary and your doctor's reading [British Society for Haematology, 2014]",
+  "highMeans": "A broad rise across the gamma band most often reflects a benign cause such as chronic infection, inflammation or liver disease. A single narrow band prompts routine follow-up testing; a doctor considers MGUS, which is common, well before anything rarer.",
+  "lowMeans": "A low albumin or a reduced gamma region can reflect nutrition, protein loss or reduced antibody production. It is read alongside your symptoms and other results as context for your doctor, not a diagnosis.",
+  "factors": [
+   "Dehydration",
+   "Chronic infection",
+   "Liver disease",
+   "Pregnancy",
+   "The laboratory method — pattern interpretation varies between labs"
+  ],
+  "relatedParameterCanonicals": [
+   "Free Light Chains (Kappa/Lambda)",
+   "Beta-2 Microglobulin",
+   "IgG (Immunoglobulin G)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "What is an M-spike?",
+    "a": "An M-spike is a single narrow band in the gamma region, showing one clone of antibody. It needs follow-up tests to understand, and the commonest reason behind it is a benign, monitored finding called MGUS."
+   },
+   {
+    "q": "Is an M-spike the same as cancer?",
+    "a": "No. Most M-spikes come from MGUS, a benign condition that is far more common than myeloma and is often found by chance. Your doctor arranges further tests to see what it means."
+   },
+   {
+    "q": "Why does the pattern matter more than one band?",
+    "a": "Electrophoresis is read as a whole — the shape and balance of all the bands together tell the story. A single band out of context can mislead, so doctors interpret the overall pattern."
+   }
+  ],
+  "primarySource": {
+   "body": "StatPearls",
+   "detail": "StatPearls: Serum Protein Electrophoresis — effect of dehydration on protein bands",
+   "year": "2023"
+  },
+  "extraSources": [],
+  "primaryKeyword": "SPEP"
+ },
+ {
+  "canonical": "Free Light Chains (Kappa/Lambda)",
+  "reviewPending": true,
+  "publishEnv": "production",
+  "panel": "inflammation",
+  "unit": "mg/L",
+  "sampleType": "blood",
+  "aka": [
+   "Serum free light chains",
+   "Free light chain assay",
+   "Kappa/lambda free light chains",
+   "sFLC"
+  ],
+  "layTerm": "free light chains and ratio",
+  "inPlainWords": "This measures two small antibody pieces, kappa and lambda, and how they balance against each other.",
+  "answerLede": "Kidney function shapes Free Light Chains strongly, so a rise often reflects reduced clearance rather than anything sinister. The kappa:lambda ratio matters more than either value alone. A single reading is read with your kidney results.",
+  "whatItIs": "Free light chains are small parts of antibodies that circulate unattached in the blood, in two types — kappa and lambda. This one page covers both values and, most importantly, the kappa-to-lambda ratio, which is more informative than either value on its own.",
+  "whyTested": "You may have this checked to help investigate a protein abnormality, unexplained symptoms, or to monitor a known condition. It is read as one component of a wider assessment alongside your kidney function and other results.",
+  "purpose": "This assay is used mainly to compare the two light-chain types against each other [IMWG, 2014]. Their balance is a sensitive pointer that a single value cannot give. The kidneys clear these small proteins. So the reading also has to be weighed against how well the kidneys work.",
+  "cannotTellYou": "Elevated free light chains need the ratio plus kidney-function context and serial monitoring — a single reading cannot be interpreted on its own. Reduced kidney clearance raises both types, so the numbers must always be read together with renal results [National Kidney Foundation, 2013].",
+  "benignCauses": [
+   {
+    "cause": "Kidney impairment, which is the first thing to consider — the kidneys clear these small proteins, so any reduction in kidney function raises both kappa and lambda (often with a near-normal ratio)",
+    "source": {
+     "body": "National Kidney Foundation",
+     "detail": "National Kidney Foundation KDIGO guidance on reduced renal clearance raising serum free light chains",
+     "document": "KDIGO Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+     "year": "2013"
+    }
+   },
+   {
+    "cause": "Long-standing (chronic) infection, which raises light-chain production broadly",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Free Light Chain Assay — polyclonal elevation in chronic infection",
+     "document": "StatPearls: Serum Free Light Chain Assay",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Autoimmune conditions and other causes of ongoing (chronic) inflammation, which lift both types together",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Free Light Chain Assay — polyclonal elevation in autoimmune and inflammatory disease",
+     "document": "StatPearls: Serum Free Light Chain Assay",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Liver disease, which can alter the balance of circulating proteins",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Serum Free Light Chain Assay — effect of chronic liver disease on protein levels",
+     "document": "StatPearls: Serum Free Light Chain Assay",
+     "year": "2023"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "An abnormal kappa-to-lambda ratio from a single clone, which is followed in the monitoring of myeloma, amyloidosis or lymphoma — considered only after kidney and benign causes and only in full clinical context",
+    "source": {
+     "body": "IMWG",
+     "detail": "International Myeloma Working Group guidelines on the serum free light chain ratio in the diagnosis and monitoring of plasma cell disorders",
+     "document": "International Myeloma Working Group Guidelines for Serum Free Light Chain Analysis in Multiple Myeloma and Related Disorders",
+     "year": "2009"
+    }
+   }
+  ],
+  "trendNote": "A single free light chain reading cannot be read alone. Doctors watch the ratio and the values across serial tests, always alongside kidney function, before drawing any conclusion [IMWG, 2009].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "Reference values and the normal kappa-to-lambda ratio vary by laboratory and assay, and shift with kidney function — always use the ranges printed on your own report [IMWG, 2009]",
+  "highMeans": "A rise in both kappa and lambda with a normal ratio most often reflects reduced kidney clearance. A benign cause such as chronic infection or inflammation can also do this. A skewed ratio prompts further testing, weighed alongside kidney function and your clinical picture.",
+  "lowMeans": "Lower values are generally read alongside the ratio and your kidney function rather than alone. They are context for your doctor, not a diagnosis.",
+  "factors": [
+   "Kidney function — reduced clearance raises both types",
+   "Long-standing infection",
+   "Autoimmune conditions and inflammation",
+   "Liver disease",
+   "The laboratory method and assay — results and the reference ratio vary between labs"
+  ],
+  "relatedParameterCanonicals": [
+   "Serum Protein Electrophoresis (SPEP)",
+   "Beta-2 Microglobulin",
+   "IgG (Immunoglobulin G)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Why does the kappa-to-lambda ratio matter more than each value?",
+    "a": "Both values often move together for benign reasons, such as reduced kidney clearance, which keeps the ratio near normal. A skewed ratio is a more specific signal, so doctors focus on the balance between the two."
+   },
+   {
+    "q": "Can kidney problems raise my free light chains?",
+    "a": "Yes. The kidneys clear these small proteins, so any reduction in kidney function raises both kappa and lambda. This is why the result is always read alongside your kidney tests."
+   },
+   {
+    "q": "Do I need repeat tests?",
+    "a": "Often yes. A single reading cannot be interpreted alone, so doctors usually monitor the ratio and values over time, together with kidney function, before drawing any conclusion."
+   }
+  ],
+  "primarySource": {
+   "body": "National Kidney Foundation",
+   "detail": "National Kidney Foundation KDIGO guidance on reduced renal clearance raising serum free light chains",
+   "year": "2013"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Free Light Chains"
+ },
+ {
+  "canonical": "CYFRA 21-1",
+  "isTumourMarker": true,
+  "publishEnv": "production",
+  "panel": "tumour",
+  "unit": "ng/mL",
+  "sampleType": "blood",
+  "aka": [
+   "Cytokeratin 19 fragment",
+   "CYFRA",
+   "CK19 fragment"
+  ],
+  "layTerm": "CYFRA 21-1 test (lung marker)",
+  "inPlainWords": "This measures a fragment of a structural protein that leaks into the blood, and several everyday conditions can raise it.",
+  "answerLede": "A raised CYFRA 21-1 is common and rarely means cancer on its own. Kidney or lung conditions can lift it, and a normal result does not rule anything out. Its trend over time tells doctors more than any single reading.",
+  "purpose": "Doctors mainly rely on this marker to keep track of a lung tumour that has already been diagnosed. They check whether the level settles after treatment and holds steady. It is not a way to look for disease in someone free of symptoms [NACB, 2010].",
+  "cannotTellYou": "CYFRA 21-1 cannot confirm cancer or rule it out on its own. Common things raise it, such as reduced kidney clearance, liver or lung conditions, and smoking. So the number only makes sense when your doctor reads it with your history, an examination and other tests [NACB, 2010].",
+  "whatItIs": "CYFRA 21-1 measures a soluble fragment of cytokeratin 19, a filament that helps give epithelial cells their shape. Fragments enter the blood when such cells turn over. It is often called a cancer marker or tumour marker; the terms mean the same thing.",
+  "whyTested": "You may have this measured to follow a known lung condition after diagnosis, or as one part of a wider assessment. It is read alongside your symptoms and other results, not used to screen.",
+  "benignCauses": [
+   {
+    "cause": "Kidney disease, where reduced clearance lets the fragment build up in the blood",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Tumor Markers — factors affecting serum CYFRA 21-1 and renal clearance",
+     "document": "StatPearls: Tumor Markers",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Long-standing liver disease, such as cirrhosis or hepatitis",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "year": "2010"
+    }
+   },
+   {
+    "cause": "Benign lung and airway conditions, such as pneumonia, tuberculosis, COPD or interstitial lung disease",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "year": "2010"
+    }
+   },
+   {
+    "cause": "Smoking, which can lift the usual baseline level",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Tumor Markers — non-malignant elevations of CYFRA 21-1",
+     "document": "StatPearls: Tumor Markers",
+     "year": "2023"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "Non-small-cell lung cancer, which a doctor follows with CYFRA 21-1 once it is known about",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "year": "2010"
+    }
+   },
+   {
+    "cause": "Some other epithelial cancers, such as of the head and neck or bladder, considered only in full clinical context",
+    "source": {
+     "body": "IFCC",
+     "detail": "IFCC recommendations on the clinical use of serum tumour markers",
+     "document": "IFCC recommendations on the clinical use of serum tumour markers",
+     "year": "2005"
+    }
+   }
+  ],
+  "trendNote": "One CYFRA 21-1 reading means little on its own. Doctors watch how it changes across several tests, and a steady low level is reassuring. They always read it with your history and other results.",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "There is no single agreed cut-off — the reference range varies by assay and laboratory, so use the range printed on your own report; what a value means depends on the individual and the reason for testing [IFCC, 2005]",
+  "primarySource": {
+   "body": "NACB",
+   "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+   "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+   "year": "2010"
+  },
+  "extraSources": [
+   {
+    "body": "IFCC",
+    "detail": "IFCC recommendations on the clinical use of serum tumour markers",
+    "document": "IFCC recommendations on the clinical use of serum tumour markers",
+    "year": "2005"
+   },
+   {
+    "body": "StatPearls",
+    "detail": "StatPearls: Tumor Markers",
+    "document": "StatPearls: Tumor Markers",
+    "year": "2023"
+   }
+  ],
+  "highMeans": "A raised CYFRA 21-1 most often reflects a benign cause such as reduced kidney clearance, a lung condition or smoking. Your doctor weighs these first, before any next step.",
+  "lowMeans": "A low or within-range CYFRA 21-1 reflects usual protein turnover. When a known condition is being followed, that is reassuring. It is still read with your symptoms.",
+  "factors": [
+   "Kidney function",
+   "Long-standing liver disease",
+   "Benign lung and airway conditions",
+   "Smoking",
+   "The laboratory method — results vary between labs and assays, so the same lab is used for monitoring"
+  ],
+  "relatedParameterCanonicals": [
+   "CEA",
+   "NSE"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is CYFRA 21-1 a cancer marker?",
+    "a": "CYFRA 21-1 is described as a cancer marker (or tumour marker), but that label does not mean cancer is present. Many benign conditions raise it, and doctors mainly use it to monitor a cancer that is already known about, alongside other tests [NACB, 2010]."
+   },
+   {
+    "q": "Does a high CYFRA 21-1 mean I have lung cancer?",
+    "a": "No. A raised level cannot confirm cancer on its own — kidney disease, liver disease, benign lung conditions and smoking can all lift it. Your doctor reads it alongside your history, imaging and other tests."
+   },
+   {
+    "q": "Can CYFRA 21-1 find cancer in someone without symptoms?",
+    "a": "No. It is used mainly to monitor a lung cancer that is already diagnosed, watching the trend after treatment. It is not recommended as a screening test in people without symptoms."
+   },
+   {
+    "q": "My CYFRA 21-1 is normal — does that rule out cancer?",
+    "a": "A within-range result is reassuring but does not rule cancer out by itself. It is only one piece, read together with your symptoms, examination and any imaging your doctor arranges."
+   }
+  ],
+  "reviewPending": true,
+  "primaryKeyword": "CYFRA 21-1"
+ },
+ {
+  "canonical": "NSE (Neuron-Specific Enolase)",
+  "isTumourMarker": true,
+  "publishEnv": "production",
+  "panel": "tumour",
+  "unit": "ng/mL",
+  "sampleType": "blood",
+  "aka": [
+   "Neuron-specific enolase",
+   "Gamma-enolase",
+   "Enolase 2"
+  ],
+  "layTerm": "NSE test (nerve-cell marker)",
+  "inPlainWords": "This measures an enzyme from nerve and hormone cells, and sample handling can raise it.",
+  "answerLede": "A raised NSE often is not cancer. A shaken or haemolysed sample alone can lift it, and a normal result does not rule anything out. It is weighed beside an examination, and its trend over time matters most.",
+  "purpose": "Doctors mainly draw on this enzyme to keep watch over certain nerve-cell cancers that are already diagnosed. They see whether the level falls with treatment and remains low. It is not a way to look for disease in someone free of symptoms [NACB, 2010].",
+  "cannotTellYou": "NSE cannot confirm cancer or rule it out on its own. A very common cause of a high reading is haemolysis. When red cells break in the sample they release NSE and push the number up falsely. Other benign conditions raise it too. So it only makes sense read with your history, an examination and other tests [NACB, 2010].",
+  "whatItIs": "NSE, or neuron-specific enolase, is an enzyme of the glycolysis pathway found mainly in neurons and in neuroendocrine cells. Red blood cells and platelets also contain it, which is why sample handling matters. It is often called a cancer marker or tumour marker; the terms mean the same thing.",
+  "whyTested": "You may have this measured to follow a known neuroendocrine condition after diagnosis, or as one part of a wider assessment. It is read alongside your symptoms and other results, not used to screen.",
+  "benignCauses": [
+   {
+    "cause": "Haemolysis of the sample — when red blood cells break during collection or handling they release NSE and give a falsely high result, so a clean draw and prompt processing matter",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer — haemolysis as a source of falsely raised NSE",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "year": "2010"
+    }
+   },
+   {
+    "cause": "Recent brain injury, such as a head injury or after cardiac arrest",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Neuron-Specific Enolase — neurological causes of raised NSE",
+     "document": "StatPearls: Neuron-Specific Enolase",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Recent stroke",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Neuron-Specific Enolase — neurological causes of raised NSE",
+     "document": "StatPearls: Neuron-Specific Enolase",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Recent seizures",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Neuron-Specific Enolase — neurological causes of raised NSE",
+     "document": "StatPearls: Neuron-Specific Enolase",
+     "year": "2023"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "Small-cell lung cancer, which a doctor follows with NSE once it is known about",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+     "year": "2010"
+    }
+   },
+   {
+    "cause": "Neuroblastoma, followed in full clinical context alongside other tests",
+    "source": {
+     "body": "NCCN",
+     "detail": "NCCN Clinical Practice Guidelines in Oncology: Neuroblastoma",
+     "document": "NCCN Clinical Practice Guidelines in Oncology: Neuroblastoma",
+     "year": "2024"
+    }
+   }
+  ],
+  "trendNote": "One NSE reading means little on its own. Doctors watch how it changes across several tests, and a steady low level is reassuring. They always read it with your history and other results.",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "There is no single agreed cut-off — the reference range varies by assay and laboratory, so use the range printed on your own report; what a value means depends on the individual and the reason for testing [IFCC, 2005]",
+  "primarySource": {
+   "body": "NACB",
+   "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+   "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Lung Cancer",
+   "year": "2010"
+  },
+  "extraSources": [
+   {
+    "body": "StatPearls",
+    "detail": "StatPearls: Neuron-Specific Enolase",
+    "document": "StatPearls: Neuron-Specific Enolase",
+    "year": "2023"
+   },
+   {
+    "body": "IFCC",
+    "detail": "IFCC recommendations on the clinical use of serum tumour markers",
+    "document": "IFCC recommendations on the clinical use of serum tumour markers",
+    "year": "2005"
+   }
+  ],
+  "highMeans": "A raised NSE most often reflects a benign cause — a haemolysed sample above all, or a recent neurological event. Your doctor weighs these first, before any next step.",
+  "lowMeans": "A low or within-range NSE reflects usual enzyme levels. When a known condition is being followed, that is reassuring. It is still read with your symptoms.",
+  "factors": [
+   "Haemolysis of the sample — the single most important handling factor",
+   "Recent brain injury or cardiac arrest",
+   "Recent stroke",
+   "Recent seizures",
+   "The laboratory method — results vary between labs and assays, so the same lab is used for monitoring"
+  ],
+  "relatedParameterCanonicals": [
+   "CYFRA 21-1",
+   "Chromogranin A"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is NSE (Neuron-Specific Enolase) a cancer marker?",
+    "a": "NSE (Neuron-Specific Enolase) is described as a cancer marker (or tumour marker), but that label does not mean cancer is present. Many benign conditions raise it, and doctors mainly use it to monitor a cancer that is already known about, alongside other tests [NACB, 2010]."
+   },
+   {
+    "q": "Can a bad blood sample raise my NSE?",
+    "a": "Yes. Haemolysis — red blood cells breaking during collection or handling — releases NSE and can raise the result falsely. A clean draw and prompt processing help, and your doctor may repeat the test if handling was a concern."
+   },
+   {
+    "q": "Does a high NSE mean I have cancer?",
+    "a": "No. A raised level cannot confirm cancer on its own — a haemolysed sample, recent brain injury, stroke or seizures can all lift it. Your doctor reads it alongside your history, imaging and other tests."
+   },
+   {
+    "q": "Can NSE find cancer in someone without symptoms?",
+    "a": "No. It is used mainly to monitor certain neuroendocrine cancers that are already diagnosed, watching the trend after treatment. It is not recommended as a screening test in people without symptoms."
+   }
+  ],
+  "reviewPending": true,
+  "primaryKeyword": "NSE"
+ },
+ {
+  "canonical": "Chromogranin A",
+  "isTumourMarker": true,
+  "publishEnv": "production",
+  "panel": "tumour",
+  "unit": "ng/mL",
+  "sampleType": "blood",
+  "aka": [
+   "CgA",
+   "Chromogranin-A",
+   "Parathyroid secretory protein 1"
+  ],
+  "layTerm": "Chromogranin A test (hormone-cell marker)",
+  "inPlainWords": "This measures a protein from hormone-producing cells, and acid-reducing tablets can raise it.",
+  "answerLede": "A raised Chromogranin A often is not cancer — acid-reducing tablets alone can lift it markedly, and a normal result does not rule anything out. It is weighed beside an examination, and its trend over time matters most.",
+  "purpose": "Doctors mainly turn to this protein to keep track of a neuroendocrine tumour that has already been diagnosed. They watch whether the level settles with treatment and stays low. It is not a way to look for disease in someone free of symptoms [NACB, 2010].",
+  "cannotTellYou": "Chromogranin A cannot confirm cancer or rule it out on its own. A very common cause of a high reading in India is proton pump inhibitor tablets for acidity. Kidney or other conditions raise it too. So the number only makes sense read with your history, an examination and other tests [NACB, 2010].",
+  "whatItIs": "Chromogranin A is a protein stored and released by neuroendocrine cells — hormone-producing cells scattered through the gut, pancreas and elsewhere. It appears in the blood when these cells are active. It is often called a cancer marker or tumour marker; the terms mean the same thing.",
+  "whyTested": "You may have this measured to follow a known neuroendocrine condition after diagnosis, or as one part of a wider assessment. It is read alongside your symptoms and other results, not used to screen.",
+  "benignCauses": [
+   {
+    "cause": "Proton pump inhibitor (PPI) tablets for acidity — omeprazole, pantoprazole and similar drugs raise Chromogranin A markedly, and they are very widely used in India, so this is checked first",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines — proton pump inhibitors markedly raise serum Chromogranin A",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Clinical Practice",
+     "year": "2010"
+    }
+   },
+   {
+    "cause": "Kidney disease, where reduced clearance lets the protein build up in the blood",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Chromogranin A — renal impairment as a cause of raised levels",
+     "document": "StatPearls: Chromogranin A",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Long-standing liver disease, such as cirrhosis",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Chromogranin A — hepatic causes of raised levels",
+     "document": "StatPearls: Chromogranin A",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "Inflammatory bowel disease, such as ulcerative colitis or Crohn's disease",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Chromogranin A — inflammatory causes of raised levels",
+     "document": "StatPearls: Chromogranin A",
+     "year": "2023"
+    }
+   },
+   {
+    "cause": "High blood pressure (hypertension) and chronic atrophic gastritis",
+    "source": {
+     "body": "StatPearls",
+     "detail": "StatPearls: Chromogranin A — non-malignant elevations",
+     "document": "StatPearls: Chromogranin A",
+     "year": "2023"
+    }
+   }
+  ],
+  "seriousCauses": [
+   {
+    "cause": "Neuroendocrine tumour (NET), which a doctor follows with Chromogranin A once it is known about",
+    "source": {
+     "body": "NCCN",
+     "detail": "NCCN Clinical Practice Guidelines in Oncology: Neuroendocrine and Adrenal Tumors",
+     "document": "NCCN Clinical Practice Guidelines in Oncology: Neuroendocrine and Adrenal Tumors",
+     "year": "2024"
+    }
+   },
+   {
+    "cause": "Other neuroendocrine cancers, such as phaeochromocytoma, considered only in full clinical context",
+    "source": {
+     "body": "NACB",
+     "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Clinical Practice",
+     "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Clinical Practice",
+     "year": "2010"
+    }
+   }
+  ],
+  "trendNote": "One Chromogranin A reading means little on its own. Doctors watch how it changes across several tests, and a steady low level is reassuring. They always read it with your history and other results.",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "There is no single agreed cut-off — the reference range varies by assay and laboratory, so use the range printed on your own report; what a value means depends on the individual and the reason for testing [IFCC, 2005]",
+  "primarySource": {
+   "body": "NCCN",
+   "detail": "NCCN Clinical Practice Guidelines in Oncology: Neuroendocrine and Adrenal Tumors",
+   "document": "NCCN Clinical Practice Guidelines in Oncology: Neuroendocrine and Adrenal Tumors",
+   "year": "2024"
+  },
+  "extraSources": [
+   {
+    "body": "NACB",
+    "detail": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Clinical Practice",
+    "document": "NACB Laboratory Medicine Practice Guidelines: Use of Tumor Markers in Clinical Practice",
+    "year": "2010"
+   },
+   {
+    "body": "StatPearls",
+    "detail": "StatPearls: Chromogranin A",
+    "document": "StatPearls: Chromogranin A",
+    "year": "2023"
+   }
+  ],
+  "highMeans": "A raised Chromogranin A most often reflects a benign cause — acid-reducing tablets above all, or reduced kidney clearance. Your doctor weighs these first, before any next step.",
+  "lowMeans": "A low or within-range Chromogranin A reflects usual protein output. When a known condition is being followed, that is reassuring. It is still read with your symptoms.",
+  "factors": [
+   "Proton pump inhibitor tablets for acidity — the most important factor to check",
+   "Kidney function",
+   "Long-standing liver disease",
+   "Inflammatory bowel disease",
+   "High blood pressure and chronic atrophic gastritis",
+   "The laboratory method — results vary between labs and assays, so the same lab is used for monitoring"
+  ],
+  "relatedParameterCanonicals": [
+   "NSE",
+   "CEA"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is Chromogranin A a cancer marker?",
+    "a": "Chromogranin A is described as a cancer marker (or tumour marker), but that label does not mean cancer is present. Many benign conditions raise it, and doctors mainly use it to monitor a cancer that is already known about, alongside other tests [NACB, 2010]."
+   },
+   {
+    "q": "Can acidity tablets raise my Chromogranin A?",
+    "a": "Yes, markedly. Proton pump inhibitors such as omeprazole and pantoprazole are a very common cause of a high Chromogranin A. Only stop them on your doctor's advice; the test is often repeated after a supervised pause."
+   },
+   {
+    "q": "Does a high Chromogranin A mean I have cancer?",
+    "a": "No. A raised level cannot confirm cancer on its own — acid-reducing tablets, kidney disease, liver disease and bowel inflammation can all lift it. Your doctor reads it alongside your history, imaging and other tests."
+   },
+   {
+    "q": "Can Chromogranin A find cancer in someone without symptoms?",
+    "a": "No. It is used mainly to monitor a neuroendocrine tumour that is already diagnosed, watching the trend after treatment. It is not recommended as a screening test in people without symptoms."
+   }
+  ],
+  "reviewPending": true,
+  "primaryKeyword": "Chromogranin A"
+ }
+]

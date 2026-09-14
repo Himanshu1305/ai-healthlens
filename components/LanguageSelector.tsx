@@ -86,7 +86,7 @@ export function LanguageSelector({
         <div
           role="menu"
           data-testid="language-selector-menu"
-          className="absolute right-0 z-40 mt-2 max-h-80 w-44 overflow-y-auto rounded-xl border border-hairline bg-surface py-2 shadow-sm"
+          className="absolute right-0 top-full z-40 max-h-80 w-44 translate-y-2 overflow-y-auto rounded-xl border border-hairline bg-surface py-2 shadow-sm"
         >
           {LANGUAGE_ORDER.map((code) => (
             <button
