@@ -24,12 +24,22 @@ describe("Task 5 — noindex per-page mechanism", () => {
     expect(robotsFor(undefined)).toEqual({ index: true, follow: true });
   });
 
-  it("SHIP STATE: only the NIGHT23 Group-D tumour markers are flagged reviewPending", () => {
-    // Night 1 shipped zero flagged; NIGHT23 Group D deliberately noindexes the
-    // tumour markers. Every flagged page must be a tumour marker (never a routine one).
+  it("SHIP STATE: every reviewPending page is noindex and clinically-gated (tumour markers + NIGHT5 oncology batch 2)", () => {
+    // Night 1 shipped zero flagged; NIGHT23 Group D noindexes the tumour markers;
+    // NIGHT5 Group C adds reviewPending oncology/immunology pages (IgG/IgA/IgM, SPEP,
+    // Free Light Chains, Beta-2 Microglobulin) that are NOT tumour markers. The real
+    // invariant: a flagged page is noindex, and is never a routine indexed parameter.
+    const ONCO2 = new Set([
+      "igg-immunoglobulin-g", "iga-immunoglobulin-a", "igm-immunoglobulin-m",
+      "serum-protein-electrophoresis-spep", "free-light-chains-kappa-lambda",
+      "beta-2-microglobulin",
+    ]);
     const flagged = PARAMETER_PAGES.filter((p) => p.reviewPending);
     expect(flagged.length).toBeGreaterThan(0);
-    for (const p of flagged) expect(p.isTumourMarker, p.slug).toBe(true);
+    for (const p of flagged) {
+      expect(robotsFor(p), p.slug).toEqual({ index: false, follow: true });
+      expect(p.isTumourMarker === true || ONCO2.has(p.slug), p.slug).toBe(true);
+    }
   });
 
   it("sitemap excludes a reviewPending page while indexed pages remain (pure filter)", () => {

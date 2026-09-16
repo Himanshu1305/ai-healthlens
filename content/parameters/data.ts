@@ -40,6 +40,7 @@ import hormones from "./facts/hormones.json";
 import urine from "./facts/urine.json";
 import tumourMarkers from "./facts/tumour-markers.json";
 import coagulation from "./facts/coagulation.json";
+import oncologyBatch2 from "./facts/oncology-batch2.json";
 
 export type { ParameterPageContent, PanelKey, Source } from "@/content/parameters/types";
 export { PANELS, PANEL_BY_KEY } from "@/content/parameters/types";
@@ -63,6 +64,7 @@ const FACTS: ParameterFact[] = [
   ...(urine as unknown as ParameterFact[]),
   ...(tumourMarkers as unknown as ParameterFact[]),
   ...(coagulation as unknown as ParameterFact[]),
+  ...(oncologyBatch2 as unknown as ParameterFact[]),
 ];
 
 /** Article cluster links keyed by canonical (falls back to the how-to-read guide). */

@@ -27,6 +27,7 @@ import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
 import { LangCookieSync } from "@/components/LangCookieSync";
+import { MESSAGE_LOCALES } from "@/lib/i18n";
 import {
   buildReportSummary,
   type SynthParam,
@@ -40,6 +41,8 @@ import {
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { ShareWithDoctorButton } from "@/components/ShareWithDoctorButton";
+import { PrintButton } from "@/components/PrintButton";
 import { AppointmentGuide } from "@/components/AppointmentGuide";
 import { buildAppointmentGuide } from "@/lib/results/appointment-guide";
 import { AssistantSection } from "@/components/AssistantSection";
@@ -142,7 +145,7 @@ export default async function ResultsPage({
   // this adds no static-rendering cost. Untranslated keys fall back to English
   // (deep-merge in i18n/request.ts), so the English path is byte-identical.
   const localePref = (await cookies()).get("rmr_lang_pref")?.value;
-  const locale = localePref === "hi" ? "hi" : "en";
+  const locale = localePref && MESSAGE_LOCALES.has(localePref) ? localePref : "en";
 
   const t = await getTranslations({ locale, namespace: "results" });
 
@@ -306,7 +309,12 @@ export default async function ResultsPage({
     // Undefined for an unmatched parameter → Part A names it plainly (2.4).
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
   }));
-  const reportSummary = buildReportSummary(synthParams);
+  // NIGHT5 Task 1 — the results screen now lists EVERY flagged parameter in Part A,
+  // matching the doctor PDF (which already passes Infinity). The old 4-item cap +
+  // "Another N values listed below ↓" overflow anchor are removed: with no cap,
+  // partAOverflow is 0, so ReportSummary renders no overflow link. (Prior behaviour:
+  // buildReportSummary(synthParams) capped Part A at MAX_PART_A_SENTENCES = 4.)
+  const reportSummary = buildReportSummary(synthParams, { partACap: Infinity });
   // Session 4 Task 3 — the appointment preparation guide. Deterministic, and
   // educational (NOT Pro), so it renders outside the gated summary below.
   const appointmentGuide = buildAppointmentGuide({
@@ -439,6 +447,7 @@ export default async function ResultsPage({
         <Link
           href={backHref}
           data-testid="back-to-reports"
+          data-print-hide
           className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
         >
           <ArrowLeft className="size-4" aria-hidden />
@@ -465,7 +474,7 @@ export default async function ResultsPage({
         {t("fileDeleted")}
       </p>
 
-      <div className="mt-4">
+      <div className="mt-4" data-print-hide>
         <SaveResultsBanner authed={!!user} />
       </div>
 
@@ -760,7 +769,7 @@ export default async function ResultsPage({
           noted was "almost not visible"). Tabs are NEVER used for the parameters
           themselves: those are always visible above. Gating is unchanged — a free
           user sees the tab with a LockedSection inside, not a hidden tab. */}
-      <div className="mt-10">
+      <div className="mt-10" data-print-hide>
         <Tabs
           ariaLabel={t("tabsAriaLabel")}
           testId="results-tabs"
@@ -920,6 +929,14 @@ export default async function ResultsPage({
                     </LockedSection>
                   ) : (
                     <p className="text-muted">{t("tabDoctorSignedOut")}</p>
+                  )}
+
+                  {/* NIGHT5 Task 20 — a 72-hour read-only share link for a doctor. */}
+                  {user && rep.owner_id && (
+                    <div data-testid="share-with-doctor-slot" className="flex flex-wrap items-center gap-3">
+                      <ShareWithDoctorButton reportId={id} />
+                      <PrintButton />
+                    </div>
                   )}
                 </div>
               ),

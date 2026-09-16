@@ -48,10 +48,10 @@ describe("NIGHT4 Group B — the assistant's Hindi language note (withLangNote)"
     expect(predictionViolations(withLangNote(base, "hi"))).toHaveLength(0);
   });
 
-  it("NEGATIVE: te keeps the prior availability note (no behaviour change, Hindi-only scope)", () => {
-    const te = withLangNote(base, "te");
-    expect(te).toContain("available in Telugu");
-    expect(te).not.toContain("Respond entirely in");
+  it("NEGATIVE: a non-response language (bn) keeps the availability note", () => {
+    const bn = withLangNote(base, "bn");
+    expect(bn).toContain("available in Bengali");
+    expect(bn).not.toContain("Respond entirely in");
   });
 
   it("NEGATIVE: en / unset → base prompt unchanged (English path untouched)", () => {

@@ -15,6 +15,7 @@ import { ProTag } from "@/components/ProTag";
 import { FOUNDING_WINDOW_ENDS, isFoundingWindowOpen } from "@/lib/payments/plans";
 import { ParametersMegaMenu } from "@/components/ParametersMegaMenu";
 import { ParametersAccordion } from "@/components/ParametersAccordion";
+import { LanguageSelector } from "@/components/LanguageSelector";
 import type { NavPanel } from "@/lib/nav-panels";
 
 const LEARN_LINKS = [
@@ -131,6 +132,10 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </div>
 
         <ParametersMegaMenu panels={navPanels} />
+        {/* NIGHT5 Task 26 — the Languages hub, sitting beside Parameters. */}
+        <Link href="/languages" data-testid="nav-languages" className="text-muted hover:text-ink">
+          {t("languages")}
+        </Link>
         <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
           {t("whyUs")}
         </Link>
@@ -185,6 +190,8 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </div>
 
         <SiteSearch />
+        {/* NIGHT5 Task 3 — user-facing language switcher (localStorage rmr_lang_pref). */}
+        <LanguageSelector />
         <AuthNav />
         <Link
           href="/upload"
@@ -238,6 +245,17 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
             </button>
           </div>
 
+          {/* NIGHT5 Task 3 — language switcher at the top of the mobile panel. In
+              its own container (stops the panel's close-on-click) so the dropdown
+              can open; choosing a language closes the panel via onChoose. */}
+          <div
+            className="border-b border-hairline px-4 py-3"
+            onClick={(e) => e.stopPropagation()}
+            data-testid="mobile-language-row"
+          >
+            <LanguageSelector onChoose={() => setMobileOpen(false)} />
+          </div>
+
           <nav
             className="flex-1 overflow-y-auto px-4 py-4"
             aria-label="Mobile"
@@ -261,6 +279,15 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                   panels={navPanels}
                   onNavigate={() => setMobileOpen(false)}
                 />
+              </li>
+              <li>
+                <Link
+                  href="/languages"
+                  data-testid="mobile-nav-languages"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("languages")}
+                </Link>
               </li>
               <li>
                 <Link

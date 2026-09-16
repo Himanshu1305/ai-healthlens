@@ -48,6 +48,16 @@ const RULE_ID_TO_PATTERN_SLUG: Record<string, string> = {
   "alt-ast-bilirubin-hepatocellular": "high-alt-high-ast-high-bilirubin",
   "alp-ggt-cholestatic": "high-alp-high-ggt",
   "creatinine-normal-egfr-low": "normal-creatinine-low-egfr",
+  // NIGHT5 Group D↔E — new rules link to the new pattern pages.
+  "insulin-homair-s-glucose": "high-fasting-insulin-high-homa-ir",
+  "urate-tg-glucose-hdl": "high-uric-acid-high-triglycerides",
+  "anc-esr-hscrp": "low-anc-high-esr",
+  "ldh-albumin-esr": "high-ldh-low-hemoglobin-high-esr",
+  "alp-ggt-alt-ast-cholestatic": "high-alp-high-ggt-normal-transaminases",
+  "vitd-ca-alp": "low-vitamin-d-low-calcium-high-alp",
+  "ferritin-tg-ldl": "high-ferritin-high-triglycerides-high-ldl",
+  "alt-ast-deritis-low": "low-albumin-high-bilirubin-high-de-ritis",
+  "ggt-tg-glucose-alt-normal": "high-alt-high-ggt-high-triglycerides",
 };
 
 /** Session 3 Task 7 — the published pattern-page slug for a rule id, or undefined. */

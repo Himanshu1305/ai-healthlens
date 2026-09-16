@@ -135,3 +135,35 @@
 .mechanics-table td {
   color: var(--muted);
 }
+
+/* NIGHT5 Task 22 — print-optimised results output. Printing (or "Save as PDF")
+   hides site chrome and account/promo controls, and prints the deterministic
+   results content. Applied globally: nav + footer never belong in a printout.
+   Results-page elements to drop carry data-print-hide; parameter cards print
+   their range as plain text (the visual number-line bar is hidden). */
+@media print {
+  header,
+  footer,
+  [data-print-hide] {
+    display: none !important;
+  }
+  /* Hide the decorative number-line/slider bar; the card still shows the value,
+     status word and "Your lab's range: X – Y" text beneath it. */
+  [data-testid="value-line-bar"],
+  [data-testid="banded-scale"] {
+    display: none !important;
+  }
+  /* Expand any collapsed panels/disclosures so nothing is cut off in print. */
+  details {
+    display: block !important;
+  }
+  details > summary {
+    list-style: none;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: white !important;
+  }
+}
