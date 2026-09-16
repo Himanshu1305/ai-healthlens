@@ -19,7 +19,7 @@ export const metadata = { robots: { index: false, follow: false } };
 /** A calm full-page message (expired / not found), no personal data, no nav prompts. */
 function Notice({ title, body }: { title: string; body: string }) {
   return (
-    <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6" data-testid="share-notice">
+    <div className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6" data-testid="share-notice" data-share-view>
       <h1 className="font-serif text-2xl font-semibold text-ink">{title}</h1>
       <p className="mt-2 text-muted">{body}</p>
     </div>
@@ -123,7 +123,7 @@ export default async function SharedReportPage({
   const grouped = groupResultsBySystem(view.params);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6" data-testid="shared-report">
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6" data-testid="shared-report" data-share-view>
       <p className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-surface px-3 py-1 text-xs text-muted" data-testid="share-readonly">
         <Check className="size-3.5 text-status-good" aria-hidden /> Shared summary — read-only
       </p>
