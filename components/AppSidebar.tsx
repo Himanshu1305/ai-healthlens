@@ -277,7 +277,7 @@ export function AppSidebar() {
         data-testid="app-sidebar"
         data-collapsed={collapsed ? "true" : "false"}
         className={[
-          "fixed inset-y-0 left-0 z-40 hidden flex-col border-r border-hairline bg-paper p-3 md:flex",
+          "fixed inset-y-0 left-0 z-40 hidden flex-col gap-2 border-r border-hairline bg-paper p-3 md:flex",
           "transition-[width] duration-200 ease-in-out",
           collapsed ? "w-14" : "w-[220px]",
         ].join(" ")}
@@ -293,7 +293,7 @@ export function AppSidebar() {
           aria-label={collapsed ? t("expandSidebar") : t("collapseSidebar")}
           aria-expanded={!collapsed}
           title={collapsed ? t("expandSidebar") : t("collapseSidebar")}
-          className="mt-2 flex min-h-11 items-center gap-2 rounded-md px-3 text-sm text-muted hover:bg-surface hover:text-ink"
+          className="flex min-h-11 items-center gap-2 rounded-md px-3 text-sm text-muted hover:bg-surface hover:text-ink"
         >
           {collapsed ? (
             <PanelLeftOpen className="size-5 shrink-0" aria-hidden />

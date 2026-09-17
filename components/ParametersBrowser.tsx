@@ -154,7 +154,7 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
                       order + a11y tree (the grid/overflow trick alone would leave
                       them focusable). */}
                   <div className="overflow-hidden" {...(open ? {} : { inert: true })}>
-                    <div className="px-5 pb-5">
+                    <div className="space-y-3 px-5 pb-5">
                       <ul className="grid gap-2 sm:grid-cols-2">
                         {shown.map((p) => (
                           <li key={p.slug}>
@@ -170,7 +170,7 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
                           </li>
                         ))}
                       </ul>
-                      <p className="mt-3 text-sm">
+                      <p className="text-sm">
                         <Link
                           href={`/parameters/panels/${g.slug}`}
                           data-testid={`panel-pillar-${g.key}`}
