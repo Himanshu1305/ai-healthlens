@@ -9,7 +9,8 @@ import { getParameterPage } from "@/content/parameters/data";
 import { robotsFor } from "@/lib/parameters/review-pending";
 import { hindiFaqsWithRomanized } from "@/content/hi/romanized";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
-import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { article as articleLd, faqPage, breadcrumbList, medicalWebPage, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
  * app/hi/parameters/[slug]/page.tsx — Hindi (Devanagari) parameter pages (GROWTH
@@ -63,7 +64,6 @@ export default async function HindiParameterPage({
 
   const base = baseUrl();
   const url = `${base}/hi/parameters/${p.slug}`;
-  const enUrl = `${base}/parameters/${p.enSlug}`;
 
   // Session 2 Task 5 — surface the common Romanised (Latin-script) search query
   // as an FAQ with a Devanagari answer, on the page and in the FAQ schema.
@@ -71,6 +71,18 @@ export default async function HindiParameterPage({
 
   const jsonLd = jsonLdString(
     { ...articleLd({ headline: p.h1, description: p.metaDescription, url, datePublished: p.lastReviewed }), inLanguage: "hi" },
+    // NIGHT4 — MedicalWebPage with lastReviewed + Speakable pointing at the Hindi
+    // answer-first intro block, in Hindi (parity with the English parameter pages).
+    medicalWebPage({
+      name: p.h1,
+      description: p.metaDescription,
+      url,
+      aboutName: p.testName,
+      lastReviewed: p.lastReviewed,
+      inLanguage: "hi",
+      citation: [p.citation.replace(/^\[|\]$/g, "")],
+      speakableSelectors: ["[data-testid='hi-intro']", "[data-testid='hi-answer']"],
+    }),
     faqPage(faqs),
     breadcrumbList([
       { name: "Home", url: `${base}/` },
@@ -100,7 +112,16 @@ export default async function HindiParameterPage({
         {p.intro}
       </p>
 
-      <section className="mt-8">
+      {/* NIGHT5 Task 21 — WhatsApp share in the page language (Hindi message). */}
+      <div className="mt-3">
+        <WhatsAppShareButton
+          lang="hi"
+          message={`${brand.name} — ${p.testName} के बारे में सरल भाषा में जानें: ${base.replace(/^https?:\/\//, "").replace(/\/$/, "")}/hi/parameters/${p.slug}`}
+          label="WhatsApp पर शेयर करें"
+        />
+      </div>
+
+      <section className="mt-8" data-testid="hi-answer">
         <h2 className="font-serif text-xl font-semibold text-ink">यह टेस्ट क्या मापता है?</h2>
         <p className="mt-2 leading-relaxed text-muted">{p.whatItMeasures}</p>
       </section>
@@ -124,6 +145,15 @@ export default async function HindiParameterPage({
         <h2 className="font-serif text-xl font-semibold text-ink">स्तर अधिक होने का क्या मतलब है?</h2>
         <p className="mt-2 leading-relaxed text-muted">{p.highMeans}</p>
       </section>
+
+      {/* NIGHT4 — "what this test alone cannot tell you", in plain Hindi. Calm,
+          informational; never a diagnosis. Rendered only when the page carries one. */}
+      {p.cannotTellYou && (
+        <section className="mt-6 rounded-xl border border-hairline bg-surface p-5" data-testid="hi-cannot-tell">
+          <h2 className="font-serif text-xl font-semibold text-ink">यह टेस्ट अकेले क्या नहीं बता सकता</h2>
+          <p className="mt-2 leading-relaxed text-muted">{p.cannotTellYou}</p>
+        </section>
+      )}
 
       {p.foodsNote && (
         <section className="mt-6" data-testid="hi-foods">

@@ -95,6 +95,9 @@ const PRIMARY_OVERRIDE: Record<string, SystemSlug> = {
   // NIGHT23 Task 9 — ESR is primarily an inflammation marker (cbc panel default
   // would put it under blood-haemoglobin); it cross-lists back to blood.
   ESR: "inflammation-immunity",
+  // NIGHT5 Task 11 — Beta-2 Microglobulin reads as an inflammation/immunity +
+  // prognostic marker (its kidney panel default hides that); cross-listed below.
+  "Beta-2 Microglobulin": "inflammation-immunity",
 };
 
 /** Canonical → secondary systems (cross-listing). Never includes the primary. */
@@ -143,6 +146,13 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   "C-Peptide": ["blood-sugar"],
   "HOMA-IR": ["pancreas"],
   "Estimated Average Glucose": ["blood-sugar"],
+  // NIGHT5 Group C — oncology batch 2 (all reviewPending / noindex).
+  "IgG (Immunoglobulin G)": ["infection"],
+  "IgA (Immunoglobulin A)": ["infection"],
+  "IgM (Immunoglobulin M)": ["infection"],
+  "Serum Protein Electrophoresis (SPEP)": ["cancer-markers"],
+  "Free Light Chains (Kappa/Lambda)": ["cancer-markers", "kidney"],
+  "Beta-2 Microglobulin": ["cancer-markers", "kidney"],
 };
 
 export interface ParameterSystems {
@@ -180,6 +190,20 @@ export const PATTERN_SYSTEMS: Record<string, ParameterSystems> = {
   "low-ferritin-low-serum-iron-high-tibc": { primarySystem: "blood-haemoglobin", secondarySystems: [] },
   "low-ferritin-normal-hemoglobin": { primarySystem: "blood-haemoglobin", secondarySystems: [] },
   "high-ldl-high-triglycerides-low-hdl": { primarySystem: "heart-cholesterol", secondarySystems: [] },
+  // NIGHT5 Task 16 — 10 new pattern pages.
+  "low-vitamin-d-low-calcium": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  "high-fasting-insulin-high-homa-ir": { primarySystem: "blood-sugar", secondarySystems: ["pancreas"] },
+  "high-alt-high-ggt-high-triglycerides": { primarySystem: "liver", secondarySystems: ["heart-cholesterol"] },
+  "high-uric-acid-high-triglycerides": { primarySystem: "heart-cholesterol", secondarySystems: ["kidney"] },
+  "low-anc-high-esr": { primarySystem: "inflammation-immunity", secondarySystems: ["blood-haemoglobin"] },
+  "low-albumin-high-bilirubin-high-de-ritis": { primarySystem: "liver", secondarySystems: [] },
+  "high-ldh-low-hemoglobin-high-esr": { primarySystem: "blood-haemoglobin", secondarySystems: ["inflammation-immunity"] },
+  "high-alp-high-ggt-normal-transaminases": { primarySystem: "liver", secondarySystems: ["bone-calcium"] },
+  "low-vitamin-d-low-calcium-high-alp": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  "high-ferritin-high-triglycerides-high-ldl": { primarySystem: "heart-cholesterol", secondarySystems: ["blood-haemoglobin"] },
+  "pcos-markers": { primarySystem: "hormones", secondarySystems: ["blood-sugar"] },
+  "thyroid-antibody": { primarySystem: "thyroid", secondarySystems: ["inflammation-immunity"] },
+  "anaemia-subtypes": { primarySystem: "blood-haemoglobin", secondarySystems: ["vitamins-minerals"] },
 };
 
 /** Condition slug → systems (for hub cross-links). */
@@ -192,4 +216,17 @@ export const CONDITION_SYSTEMS: Record<string, ParameterSystems> = {
   "kidney-disease": { primarySystem: "kidney", secondarySystems: [] },
   "heart-health": { primarySystem: "heart-cholesterol", secondarySystems: ["inflammation-immunity"] },
   "vitamin-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  // NIGHT5 Task 19 — 12 new condition pages.
+  "metabolic-syndrome": { primarySystem: "blood-sugar", secondarySystems: ["heart-cholesterol"] },
+  "nafld-masld": { primarySystem: "liver", secondarySystems: ["heart-cholesterol"] },
+  hypothyroidism: { primarySystem: "thyroid", secondarySystems: [] },
+  hyperthyroidism: { primarySystem: "thyroid", secondarySystems: [] },
+  "iron-deficiency-anaemia": { primarySystem: "blood-haemoglobin", secondarySystems: ["vitamins-minerals"] },
+  "vitamin-b12-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["blood-haemoglobin"] },
+  "vitamin-d-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["bone-calcium"] },
+  "chronic-kidney-disease": { primarySystem: "kidney", secondarySystems: [] },
+  gout: { primarySystem: "heart-cholesterol", secondarySystems: ["kidney"] },
+  dyslipidaemia: { primarySystem: "heart-cholesterol", secondarySystems: [] },
+  "pre-diabetes": { primarySystem: "blood-sugar", secondarySystems: [] },
+  "insulin-resistance": { primarySystem: "blood-sugar", secondarySystems: ["pancreas"] },
 };

@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Send, Sparkles } from "lucide-react";
 import { AGENT_MESSAGE_CAP } from "@/lib/ai/agent";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 
 export interface AgentReportOption {
   id: string;
@@ -45,6 +46,9 @@ export function AgentChat({
     reports.some((r) => r.id === initialReportId) ? initialReportId : reports[0]?.id ?? "",
   );
   const selected = reports.find((r) => r.id === reportId);
+  // NIGHT4 — the reader's remembered language preference (localStorage rmr_lang_pref).
+  // Passed to /api/agent so Meera answers in Hindi when it is set to "hi".
+  const { lang: langPref } = useLanguagePreference();
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -76,7 +80,7 @@ export function AgentChat({
       const res = await fetch("/api/agent", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ reportId, message: text, history }),
+        body: JSON.stringify({ reportId, message: text, history, langPref: langPref === "en" ? undefined : langPref }),
       });
       const data = await res.json().catch(() => ({}));
       const reply =

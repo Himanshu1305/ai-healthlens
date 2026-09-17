@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { HINDI_PARAMETERS } from "../content/hi/parameters";
 
 /**
  * e2e/panel-pages.spec.ts — PANELS Task 5.0 (mandatory journey). The CBC/LFT/KFT/
@@ -115,16 +116,16 @@ for (const vp of VIEWPORTS) {
       await page.reload(); // step 31
       await expect(page.getByTestId("lang-h1")).toBeVisible();
 
-      // ---- Part 6 — Hindi index expanded to 44 cards ----
+      // ---- Part 6 — Hindi index (card count follows HINDI_PARAMETERS) ----
       await page.goto("/hi/parameters"); // step 32
-      await expect(page.getByTestId("param-card")).toHaveCount(44); // step 33
+      await expect(page.getByTestId("param-card")).toHaveCount(HINDI_PARAMETERS.length); // step 33
       const idxSearch = page.getByTestId("lang-index-search");
       await idxSearch.fill("sgot"); // step 34
       await expect(page.locator('[data-testid="param-card"][data-slug="sgot-ast"]')).toBeVisible();
       await idxSearch.fill("ldl"); // step 35
       await expect(page.locator('[data-testid="param-card"][data-slug="ldl-cholesterol"]')).toBeVisible();
       await idxSearch.fill(""); // step 36
-      await expect(page.getByTestId("param-card")).toHaveCount(44);
+      await expect(page.getByTestId("param-card")).toHaveCount(HINDI_PARAMETERS.length);
 
       // ---- Part 7 — signed out ----
       await context.clearCookies(); // step 37

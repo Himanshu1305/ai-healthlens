@@ -14,6 +14,7 @@ import { TumourMarkerBanner } from "@/components/TumourMarkerBanner";
 import { isTumourMarkerPage } from "@/content/parameters/types";
 import { ValueBands } from "@/components/ValueBands";
 import { UnitConverterCard } from "@/components/UnitConverterCard";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import { createGlossaryLinker } from "@/components/GlossaryText";
 import { hasConversion, sampleValues } from "@/lib/units";
 import {
@@ -237,6 +238,14 @@ export default async function ParameterPage({
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {p.title}
       </h1>
+
+      {/* NIGHT5 Task 21 — WhatsApp share, below the answer-first block + H1. */}
+      <div className="mt-3">
+        <WhatsAppShareButton
+          message={`${brand.name} — ${p.canonical} explained in plain language: ${(process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl).replace(/^https?:\/\//, "").replace(/\/$/, "")}/parameters/${p.slug}`}
+          label="Share on WhatsApp"
+        />
+      </div>
 
       {/* FIX-11 — the language-hub link is the FIRST element below the H1: a subtle
           single line so a non-English reader sees straight away that the page is

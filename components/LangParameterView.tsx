@@ -4,6 +4,7 @@ import { Disclosure } from "@/components/Disclosure";
 import { brand } from "@/lib/brand";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
+import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
 import type { LangParameterPage, LangLabels, LangConfig } from "@/content/i18n/types";
 
 /**
@@ -59,6 +60,12 @@ export function LangParameterView({
           {page.h1}
         </h1>
         <p className="text-lg leading-relaxed text-ink" data-testid="lang-intro">{page.intro}</p>
+        {/* NIGHT5 Task 21 — WhatsApp share (this language's page URL). */}
+        <WhatsAppShareButton
+          lang={config.htmlLang}
+          message={`${brand.name} — ${page.testName}: ${baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}/${config.code}/parameters/${page.slug}`}
+          label="WhatsApp"
+        />
       </div>
 
       <section className="space-y-2">

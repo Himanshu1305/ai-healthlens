@@ -58,7 +58,8 @@ export default async function SecurityPage() {
           <h2 className="text-lg font-semibold text-ink">Data protection compliance</h2>
           <p className="mt-1 text-muted">
             ReadMyReport is built to comply with India&apos;s Digital Personal Data
-            Protection Act, 2023 (DPDP). We process your report only to produce your
+            Protection Act, 2023 (DPDP). Your uploaded file is deleted right after
+            analysis and is never stored. We process your report only to produce your
             explanation, we do not sell your data, and we do not use your report to
             train AI models. You can ask us to delete your data at any time.
           </p>

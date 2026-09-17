@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "pro_required" }, { status: 403 });
   }
 
-  let body: { reportId?: string; message?: string; history?: unknown };
+  let body: { reportId?: string; message?: string; history?: unknown; langPref?: string };
   try {
     body = await req.json();
   } catch {
@@ -39,6 +39,11 @@ export async function POST(req: Request) {
   }
   const reportId = String(body.reportId ?? "");
   const message = String(body.message ?? "").slice(0, 800);
+  // NIGHT4 — server-validated language preference (never free-text). Unsupported or
+  // unset → undefined → Meera answers in English exactly as before.
+  const SUPPORTED_LANGS = new Set(["hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"]);
+  const langPref =
+    body.langPref && SUPPORTED_LANGS.has(String(body.langPref)) ? String(body.langPref) : undefined;
   if (!reportId || !message.trim()) {
     return NextResponse.json({ error: "bad_request" }, { status: 400 });
   }
@@ -92,7 +97,7 @@ export async function POST(req: Request) {
     tokensIn = r.tokensIn;
     tokensOut = r.tokensOut;
     return r.text;
-  });
+  }, langPref);
 
   console.log(`[agent] tokens in=${tokensIn} out=${tokensOut} params=${ctxResult.context.parameters.length} refused=${result.refused} user=${user.id.slice(0, 8)}`);
 

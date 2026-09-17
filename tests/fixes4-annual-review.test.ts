@@ -77,9 +77,11 @@ describe("FIXES4 P9 negative (critical): no verdict on the reader", () => {
 
   it("a relation is never invented — it only comes from a cited combination rule", () => {
     // Two UNRELATED parameters do not get a fabricated relation.
+    // NIGHT5: Vitamin D + TSH are now a cited rule (vitd-tsh), so use a pair no
+    // combination rule links — Vitamin D + Sodium — to prove nothing is fabricated.
     const groups = groupAnnualChanges([
       C("Vitamin D (25-OH)", 15, 28, "ng/mL", 30, 100),
-      C("TSH", 6.2, 3.1, "mIU/L", 0.4, 4),
+      C("Sodium", 130, 132, "mmol/L", 135, 145),
     ]);
     // They fall into the "other" group with no relation (no invented meaning).
     expect(groups.every((g) => !g.relation)).toBe(true);

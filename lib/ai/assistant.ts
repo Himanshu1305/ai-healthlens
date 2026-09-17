@@ -236,13 +236,64 @@ const LANG_LABEL: Record<string, string> = {
 };
 
 /**
+ * NIGHT4 — the Hindi response instruction + Hindi-specific safety guardrail,
+ * appended to any Meera system prompt when the reader's preference is Hindi.
+ * Written to be T2-clean itself (no inference-phrase + condition-noun pairing,
+ * no prediction phrasing). Shared by the grounded assistant and the agent.
+ */
+export const HINDI_MEERA_NOTE =
+  'The user\'s language preference is Hindi (hi). Respond entirely in Hindi using ' +
+  'plain, patient-friendly language. Do not mix English and Hindi in the same ' +
+  'response. If you cannot answer safely in Hindi, respond in English and say: ' +
+  '"इस सवाल का जवाब अभी हिंदी में उपलब्ध नहीं है।" Never state a diagnosis in any ' +
+  'language. Never say "इसका मतलब है कि आपको [condition] है" or any equivalent in ' +
+  'Hindi or English. Parameter explanations are also available in Hindi.';
+
+/**
+ * NIGHT5 Task 23 — the languages Meera fully RESPONDS in (not just an availability
+ * nudge): Hindi (Night 4) plus Telugu, Tamil, Kannada. Each carries a native
+ * "not yet available" safe-fallback line. The pattern is deliberately identical to
+ * Hindi; adding a language is one entry here.
+ */
+const MEERA_RESPONSE_LANGS: Record<string, { label: string; fallback: string }> = {
+  te: { label: "Telugu", fallback: "ఈ ప్రశ్నకు సమాధానం ప్రస్తుతం తెలుగులో అందుబాటులో లేదు." },
+  ta: { label: "Tamil", fallback: "இந்தக் கேள்விக்கான பதில் தற்போது தமிழில் கிடைக்கவில்லை." },
+  kn: { label: "Kannada", fallback: "ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರ ಸದ್ಯಕ್ಕೆ ಕನ್ನಡದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ." },
+};
+
+/**
+ * The full "respond entirely in <language>" instruction + safety guardrail for a
+ * response-language preference, or null for a language Meera does not yet answer in.
+ * Hindi keeps its original, more detailed note (with the Devanagari diagnosis
+ * example); Telugu/Tamil/Kannada use the same shape with a native fallback line.
+ */
+export function meeraResponseNote(langPref?: string): string | null {
+  if (langPref === "hi") return HINDI_MEERA_NOTE;
+  const cfg = langPref ? MEERA_RESPONSE_LANGS[langPref] : undefined;
+  if (!cfg) return null;
+  return (
+    `The user's language preference is ${cfg.label} (${langPref}). Respond entirely in ` +
+    `${cfg.label} using plain, patient-friendly language. Do not mix English and ` +
+    `${cfg.label} in the same response. If you cannot answer safely in ${cfg.label}, ` +
+    `respond in English and say: "${cfg.fallback}" Never state a diagnosis in any ` +
+    `language, and never tell the reader what a value means as a diagnosis. Parameter ` +
+    `explanations are also available in ${cfg.label}.`
+  );
+}
+
+/**
  * Session 4 Task 2.4 — append a language-preference note to a fixed system prompt
  * when the reader has set one (not English). Server-supplied, so it is safe to add
  * to the system string; it never changes the grounding rules above it.
+ *
+ * NIGHT4/NIGHT5 — for a response-language (hi/te/ta/kn) Meera responds ENTIRELY in
+ * that language with a safety guardrail; other languages keep the availability nudge.
  */
 export function withLangNote(system: string, langPref?: string): string {
   const label = langPref && LANG_LABEL[langPref];
   if (!label) return system;
+  const respond = meeraResponseNote(langPref);
+  if (respond) return `${system} ${respond}`;
   return `${system} The user prefers reading in ${label}. Where helpful, mention that parameter explanations are available in ${label}.`;
 }
 

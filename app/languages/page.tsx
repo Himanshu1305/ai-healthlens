@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { LANG_NAMES, parameterCountFor } from "@/content/i18n/hub";
+import { LanguageSelector } from "@/components/LanguageSelector";
 
 /**
  * app/languages/page.tsx — the global index of every language ReadMyReport
@@ -47,6 +48,12 @@ export default function LanguagesIndexPage() {
         Blood test results explained natively in Indian languages, plus Spanish,
         Portuguese, Bengali and Arabic. Each page is written fresh — not translated.
       </p>
+
+      {/* NIGHT5 Task 3 — the language switcher on the hub page itself. Remembers the
+          choice (rmr_lang_pref) and jumps to the equivalent page where one exists. */}
+      <div className="mt-5" data-testid="languages-selector-slot">
+        <LanguageSelector variant="block" />
+      </div>
 
       <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
         {LIVE_ORDER.map((code) => {

@@ -1091,4 +1091,493 @@ export const COMBINATION_RULES: CombinationRule[] = [
     cannotConclude: "This combination of markers can arise in many conditions; your treating team will interpret them together with your clinical picture, and a single set cannot tell you the cause.",
     reviewPending: true,
   },
+
+  // NIGHT5 Group D (Tasks 12-15) — rules 61-80.
+  {
+    id: "tsh-tg-hdl",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: ([tsh, tg, hdl]) =>
+      `My TSH is high at ${fmt(tsh)}, my triglycerides are high at ${fmt(tg)} and my HDL is low at ${fmt(hdl)} — could my thyroid be shaping this lipid picture, and would sorting the thyroid help?`,
+    groupLabel: "the thyroid and lipid markers",
+    readTogether: "because a doctor reviews the thyroid result alongside the lipids",
+    source: {
+      body: "ATA",
+      detail:
+        "American Thyroid Association, association of subclinical hypothyroidism with atherogenic dyslipidaemia and lipid response to thyroid optimisation",
+      year: "2014",
+    },
+    nextTests: "a repeat thyroid panel together with a fasting lipid profile",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, guidance on repeat thyroid and lipid testing",
+      year: "2014",
+    },
+  },
+  {
+    id: "tsh-egfr",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "eGFR", pattern: "low" },
+    ],
+    question: ([tsh, egfr]) =>
+      `My TSH is high at ${fmt(tsh)} and my eGFR is low at ${fmt(egfr)} — should my kidney result change how you read the thyroid number?`,
+    groupLabel: "the thyroid and kidney-function markers",
+    readTogether: "because a doctor reads the thyroid result in the context of kidney function",
+    source: {
+      body: "National Kidney Foundation",
+      detail:
+        "National Kidney Foundation, association of reduced kidney function with higher TSH and the need for kidney context when interpreting thyroid results",
+      year: "2012",
+    },
+  },
+  {
+    id: "hba1c-tg-hdl",
+    params: [
+      { canonical: "HbA1c", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: ([hba1c, tg, hdl]) =>
+      `My HbA1c is high at ${fmt(hba1c)}, my triglycerides are high at ${fmt(tg)} and my HDL is low at ${fmt(hdl)} — do these tend to travel together, and what would you look at next?`,
+    groupLabel: "the blood-sugar and lipid markers",
+    readTogether: "because a doctor reviews the sugar and lipid results side by side",
+    source: {
+      body: "ADA",
+      detail:
+        "American Diabetes Association, Standards of Care — high triglycerides with low HDL as the commonest lipid abnormality in type 2 diabetes",
+      year: "2023",
+    },
+    patternName: "diabetic dyslipidaemia",
+    patternSource: {
+      body: "ADA",
+      detail:
+        "American Diabetes Association, Standards of Care — diabetic dyslipidaemia (high triglycerides, low HDL)",
+      year: "2023",
+    },
+    cannotConclude:
+      "These three values describe the shape of the sugar and lipid results together, not a diagnosis or your overall risk, which a doctor weighs with your history and further tests.",
+    cannotConcludeSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care — limits of lipid and glucose values",
+      year: "2023",
+    },
+  },
+  {
+    id: "hscrp-hba1c-tg",
+    params: [
+      { canonical: "hs-CRP", pattern: "high" },
+      { canonical: "HbA1c", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+    ],
+    question: ([crp, hba1c, tg]) =>
+      `My hs-CRP is high at ${fmt(crp)}, my HbA1c is high at ${fmt(hba1c)} and my triglycerides are high at ${fmt(tg)} — read together, what should we make of this?`,
+    groupLabel: "the inflammatory, blood-sugar and lipid markers",
+    readTogether: "because a doctor reads the inflammatory, sugar and lipid results as one picture",
+    source: {
+      body: "American Heart Association",
+      detail:
+        "American Heart Association, scientific statement on the overlapping metabolic and inflammatory burden reflected by hs-CRP, glucose and triglycerides",
+      year: "2003",
+    },
+  },
+  {
+    id: "vitd-tsh",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "TSH", pattern: "high" },
+    ],
+    question: ([vitd, tsh]) =>
+      `My vitamin D is low at ${fmt(vitd)} and my TSH is high at ${fmt(tsh)} — is it worth looking at both together?`,
+    groupLabel: "the vitamin D and thyroid markers",
+    readTogether: "because a doctor may review the vitamin D and thyroid results together",
+    source: {
+      body: "Endocrine Society",
+      detail:
+        "Endocrine Society, clinical practice guidance noting that vitamin D deficiency and subclinical hypothyroidism frequently co-occur (context only, no causal direction)",
+      year: "2011",
+    },
+  },
+  {
+    id: "vitd-ca-alp",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "Calcium", pattern: "low" },
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" },
+    ],
+    question: ([vitd, ca, alp]) =>
+      `My vitamin D is low at ${fmt(vitd)}, my calcium is low at ${fmt(ca)} and my ALP is high at ${fmt(alp)} — what does this combination point you towards checking?`,
+    groupLabel: "the vitamin D, calcium and ALP markers",
+    readTogether: "because a doctor reads the vitamin D, calcium and ALP results as a group",
+    source: {
+      body: "Endocrine Society",
+      detail:
+        "Endocrine Society, clinical practice guideline on evaluation of vitamin D deficiency with calcium and alkaline phosphatase",
+      year: "2011",
+    },
+    patternName: "disordered bone metabolism",
+    patternSource: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guideline on vitamin D and bone metabolism",
+      year: "2011",
+    },
+    cannotConclude:
+      "This trio describes the shape of the bone-related results together, not its cause, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guideline — limits of vitamin D, calcium and ALP values",
+      year: "2011",
+    },
+  },
+  {
+    id: "b12-folate-mcv",
+    params: [
+      { canonical: "Vitamin B12", pattern: "low" },
+      { canonical: "Folate", pattern: "low" },
+      { canonical: "MCV", pattern: "high" },
+    ],
+    question: ([b12, folate, mcv]) =>
+      `My vitamin B12 is low at ${fmt(b12)}, my folate is low at ${fmt(folate)} and my MCV is high at ${fmt(mcv)} — should both deficiencies be addressed together?`,
+    groupLabel: "the vitamin B12, folate and red-cell size markers",
+    readTogether: "because a doctor reviews the B12, folate and red-cell size results together",
+    source: {
+      body: "British Society for Haematology",
+      detail:
+        "British Society for Haematology, guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014",
+    },
+    patternName: "combined megaloblastic anaemia",
+    patternSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guidelines on cobalamin and folate disorders",
+      year: "2014",
+    },
+    cannotConclude:
+      "These values describe the shape of the result; both deficiencies need addressing together, because treating one may mask the other, and the cause depends on further tests your doctor may order.",
+    cannotConcludeSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guidelines on cobalamin and folate disorders",
+      year: "2014",
+    },
+  },
+  {
+    id: "ferritin-tg-ldl",
+    params: [
+      { canonical: "Ferritin", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "LDL Cholesterol", pattern: "high" },
+    ],
+    question: ([fer, tg, ldl]) =>
+      `My ferritin is high at ${fmt(fer)}, my triglycerides are high at ${fmt(tg)} and my LDL is high at ${fmt(ldl)} — could these be linked, and what would you check?`,
+    groupLabel: "the ferritin and lipid markers",
+    readTogether: "because a doctor may review the ferritin result alongside the lipids",
+    source: {
+      body: "American Heart Association",
+      detail:
+        "American Heart Association, population data associating elevated ferritin with dyslipidaemia, possibly reflecting metabolic inflammation",
+      year: "2003",
+    },
+  },
+  {
+    id: "vitd-ca-alp-normal",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "Calcium", pattern: "low" },
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "normal" },
+    ],
+    question: ([vitd, ca, alp]) =>
+      `My vitamin D is low at ${fmt(vitd)} and my calcium is low at ${fmt(ca)}, but my ALP is normal at ${fmt(alp)} — does the normal ALP change how you read the other two?`,
+    groupLabel: "the vitamin D, calcium and ALP markers",
+    readTogether: "because a doctor reads the vitamin D, calcium and ALP results as a group",
+    source: {
+      body: "Endocrine Society",
+      detail:
+        "Endocrine Society, clinical practice guideline on evaluation of vitamin D deficiency with calcium and alkaline phosphatase — an ALP not yet raised may indicate an earlier stage or a different cause",
+      year: "2011",
+    },
+  },
+  {
+    id: "iron-ferritin-tsat-hb-normal",
+    params: [
+      { canonical: "Serum Iron", pattern: "low" },
+      { canonical: "Ferritin", pattern: "low" },
+      { canonical: "Transferrin Saturation", pattern: "low" },
+      { canonical: "Hemoglobin", pattern: "normal" },
+    ],
+    question: ([iron, fer, tsat, hb]) =>
+      `My serum iron is low at ${fmt(iron)}, my ferritin is low at ${fmt(fer)} and my transferrin saturation is low at ${fmt(tsat)}, but my haemoglobin is normal at ${fmt(hb)} — could my iron stores be running down before my blood count shows it?`,
+    groupLabel: "the iron-study markers and the blood count",
+    readTogether: "because a doctor reads the iron studies alongside the blood count",
+    source: {
+      body: "British Society for Haematology",
+      detail:
+        "British Society for Haematology, guideline for the laboratory diagnosis of functional iron deficiency — stores fall before the blood count is affected",
+      year: "2013",
+    },
+    patternName: "iron depletion before anaemia",
+    patternSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013",
+    },
+    cannotConclude:
+      "Low iron stores with a normal blood count describe the shape of the result — the stores are depleted before the count changes — not the cause, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013",
+    },
+  },
+  {
+    id: "ggt-tg-glucose-alt-normal",
+    params: [
+      { canonical: "GGT", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+    ],
+    question: ([ggt, tg, glu, alt]) =>
+      `My GGT is high at ${fmt(ggt)}, my triglycerides are high at ${fmt(tg)} and my fasting glucose is high at ${fmt(glu)}, while my ALT is normal at ${fmt(alt)} — does this combination warrant a closer look at my liver?`,
+    groupLabel: "the GGT, lipid, blood-sugar and ALT markers",
+    readTogether: "because a doctor reads the GGT alongside the metabolic results and the other liver enzyme",
+    source: {
+      body: "AASLD",
+      detail:
+        "AASLD practice guidance on metabolic dysfunction-associated steatotic liver disease — GGT can rise early, before ALT",
+      year: "2023",
+    },
+    patternName: "early metabolic fatty liver (MASLD)",
+    patternSource: {
+      body: "AASLD",
+      detail: "AASLD practice guidance on metabolic dysfunction-associated steatotic liver disease",
+      year: "2023",
+    },
+    cannotConclude:
+      "These values describe the shape of the result — GGT rising before ALT — not a diagnosis, which a doctor confirms with imaging, history and further tests.",
+    cannotConcludeSource: {
+      body: "AASLD",
+      detail: "AASLD practice guidance on metabolic dysfunction-associated steatotic liver disease",
+      year: "2023",
+    },
+  },
+  {
+    id: "alp-ggt-alt-ast-cholestatic",
+    params: [
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" },
+      { canonical: "GGT", pattern: "high" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" },
+    ],
+    question: ([alp, ggt, alt, ast]) =>
+      `My ALP is high at ${fmt(alp)} and my GGT is high at ${fmt(ggt)}, while my ALT is normal at ${fmt(alt)} and my AST normal at ${fmt(ast)} — could this point more to the bile ducts than the liver cells?`,
+    groupLabel: "the ALP, GGT and liver-cell enzyme markers",
+    readTogether: "because a doctor reads ALP and GGT alongside the liver-cell enzymes",
+    source: {
+      body: "AASLD",
+      detail:
+        "AASLD guidance on the evaluation of abnormal liver chemistries — a raised ALP with GGT and normal ALT/AST suggests a bile-duct rather than liver-cell origin",
+      year: "2017",
+    },
+    patternName: "cholestatic pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017",
+    },
+    cannotConclude:
+      "This combination describes the shape of the liver results — pointing towards the bile ducts rather than the liver cells — not the cause, which a doctor confirms with imaging and further tests.",
+    cannotConcludeSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017",
+    },
+  },
+  {
+    id: "albumin-protein-enzymes-normal",
+    params: [
+      { canonical: "Albumin", pattern: "low" },
+      { canonical: "Total Protein", pattern: "low" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" },
+    ],
+    question: ([alb, tp, alt, ast]) =>
+      `My albumin is low at ${fmt(alb)} and my total protein is low at ${fmt(tp)}, but my ALT is normal at ${fmt(alt)} and my AST normal at ${fmt(ast)} — with the enzymes normal, where would you look for the cause?`,
+    groupLabel: "the protein and liver-enzyme markers",
+    readTogether: "because a doctor reads the protein results alongside the liver enzymes",
+    source: {
+      body: "AASLD",
+      detail:
+        "AASLD guidance on the evaluation of abnormal liver chemistries — normal enzymes suggest intact liver cells, so low proteins may reflect nutrition or absorption rather than liver disease",
+      year: "2017",
+    },
+  },
+  {
+    id: "alt-ast-deritis-low",
+    params: [
+      { canonical: "ALT (SGPT)", pattern: "high" },
+      { canonical: "AST (SGOT)", pattern: "high" },
+      { canonical: "AST/ALT Ratio", pattern: "low" },
+    ],
+    question: ([alt, ast, ratio]) =>
+      `My ALT is high at ${fmt(alt)}, my AST is high at ${fmt(ast)} and my AST/ALT ratio is low at ${fmt(ratio)} — what does this combination suggest we look into?`,
+    groupLabel: "the liver-cell enzymes and their ratio",
+    readTogether: "because a doctor reads the two liver-cell enzymes together with their ratio",
+    source: {
+      body: "AASLD",
+      detail:
+        "AASLD guidance on the evaluation of abnormal liver chemistries — a ratio under 1 is typical of viral or non-alcoholic causes",
+      year: "2017",
+    },
+    patternName: "acute hepatocellular pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017",
+    },
+    cannotConclude:
+      "This combination describes the shape of the liver-cell results — a ratio under 1 is typical of viral or non-alcoholic causes — not a diagnosis, which a doctor confirms with history and further tests.",
+    cannotConcludeSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017",
+    },
+  },
+  {
+    id: "bilirubin-low-enzymes-normal",
+    params: [
+      { canonical: "Total Bilirubin", pattern: "low" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" },
+    ],
+    question: ([bili, alt, ast]) =>
+      `My total bilirubin is low at ${fmt(bili)}, with my ALT normal at ${fmt(alt)} and my AST normal at ${fmt(ast)} — is a slightly low bilirubin anything to worry about?`,
+    groupLabel: "the bilirubin and liver-enzyme markers",
+    readTogether: "because a doctor reads the bilirubin alongside the liver enzymes",
+    source: {
+      body: "AASLD",
+      detail:
+        "AASLD guidance on the evaluation of abnormal liver chemistries — a mildly low bilirubin is common and usually benign, worth noting only alongside other abnormal markers",
+      year: "2017",
+    },
+  },
+  {
+    id: "insulin-homair-s-glucose",
+    params: [
+      { canonical: "Fasting Insulin", pattern: "high" },
+      { canonical: "HOMA-IR", pattern: "high" },
+      { canonical: "Insulin Sensitivity (%S)", pattern: "low" },
+      { canonical: "Fasting Glucose", pattern: "high" },
+    ],
+    question: ([ins, homa, s, glu]) =>
+      `My fasting insulin is high at ${fmt(ins)}, my HOMA-IR is high at ${fmt(homa)}, my insulin sensitivity is low at ${fmt(s)} and my fasting glucose is high at ${fmt(glu)} — do these four together tell you more than any one alone?`,
+    groupLabel: "the insulin, HOMA-IR, insulin-sensitivity and glucose markers",
+    readTogether: "because a doctor reads these four results together rather than one at a time",
+    source: {
+      body: "ADA",
+      detail:
+        "American Diabetes Association, Standards of Care — assessment of insulin resistance using fasting insulin, HOMA-IR, insulin sensitivity and glucose",
+      year: "2023",
+    },
+    patternName: "insulin resistance",
+    patternSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care — insulin resistance",
+      year: "2023",
+    },
+    cannotConclude:
+      "These four values describe the shape of the result — clearer together than any one alone — not a diagnosis, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care — limits of insulin and glucose values",
+      year: "2023",
+    },
+  },
+  {
+    id: "urate-tg-glucose-hdl",
+    params: [
+      { canonical: "Uric Acid", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+    ],
+    question: ([ua, tg, glu, hdl]) =>
+      `My uric acid is high at ${fmt(ua)}, my triglycerides are high at ${fmt(tg)} and my fasting glucose is high at ${fmt(glu)}, while my HDL is low at ${fmt(hdl)} — do these tend to cluster, and what would you watch?`,
+    groupLabel: "the uric acid, lipid and blood-sugar markers",
+    readTogether: "because a doctor reads the uric acid alongside the lipid and sugar results",
+    source: {
+      body: "EULAR",
+      detail:
+        "EULAR recommendations for the management of gout — clustering of raised uric acid with high triglycerides, high glucose and low HDL, each component compounding cardiovascular risk",
+      year: "2016",
+    },
+    patternName: "metabolic-gout cluster",
+    patternSource: {
+      body: "EULAR",
+      detail: "EULAR recommendations for the management of gout",
+      year: "2016",
+    },
+    cannotConclude:
+      "These values describe the shape of the result — a cluster where each component compounds cardiovascular risk — not a diagnosis, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "EULAR",
+      detail: "EULAR recommendations for the management of gout — limits of the values",
+      year: "2016",
+    },
+  },
+  {
+    id: "anc-esr-hscrp",
+    params: [
+      { canonical: "Absolute Neutrophil Count", pattern: "low" },
+      { canonical: "ESR", pattern: "high" },
+      { canonical: "hs-CRP", pattern: "high" },
+    ],
+    question: ([anc, esr, crp]) =>
+      `My absolute neutrophil count is low at ${fmt(anc)}, while my ESR is high at ${fmt(esr)} and my hs-CRP is high at ${fmt(crp)} — should we discuss this combination with the treating team?`,
+    groupLabel: "the neutrophil count and inflammatory markers",
+    readTogether: "because a doctor reads the neutrophil count alongside the inflammatory markers",
+    source: {
+      body: "British Society for Haematology",
+      detail:
+        "British Society for Haematology, guidance on the investigation of neutropenia read together with inflammatory markers",
+      year: "2021",
+    },
+  },
+  {
+    id: "ldh-albumin-esr",
+    params: [
+      { canonical: "LDH", pattern: "high" },
+      { canonical: "Albumin", pattern: "low" },
+      { canonical: "ESR", pattern: "high" },
+    ],
+    question: ([ldh, alb, esr]) =>
+      `My LDH is high at ${fmt(ldh)}, my albumin is low at ${fmt(alb)} and my ESR is high at ${fmt(esr)} — taken together, is this worth a closer look?`,
+    groupLabel: "the LDH, albumin and ESR markers",
+    readTogether: "because a doctor reads these three results together rather than one at a time",
+    source: {
+      body: "NACB",
+      detail:
+        "National Academy of Clinical Biochemistry, laboratory medicine practice guidelines — LDH, albumin and ESR are individually non-specific but together may reflect a significant systemic process",
+      year: "2011",
+    },
+  },
+  {
+    id: "calcium-pth-inverse",
+    params: [
+      { canonical: "Calcium", pattern: "high" },
+      { canonical: "Parathyroid Hormone (PTH)", pattern: "low" },
+    ],
+    question: ([ca, pth]) =>
+      `My calcium is high at ${fmt(ca)} while my PTH is low at ${fmt(pth)} — I understand these usually move together, so what should we make of them moving apart?`,
+    groupLabel: "the calcium and parathyroid-hormone markers",
+    readTogether: "because a doctor reads calcium and PTH alongside each other, watching how they move relative to one another",
+    source: {
+      body: "Endocrine Society",
+      detail:
+        "Endocrine Society, clinical practice guidance on interpreting calcium alongside parathyroid hormone — normally they move together, so a rising calcium with a falling PTH needs clinical context",
+      year: "2011",
+    },
+  },
 ];

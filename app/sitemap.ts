@@ -12,6 +12,8 @@ import { publishedFoodHubs } from "@/content/foods/data";
 import { publishedFoodPages } from "@/content/foods/food-pages";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
+import { ES_PATTERN_PAGES } from "@/content/es/patterns";
+import { PT_PATTERN_PAGES } from "@/content/pt/patterns";
 import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
 import { publishedPatternPages } from "@/content/patterns/data";
@@ -196,6 +198,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.6,
     });
+  }
+  // NIGHT5 Tasks 17-18 — Spanish + Portuguese pattern pages.
+  for (const [lang, pages] of [["es", ES_PATTERN_PAGES], ["pt", PT_PATTERN_PAGES]] as const) {
+    entries.push({ url: `${base}/${lang}/patterns`, lastModified: now, changeFrequency: "weekly", priority: 0.6 });
+    for (const p of pages) {
+      entries.push({
+        url: `${base}/${lang}/patterns/${p.slug}`,
+        lastModified: p.lastReviewed ? new Date(p.lastReviewed) : now,
+        changeFrequency: "monthly",
+        priority: 0.6,
+      });
+    }
   }
 
   // Hindi parameter pages (GROWTH Tasks 6-7). NIGHT1 Task 5 — excluded when the

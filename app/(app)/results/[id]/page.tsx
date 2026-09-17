@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { cookies } from "next/headers";
 import Link from "next/link";
 import {
   Check,
@@ -25,6 +26,8 @@ import { QuestionGroups } from "@/components/QuestionGroups";
 import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
+import { LangCookieSync } from "@/components/LangCookieSync";
+import { MESSAGE_LOCALES } from "@/lib/i18n";
 import {
   buildReportSummary,
   type SynthParam,
@@ -38,6 +41,8 @@ import {
 } from "@/lib/questions/generate";
 import { SaveResultsBanner } from "@/components/SaveResultsBanner";
 import { DoctorSummaryButton } from "@/components/DoctorSummaryButton";
+import { ShareWithDoctorButton } from "@/components/ShareWithDoctorButton";
+import { PrintButton } from "@/components/PrintButton";
 import { AppointmentGuide } from "@/components/AppointmentGuide";
 import { buildAppointmentGuide } from "@/lib/results/appointment-guide";
 import { AssistantSection } from "@/components/AssistantSection";
@@ -134,7 +139,15 @@ export default async function ResultsPage({
   // From here `report` is present and terminal (complete or failed).
   const rep = report!;
 
-  const t = await getTranslations("results");
+  // NIGHT4 — resolve the reader's locale from rmr_lang_pref (mirrored to a cookie
+  // by LangCookieSync). Only Hindi is a switchable message locale today; anything
+  // else → English. The page is already dynamic (Supabase auth reads cookies), so
+  // this adds no static-rendering cost. Untranslated keys fall back to English
+  // (deep-merge in i18n/request.ts), so the English path is byte-identical.
+  const localePref = (await cookies()).get("rmr_lang_pref")?.value;
+  const locale = localePref && MESSAGE_LOCALES.has(localePref) ? localePref : "en";
+
+  const t = await getTranslations({ locale, namespace: "results" });
 
   if (rep.status === "failed") {
     // User-safe message derived from the failure stage (no internal errors). A
@@ -296,13 +309,24 @@ export default async function ResultsPage({
     // Undefined for an unmatched parameter → Part A names it plainly (2.4).
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
   }));
-  const reportSummary = buildReportSummary(synthParams);
+  // NIGHT5 Task 1 — the results screen now lists EVERY flagged parameter in Part A,
+  // matching the doctor PDF (which already passes Infinity). The old 4-item cap +
+  // "Another N values listed below ↓" overflow anchor are removed: with no cap,
+  // partAOverflow is 0, so ReportSummary renders no overflow link. (Prior behaviour:
+  // buildReportSummary(synthParams) capped Part A at MAX_PART_A_SENTENCES = 4.)
+  const reportSummary = buildReportSummary(synthParams, { partACap: Infinity });
   // Session 4 Task 3 — the appointment preparation guide. Deterministic, and
   // educational (NOT Pro), so it renders outside the gated summary below.
   const appointmentGuide = buildAppointmentGuide({
     params: engineParams.map((p) => ({ canonical: p.canonical, flag: p.flag })),
     questions: singleReportQuestions.flatMap((grp) => grp.questions),
   });
+  const triageKey =
+    reportSummary.triageLevel === "all-clear"
+      ? "triageAllClear"
+      : reportSummary.triageLevel === "timely"
+        ? "triageTimely"
+        : "triageRoutine";
   const summaryLabels = {
     heading: t("summaryReadingHeading"),
     standOut: t("summaryStandOut"),
@@ -310,6 +334,10 @@ export default async function ResultsPage({
     reassuring: t("summaryReassuring"),
     steady: t("summarySteady"),
     cannotTell: t("summaryCannotTell"),
+    // NIGHT4 — localised triage sentence + Part-A overflow line + pattern link.
+    triageText: t(triageKey as "summaryReadingHeading"),
+    partAMore: t("partAMore", { count: reportSummary.partAOverflow }),
+    learnMore: t("learnMoreArrow"),
   };
   // Calm, pre-translated fallbacks for the per-section error boundaries (Phase 1).
   const sectionErrorSummary = t("sectionErrorSummary");
@@ -323,7 +351,7 @@ export default async function ResultsPage({
   const entitlements = user
     ? await getUserEntitlements(supabase, user.id)
     : entitlementsFor("free");
-  const g = await getTranslations("gating");
+  const g = await getTranslations({ locale, namespace: "gating" });
 
   // Related reading — up to 3 articles for non-normal parameters. Carries no
   // user/report identifiers, just article URLs.
@@ -410,12 +438,16 @@ export default async function ResultsPage({
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6">
-      <h1 className="sr-only">Your report results</h1>
+    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6" lang={locale}>
+      {/* NIGHT4 — mirror rmr_lang_pref (localStorage) → cookie so the server can
+          render this page in the reader's language; paints nothing. */}
+      <LangCookieSync />
+      <h1 className="sr-only">{t("srReportResults")}</h1>
       {user && rep.owner_id && (
         <Link
           href={backHref}
           data-testid="back-to-reports"
+          data-print-hide
           className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
         >
           <ArrowLeft className="size-4" aria-hidden />
@@ -442,7 +474,7 @@ export default async function ResultsPage({
         {t("fileDeleted")}
       </p>
 
-      <div className="mt-4">
+      <div className="mt-4" data-print-hide>
         <SaveResultsBanner authed={!!user} />
       </div>
 
@@ -471,6 +503,7 @@ export default async function ResultsPage({
               key={`crit-${p.canonical}-${i}`}
               p={p}
               analysisParam={analysisByName[p.canonical]}
+              locale={locale}
             />
           ))}
         </section>
@@ -602,7 +635,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
               </SectionErrorBoundary>
             ))}
           </div>
@@ -628,7 +661,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
               </SectionErrorBoundary>
             ))}
           </div>
@@ -640,7 +673,26 @@ export default async function ResultsPage({
           and a completeness-only "not tested" list. Additive to the attention +
           panel sections above (which stay the primary, heavily-tested layout). */}
       <div className="mt-8">
-        <SystemResults grouped={groupResultsBySystem(view.params)} />
+        {(() => {
+          const grouped = groupResultsBySystem(view.params);
+          return (
+            <SystemResults
+              grouped={grouped}
+              labels={{
+                heading: t("systemHeading"),
+                tested: t("systemTested"),
+                tripletOut: t("systemTripletOut"),
+                tripletWithin: t("systemTripletWithin"),
+                withinHealthy: t("systemWithinHealthy", { count: grouped.totalWithinRange }),
+                fraction: (out, tested) => t("systemFraction", { out, tested }),
+                groupOut: t("systemGroupOut"),
+                groupWithin: t("systemGroupWithin"),
+                groupNotTested: t("systemGroupNotTested"),
+                notTestedNote: t("systemNotTestedNote"),
+              }}
+            />
+          );
+        })()}
       </div>
 
       {/* SECTION 4 — Results within range, collapsed by panel group. The header
@@ -668,7 +720,7 @@ export default async function ResultsPage({
                   message={sectionErrorParameter}
                   testId="parameter-card-error"
                 >
-                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
                 </SectionErrorBoundary>
               ))}
             </PanelGroup>
@@ -695,7 +747,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
               </SectionErrorBoundary>
             ))}
           </PanelGroup>
@@ -717,7 +769,7 @@ export default async function ResultsPage({
           noted was "almost not visible"). Tabs are NEVER used for the parameters
           themselves: those are always visible above. Gating is unchanged — a free
           user sees the tab with a LockedSection inside, not a hidden tab. */}
-      <div className="mt-10">
+      <div className="mt-10" data-print-hide>
         <Tabs
           ariaLabel={t("tabsAriaLabel")}
           testId="results-tabs"
@@ -781,7 +833,7 @@ export default async function ResultsPage({
                       data-testid="compare-link"
                       className="inline-flex text-sm font-medium text-brand hover:underline"
                     >
-                      Compare with your last 3 reports →
+                      {t("compareLink")}
                     </Link>
                   )}
                 </div>
@@ -877,6 +929,14 @@ export default async function ResultsPage({
                     </LockedSection>
                   ) : (
                     <p className="text-muted">{t("tabDoctorSignedOut")}</p>
+                  )}
+
+                  {/* NIGHT5 Task 20 — a 72-hour read-only share link for a doctor. */}
+                  {user && rep.owner_id && (
+                    <div data-testid="share-with-doctor-slot" className="flex flex-wrap items-center gap-3">
+                      <ShareWithDoctorButton reportId={id} />
+                      <PrintButton />
+                    </div>
                   )}
                 </div>
               ),

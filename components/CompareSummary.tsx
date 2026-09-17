@@ -15,16 +15,21 @@ const CHANGE_TAG: Record<ChangeClass, { label: string; className: string } | nul
   stable: null,
 };
 
-function ChangeTag({ changeClass }: { changeClass: ChangeClass }) {
+/** NIGHT4 — a change-class → localised label map the caller may pass. Absent →
+ *  the English defaults above, so existing callers render byte-identically. */
+export type ChangeClassLabels = Partial<Record<Exclude<ChangeClass, "stable">, string>>;
+
+function ChangeTag({ changeClass, labels }: { changeClass: ChangeClass; labels?: ChangeClassLabels }) {
   const tag = CHANGE_TAG[changeClass];
   if (!tag) return null;
+  const label = (labels && changeClass !== "stable" && labels[changeClass]) || tag.label;
   return (
     <span
       data-testid="change-class-tag"
       data-change-class={changeClass}
       className={`inline-block rounded-full px-2 py-0.5 text-xs font-medium ${tag.className}`}
     >
-      {tag.label}
+      {label}
     </span>
   );
 }
@@ -40,10 +45,16 @@ export function CompareSummary({
   summary,
   heading,
   countLabel,
+  changeLabels,
+  readTogetherLabel = "What these results read as together",
 }: {
   summary: CompareChangeSummary;
   heading: string;
   countLabel: string;
+  /** NIGHT4 — localised change-class chip labels; absent → English defaults. */
+  changeLabels?: ChangeClassLabels;
+  /** NIGHT4 — localised "What these results read as together" heading. */
+  readTogetherLabel?: string;
 }) {
   if (!summary.hasContent) return null;
   return (
@@ -61,7 +72,7 @@ export function CompareSummary({
           <ul className="space-y-2 text-ink/85">
             {summary.changes.map((c, i) => (
               <li key={`${c.canonical}-${i}`} className="flex flex-wrap items-baseline gap-2">
-                <ChangeTag changeClass={c.changeClass} />
+                <ChangeTag changeClass={c.changeClass} labels={changeLabels} />
                 <span>{c.text}</span>
               </li>
             ))}
@@ -73,7 +84,7 @@ export function CompareSummary({
         <div data-testid="compare-summary-patterns">
           <p className="mb-2 flex items-center gap-2 text-sm font-semibold text-ink">
             <Layers className="size-4 text-brand" aria-hidden />
-            What these results read as together
+            {readTogetherLabel}
           </p>
           <ul className="space-y-2 text-ink/85">
             {summary.patterns.map((p) => (

@@ -14,6 +14,7 @@ import { test, expect, type Page } from "@playwright/test";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { seedOnboardingConsent } from "./seed-consent";
 import { statSync } from "node:fs";
+import { HINDI_PARAMETERS } from "../content/hi/parameters";
 
 const hasDb = !!(process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY);
 const liveEnv = !!process.env.E2E_LIVE;
@@ -153,7 +154,7 @@ for (const vp of [
       expect(noHindi.status()).toBe(404);
       await page.goto("/hi/parameters"); // 73
       await expect(page.getByTestId("param-card").first()).toBeVisible();
-      expect(await page.getByTestId("param-card").count()).toBe(44);
+      expect(await page.getByTestId("param-card").count()).toBe(HINDI_PARAMETERS.length);
       await page.getByTestId("lang-index-search").fill("mcv"); // 74
       await expect(page.getByTestId("param-card").filter({ hasText: /MCV/i }).first()).toBeVisible();
       await page.goto("/ar/parameters/hemoglobin"); // 75

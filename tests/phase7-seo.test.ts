@@ -19,6 +19,8 @@ import { publishedPatternPages } from "@/content/patterns/data";
 import { publishedConditionPages } from "@/content/conditions/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { HINDI_PATTERN_PAGES } from "@/content/hi/patterns";
+import { ES_PATTERN_PAGES } from "@/content/es/patterns";
+import { PT_PATTERN_PAGES } from "@/content/pt/patterns";
 import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { allPublishedLangPages } from "@/content/i18n/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
@@ -69,6 +71,8 @@ describe("phase 7 — sitemap", () => {
       4 + // Session 2 Task 6 + NIGHT23 Task 31: /about/{methodology,medical-safety,editorial-policy,grievance-redressal}
       1 + // Session 4 Task 7: /hi/patterns index
       HINDI_PATTERN_PAGES.length + // Session 4 Task 7: each Hindi pattern page
+      1 + ES_PATTERN_PAGES.length + // NIGHT5 Task 17: /es/patterns index + pages
+      1 + PT_PATTERN_PAGES.length + // NIGHT5 Task 18: /pt/patterns index + pages
       HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
       allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
       9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)
