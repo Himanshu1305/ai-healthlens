@@ -95,10 +95,11 @@ export default async function MeeraPage() {
           visitor — signed-out get a sign-up prompt too, free keep this upgrade
           callout, Pro see a direct-entry callout instead. The static callout below
           is the SSR/indexed default (crawlers + no-JS + first paint). */}
+      <div className="mt-4">
       <MeeraAccess>
         <section
           data-testid="meera-upsell"
-          className="mt-4 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
+          className="rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
         >
           <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
             <HeartHandshake className="size-5 shrink-0 text-brand" aria-hidden />
@@ -114,6 +115,7 @@ export default async function MeeraPage() {
           </Link>
         </section>
       </MeeraAccess>
+      </div>
 
       <p className="mt-5 text-muted">{t("heroBody")}</p>
       <Link

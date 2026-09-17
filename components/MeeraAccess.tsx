@@ -30,24 +30,25 @@ export function MeeraAccess({ children }: { children: React.ReactNode }) {
   const { view } = useSignedIn();
   const { plan, ready: planReady } = usePlan();
 
-  // Pro / unlimited / admin — direct entry, no upgrade nudge.
+  // Pro / unlimited / admin — direct entry, no upgrade nudge. (D4: no mt-* in
+  // components — the page wrapper owns the top margin; inner spacing via space-y.)
   if (view === "signed-in" && planReady && isPaid(plan)) {
     return (
       <section
         data-testid="meera-pro-direct"
-        className="mt-4 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
+        className="space-y-2 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
       >
         <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
           <Sparkles className="size-5 shrink-0 text-brand" aria-hidden />
           You&rsquo;re on Pro
         </h2>
-        <p className="mt-1.5 text-sm text-muted">
+        <p className="text-sm text-muted">
           Ask Meera about any report you&rsquo;ve uploaded — start from your results.
         </p>
         <Link
           href="/upload"
           data-testid="meera-direct-cta"
-          className="mt-3 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+          className="inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
         >
           Start with your results →
         </Link>
@@ -56,22 +57,23 @@ export function MeeraAccess({ children }: { children: React.ReactNode }) {
   }
 
   // Signed-out and free (and the loading/SSR default) keep the static Pro callout.
+  // space-y-3 separates the callout from the sign-up prompt (no mt-* — D4).
   return (
-    <>
+    <div className="space-y-3">
       {children}
       {view === "signed-out" && (
         <section
           data-testid="meera-signup-prompt"
-          className="mt-3 rounded-xl border border-hairline bg-surface p-4 sm:p-5"
+          className="space-y-2 rounded-xl border border-hairline bg-surface p-4 sm:p-5"
         >
           <h2 className="flex items-center gap-2 font-serif text-base font-semibold text-ink">
             <UserPlus className="size-5 shrink-0 text-brand" aria-hidden />
             New to ReadMyReport?
           </h2>
-          <p className="mt-1.5 text-sm text-muted">
+          <p className="text-sm text-muted">
             Ask Meera is available for Pro users. Sign up free to get started.
           </p>
-          <div className="mt-3 flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2">
             <Link
               href="/signup"
               data-testid="meera-signup-cta"
@@ -89,6 +91,6 @@ export function MeeraAccess({ children }: { children: React.ReactNode }) {
           </div>
         </section>
       )}
-    </>
+    </div>
   );
 }

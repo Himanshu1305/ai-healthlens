@@ -37,8 +37,9 @@ describe("SIDEBAR_PRICING Fix 2 — Meera access nudge (state-aware)", () => {
 
   it("free (and loading/SSR) users keep the static Pro upsell (children)", () => {
     // The default branch renders {children} — the indexed static upsell — so free
-    // users see the approved upgrade nudge and crawlers get the SSR content.
-    expect(access).toMatch(/return \(\s*<>\s*\{children\}/);
+    // users see the approved upgrade nudge and crawlers get the SSR content. The
+    // wrapper uses space-y-3 (D4: no mt-* in components).
+    expect(access).toMatch(/return \(\s*<div className="space-y-3">\s*\{children\}/);
   });
 
   it("the /meera page wraps its static upsell in MeeraAccess and stays server-rendered", () => {
