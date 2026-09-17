@@ -134,11 +134,12 @@ export function AppSidebar() {
   // users or on the unauthenticated share page.
   if (view !== "signed-in" || onShare) return null;
 
-  const primaryNav: SidebarLink[] = [
+  // SIDEBAR_PRICING Fix 1 — the DESKTOP rail carries only My Reports: it is the one
+  // authenticated destination NOT in the top nav. Parameters, Languages and Ask
+  // Meera live in the top nav (visible on desktop), so the rail no longer repeats
+  // them, and the "Analyze a report" CTA is gone from the rail (also in the top nav).
+  const railNav: SidebarLink[] = [
     { href: "/dashboard", label: t("myReports"), icon: FileText, testid: "nav-dashboard" },
-    { href: "/parameters", label: t("parameters"), icon: ListChecks },
-    { href: "/languages", label: t("languages"), icon: Globe },
-    { href: "/meera", label: t("askMeera"), icon: Sparkles, testid: "nav-ask-meera" },
   ];
   const accountNav: SidebarLink[] = [
     { href: "/profile", label: t("profile"), icon: User, testid: "nav-profile" },
@@ -147,8 +148,11 @@ export function AppSidebar() {
   ];
   // The general destinations that live in the desktop top nav (hidden on mobile).
   // Rendered ONLY in the mobile drawer so a signed-in phone user is never stranded
-  // without Explore / Why us / Pricing / Compare.
-  const browseNav: SidebarLink[] = [
+  // without Parameters / Languages / Ask Meera / Explore / Why us / Pricing.
+  const generalNav: SidebarLink[] = [
+    { href: "/parameters", label: t("parameters"), icon: ListChecks, testid: "drawer-nav-parameters" },
+    { href: "/languages", label: t("languages"), icon: Globe, testid: "drawer-nav-languages" },
+    { href: "/meera", label: t("askMeera"), icon: Sparkles, testid: "drawer-nav-ask-meera" },
     { href: "/learn", label: t("learn"), icon: Compass, testid: "drawer-nav-explore" },
     { href: "/why-readmyreport", label: t("whyUs"), icon: HelpCircle, testid: "drawer-nav-why" },
     { href: "/pricing", label: t("plans"), icon: Tag, testid: "drawer-nav-plans" },
@@ -183,9 +187,14 @@ export function AppSidebar() {
 
   /** The full sidebar body, shared by the desktop rail and the mobile drawer.
       `withBrowse` adds the top-nav general links (drawer only — the desktop rail
-      sits beside the visible top nav, so it does not repeat them). */
+      sits beside the visible top nav, so it does not repeat them).
+
+      SIDEBAR_PRICING Fix 1 — tighter spacing: the column gap drops from gap-4 to
+      gap-2, the section dividers from my-2 to my-1.5, and section headers use
+      pt-3 (12px top) / pb-1 (4px bottom). No "Analyze a report" CTA, no
+      "Navigation" header above the single My Reports item. */
   const Body = ({ iconOnly, withBrowse = false }: { iconOnly: boolean; withBrowse?: boolean }) => (
-    <div className="flex h-full flex-col gap-4">
+    <div className="flex h-full flex-col gap-2">
       {/* Logo — collapses to the mark only. */}
       <Link
         href="/"
@@ -198,31 +207,22 @@ export function AppSidebar() {
         {!iconOnly && <span className="font-serif text-lg font-semibold tracking-tight">{brand.name}</span>}
       </Link>
 
-      {/* Primary CTA. */}
-      <Link
-        href="/upload"
-        onClick={closeDrawer}
-        data-testid="sidebar-cta"
-        title={iconOnly ? t("analyzeCta") : undefined}
-        className={[
-          "flex min-h-11 items-center justify-center rounded-md bg-brand text-sm font-medium text-brand-foreground hover:opacity-95",
-          iconOnly ? "px-0" : "px-3",
-        ].join(" ")}
-      >
-        {iconOnly ? "+" : t("analyzeCta")}
-      </Link>
+      <div className="my-1.5 border-t border-hairline" />
 
       <nav className="flex flex-1 flex-col gap-1 overflow-y-auto" aria-label="Sidebar">
-        {!iconOnly && (
-          <p className="px-3 pt-2 text-xs font-medium uppercase tracking-wide text-muted">{t("navigation")}</p>
-        )}
-        {primaryNav.map((l) => (
+        {/* My Reports — the one nav item unique to the sidebar. */}
+        {railNav.map((l) => (
           <NavRow key={l.href} link={l} iconOnly={iconOnly} />
         ))}
 
-        <div className="my-2 border-t border-hairline" />
+        {/* Mobile drawer only — the top-nav general links (the desktop rail sits
+            beside the visible top nav, so it does not repeat them). */}
+        {withBrowse &&
+          generalNav.map((l) => <NavRow key={l.href} link={l} iconOnly={false} />)}
+
+        <div className="my-1.5 border-t border-hairline" />
         {!iconOnly && (
-          <div className="flex items-center justify-between px-3 pt-1">
+          <div className="flex items-center justify-between px-3 pb-1 pt-3">
             <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("account")}</p>
             {showProTag && <ProTag />}
           </div>
@@ -233,7 +233,7 @@ export function AppSidebar() {
 
         {showAdmin && (
           <>
-            <div className="my-2 border-t border-hairline" />
+            <div className="my-1.5 border-t border-hairline" />
             <NavRow
               link={{ href: "/admin", label: t("admin"), icon: ShieldCheck, testid: "nav-admin" }}
               iconOnly={iconOnly}
@@ -241,17 +241,7 @@ export function AppSidebar() {
           </>
         )}
 
-        {withBrowse && (
-          <>
-            <div className="my-2 border-t border-hairline" />
-            <p className="px-3 pt-1 text-xs font-medium uppercase tracking-wide text-muted">{t("learn")}</p>
-            {browseNav.map((l) => (
-              <NavRow key={l.href} link={l} iconOnly={false} />
-            ))}
-          </>
-        )}
-
-        <div className="my-2 border-t border-hairline" />
+        <div className="my-1.5 border-t border-hairline" />
         <button
           type="button"
           onClick={signOut}

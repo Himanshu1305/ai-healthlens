@@ -75,10 +75,14 @@ test.describe("NAV_UX Fix 1 — persistent left sidebar", () => {
   });
 
   test("POSITIVE: active page link is visually distinct (data-active on the current route)", async ({ page }) => {
-    await page.setViewportSize({ width: 1280, height: 800 });
+    // SIDEBAR_PRICING Fix 1 moved Parameters out of the desktop rail into the
+    // mobile drawer's general nav, so exercise the active-state there (on /parameters
+    // the drawer's Parameters row is the current route).
+    await page.setViewportSize({ width: 390, height: 844 });
     await signIn(page);
     await page.goto("/parameters", { waitUntil: "networkidle" });
-    const active = page.getByTestId("app-sidebar").locator('a[href="/parameters"]');
+    await page.getByTestId("sidebar-hamburger").click();
+    const active = page.getByTestId("sidebar-drawer").getByTestId("drawer-nav-parameters");
     await expect(active).toHaveAttribute("data-active", "true");
   });
 

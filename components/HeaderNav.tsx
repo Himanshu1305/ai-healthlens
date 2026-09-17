@@ -205,6 +205,16 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
             only the signed-out "Sign in" link (and the neutral loading slot);
             signed-in users see their account entirely in the sidebar. */}
         {authView !== "signed-in" && <AuthNav />}
+        {/* SIDEBAR_PRICING Fix 1/2 — Ask Meera as a secondary nav link between the
+            search icon and the primary CTA, visible to ALL users (a Pro nudge). It
+            is a text link (nav-item style), never the primary-CTA style. */}
+        <Link
+          href="/meera"
+          data-testid="nav-ask-meera"
+          className="text-muted hover:text-ink"
+        >
+          {t("askMeera")}
+        </Link>
         <Link
           href="/upload"
           className="rounded-md bg-brand px-3 py-2 text-sm font-medium text-brand-foreground hover:opacity-95"
@@ -317,6 +327,18 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                   className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                 >
                   {t("languages")}
+                </Link>
+              </li>
+              {/* SIDEBAR_PRICING Fix 1/2 — Ask Meera in the mobile menu for
+                  signed-out users too (visible to all as a Pro nudge). Signed-in
+                  users get it in the sidebar drawer's general section. */}
+              <li>
+                <Link
+                  href="/meera"
+                  data-testid="mobile-nav-ask-meera"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("askMeera")}
                 </Link>
               </li>
               <li>
