@@ -23,9 +23,16 @@ describe("Phase 6 — report-analyzer intent (positive)", () => {
     expect(src).toContain("/privacy-first");
   });
 
-  it("the homepage adds a report-analyzer section using natural phrasing", () => {
+  it("the homepage drives the analyze intent via the hero + bottom CTA to /upload", () => {
+    // HOMEPAGE_REDESIGN — the standalone analyze-section became the hero CTA + the
+    // full-width bottom CTA, both to /upload.
+    const hero = read("components/home/HomeHero.tsx");
     const src = read("app/(marketing)/page.tsx");
-    expect(src).toContain('data-testid="analyze-section"');
+    expect(hero).toContain('data-testid="hero-cta"');
+    expect(hero).toMatch(/href="\/upload"/);
+    expect(src).toContain('data-testid="bottom-cta-button"');
+    expect(src).toMatch(/href="\/upload"/);
+    // the en.landing analyze copy stays natural (no banned marketing — checked below).
     expect(locale.landing.analyzeTitle.toLowerCase()).toContain("analyse your lab report");
   });
 

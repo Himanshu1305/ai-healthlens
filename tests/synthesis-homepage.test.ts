@@ -1,17 +1,21 @@
 /**
- * tests/synthesis-homepage.test.ts — homepage privacy declaration (Phase 4).
+ * tests/synthesis-homepage.test.ts — homepage privacy + hero invariants.
  *
- * A section only: the hero H1 must be unchanged and no banned absolute may
- * appear. (Page rendering + navigation are asserted in e2e; .tsx can't import
- * into vitest — lesson #10.)
+ * HOMEPAGE_REDESIGN replaced the homepage. The privacy differentiator is now the
+ * trust strip (File deleted / Never trains AI / DPDP & GDPR) with a link to
+ * /privacy-first, and the hero H1 is "Understand the report. Not just the numbers."
+ * rendered by the HomeHero island. These guard that privacy stays marketed, the
+ * page keeps exactly one <h1>, and no banned privacy absolute appears in the
+ * visible copy.
  */
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import en from "@/locales/en.json";
 
 const ROOT = process.cwd();
-const PAGE = readFileSync(join(ROOT, "app/(marketing)/page.tsx"), "utf8");
+const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
+const PAGE = read("app/(marketing)/page.tsx");
+const HERO = read("components/home/HomeHero.tsx");
 
 const BANNED_ABSOLUTES = [
   "never leaves your device",
@@ -23,38 +27,30 @@ const BANNED_ABSOLUTES = [
   "we never see your data",
 ];
 
-describe("homepage privacy declaration — positive", () => {
-  it("the privacy keys exist and the safety line is the exact promised copy", () => {
-    const L = en.landing as Record<string, string>;
-    expect(L.privacyTitle).toBeTruthy();
-    expect(L.privacyLede).toBeTruthy();
-    expect(L.privacySafety).toBe("Safety information is never behind a paywall.");
-    for (const k of ["privacyPoint1", "privacyPoint2", "privacyPoint3", "privacyPoint4"])
-      expect(L[k]).toBeTruthy();
-  });
-
-  it("the section is added and links to /privacy-first", () => {
-    expect(PAGE).toContain('data-testid="privacy-declaration"');
+describe("homepage privacy — positive", () => {
+  it("the trust strip markets privacy and links to /privacy-first", () => {
+    expect(PAGE).toContain('data-testid="privacy-trust-strip"');
+    expect(PAGE).toContain('data-testid="privacy-first-link"');
     expect(PAGE).toContain('href="/privacy-first"');
   });
 });
 
-describe("homepage privacy declaration — negative (no restructuring, no absolutes)", () => {
-  it("the hero H1 is unchanged (exact string) and there is exactly one <h1", () => {
-    expect((en.landing as Record<string, string>).heroTitle).toBe(
-      "Your lab report shouldn't require a medical degree to understand.",
-    );
-    // The page renders a single <h1> (the hero) — a section only, not a restructure.
-    const h1Count = (PAGE.match(/<h1/g) ?? []).length;
-    expect(h1Count).toBe(1);
-    expect(PAGE).toContain('{t("heroTitle")}');
+describe("homepage hero — negative (single h1, no absolutes)", () => {
+  it("the hero renders exactly one <h1> with the redesigned copy", () => {
+    // The single <h1> lives in the HomeHero island; the page shell renders none.
+    expect((PAGE.match(/<h1/g) ?? []).length).toBe(0);
+    expect((HERO.match(/<h1/g) ?? []).length).toBe(1);
+    expect(HERO).toContain("Understand the report.");
+    expect(HERO).toContain("Not just the numbers.");
   });
 
-  it("no banned privacy absolute appears in the new copy", () => {
-    const L = en.landing as Record<string, string>;
-    const copy = [L.privacyTitle, L.privacyLede, L.privacyPoint1, L.privacyPoint2, L.privacyPoint3, L.privacyPoint4, L.privacySafety]
-      .join(" ")
-      .toLowerCase();
-    for (const b of BANNED_ABSOLUTES) expect(copy).not.toContain(b);
+  it("the old 'medical degree' headline is gone from the visible homepage copy", () => {
+    expect(PAGE.toLowerCase()).not.toContain("medical degree");
+    expect(HERO.toLowerCase()).not.toContain("medical degree");
+  });
+
+  it("no banned privacy absolute appears in the visible homepage copy", () => {
+    const copy = `${PAGE} ${HERO}`.toLowerCase();
+    for (const b of BANNED_ABSOLUTES) expect(copy, b).not.toContain(b);
   });
 });

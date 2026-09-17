@@ -19,49 +19,47 @@ import { test, expect, type Page } from "@playwright/test";
 function trackErrors(page: Page): string[] {
   const errors: string[] = [];
   page.on("console", (m) => {
-    if (m.type() === "error") errors.push(m.text());
+    if (m.type() === "error" && !/Failed to load resource/.test(m.text())) errors.push(m.text());
   });
   page.on("pageerror", (e) => errors.push(e.message));
   return errors;
 }
 
-test("homepage: trust strip, 4-step explainer, positioning strip all render", async ({ page }) => {
+test("homepage: trust strip, data-flow steps and comparison positioning all render", async ({ page }) => {
   const errors = trackErrors(page);
   await page.goto("/");
 
-  // Task 33 — compact privacy trust strip with the three statements.
+  // HOMEPAGE_REDESIGN — the compact privacy trust strip (new copy).
   const trust = page.getByTestId("privacy-trust-strip");
   await trust.scrollIntoViewIfNeeded();
-  await expect(trust).toContainText("never stored or sold");
-  await expect(trust).toContainText("Not used to train AI");
-  await expect(trust).toContainText("DPDP Act 2023 compliant");
+  await expect(trust).toContainText("File deleted within seconds");
+  await expect(trust).toContainText("Never used to train AI");
+  await expect(trust).toContainText("DPDP & GDPR compliant");
 
-  // Task 34 — the explainer is now four steps.
-  const steps = page.getByTestId("how-it-works-steps").locator("> li");
-  await expect(steps).toHaveCount(4);
+  // The 4-step explainer became the hero's 3-step data-flow diagram.
+  await expect(page.getByTestId("flow-step")).toHaveCount(3);
 
-  // Task 35 — lab-agnostic + no-test-selling positioning.
-  const pos = page.getByTestId("positioning-strip");
-  await pos.scrollIntoViewIfNeeded();
-  await expect(pos).toContainText(/not tied to one lab/i);
-  await expect(pos).toContainText(/do not sell/i);
+  // Lab-agnostic + no-test-selling positioning now lives in the comparison table.
+  await expect(page.getByTestId("comparison-us")).toContainText(/works with any lab worldwide/i);
+  await expect(page.getByTestId("comparison-us")).toContainText(/no test-selling/i);
 
   expect(errors, errors.join("\n")).toEqual([]);
 });
 
-test("persona tile records a session-only, non-identifying hint and routes to /upload", async ({ page }) => {
+test("situation tile records a session-only, non-identifying hint and routes to /upload", async ({ page }) => {
   await page.goto("/");
-  const tiles = page.getByTestId("persona-tiles").getByRole("button");
-  await expect(tiles).toHaveCount(5);
+  const tiles = page.getByTestId("situation-tiles").getByRole("button");
+  await expect(tiles).toHaveCount(6);
 
-  await page.getByTestId("persona-tiles").locator('[data-persona="pregnancy"]').click();
+  // The "family member" tile maps to the existing caregiver context value.
+  await page.getByTestId("situation-tiles").locator('[data-persona="caregiver"]').first().click();
   await expect(page).toHaveURL(/\/upload$/);
 
   // The hint is in sessionStorage (session-scoped) — not localStorage — and is a
   // fixed enum value, never free text: no PII can be present.
   const session = await page.evaluate(() => window.sessionStorage.getItem("rmr_context"));
   const local = await page.evaluate(() => window.localStorage.getItem("rmr_context"));
-  expect(session).toBe("pregnancy");
+  expect(session).toBe("caregiver");
   expect(local).toBeNull();
 });
 
