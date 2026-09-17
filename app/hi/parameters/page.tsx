@@ -44,6 +44,8 @@ export default function Page() {
       heading={meta.heading}
       searchPlaceholder={meta.searchPlaceholder}
       noResults={meta.noResults}
+      bannerText={meta.bannerText}
+      bannerLink={meta.bannerLink}
       items={langIndexItems(LANG)}
       fontClassName={langFontClass(LANG)}
       fontStyle={langFontStyle(LANG)}
