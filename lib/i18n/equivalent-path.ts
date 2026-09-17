@@ -57,6 +57,19 @@ export function languageEquivalentPath(pathname: string, code: string): string |
   return target === current ? null : target;
 }
 
+/**
+ * NAV_UX Fix 4 — should the language selector be shown on this route? It only
+ * does something on the parameter INDEX and DETAIL pages (English + prefixed),
+ * where it sets the preference / navigates to the language variant. Everywhere
+ * else (home, /languages, /conditions, /patterns, /systems, /about, /pricing,
+ * /results, /share, …) it is a no-op, so it is hidden. This is a route predicate,
+ * not a page-by-page exclusion list: it reuses the same `parse` that decides
+ * whether a language equivalent exists at all.
+ */
+export function isLanguageSwitchableRoute(pathname: string): boolean {
+  return parse(pathname) !== null;
+}
+
 /** The current language code implied by a pathname (for showing "current"). */
 export function currentLanguageFromPath(pathname: string): LanguageCode {
   const clean = pathname.split(/[?#]/)[0];

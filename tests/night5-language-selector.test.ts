@@ -77,11 +77,18 @@ describe("NIGHT5 Task 3 — selector wiring", () => {
     expect(c).toContain("العربية");
   });
 
-  it("the selector is mounted in the header nav (desktop + mobile) and the /languages hub", () => {
+  it("the selector is mounted in the header nav (desktop + mobile)", () => {
     const nav = read("components/HeaderNav.tsx");
     expect(nav).toContain("LanguageSelector");
     expect(nav).toContain("mobile-language-row");
+  });
+
+  it("NAV_UX Fix 3 — the redundant selector dropdown is removed from the /languages hub", () => {
+    // The 9 language cards already select a language; the dropdown did nothing here.
     const hub = read("app/languages/page.tsx");
-    expect(hub).toContain("LanguageSelector");
+    expect(hub).not.toContain("LanguageSelector");
+    expect(hub).not.toContain("languages-selector-slot");
+    // The cards themselves remain.
+    expect(hub).toContain('data-testid="language-card"');
   });
 });

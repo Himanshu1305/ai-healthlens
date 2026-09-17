@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { brand } from "@/lib/brand";
@@ -9,13 +10,12 @@ import { CATEGORIES } from "@/content/learn/categories";
 import { AuthNav } from "@/components/AuthNav";
 import { SiteSearch } from "@/components/SiteSearch";
 import { useSignedIn } from "@/hooks/use-signed-in";
-import { usePlan } from "@/hooks/use-plan";
-import { proTagVisible, adminLinkVisible } from "@/lib/auth/plan-cookie";
-import { ProTag } from "@/components/ProTag";
+import { useSidebar } from "@/components/sidebar/SidebarContext";
 import { FOUNDING_WINDOW_ENDS, isFoundingWindowOpen } from "@/lib/payments/plans";
 import { ParametersMegaMenu } from "@/components/ParametersMegaMenu";
 import { ParametersAccordion } from "@/components/ParametersAccordion";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { isLanguageSwitchableRoute } from "@/lib/i18n/equivalent-path";
 import type { NavPanel } from "@/lib/nav-panels";
 
 const LEARN_LINKS = [
@@ -48,9 +48,15 @@ const FOUNDING_OPEN = isFoundingWindowOpen();
 export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
   const t = useTranslations("nav");
   const { view: authView } = useSignedIn();
-  const { plan, ready: planReady } = usePlan();
-  const showProTag = planReady && proTagVisible(plan);
-  const showAdmin = planReady && adminLinkVisible(plan);
+  // NAV_UX Fix 1 — signed-in users get the persistent sidebar + its mobile drawer
+  // (openDrawer), so the authenticated cluster (Account/Admin/Pro/Ask Meera) and
+  // the legacy mobile menu are no longer rendered in the top nav for them.
+  const { openDrawer } = useSidebar();
+  // NAV_UX Fix 4 — the language selector is shown only on parameter routes, where
+  // it actually navigates to a language variant; hidden everywhere else (route
+  // predicate, not a page list).
+  const pathname = usePathname() || "/";
+  const showLangSelector = isLanguageSwitchableRoute(pathname);
   const [learnOpen, setLearnOpen] = useState(false);
   const [pricingOpen, setPricingOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -190,9 +196,15 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </div>
 
         <SiteSearch />
-        {/* NIGHT5 Task 3 — user-facing language switcher (localStorage rmr_lang_pref). */}
-        <LanguageSelector />
-        <AuthNav />
+        {/* NIGHT5 Task 3 — user-facing language switcher (localStorage rmr_lang_pref).
+            NAV_UX Fix 4 — shown only on parameter routes (where it navigates to a
+            variant); hidden elsewhere, where it was a no-op. */}
+        {showLangSelector && <LanguageSelector />}
+        {/* NAV_UX Fix 1 — the authenticated cluster (Account dropdown, Ask Meera,
+            Pro tag, Admin) moved to the persistent sidebar. AuthNav now renders
+            only the signed-out "Sign in" link (and the neutral loading slot);
+            signed-in users see their account entirely in the sidebar. */}
+        {authView !== "signed-in" && <AuthNav />}
         <Link
           href="/upload"
           className="rounded-md bg-brand px-3 py-2 text-sm font-medium text-brand-foreground hover:opacity-95"
@@ -204,16 +216,31 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
       {/* Mobile trigger */}
       <div className="flex items-center gap-2 md:hidden">
         <SiteSearch />
-        <button
-          type="button"
-          data-testid="nav-hamburger"
-          aria-label={t("openMenu")}
-          aria-expanded={mobileOpen}
-          onClick={() => setMobileOpen(true)}
-          className="inline-flex size-11 items-center justify-center rounded-md border border-hairline text-ink"
-        >
-          <Menu className="size-5" aria-hidden />
-        </button>
+        {/* NAV_UX Fix 1 — one hamburger per auth state (never two): signed-in users
+            open the sidebar slide-over drawer; everyone else opens the legacy
+            full-screen menu below. */}
+        {authView === "signed-in" ? (
+          <button
+            type="button"
+            data-testid="sidebar-hamburger"
+            aria-label={t("openMenu")}
+            onClick={openDrawer}
+            className="inline-flex size-11 items-center justify-center rounded-md border border-hairline text-ink"
+          >
+            <Menu className="size-5" aria-hidden />
+          </button>
+        ) : (
+          <button
+            type="button"
+            data-testid="nav-hamburger"
+            aria-label={t("openMenu")}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen(true)}
+            className="inline-flex size-11 items-center justify-center rounded-md border border-hairline text-ink"
+          >
+            <Menu className="size-5" aria-hidden />
+          </button>
+        )}
       </div>
 
       {/* Mobile full-screen panel */}
@@ -247,14 +274,17 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
 
           {/* NIGHT5 Task 3 — language switcher at the top of the mobile panel. In
               its own container (stops the panel's close-on-click) so the dropdown
-              can open; choosing a language closes the panel via onChoose. */}
-          <div
-            className="border-b border-hairline px-4 py-3"
-            onClick={(e) => e.stopPropagation()}
-            data-testid="mobile-language-row"
-          >
-            <LanguageSelector onChoose={() => setMobileOpen(false)} />
-          </div>
+              can open; choosing a language closes the panel via onChoose.
+              NAV_UX Fix 4 — only on parameter routes (a no-op elsewhere). */}
+          {showLangSelector && (
+            <div
+              className="border-b border-hairline px-4 py-3"
+              onClick={(e) => e.stopPropagation()}
+              data-testid="mobile-language-row"
+            >
+              <LanguageSelector onChoose={() => setMobileOpen(false)} />
+            </div>
+          )}
 
           <nav
             className="flex-1 overflow-y-auto px-4 py-4"
@@ -330,65 +360,12 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                 </Link>
               </li>
 
-              {authView === "signed-in" ? (
-                <>
-                  {showProTag && (
-                    <li
-                      className="flex min-h-11 items-center gap-2 px-2 text-ink"
-                      data-testid="mobile-pro-tag-row"
-                    >
-                      <ProTag />
-                    </li>
-                  )}
-                  <li>
-                    <Link
-                      href="/dashboard"
-                      data-testid="mobile-nav-dashboard"
-                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                    >
-                      {t("dashboard")}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/meera"
-                      data-testid="mobile-nav-ask-meera"
-                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                    >
-                      {t("askMeera")}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/profile"
-                      data-testid="mobile-profile"
-                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                    >
-                      {t("profile")}
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/settings"
-                      data-testid="mobile-nav-settings"
-                      className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                    >
-                      {t("settings")}
-                    </Link>
-                  </li>
-                  {showAdmin && (
-                    <li>
-                      <Link
-                        href="/admin"
-                        data-testid="mobile-nav-admin"
-                        className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
-                      >
-                        {t("admin")}
-                      </Link>
-                    </li>
-                  )}
-                </>
-              ) : authView === "signed-out" ? (
+              {/* NAV_UX Fix 1 — the legacy full-screen menu opens only for
+                  signed-out / loading users (signed-in users use the sidebar
+                  drawer via the sidebar-hamburger). The authenticated cluster
+                  (Dashboard, Ask Meera, Profile, Settings, Admin, Pro) now lives
+                  in the sidebar, so only the "Sign in" link remains here. */}
+              {authView === "signed-out" && (
                 <li>
                   <Link
                     href="/login"
@@ -398,7 +375,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                     {t("signIn")}
                   </Link>
                 </li>
-              ) : null}
+              )}
             </ul>
           </nav>
 

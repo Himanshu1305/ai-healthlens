@@ -72,7 +72,12 @@
     "viewAllParameters": "View all parameters →",
     "allParameters": "All parameters →",
     "glossary": "Glossary",
-    "languages": "Languages"
+    "languages": "Languages",
+    "myReports": "My Reports",
+    "billing": "Billing",
+    "navigation": "Navigation",
+    "expandSidebar": "Expand sidebar",
+    "collapseSidebar": "Collapse sidebar"
   },
   "footer": {
     "tagline": "Understand your lab results. Track your health over time. Prepare better questions for your doctor.",

@@ -43,14 +43,18 @@ describe("Phase 3 — positive: nav additions (SUPERSEDED by NAV N2/N4)", () => 
   it("Ask Meera is in the authenticated nav (signed-in only) → /meera", () => {
     expect(authNav).toMatch(/data-testid="nav-ask-meera"[\s\S]*?href="\/meera"|href="\/meera"[\s\S]*?data-testid="nav-ask-meera"/);
   });
-  it("the mobile menu carries Why us, Plans, Compare and Ask Meera (below Dashboard), but NOT Security", () => {
+  it("the mobile menu carries Why us, Plans and Compare, but NOT Security/Privacy", () => {
     expect(header).toMatch(/data-testid="mobile-nav-why"/);
     expect(header).toMatch(/data-testid="mobile-nav-plans"/);
     expect(header).toMatch(/data-testid="mobile-nav-compare"/);
     expect(header).not.toMatch(/data-testid="mobile-nav-security"/);
     expect(header).not.toMatch(/data-testid="mobile-nav-privacy"/);
-    // Ask Meera sits immediately after Dashboard in the mobile authenticated list.
-    expect(header).toMatch(/mobile-nav-dashboard[\s\S]*?mobile-nav-ask-meera/);
+  });
+  it("Ask Meera sits after My Reports in the sidebar (NAV_UX Fix 1 moved it there)", () => {
+    // The authenticated cluster moved from the mobile menu to the sidebar; Ask
+    // Meera follows the My Reports (Dashboard) row in the sidebar nav order.
+    const sidebar = read("components/AppSidebar.tsx");
+    expect(sidebar).toMatch(/nav-dashboard[\s\S]*?nav-ask-meera/);
   });
 });
 
