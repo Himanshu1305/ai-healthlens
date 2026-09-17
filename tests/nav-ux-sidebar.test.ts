@@ -22,13 +22,17 @@ describe("NAV_UX Fix 1 — sidebar structure + gating", () => {
   });
 
   it("carries the required destinations with stable testids", () => {
-    for (const id of ["nav-dashboard", "nav-ask-meera", "nav-profile", "nav-settings", "nav-billing"]) {
+    // SIDEBAR_PRICING Fix 1 — the rail keeps My Reports + Account; Ask Meera moved
+    // to the top nav (and the mobile drawer's general section as drawer-nav-ask-meera).
+    for (const id of ["nav-dashboard", "nav-profile", "nav-settings", "nav-billing"]) {
       expect(sidebar, id).toContain(`testid: "${id}"`);
     }
-    // and the structural testids for the rail + drawer + controls.
-    for (const id of ["app-sidebar", "sidebar-drawer", "sidebar-backdrop", "sidebar-collapse-toggle", "sidebar-logo", "sidebar-cta", "sidebar-signout"]) {
+    // and the structural testids for the rail + drawer + controls (the "Analyze a
+    // report" CTA was removed from the sidebar — it lives in the top nav).
+    for (const id of ["app-sidebar", "sidebar-drawer", "sidebar-backdrop", "sidebar-collapse-toggle", "sidebar-logo", "sidebar-signout"]) {
       expect(sidebar, id).toContain(`data-testid="${id}"`);
     }
+    expect(sidebar).not.toContain('data-testid="sidebar-cta"');
   });
 
   it("the Admin item is gated on the readable plan cookie (fails closed)", () => {
@@ -80,8 +84,10 @@ describe("NAV_UX Fix 1 — top nav cleanup", () => {
   it("exactly one mobile hamburger per auth state (signed-in → sidebar drawer)", () => {
     expect(header).toMatch(/authView === "signed-in" \?[\s\S]*?data-testid="sidebar-hamburger"/);
     expect(header).toMatch(/data-testid="nav-hamburger"/); // signed-out / loading
-    // The signed-in authenticated cluster is gone from the legacy mobile menu.
+    // The signed-in authenticated cluster (Dashboard) is gone from the legacy mobile
+    // menu. Ask Meera, by contrast, is a general nav item now visible to ALL users
+    // (SIDEBAR_PRICING Fix 1/2), so it IS present in the legacy mobile menu.
     expect(header).not.toContain('data-testid="mobile-nav-dashboard"');
-    expect(header).not.toContain('data-testid="mobile-nav-ask-meera"');
+    expect(header).toContain('data-testid="mobile-nav-ask-meera"');
   });
 });
