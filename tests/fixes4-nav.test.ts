@@ -14,6 +14,10 @@ const read = (rel: string) =>
 
 const authNav = read("components/AuthNav.tsx");
 const headerNav = read("components/HeaderNav.tsx");
+// NAV_UX Fix 1 — the authenticated destinations (Dashboard/My Reports, Ask Meera,
+// Profile, Settings, Admin) moved out of the top nav into the persistent sidebar,
+// whose mobile slide-over drawer is the signed-in mobile menu.
+const sidebar = read("components/AppSidebar.tsx");
 
 describe("FIXES4 P3 positive: Dashboard link present for signed-in users", () => {
   it("the desktop account menu links to /dashboard", () => {
@@ -21,8 +25,11 @@ describe("FIXES4 P3 positive: Dashboard link present for signed-in users", () =>
     expect(authNav).toMatch(/href="\/dashboard"[\s\S]*?data-testid="nav-dashboard"/);
   });
 
-  it("the mobile menu links to /dashboard", () => {
-    expect(headerNav).toContain('data-testid="mobile-nav-dashboard"');
+  it("the sidebar (and its mobile drawer) links to /dashboard (My Reports)", () => {
+    // The sidebar renders one nav-dashboard row, used by both the desktop rail
+    // and the mobile drawer.
+    expect(sidebar).toContain('testid: "nav-dashboard"');
+    expect(sidebar).toMatch(/href: "\/dashboard"[\s\S]*?testid: "nav-dashboard"/);
   });
 });
 
@@ -43,8 +50,8 @@ describe("FIXES4 P3 negative", () => {
 });
 
 describe("FIXES4 P3 edge", () => {
-  it("the mobile menu item keeps a 44px touch target (min-h-11)", () => {
-    // The link sits in the mobile panel with the shared min-h-11 target class.
-    expect(headerNav).toMatch(/data-testid="mobile-nav-dashboard"[\s\S]*?min-h-11|min-h-11[\s\S]*?data-testid="mobile-nav-dashboard"/);
+  it("the sidebar nav rows keep a 44px touch target (min-h-11)", () => {
+    // The shared NavRow (desktop rail + mobile drawer) carries the min-h-11 target.
+    expect(sidebar).toMatch(/min-h-11/);
   });
 });

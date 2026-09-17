@@ -260,6 +260,11 @@
     "viewAllParameters": "అన్ని పరామితులను చూడండి →",
     "allParameters": "అన్ని పరామితులు →",
     "glossary": "పదకోశం",
-    "languages": "భాషలు"
+    "languages": "భాషలు",
+    "myReports": "నా రిపోర్ట్‌లు",
+    "billing": "బిల్లింగ్",
+    "navigation": "నావిగేషన్",
+    "expandSidebar": "సైడ్‌బార్‌ను విస్తరించండి",
+    "collapseSidebar": "సైడ్‌బార్‌ను కుదించండి"
   }
 }

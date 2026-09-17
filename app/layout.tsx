@@ -5,6 +5,7 @@ import { getLocale, getMessages } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { AppShell } from "@/components/AppShell";
 import "./globals.css";
 
 // Self-hosted (build-time inlined) subsets. Inter is banned by the design system.
@@ -77,9 +78,14 @@ export default async function RootLayout({
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
         <NextIntlClientProvider messages={messages}>
-          <SiteHeader />
-          <main className="flex-1">{children}</main>
-          <SiteFooter />
+          {/* NAV_UX Fix 1 — AppShell adds the persistent left sidebar for signed-in
+              users and shifts this content right on desktop via a CSS margin. It
+              renders nothing extra for signed-out users or on /share/[token]. */}
+          <AppShell>
+            <SiteHeader />
+            <main className="flex-1">{children}</main>
+            <SiteFooter />
+          </AppShell>
         </NextIntlClientProvider>
       </body>
     </html>

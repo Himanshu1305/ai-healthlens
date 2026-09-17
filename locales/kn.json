@@ -260,6 +260,11 @@
     "viewAllParameters": "ಎಲ್ಲಾ ನಿಯತಾಂಕಗಳನ್ನು ನೋಡಿ →",
     "allParameters": "ಎಲ್ಲಾ ನಿಯತಾಂಕಗಳು →",
     "glossary": "ಪದಕೋಶ",
-    "languages": "ಭಾಷೆಗಳು"
+    "languages": "ಭಾಷೆಗಳು",
+    "myReports": "ನನ್ನ ವರದಿಗಳು",
+    "billing": "ಬಿಲ್ಲಿಂಗ್",
+    "navigation": "ನ್ಯಾವಿಗೇಷನ್",
+    "expandSidebar": "ಸೈಡ್‌ಬಾರ್ ವಿಸ್ತರಿಸಿ",
+    "collapseSidebar": "ಸೈಡ್‌ಬಾರ್ ಸಂಕುಚಿಸಿ"
   }
 }

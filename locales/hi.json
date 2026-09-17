@@ -260,7 +260,12 @@
     "viewAllParameters": "सभी पैरामीटर देखें →",
     "allParameters": "सभी पैरामीटर →",
     "glossary": "शब्दावली",
-    "languages": "भाषाएँ"
+    "languages": "भाषाएँ",
+    "myReports": "मेरी रिपोर्ट",
+    "billing": "बिलिंग",
+    "navigation": "नेविगेशन",
+    "expandSidebar": "साइडबार बड़ा करें",
+    "collapseSidebar": "साइडबार छोटा करें"
   },
   "pdf": {
     "readingOfReport": "आपकी रिपोर्ट का पाठ",

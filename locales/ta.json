@@ -260,6 +260,11 @@
     "viewAllParameters": "அனைத்து அளவுருக்களையும் பார்க்கவும் →",
     "allParameters": "அனைத்து அளவுருக்கள் →",
     "glossary": "சொற்களஞ்சியம்",
-    "languages": "மொழிகள்"
+    "languages": "மொழிகள்",
+    "myReports": "எனது அறிக்கைகள்",
+    "billing": "பில்லிங்",
+    "navigation": "வழிசெலுத்தல்",
+    "expandSidebar": "பக்கப்பட்டியை விரிவாக்கு",
+    "collapseSidebar": "பக்கப்பட்டியைச் சுருக்கு"
   }
 }
