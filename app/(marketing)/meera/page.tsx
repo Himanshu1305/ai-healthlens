@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { MeeraAccess } from "@/components/MeeraAccess";
 
 /**
  * app/(marketing)/meera/page.tsx — the dedicated, INDEXED Meera page (OVERNIGHT
@@ -89,24 +90,30 @@ export default async function MeeraPage() {
       {/* Pro callout — in the hero, above the fold at 390px (N6.2, N8 copy).
           OVERNIGHT2 Task 24: bg-brand/5 read as a faint wash (the Task-8 lesson);
           use the visible brand-wash surface + a solid rail so the callout is
-          unmistakable above the fold. */}
-      <section
-        data-testid="meera-upsell"
-        className="mt-4 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
-      >
-        <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
-          <HeartHandshake className="size-5 shrink-0 text-brand" aria-hidden />
-          {t("upsellTitle")}
-        </h2>
-        <p className="mt-1.5 text-sm text-muted">{t("upsellBody")}</p>
-        <Link
-          href="/pricing"
-          data-testid="meera-upsell-cta"
-          className="mt-3 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+          unmistakable above the fold.
+          SIDEBAR_PRICING Fix 2: MeeraAccess (a client island) tailors this to the
+          visitor — signed-out get a sign-up prompt too, free keep this upgrade
+          callout, Pro see a direct-entry callout instead. The static callout below
+          is the SSR/indexed default (crawlers + no-JS + first paint). */}
+      <MeeraAccess>
+        <section
+          data-testid="meera-upsell"
+          className="mt-4 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-4 sm:p-5"
         >
-          {t("upsellCta")} →
-        </Link>
-      </section>
+          <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
+            <HeartHandshake className="size-5 shrink-0 text-brand" aria-hidden />
+            {t("upsellTitle")}
+          </h2>
+          <p className="mt-1.5 text-sm text-muted">{t("upsellBody")}</p>
+          <Link
+            href="/pricing"
+            data-testid="meera-upsell-cta"
+            className="mt-3 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+          >
+            {t("upsellCta")} →
+          </Link>
+        </section>
+      </MeeraAccess>
 
       <p className="mt-5 text-muted">{t("heroBody")}</p>
       <Link
