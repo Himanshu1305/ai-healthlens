@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { brand } from "@/lib/brand";
@@ -14,6 +15,7 @@ import { FOUNDING_WINDOW_ENDS, isFoundingWindowOpen } from "@/lib/payments/plans
 import { ParametersMegaMenu } from "@/components/ParametersMegaMenu";
 import { ParametersAccordion } from "@/components/ParametersAccordion";
 import { LanguageSelector } from "@/components/LanguageSelector";
+import { isLanguageSwitchableRoute } from "@/lib/i18n/equivalent-path";
 import type { NavPanel } from "@/lib/nav-panels";
 
 const LEARN_LINKS = [
@@ -50,6 +52,11 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
   // (openDrawer), so the authenticated cluster (Account/Admin/Pro/Ask Meera) and
   // the legacy mobile menu are no longer rendered in the top nav for them.
   const { openDrawer } = useSidebar();
+  // NAV_UX Fix 4 — the language selector is shown only on parameter routes, where
+  // it actually navigates to a language variant; hidden everywhere else (route
+  // predicate, not a page list).
+  const pathname = usePathname() || "/";
+  const showLangSelector = isLanguageSwitchableRoute(pathname);
   const [learnOpen, setLearnOpen] = useState(false);
   const [pricingOpen, setPricingOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -189,8 +196,10 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </div>
 
         <SiteSearch />
-        {/* NIGHT5 Task 3 — user-facing language switcher (localStorage rmr_lang_pref). */}
-        <LanguageSelector />
+        {/* NIGHT5 Task 3 — user-facing language switcher (localStorage rmr_lang_pref).
+            NAV_UX Fix 4 — shown only on parameter routes (where it navigates to a
+            variant); hidden elsewhere, where it was a no-op. */}
+        {showLangSelector && <LanguageSelector />}
         {/* NAV_UX Fix 1 — the authenticated cluster (Account dropdown, Ask Meera,
             Pro tag, Admin) moved to the persistent sidebar. AuthNav now renders
             only the signed-out "Sign in" link (and the neutral loading slot);
@@ -265,14 +274,17 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
 
           {/* NIGHT5 Task 3 — language switcher at the top of the mobile panel. In
               its own container (stops the panel's close-on-click) so the dropdown
-              can open; choosing a language closes the panel via onChoose. */}
-          <div
-            className="border-b border-hairline px-4 py-3"
-            onClick={(e) => e.stopPropagation()}
-            data-testid="mobile-language-row"
-          >
-            <LanguageSelector onChoose={() => setMobileOpen(false)} />
-          </div>
+              can open; choosing a language closes the panel via onChoose.
+              NAV_UX Fix 4 — only on parameter routes (a no-op elsewhere). */}
+          {showLangSelector && (
+            <div
+              className="border-b border-hairline px-4 py-3"
+              onClick={(e) => e.stopPropagation()}
+              data-testid="mobile-language-row"
+            >
+              <LanguageSelector onChoose={() => setMobileOpen(false)} />
+            </div>
+          )}
 
           <nav
             className="flex-1 overflow-y-auto px-4 py-4"
