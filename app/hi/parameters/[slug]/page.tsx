@@ -9,7 +9,8 @@ import { getParameterPage } from "@/content/parameters/data";
 import { robotsFor } from "@/lib/parameters/review-pending";
 import { hindiFaqsWithRomanized } from "@/content/hi/romanized";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
-import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { ParameterShareLanguageBar } from "@/components/ParameterShareLanguageBar";
+import { liveLanguagesFor } from "@/content/i18n/hub";
 import { article as articleLd, faqPage, breadcrumbList, medicalWebPage, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
@@ -112,12 +113,17 @@ export default async function HindiParameterPage({
         {p.intro}
       </p>
 
-      {/* NIGHT5 Task 21 — WhatsApp share in the page language (Hindi message). */}
-      <div className="mt-3">
-        <WhatsAppShareButton
-          lang="hi"
-          message={`${brand.name} — ${p.testName} के बारे में सरल भाषा में जानें: ${base.replace(/^https?:\/\//, "").replace(/\/$/, "")}/hi/parameters/${p.slug}`}
-          label="WhatsApp पर शेयर करें"
+      {/* UX FIX 2 — share + language links as a prominent bar below the answer-first
+          block: WhatsApp with a Hindi message + Hindi URL, and language pills (only
+          versions that exist for this parameter) with Hindi marked active. */}
+      <div className="mt-6">
+        <ParameterShareLanguageBar
+          shareRowLabel="इस पेज को शेयर करें"
+          langRowLabel="अपनी भाषा में पढ़ें"
+          shareMessage={`${brand.name} — ${p.testName} के बारे में सरल भाषा में जानें: ${base.replace(/^https?:\/\//, "").replace(/\/$/, "")}/hi/parameters/${p.slug}`}
+          shareLabel="WhatsApp पर शेयर करें"
+          languages={liveLanguagesFor(p.enSlug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
+          activeCode="hi"
         />
       </div>
 

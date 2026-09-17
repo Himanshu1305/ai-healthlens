@@ -14,7 +14,7 @@ import { TumourMarkerBanner } from "@/components/TumourMarkerBanner";
 import { isTumourMarkerPage } from "@/content/parameters/types";
 import { ValueBands } from "@/components/ValueBands";
 import { UnitConverterCard } from "@/components/UnitConverterCard";
-import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { ParameterShareLanguageBar } from "@/components/ParameterShareLanguageBar";
 import { createGlossaryLinker } from "@/components/GlossaryText";
 import { hasConversion, sampleValues } from "@/lib/units";
 import {
@@ -26,7 +26,7 @@ import {
 import { isPublished, shouldShowDraftBanner } from "@/lib/publish";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { publishedLangPages, LANG_CODES } from "@/content/i18n/data";
-import { languageCountFor, liveLanguagesFor } from "@/content/i18n/hub";
+import { liveLanguagesFor } from "@/content/i18n/hub";
 import { robotsFor } from "@/lib/parameters/review-pending";
 import { BODY_SYSTEMS, type SystemSlug } from "@/content/systems/taxonomy";
 import { conditionsForParameter } from "@/content/parameters/condition-links";
@@ -130,9 +130,6 @@ export default async function ParameterPage({
   const url = `${base}/parameters/${p.slug}`;
   const panel = PANEL_BY_KEY[p.panel];
 
-  // Language Hub — count of live language versions INCLUDING English. When >1 a
-  // small globe link to the per-parameter hub is shown just below the H1.
-  const languageCount = languageCountFor(p.slug);
 
   // Day 8: unit converter samples — prefer the exact band values where present.
   const bandValues = Array.from(
@@ -239,46 +236,19 @@ export default async function ParameterPage({
         {p.title}
       </h1>
 
-      {/* NIGHT5 Task 21 — WhatsApp share, below the answer-first block + H1. */}
-      <div className="mt-3">
-        <WhatsAppShareButton
-          message={`${brand.name} — ${p.canonical} explained in plain language: ${(process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl).replace(/^https?:\/\//, "").replace(/\/$/, "")}/parameters/${p.slug}`}
-          label="Share on WhatsApp"
+      {/* UX FIX 2 — share + language links as a prominent, bold bar immediately
+          below the answer-first block, before any other section. Replaces the
+          buried standalone WhatsApp button + the "Available in N languages →"
+          globe link (both consolidated here). Language pills only list versions
+          that actually exist for this parameter (never a 404); English is active. */}
+      <div className="mt-4">
+        <ParameterShareLanguageBar
+          shareMessage={`${brand.name} — ${p.canonical} explained in plain language: ${(process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl).replace(/^https?:\/\//, "").replace(/\/$/, "")}/parameters/${p.slug}`}
+          shareLabel="Share on WhatsApp"
+          languages={liveLanguagesFor(p.slug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
+          activeCode="en"
         />
       </div>
-
-      {/* FIX-11 — the language-hub link is the FIRST element below the H1: a subtle
-          single line so a non-English reader sees straight away that the page is
-          available in their language. Only when a native version exists (count > 1).
-          Links to the per-parameter language hub. Tabler "world" glyph as an inline
-          SVG — never a flag/emoji (the standing design rule). */}
-      {languageCount > 1 && (
-        <p className="mt-2 text-sm" data-testid="globe-languages">
-          <Link
-            href={`/parameters/${p.slug}/languages`}
-            className="inline-flex items-center gap-1.5 text-muted hover:text-ink"
-            aria-label={`Available in ${languageCount} languages`}
-          >
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-4 w-4"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth={2}
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <circle cx="12" cy="12" r="9" />
-              <path d="M3.6 9h16.8M3.6 15h16.8" />
-              <path d="M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18" />
-            </svg>
-            <span>Available in {languageCount} languages</span>
-            <span aria-hidden="true">→</span>
-          </Link>
-        </p>
-      )}
 
       {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
           has a language preference AND this page exists in it. User-initiated,

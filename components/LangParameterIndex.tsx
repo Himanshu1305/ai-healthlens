@@ -7,6 +7,7 @@ import type { IndexItem } from "@/content/i18n/index-meta";
 import { LANG_NAMES } from "@/content/i18n/hub";
 import { LANG_CODES } from "@/content/i18n/config";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { LanguageAvailabilityBanner } from "@/components/LanguageAvailabilityBanner";
 
 /**
  * LangParameterIndex — the /[lang]/parameters index body (LANG_INDEX Task 1).
@@ -22,6 +23,8 @@ export function LangParameterIndex({
   searchPlaceholder,
   noResults,
   items,
+  bannerText,
+  bannerLink,
   fontClassName = "",
   fontStyle,
 }: {
@@ -33,6 +36,9 @@ export function LangParameterIndex({
   searchPlaceholder: string;
   noResults: string;
   items: IndexItem[];
+  /** UX FIX 1 — native language-availability banner text + link label. */
+  bannerText?: string;
+  bannerLink?: string;
   /** FINAL task-4 — the per-language Noto font class, from the server route. */
   fontClassName?: string;
   /** FINAL task-4 — repoints --font-serif/--font-sans to the Noto family. */
@@ -87,6 +93,11 @@ export function LangParameterIndex({
       >
         {heading}
       </h1>
+
+      {/* UX FIX 1 — the "available in 9 languages" invitation, native + RTL-aware. */}
+      {bannerText && bannerLink && (
+        <LanguageAvailabilityBanner text={bannerText} linkLabel={bannerLink} dir={dir} />
+      )}
 
       {/* Client-side search — first focusable element after the H1. No API. */}
       <div>

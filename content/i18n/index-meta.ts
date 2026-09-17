@@ -26,18 +26,22 @@ export interface IndexMeta {
   /** Native "no results" message. */
   noResults: string;
   dir: "ltr" | "rtl";
+  /** UX FIX 1 — native "Available in 9 languages" banner text. */
+  bannerText: string;
+  /** UX FIX 1 — native "Browse all languages" link label. */
+  bannerLink: string;
 }
 
 export const LANG_INDEX_META: Record<string, IndexMeta> = {
-  hi: { heading: "हिंदी में रक्त परीक्षण परिणाम", searchPlaceholder: "खोजें...", noResults: "कोई परिणाम नहीं मिला", dir: "ltr" },
-  te: { heading: "తెలుగులో రక్త పరీక్ష ఫలితాలు", searchPlaceholder: "వెతకండి...", noResults: "ఫలితాలు ఏవీ కనబడలేదు", dir: "ltr" },
-  kn: { heading: "ಕನ್ನಡದಲ್ಲಿ ರಕ್ತ ಪರೀಕ್ಷೆಯ ಫಲಿತಾಂಶಗಳು", searchPlaceholder: "ಹುಡುಕಿ...", noResults: "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ", dir: "ltr" },
-  ml: { heading: "മലയാളത്തിൽ രക്തപരിശോധന ഫലങ്ങൾ", searchPlaceholder: "തിരയുക...", noResults: "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല", dir: "ltr" },
-  ta: { heading: "தமிழில் இரத்த பரிசோதனை முடிவுகள்", searchPlaceholder: "தேடுங்கள்...", noResults: "முடிவுகள் எதுவும் இல்லை", dir: "ltr" },
-  es: { heading: "Resultados de análisis de sangre en español", searchPlaceholder: "Buscar...", noResults: "Sin resultados", dir: "ltr" },
-  pt: { heading: "Resultados de exames de sangue em português", searchPlaceholder: "Pesquisar...", noResults: "Nenhum resultado encontrado", dir: "ltr" },
-  bn: { heading: "বাংলায় রক্ত পরীক্ষার ফলাফল", searchPlaceholder: "খুঁজুন...", noResults: "কোনো ফলাফল পাওয়া যায়নি", dir: "ltr" },
-  ar: { heading: "نتائج تحاليل الدم بالعربية", searchPlaceholder: "ابحث...", noResults: "لا توجد نتائج", dir: "rtl" },
+  hi: { heading: "हिंदी में रक्त परीक्षण परिणाम", searchPlaceholder: "खोजें...", noResults: "कोई परिणाम नहीं मिला", dir: "ltr", bannerText: "9 भाषाओं में उपलब्ध", bannerLink: "सभी भाषाएँ देखें" },
+  te: { heading: "తెలుగులో రక్త పరీక్ష ఫలితాలు", searchPlaceholder: "వెతకండి...", noResults: "ఫలితాలు ఏవీ కనబడలేదు", dir: "ltr", bannerText: "9 భాషల్లో అందుబాటులో", bannerLink: "అన్ని భాషలను చూడండి" },
+  kn: { heading: "ಕನ್ನಡದಲ್ಲಿ ರಕ್ತ ಪರೀಕ್ಷೆಯ ಫಲಿತಾಂಶಗಳು", searchPlaceholder: "ಹುಡುಕಿ...", noResults: "ಯಾವುದೇ ಫಲಿತಾಂಶಗಳಿಲ್ಲ", dir: "ltr", bannerText: "9 ಭಾಷೆಗಳಲ್ಲಿ ಲಭ್ಯ", bannerLink: "ಎಲ್ಲಾ ಭಾಷೆಗಳನ್ನು ನೋಡಿ" },
+  ml: { heading: "മലയാളത്തിൽ രക്തപരിശോധന ഫലങ്ങൾ", searchPlaceholder: "തിരയുക...", noResults: "ഫലങ്ങളൊന്നും കണ്ടെത്തിയില്ല", dir: "ltr", bannerText: "9 ഭാഷകളിൽ ലഭ്യം", bannerLink: "എല്ലാ ഭാഷകളും കാണുക" },
+  ta: { heading: "தமிழில் இரத்த பரிசோதனை முடிவுகள்", searchPlaceholder: "தேடுங்கள்...", noResults: "முடிவுகள் எதுவும் இல்லை", dir: "ltr", bannerText: "9 மொழிகளில் கிடைக்கிறது", bannerLink: "எல்லா மொழிகளையும் காண்க" },
+  es: { heading: "Resultados de análisis de sangre en español", searchPlaceholder: "Buscar...", noResults: "Sin resultados", dir: "ltr", bannerText: "Disponible en 9 idiomas", bannerLink: "Ver todos los idiomas" },
+  pt: { heading: "Resultados de exames de sangue em português", searchPlaceholder: "Pesquisar...", noResults: "Nenhum resultado encontrado", dir: "ltr", bannerText: "Disponível em 9 idiomas", bannerLink: "Ver todos os idiomas" },
+  bn: { heading: "বাংলায় রক্ত পরীক্ষার ফলাফল", searchPlaceholder: "খুঁজুন...", noResults: "কোনো ফলাফল পাওয়া যায়নি", dir: "ltr", bannerText: "9টি ভাষায় উপলব্ধ", bannerLink: "সব ভাষা দেখুন" },
+  ar: { heading: "نتائج تحاليل الدم بالعربية", searchPlaceholder: "ابحث...", noResults: "لا توجد نتائج", dir: "rtl", bannerText: "متوفر بـ 9 لغات", bannerLink: "تصفّح كل اللغات" },
 };
 
 /** Every published parameter for a language, normalised for the index list. */

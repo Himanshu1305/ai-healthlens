@@ -11,6 +11,7 @@ import {
   ParametersBrowser,
   type BrowserGroup,
 } from "@/components/ParametersBrowser";
+import { LanguageAvailabilityBanner } from "@/components/LanguageAvailabilityBanner";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("parameters");
@@ -44,6 +45,13 @@ export default async function ParametersIndexPage() {
         {t("indexTitle")}
       </h1>
       <p className="mt-2 text-lg text-muted">{t("indexSubtitle")}</p>
+
+      {/* UX FIX 1 — a prominent invitation to the 9 language versions, between the
+          heading and the "N tests across M panels" line. The English index is
+          always English, so the copy is literal (no new i18n key). */}
+      <div className="mt-4">
+        <LanguageAvailabilityBanner text="Available in 9 languages" linkLabel="Browse all languages" />
+      </div>
 
       <p className="mt-4 text-sm text-muted">
         {publishedParameterPages().length} tests across{" "}
