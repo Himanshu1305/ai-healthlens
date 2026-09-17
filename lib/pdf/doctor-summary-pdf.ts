@@ -15,10 +15,6 @@
  * colour + a marker + a WORD (greyscale-legible — the word always carries the
  * meaning), red only for a genuine critical value (S5), the same S-6 disclaimer.
  */
-// NIGHT5 Task 4 — @pdf-lib/fontkit's complex-script (Indic) shaper uses async
-// generators and needs a `regeneratorRuntime` global; importing this shim provides
-// it. Required ONLY for the Hindi (Devanagari) path; harmless for English.
-import "regenerator-runtime/runtime.js";
 import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont, type RGB } from "pdf-lib";
 import fontkit from "@pdf-lib/fontkit";
 import { brand } from "@/lib/brand";
@@ -32,6 +28,26 @@ import {
   type DoctorSummaryData,
 } from "@/lib/pdf/doctor-summary";
 import { NOTO_DEVANAGARI } from "@/lib/pdf/devanagari-font";
+
+/**
+ * NIGHT5 Task 4 / AUDIT — @pdf-lib/fontkit's complex-script (Indic) shaper uses
+ * async generators and needs a `regeneratorRuntime` global. This is loaded LAZILY
+ * and DEFENSIVELY, ONLY on the Devanagari path — so the English PDF (the common
+ * case) never depends on the shim, and a missing/broken regenerator-runtime can
+ * never break English PDF generation. Returns true when the shaper is usable.
+ */
+let regeneratorReady: boolean | null = null;
+async function ensureDevanagariShaper(): Promise<boolean> {
+  if (regeneratorReady !== null) return regeneratorReady;
+  try {
+    await import("regenerator-runtime/runtime.js");
+    regeneratorReady = true;
+  } catch (err) {
+    console.error(`[doctor-summary] Devanagari shaper unavailable (regenerator-runtime): ${String(err)}`);
+    regeneratorReady = false;
+  }
+  return regeneratorReady;
+}
 import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import { valueBandScale } from "@/lib/results/value-band-scale";
 import { BORDERLINE_CONTEXT, isBorderline } from "@/lib/results/borderline";
@@ -315,7 +331,15 @@ export async function renderDoctorSummaryPdf(
   labels: DoctorPdfLabels = EN_PDF_LABELS,
 ): Promise<Uint8Array> {
   const doc = await PDFDocument.create();
-  const isDevanagari = labels.lang === "hi";
+  // AUDIT — Devanagari needs the fontkit Indic shaper (regenerator-runtime), loaded
+  // lazily + defensively. If it is unavailable, DEGRADE GRACEFULLY to the English
+  // labels + Helvetica rather than crash — English PDFs never touch this path.
+  let isDevanagari = labels.lang === "hi";
+  let L = labels;
+  if (isDevanagari && !(await ensureDevanagariShaper())) {
+    isDevanagari = false;
+    L = EN_PDF_LABELS;
+  }
   let font: PDFFont;
   let bold: PDFFont;
   if (isDevanagari) {
@@ -329,8 +353,7 @@ export async function renderDoctorSummaryPdf(
     bold = await doc.embedFont(StandardFonts.HelveticaBold);
   }
   const sanitize = isDevanagari ? safeDevanagari : safe;
-  const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY, sanitize, labels };
-  const L = labels;
+  const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY, sanitize, labels: L };
 
   // Header — the mark on the left, then the wordmark. The mark sits within the
   // existing header line, so it consumes no clinical vertical space.

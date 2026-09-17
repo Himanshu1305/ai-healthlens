@@ -167,3 +167,12 @@
     background: white !important;
   }
 }
+
+/* AUDIT bug #2 — the shared doctor view (/share/[token]) must not show the site
+   header (upload CTA, sign-in) or footer nav. It renders under the root layout, so
+   hide the chrome whenever the share view is present. :has() is supported in all
+   current browsers; no flash, no forced dynamic rendering, no route restructure. */
+body:has([data-share-view]) header,
+body:has([data-share-view]) footer {
+  display: none !important;
+}

@@ -10,7 +10,7 @@ import {
   patternsForSystem,
   conditionsForSystem,
 } from "@/content/systems/data";
-import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { breadcrumbList, medicalWebPage, jsonLdString } from "@/lib/seo/jsonld";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -51,6 +51,14 @@ export default async function SystemHub({ params }: { params: Promise<{ slug: st
   const patterns = patternsForSystem(slug);
   const conditions = conditionsForSystem(slug);
   const jsonLd = jsonLdString(
+    // AUDIT bug #3 — system hubs carry a MedicalWebPage (about the group of tests),
+    // matching parameter/pattern/condition pages for AEO/GEO consistency.
+    medicalWebPage({
+      name: `${s.name} — lab tests explained`,
+      description: s.description,
+      url: `${base}/systems/${slug}`,
+      aboutName: `${s.name} tests`,
+    }),
     breadcrumbList([
       { name: "Home", url: `${base}/` },
       { name: "Body systems", url: `${base}/systems` },
