@@ -4,7 +4,8 @@ import { Disclosure } from "@/components/Disclosure";
 import { brand } from "@/lib/brand";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
-import { WhatsAppShareButton } from "@/components/WhatsAppShareButton";
+import { ParameterShareLanguageBar } from "@/components/ParameterShareLanguageBar";
+import { liveLanguagesFor } from "@/content/i18n/hub";
 import type { LangParameterPage, LangLabels, LangConfig } from "@/content/i18n/types";
 
 /**
@@ -24,7 +25,6 @@ export function LangParameterView({
   baseUrl: string;
 }) {
   const url = `${baseUrl}/${config.code}/parameters/${page.slug}`;
-  const enUrl = `${baseUrl}/parameters/${page.enSlug}`;
   // RTL scripts (Arabic) need dir="rtl" on the wrapper or the layout breaks —
   // headings/links flip to the correct side. The numeric range stays dir="ltr"
   // below so the scientific scale always reads low→high left-to-right.
@@ -60,13 +60,19 @@ export function LangParameterView({
           {page.h1}
         </h1>
         <p className="text-lg leading-relaxed text-ink" data-testid="lang-intro">{page.intro}</p>
-        {/* NIGHT5 Task 21 — WhatsApp share (this language's page URL). */}
-        <WhatsAppShareButton
-          lang={config.htmlLang}
-          message={`${brand.name} — ${page.testName}: ${baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}/${config.code}/parameters/${page.slug}`}
-          label="WhatsApp"
-        />
       </div>
+
+      {/* UX FIX 2 — share + language links as a prominent bar below the answer-first
+          block. Language pills list only the versions that exist for this parameter;
+          the current language is active. RTL on Arabic. Replaces the standalone
+          WhatsApp button (consolidated here). */}
+      <ParameterShareLanguageBar
+        dir={dir}
+        shareMessage={`${brand.name} — ${page.testName}: ${baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}/${config.code}/parameters/${page.slug}`}
+        shareLabel="WhatsApp"
+        languages={liveLanguagesFor(page.enSlug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
+        activeCode={config.code}
+      />
 
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.whatItMeasures}</h2>

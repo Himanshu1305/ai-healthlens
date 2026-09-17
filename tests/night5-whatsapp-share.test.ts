@@ -20,10 +20,14 @@ function waHref(message: string): string {
 }
 
 describe("NIGHT5 Task 21 — WhatsApp share on parameter pages", () => {
-  it("POSITIVE: the button is wired on English, Hindi and the shared language view", () => {
-    expect(read("app/parameters/[slug]/page.tsx")).toContain("WhatsAppShareButton");
-    expect(read("app/hi/parameters/[slug]/page.tsx")).toContain("WhatsAppShareButton");
-    expect(read("components/LangParameterView.tsx")).toContain("WhatsAppShareButton");
+  it("POSITIVE: the WhatsApp share is wired on English, Hindi and the shared language view", () => {
+    // UX FIX 2 — the WhatsApp button now lives inside ParameterShareLanguageBar,
+    // which each page renders below the answer-first block; the bar renders the
+    // WhatsAppShareButton internally.
+    expect(read("components/ParameterShareLanguageBar.tsx")).toContain("WhatsAppShareButton");
+    expect(read("app/parameters/[slug]/page.tsx")).toContain("ParameterShareLanguageBar");
+    expect(read("app/hi/parameters/[slug]/page.tsx")).toContain("ParameterShareLanguageBar");
+    expect(read("components/LangParameterView.tsx")).toContain("ParameterShareLanguageBar");
   });
 
   it("POSITIVE: it is a wa.me link (works on mobile + desktop), not a native share sheet", () => {
