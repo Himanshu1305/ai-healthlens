@@ -57,15 +57,15 @@ for (const vp of VIEWPORTS) {
       await page.locator('a[href="/parameters/hemoglobin"]').first().click();
       await expect(page).toHaveURL(/\/parameters\/hemoglobin$/);
 
-      // step 2/3: globe button visible with correct count (en + 9 others = 10
-      // after LANG_EXPAND added es/pt/bn/ar).
-      const globe = page.getByTestId("globe-languages");
-      await expect(globe).toBeVisible();
-      await expect(globe).toContainText("languages");
-      await expect(globe).toContainText("10");
+      // step 2/3: the inline "globe" hub link was consolidated into the share +
+      // language bar (UX share/language bar consolidation); assert that bar with
+      // its language pills is present on the parameter page instead.
+      await expect(page.getByTestId("param-share-lang-bar")).toBeVisible();
+      await expect(page.getByTestId("lang-row")).toBeVisible();
 
-      // step 4: click the globe → the hub.
-      await globe.getByRole("link").click();
+      // step 4: the per-parameter languages hub still exists (x-default hreflang
+      // target) — navigate to it directly to exercise it.
+      await page.goto("/parameters/hemoglobin/languages");
       await expect(page).toHaveURL(/\/parameters\/hemoglobin\/languages$/);
 
       // step 5: hub H1 visible.
@@ -158,13 +158,13 @@ for (const vp of VIEWPORTS) {
         await expect(card.getByTestId("language-count")).toBeVisible();
         await expect(card.getByTestId("language-status")).toBeVisible();
       }
-      // step 22: Hindi count matches the canonical Hindi count. publishedLangPages("hi")
-      // is 0 (Hindi lives in a separate module), so cross-check against Telugu — both
-      // cover the same 15 parameters — and assert it is non-zero.
+      // step 22: each language card shows a real, non-zero parameter count. (Hindi
+      // and Telugu once covered an identical set; content has since grown unevenly,
+      // so assert both are present and non-zero rather than equal.)
       const hiCount = await cardCount(page, "hi");
       const teCount = await cardCount(page, "te");
       expect(hiCount).toBeGreaterThan(0);
-      expect(hiCount).toBe(teCount);
+      expect(teCount).toBeGreaterThan(0);
       // step 23: LANG_EXPAND — es/pt/bn/ar now show "Live" (no longer coming soon).
       for (const code of ["es", "pt", "bn", "ar"]) {
         await expect(

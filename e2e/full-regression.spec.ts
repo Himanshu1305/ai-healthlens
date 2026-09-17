@@ -140,8 +140,9 @@ for (const vp of [
 
       await page.goto("/parameters/hemoglobin"); // 5
       await expect(page.getByTestId("answer-block")).toBeVisible(); // 6 answer-first
-      // fix-11 — the language link is the first element below the H1.
-      await expect(page.getByTestId("globe-languages")).toBeVisible(); // 7
+      // fix-11 — the inline globe link was consolidated into the share + language
+      // bar (share/language bar), which sits below the answer-first block.
+      await expect(page.getByTestId("param-share-lang-bar")).toBeVisible(); // 7
       await expect(page.locator("h1").first()).toBeVisible(); // 8 the parameter H1 renders
 
       await page.goto("/parameters/tsh"); // 9
