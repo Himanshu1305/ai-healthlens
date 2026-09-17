@@ -49,7 +49,9 @@ export default async function ParametersIndexPage() {
       {/* UX FIX 1 — a prominent invitation to the 9 language versions, between the
           heading and the "N tests across M panels" line. The English index is
           always English, so the copy is literal (no new i18n key). */}
-      <LanguageAvailabilityBanner text="Available in 9 languages" linkLabel="Browse all languages" />
+      <div className="mt-4">
+        <LanguageAvailabilityBanner text="Available in 9 languages" linkLabel="Browse all languages" />
+      </div>
 
       <p className="mt-4 text-sm text-muted">
         {publishedParameterPages().length} tests across{" "}

@@ -36,7 +36,9 @@ export function ParameterShareLanguageBar({
     <div
       data-testid="param-share-lang-bar"
       dir={dir}
-      className="mt-4 space-y-3 rounded-xl border border-hairline bg-surface p-4"
+      // D4: no mt-* in components — callers own vertical spacing (space-y parent
+      // or an explicit wrapper on the mt-convention pages).
+      className="space-y-3 rounded-xl border border-hairline bg-surface p-4"
     >
       {/* Row 1 — share */}
       <div className="flex flex-wrap items-center gap-2" data-testid="share-row">

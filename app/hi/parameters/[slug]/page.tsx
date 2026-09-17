@@ -116,14 +116,16 @@ export default async function HindiParameterPage({
       {/* UX FIX 2 — share + language links as a prominent bar below the answer-first
           block: WhatsApp with a Hindi message + Hindi URL, and language pills (only
           versions that exist for this parameter) with Hindi marked active. */}
-      <ParameterShareLanguageBar
-        shareRowLabel="इस पेज को शेयर करें"
-        langRowLabel="अपनी भाषा में पढ़ें"
-        shareMessage={`${brand.name} — ${p.testName} के बारे में सरल भाषा में जानें: ${base.replace(/^https?:\/\//, "").replace(/\/$/, "")}/hi/parameters/${p.slug}`}
-        shareLabel="WhatsApp पर शेयर करें"
-        languages={liveLanguagesFor(p.enSlug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
-        activeCode="hi"
-      />
+      <div className="mt-6">
+        <ParameterShareLanguageBar
+          shareRowLabel="इस पेज को शेयर करें"
+          langRowLabel="अपनी भाषा में पढ़ें"
+          shareMessage={`${brand.name} — ${p.testName} के बारे में सरल भाषा में जानें: ${base.replace(/^https?:\/\//, "").replace(/\/$/, "")}/hi/parameters/${p.slug}`}
+          shareLabel="WhatsApp पर शेयर करें"
+          languages={liveLanguagesFor(p.enSlug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
+          activeCode="hi"
+        />
+      </div>
 
       <section className="mt-8" data-testid="hi-answer">
         <h2 className="font-serif text-xl font-semibold text-ink">यह टेस्ट क्या मापता है?</h2>

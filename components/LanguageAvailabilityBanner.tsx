@@ -21,7 +21,9 @@ export function LanguageAvailabilityBanner({
     <div
       data-testid="language-availability-banner"
       dir={dir}
-      className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-brand/30 bg-brand/5 px-4 py-2.5 text-sm"
+      // D4: no mt-* in components — callers own vertical spacing (space-y parent
+      // or an explicit wrapper on the mt-convention pages).
+      className="flex flex-wrap items-center gap-x-2 gap-y-1 rounded-lg border border-brand/30 bg-brand/5 px-4 py-2.5 text-sm"
     >
       <Globe className="size-4 shrink-0 text-brand" aria-hidden />
       <span className="font-medium text-ink">{text}</span>

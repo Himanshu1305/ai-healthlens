@@ -241,12 +241,14 @@ export default async function ParameterPage({
           buried standalone WhatsApp button + the "Available in N languages →"
           globe link (both consolidated here). Language pills only list versions
           that actually exist for this parameter (never a 404); English is active. */}
-      <ParameterShareLanguageBar
-        shareMessage={`${brand.name} — ${p.canonical} explained in plain language: ${(process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl).replace(/^https?:\/\//, "").replace(/\/$/, "")}/parameters/${p.slug}`}
-        shareLabel="Share on WhatsApp"
-        languages={liveLanguagesFor(p.slug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
-        activeCode="en"
-      />
+      <div className="mt-4">
+        <ParameterShareLanguageBar
+          shareMessage={`${brand.name} — ${p.canonical} explained in plain language: ${(process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl).replace(/^https?:\/\//, "").replace(/\/$/, "")}/parameters/${p.slug}`}
+          shareLabel="Share on WhatsApp"
+          languages={liveLanguagesFor(p.slug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
+          activeCode="en"
+        />
+      </div>
 
       {/* Session 4 Task 2 — remembered-language switch. Shows only when the reader
           has a language preference AND this page exists in it. User-initiated,
