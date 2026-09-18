@@ -289,8 +289,20 @@ for (const vp of [
       await expect(page).toHaveURL(/dashboard/);
 
       // ---- PART 13 — Sign out (fix-10) ----
-      await page.getByTestId("nav-account").click().catch(() => {});
-      const signOut = page.getByRole("button", { name: /sign out/i }).or(page.getByText(/sign out/i));
+      // NIGHT6 — since the SIDEBAR restructure, mobile sign-out lives in the
+      // sidebar drawer (hamburger → drawer), not the desktop account menu; the
+      // first "Sign out" match was the hidden rail's, so open the drawer first.
+      const burger = page.getByTestId("sidebar-hamburger");
+      if (await burger.isVisible().catch(() => false)) {
+        await burger.click();
+        await expect(page.getByTestId("sidebar-drawer")).toBeVisible();
+      } else {
+        await page.getByTestId("nav-account").click().catch(() => {});
+      }
+      const signOut = page
+        .getByRole("button", { name: /sign out/i })
+        .or(page.getByText(/sign out/i))
+        .filter({ visible: true });
       if (await signOut.count()) {
         await signOut.first().click(); // 57
         // Sign-out does window.location.href = "/"; wait for that navigation to
