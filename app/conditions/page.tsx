@@ -29,7 +29,7 @@ export default function ConditionsIndex() {
     ]),
   );
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="px-6 py-10 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>

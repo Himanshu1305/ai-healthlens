@@ -41,7 +41,7 @@ export default function FoodsIndexPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <div className="px-6 py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

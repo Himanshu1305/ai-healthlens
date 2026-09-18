@@ -162,7 +162,7 @@ export default async function DashboardPage({
       { title: t("emptyStep3Title"), body: t("emptyStep3Body") },
     ];
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6" data-testid="dashboard-empty">
+      <div className="px-6 py-16" data-testid="dashboard-empty">
         <div className="flex justify-center">
           <EmptyIllustration />
         </div>
