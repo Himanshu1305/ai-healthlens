@@ -24,31 +24,45 @@ describe("FIX 1 — containers widened, small gutters kept", () => {
     }
   });
 
-  it("every homepage section + hero + stats + header uses max-w-[1400px]", () => {
-    // 7 sections on the page.
-    expect((page.match(/max-w-\[1400px\]/g) ?? []).length).toBe(7);
-    expect(hero).toContain("max-w-[1400px]");
+  it("sections + hero are full-width (w-full, no mx-auto max-w-[1400px] on section tags); stats + header keep max-w-[1400px]", () => {
+    // HOMEPAGE edge-to-edge — no section tag (page or hero) is capped or centred.
+    for (const [name, src] of [["page", page], ["hero", hero]] as const) {
+      const sections = src.match(/<section className="[^"]*"/g) ?? [];
+      expect(sections.length, name).toBeGreaterThan(0);
+      for (const s of sections) {
+        expect(s, name).not.toMatch(/mx-auto|max-w-\[1400px\]/);
+      }
+    }
+    // 6 page sections: w-full + alternating background + hairline divider.
+    expect((page.match(/<section className="w-full bg-(?:surface|paper) border-b border-hairline"/g) ?? []).length).toBe(6);
+    expect(page).not.toContain("max-w-[1400px]");
+    // Hero: full-width surface section.
+    expect(hero).toContain('<section className="w-full border-b border-hairline bg-surface">');
+    expect(hero).not.toContain("max-w-[1400px]");
     expect(stats).toContain("max-w-[1400px]");
     expect(header).toContain("max-w-[1400px]");
   });
 
-  it("keeps the 16px mobile / 24px desktop gutters (px-4 sm:px-6)", () => {
-    expect(page).toContain("px-4");
-    expect(page).toContain("sm:px-6");
+  it("padding lives on the inner divs with 24px gutters (px-6); header keeps px-4 sm:px-6", () => {
+    // 6 section inner divs + the bottom-CTA inner div carry px-6, uncapped.
+    expect((page.match(/<div className="px-6 py-1[26][^"]*"/g) ?? []).length).toBe(7);
+    expect(page).not.toMatch(/<div className="[^"]*max-w-\[1400px\]/);
+    expect(hero).toMatch(/<div className="grid gap-12 px-6 /);
     expect(header).toMatch(/px-4 py-4 sm:px-6/);
   });
 });
 
 describe("FIX 2 — desktop vertical padding reduced, mobile unchanged", () => {
   it("hero uses 40px top/bottom on desktop (sm:pt-10 sm:pb-10), mobile pt-14/pb-8 kept", () => {
-    expect(hero).toMatch(/pb-8 pt-14 sm:px-6 sm:pb-10 sm:pt-10/);
+    expect(hero).toMatch(/px-6 pb-8 pt-14 sm:pb-10 sm:pt-10/);
     expect(hero).not.toContain("sm:pt-20");
   });
 
   it("other sections reduce to 32px top/bottom on desktop (sm:py-8), mobile py kept", () => {
     // Every section that had py-12/py-16 now also carries sm:py-8.
-    const py12 = (page.match(/py-12 sm:px-6 sm:py-8/g) ?? []).length;
-    const py16 = (page.match(/py-16[^"]*sm:py-8/g) ?? []).length;
+    // (Now on the inner divs: px-6 py-12 sm:py-8 / px-6 py-16 … sm:py-8.)
+    const py12 = (page.match(/px-6 py-12 sm:py-8/g) ?? []).length;
+    const py16 = (page.match(/px-6 py-16[^"]*sm:py-8/g) ?? []).length;
     expect(py12 + py16).toBe(7);
     expect(stats).toMatch(/py-12 sm:px-6 sm:py-8/);
     // mobile values (py-12 / py-16) are still present (unchanged).
