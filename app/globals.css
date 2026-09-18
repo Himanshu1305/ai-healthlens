@@ -185,3 +185,64 @@ body:has([data-share-view]) footer {
 .rtl-mixed-text :where(p, li, h1, h2, h3, h4) {
   unicode-bidi: plaintext;
 }
+
+/* NIGHT6 Task 9 — parameter pages print cleanly (browser print / "Save as PDF").
+   Scoped to [data-param-page] (English, Hindi and the shared-language pages).
+   Site chrome (header nav + language selector, footer nav, sidebar) is already
+   hidden by the global print block above. Hidden here: the WhatsApp share +
+   language pills bar, the remembered-language banner, the "new to reports" /
+   understand cross-links, related-reading navigation and the upload CTA. Shown:
+   title, answer-first block, ranges + value-band table (the visual slider is
+   already swapped for the band table's plain-text ranges), doctor questions,
+   FAQ and sources — with every mobile-collapsed disclosure forced open. */
+@media print {
+  [data-param-page] [data-testid="param-share-lang-bar"],
+  [data-param-page] [data-testid="whatsapp-share"],
+  [data-param-page] [data-testid="lang-row"],
+  [data-param-page] [data-testid="lang-pref-banner"],
+  [data-param-page] [data-testid="reading-report-link"],
+  [data-param-page] [data-testid="understand-crosslink"],
+  [data-param-page] [data-testid="related-content"],
+  [data-param-page] [data-testid="related-parameters"],
+  [data-param-page] [data-testid="parameter-cta"],
+  [data-param-page] [data-testid="lang-picker"] {
+    display: none !important;
+  }
+  /* Disclosures: drop the mobile toggle, show the heading + body. */
+  [data-param-page] [data-disclosure] > button {
+    display: none !important;
+  }
+  [data-param-page] [data-disclosure] > h2,
+  [data-param-page] [data-disclosure] > h3,
+  [data-param-page] [data-disclosure-body] {
+    display: block !important;
+  }
+  /* Use the full printable width; no horizontal scrolling containers. */
+  [data-param-page] {
+    max-width: none !important;
+    padding: 0 !important;
+  }
+  [data-param-page] .overflow-x-auto {
+    overflow: visible !important;
+  }
+  [data-param-page] table {
+    width: 100% !important;
+  }
+  /* Long pages break BETWEEN blocks, never mid-row or mid-paragraph. */
+  [data-param-page] tr,
+  [data-param-page] li,
+  [data-param-page] p,
+  [data-param-page] h2,
+  [data-param-page] h3,
+  [data-param-page] .answer-first-block {
+    break-inside: avoid;
+  }
+  [data-param-page] h2,
+  [data-param-page] h3 {
+    break-after: avoid;
+  }
+  [data-param-page] a {
+    color: inherit !important;
+    text-decoration: none !important;
+  }
+}
