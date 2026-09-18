@@ -117,7 +117,7 @@ export function LangParameterIndex({
       lang={lang}
       dir={dir}
       style={fontStyle}
-      className={`${fontClassName} mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-6 sm:py-14`}
+      className={`${fontClassName} space-y-6 px-4 py-10 sm:px-6 sm:py-14`}
     >
       {/* Breadcrumb: Home → Languages → [Language] */}
       <nav className="text-sm text-muted" aria-label="Breadcrumb" data-testid="lang-index-breadcrumb">
