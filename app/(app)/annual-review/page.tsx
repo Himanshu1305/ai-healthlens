@@ -100,7 +100,7 @@ export default async function AnnualReviewPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6" data-testid="annual-review">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6" data-testid="annual-review">
       {/* Hero — Fraunces heading + botanical accent (design system). */}
       <header className="rounded-2xl border border-brand/25 bg-brand/5 p-6 sm:p-8">
         <BotanicalRule />

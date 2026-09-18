@@ -36,7 +36,7 @@ export default async function BillingPage() {
   });
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
       <p className="mt-2 text-sm text-muted">
         {t("currentPlan")}:{" "}
