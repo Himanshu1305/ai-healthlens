@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { cookies } from "next/headers";
 import { getTranslations } from "next-intl/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
-import { pdfLabelsFromMessages, EN_PDF_LABELS } from "@/lib/pdf/doctor-summary";
+import { pdfLabelsFromMessages, EN_PDF_LABELS, PDF_LOCALES } from "@/lib/pdf/doctor-summary";
 import { decryptName } from "@/lib/profile/name";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { effectivePlanLabel } from "@/lib/upload/gate";
@@ -260,8 +260,10 @@ export async function GET(
   // NIGHT5 Task 4 — render section headings / flag words / triage / framing in the
   // reader's language when rmr_lang_pref is a Devanagari locale (hi). Parameter
   // names, values, units and ranges stay English (set in `data`, never here).
+  // NIGHT6 Task 3 — + Telugu, Tamil, Kannada (embedded Noto per script; see
+  // lib/pdf/doctor-summary-pdf.ts). Any other preference → the English PDF.
   const localePref = (await cookies()).get("rmr_lang_pref")?.value;
-  const pdfLocale = localePref === "hi" ? "hi" : "en";
+  const pdfLocale = localePref && PDF_LOCALES.has(localePref) ? localePref : "en";
   let labels = EN_PDF_LABELS;
   if (pdfLocale !== "en") {
     const tPdf = await getTranslations({ locale: pdfLocale, namespace: "pdf" });

@@ -231,6 +231,13 @@ export const EN_PDF_LABELS: DoctorPdfLabels = {
   dir_up: "Up", dir_down: "Down", dir_none: "No change",
 };
 
+/**
+ * Locales whose doctor PDF renders translated labels (the rest get English).
+ * NIGHT5 Task 4: hi. NIGHT6 Task 3: + te, ta, kn (each has a `pdf` namespace in
+ * its locales/<code>.json and an embedded Noto font in the renderer).
+ */
+export const PDF_LOCALES: ReadonlySet<string> = new Set(["hi", "te", "ta", "kn"]);
+
 /** Build labels from a next-intl translator for the "pdf" namespace (route side). */
 export function pdfLabelsFromMessages(lang: string, t: (key: string) => string): DoctorPdfLabels {
   const out: DoctorPdfLabels = { lang };

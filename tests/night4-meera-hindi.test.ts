@@ -48,10 +48,12 @@ describe("NIGHT4 Group B — the assistant's Hindi language note (withLangNote)"
     expect(predictionViolations(withLangNote(base, "hi"))).toHaveLength(0);
   });
 
-  it("NEGATIVE: a non-response language (bn) keeps the availability note", () => {
+  it("NIGHT6 — Bengali became a response language: full Bengali response, not a nudge", () => {
+    // Superseded by NIGHT6 Task 4 (Meera responds in all 9 languages). The Hindi
+    // note stays Hindi-specific: Bengali gets its own note, never the Hindi one.
     const bn = withLangNote(base, "bn");
-    expect(bn).toContain("available in Bengali");
-    expect(bn).not.toContain("Respond entirely in");
+    expect(bn).toContain("Respond entirely in Bengali");
+    expect(bn).not.toContain("Hindi");
   });
 
   it("NEGATIVE: en / unset → base prompt unchanged (English path untouched)", () => {

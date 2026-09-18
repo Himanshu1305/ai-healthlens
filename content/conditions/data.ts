@@ -9,6 +9,7 @@
  * ever says "you have X".
  */
 import { filterPublished } from "@/lib/publish";
+import { NIGHT6_CONDITIONS, NIGHT6_CHARACTERISED_BY } from "@/content/conditions/night6";
 
 const LAST_REVIEWED = "2026-09-10";
 
@@ -32,6 +33,11 @@ export interface ConditionPage {
   citationBody: string;
   /** The tests commonly ordered, each linked to its parameter page. */
   tests: ConditionTest[];
+  /**
+   * NIGHT6 Task 7 — a general description of the condition, rendered as "This
+   * condition is characterised by …". Describes the condition, never the reader.
+   */
+  characterisedBy?: string;
   /** Explicit limitation — never a diagnosis. */
   cannotDetermine: string;
   /** Related pattern pages (/patterns/[slug]). */
@@ -45,7 +51,7 @@ export interface ConditionPage {
 
 const T = (label: string, paramSlug: string): ConditionTest => ({ label, paramSlug });
 
-export const CONDITION_PAGES: ConditionPage[] = [
+const BASE_CONDITION_PAGES: ConditionPage[] = [
   {
     slug: "diabetes",
     label: "diabetes",
@@ -611,6 +617,15 @@ export const CONDITION_PAGES: ConditionPage[] = [
     ],
     lastReviewed: "2026-09-14",
   },
+];
+
+/** NIGHT6 Task 7 — 20 → 30: the base pages (the five spec conditions that already
+ * existed gain a characterisedBy line) + ten new pages (content/conditions/night6.ts). */
+export const CONDITION_PAGES: ConditionPage[] = [
+  ...BASE_CONDITION_PAGES.map((p) =>
+    NIGHT6_CHARACTERISED_BY[p.slug] ? { ...p, characterisedBy: NIGHT6_CHARACTERISED_BY[p.slug] } : p,
+  ),
+  ...NIGHT6_CONDITIONS,
 ];
 
 export function publishedConditionPages(): ConditionPage[] {

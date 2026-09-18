@@ -17,7 +17,9 @@ describe("NAV_UX Fix 2 — parameters accordion structure", () => {
   it("renders panel cards, an expand/collapse-all control and the filter box", () => {
     expect(browser).toContain('data-testid="panel-card"');
     expect(browser).toContain('data-testid="panels-toggle-all"');
-    expect(browser).toContain('data-testid="parameters-filter"');
+    // NIGHT6 Task 2 — the English literals are now the defaults behind
+    // `locale?.… ??` fallbacks (the language index pages reuse this component).
+    expect(browser).toMatch(/data-testid=(?:"parameters-filter"|\{locale\?\.filterTestId \?\? "parameters-filter"\})/);
     expect(browser).toMatch(/Collapse all[\s\S]*?Expand all|allOpen \? "Collapse all" : "Expand all"/);
   });
 
@@ -39,7 +41,7 @@ describe("NAV_UX Fix 2 — parameters accordion structure", () => {
 
   it("EDGE: an empty filter result shows a no-match message, no throw", () => {
     expect(browser).toMatch(/filtering && !anyMatch/);
-    expect(browser).toContain('data-testid="parameters-nomatch"');
+    expect(browser).toMatch(/data-testid=(?:"parameters-nomatch"|\{locale\?\.noMatchTestId \?\? "parameters-nomatch"\})/);
   });
 
   it("has a smooth open/close animation (200ms grid-rows technique)", () => {
@@ -49,11 +51,12 @@ describe("NAV_UX Fix 2 — parameters accordion structure", () => {
 
   it("the expanded panel card is visually distinct (brand border/background)", () => {
     expect(browser).toMatch(/data-open=\{open \? "true" : "false"\}/);
-    expect(browser).toMatch(/border-l-2 border-brand bg-brand\/10/);
+    // NIGHT6 — LTR keeps border-l-2; RTL mirrors it to border-r-2.
+    expect(browser).toMatch(/border-l-2"?\}? border-brand bg-brand\/10/);
   });
 
   it("parameter tiles keep the exact link + URL, panel heading links to the pillar", () => {
-    expect(browser).toMatch(/href=\{`\/parameters\/\$\{p\.slug\}`\}/);
+    expect(browser).toMatch(/href=\{`\/parameters\/\$\{p\.slug\}`\}|\(p: BrowserParam\) => `\/parameters\/\$\{p\.slug\}`/);
     expect(browser).toMatch(/href=\{`\/parameters\/panels\/\$\{g\.slug\}`\}/);
     // Tile keeps name (bold) + aliases (smaller) as before.
     expect(browser).toMatch(/text-sm font-medium text-ink[\s\S]*?p\.canonical/);

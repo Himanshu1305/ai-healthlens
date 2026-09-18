@@ -27,7 +27,7 @@ import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
 import { LangCookieSync } from "@/components/LangCookieSync";
-import { MESSAGE_LOCALES } from "@/lib/i18n";
+import { MESSAGE_LOCALES, localeDir } from "@/lib/i18n";
 import {
   buildReportSummary,
   type SynthParam,
@@ -140,7 +140,7 @@ export default async function ResultsPage({
   const rep = report!;
 
   // NIGHT4 — resolve the reader's locale from rmr_lang_pref (mirrored to a cookie
-  // by LangCookieSync). Only Hindi is a switchable message locale today; anything
+  // by LangCookieSync). Any MESSAGE_LOCALES code switches (NIGHT6: all 9); anything
   // else → English. The page is already dynamic (Supabase auth reads cookies), so
   // this adds no static-rendering cost. Untranslated keys fall back to English
   // (deep-merge in i18n/request.ts), so the English path is byte-identical.
@@ -438,7 +438,12 @@ export default async function ResultsPage({
   }
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6" lang={locale}>
+    // NIGHT6 Task 5 — Arabic renders right-to-left; every other locale keeps ltr.
+    <div
+      className={`mx-auto max-w-[1400px] px-4 py-10 sm:px-6${localeDir(locale) === "rtl" ? " rtl-mixed-text" : ""}`}
+      lang={locale}
+      dir={localeDir(locale)}
+    >
       {/* NIGHT4 — mirror rmr_lang_pref (localStorage) → cookie so the server can
           render this page in the reader's language; paints nothing. */}
       <LangCookieSync />
@@ -450,7 +455,7 @@ export default async function ResultsPage({
           data-print-hide
           className="mb-4 inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
         >
-          <ArrowLeft className="size-4" aria-hidden />
+          <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
           {t("backToReports")}
         </Link>
       )}

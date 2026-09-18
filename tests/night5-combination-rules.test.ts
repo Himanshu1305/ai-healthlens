@@ -23,8 +23,8 @@ const byId = new Map(COMBINATION_RULES.map((r) => [r.id, r]));
 
 describe("NIGHT5 Group D — 20 new combination rules → 80 total", () => {
   it("POSITIVE: total is 80 and every new id is present exactly once", () => {
-    expect(COMBINATION_RULES.length).toBe(80);
-    expect(new Set(COMBINATION_RULES.map((r) => r.id)).size).toBe(80);
+    expect(COMBINATION_RULES.length).toBe(100); // NIGHT6 Task 8 +20
+    expect(new Set(COMBINATION_RULES.map((r) => r.id)).size).toBe(100);
     for (const id of NEW_IDS) expect(byId.has(id), id).toBe(true);
   });
 

@@ -6,6 +6,7 @@ import {
   setConsentAction,
   setReminderPreferenceAction,
   setAiChatConsentAction,
+  setEducationalEmailPreferenceAction,
 } from "@/app/(app)/settings/actions";
 import { setNewsletterPreferenceAction } from "@/app/(app)/profile/actions";
 import type { ConsentPurpose } from "@/lib/consent/write";
@@ -26,12 +27,15 @@ export function SettingsSections({
   aiChatEnabled = false,
   retestEntitled = true,
   newsletter = false,
+  educationalEmails = true,
 }: {
   consents: Record<ConsentPurpose, boolean>;
   reminderEnabled?: boolean;
   aiChatEnabled?: boolean;
   retestEntitled?: boolean;
   newsletter?: boolean;
+  /** NIGHT6 Task 10 — notification_email_educational (default ON). */
+  educationalEmails?: boolean;
 }) {
   const t = useTranslations("settings");
   const tr = useTranslations("settingsReminders");
@@ -197,6 +201,40 @@ export function SettingsSections({
           </button>
           <span className={newsletter ? "text-sm text-status-good" : "text-sm text-muted"}>
             {newsletter ? t("newsletterOn") : t("newsletterOff")}
+          </span>
+        </form>
+      </section>
+
+      {/* NIGHT6 Task 10 — Notifications. The educational-email preference (default
+          ON; a communication preference, not health-data consent). Stored
+          server-side on the profile via a server action. */}
+      <section data-testid="notification-settings">
+        <h2 className="mb-2 font-serif text-xl font-semibold text-ink">{t("notificationsTitle")}</h2>
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">{t("notificationsEmailUpdates")}</p>
+        <form action={setEducationalEmailPreferenceAction} className="flex items-start gap-3">
+          <input type="hidden" name="enabled" value={educationalEmails ? "false" : "true"} />
+          <button
+            type="submit"
+            role="switch"
+            aria-checked={educationalEmails}
+            aria-label={t("educationalEmailsToggle")}
+            data-testid="educational-emails-toggle"
+            className={`inline-flex h-6 w-11 shrink-0 translate-y-0.5 items-center rounded-full transition ${
+              educationalEmails ? "bg-brand" : "bg-hairline"
+            }`}
+          >
+            <span
+              className={`inline-block size-5 rounded-full bg-surface transition ${
+                educationalEmails ? "translate-x-5" : "translate-x-1"
+              }`}
+            />
+          </button>
+          <span className="text-sm">
+            <span className="font-medium text-ink">{t("educationalEmailsToggle")}</span>{" "}
+            <span className={educationalEmails ? "text-status-good" : "text-muted"} data-testid="educational-emails-state">
+              {educationalEmails ? t("newsletterOn") : t("newsletterOff")}
+            </span>
+            <span className="block text-muted">{t("educationalEmailsBody")}</span>
           </span>
         </form>
       </section>

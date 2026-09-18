@@ -153,6 +153,22 @@ export function SignupForm({ defaultCountry = "" }: { defaultCountry?: string })
           )}
         </div>
       </div>
+      {/* NIGHT6 Task 10 — educational-email opt-in, ticked by default (a
+          communication preference, not health-data consent). Submitted with the
+          form and stored server-side on the profile only — never in browser storage. */}
+      <label className="flex items-start gap-3 text-sm" data-testid="signup-educational-emails">
+        <input
+          type="checkbox"
+          name="notification_email_educational"
+          defaultChecked
+          data-testid="signup-educational-emails-checkbox"
+          className="size-4 shrink-0 translate-y-0.5 accent-brand"
+        />
+        <span>
+          <span className="font-medium text-ink">{t("educationalEmailsLabel")}</span>
+          <span className="block text-muted">{t("educationalEmailsHint")}</span>
+        </span>
+      </label>
       <button
         type="submit"
         data-testid="signup-submit"

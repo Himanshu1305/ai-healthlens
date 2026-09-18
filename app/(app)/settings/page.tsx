@@ -7,6 +7,7 @@ import { getReminderPreference } from "@/lib/engagement/preferences";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { getNewsletterPreference } from "@/lib/profile/newsletter";
+import { readEducationalEmailPreference } from "@/lib/profile/notifications";
 import { InvoicesSection, type InvoiceListItem } from "@/components/InvoicesSection";
 
 export default async function SettingsPage() {
@@ -39,6 +40,8 @@ export default async function SettingsPage() {
   const aiChatEnabled = await hasAiChatConsent(supabase, user.id);
   const entitlements = await getUserEntitlements(supabase, user.id);
   const newsletter = await getNewsletterPreference(supabase, user.id);
+  // NIGHT6 Task 10 — default ON (NULL / column not yet provisioned → true).
+  const educational = await readEducationalEmailPreference(supabase, user.id);
 
   const { data: invoiceRows } = await supabase
     .from("invoices")
@@ -56,6 +59,7 @@ export default async function SettingsPage() {
           aiChatEnabled={aiChatEnabled}
           retestEntitled={entitlements.retestReminders}
           newsletter={newsletter}
+          educationalEmails={educational.enabled}
         />
       </div>
       <div className="mt-8">

@@ -201,7 +201,8 @@ export default async function ParameterPage({
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    // NIGHT6 Task 9 — data-param-page scopes the parameter-page print stylesheet.
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" data-param-page>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
