@@ -111,7 +111,7 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
         >
           {/* A direct path to the full list, at the TOP before the panels (BIGBATCH
               1.2) — for users who want every parameter rather than browsing by panel. */}
-          <div className="flex flex-wrap border-b border-hairline p-2">
+          <div className="border-b border-hairline p-2">
             <Link
               href="/parameters"
               data-testid="mega-all-parameters"
@@ -119,24 +119,6 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
               className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-brand hover:bg-paper"
             >
               {t("allParameters")}
-            </Link>
-            {/* The pattern + condition hubs, beside the full list. English-only
-                literals (the nav namespace enforces cross-locale key parity). */}
-            <Link
-              href="/patterns"
-              data-testid="mega-patterns"
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-brand hover:bg-paper"
-            >
-              Patterns
-            </Link>
-            <Link
-              href="/conditions"
-              data-testid="mega-conditions"
-              onClick={() => setOpen(false)}
-              className="flex min-h-11 items-center rounded-md px-3 text-sm font-medium text-brand hover:bg-paper"
-            >
-              Conditions
             </Link>
           </div>
 
