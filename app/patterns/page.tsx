@@ -5,6 +5,8 @@ import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { publishedPatternPages, patternH1 } from "@/content/patterns/data";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
@@ -42,15 +44,23 @@ export default function PatternsIndex() {
         the most common combinations — why the values are read together, and what each pattern can
         and cannot tell you. They are educational, never a diagnosis.
       </p>
-      <ul className="mt-8 space-y-3" data-testid="patterns-list">
+      {/* Card grid (same card style as /languages): 1 col mobile, 2 tablet, 3 desktop. */}
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="patterns-list">
         {pages.map((p) => (
-          <li key={p.slug} className="rounded-xl border border-hairline bg-surface p-4">
+          <li key={p.slug} data-testid="pattern-card" data-slug={p.slug}>
             <Link
               href={`/patterns/${p.slug}`}
               data-testid="pattern-link"
-              className="font-medium text-brand underline underline-offset-4"
+              aria-label={patternH1(p)}
+              className="flex h-full flex-col rounded-xl border border-hairline bg-surface p-5 hover:border-brand/40"
             >
-              {patternH1(p)}
+              <p className="text-lg font-semibold text-ink" data-testid="pattern-card-title">
+                {p.params.map((x) => `${cap(x.direction)} ${x.label}`).join(" + ")}
+              </p>
+              <p className="mt-1 text-sm text-muted" data-testid="pattern-card-description">
+                {cap(p.patternName)}
+              </p>
+              <p className="mt-auto pt-3 text-sm font-medium text-brand">Read the pattern →</p>
             </Link>
           </li>
         ))}
