@@ -24,11 +24,17 @@ describe("FIX 1 — containers widened, small gutters kept", () => {
     }
   });
 
-  it("every homepage section + hero + stats + header uses max-w-[1400px]", () => {
-    // 7 sections on the page.
-    expect((page.match(/max-w-\[1400px\]/g) ?? []).length).toBe(7);
+  it("sections + stats bar are full-width (no max-w cap); hero + header keep max-w-[1400px]", () => {
+    // HOMEPAGE_FULL_WIDTH — the 7 page sections and the stats bar dropped their
+    // mx-auto max-w-[1400px] cap and span the viewport (px-4 sm:px-6 gutters only).
+    expect((page.match(/max-w-\[1400px\]/g) ?? []).length).toBe(0);
+    expect(stats).not.toContain("max-w-[1400px]");
+    for (const id of ["privacy-trust-strip", "pricing-teaser", "situation-section", "languages-strip"]) {
+      expect(page, id).toMatch(new RegExp(`<section className="px-4 py-1[26] sm:px-6 sm:py-8" data-testid="${id}"`));
+    }
+    // The hero text area keeps a 1400px cap (≥ max-w-[1400px]) with px-6 gutters.
     expect(hero).toContain("max-w-[1400px]");
-    expect(stats).toContain("max-w-[1400px]");
+    expect(hero).toContain("sm:px-6");
     expect(header).toContain("max-w-[1400px]");
   });
 
