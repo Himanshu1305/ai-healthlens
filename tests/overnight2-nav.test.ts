@@ -16,7 +16,9 @@ const en = JSON.parse(read("locales/en.json")) as { nav: Record<string, string> 
 
 const CANONICAL: Array<[string, string]> = [
   ["explore-all-articles", "/learn"],
-  ["explore-parameters", "/parameters"],
+  // Parameters left Explore (it has its own mega menu); Patterns + Conditions joined.
+  ["explore-patterns", "/patterns"],
+  ["explore-conditions", "/conditions"],
   ["explore-foods", "/foods"],
   ["explore-glossary", "/glossary"],
 ];

@@ -67,7 +67,7 @@ describe("OVERNIGHT2 Task 26.6 — navigation + content integrity", () => {
   });
 
   it("the Explore dropdown exposes articles, parameters, foods and glossary", () => {
-    for (const t of ["explore-all-articles", "explore-parameters", "explore-foods", "explore-glossary"]) {
+    for (const t of ["explore-all-articles", "explore-patterns", "explore-conditions", "explore-foods", "explore-glossary"]) {
       expect(nav).toMatch(new RegExp(`testid: "${t}"`));
     }
   });

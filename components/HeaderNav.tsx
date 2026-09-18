@@ -92,7 +92,8 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
   // the dropdown contract (all four visible + navigable) is assertable.
   const learnMenu: Array<{ href: string; label: string; testid?: string }> = [
     { href: "/learn", label: t("allArticles"), testid: "explore-all-articles" },
-    { href: "/parameters", label: t("parameters"), testid: "explore-parameters" },
+    { href: "/patterns", label: "Patterns", testid: "explore-patterns" },
+    { href: "/conditions", label: "Conditions", testid: "explore-conditions" },
     { href: "/foods", label: t("foodsByNutrient"), testid: "explore-foods" },
     { href: "/glossary", label: t("glossary"), testid: "explore-glossary" },
     ...LEARN_LINKS,

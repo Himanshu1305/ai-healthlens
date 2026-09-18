@@ -59,27 +59,6 @@ export function ParametersAccordion({
               {t("allParameters")}
             </Link>
           </li>
-          {/* The pattern + condition hubs (matches the desktop mega menu). */}
-          <li>
-            <Link
-              href="/patterns"
-              data-testid="mobile-nav-patterns"
-              onClick={onNavigate}
-              className="flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-brand hover:bg-surface"
-            >
-              Patterns
-            </Link>
-          </li>
-          <li>
-            <Link
-              href="/conditions"
-              data-testid="mobile-nav-conditions"
-              onClick={onNavigate}
-              className="flex min-h-11 items-center rounded-md px-2 text-sm font-medium text-brand hover:bg-surface"
-            >
-              Conditions
-            </Link>
-          </li>
           {panels.map((p) => {
             const isOpen = activePanel === p.key;
             return (
