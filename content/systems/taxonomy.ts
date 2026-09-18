@@ -247,4 +247,15 @@ export const CONDITION_SYSTEMS: Record<string, ParameterSystems> = {
   dyslipidaemia: { primarySystem: "heart-cholesterol", secondarySystems: [] },
   "pre-diabetes": { primarySystem: "blood-sugar", secondarySystems: [] },
   "insulin-resistance": { primarySystem: "blood-sugar", secondarySystems: ["pancreas"] },
+  // NIGHT6 Task 7 — 10 new condition pages.
+  "anaemia-of-chronic-disease": { primarySystem: "blood-haemoglobin", secondarySystems: ["inflammation-immunity"] },
+  "thalassaemia-trait": { primarySystem: "blood-haemoglobin", secondarySystems: [] },
+  "folate-deficiency": { primarySystem: "vitamins-minerals", secondarySystems: ["blood-haemoglobin"] },
+  hyperprolactinaemia: { primarySystem: "hormones", secondarySystems: ["thyroid"] },
+  "osteoporosis-osteopenia": { primarySystem: "bone-calcium", secondarySystems: ["vitamins-minerals", "hormones"] },
+  hypercalcaemia: { primarySystem: "bone-calcium", secondarySystems: ["kidney"] },
+  hyponatraemia: { primarySystem: "kidney", secondarySystems: ["hormones"] },
+  hyperkalaemia: { primarySystem: "kidney", secondarySystems: [] },
+  eosinophilia: { primarySystem: "inflammation-immunity", secondarySystems: ["infection"] },
+  "low-testosterone": { primarySystem: "hormones", secondarySystems: [] },
 };

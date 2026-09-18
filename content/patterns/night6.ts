@@ -60,6 +60,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: NICE_PTH,
     cannotDetermine: "This combination describes how calcium and PTH are moving relative to each other, not why. It cannot on its own tell you the source of the extra calcium, which depends on repeat testing, supplements, vitamin D and your history.",
     relatedPanelSlug: "minerals",
+    relatedConditionSlug: "hypercalcaemia",
     comfortNote: "Seeing calcium flagged high can feel unsettling. A low PTH alongside it is the body's normal response to calcium that is up, and the reason is frequently something everyday, such as supplements.",
     commonCauses: [
       { cause: "Taking calcium or vitamin D supplements, sometimes in more than one product", source: ENDO_CA },
@@ -90,6 +91,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: NICE_NA,
     cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why sodium is low — fluid intake, medicines, hormones and kidney handling each play a part, which is why urine sodium is usually checked next.",
     relatedPanelSlug: "electrolytes",
+    relatedConditionSlug: "hyponatraemia",
     comfortNote: "Seeing sodium flagged low can feel worrying. Mildly low sodium is a commonly seen result, and it often has everyday reasons such as drinking a lot of water.",
     commonCauses: [
       { cause: "Drinking large amounts of water or other fluids in a short time", source: NICE_NA },
@@ -120,6 +122,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: KDIGO,
     cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you whether the potassium is truly raised in your body or raised in the sample, or how long the eGFR has been lower — repeat tests answer both.",
     relatedPanelSlug: "kidney",
+    relatedConditionSlug: "hyperkalaemia",
     comfortNote: "Seeing potassium and kidney numbers flagged together can feel worrying. A raised potassium is often a sample-handling effect, and a single eGFR is always confirmed with a repeat before anything is concluded.",
     commonCauses: [
       { cause: "Red cells breaking open in the sample during the draw or a delay in processing, which releases potassium", source: CLSI_HIL },
@@ -184,6 +187,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: ENDO_PRL,
     cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why prolactin is raised or explain a change in your cycle — stress, sleep, medicines, pregnancy and thyroid function all play a part.",
     relatedPanelSlug: "hormones",
+    relatedConditionSlug: "hyperprolactinaemia",
     comfortNote: "Seeing hormone values flagged, especially alongside changes in your periods, can feel worrying. Prolactin is sensitive to everyday things like stress and a poor night's sleep, and a repeat test is common.",
     commonCauses: [
       { cause: "Stress, a difficult blood draw or exercise shortly before the test", source: ENDO_PRL },
@@ -279,6 +283,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: BSH_ANAEMIA,
     cannotDetermine: "This combination describes red-cell production, not its cause. It cannot on its own tell you why fewer new red cells are being released — that needs the follow-up tests and your history, and only occasionally a specialist bone marrow assessment.",
     relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia-of-chronic-disease",
     comfortNote: "Seeing red-cell values flagged can feel worrying. A slower release of new red cells is commonly temporary, for example after a recent illness, and your doctor has clear tests to look at next.",
     commonCauses: [
       { cause: "A recent viral illness, which can briefly slow red-cell production", source: BSH_ANAEMIA },
@@ -309,6 +314,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: BSH_EOS,
     cannotDetermine: "This combination describes a rise in eosinophils, not its cause. It cannot on its own tell you whether an allergy or a parasite is responsible — your history, IgE and a stool test tell those apart.",
     relatedPanelSlug: "cbc",
+    relatedConditionSlug: "eosinophilia",
     comfortNote: "Seeing eosinophils flagged can feel puzzling. A raised eosinophil count is commonly seen, and most often it reflects everyday allergies or, in many regions, a treatable parasite.",
     commonCauses: [
       { cause: "Allergies such as hay fever, asthma or eczema", source: BSH_EOS },
@@ -534,6 +540,7 @@ export const NIGHT6_PATTERNS: PatternPage[] = [
     nextTestsSource: ENDO_T,
     cannotDetermine: "This combination describes where the signal-and-response balance sits, not its cause. It cannot on its own confirm a lasting change, because testosterone varies through the day and with illness — early-morning repeats are needed.",
     relatedPanelSlug: "hormones",
+    relatedConditionSlug: "low-testosterone",
     comfortNote: "Seeing testosterone flagged can feel personal and worrying. A single low reading is common — testosterone varies through the day and dips with illness or poor sleep — so doctors confirm it with repeats.",
     commonCauses: [
       { cause: "A test taken later in the day, when testosterone is naturally lower", source: ENDO_T },
