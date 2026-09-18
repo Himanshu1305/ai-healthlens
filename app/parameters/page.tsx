@@ -40,7 +40,7 @@ export default async function ParametersIndexPage() {
   })).filter((g) => g.params.length > 0);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("indexTitle")}
       </h1>

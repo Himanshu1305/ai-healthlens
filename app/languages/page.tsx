@@ -36,7 +36,7 @@ const LIVE_ORDER = ["en", "hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"] 
 
 export default function LanguagesIndexPage() {
   return (
-    <div className="mx-auto max-w-4xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="px-4 py-10 sm:px-6 sm:py-14">
       <h1
         className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
         data-testid="languages-h1"
