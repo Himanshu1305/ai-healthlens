@@ -219,7 +219,7 @@ export function SettingsSections({
             aria-checked={educationalEmails}
             aria-label={t("educationalEmailsToggle")}
             data-testid="educational-emails-toggle"
-            className={`mt-0.5 inline-flex h-6 w-11 shrink-0 items-center rounded-full transition ${
+            className={`inline-flex h-6 w-11 shrink-0 translate-y-0.5 items-center rounded-full transition ${
               educationalEmails ? "bg-brand" : "bg-hairline"
             }`}
           >

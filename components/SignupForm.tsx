@@ -162,7 +162,7 @@ export function SignupForm({ defaultCountry = "" }: { defaultCountry?: string })
           name="notification_email_educational"
           defaultChecked
           data-testid="signup-educational-emails-checkbox"
-          className="mt-0.5 size-4 shrink-0 accent-brand"
+          className="size-4 shrink-0 translate-y-0.5 accent-brand"
         />
         <span>
           <span className="font-medium text-ink">{t("educationalEmailsLabel")}</span>

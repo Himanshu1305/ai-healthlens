@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { hasDb, adminClient, createUser, seedReport, signIn, setLang, trackErrors, type SeedParam } from "./night6-helpers";
+import { hasDb, adminClient, createUser, deleteUsers, seedReport, signIn, setLang, trackErrors, type SeedParam } from "./night6-helpers";
 
 /**
  * e2e/night6-rules.spec.ts — NIGHT6 Task 8 (CROSS-SURFACE). A Pro reader's report
@@ -25,7 +25,7 @@ test.describe("NIGHT6 Task 8 — rule 82 in Part B", () => {
     reportId = await seedReport(admin, user.uid, PARAMS);
   });
   test.afterAll(async () => {
-    if (admin && user) await admin.auth.admin.deleteUser(user.uid).catch(() => {});
+    if (admin && user) await deleteUsers(admin, [user.uid]);
   });
 
   for (const vp of [{ name: "mobile", width: 390, height: 844 }, { name: "desktop", width: 1280, height: 800 }]) {

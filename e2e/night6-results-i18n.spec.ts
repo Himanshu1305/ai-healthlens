@@ -1,7 +1,7 @@
 import { test, expect } from "@playwright/test";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { readFileSync } from "node:fs";
-import { hasDb, adminClient, createUser, seedReport, signIn, setLang, trackErrors, type SeedParam } from "./night6-helpers";
+import { hasDb, adminClient, createUser, deleteUsers, seedReport, signIn, setLang, trackErrors, type SeedParam } from "./night6-helpers";
 
 /**
  * e2e/night6-results-i18n.spec.ts — NIGHT6 Task 5. A Pro reader with a flagged
@@ -42,7 +42,7 @@ test.describe("NIGHT6 Task 5 — results page in ml / bn / ar / es / pt", () => 
     reportId = await seedReport(admin, user.uid, FLAGGED);
   });
   test.afterAll(async () => {
-    if (admin && user) await admin.auth.admin.deleteUser(user.uid).catch(() => {});
+    if (admin && user) await deleteUsers(admin, [user.uid]);
   });
 
   test("POSITIVE: triage signal + Part A heading render in each language (390×844)", async ({ page }) => {

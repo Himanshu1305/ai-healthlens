@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { hasDb, adminClient, createUser, signIn, trackErrors } from "./night6-helpers";
+import { hasDb, adminClient, createUser, deleteUsers, signIn, trackErrors } from "./night6-helpers";
 
 /**
  * e2e/night6-notifications.spec.ts — NIGHT6 Task 10. The signup form shows the
@@ -44,7 +44,7 @@ test.describe("Settings — Notifications section (free + Pro)", () => {
     provisioned = !error;
   });
   test.afterAll(async () => {
-    for (const u of users) await admin.auth.admin.deleteUser(u.uid).catch(() => {});
+    await deleteUsers(admin, users.map((u) => u.uid));
   });
 
   for (const vp of [{ name: "mobile", width: 390, height: 844 }, { name: "desktop", width: 1280, height: 800 }]) {

@@ -82,3 +82,8 @@ export function trackErrors(page: Page): string[] {
   page.on("pageerror", (e) => errors.push(`pageerror: ${e.message}`));
   return errors;
 }
+
+/** Delete throwaway users (afterAll). Cascades remove their reports/profile rows. */
+export async function deleteUsers(admin: SupabaseClient, uids: (string | undefined)[]) {
+  for (const uid of uids) if (uid) await admin.auth.admin.deleteUser(uid).catch(() => {});
+}
