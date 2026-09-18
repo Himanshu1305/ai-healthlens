@@ -22,7 +22,7 @@ const words = (s: string) => s.trim().split(/\s+/).filter(Boolean).length;
 
 describe("Task 2 — pattern pages", () => {
   it("there are 20 patterns", () => {
-    expect(PATTERN_PAGES.length).toBe(33); // NIGHT5 Task 16 +10
+    expect(PATTERN_PAGES.length).toBe(50); // NIGHT6 Task 6 +17
   });
 
   it("every parameter link resolves to a published parameter page", () => {

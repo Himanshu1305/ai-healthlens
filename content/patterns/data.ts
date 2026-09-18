@@ -15,6 +15,7 @@
  */
 import type { PatternPage } from "@/content/patterns/types";
 import { filterPublished } from "@/lib/publish";
+import { NIGHT6_PATTERNS } from "@/content/patterns/night6";
 
 const LAST_REVIEWED = "2026-09-10";
 
@@ -1745,6 +1746,8 @@ export const PATTERN_PAGES: PatternPage[] = [
   ],
   lastReviewed: "2026-09-14",
  },
+  // ---- NIGHT6 Task 6 — 17 new patterns (33 → 50), content/patterns/night6.ts ----
+  ...NIGHT6_PATTERNS,
 ];
 
 export function publishedPatternPages(): PatternPage[] {

@@ -203,7 +203,25 @@ export const PATTERN_SYSTEMS: Record<string, ParameterSystems> = {
   "high-ferritin-high-triglycerides-high-ldl": { primarySystem: "heart-cholesterol", secondarySystems: ["blood-haemoglobin"] },
   "pcos-markers": { primarySystem: "hormones", secondarySystems: ["blood-sugar"] },
   "thyroid-antibody": { primarySystem: "thyroid", secondarySystems: ["inflammation-immunity"] },
-  "anaemia-subtypes": { primarySystem: "blood-haemoglobin", secondarySystems: ["vitamins-minerals"] },
+  "anaemia-subtypes": { primarySystem: "blood-haemoglobin", secondarySystems: ["vitamins-minerals"] },
+  // NIGHT6 Task 6 — 17 new pattern pages.
+  "high-calcium-low-pth": { primarySystem: "bone-calcium", secondarySystems: ["hormones"] },
+  "low-sodium-low-osmolality": { primarySystem: "kidney", secondarySystems: ["hormones"] },
+  "high-potassium-low-egfr": { primarySystem: "kidney", secondarySystems: [] },
+  "high-alp-low-vitamin-d-low-calcium-high-pth": { primarySystem: "bone-calcium", secondarySystems: ["vitamins-minerals", "hormones"] },
+  "high-prolactin-low-lh": { primarySystem: "hormones", secondarySystems: [] },
+  "low-shbg-high-fasting-insulin": { primarySystem: "hormones", secondarySystems: ["blood-sugar"] },
+  "high-cortisol-high-fasting-glucose": { primarySystem: "hormones", secondarySystems: ["blood-sugar"] },
+  "low-rbc-normal-mcv-low-reticulocyte": { primarySystem: "blood-haemoglobin", secondarySystems: [] },
+  "high-eosinophils-high-absolute-eosinophil-count": { primarySystem: "inflammation-immunity", secondarySystems: ["infection"] },
+  "high-homocysteine-low-b12-low-folate": { primarySystem: "vitamins-minerals", secondarySystems: ["heart-cholesterol", "blood-haemoglobin"] },
+  "high-ldh-high-uric-acid-high-phosphorus": { primarySystem: "kidney", secondarySystems: ["blood-haemoglobin"] },
+  "low-albumin-high-crp-low-total-protein": { primarySystem: "liver", secondarySystems: ["inflammation-immunity"] },
+  "high-ggt-normal-alt-ast": { primarySystem: "liver", secondarySystems: [] },
+  "high-triglycerides-normal-ldl-low-hdl": { primarySystem: "heart-cholesterol", secondarySystems: ["blood-sugar"] },
+  "high-tsh-high-prolactin": { primarySystem: "thyroid", secondarySystems: ["hormones"] },
+  "low-testosterone-high-lh": { primarySystem: "hormones", secondarySystems: [] },
+  "high-ana-high-esr": { primarySystem: "inflammation-immunity", secondarySystems: [] },
 };
 
 /** Condition slug → systems (for hub cross-links). */

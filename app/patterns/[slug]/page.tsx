@@ -85,6 +85,9 @@ export default async function PatternPageRoute({
       aboutName: p.patternName,
       lastReviewed: p.lastReviewed,
       dateModified: p.lastReviewed,
+      // NIGHT6 Task 6 — speakable: the comfort note + the answer block (same
+      // pattern as /es and /pt pattern pages and /parameters).
+      speakableSelectors: ["[data-testid='pattern-comfort-note']", "[data-testid='pattern-answer']"],
     }),
     faqPage(p.faqs),
     breadcrumbList([

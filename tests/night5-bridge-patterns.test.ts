@@ -12,7 +12,7 @@ const SLUGS = ["pcos-markers", "thyroid-antibody", "anaemia-subtypes"];
 
 describe("NIGHT5 Task 28 — bridge pattern pages", () => {
   it("POSITIVE: all three exist, taxonomy-tagged, patterns now 33", () => {
-    expect(PATTERN_PAGES.length).toBe(33);
+    expect(PATTERN_PAGES.length).toBe(50); // NIGHT6 Task 6 +17
     for (const slug of SLUGS) {
       const p = getPatternPage(slug);
       expect(p, slug).toBeTruthy();
