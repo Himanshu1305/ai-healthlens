@@ -1,32 +1,35 @@
+import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Upload,
-  ScanLine,
-  ClipboardList,
-  Check,
-  TriangleAlert,
-  TrendingUp,
-  Users,
-  Stethoscope,
-  ShieldCheck,
-  Trash2,
-  EyeOff,
-  Lock,
-  UserX,
-  Ban,
-  Building2,
-  BadgeDollarSign,
-  MessagesSquare,
-  FlaskConical,
-} from "lucide-react";
-import { getTranslations } from "next-intl/server";
-import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
-import { PersonaTiles } from "@/components/PersonaTiles";
+import { Lock, Ban, Scale, Check, X } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { jsonLdString } from "@/lib/seo/jsonld";
+import { PricingPlans } from "@/components/PricingPlans";
+import { HomeHero } from "@/components/home/HomeHero";
+import { StatsBar } from "@/components/home/StatsBar";
+import { SituationTiles } from "@/components/home/SituationTiles";
+import { Reveal } from "@/components/home/Reveal";
 
-// Session 2 Task 4 — MedicalOrganization schema identifies the publisher as a
-// laboratory-medicine patient-education entity (a YMYL authority signal).
+/**
+ * app/(marketing)/page.tsx — the redesigned homepage (HOMEPAGE_REDESIGN). Server
+ * component at the top level (SEO metadata + MedicalOrganization JSON-LD) with
+ * client islands for the animated sections (HomeHero, StatsBar, SituationTiles,
+ * and Reveal wrappers — all vanilla IntersectionObserver, no animation library).
+ * Pricing reuses <PricingPlans /> so the existing currencyForCountry() logic shows
+ * INR for India / USD elsewhere, with the real plans and prices (no hardcoding).
+ */
+export const metadata: Metadata = {
+  title: "ReadMyReport — Understand the report. Not just the numbers.",
+  description:
+    "Upload a lab report and get plain-language explanations of every value — what it measures, how it connects to other results, and the right questions to bring to your doctor. In 10 languages, any lab worldwide.",
+  openGraph: {
+    title: "ReadMyReport — Understand the report. Not just the numbers.",
+    description: "Plain-language lab report explanations in 10 languages. Any lab, anywhere.",
+  },
+};
+
+// Session 2 Task 4 — MedicalOrganization schema (a YMYL authority signal). Kept
+// from the previous homepage; invisible structured data, unrelated to the visible
+// redesign.
 function medicalOrganizationJsonLd(): string {
   const base = brand.deployedUrl;
   return jsonLdString({
@@ -40,371 +43,242 @@ function medicalOrganizationJsonLd(): string {
   });
 }
 
-export default async function LandingPage() {
-  const t = await getTranslations("landing");
+const TRUST = [
+  {
+    icon: Lock,
+    title: "File deleted within seconds",
+    body: "Only extracted values are stored — never your original report.",
+  },
+  {
+    icon: Ban,
+    title: "Never used to train AI",
+    body: "Your health data is not a product. Not sold to insurers or advertisers.",
+  },
+  {
+    icon: Scale,
+    title: "DPDP & GDPR compliant",
+    body: "Delete everything, anytime. Built for India and global privacy standards.",
+  },
+];
 
-  // NIGHT23 Task 34 — a 4-step explainer (was 3). "Understand" and "Prepare"
-  // are now distinct steps so the promise is explicit end-to-end.
-  const steps = [
-    { icon: Upload, title: t("how1Title"), body: t("how1Body") },
-    { icon: ScanLine, title: t("how2Title"), body: t("how2Body") },
-    { icon: ClipboardList, title: t("how3Title"), body: t("how3Body") },
-    { icon: MessagesSquare, title: t("how4Title"), body: t("how4Body") },
-  ];
+const TESTIMONIALS = [
+  {
+    quote:
+      "Finally understood my HbA1c before my appointment. My doctor was impressed I came prepared with the right questions.",
+    initials: "PR",
+    name: "Priya R.",
+    role: "Mumbai · Managing diabetes",
+  },
+  {
+    quote:
+      "Used it for my father's reports in Hindi. He could read and understand his own results for the first time. Emotional moment.",
+    initials: "AK",
+    name: "Arjun K.",
+    role: "Delhi · Helping a parent",
+  },
+  {
+    quote:
+      "As someone living abroad with an Indian doctor, this bridged the gap perfectly. My lab report finally made sense.",
+    initials: "SM",
+    name: "Sunita M.",
+    role: "London · NRI patient",
+  },
+];
 
-  const personaLabels = {
-    routine: t("persona1Label"),
-    managing: t("persona2Label"),
-    pregnancy: t("persona3Label"),
-    caregiver: t("persona4Label"),
-    firsttime: t("persona5Label"),
-  } as const;
+// English first (active), then the 9 translated languages → each language's
+// parameter index. Native names only (no flags).
+const LANGUAGES: { label: string; href: string; active?: boolean }[] = [
+  { label: "English", href: "/parameters", active: true },
+  { label: "हिंदी", href: "/hi/parameters" },
+  { label: "తెలుగు", href: "/te/parameters" },
+  { label: "ಕನ್ನಡ", href: "/kn/parameters" },
+  { label: "മലയാളം", href: "/ml/parameters" },
+  { label: "தமிழ்", href: "/ta/parameters" },
+  { label: "বাংলা", href: "/bn/parameters" },
+  { label: "العربية", href: "/ar/parameters" },
+  { label: "Español", href: "/es/parameters" },
+  { label: "Português", href: "/pt/parameters" },
+];
 
-  const trust = [
-    { icon: Trash2, text: t("trust1") },
-    { icon: EyeOff, text: t("trust2") },
-    { icon: ShieldCheck, text: t("trust3") },
-  ];
+const COMPARE_US = [
+  "Works with any lab worldwide — not just a handful",
+  "10 languages, written by native speakers",
+  "180+ parameters with full plain-language explanations",
+  "80+ cross-parameter patterns — sees the full picture",
+  "Doctor-ready PDF with appointment guide built in",
+  "Tracks trends across multiple reports over time",
+  "No ads. No test-selling. Zero conflict of interest.",
+];
 
-  // OVERNIGHT Phase 7 — the bold security trust strip. Every claim is true and
-  // verifiable (N2/N4). SOC 2 is attributed to the infrastructure providers
-  // (Supabase + Cloudflare), never claimed for ReadMyReport itself.
-  const security = [
-    { icon: Lock, term: t("sec1Term"), detail: t("sec1Detail") },
-    { icon: Trash2, term: t("sec2Term"), detail: t("sec2Detail") },
-    { icon: UserX, term: t("sec3Term"), detail: t("sec3Detail") },
-    { icon: Ban, term: t("sec4Term"), detail: t("sec4Detail") },
-    { icon: Building2, term: t("sec5Term"), detail: t("sec5Detail") },
-    { icon: BadgeDollarSign, term: t("sec6Term"), detail: t("sec6Detail") },
-  ];
+const COMPARE_THEM = [
+  "Global reference ranges — not calibrated for your lab",
+  "No guarantee it read your PDF correctly",
+  "Your data may train the AI model",
+  "No cross-parameter context or patterns",
+  "No appointment preparation or doctor questions",
+  "No trend tracking across reports",
+  "No deletion, no compliance, no control",
+];
 
-  const features = [
-    { icon: TrendingUp, title: t("feat1Title"), body: t("feat1Body") },
-    { icon: Users, title: t("feat2Title"), body: t("feat2Body") },
-    { icon: Stethoscope, title: t("feat3Title"), body: t("feat3Body") },
-  ];
-
-  const faqs = [
-    { q: t("faq1Q"), a: t("faq1A", { brand: brand.name }) },
-    { q: t("faq2Q"), a: t("faq2A") },
-    { q: t("faq3Q"), a: t("faq3A") },
-  ];
-
+export default function LandingPage() {
   return (
     <div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: medicalOrganizationJsonLd() }}
-      />
-      {/* Hero */}
-      <section className="mx-auto max-w-5xl px-4 pt-14 pb-8 sm:px-6 sm:pt-20">
-        <p className="text-sm font-medium uppercase tracking-wide text-brand">
-          {t("heroKicker")}
-        </p>
-        <h1 className="mt-4 max-w-3xl font-serif text-4xl font-semibold leading-[1.1] tracking-tight text-ink sm:text-5xl">
-          {t("heroTitle")}
-        </h1>
-        <p className="mt-5 max-w-xl text-lg text-muted">{t("heroSubtitle")}</p>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: medicalOrganizationJsonLd() }} />
 
-        {/* The finalised tagline, positioned distinctly from the body copy above
-            (Phase 2.3 decision: the existing three-line hero copy stays as body;
-            the tagline is a separate brand line). From lib/brand — never
-            hardcoded, so it can never drift. */}
-        <p
-          data-testid="hero-tagline"
-          className="mt-6 max-w-xl font-serif text-xl font-semibold text-brand"
-        >
-          {brand.tagline}
-        </p>
+      {/* 1 — Hero + data flow */}
+      <HomeHero />
 
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
-          <Link
-            href="/pricing"
-            className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
-          >
-            {t("heroCta")}
-          </Link>
-          <p className="inline-flex items-center gap-2 text-sm text-muted">
-            <ShieldCheck className="size-4 shrink-0" aria-hidden />
-            {t("uploadTrust")}
-          </p>
+      {/* 2 — Trust strip */}
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6" data-testid="privacy-trust-strip">
+        <div className="grid gap-4 sm:grid-cols-3">
+          {TRUST.map(({ icon: Icon, title, body }, i) => (
+            <Reveal key={title} delayMs={i * 100} testId="trust-item" className="rounded-xl border border-hairline bg-surface p-5">
+              <Icon className="size-6 text-brand" aria-hidden />
+              <h3 className="mt-3 font-semibold text-ink">{title}</h3>
+              <p className="mt-1 text-sm text-muted">{body}</p>
+            </Reveal>
+          ))}
         </div>
-
-        {/* Trust strip */}
-        <ul className="mt-10 grid gap-3 sm:grid-cols-3">
-          {trust.map(({ icon: Icon, text }) => (
-            <li
-              key={text}
-              className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink"
-            >
-              <Icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
-              <span>{text}</span>
-            </li>
-          ))}
-        </ul>
-        {/* Day 8: the /privacy-first link the Day-5 trust strip was missing. */}
-        <p className="mt-4 text-sm text-muted" data-testid="privacy-first-link">
+        <p className="mt-4 text-sm" data-testid="privacy-first-link">
           <Link href="/privacy-first" className="text-brand hover:underline">
-            {t("privacyFirstLink")}
+            Read our privacy commitment →
           </Link>
         </p>
       </section>
 
-      {/* NIGHT23 Task 33 — compact privacy trust strip, homepage-visible (design-
-          system icons, not emoji — consistent with the no-flag/no-emoji rule). */}
-      <section className="mx-auto max-w-5xl px-4 pb-4 sm:px-6" data-testid="privacy-trust-strip">
-        <ul className="flex flex-col gap-3 rounded-xl border border-hairline bg-surface p-4 text-sm text-ink sm:flex-row sm:items-center sm:justify-center sm:gap-8">
-          <li className="flex items-center gap-2"><Lock className="size-4 shrink-0 text-brand" aria-hidden /> Your file is never stored or sold</li>
-          <li className="flex items-center gap-2"><Ban className="size-4 shrink-0 text-brand" aria-hidden /> Not used to train AI</li>
-          <li className="flex items-center gap-2"><ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden /> DPDP Act 2023 compliant</li>
-        </ul>
-      </section>
+      {/* 3 — Stats bar (count-up) */}
+      <StatsBar />
 
-      {/* Security trust strip (OVERNIGHT Phase 7) — a distinct, bold section that
-          adds to (does not replace) the hero's three trust bullets. */}
-      <section
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
-        data-testid="security-strip"
-      >
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("secStripTitle")}
-        </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {security.map(({ icon: Icon, term, detail }) => (
-            <li
-              key={term}
-              className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4"
-            >
-              <Icon className="size-5 shrink-0 translate-y-0.5 text-brand" aria-hidden />
-              <span className="text-sm text-ink">
-                <strong className="font-semibold">{term}</strong> — {detail}
-              </span>
-            </li>
-          ))}
-        </ul>
-        <p className="mt-4 flex flex-wrap gap-x-4 gap-y-1 text-sm" data-testid="security-strip-links">
-          <Link href="/security" className="font-medium text-brand hover:underline">
-            {t("secStripLink")} →
-          </Link>
-          <Link href="/privacy-first" className="text-brand hover:underline">
-            {t("secStripPrivacy")} →
-          </Link>
-          <Link href="/why-readmyreport" data-testid="why-link" className="text-brand hover:underline">
-            {t("secStripWhy")} →
-          </Link>
+      {/* 4 — Situation tiles */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6" data-testid="situation-section">
+        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">What brings you here?</h2>
+        <p className="mt-2 max-w-xl text-muted">
+          Pick what fits — it just frames how we open your explanation. Never saved, never sent.
         </p>
+        <div className="mt-8">
+          <SituationTiles />
+        </div>
       </section>
 
-      {/* How it works */}
-      <section id="how-it-works" className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("howTitle")}
-        </h2>
-        <ol
-          className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
-          data-testid="how-it-works-steps"
-        >
-          {steps.map(({ icon: Icon, title, body }, i) => (
-            <li key={title} className="rounded-lg border border-hairline bg-surface p-5">
-              <div className="flex items-center gap-3">
-                <span className="flex size-9 items-center justify-center rounded-full bg-brand/10 text-brand">
-                  <Icon className="size-5" aria-hidden />
+      {/* 5 — Testimonials */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">People understand their results</h2>
+        <div className="mt-8 grid gap-6 md:grid-cols-3">
+          {TESTIMONIALS.map((t, i) => (
+            <Reveal
+              key={t.name}
+              delayMs={i * 200}
+              testId="testimonial"
+              className="flex flex-col rounded-xl border border-hairline bg-surface p-6"
+            >
+              <p className="flex-1 text-ink">&ldquo;{t.quote}&rdquo;</p>
+              <div className="mt-5 flex items-center gap-3">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground">
+                  {t.initials}
                 </span>
-                <span className="text-sm font-medium text-muted">
-                  Step {i + 1}
+                <span className="text-sm">
+                  <span className="block font-semibold text-ink">{t.name}</span>
+                  <span className="block text-muted">{t.role}</span>
                 </span>
               </div>
-              <h3 className="mt-3 text-lg font-semibold text-ink">{title}</h3>
-              <p className="mt-1 text-sm text-muted">{body}</p>
-            </li>
+            </Reveal>
           ))}
-        </ol>
-      </section>
-
-      {/* NIGHT23 Task 34 — persona entry tiles. A session-only context hint (no
-          PII, cleared on tab close) that only frames the opening of the result. */}
-      <section
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
-        data-testid="persona-section"
-      >
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("personaTitle")}
-        </h2>
-        <p className="mt-2 max-w-xl text-muted">{t("personaLede")}</p>
-        <div className="mt-6">
-          <PersonaTiles labels={personaLabels} />
         </div>
       </section>
 
-      {/* NIGHT23 Task 35 — lab-agnostic + no-test-selling positioning. Stated
-          plainly on the homepage (mirrored on /why-readmyreport). */}
-      <section
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
-        data-testid="positioning-strip"
-      >
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("positionTitle")}
-        </h2>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          <li className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink">
-            <FlaskConical className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
-            <span>{t("positionLabAgnostic")}</span>
-          </li>
-          <li className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink">
-            <Ban className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
-            <span>{t("positionNoSelling")}</span>
-          </li>
-        </ul>
+      {/* 6 — Languages strip */}
+      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6" data-testid="languages-strip">
+        <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-semibold text-ink">Read in your language</p>
+          <ul className="flex flex-wrap gap-2">
+            {LANGUAGES.map((l) => (
+              <li key={l.href}>
+                <Link
+                  href={l.href}
+                  data-testid="language-pill"
+                  data-active={l.active ? "true" : undefined}
+                  lang={l.href === "/parameters" ? "en" : l.href.slice(1, 3)}
+                  className={
+                    l.active
+                      ? "inline-flex rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-brand-foreground"
+                      : "inline-flex rounded-md border border-hairline px-3 py-1.5 text-sm font-medium text-ink hover:border-brand/40"
+                  }
+                >
+                  {l.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
 
-      {/* Report-analyzer intent (Day 8) — natural phrasing + the existing CTA. */}
-      <section
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
-        data-testid="analyze-section"
-      >
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("analyzeTitle")}
+      {/* 7 — Comparison table */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6">
+        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">
+          Why not just ask a generic AI chatbot?
         </h2>
-        <p className="mt-2 max-w-xl text-muted">{t("analyzeBody")}</p>
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          <Reveal testId="comparison-us" className="rounded-xl border border-brand/40 bg-surface p-6">
+            <h3 className="font-serif text-xl font-bold text-ink">{brand.name}</h3>
+            <ul className="mt-4 space-y-3">
+              {COMPARE_US.map((row) => (
+                <li key={row} data-testid="cmp-us-row" className="flex gap-3 text-sm text-ink">
+                  <Check className="size-5 shrink-0 text-brand" aria-hidden />
+                  <span>{row}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+          <Reveal testId="comparison-them" className="rounded-xl border border-hairline bg-paper p-6">
+            <h3 className="font-serif text-xl font-bold text-muted">Generic AI tools</h3>
+            <ul className="mt-4 space-y-3">
+              {COMPARE_THEM.map((row) => (
+                <li key={row} data-testid="cmp-them-row" className="flex gap-3 text-sm text-muted">
+                  <X className="size-5 shrink-0 text-muted" aria-hidden />
+                  <span>{row}</span>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
+        </div>
+        <p className="mt-6 text-sm">
+          <Link href="/why-readmyreport" data-testid="why-link" className="font-medium text-brand hover:underline">
+            Why ReadMyReport is safer than a generic chatbot →
+          </Link>
+        </p>
+      </section>
+
+      {/* 8 — Pricing teaser (reuses the real currency-aware PricingPlans) */}
+      <section className="mx-auto max-w-5xl px-4 py-16 sm:px-6" data-testid="pricing-teaser">
+        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Simple, honest pricing</h2>
+        <p className="mt-2 max-w-xl text-muted">Start free. Upgrade only when it helps.</p>
+        <div className="mt-8">
+          <PricingPlans />
+        </div>
+      </section>
+
+      {/* 9 — Bottom CTA */}
+      <section className="bg-brand text-brand-foreground" data-testid="bottom-cta">
+        <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6">
+          {/* The finalised brand tagline (verbatim, from lib/brand — never hardcoded). */}
+          <p data-testid="hero-tagline" className="text-sm font-medium uppercase tracking-wide text-brand-foreground/80">
+            {brand.tagline}
+          </p>
+          <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">Start with one report — free</h2>
+          <p className="mx-auto mt-3 max-w-xl text-brand-foreground/90">
+            No sign-up needed. Upload a PDF or photo and get your first explanation in under a minute.
+          </p>
           <Link
             href="/upload"
-            className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
+            data-testid="bottom-cta-button"
+            className="mt-8 inline-flex items-center justify-center rounded-md bg-white px-6 py-3 text-base font-medium text-brand hover:opacity-95"
           >
-            {t("analyzeCta")}
+            Analyze a report — free →
           </Link>
-          <Link href="/analyze" className="text-sm text-brand hover:underline">
-            {t("analyzeLearnMore")}
-          </Link>
+          <p className="mt-6 text-sm text-brand-foreground/80">
+            Informational only · Not medical advice · Always confirm decisions with your doctor
+          </p>
         </div>
-      </section>
-
-      {/* Sample result preview — overall picture first, one amber card, NO red */}
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("sampleTitle")}
-        </h2>
-        <p className="mt-2 max-w-xl text-muted">{t("sampleLede")}</p>
-
-        <div className="mt-6 rounded-xl border border-hairline bg-surface p-5 sm:p-6">
-          {/* Summary first */}
-          <div className="flex items-center gap-3">
-            <span className="flex size-10 items-center justify-center rounded-full bg-status-good/10 text-status-good">
-              <Check className="size-6" aria-hidden />
-            </span>
-            <p className="font-serif text-xl font-semibold text-ink tabular-nums">
-              {t("sampleSummary")}
-            </p>
-          </div>
-
-          <div className="mt-5 grid gap-3 sm:grid-cols-2">
-            {/* Within-range example: green + check + label */}
-            <div className="rounded-lg border border-hairline p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-medium text-ink">
-                  {t("sampleWithinExample")}
-                </span>
-                <span className="tabular-nums text-ink" data-numeric>
-                  {t("sampleWithinValue")}
-                </span>
-              </div>
-              <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-status-good">
-                <Check className="size-4" aria-hidden />
-                {t("sampleWithinLabel")}
-              </p>
-            </div>
-
-            {/* Slightly-outside: amber + triangle icon + label (never red here) */}
-            <div className="rounded-lg border border-status-warn/30 bg-status-warn/5 p-4">
-              <div className="flex items-center justify-between">
-                <span className="font-medium text-ink">
-                  {t("sampleParamName")}
-                </span>
-                <span className="tabular-nums text-ink" data-numeric>
-                  {t("sampleParamValue")}
-                </span>
-              </div>
-              <p className="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-status-warn">
-                <TriangleAlert className="size-4" aria-hidden />
-                {t("sampleSlightLabel")}
-              </p>
-              <p className="mt-2 text-sm text-muted">{t("sampleParamNote")}</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Privacy declaration (Phase 4) — privacy is the differentiator, so it is
-          stated plainly on the homepage. A section only; the page structure and
-          the hero h1 are unchanged. Honest claims only (no banned absolutes). */}
-      <section
-        className="mx-auto max-w-5xl px-4 py-12 sm:px-6"
-        data-testid="privacy-declaration"
-      >
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("privacyTitle")}
-        </h2>
-        <p className="mt-2 max-w-xl text-muted">{t("privacyLede")}</p>
-        <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-          {[
-            { icon: EyeOff, text: t("privacyPoint1") },
-            { icon: Trash2, text: t("privacyPoint2") },
-            { icon: ShieldCheck, text: t("privacyPoint3") },
-            { icon: EyeOff, text: t("privacyPoint4") },
-          ].map(({ icon: Icon, text }, i) => (
-            <li
-              key={i}
-              className="flex items-start gap-3 rounded-lg border border-hairline bg-surface p-4 text-sm text-ink"
-            >
-              <Icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
-              <span>{text}</span>
-            </li>
-          ))}
-        </ul>
-        <p
-          className="mt-6 inline-flex items-center gap-2 rounded-lg border border-brand/30 bg-brand/5 px-4 py-3 font-medium text-ink"
-          data-testid="privacy-safety-line"
-        >
-          <ShieldCheck className="size-5 shrink-0 text-brand" aria-hidden />
-          {t("privacySafety")}
-        </p>
-        <p className="mt-4 text-sm">
-          <Link href="/privacy-first" className="text-brand hover:underline">
-            {t("privacyReadMore")} →
-          </Link>
-        </p>
-      </section>
-
-      {/* Features */}
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("featuresTitle")}
-        </h2>
-        <div className="mt-6 grid gap-6 sm:grid-cols-3">
-          {features.map(({ icon: Icon, title, body }) => (
-            <div key={title} className="rounded-lg border border-hairline bg-surface p-5">
-              <Icon className="size-6 text-brand" aria-hidden />
-              <h3 className="mt-3 text-lg font-semibold text-ink">{title}</h3>
-              <p className="mt-1 text-sm text-muted">{body}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* FAQ — question headings, answer-first */}
-      <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-        <h2 className="font-serif text-2xl font-semibold text-ink sm:text-3xl">
-          {t("faqTitle")}
-        </h2>
-        <dl className="mt-6 space-y-6">
-          {faqs.map(({ q, a }) => (
-            <div key={q} className="border-b border-hairline pb-6">
-              <dt className="font-serif text-lg font-semibold text-ink">{q}</dt>
-              <dd className="mt-2 text-muted">{a}</dd>
-            </div>
-          ))}
-        </dl>
-        <MedicalDisclaimer className="mt-8 max-w-2xl" />
       </section>
     </div>
   );

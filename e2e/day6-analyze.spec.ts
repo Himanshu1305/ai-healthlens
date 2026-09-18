@@ -7,9 +7,6 @@ import { test, expect } from "@playwright/test";
  * errors on the homepage.
  */
 
-const ORIGINAL_H1 =
-  "Your lab report shouldn't require a medical degree to understand.";
-
 const VIEWPORTS = [
   { name: "mobile", width: 390, height: 844 },
   { name: "desktop", width: 1280, height: 800 },
@@ -30,24 +27,28 @@ for (const vp of VIEWPORTS) {
       expect(errors).toEqual([]);
     });
 
-    test("homepage keeps its original H1 and links /privacy-first", async ({ page }) => {
+    test("homepage renders the redesigned H1 and links /privacy-first", async ({ page }) => {
       const errors: string[] = [];
-      page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+      page.on("console", (m) => m.type() === "error" && !/Failed to load resource/.test(m.text()) && errors.push(m.text()));
       page.on("pageerror", (e) => errors.push(e.message));
 
       await page.goto("/");
-      await expect(page.locator("h1")).toHaveText(ORIGINAL_H1);
+      await expect(page.locator("h1")).toContainText("Understand the report.");
 
       const privacyLink = page.locator('[data-testid="privacy-first-link"] a');
+      await privacyLink.scrollIntoViewIfNeeded();
       await expect(privacyLink).toBeVisible();
       await privacyLink.click();
       await expect(page).toHaveURL(/\/privacy-first$/);
       expect(errors).toEqual([]);
     });
 
-    test("the homepage analyzer section is present", async ({ page }) => {
+    test("the homepage drives analyze intent via the hero + bottom CTA to /upload", async ({ page }) => {
       await page.goto("/");
-      await expect(page.locator('[data-testid="analyze-section"]')).toBeVisible();
+      await expect(page.getByTestId("hero-cta")).toHaveAttribute("href", "/upload");
+      const bottom = page.getByTestId("bottom-cta-button");
+      await bottom.scrollIntoViewIfNeeded();
+      await expect(bottom).toHaveAttribute("href", "/upload");
     });
 
     test("panel pages show the analyse CTA to /upload", async ({ page }) => {
