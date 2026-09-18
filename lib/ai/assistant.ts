@@ -255,11 +255,56 @@ export const HINDI_MEERA_NOTE =
  * "not yet available" safe-fallback line. The pattern is deliberately identical to
  * Hindi; adding a language is one entry here.
  */
-const MEERA_RESPONSE_LANGS: Record<string, { label: string; fallback: string }> = {
+const MEERA_RESPONSE_LANGS: Record<
+  string,
+  {
+    label: string;
+    fallback: string;
+    /** NIGHT6 Task 4 — the forbidden "this means you have [condition]" phrasing,
+     *  written natively so the guardrail names it in the reply language. */
+    neverSay?: string;
+    /** NIGHT6 Task 4 — script/direction guidance (Arabic RTL). */
+    extra?: string;
+  }
+> = {
   te: { label: "Telugu", fallback: "ఈ ప్రశ్నకు సమాధానం ప్రస్తుతం తెలుగులో అందుబాటులో లేదు." },
   ta: { label: "Tamil", fallback: "இந்தக் கேள்விக்கான பதில் தற்போது தமிழில் கிடைக்கவில்லை." },
   kn: { label: "Kannada", fallback: "ಈ ಪ್ರಶ್ನೆಗೆ ಉತ್ತರ ಸದ್ಯಕ್ಕೆ ಕನ್ನಡದಲ್ಲಿ ಲಭ್ಯವಿಲ್ಲ." },
+  // NIGHT6 Task 4 — Malayalam, Bengali, Arabic, Spanish, Portuguese.
+  ml: {
+    label: "Malayalam",
+    fallback: "ഈ ചോദ്യത്തിനുള്ള ഉത്തരം ഇപ്പോൾ മലയാളത്തിൽ ലഭ്യമല്ല.",
+    neverSay: "ഇതിനർത്ഥം നിങ്ങൾക്ക് [അവസ്ഥ] ഉണ്ടെന്നാണ്",
+    extra: "Write in Malayalam script.",
+  },
+  bn: {
+    label: "Bengali",
+    fallback: "এই প্রশ্নের উত্তর এখন বাংলায় পাওয়া যাচ্ছে না।",
+    neverSay: "এর মানে আপনার [অবস্থা] আছে",
+    extra: "Write in Bengali (Bangla) script.",
+  },
+  ar: {
+    label: "Arabic",
+    fallback: "الإجابة عن هذا السؤال غير متوفرة حاليًا باللغة العربية.",
+    neverSay: "هذا يعني أنك مصاب بـ[حالة]",
+    extra:
+      "Write in Modern Standard Arabic script; Arabic reads right-to-left, so write naturally " +
+      "right-to-left and keep lab values, units and test names (e.g. TSH, HbA1c) exactly as given.",
+  },
+  es: {
+    label: "Spanish",
+    fallback: "La respuesta a esta pregunta aún no está disponible en español.",
+    neverSay: "esto significa que usted tiene [afección]",
+  },
+  pt: {
+    label: "Portuguese",
+    fallback: "A resposta a esta pergunta ainda não está disponível em português.",
+    neverSay: "isso significa que você tem [condição]",
+  },
 };
+
+/** NIGHT6 Task 4 — the response-language codes (hi + the table above). */
+export const MEERA_RESPONSE_LANG_CODES: readonly string[] = ["hi", ...Object.keys(MEERA_RESPONSE_LANGS)];
 
 /**
  * The full "respond entirely in <language>" instruction + safety guardrail for a
@@ -273,11 +318,17 @@ export function meeraResponseNote(langPref?: string): string | null {
   if (!cfg) return null;
   return (
     `The user's language preference is ${cfg.label} (${langPref}). Respond entirely in ` +
-    `${cfg.label} using plain, patient-friendly language. Do not mix English and ` +
+    `${cfg.label} using plain, patient-friendly language.${cfg.extra ? ` ${cfg.extra}` : ""} Do not mix English and ` +
     `${cfg.label} in the same response. If you cannot answer safely in ${cfg.label}, ` +
     `respond in English and say: "${cfg.fallback}" Never state a diagnosis in any ` +
-    `language, and never tell the reader what a value means as a diagnosis. Parameter ` +
-    `explanations are also available in ${cfg.label}.`
+    `language, and never tell the reader what a value means as a diagnosis.` +
+    // NIGHT6 Task 4 — the native forbidden phrasing + the no-prediction line (the
+    // reply guardrail regexes are English-pattern, so the prompt carries these).
+    (cfg.neverSay
+      ? ` Never say "${cfg.neverSay}" or any equivalent in ${cfg.label} or English. ` +
+        `Never predict an outcome or describe what the reader's health will become.`
+      : "") +
+    ` Parameter explanations are also available in ${cfg.label}.`
   );
 }
 
@@ -286,7 +337,7 @@ export function meeraResponseNote(langPref?: string): string | null {
  * when the reader has set one (not English). Server-supplied, so it is safe to add
  * to the system string; it never changes the grounding rules above it.
  *
- * NIGHT4/NIGHT5 — for a response-language (hi/te/ta/kn) Meera responds ENTIRELY in
+ * NIGHT4/5/6 — for a response-language (hi/te/ta/kn/ml/bn/ar/es/pt) Meera responds ENTIRELY in
  * that language with a safety guardrail; other languages keep the availability nudge.
  */
 export function withLangNote(system: string, langPref?: string): string {

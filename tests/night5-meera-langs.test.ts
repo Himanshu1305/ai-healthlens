@@ -46,10 +46,11 @@ describe("NIGHT5 Task 23 — Meera in Telugu / Tamil / Kannada", () => {
   });
 
   it("EDGE: an unsupported language falls back to English (no response-note, no crash)", async () => {
-    expect(meeraResponseNote("ml")).toBeNull(); // Malayalam not yet a response language
+    // NIGHT6 — Malayalam became a response language; French stays unsupported.
+    expect(meeraResponseNote("fr")).toBeNull();
     expect(meeraResponseNote("zz")).toBeNull();
     let sawSystem = "";
-    const r = await runAgentTurn(ctx, [], "hello", async (system) => { sawSystem = system; return "A calm English answer."; }, "ml");
+    const r = await runAgentTurn(ctx, [], "hello", async (system) => { sawSystem = system; return "A calm English answer."; }, "fr");
     expect(sawSystem).toBe(AGENT_SYSTEM_PROMPT);
     expect(r.refused).toBe(false);
   });
