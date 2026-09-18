@@ -59,7 +59,7 @@ test.describe("Settings — Notifications section (free + Pro)", () => {
         await expect(section).toContainText("Notifications");
         await expect(section).toContainText("Email updates");
         await expect(section).toContainText("Health education emails");
-        await expect(section).toContainText("These are general — not specific to your reports.");
+        await expect(section).toContainText("Educational content about health topics — not specific to your reports.");
         await expect(page.getByTestId("educational-emails-toggle")).toHaveAttribute("aria-checked", "true");
         if (u.plan === "pro") {
           await section.scrollIntoViewIfNeeded();

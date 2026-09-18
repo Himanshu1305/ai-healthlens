@@ -193,7 +193,7 @@
     "errorExists": "An account with this email already exists. Try signing in.",
     "errorUnknown": "Something went wrong — please try again.",
     "educationalEmailsLabel": "Send me health education emails",
-    "educationalEmailsHint": "Tips, seasonal health advice, and insights from medical experts. You can unsubscribe anytime from Settings."
+    "educationalEmailsHint": "General health education, seasonal tips, and disease awareness content. You can unsubscribe anytime from Settings."
   },
   "reset": {
     "title": "Reset your password",
@@ -563,7 +563,7 @@
     "notificationsTitle": "Notifications",
     "notificationsEmailUpdates": "Email updates",
     "educationalEmailsToggle": "Health education emails",
-    "educationalEmailsBody": "Seasonal tips, disease awareness, and expert insights. These are general — not specific to your reports."
+    "educationalEmailsBody": "Educational content about health topics — not specific to your reports."
   },
   "billing": {
     "title": "Billing",

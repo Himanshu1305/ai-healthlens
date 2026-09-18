@@ -73,7 +73,7 @@ describe("NIGHT6 Task 10 — POSITIVE", () => {
     expect(form).toMatch(/type="checkbox"[\s\S]{0,120}defaultChecked/);
     expect(en.signup.educationalEmailsLabel).toBe("Send me health education emails");
     expect(en.signup.educationalEmailsHint).toBe(
-      "Tips, seasonal health advice, and insights from medical experts. You can unsubscribe anytime from Settings.",
+      "General health education, seasonal tips, and disease awareness content. You can unsubscribe anytime from Settings.",
     );
   });
 
@@ -95,7 +95,7 @@ describe("NIGHT6 Task 10 — POSITIVE", () => {
     expect(en.settings.notificationsEmailUpdates).toBe("Email updates");
     expect(en.settings.educationalEmailsToggle).toBe("Health education emails");
     expect(en.settings.educationalEmailsBody).toBe(
-      "Seasonal tips, disease awareness, and expert insights. These are general — not specific to your reports.",
+      "Educational content about health topics — not specific to your reports.",
     );
   });
 
