@@ -176,3 +176,12 @@ body:has([data-share-view]) header,
 body:has([data-share-view]) footer {
   display: none !important;
 }
+
+/* NIGHT6 Task 5 — the Arabic (RTL) results page mixes translated Arabic UI with
+   English data sentences (the generated reading, parameter names). Each block
+   takes its OWN direction from its first strong character, so an English
+   sentence keeps its full stop at the end instead of flipping to the left. Scoped
+   to the results wrapper only (class set when the locale is RTL). */
+.rtl-mixed-text :where(p, li, h1, h2, h3, h4) {
+  unicode-bidi: plaintext;
+}
