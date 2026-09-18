@@ -63,7 +63,7 @@ export function StatsBar() {
     <section className="bg-brand text-brand-foreground" data-testid="stats-bar">
       <div
         ref={ref}
-        className="mx-auto grid max-w-5xl grid-cols-2 gap-8 px-4 py-12 sm:px-6 md:grid-cols-4"
+        className="mx-auto grid max-w-[1400px] grid-cols-2 gap-8 px-4 py-12 sm:px-6 sm:py-8 md:grid-cols-4"
       >
         {STATS.map((s, i) => (
           <div key={s.label} data-testid="stat" className="space-y-1">
