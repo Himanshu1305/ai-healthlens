@@ -6,7 +6,7 @@ import { test, expect, type Page } from "@playwright/test";
  * at BOTH 390×844 and 1280×800, with pageerror + console-error listeners bound
  * from step 1.
  *
- *   Part 1 — discovery: /languages → Telugu card → /te/parameters (15 cards)
+ *   Part 1 — discovery: /languages → Telugu card → /te/parameters (44 parameters, panel accordion)
  *   Part 2 — search on the index (hem / TSH / zzz / clear)
  *   Part 3 — navigate to a parameter, back, reload
  *   Part 4 — Arabic index (RTL), no h-scroll
@@ -48,8 +48,13 @@ for (const vp of VIEWPORTS) {
       const h1 = page.getByTestId("lang-index-h1");
       await expect(h1).toBeVisible();
       expect(TELUGU.test(await h1.innerText()), "te index H1 script").toBe(true);
-      // step 5: 15 parameter cards.
-      await expect(page.getByTestId("param-card")).toHaveCount(15);
+      // step 5: 44 parameters (LANG_EXPAND grew 15 → 44). NIGHT6 — the index is
+      // now the panel accordion; a multi-panel item renders once per panel, so
+      // count DISTINCT slugs.
+      const distinct = async () =>
+        new Set(await page.getByTestId("param-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-slug")))).size;
+      await expect(page.getByTestId("param-card").first()).toBeAttached();
+      expect(await distinct()).toBe(44);
       // step 6: each card has a native name + working href.
       for (const card of await page.getByTestId("param-card").all()) {
         await expect(card.getByTestId("param-card-native")).toBeVisible();
@@ -61,25 +66,27 @@ for (const vp of VIEWPORTS) {
       await expect(search).toBeVisible();
       await search.fill("hem"); // step 7
       await expect(page.locator('[data-testid="param-card"][data-slug="hemoglobin"]')).toBeVisible(); // step 8
-      expect(await page.getByTestId("param-card").count(), "filtered < 15").toBeLessThan(15); // step 9
+      expect(await page.locator('[data-testid="panel-card"][data-open="true"]').count(), "filter narrows to matching panels").toBeLessThan(await page.getByTestId("panel-card").count()); // step 9
       await search.fill(""); // step 10
-      await expect(page.getByTestId("param-card")).toHaveCount(15);
+      expect(await distinct()).toBe(44);
       await search.fill("TSH"); // step 11
       await expect(page.locator('[data-testid="param-card"][data-slug="tsh"]')).toBeVisible();
       await search.fill("zzz"); // step 12
       await expect(page.getByTestId("lang-index-no-results")).toBeVisible();
       await search.fill(""); // step 13
-      await expect(page.getByTestId("param-card")).toHaveCount(15);
+      expect(await distinct()).toBe(44);
 
       // ---- Part 3 — Navigate to a parameter ----
+      // NIGHT6 — tiles live inside the collapsed panel accordion: open CBC first.
+      await page.getByTestId("panel-card-button-cbc").click();
       await page.locator('[data-testid="param-card"][data-slug="hemoglobin"]').click(); // step 14
       await expect(page).toHaveURL(/\/te\/parameters\/hemoglobin$/); // step 15
       await expect(page.getByTestId("lang-h1")).toBeVisible(); // step 16 (Telugu param H1)
       await page.goBack(); // step 17
       await expect(page).toHaveURL(/\/te\/parameters$/);
-      await expect(page.getByTestId("param-card")).toHaveCount(15);
+      expect(await distinct()).toBe(44);
       await page.reload(); // step 18
-      await expect(page.getByTestId("param-card")).toHaveCount(15);
+      expect(await distinct()).toBe(44);
 
       // ---- Part 4 — Arabic index (RTL) ----
       await page.goto("/ar/parameters"); // step 19

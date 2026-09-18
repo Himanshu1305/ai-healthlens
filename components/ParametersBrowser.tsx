@@ -18,6 +18,32 @@ export interface BrowserGroup {
 }
 
 /**
+ * NIGHT6 Task 2 — optional overrides so the /[lang]/parameters index pages render
+ * this exact accordion with native labels, their own item links + filter, and
+ * RTL. Every field is optional; omitted → the English /parameters behaviour.
+ */
+export interface BrowserLocaleOptions {
+  dir?: "ltr" | "rtl";
+  filterPlaceholder?: string;
+  expandAll?: string;
+  collapseAll?: string;
+  noMatch?: string;
+  /** Per-panel count line. */
+  countLabel?: (n: number) => string;
+  /** Item link target (default /parameters/[slug]). */
+  hrefFor?: (p: BrowserParam) => string;
+  /** Filter predicate; `q` is already trimmed + lower-cased. */
+  matches?: (p: BrowserParam, q: string) => boolean;
+  /** Show the "Panel name →" pillar link under each open list (default true). */
+  showPillarLinks?: boolean;
+  /** Test ids of the filter input / no-match line / item link / item name. */
+  filterTestId?: string;
+  noMatchTestId?: string;
+  itemTestId?: string;
+  itemNameTestId?: string;
+}
+
+/**
  * ParametersBrowser — NAV_UX Fix 2. A two-level, panel-grouped index of the
  * English /parameters page: a stack of bordered panel cards (Level 1) that each
  * toggle their parameter list open/closed inline beneath the card (Level 2).
@@ -28,29 +54,40 @@ export interface BrowserGroup {
  * all of them. All panels start collapsed. The parameter tiles keep the exact
  * previous design, link and URL (/parameters/[slug]); the panel heading still
  * links to the pillar (/parameters/panels/[slug]).
+ *
+ * NIGHT6 Task 2 — the 9 language index pages reuse this component via `locale`.
  */
-export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
+export function ParametersBrowser({
+  groups,
+  locale,
+}: {
+  groups: BrowserGroup[];
+  locale?: BrowserLocaleOptions;
+}) {
   const t = useTranslations("parameters");
   const [q, setQ] = useState("");
   const [openKeys, setOpenKeys] = useState<Set<string>>(new Set());
 
   const query = q.trim().toLowerCase();
   const filtering = query.length > 0;
+  const rtl = locale?.dir === "rtl";
+  const matches = locale?.matches;
 
   // Per-panel matches for the current filter (empty query → all params).
   const perPanel = useMemo(
     () =>
       groups.map((g) => {
         const matched = filtering
-          ? g.params.filter(
-              (p) =>
-                p.canonical.toLowerCase().includes(query) ||
-                p.aka.some((a) => a.toLowerCase().includes(query)),
+          ? g.params.filter((p) =>
+              matches
+                ? matches(p, query)
+                : p.canonical.toLowerCase().includes(query) ||
+                  p.aka.some((a) => a.toLowerCase().includes(query)),
             )
           : g.params;
         return { group: g, matched };
       }),
-    [groups, query, filtering],
+    [groups, query, filtering, matches],
   );
 
   const anyMatch = perPanel.some((p) => p.matched.length > 0);
@@ -66,18 +103,21 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
   const allKeys = groups.map((g) => g.key);
   const allOpen = allKeys.length > 0 && allKeys.every((k) => openKeys.has(k));
   const toggleAll = () => setOpenKeys(allOpen ? new Set() : new Set(allKeys));
+  const hrefFor = locale?.hrefFor ?? ((p: BrowserParam) => `/parameters/${p.slug}`);
+  const showPillarLinks = locale?.showPillarLinks ?? true;
 
   return (
-    <div className="pt-6">
+    <div className="pt-6" {...(locale?.dir ? { dir: locale.dir } : {})}>
       <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center">
         <input
           type="text"
           value={q}
           onChange={(e) => setQ(e.target.value)}
-          placeholder={t("indexFilterPlaceholder")}
-          aria-label={t("indexFilterLabel")}
-          data-testid="parameters-filter"
-          className="w-full flex-1 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-brand/50"
+          placeholder={locale?.filterPlaceholder ?? t("indexFilterPlaceholder")}
+          aria-label={locale?.filterPlaceholder ?? t("indexFilterLabel")}
+          data-testid={locale?.filterTestId ?? "parameters-filter"}
+          {...(locale?.dir ? { dir: locale.dir } : {})}
+          className={`w-full flex-1 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm text-ink outline-none placeholder:text-muted focus:border-brand/50${rtl ? " text-right" : ""}`}
         />
         {/* Expand all / Collapse all — right-aligned beside the filter. Disabled
             while filtering, when the open set is driven by the matches instead. */}
@@ -89,15 +129,16 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
           aria-pressed={allOpen}
           className="shrink-0 rounded-lg border border-hairline bg-surface px-4 py-2.5 text-sm font-medium text-ink hover:border-brand/50 disabled:opacity-50"
         >
-          {/* English-only page (Fix 2 scope) — literal labels, so no new keys are
-              added to the parameters namespace (which enforces cross-locale parity). */}
-          {allOpen ? "Collapse all" : "Expand all"}
+          {/* English page — literal labels, so no new keys are added to the
+              parameters namespace (which enforces cross-locale parity). The
+              language pages pass native labels via `locale` (NIGHT6 Task 2). */}
+          {allOpen ? (locale?.collapseAll ?? "Collapse all") : (locale?.expandAll ?? "Expand all")}
         </button>
       </div>
 
       {filtering && !anyMatch ? (
-        <p className="text-muted" data-testid="parameters-nomatch">
-          {t("indexNoMatch")}
+        <p className="text-muted" data-testid={locale?.noMatchTestId ?? "parameters-nomatch"}>
+          {locale?.noMatch ?? t("indexNoMatch")}
         </p>
       ) : (
         <div className="space-y-3">
@@ -127,19 +168,26 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
                   aria-controls={regionId}
                   data-testid={`panel-card-button-${g.key}`}
                   className={[
-                    "flex w-full items-center justify-between gap-3 px-5 py-4 text-left",
-                    open ? "border-l-2 border-brand bg-brand/10" : "hover:bg-paper",
+                    // RTL (NIGHT6): right-aligned text + the accent border on the
+                    // leading (right) edge.
+                    `flex w-full items-center justify-between gap-3 px-5 py-4 ${rtl ? "text-right" : "text-left"}`,
+                    open ? `${rtl ? "border-r-2" : "border-l-2"} border-brand bg-brand/10` : "hover:bg-paper",
                     filtering ? "cursor-default" : "",
                   ].join(" ")}
                 >
                   <span className="flex flex-col">
                     <span className="font-serif text-lg font-semibold text-ink">{g.name}</span>
                     <span className="text-sm text-muted" data-testid={`panel-count-${g.key}`}>
-                      {count} {count === 1 ? "parameter" : "parameters"}
+                      {locale?.countLabel
+                        ? locale.countLabel(count)
+                        : `${count} ${count === 1 ? "parameter" : "parameters"}`}
                     </span>
                   </span>
+                  {/* Down (closed) / up (open) — a vertical chevron reads the same
+                      in LTR and RTL; in RTL it sits on the trailing (left) edge. */}
                   <ChevronDown
                     aria-hidden
+                    {...(locale ? { "data-testid": "panel-chevron" } : {})}
                     className={`size-5 shrink-0 text-muted transition-transform duration-200 ${open ? "rotate-180" : ""}`}
                   />
                 </button>
@@ -159,10 +207,18 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
                         {shown.map((p) => (
                           <li key={p.slug}>
                             <Link
-                              href={`/parameters/${p.slug}`}
+                              href={hrefFor(p)}
+                              {...(locale?.itemTestId
+                                ? { "data-testid": locale.itemTestId, "data-slug": p.slug }
+                                : {})}
                               className="flex flex-col rounded-lg border border-hairline bg-surface px-3 py-2 hover:border-brand/50"
                             >
-                              <span className="text-sm font-medium text-ink">{p.canonical}</span>
+                              <span
+                                className="text-sm font-medium text-ink"
+                                {...(locale?.itemNameTestId ? { "data-testid": locale.itemNameTestId } : {})}
+                              >
+                                {p.canonical}
+                              </span>
                               {p.aka.length > 0 && (
                                 <span className="text-xs text-muted">{p.aka.slice(0, 4).join(", ")}</span>
                               )}
@@ -170,15 +226,17 @@ export function ParametersBrowser({ groups }: { groups: BrowserGroup[] }) {
                           </li>
                         ))}
                       </ul>
-                      <p className="text-sm">
-                        <Link
-                          href={`/parameters/panels/${g.slug}`}
-                          data-testid={`panel-pillar-${g.key}`}
-                          className="font-medium text-brand hover:underline"
-                        >
-                          {g.name} →
-                        </Link>
-                      </p>
+                      {showPillarLinks && (
+                        <p className="text-sm">
+                          <Link
+                            href={`/parameters/panels/${g.slug}`}
+                            data-testid={`panel-pillar-${g.key}`}
+                            className="font-medium text-brand hover:underline"
+                          >
+                            {g.name} →
+                          </Link>
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

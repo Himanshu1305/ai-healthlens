@@ -1,19 +1,35 @@
 "use client";
 
-import { useMemo, useState, type CSSProperties } from "react";
+import { useCallback, useMemo, type CSSProperties } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { IndexItem } from "@/content/i18n/index-meta";
 import { LANG_NAMES } from "@/content/i18n/hub";
 import { LANG_CODES } from "@/content/i18n/config";
+import {
+  LANG_ACCORDION_LABELS,
+  LANG_PANEL_NAMES,
+  PANEL_ORDER,
+  formatPanelCount,
+} from "@/content/i18n/panel-names";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { LanguageAvailabilityBanner } from "@/components/LanguageAvailabilityBanner";
+import {
+  ParametersBrowser,
+  type BrowserGroup,
+  type BrowserParam,
+} from "@/components/ParametersBrowser";
 
 /**
  * LangParameterIndex — the /[lang]/parameters index body (LANG_INDEX Task 1).
  * Lists every parameter for one language with a CLIENT-SIDE search (no API call):
  * the input filters the list by native H1 + English test name, case-insensitive.
  * Arabic passes dir="rtl"; the search input inherits the wrapper direction.
+ *
+ * NIGHT6 Task 2 — the list is now the SAME two-level panel accordion as English
+ * /parameters (ParametersBrowser: panel cards → parameter lists, multi-open,
+ * Expand/Collapse all, filter auto-expands matching panels), with native panel
+ * names + labels. The language banner stays above it.
  */
 export function LangParameterIndex({
   lang,
@@ -55,20 +71,45 @@ export function LangParameterIndex({
     router.push(code === "en" ? "/parameters" : `/${code}/parameters`);
   };
 
-  const [query, setQuery] = useState("");
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return items;
-    // Search the native H1 + the English test name + the slug. The slug carries
-    // the American keyword (e.g. "hemoglobin") so "hem" matches even though the
-    // test name uses the British spelling "Haemoglobin".
-    return items.filter(
-      (it) =>
+  // Search the native H1 + the English test name + the slug. The slug carries
+  // the American keyword (e.g. "hemoglobin") so "hem" matches even though the
+  // test name uses the British spelling "Haemoglobin". `q` arrives trimmed +
+  // lower-cased from the accordion.
+  const bySlug = useMemo(() => new Map(items.map((it) => [it.slug, it])), [items]);
+  const matchesQuery = useCallback(
+    (p: BrowserParam, q: string) => {
+      const it = bySlug.get(p.slug);
+      if (!it) return false;
+      return (
         it.h1.toLowerCase().includes(q) ||
         it.testName.toLowerCase().includes(q) ||
-        it.slug.toLowerCase().includes(q),
-    );
-  }, [query, items]);
+        it.slug.toLowerCase().includes(q)
+      );
+    },
+    [bySlug],
+  );
+
+  // Group into the English panel order; an item in two panels (e.g. ESR) shows
+  // in both, exactly as on /parameters. Items with no panel go last.
+  const groups: BrowserGroup[] = useMemo(() => {
+    const names = LANG_PANEL_NAMES[lang] ?? LANG_PANEL_NAMES.es;
+    const toParam = (it: IndexItem): BrowserParam => ({ canonical: it.h1, slug: it.slug, aka: [it.testName] });
+    const out: BrowserGroup[] = PANEL_ORDER.map((key) => ({
+      key,
+      name: names[key],
+      slug: key,
+      params: items.filter((it) => it.panels.includes(key)).map(toParam),
+    }));
+    const orphans = items.filter((it) => it.panels.length === 0);
+    if (orphans.length > 0) {
+      out.push({ key: "other", name: "…", slug: "other", params: orphans.map(toParam) });
+    }
+    return out.filter((g) => g.params.length > 0);
+  }, [items, lang]);
+
+  const labels = LANG_ACCORDION_LABELS[lang] ?? LANG_ACCORDION_LABELS.es;
+  const countLabel = useCallback((n: number) => formatPanelCount(labels, n), [labels]);
+  const hrefFor = useCallback((p: BrowserParam) => `/${lang}/parameters/${p.slug}`, [lang]);
 
   return (
     // D4 single-margin convention: vertical rhythm via space-y (never mt-*).
@@ -99,43 +140,28 @@ export function LangParameterIndex({
         <LanguageAvailabilityBanner text={bannerText} linkLabel={bannerLink} dir={dir} />
       )}
 
-      {/* Client-side search — first focusable element after the H1. No API. */}
-      <div>
-        <label className="sr-only" htmlFor="lang-index-search">{searchPlaceholder}</label>
-        <input
-          id="lang-index-search"
-          type="text"
-          inputMode="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder={searchPlaceholder}
-          data-testid="lang-index-search"
-          dir={dir}
-          className="w-full rounded-xl border border-hairline bg-surface px-4 py-3 text-base text-ink outline-none placeholder:text-muted focus:border-brand"
+      {/* NIGHT6 Task 2 — the English panel accordion, native labels, RTL-aware.
+          Client-side filter (data-testid="lang-index-search"), no API. */}
+      <div data-testid="lang-index-accordion">
+        <ParametersBrowser
+          groups={groups}
+          locale={{
+            dir,
+            filterPlaceholder: searchPlaceholder,
+            expandAll: labels.expandAll,
+            collapseAll: labels.collapseAll,
+            noMatch: noResults,
+            countLabel,
+            hrefFor,
+            matches: matchesQuery,
+            showPillarLinks: false,
+            filterTestId: "lang-index-search",
+            noMatchTestId: "lang-index-no-results",
+            itemTestId: "param-card",
+            itemNameTestId: "param-card-native",
+          }}
         />
       </div>
-
-      {filtered.length === 0 ? (
-        <p className="text-muted" data-testid="lang-index-no-results">{noResults}</p>
-      ) : (
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-          {filtered.map((it) => (
-            <li key={it.slug}>
-              <Link
-                href={`/${lang}/parameters/${it.slug}`}
-                data-testid="param-card"
-                data-slug={it.slug}
-                className="flex h-full flex-col gap-1 rounded-xl border border-hairline bg-surface p-4 hover:border-brand/40"
-              >
-                <span className="break-words font-medium leading-snug text-ink" data-testid="param-card-native">
-                  {it.h1}
-                </span>
-                <span className="text-sm text-muted">{it.testName}</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      )}
 
       {/* Session 4 Task 2.3 — change-language picker. Keyboard-accessible native
           <details>; each option remembers the choice and navigates. */}

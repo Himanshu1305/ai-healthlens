@@ -118,14 +118,16 @@ for (const vp of VIEWPORTS) {
 
       // ---- Part 6 — Hindi index (card count follows HINDI_PARAMETERS) ----
       await page.goto("/hi/parameters"); // step 32
-      await expect(page.getByTestId("param-card")).toHaveCount(HINDI_PARAMETERS.length); // step 33
+      // NIGHT6 — accordion: a multi-panel item (ESR) renders in each panel, so count distinct slugs.
+      await expect(page.getByTestId("param-card").first()).toBeAttached(); // step 33
+      expect(new Set(await page.getByTestId("param-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-slug")))).size).toBe(HINDI_PARAMETERS.length);
       const idxSearch = page.getByTestId("lang-index-search");
       await idxSearch.fill("sgot"); // step 34
       await expect(page.locator('[data-testid="param-card"][data-slug="sgot-ast"]')).toBeVisible();
       await idxSearch.fill("ldl"); // step 35
       await expect(page.locator('[data-testid="param-card"][data-slug="ldl-cholesterol"]')).toBeVisible();
       await idxSearch.fill(""); // step 36
-      await expect(page.getByTestId("param-card")).toHaveCount(HINDI_PARAMETERS.length);
+      expect(new Set(await page.getByTestId("param-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-slug")))).size).toBe(HINDI_PARAMETERS.length);
 
       // ---- Part 7 — signed out ----
       await context.clearCookies(); // step 37
