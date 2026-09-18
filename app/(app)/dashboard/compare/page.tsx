@@ -185,7 +185,7 @@ export default async function ComparePage({
   const newestReportId = reports[0].id;
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6">
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/dashboard" className="hover:text-ink">
           Your reports

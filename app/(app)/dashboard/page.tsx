@@ -298,7 +298,7 @@ export default async function DashboardPage({
   const family = familyCompleteness(eng.family, nowISO);
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6" data-testid="dashboard-timeline">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6" data-testid="dashboard-timeline">
       <div className="flex items-center justify-between">
         <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
         <Link

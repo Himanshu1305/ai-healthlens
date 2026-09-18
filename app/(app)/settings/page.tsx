@@ -47,7 +47,7 @@ export default async function SettingsPage() {
     .order("created_at", { ascending: false });
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6">
       <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
       <div className="mt-8">
         <SettingsSections

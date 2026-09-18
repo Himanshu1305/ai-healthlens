@@ -438,7 +438,7 @@ export default async function ResultsPage({
   }
 
   return (
-    <div className="mx-auto max-w-2xl px-4 py-10 sm:px-6" lang={locale}>
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6" lang={locale}>
       {/* NIGHT4 — mirror rmr_lang_pref (localStorage) → cookie so the server can
           render this page in the reader's language; paints nothing. */}
       <LangCookieSync />
