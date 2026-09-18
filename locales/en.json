@@ -191,7 +191,9 @@
     "errorPassword": "Password must be at least 8 characters.",
     "errorMismatch": "Passwords don't match.",
     "errorExists": "An account with this email already exists. Try signing in.",
-    "errorUnknown": "Something went wrong — please try again."
+    "errorUnknown": "Something went wrong — please try again.",
+    "educationalEmailsLabel": "Send me health education emails",
+    "educationalEmailsHint": "Tips, seasonal health advice, and insights from medical experts. You can unsubscribe anytime from Settings."
   },
   "reset": {
     "title": "Reset your password",
@@ -557,7 +559,11 @@
     "deleteWarning": "This permanently deletes your account, all reports, and all stored data. This cannot be undone.",
     "deletePrompt": "Type DELETE to confirm",
     "deleteButton": "Delete my account",
-    "deleteError": "Please type DELETE exactly to confirm."
+    "deleteError": "Please type DELETE exactly to confirm.",
+    "notificationsTitle": "Notifications",
+    "notificationsEmailUpdates": "Email updates",
+    "educationalEmailsToggle": "Health education emails",
+    "educationalEmailsBody": "Seasonal tips, disease awareness, and expert insights. These are general — not specific to your reports."
   },
   "billing": {
     "title": "Billing",

@@ -10,6 +10,7 @@ import { setAiChatConsent } from "@/lib/ai/assistant-consent";
 import { encryptName } from "@/lib/profile/name";
 import { isKnownCountry } from "@/lib/countries";
 import { isValidName } from "@/lib/auth/validate";
+import { setEducationalEmailPreference } from "@/lib/profile/notifications";
 
 export interface ProfileState {
   ok?: boolean;
@@ -85,6 +86,23 @@ export async function setAiChatConsentAction(formData: FormData): Promise<void> 
   const granted = formData.get("granted") === "true";
   const service = createServiceClient();
   await setAiChatConsent(service, user.id, granted);
+  revalidatePath("/settings");
+}
+
+/**
+ * NIGHT6 Task 10 — the educational-email notification toggle. The hidden field
+ * carries the value to write; stored server-side on the user's own profile
+ * (RLS-scoped client), never on the client.
+ */
+export async function setEducationalEmailPreferenceAction(formData: FormData): Promise<void> {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) redirect("/login?next=%2Fsettings");
+
+  const enabled = formData.get("enabled") === "true";
+  await setEducationalEmailPreference(supabase, user.id, enabled);
   revalidatePath("/settings");
 }
 
