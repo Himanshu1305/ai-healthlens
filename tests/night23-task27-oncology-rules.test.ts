@@ -8,7 +8,7 @@ const P = (c: string, flag: string): SynthParam => ({ canonical: c, value: 5, un
 const matching = (id: string) => byId.get(id)!.params.map((rp) => P(rp.canonical, rp.pattern === "low" ? "low" : "high"));
 describe("Task 27 — oncology supportive rules (reviewer-gated)", () => {
   it("POSITIVE: 60 rules total; both exist and are reviewPending", () => {
-    expect(COMBINATION_RULES.length).toBe(80); // NIGHT5 Group D +20
+    expect(COMBINATION_RULES.length).toBe(100); // NIGHT6 Task 8 +20
     for (const id of NEW) { expect(byId.has(id), id).toBe(true); expect(byId.get(id)!.reviewPending, id).toBe(true); }
   });
   it("NEGATIVE: gated — neither surfaces in Part B even when its conditions match", () => {

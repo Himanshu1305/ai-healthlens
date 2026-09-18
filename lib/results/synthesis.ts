@@ -58,6 +58,27 @@ const RULE_ID_TO_PATTERN_SLUG: Record<string, string> = {
   "ferritin-tg-ldl": "high-ferritin-high-triglycerides-high-ldl",
   "alt-ast-deritis-low": "low-albumin-high-bilirubin-high-de-ritis",
   "ggt-tg-glucose-alt-normal": "high-alt-high-ggt-high-triglycerides",
+  // NIGHT6 Task 8 — rules 81–100 link to their pattern pages.
+  "prolactin-lh-cycle": "high-prolactin-low-lh",
+  "homocysteine-b12-folate": "high-homocysteine-low-b12-low-folate",
+  "eosinophils-absolute-count": "high-eosinophils-high-absolute-eosinophil-count",
+  "sodium-osmolality-low": "low-sodium-low-osmolality",
+  "potassium-egfr-bicarbonate": "high-potassium-low-egfr",
+  "prolactin-tsh": "high-tsh-high-prolactin",
+  "ggt-isolated-alt-ast-normal": "high-ggt-normal-alt-ast",
+  "shbg-insulin-tg": "low-shbg-high-fasting-insulin",
+  "normocytic-normal-stores": "low-rbc-normal-mcv-low-reticulocyte",
+  "ldh-urate-phosphate": "high-ldh-high-uric-acid-high-phosphorus",
+  "albumin-crp-esr-protein": "low-albumin-high-crp-low-total-protein",
+  "ana-esr-autoimmune-context": "high-ana-high-esr",
+  "cortisol-glucose-stress": "high-cortisol-high-fasting-glucose",
+  "alp-vitd-ca-pth": "high-alp-low-vitamin-d-low-calcium-high-pth",
+  "testosterone-lh-fsh": "low-testosterone-high-lh",
+  "tg-vldl-hdl-ldl-normal": "high-triglycerides-normal-ldl-low-hdl",
+  "ferritin-tsat-tibc-rdw": "low-ferritin-low-serum-iron-high-tibc",
+  "alt-ggt-ferritin-tg": "high-alt-high-ggt-high-triglycerides",
+  "hscrp-esr-platelets-inflammation": "low-albumin-high-crp-low-total-protein",
+  "egfr-creatinine-cystatin": "high-creatinine-low-egfr",
 };
 
 /** Session 3 Task 7 — the published pattern-page slug for a rule id, or undefined. */
