@@ -82,7 +82,8 @@ export function HomeHero() {
     }) as const;
 
   return (
-    <section className="mx-auto grid max-w-[1400px] gap-12 px-4 pb-8 pt-14 sm:px-6 sm:pb-10 sm:pt-10 lg:grid-cols-2 lg:items-center">
+    <section className="w-full border-b border-hairline bg-surface">
+    <div className="grid gap-12 px-6 pb-8 pt-14 sm:pb-10 sm:pt-10 lg:grid-cols-2 lg:items-center">
       {/* Left — copy */}
       <div className="space-y-6">
         <p {...up(0)} className={`${up(0).className} flex flex-wrap items-center gap-2`}>
@@ -191,6 +192,7 @@ export function HomeHero() {
           ))}
         </ul>
       </div>
+    </div>
     </section>
   );
 }

@@ -129,7 +129,8 @@ export default function LandingPage() {
       <HomeHero />
 
       {/* 2 — Trust strip */}
-      <section className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 sm:py-8" data-testid="privacy-trust-strip">
+      <section className="w-full bg-paper border-b border-hairline" data-testid="privacy-trust-strip">
+      <div className="px-6 py-12 sm:py-8">
         <div className="grid gap-4 sm:grid-cols-3">
           {TRUST.map(({ icon: Icon, title, body }, i) => (
             <Reveal key={title} delayMs={i * 100} testId="trust-item" className="rounded-xl border border-hairline bg-surface p-5">
@@ -144,13 +145,15 @@ export default function LandingPage() {
             Read our privacy commitment →
           </Link>
         </p>
+      </div>
       </section>
 
       {/* 3 — Stats bar (count-up) */}
       <StatsBar />
 
       {/* 4 — Situation tiles */}
-      <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-8" data-testid="situation-section">
+      <section className="w-full bg-surface border-b border-hairline" data-testid="situation-section">
+      <div className="px-6 py-16 sm:py-8">
         <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">What brings you here?</h2>
         <p className="mt-2 max-w-xl text-muted">
           Pick what fits — it just frames how we open your explanation. Never saved, never sent.
@@ -158,10 +161,12 @@ export default function LandingPage() {
         <div className="mt-8">
           <SituationTiles />
         </div>
+      </div>
       </section>
 
       {/* 5 — Testimonials */}
-      <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-8">
+      <section className="w-full bg-paper border-b border-hairline">
+      <div className="px-6 py-16 sm:py-8">
         <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">People understand their results</h2>
         <div className="mt-8 grid gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
@@ -184,10 +189,12 @@ export default function LandingPage() {
             </Reveal>
           ))}
         </div>
+      </div>
       </section>
 
       {/* 6 — Languages strip */}
-      <section className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6 sm:py-8" data-testid="languages-strip">
+      <section className="w-full bg-surface border-b border-hairline" data-testid="languages-strip">
+      <div className="px-6 py-12 sm:py-8">
         <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="font-semibold text-ink">Read in your language</p>
           <ul className="flex flex-wrap gap-2">
@@ -210,10 +217,12 @@ export default function LandingPage() {
             ))}
           </ul>
         </div>
+      </div>
       </section>
 
       {/* 7 — Comparison table */}
-      <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-8">
+      <section className="w-full bg-paper border-b border-hairline">
+      <div className="px-6 py-16 sm:py-8">
         <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">
           Why not just ask a generic AI chatbot?
         </h2>
@@ -246,20 +255,23 @@ export default function LandingPage() {
             Why ReadMyReport is safer than a generic chatbot →
           </Link>
         </p>
+      </div>
       </section>
 
       {/* 8 — Pricing teaser (reuses the real currency-aware PricingPlans) */}
-      <section className="mx-auto max-w-[1400px] px-4 py-16 sm:px-6 sm:py-8" data-testid="pricing-teaser">
+      <section className="w-full bg-surface border-b border-hairline" data-testid="pricing-teaser">
+      <div className="px-6 py-16 sm:py-8">
         <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Simple, honest pricing</h2>
         <p className="mt-2 max-w-xl text-muted">Start free. Upgrade only when it helps.</p>
         <div className="mt-8">
           <PricingPlans />
         </div>
+      </div>
       </section>
 
       {/* 9 — Bottom CTA */}
       <section className="bg-brand text-brand-foreground" data-testid="bottom-cta">
-        <div className="mx-auto max-w-[1400px] px-4 py-16 text-center sm:px-6 sm:py-8">
+        <div className="px-6 py-16 text-center sm:py-8">
           {/* The finalised brand tagline (verbatim, from lib/brand — never hardcoded). */}
           <p data-testid="hero-tagline" className="text-sm font-medium uppercase tracking-wide text-brand-foreground/80">
             {brand.tagline}
