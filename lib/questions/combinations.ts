@@ -8,6 +8,7 @@
  * These are conversation prompts for a doctor, never a diagnosis.
  */
 import type { Source } from "@/content/parameters/types";
+import { NIGHT6_COMBINATION_RULES } from "@/lib/questions/combinations-night6";
 
 export type FlagPattern = "low" | "high" | "flagged" | "normal";
 
@@ -1580,4 +1581,6 @@ export const COMBINATION_RULES: CombinationRule[] = [
       year: "2011",
     },
   },
+  // NIGHT6 Task 8 — rules 81–100 (80 → 100), lib/questions/combinations-night6.ts.
+  ...NIGHT6_COMBINATION_RULES,
 ];

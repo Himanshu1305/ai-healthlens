@@ -9,6 +9,11 @@
  */
 import { publishedLangPages } from "@/content/i18n/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
+import {
+  publishedParameterPages,
+  getParameterPageByCanonical,
+} from "@/content/parameters/data";
+import type { PanelKey } from "@/content/parameters/types";
 
 export interface IndexItem {
   slug: string;
@@ -16,6 +21,11 @@ export interface IndexItem {
   h1: string;
   /** English test name (e.g. HbA1c, TSH) — kept in English, searchable. */
   testName: string;
+  /**
+   * NIGHT6 Task 2 — the English panel(s) this parameter belongs to, so the
+   * language index renders the same panel accordion as /parameters.
+   */
+  panels: PanelKey[];
 }
 
 export interface IndexMeta {
@@ -44,10 +54,29 @@ export const LANG_INDEX_META: Record<string, IndexMeta> = {
   ar: { heading: "نتائج تحاليل الدم بالعربية", searchPlaceholder: "ابحث...", noResults: "لا توجد نتائج", dir: "rtl", bannerText: "متوفر بـ 9 لغات", bannerLink: "تصفّح كل اللغات" },
 };
 
+// A few language pages use a legacy slug that is not an English slug and whose
+// test name is not an English canonical ("SGPT (ALT)", "Thyroid Profile").
+const PANEL_FALLBACK: Record<string, PanelKey[]> = {
+  "sgpt-alt": ["liver"],
+  "thyroid-profile": ["thyroid"],
+};
+
+/**
+ * NIGHT6 Task 2 — resolve a language page to its English panel(s): shared slug
+ * first, then the English test name, then the legacy-slug fallback.
+ */
+export function langItemPanels(slug: string, testName: string): PanelKey[] {
+  const en =
+    publishedParameterPages().find((p) => p.slug === slug) ??
+    getParameterPageByCanonical(testName);
+  return en?.panels ?? PANEL_FALLBACK[slug] ?? [];
+}
+
 /** Every published parameter for a language, normalised for the index list. */
 export function langIndexItems(lang: string): IndexItem[] {
-  if (lang === "hi") {
-    return HINDI_PARAMETERS.map((p) => ({ slug: p.slug, h1: p.h1, testName: p.testName }));
-  }
-  return publishedLangPages(lang).map((p) => ({ slug: p.slug, h1: p.h1, testName: p.testName }));
+  const rows =
+    lang === "hi"
+      ? HINDI_PARAMETERS.map((p) => ({ slug: p.slug, h1: p.h1, testName: p.testName }))
+      : publishedLangPages(lang).map((p) => ({ slug: p.slug, h1: p.h1, testName: p.testName }));
+  return rows.map((r) => ({ ...r, panels: langItemPanels(r.slug, r.testName) }));
 }

@@ -44,8 +44,10 @@ describe("Task 8 — internal linking network", () => {
   });
 
   it("a parameter that appears on no pattern shows no pattern links (empty, not broken)", () => {
-    // Sodium appears in the kidney condition but on no pattern page.
-    expect(patternsForParamSlug("sodium")).toHaveLength(0);
+    // NIGHT6 — sodium now has a pattern page (low-sodium-low-osmolality); chloride
+    // is the parameter that still appears on no pattern page.
+    expect(patternsForParamSlug("chloride")).toHaveLength(0);
+    expect(patternsForParamSlug("sodium").map((l) => l.href)).toContain("/patterns/low-sodium-low-osmolality");
     expect(conditionsForParamSlug("sodium").map((l) => l.href)).toContain("/conditions/kidney-disease");
   });
 

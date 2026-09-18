@@ -92,7 +92,7 @@ export default async function HindiParameterPage({
   );
 
   return (
-    <div lang="hi" style={langFontStyle("hi")} className={`${langFontClass("hi")} mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14`}>
+    <div data-param-page lang="hi" style={langFontStyle("hi")} className={`${langFontClass("hi")} mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14`}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       {/* English-version link (hreflang counterpart), visible at the top. */}

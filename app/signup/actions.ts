@@ -4,6 +4,7 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { validateSignup, type ValidationError } from "@/lib/auth/validate";
 import { encryptName } from "@/lib/profile/name";
 import { isKnownCountry } from "@/lib/countries";
+import { setEducationalEmailPreference, educationalOptInFromForm } from "@/lib/profile/notifications";
 
 export interface SignupState {
   error?: ValidationError | "exists" | "unknown";
@@ -56,6 +57,18 @@ export async function signUp(
         .eq("id", data.user.id);
     } catch {
       /* the account exists; a profile-field write failure is non-fatal */
+    }
+    // NIGHT6 Task 10 — the educational-email preference (checkbox ticked by
+    // default). A SEPARATE update so a not-yet-provisioned column (DDL in
+    // NOTES_NOTIFICATION_PREFERENCES.sql) can never fail the name/country write.
+    try {
+      await setEducationalEmailPreference(
+        createServiceClient(),
+        data.user.id,
+        educationalOptInFromForm(formData),
+      );
+    } catch {
+      /* non-fatal — the column default (true) applies */
     }
   }
 

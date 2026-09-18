@@ -230,7 +230,7 @@ export async function runAgentTurn(
   langPref?: string,
 ): Promise<AgentResult> {
   const user = buildUserPrompt(ctx, history, message);
-  // NIGHT4/NIGHT5 — for a response-language (hi/te/ta/kn) Meera answers entirely in
+  // NIGHT4/5/6 — for a response-language (hi/te/ta/kn/ml/bn/ar/es/pt) Meera answers entirely in
   // that language; the capitalisation guard is Latin-only, so skip it for a
   // non-Latin reply (those scripts have no upper/lower case).
   const langNote = meeraResponseNote(langPref);

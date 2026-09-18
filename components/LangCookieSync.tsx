@@ -32,7 +32,7 @@ export function LangCookieSync() {
 
   useEffect(() => {
     if (!ready) return;
-    // Switchable message locales (hi/te/ta/kn); everything else → English.
+    // Switchable message locales (all 9 reading languages); everything else → English.
     const desired = MESSAGE_LOCALES.has(lang) ? lang : "";
     const current = readCookie();
     if (current === desired) {

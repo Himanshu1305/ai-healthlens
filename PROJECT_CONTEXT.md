@@ -5092,3 +5092,93 @@ OK (1097 → 1161 static pages); public E2E green both viewports.
   E2E_LIVE + a seeded report — verified via build + unit + public E2E.
 - Native-speaker review still needed for es/pt patterns before main (per prompt).
 - The 4 live-DB residual tests + develop lockfile drift (Task 27) remain.
+
+## 2026-09-18 — NIGHT6_FINAL (11 tasks) — PR to develop (DO NOT MERGE)
+
+Branch `night6-final` off `develop` @ 4247710. Baseline in `BASELINE_NIGHT6.md`.
+All 11 tasks done; nothing logged-and-skipped.
+
+### Tasks
+1. **Ubuntu 26** — all 4 workflows `runs-on: ubuntu-26.04` (only those 4 lines).
+2. **/[lang]/parameters accordion** — the 9 language index pages render the SAME
+   `ParametersBrowser` as English (new optional `locale` prop; every override
+   defaults to the old English literal, so /parameters is unchanged). Native panel
+   names + Expand/Collapse/count labels (`content/i18n/panel-names.ts`). Arabic:
+   dir=rtl, right-aligned filter/cards, accent border on the leading edge, vertical
+   chevron on the trailing edge. Banner stays above the accordion.
+3. **Doctor PDF in te/ta/kn** — `pdf` namespace (55 keys) in te/ta/kn.json;
+   PDF_LOCALES = hi/te/ta/kn. Embedded Noto Sans Telugu/Tamil/Kannada (base64,
+   dynamic import). These fonts have NO Latin → mixed rendering: script runs in
+   Noto, Latin runs (parameter names/values) in Helvetica. fontkit 1.1.1 crashes on
+   OpenType NULL anchors (every Noto Telugu build) → a spec-correct guard in a
+   fontkit wrapper (te/ta/kn path only). Rasterised page 1 of each: no tofu.
+4. **Meera in ml/bn/ar/es/pt** — same MEERA_RESPONSE_LANGS pattern; native fallback,
+   native "never say 'this means you have X'", explicit no-prediction line; Arabic
+   RTL instruction. Live-verified with Gemini (all 5 in-language, 0 T2 hits).
+5. **Results i18n ml/bn/ar/es/pt** — full 256-key locale files (natively written,
+   ICU-valid, Western digits); MESSAGE_LOCALES = all 9; RTL_LOCALES = {ar};
+   results wrapper gets `dir`, plus per-paragraph `unicode-bidi: plaintext` on the
+   RTL page so English data sentences keep punctuation. T2: 1280/1280 strings clean.
+6. **Patterns 33 → 50** — `content/patterns/night6.ts`; speakable added to the
+   pattern route. Markers with no parameter page (urine sodium, IgE, anti-dsDNA,
+   complement, BP, cycle) are named as next tests/context, never linked. #4 became
+   the 4-marker ALP+VitD+Ca+PTH page (3-marker page already existed).
+7. **Conditions 20 → 30** — 5 of the spec's 10 already existed (B12 deficiency,
+   NAFLD/MASLD, hypo/hyperthyroidism, gout) → they gained the new "This condition is
+   characterised by …" line; 10 new pages = the other 5 spec conditions + 5 that
+   pair with the new patterns (hypercalcaemia, hyponatraemia, hyperkalaemia,
+   eosinophilia, low testosterone). Speakable added to the condition route.
+8. **Combination rules 80 → 100** — `lib/questions/combinations-night6.ts`, each
+   linked to a pattern page. Spec rule 81 duplicated existing rule 80 → slot 81 is
+   prolactin + LH. Rule 82 cites AHA + Wald et al. BMJ 2002 (PMC135491, verified).
+   Rule 92 (ANA + ESR) is context-only (no patternName; "clinical and serological
+   criteria"). **Combination rule count: 100.**
+9. **Print CSS for parameter pages** — `[data-param-page]` scoped @media print:
+   share/lang/CTA/related hidden, disclosures forced open, breaks between blocks.
+10. **Educational email** — signup checkbox (default ON), Settings → Notifications
+    toggle, `lib/email/educational-digest.ts` (opt-out → silent; NULL → opted in;
+    column missing → dormant; T2-gated content; no-PII log line), admin/secret-only
+    `POST /api/send-educational-digest` (content-cron only makes briefs today).
+    **MANUAL: run `NOTES_NOTIFICATION_PREFERENCES.sql` in Supabase Studio** — the
+    column did NOT exist on the connected project at session end; the feature is
+    dormant (and the toggle's write E2E skips) until it does.
+11. **content-cron** — no Sep 14 run exists (`*/3` fires on days 1,4,7,10,13,16…).
+    Runs on Sep 11/13/16 all FAILED at `npm ci` (EUSAGE: esbuild@0.28.2,
+    @swc/helpers@0.5.23 missing) — the Night 5 drift. Root cause: lock written by
+    npm 11, CI uses npm 10. Fixed by regenerating the lock with npm 10.9.2
+    (additive: +33 entries, 0 changed/removed); `npm ci --dry-run` passes on npm 10
+    and 11. No cron PR was opened. Next scheduled run: Sep 19 02:00 UTC.
+
+### Also fixed
+- verify:content false FAIL on Windows (path-separator in the medication-notes T7
+  exemption). Local stale install missing regenerator-runtime (Hindi PDF baseline
+  failure) — `npm install --no-save` locally; lock already had it.
+- Local authenticated E2E now works: a hand-started `next dev` lacked `.dev.vars`
+  in process.env (Supabase client threw on login). Start the server with the vars
+  loaded (Playwright's own webServer already did) — the E2E_LIVE journeys run.
+- full-regression mobile sign-out step went through the pre-sidebar menu (stale).
+
+### Counts
+- Content pages (verify:seo): **389 → 416**. English patterns **50**; condition
+  pages **30**; combination rules **100**; locale files en + 9.
+- verify:pii PASS · verify:content PASS · verify:seo PASS (416).
+
+### Baseline vs final (npm test)
+- Baseline: 15 failed · 4183 passed · 13 skipped (4211).
+- Final:    14 failed · 4332 passed · 13 skipped (4359). All 14 are baseline
+  residuals (live-DB ×5, Windows path/`/tmp` ×9 incl. growth suites, homepage
+  table, multipage source invariant). Zero regressions; night5-doctor-pdf-hindi
+  now passes.
+- E2E (fresh production build, zero retries): full-regression (incl. E2E_LIVE
+  authenticated) + all Night-6 specs + touched older specs: 66 passed, 2 skipped.
+
+### Risks for review before merge
+- te/ta/kn PDF fonts + fontkit shaping on Cloudflare Workers — post-deploy smoke
+  test (as for Hindi). Worker bundle +~0.66 MB base64.
+- Arabic results RTL — screenshots in screenshots/night6/task5-*.
+- Rule 92 / pattern high-ana-high-esr — read every sentence before merging.
+- Notification default ON; verify:pii PASS; preference server-side only.
+- Signup copy "insights from medical experts" is the spec's verbatim text — check
+  against the T6 "no medical reviewer" guardrail before launch.
+- Native-speaker review recommended for ml/bn/ar/es/pt results strings and the
+  new te/ta/kn PDF strings.

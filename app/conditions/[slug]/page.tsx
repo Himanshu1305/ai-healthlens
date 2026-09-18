@@ -67,6 +67,8 @@ export default async function ConditionPageRoute({
       aboutType: "MedicalCondition",
       lastReviewed: p.lastReviewed,
       dateModified: p.lastReviewed,
+      // NIGHT6 Task 7 — speakable: the answer block + the characterised-by line.
+      speakableSelectors: ["[data-testid='condition-answer']", "[data-testid='condition-characterised']"],
     }),
     faqPage(p.faqs),
     breadcrumbList([
@@ -105,6 +107,14 @@ export default async function ConditionPageRoute({
       >
         {conditionAnswer(p)}
       </p>
+
+      {/* NIGHT6 Task 7 — a general description of the condition (never the reader). */}
+      {p.characterisedBy && (
+        <section className="mt-8" data-testid="condition-characterised">
+          <h2 className="font-serif text-xl font-semibold text-ink">About this condition</h2>
+          <p className="mt-2 leading-relaxed text-ink/90">This condition is characterised by {p.characterisedBy}.</p>
+        </section>
+      )}
 
       <section className="mt-8" data-testid="condition-tests">
         <h2 className="font-serif text-xl font-semibold text-ink">Tests commonly ordered</h2>

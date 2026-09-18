@@ -43,6 +43,7 @@ export function LangParameterView({
     // FINAL task-4: the per-language Noto script font (empty for English). The
     // style repoints --font-serif/--font-sans to Noto so headings + body use it.
     <div
+      data-param-page
       lang={config.htmlLang}
       dir={dir}
       style={langFontStyle(config.code)}

@@ -44,8 +44,8 @@ function checkLangSet(name: string, pages: LangPatternPage[]) {
 
 describe("NIGHT5 Task 16 — English patterns 20 → 30", () => {
   it("POSITIVE: there are 30 unique English pattern pages", () => {
-    expect(PATTERN_PAGES.length).toBe(33);
-    expect(new Set(PATTERN_PAGES.map((p) => p.slug)).size).toBe(33);
+    expect(PATTERN_PAGES.length).toBe(50); // NIGHT6 Task 6 +17
+    expect(new Set(PATTERN_PAGES.map((p) => p.slug)).size).toBe(50);
   });
   it("POSITIVE: the 10 new patterns exist with comfortNote + benign-first causes + FAQs", () => {
     for (const slug of NEW_EN) {

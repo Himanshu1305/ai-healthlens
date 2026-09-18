@@ -154,7 +154,8 @@ for (const vp of [
       expect(noHindi.status()).toBe(404);
       await page.goto("/hi/parameters"); // 73
       await expect(page.getByTestId("param-card").first()).toBeVisible();
-      expect(await page.getByTestId("param-card").count()).toBe(HINDI_PARAMETERS.length);
+      // NIGHT6 — accordion: distinct slugs (a multi-panel item renders once per panel).
+      expect(new Set(await page.getByTestId("param-card").evaluateAll((els) => els.map((e) => e.getAttribute("data-slug")))).size).toBe(HINDI_PARAMETERS.length);
       await page.getByTestId("lang-index-search").fill("mcv"); // 74
       await expect(page.getByTestId("param-card").filter({ hasText: /MCV/i }).first()).toBeVisible();
       await page.goto("/ar/parameters/hemoglobin"); // 75

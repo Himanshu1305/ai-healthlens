@@ -97,6 +97,96 @@ function safeDevanagari(s: unknown): string {
     .replace(/[^\x20-\x7E -ÿऀ-ॿ‌‍–—•₹]/g, "");
 }
 
+/**
+ * NIGHT6 Task 3 — Telugu / Tamil / Kannada. Their Noto fonts carry the script's
+ * glyphs + OpenType layout tables but NO Latin letters (unlike Noto Sans
+ * Devanagari), while parameter names, values, units and ranges stay English. So
+ * these locales render MIXED: each run of script characters draws in the embedded
+ * Noto font (shaped by fontkit's Indic shaper — same regenerator shim as Hindi),
+ * every other run in Helvetica. Fonts are dynamic-imported only when requested.
+ */
+const INDIC_SCRIPTS: Record<string, { range: string; load: () => Promise<Uint8Array> }> = {
+  te: { range: "\\u0C00-\\u0C7F", load: async () => (await import("@/lib/pdf/telugu-font")).NOTO_TELUGU },
+  ta: { range: "\\u0B80-\\u0BFF", load: async () => (await import("@/lib/pdf/tamil-font")).NOTO_TAMIL },
+  kn: { range: "\\u0C80-\\u0CFF", load: async () => (await import("@/lib/pdf/kannada-font")).NOTO_KANNADA },
+};
+
+/**
+ * NIGHT6 Task 3 — @pdf-lib/fontkit 1.1.1 throws `Cannot read properties of null
+ * (reading 'xCoordinate')` when a MarkBase/MarkLig/MarkMark lookup hits a NULL
+ * anchor — legal OpenType meaning "this mark class does not attach here". Every
+ * Noto Sans Telugu build has such anchors (46 of 311 te.json strings crashed), so
+ * the Telugu PDF threw. This fontkit wrapper (pdf-lib only needs `create`) patches
+ * the GPOS processor's `applyAnchor` ONCE to skip a NULL anchor, per the spec.
+ * It changes behaviour only where fontkit would otherwise throw. Used only on the
+ * te/ta/kn path; the English and Hindi paths register plain fontkit as before.
+ */
+type FontkitLike = Parameters<PDFDocument["registerFontkit"]>[0];
+let anchorGuardInstalled = false;
+const nullAnchorSafeFontkit: FontkitLike = {
+  create(buffer: Uint8Array, postscriptName?: string) {
+    const font = fontkit.create(buffer, postscriptName);
+    if (!anchorGuardInstalled) {
+      const gpos = (font as unknown as { _layoutEngine?: { engine?: { GPOSProcessor?: object | null } } })
+        ._layoutEngine?.engine?.GPOSProcessor;
+      const proto = gpos ? (Object.getPrototypeOf(gpos) as Record<string, unknown>) : null;
+      const original = proto?.applyAnchor as ((...args: unknown[]) => unknown) | undefined;
+      if (proto && original) {
+        proto.applyAnchor = function (this: unknown, markRecord: unknown, baseAnchor: unknown, ...rest: unknown[]) {
+          const mark = markRecord as { markAnchor?: unknown } | null;
+          if (!baseAnchor || !mark || !mark.markAnchor) return; // NULL anchor → no attachment
+          return original.call(this, markRecord, baseAnchor, ...rest);
+        };
+        anchorGuardInstalled = true;
+      }
+    }
+    return font;
+  },
+};
+
+/** The script font + a single-character test for "draw this in the script font". */
+interface MixedScript {
+  font: PDFFont;
+  re: RegExp;
+}
+
+/** NIGHT6 Task 3 — the mixed-script sanitiser: keep the script block + joiners + ₹
+ * (drawn in Noto); map/strip everything else exactly like the Helvetica `safe`. */
+function safeIndic(range: string): (s: unknown) => string {
+  const strip = new RegExp(`[^\\x20-\\x7E${range}\\u200C\\u200D₹]`, "g");
+  return (s: unknown) =>
+    String(s ?? "")
+      .replace(/[‘’]/g, "'")
+      .replace(/[“”]/g, '"')
+      .replace(/[–—]/g, "-")
+      .replace(/[µμ]/g, "u")
+      .replace(/≤/g, "<=")
+      .replace(/≥/g, ">=")
+      .replace(/×/g, "x")
+      .replace(strip, "");
+}
+
+/** Split text into script / non-script runs; spaces join the current run. */
+function scriptRuns(text: string, re: RegExp): { text: string; script: boolean }[] {
+  const out: { text: string; script: boolean }[] = [];
+  for (const ch of text) {
+    const script = re.test(ch);
+    const last = out[out.length - 1];
+    if (last && (ch === " " || last.script === script)) last.text += ch;
+    else out.push({ text: ch, script });
+  }
+  return out;
+}
+
+/** Width of `text` — per run when a mixed script font is active. */
+function widthOf(text: string, font: PDFFont, size: number, mixed?: MixedScript): number {
+  if (!mixed) return font.widthOfTextAtSize(text, size);
+  return scriptRuns(text, mixed.re).reduce(
+    (w, r) => w + (r.script ? mixed.font : font).widthOfTextAtSize(r.text, size),
+    0,
+  );
+}
+
 function statusColor(flag: string): RGB {
   if (flag.startsWith("critical")) return RED;
   if (flag === "high" || flag === "low" || flag.startsWith("borderline")) return AMBER;
@@ -148,6 +238,25 @@ interface Ctx {
   sanitize: (s: unknown) => string;
   /** The user-facing labels for headings / status words / framing. */
   labels: DoctorPdfLabels;
+  /** NIGHT6 Task 3 — set for te/ta/kn: script runs draw in this font. */
+  mixed?: MixedScript;
+}
+
+type DrawOpts = { x: number; y: number; size: number; font: PDFFont; color: RGB };
+
+/** Draw one line. Without a mixed script this is exactly `page.drawText` (English
+ * and Hindi output unchanged); with one, each run draws in its own font. */
+function drawStr(ctx: Ctx, text: string, opts: DrawOpts) {
+  if (!ctx.mixed) {
+    ctx.page.drawText(text, opts);
+    return;
+  }
+  let x = opts.x;
+  for (const r of scriptRuns(text, ctx.mixed.re)) {
+    const font = r.script ? ctx.mixed.font : opts.font;
+    ctx.page.drawText(r.text, { ...opts, x, font });
+    x += font.widthOfTextAtSize(r.text, opts.size);
+  }
 }
 
 function addPage(ctx: Ctx) {
@@ -159,13 +268,20 @@ function ensure(ctx: Ctx, h: number) {
   if (ctx.y - h < MY) addPage(ctx);
 }
 
-function wrap(text: string, font: PDFFont, size: number, width: number, sanitize: (s: unknown) => string = safe): string[] {
+function wrap(
+  text: string,
+  font: PDFFont,
+  size: number,
+  width: number,
+  sanitize: (s: unknown) => string = safe,
+  mixed?: MixedScript,
+): string[] {
   const words = sanitize(text).split(/\s+/).filter(Boolean);
   const lines: string[] = [];
   let cur = "";
   for (const w of words) {
     const trial = cur ? `${cur} ${w}` : w;
-    if (font.widthOfTextAtSize(trial, size) > width && cur) {
+    if (widthOf(trial, font, size, mixed) > width && cur) {
       lines.push(cur);
       cur = w;
     } else {
@@ -186,9 +302,9 @@ function paragraph(
   const color = opts.color ?? INK;
   const indent = opts.indent ?? 0;
   const lh = size * 1.35;
-  for (const line of wrap(text, font, size, CONTENT_W - indent, ctx.sanitize)) {
+  for (const line of wrap(text, font, size, CONTENT_W - indent, ctx.sanitize, ctx.mixed)) {
     ensure(ctx, lh);
-    ctx.page.drawText(line, { x: MX + indent, y: ctx.y - size, size, font, color });
+    drawStr(ctx, line, { x: MX + indent, y: ctx.y - size, size, font, color });
     ctx.y -= lh;
   }
   ctx.y -= opts.gap ?? 0;
@@ -197,7 +313,7 @@ function paragraph(
 function heading(ctx: Ctx, text: string) {
   ctx.y -= 8;
   ensure(ctx, 20);
-  ctx.page.drawText(ctx.sanitize(text), { x: MX, y: ctx.y - 12, size: 12.5, font: ctx.bold, color: INK });
+  drawStr(ctx, ctx.sanitize(text), { x: MX, y: ctx.y - 12, size: 12.5, font: ctx.bold, color: INK });
   ctx.y -= 18;
 }
 
@@ -218,7 +334,7 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
     for (const c of cols) {
       // Devanagari has no upper/lower case; upper-casing only the English headers.
       const header = ctx.labels.lang === "en" ? ctx.sanitize(c.header).toUpperCase() : ctx.sanitize(c.header);
-      ctx.page.drawText(header, {
+      drawStr(ctx, header, {
         x: x + pad,
         y: ctx.y - size,
         size: 7.5,
@@ -244,7 +360,7 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
     let maxLines = 1;
     row.forEach((cell, i) => {
       if (typeof cell === "string") {
-        maxLines = Math.max(maxLines, wrap(cell, ctx.font, size, cols[i].width - 2 * pad, ctx.sanitize).length);
+        maxLines = Math.max(maxLines, wrap(cell, ctx.font, size, cols[i].width - 2 * pad, ctx.sanitize, ctx.mixed).length);
       }
     });
     const rowH = maxLines * lh + 4;
@@ -256,9 +372,9 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
     let x = MX;
     row.forEach((cell, i) => {
       if (typeof cell === "string") {
-        const lines = wrap(cell, ctx.font, size, cols[i].width - 2 * pad, ctx.sanitize);
+        const lines = wrap(cell, ctx.font, size, cols[i].width - 2 * pad, ctx.sanitize, ctx.mixed);
         lines.forEach((line, li) => {
-          ctx.page.drawText(line, {
+          drawStr(ctx, line, {
             x: x + pad,
             y: rowTop - size - li * lh,
             size,
@@ -271,7 +387,7 @@ function table(ctx: Ctx, cols: Col[], rows: Cell[][]) {
         const color = statusColor(cell.statusFlag);
         const cy = rowTop - size + 2.5;
         ctx.page.drawCircle({ x: x + pad + 2.5, y: cy, size: 2.5, color });
-        ctx.page.drawText(ctx.sanitize(statusWord(cell.statusFlag, ctx.labels)), {
+        drawStr(ctx, ctx.sanitize(statusWord(cell.statusFlag, ctx.labels)), {
           x: x + pad + 9,
           y: rowTop - size,
           size,
@@ -335,14 +451,26 @@ export async function renderDoctorSummaryPdf(
   // lazily + defensively. If it is unavailable, DEGRADE GRACEFULLY to the English
   // labels + Helvetica rather than crash — English PDFs never touch this path.
   let isDevanagari = labels.lang === "hi";
+  // NIGHT6 Task 3 — te/ta/kn: the same shaper, mixed with Helvetica for Latin runs.
+  let indic: (typeof INDIC_SCRIPTS)[string] | undefined = INDIC_SCRIPTS[labels.lang];
   let L = labels;
-  if (isDevanagari && !(await ensureDevanagariShaper())) {
+  if ((isDevanagari || indic) && !(await ensureDevanagariShaper())) {
     isDevanagari = false;
+    indic = undefined;
     L = EN_PDF_LABELS;
   }
   let font: PDFFont;
   let bold: PDFFont;
-  if (isDevanagari) {
+  let mixed: MixedScript | undefined;
+  if (indic) {
+    doc.registerFontkit(nullAnchorSafeFontkit);
+    font = await doc.embedFont(StandardFonts.Helvetica);
+    bold = await doc.embedFont(StandardFonts.HelveticaBold);
+    mixed = {
+      font: await doc.embedFont(await indic.load(), { subset: true }),
+      re: new RegExp(`[${indic.range}\\u200C\\u200D₹]`),
+    };
+  } else if (isDevanagari) {
     doc.registerFontkit(fontkit);
     // The subset ships Regular only; Hindi bold reuses Regular (still legible) so
     // the document never mixes a Latin bold with Devanagari body text.
@@ -352,18 +480,19 @@ export async function renderDoctorSummaryPdf(
     font = await doc.embedFont(StandardFonts.Helvetica);
     bold = await doc.embedFont(StandardFonts.HelveticaBold);
   }
-  const sanitize = isDevanagari ? safeDevanagari : safe;
+  const sanitize = indic ? safeIndic(indic.range) : isDevanagari ? safeDevanagari : safe;
   const ctx: Ctx = { doc, font, bold, page: doc.addPage([PAGE_W, PAGE_H]), y: PAGE_H - MY, sanitize, labels: L };
+  if (mixed) ctx.mixed = mixed;
 
   // Header — the mark on the left, then the wordmark. The mark sits within the
   // existing header line, so it consumes no clinical vertical space.
   drawMark(ctx.page, MX, ctx.y, 18, BRAND);
-  ctx.page.drawText(sanitize(brand.name), { x: MX + 24, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
+  drawStr(ctx, sanitize(brand.name), { x: MX + 24, y: ctx.y - 16, size: 16, font: bold, color: BRAND });
   ctx.y -= 22;
   const whose = data.patientName || data.personName;
   // Finding 4: this sheet is not a summary of a visit that happened — it is what
   // you take INTO one. Named "For your doctor", consistent with the tab/button.
-  ctx.page.drawText(sanitize(`${L.forYourDoctor}${whose ? ` — ${whose}` : ""}`), {
+  drawStr(ctx, sanitize(`${L.forYourDoctor}${whose ? ` — ${whose}` : ""}`), {
     x: MX,
     y: ctx.y - 10,
     size: 10,
@@ -381,7 +510,7 @@ export async function renderDoctorSummaryPdf(
   ]
     .filter(Boolean)
     .join("  ·  ");
-  ctx.page.drawText(sanitize(meta), { x: MX, y: ctx.y - 8, size: 8.5, font, color: GREY });
+  drawStr(ctx, sanitize(meta), { x: MX, y: ctx.y - 8, size: 8.5, font, color: GREY });
   ctx.y -= 12;
   ctx.page.drawLine({
     start: { x: MX, y: ctx.y },
