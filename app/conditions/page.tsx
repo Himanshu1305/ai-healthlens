@@ -5,6 +5,8 @@ import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { publishedConditionPages, conditionH1 } from "@/content/conditions/data";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
@@ -42,15 +44,23 @@ export default function ConditionsIndex() {
         why they are read together, and what they can and cannot tell you. They are educational and
         never a diagnosis.
       </p>
-      <ul className="mt-8 space-y-3" data-testid="conditions-list">
+      {/* Card grid (same card style as /languages): 1 col mobile, 2 tablet, 3 desktop. */}
+      <ul className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" data-testid="conditions-list">
         {pages.map((p) => (
-          <li key={p.slug} className="rounded-xl border border-hairline bg-surface p-4">
+          <li key={p.slug} data-testid="condition-card" data-slug={p.slug}>
             <Link
               href={`/conditions/${p.slug}`}
               data-testid="condition-link"
-              className="font-medium text-brand underline underline-offset-4"
+              aria-label={conditionH1(p)}
+              className="flex h-full flex-col rounded-xl border border-hairline bg-surface p-5 hover:border-brand/40"
             >
-              {conditionH1(p)}
+              <p className="text-lg font-semibold text-ink" data-testid="condition-card-title">
+                {cap(p.label)}
+              </p>
+              <p className="mt-1 text-sm text-muted" data-testid="condition-card-description">
+                Commonly used tests: {p.tests.slice(0, 4).map((t) => t.label).join(", ")}
+              </p>
+              <p className="mt-auto pt-3 text-sm font-medium text-brand">See the tests →</p>
             </Link>
           </li>
         ))}
