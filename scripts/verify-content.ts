@@ -219,7 +219,8 @@ function scanDrugsAndDosages(): Hit[] {
       // reviewed, cited). The T7 grep exists to stop the app RECOMMENDING a drug,
       // which this file never does — so its drug-NAME check is exempted here. The
       // dose + frequency checks below still apply (a dose could never be right).
-      const drugNameExempt = file.endsWith("content/parameters/medication-notes.ts");
+      // NIGHT6 — normalise separators so the exemption also matches on Windows.
+      const drugNameExempt = file.replace(/\\/g, "/").endsWith("content/parameters/medication-notes.ts");
       lines.forEach((line, i) => {
         DRUG_NAME_RE.lastIndex = 0;
         let m: RegExpExecArray | null;
