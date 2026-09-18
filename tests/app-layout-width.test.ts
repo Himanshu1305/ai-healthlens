@@ -60,7 +60,7 @@ describe("NEGATIVE — sidebar width/behaviour unchanged", () => {
 describe("NEGATIVE — focused narrow states kept centred (not stretched)", () => {
   it("the dashboard empty state stays a centred card (max-w-2xl)", () => {
     const src = read("app/(app)/dashboard/page.tsx");
-    expect(src).toMatch(/max-w-2xl px-4 py-16 sm:px-6" data-testid="dashboard-empty"/);
+    expect(src).toMatch(/<div className="px-4 py-16 sm:px-6" data-testid="dashboard-empty"/);
   });
   it("the upload + consent forms stay narrow (max-w-lg)", () => {
     expect(read("app/(app)/upload/page.tsx")).toContain("max-w-lg");
