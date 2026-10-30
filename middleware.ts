@@ -52,9 +52,64 @@ function stampPlanCookie(
   });
 }
 
+/**
+ * GSC FIX #2 — noindex on non-standard ports (:2096 / :2083 dev/staging).
+ *
+ * Google crawled dev/staging environments running on ports 2096 and 2083,
+ * accumulating hundreds of wasted impressions (e.g. :2096/parameters/hemoglobin
+ * had 675 impressions, diluting ranking signals for the canonical URLs).
+ *
+ * These environments are NOT real production pages — add X-Robots-Tag: noindex
+ * and serve a 200 with that header so Googlebot immediately de-indexes them on
+ * next crawl. A 410 Gone would be ideal but these servers aren't ours to modify;
+ * when the middleware does run on those ports (the Worker proxies both), we at
+ * least stamp noindex on the response.
+ */
+const STANDARD_PORTS = new Set(["", "80", "443"]);
+
+function isNonStandardPort(request: NextRequest): boolean {
+  const host = request.headers.get("host") ?? request.nextUrl.host;
+  const port = host.split(":")[1] ?? "";
+  return !STANDARD_PORTS.has(port);
+}
+
+/**
+ * GSC FIX #1 — www → apex 301 redirect.
+ *
+ * Both `readmyreport.com` and `www.readmyreport.com` were indexed as separate
+ * properties in Google Search Console, splitting PageRank and impression budget.
+ * Redirect all www traffic to the canonical apex domain with a permanent 301
+ * so Google consolidates signals onto `readmyreport.com`.
+ *
+ * Skipped in local dev (localhost) and on the staging workers.dev host so it
+ * never interferes with development workflows.
+ */
+function wwwRedirect(request: NextRequest): NextResponse | null {
+  const host = request.headers.get("host") ?? request.nextUrl.host;
+  if (!host.startsWith("www.")) return null;
+  // Only redirect on the real production domain, not on workers.dev / localhost.
+  if (!host.includes("readmyreport.com")) return null;
+  const url = request.nextUrl.clone();
+  url.host = host.replace(/^www\./, "");
+  return NextResponse.redirect(url, { status: 301 });
+}
+
 export async function middleware(request: NextRequest) {
+  // www → apex redirect must run before any auth logic so Googlebot is
+  // redirected immediately without triggering a Supabase session lookup.
+  const wwwRedir = wwwRedirect(request);
+  if (wwwRedir) return wwwRedir;
+
+  // GSC FIX #2 — stamp noindex on responses from non-standard ports so Google
+  // de-indexes dev/staging environments (:2096, :2083) on next crawl.
+  const onDevPort = isNonStandardPort(request);
+
   const { response, user, plan, consentComplete } = await updateSession(request);
   const { pathname } = request.nextUrl;
+
+  if (onDevPort) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
 
   if (isProtectedPath(pathname) && !user) {
     const url = request.nextUrl.clone();

@@ -37,6 +37,10 @@ export default function robots(): MetadataRoute.Robots {
       { userAgent: ["Googlebot", "GPTBot", "ClaudeBot", "PerplexityBot"], allow: "/", disallow },
     ],
     sitemap: `${base}/sitemap.xml`,
+    // GSC FIX #2 — canonical host declaration. Googlebot uses this to understand
+    // which host is authoritative. Paired with X-Robots-Tag: noindex on responses
+    // from non-standard ports (:2096/:2083 dev environments), this tells Google to
+    // consolidate all crawling onto the apex domain at port 443.
     host: base,
   };
 }

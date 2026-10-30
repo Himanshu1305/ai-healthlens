@@ -5,6 +5,51 @@ import createNextIntlPlugin from "next-intl/plugin";
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  /**
+   * GSC FIX #3 — 301 redirects for old /understand/ paths that are 404-ing.
+   *
+   * Two classes of broken URLs found in GSC:
+   *
+   * A) Parameter-slug-style URLs under /understand/ — the understand section uses
+   *    SHORTENED slugs (ldl, alt, bilirubin) but Google had crawled links using the
+   *    full parameter slugs (ldl-cholesterol, alt-sgpt, total-bilirubin). Redirect
+   *    these to the canonical understand page.
+   *
+   * B) Parameter slugs with no understand landing page — redirect to /parameters/[slug]
+   *    which always exists for every known parameter (180 parameters in catalog).
+   *
+   * All are permanent (301) so Google consolidates link equity onto the correct URL
+   * and removes the 404s from Coverage on the next crawl.
+   */
+  async redirects() {
+    return [
+      // ── A: understand slug mismatch: param-style slug → correct understand slug ──
+      { source: "/understand/alt-sgpt", destination: "/understand/alt", permanent: true },
+      { source: "/understand/ast-sgot", destination: "/understand/ast", permanent: true },
+      { source: "/understand/hdl-cholesterol", destination: "/understand/hdl", permanent: true },
+      { source: "/understand/hematocrit-pcv", destination: "/understand/hematocrit", permanent: true },
+      { source: "/understand/ldl-cholesterol", destination: "/understand/ldl", permanent: true },
+      { source: "/understand/platelet-count", destination: "/understand/platelets", permanent: true },
+      { source: "/understand/serum-creatinine", destination: "/understand/creatinine", permanent: true },
+      { source: "/understand/total-bilirubin", destination: "/understand/bilirubin", permanent: true },
+      { source: "/understand/total-t3", destination: "/understand/t3", permanent: true },
+      { source: "/understand/total-t4", destination: "/understand/t4", permanent: true },
+      { source: "/understand/vitamin-d-25-oh", destination: "/understand/vitamin-d", permanent: true },
+      // ── B: /understand/[slug] with no understand page → /parameters/[slug] ────────
+      { source: "/understand/basophils", destination: "/parameters/basophils", permanent: true },
+      { source: "/understand/chloride", destination: "/parameters/chloride", permanent: true },
+      { source: "/understand/eosinophils", destination: "/parameters/eosinophils", permanent: true },
+      { source: "/understand/inr", destination: "/parameters/inr", permanent: true },
+      { source: "/understand/lymphocytes", destination: "/parameters/lymphocytes", permanent: true },
+      { source: "/understand/mch", destination: "/parameters/mch", permanent: true },
+      { source: "/understand/mchc", destination: "/parameters/mchc", permanent: true },
+      { source: "/understand/mcv", destination: "/parameters/mcv", permanent: true },
+      { source: "/understand/monocytes", destination: "/parameters/monocytes", permanent: true },
+      { source: "/understand/mpv", destination: "/parameters/mpv", permanent: true },
+      { source: "/understand/neutrophils", destination: "/parameters/neutrophils", permanent: true },
+      { source: "/understand/rdw", destination: "/parameters/rdw", permanent: true },
+    ];
+  },
   // UPLOADFIX root cause: these NEXT_PUBLIC_* values are inlined into the CLIENT
   // bundle at `next build`. They existed only as RUNTIME Cloudflare Worker vars
   // (wrangler.toml + a secret), which `next build` never sees — so cf:build baked
