@@ -137,6 +137,17 @@ export const DIRECTION_OVERRIDES: Record<string, DirectionOverride> = {
       "Lower is generally better here, as this marker tends to rise when there is inflammation in the body.",
     source: AHA_CDC,
   },
+  "HOMA-IR": {
+    direction: "lower_is_better",
+    explanation:
+      "A lower score generally suggests your cells are responding to insulin well. This is the more reassuring direction.",
+    source: {
+      body: "RSSDI",
+      detail:
+        "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes Mellitus",
+      year: "2022",
+    },
+  },
   "Albumin-Creatinine Ratio (ACR)": {
     direction: "lower_is_better",
     explanation:

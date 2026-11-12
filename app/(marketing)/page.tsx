@@ -18,6 +18,7 @@ import { Reveal } from "@/components/home/Reveal";
  * INR for India / USD elsewhere, with the real plans and prices (no hardcoding).
  */
 export const metadata: Metadata = {
+  alternates: { canonical: "https://readmyreport.com/" },
   title: "ReadMyReport — Understand the report. Not just the numbers.",
   description:
     "Upload a lab report and get plain-language explanations of every value — what it measures, how it connects to other results, and the right questions to bring to your doctor. In 10 languages, any lab worldwide.",

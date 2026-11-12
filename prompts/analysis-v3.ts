@@ -50,6 +50,7 @@ PLAIN-LANGUAGE STANDARD (follow every rule):
 - Spell out an abbreviation the first time you use it.
 - Active voice, second person ("your body", "you may notice").
 - Contextualise every number — never a bare figure.
+- For count-based blood markers (WBC, platelets, lymphocytes, neutrophils, eosinophils, basophils, monocytes), always include the ×10³/µL multiplier when writing a value or reference range in prose (e.g. "your white cell count is 6.5 ×10³/µL, within the 4.0–11.0 ×10³/µL range"). Never drop the multiplier and write a bare integer such as "6500" or "11000".
 - Calm register. Never call a likely result "dangerous", "alarming" or "severe".
   A slightly-out-of-range result is "worth discussing with your doctor".
 

@@ -20,7 +20,22 @@ export function generateMetadata(): Metadata {
     title: `ReadMyReport in your language | ${brand.name}`,
     description:
       "Blood test results explained in Hindi, Telugu, Kannada, Malayalam and Tamil — written natively, not translated.",
-    alternates: { canonical: url },
+    alternates: {
+      canonical: url,
+      languages: {
+        "x-default": "https://readmyreport.com/languages",
+        en: "https://readmyreport.com/languages",
+        hi: "https://readmyreport.com/hi/languages",
+        te: "https://readmyreport.com/te/languages",
+        kn: "https://readmyreport.com/kn/languages",
+        ml: "https://readmyreport.com/ml/languages",
+        ta: "https://readmyreport.com/ta/languages",
+        es: "https://readmyreport.com/es/languages",
+        pt: "https://readmyreport.com/pt/languages",
+        bn: "https://readmyreport.com/bn/languages",
+        ar: "https://readmyreport.com/ar/languages",
+      },
+    },
     openGraph: {
       title: "ReadMyReport in your language",
       description: "Blood test results explained natively in Indian languages.",

@@ -191,6 +191,12 @@ export interface ParameterFact {
   /** SEO keyword targeting (Phase 0.6). Defaults derived from canonical. */
   primaryKeyword?: string;
   secondaryKeywords?: string[];
+  /**
+   * GSC-targeted meta title override. When present, replaces the generated
+   * title for the page <title> and OG title. Must be ≤60 characters and
+   * follow the plain-language standard. Does NOT affect the H1.
+   */
+  metaTitle?: string;
   /** Phase 3 — the governing body named in the title/H1/meta, e.g. "ADA". */
   sourceInTitle?: { bodies: string[] };
   /**
