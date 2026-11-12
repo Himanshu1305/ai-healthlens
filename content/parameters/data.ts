@@ -386,7 +386,9 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
   const sit = f.sourceInTitle ?? SOURCE_IN_TITLE[f.canonical];
   const sitValid =
     sit && sit.bodies.every((b) => sources.some((s) => s.body === b)) ? sit : undefined;
-  const title = f.metaTitle
+  const title = f.titleOverride
+    ? f.titleOverride
+    : f.metaTitle
     ? f.metaTitle
     : sitValid
     ? `${f.canonical} Normal Range — ${sitValid.bodies.join(" & ")} Thresholds`

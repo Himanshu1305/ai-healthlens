@@ -197,6 +197,11 @@ export interface ParameterFact {
    * follow the plain-language standard. Does NOT affect the H1.
    */
   metaTitle?: string;
+  /**
+   * GSC-targeted title override. Unlike metaTitle, this replaces the generated
+   * title everywhere it is used (page <title>, OG title and the H1).
+   */
+  titleOverride?: string;
   /** Phase 3 — the governing body named in the title/H1/meta, e.g. "ADA". */
   sourceInTitle?: { bodies: string[] };
   /**
