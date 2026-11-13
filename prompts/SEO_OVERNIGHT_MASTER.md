@@ -78,7 +78,10 @@ Find the object where `"canonical": "TSH"`. Add the following fields. Insert the
 
 ```bash
 npx tsc --noEmit
+npm run build 2>&1 | tail -30
 ```
+
+If `npm run build` fails, debug and fix the error before committing. Do NOT commit a broken build — unstage any modified files with `git restore --staged <file>` if needed, then fix and retry.
 
 **Acceptance:** After this fix:
 - `metaDescription` for `/parameters/tsh` contains "TSH blood test" ✓
@@ -316,10 +319,10 @@ export default function McvBlogPage() {
       <section className="mt-12">
         <h2 className="font-serif text-2xl font-semibold text-ink">Frequently asked questions</h2>
         <dl className="mt-6 space-y-6">
-          {a.faqs.map(({ q, ans }) => (
+          {a.faqs.map(({ q, a: answer }) => (
             <div key={q} className="border-b border-hairline pb-6">
               <dt className="font-serif text-lg font-semibold text-ink">{q}</dt>
-              <dd className="mt-2 leading-relaxed text-muted">{ans}</dd>
+              <dd className="mt-2 leading-relaxed text-muted">{answer}</dd>
             </div>
           ))}
         </dl>
@@ -341,16 +344,7 @@ export default function McvBlogPage() {
 }
 ```
 
-**Important:** In the JSX `faqs.map`, use `{ q, a }` (not `{ q, ans }`) since the interface uses `a` as the field name. Double-check and fix the destructuring to match the `BlogArticle` interface:
-
-```tsx
-{a.faqs.map(({ q, a: answer }) => (
-  <div key={q} className="border-b border-hairline pb-6">
-    <dt className="font-serif text-lg font-semibold text-ink">{q}</dt>
-    <dd className="mt-2 leading-relaxed text-muted">{answer}</dd>
-  </div>
-))}
-```
+**Note:** `{ q, a: answer }` is intentional — the outer component variable is also named `a` (const `a = MCV_ARTICLE`), so we rename during destructuring to avoid shadowing. Do NOT change this to `{ q, ans }` or `{ q, a }`.
 
 ### Step 3 — Verify `articleLd` accepts `datePublished`
 
@@ -374,13 +368,14 @@ export function articleLd({
 
 If `articleLd` already accepts `datePublished`, skip this step.
 
-### Step 4 — Run TypeScript check
+### Step 4 — Run TypeScript and build check
 
 ```bash
 npx tsc --noEmit
+npm run build 2>&1 | tail -30
 ```
 
-Fix any type errors before committing.
+Fix any errors before committing. If `npm run build` fails, debug and fix — do NOT commit. Unstage files with `git restore --staged <file>` if you need to roll back a partial change.
 
 **Files to create/change:**
 - `content/blog/mcv.ts` (new)
@@ -498,6 +493,17 @@ Follow the exact same structure as `app/blog/mcv-blood-test/page.tsx`. Replace:
 - `const PATH = "/blog/mcv-blood-test"` → `const PATH = "/blog/mch-blood-test"`
 - The internal link: `href="/parameters/mcv"` → `href="/parameters/mch"` and update text to "MCH reference page"
 - `data-testid="blog-lede"` can remain
+
+**Critical:** In the `faqs.map`, the outer component variable is named `a` (const `a = MCH_ARTICLE`). Use `{ q, a: answer }` rename destructuring — NOT `{ q, a }` (shadows outer variable) and NOT `{ q, ans }` (wrong field name). The `BlogArticle` interface field is `a: string`.
+
+**TypeScript and build check:**
+
+```bash
+npx tsc --noEmit
+npm run build 2>&1 | tail -30
+```
+
+Fix any errors before committing. If build fails, do NOT commit. Unstage with `git restore --staged <file>` if needed.
 
 **Files to create:**
 - `content/blog/mch.ts` (new)
@@ -837,11 +843,14 @@ export default function A1cCalculatorPage() {
 
 Open `lib/seo/jsonld.ts` and verify `medicalWebPage` accepts `aboutName`, `aboutType`, and `lastReviewed`. If any parameter is missing, add it. Do not change existing parameter shapes.
 
-### Step 4 — TypeScript check
+### Step 4 — TypeScript and build check
 
 ```bash
 npx tsc --noEmit
+npm run build 2>&1 | tail -30
 ```
+
+Fix any errors before committing. If `npm run build` fails, debug and fix — do NOT commit. Unstage files with `git restore --staged <file>` if needed.
 
 **Files to create:**
 - `components/A1cCalculator.tsx` (new)
@@ -1057,6 +1066,15 @@ export default function EnterResultsPage() {
   );
 }
 ```
+
+**TypeScript and build check:**
+
+```bash
+npx tsc --noEmit
+npm run build 2>&1 | tail -30
+```
+
+Fix any errors before committing. If build fails, do NOT commit. Unstage with `git restore --staged <file>` if needed.
 
 **Files to create:**
 - `app/enter-results/page.tsx` (new)
@@ -1500,11 +1518,14 @@ Create `app/ml/glossary/page.tsx` following the exact same pattern as `app/te/gl
 - `lang="te"` → `lang="ml"`
 - Breadcrumb: `"/te"` → `"/ml"` and label `"തെலుగు"` → `"മലയാളം"`
 
-### Step 6 — TypeScript check
+### Step 6 — TypeScript and build check
 
 ```bash
 npx tsc --noEmit
+npm run build 2>&1 | tail -30
 ```
+
+Fix any errors before committing. If `npm run build` fails, debug and fix — do NOT commit. Unstage files with `git restore --staged <file>` if needed.
 
 **Files to create:**
 - `content/i18n/te-glossary.ts` (new)
@@ -1532,10 +1553,15 @@ Claude-Session: https://claude.ai/code/session_01XcwzEiEodfZYqb1CHqmeEp
 After all fixes are committed and pushed, verify:
 
 1. `npx tsc --noEmit` passes with zero errors.
-2. Git log shows 6 separate commits (Fix 3, Fix 4, Fix 5, Fix 6, Fix 7, Fix 9).
-3. All commits are pushed to `origin develop`.
-4. No `git add -A` was used at any point — each commit staged specific files only.
-5. No files under `app/api/`, `lib/content/scrub.ts`, `lib/content/flagging.ts`, or `lib/content/pii-strip.ts` were modified.
-6. No `publishEnv: "production"` was set on any new page or content.
+2. `npm run build` completes successfully (no build errors).
+3. Git log shows 6 separate commits (Fix 3, Fix 4, Fix 5, Fix 6, Fix 7, Fix 9).
+4. All commits are pushed to `origin develop`.
+5. No `git add -A` was used at any point — each commit staged specific files only.
+6. No files under `app/api/`, `lib/content/scrub.ts`, `lib/content/flagging.ts`, or `lib/content/pii-strip.ts` were modified.
+7. No `publishEnv: "production"` was set on any new page or content.
 
-If TypeScript errors cannot be resolved for a particular fix within 3 attempts, skip that fix, leave the files committed up to the error, and add a comment `// TODO: fix TS error — [error message]` near the failing line before moving on.
+If TypeScript or build errors cannot be resolved for a particular fix within 3 attempts, skip that fix and do the following before moving on:
+- Run `git restore --staged <files>` to unstage any files for that fix
+- Do NOT commit broken code
+- Add a note in the terminal output: `# SKIPPED Fix N — error: [error message]`
+- Continue with the next fix
