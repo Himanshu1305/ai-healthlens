@@ -202,6 +202,8 @@ export interface ParameterFact {
    * title everywhere it is used (page <title>, OG title and the H1).
    */
   titleOverride?: string;
+  /** Bypass buildMeta() entirely. Use only when the generated description misses the target keyword. 120–160 chars. */
+  metaOverride?: string;
   /** Phase 3 — the governing body named in the title/H1/meta, e.g. "ADA". */
   sourceInTitle?: { bodies: string[] };
   /**

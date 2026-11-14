@@ -100,6 +100,7 @@ function clampMeta(s: string): string {
 }
 
 function buildMeta(f: ParameterFact, sit?: { bodies: string[] }): string {
+  if (f.metaOverride) return f.metaOverride;
   // Phase 3: when a body governs the thresholds, name it in the meta too.
   const base = sit
     ? `${f.canonical}: ${f.whatItIs} ${sit.bodies.join(" and ")} thresholds, what high and low may mean, and questions for your doctor.`
