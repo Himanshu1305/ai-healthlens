@@ -54,6 +54,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/calculators/a1c`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
   // SEO Sprint 1 — public annual-review explainer (the signed-in feature at /annual-review is noindex).
   entries.push({ url: `${base}/annual-blood-test-review`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/egfr`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/cholesterol-ratio`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/enter-results`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // Telugu and Malayalam glossaries — staging only; excluded from production by publishEnv check in those pages.
   if (process.env.NEXT_PUBLIC_PUBLISH_ENV !== "production") {

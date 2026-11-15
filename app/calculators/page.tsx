@@ -14,6 +14,18 @@ const CALCULATORS = [
     description:
       "Convert your HbA1c percentage to estimated average glucose (mg/dL or mmol/L) using the ADA 2024 formula.",
   },
+  {
+    slug: "egfr",
+    title: "eGFR Calculator (CKD-EPI 2021)",
+    description:
+      "Estimate kidney function from serum creatinine, age and sex using the race-free CKD-EPI 2021 equation and KDIGO stages.",
+  },
+  {
+    slug: "cholesterol-ratio",
+    title: "Cholesterol Ratio Calculator",
+    description:
+      "Work out your total cholesterol to HDL ratio, LDL to HDL ratio and non-HDL cholesterol from your lipid panel.",
+  },
 ];
 
 export function generateMetadata(): Metadata {
@@ -21,12 +33,12 @@ export function generateMetadata(): Metadata {
   return {
     title: `Health Calculators | ${brand.name}`,
     description:
-      "Free health calculators for understanding lab results — A1C to average glucose conversion and more.",
+      "Free health calculators for understanding lab results — A1C to average glucose, eGFR kidney function, cholesterol ratios and more.",
     alternates: { canonical: `${base}/calculators` },
     openGraph: {
       title: `Health Calculators | ${brand.name}`,
       description:
-        "Free health calculators for understanding lab results — A1C to average glucose conversion and more.",
+        "Free health calculators for understanding lab results — A1C to average glucose, eGFR kidney function, cholesterol ratios and more.",
       url: `${base}/calculators`,
       images: [`${base}/og-default.png`],
     },
