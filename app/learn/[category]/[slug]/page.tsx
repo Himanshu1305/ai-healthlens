@@ -10,7 +10,7 @@ import { CATEGORIES } from "@/content/learn/categories";
 import { shouldShowDraftBanner } from "@/lib/publish";
 import { slugFromCanonical } from "@/lib/parameters/catalog";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
-import { article as articleLd, faqPage, jsonLdString } from "@/lib/seo/jsonld";
+import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 /** Extract FAQ Q&A from an article's "Frequently asked questions" H3/P pairs. */
 function extractArticleFaqs(html: string): Array<{ q: string; a: string }> {
@@ -85,6 +85,13 @@ export default async function ArticlePage({
       datePublished: article.publishedAt,
     }),
     ...(faqPairs.length >= 2 ? [faqPage(faqPairs)] : []),
+    // SEO Sprint 1 (E.1) — breadcrumb trail on every learn article.
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Learn", url: `${base}/learn` },
+      { name: categoryTitle, url: `${base}/learn/${article.category}` },
+      { name: article.title, url: `${base}/learn/${article.category}/${article.slug}` },
+    ]),
   );
 
   const relatedParams = article.relatedParameters

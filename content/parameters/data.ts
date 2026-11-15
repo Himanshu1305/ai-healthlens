@@ -76,6 +76,9 @@ const ARTICLE_LINKS: Record<string, string[]> = {
   "VLDL Cholesterol": ["what-does-ldl-cholesterol-mean"],
   "Non-HDL Cholesterol": ["what-does-ldl-cholesterol-mean"],
   TSH: ["understanding-your-thyroid-test-tsh"],
+  // SEO Sprint 1 (C) — the new learn articles link back from their parameter pages.
+  Ferritin: ["ferritin-blood-test-low-ferritin-meaning"],
+  "D-dimer": ["d-dimer-blood-test-elevated-meaning"],
   "Total T3": ["understanding-your-thyroid-test-tsh"],
   "Total T4": ["understanding-your-thyroid-test-tsh"],
   "Free T3 (FT3)": ["understanding-your-thyroid-test-tsh"],

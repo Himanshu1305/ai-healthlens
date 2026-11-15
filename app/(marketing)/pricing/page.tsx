@@ -4,7 +4,7 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { PricingPlans } from "@/components/PricingPlans";
-import { faqPage } from "@/lib/seo/jsonld";
+import { faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("pricing");
@@ -50,13 +50,20 @@ export default async function PricingPage() {
     { q: t("faq8Q"), a: t("faq8A"), link: { href: "/legal/privacy", label: t("faq8Link") } },
     { q: t("faq9Q"), a: t("faq9A") },
   ];
-  const faqJsonLd = faqPage(faqs);
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+  const faqJsonLd = jsonLdString(
+    faqPage(faqs),
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Pricing", url: `${base}/pricing` },
+    ]),
+  );
 
   return (
     <div className="px-4 py-14 sm:px-6 sm:py-20">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: faqJsonLd }}
       />
 
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">

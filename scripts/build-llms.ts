@@ -22,6 +22,10 @@ import { PREGNANCY_TESTS, TRIMESTER_LABELS } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
 import { REPORT_MECHANICS_PILLAR, REPORT_MECHANICS_PAGES } from "@/content/learn/report-mechanics";
 import { REPORT_FORMATS } from "@/content/learn/report-formats";
+import { MCV_ARTICLE } from "@/content/blog/mcv";
+import { MCH_ARTICLE } from "@/content/blog/mch";
+import { TSH_ARTICLE } from "@/content/blog/tsh";
+import { UNDERSTAND_COMPARISONS } from "@/content/understand/comparisons";
 
 // The canonical production domain when built for production; falls back to the
 // deployed workers URL otherwise. Keeps committed llms.txt consistent with prod.
@@ -91,6 +95,31 @@ function build(): string {
   L.push(`- How to read a blood test report: ${base}/learn/reading-your-report`);
   L.push(`- Understand your results (by test and by condition): ${base}/understand`);
   L.push(`- All parameters A–Z: ${base}/parameters`);
+  L.push(`- Enter or upload your results: ${base}/enter-results`);
+  L.push(`- Pricing (free plan: 2 reports; Pro: unlimited reports, trends, doctor PDF, family profiles): ${base}/pricing`);
+  L.push(`- Meera, the AI health guide that has read your report (Pro): ${base}/meera`);
+  L.push(`- Annual blood test review (compare your reports across a year): ${base}/annual-blood-test-review`);
+  L.push("");
+
+  // SEO Sprint 1 (E.4) — calculators, blood test guides and test-vs-test pages.
+  L.push("## Calculators");
+  L.push(`- All health calculators: ${base}/calculators`);
+  L.push(`- A1C to eAG calculator (ADA formula): ${base}/calculators/a1c`);
+  L.push(`- eGFR calculator (CKD-EPI 2021, KDIGO stages): ${base}/calculators/egfr`);
+  L.push(`- Cholesterol ratio calculator (TC/HDL, LDL/HDL, non-HDL): ${base}/calculators/cholesterol-ratio`);
+  L.push("");
+
+  L.push("## Blood test guides");
+  L.push(`- All guides: ${base}/blog`);
+  for (const a of [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE]) {
+    L.push(`- ${a.title}: ${base}/blog/${a.slug}`);
+  }
+  L.push("");
+
+  L.push("## Compare two tests");
+  for (const c of UNDERSTAND_COMPARISONS) {
+    L.push(`- ${c.h1.replace(/:.*$/, "")}: ${base}/understand/${c.slug}`);
+  }
   L.push("");
 
   L.push("## Test panels");

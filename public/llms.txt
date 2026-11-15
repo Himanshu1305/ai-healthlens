@@ -19,6 +19,30 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - How to read a blood test report: https://aihealthlens.usdvisionai.workers.dev/learn/reading-your-report
 - Understand your results (by test and by condition): https://aihealthlens.usdvisionai.workers.dev/understand
 - All parameters A–Z: https://aihealthlens.usdvisionai.workers.dev/parameters
+- Enter or upload your results: https://aihealthlens.usdvisionai.workers.dev/enter-results
+- Pricing (free plan: 2 reports; Pro: unlimited reports, trends, doctor PDF, family profiles): https://aihealthlens.usdvisionai.workers.dev/pricing
+- Meera, the AI health guide that has read your report (Pro): https://aihealthlens.usdvisionai.workers.dev/meera
+- Annual blood test review (compare your reports across a year): https://aihealthlens.usdvisionai.workers.dev/annual-blood-test-review
+
+## Calculators
+- All health calculators: https://aihealthlens.usdvisionai.workers.dev/calculators
+- A1C to eAG calculator (ADA formula): https://aihealthlens.usdvisionai.workers.dev/calculators/a1c
+- eGFR calculator (CKD-EPI 2021, KDIGO stages): https://aihealthlens.usdvisionai.workers.dev/calculators/egfr
+- Cholesterol ratio calculator (TC/HDL, LDL/HDL, non-HDL): https://aihealthlens.usdvisionai.workers.dev/calculators/cholesterol-ratio
+
+## Blood test guides
+- All guides: https://aihealthlens.usdvisionai.workers.dev/blog
+- MCV Blood Test: What Your Result Means: https://aihealthlens.usdvisionai.workers.dev/blog/mcv-blood-test
+- MCH Blood Test: What Your Result Means: https://aihealthlens.usdvisionai.workers.dev/blog/mch-blood-test
+- TSH Blood Test: What Your Result Means: https://aihealthlens.usdvisionai.workers.dev/blog/tsh-blood-test
+
+## Compare two tests
+- LDL Cholesterol vs HDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/understand/ldl-vs-hdl
+- TSH vs Total T4: https://aihealthlens.usdvisionai.workers.dev/understand/tsh-vs-t4
+- HbA1c vs Fasting Glucose: https://aihealthlens.usdvisionai.workers.dev/understand/hba1c-vs-fasting-glucose
+- ESR vs CRP: https://aihealthlens.usdvisionai.workers.dev/understand/esr-vs-crp
+- Urea vs Creatinine: https://aihealthlens.usdvisionai.workers.dev/understand/urea-vs-creatinine
+- ALT vs AST: https://aihealthlens.usdvisionai.workers.dev/understand/alt-vs-ast
 
 ## Test panels
 - Complete Blood Count (CBC): https://aihealthlens.usdvisionai.workers.dev/parameters/panels/cbc

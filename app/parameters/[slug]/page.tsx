@@ -12,6 +12,8 @@ import { RangeContextNote } from "@/components/RangeContextNote";
 import { QuestionGroups } from "@/components/QuestionGroups";
 import { TumourMarkerBanner } from "@/components/TumourMarkerBanner";
 import { isTumourMarkerPage } from "@/content/parameters/types";
+import { specialtyForSystem } from "@/lib/seo/specialty";
+import { toolLinksFor } from "@/content/parameters/tool-links";
 import { ValueBands } from "@/components/ValueBands";
 import { UnitConverterCard } from "@/components/UnitConverterCard";
 import { ParameterShareLanguageBar } from "@/components/ParameterShareLanguageBar";
@@ -189,9 +191,12 @@ export default async function ParameterPage({
     }),
     faqPage(p.faqs),
     // NIGHT23 Group D Rule 7 — MedicalTest schema node for tumour markers.
-    ...(isTumourMarkerPage(p)
-      ? [medicalTest({ name: p.canonical, alternateName: p.alsoKnownAs })]
-      : []),
+    // SEO Sprint 1 (E.1) — now emitted on EVERY parameter page; the specialty
+    // comes from the parameter's body system (Oncology for tumour markers).
+    medicalTest({ name: p.canonical,
+      alternateName: p.alsoKnownAs,
+      relevantSpecialty: isTumourMarkerPage(p) ? "Oncology" : specialtyForSystem(p.primarySystem),
+    }),
     breadcrumbList([
       { name: t("breadcrumbHome"), url: `${base}/` },
       { name: t("breadcrumbParameters"), url: `${base}/parameters` },
@@ -844,6 +849,8 @@ export default async function ParameterPage({
           },
           { title: t("relatedParametersTitle"), links: relatedParams },
           { title: t("relatedReadingTitle"), links: relatedArticles },
+          // SEO Sprint 1 (E.3) — calculators / guides that build on this test.
+          { title: "Calculators and guides", links: toolLinksFor(p.canonical) },
         ]}
       />
 
