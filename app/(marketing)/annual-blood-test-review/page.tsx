@@ -101,7 +101,7 @@ export default function AnnualBloodTestReviewPage() {
           {TITLE}
         </h1>
         <span
-          data-testid="annual-pro-badge"
+          data-testid="annual-pro-tag"
           className="rounded-full border border-brand bg-brand-wash px-3 py-1 text-xs font-medium text-brand"
         >
           Pro feature

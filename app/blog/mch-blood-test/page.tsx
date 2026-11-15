@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { brand } from "@/lib/brand";
-import { BlogArticleView } from "@/components/BlogArticleView";
+import { BlogArticleView } from "@/app/blog/_components/BlogArticleView";
 import { MCH_ARTICLE } from "@/content/blog/mch";
 
 function baseUrl(): string {

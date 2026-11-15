@@ -29,7 +29,7 @@ export function EgfrCalculator() {
   const stage = result !== null && Number.isFinite(result) ? egfrStage(result) : null;
 
   return (
-    <div className="rounded-xl border border-hairline bg-surface p-5 sm:p-6" data-testid="egfr-calculator">
+    <div className="space-y-4 rounded-xl border border-hairline bg-surface p-5 sm:p-6" data-testid="egfr-calculator">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <label htmlFor="egfr-creatinine" className="block text-sm font-medium text-ink">
@@ -81,9 +81,9 @@ export function EgfrCalculator() {
         </div>
       </div>
 
-      <fieldset className="mt-4">
+      <fieldset className="space-y-2">
         <legend className="block text-sm font-medium text-ink">Sex used in the formula</legend>
-        <div className="mt-2 flex gap-3">
+        <div className="flex gap-3">
           {(["female", "male"] as const).map((s) => (
             <button
               key={s}
@@ -102,13 +102,13 @@ export function EgfrCalculator() {
       </fieldset>
 
       {(creatinine !== "" || age !== "") && !result && (
-        <p className="mt-4 text-sm text-muted" data-testid="egfr-hint">
+        <p className="text-sm text-muted" data-testid="egfr-hint">
           Enter a creatinine value and an age of 18 or over to see your result.
         </p>
       )}
 
       {result !== null && stage && (
-        <div className="mt-5 space-y-1 border-t border-hairline pt-4" data-testid="egfr-result">
+        <div className="space-y-1 border-t border-hairline pt-4" data-testid="egfr-result">
           <p className="text-sm text-muted">Estimated GFR (eGFR):</p>
           <p className="text-3xl font-semibold tabular-nums text-ink">
             {Math.round(result)} <span className="text-base font-normal text-muted">mL/min/1.73m²</span>

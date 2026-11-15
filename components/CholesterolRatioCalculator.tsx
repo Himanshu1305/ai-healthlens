@@ -62,8 +62,8 @@ export function CholesterolRatioCalculator() {
   );
 
   return (
-    <div className="rounded-xl border border-hairline bg-surface p-5 sm:p-6" data-testid="cholesterol-calculator">
-      <div className="mb-5 flex items-center gap-3">
+    <div className="space-y-5 rounded-xl border border-hairline bg-surface p-5 sm:p-6" data-testid="cholesterol-calculator">
+      <div className="flex items-center gap-3">
         <span className="text-sm font-medium text-ink">Units</span>
         {(["mgdl", "mmol"] as const).map((u) => (
           <button
@@ -89,7 +89,7 @@ export function CholesterolRatioCalculator() {
       </div>
 
       {anyResult && (
-        <div className="mt-5 space-y-4 border-t border-hairline pt-4" data-testid="chol-result">
+        <div className="space-y-4 border-t border-hairline pt-4" data-testid="chol-result">
           {r.tcHdl !== null && r.tcHdlBand && (
             <div data-testid="chol-tc-hdl">
               <p className="text-sm text-muted">Total cholesterol / HDL ratio</p>

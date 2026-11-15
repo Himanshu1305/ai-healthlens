@@ -76,7 +76,7 @@ describe("schema wiring", () => {
   });
   it("learn articles emit a breadcrumb; blog articles emit FAQ + breadcrumb", () => {
     expect(read("app/learn/[category]/[slug]/page.tsx")).toContain("breadcrumbList(");
-    const view = read("components/BlogArticleView.tsx");
+    const view = read("app/blog/_components/BlogArticleView.tsx");
     expect(view).toContain("faqPage(");
     expect(view).toContain("breadcrumbList(");
     expect(view).toContain("medicalTest(");
@@ -128,7 +128,7 @@ describe("internal links resolve to real pages", () => {
     for (const h of ["/parameters/inr", "/parameters/aptt", "/parameters/pt-prothrombin-time"]) expect(d).toContain(`href="${h}"`);
   });
   it("blog articles carry the /enter-results upload CTA", () => {
-    expect(read("components/BlogArticleView.tsx")).toContain('href="/enter-results"');
+    expect(read("app/blog/_components/BlogArticleView.tsx")).toContain('href="/enter-results"');
   });
 });
 
