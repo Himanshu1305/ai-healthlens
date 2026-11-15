@@ -46,6 +46,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/meera`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // OVERNIGHT Phase 8 — the ChatGPT/Gemini comparison page (indexed, N6).
   entries.push({ url: `${base}/why-readmyreport`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  // SEO overnight fixes — blog index + articles, calculators index + A1C, /enter-results, Telugu/Malayalam glossaries.
+  entries.push({ url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  entries.push({ url: `${base}/blog/mcv-blood-test`, lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/blog/mch-blood-test`, lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
+  entries.push({ url: `${base}/calculators/a1c`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/enter-results`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
+  // Telugu and Malayalam glossaries — staging only; excluded from production by publishEnv check in those pages.
+  if (process.env.NEXT_PUBLIC_PUBLISH_ENV !== "production") {
+    entries.push({ url: `${base}/te/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+    entries.push({ url: `${base}/ml/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.6 });
+  }
   // FOODS — the nutrient hub index + each published hub.
   entries.push({ url: `${base}/foods`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   for (const h of publishedFoodHubs()) {
