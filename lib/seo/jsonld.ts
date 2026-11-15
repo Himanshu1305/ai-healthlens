@@ -176,6 +176,55 @@ export function article(args: {
   };
 }
 
+/**
+ * SEO Sprint 1 (E.1) — plain WebPage node for marketing / feature pages (no
+ * medical claim). Everything comes from real page data; `isPartOf` points at the
+ * site root from `brand.deployedUrl`.
+ */
+export function webPage(args: {
+  name: string;
+  description: string;
+  url: string;
+  datePublished?: string;
+  dateModified?: string;
+}) {
+  const dateModified = args.dateModified ?? args.datePublished;
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: args.name,
+    description: args.description,
+    url: args.url,
+    inLanguage: "en",
+    isPartOf: { "@type": "WebSite", name: brand.name, url: brand.deployedUrl },
+    publisher: organizationNode(),
+    ...(args.datePublished ? { datePublished: args.datePublished } : {}),
+    ...(dateModified ? { dateModified } : {}),
+  };
+}
+
+/**
+ * SEO Sprint 1 (E.1) — MedicalDevice node for a calculator page. The calculator
+ * is an informational tool, so `purpose` is stated as understanding a result —
+ * never as diagnosing a condition.
+ */
+export function medicalDevice(args: {
+  name: string;
+  description: string;
+  url: string;
+  purpose?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "MedicalDevice",
+    name: args.name,
+    description: args.description,
+    url: args.url,
+    ...(args.purpose ? { purpose: args.purpose } : {}),
+    manufacturer: organizationNode(),
+  };
+}
+
 /** Render one or more JSON-LD objects as a single <script> payload string. */
 export function jsonLdString(...objs: object[]): string {
   return JSON.stringify(objs.length === 1 ? objs[0] : objs);

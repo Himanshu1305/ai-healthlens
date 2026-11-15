@@ -13,6 +13,7 @@ import {
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { MeeraAccess } from "@/components/MeeraAccess";
+import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
  * app/(marketing)/meera/page.tsx — the dedicated, INDEXED Meera page (OVERNIGHT
@@ -54,20 +55,34 @@ export default async function MeeraPage() {
 
   // Structured data — a WebPage describing the Meera feature so a search engine
   // understands the page (N6). No fabricated ratings or claims.
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    name: `${t("metaTitle")} | ${brand.name}`,
-    description: t("metaDescription", { brand: brand.name }),
-    url: `${base}/meera`,
-    isPartOf: { "@type": "WebSite", name: brand.name, url: base },
-  };
+  const jsonLd = jsonLdString(
+    {
+      "@context": "https://schema.org",
+      "@type": "WebPage",
+      name: `${t("metaTitle")} | ${brand.name}`,
+      description: t("metaDescription", { brand: brand.name }),
+      url: `${base}/meera`,
+      isPartOf: { "@type": "WebSite", name: brand.name, url: base },
+    },
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Meera", url: `${base}/meera` },
+    ]),
+  );
+  const compareRows = [
+    { label: t("compareRow1"), free: true, pro: true },
+    { label: t("compareRow2"), free: true, pro: true },
+    { label: t("compareRow3"), free: true, pro: true },
+    { label: t("compareRow4"), free: false, pro: true },
+    { label: t("compareRow5"), free: false, pro: true },
+    { label: t("compareRow6"), free: false, pro: true },
+  ];
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
 
       {/* Hero — tight, no wasted vertical space (N6.1). The Pro callout is the
@@ -121,7 +136,7 @@ export default async function MeeraPage() {
       <Link
         href="/upload"
         data-testid="meera-hero-cta"
-        className="mt-4 inline-flex min-h-11 items-center rounded-md border border-brand px-5 py-3 text-sm font-medium text-brand hover:bg-brand/5"
+        className="mt-4 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
       >
         {t("heroCta")} →
       </Link>
@@ -160,6 +175,56 @@ export default async function MeeraPage() {
         </ul>
       </section>
 
+      {/* SEO Sprint 1 (A.2) — a sample exchange: the strongest signal for
+          "ask about blood test results" queries, and it shows the product. */}
+      <section className="mt-10" data-testid="meera-sample-conversation">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("sampleTitle")}</h2>
+        <p className="mt-2 text-sm text-muted">{t("sampleIntro")}</p>
+        <div className="mt-5 space-y-4">
+          <div className="ml-auto max-w-[90%] rounded-xl border border-hairline bg-surface p-4 sm:max-w-[80%]">
+            <p className="text-xs font-medium uppercase tracking-wide text-muted">{t("sampleQLabel")}</p>
+            <p className="mt-1 text-ink">{t("sampleQ")}</p>
+          </div>
+          <div className="max-w-[95%] rounded-xl border border-brand/30 bg-brand-wash p-4 sm:max-w-[85%]">
+            <p className="text-xs font-medium uppercase tracking-wide text-brand">{t("sampleALabel")}</p>
+            <p className="mt-1 text-ink">{t("sampleA1")}</p>
+            <p className="mt-3 text-ink">{t("sampleA2")}</p>
+            <p className="mt-3 text-ink">{t("sampleA3")}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Free vs Pro — what you can ask with each (Meera is Pro-only). */}
+      <section className="mt-10" data-testid="meera-free-vs-pro">
+        <h2 className="font-serif text-2xl font-semibold text-ink">{t("compareTitle")}</h2>
+        <div className="mt-4 overflow-x-auto">
+          <table className="w-full border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-hairline text-left text-muted">
+                <th className="py-2 pr-4 font-medium">{t("compareFeature")}</th>
+                <th className="px-2 py-2 text-center font-medium">{t("compareFree")}</th>
+                <th className="px-2 py-2 text-center font-medium">{t("comparePro")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {compareRows.map((r) => (
+                <tr key={r.label} className="border-b border-hairline">
+                  <td className="py-2.5 pr-4 text-ink">{r.label}</td>
+                  {[r.free, r.pro].map((on, i) => (
+                    <td key={i} className="px-2 py-2.5 text-center">
+                      <span className={on ? "font-medium text-brand" : "text-muted"}>
+                        <span aria-hidden>{on ? "✓" : "—"}</span>
+                        <span className="sr-only">{on ? t("yes") : t("no")}</span>
+                      </span>
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
       {/* What Meera won't do — honesty builds trust */}
       <section className="mt-10 rounded-xl border border-hairline bg-surface p-5 sm:p-6">
         <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-ink">
@@ -175,6 +240,22 @@ export default async function MeeraPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      {/* Secondary CTA below the fold — the upgrade path (A.2). */}
+      <section
+        data-testid="meera-bottom-cta"
+        className="mt-10 rounded-xl border border-brand border-l-4 border-l-brand bg-brand-wash p-5 sm:p-6"
+      >
+        <h2 className="font-serif text-xl font-semibold text-ink">{t("bottomCtaTitle")}</h2>
+        <p className="mt-1.5 text-sm text-muted">{t("bottomCtaBody")}</p>
+        <Link
+          href="/pricing"
+          data-testid="meera-bottom-cta-link"
+          className="mt-3 inline-flex min-h-11 items-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          {t("bottomCta")} →
+        </Link>
       </section>
 
       {/* Bottom illustration — a warm, original SVG of understanding-through-
