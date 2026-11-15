@@ -83,6 +83,8 @@ describe("phase 7 — sitemap", () => {
       2 + // SEO overnight: /blog/mcv-blood-test, /blog/mch-blood-test
       1 + // SEO overnight: /calculators index
       1 + // SEO overnight: /calculators/a1c
+      2 + // SEO Sprint 1: /calculators/egfr, /calculators/cholesterol-ratio
+      1 + // SEO Sprint 1: /annual-blood-test-review
       1 + // SEO overnight: /enter-results
       2; // SEO overnight: /te/glossary, /ml/glossary (staging only)
     expect(entries.length).toBe(expected);

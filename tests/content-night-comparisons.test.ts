@@ -8,7 +8,7 @@ import { UNDERSTAND_COMPARISONS } from "@/content/understand/comparisons";
 import { getParameterPage } from "@/content/parameters/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
 
-const EXPECTED = ["ldl-vs-hdl", "tsh-vs-t4", "hba1c-vs-fasting-glucose", "esr-vs-crp", "urea-vs-creatinine"];
+const EXPECTED = ["ldl-vs-hdl", "tsh-vs-t4", "hba1c-vs-fasting-glucose", "esr-vs-crp", "urea-vs-creatinine", "alt-vs-ast"]; // + alt-vs-ast (SEO Sprint 1)
 const SUPERIORITY = ["better than", "superior", "more accurate than", "best test", "worse than", "less useful"];
 const DIAGNOSIS = ["you have", "diagnose", "diagnosis of"];
 
