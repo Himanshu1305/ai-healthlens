@@ -407,7 +407,7 @@
       "Mean Cell Volume"
     ],
     "layTerm": "MCV blood test red cell size",
-    "inPlainWords": "This measures how big each red blood cell is on average.",
+    "inPlainWords": "This shows the typical size of the red cells that carry oxygen around your body.",
     "whatItIs": "MCV is worked out by dividing the packed red cell volume by the number of red cells. The result reflects whether iron, vitamins, or other factors are shaping how those cells form.",
     "whyTested": "Your doctor checks it to help work out the type of anaemia you may have. How large or small the cells are gives a useful clue.",
     "purpose": "Cell size is a quiet record of how your red cells were built, since iron and vitamins shape their bulk [British Journal of Haematology, 2017]. Smaller-than-usual cells often point toward low iron, while larger ones can follow a shortage of B vitamins, particularly B12. So this figure narrows down what may be driving tiredness.",
@@ -441,8 +441,8 @@
       "MCV meaning blood test",
       "mean corpuscular volume blood test"
     ],
-    "answerLede": "An MCV blood test reports the average size of your red blood cells. Most adults fall between 80 and 100 fL. A high MCV means your red cells are larger than usual, often linked to low vitamin B12 or folate. A low MCV means they are smaller than usual, often linked to low iron.",
-    "openingNote": "MCV stands for Mean Corpuscular Volume. It measures the average size of your red blood cells. A high MCV is often linked to low vitamin B12 or folate. A low MCV is often linked to low iron stores.",
+    "answerLede": "An MCV blood test reports the average size of your red blood cells, and a result between 80 and 100 fL is typical. A high MCV means larger cells, often linked to low vitamin B12 or folate. A low MCV means smaller cells, often linked to low iron. Worth discussing with your doctor.",
+    "openingNote": "MCV stands for Mean Corpuscular Volume. It measures the average size of your red blood cells, the cells that carry oxygen. A high MCV is often linked to low vitamin B12 or folate, and a low MCV is often linked to low iron. Worth discussing with your doctor.",
     "extraFaqs": [
       {
         "q": "What does a high MCV mean in a blood test?",
@@ -810,7 +810,7 @@
       "Mean Platelet Vol"
     ],
     "layTerm": "MPV blood test platelet size",
-    "inPlainWords": "This measures how large each platelet is on average.",
+    "inPlainWords": "This measures how big your platelets are on average, and platelets help your blood clot.",
     "whatItIs": "MPV reports the average volume of each platelet in your sample. Freshly released platelets tend to be larger, so the figure hints at how briskly your marrow is producing them.",
     "whyTested": "Your doctor checks it along with your platelet count. Together they give a fuller picture of platelet production and turnover.",
     "purpose": "Fresh platelets leave the marrow larger, so their average bulk reflects your pace of replacement [British Journal of Haematology, 2017]. Bigger cells can mean your body is churning out new ones, often to cover a shortfall. Read beside the count, it fills in how your clotting cells are being supplied.",
@@ -845,8 +845,8 @@
       "MPV normal range",
       "MPV meaning in blood test"
     ],
-    "answerLede": "A blood test MPV result reports the average size of your platelets. Most adults fall between 7.5 and 12.5 fL. Your doctor reads this alongside your platelet count to understand how your platelets are being produced.",
-    "openingNote": "MPV stands for Mean Platelet Volume. It reports the average size of your platelets. On its own, MPV does not indicate a specific condition. Your doctor reads it alongside your platelet count and other blood results.",
+    "answerLede": "A blood test MPV result reports the average size of your platelets, and a result between 7.5 and 12.5 fL is typical. A high MPV means your platelets are larger than usual, often because your body is releasing new ones quickly. A low MPV means your platelets are smaller than usual. If your result is outside your lab's range, it is worth discussing with your doctor alongside your platelet count.",
+    "openingNote": "MPV stands for Mean Platelet Volume. It measures the average size of your platelets, the small blood cells that help you stop bleeding. Platelet size changes as your body makes new ones, so the number reflects how quickly they are being produced. On its own it rarely points to a cause, so it is worth discussing with your doctor alongside your platelet count.",
     "extraFaqs": [
       {
         "q": "What does a blood test MPV result mean?",

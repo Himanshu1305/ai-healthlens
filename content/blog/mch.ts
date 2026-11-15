@@ -55,6 +55,18 @@ export const MCH_ARTICLE: BlogArticle = {
         "An abnormal MCH is a signal for further investigation — it is not a diagnosis. If your MCH is outside the reference range, your doctor will review your full blood count and may order iron studies, B12 and folate levels, and thyroid tests.\n\nDo not start iron supplements or other treatments without guidance from your doctor. Iron supplements can be harmful in people who do not have iron deficiency, and the right treatment depends on identifying the underlying cause.",
     },
   ],
+  parameter: {
+    href: "/parameters/mch",
+    label: "See the full MCH reference page with normal ranges and doctor questions",
+  },
+  relatedLinks: [
+    { label: "MCH reference page", href: "/parameters/mch", note: "range, what high and low can mean, and questions for your doctor." },
+    { label: "MCV reference page", href: "/parameters/mcv", note: "the size of your red blood cells, read alongside MCH." },
+    { label: "Haemoglobin", href: "/parameters/hemoglobin", note: "the oxygen-carrying protein MCH measures inside each cell." },
+    { label: "Serum iron", href: "/parameters/serum-iron", note: "the iron in your blood, often checked when MCH is low." },
+    { label: "Ferritin", href: "/parameters/ferritin", note: "your stored iron." },
+    { label: "MCV blood test guide", href: "/blog/mcv-blood-test", note: "the companion guide to red cell size." },
+  ],
   faqs: [
     {
       q: "Can MCH be low without anaemia?",

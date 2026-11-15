@@ -16,6 +16,14 @@ export interface BlogArticle {
   lede: string;
   sections: { h2: string; body: string }[];
   faqs: { q: string; a: string }[];
+  /** Link to the article's own parameter reference page, shown under the lede. */
+  parameter?: { href: string; label: string };
+  /** Internal links rendered as a "Related tests and guides" block. */
+  relatedLinks?: { label: string; href: string; note: string }[];
+  /** When set, the page emits MedicalWebPage + MedicalTest schema (not Article). */
+  medicalTest?: { name: string; alternateName?: string[]; specialty: string };
+  /** Named sources behind the article, listed at the foot of the page. */
+  sources?: string[];
 }
 
 export const MCV_ARTICLE: BlogArticle = {
@@ -69,6 +77,19 @@ export const MCV_ARTICLE: BlogArticle = {
         "An abnormal MCV is a prompt to investigate further — it is not a diagnosis on its own. If your MCV result is outside the reference range, talk to your doctor. They will look at your full blood count, your symptoms, and may order additional blood tests such as B12, folate, iron studies, or thyroid function.\n\nDo not adjust your diet or start supplements without speaking to your doctor first, as the right treatment depends on the cause.",
     },
   ],
+  parameter: {
+    href: "/parameters/mcv",
+    label: "See the full MCV reference page with normal ranges and doctor questions",
+  },
+  relatedLinks: [
+    { label: "MCV reference page", href: "/parameters/mcv", note: "range, what high and low can mean, and questions for your doctor." },
+    { label: "Vitamin B12", href: "/parameters/vitamin-b12", note: "a common reason for a high MCV." },
+    { label: "Folate", href: "/parameters/folate", note: "the other common reason for a high MCV." },
+    { label: "Serum iron", href: "/parameters/serum-iron", note: "the iron circulating in your blood, often checked when MCV is low." },
+    { label: "Ferritin", href: "/parameters/ferritin", note: "your stored iron, often the earliest sign of low iron." },
+    { label: "Haemoglobin", href: "/parameters/hemoglobin", note: "the oxygen-carrying protein MCV is read alongside." },
+    { label: "Iron-rich foods", href: "/foods/iron-rich-foods", note: "everyday foods that help you keep up your iron intake." },
+  ],
   faqs: [
     {
       q: "Is MCV the same as haemoglobin?",
@@ -85,6 +106,14 @@ export const MCV_ARTICLE: BlogArticle = {
     {
       q: "How is MCV different from MCH?",
       a: "MCV measures the volume (size) of red blood cells. MCH (mean corpuscular haemoglobin) measures the average amount of haemoglobin inside each red cell. Both are on the standard blood count report and are often looked at together.",
+    },
+    {
+      q: "Does a normal MCV rule out anaemia?",
+      a: "No. MCV can be normal even when haemoglobin is low, for example with long-term illness, kidney disease or recent blood loss. Your doctor reads MCV together with your haemoglobin and the rest of your blood count.",
+    },
+    {
+      q: "Can food change a high or low MCV?",
+      a: "Only if the cause is a shortage of vitamin B12, folate or iron, and only once your doctor has confirmed it. Everyday foods rich in these nutrients can support your intake, but a change in diet or any supplement should follow your doctor's advice.",
     },
   ],
 };

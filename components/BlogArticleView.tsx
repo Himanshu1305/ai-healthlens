@@ -1,0 +1,199 @@
+import Link from "next/link";
+import { brand } from "@/lib/brand";
+import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import type { BlogArticle } from "@/content/blog/mcv";
+import {
+  article as articleLd,
+  faqPage,
+  breadcrumbList,
+  medicalWebPage,
+  medicalTest,
+  jsonLdString,
+} from "@/lib/seo/jsonld";
+
+function baseUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+}
+
+/** **bold** → <strong>. Nothing else is interpreted (content is trusted, in-repo). */
+function Inline({ text }: { text: string }) {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return (
+    <>
+      {parts.map((part, i) =>
+        part.startsWith("**") && part.endsWith("**") ? (
+          <strong key={i} className="font-semibold text-ink">
+            {part.slice(2, -2)}
+          </strong>
+        ) : (
+          <span key={i}>{part}</span>
+        ),
+      )}
+    </>
+  );
+}
+
+/** A block separated by a blank line: either a "- " bullet list or a paragraph. */
+function Block({ block }: { block: string }) {
+  const lines = block.split("\n").filter((l) => l.trim().length > 0);
+  if (lines.length > 0 && lines.every((l) => l.startsWith("- "))) {
+    return (
+      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+        {lines.map((l, i) => (
+          <li key={i}>
+            <Inline text={l.slice(2)} />
+          </li>
+        ))}
+      </ul>
+    );
+  }
+  return (
+    <p className="mt-3 leading-relaxed text-muted">
+      <Inline text={lines.join(" ")} />
+    </p>
+  );
+}
+
+/**
+ * The shared blog-article view (SEO Sprint 1). Renders the answer-first lede,
+ * sections, FAQs, related-test links and the upload CTA, plus the page's JSON-LD:
+ * Article by default, or MedicalWebPage + MedicalTest when the article declares
+ * `medicalTest`. Every article gets BreadcrumbList + FAQPage.
+ */
+export function BlogArticleView({ article: a, path }: { article: BlogArticle; path: string }) {
+  const base = baseUrl();
+  const url = `${base}${path}`;
+
+  const nodes: object[] = a.medicalTest
+    ? [
+        medicalWebPage({
+          name: a.h1,
+          description: a.metaDescription,
+          url,
+          aboutName: a.medicalTest.name,
+          aboutType: "MedicalTest",
+          lastReviewed: a.lastReviewed,
+          datePublished: a.publishDate,
+          dateModified: a.lastReviewed,
+        }),
+        medicalTest({
+          name: a.medicalTest.name,
+          alternateName: a.medicalTest.alternateName,
+          relevantSpecialty: a.medicalTest.specialty,
+        }),
+      ]
+    : [
+        articleLd({
+          headline: a.h1,
+          description: a.metaDescription,
+          url,
+          dateModified: a.lastReviewed,
+          datePublished: a.publishDate,
+        }),
+      ];
+  const jsonLd = jsonLdString(
+    ...nodes,
+    faqPage(a.faqs),
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Blog", url: `${base}/blog` },
+      { name: a.h1, url },
+    ]),
+  );
+
+  return (
+    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+
+      <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
+        <Link href="/" className="hover:text-ink">Home</Link>
+        <span className="px-1.5">/</span>
+        <Link href="/blog" className="hover:text-ink">Blog</Link>
+      </nav>
+
+      <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
+        {a.h1}
+      </h1>
+
+      <p className="mt-2 text-sm text-muted">Last reviewed: {a.lastReviewed}</p>
+
+      <p className="mt-6 text-lg leading-relaxed text-ink" data-testid="blog-lede">
+        {a.lede}
+      </p>
+
+      {a.parameter && (
+        <div className="mt-4">
+          <Link href={a.parameter.href} className="text-sm text-brand hover:underline">
+            → {a.parameter.label}
+          </Link>
+        </div>
+      )}
+
+      <div className="mt-10 max-w-none text-ink">
+        {a.sections.map((s) => (
+          <section key={s.h2} className="mt-8">
+            <h2 className="font-serif text-2xl font-semibold text-ink">{s.h2}</h2>
+            {s.body.split("\n\n").map((block, i) => (
+              <Block key={i} block={block} />
+            ))}
+          </section>
+        ))}
+      </div>
+
+      {a.relatedLinks && a.relatedLinks.length > 0 && (
+        <section className="mt-12" data-testid="blog-related">
+          <h2 className="font-serif text-2xl font-semibold text-ink">Related tests and guides</h2>
+          <ul className="mt-4 space-y-2 text-muted">
+            {a.relatedLinks.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="font-medium text-brand hover:underline">
+                  {l.label}
+                </Link>{" "}
+                — {l.note}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section className="mt-12">
+        <h2 className="font-serif text-2xl font-semibold text-ink">Frequently asked questions</h2>
+        <dl className="mt-6 space-y-6">
+          {a.faqs.map(({ q, a: answer }) => (
+            <div key={q} className="border-b border-hairline pb-6">
+              <dt className="font-serif text-lg font-semibold text-ink">{q}</dt>
+              <dd className="mt-2 leading-relaxed text-muted">{answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+
+      {a.sources && a.sources.length > 0 && (
+        <section className="mt-10" data-testid="blog-sources">
+          <h2 className="font-serif text-xl font-semibold text-ink">Sources</h2>
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-muted">
+            {a.sources.map((src) => (
+              <li key={src}>{src}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <div className="mt-10 rounded-xl border border-hairline bg-surface p-5" data-testid="blog-cta">
+        <p className="text-sm text-muted">
+          Want to understand your own {a.primaryKeyword.replace(/ blood test$/i, "")} result?{" "}
+          <Link href="/upload" className="text-brand hover:underline">
+            Upload your blood test report
+          </Link>{" "}
+          for a free plain-language explanation, or see{" "}
+          <Link href="/enter-results" className="text-brand hover:underline">
+            how to enter your results
+          </Link>
+          .
+        </p>
+      </div>
+
+      <MedicalDisclaimer className="mt-10 max-w-2xl" />
+    </div>
+  );
+}

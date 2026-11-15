@@ -3,13 +3,14 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { MCV_ARTICLE } from "@/content/blog/mcv";
 import { MCH_ARTICLE } from "@/content/blog/mch";
+import { TSH_ARTICLE } from "@/content/blog/tsh";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
 
-const ARTICLES = [MCV_ARTICLE, MCH_ARTICLE];
+const ARTICLES = [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE];
 
 export function generateMetadata(): Metadata {
   const base = baseUrl();

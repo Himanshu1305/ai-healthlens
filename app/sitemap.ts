@@ -50,6 +50,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   entries.push({ url: `${base}/blog/mcv-blood-test`, lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/blog/mch-blood-test`, lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/blog/tsh-blood-test`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/calculators`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   entries.push({ url: `${base}/calculators/a1c`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
   // SEO Sprint 1 — public annual-review explainer (the signed-in feature at /annual-review is noindex).
