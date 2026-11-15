@@ -407,10 +407,10 @@
       "Mean Cell Volume"
     ],
     "layTerm": "MCV blood test red cell size",
-    "inPlainWords": "This tells you the average size of your red blood cells.",
+    "inPlainWords": "This measures how big each red blood cell is on average.",
     "whatItIs": "MCV is worked out by dividing the packed red cell volume by the number of red cells. The result reflects whether iron, vitamins, or other factors are shaping how those cells form.",
     "whyTested": "Your doctor checks it to help work out the type of anaemia you may have. How large or small the cells are gives a useful clue.",
-    "purpose": "Cell size is a quiet record of how your red cells were built, since iron and vitamins shape their bulk [British Journal of Haematology, 2017]. Smaller-than-usual cells often point toward low iron, while larger ones can follow a shortage of vitamin B12 or folate. So this figure narrows down what may be driving tiredness.",
+    "purpose": "Cell size is a quiet record of how your red cells were built, since iron and vitamins shape their bulk [British Journal of Haematology, 2017]. Smaller-than-usual cells often point toward low iron, while larger ones can follow a shortage of B vitamins, particularly B12. So this figure narrows down what may be driving tiredness.",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "80–100 fL",
@@ -430,7 +430,7 @@
       "Alcohol intake"
     ],
     "indiaContext": "A thalassemia trait, an inherited blood condition, is common in some Indian communities. It is a frequent reason for a low MCV value on Indian lab reports.",
-    "titleOverride": "What Does High MCV Mean in a Blood Test?",
+    "titleOverride": "MCV Blood Test: What It Means",
     "primaryKeyword": "MCV blood test",
     "secondaryKeywords": [
       "MCV blood test",
@@ -441,40 +441,8 @@
       "MCV meaning blood test",
       "mean corpuscular volume blood test"
     ],
-    "answerLede": "An MCV blood test reports the average size of your red blood cells. Most adults fall between 80 and 100 fL. A high MCV means your red cells are larger than usual, often linked to low vitamin B12 or folate. A low MCV means they are smaller than usual, often linked to low iron. Your doctor interprets MCV alongside haemoglobin and other CBC results.",
+    "answerLede": "An MCV blood test reports the average size of your red blood cells. Most adults fall between 80 and 100 fL. A high MCV means your red cells are larger than usual, often linked to low vitamin B12 or folate. A low MCV means they are smaller than usual, often linked to low iron.",
     "openingNote": "MCV stands for Mean Corpuscular Volume. It is a standard measurement in a full blood count (CBC) that reports the average size of your red blood cells in femtolitres (fL). Red blood cells carry oxygen around your body, and their size is shaped by the nutrients available when they were made — particularly iron, vitamin B12, and folate.\n\nIn most adults, MCV falls between 80 and 100 fL. The exact reference range varies slightly between laboratories. Always compare your result to the range printed on your own lab report rather than a generic figure.\n\nA high MCV means your red blood cells are larger than average. This is called macrocytosis. It is often linked to low vitamin B12 or folate, since those nutrients are needed to make red cells the right size. It can also be linked to alcohol intake or certain medicines. Your doctor will look at your result alongside other CBC values and may arrange further tests if your MCV is outside the reference range.\n\nA low MCV means your red blood cells are smaller than average. This is called microcytosis. It is frequently linked to low iron stores, since iron is used to fill the red cell with haemoglobin. It can also be linked to thalassemia trait, an inherited condition common in some South Asian and Mediterranean communities. Your doctor interprets a low MCV alongside your ferritin and haemoglobin result.\n\nMCV is most useful when read alongside haemoglobin, MCH (Mean Corpuscular Haemoglobin), and MCHC (Mean Corpuscular Haemoglobin Concentration). Together these three CBC results give your doctor a fuller picture of your red blood cell health. If your MCV is outside the range on your report, your doctor will usually look at all three before deciding on any next step.\n\nIf your MCV result is flagged as outside the reference range on your lab report, discuss it with your doctor. A single out-of-range result does not on its own mean there is a problem — many factors affect MCV, including dehydration, pregnancy, age, and the specific analyser your lab uses. Your doctor will consider your full clinical picture before recommending any action.",
-    "groupRanges": [
-      {
-        "group": "Adult (male)",
-        "range": "80–100 fL",
-        "note": "Most UK and Indian laboratory adult reference ranges",
-        "source": {
-          "body": "CLSI",
-          "detail": "CLSI EP28-A3c Reference Intervals",
-          "year": "2010"
-        }
-      },
-      {
-        "group": "Adult (female)",
-        "range": "80–100 fL",
-        "note": "Most UK and Indian laboratory adult reference ranges",
-        "source": {
-          "body": "CLSI",
-          "detail": "CLSI EP28-A3c Reference Intervals",
-          "year": "2010"
-        }
-      },
-      {
-        "group": "Children (6–12 years)",
-        "range": "77–95 fL",
-        "note": "Paediatric range; varies by age and lab",
-        "source": {
-          "body": "CLSI",
-          "detail": "CLSI EP28-A3c Reference Intervals",
-          "year": "2010"
-        }
-      }
-    ],
     "extraFaqs": [
       {
         "q": "What does a high MCV mean in a blood test?",
@@ -690,7 +658,7 @@
       "MON"
     ],
     "layTerm": "monocyte count blood test",
-    "metaTitle": "Monocytes in Blood Test — What They Mean",
+    "metaTitle": "Monocytes Blood Test: What It Means",
     "inPlainWords": "Monocytes are large white blood cells that swallow germs and help calm inflammation.",
     "whatItIs": "This counts one class of immune cell that circulates briefly, then settles into tissues. There they engulf debris and dead cells and signal to other immune cells.",
     "whyTested": "Your doctor checks it as part of the white cell breakdown. It can point to some long-lasting infections or inflammatory conditions.",
@@ -842,9 +810,9 @@
       "Mean Platelet Vol"
     ],
     "layTerm": "MPV blood test platelet size",
-    "inPlainWords": "This tells you the average size of your platelets, the cells that help blood clot.",
+    "inPlainWords": "This measures how large each platelet is on average.",
     "whatItIs": "MPV reports the average volume of each platelet in your sample. Freshly released platelets tend to be larger, so the figure hints at how briskly your marrow is producing them.",
-    "whyTested": "Your doctor checks it along with your platelet count. Together they help show how your platelets are working and being produced.",
+    "whyTested": "Your doctor checks it along with your platelet count. Together they give a fuller picture of platelet production and turnover.",
     "purpose": "Fresh platelets leave the marrow larger, so their average bulk reflects your pace of replacement [British Journal of Haematology, 2017]. Bigger cells can mean your body is churning out new ones, often to cover a shortfall. Read beside the count, it fills in how your clotting cells are being supplied.",
     "hasIndiaRange": false,
     "rangeIndia": "",
@@ -865,7 +833,8 @@
       "Blood-thinning medicines"
     ],
     "indiaContext": "",
-    "titleOverride": "Blood Test MPV: What Your Result Means",
+    "titleOverride": "MPV Blood Test: What It Means",
+    "metaOverride": "MPV is the blood test result for average platelet size. Learn what your MPV level means, what the normal range is, and when to discuss it with your doctor.",
     "primaryKeyword": "blood test MPV",
     "secondaryKeywords": [
       "blood test MPV",

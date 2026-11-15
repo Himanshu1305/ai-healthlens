@@ -55,7 +55,7 @@ export function A1cCalculator() {
       </div>
 
       {mode === "a1c" ? (
-        <div>
+        <div className="space-y-2">
           <label htmlFor="a1c-input" className="block text-sm font-medium text-ink">
             Enter your A1C (%)
           </label>
@@ -68,11 +68,11 @@ export function A1cCalculator() {
             value={a1cInput}
             onChange={(e) => setA1cInput(e.target.value)}
             placeholder="e.g. 6.5"
-            className="mt-2 block w-full rounded-md border border-hairline bg-background px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-brand sm:w-48"
+            className="block w-full rounded-md border border-hairline bg-background px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-brand sm:w-48"
             data-testid="a1c-input"
           />
           {a1cResult && (
-            <div className="mt-4 space-y-1" data-testid="a1c-result">
+            <div className="pt-2 space-y-1" data-testid="a1c-result">
               <p className="text-sm text-muted">Estimated average glucose (eAG):</p>
               <p className="text-2xl font-semibold text-ink">
                 {a1cResult.mgdl} mg/dL &nbsp;·&nbsp; {a1cResult.mmol} mmol/L
@@ -84,11 +84,11 @@ export function A1cCalculator() {
           )}
         </div>
       ) : (
-        <div>
+        <div className="space-y-2">
           <label htmlFor="eag-input" className="block text-sm font-medium text-ink">
             Enter your eAG
           </label>
-          <div className="mt-2 flex gap-2 items-center">
+          <div className="flex gap-2 items-center">
             <input
               id="eag-input"
               type="number"
@@ -112,7 +112,7 @@ export function A1cCalculator() {
             </select>
           </div>
           {eagResult !== null && (
-            <div className="mt-4 space-y-1" data-testid="eag-result">
+            <div className="pt-2 space-y-1" data-testid="eag-result">
               <p className="text-sm text-muted">Estimated A1C:</p>
               <p className="text-2xl font-semibold text-ink">{eagResult}%</p>
               {interp && (

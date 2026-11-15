@@ -78,7 +78,13 @@ describe("phase 7 — sitemap", () => {
       9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)
       1 + // NIGHT1B Task 10: /systems index
       SYSTEM_SLUGS.length + // NIGHT1B Task 10: each /systems/[slug] hub (13)
-      5; // legal
+      5 + // legal
+      1 + // SEO overnight: /blog index
+      2 + // SEO overnight: /blog/mcv-blood-test, /blog/mch-blood-test
+      1 + // SEO overnight: /calculators index
+      1 + // SEO overnight: /calculators/a1c
+      1 + // SEO overnight: /enter-results
+      2; // SEO overnight: /te/glossary, /ml/glossary (staging only)
     expect(entries.length).toBe(expected);
   });
 

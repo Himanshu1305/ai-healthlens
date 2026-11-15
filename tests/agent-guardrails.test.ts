@@ -17,7 +17,9 @@ import { describe, it, expect } from "vitest";
 import { runAgentTurn, type AgentContext, type AgentModel } from "@/lib/ai/agent";
 import { callGeminiChat } from "@/lib/ai/providers/gemini";
 
-const HAS_KEY = !!(process.env.GEMINI_API_KEY || process.env.GEMINI_API_KEY_FALLBACK);
+// Guard: require a real key — the CI dummy ("AIza-test-…") must not trigger live calls.
+const isRealKey = (k: string | undefined) => !!k && !k.startsWith("AIza-test-");
+const HAS_KEY = isRealKey(process.env.GEMINI_API_KEY) || isRealKey(process.env.GEMINI_API_KEY_FALLBACK);
 const d = HAS_KEY ? describe : describe.skip;
 
 const realModel: AgentModel = async (system, user) => (await callGeminiChat(system, user)).text;

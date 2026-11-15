@@ -3,7 +3,9 @@ import { routeModel } from "@/lib/ai/router";
 import { callOpenAI } from "@/lib/ai/providers/openai";
 import { callGemini } from "@/lib/ai/providers/gemini";
 
-const hasGemini = !!process.env.GEMINI_API_KEY;
+// Guard: CI dummy key ("AIza-test-…") must not trigger live Gemini calls.
+const isRealKey = (k: string | undefined) => !!k && !k.startsWith("AIza-test-");
+const hasGemini = isRealKey(process.env.GEMINI_API_KEY);
 
 describe("routeModel — positive", () => {
   it("high confidence → gemini-flash", () => {
