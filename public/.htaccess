@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Redirect cPanel SSL port URLs (:2096, :2083) to canonical www
+RewriteCond %{HTTP_HOST} ^(.+):(2096|2083)$ [NC]
+RewriteRule ^(.*)$ https://www.readmyreport.com/$1 [R=301,L]
+
+# Redirect non-www to www
+RewriteCond %{HTTP_HOST} !^www\.readmyreport\.com$ [NC]
+RewriteRule ^(.*)$ https://www.readmyreport.com/$1 [R=301,L]
