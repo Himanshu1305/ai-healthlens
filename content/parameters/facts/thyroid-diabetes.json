@@ -86,8 +86,15 @@
       }
     ],
     "primaryKeyword": "TSH blood test",
-    "secondaryKeywords": ["TSH levels", "TSH test results", "normal TSH range", "high TSH", "low TSH", "thyroid stimulating hormone test"],
-    "titleOverride": "TSH Blood Test: What It Means",
+    "secondaryKeywords": [
+      "TSH levels",
+      "TSH test results",
+      "normal TSH range",
+      "high TSH",
+      "low TSH",
+      "thyroid stimulating hormone test"
+    ],
+    "titleOverride": "TSH normal range: 0.4–4.0 mIU/L | interpret thyroid stimulating hormone blood test",
     "metaOverride": "TSH blood test measures thyroid function. Normal adult range is 0.4–4.0 mIU/L. Learn what high and low TSH levels mean and when to see your doctor.",
     "answerLede": "A TSH blood test measures the signal your brain sends to your thyroid gland. A high TSH usually means the thyroid is working slowly; a low TSH usually means it is working faster than usual.",
     "extraFaqs": [
@@ -474,7 +481,8 @@
       "some medicines",
       "how well you slept"
     ],
-    "indiaContext": "Type 2 diabetes is common in India. ICMR-INDIAB data show that the same fasting sugar cut-offs used worldwide are also used in Indian clinics."
+    "indiaContext": "Type 2 diabetes is common in India. ICMR-INDIAB data show that the same fasting sugar cut-offs used worldwide are also used in Indian clinics.",
+    "titleOverride": "Fasting Glucose normal range: 70–99 mg/dL normal, ≥126 mg/dL diabetes | interpret blood sugar"
   },
   {
     "canonical": "Postprandial Glucose",
@@ -644,7 +652,8 @@
       "some medicines",
       "the lab method"
     ],
-    "indiaContext": "Some Indian populations carry unusual haemoglobin types, such as HbS trait. These can make the HbA1c test less accurate, so your doctor may use another measure instead."
+    "indiaContext": "Some Indian populations carry unusual haemoglobin types, such as HbS trait. These can make the HbA1c test less accurate, so your doctor may use another measure instead.",
+    "titleOverride": "HbA1c normal range: <5.7% normal, 5.7–6.4% prediabetes, ≥6.5% diabetes | interpret A1C"
   },
   {
     "canonical": "Fasting Insulin",
@@ -662,7 +671,12 @@
     "whatItIs": "Your pancreas releases insulin to usher sugar from the bloodstream into cells. Measured after an overnight fast, this reading reflects the steady background amount the pancreas puts out when no meal is being handled.",
     "whyTested": "This test looks at how much insulin your body makes, and helps estimate how well your cells respond.",
     "purpose": "Insulin ushers sugar from your bloodstream into cells for fuel. This resting reading shows the steady baseline your pancreas keeps flowing between meals. A high figure can hint that cells are answering the hormone less well, which affects your blood sugar over time [ADA, 2024].",
-    "relatedParameterCanonicals": ["HOMA-IR", "Fasting Glucose", "Beta Cell Function (%B)", "Insulin Sensitivity (%S)"],
+    "relatedParameterCanonicals": [
+      "HOMA-IR",
+      "Fasting Glucose",
+      "Beta Cell Function (%B)",
+      "Insulin Sensitivity (%S)"
+    ],
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "2–25 µU/mL (reference varies by laboratory; typical fasting reference)",
@@ -701,7 +715,12 @@
     "whatItIs": "This score combines your fasting sugar and fasting insulin into a single figure. When cells respond poorly, the pancreas pumps out extra insulin to hold sugar down, and that mismatch pushes the score up.",
     "whyTested": "This score estimates insulin resistance from two blood values you may already have, with no extra procedure.",
     "purpose": "When your cells answer insulin poorly, the pancreas works harder and floods the blood with extra hormone. This score pairs your resting sugar and insulin to capture that strain in one figure. It matters to you because insulin resistance shapes long-term blood sugar control [RSSDI, 2022]. The HOMA2 calculator is valid only for fasting insulin of 2.9–57.6 µU/mL and glucose of 54.1–450.5 mg/dL, and not for anyone on injected insulin.",
-    "relatedParameterCanonicals": ["Fasting Insulin", "Fasting Glucose", "Beta Cell Function (%B)", "Insulin Sensitivity (%S)"],
+    "relatedParameterCanonicals": [
+      "Fasting Insulin",
+      "Fasting Glucose",
+      "Beta Cell Function (%B)",
+      "Insulin Sensitivity (%S)"
+    ],
     "questionGroups": [
       {
         "group": "about_this_result",
@@ -1111,7 +1130,11 @@
     "panel": "diabetes",
     "unit": "%",
     "sampleType": "blood",
-    "aka": ["%B", "HOMA2-%B", "HOMA Beta Cell Function"],
+    "aka": [
+      "%B",
+      "HOMA2-%B",
+      "HOMA Beta Cell Function"
+    ],
     "layTerm": "beta-cell function estimate",
     "answerLede": "Your Beta Cell Function (%B) is worked out by the HOMA2 model, not measured. It rises and falls with the two results feeding it.",
     "inPlainWords": "This estimates how much insulin your pancreas is putting out, worked out from two other results.",
@@ -1129,9 +1152,19 @@
     "extraSources": [],
     "highMeans": "A higher figure suggests the estimate of insulin output is above the reference. A doctor reads it with the other insulin markers rather than alone.",
     "lowMeans": "A lower figure suggests the estimate of insulin output is below the reference. It is interpreted with your glucose and insulin, not on its own.",
-    "factors": ["Fasting glucose value", "Fasting insulin value", "Whether the sample was truly fasting", "Any insulin or glucose-lowering medication"],
+    "factors": [
+      "Fasting glucose value",
+      "Fasting insulin value",
+      "Whether the sample was truly fasting",
+      "Any insulin or glucose-lowering medication"
+    ],
     "indiaContext": "",
-    "relatedParameterCanonicals": ["Fasting Insulin", "HOMA-IR", "Insulin Sensitivity (%S)", "Fasting Glucose"],
+    "relatedParameterCanonicals": [
+      "Fasting Insulin",
+      "HOMA-IR",
+      "Insulin Sensitivity (%S)",
+      "Fasting Glucose"
+    ],
     "purpose": "Insulin and glucose each tell only part of the story. The HOMA2 model combines them to estimate how hard the pancreas is working [University of Oxford, 2004]. Being calculated, it shifts when either input shifts. The calculator is valid only for fasting insulin of 2.9–57.6 µU/mL and glucose of 54.1–450.5 mg/dL, and not for anyone on injected insulin."
   },
   {
@@ -1139,7 +1172,11 @@
     "panel": "diabetes",
     "unit": "%",
     "sampleType": "blood",
-    "aka": ["%S", "HOMA2-%S", "HOMA Insulin Sensitivity"],
+    "aka": [
+      "%S",
+      "HOMA2-%S",
+      "HOMA Insulin Sensitivity"
+    ],
     "layTerm": "insulin sensitivity estimate",
     "answerLede": "Your Insulin Sensitivity (%S) is worked out by the HOMA2 model, not measured. It rises and falls with the two results feeding it.",
     "inPlainWords": "This estimates how well your body responds to insulin, worked out from two other results.",
@@ -1157,9 +1194,19 @@
     "extraSources": [],
     "highMeans": "A higher figure suggests the body is responding to insulin more readily, relative to the reference. It is read with the other insulin markers.",
     "lowMeans": "A lower figure suggests the body is responding less readily to insulin. A doctor interprets it with your glucose and insulin together, not alone.",
-    "factors": ["Fasting glucose value", "Fasting insulin value", "Physical activity and body composition", "Whether the sample was truly fasting"],
+    "factors": [
+      "Fasting glucose value",
+      "Fasting insulin value",
+      "Physical activity and body composition",
+      "Whether the sample was truly fasting"
+    ],
     "indiaContext": "",
-    "relatedParameterCanonicals": ["Fasting Insulin", "HOMA-IR", "Beta Cell Function (%B)", "Fasting Glucose"],
+    "relatedParameterCanonicals": [
+      "Fasting Insulin",
+      "HOMA-IR",
+      "Beta Cell Function (%B)",
+      "Fasting Glucose"
+    ],
     "purpose": "A body's response to insulin is not something one test shows directly. The HOMA2 model estimates it by combining fasting glucose and insulin [University of Oxford, 2004]. Being calculated, it shifts when either input shifts. The calculator is valid only for fasting insulin of 2.9–57.6 µU/mL and glucose of 54.1–450.5 mg/dL, and not for anyone on injected insulin."
   }
 ]

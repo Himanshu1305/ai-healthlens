@@ -67,7 +67,8 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Vitamin D normal range: deficiency <12 ng/mL, insufficient 12–20, sufficient >20 ng/mL | interpret"
   },
   {
     "canonical": "Vitamin B12",
@@ -135,7 +136,8 @@
     },
     "relatedParameterCanonicals": [
       "Folate"
-    ]
+    ],
+    "titleOverride": "Vitamin B12 normal range: 200–900 pg/mL, deficiency <200 pg/mL | interpret B12 blood test"
   },
   {
     "canonical": "Folate",
@@ -692,7 +694,8 @@
           "year": "2009"
         }
       }
-    ]
+    ],
+    "titleOverride": "Calcium normal range: 8.5–10.5 mg/dL | interpret calcium blood test results"
   },
   {
     "canonical": "Ionised Calcium",
@@ -790,7 +793,8 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Magnesium normal range: 1.7–2.2 mg/dL | interpret magnesium blood test results"
   },
   {
     "canonical": "Phosphorus",
@@ -855,7 +859,8 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Phosphorus normal range: 2.5–4.5 mg/dL | interpret phosphorus blood test results"
   },
   {
     "canonical": "Zinc",
@@ -1069,7 +1074,8 @@
       "Water pills"
     ],
     "indiaContext": "",
-    "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling."
+    "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling.",
+    "titleOverride": "Sodium normal range: 136–145 mEq/L | interpret sodium electrolyte blood test"
   },
   {
     "canonical": "Potassium",
@@ -1129,7 +1135,8 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Potassium normal range: 3.5–5.0 mEq/L | interpret potassium electrolyte blood test"
   },
   {
     "canonical": "Chloride",
@@ -1167,7 +1174,8 @@
       "Sweating and fluid loss"
     ],
     "indiaContext": "",
-    "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together."
+    "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together.",
+    "titleOverride": "Chloride normal range: 98–107 mEq/L | interpret chloride electrolyte blood test"
   },
   {
     "canonical": "Bicarbonate",
@@ -1205,7 +1213,8 @@
     ],
     "indiaContext": "",
     "purpose": "This mineral soaks up spare acid so the acidity of your blood stays inside a narrow, safe band [KDIGO, 2012]. Your breathing tunes it as you exhale, while your kidneys hold or release it. Doctors read it to judge that acid balance and how the kidneys are coping.",
-    "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour."
+    "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour.",
+    "titleOverride": "Bicarbonate normal range: 22–29 mEq/L | interpret bicarbonate CO2 blood test"
   },
   {
     "canonical": "Anion Gap",

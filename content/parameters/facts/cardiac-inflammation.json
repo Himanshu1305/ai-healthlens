@@ -96,7 +96,8 @@
       "Smoking and lots of red meat are linked to higher levels",
       "Levels tend to rise a little with age"
     ],
-    "indiaContext": "Indian vegetarian diets can be low in B12, which comes mainly from animal foods. This may raise homocysteine. Low B12 is common in Indian surveys."
+    "indiaContext": "Indian vegetarian diets can be low in B12, which comes mainly from animal foods. This may raise homocysteine. Low B12 is common in Indian surveys.",
+    "titleOverride": "Homocysteine normal range: 5–15 µmol/L | interpret homocysteine cardiovascular risk test"
   },
   {
     "canonical": "Troponin I",
@@ -473,7 +474,8 @@
         "year": "2003"
       },
       "difference": "Both measure the same protein, C-reactive protein. Standard CRP picks up the large rises from infection or a flare-up. The high-sensitivity version (hs-CRP) detects small changes used to weigh long-term heart risk [AHA/CDC, 2003]."
-    }
+    },
+    "titleOverride": "CRP normal range: <10 mg/L | interpret C-reactive protein inflammation blood test"
   },
   {
     "canonical": "Procalcitonin",

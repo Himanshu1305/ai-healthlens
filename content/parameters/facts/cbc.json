@@ -88,7 +88,8 @@
           "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
         }
       }
-    ]
+    ],
+    "titleOverride": "Hemoglobin normal range: men 13.0–17.0 g/dL, women 12.0–15.0 g/dL | interpret blood test"
   },
   {
     "canonical": "RBC",
@@ -302,7 +303,8 @@
           "What platelet count would you want to see at the repeat test before you are reassured?"
         ]
       }
-    ]
+    ],
+    "titleOverride": "Platelet Count normal range: 150,000–400,000 /µL | interpret blood test results"
   },
   {
     "canonical": "Hematocrit (PCV)",
@@ -395,7 +397,8 @@
           "year": "2010"
         }
       }
-    ]
+    ],
+    "titleOverride": "Hematocrit (PCV) normal range: men 40–52%, women 36–48% | interpret CBC result"
   },
   {
     "canonical": "MCV",
@@ -430,7 +433,7 @@
       "Alcohol intake"
     ],
     "indiaContext": "A thalassemia trait, an inherited blood condition, is common in some Indian communities. It is a frequent reason for a low MCV value on Indian lab reports.",
-    "titleOverride": "MCV Blood Test: What It Means",
+    "titleOverride": "MCV normal range: 80–100 fL | interpret mean corpuscular volume blood test",
     "primaryKeyword": "MCV blood test",
     "secondaryKeywords": [
       "MCV blood test",
@@ -502,7 +505,8 @@
       "Liver function",
       "Hydration"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "MCH normal range: 27–33 pg | interpret mean corpuscular hemoglobin blood test"
   },
   {
     "canonical": "MCHC",
@@ -536,7 +540,8 @@
       "Thalassemia trait",
       "Ongoing blood loss"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "MCHC normal range: 32–36 g/dL | interpret mean corpuscular hemoglobin concentration"
   },
   {
     "canonical": "RDW",
@@ -610,7 +615,8 @@
       "Bone marrow suppression",
       "Viral illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Neutrophils normal range: 40–70% of WBC | interpret neutrophil count blood test"
   },
   {
     "canonical": "Lymphocytes",
@@ -645,7 +651,8 @@
       "Age",
       "Chronic illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Lymphocytes normal range: 20–40% of WBC | interpret lymphocyte count blood test"
   },
   {
     "canonical": "Monocytes",
@@ -682,7 +689,8 @@
       "Bone marrow activity",
       "Recovery from illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Monocytes normal range: 2–10% of WBC | interpret monocyte count blood test"
   },
   {
     "canonical": "Eosinophils",
@@ -717,7 +725,8 @@
       "Asthma",
       "Skin conditions"
     ],
-    "indiaContext": "Parasite infections spread through soil are still common in parts of India. They are a known reason for a raised eosinophil count."
+    "indiaContext": "Parasite infections spread through soil are still common in parts of India. They are a known reason for a raised eosinophil count.",
+    "titleOverride": "Eosinophils normal range: 1–6% of WBC | interpret eosinophil count blood test"
   },
   {
     "canonical": "Basophils",
@@ -752,7 +761,8 @@
       "Medicines",
       "Infection"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Basophils normal range: 0–1% of WBC | interpret basophil count blood test"
   },
   {
     "canonical": "ESR",
@@ -798,7 +808,8 @@
       "Long-lasting infection or inflammation"
     ],
     "indiaContext": "ESR is widely used in India as a low-cost test. It helps track conditions such as tuberculosis, which is a heavy health burden here.",
-    "cannotTellYou": "ESR is non-specific: it rises with infections, autoimmune conditions, anaemia, some cancers, and in pregnancy, so a raised ESR on its own does not point to any single cause [CLSI, 2011]. The reference range also depends on whether the Westergren or Wintrobe method was used."
+    "cannotTellYou": "ESR is non-specific: it rises with infections, autoimmune conditions, anaemia, some cancers, and in pregnancy, so a raised ESR on its own does not point to any single cause [CLSI, 2011]. The reference range also depends on whether the Westergren or Wintrobe method was used.",
+    "titleOverride": "ESR normal range: men 0–15 mm/hr, women 0–20 mm/hr | interpret erythrocyte sedimentation rate"
   },
   {
     "canonical": "MPV",

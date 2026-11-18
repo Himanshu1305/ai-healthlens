@@ -52,7 +52,8 @@
         "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/atp3xsum.pdf"
       },
       "difference": "LDL is one harmful cholesterol fraction. Non-HDL adds up every harmful fraction by subtracting the protective HDL from your total. Non-HDL can flag risk that LDL alone misses, especially when triglycerides run high [NCEP ATP III, 2002]."
-    }
+    },
+    "titleOverride": "LDL Cholesterol normal range: <100 mg/dL optimal | interpret bad cholesterol blood test"
   },
   {
     "canonical": "HDL Cholesterol",
@@ -97,7 +98,8 @@
     ],
     "indiaContext": "Studies find Indians often have lower HDL on average than European groups. This may add to heart risk on its own, apart from LDL.",
     "purpose": "These particles gather up spare cholesterol from around the body and return it to be broken down. That recycling work keeps vessels a little cleaner, which is why more of it tends to sit alongside a steadier heart picture [AHA/ACC, 2018].",
-    "analogy": "HDL is the clean-up crew that picks up loose cholesterol and carries it back to the liver."
+    "analogy": "HDL is the clean-up crew that picks up loose cholesterol and carries it back to the liver.",
+    "titleOverride": "HDL Cholesterol normal range: men >40 mg/dL, women >50 mg/dL | interpret good cholesterol"
   },
   {
     "canonical": "Triglycerides",
@@ -142,7 +144,8 @@
     ],
     "indiaContext": "High-carbohydrate meals are common in some Indian diets and can raise triglycerides. High triglycerides often appear together with low HDL in South Asians.",
     "purpose": "When you eat more than you burn, spare calories get parked as these fats and kept in reserve for later fuel. Steadily high readings often travel with insulin trouble and extra weight, and that cluster is what nudges up heart risk [AHA/ACC, 2018].",
-    "analogy": "Triglycerides are the fuel tank your body fills when calories are spare and taps into once the next meal is far off."
+    "analogy": "Triglycerides are the fuel tank your body fills when calories are spare and taps into once the next meal is far off.",
+    "titleOverride": "Triglycerides normal range: <150 mg/dL normal, 150–199 borderline | interpret blood test"
   },
   {
     "canonical": "Total Cholesterol",
@@ -184,7 +187,8 @@
       "Age and sex"
     ],
     "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern.",
-    "purpose": "This single figure lumps the helpful and the harmful carriers into one running tally. It can mislead, because a high reading might simply reflect plenty of protective HDL [NCEP ATP III, 2002]. The split behind the sum matters more than the sum itself."
+    "purpose": "This single figure lumps the helpful and the harmful carriers into one running tally. It can mislead, because a high reading might simply reflect plenty of protective HDL [NCEP ATP III, 2002]. The split behind the sum matters more than the sum itself.",
+    "titleOverride": "Total Cholesterol normal range: <200 mg/dL optimal, 200–239 borderline, ≥240 high | interpret"
   },
   {
     "canonical": "Non-HDL Cholesterol",
@@ -236,7 +240,8 @@
         "url": "https://www.nhlbi.nih.gov/files/docs/guidelines/atp3xsum.pdf"
       },
       "difference": "Non-HDL cholesterol totals all the harmful fractions at once. LDL is just the single largest one. When triglycerides are high, non-HDL often reflects your risk better than LDL on its own [NCEP ATP III, 2002]."
-    }
+    },
+    "titleOverride": "Non-HDL Cholesterol normal range: <130 mg/dL | interpret non-HDL cholesterol blood test"
   },
   {
     "canonical": "VLDL Cholesterol",
@@ -273,7 +278,8 @@
       "Family history"
     ],
     "indiaContext": "",
-    "purpose": "Made in the liver, these particles ship fat out to your tissues for fuel, then shrink into the harmful LDL type as they unload. Because they trail behind your blood-fat levels, a raised reading usually points to a broader metabolic strain worth a closer look [NCEP ATP III, 2002]."
+    "purpose": "Made in the liver, these particles ship fat out to your tissues for fuel, then shrink into the harmful LDL type as they unload. Because they trail behind your blood-fat levels, a raised reading usually points to a broader metabolic strain worth a closer look [NCEP ATP III, 2002].",
+    "titleOverride": "VLDL Cholesterol normal range: 2–30 mg/dL | interpret very low density lipoprotein test"
   },
   {
     "canonical": "TC/HDL Ratio",
@@ -696,7 +702,8 @@
       "Serum Iron",
       "TIBC",
       "Transferrin Saturation"
-    ]
+    ],
+    "titleOverride": "Ferritin normal range: men 24–336 ng/mL, women 11–307 ng/mL | interpret iron stores test"
   },
   {
     "canonical": "TIBC",
@@ -754,7 +761,8 @@
       "Serum Iron",
       "Transferrin Saturation"
     ],
-    "cannotTellYou": "This is read as part of the iron-studies pattern, not alone — a single value is interpreted alongside serum iron, transferrin saturation and ferritin [BSH, 2013]."
+    "cannotTellYou": "This is read as part of the iron-studies pattern, not alone — a single value is interpreted alongside serum iron, transferrin saturation and ferritin [BSH, 2013].",
+    "titleOverride": "TIBC normal range: 240–450 µg/dL | interpret total iron binding capacity blood test"
   },
   {
     "canonical": "UIBC",
