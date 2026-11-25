@@ -141,6 +141,23 @@ export default function A1cCalculatorPage() {
         </dl>
       </section>
 
+      <div className="mt-10 rounded-lg border border-hairline bg-surface p-6">
+        <h2 className="font-serif text-xl font-semibold text-ink">
+          Have a full blood test report?
+        </h2>
+        <p className="mt-2 leading-relaxed text-muted">
+          Upload your lab report and get a plain-language explanation of every value — not just
+          A1C, but your full CBC, kidney function, liver panel, lipids, and more. No sign-up
+          required.
+        </p>
+        <Link
+          href="/upload"
+          className="mt-4 inline-flex items-center justify-center rounded-md bg-primary px-5 py-2.5 text-sm font-medium text-primary-foreground hover:opacity-90"
+        >
+          Upload your report — it&apos;s free
+        </Link>
+      </div>
+
       <div className="mt-10">
         <p className="text-sm text-muted">
           Source: Nathan DM et al.{" "}

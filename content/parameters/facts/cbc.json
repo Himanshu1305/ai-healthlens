@@ -468,7 +468,33 @@
       "Alcohol intake"
     ],
     "indiaContext": "A thalassemia trait, an inherited blood condition, is common in some Indian communities. It is a frequent reason for a low MCV value on Indian lab reports.",
-    "titleOverride": "MCV normal range: 80–100 fL | interpret mean corpuscular volume blood test",
+    "titleOverride": "What Does High MCV Mean in a Blood Test?",
+    "deepContent": [
+      {
+        "heading": "What is MCV?",
+        "body": "MCV stands for Mean Corpuscular Volume. It is part of a standard full blood count and measures the average size of your red blood cells in femtolitres (fL). Red blood cells carry oxygen from your lungs to every tissue in your body. Their size matters because it reflects how well they were built, which in turn depends on nutrients like iron, vitamin B12, and folate."
+      },
+      {
+        "heading": "What is the normal MCV range?",
+        "body": "In most adults, a normal MCV is between 80 and 100 fL. The exact reference range varies between laboratories, so always compare your result to the range printed on your own lab report rather than a generic figure. A result within that range is considered typical for most healthy adults."
+      },
+      {
+        "heading": "What does a high MCV mean?",
+        "body": "A high MCV (above 100 fL) means your red blood cells are larger than average, a condition called macrocytosis. The most common causes are low vitamin B12 and low folate. High alcohol intake and certain medicines — including some used for epilepsy or cancer — can also raise MCV. Your doctor will interpret a high MCV alongside your other blood results and symptoms before deciding whether further testing is needed."
+      },
+      {
+        "heading": "What causes a high MCV?",
+        "body": "The most frequent causes of a high MCV are vitamin B12 deficiency, folate deficiency, and regular heavy alcohol use. Other causes include hypothyroidism, liver disease, and some medications. In B12 or folate deficiency, red blood cells grow too large because they cannot divide properly during production."
+      },
+      {
+        "heading": "What does a low MCV mean?",
+        "body": "A low MCV (below 80 fL) means your red blood cells are smaller than average, a condition called microcytosis. The most common cause is iron deficiency anaemia, which is widespread globally and very common in India. Another frequent cause in India is thalassemia trait, an inherited blood condition that reduces how much haemoglobin each cell can carry. Your doctor will check your ferritin and haemoglobin result alongside MCV to understand the cause."
+      },
+      {
+        "heading": "When should I see a doctor?",
+        "body": "If your MCV is outside the reference range on your report, it is worth discussing with your doctor, especially if you are also experiencing tiredness, breathlessness, or dizziness. A single abnormal MCV does not on its own mean there is a serious problem — it is one piece of information your doctor uses alongside your symptoms and other test results. If you are pregnant or planning a pregnancy, low MCV alongside low ferritin is particularly worth checking promptly."
+      }
+    ],
     "primaryKeyword": "MCV blood test",
     "secondaryKeywords": [
       "MCV blood test",
@@ -948,7 +974,29 @@
       "Blood-thinning medicines"
     ],
     "indiaContext": "",
-    "titleOverride": "MPV Blood Test: What It Means",
+    "titleOverride": "MPV Blood Test: What Your Blood Test MPV Result Means",
+    "deepContent": [
+      {
+        "heading": "What is MPV?",
+        "body": "MPV stands for Mean Platelet Volume. It is part of a standard full blood count and measures the average size of your platelets in femtolitres (fL). Platelets are small blood cells that help form clots to stop bleeding when you injure a blood vessel. Platelet size changes as your bone marrow produces new ones — newly made platelets tend to be larger than older ones — so MPV reflects how actively your body is making platelets."
+      },
+      {
+        "heading": "What is the normal MPV range?",
+        "body": "In most adults, a normal MPV falls between 7.5 and 12.5 fL. The reference range varies slightly between laboratories, so always check the range printed on your own lab report rather than using a general figure. A result within that range is considered typical for most healthy adults."
+      },
+      {
+        "heading": "What does a high MPV mean in a blood test?",
+        "body": "A high MPV means your platelets are larger than average. Larger platelets are often newly produced, which can suggest your bone marrow is working harder to replace platelets being lost or destroyed. A high MPV blood test result can be associated with conditions such as immune thrombocytopenia, vitamin D deficiency, thyroid disorders, or cardiovascular disease. It is usually interpreted alongside your platelet count rather than in isolation."
+      },
+      {
+        "heading": "What does a low MPV mean in a blood test?",
+        "body": "A low MPV means your platelets are smaller than average. This can be seen in conditions where platelet production in the bone marrow is reduced, such as aplastic anaemia or certain inflammatory conditions like lupus. As with a high MPV, a low result carries more meaning when your doctor considers it together with the rest of your blood count results and your symptoms."
+      },
+      {
+        "heading": "When should I discuss my MPV with a doctor?",
+        "body": "An abnormal MPV on its own rarely points to a single clear cause, so your doctor will look at it in context — alongside your platelet count, full blood count, symptoms, and medical history. If your MPV is outside the reference range on your report and you are also experiencing unexplained bruising, bleeding, or fatigue, it is worth raising with your doctor at your next visit."
+      }
+    ],
     "metaOverride": "MPV is the blood test result for average platelet size. Learn what your MPV level means, what the normal range is, and when to discuss it with your doctor.",
     "primaryKeyword": "blood test MPV",
     "secondaryKeywords": [

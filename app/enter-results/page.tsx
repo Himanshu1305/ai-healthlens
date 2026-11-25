@@ -89,7 +89,7 @@ export default function EnterResultsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-        Enter your blood test results online — free
+        Enter Your Blood Test Results Free Online
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-muted" data-testid="enter-results-lede">
         Upload your lab report or type your values and get a clear, plain-language explanation
