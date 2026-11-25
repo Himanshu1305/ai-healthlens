@@ -267,6 +267,14 @@ export interface ParameterFact {
   timeContextSource?: CitationRef;
   familyContext?: string;
   familyContextSource?: CitationRef;
+  /**
+   * SEO Sprint Task 6 — multi-section deep content targeting high-volume query
+   * clusters (e.g. the 86-query A1C cluster at positions 25–79). Each section
+   * renders as an H2 + paragraph between the timeContext and FAQ blocks.
+   * Authored only where a large, coherent query cluster exists and the existing
+   * fields don't cover the intent.
+   */
+  deepContent?: Array<{ heading: string; body: string }>;
 }
 
 export interface Faq {
@@ -399,6 +407,9 @@ export interface ParameterPageContent {
   timeContextSource?: CitationRef;
   familyContext?: string;
   familyContextSource?: CitationRef;
+  /** SEO Sprint Task 6 — deep content sections (H2 + paragraph) targeting high-volume
+   * query clusters, rendered between timeContext and the FAQ block. */
+  deepContent?: Array<{ heading: string; body: string }>;
 }
 
 /**

@@ -731,6 +731,32 @@
       "Fructosamine",
       "C-Peptide",
       "Postprandial Glucose"
+    ],
+    "deepContent": [
+      {
+        "heading": "What HbA1c actually measures",
+        "body": "HbA1c — also called glycated haemoglobin or A1C — reflects the average amount of glucose that has been attached to red blood cells over the past two to three months. When blood sugar runs high, glucose binds to haemoglobin and stays there for the life of the red blood cell (around 90–120 days). The result is expressed as a percentage of total haemoglobin, so a reading of 6.0% means that 6% of your haemoglobin molecules carry a sugar tag. Because red cells are continually renewed, the test captures an average rather than a single snapshot — making it far less affected by what you ate the morning of the draw than a fasting glucose test."
+      },
+      {
+        "heading": "HbA1c ranges: what the numbers mean",
+        "body": "Internationally recognised cut-offs divide HbA1c readings into three clinical categories. Below 5.7% (39 mmol/mol) is considered normal and carries a low risk of developing diabetes. The range 5.7–6.4% (39–47 mmol/mol) is classified as prediabetes: blood sugar is higher than ideal but not high enough for a diabetes diagnosis. At or above 6.5% (48 mmol/mol) on two separate tests, or once alongside symptoms, meets the threshold for a type 2 diabetes diagnosis. People already diagnosed with diabetes typically aim for a personalised target — commonly below 7.0% (53 mmol/mol) — agreed with their doctor based on age, other health conditions, and risk of low blood sugar."
+      },
+      {
+        "heading": "Understanding the prediabetes range (5.7–6.4%)",
+        "body": "A result in the 5.7–6.4% range (39–47 mmol/mol) means your cells are becoming less responsive to insulin and your pancreas is working harder to keep blood sugar controlled. This stage carries no symptoms, which is why routine testing matters. The encouraging news is that prediabetes is reversible: studies such as the US Diabetes Prevention Program showed that modest lifestyle changes — losing 5–7% of body weight and walking briskly for 150 minutes a week — cut the progression to type 2 diabetes by more than half. If your result sits in this range, your doctor may suggest repeat testing in 6–12 months alongside advice on diet and physical activity."
+      },
+      {
+        "heading": "Diabetes diagnosis at HbA1c ≥6.5%",
+        "body": "An HbA1c at or above 6.5% (48 mmol/mol) is one of the standard criteria for diagnosing type 2 diabetes, used alongside fasting glucose and oral glucose tolerance tests. Because lab results can vary slightly between samples, guidelines generally require a second confirmatory test on a different day unless symptoms of high blood sugar are present. For people already diagnosed, an ongoing HbA1c above 7.0% (53 mmol/mol) is associated with an increased risk of complications including damage to the eyes, kidneys, and nerves, which is why regular monitoring and treatment adjustment are central to diabetes management."
+      },
+      {
+        "heading": "Converting HbA1c to estimated average glucose (eAG)",
+        "body": "Because HbA1c percentages can be hard to relate to everyday blood sugar readings, a conversion formula translates the result into estimated average glucose (eAG) in units familiar from home monitors. The widely used formula is: eAG (mg/dL) = (28.7 × HbA1c%) − 46.7. So an HbA1c of 6.0% corresponds to roughly 126 mg/dL (7.0 mmol/L), and 7.0% corresponds to roughly 154 mg/dL (8.6 mmol/L). This conversion is an approximation — individual responses vary — but it helps patients and clinicians discuss real-world control in glucose terms rather than percentages."
+      },
+      {
+        "heading": "Factors that can affect HbA1c accuracy",
+        "body": "Several conditions can make the HbA1c result higher or lower than the true average glucose. Anaemia or iron deficiency can produce a falsely elevated result because fewer red cells dilute the glycated fraction. Conversely, conditions that shorten red cell lifespan — haemolytic anaemia, certain haemoglobin variants such as sickle cell trait (HbS), or recent blood transfusions — lower the result because cells are replaced before accumulating as much glucose tag. Kidney disease, pregnancy, and some medicines can also shift readings. Some Indian populations carry HbS or other haemoglobin variants at higher rates; in those cases, doctors may prefer fructosamine or continuous glucose monitoring for a more reliable picture."
+      }
     ]
   },
   {
