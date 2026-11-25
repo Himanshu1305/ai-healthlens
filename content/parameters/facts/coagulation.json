@@ -152,6 +152,13 @@
       "Older age"
     ],
     "indiaContext": "",
-    "cannotTellYou": "A raised D-dimer cannot tell you what is causing it — surgery, infection, pregnancy and normal ageing all raise it, so on its own a high value needs further investigation rather than a conclusion."
+    "cannotTellYou": "A raised D-dimer cannot tell you what is causing it — surgery, infection, pregnancy and normal ageing all raise it, so on its own a high value needs further investigation rather than a conclusion.",
+    "relatedParameterCanonicals": [
+      "PT (Prothrombin Time)",
+      "aPTT",
+      "INR",
+      "Platelet Count",
+      "Fibrinogen"
+    ]
   }
 ]

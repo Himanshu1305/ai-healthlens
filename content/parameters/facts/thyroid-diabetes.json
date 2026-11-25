@@ -114,6 +114,13 @@
         "q": "Can TSH levels change without thyroid disease?",
         "a": "Yes. TSH varies with the time of day, pregnancy, some medicines, and recent illness. A single result is usually interpreted alongside symptoms and sometimes a repeat test."
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Free T4 (FT4)",
+      "Free T3 (FT3)",
+      "Total T4",
+      "Anti-TPO Antibody",
+      "Anti-Thyroglobulin Antibody"
     ]
   },
   {
@@ -162,7 +169,13 @@
         "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Total T3 counts all the T3 in your blood, including the part bound to carrier proteins. Free T3 counts only the small unbound part your body can actually use. The free measure is less swayed by protein changes [ATA, 2014]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Free T3 (FT3)",
+      "Total T4",
+      "TSH",
+      "Free T4 (FT4)"
+    ]
   },
   {
     "canonical": "Total T4",
@@ -216,7 +229,14 @@
         "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Total T4 measures all the T4 in your blood, bound and unbound together. Free T4 measures only the unbound part that reaches your tissues. The free reading is the one less affected by protein changes [ATA, 2014]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Free T4 (FT4)",
+      "TSH",
+      "Total T3",
+      "Free T3 (FT3)",
+      "Anti-TPO Antibody"
+    ]
   },
   {
     "canonical": "Free T3 (FT3)",
@@ -264,7 +284,14 @@
         "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Free T3 measures only the active, unbound hormone. Total T3 adds in the portion stuck to carrier proteins. Pregnancy or other protein shifts can raise the total while the free part stays steady [ATA, 2014]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Free T4 (FT4)",
+      "TSH",
+      "Total T3",
+      "Total T4",
+      "Reverse T3"
+    ]
   },
   {
     "canonical": "Free T4 (FT4)",
@@ -318,7 +345,14 @@
         "url": "https://www.thyroid.org/professionals/ata-professional-guidelines/"
       },
       "difference": "Free T4 is the unbound hormone your body can use. Total T4 also counts the part carried by proteins. When carrier proteins rise, the total can look high while free T4 stays normal [ATA, 2014]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "TSH",
+      "Free T3 (FT3)",
+      "Total T4",
+      "Anti-TPO Antibody",
+      "Reverse T3"
+    ]
   },
   {
     "canonical": "Anti-TPO Antibody",
@@ -361,7 +395,13 @@
       "smoking",
       "age"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Anti-Thyroglobulin Antibody",
+      "TSH",
+      "Free T4 (FT4)",
+      "Free T3 (FT3)"
+    ]
   },
   {
     "canonical": "Anti-Thyroglobulin Antibody",
@@ -398,7 +438,13 @@
       "sex",
       "age"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Anti-TPO Antibody",
+      "TSH",
+      "Free T4 (FT4)",
+      "Thyroglobulin"
+    ]
   },
   {
     "canonical": "Reverse T3",
@@ -436,7 +482,13 @@
       "physical stress",
       "liver function"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Free T3 (FT3)",
+      "Free T4 (FT4)",
+      "TSH",
+      "Total T3"
+    ]
   },
   {
     "canonical": "Fasting Glucose",
@@ -482,7 +534,14 @@
       "how well you slept"
     ],
     "indiaContext": "Type 2 diabetes is common in India. ICMR-INDIAB data show that the same fasting sugar cut-offs used worldwide are also used in Indian clinics.",
-    "titleOverride": "Fasting Glucose normal range: 70–99 mg/dL normal, ≥126 mg/dL diabetes | interpret blood sugar"
+    "titleOverride": "Fasting Glucose normal range: 70–99 mg/dL normal, ≥126 mg/dL diabetes | interpret blood sugar",
+    "relatedParameterCanonicals": [
+      "HbA1c",
+      "Postprandial Glucose",
+      "Fasting Insulin",
+      "HOMA-IR",
+      "Estimated Average Glucose"
+    ]
   },
   {
     "canonical": "Postprandial Glucose",
@@ -526,7 +585,14 @@
       "some medicines",
       "how fast your stomach empties"
     ],
-    "indiaContext": "Many South Asian meals are high in carbohydrates. RSSDI notes that these meals can push after-meal sugar higher, so this is a useful thing to watch."
+    "indiaContext": "Many South Asian meals are high in carbohydrates. RSSDI notes that these meals can push after-meal sugar higher, so this is a useful thing to watch.",
+    "relatedParameterCanonicals": [
+      "Fasting Glucose",
+      "HbA1c",
+      "OGTT",
+      "Glucose Challenge Test",
+      "Estimated Average Glucose"
+    ]
   },
   {
     "canonical": "Random Glucose",
@@ -562,7 +628,12 @@
       "stress",
       "some medicines"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Fasting Glucose",
+      "HbA1c",
+      "Postprandial Glucose"
+    ]
   },
   {
     "canonical": "HbA1c",
@@ -653,7 +724,14 @@
       "the lab method"
     ],
     "indiaContext": "Some Indian populations carry unusual haemoglobin types, such as HbS trait. These can make the HbA1c test less accurate, so your doctor may use another measure instead.",
-    "titleOverride": "HbA1c normal range: <5.7% normal, 5.7–6.4% prediabetes, ≥6.5% diabetes | interpret A1C"
+    "titleOverride": "HbA1c normal range: <5.7% normal, 5.7–6.4% prediabetes, ≥6.5% diabetes | interpret A1C",
+    "relatedParameterCanonicals": [
+      "Estimated Average Glucose",
+      "Fasting Glucose",
+      "Fructosamine",
+      "C-Peptide",
+      "Postprandial Glucose"
+    ]
   },
   {
     "canonical": "Fasting Insulin",
@@ -845,7 +923,13 @@
       "some medicines",
       "the sample timing"
     ],
-    "indiaContext": "Indian diabetes guidance from the RSSDI uses C-peptide to help tell apart the types of diabetes when the right treatment is unclear [RSSDI]."
+    "indiaContext": "Indian diabetes guidance from the RSSDI uses C-peptide to help tell apart the types of diabetes when the right treatment is unclear [RSSDI].",
+    "relatedParameterCanonicals": [
+      "Fasting Insulin",
+      "Fasting Glucose",
+      "HbA1c",
+      "HOMA-IR"
+    ]
   },
   {
     "canonical": "OGTT",
@@ -916,7 +1000,14 @@
       "how long you fasted",
       "your recent diet"
     ],
-    "indiaContext": "In India, the DIPSI approach supports a single non-fasting 75g glucose test in pregnancy, because fasting before the test is often hard to arrange [DIPSI]."
+    "indiaContext": "In India, the DIPSI approach supports a single non-fasting 75g glucose test in pregnancy, because fasting before the test is often hard to arrange [DIPSI].",
+    "relatedParameterCanonicals": [
+      "Fasting Glucose",
+      "Postprandial Glucose",
+      "HbA1c",
+      "Glucose Challenge Test",
+      "C-Peptide"
+    ]
   },
   {
     "canonical": "Estimated Average Glucose",
@@ -981,7 +1072,12 @@
       "the HbA1c method",
       "lab calibration"
     ],
-    "indiaContext": "Indian diabetes care, in line with RSSDI guidance, often shows eAG next to HbA1c [RSSDI]. That makes your average sugar easier to picture day to day."
+    "indiaContext": "Indian diabetes care, in line with RSSDI guidance, often shows eAG next to HbA1c [RSSDI]. That makes your average sugar easier to picture day to day.",
+    "relatedParameterCanonicals": [
+      "HbA1c",
+      "Fasting Glucose",
+      "Fructosamine"
+    ]
   },
   {
     "canonical": "Fructosamine",
@@ -1052,7 +1148,12 @@
       "kidney or liver problems",
       "red blood cell breakdown"
     ],
-    "indiaContext": "The RSSDI notes that fructosamine can help when HbA1c is unreliable, such as with the haemoglobin variants seen in parts of India [RSSDI]."
+    "indiaContext": "The RSSDI notes that fructosamine can help when HbA1c is unreliable, such as with the haemoglobin variants seen in parts of India [RSSDI].",
+    "relatedParameterCanonicals": [
+      "HbA1c",
+      "Fasting Glucose",
+      "Estimated Average Glucose"
+    ]
   },
   {
     "canonical": "Glucose Challenge Test",
@@ -1123,7 +1224,13 @@
       "any sudden illness",
       "some medicines"
     ],
-    "indiaContext": "In India, FOGSI and the DIPSI approach describe the glucose challenge as an early, convenient pregnancy screen that needs no fasting [DIPSI]."
+    "indiaContext": "In India, FOGSI and the DIPSI approach describe the glucose challenge as an early, convenient pregnancy screen that needs no fasting [DIPSI].",
+    "relatedParameterCanonicals": [
+      "OGTT",
+      "Fasting Glucose",
+      "Postprandial Glucose",
+      "HbA1c"
+    ]
   },
   {
     "canonical": "Beta Cell Function (%B)",

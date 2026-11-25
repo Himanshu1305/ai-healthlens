@@ -52,7 +52,14 @@
         "year": "2003"
       },
       "difference": "hs-CRP and standard CRP measure the same protein. The high-sensitivity test reads very low levels, which helps gauge long-term heart risk. Standard CRP is used for the bigger rises seen with infection [AHA/CDC, 2003]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "CRP",
+      "ESR",
+      "Homocysteine",
+      "Lipoprotein(a)",
+      "LDL Cholesterol"
+    ]
   },
   {
     "canonical": "Homocysteine",
@@ -97,7 +104,13 @@
       "Levels tend to rise a little with age"
     ],
     "indiaContext": "Indian vegetarian diets can be low in B12, which comes mainly from animal foods. This may raise homocysteine. Low B12 is common in Indian surveys.",
-    "titleOverride": "Homocysteine normal range: 5–15 µmol/L | interpret homocysteine cardiovascular risk test"
+    "titleOverride": "Homocysteine normal range: 5–15 µmol/L | interpret homocysteine cardiovascular risk test",
+    "relatedParameterCanonicals": [
+      "hs-CRP",
+      "Vitamin B12",
+      "Folate",
+      "LDL Cholesterol"
+    ]
   },
   {
     "canonical": "Troponin I",
@@ -140,7 +153,14 @@
       "Serious illness such as sepsis can raise it apart from the heart",
       "Each lab machine has its own cut-off, so results do not match across machines"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "High-Sensitivity Troponin T",
+      "CK-MB",
+      "NT-proBNP",
+      "BNP",
+      "LDH"
+    ]
   },
   {
     "canonical": "CPK (CK Total)",
@@ -178,7 +198,14 @@
       "Some long-term medicines can raise CK",
       "Sex and muscle mass shift the normal range"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "CK-MB",
+      "Troponin I",
+      "High-Sensitivity Troponin T",
+      "LDH",
+      "AST (SGOT)"
+    ]
   },
   {
     "canonical": "CK-MB",
@@ -215,7 +242,14 @@
       "Repeat tests over time tell more than a single result",
       "Troponin tests have largely taken its place in current practice"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "CPK (CK Total)",
+      "Troponin I",
+      "High-Sensitivity Troponin T",
+      "LDH",
+      "NT-proBNP"
+    ]
   },
   {
     "canonical": "LDH",
@@ -253,7 +287,14 @@
       "Some cancers and blood disorders go with a markedly high LDH"
     ],
     "indiaContext": "",
-    "cannotTellYou": "A raised LDH tells you cells somewhere are being damaged — it cannot tell you which cells, where, or why without further investigation [StatPearls, 2023]. It rises with many ordinary causes (viral infection, haemolysis, muscle injury or strenuous exercise, liver disease, heavy alcohol intake) and is also watched in some cancers; a single reading is not interpretable on its own."
+    "cannotTellYou": "A raised LDH tells you cells somewhere are being damaged — it cannot tell you which cells, where, or why without further investigation [StatPearls, 2023]. It rises with many ordinary causes (viral infection, haemolysis, muscle injury or strenuous exercise, liver disease, heavy alcohol intake) and is also watched in some cancers; a single reading is not interpretable on its own.",
+    "relatedParameterCanonicals": [
+      "AST (SGOT)",
+      "CPK (CK Total)",
+      "CK-MB",
+      "Troponin I",
+      "Total Bilirubin"
+    ]
   },
   {
     "canonical": "NT-proBNP",
@@ -296,7 +337,14 @@
       "An irregular heartbeat can raise it apart from pumping strength",
       "Read the value alongside the exam and any scans"
     ],
-    "indiaContext": "India has a high load of rheumatic heart disease and blood-pressure-related heart strain, often in younger adults. Indian hospitals now use NT-proBNP more in this group."
+    "indiaContext": "India has a high load of rheumatic heart disease and blood-pressure-related heart strain, often in younger adults. Indian hospitals now use NT-proBNP more in this group.",
+    "relatedParameterCanonicals": [
+      "BNP",
+      "Troponin I",
+      "High-Sensitivity Troponin T",
+      "CK-MB",
+      "eGFR"
+    ]
   },
   {
     "canonical": "BNP",
@@ -339,7 +387,14 @@
       "An irregular heartbeat or lung pressure can raise BNP apart from the main pump",
       "BNP and NT-proBNP are not the same test; each has its own cut-offs"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "NT-proBNP",
+      "Troponin I",
+      "High-Sensitivity Troponin T",
+      "eGFR",
+      "Creatinine"
+    ]
   },
   {
     "canonical": "Myoglobin",
@@ -376,7 +431,14 @@
       "Its use has faded as sensitive troponin tests have spread",
       "Very high myoglobin can be hard on the kidneys"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "CPK (CK Total)",
+      "CK-MB",
+      "Troponin I",
+      "High-Sensitivity Troponin T",
+      "LDH"
+    ]
   },
   {
     "canonical": "High-Sensitivity Troponin T",
@@ -420,7 +482,14 @@
       "Long-standing heart conditions can keep hs-TnT mildly raised",
       "Each machine has its own cut-off, so results do not match across machines"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Troponin I",
+      "NT-proBNP",
+      "BNP",
+      "CK-MB",
+      "LDH"
+    ]
   },
   {
     "canonical": "CRP",
@@ -475,7 +544,14 @@
       },
       "difference": "Both measure the same protein, C-reactive protein. Standard CRP picks up the large rises from infection or a flare-up. The high-sensitivity version (hs-CRP) detects small changes used to weigh long-term heart risk [AHA/CDC, 2003]."
     },
-    "titleOverride": "CRP normal range: <10 mg/L | interpret C-reactive protein inflammation blood test"
+    "titleOverride": "CRP normal range: <10 mg/L | interpret C-reactive protein inflammation blood test",
+    "relatedParameterCanonicals": [
+      "hs-CRP",
+      "ESR",
+      "Procalcitonin",
+      "WBC",
+      "Neutrophils"
+    ]
   },
   {
     "canonical": "Procalcitonin",
@@ -516,7 +592,14 @@
       "A rare thyroid cancer can keep procalcitonin high",
       "Repeat tests over time tell more than a single value"
     ],
-    "indiaContext": "Indian intensive care units use procalcitonin more and more to guide antibiotics and watch for sepsis. This matters where drug-resistant germs are common."
+    "indiaContext": "Indian intensive care units use procalcitonin more and more to guide antibiotics and watch for sepsis. This matters where drug-resistant germs are common.",
+    "relatedParameterCanonicals": [
+      "CRP",
+      "ESR",
+      "WBC",
+      "Absolute Neutrophil Count",
+      "Neutrophils"
+    ]
   },
   {
     "canonical": "Rheumatoid Factor",
@@ -553,7 +636,13 @@
       "Higher RF levels are more likely to matter than low-positive ones",
       "Other autoimmune conditions, such as Sjögren syndrome, can also make RF positive"
     ],
-    "indiaContext": "India has a notable load of rheumatoid arthritis and other autoimmune conditions. RF testing is widely available and used in primary care across the country."
+    "indiaContext": "India has a notable load of rheumatoid arthritis and other autoimmune conditions. RF testing is widely available and used in primary care across the country.",
+    "relatedParameterCanonicals": [
+      "ANA",
+      "CRP",
+      "ESR",
+      "Anti-TPO Antibody"
+    ]
   },
   {
     "canonical": "ANA",
@@ -598,6 +687,12 @@
       "The lab method strongly shifts how sensitive and specific the result is",
       "A positive ANA must be read within the clinical picture; it does not stand alone"
     ],
-    "indiaContext": "Lupus and other connective tissue diseases are being recognised more in Indian populations. ANA testing is now available at most larger Indian labs."
+    "indiaContext": "Lupus and other connective tissue diseases are being recognised more in Indian populations. ANA testing is now available at most larger Indian labs.",
+    "relatedParameterCanonicals": [
+      "Rheumatoid Factor",
+      "CRP",
+      "ESR",
+      "Anti-dsDNA"
+    ]
   }
 ]

@@ -89,7 +89,14 @@
         }
       }
     ],
-    "titleOverride": "Hemoglobin normal range: men 13.0–17.0 g/dL, women 12.0–15.0 g/dL | interpret blood test"
+    "titleOverride": "Hemoglobin normal range: men 13.0–17.0 g/dL, women 12.0–15.0 g/dL | interpret blood test",
+    "relatedParameterCanonicals": [
+      "Hematocrit (PCV)",
+      "RBC",
+      "MCV",
+      "MCHC",
+      "Ferritin"
+    ]
   },
   {
     "canonical": "RBC",
@@ -166,6 +173,13 @@
           "What change in my RBC would you see as meaningful at my next test?"
         ]
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Hemoglobin",
+      "Hematocrit (PCV)",
+      "MCV",
+      "MCH",
+      "MCHC"
     ]
   },
   {
@@ -234,6 +248,13 @@
           "At what WBC level would you consider this urgent?"
         ]
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Neutrophils",
+      "Lymphocytes",
+      "Monocytes",
+      "Absolute Neutrophil Count",
+      "Platelet Count"
     ]
   },
   {
@@ -304,7 +325,14 @@
         ]
       }
     ],
-    "titleOverride": "Platelet Count normal range: 150,000–400,000 /µL | interpret blood test results"
+    "titleOverride": "Platelet Count normal range: 150,000–400,000 /µL | interpret blood test results",
+    "relatedParameterCanonicals": [
+      "MPV",
+      "PDW",
+      "WBC",
+      "Hemoglobin",
+      "D-dimer"
+    ]
   },
   {
     "canonical": "Hematocrit (PCV)",
@@ -398,7 +426,14 @@
         }
       }
     ],
-    "titleOverride": "Hematocrit (PCV) normal range: men 40–52%, women 36–48% | interpret CBC result"
+    "titleOverride": "Hematocrit (PCV) normal range: men 40–52%, women 36–48% | interpret CBC result",
+    "relatedParameterCanonicals": [
+      "Hemoglobin",
+      "RBC",
+      "MCV",
+      "MCHC",
+      "MCH"
+    ]
   },
   {
     "canonical": "MCV",
@@ -471,6 +506,13 @@
         "q": "What causes a high MCV?",
         "a": "A high MCV is frequently linked to low vitamin B12, low folate, or high alcohol intake. Certain medicines can also raise MCV. Your doctor will look at your result alongside your symptoms and other blood results to understand the cause."
       }
+    ],
+    "relatedParameterCanonicals": [
+      "MCH",
+      "MCHC",
+      "RDW",
+      "Hemoglobin",
+      "Ferritin"
     ]
   },
   {
@@ -506,7 +548,14 @@
       "Hydration"
     ],
     "indiaContext": "",
-    "titleOverride": "MCH normal range: 27–33 pg | interpret mean corpuscular hemoglobin blood test"
+    "titleOverride": "MCH normal range: 27–33 pg | interpret mean corpuscular hemoglobin blood test",
+    "relatedParameterCanonicals": [
+      "MCHC",
+      "MCV",
+      "Hemoglobin",
+      "RBC",
+      "RDW"
+    ]
   },
   {
     "canonical": "MCHC",
@@ -541,7 +590,14 @@
       "Ongoing blood loss"
     ],
     "indiaContext": "",
-    "titleOverride": "MCHC normal range: 32–36 g/dL | interpret mean corpuscular hemoglobin concentration"
+    "titleOverride": "MCHC normal range: 32–36 g/dL | interpret mean corpuscular hemoglobin concentration",
+    "relatedParameterCanonicals": [
+      "MCH",
+      "MCV",
+      "Hemoglobin",
+      "RBC",
+      "RDW"
+    ]
   },
   {
     "canonical": "RDW",
@@ -576,7 +632,14 @@
       "Thalassemia",
       "Chronic illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "MCV",
+      "MCH",
+      "MCHC",
+      "Hemoglobin",
+      "Ferritin"
+    ]
   },
   {
     "canonical": "Neutrophils",
@@ -616,7 +679,14 @@
       "Viral illness"
     ],
     "indiaContext": "",
-    "titleOverride": "Neutrophils normal range: 40–70% of WBC | interpret neutrophil count blood test"
+    "titleOverride": "Neutrophils normal range: 40–70% of WBC | interpret neutrophil count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Neutrophil Count",
+      "Lymphocytes",
+      "WBC",
+      "Monocytes",
+      "CRP"
+    ]
   },
   {
     "canonical": "Lymphocytes",
@@ -652,7 +722,14 @@
       "Chronic illness"
     ],
     "indiaContext": "",
-    "titleOverride": "Lymphocytes normal range: 20–40% of WBC | interpret lymphocyte count blood test"
+    "titleOverride": "Lymphocytes normal range: 20–40% of WBC | interpret lymphocyte count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Lymphocyte Count",
+      "Neutrophils",
+      "WBC",
+      "Monocytes",
+      "ESR"
+    ]
   },
   {
     "canonical": "Monocytes",
@@ -690,7 +767,14 @@
       "Recovery from illness"
     ],
     "indiaContext": "",
-    "titleOverride": "Monocytes normal range: 2–10% of WBC | interpret monocyte count blood test"
+    "titleOverride": "Monocytes normal range: 2–10% of WBC | interpret monocyte count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Monocyte Count",
+      "Neutrophils",
+      "Lymphocytes",
+      "WBC",
+      "CRP"
+    ]
   },
   {
     "canonical": "Eosinophils",
@@ -726,7 +810,14 @@
       "Skin conditions"
     ],
     "indiaContext": "Parasite infections spread through soil are still common in parts of India. They are a known reason for a raised eosinophil count.",
-    "titleOverride": "Eosinophils normal range: 1–6% of WBC | interpret eosinophil count blood test"
+    "titleOverride": "Eosinophils normal range: 1–6% of WBC | interpret eosinophil count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Eosinophil Count",
+      "Basophils",
+      "WBC",
+      "Lymphocytes",
+      "IgE"
+    ]
   },
   {
     "canonical": "Basophils",
@@ -762,7 +853,13 @@
       "Infection"
     ],
     "indiaContext": "",
-    "titleOverride": "Basophils normal range: 0–1% of WBC | interpret basophil count blood test"
+    "titleOverride": "Basophils normal range: 0–1% of WBC | interpret basophil count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Basophil Count",
+      "Eosinophils",
+      "WBC",
+      "Lymphocytes"
+    ]
   },
   {
     "canonical": "ESR",
@@ -809,7 +906,14 @@
     ],
     "indiaContext": "ESR is widely used in India as a low-cost test. It helps track conditions such as tuberculosis, which is a heavy health burden here.",
     "cannotTellYou": "ESR is non-specific: it rises with infections, autoimmune conditions, anaemia, some cancers, and in pregnancy, so a raised ESR on its own does not point to any single cause [CLSI, 2011]. The reference range also depends on whether the Westergren or Wintrobe method was used.",
-    "titleOverride": "ESR normal range: men 0–15 mm/hr, women 0–20 mm/hr | interpret erythrocyte sedimentation rate"
+    "titleOverride": "ESR normal range: men 0–15 mm/hr, women 0–20 mm/hr | interpret erythrocyte sedimentation rate",
+    "relatedParameterCanonicals": [
+      "CRP",
+      "hs-CRP",
+      "WBC",
+      "Hemoglobin",
+      "Procalcitonin"
+    ]
   },
   {
     "canonical": "MPV",
@@ -875,6 +979,12 @@
         "q": "What does a low MPV mean in a blood test?",
         "a": "A low MPV means your platelets are smaller than average. This can be linked to lower bone marrow production or some nutritional factors. Your doctor interprets a low MPV together with your platelet count and clinical picture."
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Platelet Count",
+      "PDW",
+      "WBC",
+      "Hemoglobin"
     ]
   },
   {
@@ -909,7 +1019,12 @@
       "Infections",
       "Nutrition"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Platelet Count",
+      "MPV",
+      "WBC"
+    ]
   },
   {
     "canonical": "Absolute Neutrophil Count",
@@ -946,7 +1061,14 @@
       "Viral illness"
     ],
     "indiaContext": "",
-    "cannotTellYou": "This count is commonly watched during chemotherapy, but a single reading on its own — without your treating team's clinical context — is hard to interpret [British Journal of Haematology, 2017]."
+    "cannotTellYou": "This count is commonly watched during chemotherapy, but a single reading on its own — without your treating team's clinical context — is hard to interpret [British Journal of Haematology, 2017].",
+    "relatedParameterCanonicals": [
+      "Neutrophils",
+      "WBC",
+      "Lymphocytes",
+      "Procalcitonin",
+      "CRP"
+    ]
   },
   {
     "canonical": "Absolute Lymphocyte Count",
@@ -982,7 +1104,12 @@
       "Age",
       "Chronic illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Lymphocytes",
+      "WBC",
+      "Neutrophils"
+    ]
   },
   {
     "canonical": "Reticulocyte Count",
@@ -1018,7 +1145,14 @@
       "Response to treatment",
       "Medicines"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Hemoglobin",
+      "RBC",
+      "MCV",
+      "Ferritin",
+      "Vitamin B12"
+    ]
   },
   {
     "canonical": "Nucleated RBC",
@@ -1054,7 +1188,12 @@
       "Newborn body, which is normal",
       "Certain blood conditions"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "RBC",
+      "Hemoglobin",
+      "Reticulocyte Count"
+    ]
   },
   {
     "canonical": "Absolute Monocyte Count",
@@ -1089,7 +1228,12 @@
       "Certain medicines"
     ],
     "indiaContext": "",
-    "answerLede": "Your Absolute Monocyte Count reports the monocytes themselves, not the percentage — a steadier figure when the total white count shifts."
+    "answerLede": "Your Absolute Monocyte Count reports the monocytes themselves, not the percentage — a steadier figure when the total white count shifts.",
+    "relatedParameterCanonicals": [
+      "Monocytes",
+      "WBC",
+      "Neutrophils"
+    ]
   },
   {
     "canonical": "Absolute Eosinophil Count",
@@ -1124,7 +1268,12 @@
       "Certain medicines"
     ],
     "indiaContext": "",
-    "answerLede": "Your Absolute Eosinophil Count reports the eosinophils themselves, not the percentage share."
+    "answerLede": "Your Absolute Eosinophil Count reports the eosinophils themselves, not the percentage share.",
+    "relatedParameterCanonicals": [
+      "Eosinophils",
+      "WBC",
+      "Basophils"
+    ]
   },
   {
     "canonical": "Absolute Basophil Count",
@@ -1159,6 +1308,11 @@
       "Certain medicines"
     ],
     "indiaContext": "",
-    "answerLede": "Your Absolute Basophil Count reports the basophils themselves, not the percentage share."
+    "answerLede": "Your Absolute Basophil Count reports the basophils themselves, not the percentage share.",
+    "relatedParameterCanonicals": [
+      "Basophils",
+      "WBC",
+      "Eosinophils"
+    ]
   }
 ]

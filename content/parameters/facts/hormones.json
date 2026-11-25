@@ -49,7 +49,14 @@
         "url": "https://www.endocrine.org/clinical-practice-guidelines"
       },
       "difference": "Total testosterone counts all of it, including the part bound to proteins. Free testosterone counts only the small unbound part your body can use. When carrier proteins change, the free measure can tell a different story [Endocrine Society, 2018]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Free Testosterone",
+      "SHBG",
+      "LH",
+      "FSH",
+      "DHEA-S"
+    ]
   },
   {
     "canonical": "Free Testosterone",
@@ -96,7 +103,14 @@
         "url": "https://www.endocrine.org/clinical-practice-guidelines"
       },
       "difference": "Free testosterone is the active, unbound portion. Total testosterone includes the part held by carrier proteins. If those proteins are high or low, doctors look at the free value for a clearer read [Endocrine Society, 2018]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Total Testosterone",
+      "SHBG",
+      "LH",
+      "FSH",
+      "DHEA-S"
+    ]
   },
   {
     "canonical": "Estradiol (E2)",
@@ -138,7 +152,14 @@
       "Body weight",
       "Liver function, which helps process estrogen"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "LH",
+      "FSH",
+      "Progesterone",
+      "Prolactin",
+      "AMH"
+    ]
   },
   {
     "canonical": "Progesterone",
@@ -174,7 +195,14 @@
       "Progesterone taken from an outside source",
       "Adrenal gland function"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Estradiol (E2)",
+      "LH",
+      "FSH",
+      "Beta-hCG",
+      "Prolactin"
+    ]
   },
   {
     "canonical": "LH",
@@ -211,7 +239,14 @@
       "Hormones taken from an outside source",
       "Stress and nutrition"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "FSH",
+      "Estradiol (E2)",
+      "Progesterone",
+      "Total Testosterone",
+      "AMH"
+    ]
   },
   {
     "canonical": "FSH",
@@ -252,7 +287,14 @@
       "Nutrition",
       "Pituitary function"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "LH",
+      "Estradiol (E2)",
+      "AMH",
+      "Prolactin",
+      "Total Testosterone"
+    ]
   },
   {
     "canonical": "Prolactin",
@@ -289,7 +331,14 @@
       "Some medicines (for mood, nausea, or mental health)",
       "Pregnancy and breastfeeding"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "LH",
+      "FSH",
+      "Estradiol (E2)",
+      "TSH",
+      "Progesterone"
+    ]
   },
   {
     "canonical": "Cortisol",
@@ -334,7 +383,14 @@
       "Poor sleep",
       "Higher body weight"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "ACTH",
+      "DHEA-S",
+      "17-OH Progesterone",
+      "Growth Hormone",
+      "Aldosterone"
+    ]
   },
   {
     "canonical": "DHEA-S",
@@ -370,7 +426,14 @@
       "Steroids taken from an outside source",
       "Insulin resistance"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Total Testosterone",
+      "Free Testosterone",
+      "Cortisol",
+      "SHBG",
+      "17-OH Progesterone"
+    ]
   },
   {
     "canonical": "AMH",
@@ -407,7 +470,13 @@
       "Ethnicity (some data suggest small differences)",
       "A history of chemotherapy or ovarian surgery"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "FSH",
+      "LH",
+      "Estradiol (E2)",
+      "Prolactin"
+    ]
   },
   {
     "canonical": "Beta-hCG",
@@ -498,7 +567,12 @@
         }
       }
     ],
-    "trendNote": "Clinicians read beta-hCG as a trend across several readings over time, not as a single value."
+    "trendNote": "Clinicians read beta-hCG as a trend across several readings over time, not as a single value.",
+    "relatedParameterCanonicals": [
+      "Progesterone",
+      "Estradiol (E2)",
+      "AFP"
+    ]
   },
   {
     "canonical": "SHBG",
@@ -537,7 +611,13 @@
       "Liver function (the main place it is made)",
       "Aging (it tends to rise with age in men)"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Total Testosterone",
+      "Free Testosterone",
+      "Estradiol (E2)",
+      "Insulin Sensitivity (%S)"
+    ]
   },
   {
     "canonical": "17-OH Progesterone",
@@ -573,7 +653,14 @@
       "Inherited enzyme differences",
       "Recent illness or stress (a stress signal raises it)"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Cortisol",
+      "DHEA-S",
+      "ACTH",
+      "FSH",
+      "LH"
+    ]
   },
   {
     "canonical": "Aldosterone",
@@ -612,7 +699,13 @@
       "Some blood pressure and pain medicines",
       "Time of day"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Renin",
+      "Potassium",
+      "Sodium",
+      "Cortisol"
+    ]
   },
   {
     "canonical": "Renin",
@@ -648,7 +741,13 @@
       "Time of day",
       "Kidney function"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Aldosterone",
+      "Potassium",
+      "Sodium",
+      "Cortisol"
+    ]
   },
   {
     "canonical": "ACTH",
@@ -684,7 +783,13 @@
       "Sample handling (it breaks down fast and needs cold transport)",
       "Your sleep and wake pattern"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Cortisol",
+      "DHEA-S",
+      "17-OH Progesterone",
+      "Growth Hormone"
+    ]
   },
   {
     "canonical": "Growth Hormone",
@@ -726,7 +831,13 @@
       "Blood sugar level (lowers it)",
       "Age and sex (women often have higher random levels)"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "IGF-1",
+      "ACTH",
+      "Cortisol",
+      "Fasting Glucose"
+    ]
   },
   {
     "canonical": "IGF-1",
@@ -770,7 +881,13 @@
       "Thyroid status",
       "Growth hormone or IGF-1 taken from an outside source"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Growth Hormone",
+      "Fasting Insulin",
+      "HOMA-IR",
+      "Fasting Glucose"
+    ]
   },
   {
     "canonical": "Parathyroid Hormone (PTH)",
@@ -815,6 +932,13 @@
       "Magnesium levels",
       "Time of day (mild daily variation)"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Ionised Calcium",
+      "Vitamin D (25-OH)",
+      "Phosphorus",
+      "Magnesium"
+    ]
   }
 ]

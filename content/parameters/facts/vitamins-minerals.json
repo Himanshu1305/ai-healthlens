@@ -68,7 +68,14 @@
         }
       }
     },
-    "titleOverride": "Vitamin D normal range: deficiency <12 ng/mL, insufficient 12–20, sufficient >20 ng/mL | interpret"
+    "titleOverride": "Vitamin D normal range: deficiency <12 ng/mL, insufficient 12–20, sufficient >20 ng/mL | interpret",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Phosphorus",
+      "Magnesium",
+      "Alkaline Phosphatase (ALP)"
+    ]
   },
   {
     "canonical": "Vitamin B12",
@@ -258,7 +265,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B12",
+      "Folate",
+      "Homocysteine"
+    ]
   },
   {
     "canonical": "Vitamin A",
@@ -323,7 +335,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin D (25-OH)",
+      "Vitamin E",
+      "Vitamin K",
+      "Zinc"
+    ]
   },
   {
     "canonical": "Vitamin E",
@@ -383,7 +401,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin A",
+      "Vitamin D (25-OH)",
+      "Selenium",
+      "Vitamin K"
+    ]
   },
   {
     "canonical": "Vitamin K",
@@ -442,7 +466,14 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "PT (Prothrombin Time)",
+      "INR",
+      "Vitamin D (25-OH)",
+      "Calcium",
+      "Vitamin A"
+    ]
   },
   {
     "canonical": "Vitamin C",
@@ -501,7 +532,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Ferritin",
+      "Serum Iron",
+      "Folate",
+      "Zinc"
+    ]
   },
   {
     "canonical": "Vitamin B1 (Thiamine)",
@@ -560,7 +597,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B12",
+      "Folate",
+      "Vitamin B6"
+    ]
   },
   {
     "canonical": "Vitamin B2 (Riboflavin)",
@@ -617,7 +659,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B1 (Thiamine)",
+      "Vitamin B6",
+      "Vitamin B12"
+    ]
   },
   {
     "canonical": "Calcium",
@@ -695,7 +742,14 @@
         }
       }
     ],
-    "titleOverride": "Calcium normal range: 8.5–10.5 mg/dL | interpret calcium blood test results"
+    "titleOverride": "Calcium normal range: 8.5–10.5 mg/dL | interpret calcium blood test results",
+    "relatedParameterCanonicals": [
+      "Ionised Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Vitamin D (25-OH)",
+      "Phosphorus",
+      "Albumin"
+    ]
   },
   {
     "canonical": "Ionised Calcium",
@@ -734,7 +788,14 @@
       "Vitamin D levels"
     ],
     "indiaContext": "",
-    "purpose": "Only the unbound share of your calcium can act [Endocrine Society, 2015]. This is the portion that actually fires muscles, carries nerve signals, and helps blood clot. Because it skips protein interference, it can reflect true calcium activity more faithfully. Doctors turn to it during critical care or when blood proteins run abnormal."
+    "purpose": "Only the unbound share of your calcium can act [Endocrine Society, 2015]. This is the portion that actually fires muscles, carries nerve signals, and helps blood clot. Because it skips protein interference, it can reflect true calcium activity more faithfully. Doctors turn to it during critical care or when blood proteins run abnormal.",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Phosphorus",
+      "Magnesium",
+      "Albumin"
+    ]
   },
   {
     "canonical": "Magnesium",
@@ -794,7 +855,14 @@
         }
       }
     },
-    "titleOverride": "Magnesium normal range: 1.7–2.2 mg/dL | interpret magnesium blood test results"
+    "titleOverride": "Magnesium normal range: 1.7–2.2 mg/dL | interpret magnesium blood test results",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Potassium",
+      "Phosphorus",
+      "Ionised Calcium",
+      "Vitamin D (25-OH)"
+    ]
   },
   {
     "canonical": "Phosphorus",
@@ -860,7 +928,14 @@
         }
       }
     },
-    "titleOverride": "Phosphorus normal range: 2.5–4.5 mg/dL | interpret phosphorus blood test results"
+    "titleOverride": "Phosphorus normal range: 2.5–4.5 mg/dL | interpret phosphorus blood test results",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Vitamin D (25-OH)",
+      "Magnesium",
+      "eGFR"
+    ]
   },
   {
     "canonical": "Zinc",
@@ -919,7 +994,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Copper",
+      "Selenium",
+      "Albumin",
+      "Vitamin A"
+    ]
   },
   {
     "canonical": "Copper",
@@ -977,7 +1058,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Zinc",
+      "Selenium",
+      "Ceruloplasmin"
+    ]
   },
   {
     "canonical": "Selenium",
@@ -1035,7 +1121,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Zinc",
+      "Vitamin E",
+      "Copper",
+      "Thyroglobulin"
+    ]
   },
   {
     "canonical": "Sodium",
@@ -1075,7 +1167,14 @@
     ],
     "indiaContext": "",
     "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling.",
-    "titleOverride": "Sodium normal range: 136–145 mEq/L | interpret sodium electrolyte blood test"
+    "titleOverride": "Sodium normal range: 136–145 mEq/L | interpret sodium electrolyte blood test",
+    "relatedParameterCanonicals": [
+      "Potassium",
+      "Chloride",
+      "Bicarbonate",
+      "Anion Gap",
+      "Serum Osmolality"
+    ]
   },
   {
     "canonical": "Potassium",
@@ -1136,7 +1235,14 @@
         }
       }
     },
-    "titleOverride": "Potassium normal range: 3.5–5.0 mEq/L | interpret potassium electrolyte blood test"
+    "titleOverride": "Potassium normal range: 3.5–5.0 mEq/L | interpret potassium electrolyte blood test",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Chloride",
+      "Bicarbonate",
+      "Creatinine",
+      "Aldosterone"
+    ]
   },
   {
     "canonical": "Chloride",
@@ -1175,7 +1281,14 @@
     ],
     "indiaContext": "",
     "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together.",
-    "titleOverride": "Chloride normal range: 98–107 mEq/L | interpret chloride electrolyte blood test"
+    "titleOverride": "Chloride normal range: 98–107 mEq/L | interpret chloride electrolyte blood test",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Bicarbonate",
+      "Anion Gap",
+      "Potassium",
+      "Serum Osmolality"
+    ]
   },
   {
     "canonical": "Bicarbonate",
@@ -1214,7 +1327,14 @@
     "indiaContext": "",
     "purpose": "This mineral soaks up spare acid so the acidity of your blood stays inside a narrow, safe band [KDIGO, 2012]. Your breathing tunes it as you exhale, while your kidneys hold or release it. Doctors read it to judge that acid balance and how the kidneys are coping.",
     "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour.",
-    "titleOverride": "Bicarbonate normal range: 22–29 mEq/L | interpret bicarbonate CO2 blood test"
+    "titleOverride": "Bicarbonate normal range: 22–29 mEq/L | interpret bicarbonate CO2 blood test",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Chloride",
+      "Anion Gap",
+      "Potassium",
+      "Serum Osmolality"
+    ]
   },
   {
     "canonical": "Anion Gap",
@@ -1251,7 +1371,13 @@
       "Medicines and poisons"
     ],
     "indiaContext": "",
-    "purpose": "This figure estimates the charged particles a routine panel never measures, chiefly hidden acids, by weighing the negative salts against the positive ones [KDIGO, 2012]. The leftover difference stands in for those unseen acids. Doctors use it to pin down why acid has built up and which type of imbalance is present."
+    "purpose": "This figure estimates the charged particles a routine panel never measures, chiefly hidden acids, by weighing the negative salts against the positive ones [KDIGO, 2012]. The leftover difference stands in for those unseen acids. Doctors use it to pin down why acid has built up and which type of imbalance is present.",
+    "relatedParameterCanonicals": [
+      "Bicarbonate",
+      "Sodium",
+      "Chloride",
+      "Potassium"
+    ]
   },
   {
     "canonical": "Serum Osmolality",
@@ -1288,6 +1414,12 @@
       "Alcohol or other active substances"
     ],
     "indiaContext": "",
-    "purpose": "This measure adds up every dissolved particle crammed into a set volume of blood, mostly salt, sugar, and a waste product called urea [CLSI, 2010]. That total tracks how your water stacks up against everything floating in it. Doctors read it to gauge hydration and to trace odd shifts in the blood."
+    "purpose": "This measure adds up every dissolved particle crammed into a set volume of blood, mostly salt, sugar, and a waste product called urea [CLSI, 2010]. That total tracks how your water stacks up against everything floating in it. Doctors read it to gauge hydration and to trace odd shifts in the blood.",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Chloride",
+      "Bicarbonate",
+      "Urea"
+    ]
   }
 ]

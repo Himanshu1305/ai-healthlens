@@ -41,7 +41,14 @@
       "Fasting before the test"
     ],
     "indiaContext": "",
-    "titleOverride": "Total Bilirubin normal range: 0.2–1.2 mg/dL | interpret bilirubin liver blood test"
+    "titleOverride": "Total Bilirubin normal range: 0.2–1.2 mg/dL | interpret bilirubin liver blood test",
+    "relatedParameterCanonicals": [
+      "Direct Bilirubin",
+      "Indirect Bilirubin",
+      "ALT (SGPT)",
+      "Albumin",
+      "GGT"
+    ]
   },
   {
     "canonical": "Direct Bilirubin",
@@ -77,7 +84,14 @@
       "Fasting before the test",
       "Blood cells breaking in the sample"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Total Bilirubin",
+      "Indirect Bilirubin",
+      "ALT (SGPT)",
+      "GGT",
+      "Alkaline Phosphatase (ALP)"
+    ]
   },
   {
     "canonical": "Indirect Bilirubin",
@@ -113,7 +127,14 @@
       "Some medicines",
       "Long fasting"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Total Bilirubin",
+      "Direct Bilirubin",
+      "Hemoglobin",
+      "LDH",
+      "Reticulocyte Count"
+    ]
   },
   {
     "canonical": "ALT (SGPT)",
@@ -159,7 +180,14 @@
       "Time of day of the test"
     ],
     "indiaContext": "",
-    "titleOverride": "ALT (SGPT) normal range: men 7–56 U/L, women 7–45 U/L | interpret liver function test"
+    "titleOverride": "ALT (SGPT) normal range: men 7–56 U/L, women 7–45 U/L | interpret liver function test",
+    "relatedParameterCanonicals": [
+      "AST (SGOT)",
+      "GGT",
+      "Total Bilirubin",
+      "Alkaline Phosphatase (ALP)",
+      "AST/ALT Ratio"
+    ]
   },
   {
     "canonical": "AST (SGOT)",
@@ -203,7 +231,14 @@
       "Blood cells breaking in the sample"
     ],
     "indiaContext": "",
-    "titleOverride": "AST (SGOT) normal range: 10–40 U/L | interpret liver enzyme blood test"
+    "titleOverride": "AST (SGOT) normal range: 10–40 U/L | interpret liver enzyme blood test",
+    "relatedParameterCanonicals": [
+      "ALT (SGPT)",
+      "GGT",
+      "AST/ALT Ratio",
+      "Total Bilirubin",
+      "LDH"
+    ]
   },
   {
     "canonical": "Alkaline Phosphatase (ALP)",
@@ -245,7 +280,14 @@
       "Bone activity",
       "Some medicines"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "GGT",
+      "ALT (SGPT)",
+      "AST (SGOT)",
+      "Total Bilirubin",
+      "Calcium"
+    ]
   },
   {
     "canonical": "GGT",
@@ -283,7 +325,14 @@
       "Sex"
     ],
     "indiaContext": "",
-    "titleOverride": "GGT normal range: men <55 U/L, women <38 U/L | interpret gamma-glutamyl transferase test"
+    "titleOverride": "GGT normal range: men <55 U/L, women <38 U/L | interpret gamma-glutamyl transferase test",
+    "relatedParameterCanonicals": [
+      "ALT (SGPT)",
+      "AST (SGOT)",
+      "Alkaline Phosphatase (ALP)",
+      "Total Bilirubin",
+      "AST/ALT Ratio"
+    ]
   },
   {
     "canonical": "Total Protein",
@@ -325,7 +374,14 @@
       "Your posture during the blood draw"
     ],
     "indiaContext": "",
-    "titleOverride": "Total Protein normal range: 6.0–8.3 g/dL | interpret total protein blood test results"
+    "titleOverride": "Total Protein normal range: 6.0–8.3 g/dL | interpret total protein blood test results",
+    "relatedParameterCanonicals": [
+      "Albumin",
+      "Globulin",
+      "A/G Ratio",
+      "ALT (SGPT)",
+      "Total Bilirubin"
+    ]
   },
   {
     "canonical": "Albumin",
@@ -369,7 +425,14 @@
       "Age"
     ],
     "indiaContext": "",
-    "titleOverride": "Albumin normal range: 3.5–5.0 g/dL | interpret albumin liver function blood test"
+    "titleOverride": "Albumin normal range: 3.5–5.0 g/dL | interpret albumin liver function blood test",
+    "relatedParameterCanonicals": [
+      "Total Protein",
+      "Globulin",
+      "A/G Ratio",
+      "Prealbumin",
+      "Total Bilirubin"
+    ]
   },
   {
     "canonical": "Globulin",
@@ -405,7 +468,13 @@
       "Age"
     ],
     "indiaContext": "",
-    "titleOverride": "Globulin normal range: 2.0–3.5 g/dL | interpret globulin blood test results"
+    "titleOverride": "Globulin normal range: 2.0–3.5 g/dL | interpret globulin blood test results",
+    "relatedParameterCanonicals": [
+      "Total Protein",
+      "Albumin",
+      "A/G Ratio",
+      "ALT (SGPT)"
+    ]
   },
   {
     "canonical": "A/G Ratio",
@@ -440,7 +509,13 @@
       "How active your immune system is",
       "Hydration"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Albumin",
+      "Globulin",
+      "Total Protein",
+      "ALT (SGPT)"
+    ]
   },
   {
     "canonical": "AST/ALT Ratio",
@@ -475,7 +550,13 @@
       "Vitamin B6 levels",
       "Liver scarring"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "AST (SGOT)",
+      "ALT (SGPT)",
+      "GGT",
+      "Total Bilirubin"
+    ]
   },
   {
     "canonical": "Ammonia",
@@ -519,7 +600,13 @@
       "Sample kept on ice",
       "Tourniquet use"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "ALT (SGPT)",
+      "AST (SGOT)",
+      "Total Bilirubin",
+      "Albumin"
+    ]
   },
   {
     "canonical": "Creatinine",
@@ -593,7 +680,14 @@
         }
       }
     ],
-    "titleOverride": "Creatinine normal range: men 0.7–1.3 mg/dL, women 0.6–1.1 mg/dL | interpret kidney blood test"
+    "titleOverride": "Creatinine normal range: men 0.7–1.3 mg/dL, women 0.6–1.1 mg/dL | interpret kidney blood test",
+    "relatedParameterCanonicals": [
+      "eGFR",
+      "Urea",
+      "BUN/Creatinine Ratio",
+      "Cystatin C",
+      "Microalbumin"
+    ]
   },
   {
     "canonical": "Urea",
@@ -639,7 +733,14 @@
       },
       "difference": "Both are waste products your kidneys clear. Urea also rises with dehydration, a high-protein meal or bleeding in the gut. Creatinine tracks kidney filtering more steadily, so the two are read together [KDIGO, 2012]."
     },
-    "titleOverride": "Urea normal range: 15–40 mg/dL | interpret blood urea nitrogen kidney function test"
+    "titleOverride": "Urea normal range: 15–40 mg/dL | interpret blood urea nitrogen kidney function test",
+    "relatedParameterCanonicals": [
+      "Creatinine",
+      "eGFR",
+      "BUN/Creatinine Ratio",
+      "Uric Acid",
+      "Potassium"
+    ]
   },
   {
     "canonical": "Uric Acid",
@@ -703,7 +804,13 @@
         }
       }
     ],
-    "titleOverride": "Uric Acid normal range: men 3.5–7.2 mg/dL, women 2.6–6.0 mg/dL | interpret gout test"
+    "titleOverride": "Uric Acid normal range: men 3.5–7.2 mg/dL, women 2.6–6.0 mg/dL | interpret gout test",
+    "relatedParameterCanonicals": [
+      "Creatinine",
+      "eGFR",
+      "Urea",
+      "Potassium"
+    ]
   },
   {
     "canonical": "eGFR",
@@ -746,7 +853,14 @@
       "Ancestry, which some older equations adjust for"
     ],
     "indiaContext": "",
-    "titleOverride": "eGFR normal range: ≥60 mL/min/1.73m² | interpret estimated glomerular filtration rate"
+    "titleOverride": "eGFR normal range: ≥60 mL/min/1.73m² | interpret estimated glomerular filtration rate",
+    "relatedParameterCanonicals": [
+      "Creatinine",
+      "Cystatin C",
+      "Microalbumin",
+      "Albumin-Creatinine Ratio (ACR)",
+      "Urea"
+    ]
   },
   {
     "canonical": "Cystatin C",
@@ -782,7 +896,13 @@
       "Age",
       "Inflammation in the body"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "eGFR",
+      "Creatinine",
+      "Microalbumin",
+      "BUN/Creatinine Ratio"
+    ]
   },
   {
     "canonical": "BUN/Creatinine Ratio",
@@ -818,7 +938,13 @@
       "Liver urea making",
       "Muscle mass"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Creatinine",
+      "Urea",
+      "eGFR",
+      "Albumin"
+    ]
   },
   {
     "canonical": "Beta-2 Microglobulin",

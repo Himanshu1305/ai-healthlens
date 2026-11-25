@@ -53,7 +53,14 @@
       },
       "difference": "LDL is one harmful cholesterol fraction. Non-HDL adds up every harmful fraction by subtracting the protective HDL from your total. Non-HDL can flag risk that LDL alone misses, especially when triglycerides run high [NCEP ATP III, 2002]."
     },
-    "titleOverride": "LDL Cholesterol normal range: <100 mg/dL optimal | interpret bad cholesterol blood test"
+    "titleOverride": "LDL Cholesterol normal range: <100 mg/dL optimal | interpret bad cholesterol blood test",
+    "relatedParameterCanonicals": [
+      "HDL Cholesterol",
+      "Total Cholesterol",
+      "Non-HDL Cholesterol",
+      "TC/HDL Ratio",
+      "Triglycerides"
+    ]
   },
   {
     "canonical": "HDL Cholesterol",
@@ -99,7 +106,14 @@
     "indiaContext": "Studies find Indians often have lower HDL on average than European groups. This may add to heart risk on its own, apart from LDL.",
     "purpose": "These particles gather up spare cholesterol from around the body and return it to be broken down. That recycling work keeps vessels a little cleaner, which is why more of it tends to sit alongside a steadier heart picture [AHA/ACC, 2018].",
     "analogy": "HDL is the clean-up crew that picks up loose cholesterol and carries it back to the liver.",
-    "titleOverride": "HDL Cholesterol normal range: men >40 mg/dL, women >50 mg/dL | interpret good cholesterol"
+    "titleOverride": "HDL Cholesterol normal range: men >40 mg/dL, women >50 mg/dL | interpret good cholesterol",
+    "relatedParameterCanonicals": [
+      "LDL Cholesterol",
+      "Total Cholesterol",
+      "TC/HDL Ratio",
+      "Non-HDL Cholesterol",
+      "Triglycerides"
+    ]
   },
   {
     "canonical": "Triglycerides",
@@ -145,7 +159,14 @@
     "indiaContext": "High-carbohydrate meals are common in some Indian diets and can raise triglycerides. High triglycerides often appear together with low HDL in South Asians.",
     "purpose": "When you eat more than you burn, spare calories get parked as these fats and kept in reserve for later fuel. Steadily high readings often travel with insulin trouble and extra weight, and that cluster is what nudges up heart risk [AHA/ACC, 2018].",
     "analogy": "Triglycerides are the fuel tank your body fills when calories are spare and taps into once the next meal is far off.",
-    "titleOverride": "Triglycerides normal range: <150 mg/dL normal, 150–199 borderline | interpret blood test"
+    "titleOverride": "Triglycerides normal range: <150 mg/dL normal, 150–199 borderline | interpret blood test",
+    "relatedParameterCanonicals": [
+      "VLDL Cholesterol",
+      "LDL Cholesterol",
+      "HDL Cholesterol",
+      "Total Cholesterol",
+      "Fasting Glucose"
+    ]
   },
   {
     "canonical": "Total Cholesterol",
@@ -188,7 +209,14 @@
     ],
     "indiaContext": "South Asians, including Indians, often develop heart disease younger. It can also appear at lower cholesterol levels than in Western groups. Several studies note this pattern.",
     "purpose": "This single figure lumps the helpful and the harmful carriers into one running tally. It can mislead, because a high reading might simply reflect plenty of protective HDL [NCEP ATP III, 2002]. The split behind the sum matters more than the sum itself.",
-    "titleOverride": "Total Cholesterol normal range: <200 mg/dL optimal, 200–239 borderline, ≥240 high | interpret"
+    "titleOverride": "Total Cholesterol normal range: <200 mg/dL optimal, 200–239 borderline, ≥240 high | interpret",
+    "relatedParameterCanonicals": [
+      "LDL Cholesterol",
+      "HDL Cholesterol",
+      "TC/HDL Ratio",
+      "Non-HDL Cholesterol",
+      "Triglycerides"
+    ]
   },
   {
     "canonical": "Non-HDL Cholesterol",
@@ -241,7 +269,14 @@
       },
       "difference": "Non-HDL cholesterol totals all the harmful fractions at once. LDL is just the single largest one. When triglycerides are high, non-HDL often reflects your risk better than LDL on its own [NCEP ATP III, 2002]."
     },
-    "titleOverride": "Non-HDL Cholesterol normal range: <130 mg/dL | interpret non-HDL cholesterol blood test"
+    "titleOverride": "Non-HDL Cholesterol normal range: <130 mg/dL | interpret non-HDL cholesterol blood test",
+    "relatedParameterCanonicals": [
+      "LDL Cholesterol",
+      "Total Cholesterol",
+      "HDL Cholesterol",
+      "Apolipoprotein B",
+      "TC/HDL Ratio"
+    ]
   },
   {
     "canonical": "VLDL Cholesterol",
@@ -279,7 +314,14 @@
     ],
     "indiaContext": "",
     "purpose": "Made in the liver, these particles ship fat out to your tissues for fuel, then shrink into the harmful LDL type as they unload. Because they trail behind your blood-fat levels, a raised reading usually points to a broader metabolic strain worth a closer look [NCEP ATP III, 2002].",
-    "titleOverride": "VLDL Cholesterol normal range: 2–30 mg/dL | interpret very low density lipoprotein test"
+    "titleOverride": "VLDL Cholesterol normal range: 2–30 mg/dL | interpret very low density lipoprotein test",
+    "relatedParameterCanonicals": [
+      "Triglycerides",
+      "LDL Cholesterol",
+      "Total Cholesterol",
+      "HDL Cholesterol",
+      "Non-HDL Cholesterol"
+    ]
   },
   {
     "canonical": "TC/HDL Ratio",
@@ -315,7 +357,14 @@
       "Age and hormones"
     ],
     "indiaContext": "",
-    "purpose": "A lone cholesterol figure can hide whether the protective side is keeping up. Setting the whole against the guarding part shows if the mix leans toward vessel wear [AHA/ACC, 2018]. This balance tracks heart risk better than either number apart."
+    "purpose": "A lone cholesterol figure can hide whether the protective side is keeping up. Setting the whole against the guarding part shows if the mix leans toward vessel wear [AHA/ACC, 2018]. This balance tracks heart risk better than either number apart.",
+    "relatedParameterCanonicals": [
+      "LDL Cholesterol",
+      "HDL Cholesterol",
+      "Total Cholesterol",
+      "Non-HDL Cholesterol",
+      "Apolipoprotein B"
+    ]
   },
   {
     "canonical": "LDL : HDL Ratio",
@@ -399,7 +448,14 @@
       "Low thyroid activity"
     ],
     "indiaContext": "Studies suggest South Asians have higher median Lipoprotein(a) than European groups. This may add to their heart risk at younger ages.",
-    "purpose": "The extra protein wrapped around this particle makes it both settle in vessel walls and nudge blood toward clotting. Since the amount you carry is fixed largely at birth, one reading in adulthood usually tells the whole story for life [European Atherosclerosis Society, 2022]."
+    "purpose": "The extra protein wrapped around this particle makes it both settle in vessel walls and nudge blood toward clotting. Since the amount you carry is fixed largely at birth, one reading in adulthood usually tells the whole story for life [European Atherosclerosis Society, 2022].",
+    "relatedParameterCanonicals": [
+      "LDL Cholesterol",
+      "Apolipoprotein B",
+      "Total Cholesterol",
+      "HDL Cholesterol",
+      "hs-CRP"
+    ]
   },
   {
     "canonical": "Apolipoprotein B",
@@ -443,7 +499,14 @@
     ],
     "indiaContext": "",
     "purpose": "Since each vessel-clogging particle wears exactly one of these proteins, tallying them counts the particles themselves rather than the cholesterol they hold. That head count can reveal risk hiding behind a normal LDL result. Doctors turn to it when other fat readings run high [European Atherosclerosis Society, 2021].",
-    "analogy": "Apolipoprotein B is like a license plate on every harmful particle, so counting the plates tells you how many are on the road."
+    "analogy": "Apolipoprotein B is like a license plate on every harmful particle, so counting the plates tells you how many are on the road.",
+    "relatedParameterCanonicals": [
+      "Apolipoprotein A1",
+      "LDL Cholesterol",
+      "Non-HDL Cholesterol",
+      "ApoB/ApoA1 Ratio",
+      "Total Cholesterol"
+    ]
   },
   {
     "canonical": "Apolipoprotein A1",
@@ -480,7 +543,13 @@
       "Weight and insulin resistance"
     ],
     "indiaContext": "Studies in Indian groups often find lower Apolipoprotein A1. This fits the low HDL pattern commonly seen in South Asians.",
-    "purpose": "This protein builds the frame of each protective particle and kicks off the enzyme that scoops up spare cholesterol. A fuller supply means your clean-up system has more working units. The reading reflects how well that protective side is running [European Atherosclerosis Society, 2021]."
+    "purpose": "This protein builds the frame of each protective particle and kicks off the enzyme that scoops up spare cholesterol. A fuller supply means your clean-up system has more working units. The reading reflects how well that protective side is running [European Atherosclerosis Society, 2021].",
+    "relatedParameterCanonicals": [
+      "Apolipoprotein B",
+      "HDL Cholesterol",
+      "ApoB/ApoA1 Ratio",
+      "Total Cholesterol"
+    ]
   },
   {
     "canonical": "ApoB/ApoA1 Ratio",
@@ -521,7 +590,14 @@
       "Smoking"
     ],
     "indiaContext": "",
-    "purpose": "This fraction pits the count of vessel-clogging particles against the count of protective ones, so it captures both sides of the balance at once. Large studies found this tug-of-war tracks heart risk tightly, which is why it can sharpen a plain cholesterol reading [European Atherosclerosis Society, 2021]."
+    "purpose": "This fraction pits the count of vessel-clogging particles against the count of protective ones, so it captures both sides of the balance at once. Large studies found this tug-of-war tracks heart risk tightly, which is why it can sharpen a plain cholesterol reading [European Atherosclerosis Society, 2021].",
+    "relatedParameterCanonicals": [
+      "Apolipoprotein B",
+      "Apolipoprotein A1",
+      "LDL Cholesterol",
+      "HDL Cholesterol",
+      "TC/HDL Ratio"
+    ]
   },
   {
     "canonical": "Serum Iron",
@@ -798,7 +874,13 @@
       "Protein in your diet"
     ],
     "indiaContext": "",
-    "purpose": "This figure counts the carriers still empty and waiting to pick up iron. Plenty of open seats often means the body is hungry for iron. Very few free seats can instead flag that too much is being held [British Journal of Haematology, 2021]."
+    "purpose": "This figure counts the carriers still empty and waiting to pick up iron. Plenty of open seats often means the body is hungry for iron. Very few free seats can instead flag that too much is being held [British Journal of Haematology, 2021].",
+    "relatedParameterCanonicals": [
+      "TIBC",
+      "Serum Iron",
+      "Ferritin",
+      "Transferrin Saturation"
+    ]
   },
   {
     "canonical": "Transferrin Saturation",
@@ -901,6 +983,13 @@
         "url": "https://b-s-h.org.uk/guidelines/"
       },
       "difference": "Transferrin is the protein that carries iron in your blood. TIBC measures how much iron that protein could carry in total. They move together, so labs often report one or the other [British Journal of Haematology, 2021]."
-    }
+    },
+    "relatedParameterCanonicals": [
+      "TIBC",
+      "Serum Iron",
+      "Ferritin",
+      "Transferrin Saturation",
+      "Albumin"
+    ]
   }
 ]
