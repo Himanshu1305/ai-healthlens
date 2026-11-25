@@ -121,6 +121,32 @@
       "Total T4",
       "Anti-TPO Antibody",
       "Anti-Thyroglobulin Antibody"
+    ],
+    "deepContent": [
+      {
+        "heading": "What TSH is and how the thyroid axis works",
+        "body": "TSH stands for thyroid-stimulating hormone, a chemical messenger produced by the pituitary gland at the base of the brain. Its job is to signal the thyroid — a butterfly-shaped gland in the front of the neck — to make two hormones: thyroxine (T4) and triiodothyronine (T3). These hormones regulate the metabolic rate of virtually every cell in the body. The system works as a feedback loop: when thyroid hormone levels fall, the pituitary increases TSH to push the thyroid harder; when levels are high, TSH falls to slow production. Because TSH responds to even small changes in thyroid output, it is the most sensitive marker of thyroid function — a TSH outside the normal range often precedes any change in T4 or T3 levels, and is therefore the first test ordered when thyroid disease is suspected."
+      },
+      {
+        "heading": "TSH ranges: what the numbers mean",
+        "body": "The conventional normal TSH range is 0.4 to 4.0 mIU/L, though many laboratories use slightly wider ranges such as 0.3–5.0 mIU/L and reference intervals vary by assay, age, and trimester of pregnancy. TSH above the upper limit suggests the thyroid is underactive (hypothyroidism) — the pituitary is working harder to stimulate a sluggish gland. TSH below the lower limit suggests overactivity (hyperthyroidism) — the pituitary is suppressing its signal because thyroid hormone levels are already high. During pregnancy TSH ranges are trimester-specific and lower overall because hCG (the pregnancy hormone) has a mild TSH-like effect; guidelines now commonly use 2.5 mIU/L as the upper limit in the first trimester."
+      },
+      {
+        "heading": "High TSH — understanding hypothyroidism",
+        "body": "A raised TSH indicates the thyroid is not producing enough hormone and the pituitary is compensating by sending stronger signals. The most common cause worldwide is Hashimoto's thyroiditis, an autoimmune condition in which the immune system gradually destroys thyroid tissue. Other causes include iodine deficiency, previous radioiodine treatment or surgery, certain medications (amiodarone, lithium, some immunotherapies), and — rarely — a pituitary tumour producing excess TSH. Symptoms of hypothyroidism include fatigue, weight gain, cold intolerance, constipation, dry skin, hair thinning, and cognitive slowing. When hypothyroidism is confirmed, treatment is daily levothyroxine (synthetic T4) at a dose titrated to bring TSH into the normal range, typically with annual monitoring once stable."
+      },
+      {
+        "heading": "Low TSH — understanding hyperthyroidism",
+        "body": "A suppressed TSH indicates the thyroid is producing excess hormone — or that hormone is being taken in excess (overtreatment with levothyroxine). The commonest cause of spontaneous hyperthyroidism is Graves' disease, an autoimmune condition where antibodies stimulate the TSH receptor directly. Toxic multinodular goitre and a single toxic adenoma (a nodule that produces hormone autonomously) are other causes. Symptoms include rapid or irregular heartbeat, unintended weight loss, heat intolerance, tremor, anxiety, and increased bowel frequency. Untreated hyperthyroidism raises the long-term risk of atrial fibrillation and osteoporosis. Treatment options include antithyroid drugs (carbimazole, methimazole, propylthiouracil), radioiodine ablation, or thyroid surgery depending on the cause, severity, and patient preference."
+      },
+      {
+        "heading": "Subclinical thyroid disease — when TSH is mildly abnormal",
+        "body": "Subclinical hypothyroidism is defined as a raised TSH (typically 4–10 mIU/L) with normal T4 and T3 levels and no or minimal symptoms. It is common — particularly in women over 60 — and often resolves spontaneously. Treatment is usually recommended when TSH is above 10 mIU/L, when symptoms are present, or during pregnancy. For mild elevation in asymptomatic older adults, the evidence for treatment is weak and repeat testing at six to twelve months is often preferred. Subclinical hyperthyroidism — a suppressed TSH with normal T4 and T3 — raises particular concern in older adults because even mild excess thyroid activity significantly increases atrial fibrillation risk and accelerates bone loss."
+      },
+      {
+        "heading": "Factors that affect TSH measurement",
+        "body": "TSH shows predictable physiological variation: levels follow a circadian rhythm, peaking in the late evening and early morning and reaching their nadir in the mid-afternoon — meaning the time of day a sample is taken can slightly alter the result. Acute illness, calorie restriction, and certain medications (dopamine, glucocorticoids) suppress TSH independently of true thyroid status. Biotin supplementation — common in hair and nail supplements — interferes with many TSH immunoassays and can produce falsely low or high TSH results depending on the assay design; it should be stopped for at least two days before testing. Thyroid antibodies (anti-TPO, anti-thyroglobulin) are measured alongside TSH when autoimmune thyroid disease is suspected. If a TSH result is unexpected given the clinical picture, repeating the test after addressing potential interfering factors is reasonable before making treatment decisions."
+      }
     ]
   },
   {

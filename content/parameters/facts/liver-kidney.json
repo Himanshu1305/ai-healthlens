@@ -687,6 +687,32 @@
       "BUN/Creatinine Ratio",
       "Cystatin C",
       "Microalbumin"
+    ],
+    "deepContent": [
+      {
+        "heading": "What creatinine is and where it comes from",
+        "body": "Creatinine is a waste product formed when muscles break down creatine phosphate during energy metabolism. Because muscular activity is relatively constant from day to day and muscle mass is fairly stable in healthy adults, creatinine is produced at a steady rate and filtered continuously by the kidneys into urine. This predictability makes it a useful — though imperfect — marker of kidney filtration. The key limitation is that creatinine reflects muscle mass as much as kidney function: a muscular person has higher baseline creatinine than a frail elderly person, and their kidneys could be functioning equally well. This is why creatinine is now almost always used alongside eGFR (estimated glomerular filtration rate), which mathematically adjusts for age, sex, and ethnicity to give a more accurate picture of kidney function."
+      },
+      {
+        "heading": "Creatinine reference ranges and what matters more — eGFR",
+        "body": "Typical reference ranges for serum creatinine are 0.7–1.2 mg/dL for men and 0.5–1.0 mg/dL for women, though ranges vary by laboratory and by the equation used. Because these ranges do not account for body size or age, a creatinine of 1.1 mg/dL might be entirely normal in a 25-year-old athletic man but indicate meaningful kidney impairment in an 80-year-old woman with low muscle mass. eGFR — derived from creatinine plus age, sex, and in some equations ethnicity — is the preferred measure for staging chronic kidney disease (CKD): above 90 is normal or high, 60–89 mild, 45–59 moderate, 30–44 moderately severe, 15–29 severe, and below 15 is kidney failure. A single eGFR below 60 warrants repeat testing; two results below 60 three months apart confirm CKD."
+      },
+      {
+        "heading": "What high creatinine means — acute vs chronic kidney disease",
+        "body": "A raised creatinine indicates reduced kidney filtration, but whether the cause is new (acute kidney injury, AKI) or long-standing (chronic kidney disease, CKD) matters enormously for management. AKI — a sudden rise in creatinine over hours to days — can result from dehydration, blood pressure collapse, medications (NSAIDs, contrast dye, certain antibiotics), severe infection, or urinary tract obstruction. It is often reversible if the cause is identified and removed promptly. CKD involves gradual kidney damage over months to years, most commonly caused by diabetes, hypertension, or glomerulonephritis. CKD is not reversible but its progression can be substantially slowed through blood pressure control, glucose management, low-protein diet in advanced disease, and medications including ACE inhibitors, ARBs, and SGLT2 inhibitors."
+      },
+      {
+        "heading": "Common causes of temporarily raised creatinine",
+        "body": "Several factors raise creatinine without indicating true kidney damage. A high-protein meal — particularly red meat — temporarily raises creatinine because cooked meat contains creatine that is converted to creatinine after absorption. Athletes and people with high muscle mass have higher baseline creatinine regardless of kidney function. Creatine supplements directly raise creatinine. Dehydration concentrates all solutes in blood including creatinine. Certain medications falsely elevate creatinine by interfering with laboratory measurement or by blocking creatinine secretion from the tubules — trimethoprim, cimetidine, and some HIV medications are notable examples. If creatinine rises slightly after starting a new medication, checking the medication's known interactions before concluding kidney function has worsened is worthwhile."
+      },
+      {
+        "heading": "What low creatinine means",
+        "body": "Low creatinine is less concerning than high creatinine and usually reflects low muscle mass rather than any kidney problem. It is common in elderly people, in people who are very thin or malnourished, and in those with muscle-wasting conditions such as muscular dystrophy or prolonged illness. During pregnancy creatinine falls by 25–40% because blood volume and kidney filtration both increase, so the normal range shifts downward and even mildly raised creatinine warrants attention. Low creatinine does not require treatment — the goal is to understand it in context rather than chase the number."
+      },
+      {
+        "heading": "Protecting your kidneys — lifestyle and monitoring",
+        "body": "The two most important modifiable risk factors for kidney disease are poorly controlled blood pressure and diabetes — managing both aggressively is the most evidence-based way to slow kidney decline. Adequate hydration is important, particularly during illness or in hot weather. NSAIDs (ibuprofen, naproxen, diclofenac) reduce blood flow to the kidneys and should be avoided or used sparingly in anyone with known or suspected kidney disease. Contrast dye used in CT scans and angiograms carries a risk of AKI in people with pre-existing kidney impairment — this risk should be discussed with the requesting doctor before any such procedure. For people diagnosed with CKD, monitoring frequency depends on the stage — from annual checks in early CKD to more frequent reviews as eGFR falls below 30."
+      }
     ]
   },
   {
