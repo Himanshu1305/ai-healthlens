@@ -18,7 +18,7 @@
     "verify:seo": "tsx scripts/verify-seo.ts",
     "verify:rls": "tsx scripts/verify-rls.ts",
     "seed:dictionary": "tsx scripts/seed-dictionary.ts",
-    "cf:build": "tsx scripts/build-search-index.ts && tsx scripts/build-llms.ts && opennextjs-cloudflare build",
+    "cf:build": "tsx scripts/build-search-index.ts && tsx scripts/build-llms.ts && opennextjs-cloudflare build --dangerouslyUseUnsupportedNextVersion",
     "cf:deploy": "opennextjs-cloudflare deploy",
     "build:edge": "node scripts/build-edge-function.mjs",
     "deploy:edge": "node scripts/build-edge-function.mjs && npx supabase functions deploy process-report --project-ref ayoqespnnkoqkxdahihv --no-verify-jwt"
