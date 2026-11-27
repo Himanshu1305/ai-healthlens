@@ -32,7 +32,7 @@ export const TE_GLOSSARY_PAGE: TeGlossaryPage = {
   intro:
     "మీ రక్త పరీక్ష నివేదికలో కనిపించే సాధారణ పదాలు ఇక్కడ తెలుగులో వివరించబడ్డాయి.",
   lastReviewed: "2026-11-12",
-  publishEnv: "staging",
+  publishEnv: "production",
 };
 
 export const TE_GLOSSARY: TeGlossaryEntry[] = [

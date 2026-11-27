@@ -74,6 +74,30 @@ function isNonStandardPort(request: NextRequest): boolean {
 }
 
 /**
+ * GSC FIX #2b — 301 redirect from non-standard ports to canonical URL.
+ *
+ * Pages served on :2096 / :2083 accumulated wasted impressions in GSC. The
+ * noindex header (fix #2a, above) stops future indexing, but a permanent
+ * redirect consolidates any existing signals onto the canonical apex URL and
+ * tells crawlers not to come back to those ports.
+ *
+ * Only fires on the real production domain so dev workflows are unaffected.
+ * Strips the port and forces https so the redirect always lands on the
+ * canonical origin.
+ */
+function portRedirect(request: NextRequest): NextResponse | null {
+  const host = request.headers.get("host") ?? request.nextUrl.host;
+  const port = host.split(":")[1] ?? "";
+  if (STANDARD_PORTS.has(port)) return null;
+  // Only redirect on the real production domain, not on workers.dev / localhost.
+  if (!host.includes("readmyreport.com")) return null;
+  const url = request.nextUrl.clone();
+  url.host = host.split(":")[0]; // strip the port
+  url.protocol = "https:";
+  return NextResponse.redirect(url, { status: 301 });
+}
+
+/**
  * GSC FIX #1 — www → apex 301 redirect.
  *
  * Both `readmyreport.com` and `www.readmyreport.com` were indexed as separate
@@ -99,6 +123,11 @@ export async function middleware(request: NextRequest) {
   // redirected immediately without triggering a Supabase session lookup.
   const wwwRedir = wwwRedirect(request);
   if (wwwRedir) return wwwRedir;
+
+  // GSC FIX #2b — 301 redirect from non-standard port URLs to canonical.
+  // Runs before the session lookup so bots are bounced cheaply.
+  const portRedir = portRedirect(request);
+  if (portRedir) return portRedir;
 
   // GSC FIX #2 — stamp noindex on responses from non-standard ports so Google
   // de-indexes dev/staging environments (:2096, :2083) on next crawl.

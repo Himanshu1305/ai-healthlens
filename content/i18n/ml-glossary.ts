@@ -33,7 +33,7 @@ export const ML_GLOSSARY_PAGE: MlGlossaryPage = {
   intro:
     "നിങ്ങളുടെ രക്ത പരിശോധന റിപ്പോർട്ടിൽ കാണുന്ന സാധാരണ പദങ്ങൾ ഇവിടെ മലയാളത്തിൽ വിശദീകരിക്കുന്നു.",
   lastReviewed: "2026-11-12",
-  publishEnv: "staging",
+  publishEnv: "production",
 };
 
 export const ML_GLOSSARY: MlGlossaryEntry[] = [
