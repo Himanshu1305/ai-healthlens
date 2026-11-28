@@ -19,15 +19,25 @@ const PATH = "/calculators/a1c";
 export function generateMetadata(): Metadata {
   const url = `${baseUrl()}${PATH}`;
   return {
-    title: `A1C to eAG Calculator — Free Online Tool | ${brand.name}`,
+    title: `A1C Calculator — Convert A1C ↔ Blood Glucose (mg/dL) | ${brand.name}`,
     description:
-      "Free A1C to eAG calculator. Convert HbA1c percentage to estimated average glucose in mg/dL or mmol/L, with an interpretation table based on ADA 2024 guidelines.",
-    keywords: ["A1C calculator", "HbA1c to eAG", "A1C to average glucose", "A1C converter"],
+      "Free A1C calculator: convert HbA1c % to average blood glucose in mg/dL, or enter a glucose value (e.g. 126 mg/dL) to find the equivalent A1C. Based on ADA 2024 guidelines.",
+    keywords: [
+      "A1C calculator",
+      "glucose to A1C",
+      "mg/dL to A1C",
+      "HbA1c calculator",
+      "A1C to eAG",
+      "blood sugar to A1C",
+      "126 mg/dl to a1c",
+      "140 glucose to a1c",
+      "A1C converter",
+    ],
     alternates: { canonical: url },
     openGraph: {
-      title: "A1C to eAG Calculator",
+      title: "A1C ↔ Blood Glucose Calculator",
       description:
-        "Free A1C to eAG calculator. Convert HbA1c percentage to estimated average glucose in mg/dL or mmol/L.",
+        "Convert A1C % to blood glucose mg/dL, or enter a glucose value to find its A1C equivalent. Free, based on ADA 2024 guidelines.",
       url,
       images: [`${baseUrl()}/og-default.png`],
     },
@@ -36,8 +46,20 @@ export function generateMetadata(): Metadata {
 
 const faqs = [
   {
-    q: "What is the formula to convert A1C to eAG?",
-    a: "The ADA formula is: eAG (mg/dL) = (28.7 × A1C%) − 46.7. To convert to mmol/L, divide by 18.016. This formula comes from Nathan et al. (Diabetes Care, 2008).",
+    q: "What is the formula to convert A1C to blood glucose (mg/dL)?",
+    a: "The ADA formula is: eAG (mg/dL) = (28.7 × A1C%) − 46.7. For example, an A1C of 6.5% equals approximately 140 mg/dL. To convert to mmol/L, divide by 18.016. This formula comes from Nathan et al. (Diabetes Care, 2008).",
+  },
+  {
+    q: "How do I convert a blood glucose value (mg/dL) to an A1C?",
+    a: "Use the reverse formula: A1C% = (blood glucose mg/dL + 46.7) ÷ 28.7. For example, 126 mg/dL corresponds to an A1C of about 5.9%. This calculator's 'eAG → A1C' tab does this conversion instantly.",
+  },
+  {
+    q: "What A1C does 126 mg/dL equal?",
+    a: "Using the ADA formula: A1C = (126 + 46.7) ÷ 28.7 ≈ 6.0%. A fasting glucose of 126 mg/dL is the threshold for a diabetes diagnosis — but note that one reading alone is not a diagnosis; your doctor will confirm with an A1C or repeat glucose test.",
+  },
+  {
+    q: "What A1C does 140 mg/dL equal?",
+    a: "140 mg/dL corresponds to approximately A1C 6.5%, which is at the threshold for the diabetes range per ADA 2024 guidelines. However, the eAG value represents a 2–3 month average, not a single reading.",
   },
   {
     q: "What is a normal A1C?",
@@ -59,9 +81,9 @@ export default function A1cCalculatorPage() {
 
   const jsonLd = jsonLdString(
     medicalWebPage({
-      name: "A1C to eAG Calculator",
+      name: "A1C ↔ Blood Glucose Calculator",
       description:
-        "Free A1C to eAG calculator based on ADA 2024 guidelines.",
+        "Free A1C and blood glucose converter based on ADA 2024 guidelines. Convert A1C to mg/dL or mg/dL to A1C.",
       url,
       aboutName: "HbA1c",
       aboutType: "MedicalWebPage",
@@ -86,12 +108,17 @@ export default function A1cCalculatorPage() {
       </nav>
 
       <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-        A1C to eAG Calculator
+        A1C ↔ Blood Glucose Calculator
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-muted">
-        Convert your HbA1c percentage to an estimated average glucose (eAG) value in mg/dL or
-        mmol/L, or convert the other way. Based on the ADA formula (Nathan et al., 2008).
+        Convert your HbA1c (%) to an estimated average glucose (eAG) in mg/dL or mmol/L — or
+        enter a blood glucose value to find its A1C equivalent. Based on the ADA formula
+        (Nathan et al., 2008).
       </p>
+      <div className="mt-4 rounded-lg border border-hairline bg-surface px-4 py-3 text-sm text-muted">
+        <strong className="text-ink">Quick conversions:</strong>{" "}
+        126 mg/dL ≈ A1C 6.0% · 140 mg/dL ≈ A1C 6.5% · 180 mg/dL ≈ A1C 7.9% · A1C 7% ≈ 154 mg/dL
+      </div>
 
       <div className="mt-8">
         <A1cCalculator />
