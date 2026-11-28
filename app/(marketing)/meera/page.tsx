@@ -37,6 +37,10 @@ export async function generateMetadata(): Promise<Metadata> {
       url: `${base}/meera`,
       images: [`${base}/og-default.png`],
     },
+    twitter: {
+      title,
+      description,
+    },
   };
 }
 

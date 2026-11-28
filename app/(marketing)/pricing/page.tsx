@@ -21,6 +21,10 @@ export async function generateMetadata(): Promise<Metadata> {
       url: `${base}/pricing`,
       images: [`${base}/og-default.png`],
     },
+    twitter: {
+      title,
+      description,
+    },
   };
 }
 
