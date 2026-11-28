@@ -22,10 +22,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `${base}/${LANG}/parameters/${p.slug}`;
   const enUrl = `${base}/parameters/${p.enSlug}`;
   return {
-    title: `${p.h1} | ${brand.name}`,
+    title: `${p.h1} — ${p.testName} | ${brand.name}`,
     description: p.metaDescription,
     alternates: { canonical: url, languages: { [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
-    openGraph: { title: p.h1, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
+    openGraph: { title: `${p.h1} — ${p.testName}`, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
