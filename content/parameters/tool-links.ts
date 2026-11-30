@@ -10,7 +10,7 @@ const EGFR: RelatedLink = { label: "eGFR calculator (CKD-EPI 2021)", href: "/cal
 const CHOL: RelatedLink = { label: "Cholesterol ratio calculator", href: "/calculators/cholesterol-ratio" };
 
 export const PARAMETER_TOOL_LINKS: Record<string, RelatedLink[]> = {
-  Creatinine: [EGFR],
+  Creatinine: [EGFR, { label: "Creatinine blood test guide", href: "/blog/creatinine-blood-test" }],
   Urea: [EGFR],
   "BUN/Creatinine Ratio": [EGFR],
   "LDL Cholesterol": [CHOL],
@@ -22,6 +22,9 @@ export const PARAMETER_TOOL_LINKS: Record<string, RelatedLink[]> = {
   TSH: [{ label: "TSH blood test guide", href: "/blog/tsh-blood-test" }],
   MCV: [{ label: "MCV blood test guide", href: "/blog/mcv-blood-test" }],
   MCH: [{ label: "MCH blood test guide", href: "/blog/mch-blood-test" }],
+  Hemoglobin: [{ label: "Hemoglobin blood test guide", href: "/blog/hemoglobin-blood-test" }],
+  WBC: [{ label: "WBC blood test guide", href: "/blog/wbc-blood-test" }],
+  "Platelet Count": [{ label: "Platelet count blood test guide", href: "/blog/platelet-count-blood-test" }],
 };
 
 export function toolLinksFor(canonical: string): RelatedLink[] {

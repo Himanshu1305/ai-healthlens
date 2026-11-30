@@ -82,6 +82,7 @@ describe("phase 7 — sitemap", () => {
       1 + // SEO overnight: /blog index
       2 + // SEO overnight: /blog/mcv-blood-test, /blog/mch-blood-test
       1 + // SEO Sprint 1: /blog/tsh-blood-test
+      4 + // SEO sprint: /blog/{hemoglobin,wbc,platelet-count,creatinine}-blood-test
       1 + // SEO overnight: /calculators index
       1 + // SEO overnight: /calculators/a1c
       2 + // SEO Sprint 1: /calculators/egfr, /calculators/cholesterol-ratio

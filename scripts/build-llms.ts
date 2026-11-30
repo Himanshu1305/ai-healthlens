@@ -25,6 +25,10 @@ import { REPORT_FORMATS } from "@/content/learn/report-formats";
 import { MCV_ARTICLE } from "@/content/blog/mcv";
 import { MCH_ARTICLE } from "@/content/blog/mch";
 import { TSH_ARTICLE } from "@/content/blog/tsh";
+import { HEMOGLOBIN_ARTICLE } from "@/content/blog/hemoglobin";
+import { WBC_ARTICLE } from "@/content/blog/wbc";
+import { PLATELETS_ARTICLE } from "@/content/blog/platelets";
+import { CREATININE_ARTICLE } from "@/content/blog/creatinine";
 import { UNDERSTAND_COMPARISONS } from "@/content/understand/comparisons";
 
 // The canonical production domain when built for production; falls back to the
@@ -111,7 +115,7 @@ function build(): string {
 
   L.push("## Blood test guides");
   L.push(`- All guides: ${base}/blog`);
-  for (const a of [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE]) {
+  for (const a of [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE, HEMOGLOBIN_ARTICLE, WBC_ARTICLE, PLATELETS_ARTICLE, CREATININE_ARTICLE]) {
     L.push(`- ${a.title}: ${base}/blog/${a.slug}`);
   }
   L.push("");
