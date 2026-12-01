@@ -19,6 +19,7 @@ import { HEMOGLOBIN_ARTICLE } from "@/content/blog/hemoglobin";
 import { WBC_ARTICLE } from "@/content/blog/wbc";
 import { PLATELETS_ARTICLE } from "@/content/blog/platelets";
 import { CREATININE_ARTICLE } from "@/content/blog/creatinine";
+import { BLOG_ARTICLES } from "@/content/blog";
 import { findArticleBySlug } from "@/content/learn/articles";
 import { publishedUnderstandPages } from "@/content/understand/data";
 import { publishedFoodHubs } from "@/content/foods/data";
@@ -98,7 +99,7 @@ describe("internal links resolve to real pages", () => {
   const known = {
     understand: new Set(publishedUnderstandPages().map((p) => p.slug)),
     foods: new Set(publishedFoodHubs().map((h) => h.slug)),
-    blog: new Set([MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE, HEMOGLOBIN_ARTICLE, WBC_ARTICLE, PLATELETS_ARTICLE, CREATININE_ARTICLE].map((a) => a.slug)),
+    blog: new Set(BLOG_ARTICLES.map((a) => a.slug)),
   };
   function resolves(href: string): boolean {
     let m: RegExpMatchArray | null;
@@ -107,11 +108,11 @@ describe("internal links resolve to real pages", () => {
     if ((m = href.match(/^\/foods\/([^/]+)$/))) return known.foods.has(m[1]);
     if ((m = href.match(/^\/blog\/([^/]+)$/))) return known.blog.has(m[1]);
     if ((m = href.match(/^\/learn\/([^/]+)\/([^/]+)$/))) return findArticleBySlug(m[2])?.category === m[1];
-    if ((m = href.match(/^\/calculators\/([^/]+)$/))) return ["a1c", "egfr", "cholesterol-ratio"].includes(m[1]);
+    if ((m = href.match(/^\/calculators\/([^/]+)$/))) return ["a1c", "egfr", "cholesterol-ratio", "bmi", "homa-ir", "anion-gap", "corrected-calcium"].includes(m[1]);
     return ["/upload", "/enter-results"].includes(href);
   }
   it("blog relatedLinks and parameter links", () => {
-    for (const a of [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE, HEMOGLOBIN_ARTICLE, WBC_ARTICLE, PLATELETS_ARTICLE, CREATININE_ARTICLE]) {
+    for (const a of BLOG_ARTICLES) {
       expect(a.parameter, a.slug).toBeTruthy();
       for (const l of [a.parameter!, ...(a.relatedLinks ?? [])]) expect(resolves(l.href), `${a.slug} → ${l.href}`).toBe(true);
     }

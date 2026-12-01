@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
+import { GuidesAndToolsLinks } from "@/components/GuidesAndToolsLinks";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
@@ -22,6 +24,7 @@ export default async function LearnHubPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+      <BreadcrumbJsonLd trail={[["Learn", "/learn"]]} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("hubTitle")}
       </h1>
@@ -38,6 +41,8 @@ export default async function LearnHubPage() {
         </span>
         <span className="mt-1 block text-sm text-muted">{t("mechanicsCardBody")}</span>
       </Link>
+
+      <GuidesAndToolsLinks className="mt-6" />
 
       <div className="mt-10 space-y-10">
         {Object.values(CATEGORIES).map((cat) => {

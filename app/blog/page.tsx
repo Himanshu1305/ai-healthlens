@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
-import { MCV_ARTICLE } from "@/content/blog/mcv";
-import { MCH_ARTICLE } from "@/content/blog/mch";
-import { TSH_ARTICLE } from "@/content/blog/tsh";
-import { HEMOGLOBIN_ARTICLE } from "@/content/blog/hemoglobin";
-import { WBC_ARTICLE } from "@/content/blog/wbc";
-import { PLATELETS_ARTICLE } from "@/content/blog/platelets";
-import { CREATININE_ARTICLE } from "@/content/blog/creatinine";
+import { BLOG_ARTICLES } from "@/content/blog";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
 
-const ARTICLES = [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE, HEMOGLOBIN_ARTICLE, WBC_ARTICLE, PLATELETS_ARTICLE, CREATININE_ARTICLE];
+const ARTICLES = BLOG_ARTICLES;
 
 export function generateMetadata(): Metadata {
   const base = baseUrl();

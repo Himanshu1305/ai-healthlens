@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import {
@@ -28,6 +29,7 @@ export default function UnderstandIndex() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+      <BreadcrumbJsonLd trail={[["Understanding your test results", "/understand"]]} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Understanding your test results
       </h1>

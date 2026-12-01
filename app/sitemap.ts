@@ -16,6 +16,7 @@ import { ES_PATTERN_PAGES } from "@/content/es/patterns";
 import { PT_PATTERN_PAGES } from "@/content/pt/patterns";
 import { allPublishedLangPages, LANG_CODES } from "@/content/i18n/data";
 import { publishedUnderstandPages } from "@/content/understand/data";
+import { BLOG_ARTICLES } from "@/content/blog";
 import { publishedPatternPages } from "@/content/patterns/data";
 import { publishedConditionPages } from "@/content/conditions/data";
 
@@ -48,19 +49,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/why-readmyreport`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // SEO overnight fixes — blog index + articles, calculators index + A1C, /enter-results, Telugu/Malayalam glossaries.
   entries.push({ url: `${base}/blog`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
-  entries.push({ url: `${base}/blog/mcv-blood-test`, lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.8 });
-  entries.push({ url: `${base}/blog/mch-blood-test`, lastModified: new Date("2026-11-12"), changeFrequency: "monthly", priority: 0.8 });
-  entries.push({ url: `${base}/blog/tsh-blood-test`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
-  entries.push({ url: `${base}/blog/hemoglobin-blood-test`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 });
-  entries.push({ url: `${base}/blog/wbc-blood-test`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 });
-  entries.push({ url: `${base}/blog/platelet-count-blood-test`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 });
-  entries.push({ url: `${base}/blog/creatinine-blood-test`, lastModified: new Date("2026-11-30"), changeFrequency: "monthly", priority: 0.8 });
+  for (const a of BLOG_ARTICLES) {
+    entries.push({ url: `${base}/blog/${a.slug}`, lastModified: new Date(a.lastReviewed), changeFrequency: "monthly", priority: 0.8 });
+  }
   entries.push({ url: `${base}/calculators`, lastModified: now, changeFrequency: "weekly", priority: 0.7 });
   entries.push({ url: `${base}/calculators/a1c`, lastModified: now, changeFrequency: "monthly", priority: 0.8 });
   // SEO Sprint 1 — public annual-review explainer (the signed-in feature at /annual-review is noindex).
   entries.push({ url: `${base}/annual-blood-test-review`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/calculators/egfr`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/calculators/cholesterol-ratio`, lastModified: new Date("2026-11-15"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/bmi`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/homa-ir`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/anion-gap`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/corrected-calcium`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/enter-results`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // Telugu and Malayalam glossaries — staging only; excluded from production by publishEnv check in those pages.
   if (process.env.NEXT_PUBLIC_PUBLISH_ENV !== "production") {

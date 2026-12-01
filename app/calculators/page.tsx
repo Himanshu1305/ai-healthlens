@@ -2,38 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { CALCULATORS } from "@/lib/calculators/registry";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
 }
 
-const CALCULATORS = [
-  {
-    slug: "a1c",
-    title: "A1C to eAG Calculator",
-    description:
-      "Convert your HbA1c percentage to estimated average glucose (mg/dL or mmol/L) using the ADA 2024 formula.",
-  },
-  {
-    slug: "egfr",
-    title: "eGFR Calculator (CKD-EPI 2021)",
-    description:
-      "Estimate kidney function from serum creatinine, age and sex using the race-free CKD-EPI 2021 equation and KDIGO stages.",
-  },
-  {
-    slug: "cholesterol-ratio",
-    title: "Cholesterol Ratio Calculator",
-    description:
-      "Work out your total cholesterol to HDL ratio, LDL to HDL ratio and non-HDL cholesterol from your lipid panel.",
-  },
-];
 
 export function generateMetadata(): Metadata {
   const base = baseUrl();
   return {
     title: `Health Calculators | ${brand.name}`,
     description:
-      "Free health calculators for understanding lab results — A1C to average glucose, eGFR kidney function, cholesterol ratios and more.",
+      "Free health calculators for understanding lab results — A1C to average glucose, eGFR kidney function, cholesterol ratios, BMI, HOMA-IR, anion gap and corrected calcium.",
     alternates: { canonical: `${base}/calculators` },
     openGraph: {
       title: `Health Calculators | ${brand.name}`,

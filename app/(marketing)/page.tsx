@@ -8,6 +8,7 @@ import { HomeHero } from "@/components/home/HomeHero";
 import { StatsBar } from "@/components/home/StatsBar";
 import { SituationTiles } from "@/components/home/SituationTiles";
 import { Reveal } from "@/components/home/Reveal";
+import { GuidesAndToolsLinks } from "@/components/GuidesAndToolsLinks";
 
 /**
  * app/(marketing)/page.tsx — the redesigned homepage (HOMEPAGE_REDESIGN). Server
@@ -218,6 +219,7 @@ export default function LandingPage() {
             ))}
           </ul>
         </div>
+        <GuidesAndToolsLinks className="mt-6" />
       </div>
       </section>
 

@@ -29,6 +29,10 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - A1C to eAG calculator (ADA formula): https://aihealthlens.usdvisionai.workers.dev/calculators/a1c
 - eGFR calculator (CKD-EPI 2021, KDIGO stages): https://aihealthlens.usdvisionai.workers.dev/calculators/egfr
 - Cholesterol ratio calculator (TC/HDL, LDL/HDL, non-HDL): https://aihealthlens.usdvisionai.workers.dev/calculators/cholesterol-ratio
+- BMI calculator for Indians (Asian and WHO cut-offs): https://aihealthlens.usdvisionai.workers.dev/calculators/bmi
+- HOMA-IR insulin resistance calculator: https://aihealthlens.usdvisionai.workers.dev/calculators/homa-ir
+- Anion gap calculator (with albumin correction): https://aihealthlens.usdvisionai.workers.dev/calculators/anion-gap
+- Corrected calcium calculator (Payne formula): https://aihealthlens.usdvisionai.workers.dev/calculators/corrected-calcium
 
 ## Blood test guides
 - All guides: https://aihealthlens.usdvisionai.workers.dev/blog
@@ -39,6 +43,12 @@ Reports are sent over the internet to Google Document AI (to read the text) and 
 - WBC Blood Test: Normal Range, High and Low WBC Count: https://aihealthlens.usdvisionai.workers.dev/blog/wbc-blood-test
 - Platelet Count Blood Test: Normal Range, Low Platelets and Dengue: https://aihealthlens.usdvisionai.workers.dev/blog/platelet-count-blood-test
 - Creatinine Blood Test: Normal Range, High Creatinine and eGFR: https://aihealthlens.usdvisionai.workers.dev/blog/creatinine-blood-test
+- HbA1c Test: Normal Range, Prediabetes and Diabetes Levels: https://aihealthlens.usdvisionai.workers.dev/blog/hba1c-test
+- Vitamin D Test: Normal Range, Deficiency and Toxicity Levels: https://aihealthlens.usdvisionai.workers.dev/blog/vitamin-d-test
+- CRP Blood Test: Normal Range, High CRP and hs-CRP: https://aihealthlens.usdvisionai.workers.dev/blog/crp-blood-test
+- Lipid Profile Test: Normal Cholesterol, LDL, HDL and Triglycerides: https://aihealthlens.usdvisionai.workers.dev/blog/lipid-profile-test
+- Liver Function Test (LFT): Normal Values for SGPT, SGOT and Bilirubin: https://aihealthlens.usdvisionai.workers.dev/blog/liver-function-test
+- Thyroid Profile Test: T3, T4, TSH Normal Range and Result Patterns: https://aihealthlens.usdvisionai.workers.dev/blog/thyroid-profile-test
 
 ## Compare two tests
 - LDL Cholesterol vs HDL Cholesterol: https://aihealthlens.usdvisionai.workers.dev/understand/ldl-vs-hdl

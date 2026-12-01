@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { brand } from "@/lib/brand";
@@ -122,6 +123,7 @@ export default async function WhyReadMyReportPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+      <BreadcrumbJsonLd trail={[["Why ReadMyReport", "/why-readmyreport"]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* Hero */}
