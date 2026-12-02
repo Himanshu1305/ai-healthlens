@@ -88,6 +88,14 @@
           "url": "https://www.who.int/publications/i/item/WHO-NMH-NHD-MNM-11.1"
         }
       }
+    ],
+    "titleOverride": "Hemoglobin normal range: men 13.0–17.0 g/dL, women 12.0–15.0 g/dL | interpret blood test",
+    "relatedParameterCanonicals": [
+      "Hematocrit (PCV)",
+      "RBC",
+      "MCV",
+      "MCHC",
+      "Ferritin"
     ]
   },
   {
@@ -165,6 +173,13 @@
           "What change in my RBC would you see as meaningful at my next test?"
         ]
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Hemoglobin",
+      "Hematocrit (PCV)",
+      "MCV",
+      "MCH",
+      "MCHC"
     ]
   },
   {
@@ -233,6 +248,13 @@
           "At what WBC level would you consider this urgent?"
         ]
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Neutrophils",
+      "Lymphocytes",
+      "Monocytes",
+      "Absolute Neutrophil Count",
+      "Platelet Count"
     ]
   },
   {
@@ -302,6 +324,14 @@
           "What platelet count would you want to see at the repeat test before you are reassured?"
         ]
       }
+    ],
+    "titleOverride": "Platelet Count normal range: 150,000–400,000 /µL | interpret blood test results",
+    "relatedParameterCanonicals": [
+      "MPV",
+      "PDW",
+      "WBC",
+      "Hemoglobin",
+      "D-dimer"
     ]
   },
   {
@@ -395,6 +425,14 @@
           "year": "2010"
         }
       }
+    ],
+    "titleOverride": "Hematocrit (PCV) normal range: men 40–52%, women 36–48% | interpret CBC result",
+    "relatedParameterCanonicals": [
+      "Hemoglobin",
+      "RBC",
+      "MCV",
+      "MCHC",
+      "MCH"
     ]
   },
   {
@@ -430,7 +468,33 @@
       "Alcohol intake"
     ],
     "indiaContext": "A thalassemia trait, an inherited blood condition, is common in some Indian communities. It is a frequent reason for a low MCV value on Indian lab reports.",
-    "titleOverride": "MCV Blood Test: What It Means",
+    "titleOverride": "What Does High MCV Mean in a Blood Test?",
+    "deepContent": [
+      {
+        "heading": "What is MCV?",
+        "body": "MCV stands for Mean Corpuscular Volume. It is part of a standard full blood count and measures the average size of your red blood cells in femtolitres (fL). Red blood cells carry oxygen from your lungs to every tissue in your body. Their size matters because it reflects how well they were built, which in turn depends on nutrients like iron, vitamin B12, and folate."
+      },
+      {
+        "heading": "What is the normal MCV range?",
+        "body": "In most adults, a normal MCV is between 80 and 100 fL. The exact reference range varies between laboratories, so always compare your result to the range printed on your own lab report rather than a generic figure. A result within that range is considered typical for most healthy adults."
+      },
+      {
+        "heading": "What does a high MCV mean?",
+        "body": "A high MCV (above 100 fL) means your red blood cells are larger than average, a condition called macrocytosis. The most common causes are low vitamin B12 and low folate. High alcohol intake and certain medicines — including some used for epilepsy or cancer — can also raise MCV. Your doctor will interpret a high MCV alongside your other blood results and symptoms before deciding whether further testing is needed."
+      },
+      {
+        "heading": "What causes a high MCV?",
+        "body": "The most frequent causes of a high MCV are vitamin B12 deficiency, folate deficiency, and regular heavy alcohol use. Other causes include hypothyroidism, liver disease, and some medications. In B12 or folate deficiency, red blood cells grow too large because they cannot divide properly during production."
+      },
+      {
+        "heading": "What does a low MCV mean?",
+        "body": "A low MCV (below 80 fL) means your red blood cells are smaller than average, a condition called microcytosis. The most common cause is iron deficiency anaemia, which is widespread globally and very common in India. Another frequent cause in India is thalassemia trait, an inherited blood condition that reduces how much haemoglobin each cell can carry. Your doctor will check your ferritin and haemoglobin result alongside MCV to understand the cause."
+      },
+      {
+        "heading": "When should I see a doctor?",
+        "body": "If your MCV is outside the reference range on your report, it is worth discussing with your doctor, especially if you are also experiencing tiredness, breathlessness, or dizziness. A single abnormal MCV does not on its own mean there is a serious problem — it is one piece of information your doctor uses alongside your symptoms and other test results. If you are pregnant or planning a pregnancy, low MCV alongside low ferritin is particularly worth checking promptly."
+      }
+    ],
     "primaryKeyword": "MCV blood test",
     "secondaryKeywords": [
       "MCV blood test",
@@ -468,6 +532,13 @@
         "q": "What causes a high MCV?",
         "a": "A high MCV is frequently linked to low vitamin B12, low folate, or high alcohol intake. Certain medicines can also raise MCV. Your doctor will look at your result alongside your symptoms and other blood results to understand the cause."
       }
+    ],
+    "relatedParameterCanonicals": [
+      "MCH",
+      "MCHC",
+      "RDW",
+      "Hemoglobin",
+      "Ferritin"
     ]
   },
   {
@@ -502,7 +573,15 @@
       "Liver function",
       "Hydration"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "MCH normal range: 27–33 pg | interpret mean corpuscular hemoglobin blood test",
+    "relatedParameterCanonicals": [
+      "MCHC",
+      "MCV",
+      "Hemoglobin",
+      "RBC",
+      "RDW"
+    ]
   },
   {
     "canonical": "MCHC",
@@ -536,7 +615,15 @@
       "Thalassemia trait",
       "Ongoing blood loss"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "MCHC normal range: 32–36 g/dL | interpret mean corpuscular hemoglobin concentration",
+    "relatedParameterCanonicals": [
+      "MCH",
+      "MCV",
+      "Hemoglobin",
+      "RBC",
+      "RDW"
+    ]
   },
   {
     "canonical": "RDW",
@@ -571,7 +658,14 @@
       "Thalassemia",
       "Chronic illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "MCV",
+      "MCH",
+      "MCHC",
+      "Hemoglobin",
+      "Ferritin"
+    ]
   },
   {
     "canonical": "Neutrophils",
@@ -610,7 +704,15 @@
       "Bone marrow suppression",
       "Viral illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Neutrophils normal range: 40–70% of WBC | interpret neutrophil count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Neutrophil Count",
+      "Lymphocytes",
+      "WBC",
+      "Monocytes",
+      "CRP"
+    ]
   },
   {
     "canonical": "Lymphocytes",
@@ -645,7 +747,15 @@
       "Age",
       "Chronic illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Lymphocytes normal range: 20–40% of WBC | interpret lymphocyte count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Lymphocyte Count",
+      "Neutrophils",
+      "WBC",
+      "Monocytes",
+      "ESR"
+    ]
   },
   {
     "canonical": "Monocytes",
@@ -682,7 +792,15 @@
       "Bone marrow activity",
       "Recovery from illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Monocytes normal range: 2–10% of WBC | interpret monocyte count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Monocyte Count",
+      "Neutrophils",
+      "Lymphocytes",
+      "WBC",
+      "CRP"
+    ]
   },
   {
     "canonical": "Eosinophils",
@@ -717,7 +835,15 @@
       "Asthma",
       "Skin conditions"
     ],
-    "indiaContext": "Parasite infections spread through soil are still common in parts of India. They are a known reason for a raised eosinophil count."
+    "indiaContext": "Parasite infections spread through soil are still common in parts of India. They are a known reason for a raised eosinophil count.",
+    "titleOverride": "Eosinophils normal range: 1–6% of WBC | interpret eosinophil count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Eosinophil Count",
+      "Basophils",
+      "WBC",
+      "Lymphocytes",
+      "IgE"
+    ]
   },
   {
     "canonical": "Basophils",
@@ -752,7 +878,14 @@
       "Medicines",
       "Infection"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "titleOverride": "Basophils normal range: 0–1% of WBC | interpret basophil count blood test",
+    "relatedParameterCanonicals": [
+      "Absolute Basophil Count",
+      "Eosinophils",
+      "WBC",
+      "Lymphocytes"
+    ]
   },
   {
     "canonical": "ESR",
@@ -798,7 +931,15 @@
       "Long-lasting infection or inflammation"
     ],
     "indiaContext": "ESR is widely used in India as a low-cost test. It helps track conditions such as tuberculosis, which is a heavy health burden here.",
-    "cannotTellYou": "ESR is non-specific: it rises with infections, autoimmune conditions, anaemia, some cancers, and in pregnancy, so a raised ESR on its own does not point to any single cause [CLSI, 2011]. The reference range also depends on whether the Westergren or Wintrobe method was used."
+    "cannotTellYou": "ESR is non-specific: it rises with infections, autoimmune conditions, anaemia, some cancers, and in pregnancy, so a raised ESR on its own does not point to any single cause [CLSI, 2011]. The reference range also depends on whether the Westergren or Wintrobe method was used.",
+    "titleOverride": "ESR normal range: men 0–15 mm/hr, women 0–20 mm/hr | interpret erythrocyte sedimentation rate",
+    "relatedParameterCanonicals": [
+      "CRP",
+      "hs-CRP",
+      "WBC",
+      "Hemoglobin",
+      "Procalcitonin"
+    ]
   },
   {
     "canonical": "MPV",
@@ -833,7 +974,29 @@
       "Blood-thinning medicines"
     ],
     "indiaContext": "",
-    "titleOverride": "MPV Blood Test: What It Means",
+    "titleOverride": "MPV Blood Test: What Your Blood Test MPV Result Means",
+    "deepContent": [
+      {
+        "heading": "What is MPV?",
+        "body": "MPV stands for Mean Platelet Volume. It is part of a standard full blood count and measures the average size of your platelets in femtolitres (fL). Platelets are small blood cells that help form clots to stop bleeding when you injure a blood vessel. Platelet size changes as your bone marrow produces new ones — newly made platelets tend to be larger than older ones — so MPV reflects how actively your body is making platelets."
+      },
+      {
+        "heading": "What is the normal MPV range?",
+        "body": "In most adults, a normal MPV falls between 7.5 and 12.5 fL. The reference range varies slightly between laboratories, so always check the range printed on your own lab report rather than using a general figure. A result within that range is considered typical for most healthy adults."
+      },
+      {
+        "heading": "What does a high MPV mean in a blood test?",
+        "body": "A high MPV means your platelets are larger than average. Larger platelets are often newly produced, which can suggest your bone marrow is working harder to replace platelets being lost or destroyed. A high MPV blood test result can be associated with conditions such as immune thrombocytopenia, vitamin D deficiency, thyroid disorders, or cardiovascular disease. It is usually interpreted alongside your platelet count rather than in isolation."
+      },
+      {
+        "heading": "What does a low MPV mean in a blood test?",
+        "body": "A low MPV means your platelets are smaller than average. This can be seen in conditions where platelet production in the bone marrow is reduced, such as aplastic anaemia or certain inflammatory conditions like lupus. As with a high MPV, a low result carries more meaning when your doctor considers it together with the rest of your blood count results and your symptoms."
+      },
+      {
+        "heading": "When should I discuss my MPV with a doctor?",
+        "body": "An abnormal MPV on its own rarely points to a single clear cause, so your doctor will look at it in context — alongside your platelet count, full blood count, symptoms, and medical history. If your MPV is outside the reference range on your report and you are also experiencing unexplained bruising, bleeding, or fatigue, it is worth raising with your doctor at your next visit."
+      }
+    ],
     "metaOverride": "MPV is the blood test result for average platelet size. Learn what your MPV level means, what the normal range is, and when to discuss it with your doctor.",
     "primaryKeyword": "blood test MPV",
     "secondaryKeywords": [
@@ -864,6 +1027,12 @@
         "q": "What does a low MPV mean in a blood test?",
         "a": "A low MPV means your platelets are smaller than average. This can be linked to lower bone marrow production or some nutritional factors. Your doctor interprets a low MPV together with your platelet count and clinical picture."
       }
+    ],
+    "relatedParameterCanonicals": [
+      "Platelet Count",
+      "PDW",
+      "WBC",
+      "Hemoglobin"
     ]
   },
   {
@@ -898,7 +1067,12 @@
       "Infections",
       "Nutrition"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Platelet Count",
+      "MPV",
+      "WBC"
+    ]
   },
   {
     "canonical": "Absolute Neutrophil Count",
@@ -935,7 +1109,14 @@
       "Viral illness"
     ],
     "indiaContext": "",
-    "cannotTellYou": "This count is commonly watched during chemotherapy, but a single reading on its own — without your treating team's clinical context — is hard to interpret [British Journal of Haematology, 2017]."
+    "cannotTellYou": "This count is commonly watched during chemotherapy, but a single reading on its own — without your treating team's clinical context — is hard to interpret [British Journal of Haematology, 2017].",
+    "relatedParameterCanonicals": [
+      "Neutrophils",
+      "WBC",
+      "Lymphocytes",
+      "Procalcitonin",
+      "CRP"
+    ]
   },
   {
     "canonical": "Absolute Lymphocyte Count",
@@ -971,7 +1152,12 @@
       "Age",
       "Chronic illness"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Lymphocytes",
+      "WBC",
+      "Neutrophils"
+    ]
   },
   {
     "canonical": "Reticulocyte Count",
@@ -1007,7 +1193,14 @@
       "Response to treatment",
       "Medicines"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "Hemoglobin",
+      "RBC",
+      "MCV",
+      "Ferritin",
+      "Vitamin B12"
+    ]
   },
   {
     "canonical": "Nucleated RBC",
@@ -1043,7 +1236,12 @@
       "Newborn body, which is normal",
       "Certain blood conditions"
     ],
-    "indiaContext": ""
+    "indiaContext": "",
+    "relatedParameterCanonicals": [
+      "RBC",
+      "Hemoglobin",
+      "Reticulocyte Count"
+    ]
   },
   {
     "canonical": "Absolute Monocyte Count",
@@ -1078,7 +1276,12 @@
       "Certain medicines"
     ],
     "indiaContext": "",
-    "answerLede": "Your Absolute Monocyte Count reports the monocytes themselves, not the percentage — a steadier figure when the total white count shifts."
+    "answerLede": "Your Absolute Monocyte Count reports the monocytes themselves, not the percentage — a steadier figure when the total white count shifts.",
+    "relatedParameterCanonicals": [
+      "Monocytes",
+      "WBC",
+      "Neutrophils"
+    ]
   },
   {
     "canonical": "Absolute Eosinophil Count",
@@ -1113,7 +1316,12 @@
       "Certain medicines"
     ],
     "indiaContext": "",
-    "answerLede": "Your Absolute Eosinophil Count reports the eosinophils themselves, not the percentage share."
+    "answerLede": "Your Absolute Eosinophil Count reports the eosinophils themselves, not the percentage share.",
+    "relatedParameterCanonicals": [
+      "Eosinophils",
+      "WBC",
+      "Basophils"
+    ]
   },
   {
     "canonical": "Absolute Basophil Count",
@@ -1148,6 +1356,11 @@
       "Certain medicines"
     ],
     "indiaContext": "",
-    "answerLede": "Your Absolute Basophil Count reports the basophils themselves, not the percentage share."
+    "answerLede": "Your Absolute Basophil Count reports the basophils themselves, not the percentage share.",
+    "relatedParameterCanonicals": [
+      "Basophils",
+      "WBC",
+      "Eosinophils"
+    ]
   }
 ]

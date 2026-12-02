@@ -24,6 +24,7 @@ import { PT_PATTERN_PAGES } from "@/content/pt/patterns";
 import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { allPublishedLangPages } from "@/content/i18n/data";
 import { PRIVACY_META } from "@/content/privacy/privacy-first";
+import { BLOG_ARTICLES } from "@/content/blog";
 
 const root = process.cwd();
 
@@ -80,11 +81,11 @@ describe("phase 7 — sitemap", () => {
       SYSTEM_SLUGS.length + // NIGHT1B Task 10: each /systems/[slug] hub (13)
       5 + // legal
       1 + // SEO overnight: /blog index
-      2 + // SEO overnight: /blog/mcv-blood-test, /blog/mch-blood-test
-      1 + // SEO Sprint 1: /blog/tsh-blood-test
+      BLOG_ARTICLES.length + // every /blog/* article (content/blog/index.ts)
       1 + // SEO overnight: /calculators index
       1 + // SEO overnight: /calculators/a1c
       2 + // SEO Sprint 1: /calculators/egfr, /calculators/cholesterol-ratio
+      4 + // SEO sprint 2: /calculators/{bmi,homa-ir,anion-gap,corrected-calcium}
       1 + // SEO Sprint 1: /annual-blood-test-review
       1 + // SEO overnight: /enter-results
       2; // SEO overnight: /te/glossary, /ml/glossary (staging only)

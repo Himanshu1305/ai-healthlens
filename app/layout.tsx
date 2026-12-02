@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { headers } from "next/headers";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages } from "next-intl/server";
@@ -33,35 +34,70 @@ const OG_DESCRIPTION =
   "Understand your lab results, track your health over time, and prepare better questions for your doctor.";
 const OG_IMAGE = `${brand.deployedUrl}/og-default.png`;
 
-export const metadata: Metadata = {
-  metadataBase: new URL(brand.deployedUrl),
-  title: brand.name,
-  description: OG_DESCRIPTION,
-  // Next picks up app/favicon.ico automatically; the apple-touch icon must be
-  // declared explicitly so iOS home-screen bookmarks use the mark, not a
-  // screenshot. No competing icon declaration exists elsewhere.
-  icons: {
-    icon: "/favicon.ico",
-    apple: "/apple-touch-icon.png",
-  },
-  // Default share card for the homepage and any page that doesn't set its own.
-  // The referenced file is the PNG (several platforms don't render SVG), at an
-  // ABSOLUTE URL — a relative OG path produces no preview at all.
-  openGraph: {
-    type: "website",
-    siteName: brand.name,
+const STANDARD_PORTS = new Set(["", "80", "443"]);
+
+/**
+ * GSC FIX — dynamic metadata to noindex non-standard-port requests.
+ *
+ * cPanel/WHM exposes this app on :2096 (Webmail SSL) and :2083 (cPanel SSL).
+ * Those ports bypass Cloudflare entirely, so middleware.ts never fires for them.
+ * Google crawled and indexed those URLs (e.g. readmyreport.com:2096/ml/parameters/mch)
+ * with real clicks, diluting ranking signals for the canonical readmyreport.com URLs.
+ *
+ * generateMetadata runs at the Next.js render layer — it fires even when the
+ * Cloudflare Worker is not in the request path — and injects
+ *   <meta name="robots" content="noindex,nofollow">
+ * into every page served on a non-standard port, so Googlebot de-indexes those
+ * URLs on its next crawl.
+ */
+export async function generateMetadata(): Promise<Metadata> {
+  const headersList = await headers();
+  const host = headersList.get("host") ?? "";
+  const port = host.split(":")[1] ?? "";
+  const onNonStandardPort = !STANDARD_PORTS.has(port);
+
+  const baseMetadata: Metadata = {
+    metadataBase: new URL(brand.deployedUrl),
     title: brand.name,
     description: OG_DESCRIPTION,
-    url: brand.deployedUrl,
-    images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: brand.name }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: brand.name,
-    description: OG_DESCRIPTION,
-    images: [OG_IMAGE],
-  },
-};
+    // Next picks up app/favicon.ico automatically; the apple-touch icon must be
+    // declared explicitly so iOS home-screen bookmarks use the mark, not a
+    // screenshot. No competing icon declaration exists elsewhere.
+    icons: {
+      icon: "/favicon.ico",
+      apple: "/apple-touch-icon.png",
+    },
+    // Default share card for the homepage and any page that doesn't set its own.
+    // The referenced file is the PNG (several platforms don't render SVG), at an
+    // ABSOLUTE URL — a relative OG path produces no preview at all.
+    openGraph: {
+      type: "website",
+      siteName: brand.name,
+      title: brand.name,
+      description: OG_DESCRIPTION,
+      url: brand.deployedUrl,
+      images: [{ url: OG_IMAGE, width: 1200, height: 630, alt: brand.name }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: brand.name,
+      description: OG_DESCRIPTION,
+      images: [OG_IMAGE],
+    },
+  };
+
+  if (onNonStandardPort) {
+    // Stamp noindex on every page rendered on a non-standard port so Google
+    // de-indexes the cPanel-port URLs (:2096, :2083) on its next crawl.
+    baseMetadata.robots = {
+      index: false,
+      follow: false,
+      googleBot: { index: false, follow: false },
+    };
+  }
+
+  return baseMetadata;
+}
 
 export default async function RootLayout({
   children,

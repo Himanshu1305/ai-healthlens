@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { BreadcrumbJsonLd } from "@/components/BreadcrumbJsonLd";
 import {
   Trash2,
   EyeOff,
@@ -9,6 +11,32 @@ import {
 } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { brand } from "@/lib/brand";
+
+function baseUrl(): string {
+  return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  return {
+    title: "Security & Privacy | ReadMyReport",
+    description:
+      "Learn how ReadMyReport protects your health data. Your lab report is deleted immediately after analysis — never stored, never sold, never used to train AI models.",
+    alternates: { canonical: `${baseUrl()}/security` },
+    openGraph: {
+      title: "Security & Privacy | ReadMyReport",
+      description:
+        "Learn how ReadMyReport protects your health data. Your lab report is deleted immediately after analysis — never stored, never sold, never used to train AI models.",
+      url: `${baseUrl()}/security`,
+      images: [{ url: `${baseUrl()}/og-image.png`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      title: "Security & Privacy | ReadMyReport",
+      description:
+        "Learn how ReadMyReport protects your health data. Your lab report is deleted immediately after analysis — never stored, never sold, never used to train AI models.",
+    },
+  };
+}
 
 export default async function SecurityPage() {
   const t = await getTranslations("security");
@@ -24,6 +52,7 @@ export default async function SecurityPage() {
 
   return (
     <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+      <BreadcrumbJsonLd trail={[["Security", "/security"]]} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("title")}
       </h1>

@@ -33,24 +33,106 @@ function Inline({ text }: { text: string }) {
   );
 }
 
-/** A block separated by a blank line: either a "- " bullet list or a paragraph. */
+type Run =
+  | { kind: "p"; lines: string[] }
+  | { kind: "ul"; lines: string[] }
+  | { kind: "ol"; lines: string[] }
+  | { kind: "table"; lines: string[] };
+
+const OL_RE = /^\d+\.\s+/;
+const TABLE_SEP_RE = /^\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)*\|?$/;
+
+function lineKind(l: string): Run["kind"] {
+  if (l.startsWith("- ")) return "ul";
+  if (OL_RE.test(l)) return "ol";
+  if (l.startsWith("|")) return "table";
+  return "p";
+}
+
+function tableCells(row: string): string[] {
+  return row.replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
+}
+
+/**
+ * A block separated by a blank line. Consecutive lines are grouped into runs:
+ * "- " bullets, "1. " numbered items, "|" table rows (first row = header,
+ * "|---|" separator skipped), or paragraph text. Single-line HTML comments
+ * (editorial notes such as infographic briefs) are not rendered.
+ */
 function Block({ block }: { block: string }) {
-  const lines = block.split("\n").filter((l) => l.trim().length > 0);
-  if (lines.length > 0 && lines.every((l) => l.startsWith("- "))) {
-    return (
-      <ul className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
-        {lines.map((l, i) => (
-          <li key={i}>
-            <Inline text={l.slice(2)} />
-          </li>
-        ))}
-      </ul>
-    );
+  const lines = block
+    .split("\n")
+    .map((l) => l.trimEnd())
+    .filter((l) => l.trim().length > 0 && !/^\s*<!--.*-->\s*$/.test(l));
+  const runs: Run[] = [];
+  for (const l of lines) {
+    const kind = lineKind(l);
+    const last = runs[runs.length - 1];
+    if (last && last.kind === kind) last.lines.push(l);
+    else runs.push({ kind, lines: [l] } as Run);
   }
   return (
-    <p className="mt-3 leading-relaxed text-muted">
-      <Inline text={lines.join(" ")} />
-    </p>
+    <>
+      {runs.map((r, i) => {
+        if (r.kind === "ul")
+          return (
+            <ul key={i} className="mt-3 list-disc space-y-2 pl-5 leading-relaxed text-muted">
+              {r.lines.map((l, j) => (
+                <li key={j}>
+                  <Inline text={l.slice(2)} />
+                </li>
+              ))}
+            </ul>
+          );
+        if (r.kind === "ol")
+          return (
+            <ol key={i} className="mt-3 list-decimal space-y-2 pl-5 leading-relaxed text-muted">
+              {r.lines.map((l, j) => (
+                <li key={j}>
+                  <Inline text={l.replace(OL_RE, "")} />
+                </li>
+              ))}
+            </ol>
+          );
+        if (r.kind === "table") {
+          const rows = r.lines.filter((l) => !TABLE_SEP_RE.test(l)).map(tableCells);
+          const [head, ...body] = rows;
+          return (
+            <div key={i} className="mt-4 overflow-x-auto">
+              <table className="w-full border-collapse text-left text-sm text-muted">
+                {head && (
+                  <thead>
+                    <tr className="border-b border-hairline">
+                      {head.map((c, j) => (
+                        <th key={j} className="px-3 py-2 font-semibold text-ink">
+                          <Inline text={c} />
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                )}
+                <tbody>
+                  {body.map((row, j) => (
+                    <tr key={j} className="border-b border-hairline">
+                      {row.map((c, k) => (
+                        <td key={k} className="px-3 py-2 align-top">
+                          <Inline text={c} />
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        }
+        return (
+          <p key={i} className="mt-3 leading-relaxed text-muted">
+            <Inline text={r.lines.join(" ")} />
+          </p>
+        );
+      })}
+    </>
   );
 }
 

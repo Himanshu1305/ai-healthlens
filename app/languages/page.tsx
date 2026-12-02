@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { LANG_NAMES, parameterCountFor } from "@/content/i18n/hub";
+import {
+  breadcrumbList,
+  medicalWebPage,
+  jsonLdString,
+} from "@/lib/seo/jsonld";
 
 /**
  * app/languages/page.tsx — the global index of every language ReadMyReport
@@ -42,6 +47,11 @@ export function generateMetadata(): Metadata {
       url,
       images: [`${base}/og-default.png`],
     },
+    twitter: {
+      title: "ReadMyReport in your language",
+      description:
+        "Blood test results explained in Hindi, Telugu, Kannada, Malayalam and Tamil — written natively, not translated.",
+    },
   };
 }
 
@@ -50,8 +60,27 @@ export function generateMetadata(): Metadata {
 const LIVE_ORDER = ["en", "hi", "te", "kn", "ml", "ta", "es", "pt", "bn", "ar"] as const;
 
 export default function LanguagesIndexPage() {
+  const base = baseUrl();
+  const url = `${base}/languages`;
+
+  const jsonLd = jsonLdString(
+    medicalWebPage({
+      name: "ReadMyReport in your language",
+      description:
+        "Blood test results explained in Hindi, Telugu, Kannada, Malayalam and Tamil — written natively, not translated.",
+      url,
+      aboutName: "Multilingual lab report explanations",
+      aboutType: "MedicalWebPage",
+    }),
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Languages", url },
+    ]),
+  );
+
   return (
     <div className="px-4 py-10 sm:px-6 sm:py-14">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <h1
         className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl"
         data-testid="languages-h1"

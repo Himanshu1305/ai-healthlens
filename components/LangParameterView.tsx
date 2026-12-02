@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import { brand } from "@/lib/brand";
-import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { article as articleLd, faqPage, breadcrumbList, jsonLdString, medicalTest } from "@/lib/seo/jsonld";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
 import { ParameterShareLanguageBar } from "@/components/ParameterShareLanguageBar";
 import { liveLanguagesFor } from "@/content/i18n/hub";
@@ -32,6 +32,8 @@ export function LangParameterView({
   const jsonLd = jsonLdString(
     { ...articleLd({ headline: page.h1, description: page.metaDescription, url, datePublished: page.lastReviewed }), inLanguage: config.htmlLang },
     faqPage(page.faqs),
+    // SEO Sprint 1 (L.1) — MedicalTest schema on every non-English parameter page
+    medicalTest({ name: page.testName, alternateName: [] }),
     breadcrumbList([
       { name: "Home", url: `${baseUrl}/` },
       { name: page.testName, url },

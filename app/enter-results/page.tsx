@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Upload, FileText, CheckCircle } from "lucide-react";
+import { Upload, FileText, CheckCircle, Lock, ShieldCheck, Trash2 } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
@@ -14,12 +14,13 @@ const PATH = "/enter-results";
 export function generateMetadata(): Metadata {
   const url = `${baseUrl()}${PATH}`;
   return {
-    title: `Enter Your Blood Test Results Online, Free | ${brand.name}`,
+    title: `Enter Blood Test Results Online Free | ${brand.name}`,
     description:
-      "Enter or upload your blood test results online for free. Get a plain-language explanation of every value and questions to ask your doctor. No sign-up needed.",
+      "Enter or upload your blood test results online for free. Get a plain-language explanation of every value and questions to ask your doctor. No sign-up needed. Your report is never stored.",
     keywords: [
+      "enter blood test results online free",
       "enter blood test results",
-      "upload lab report",
+      "upload lab report online free",
       "blood test results online",
       "enter lab results",
       "read blood test results",
@@ -37,20 +38,39 @@ export function generateMetadata(): Metadata {
 
 const faqs = [
   {
-    q: "How do I enter my blood test results?",
-    a: "Upload a photo or PDF of your lab report, or type your results directly. ReadMyReport reads the values and explains each one in plain language.",
+    q: "How do I enter my blood test results online for free?",
+    a: "Upload a photo or PDF of your lab report, or type your values directly. ReadMyReport reads every value and explains each one in plain language — completely free, no account required.",
   },
   {
-    q: "Is it safe to upload my lab report?",
-    a: "Yes. Reports are processed securely and never stored permanently. You can read more about how privacy is protected on our privacy page.",
+    q: "Is it safe to upload my lab report online?",
+    a: "Yes. Your report is processed securely, never stored permanently, and never used to train AI models. Only the extracted numbers are kept — your original file is deleted within seconds of processing.",
   },
   {
-    q: "What blood tests can ReadMyReport explain?",
-    a: "ReadMyReport covers common panels including CBC (complete blood count), liver function, kidney function, thyroid (TSH), lipids, blood sugar (HbA1c), and more.",
+    q: "What blood tests can I enter?",
+    a: "ReadMyReport covers common panels including CBC (complete blood count), liver function, kidney function, thyroid (TSH), lipids, blood sugar (HbA1c), and more — from any lab worldwide.",
   },
   {
-    q: "Do I need to create an account?",
-    a: "No. You can upload and read your results without signing up. Creating a free account lets you save results and track changes over time.",
+    q: "Do I need to create an account to enter results?",
+    a: "No. You can enter and read your results without signing up. Creating a free account lets you save results and track changes over time.",
+  },
+  {
+    q: "Can I enter results from any lab?",
+    a: "Yes. ReadMyReport works with reports from any lab worldwide — not just a specific network. It recognises standard parameter names across formats.",
+  },
+];
+
+const PRIVACY_BADGES = [
+  {
+    icon: Trash2,
+    text: "Report deleted within seconds",
+  },
+  {
+    icon: Lock,
+    text: "Never stored permanently",
+  },
+  {
+    icon: ShieldCheck,
+    text: "Never used to train AI",
   },
 ];
 
@@ -89,7 +109,7 @@ export default function EnterResultsPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
-        Enter your blood test results online — free
+        Enter Your Blood Test Results Free Online
       </h1>
       <p className="mt-4 text-lg leading-relaxed text-muted" data-testid="enter-results-lede">
         Upload your lab report or type your values and get a clear, plain-language explanation
@@ -100,9 +120,10 @@ export default function EnterResultsPage() {
         <Link
           href="/upload"
           data-testid="enter-results-cta-upload"
-          className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
+          className="inline-flex items-center gap-2 justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
         >
-          Upload your report
+          <Upload className="size-4" aria-hidden />
+          Upload your report — free
         </Link>
         <Link
           href="/analyze"
@@ -112,6 +133,21 @@ export default function EnterResultsPage() {
           Learn how it works
         </Link>
       </div>
+
+      {/* Privacy trust strip — above the fold */}
+      <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2" aria-label="Privacy reassurance">
+        {PRIVACY_BADGES.map(({ icon: Icon, text }) => (
+          <span key={text} className="flex items-center gap-1.5 text-sm text-muted">
+            <Icon className="size-4 shrink-0 text-brand" aria-hidden />
+            {text}
+          </span>
+        ))}
+      </div>
+      <p className="mt-2 text-xs text-muted">
+        <Link href="/privacy-first" className="underline underline-offset-2 hover:text-ink">
+          Read our full privacy commitment →
+        </Link>
+      </p>
 
       <section className="mt-14">
         <h2 className="font-serif text-2xl font-semibold text-ink">How to enter your results</h2>

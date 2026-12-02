@@ -514,6 +514,8 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
       f.familyContext && f.familyContext.trim() ? f.familyContext.trim() : FAMILY_CONTEXT[f.canonical]?.note,
     familyContextSource:
       f.familyContextSource ?? (f.familyContext ? undefined : FAMILY_CONTEXT[f.canonical]?.source),
+    // SEO Sprint Task 6 — pass deep-content sections straight through (authored per-fact).
+    deepContent: f.deepContent,
   };
 }
 

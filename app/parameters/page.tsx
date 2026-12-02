@@ -12,21 +12,54 @@ import {
   type BrowserGroup,
 } from "@/components/ParametersBrowser";
 import { LanguageAvailabilityBanner } from "@/components/LanguageAvailabilityBanner";
+import {
+  breadcrumbList,
+  medicalWebPage,
+  jsonLdString,
+} from "@/lib/seo/jsonld";
+
+const DESCRIPTION =
+  "Plain-language explanations for 150+ lab values — grouped by panel, with normal ranges, what high and low mean, and named citations.";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("parameters");
   const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+  const url = `${base}/parameters`;
   return {
     title: `${t("indexTitle")} | ${brand.name}`,
-    description:
-      "Plain-language explanations for 150+ lab values — grouped by panel, with normal ranges, what high and low mean, and named citations.",
-    alternates: { canonical: `${base}/parameters` },
-    openGraph: { images: [`${base}/og-default.png`] },
+    description: DESCRIPTION,
+    alternates: { canonical: url },
+    openGraph: {
+      title: `${t("indexTitle")} | ${brand.name}`,
+      description: DESCRIPTION,
+      url,
+      images: [{ url: `${base}/og-default.png`, width: 1200, height: 630 }],
+    },
+    twitter: {
+      title: `${t("indexTitle")} | ${brand.name}`,
+      description: DESCRIPTION,
+    },
   };
 }
 
 export default async function ParametersIndexPage() {
   const t = await getTranslations("parameters");
+  const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
+  const url = `${base}/parameters`;
+
+  const jsonLd = jsonLdString(
+    medicalWebPage({
+      name: "Lab Test Parameters",
+      description: DESCRIPTION,
+      url,
+      aboutName: "Lab test parameters and blood panel values",
+      aboutType: "MedicalWebPage",
+    }),
+    breadcrumbList([
+      { name: "Home", url: `${base}/` },
+      { name: "Parameters", url },
+    ]),
+  );
 
   const groups: BrowserGroup[] = PANELS.map((panel) => ({
     key: panel.key,
@@ -41,6 +74,7 @@ export default async function ParametersIndexPage() {
 
   return (
     <div className="px-4 py-12 sm:px-6">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("indexTitle")}
       </h1>

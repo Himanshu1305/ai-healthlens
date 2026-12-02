@@ -772,6 +772,20 @@ export default async function ParameterPage({
         </section>
       )}
 
+      {/* SEO Sprint Task 6 — deep content sections targeting high-volume query
+          clusters (e.g. the 86-query A1C cluster at positions 25–79). Rendered
+          as H2 + paragraph blocks; always in the HTML for crawlers/AI engines. */}
+      {p.deepContent && p.deepContent.length > 0 && (
+        <div className="mt-8 space-y-6" data-testid="deep-content">
+          {p.deepContent.map((section) => (
+            <section key={section.heading}>
+              <h2 className="font-serif text-xl font-semibold text-ink">{section.heading}</h2>
+              <p className="mt-2 leading-relaxed text-muted">{section.body}</p>
+            </section>
+          ))}
+        </div>
+      )}
+
       {/* FAQ block (FAQPage schema above). D3: collapsed on mobile, expanded on
           desktop; content is always in the HTML for crawlers/AI engines. */}
       <div className="mt-8">

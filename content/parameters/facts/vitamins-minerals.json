@@ -67,7 +67,41 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Vitamin D normal range: deficiency <12 ng/mL, insufficient 12–20, sufficient >20 ng/mL | interpret",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Phosphorus",
+      "Magnesium",
+      "Alkaline Phosphatase (ALP)"
+    ],
+    "deepContent": [
+      {
+        "heading": "What vitamin D actually is — and why the 25-OH form is measured",
+        "body": "Vitamin D is a fat-soluble compound your body makes in skin exposed to sunlight and absorbs from certain foods. After production or ingestion, the liver converts it to 25-hydroxyvitamin D — written 25(OH)D — which is what your blood test measures. This form is chosen because it is stable in the bloodstream for weeks, reflects your true body stores, and is not affected by short-term sun exposure the day before the test. A second conversion happens in the kidneys to produce the active hormone form (1,25(OH)₂D), but that form fluctuates rapidly and is not a reliable indicator of overall vitamin D status."
+      },
+      {
+        "heading": "Vitamin D levels: what the numbers mean",
+        "body": "Reference ranges differ between Indian and global guidelines. ICMR 2020 cutoffs define deficiency as below 12 ng/mL, insufficiency between 12 and 20 ng/mL, and sufficiency above 20 ng/mL — a threshold set for the Indian population where baseline sun exposure is high. The Endocrine Society 2011 global guidelines use stricter cutoffs: deficiency below 20 ng/mL, insufficiency 20–29 ng/mL, and sufficiency 30–100 ng/mL. Neither set calls levels above 100 ng/mL safe; toxicity risk increases above 150 ng/mL. Units matter too — some labs report in nmol/L rather than ng/mL; to convert, divide nmol/L by 2.5."
+      },
+      {
+        "heading": "Understanding vitamin D deficiency — who is at risk",
+        "body": "Deficiency is remarkably common, affecting an estimated one billion people worldwide. Groups at highest risk include people who spend little time outdoors, those with darker skin (which requires more sun exposure to produce equivalent vitamin D), older adults whose skin synthesis declines with age, people who cover most of their skin for religious or cultural reasons, individuals with obesity (vitamin D is stored in fat tissue and becomes less available), and people with fat-malabsorption conditions such as coeliac disease, Crohn's disease, or following bariatric surgery. Exclusively breastfed infants are also at risk because breast milk is a poor vitamin D source. In India, paradoxically, deficiency is widespread despite abundant sunshine because indoor work, skin covering, and darker skin pigmentation all reduce synthesis."
+      },
+      {
+        "heading": "What low vitamin D means for bones, muscles, and beyond",
+        "body": "The clearest consequences of severe deficiency involve the skeleton — in children, prolonged deficiency causes rickets, with soft and deformed bones; in adults it causes osteomalacia, producing bone pain and muscle weakness. Even moderate insufficiency accelerates bone loss and raises long-term fracture risk. Muscle weakness is common with deficiency and often precedes any bone symptom. Research links low vitamin D to increased risk of respiratory infections, falls in older adults, and poor outcomes in several chronic diseases — though it remains unclear in many cases whether low vitamin D is a cause or simply a marker of poor health. Fatigue and low mood associated with deficiency may improve with correction, though supplementation trials have shown mixed results for depression specifically."
+      },
+      {
+        "heading": "How to raise vitamin D levels — sun, food, and supplements",
+        "body": "Sensible sun exposure is the most efficient source — 10 to 30 minutes of midday sun on the arms and legs several times a week is enough for many fair-skinned people, but darker skin and higher latitudes require significantly more. Dietary sources are limited: oily fish (salmon, mackerel, sardines), egg yolks, and fortified foods (milk, cereals, some orange juices) contribute modest amounts. For confirmed deficiency, supplementation is the practical solution. Vitamin D3 (cholecalciferol) is generally preferred over D2 (ergocalciferol) because it raises and sustains blood levels more effectively. Typical replacement doses range from 1,000 to 4,000 IU daily for adults, but correcting severe deficiency may initially require higher doses under medical supervision. Taking supplements with a meal containing fat improves absorption."
+      },
+      {
+        "heading": "Vitamin D toxicity — when levels are too high",
+        "body": "Vitamin D toxicity is rare from sun exposure or food alone — the skin down-regulates production when it has made enough — but it can occur with excessive supplementation. The safe upper limit for most adults is 4,000 IU daily for long-term use, though levels up to 10,000 IU daily are unlikely to cause harm in healthy adults over shorter periods. Toxicity raises blood calcium (hypercalcaemia), causing nausea, vomiting, weakness, frequent urination, and in severe cases kidney damage and abnormal heart rhythms. Blood levels above 150 ng/mL are considered potentially toxic. If you are taking high-dose supplements, periodic monitoring of your 25-OH vitamin D level and blood calcium is advisable."
+      }
+    ]
   },
   {
     "canonical": "Vitamin B12",
@@ -135,6 +169,29 @@
     },
     "relatedParameterCanonicals": [
       "Folate"
+    ],
+    "titleOverride": "Vitamin B12 normal range: 200–900 pg/mL, deficiency <200 pg/mL | interpret B12 blood test",
+    "deepContent": [
+      {
+        "heading": "What vitamin B12 is and why it matters",
+        "body": "Vitamin B12 (cobalamin) is a water-soluble vitamin the body cannot make and must obtain entirely from food — primarily animal products including meat, fish, eggs, and dairy. It plays two essential roles: helping produce myelin, the insulating sheath around nerve fibres, and enabling the bone marrow to make healthy red blood cells. Without adequate B12, red blood cells become abnormally large and malformed (megaloblastic anaemia) and nerve fibres lose their protective coating, causing irreversible neurological damage if the deficiency persists for years. Because the body stores two to five years' worth of B12 in the liver, deficiency develops slowly and symptoms may appear only after reserves are exhausted."
+      },
+      {
+        "heading": "B12 ranges: what the numbers mean",
+        "body": "Most laboratories report B12 as normal above 200–300 pg/mL (or 148–221 pmol/L, multiplying pg/mL by 0.738 to convert). Levels below 200 pg/mL are generally considered deficient; levels between 200 and 300 pg/mL are a grey zone where symptoms and additional tests (such as homocysteine or methylmalonic acid) guide management. Importantly, the standard serum B12 test measures both active and inactive forms bound to different proteins — roughly 20–30% is the active form available to cells. Some people with 'normal' serum B12 still have functional deficiency, which active-B12 (holotranscobalamin) testing can detect. Vegans and vegetarians often sit in the lower normal range even before clinical deficiency develops."
+      },
+      {
+        "heading": "Causes of B12 deficiency — diet, absorption, and medications",
+        "body": "Dietary insufficiency is the most common cause globally, particularly in populations following strict vegetarian or vegan diets without supplementation or fortified foods. In India this is especially significant given the large proportion of vegetarians. The second major cause is impaired absorption. The stomach secretes a protein called intrinsic factor that binds B12 in the small intestine; pernicious anaemia — an autoimmune condition destroying the cells that make intrinsic factor — is a leading cause of absorption failure, particularly in older adults. Gastric surgery, atrophic gastritis (inflammation reducing stomach acid), and conditions affecting the small intestine (Crohn's disease, coeliac disease) all impair absorption. Long-term use of metformin (the most prescribed diabetes drug) and proton-pump inhibitors (antacids for reflux) is associated with lower B12 levels and should prompt periodic monitoring."
+      },
+      {
+        "heading": "Symptoms of B12 deficiency — anaemia and neurological effects",
+        "body": "Early symptoms are non-specific — fatigue, weakness, shortness of breath on exertion, and pallor from anaemia. As deficiency deepens, neurological symptoms emerge: tingling or numbness in the hands and feet (peripheral neuropathy), difficulty walking due to impaired balance (subacute combined degeneration of the spinal cord), memory problems, and mood changes including depression and irritability. A characteristic finding on blood tests is a raised mean corpuscular volume (MCV) — the red cells are larger than normal. Critically, neurological damage from B12 deficiency can be irreversible if treatment is delayed; someone presenting with neurological symptoms and low B12 warrants prompt treatment even before the full picture is clear."
+      },
+      {
+        "heading": "Treatment — oral supplements vs injections",
+        "body": "When deficiency results from dietary insufficiency or mild malabsorption, high-dose oral B12 supplements (1,000–2,000 mcg daily) are effective because a small percentage of B12 is absorbed passively — without intrinsic factor — and high doses exploit this pathway adequately. When pernicious anaemia or significant absorption failure is the cause, intramuscular injections of hydroxocobalamin (or cyanocobalamin) bypass the gut entirely and are the standard treatment — typically given every two to three months for life once loading doses have repleted stores. Dietary sources sufficient for maintenance include meat, fish, eggs, and dairy; fortified plant milks and nutritional yeast are practical sources for vegetarians and vegans. Regular monitoring is recommended for high-risk groups including vegans, people over 65, and those on long-term metformin or proton-pump inhibitors."
+      }
     ]
   },
   {
@@ -256,7 +313,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B12",
+      "Folate",
+      "Homocysteine"
+    ]
   },
   {
     "canonical": "Vitamin A",
@@ -321,7 +383,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin D (25-OH)",
+      "Vitamin E",
+      "Vitamin K",
+      "Zinc"
+    ]
   },
   {
     "canonical": "Vitamin E",
@@ -381,7 +449,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin A",
+      "Vitamin D (25-OH)",
+      "Selenium",
+      "Vitamin K"
+    ]
   },
   {
     "canonical": "Vitamin K",
@@ -440,7 +514,14 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "PT (Prothrombin Time)",
+      "INR",
+      "Vitamin D (25-OH)",
+      "Calcium",
+      "Vitamin A"
+    ]
   },
   {
     "canonical": "Vitamin C",
@@ -499,7 +580,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Ferritin",
+      "Serum Iron",
+      "Folate",
+      "Zinc"
+    ]
   },
   {
     "canonical": "Vitamin B1 (Thiamine)",
@@ -558,7 +645,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B12",
+      "Folate",
+      "Vitamin B6"
+    ]
   },
   {
     "canonical": "Vitamin B2 (Riboflavin)",
@@ -615,7 +707,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Vitamin B1 (Thiamine)",
+      "Vitamin B6",
+      "Vitamin B12"
+    ]
   },
   {
     "canonical": "Calcium",
@@ -692,6 +789,14 @@
           "year": "2009"
         }
       }
+    ],
+    "titleOverride": "Calcium normal range: 8.5–10.5 mg/dL | interpret calcium blood test results",
+    "relatedParameterCanonicals": [
+      "Ionised Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Vitamin D (25-OH)",
+      "Phosphorus",
+      "Albumin"
     ]
   },
   {
@@ -731,7 +836,14 @@
       "Vitamin D levels"
     ],
     "indiaContext": "",
-    "purpose": "Only the unbound share of your calcium can act [Endocrine Society, 2015]. This is the portion that actually fires muscles, carries nerve signals, and helps blood clot. Because it skips protein interference, it can reflect true calcium activity more faithfully. Doctors turn to it during critical care or when blood proteins run abnormal."
+    "purpose": "Only the unbound share of your calcium can act [Endocrine Society, 2015]. This is the portion that actually fires muscles, carries nerve signals, and helps blood clot. Because it skips protein interference, it can reflect true calcium activity more faithfully. Doctors turn to it during critical care or when blood proteins run abnormal.",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Phosphorus",
+      "Magnesium",
+      "Albumin"
+    ]
   },
   {
     "canonical": "Magnesium",
@@ -790,7 +902,15 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Magnesium normal range: 1.7–2.2 mg/dL | interpret magnesium blood test results",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Potassium",
+      "Phosphorus",
+      "Ionised Calcium",
+      "Vitamin D (25-OH)"
+    ]
   },
   {
     "canonical": "Phosphorus",
@@ -855,7 +975,15 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Phosphorus normal range: 2.5–4.5 mg/dL | interpret phosphorus blood test results",
+    "relatedParameterCanonicals": [
+      "Calcium",
+      "Parathyroid Hormone (PTH)",
+      "Vitamin D (25-OH)",
+      "Magnesium",
+      "eGFR"
+    ]
   },
   {
     "canonical": "Zinc",
@@ -914,7 +1042,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Copper",
+      "Selenium",
+      "Albumin",
+      "Vitamin A"
+    ]
   },
   {
     "canonical": "Copper",
@@ -972,7 +1106,12 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Zinc",
+      "Selenium",
+      "Ceruloplasmin"
+    ]
   },
   {
     "canonical": "Selenium",
@@ -1030,7 +1169,13 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "relatedParameterCanonicals": [
+      "Zinc",
+      "Vitamin E",
+      "Copper",
+      "Thyroglobulin"
+    ]
   },
   {
     "canonical": "Sodium",
@@ -1069,7 +1214,15 @@
       "Water pills"
     ],
     "indiaContext": "",
-    "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling."
+    "purpose": "This salt pulls water toward it, so where it sits decides how fluid is shared between your blood and tissues [CLSI, 2010]. That water balance underpins healthy pressure in your vessels and lets nerves and muscles carry their electrical charge. Doctors read it to gauge hydration and to explain confusion or swelling.",
+    "titleOverride": "Sodium normal range: 136–145 mEq/L | interpret sodium electrolyte blood test",
+    "relatedParameterCanonicals": [
+      "Potassium",
+      "Chloride",
+      "Bicarbonate",
+      "Anion Gap",
+      "Serum Osmolality"
+    ]
   },
   {
     "canonical": "Potassium",
@@ -1129,7 +1282,15 @@
           "url": "https://fdc.nal.usda.gov/food-search/"
         }
       }
-    }
+    },
+    "titleOverride": "Potassium normal range: 3.5–5.0 mEq/L | interpret potassium electrolyte blood test",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Chloride",
+      "Bicarbonate",
+      "Creatinine",
+      "Aldosterone"
+    ]
   },
   {
     "canonical": "Chloride",
@@ -1167,7 +1328,15 @@
       "Sweating and fluid loss"
     ],
     "indiaContext": "",
-    "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together."
+    "purpose": "Carrying a negative charge, this mineral trails sodium to hold water in the right compartments [CLSI, 2010]. It also swaps in and out for bicarbonate, which helps keep the acidity of your blood steady. That teamwork holds both your fluid and acid levels even. Doctors read it to review those two together.",
+    "titleOverride": "Chloride normal range: 98–107 mEq/L | interpret chloride electrolyte blood test",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Bicarbonate",
+      "Anion Gap",
+      "Potassium",
+      "Serum Osmolality"
+    ]
   },
   {
     "canonical": "Bicarbonate",
@@ -1205,7 +1374,15 @@
     ],
     "indiaContext": "",
     "purpose": "This mineral soaks up spare acid so the acidity of your blood stays inside a narrow, safe band [KDIGO, 2012]. Your breathing tunes it as you exhale, while your kidneys hold or release it. Doctors read it to judge that acid balance and how the kidneys are coping.",
-    "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour."
+    "analogy": "Bicarbonate is like a sponge that soaks up spare acid to keep your blood from turning sour.",
+    "titleOverride": "Bicarbonate normal range: 22–29 mEq/L | interpret bicarbonate CO2 blood test",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Chloride",
+      "Anion Gap",
+      "Potassium",
+      "Serum Osmolality"
+    ]
   },
   {
     "canonical": "Anion Gap",
@@ -1242,7 +1419,13 @@
       "Medicines and poisons"
     ],
     "indiaContext": "",
-    "purpose": "This figure estimates the charged particles a routine panel never measures, chiefly hidden acids, by weighing the negative salts against the positive ones [KDIGO, 2012]. The leftover difference stands in for those unseen acids. Doctors use it to pin down why acid has built up and which type of imbalance is present."
+    "purpose": "This figure estimates the charged particles a routine panel never measures, chiefly hidden acids, by weighing the negative salts against the positive ones [KDIGO, 2012]. The leftover difference stands in for those unseen acids. Doctors use it to pin down why acid has built up and which type of imbalance is present.",
+    "relatedParameterCanonicals": [
+      "Bicarbonate",
+      "Sodium",
+      "Chloride",
+      "Potassium"
+    ]
   },
   {
     "canonical": "Serum Osmolality",
@@ -1279,6 +1462,12 @@
       "Alcohol or other active substances"
     ],
     "indiaContext": "",
-    "purpose": "This measure adds up every dissolved particle crammed into a set volume of blood, mostly salt, sugar, and a waste product called urea [CLSI, 2010]. That total tracks how your water stacks up against everything floating in it. Doctors read it to gauge hydration and to trace odd shifts in the blood."
+    "purpose": "This measure adds up every dissolved particle crammed into a set volume of blood, mostly salt, sugar, and a waste product called urea [CLSI, 2010]. That total tracks how your water stacks up against everything floating in it. Doctors read it to gauge hydration and to trace odd shifts in the blood.",
+    "relatedParameterCanonicals": [
+      "Sodium",
+      "Chloride",
+      "Bicarbonate",
+      "Urea"
+    ]
   }
 ]

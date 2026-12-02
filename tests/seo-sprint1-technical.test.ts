@@ -15,6 +15,11 @@ import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
 import { MCV_ARTICLE } from "@/content/blog/mcv";
 import { MCH_ARTICLE } from "@/content/blog/mch";
 import { TSH_ARTICLE } from "@/content/blog/tsh";
+import { HEMOGLOBIN_ARTICLE } from "@/content/blog/hemoglobin";
+import { WBC_ARTICLE } from "@/content/blog/wbc";
+import { PLATELETS_ARTICLE } from "@/content/blog/platelets";
+import { CREATININE_ARTICLE } from "@/content/blog/creatinine";
+import { BLOG_ARTICLES } from "@/content/blog";
 import { findArticleBySlug } from "@/content/learn/articles";
 import { publishedUnderstandPages } from "@/content/understand/data";
 import { publishedFoodHubs } from "@/content/foods/data";
@@ -28,6 +33,10 @@ describe("sitemap lists every page added in SEO Sprint 1", () => {
     "/calculators/egfr",
     "/calculators/cholesterol-ratio",
     "/blog/tsh-blood-test",
+    "/blog/hemoglobin-blood-test",
+    "/blog/wbc-blood-test",
+    "/blog/platelet-count-blood-test",
+    "/blog/creatinine-blood-test",
     "/annual-blood-test-review",
     "/understand/alt-vs-ast",
     "/learn/understanding-results/ferritin-blood-test-low-ferritin-meaning",
@@ -90,7 +99,7 @@ describe("internal links resolve to real pages", () => {
   const known = {
     understand: new Set(publishedUnderstandPages().map((p) => p.slug)),
     foods: new Set(publishedFoodHubs().map((h) => h.slug)),
-    blog: new Set([MCV_ARTICLE.slug, MCH_ARTICLE.slug, TSH_ARTICLE.slug]),
+    blog: new Set(BLOG_ARTICLES.map((a) => a.slug)),
   };
   function resolves(href: string): boolean {
     let m: RegExpMatchArray | null;
@@ -99,11 +108,11 @@ describe("internal links resolve to real pages", () => {
     if ((m = href.match(/^\/foods\/([^/]+)$/))) return known.foods.has(m[1]);
     if ((m = href.match(/^\/blog\/([^/]+)$/))) return known.blog.has(m[1]);
     if ((m = href.match(/^\/learn\/([^/]+)\/([^/]+)$/))) return findArticleBySlug(m[2])?.category === m[1];
-    if ((m = href.match(/^\/calculators\/([^/]+)$/))) return ["a1c", "egfr", "cholesterol-ratio"].includes(m[1]);
+    if ((m = href.match(/^\/calculators\/([^/]+)$/))) return ["a1c", "egfr", "cholesterol-ratio", "bmi", "homa-ir", "anion-gap", "corrected-calcium"].includes(m[1]);
     return ["/upload", "/enter-results"].includes(href);
   }
   it("blog relatedLinks and parameter links", () => {
-    for (const a of [MCV_ARTICLE, MCH_ARTICLE, TSH_ARTICLE]) {
+    for (const a of BLOG_ARTICLES) {
       expect(a.parameter, a.slug).toBeTruthy();
       for (const l of [a.parameter!, ...(a.relatedLinks ?? [])]) expect(resolves(l.href), `${a.slug} → ${l.href}`).toBe(true);
     }
@@ -126,6 +135,20 @@ describe("internal links resolve to real pages", () => {
     for (const h of ["/parameters/serum-iron", "/parameters/hemoglobin", "/foods/iron-rich-foods"]) expect(f).toContain(`href="${h}"`);
     const d = findArticleBySlug("d-dimer-blood-test-elevated-meaning")!.content;
     for (const h of ["/parameters/inr", "/parameters/aptt", "/parameters/pt-prothrombin-time"]) expect(d).toContain(`href="${h}"`);
+  });
+  it("CBC and kidney guides cross-link (platelet slug is locked by the WBC guide)", () => {
+    const hrefs = (a: { relatedLinks?: { href: string }[] }) => (a.relatedLinks ?? []).map((l) => l.href);
+    expect(PLATELETS_ARTICLE.slug).toBe("platelet-count-blood-test");
+    expect(hrefs(WBC_ARTICLE)).toContain("/blog/platelet-count-blood-test");
+    expect(hrefs(PLATELETS_ARTICLE)).toContain("/blog/wbc-blood-test");
+    expect(hrefs(CREATININE_ARTICLE)).toEqual(expect.arrayContaining(["/calculators/egfr", "/parameters/egfr"]));
+    expect(HEMOGLOBIN_ARTICLE.medicalTest?.specialty).toBe("Haematology");
+    expect(CREATININE_ARTICLE.medicalTest?.specialty).toBe("Nephrology");
+  });
+  it("blog body renderer supports tables and numbered lists", () => {
+    const view = read("app/blog/_components/BlogArticleView.tsx");
+    expect(view).toContain("<table");
+    expect(view).toContain("<ol");
   });
   it("blog articles carry the /enter-results upload CTA", () => {
     expect(read("app/blog/_components/BlogArticleView.tsx")).toContain('href="/enter-results"');

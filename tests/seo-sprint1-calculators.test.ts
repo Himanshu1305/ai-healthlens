@@ -74,7 +74,7 @@ describe("cholesterol ratios", () => {
 describe("calculator pages", () => {
   const egfr = read("app/calculators/egfr/page.tsx");
   const chol = read("app/calculators/cholesterol-ratio/page.tsx");
-  const index = read("app/calculators/page.tsx");
+  const index = read("app/calculators/page.tsx") + read("lib/calculators/registry.ts");
   const sitemap = read("app/sitemap.ts");
 
   it("carry MedicalWebPage + MedicalDevice + FAQ + breadcrumb schema", () => {

@@ -1,0 +1,21 @@
+# Cloudflare Pages / Workers _headers file.
+#
+# Rules are matched top-down; the first matching rule wins for each header.
+# See: https://developers.cloudflare.com/pages/configuration/headers/
+#
+# ── Security headers ─────────────────────────────────────────────────────────
+# Applied to every response served by this worker.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+# ── Port-URL noindex (note) ───────────────────────────────────────────────────
+# Non-standard-port noindex (X-Robots-Tag: noindex, nofollow) is handled by
+# middleware.ts via isNonStandardPort() — it fires on :2096 and :2083 traffic
+# that reaches the Worker. The _headers file cannot scope rules by port, so
+# the middleware approach is the right one for per-port noindex.
+#
+# The robots.txt Disallow rules (/:2096/ and /:2083/) are the complementary
+# layer that tells crawlers not to visit those paths at all.
