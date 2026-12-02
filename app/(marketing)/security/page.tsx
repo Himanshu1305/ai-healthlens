@@ -67,7 +67,7 @@ export default async function SecurityPage() {
             For users in the EU/EEA and UK, we align with the General Data Protection
             Regulation (GDPR): a lawful basis for processing, data-minimisation, and
             your rights of access, correction, deletion and portability. Requests go
-            to <a className="text-brand hover:underline" href="mailto:usdvisionai@gmail.com">usdvisionai@gmail.com</a>.
+            to <a className="text-brand hover:underline" href="mailto:hello@readmyreport.com">hello@readmyreport.com</a>.
           </p>
         </section>
       </div>

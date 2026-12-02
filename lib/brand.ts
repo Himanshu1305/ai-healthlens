@@ -29,7 +29,7 @@ export const brand = {
     return this.stagingUrl;
   },
   supportEmail: "hello@readmyreport.com",
-  privacyEmail: "privacy@readmyreport.com",
+  privacyEmail: "hello@readmyreport.com",
   emailSender: "ReadMyReport <hello@readmyreport.com>",
 } as const;
 export type Brand = typeof brand;

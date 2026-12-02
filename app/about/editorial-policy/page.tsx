@@ -51,7 +51,7 @@ export default function EditorialPolicyPage() {
         <p>Every page carries a last-reviewed date. Pages are revisited when the guidelines they cite are updated.</p>
       </Section>
       <Section heading="How to report an error">
-        <p>If something looks wrong, email <a className="text-brand hover:underline" href="mailto:usdvisionai@gmail.com">usdvisionai@gmail.com</a> with the page and the concern. See also our <Link href="/about/grievance-redressal" className="text-brand hover:underline">grievance redressal</Link> process.</p>
+        <p>If something looks wrong, email <a className="text-brand hover:underline" href="mailto:hello@readmyreport.com">hello@readmyreport.com</a> with the page and the concern. See also our <Link href="/about/grievance-redressal" className="text-brand hover:underline">grievance redressal</Link> process.</p>
       </Section>
       <div className="mt-10"><MedicalDisclaimer /></div>
     </div>

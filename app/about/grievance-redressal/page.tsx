@@ -39,7 +39,7 @@ export default function GrievanceRedressalPage() {
         hear it and put it right.
       </p>
       <Section heading="How to raise a grievance">
-        <p>Email <a className="text-brand hover:underline" href="mailto:usdvisionai@gmail.com">usdvisionai@gmail.com</a> with a description of the issue and any relevant page links. Please include how we can reach you.</p>
+        <p>Email <a className="text-brand hover:underline" href="mailto:hello@readmyreport.com">hello@readmyreport.com</a> with a description of the issue and any relevant page links. Please include how we can reach you.</p>
       </Section>
       <Section heading="Expected response time">
         <p>We aim to acknowledge every grievance within 5 business days, and to resolve or give a clear next step as quickly as we can after that.</p>
