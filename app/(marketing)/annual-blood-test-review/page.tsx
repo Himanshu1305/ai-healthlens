@@ -40,6 +40,10 @@ export function generateMetadata(): Metadata {
       url,
       images: [`${baseUrl()}/og-default.png`],
     },
+    twitter: {
+      title: TITLE,
+      description: DESCRIPTION,
+    },
   };
 }
 

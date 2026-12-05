@@ -18,10 +18,14 @@ export function generateMetadata(): Metadata {
     keywords: [a.primaryKeyword, ...a.secondaryKeywords],
     alternates: { canonical: url },
     openGraph: {
-      title: a.h1,
+      title: a.title,
       description: a.metaDescription,
       url,
       images: [`${baseUrl()}/og-default.png`],
+    },
+    twitter: {
+      title: a.title,
+      description: a.metaDescription,
     },
   };
 }

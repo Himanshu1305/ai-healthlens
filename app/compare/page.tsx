@@ -26,10 +26,14 @@ export async function generateMetadata(): Promise<Metadata> {
     description: COMPARE_PAGE.metaDescription,
     alternates: { canonical: `${base}/compare` },
     openGraph: {
-      title: COMPARE_PAGE.h1,
+      title: COMPARE_PAGE.title,
       description: COMPARE_PAGE.metaDescription,
       url: `${base}/compare`,
       images: [`${base}/og-default.png`],
+    },
+    twitter: {
+      title: COMPARE_PAGE.title,
+      description: COMPARE_PAGE.metaDescription,
     },
   };
 }

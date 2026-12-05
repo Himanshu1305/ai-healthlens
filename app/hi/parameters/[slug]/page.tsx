@@ -39,7 +39,7 @@ export async function generateMetadata({
   const url = `${base}/hi/parameters/${p.slug}`;
   const enUrl = `${base}/parameters/${p.enSlug}`;
   return {
-    title: `${p.h1} | ${brand.name}`,
+    title: `${p.h1} — ${p.testName} | ${brand.name}`,
     description: p.metaDescription,
     // NIGHT1 Task 5 — the noindex switch lives on the English source page and
     // governs every language variant, so the Hindi page noindexes in lockstep.
@@ -50,7 +50,7 @@ export async function generateMetadata({
       // unmatched languages); en points to the English page — reciprocal cluster.
       languages: { hi: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` },
     },
-    openGraph: { title: p.h1, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
+    openGraph: { title: `${p.h1} — ${p.testName}`, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };
 }
 

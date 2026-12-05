@@ -84,6 +84,9 @@ export async function generateMetadata(): Promise<Metadata> {
       description: OG_DESCRIPTION,
       images: [OG_IMAGE],
     },
+    verification: {
+      google: "nx_YFTrRGijBeeFpdYRN5-ERaQIl7Jp5gRIeAHnFPU4",
+    },
   };
 
   if (onNonStandardPort) {

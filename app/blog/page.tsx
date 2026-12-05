@@ -24,6 +24,11 @@ export function generateMetadata(): Metadata {
       url: `${base}/blog`,
       images: [`${base}/og-default.png`],
     },
+    twitter: {
+      title: `Blood Test Guides | ${brand.name}`,
+      description:
+        "Plain-language guides to common blood tests — what each result means, normal ranges, and when to see a doctor.",
+    },
   };
 }
 
