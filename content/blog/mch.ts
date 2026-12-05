@@ -93,7 +93,7 @@ Low MCH almost always comes with a low MCV (small cells). The combination — sm
 
 **The most common causes of high MCH:**
 
-**1. Vitamin B12 deficiency** — B12 is essential for DNA synthesis during red cell production. Without it, the cells cannot divide properly: they grow larger but do not divide on schedule, producing oversized cells packed with haemoglobin. B12 deficiency can be caused by a vegan diet, pernicious anaemia (an autoimmune condition that blocks B12 absorption), or long-term use of certain medications (such as metformin or omeprazole).
+**1. Vitamin B12 deficiency** — B12 is essential for DNA synthesis during red cell production. Without it, the cells cannot divide properly: they grow larger but do not divide on schedule, producing oversized cells packed with haemoglobin. B12 deficiency can be caused by a vegan diet, pernicious anaemia (an autoimmune condition that blocks B12 absorption), or long-term use of some common medicines for diabetes or acid reflux.
 
 **2. Folate (vitamin B9) deficiency** — folate plays an almost identical role to B12 in red cell maturation. Deficiency produces the same large, haemoglobin-rich cells. Folate deficiency is common in pregnancy (which is why folic acid supplementation is recommended), in heavy alcohol drinkers, and in people on certain epilepsy medications.
 
@@ -163,7 +163,7 @@ MCHC is slightly different. It measures concentration rather than total content,
 - Difficulty walking steadily (B12 deficiency — spinal cord involvement)
 - Poor memory, mood changes, or irritability
 
-**Important:** These symptoms are not unique to MCH abnormalities. Many other conditions can produce the same symptoms. If you have several of these, see your doctor for a full blood count and appropriate tests — do not self-diagnose or self-treat.`,
+**Important:** These symptoms are not unique to MCH abnormalities. Many other conditions can produce the same symptoms. If you have several of these, see your doctor for a full blood count and appropriate tests — do not try to work out the cause or treat it on your own.`,
     },
     {
       h2: "What happens after an abnormal MCH result?",

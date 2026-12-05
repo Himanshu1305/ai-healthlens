@@ -29,12 +29,16 @@ describe("FINAL task-6 — content cron", () => {
     expect(cronRaw).toMatch(/cron:\s*'0 2 \*\/3 \* \*'/);
   });
 
-  it("content-cron discovers gaps, guards zero-gaps, and opens a PR on branch content/auto-", () => {
+  // Dec 2026: the cron now commits the brief straight to develop (no PR) — see
+  // .github/workflows/content-cron.yml. The zero-gap guard still prevents empty commits.
+  it("content-cron discovers gaps, guards zero-gaps, and commits the brief to develop", () => {
     expect(cronRaw).toMatch(/keyword-gap-analysis\.ts --refresh/);
     expect(cronRaw).toMatch(/GEMINI_API_KEY:\s*\$\{\{\s*secrets\.GEMINI_API_KEY\s*\}\}/);
-    expect(cronRaw).toMatch(/steps\.brief\.outputs\.gaps == '0'/); // no empty PR
-    expect(cronRaw).toMatch(/peter-evans\/create-pull-request/);
-    expect(cronRaw).toMatch(/branch:\s*content\/auto-/);
+    expect(cronRaw).toMatch(/steps\.brief\.outputs\.gaps == '0'/); // no empty commit
+    expect(cronRaw).toMatch(/if: steps\.brief\.outputs\.gaps != '0'/);
+    expect(cronRaw).toMatch(/git add content\/briefs/);
+    expect(cronRaw).toMatch(/git push origin develop/);
+    expect(cronRaw).not.toMatch(/git push origin main/);
   });
 
   it("content-generate runs only on a merged content/auto-* PR to develop", () => {

@@ -21,7 +21,7 @@ describe("Task 31 — editorial policy + grievance pages", () => {
   });
   it("POSITIVE: grievance page states the contact + 5-business-day response", () => {
     const src = readFileSync(join(root, "app/about/grievance-redressal/page.tsx"), "utf8");
-    expect(src).toMatch(/usdvisionai@gmail\.com/);
+    expect(src).toMatch(/hello@readmyreport\.com/);
     expect(src).toMatch(/5 business days/);
   });
 });

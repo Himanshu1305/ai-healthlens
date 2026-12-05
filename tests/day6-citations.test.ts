@@ -6,6 +6,20 @@ import {
 } from "@/content/parameters/data";
 import { PREGNANCY_TESTS } from "@/content/pregnancy/data";
 import { SOURCE_IN_TITLE } from "@/content/parameters/value-bands";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+
+// Pages whose title was deliberately rewritten for Search Console (titleOverride /
+// metaTitle in the facts JSON) don't use the generated "Thresholds" / "What It Means"
+// templates. They are still held to the anti-fabrication rule below.
+const FACTS_DIR = join(process.cwd(), "content/parameters/facts");
+const OVERRIDDEN = new Set<string>(
+  readdirSync(FACTS_DIR)
+    .filter((f) => f.endsWith(".json"))
+    .flatMap((f) => JSON.parse(readFileSync(join(FACTS_DIR, f), "utf8")) as { canonical: string; titleOverride?: string; metaTitle?: string }[])
+    .filter((x) => x.titleOverride || x.metaTitle)
+    .map((x) => x.canonical),
+);
 import { isApprovedBody, BODY_DOMAINS, APPROVED_CITATION_BODIES } from "@/lib/content/citations";
 
 /** Threshold-defining bodies for a parameter = its band sources + source-in-title. */
@@ -70,7 +84,7 @@ describe("Phase 3 — source-in-title only where genuinely sourced", () => {
 
   it("source-in-title shows in the title/H1 for those parameters", () => {
     for (const p of PARAMETER_PAGES) {
-      if (!p.sourceInTitle) continue;
+      if (!p.sourceInTitle || OVERRIDDEN.has(p.canonical)) continue;
       for (const b of p.sourceInTitle.bodies) expect(p.title).toContain(b);
       expect(p.title).toContain("Thresholds");
     }
@@ -78,8 +92,19 @@ describe("Phase 3 — source-in-title only where genuinely sourced", () => {
 
   it("parameters without a governing body keep the plain title (no fabricated authority)", () => {
     for (const p of PARAMETER_PAGES)
-      if (!SOURCE_IN_TITLE[p.canonical])
+      if (!SOURCE_IN_TITLE[p.canonical] && !OVERRIDDEN.has(p.canonical))
         expect(p.title).toContain("What It Means");
+  });
+
+  it("overridden (Search Console) titles never name a governing body the page doesn't cite", () => {
+    const bodies = [...new Set(Object.values(SOURCE_IN_TITLE).flatMap((v) => v.bodies))];
+    expect(OVERRIDDEN.size).toBeGreaterThan(0);
+    for (const p of PARAMETER_PAGES) {
+      if (!OVERRIDDEN.has(p.canonical)) continue;
+      for (const b of bodies)
+        if (new RegExp(`\\b${b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(p.title))
+          expect(p.sources.some((s) => s.body === b), `${p.slug} names ${b}`).toBe(true);
+    }
   });
 });
 
