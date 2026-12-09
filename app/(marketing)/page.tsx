@@ -54,12 +54,12 @@ const TRUST = [
   {
     icon: Ban,
     title: "Never used to train AI",
-    body: "Your health data is not a product. Not sold to insurers or advertisers.",
+    body: "We use Google's paid API, which contractually prohibits Google from training on your data. Not sold to insurers or advertisers.",
   },
   {
     icon: Scale,
-    title: "DPDP & GDPR compliant",
-    body: "Delete everything, anytime. Built for India and global privacy standards.",
+    title: "Built around DPDP & GDPR rights",
+    body: "Designed to align with India's Digital Personal Data Protection Act 2023. For EU users, we support GDPR data rights on request — contact hello@readmyreport.com. Delete everything, anytime.",
   },
 ];
 

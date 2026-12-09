@@ -20,7 +20,8 @@ describe("homepage trust strip — positive", () => {
     expect(page).toMatch(/data-testid="privacy-trust-strip"/);
     expect(page).toContain("File deleted within seconds");
     expect(page).toContain("Never used to train AI");
-    expect(page).toContain("DPDP & GDPR compliant");
+    expect(page).toContain("Built around DPDP & GDPR rights");
+    expect(page).not.toContain("DPDP & GDPR compliant");
   });
   it("links to the detailed privacy page", () => {
     expect(page).toContain('href="/privacy-first"');

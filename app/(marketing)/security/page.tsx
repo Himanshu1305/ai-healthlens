@@ -84,19 +84,17 @@ export default async function SecurityPage() {
 
         {/* NIGHT23 Task 33 — explicit DPDP + GDPR posture. */}
         <section className="rounded-lg border border-hairline bg-surface p-4" data-testid="security-compliance">
-          <h2 className="text-lg font-semibold text-ink">Data protection compliance</h2>
+          <h2 className="text-lg font-semibold text-ink">Data protection</h2>
           <p className="mt-1 text-muted">
-            ReadMyReport is built to comply with India&apos;s Digital Personal Data
-            Protection Act, 2023 (DPDP). Your uploaded file is deleted right after
-            analysis and is never stored. We process your report only to produce your
+            ReadMyReport is designed to align with India&apos;s Digital Personal Data
+            Protection Act 2023. Your uploaded file is deleted within seconds of being
+            read and is never stored. We process your report only to produce your
             explanation, we do not sell your data, and we do not use your report to
             train AI models. You can ask us to delete your data at any time.
           </p>
           <p className="mt-2 text-muted">
-            For users in the EU/EEA and UK, we align with the General Data Protection
-            Regulation (GDPR): a lawful basis for processing, data-minimisation, and
-            your rights of access, correction, deletion and portability. Requests go
-            to <a className="text-brand hover:underline" href="mailto:hello@readmyreport.com">hello@readmyreport.com</a>.
+            For EU users, we support GDPR data rights on request — access, correction,
+            deletion and portability. Contact <a className="text-brand hover:underline" href="mailto:hello@readmyreport.com">hello@readmyreport.com</a>.
           </p>
         </section>
       </div>

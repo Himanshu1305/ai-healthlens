@@ -26,7 +26,7 @@ const FLOW = [
   {
     title: "Your identity is removed",
     chip: "Name · DOB · Doctor stripped",
-    body: "Only anonymous values reach the AI. Original deleted within seconds of being read.",
+    body: "Your name never reaches the AI (for photo uploads, the full image including any printed text goes to the AI for analysis). Original deleted within seconds of being read.",
     icon: UserX,
   },
   {

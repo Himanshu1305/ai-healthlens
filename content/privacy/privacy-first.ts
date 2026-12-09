@@ -205,7 +205,7 @@ export const PRIVACY_FAQS: Faq[] = [
     // OVERNIGHT2 Task 17 promoted this to its own prominent section (PRIVACY_LAWS);
     // kept here too so it still feeds the FAQPage structured data (RANGES C7).
     q: "Which privacy laws apply to ReadMyReport?",
-    a: "The DPDP Act 2023 (India) is our primary framework: we take explicit consent before processing, use your data only for the stated purpose, keep it only as long as needed, and delete everything permanently on request. For European users, GDPR applies — consent is our lawful basis, we practise data minimisation by sending only anonymous numbers to the AI, and you have full rights of access and erasure. HIPAA governs US healthcare providers, insurers and their business associates; it does not apply to a consumer app where you upload your own report voluntarily, and no consumer health app is HIPAA-covered, including this one. What we can point to is concrete: de-identification before analysis, deletion by default, field-level encryption, and business API terms that prohibit training on your data.",
+    a: "The DPDP Act 2023 (India) is our primary framework: we take explicit consent before processing, use your data only for the stated purpose, keep it only as long as needed, and delete everything permanently on request. For European users, GDPR applies — consent is our lawful basis, we practise data minimisation by sending the AI only your age range, sex and numeric test results, and you have full rights of access and erasure. HIPAA governs US healthcare providers, insurers and their business associates; it does not apply to a consumer app where you upload your own report voluntarily, and no consumer health app is HIPAA-covered, including this one. What we can point to is concrete: de-identification before analysis, deletion by default, field-level encryption, and business API terms that prohibit training on your data.",
   },
 ];
 
@@ -234,7 +234,7 @@ export const PRIVACY_LAWS: Array<{ framework: string; status: "applies" | "not-a
   {
     framework: "GDPR (EU users)",
     status: "applies",
-    body: "For European users, consent is our lawful basis. We practise data minimisation — only anonymous numbers reach the AI — and you have full rights of access and erasure.",
+    body: "For European users, consent is our lawful basis. We practise data minimisation — the AI sees only your age range, sex and numeric test results — and you have full rights of access and erasure.",
   },
   {
     framework: "HIPAA (United States)",
