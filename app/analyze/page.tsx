@@ -17,19 +17,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: `Analyse Your Lab Report Online, Free | ${brand.name}`,
     description:
-      "Analyse your blood test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
+      "Analyse your blood or urine test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
     alternates: { canonical: url },
     openGraph: {
       title: `Analyse Your Lab Report Online, Free | ${brand.name}`,
       description:
-        "Analyse your blood test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
+        "Analyse your blood or urine test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
       url,
       images: [`${baseUrl()}/og-default.png`],
     },
     twitter: {
       title: `Analyse Your Lab Report Online, Free | ${brand.name}`,
       description:
-        "Analyse your blood test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
+        "Analyse your blood or urine test report online, free. Upload a report and get a clear, plain-language explanation of every value, plus questions for your doctor.",
     },
   };
 }

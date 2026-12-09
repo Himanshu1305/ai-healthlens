@@ -42,13 +42,13 @@ export default function EditorialPolicyPage() {
         <p>Every parameter page opens with a direct, plain-language answer, then explains what the test measures and why a doctor orders it. We hold a strict safety line: we explain values, we never tell you what condition you have, and we never predict what will happen to you.</p>
       </Section>
       <Section heading="What sources we use">
-        <p>We cite named, recognised bodies adjacent to the claim they support — including ICMR-NIN, WHO, the ADA, the Lipid Association of India, KDIGO, NCEP ATP III, and the AHA/CDC. Where guidelines differ, we say so rather than picking one silently.</p>
+        <p>We cite named, recognised bodies adjacent to the claim they support — including ICMR-NIN, WHO, the ADA, RSSDI, KDIGO, AASLD, NCEP ATP III, the Lipid Association of India, and the AHA/CDC — the same set listed on our methodology page. Where guidelines differ, we say so rather than picking one silently.</p>
       </Section>
       <Section heading="How content is reviewed">
-        <p>Content is currently reviewed at the organisation level by the ReadMyReport content team. As named clinicians are onboarded, the reviewer credited on each page will be updated to the individual who reviewed it.</p>
+        <p>Our content is reviewed by the ReadMyReport content team against the clinical guidelines listed above. Named clinical reviewers will be listed here, and credited on each page they review, as they join our advisory panel.</p>
       </Section>
       <Section heading="How often it is reviewed">
-        <p>Every page carries a last-reviewed date. Pages are revisited when the guidelines they cite are updated.</p>
+        <p>Every page shows a last-reviewed or published date. Pages are revisited when the guidelines they cite are updated.</p>
       </Section>
       <Section heading="How to report an error">
         <p>If something looks wrong, email <a className="text-brand hover:underline" href="mailto:hello@readmyreport.com">hello@readmyreport.com</a> with the page and the concern. See also our <Link href="/about/grievance-redressal" className="text-brand hover:underline">grievance redressal</Link> process.</p>

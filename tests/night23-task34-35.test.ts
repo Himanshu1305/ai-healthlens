@@ -88,7 +88,7 @@ describe("Task 35 — lab-agnostic + no-test-selling positioning", () => {
     // HOMEPAGE_REDESIGN — positioning now lives in the comparison table.
     const page = read("app/(marketing)/page.tsx");
     expect(page).toMatch(/Works with any lab worldwide/);
-    expect(page).toMatch(/No ads\. No test-selling\. Zero conflict of interest\./);
+    expect(page).toMatch(/No ads in the app\. No test-selling\. Zero conflict of interest\./);
     // the en.landing positioning copy is retained + T2-clean (checked below).
     const l = landing;
     expect(l.positionLabAgnostic.toLowerCase()).toMatch(/not tied to one lab/);

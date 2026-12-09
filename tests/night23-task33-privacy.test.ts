@@ -10,7 +10,7 @@ describe("Task 33 — privacy as a marketed feature", () => {
     expect(src).toMatch(/data-testid="privacy-trust-strip"/);
     expect(src).toMatch(/File deleted within seconds/);
     expect(src).toMatch(/Never used to train AI/);
-    expect(src).toMatch(/DPDP & GDPR compliant/);
+    expect(src).toMatch(/Built around DPDP & GDPR rights/);
   });
   it("POSITIVE: /security carries explicit DPDP + GDPR statements", () => {
     const src = readFileSync(join(root, "app/(marketing)/security/page.tsx"), "utf8");

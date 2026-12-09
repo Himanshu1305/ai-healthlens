@@ -9,19 +9,19 @@ function baseUrl(): string {
 export const metadata: Metadata = {
   title: "Privacy Policy | ReadMyReport",
   description:
-    "ReadMyReport privacy policy: we collect only what we need, delete your lab report immediately after analysis, and never sell your data or use it to train AI models.",
+    "ReadMyReport privacy policy: we collect only what we need, delete your original lab report within seconds of being read, and never sell your data or use it to train AI models.",
   alternates: { canonical: `${baseUrl()}/legal/privacy` },
   openGraph: {
     title: "Privacy Policy | ReadMyReport",
     description:
-      "ReadMyReport privacy policy: we collect only what we need, delete your lab report immediately after analysis, and never sell your data or use it to train AI models.",
+      "ReadMyReport privacy policy: we collect only what we need, delete your original lab report within seconds of being read, and never sell your data or use it to train AI models.",
     url: `${baseUrl()}/legal/privacy`,
     images: [{ url: `${baseUrl()}/og-image.png`, width: 1200, height: 630 }],
   },
   twitter: {
     title: "Privacy Policy | ReadMyReport",
     description:
-      "ReadMyReport privacy policy: we collect only what we need, delete your lab report immediately after analysis, and never sell your data or use it to train AI models.",
+      "ReadMyReport privacy policy: we collect only what we need, delete your original lab report within seconds of being read, and never sell your data or use it to train AI models.",
   },
 };
 
