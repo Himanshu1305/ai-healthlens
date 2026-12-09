@@ -69,7 +69,7 @@ describe("phase 7 — sitemap", () => {
       publishedPatternPages().length + // Session 2 Task 2: each pattern page
       1 + // Session 2 Task 3: /conditions index
       publishedConditionPages().length + // Session 2 Task 3: each condition page
-      4 + // Session 2 Task 6 + NIGHT23 Task 31: /about/{methodology,medical-safety,editorial-policy,grievance-redressal}
+      5 + // /about hub + Session 2 Task 6 + NIGHT23 Task 31: /about/{methodology,medical-safety,editorial-policy,grievance-redressal}
       1 + // Session 4 Task 7: /hi/patterns index
       HINDI_PATTERN_PAGES.length + // Session 4 Task 7: each Hindi pattern page
       1 + ES_PATTERN_PAGES.length + // NIGHT5 Task 17: /es/patterns index + pages

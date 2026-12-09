@@ -45,7 +45,7 @@ describe("Phase 4 — positive: the honest wording is present", () => {
     const en = read("locales/en.json");
     const privacy = read("content/privacy/privacy-first.ts");
     // Always deleted; only extracted values kept with consent, never the file.
-    expect(en).toMatch(/deleted within seconds — always[\s\S]*?only the extracted values are stored, never the file/);
+    expect(en).toMatch(/deleted within seconds of being read — always[\s\S]*?only the extracted values are stored, never the file/);
     expect(privacy).toMatch(/only the extracted values are stored, never the file/);
   });
 

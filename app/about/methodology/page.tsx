@@ -53,8 +53,8 @@ export default function MethodologyPage() {
         <p>
           Every reference range and threshold we publish is traced to a named authority, in this
           order of preference: ICMR-NIN (India-specific intervals) first, then WHO, then condition
-          bodies such as ADA, RSSDI, KDIGO, AASLD and NCEP ATP III, and finally peer-reviewed
-          literature where no guideline applies. The citing body is shown on the page.
+          bodies such as ADA, RSSDI, KDIGO, AASLD, NCEP ATP III, the Lipid Association of India and
+          the AHA/CDC, and finally peer-reviewed literature where no guideline applies. The citing body is shown on the page.
         </p>
       </Section>
 
@@ -79,7 +79,7 @@ export default function MethodologyPage() {
       <Section heading="Where human oversight applies">
         <p>
           The medical facts, reference ranges and cited sources are authored and reviewed by our
-          content team before publication. Pages carry a last-reviewed date, and any AI-phrased
+          content team before publication. Pages show a last-reviewed or published date, and any AI-phrased
           explanation is constrained to the reviewed, cited content it is allowed to rephrase.
         </p>
       </Section>
@@ -94,7 +94,7 @@ export default function MethodologyPage() {
 
       <Section heading="How pages are updated">
         <p>
-          Content is reviewed on a rolling basis. Each page shows a last-reviewed date so you can
+          Content is reviewed on a rolling basis. Each page shows a last-reviewed or published date so you can
           see how current it is. When a guideline changes, the affected pages and their dates are
           updated.
         </p>

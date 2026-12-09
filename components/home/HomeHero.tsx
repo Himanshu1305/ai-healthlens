@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Star, Check, ShieldCheck, FileText, UserX, ListChecks } from "lucide-react";
+import { Check, ShieldCheck, FileText, UserX, ListChecks } from "lucide-react";
 
 /**
  * HomeHero — the redesigned homepage hero (client island for the on-load
@@ -26,7 +26,7 @@ const FLOW = [
   {
     title: "Your identity is removed",
     chip: "Name · DOB · Doctor stripped",
-    body: "Only anonymous values reach the AI. Original deleted within seconds.",
+    body: "Only anonymous values reach the AI. Original deleted within seconds of being read.",
     icon: UserX,
   },
   {
@@ -116,22 +116,13 @@ export function HomeHero() {
           your language, from any lab, anywhere.
         </p>
 
-        <p {...up(3)} className={`${up(3).className} flex flex-wrap items-center gap-2 text-sm text-muted`}>
-          <span className="inline-flex text-brand" aria-hidden>
-            {[0, 1, 2, 3, 4].map((s) => (
-              <Star key={s} className="size-4 fill-current" />
-            ))}
-          </span>
-          <span>Loved by 10,000+ users · &ldquo;Finally understood my results before my appointment&rdquo;</span>
-        </p>
-
         <div {...up(4)} className={`${up(4).className} flex flex-col gap-3 sm:flex-row sm:items-center`}>
           <Link
             href="/upload"
             data-testid="hero-cta"
             className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
           >
-            Analyze a report — free →
+            Analyse a report — free →
           </Link>
           <Link href="#how-it-works" className="inline-flex items-center text-base font-medium text-brand hover:underline">
             See how it works

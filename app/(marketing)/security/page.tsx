@@ -21,19 +21,19 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "Security & Privacy | ReadMyReport",
     description:
-      "Learn how ReadMyReport protects your health data. Your lab report is deleted immediately after analysis — never stored, never sold, never used to train AI models.",
+      "Learn how ReadMyReport protects your health data. Your original lab report is deleted within seconds of being read — never stored, never sold, never used to train AI models.",
     alternates: { canonical: `${baseUrl()}/security` },
     openGraph: {
       title: "Security & Privacy | ReadMyReport",
       description:
-        "Learn how ReadMyReport protects your health data. Your lab report is deleted immediately after analysis — never stored, never sold, never used to train AI models.",
+        "Learn how ReadMyReport protects your health data. Your original lab report is deleted within seconds of being read — never stored, never sold, never used to train AI models.",
       url: `${baseUrl()}/security`,
       images: [{ url: `${baseUrl()}/og-image.png`, width: 1200, height: 630 }],
     },
     twitter: {
       title: "Security & Privacy | ReadMyReport",
       description:
-        "Learn how ReadMyReport protects your health data. Your lab report is deleted immediately after analysis — never stored, never sold, never used to train AI models.",
+        "Learn how ReadMyReport protects your health data. Your original lab report is deleted within seconds of being read — never stored, never sold, never used to train AI models.",
     },
   };
 }

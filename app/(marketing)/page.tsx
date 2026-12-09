@@ -48,7 +48,7 @@ function medicalOrganizationJsonLd(): string {
 const TRUST = [
   {
     icon: Lock,
-    title: "File deleted within seconds",
+    title: "File deleted within seconds of being read",
     body: "Only extracted values are stored — never your original report.",
   },
   {
@@ -109,7 +109,7 @@ const COMPARE_US = [
   "80+ cross-parameter patterns — sees the full picture",
   "Doctor-ready PDF with appointment guide built in",
   "Tracks trends across multiple reports over time",
-  "No ads. No test-selling. Zero conflict of interest.",
+  "No ads in the app. No test-selling. Zero conflict of interest.",
 ];
 
 const COMPARE_THEM = [
@@ -288,7 +288,7 @@ export default function LandingPage() {
             data-testid="bottom-cta-button"
             className="mt-8 inline-flex items-center justify-center rounded-md bg-white px-6 py-3 text-base font-medium text-brand hover:opacity-95"
           >
-            Analyze a report — free →
+            Analyse a report — free →
           </Link>
           <p className="mt-6 text-sm text-brand-foreground/80">
             Informational only · Not medical advice · Always confirm decisions with your doctor

@@ -38,7 +38,7 @@ export const PRIVACY_H1 =
 
 /** Answer-first meta description (kept in the 120–155 char SEO window). */
 export const PRIVACY_META =
-  "We read your lab report on our own server and send only anonymous numbers to the AI. See exactly where your data goes, and why it beats ChatGPT.";
+  "We remove your name and send the AI only your age range, sex and test results. See exactly where your data goes, and why it beats ChatGPT.";
 
 export const PRIVACY_LEDE =
   "How we read your lab report depends on what you upload. A PDF is read on our own server. A photo is sent to Google's Gemini to read the numbers off the page, then deleted. Either way, your identity is removed before anything is explained, and only anonymous numbers are used for the analysis — here is exactly how, step by step.";
@@ -103,7 +103,7 @@ export const COMPARISON: ComparisonRow[] = [
   {
     aspect: "The uploaded file",
     chatbot: "A general chatbot has no deletion guarantee for the uploaded file.",
-    healthlens: "The original is deleted within seconds by default.",
+    healthlens: "The original is deleted within seconds of being read.",
     chatbotStatus: "warn",
     healthlensStatus: "good",
   },
@@ -157,8 +157,8 @@ export const NEVER_SAY_POINT =
 
 /** What we promise instead (truth-rule T2). */
 export const PROMISES: string[] = [
-  "Your name and identifying details never reach the AI — only an age band, sex, and the numeric values are sent.",
-  "Your original file is deleted within seconds — always. If you consent to keep history, only the extracted values are stored, never the file.",
+  "Your name and identifying details are never part of the analysis — the AI sees only your age range, sex and the numeric test results — no name, no identifying details.",
+  "Your original file is deleted within seconds of being read — always. If you consent to keep history, only the extracted values are stored, never the file.",
   "The AI providers operate under business API terms that prohibit training on your data.",
   "Your data is never sold, and never shared with advertisers or data brokers.",
   "You can delete everything permanently, anytime.",
@@ -179,7 +179,7 @@ export const PRIVACY_FAQS: Faq[] = [
   },
   {
     q: "What happens if I photograph my report instead of uploading a PDF?",
-    a: "A photo has no text to read on our own server, so the image is sent to Google Gemini under a business API that prohibits training on it, solely to transcribe the numbers. That photo is deleted immediately afterwards, and your name and other identifying details are removed before any of your results are explained. It is a strong position — but it is a different path from a PDF, and we would rather tell you than hide it.",
+    a: "A photo has no text to read on our own server, so the image is sent to Google Gemini under a business API that prohibits training on it, solely to transcribe the numbers. That photo is deleted within seconds of being read, and your name and other identifying details are removed before any of your results are explained. It is a strong position — but it is a different path from a PDF, and we would rather tell you than hide it.",
   },
   {
     q: "Can your staff read my results?",
@@ -195,7 +195,7 @@ export const PRIVACY_FAQS: Faq[] = [
   },
   {
     q: "What if I want nothing stored?",
-    a: "Storage is opt-in. If you do not consent to keep history, your values are not stored, and the original file is deleted within seconds after it is read.",
+    a: "Storage is opt-in. If you do not consent to keep history, your values are not stored, and the original file is deleted within seconds of being read.",
   },
   {
     q: "How do I delete everything?",
