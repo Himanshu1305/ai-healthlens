@@ -16,9 +16,15 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
-import { applyReviewCorrections, type ReviewCorrection, type ReviewMatch } from "@/lib/review/apply";
+import { runAfterResponse } from "@/lib/run-after-response";
+import {
+  applyReviewCorrections,
+  type ReviewCorrection,
+  type ReviewMatch,
+} from "@/lib/review/apply";
 
-const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 interface ReviewCandidates {
   matches: ReviewMatch[];
@@ -46,7 +52,8 @@ export async function POST(
     .eq("id", id)
     .maybeSingle();
 
-  if (!report) return NextResponse.json({ error: "Not found" }, { status: 404 });
+  if (!report)
+    return NextResponse.json({ error: "Not found" }, { status: 404 });
   // Owner-checked (anon reports — owner_id null — are open to the session that holds them).
   if (report.owner_id && (!user || user.id !== report.owner_id)) {
     return NextResponse.json({ error: "Forbidden" }, { status: 403 });
@@ -82,15 +89,19 @@ export async function POST(
   // report with the confirmed/corrected values.
   const edgeUrl = edgeFunctionUrl();
   if (edgeUrl) {
-    void fetch(edgeUrl, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "",
-      },
-      body: JSON.stringify({ reportId: id, stage: "analyze" }),
-    }).catch((err) =>
-      console.error(`[confirm-review] edge analyze trigger failed report=${id}: ${(err as Error)?.message}`),
+    await runAfterResponse(
+      fetch(edgeUrl, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "",
+        },
+        body: JSON.stringify({ reportId: id, stage: "analyze" }),
+      }).catch((err) =>
+        console.error(
+          `[confirm-review] edge analyze trigger failed report=${id}: ${(err as Error)?.message}`,
+        ),
+      ),
     );
   } else {
     console.error("[confirm-review] edge function URL not configured");
@@ -100,7 +111,8 @@ export async function POST(
 }
 
 function edgeFunctionUrl(): string | null {
-  const base = process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
+  const base =
+    process.env.SUPABASE_URL ?? process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
   if (!base) return null;
   return `${base.replace(/\/$/, "")}/functions/v1/process-report`;
 }
