@@ -1,10 +1,20 @@
 import type { NextConfig } from "next";
 import { fileURLToPath } from "node:url";
 import createNextIntlPlugin from "next-intl/plugin";
+import { securityHeaders } from "./lib/security-headers";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
 const nextConfig: NextConfig = {
+  /** Security headers on every Worker-rendered response (see lib/security-headers.ts). */
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: securityHeaders(process.env.NODE_ENV === "development"),
+      },
+    ];
+  },
   /**
    * GSC FIX #3 — 301 redirects for old /understand/ paths that are 404-ing.
    *
