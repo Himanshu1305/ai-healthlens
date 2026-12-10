@@ -1,4 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
+import { runAfterResponse } from "@/lib/run-after-response";
 import { createServiceClient } from "@/lib/supabase/server";
 
 const UUID_RE =
@@ -55,15 +56,19 @@ export async function POST(request: NextRequest) {
   // NOT fire on this UPDATE (it is INSERT-only), so this is the sole trigger.
   const edgeUrl = edgeFunctionUrl();
   if (edgeUrl) {
-    void fetch(edgeUrl, {
-      method: "POST",
-      headers: {
-        "content-type": "application/json",
-        "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "",
-      },
-      body: JSON.stringify({ reportId }),
-    }).catch((err) =>
-      console.error(`[process] edge re-trigger failed report=${reportId}: ${(err as Error)?.message}`),
+    await runAfterResponse(
+      fetch(edgeUrl, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          "x-internal-secret": process.env.INTERNAL_API_SECRET ?? "",
+        },
+        body: JSON.stringify({ reportId }),
+      }).catch((err) =>
+        console.error(
+          `[process] edge re-trigger failed report=${reportId}: ${(err as Error)?.message}`,
+        ),
+      ),
     );
   } else {
     console.error("[process] edge function URL not configured");
