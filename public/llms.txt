@@ -449,6 +449,9 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Summer Dehydration: Electrolyte and Kidney Tests: https://readmyreport.com/learn/indian-health/summer-dehydration-electrolyte-tests
 - Ferritin Blood Test: What a Low or High Result Means: https://readmyreport.com/learn/understanding-results/ferritin-blood-test-low-ferritin-meaning
 - D-Dimer Blood Test: What an Elevated Result Means: https://readmyreport.com/learn/understanding-results/d-dimer-blood-test-elevated-meaning
+- High Neutrophils, Low Lymphocytes: What It Means: https://readmyreport.com/learn/understanding-results/high-neutrophils-low-lymphocytes
+- High MCHC: What It Means and Why It Is Often a Sample Issue: https://readmyreport.com/learn/understanding-results/high-mchc-blood-test
+- High RDW and Low MCV: What This Blood Test Combination Means: https://readmyreport.com/learn/understanding-results/high-rdw-low-mcv
 - How to Read a Blood Test Report: https://readmyreport.com/learn/reading-your-report
 - Biological Reference Interval Explained: https://readmyreport.com/learn/reading-your-report/biological-reference-interval
 - What Do H and L Markers Mean on a Report?: https://readmyreport.com/learn/reading-your-report/h-and-l-flags

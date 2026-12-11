@@ -15,7 +15,7 @@ describe("learn articles — data", () => {
     // 10 earlier articles + 5 OVERNIGHT Content V2 articles (creatinine, blood-test
     // prep, liver function tests, uric acid, vitamin B12) + 3 CONTENT_NIGHT seasonal
     // articles (monsoon fever, winter vitamin D, summer dehydration).
-    expect(ARTICLES).toHaveLength(23); // 25 minus the two how-to-read articles merged into /learn/reading-your-report (Dec 2026)
+    expect(ARTICLES).toHaveLength(26); // 25 - 2 merged how-to-read articles + 3 CBC combination articles (Dec 2026)
     for (const a of ARTICLES) {
       expect(a.category in CATEGORIES).toBe(true);
     }

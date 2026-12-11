@@ -69,6 +69,14 @@ const FACTS: ParameterFact[] = [
 
 /** Article cluster links keyed by canonical (falls back to the how-to-read guide). */
 const ARTICLE_LINKS: Record<string, string[]> = {
+  // Dec 2026 CBC combination articles.
+  Neutrophils: ["high-neutrophils-low-lymphocytes"],
+  Lymphocytes: ["high-neutrophils-low-lymphocytes"],
+  "Absolute Neutrophil Count": ["high-neutrophils-low-lymphocytes"],
+  "Absolute Lymphocyte Count": ["high-neutrophils-low-lymphocytes"],
+  MCHC: ["high-mchc-blood-test"],
+  RDW: ["high-rdw-low-mcv"],
+  MCV: ["high-rdw-low-mcv"],
   "LDL Cholesterol": ["what-does-ldl-cholesterol-mean"],
   "HDL Cholesterol": ["what-does-ldl-cholesterol-mean"],
   "Total Cholesterol": ["what-does-ldl-cholesterol-mean"],

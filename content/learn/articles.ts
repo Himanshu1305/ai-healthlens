@@ -11,6 +11,7 @@ import { CATEGORIES, type CategorySlug } from "@/content/learn/categories";
 import { ARTICLES_OVERNIGHT2 } from "@/content/learn/articles-overnight2";
 import { ARTICLES_SEASONAL } from "@/content/learn/articles-seasonal";
 import { ARTICLES_SPRINT } from "@/content/learn/articles-sprint";
+import { ARTICLES_CBC_COMBINATIONS } from "@/content/learn/articles-cbc-combinations";
 
 export interface Article {
   slug: string;
@@ -1247,6 +1248,7 @@ export const ARTICLES: Article[] = [
   ...ARTICLES_OVERNIGHT2,
   ...ARTICLES_SEASONAL,
   ...ARTICLES_SPRINT,
+  ...ARTICLES_CBC_COMBINATIONS,
 ];
 
 /** Day 8: every article carries populated keyword fields (default from keywords[]). */
