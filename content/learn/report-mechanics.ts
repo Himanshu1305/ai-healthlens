@@ -64,6 +64,9 @@ export const REPORT_MECHANICS_PILLAR: MechanicsPage = {
     "Read your blood test report column by column: the result, its unit, the reference interval, the method, and the H or L flag. A plain-language guide.",
   primaryKeyword: "read a blood test report",
   secondaryKeywords: [
+    "how to read blood test report",
+    "what does H mean on blood test",
+    "lab report columns explained",
     "understand lab report",
     "blood test report columns explained",
     "lab report anatomy",

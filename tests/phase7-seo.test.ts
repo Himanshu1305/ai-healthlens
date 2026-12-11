@@ -107,7 +107,8 @@ describe("phase 7 — llms.txt", () => {
   const llms = readFileSync(join(root, "public", "llms.txt"), "utf8");
 
   it("has the honest privacy summary (states the internet + no absolutes)", () => {
-    expect(llms).toContain("Document AI");
+    expect(llms).toContain("read on our own server"); // PDFs are parsed in-house (unpdf), not Document AI
+    expect(llms).not.toContain("Document AI");
     expect(llms).toContain("Gemini");
     expect(llms.toLowerCase()).toContain("no absolute security claims");
     // must NOT contain any banned absolute

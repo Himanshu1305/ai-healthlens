@@ -21,21 +21,25 @@ const STATS: Stat[] = [
 ];
 
 /**
- * StatsBar — the full-width green stats band. When it scrolls into view
- * (IntersectionObserver, threshold 0.5) the three numeric stats count from 0 to
- * their target over 1200ms; "Any" stays static. Vanilla requestAnimationFrame,
- * no animation library.
+ * StatsBar — the full-width green stats band. The server HTML carries the real
+ * numbers (so crawlers, no-JS readers and link previews never see "0+"). After
+ * hydration, if the band is still below the fold, the numbers reset to 0 and
+ * count up to their target over 1200ms when it scrolls into view
+ * (IntersectionObserver, threshold 0.5); "Any" stays static. Skipped when the
+ * band is already on screen or the reader prefers reduced motion.
  */
 export function StatsBar() {
   const ref = useRef<HTMLDivElement | null>(null);
-  const [values, setValues] = useState<number[]>(STATS.map(() => 0));
+  const [values, setValues] = useState<number[]>(STATS.map((s) => s.target ?? 0));
 
   useEffect(() => {
     const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setValues(STATS.map((s) => s.target ?? 0));
-      return;
-    }
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    // Already on screen at hydration: keep the real numbers, no animation.
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) return;
+    setValues(STATS.map(() => 0));
     const io = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;

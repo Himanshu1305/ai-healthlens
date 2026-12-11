@@ -33,6 +33,9 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // ── Dec 2026: duplicate "how to read a report" articles merged into the pillar ──
+      { source: "/learn/understanding-results/how-to-read-a-lab-report", destination: "/learn/reading-your-report", permanent: true },
+      { source: "/learn/understanding-results/how-to-read-your-blood-test-report", destination: "/learn/reading-your-report", permanent: true },
       // ── A: understand slug mismatch: param-style slug → correct understand slug ──
       { source: "/understand/alt-sgpt", destination: "/understand/alt", permanent: true },
       { source: "/understand/ast-sgot", destination: "/understand/ast", permanent: true },

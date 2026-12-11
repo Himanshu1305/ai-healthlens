@@ -87,8 +87,6 @@ const ARTICLE_LINKS: Record<string, string[]> = {
   Calcium: ["why-is-vitamin-d-low-in-indians"],
 };
 
-const DEFAULT_ARTICLE = "how-to-read-your-blood-test-report";
-
 function sampleWord(sampleType: "blood" | "urine"): string {
   return sampleType === "urine" ? "Urine" : "Blood";
 }
@@ -378,9 +376,8 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
   const citation = `[${primary.body}${primary.year ? `, ${primary.year}` : ""}]`;
 
   const layArticles = ARTICLE_LINKS[f.canonical] ?? [];
-  const relatedArticleSlugs = Array.from(
-    new Set([...layArticles, DEFAULT_ARTICLE]),
-  );
+  // Every parameter page already links the /learn/reading-your-report pillar.
+  const relatedArticleSlugs = Array.from(new Set(layArticles));
   const related = relatedInPanel(f, all);
   const { primaryKeyword, secondaryKeywords } = buildKeywordFields(f);
 

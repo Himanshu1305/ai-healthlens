@@ -11,11 +11,11 @@ import sitemap from "@/app/sitemap";
 const CITATION_RE = /\[[^\]]+,\s*\d{4}\]/;
 
 describe("learn articles — data", () => {
-  it("has the launch articles plus the how-to-read-a-lab-report article, all with valid categories", () => {
+  it("has the launch articles (duplicate how-to-read articles merged into the pillar), all with valid categories", () => {
     // 10 earlier articles + 5 OVERNIGHT Content V2 articles (creatinine, blood-test
     // prep, liver function tests, uric acid, vitamin B12) + 3 CONTENT_NIGHT seasonal
     // articles (monsoon fever, winter vitamin D, summer dehydration).
-    expect(ARTICLES).toHaveLength(25); // 23 + SEO Sprint 1 (ferritin, D-dimer)
+    expect(ARTICLES).toHaveLength(23); // 25 minus the two how-to-read articles merged into /learn/reading-your-report (Dec 2026)
     for (const a of ARTICLES) {
       expect(a.category in CATEGORIES).toBe(true);
     }
