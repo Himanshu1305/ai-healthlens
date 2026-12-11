@@ -1,0 +1,50 @@
+{
+  "videos": [
+    {
+      "key": "ep01",
+      "file": "../ep01.mp4",
+      "thumbnail": "../thumb01.png",
+      "title": "Day 1: AI Invented a Deadline — Same Task, Two Prompts | 30 Days of AI at Work",
+      "description": "Two AI-written follow-up emails from the same meeting notes. One quietly invents a Friday deadline. Can you spot it?\n\nDay 1 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• What happens when you press Enter: how a language model predicts the next word\n• Why AI invents details (it predicts what sounds right, not what is right)\n• The 4-part prompt you can reuse: Context · Task · Rules · Format\n• The one rule that stops invented deadlines: use only my facts, write [TO CONFIRM] when unsure\n• A 1-minute check before you send any AI summary\n• Your Day 1 task + the 30-day tracker\n\nChapters:\n0:00 Spot the invented deadline\n0:54 What happens when you press Enter\n1:37 What AI is great at vs what to check\n2:00 Two prompts, two emails\n2:49 The 4-part prompt + 1-minute check\n3:33 Second test: the too-positive update\n4:31 Before you paste anything\n5:09 Your Day 1 task + tracker\n\nTomorrow, Day 2: tokens and the context window — why AI forgets your instructions in long chats.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep01\n\nSources:\n• OpenAI, \"Why language models hallucinate\" (5 Sep 2025): https://openai.com/index/why-language-models-hallucinate/\n• \"AI Unfiltered\" (book, USD Vision AI) — the cat/mat next-word example; numbers on screen are illustrative.\n\nExample notes, emails and updates in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "ai at work",
+        "how to use ai at work",
+        "prompt engineering",
+        "chatgpt prompts",
+        "ai hallucination",
+        "ai for beginners",
+        "ai productivity",
+        "how llms work",
+        "ai email writing",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-12T19:30:00+05:30",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/ASvouYGxNsQ"
+    },
+    {
+      "key": "short01",
+      "file": "../short01.mp4",
+      "title": "AI Invented a Deadline. Can You Spot It? #shorts",
+      "description": "AI turned \"aim for end of next week\" into \"we will deliver by Friday\". The fix is one rule in your prompt.\n\nFull Day 1 lesson: https://youtu.be/ASvouYGxNsQ\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short01\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "ai hallucination",
+        "chatgpt tips",
+        "prompt engineering",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-13T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/KhD5X-TyIrk"
+    }
+  ]
+}

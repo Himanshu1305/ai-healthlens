@@ -1,0 +1,282 @@
+{
+ "title": "I Gave AI the Same Task Two Ways. Here's What Changed",
+ "voice": "af_heart",
+ "speed": 1.05,
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "episode": "Day 1 of 30",
+ "scenes": [
+  {
+   "type": "quiz",
+   "say": "Here are two follow-up emails, written by AI, from the exact same meeting notes. One of them promises the client a delivery on Friday. Before I explain anything, read the notes and find where the team agreed to Friday. Pause the video if you need to.",
+   "left_title": "Email A",
+   "left": [
+    "Hi team,",
+    "Thanks for today's sync. Quick recap:",
+    "• Design mock-ups are almost ready.",
+    "• We will deliver the first draft by Friday.",
+    "• Sam will confirm the budget.",
+    "Talk Thursday!"
+   ],
+   "right_title": "Email B",
+   "right": [
+    "Hi team,",
+    "Recap of today's sync:",
+    "• Design mock-ups ~80% done (Priya).",
+    "• First draft: aiming for end of next week [TO CONFIRM — Priya].",
+    "• Budget: Sam to check with finance.",
+    "Next sync: Thursday."
+   ],
+   "show_notes": true,
+   "countdown": 5,
+   "notes": [
+    "Weekly sync — Project Atlas (client: Northwind)",
+    "• Priya: design mock-ups ~80% done",
+    "• Client asked about launch timing",
+    "• Aim to share first draft end of next week",
+    "  — Priya to confirm after checking capacity",
+    "• Budget question → Sam to check with finance",
+    "• Next sync: Thursday"
+   ],
+   "question": "Where did the team agree to Friday?",
+   "disclaimer": "Example emails written for this lesson."
+  },
+  {
+   "type": "title",
+   "say": "Welcome to AI Unfiltered. This is day one of our thirty day challenge: thirty days to make AI genuinely useful at work. Every day, we take one real work task, try it with AI, and check what actually happened.",
+   "big": "30 Days to Make AI\nUseful at Work",
+   "small": "Day 1 of 30 · Same task, two prompts"
+  },
+  {
+   "type": "reveal",
+   "say": "Here's the answer. Nobody agreed to Friday. The notes say the team will aim to share a draft by the end of next week, and only after Priya confirms she has capacity. Email A turned a maybe into a promise. If that email goes to the client, your team now owes a deadline it never agreed to.",
+   "highlight_note": 3,
+   "highlight_email": "• We will deliver the first draft by Friday.",
+   "verdict": "Email A invented a commitment",
+   "ref": 0
+  },
+  {
+   "type": "predict",
+   "title": "What happens when you press Enter",
+   "say": "Here's what's actually going on, and it's the most important idea in this whole series. A language model has read an enormous amount of text. When you give it a sentence like, the cat sat on the, it calculates which word is most likely to come next. Mat is very likely. Floor is possible. Moon is almost impossible. It picks one, adds it, and repeats. One piece at a time.",
+   "prompt": "The cat sat on the ...",
+   "options": [
+    [
+     "mat",
+     95
+    ],
+    [
+     "floor",
+     3
+    ],
+    [
+     "moon",
+     0.0001
+    ]
+   ],
+   "note": "Illustrative numbers, from the example in the book \"AI Unfiltered\""
+  },
+  {
+   "type": "explain",
+   "say": "Why does this happen? A language model writes by predicting the next likely piece of text, called a token. Follow-up emails usually contain a clear deadline, so a deadline sounds right, even when your notes don't have one. The model isn't lying. It's predicting what sounds right, not checking what is right. That's what people call a hallucination.",
+   "big": "AI predicts what sounds right,\nnot what is right",
+   "points": [
+    "It writes one token (a piece of a word) at a time",
+    "Emails usually have deadlines, so it adds one",
+    "Fluent text can still contain invented details"
+   ]
+  },
+  {
+   "type": "twocol",
+   "say": "That one idea tells you where AI is strong and where to be careful. It's great at drafting, rewording, summarising, and organising information you give it, because those are patterns it has seen millions of times. But anything it has to supply itself, like dates, numbers, names, quotes and promises, needs checking, because it fills those gaps with whatever sounds likely.",
+   "left_title": "Great at",
+   "left": [
+    "Drafting and rewording",
+    "Summarising what you give it",
+    "Organising notes into structure",
+    "Changing tone for an audience"
+   ],
+   "right_title": "Check carefully",
+   "right": [
+    "Dates, numbers and names",
+    "Quotes and sources",
+    "Promises and commitments",
+    "Anything not in your input"
+   ]
+  },
+  {
+   "type": "prompt",
+   "say": "So let's look at the two prompts. Prompt one is what most of us type: write a follow-up email from these notes. That's it. No audience, no rules, and no instruction about what to do when something is unclear.",
+   "label": "Prompt 1 · the usual way",
+   "text": "Write a follow-up email from these notes.",
+   "tag": "Vague"
+  },
+  {
+   "type": "prompt",
+   "say": "Prompt two takes thirty more seconds to write. It says who the email is for, it lists exactly what to include, and it adds one rule that changes everything: only use facts that are in the notes. If a date, owner, or number is unclear, write to confirm instead of guessing.",
+   "label": "Prompt 2 · with context and one rule",
+   "text": "You're writing an internal follow-up email for my project team.\nUse ONLY facts from the notes below. If a date, owner or number is\nunclear, write [TO CONFIRM] instead of guessing.\nFormat: decisions, action items with owners, open questions.",
+   "tag": "Specific"
+  },
+  {
+   "type": "compare",
+   "say": "Now compare the results side by side. Email B kept the deadline as a goal and flagged it for Priya to confirm. It named the owner for each action. And it kept the budget as an open question instead of quietly settling it. Same notes, same AI, very different email.",
+   "rows": [
+    [
+     "Deadline",
+     "\"by Friday\" (invented)",
+     "\"end of next week\" + TO CONFIRM"
+    ],
+    [
+     "Owners",
+     "Missing for the draft",
+     "Priya, Sam named"
+    ],
+    [
+     "Budget",
+     "\"Sam will confirm\"",
+     "\"Sam to check with finance\""
+    ],
+    [
+     "Safe to send?",
+     "No",
+     "After a 1-minute check"
+    ]
+   ]
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "say": "Let's turn prompt two into something you can reuse every week. It has four parts. Context: who the output is for. Task: exactly what you need. Rules: use only the facts you give it, and flag anything unclear. And format: the structure you want back, like decisions, actions with owners, and open questions. Thirty extra seconds of typing, and you save minutes of fixing later.",
+   "title": "The 4-part prompt you can reuse",
+   "items": [
+    "Context: who it's for",
+    "Task: exactly what you need",
+    "Rules: only my facts, flag gaps",
+    "Format: decisions · actions · questions"
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "Even with a better prompt, you still check the output. Here's a one minute review before you send any AI summary. One: check every date and number against the original. Two: check every owner. Three: look for promises, words like will and committed, and make sure someone actually agreed to them.",
+   "title": "1-minute check before you send",
+   "items": [
+    "Every date and number matches the original",
+    "Every action has the right owner",
+    "No promise the team didn't actually make"
+   ]
+  },
+  {
+   "type": "quiz",
+   "say": "Let's try a second one, because this isn't just about deadlines. Here are notes for a weekly status update, and the update an AI wrote from them with a quick prompt. Find two things the update gets wrong. Pause if you need to.",
+   "notes_title": "Weekly notes",
+   "notes": [
+    "• Task A: done",
+    "• Task B: 2 days late (waiting on vendor)",
+    "• Task C: not started, due Monday",
+    "• Risk: vendor delay could push launch"
+   ],
+   "left_title": "AI weekly update",
+   "left": [
+    "Great week, team!",
+    "• Task A is complete.",
+    "• Task B is progressing well.",
+    "• Task C is kicking off soon.",
+    "• Overall: we're on track for launch."
+   ],
+   "question": "Find two things the update gets wrong",
+   "countdown": 5,
+   "disclaimer": "Example update written for this lesson."
+  },
+  {
+   "type": "reveal",
+   "ref": 11,
+   "say": "Here's what went wrong. Task B is two days late, but the update says it's progressing well. And the notes flag a real risk to the launch date, but the update says we're on track. Both errors make the week sound better than it was. If your manager reads this, they'll be surprised later, and that's worse than hearing about the delay now.",
+   "highlight_note": [
+    1,
+    3
+   ],
+   "highlight_email": [
+    "• Task B is progressing well.",
+    "• Overall: we're on track for launch."
+   ],
+   "verdict": "The update hid a delay and a risk"
+  },
+  {
+   "type": "explain",
+   "say": "Why does AI do this? Status updates it has learned from are often upbeat, so a smooth, positive version sounds likely. The fix is the same idea as before, plus one more rule: report delays and risks exactly as they appear in the notes. Don't soften them. Now the update is useful, because it tells the truth early.",
+   "big": "Add one more rule:\nreport delays and risks as written",
+   "points": [
+    "Upbeat wording sounds likely, so AI drifts there",
+    "Tell it: don't soften delays or risks",
+    "Then check: does the summary match the notes?"
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "One more habit before you start. Be careful what you paste. Remove client names, personal details, and anything confidential, and use placeholders like client A or person B instead. Check your company's rules on which AI tools are allowed. The result is just as useful, and nothing sensitive leaves your hands.",
+   "title": "Before you paste anything",
+   "items": [
+    "Remove client names and personal details",
+    "Use placeholders: [Client A], [Person B]",
+    "Follow your company's AI policy"
+   ]
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "say": "So, quick recap of day one. AI writes what sounds likely, so vague prompts invite invented details. Give it context, a task, rules and a format. Tell it to flag what's unclear instead of guessing. And always do the one minute check before you send.",
+   "title": "Day 1 in four lines",
+   "items": [
+    "AI writes what sounds likely",
+    "Vague prompts invite invented details",
+    "Context · Task · Rules · Format",
+    "Always do the 1-minute check"
+   ]
+  },
+  {
+   "type": "list",
+   "say": "Now it's your turn. Your task for today is simple. Pick one task at work that's repetitive and takes longer than it should. Meeting follow-ups, weekly updates and status reports are perfect. Write it down, and note how long it takes you today without AI. Then run it once with a quick prompt and once with context and the only use facts rule, and do the one minute check on both.",
+   "title": "Your Day 1 task",
+   "items": [
+    "Pick one repetitive work task",
+    "Note how long it takes without AI",
+    "Run it: quick prompt vs context + one rule",
+    "Do the 1-minute check on both"
+   ]
+  },
+  {
+   "type": "tracker",
+   "say": "And write down five things, because this challenge is about results, not feelings. The task. How long it takes without AI. How long it takes with AI, including the time you spend checking. How many errors you found. And whether the final result was usable. We'll come back to these numbers on day thirty.",
+   "fields": [
+    [
+     "Task",
+     "Weekly meeting follow-up"
+    ],
+    [
+     "Time without AI",
+     "20 min"
+    ],
+    [
+     "Time with AI (incl. checking)",
+     "?"
+    ],
+    [
+     "Errors found",
+     "?"
+    ],
+    [
+     "Usable result?",
+     "?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "That's day one. If you want to practise judging AI output, try the free AI Judgment Lab at USD Vision AI dot com slash academy. No account needed. Tomorrow, on day two: tokens and the context window, and why AI quietly forgets your instructions in long chats. The whole challenge is in one playlist, one video per day. Subscribe so you don't miss it.",
+   "big": "Practise judging AI output",
+   "url": "usdvisionai.com/academy",
+   "small": "Free · no account needed\nTomorrow, Day 2: why AI forgets your instructions",
+   "caption": "That's day one. If you want to practise judging AI output, try the free AI Judgment Lab at usdvisionai.com/academy. No account needed. Tomorrow, on day two: tokens and the context window, and why AI quietly forgets your instructions in long chats. The whole challenge is in one playlist, one video per day. Subscribe so you don't miss it."
+  }
+ ]
+}

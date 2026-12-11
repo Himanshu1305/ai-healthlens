@@ -1,0 +1,45 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 1 · Spot the AI mistake",
+ "series": "AI Unfiltered",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "The meeting notes said: aim to share the draft by end of next week, Priya to confirm.",
+   "big": "The notes said:",
+   "small": "\"Aim for end of next week\n— Priya to confirm\""
+  },
+  {
+   "type": "text",
+   "say": "The AI follow-up email said: we will deliver the first draft by Friday. Can you spot the problem?",
+   "big": "The AI email said:",
+   "small": "\"We will deliver the first\ndraft by Friday.\""
+  },
+  {
+   "type": "text",
+   "say": "Nobody agreed to Friday. AI predicts what sounds right, not what is right, so it turned a maybe into a promise.",
+   "big": "Nobody agreed\nto Friday",
+   "small": "AI predicts what sounds right,\nnot what is right"
+  },
+  {
+   "type": "list",
+   "say": "The fix is one rule in your prompt. Use only facts from the notes. If anything is unclear, write to confirm.",
+   "title": "Add one rule",
+   "items": [
+    "Use ONLY facts from the notes",
+    "Unclear? Write [TO CONFIRM]"
+   ],
+   "step": 1.6,
+   "bullet": "•"
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 1 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "big": "Full Day 1 lesson\non the channel",
+   "url": "usdvisionai.com/academy",
+   "caption": "Watch the full Day 1 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy."
+  }
+ ]
+}
