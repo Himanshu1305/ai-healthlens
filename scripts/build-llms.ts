@@ -85,7 +85,7 @@ function build(): string {
 
   L.push("## Privacy (honest summary)");
   L.push(
-    "Reports are sent over the internet to Google Document AI (to read the text) and Google Gemini (to explain anonymous numbers). Identifying details are removed before analysis, the original file is deleted within seconds by default, stored values are encrypted, and the AI providers are barred by business terms from training on the data. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.",
+    "A PDF is read on our own server; a photo is sent over the internet to Google Gemini only to read the numbers. Identifying details are then removed, and only the age range, sex and numeric test results are sent to Google Gemini (paid API, which contractually prohibits training on your data) to be explained. The original file is deleted within seconds of being read, and stored values are encrypted. No online service can promise perfect security, and we make no absolute security claims. See /privacy-first.",
   );
   L.push("");
 
