@@ -16,6 +16,7 @@
 //   node yt_upload.mjs status VIDEO_ID     show a video's privacy and processing status
 //   node yt_upload.mjs fix-all [PLAYLIST]  every channel video: set AI label + add to playlist (keeps schedule)
 //   node yt_upload.mjs thumb ID img.png    set a video's thumbnail
+//   node yt_upload.mjs publish ID [ID…]     make scheduled/private videos public now (AI label kept)
 //   job fields: key, thumbnail (path), description may use {{url:<key>}} = link of another video in the job
 //   node yt_upload.mjs stats [DAYS]        free analytics (YouTube Analytics API): last DAYS (default 28),
 //                                          per-video table, YPP progress; saves yt/stats_result.json
@@ -403,6 +404,35 @@ async function cmdSelftest() {
   console.log("Tell Claude: selftest done");
 }
 
+// Videos from the other job files in the same folder (so a Short can link to a long video uploaded in an earlier batch).
+function otherBatches(jp) {
+  const dir = path.dirname(jp), out = [];
+  for (const f of fs.readdirSync(dir)) {
+    if (!/^batch_.*\.json$/.test(f) || /_result\.json$/.test(f) || path.join(dir, f) === jp) continue;
+    try { const j = JSON.parse(fs.readFileSync(path.join(dir, f), "utf8")); out.push(...(Array.isArray(j) ? j : j.videos || [])); } catch {}
+  }
+  return out;
+}
+
+// Make scheduled/private videos public right now (keeps AI label, kids setting, licence).
+async function cmdPublish(ids) {
+  if (!ids.length) die("Usage: node yt_upload.mjs publish VIDEO_ID [VIDEO_ID ...]");
+  await requireExpectedChannel();
+  for (const raw of ids) {
+    const id = raw.replace(/^https?:\/\/youtu\.be\//, "");
+    const { j } = await api("GET", `${API}/videos?part=status,snippet&id=${id}`);
+    const v = j.items?.[0];
+    if (!v) { console.log(`✖ ${id}: not found on this channel`); continue; }
+    const st = v.status;
+    const status = { privacyStatus: "public", embeddable: st.embeddable, license: st.license, publicStatsViewable: st.publicStatsViewable,
+      selfDeclaredMadeForKids: st.selfDeclaredMadeForKids ?? st.madeForKids ?? false, containsSyntheticMedia: true };
+    const { j: u } = await api("PUT", `${API}/videos?part=status`, { body: JSON.stringify({ id, status }) });
+    const ok = u?.status?.privacyStatus === "public";
+    console.log(`${ok ? "✔ Public now" : "✖ Still " + u?.status?.privacyStatus}: ${v.snippet.title}  https://youtu.be/${id}`);
+    if (!ok) console.log("  YouTube kept it private. If it says 'locked', the upload app needs Google's audit; make it public in YouTube Studio instead.");
+  }
+}
+
 async function cmdUpload(jobPath) {
   if (!jobPath) die("Usage: node yt_upload.mjs upload jobs.json");
   const jp = path.resolve(jobPath);
@@ -417,7 +447,7 @@ async function cmdUpload(jobPath) {
     if (v.done) { console.log(`\n• Skipping (already uploaded): ${v.title}`); continue; }
     const missing = [];
     v.description = (v.description || "").replace(/\{\{url:([\w-]+)\}\}/g, (m, k) => {
-      const src = list.find(x => x.key === k);
+      const src = list.find(x => x.key === k) || otherBatches(jp).find(x => x.key === k && x.done);
       if (src?.done) return src.done;
       missing.push(k); return m;
     });
@@ -514,6 +544,7 @@ async function main() {
     if (cmd === "upload") return await cmdUpload(arg);
     if (cmd === "fix-all") return await cmdFixAll(arg);
     if (cmd === "stats") return await cmdStats(arg);
+    if (cmd === "publish") return await cmdPublish(process.argv.slice(3));
     if (cmd === "thumb") { const tf = path.resolve(process.argv[4] || ""); if (!arg || !fs.existsSync(tf)) die("Usage: node yt_upload.mjs thumb VIDEO_ID image.png");
       await api("POST", `${UPLOAD_API}/thumbnails/set?videoId=${arg}`, { body: fs.readFileSync(tf), headers: { "Content-Type": tf.endsWith(".png") ? "image/png" : "image/jpeg" } }); console.log("✔ Thumbnail set"); return; }
     if (cmd === "status") { const s = await videoStatus(arg); console.log(JSON.stringify(s?.status || "not found", null, 2)); return; }

@@ -1,0 +1,278 @@
+{
+ "title": "Week 1 Review Quiz",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "episode": "Day 7 of 30",
+ "scenes": [
+  {
+   "type": "title",
+   "chapter": "Week 1 review",
+   "say": "This is day seven of thirty days to make AI useful at work, and it's review day. Five quick questions and a bonus on everything from week one. Keep score: one point for each one you get right before the answer appears. Then we'll fill in your tracker for the week.",
+   "big": "Week 1 Review:\n5-Question Quiz",
+   "small": "Day 7 of 30 · Keep score as you go"
+  },
+  {
+   "type": "mcq",
+   "label": "Question 1 of 5",
+   "countdown": 6,
+   "say": "Question one. On day one, why did the AI's email promise the client a Friday deadline? Is it A, The notes said Friday? B, It predicted what sounds likely? C, Someone told it to? Or D, A bug in the tool?",
+   "question": "What made Email A promise a Friday deadline?",
+   "options": [
+    "The notes said Friday",
+    "It predicted what sounds likely",
+    "Someone told it to",
+    "A bug in the tool"
+   ],
+   "answer": 1,
+   "chapter": "Question 1"
+  },
+  {
+   "type": "mcq",
+   "label": "Answer 1",
+   "show_answer": true,
+   "say": "B. The model predicts what sounds likely. Follow-up emails usually contain a deadline, so it wrote one, even though nobody agreed to Friday. That's the root of most mistakes we covered this week.",
+   "question": "What made Email A promise a Friday deadline?",
+   "options": [
+    "The notes said Friday",
+    "It predicted what sounds likely",
+    "Someone told it to",
+    "A bug in the tool"
+   ],
+   "answer": 1,
+   "why": "It predicts what sounds right, not what is right."
+  },
+  {
+   "type": "mcq",
+   "label": "Question 2 of 5",
+   "countdown": 6,
+   "say": "Question two, from day two. Using OpenAI's rule of thumb, roughly how many English words fit in one hundred tokens? Is it A, About 25? B, About 75? C, Exactly 100? Or D, About 400?",
+   "question": "Roughly how many English words is 100 tokens?",
+   "options": [
+    "About 25",
+    "About 75",
+    "Exactly 100",
+    "About 400"
+   ],
+   "answer": 1,
+   "chapter": "Question 2"
+  },
+  {
+   "type": "mcq",
+   "label": "Answer 2",
+   "show_answer": true,
+   "say": "B, about seventy five. One token is roughly three quarters of a word in English. The exact split depends on the model, but the rule of thumb is good enough to estimate.",
+   "question": "Roughly how many English words is 100 tokens?",
+   "options": [
+    "About 25",
+    "About 75",
+    "Exactly 100",
+    "About 400"
+   ],
+   "answer": 1,
+   "why": "1 token ≈ ¾ of a word (OpenAI's rule of thumb)."
+  },
+  {
+   "type": "mcq",
+   "label": "Question 3 of 5",
+   "countdown": 6,
+   "say": "Question three, also day two. In a very long chat or paste, which instructions are most likely to be missed? Is it A, Rules at the very start? B, Rules that drift into the middle? C, Rules repeated at the end? Or D, None: AI remembers everything?",
+   "question": "In a very long chat, which rules are most likely to be missed?",
+   "options": [
+    "Rules at the very start",
+    "Rules that drift into the middle",
+    "Rules repeated at the end",
+    "None: AI remembers everything"
+   ],
+   "answer": 1,
+   "chapter": "Question 3"
+  },
+  {
+   "type": "mcq",
+   "label": "Answer 3",
+   "show_answer": true,
+   "say": "B. Research called Lost in the Middle found models use the start and the end of long inputs best. Old rules drift into the middle. The fix: a fresh chat, rules first, and repeat the key rule before you ask.",
+   "question": "In a very long chat, which rules are most likely to be missed?",
+   "options": [
+    "Rules at the very start",
+    "Rules that drift into the middle",
+    "Rules repeated at the end",
+    "None: AI remembers everything"
+   ],
+   "answer": 1,
+   "why": "The middle gets the least attention. Fresh chat, rules first."
+  },
+  {
+   "type": "mcq",
+   "label": "Question 4 of 5",
+   "countdown": 6,
+   "say": "Question four, from day four. A model was trained on happy golden retrievers and grumpy black cats. It sees a happy black dog. What does it most likely say? Is it A, Happy? B, Grumpy? C, Dog? Or D, It refuses?",
+   "question": "Trained on happy golden dogs and grumpy black cats, the model sees a happy black dog. It likely says…",
+   "options": [
+    "Happy",
+    "Grumpy",
+    "Dog",
+    "It refuses"
+   ],
+   "answer": 1,
+   "chapter": "Question 4"
+  },
+  {
+   "type": "mcq",
+   "label": "Answer 4",
+   "show_answer": true,
+   "say": "B, grumpy. The easiest pattern in that data was colour, not mood. The model learns what the data teaches, which is how bias sneaks into real systems, like the hiring tool Amazon scrapped in twenty eighteen.",
+   "question": "Trained on happy golden dogs and grumpy black cats, the model sees a happy black dog. It likely says…",
+   "options": [
+    "Happy",
+    "Grumpy",
+    "Dog",
+    "It refuses"
+   ],
+   "answer": 1,
+   "why": "It learned colour, not mood."
+  },
+  {
+   "type": "mcq",
+   "label": "Question 5 of 5",
+   "countdown": 6,
+   "say": "And question five, from day six. Use only facts from my notes. Which part of the four part prompt is that? Is it A, Context? B, Task? C, Rules? Or D, Format?",
+   "question": "\"Use only facts from my notes\" is which part of a 4-part prompt?",
+   "options": [
+    "Context",
+    "Task",
+    "Rules",
+    "Format"
+   ],
+   "answer": 2,
+   "chapter": "Question 5"
+  },
+  {
+   "type": "mcq",
+   "label": "Answer 5",
+   "show_answer": true,
+   "say": "C, rules. Rules are where most mistakes get prevented: only my facts, keep delays and risks as written, and write to confirm when something is unclear.",
+   "question": "\"Use only facts from my notes\" is which part of a 4-part prompt?",
+   "options": [
+    "Context",
+    "Task",
+    "Rules",
+    "Format"
+   ],
+   "answer": 2,
+   "why": "Rules prevent most mistakes. Never skip them."
+  },
+  {
+   "type": "mcq",
+   "label": "Bonus question",
+   "countdown": 6,
+   "chapter": "Bonus question",
+   "say": "Bonus question, from day five, worth a point if you want it. An AI answer cites a court case that supports your point perfectly. What do you do? A, keep it, it cites a court case. B, look the case up in an official source. C, ask the AI if the case is real. Or D, delete the whole summary.",
+   "question": "AI cites a court case that supports your point perfectly. What do you do?",
+   "options": [
+    "Keep it: it cites a court case",
+    "Look the case up in an official source",
+    "Ask the AI if the case is real",
+    "Delete the whole summary"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "mcq",
+   "label": "Bonus answer",
+   "show_answer": true,
+   "say": "B. In Mata versus Avianca in twenty twenty three, lawyers filed cases that ChatGPT had made up, and were fined five thousand dollars. Asking the AI isn't verification, because it can confidently confirm its own invention. Look it up in a real source, every time.",
+   "question": "AI cites a court case that supports your point perfectly. What do you do?",
+   "options": [
+    "Keep it: it cites a court case",
+    "Look the case up in an official source",
+    "Ask the AI if the case is real",
+    "Delete the whole summary"
+   ],
+   "answer": 1,
+   "why": "Verify in an official source. Asking the AI is not verification."
+  },
+  {
+   "type": "explain",
+   "chapter": "Your score",
+   "say": "How did you do? Five out of five: you've got the foundations, and the rest of the month will build on them fast. Three or four: re-watch the day you missed, it's in the playlist. Two or fewer: no problem. Pick one day this weekend and redo its task. Doing beats watching.",
+   "big": "5/5: foundations solid · 3–4: re-watch one day\n0–2: redo one task this weekend",
+   "points": [
+    "Every day is in the playlist, in order",
+    "Redoing a task beats re-watching",
+    "Week 2 builds on these five ideas"
+   ]
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "chapter": "Week 1 in one screen",
+   "say": "Here's week one in one screen. AI predicts what sounds likely, so it can invent details. It reads tokens inside a limited window, and loses the middle of long inputs. Tools differ in practical ways, not magic. It learns whatever patterns the data contains. And the four part prompt plus a quick check handles most of it.",
+   "title": "Week 1 in one screen",
+   "items": [
+    "Predicts what sounds likely → invents",
+    "Tokens, windows, lost middle",
+    "Choose tools by practical fit",
+    "Context · Task · Rules · Format + check"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "Coming in week 2",
+   "say": "Here's what's coming in week two, iterate and refine. Day eight: show, don't tell, using examples in your prompt. Day nine: letting the AI ask you questions first. Day ten: audience and tone. Day eleven: a blind test between two tools. Then structured output, long documents, and on day fourteen, building your own prompt library. Each day builds directly on the four part prompt you wrote yesterday.",
+   "title": "Coming in Week 2",
+   "items": [
+    "Day 8: show, don't tell (examples)",
+    "Day 9: let AI ask you questions first",
+    "Day 10–11: tone, and a blind tool test",
+    "Day 12–14: tables, long docs, your library"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "Your Day 7 task",
+   "say": "Your task for today. Fill in week one of your tracker: your task, time without AI, time with AI including checking, errors found, and whether the result was usable. Be honest. If AI made something slower this week, write that down. It's useful data, not failure.",
+   "title": "Your Day 7 task",
+   "items": [
+    "Fill in Week 1 of your tracker",
+    "Time with AI must include checking",
+    "Count errors honestly",
+    "Slower is data, not failure"
+   ]
+  },
+  {
+   "type": "tracker",
+   "say": "Here's what week one should look like. Your task. Time without AI. Time with AI, including checking. Errors found across the week. And: is the result usable as is, with small edits, or not yet? We'll compare these numbers at the end of each week.",
+   "fields": [
+    [
+     "Task",
+     "Weekly update to manager"
+    ],
+    [
+     "Time without AI",
+     "20 min"
+    ],
+    [
+     "Time with AI (incl. checking)",
+     "?"
+    ],
+    [
+     "Errors found this week",
+     "?"
+    ],
+    [
+     "Usable result?",
+     "?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "That's week one done. Well done for sticking with it. Practise judging AI output any time for free at USD Vision AI dot com slash academy. Tomorrow, day eight starts week two: show, don't tell. How one good example in your prompt fixes what instructions can't. Subscribe so you don't miss it.",
+   "caption": "That's week one done. Well done for sticking with it. Practise judging AI output any time for free at usdvisionai.com/academy. Tomorrow, day eight starts week two: show, don't tell. How one good example in your prompt fixes what instructions can't. Subscribe so you don't miss it.",
+   "big": "Practise judging AI output",
+   "url": "usdvisionai.com/academy",
+   "small": "Free · no account needed\nTomorrow, Day 8: show, don't tell"
+  }
+ ]
+}

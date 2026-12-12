@@ -1,0 +1,46 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 5 · Spot the invented fact",
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "Lawyers filed a court brief with cases ChatGPT had made up. The cases didn't exist.",
+   "big": "Fake court cases,\nreal court",
+   "small": "Mata v. Avianca, 2023"
+  },
+  {
+   "type": "text",
+   "say": "The judge fined them five thousand dollars, partly because they stood by the fake cases when questioned.",
+   "big": "$5,000 fine",
+   "small": "They stood by the fake cases"
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "step": 1.4,
+   "say": "Before anything goes out: find every number in the source, open every link, and make sure every quote was really said.",
+   "title": "The 3-check method",
+   "items": [
+    "Every number: find it in the source",
+    "Every link: open it",
+    "Every quote: really said?"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "And asking the AI are you sure is not a check. It can confidently confirm its own invention.",
+   "big": "\"Are you sure?\"\nis not a check",
+   "small": "It can confirm its own invention"
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 5 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "caption": "Watch the full Day 5 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy.",
+   "big": "Full Day 5 lesson\non the channel",
+   "url": "usdvisionai.com/academy"
+  }
+ ]
+}

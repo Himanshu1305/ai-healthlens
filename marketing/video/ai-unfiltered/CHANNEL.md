@@ -55,6 +55,11 @@ Free AI judgment lab ↓
 - Job fields: `key`, `thumbnail`; a description can contain `{{url:<key>}}` → replaced by that video's youtu.be link (Short → its long video). `thumb ID img` sets a thumbnail later.
 - Shorts render with `shorts.py` (AI Unfiltered copy of `..\free\datacard.py`, supports list `bullet`).
 
+## Production pipeline (per batch)
+- Write `epNN.json` (scene types: quiz, reveal, title, predict, explain, twocol, prompt, compare, list, checklist, tracker, cta, mcq; `chapter` field → chapters file). `python3 preview.py epNN.json sheet.jpg` checks layout without TTS.
+- Render: `python3 longform.py epNN.json epNN.mp4` (fonts/ + models/ next to it; Kokoro files from GitHub release model-files-v1.0). Shorts: `shorts.py`. Thumbnails: `thumb.py thumbNN.json thumbNN.png`.
+- Titles/descriptions/sources in `meta.json`; `python3 make_batch.py OUTDIR batch_NN days…` writes `yt/batch_NN.json` + `epNN_publish.md` with real chapter times.
+
 ## Files (all in `C:\Users\usdvi\ai-healthlens\marketing\video\ai-unfiltered\`)
 - `30_DAY_PLAN.md` — the season plan (approved concept per day)
 - `longform.py` — 1920×1080 lesson renderer (quiz, reveal, title, predict, explain, twocol, prompt, compare, checklist/list, tracker, cta)
@@ -69,14 +74,25 @@ Free AI judgment lab ↓
 ## Production status
 | Day | Long video | Short | Uploaded | Scheduled for | IG Reel |
 |---|---|---|---|---|---|
-| 1 | ep01.mp4 ✅ (6.3 min, "day one" fixed) | short01.mp4 ✅ (34 s) | batch_01 (run 11 Dec) | long Sat 12 Dec 7:30 pm IST · Short Sun 13 Dec 8:30 am IST | later |
+| 1 | ep01.mp4 ✅ (6.3 min, "day one" fixed) | short01.mp4 ✅ (34 s) | ✅ uploaded: long ASvouYGxNsQ · Short KhD5X-TyIrk | PUBLIC now (12 Dec, `publish`) · Short Sun 13 Dec 8:30 am | later |
+| 2 | ep02.mp4 ✅ (made 11 Dec, approved 12 Dec) | short02.mp4 ✅ | batch_02 | PUBLIC 12 Dec · Short Mon 14 Dec 8:30 am | later |
+| 3 | ep03.mp4 ✅ (made 11 Dec, approved 12 Dec) | short03.mp4 ✅ | batch_02 | PUBLIC 12 Dec · Short Tue 15 Dec 8:30 am | later |
+| 4 | ep04.mp4 ✅ (made 11 Dec, approved 12 Dec) | short04.mp4 ✅ | batch_02 | Sun 13 Dec 7:30 pm · Short Wed 16 Dec 8:30 am | later |
+| 5 | ep05.mp4 ✅ (made 11 Dec, approved 12 Dec) | short05.mp4 ✅ | batch_02 | Mon 14 Dec 7:30 pm · Short Thu 17 Dec 8:30 am | later |
+| 6 | ep06.mp4 ✅ (made 11 Dec, approved 12 Dec) | short06.mp4 ✅ | batch_03 | Tue 15 Dec 7:30 pm · Short Fri 18 Dec 8:30 am | later |
+| 7 | ep07.mp4 ✅ (made 11 Dec, approved 12 Dec) | short07.mp4 ✅ | batch_03 | Wed 16 Dec 7:30 pm · Short Sat 19 Dec 8:30 am | later |
 
 ## Known to-dos
 - Commit `CHANNEL.md` + `yt\yt_upload.mjs` + `yt\yt_config.json` to `develop`.
 - Instagram: postponed by Himanshu (11 Dec) — do after first uploads.
-- Make Days 2–7 (long + Short each) to the same standard before launch, so the playlist never stalls.
+- Days 2–7 made; review file `review_days2-7.mp4`. After OK: run batch_02 (Days 2–4), next day batch_03 (Days 5–7) — upload limit.
+- Next production batch: Days 8–14 (keep 7-day buffer). Lessons run ~5.5–6 min; aim a little longer (≥1,000 words at speed 1.0).
 
 ## Log
 - 2026-12-11: Day 1 approved by Himanshu ("this is very good"). Brand kit made. YouTube channel @LearnAIUnfiltered created, branded and phone-verified. Uploader copied and mock-tested. Management moved to a new chat (CHANNEL_PROMPT.md).
 - 2026-12-11: Uploader signed in (channel UCnJTrhuR3eR7lrrCCPQ2eAg, playlist PLU3zxMsxoyF4). `stats` command added, mock-tested, then run for real (works).
 - 2026-12-11: Day 1 fixed ("day one"), re-rendered; uploader gained thumbnail + Short→long link; batch_01 mock-tested and handed over.
+- 2026-12-11: Days 2–7 made (lessons 5:32–6:03, Shorts 31–37 s, thumbnails), facts checked against official sources; batch_02/03 mock-tested; review video sent. IG postponed by Himanshu.
+- 2026-12-12: batch_01 uploaded (Day 1 long youtu.be/ASvouYGxNsQ, Short youtu.be/KhD5X-TyIrk; scheduled, AI label, thumbnail, playlist). First push rejected (remote ahead) → pull --rebase then push.
+- 2026-12-12: Launch burst approved: Day 1 published early, Days 2–3 uploaded public, Days 4–7 daily 7:30 pm (13–16 Dec), one Short daily 8:30 am (13–19 Dec). Uploader: `publish ID…` + Shorts resolve {{url:key}} from other batch files. Mock-tested.
+- Production gap: Day 8 needed for Thu 17 Dec 7:30 pm → make Days 8–14 next.

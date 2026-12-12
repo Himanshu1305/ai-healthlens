@@ -1,0 +1,46 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 4 · How bias sneaks in",
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "Train an AI on happy golden retrievers and grumpy black cats. Then show it a happy black dog.",
+   "big": "Happy golden dogs.\nGrumpy black cats.",
+   "small": "Now: a happy black dog…"
+  },
+  {
+   "type": "text",
+   "say": "It says grumpy. It learned colour, not mood. AI learns whatever pattern fits the data, not what you meant.",
+   "big": "\"Grumpy\"",
+   "small": "It learned colour, not mood"
+  },
+  {
+   "type": "text",
+   "say": "In twenty eighteen, Reuters reported Amazon scrapped a hiring tool that learned to downgrade résumés mentioning women's. Same lesson.",
+   "big": "Real case:\nAmazon's hiring tool",
+   "small": "Learned to downgrade \"women's\"\n(Reuters, 2018)"
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "step": 1.4,
+   "say": "Quick check for any AI text about people: who's missing, any traits tied to gender or age, and the swap test.",
+   "title": "30-second bias check",
+   "items": [
+    "Who's missing?",
+    "Traits tied to gender or age?",
+    "Swap the names: still fair?"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 4 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "caption": "Watch the full Day 4 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy.",
+   "big": "Full Day 4 lesson\non the channel",
+   "url": "usdvisionai.com/academy"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 7 · Quick AI quiz",
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "Quick quiz. Roughly how many English words fit in one hundred tokens? Think about it.",
+   "big": "100 tokens =\nhow many words?",
+   "small": "Guess before the answer…"
+  },
+  {
+   "type": "text",
+   "say": "About seventy five. One token is about three quarters of a word in English, by OpenAI's rule of thumb.",
+   "big": "About 75",
+   "small": "1 token ≈ ¾ of a word\n(OpenAI's rule of thumb)"
+  },
+  {
+   "type": "text",
+   "say": "Next one. In a very long chat, which of your rules is the AI most likely to miss?",
+   "big": "Which rules get\nmissed in long chats?",
+   "small": "Start? Middle? End?"
+  },
+  {
+   "type": "text",
+   "say": "The ones in the middle. Models use the start and the end of long inputs best. So: fresh chat, rules first.",
+   "big": "The middle",
+   "small": "Fresh chat, rules first"
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 7 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "caption": "Watch the full Day 7 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy.",
+   "big": "Full Day 7 lesson\non the channel",
+   "url": "usdvisionai.com/academy"
+  }
+ ]
+}

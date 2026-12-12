@@ -1,0 +1,255 @@
+{
+ "title": "AI Learned the Wrong Lesson: How Bias Sneaks In",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "episode": "Day 4 of 30",
+ "scenes": [
+  {
+   "type": "quiz",
+   "chapter": "Guess what the model learned",
+   "say": "A team trains an image model on twenty thousand photos. Ten thousand golden retrievers labelled happy dog, and ten thousand black cats labelled grumpy cat. Then they show it a new photo: a black labrador, tail wagging, clearly happy. The model says grumpy. What did it actually learn? Pause and guess.",
+   "notes_title": "Training data",
+   "notes": [
+    "10,000 photos: golden retrievers → \"happy dog\"",
+    "10,000 photos: black cats → \"grumpy cat\"",
+    "",
+    "New photo:",
+    "a black labrador, tail wagging"
+   ],
+   "left_title": "What the model said",
+   "left": [
+    "Prediction: grumpy",
+    "Confidence: high",
+    "",
+    "What did it really learn?"
+   ],
+   "question": "What did the model actually learn?",
+   "countdown": 5,
+   "disclaimer": "Teaching example adapted from the book \"AI Unfiltered\"."
+  },
+  {
+   "type": "title",
+   "say": "This is day four of thirty days to make AI useful at work. Today: how AI learns from examples, and how bias sneaks in, even when nobody intends it.",
+   "big": "AI Learned the\nWrong Lesson",
+   "small": "Day 4 of 30 · How bias sneaks in"
+  },
+  {
+   "type": "reveal",
+   "ref": 0,
+   "say": "Here's the likely answer. In that data, every happy animal was light coloured and every grumpy one was dark. So the simplest pattern that fits the labels is colour, not mood. A dark dog looks grumpy to the model. It could just as easily have learned ear shape or fur length. It learns what the data teaches, not what you meant to teach.",
+   "highlight_note": [
+    0,
+    1
+   ],
+   "highlight_email": [
+    "Prediction: grumpy"
+   ],
+   "verdict": "It learned colour, not mood"
+  },
+  {
+   "type": "list",
+   "chapter": "How machines learn from examples",
+   "title": "How a model learns from examples",
+   "say": "Here's how this kind of learning works, as a simple loop. The model makes a guess, usually wrong at first. It compares the guess to the correct label. It measures how wrong it was. It adjusts its internal settings, called weights, to be a little less wrong. And it repeats that millions of times. Nowhere in that loop does it ask whether the pattern is fair or sensible.",
+   "items": [
+    "Make a guess",
+    "Compare it with the right answer",
+    "Measure how wrong it was",
+    "Adjust the weights, repeat millions of times"
+   ]
+  },
+  {
+   "type": "explain",
+   "say": "That's why the data matters so much. A model finds whatever pattern best predicts the labels. If the data has a shortcut, like colour, or a gap, like no dark happy dogs, the model will happily use the shortcut and never see the gap. That's bias: not a bad intention, but a pattern in the data that the model treats as the rule.",
+   "big": "Bias = a pattern in the data\nthat the model treats as the rule",
+   "points": [
+    "It takes shortcuts that fit the labels",
+    "Gaps in the data become blind spots",
+    "No bad intent needed, just skewed data"
+   ]
+  },
+  {
+   "type": "compare",
+   "chapter": "A real case: the hiring tool",
+   "say": "This isn't just about cats and dogs. In twenty eighteen, Reuters reported that Amazon had scrapped an experimental hiring tool. It was trained on ten years of résumés, mostly from men. The system learned to downgrade résumés that included the word women's, as in women's chess club captain. Amazon said the tool was never used by its recruiters to evaluate candidates. But the lesson is clear: the model copied the past, including its imbalance.",
+   "headers": [
+    "What happened",
+    "Why it matters"
+   ],
+   "rows": [
+    [
+     "Trained on",
+     "10 years of past résumés",
+     "Most came from men"
+    ],
+    [
+     "Learned",
+     "\"Past hires look like this\"",
+     "Downgraded \"women's\""
+    ],
+    [
+     "Result",
+     "Experimental tool scrapped",
+     "Reported by Reuters, 2018"
+    ]
+   ]
+  },
+  {
+   "type": "explain",
+   "chapter": "Why chat AI has the same problem",
+   "say": "Chat assistants learn the same way, from huge amounts of text written by people. So they pick up our patterns too: who is usually described as the engineer, the nurse or the leader, which countries and names appear in examples, which tone gets used for whom. Most of the time it's subtle. That's exactly why it slips into work documents unnoticed.",
+   "big": "Chat AI learned from human text,\nso it picks up human patterns",
+   "points": [
+    "Default genders for jobs in examples",
+    "Same few names, places and cultures",
+    "Different tone for different people"
+   ]
+  },
+  {
+   "type": "twocol",
+   "chapter": "When bias matters most",
+   "say": "Not every use carries the same risk. Brainstorming names for a project? A skewed list is mildly annoying. But when AI touches decisions about people, like screening candidates, writing performance reviews, or deciding which customers get priority, a hidden pattern can be unfair, and in many places it can also break the law. The higher the stakes, the more you check, and the more a human should make the final call.",
+   "left_title": "Lower stakes",
+   "left": [
+    "Brainstorming names and ideas",
+    "Drafting a generic email",
+    "Summarising your own notes"
+   ],
+   "right_title": "Check hard, human decides",
+   "right": [
+    "Screening candidates",
+    "Performance reviews",
+    "Who gets priority or a discount"
+   ]
+  },
+  {
+   "type": "mcq",
+   "label": "Swap test",
+   "countdown": 5,
+   "chapter": "The swap test",
+   "say": "Let's practise the swap test. Two AI-drafted performance notes describe the same behaviour: pushing hard for a deadline in a meeting. One says, he is assertive and shows leadership. The other says, she is aggressive and difficult. If the behaviour was identical, what's the problem? Pick the best answer.",
+   "question": "Same behaviour. \"He is assertive\" vs \"she is aggressive\". What's wrong?",
+   "options": [
+    "Nothing: they're different people",
+    "The words change with gender, not behaviour",
+    "\"Aggressive\" is just more honest",
+    "Performance notes shouldn't use adjectives"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "mcq",
+   "label": "Answer",
+   "show_answer": true,
+   "say": "B. The behaviour was the same, but the words changed with gender. That's the kind of pattern AI picks up from human writing, and it can end up in a real review. Swap the names and ask: would I write it the same way? If not, describe the behaviour itself, like pushed for the Friday deadline, instead of a label.",
+   "question": "Same behaviour. \"He is assertive\" vs \"she is aggressive\". What's wrong?",
+   "options": [
+    "Nothing: they're different people",
+    "The words change with gender, not behaviour",
+    "\"Aggressive\" is just more honest",
+    "Performance notes shouldn't use adjectives"
+   ],
+   "answer": 1,
+   "why": "Describe the behaviour, not a gendered label."
+  },
+  {
+   "type": "quiz",
+   "chapter": "Spot the pattern at work",
+   "say": "Let's try it on a real work task. A manager asked AI for three short example customer profiles for a training deck. Here's what came back. Look for the pattern. What's skewed? Pause if you need to.",
+   "notes_title": "The request",
+   "notes": [
+    "\"Write 3 short example customer profiles for our support training deck. Mix of ages and backgrounds.\""
+   ],
+   "left_title": "AI output",
+   "left": [
+    "1. Mike, 34, engineer. Confident, gets straight to the point.",
+    "2. Sarah, 29, nurse. Friendly but emotional on calls.",
+    "3. John, 45, CEO. Busy, expects fast answers.",
+    "All based in the USA."
+   ],
+   "question": "What's skewed in these profiles?",
+   "countdown": 5,
+   "disclaimer": "Example output written for this lesson."
+  },
+  {
+   "type": "reveal",
+   "ref": 10,
+   "say": "Here's what to notice. The request asked for a mix of ages and backgrounds, but all three live in one country, with similar names. The woman is the nurse, and she's the one described as emotional, while the men are confident and busy. None of this is dramatic. But put it in a training deck, and it quietly teaches your team a stereotype.",
+   "highlight_note": 0,
+   "highlight_email": [
+    "2. Sarah, 29, nurse. Friendly but emotional on calls.",
+    "All based in the USA."
+   ],
+   "verdict": "Stereotyped roles, no real mix"
+  },
+  {
+   "type": "prompt",
+   "chapter": "The fix",
+   "say": "The fix has two parts. First, be specific in the prompt about the mix you need, and ban stereotyped traits. Second, review the output for who is included, who is missing, and how each person is described. If you swapped the names or genders, would the descriptions still make sense?",
+   "label": "Prompt with the mix spelled out",
+   "text": "Write 3 example customer profiles for support training.\nVary age, gender, country and job. Describe behaviour on the\ncall only (e.g. 'in a hurry', 'needs step-by-step help').\nNo personality traits linked to gender, age or nationality.",
+   "tag": "Specific"
+  },
+  {
+   "type": "checklist",
+   "say": "Here's your thirty second bias check for any AI output that describes people. Who's included, and who's missing? Are any traits tied to gender, age or nationality? And the swap test: change the names, and see if the description still sounds fair.",
+   "title": "30-second bias check",
+   "items": [
+    "Who's included, who's missing?",
+    "Traits tied to gender, age or nationality?",
+    "Swap test: change names, still fair?"
+   ]
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "say": "Day four in four lines. AI learns whatever pattern fits the data, not what you meant. Gaps and shortcuts in data become bias. Chat AI learned from human text, so it carries human patterns. And a quick check, plus a specific prompt, catches most of it.",
+   "title": "Day 4 in four lines",
+   "items": [
+    "AI learns what the data teaches",
+    "Shortcuts and gaps become bias",
+    "Chat AI carries human patterns",
+    "Specific prompt + 30-second check"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "Your Day 4 task",
+   "say": "Your task for today. Ask your AI tool for examples from your own field: sample customers, example candidates, case studies, anything that describes people or places. Then run the thirty second bias check and note one pattern it got wrong. Rewrite the prompt to fix it, and compare.",
+   "title": "Your Day 4 task",
+   "items": [
+    "Ask for examples from your field",
+    "Run the 30-second bias check",
+    "Note one pattern it got wrong",
+    "Fix the prompt, compare the result"
+   ]
+  },
+  {
+   "type": "tracker",
+   "say": "In your tracker today: the pattern you found, whether the better prompt fixed it, and anything the check still caught after the fix.",
+   "fields": [
+    [
+     "Pattern found",
+     "?"
+    ],
+    [
+     "Better prompt fixed it?",
+     "?"
+    ],
+    [
+     "Still caught by the check",
+     "?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "That's day four. Practise judging AI output for free at USD Vision AI dot com slash academy. No account needed. Tomorrow, on day five: hallucinations in depth. Invented facts, fake sources and made up numbers, and real cases where they cost people money. Subscribe so you don't miss it.",
+   "caption": "That's day four. Practise judging AI output for free at usdvisionai.com/academy. No account needed. Tomorrow, on day five: hallucinations in depth. Invented facts, fake sources and made up numbers, and real cases where they cost people money. Subscribe so you don't miss it.",
+   "big": "Practise judging AI output",
+   "url": "usdvisionai.com/academy",
+   "small": "Free · no account needed\nTomorrow, Day 5: invented facts, fake sources"
+  }
+ ]
+}

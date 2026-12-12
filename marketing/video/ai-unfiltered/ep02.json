@@ -1,0 +1,263 @@
+{
+ "title": "Why AI Forgets Your Instructions",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "episode": "Day 2 of 30",
+ "scenes": [
+  {
+   "type": "quiz",
+   "chapter": "Which instruction got lost?",
+   "say": "At the start of a long chat, someone gave the AI three clear rules. Forty messages later, it wrote this reply. Read the rules on the left, then the reply. Which two rules did the reply break? Pause if you need to.",
+   "notes_title": "Message 1: the rules",
+   "notes": [
+    "You're helping me write updates for my manager.",
+    "Rule 1: British English spelling.",
+    "Rule 2: under 80 words.",
+    "Rule 3: never name the client; say \"the client\"."
+   ],
+   "left_title": "Message 41: the AI's reply",
+   "left": [
+    "Quick update on Northwind:",
+    "The vendor has finalized the color scheme, and we organized a review for Thursday.",
+    "Testing is about 70% complete.",
+    "Two risks remain: the vendor's delivery date and a missing sign-off.",
+    "Next steps: confirm the delivery date, chase the sign-off, and share the revised plan on Friday."
+   ],
+   "question": "Which two rules did the reply break?",
+   "countdown": 5,
+   "disclaimer": "Example chat written for this lesson."
+  },
+  {
+   "type": "title",
+   "say": "Welcome back to AI Unfiltered. This is day two of thirty days to make AI useful at work. Yesterday we saw why AI invents details. Today: why it quietly forgets your instructions, and how to stop it.",
+   "big": "Why AI Forgets\nYour Instructions",
+   "small": "Day 2 of 30 · Tokens and the context window"
+  },
+  {
+   "type": "reveal",
+   "ref": 0,
+   "say": "Here's the answer. The reply names the client, Northwind, which breaks rule three. And it uses American spelling, finalized, color and organized, which breaks rule one. It did keep it short, so rule two survived. Nobody changed the rules. The AI just stopped paying attention to them.",
+   "highlight_note": [
+    1,
+    3
+   ],
+   "highlight_email": [
+    "Quick update on Northwind:",
+    "The vendor has finalized the color scheme, and we organized a review for Thursday."
+   ],
+   "verdict": "Rules 1 and 3 were dropped"
+  },
+  {
+   "type": "explain",
+   "chapter": "AI reads tokens, not words",
+   "say": "To see why, you need one idea: tokens. AI doesn't read words the way you do. It breaks text into small pieces called tokens. A short common word is often one token. A longer word may be split, so playing might become play plus ing. OpenAI's rule of thumb for English: one token is about three quarters of a word, so a hundred tokens is roughly seventy five words.",
+   "big": "AI reads tokens, not words:\n100 tokens ≈ 75 words",
+   "points": [
+    "\"playing\" might split into \"play\" + \"ing\"",
+    "English rule of thumb: 1 token ≈ ¾ of a word",
+    "Exact splits vary from model to model"
+   ]
+  },
+  {
+   "type": "explain",
+   "chapter": "The context window",
+   "say": "Now the second idea: the context window. It's the amount of text, measured in tokens, that the model can look at in one go. Your instructions, every message in the chat, any document you pasted, and its own replies all share that space. Whatever falls outside the window, the model simply cannot see.",
+   "big": "The context window is the AI's\nworking memory, measured in tokens",
+   "points": [
+    "Your rules, the chat, pasted files and replies all share it",
+    "Anything outside the window is not seen at all",
+    "Bigger windows help, but don't fix everything"
+   ]
+  },
+  {
+   "type": "explain",
+   "chapter": "Lost in the middle",
+   "say": "And here's the surprise. Even inside the window, attention isn't even. A study from Stanford and others, called Lost in the Middle, found that models use information at the start and the end of a long input much better than information in the middle. In a long chat, your rules from message one slowly end up in that middle zone.",
+   "big": "Long inputs: the middle\ngets the least attention",
+   "points": [
+    "Start and end of the input are used best",
+    "Information in the middle is often missed",
+    "Old rules in a long chat drift into the middle"
+   ]
+  },
+  {
+   "type": "explain",
+   "chapter": "Do bigger windows fix it?",
+   "say": "You might think bigger context windows solve this. They help. Windows have grown from a few thousand tokens in earlier models to hundreds of thousands in some models today, so you can paste far longer documents. But the same Lost in the Middle study found that performance still dropped as inputs got longer, even for models built for long context. A bigger window means the AI can see more. It doesn't mean it pays equal attention to all of it.",
+   "big": "Bigger window = sees more,\nnot = pays attention to all of it",
+   "points": [
+    "Windows grew from thousands to 100,000s of tokens",
+    "Longer inputs still lowered accuracy in the study",
+    "Less, more focused text usually works better"
+   ]
+  },
+  {
+   "type": "mcq",
+   "label": "Predict",
+   "countdown": 5,
+   "say": "Quick prediction before we go on. You're about to paste a long report and ask one question about it. Where should your most important instruction go to have the best chance of being followed? A, buried in the middle. B, only at the very start. C, at the start, and repeated at the end, right before your question. Think about it for five seconds.",
+   "question": "Long paste ahead. Where should your key instruction go?",
+   "options": [
+    "Buried in the middle of the paste",
+    "Only at the very start",
+    "At the start, and repeated at the end",
+    "It doesn't matter"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "mcq",
+   "label": "Answer",
+   "say": "The answer is C. The start and the end get the most attention, so put the rule at the top, then repeat it in one line right before your question. It looks redundant to a person. For a model reading thousands of tokens, it's the difference between following the rule and losing it.",
+   "question": "Long paste ahead. Where should your key instruction go?",
+   "options": [
+    "Buried in the middle of the paste",
+    "Only at the very start",
+    "At the start, and repeated at the end",
+    "It doesn't matter"
+   ],
+   "answer": 2,
+   "show_answer": true,
+   "why": "Start + end get the most attention. Repeat the rule right before the ask."
+  },
+  {
+   "type": "twocol",
+   "say": "So here's the practical picture. Things that make AI forget: very long chats, mixing several tasks in one thread, and rules buried in the middle of a big paste. Things that help: a fresh chat for each task, your key rules at the very start, and repeating the one rule that matters most right before your request.",
+   "left_title": "Makes it forget",
+   "left": [
+    "One endless chat for everything",
+    "Several tasks in one thread",
+    "Rules buried mid-paste",
+    "Long documents with no focus"
+   ],
+   "right_title": "Helps it remember",
+   "right": [
+    "A fresh chat per task",
+    "Key rules at the very start",
+    "Repeat the critical rule at the end",
+    "Ask it to restate the rules"
+   ],
+   "left_color": "red",
+   "right_color": "green"
+  },
+  {
+   "type": "prompt",
+   "chapter": "The rules block fix",
+   "say": "Here's the habit that fixes most of this. Keep a short rules block in a note. Paste it as the first thing in every new chat. It takes five seconds, and the AI starts every task with your rules front and centre.",
+   "label": "Your rules block · paste first, every chat",
+   "text": "RULES FOR THIS CHAT\n1. British English spelling.\n2. Under 80 words unless I say otherwise.\n3. Never name clients. Say \"the client\".\n4. If something is unclear, write [TO CONFIRM].",
+   "tag": "Specific"
+  },
+  {
+   "type": "prompt",
+   "say": "And when a chat does get long, don't hope for the best. Before an important request, add one line that repeats the rule that matters, or ask the AI to list the rules it's following. If it can't list them correctly, start a fresh chat and paste your rules block again.",
+   "label": "Long chat? Add this before the request",
+   "text": "Before you answer: list the rules you are following\nfrom my first message. Then write the update.",
+   "tag": "Specific"
+  },
+  {
+   "type": "compare",
+   "chapter": "Before and after",
+   "say": "Compare the two approaches on the same task. The long chat dropped two rules. The fresh chat with the rules block kept all three, and when we asked it to restate the rules first, any gap was visible before anything went to the manager.",
+   "headers": [
+    "One long chat",
+    "Fresh chat + rules block"
+   ],
+   "rows": [
+    [
+     "Spelling",
+     "American (rule dropped)",
+     "British, as asked"
+    ],
+    [
+     "Client name",
+     "Named Northwind",
+     "\"the client\""
+    ],
+    [
+     "Length",
+     "Under 80 words",
+     "Under 80 words"
+    ],
+    [
+     "How you'd know",
+     "Only by checking",
+     "It restates the rules first"
+    ]
+   ]
+  },
+  {
+   "type": "prompt",
+   "chapter": "Long documents",
+   "say": "The same problem shows up with long documents. Say you paste a thirty page policy and ask what it says about travel refunds. If the answer sits in the middle, the AI may miss it, or fill the gap with something that sounds like a typical policy. Two fixes. Paste only the section you need when you can. And ask it to quote the exact sentence it used, so you can find it in the original in seconds.",
+   "label": "Asking about a long document",
+   "text": "Using ONLY the policy below, answer: can travel be refunded\nafter the trip? Quote the exact sentence you used.\nIf the policy doesn't say, reply \"Not stated in the policy.\"",
+   "tag": "Specific"
+  },
+  {
+   "type": "checklist",
+   "say": "Your quick check for long chats. One: are my rules still in view, or should I start fresh? Two: is the most important rule repeated near my request? Three: did the output follow every rule? Check them one by one, not by feel.",
+   "title": "Long-chat check",
+   "items": [
+    "Rules still in view, or start fresh?",
+    "Critical rule repeated near the request",
+    "Output checked against each rule"
+   ]
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "say": "Quick recap of day two. AI reads tokens, and only what fits in its context window. In long inputs, the middle gets the least attention. So start a fresh chat for each task, paste your rules first, repeat the critical rule before you ask, and make it quote its source when you ask about a document.",
+   "title": "Day 2 in four lines",
+   "items": [
+    "AI sees tokens, inside a limited window",
+    "The middle of long inputs gets missed",
+    "Fresh chat + rules block first",
+    "Repeat the key rule; ask for quotes"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "Your Day 2 task",
+   "say": "Your task for today. Take the work task you picked yesterday. Write a rules block for it, three or four lines. Start a fresh chat, paste the rules first, then do the task. Then check the output against each rule, one by one.",
+   "title": "Your Day 2 task",
+   "items": [
+    "Write a 3–4 line rules block",
+    "Start a fresh chat for the task",
+    "Paste the rules first, then the task",
+    "Check the output rule by rule"
+   ]
+  },
+  {
+   "type": "tracker",
+   "say": "Add today to your tracker. Your rules block, how many rules the AI followed, and whether a fresh chat made a difference compared to your usual way.",
+   "fields": [
+    [
+     "Task",
+     "Weekly update to manager"
+    ],
+    [
+     "Rules block written?",
+     "Yes · 4 rules"
+    ],
+    [
+     "Rules followed",
+     "?"
+    ],
+    [
+     "Fresh chat helped?",
+     "?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "That's day two. To practise spotting what AI gets wrong, try the free AI Judgment Lab at USD Vision AI dot com slash academy. No account needed. Tomorrow, on day three: ChatGPT, Claude, Gemini and Copilot. What actually differs, what doesn't, and how to choose. Subscribe so you don't miss it.",
+   "caption": "That's day two. To practise spotting what AI gets wrong, try the free AI Judgment Lab at usdvisionai.com/academy. No account needed. Tomorrow, on day three: ChatGPT, Claude, Gemini and Copilot. What actually differs, what doesn't, and how to choose. Subscribe so you don't miss it.",
+   "big": "Practise judging AI output",
+   "url": "usdvisionai.com/academy",
+   "small": "Free · no account needed\nTomorrow, Day 3: how to choose your AI tool"
+  }
+ ]
+}

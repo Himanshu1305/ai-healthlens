@@ -1,0 +1,143 @@
+{
+  "videos": [
+    {
+      "key": "ep02",
+      "file": "../ep02.mp4",
+      "thumbnail": "../thumb02.png",
+      "title": "Day 2: Why AI Forgets Your Instructions (Tokens & Context Window) | 30 Days of AI at Work",
+      "description": "You gave the AI three clear rules. Forty messages later, it broke two of them. Here's why, and the 5-second fix.\n\nDay 2 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• What tokens are, and why 100 tokens ≈ 75 English words\n• The context window: the AI's working memory\n• Lost in the middle: why long chats drop your rules\n• The rules block habit, and how to ask about long documents\n\nChapters:\n0:00 Which instruction got lost?\n0:52 AI reads tokens, not words\n1:16 The context window\n1:36 Lost in the middle\n1:57 Do bigger windows fix it?\n3:26 The rules block fix\n3:56 Before and after\n4:11 Long documents\n5:12 Your Day 2 task\n\nTomorrow, Day 3: ChatGPT vs Claude vs Gemini vs Copilot — what actually differs.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep02\n\nSources:\n• OpenAI Help Center, \"What are tokens and how to count them\": https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them\n• Liu et al., \"Lost in the Middle: How Language Models Use Long Contexts\", TACL 2024: https://aclanthology.org/2024.tacl-1.9/\n\nExample texts in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "context window",
+        "tokens explained",
+        "why chatgpt forgets",
+        "ai long chat",
+        "prompt engineering",
+        "ai at work",
+        "ai for beginners",
+        "chatgpt tips",
+        "lost in the middle",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "public",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/-7PgMOmys7Y"
+    },
+    {
+      "key": "ep03",
+      "file": "../ep03.mp4",
+      "thumbnail": "../thumb03.png",
+      "title": "Day 3: ChatGPT vs Claude vs Gemini vs Copilot — What Actually Differs | 30 Days of AI at Work",
+      "description": "Two AI answers to the same prompt. One sounds more convincing — and invented a statistic. Which would you send?\n\nDay 3 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• What's the same in every chatbot (and why all need checking)\n• What actually differs: where it lives, what it reaches, data settings, approval\n• Where to find each tool's data-training setting\n• Choose in 4 questions + a 15-minute test on your own task\n\nChapters:\n0:00 Same prompt, two answers\n0:57 What's the same in every tool\n1:16 What actually differs\n1:40 Check your data setting\n2:08 Three myths about choosing\n2:34 How to choose in 4 questions\n2:56 No approved tool yet?\n4:08 The 15-minute test\n5:06 Your Day 3 task\n\nTomorrow, Day 4: how AI learns from examples, and how bias sneaks in.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep03\n\nSources:\n• OpenAI, Data controls in ChatGPT: https://help.openai.com/en/articles/7730893\n• Anthropic, Updates to Consumer Terms and Privacy Policy (model-training setting): https://www.anthropic.com/news/updates-to-our-consumer-terms\n• Anthropic Privacy Center, model improvement settings: https://privacy.claude.com/en/articles/12109829\n• Google, Gemini Apps Privacy Hub: https://support.google.com/gemini/answer/13594961\n\nExample texts in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "chatgpt vs claude",
+        "chatgpt vs gemini",
+        "copilot vs chatgpt",
+        "best ai tool for work",
+        "which ai should i use",
+        "ai privacy settings",
+        "ai at work",
+        "ai for beginners",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "public",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/GKL4YQBrKxo"
+    },
+    {
+      "key": "ep04",
+      "file": "../ep04.mp4",
+      "thumbnail": "../thumb04.png",
+      "title": "Day 4: AI Learned the Wrong Lesson — How Bias Sneaks In | 30 Days of AI at Work",
+      "description": "Train an AI on happy golden dogs and grumpy black cats. Show it a happy black dog. It says \"grumpy\". Why?\n\nDay 4 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• How models learn from examples: guess, compare, adjust, repeat\n• Why bias is a pattern in the data, not a bad intention\n• A real case: the experimental hiring tool Amazon scrapped (Reuters, 2018)\n• The 30-second bias check and the swap test\n\nChapters:\n0:00 Guess what the model learned\n0:57 How machines learn from examples\n1:41 A real case: the hiring tool\n2:09 Why chat AI has the same problem\n2:31 When bias matters most\n2:56 The swap test\n3:39 Spot the pattern at work\n4:19 The fix\n5:12 Your Day 4 task\n\nTomorrow, Day 5: hallucinations in depth — invented facts, fake sources, real fines.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep04\n\nSources:\n• Reuters (J. Dastin, 10 Oct 2018), \"Amazon scraps secret AI recruiting tool that showed bias against women\": https://www.reuters.com/article/us-amazon-com-jobs-automation-insight/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G\n• \"AI Unfiltered\" (book, USD Vision AI) — the golden retriever / black cat teaching example\n\nExample texts in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "ai bias",
+        "bias in ai",
+        "how ai learns",
+        "machine learning explained",
+        "ai fairness",
+        "ai at work",
+        "ai for beginners",
+        "amazon ai hiring",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-13T19:30:00+05:30",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/j26NpGp_Zbw"
+    },
+    {
+      "key": "ep05",
+      "file": "../ep05.mp4",
+      "thumbnail": "../thumb05.png",
+      "title": "Day 5: AI Hallucinations — Spot 3 Invented Facts | 30 Days of AI at Work",
+      "description": "An AI summary of a team survey reads perfectly — and contains three details that aren't in the survey. Can you find them?\n\nDay 5 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• What a hallucination is: a plausible but false statement\n• The four types: invented facts, sources, numbers and quotes\n• Two real cases: fake legal citations (Mata v. Avianca) and the Air Canada chatbot\n• A prompt that makes inventions visible + the 3-check method\n\nChapters:\n0:00 Spot 3 invented facts\n1:03 What a hallucination is\n1:24 The four types to watch\n1:49 Where they're most likely\n2:13 Real case 1: fake legal cases\n2:37 Real case 2: the airline chatbot\n3:01 Prompt for honesty\n3:17 The 3-check method\n3:38 How much to check\n5:04 Your Day 5 task\n\nTomorrow, Day 6: the 4-part prompt — Context, Task, Rules, Format.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep05\n\nSources:\n• OpenAI, \"Why language models hallucinate\" (5 Sep 2025): https://openai.com/index/why-language-models-hallucinate/\n• Mata v. Avianca, Inc., 678 F.Supp.3d 443 (S.D.N.Y. 2023) — reported by Bloomberg Law: https://news.bloomberglaw.com/litigation/chatgpt-phony-legal-filing-case-gets-lawyers-a-5-000-fine\n• Moffatt v. Air Canada, 2024 BCCRT 149 — summary by the American Bar Association: https://www.americanbar.org/groups/business_law/resources/business-law-today/2024-february/bc-tribunal-confirms-companies-remain-liable-information-provided-ai-chatbot/\n\nExample texts in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "ai hallucinations",
+        "chatgpt fake sources",
+        "ai fact checking",
+        "chatgpt lawyer fake cases",
+        "air canada chatbot",
+        "ai at work",
+        "ai for beginners",
+        "chatgpt mistakes",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-14T19:30:00+05:30",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/klCDz_1VqoE"
+    },
+    {
+      "key": "short02",
+      "file": "../short02.mp4",
+      "title": "Why AI Forgets Your Rules in Long Chats #shorts",
+      "description": "Your first rules drift into the middle of a long chat, where the AI pays least attention. The fix takes 5 seconds.\n\nFull Day 2 lesson: https://youtu.be/-7PgMOmys7Y\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short02\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "chatgpt tips",
+        "ai for beginners",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-14T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/y_rQfxPV08I"
+    },
+    {
+      "key": "short03",
+      "file": "../short03.mp4",
+      "title": "Which AI Tool Should You Use? Ask These 4 Questions #shorts",
+      "description": "Every chatbot can invent a convincing statistic. Choose your tool with 4 practical questions, not hype.\n\nFull Day 3 lesson: https://youtu.be/GKL4YQBrKxo\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short03\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "chatgpt tips",
+        "ai for beginners",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-15T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/7MAMHIagZNE"
+    }
+  ]
+}

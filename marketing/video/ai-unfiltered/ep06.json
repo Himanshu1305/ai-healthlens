@@ -1,0 +1,271 @@
+{
+ "title": "The 4-Part Prompt: Context, Task, Rules, Format",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "episode": "Day 6 of 30",
+ "scenes": [
+  {
+   "type": "quiz",
+   "chapter": "Rank 3 prompts",
+   "say": "Three prompts for the same job: a weekly update for your manager. Rank them from best to worst, and think about what the best one has that the others don't. Pause if you need to.",
+   "notes_title": "Prompt A",
+   "notes": [
+    "Write my weekly update."
+   ],
+   "left_title": "Prompt B",
+   "left": [
+    "Write a professional, detailed and engaging weekly update for my manager. Make it really good and impressive. Here are my notes: …"
+   ],
+   "right_title": "Prompt C",
+   "right": [
+    "Context: weekly update for my manager, who reads it on her phone.",
+    "Task: summarise my notes below.",
+    "Rules: only facts in my notes; delays and risks exactly as written; unclear → [TO CONFIRM].",
+    "Format: 4 headings: done, delayed (reason), risks, next steps. Under 120 words."
+   ],
+   "question": "Rank them: best to worst",
+   "countdown": 6,
+   "disclaimer": "Example prompts written for this lesson."
+  },
+  {
+   "type": "title",
+   "say": "This is day six of thirty days to make AI useful at work. Today you'll learn the four part prompt, context, task, rules and format, and write your first real prompt for your own task.",
+   "big": "The 4-Part Prompt",
+   "small": "Day 6 of 30 · Context · Task · Rules · Format"
+  },
+  {
+   "type": "reveal",
+   "ref": 0,
+   "say": "The ranking is C, then B, then A. A gives the AI nothing, so it has to guess everything. B is longer, but it's mostly adjectives: professional, engaging, impressive. Words like impressive actually push the AI to make things sound better than they are. C is short, but every line does a job. It's built from four parts, and that's today's lesson.",
+   "highlight_note": 0,
+   "highlight_right": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "verdict": "Best: C · then B · then A"
+  },
+  {
+   "type": "explain",
+   "chapter": "Why structure beats adjectives",
+   "say": "Here's the principle. The AI only knows what you put in the prompt. Anthropic's own prompting guide has a simple test for this: show your prompt to a colleague who knows nothing about the task. If they'd be confused about what to do, the AI will be too. Adjectives don't fix confusion. Information does.",
+   "big": "If a colleague would be confused,\nthe AI will be too",
+   "points": [
+    "The AI only knows what's in the prompt",
+    "Adjectives add pressure, not information",
+    "Specific parts beat longer text"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "The four parts",
+   "say": "So here are the four parts. Context: who it's for and why it matters. Task: the exact job, in one sentence. Rules: what it must and must not do, including what to do when something is unclear. And format: the shape you want back, with length and structure.",
+   "title": "Context · Task · Rules · Format",
+   "items": [
+    "Context: who it's for, why it matters",
+    "Task: the exact job, in one sentence",
+    "Rules: musts, must-nots, if unclear…",
+    "Format: shape, headings, length"
+   ]
+  },
+  {
+   "type": "twocol",
+   "chapter": "Context and task",
+   "say": "Let's look closer. Good context names the reader and the situation: my manager, who skims on her phone before a nine a.m. call. Weak context is no context at all. A good task is one clear verb and an object: summarise these notes. A weak task hides two or three jobs in one vague sentence, like make this better.",
+   "left_title": "Weak",
+   "left": [
+    "(no context)",
+    "\"Make this better\"",
+    "Three jobs in one line"
+   ],
+   "right_title": "Strong",
+   "right": [
+    "\"For my manager, read on her phone\"",
+    "\"Summarise the notes below\"",
+    "One clear verb + one object"
+   ],
+   "left_color": "red",
+   "right_color": "green"
+  },
+  {
+   "type": "twocol",
+   "chapter": "Rules and format",
+   "say": "Rules are where most of the value is, because they prevent the mistakes we've seen all week: use only my facts, keep delays and risks as written, and write to confirm when something is unclear. Format saves you editing time. Ask for the exact headings and a word limit, and you get something you can send, not something you have to rebuild.",
+   "left_title": "Rules prevent",
+   "left": [
+    "Invented facts and numbers",
+    "Softened delays and risks",
+    "Guessing when unclear"
+   ],
+   "right_title": "Format saves",
+   "right": [
+    "Re-ordering and re-heading",
+    "Cutting it down to size",
+    "Reformatting for the reader"
+   ]
+  },
+  {
+   "type": "twocol",
+   "chapter": "Common prompt mistakes",
+   "say": "Four common mistakes to avoid. Asking for several jobs at once, like summarise, critique and rewrite in one go. Do them one at a time. Hiding the most important rule in the middle of a long paragraph. Put it on its own line. Using pressure words like perfect or impressive instead of real information. And forgetting to say what to do when facts are missing, which is exactly when AI starts inventing.",
+   "left_title": "Mistake",
+   "left": [
+    "Three jobs in one prompt",
+    "Key rule buried mid-paragraph",
+    "\"Make it perfect, impressive\"",
+    "No rule for missing facts"
+   ],
+   "right_title": "Instead",
+   "right": [
+    "One job per prompt",
+    "Key rule on its own line",
+    "Say who, what, how long",
+    "\"If unclear, write [TO CONFIRM]\""
+   ],
+   "left_color": "red",
+   "right_color": "green"
+  },
+  {
+   "type": "mcq",
+   "label": "Choose",
+   "countdown": 5,
+   "say": "Quick check. Which part of the prompt does this line belong to? If a date or owner is unclear, write to confirm instead of guessing. Is it context, task, rules, or format?",
+   "question": "\"If a date or owner is unclear, write [TO CONFIRM].\" Which part?",
+   "options": [
+    "Context",
+    "Task",
+    "Rules",
+    "Format"
+   ],
+   "answer": 2
+  },
+  {
+   "type": "mcq",
+   "label": "Answer",
+   "show_answer": true,
+   "say": "It's a rule. It tells the AI what to do in a specific situation, and it's one of the most useful rules you can add, because it turns a silent guess into a visible gap you can fill in seconds.",
+   "question": "\"If a date or owner is unclear, write [TO CONFIRM].\" Which part?",
+   "options": [
+    "Context",
+    "Task",
+    "Rules",
+    "Format"
+   ],
+   "answer": 2,
+   "why": "Rules: it turns a silent guess into a visible gap."
+  },
+  {
+   "type": "prompt",
+   "chapter": "Build one together",
+   "say": "Let's build one together for a different task: replying to a customer complaint. Context: I'm a support lead replying to a customer whose order arrived late. Task: draft a reply. Rules: apologise once, don't promise a refund I haven't confirmed, use only the order details below. Format: under one hundred and twenty words, plain language, one clear next step.",
+   "label": "4-part prompt · customer reply",
+   "text": "Context: I'm a support lead. A customer's order arrived 5 days late.\nTask: Draft a reply to the email below.\nRules: Apologise once. Don't promise refunds or dates I haven't\nconfirmed. Use only the order details given.\nFormat: Under 120 words, plain language, one clear next step.",
+   "tag": "Specific"
+  },
+  {
+   "type": "compare",
+   "say": "Compare what that changes. Without the rules, a typical AI reply promises a refund and a delivery date nobody approved. With the four parts, the reply apologises, explains what's known, and offers one next step you can actually deliver. Same tool. The difference is thirty seconds of structure.",
+   "headers": [
+    "\"Reply to this complaint\"",
+    "4-part prompt"
+   ],
+   "rows": [
+    [
+     "Refund",
+     "Often promised",
+     "Not promised"
+    ],
+    [
+     "Dates",
+     "Guessed",
+     "Only confirmed ones"
+    ],
+    [
+     "Length",
+     "Long and generic",
+     "Under 120 words"
+    ],
+    [
+     "Next step",
+     "Vague",
+     "One clear step"
+    ]
+   ]
+  },
+  {
+   "type": "checklist",
+   "say": "Before you press enter, a five second check. Would a colleague know who it's for? Is there one clear task? Is there a rule for unclear facts? And did you say what shape you want back?",
+   "title": "5-second prompt check",
+   "items": [
+    "Who it's for: clear?",
+    "One clear task?",
+    "A rule for unclear facts?",
+    "Shape and length stated?"
+   ]
+  },
+  {
+   "type": "prompt",
+   "chapter": "Save it as a template",
+   "say": "Now make it reusable. Once a prompt works, replace the parts that change each time with brackets: the reader, the notes, the word limit. Keep the rules exactly as they are, because the rules are what you tested. Next week you'll paste this template, fill the brackets, and be done in a minute. That's the start of your prompt library, which we'll build properly on day fourteen.",
+   "label": "Your reusable template",
+   "text": "Context: [who reads it] needs [what] for [why/when].\nTask: [one verb] the [material] below.\nRules: Only facts in my material. Keep delays and risks as written.\nIf anything is unclear, write [TO CONFIRM].\nFormat: [headings], under [N] words.",
+   "tag": "Specific"
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "say": "Day six in four lines. The AI only knows what's in your prompt. Structure beats adjectives. Use context, task, rules and format. And rules are where most mistakes are prevented, so never skip them.",
+   "title": "Day 6 in four lines",
+   "items": [
+    "It only knows what's in the prompt",
+    "Structure beats adjectives",
+    "Context · Task · Rules · Format",
+    "Never skip the rules"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "Your Day 6 task",
+   "say": "Your task for today. Write your first real four part prompt for the work task you picked on day one. Paste your rules block from day two into the rules part. Run it in your chosen tool, then score it like on day three: rules followed, invented details, and fix time. Save the prompt. It's the first entry in your prompt library.",
+   "title": "Your Day 6 task",
+   "items": [
+    "Write a 4-part prompt for your task",
+    "Reuse your Day 2 rules block",
+    "Run it, score it like Day 3",
+    "Save it: your prompt library starts here"
+   ]
+  },
+  {
+   "type": "tracker",
+   "say": "In your tracker: your prompt saved, rules followed, invented details, and fix time. Compare the fix time with day three. If it dropped, that's the four parts at work.",
+   "fields": [
+    [
+     "4-part prompt saved",
+     "?"
+    ],
+    [
+     "Rules followed",
+     "?"
+    ],
+    [
+     "Invented details",
+     "?"
+    ],
+    [
+     "Fix time vs Day 3",
+     "?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "That's day six. Practise judging AI output for free at USD Vision AI dot com slash academy. No account needed. Tomorrow, on day seven: the week one review. A five question quiz on everything so far, and filling in your tracker. Subscribe so you don't miss it.",
+   "caption": "That's day six. Practise judging AI output for free at usdvisionai.com/academy. No account needed. Tomorrow, on day seven: the week one review. A five-question quiz on everything so far, and filling in your tracker. Subscribe so you don't miss it.",
+   "big": "Practise judging AI output",
+   "url": "usdvisionai.com/academy",
+   "small": "Free · no account needed\nTomorrow, Day 7: Week 1 review quiz"
+  }
+ ]
+}

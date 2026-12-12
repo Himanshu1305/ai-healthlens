@@ -1,0 +1,127 @@
+{
+  "videos": [
+    {
+      "key": "ep06",
+      "file": "../ep06.mp4",
+      "thumbnail": "../thumb06.png",
+      "title": "Day 6: The 4-Part Prompt — Context, Task, Rules, Format | 30 Days of AI at Work",
+      "description": "Three prompts for the same weekly update. Rank them best to worst — the answer explains most bad AI output.\n\nDay 6 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• Why structure beats adjectives (and the colleague test)\n• Context, Task, Rules, Format — with weak vs strong examples\n• Building a prompt together: a customer complaint reply\n• Common prompt mistakes + a reusable template\n\nChapters:\n0:00 Rank 3 prompts\n0:51 Why structure beats adjectives\n1:11 The four parts\n1:29 Context and task\n1:50 Rules and format\n2:11 Common prompt mistakes\n3:05 Build one together\n4:02 Save it as a template\n4:38 Your Day 6 task\n\nTomorrow, Day 7: the Week 1 review quiz.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep06\n\nSources:\n• Anthropic, Prompting best practices — \"Be clear and direct\": https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/be-clear-and-direct\n• \"AI Unfiltered\" (book, USD Vision AI) — Chapter 9, the 30-day plan\n\nExample texts in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "prompt engineering",
+        "how to write prompts",
+        "chatgpt prompts for work",
+        "prompt template",
+        "ai prompt tips",
+        "ai at work",
+        "ai for beginners",
+        "chatgpt tutorial",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-15T19:30:00+05:30",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/GXoiIfU0FME"
+    },
+    {
+      "key": "ep07",
+      "file": "../ep07.mp4",
+      "thumbnail": "../thumb07.png",
+      "title": "Day 7: Week 1 AI Quiz — 5 Questions + Bonus | 30 Days of AI at Work",
+      "description": "Five quick questions on everything from week one — keep score as you go.\n\nDay 7 of \"30 Days to Make AI Useful at Work\" — one lesson a day, in order, in the playlist.\n\nWhat you'll learn:\n• Why AI invents details\n• Tokens and the lost middle\n• How bias sneaks in\n• Rules in the 4-part prompt + verifying sources\n• Filling in your Week 1 tracker\n\nChapters:\n0:00 Week 1 review\n0:16 Question 1\n0:50 Question 2\n1:23 Question 3\n2:00 Question 4\n2:35 Question 5\n3:03 Bonus question\n3:48 Your score\n4:04 Week 1 in one screen\n4:27 Coming in week 2\n4:53 Your Day 7 task\n\nTomorrow, Day 8: show, don't tell — using examples in your prompts.\n\nPractise judging AI output (free, no account): https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=ep07\n\nSources:\n• OpenAI Help Center, tokens: https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them\n• Liu et al., \"Lost in the Middle\", TACL 2024: https://aclanthology.org/2024.tacl-1.9/\n• Reuters, Amazon recruiting tool (2018): https://www.reuters.com/article/us-amazon-com-jobs-automation-insight/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G\n• Mata v. Avianca (2023), via Bloomberg Law: https://news.bloomberglaw.com/litigation/chatgpt-phony-legal-filing-case-gets-lawyers-a-5-000-fine\n\nExample texts in this video were written for the lesson. Narration and visuals are AI-generated.\n\n#AI #ChatGPT #AIatWork",
+      "tags": [
+        "ai quiz",
+        "chatgpt quiz",
+        "ai literacy",
+        "ai at work",
+        "prompt engineering",
+        "ai for beginners",
+        "ai hallucinations",
+        "30 day ai challenge",
+        "ai unfiltered"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-16T19:30:00+05:30",
+      "playlistId": "PLU3zxMsxoyF4",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/FIDD6rn-Cpo"
+    },
+    {
+      "key": "short04",
+      "file": "../short04.mp4",
+      "title": "AI Learned Colour, Not Mood — How Bias Sneaks In #shorts",
+      "description": "AI learns whatever pattern fits the data — not what you meant. Here's the 30-second check.\n\nFull Day 4 lesson: https://youtu.be/j26NpGp_Zbw\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short04\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "chatgpt tips",
+        "ai for beginners",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-16T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/DjDhTtQUEaI"
+    },
+    {
+      "key": "short05",
+      "file": "../short05.mp4",
+      "title": "Lawyers Fined $5,000 for ChatGPT's Fake Cases #shorts",
+      "description": "In Mata v. Avianca (2023), lawyers filed court cases ChatGPT made up. Here's the 3-check method.\n\nFull Day 5 lesson: https://youtu.be/klCDz_1VqoE\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short05\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "chatgpt tips",
+        "ai for beginners",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-17T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/StLOK7m6Dg4"
+    },
+    {
+      "key": "short06",
+      "file": "../short06.mp4",
+      "title": "Stop Writing \"Make It Impressive\" — Use 4 Parts #shorts",
+      "description": "Adjectives add pressure, not information. Context, Task, Rules, Format.\n\nFull Day 6 lesson: https://youtu.be/GXoiIfU0FME\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short06\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "chatgpt tips",
+        "ai for beginners",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-18T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/OvOD-x5chWE"
+    },
+    {
+      "key": "short07",
+      "file": "../short07.mp4",
+      "title": "Quick AI Quiz: 100 Tokens = How Many Words? #shorts",
+      "description": "Two quick questions from Week 1 of 30 Days to Make AI Useful at Work.\n\nFull Day 7 lesson: https://youtu.be/FIDD6rn-Cpo\nFree AI Judgment Lab: https://usdvisionai.com/academy?utm_source=youtube&utm_medium=video&utm_campaign=ai_unfiltered&utm_content=short07\n\nExample text written for this lesson. Narration and visuals are AI-generated.\n#shorts #AI #ChatGPT",
+      "tags": [
+        "ai at work",
+        "chatgpt tips",
+        "ai for beginners",
+        "shorts"
+      ],
+      "categoryId": "27",
+      "language": "en-US",
+      "privacy": "private",
+      "publishAt": "2026-12-19T08:30:00+05:30",
+      "containsSyntheticMedia": true,
+      "done": "https://youtu.be/ohFRUsKSHwA"
+    }
+  ]
+}

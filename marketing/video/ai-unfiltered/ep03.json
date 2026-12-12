@@ -1,0 +1,272 @@
+{
+ "title": "ChatGPT vs Claude vs Gemini vs Copilot: What Actually Differs",
+ "voice": "af_heart",
+ "speed": 1.0,
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "episode": "Day 3 of 30",
+ "scenes": [
+  {
+   "type": "quiz",
+   "chapter": "Same prompt, two answers",
+   "say": "Same prompt, two different AI answers. The prompt asked for three reasons to move the team meeting from Monday to Tuesday, using only the facts given. One answer sounds more convincing. But which one would you actually send to your manager? Pause if you need to.",
+   "notes_title": "The prompt + facts",
+   "notes": [
+    "Give 3 reasons to move our team meeting from Monday to Tuesday. Use only these facts:",
+    "• 3 of 8 people are on leave most Mondays",
+    "• Weekly sales numbers arrive Monday 4 pm",
+    "• Room B is free on Tuesdays"
+   ],
+   "left_title": "Answer A",
+   "left": [
+    "1. Attendance: three of eight people are often out on Mondays.",
+    "2. Better data: sales numbers land Monday afternoon, so Tuesday can use them.",
+    "3. Studies show Tuesday meetings are 40% more productive."
+   ],
+   "right_title": "Answer B",
+   "right": [
+    "1. Attendance: 3 of 8 people are on leave most Mondays.",
+    "2. Fresher numbers: weekly sales arrive Monday 4 pm, in time for Tuesday.",
+    "3. Room B is free on Tuesdays.",
+    "Want me to draft the note to the team?"
+   ],
+   "question": "Which answer would you send?",
+   "countdown": 5,
+   "disclaimer": "Example answers written for this lesson."
+  },
+  {
+   "type": "title",
+   "say": "Welcome to day three of thirty days to make AI useful at work. Today: ChatGPT, Claude, Gemini and Copilot. What really differs between them, what doesn't, and how to choose one for your work without falling for hype.",
+   "big": "Which AI Tool\nShould You Use?",
+   "small": "Day 3 of 30 · What differs, what doesn't"
+  },
+  {
+   "type": "reveal",
+   "ref": 0,
+   "say": "Answer B is the one to send. Answer A sounds more persuasive because of that third reason: studies show Tuesday meetings are forty percent more productive. But that study wasn't in the facts, and you can't check it. Answer B used only what it was given, and even offered the next step. The lesson: judge the answer, not the brand that wrote it.",
+   "highlight_note": [
+    1,
+    2,
+    3
+   ],
+   "highlight_email": [
+    "3. Studies show Tuesday meetings are 40% more productive."
+   ],
+   "highlight_right": [
+    0,
+    1,
+    2
+   ],
+   "verdict": "Answer A invented a statistic"
+  },
+  {
+   "type": "explain",
+   "chapter": "What's the same in every tool",
+   "say": "Let's start with what's the same. ChatGPT, Claude, Gemini and Copilot are all built on large language models. They all predict the next likely piece of text, like we saw on day one. So they can all write fluently, they can all invent details, and they all need checking. No tool removes that.",
+   "big": "Every chatbot here runs on a\nlarge language model",
+   "points": [
+    "All predict the next likely token",
+    "All can invent facts, numbers and sources",
+    "All need your rules, and your check"
+   ]
+  },
+  {
+   "type": "twocol",
+   "chapter": "What actually differs",
+   "say": "So what actually differs? Mostly practical things. Where the tool lives: some sit inside the apps you already use for email and documents, others are a separate website or app. What it can reach: your files, your inbox, the web. The data settings for your account. Whether your company allows it. And the limits and price of each plan, which change often, so check them on the official pages.",
+   "left_title": "Mostly the same",
+   "left": [
+    "How they generate text",
+    "Fluent writing",
+    "Risk of invented details",
+    "Need for checking"
+   ],
+   "right_title": "Actually differs",
+   "right": [
+    "Where it lives (your apps or a website)",
+    "What it can reach: files, mail, web",
+    "Data and privacy settings",
+    "Company approval, plans and limits"
+   ]
+  },
+  {
+   "type": "checklist",
+   "chapter": "Check your data setting",
+   "say": "Data settings matter more than most people think. On personal accounts, ChatGPT has a setting called improve the model for everyone, which you can turn off in data controls. Claude has help improve Claude, under privacy settings. Gemini apps have keep activity, and Google says some chats may be read by human reviewers. Work accounts usually follow your company's settings instead. Whichever tool you pick, find this setting before you paste anything real.",
+   "title": "Find the data setting before you paste",
+   "items": [
+    "ChatGPT: \"Improve the model for everyone\"",
+    "Claude: \"Help improve Claude\"",
+    "Gemini Apps: \"Keep Activity\"",
+    "Work accounts: your company's settings apply"
+   ]
+  },
+  {
+   "type": "twocol",
+   "chapter": "Three myths about choosing",
+   "say": "Before you choose, three myths to drop. Myth one: the newest model always wins. New models are often better on average, but your task may not change much. Myth two: the paid plan is always more accurate. Paying usually buys higher limits and extra features, not freedom from checking. Myth three: one tool for everything. Many people use one tool for writing and another inside their spreadsheet or email. Pick for the task, not for the logo.",
+   "left_title": "Myth",
+   "left": [
+    "The newest model always wins",
+    "Paid means no more mistakes",
+    "One tool for everything"
+   ],
+   "right_title": "Reality",
+   "right": [
+    "Test it on your task first",
+    "Paid buys limits and features",
+    "Pick per task, not per logo"
+   ],
+   "left_color": "red",
+   "right_color": "green"
+  },
+  {
+   "type": "list",
+   "chapter": "How to choose in 4 questions",
+   "say": "Here's how to choose, in four questions. One: is it allowed at my company? If your company provides a tool, start there. Two: does it work where my work already is? Three: have I checked its data setting? And four, the most important one: does it do well on my real task? Not a benchmark, not a ranking video. Your task.",
+   "title": "Choose with 4 questions",
+   "items": [
+    "Allowed at my company?",
+    "Works where my work already is?",
+    "Data setting checked?",
+    "Good at MY task, tested today?"
+   ]
+  },
+  {
+   "type": "checklist",
+   "chapter": "No approved tool yet?",
+   "say": "What if your company hasn't approved any AI tool yet? Don't wait in silence, and don't paste work data into a personal account. Ask your manager or IT what's allowed. Until you hear back, practise on public or made up material, and use placeholders like Client A and Person B for anything real. That way you're learning the skill without creating a privacy problem.",
+   "title": "No approved tool yet?",
+   "items": [
+    "Ask your manager or IT what's allowed",
+    "Practise on public or made-up material",
+    "Placeholders for anything real: Client A",
+    "Never paste confidential data into personal accounts"
+   ]
+  },
+  {
+   "type": "mcq",
+   "label": "Choose",
+   "countdown": 5,
+   "say": "Quick one. Priya works in a company that uses Microsoft 365 and has approved Copilot. She wants help summarising her team's meeting notes. Which should she try first? A, whichever tool topped a ranking this week. B, the approved tool her company already provides. C, a new free app a friend recommended. D, all of them on the real client notes.",
+   "question": "Priya's company approved one tool. What should she try first?",
+   "options": [
+    "This week's top-ranked tool",
+    "The approved tool her company provides",
+    "A free app a friend recommended",
+    "All of them, on real client notes"
+   ],
+   "answer": 1
+  },
+  {
+   "type": "mcq",
+   "label": "Answer",
+   "show_answer": true,
+   "say": "B. Start with what your company has approved, because the data agreement and the support are already in place. Rankings change every month, and testing several tools on real client notes is exactly the privacy mistake we want to avoid. If the approved tool doesn't fit the task, raise it with your team. Don't route around it.",
+   "question": "Priya's company approved one tool. What should she try first?",
+   "options": [
+    "This week's top-ranked tool",
+    "The approved tool her company provides",
+    "A free app a friend recommended",
+    "All of them, on real client notes"
+   ],
+   "answer": 1,
+   "why": "Approved first: data terms and support are already in place."
+  },
+  {
+   "type": "prompt",
+   "chapter": "The 15-minute test",
+   "say": "Now, how do you test a tool on your task in fifteen minutes? Use the same prompt every time, with placeholder data, not real names. Run it in the tool you're trying. Then judge three things: did it follow the rules, did it invent anything, and how much fixing did it need?",
+   "label": "Your 15-minute test prompt",
+   "text": "You're helping me write a weekly update for my manager.\nUse ONLY the notes below. If anything is unclear, write [TO CONFIRM].\nFormat: done, delayed (with reason), risks, next steps.\nNotes: [paste notes with names replaced: Client A, Person B]",
+   "tag": "Specific"
+  },
+  {
+   "type": "compare",
+   "say": "Score it like this. Rules followed: count them. Invented details: any number, name or claim not in your notes. And fix time: minutes you spent correcting it. If you later try a second tool, use the same prompt and the same scorecard, so the comparison is fair. We'll do exactly that on day eleven.",
+   "headers": [
+    "What to check",
+    "How to score it"
+   ],
+   "rows": [
+    [
+     "Rules",
+     "Followed vs broken",
+     "Count each rule"
+    ],
+    [
+     "Invented details",
+     "Anything not in notes",
+     "Should be zero"
+    ],
+    [
+     "Fix time",
+     "Minutes correcting",
+     "Lower is better"
+    ],
+    [
+     "Verdict",
+     "Keep or try another",
+     "Your task decides"
+    ]
+   ]
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "say": "Day three in four lines. Every chatbot runs on the same basic idea, so every one needs checking. The real differences are practical: where it lives, what it can reach, data settings and company approval. Find the data setting before you paste anything real. And choose by testing on your own task.",
+   "title": "Day 3 in four lines",
+   "items": [
+    "Same engine idea, same need to check",
+    "Differences are practical, not magic",
+    "Find the data setting first",
+    "Choose by testing your own task"
+   ]
+  },
+  {
+   "type": "list",
+   "chapter": "Your Day 3 task",
+   "say": "Your task for today. Choose one tool: your company's approved one if you have it. Find its data setting and decide on it. Then spend fifteen minutes running your day one task in it with placeholder data, and score it on rules, invented details and fix time.",
+   "title": "Your Day 3 task",
+   "items": [
+    "Choose one tool (approved first)",
+    "Find and set its data setting",
+    "15 minutes on your task, placeholder data",
+    "Score: rules · invented details · fix time"
+   ]
+  },
+  {
+   "type": "tracker",
+   "say": "In your tracker, add the tool you chose, whether you checked its data setting, how many rules it followed, how many invented details you found, and your fix time in minutes.",
+   "fields": [
+    [
+     "Tool chosen",
+     "?"
+    ],
+    [
+     "Data setting checked",
+     "?"
+    ],
+    [
+     "Rules followed",
+     "?"
+    ],
+    [
+     "Invented details",
+     "?"
+    ],
+    [
+     "Fix time (min)",
+     "?"
+    ]
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "That's day three. Practise judging AI answers for free at USD Vision AI dot com slash academy. No account needed. Tomorrow, on day four: how AI learns from examples, and how bias sneaks in without anyone meaning it to. Subscribe so you don't miss it.",
+   "caption": "That's day three. Practise judging AI answers for free at usdvisionai.com/academy. No account needed. Tomorrow, on day four: how AI learns from examples, and how bias sneaks in without anyone meaning it to. Subscribe so you don't miss it.",
+   "big": "Practise judging AI output",
+   "url": "usdvisionai.com/academy",
+   "small": "Free · no account needed\nTomorrow, Day 4: how bias sneaks in"
+  }
+ ]
+}

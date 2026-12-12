@@ -1,0 +1,41 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 3 · Which AI tool?",
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "Two AI answers. One says: studies show Tuesday meetings are forty percent more productive. Sounds great.",
+   "big": "\"Studies show Tuesday\nmeetings are 40%\nmore productive\"",
+   "small": "Sounds convincing…"
+  },
+  {
+   "type": "text",
+   "say": "But that study wasn't in the facts you gave it. Every chatbot can invent details like this, whatever the brand.",
+   "big": "It was never\nin your facts",
+   "small": "Every chatbot can invent this,\nwhatever the brand"
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "step": 1.4,
+   "say": "So choose a tool with four questions. Is it allowed at work? Does it fit where you work? Did you check its data setting? And does it do well on your real task?",
+   "title": "Choose with 4 questions",
+   "items": [
+    "Allowed at work?",
+    "Fits where you work?",
+    "Data setting checked?",
+    "Good at YOUR task?"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 3 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "caption": "Watch the full Day 3 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy.",
+   "big": "Full Day 3 lesson\non the channel",
+   "url": "usdvisionai.com/academy"
+  }
+ ]
+}

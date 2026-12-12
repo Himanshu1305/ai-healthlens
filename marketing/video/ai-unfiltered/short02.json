@@ -1,0 +1,46 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 2 · Why AI forgets",
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "At the start of the chat, you told the AI: British spelling, and never name the client.",
+   "big": "Message 1:",
+   "small": "\"British spelling.\nNever name the client.\""
+  },
+  {
+   "type": "text",
+   "say": "Forty messages later, it wrote: quick update on Northwind, we finalized the color scheme. Both rules, gone.",
+   "big": "Message 41:",
+   "small": "\"Quick update on Northwind:\nwe finalized the color scheme\""
+  },
+  {
+   "type": "text",
+   "say": "Long chats push your first rules into the middle, and models pay the least attention to the middle of long inputs.",
+   "big": "Rules drift into\nthe middle",
+   "small": "The middle of long inputs\ngets the least attention"
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "step": 1.4,
+   "say": "The fix: a fresh chat per task, your rules pasted first, and the key rule repeated right before you ask.",
+   "title": "The fix",
+   "items": [
+    "Fresh chat per task",
+    "Paste your rules first",
+    "Repeat the key rule before asking"
+   ]
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 2 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "caption": "Watch the full Day 2 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy.",
+   "big": "Full Day 2 lesson\non the channel",
+   "url": "usdvisionai.com/academy"
+  }
+ ]
+}

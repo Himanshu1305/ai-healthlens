@@ -1,0 +1,47 @@
+{
+ "lang": "en",
+ "voice": "af_heart",
+ "speed": 1.1,
+ "badge": "Day 6 · The 4-part prompt",
+ "series": "AI Unfiltered · 30 Days to Make AI Useful at Work",
+ "scenes": [
+  {
+   "type": "text",
+   "say": "Write a really good, impressive weekly update. Sounds like a good prompt. It isn't.",
+   "big": "\"Make it really good\nand impressive\"",
+   "small": "Adjectives add pressure,\nnot information"
+  },
+  {
+   "type": "list",
+   "bullet": "•",
+   "step": 1.4,
+   "say": "Use four parts instead. Context: who it's for. Task: the exact job. Rules: only my facts, flag what's unclear. Format: headings and length.",
+   "title": "The 4-part prompt",
+   "items": [
+    "Context: who it's for",
+    "Task: the exact job",
+    "Rules: only my facts, flag gaps",
+    "Format: headings + length"
+   ]
+  },
+  {
+   "type": "text",
+   "say": "The rules part matters most: use only my facts, and if anything is unclear, write to confirm instead of guessing.",
+   "big": "Never skip the rules",
+   "small": "\"Only my facts.\nUnclear? Write [TO CONFIRM].\""
+  },
+  {
+   "type": "text",
+   "say": "If a colleague would be confused by your prompt, the AI will be too.",
+   "big": "Confuses a colleague?\nConfuses the AI.",
+   "small": "The test from Anthropic's\nprompting guide"
+  },
+  {
+   "type": "cta",
+   "say": "Watch the full Day 6 lesson on the channel, and try the free AI Judgment Lab at USD Vision AI dot com slash academy.",
+   "caption": "Watch the full Day 6 lesson on the channel, and try the free AI Judgment Lab at usdvisionai.com/academy.",
+   "big": "Full Day 6 lesson\non the channel",
+   "url": "usdvisionai.com/academy"
+  }
+ ]
+}
