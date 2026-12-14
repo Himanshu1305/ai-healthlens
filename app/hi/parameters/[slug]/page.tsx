@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { langParamRedirect } from "@/lib/i18n/slug-redirects";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
@@ -61,7 +62,11 @@ export default async function HindiParameterPage({
 }) {
   const { slug } = await params;
   const p = getHindiParameter(slug);
-  if (!p) notFound();
+  if (!p) {
+    const to = langParamRedirect("hi", slug);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
 
   const base = baseUrl();
   const url = `${base}/hi/parameters/${p.slug}`;

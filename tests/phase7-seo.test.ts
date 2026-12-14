@@ -47,7 +47,7 @@ describe("phase 7 — sitemap", () => {
       2 + // pricing, security
       1 + // analyze (Day 8)
       1 + // upload
-      2 + // login, signup
+      // login, signup are noindex and no longer listed (Dec 2026)
       1 + // /parameters
       PANELS.length +
       PARAMETER_PAGES.filter((p) => !p.reviewPending).length + // NIGHT23: noindex tumour markers are out of the sitemap

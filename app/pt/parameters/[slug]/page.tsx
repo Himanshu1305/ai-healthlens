@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { langParamRedirect } from "@/lib/i18n/slug-redirects";
 import { brand } from "@/lib/brand";
 import { isPublished } from "@/lib/publish";
 import { LangParameterView } from "@/components/LangParameterView";
@@ -31,6 +32,10 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const p = getLangPage(LANG, slug);
-  if (!p || !isPublished(p)) notFound();
+  if (!p || !isPublished(p)) {
+    const to = langParamRedirect(LANG, slug);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
   return <LangParameterView page={p} labels={langLabels(LANG)!} config={langConfig(LANG)!} baseUrl={baseUrl()} />;
 }

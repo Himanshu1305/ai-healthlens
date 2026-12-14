@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { gluedParamRedirect } from "@/lib/i18n/slug-redirects";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -90,11 +91,13 @@ export async function generateMetadata({
     en: url,
     "x-default": `${baseUrl()}/parameters/${p.slug}/languages`,
   };
-  if (getHindiParameter(p.slug)) languages.hi = `${baseUrl()}/hi/parameters/${p.slug}`;
+  // Each translation lives at ITS OWN slug (e.g. /ta/parameters/sgot-ast for
+  // /parameters/ast-sgot) — linking the English slug under /<lang>/ 404s.
+  const hp = getHindiParameter(p.slug);
+  if (hp) languages.hi = `${baseUrl()}/hi/parameters/${hp.slug}`;
   for (const code of LANG_CODES) {
-    if (publishedLangPages(code).some((lp) => lp.enSlug === p.slug || lp.slug === p.slug)) {
-      languages[code] = `${baseUrl()}/${code}/parameters/${p.slug}`;
-    }
+    const lp = publishedLangPages(code).find((x) => x.enSlug === p.slug || x.slug === p.slug);
+    if (lp) languages[code] = `${baseUrl()}/${code}/parameters/${lp.slug}`;
   }
   return {
     title: `${p.title} | ${brand.name}`,
@@ -125,7 +128,11 @@ export default async function ParameterPage({
 }) {
   const { slug } = await params;
   const p = getParameterPage(slug);
-  if (!p || !isPublished(p)) notFound();
+  if (!p || !isPublished(p)) {
+    const to = p ? null : gluedParamRedirect(slug);
+    if (to) permanentRedirect(to);
+    notFound();
+  }
 
   const t = await getTranslations("parameters");
   const base = baseUrl();

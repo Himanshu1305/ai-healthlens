@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 import { fileURLToPath } from "node:url";
 import createNextIntlPlugin from "next-intl/plugin";
 import { securityHeaders } from "./lib/security-headers";
+import { LANGUAGE_ORDER } from "./lib/i18n/equivalent-path";
 
 const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 
@@ -33,6 +34,8 @@ const nextConfig: NextConfig = {
    */
   async redirects() {
     return [
+      // Dec 2026: Search Console 404s — /<lang>/languages has no page (hub is English-only).
+      ...LANGUAGE_ORDER.filter((c) => c !== "en").map((c) => ({ source: `/${c}/languages`, destination: "/languages", permanent: true })),
       // ── Dec 2026: duplicate "how to read a report" articles merged into the pillar ──
       { source: "/learn/understanding-results/how-to-read-a-lab-report", destination: "/learn/reading-your-report", permanent: true },
       { source: "/learn/understanding-results/how-to-read-your-blood-test-report", destination: "/learn/reading-your-report", permanent: true },
