@@ -5,6 +5,7 @@ import { brand } from "@/lib/brand";
 import { jsonLdString } from "@/lib/seo/jsonld";
 import { PricingPlans } from "@/components/PricingPlans";
 import { HomeHero } from "@/components/home/HomeHero";
+import { ExploreLinks } from "@/components/home/ExploreLinks";
 import { StatsBar } from "@/components/home/StatsBar";
 import { SituationTiles } from "@/components/home/SituationTiles";
 import { Reveal } from "@/components/home/Reveal";
@@ -262,6 +263,9 @@ export default function LandingPage() {
       </section>
 
       {/* 8 — Pricing teaser (reuses the real currency-aware PricingPlans) */}
+      {/* Crawl hub: links every content hub + the most-searched tests. */}
+      <ExploreLinks />
+
       <section className="w-full bg-surface border-b border-hairline" data-testid="pricing-teaser">
       <div className="px-6 py-16 sm:py-8">
         <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Simple, honest pricing</h2>

@@ -118,7 +118,26 @@ function wwwRedirect(request: NextRequest): NextResponse | null {
   return NextResponse.redirect(url, { status: 301 });
 }
 
+/** 301 to the same URL without Unicode private-use characters (U+E000–U+F8FF), or null. */
+function stripPrivateUseChars(request: NextRequest): NextResponse | null {
+  let path: string;
+  try {
+    path = decodeURIComponent(request.nextUrl.pathname);
+  } catch {
+    return null;
+  }
+  if (!/[\uE000-\uF8FF]/.test(path)) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = path.replace(/[\uE000-\uF8FF]/g, "") || "/";
+  return NextResponse.redirect(url, 301);
+}
+
 export async function middleware(request: NextRequest) {
+  // Dec 2026 — Search Console found URLs with invisible private-use characters
+  // stuck on the end (e.g. /upload%EE%85%8D…). Strip them with a 301.
+  const junkFree = stripPrivateUseChars(request);
+  if (junkFree) return junkFree;
+
   // www → apex redirect must run before any auth logic so Googlebot is
   // redirected immediately without triggering a Supabase session lookup.
   const wwwRedir = wwwRedirect(request);

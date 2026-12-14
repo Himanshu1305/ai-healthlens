@@ -24,8 +24,8 @@ function baseUrl(): string {
 
 /** Link a parameter to its es page when one exists, else the English page. */
 function paramHref(enSlug: string): string {
-  const has = langPagesAll(LANG).some((p) => p.slug === enSlug || p.enSlug === enSlug);
-  return has ? `/${LANG}/parameters/${enSlug}` : `/parameters/${enSlug}`;
+  const lp = langPagesAll(LANG).find((p) => p.slug === enSlug || p.enSlug === enSlug);
+  return lp ? `/${LANG}/parameters/${lp.slug}` : `/parameters/${enSlug}`;
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
