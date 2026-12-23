@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
+import { withGuideYear } from "@/lib/seo/year";
 import { MechanicsArticle } from "@/components/MechanicsArticle";
 import { DummyReport } from "@/components/DummyReport";
 import {
@@ -25,12 +26,12 @@ export function generateMetadata(): Metadata {
   const p = REPORT_MECHANICS_PILLAR;
   const url = `${baseUrl()}${PATH}`;
   return {
-    title: `${p.title} | ${brand.name}`,
+    title: `${withGuideYear(p.title)} | ${brand.name}`,
     description: p.metaDescription,
     keywords: [p.primaryKeyword, ...p.secondaryKeywords],
     alternates: { canonical: url },
     openGraph: {
-      title: p.title,
+      title: withGuideYear(p.title),
       description: p.metaDescription,
       url,
       images: [`${baseUrl()}/og-default.png`],

@@ -41,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
   entries.push({ url: `${base}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   entries.push({ url: `${base}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  entries.push({ url: `${base}/best-ai-medical-report-readers`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   // Language Hub — the global /languages index of every supported language.
   entries.push({ url: `${base}/languages`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   // OVERNIGHT Phase 2 — the indexed, SEO-optimised Meera page (N6).

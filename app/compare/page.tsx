@@ -167,6 +167,7 @@ export default function ComparePage() {
         <Link href="/privacy-first" className="text-brand hover:underline">Privacy</Link>
         <Link href="/parameters" className="text-brand hover:underline">Lab parameters</Link>
         <Link href="/how-it-works" className="text-brand hover:underline">How it works</Link>
+        <Link href="/best-ai-medical-report-readers" className="text-brand hover:underline">Best AI report readers</Link>
       </nav>
 
       <div className="mt-10">
