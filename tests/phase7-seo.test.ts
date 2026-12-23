@@ -88,6 +88,7 @@ describe("phase 7 — sitemap", () => {
       4 + // SEO sprint 2: /calculators/{bmi,homa-ir,anion-gap,corrected-calcium}
       1 + // SEO Sprint 1: /annual-blood-test-review
       1 + // SEO overnight: /enter-results
+      1 + // Dec 2026: /best-ai-medical-report-readers
       2; // SEO overnight: /te/glossary, /ml/glossary (staging only)
     expect(entries.length).toBe(expected);
   });
