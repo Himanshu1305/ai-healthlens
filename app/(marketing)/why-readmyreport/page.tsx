@@ -212,7 +212,7 @@ export default async function WhyReadMyReportPage() {
         <div className="mt-6 space-y-3" data-testid="why-examples">
           <div className="rounded-xl border border-hairline bg-surface p-4" data-testid="example-identity">
             <p className="text-ink">
-              {"You paste a 14-page report into ChatGPT. It sees your name, your doctor's name and your patient ID, and estimates your cholesterol range from training data. On ReadMyReport your name never reaches the AI, and your cholesterol is checked against the range your specific lab printed."}
+              {"You paste a 14-page report into ChatGPT. It sees your name, your doctor's name and your patient ID, and estimates your cholesterol range from training data. On ReadMyReport a PDF's name never reaches the AI (a photo is read only to copy the numbers), and your cholesterol is checked against the range your specific lab printed."}
             </p>
           </div>
           <div className="rounded-xl border border-hairline bg-surface p-4" data-testid="example-hba1c">

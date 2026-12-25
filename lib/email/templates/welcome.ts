@@ -42,7 +42,7 @@ export function render(d: WelcomeData): { subject: string; html: string } {
       <tr><td style="padding:4px 0;vertical-align:top;">📈 <strong>Track changes over time</strong> — see what's moved between reports</td></tr>
     </table>
     <p style="margin:16px 0 8px;font-weight:bold;color:${INK};">Your data stays yours</p>
-    <p style="margin:0 0 12px;">Your name and personal details are removed before anything reaches the AI. Your original file is deleted within seconds. We never sell your data or share it with advertisers — and we never use it to train anything.</p>
+    <p style="margin:0 0 12px;">For a PDF, your name and personal details never reach the AI; a photo is read whole only to copy the numbers. Your original file is deleted within seconds. We never sell your data or share it with advertisers — and we never use it to train anything.</p>
     <p style="margin:16px 0 12px;"><strong>Your first two reports are free.</strong> Start by uploading your most recent one — it takes about 30 seconds.</p>
     <p style="margin:24px 0;">${ctaButton("Analyse My Report →", upload)}</p>
     <p style="font-size:13px;color:${MUTED};margin:0 0 8px;font-style:italic;">2 free reports · No card needed · Results always visible</p>

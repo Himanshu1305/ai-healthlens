@@ -87,7 +87,8 @@ export default function MedicalSafetyPage() {
 
       <Section heading="Privacy and data handling">
         <p>
-          Identifying details are removed before analysis, the original file is deleted within
+          For a PDF, identifying details never reach the AI (a photo is read whole to copy the numbers),
+          identifying details are removed before your results are explained, the original file is deleted within
           seconds by default, and stored values are encrypted. No online service can promise perfect
           security, and we make no absolute security claims. For the full picture, see our{" "}
           <Link className="font-medium text-brand underline underline-offset-4" href="/privacy-first">
