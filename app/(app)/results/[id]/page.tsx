@@ -896,6 +896,7 @@ export default async function ResultsPage({
                         title={t("questionsTitle")}
                         intro={t("questionsIntro")}
                         testId="doctor-questions"
+                        save={user ? { reportId: id } : undefined}
                       />
                     )}
                     {comparisonQuestions.length > 0 && (
@@ -912,6 +913,7 @@ export default async function ResultsPage({
                           title={g("questionsHeading")}
                           intro={g("questionsBody")}
                           testId="comparison-questions"
+                          save={user && entitlements.comparisonQuestions ? { reportId: id } : undefined}
                         />
                       </LockedSection>
                     )}

@@ -46,6 +46,8 @@ const NEW_GUIDES = [
   { href: "/learn/understanding-results/high-rdw-low-mcv", label: "High RDW, low MCV" },
   { href: "/learn/reading-your-report", label: "How to read your report" },
   { href: "/best-ai-medical-report-readers", label: "Best AI report readers" },
+  { href: "/parents-health", label: "Parents' health" },
+  { href: "/calculators/biological-age", label: "Biological age calculator" },
 ] as const;
 
 function LinkList({ items, testId }: { items: readonly { href: string; label: string }[]; testId: string }) {

@@ -89,6 +89,8 @@ describe("phase 7 — sitemap", () => {
       1 + // SEO Sprint 1: /annual-blood-test-review
       1 + // SEO overnight: /enter-results
       1 + // Dec 2026: /best-ai-medical-report-readers
+      1 + // Dec 2026: /calculators/biological-age
+      1 + // Dec 2026: /parents-health
       2; // SEO overnight: /te/glossary, /ml/glossary (staging only)
     expect(entries.length).toBe(expected);
   });

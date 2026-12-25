@@ -58,6 +58,7 @@
     "summarySteady": "O que está estável",
     "summaryCannotTell": "O que este exame não consegue nos dizer",
     "learnAbout": "Saiba mais sobre {name}",
+    "foodsRichIn": "Alimentos ricos em {nutrient}",
     "noDescriptionYet": "Ainda não temos uma descrição em linguagem simples para este exame.",
     "cannotTellYouLabel": "O que este exame, sozinho, não consegue dizer",
     "relatedReadingTitle": "Leituras relacionadas",

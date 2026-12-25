@@ -1,5 +1,6 @@
 import type { QuestionGroup, QuestionGroupKey } from "@/lib/types";
 import { Disclosure } from "@/components/Disclosure";
+import { SaveQuestionButton } from "@/components/SaveQuestionButton";
 
 /**
  * Day 7 grouped doctor questions. No cap: as many genuinely useful questions as
@@ -15,15 +16,21 @@ const GROUP_LABEL: Record<QuestionGroupKey, string> = {
   about_the_bigger_picture: "The bigger picture",
 };
 
-function QuestionList({ questions }: { questions: string[] }) {
+/** When set, each question gets a "Save" button for the signed-in user's notebook. */
+export interface QuestionSaveTarget {
+  reportId: string | null;
+}
+
+function QuestionList({ questions, save }: { questions: string[]; save?: QuestionSaveTarget }) {
   return (
     <ul className="space-y-2 pt-2">
       {questions.map((q) => (
         <li
           key={q}
-          className="rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
+          className="flex items-start justify-between gap-3 rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
         >
-          {q}
+          <span>{q}</span>
+          {save && <SaveQuestionButton question={q} reportId={save.reportId} />}
         </li>
       ))}
     </ul>
@@ -35,11 +42,13 @@ export function QuestionGroups({
   title,
   intro,
   testId,
+  save,
 }: {
   groups: QuestionGroup[];
   title: string;
   intro?: string;
   testId?: string;
+  save?: QuestionSaveTarget;
 }) {
   const nonEmpty = groups.filter((g) => g.questions.length > 0);
   if (nonEmpty.length === 0) return null;
@@ -55,7 +64,7 @@ export function QuestionGroups({
         <h3 className="mb-2 font-serif text-base font-semibold text-ink">
           {GROUP_LABEL[first.group]}
         </h3>
-        <QuestionList questions={first.questions} />
+        <QuestionList questions={first.questions} save={save} />
       </div>
 
       {/* Remaining groups — accordions on mobile, expanded on desktop. */}
@@ -66,7 +75,7 @@ export function QuestionGroups({
           title={GROUP_LABEL[g.group]}
           testId={`qgroup-${g.group}`}
         >
-          <QuestionList questions={g.questions} />
+          <QuestionList questions={g.questions} save={save} />
         </Disclosure>
       ))}
     </section>

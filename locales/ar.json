@@ -58,6 +58,7 @@
     "summarySteady": "ما بقي مستقرًا",
     "summaryCannotTell": "ما لا يستطيع هذا التقرير إخبارنا به",
     "learnAbout": "تعرّف على {name}",
+    "foodsRichIn": "أطعمة غنية بـ{nutrient}",
     "noDescriptionYet": "ليس لدينا بعدُ شرح مبسّط لهذا الفحص.",
     "cannotTellYouLabel": "ما لا يستطيع هذا الفحص وحده إخبارك به",
     "relatedReadingTitle": "قراءات ذات صلة",
