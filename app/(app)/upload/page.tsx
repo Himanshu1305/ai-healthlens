@@ -88,7 +88,7 @@ export default async function UploadPage() {
             <UploadForm members={members} />
           </div>
           <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
-            Your name is removed before analysis and the original is deleted
+            For a PDF, your name never reaches the AI. The original is deleted
             within seconds of being read. For a photo of a printed report, the
             full image — including any name printed on it — is read by our AI
             to transcribe the numbers; we do not store the image after it is
