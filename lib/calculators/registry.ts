@@ -12,6 +12,13 @@ export interface CalculatorEntry {
 
 export const CALCULATORS: CalculatorEntry[] = [
   {
+    slug: "biological-age",
+    title: "Biological Age Calculator (PhenoAge)",
+    short: "Biological age calculator",
+    description:
+      "Estimate your biological age from 9 routine blood test values and your age, using the published PhenoAge formula.",
+  },
+  {
     slug: "a1c",
     title: "A1C to eAG Calculator",
     short: "A1C calculator",

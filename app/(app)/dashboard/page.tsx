@@ -338,6 +338,13 @@ export default async function DashboardPage({
           </Link>
         )}
         <Link
+          href="/dashboard/questions"
+          className="inline-flex min-h-11 items-center rounded-md border border-hairline bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-brand/50"
+          data-testid="questions-notebook-link"
+        >
+          {t("questionsNotebookLink")}
+        </Link>
+        <Link
           href="/annual-review"
           className="inline-flex min-h-11 items-center rounded-md border border-hairline bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-brand/50"
           data-testid="annual-review-link"

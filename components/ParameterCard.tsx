@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { foodLinkForResult } from "@/lib/results/food-link";
 import { HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { DirectionChip } from "@/components/DirectionChip";
@@ -73,6 +74,7 @@ export async function ParameterCard({
   } as const;
 
   const m = buildCardModel(p, analysisParam);
+  const foodLink = p.isQualitative ? null : foodLinkForResult(p.canonical, p.flag);
   const tone = statusTone(p.flag);
   const c = TONE[tone];
   // RANGES Phase 3 — every band the lab printed, shown as plain text beneath the
@@ -247,6 +249,17 @@ export async function ParameterCard({
       {/* Direction chip (educational; never red, never replaces the flag). */}
       {m.direction && (
         <DirectionChip direction={m.direction} labels={directionLabels} className="self-start" />
+      )}
+
+      {/* Dec 2026 — "Foods rich in X" for a LOW result with a cited nutrient hub. */}
+      {foodLink && (
+        <Link
+          href={foodLink.href}
+          data-testid="foods-rich-in-link"
+          className="inline-flex self-start text-sm font-medium text-brand hover:underline"
+        >
+          {t("foodsRichIn", { nutrient: foodLink.nutrient })} →
+        </Link>
       )}
 
       {/* "Learn about X" — supplementary, AFTER the inline explanation. */}

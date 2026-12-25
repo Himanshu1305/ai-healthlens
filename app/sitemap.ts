@@ -42,6 +42,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/glossary`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   entries.push({ url: `${base}/compare`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   entries.push({ url: `${base}/best-ai-medical-report-readers`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
+  entries.push({ url: `${base}/parents-health`, lastModified: new Date("2026-12-25"), changeFrequency: "monthly", priority: 0.8 });
   // Language Hub — the global /languages index of every supported language.
   entries.push({ url: `${base}/languages`, lastModified: now, changeFrequency: "monthly", priority: 0.7 });
   // OVERNIGHT Phase 2 — the indexed, SEO-optimised Meera page (N6).
@@ -63,6 +64,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   entries.push({ url: `${base}/calculators/homa-ir`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/calculators/anion-gap`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/calculators/corrected-calcium`, lastModified: new Date("2026-12-01"), changeFrequency: "monthly", priority: 0.8 });
+  entries.push({ url: `${base}/calculators/biological-age`, lastModified: new Date("2026-12-25"), changeFrequency: "monthly", priority: 0.8 });
   entries.push({ url: `${base}/enter-results`, lastModified: now, changeFrequency: "weekly", priority: 0.8 });
   // Telugu and Malayalam glossaries — staging only; excluded from production by publishEnv check in those pages.
   if (process.env.NEXT_PUBLIC_PUBLISH_ENV !== "production") {
