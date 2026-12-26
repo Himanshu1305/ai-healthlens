@@ -266,6 +266,10 @@
     "billing": "বিলিং",
     "navigation": "নেভিগেশন",
     "expandSidebar": "সাইডবার বড় করুন",
-    "collapseSidebar": "সাইডবার ছোট করুন"
+    "collapseSidebar": "সাইডবার ছোট করুন",
+    "forFamilies": "পরিবারের জন্য",
+    "calculators": "ক্যালকুলেটর",
+    "biologicalAge": "বায়োলজিক্যাল এজ ক্যালকুলেটর",
+    "questionsNotebook": "ডাক্তারকে জিজ্ঞাসা করার প্রশ্ন"
   }
 }

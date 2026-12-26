@@ -266,7 +266,11 @@
     "billing": "బిల్లింగ్",
     "navigation": "నావిగేషన్",
     "expandSidebar": "సైడ్‌బార్‌ను విస్తరించండి",
-    "collapseSidebar": "సైడ్‌బార్‌ను కుదించండి"
+    "collapseSidebar": "సైడ్‌బార్‌ను కుదించండి",
+    "forFamilies": "కుటుంబాల కోసం",
+    "calculators": "కాలిక్యులేటర్లు",
+    "biologicalAge": "బయోలాజికల్ ఏజ్ కాలిక్యులేటర్",
+    "questionsNotebook": "డాక్టర్‌ను అడగవలసిన ప్రశ్నలు"
   },
   "pdf": {
     "readingOfReport": "మీ రిపోర్ట్ వివరణ",

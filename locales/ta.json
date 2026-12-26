@@ -266,7 +266,11 @@
     "billing": "பில்லிங்",
     "navigation": "வழிசெலுத்தல்",
     "expandSidebar": "பக்கப்பட்டியை விரிவாக்கு",
-    "collapseSidebar": "பக்கப்பட்டியைச் சுருக்கு"
+    "collapseSidebar": "பக்கப்பட்டியைச் சுருக்கு",
+    "forFamilies": "குடும்பங்களுக்கு",
+    "calculators": "கணக்கீட்டுக் கருவிகள்",
+    "biologicalAge": "உயிரியல் வயது கணக்கீடு",
+    "questionsNotebook": "மருத்துவரிடம் கேட்க வேண்டிய கேள்விகள்"
   },
   "pdf": {
     "readingOfReport": "உங்கள் அறிக்கையின் விளக்கம்",

@@ -266,7 +266,11 @@
     "billing": "ಬಿಲ್ಲಿಂಗ್",
     "navigation": "ನ್ಯಾವಿಗೇಷನ್",
     "expandSidebar": "ಸೈಡ್‌ಬಾರ್ ವಿಸ್ತರಿಸಿ",
-    "collapseSidebar": "ಸೈಡ್‌ಬಾರ್ ಸಂಕುಚಿಸಿ"
+    "collapseSidebar": "ಸೈಡ್‌ಬಾರ್ ಸಂಕುಚಿಸಿ",
+    "forFamilies": "ಕುಟುಂಬಗಳಿಗಾಗಿ",
+    "calculators": "ಕ್ಯಾಲ್ಕುಲೇಟರ್‌ಗಳು",
+    "biologicalAge": "ಜೈವಿಕ ವಯಸ್ಸಿನ ಕ್ಯಾಲ್ಕುಲೇಟರ್",
+    "questionsNotebook": "ವೈದ್ಯರನ್ನು ಕೇಳಬೇಕಾದ ಪ್ರಶ್ನೆಗಳು"
   },
   "pdf": {
     "readingOfReport": "ನಿಮ್ಮ ವರದಿಯ ವಿವರಣೆ",
