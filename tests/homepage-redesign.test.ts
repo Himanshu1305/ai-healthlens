@@ -32,9 +32,8 @@ describe("HOMEPAGE_REDESIGN — structure", () => {
     expect(tiles).toMatch(/writePersonaContext/);
   });
 
-  it("has 3 testimonials", () => {
-    const block = page.slice(page.indexOf("const TESTIMONIALS"), page.indexOf("const LANGUAGES"));
-    expect((block.match(/initials:/g) ?? []).length).toBe(3);
+  it("shows no testimonials until real users give them (Dec 2026)", () => {
+    expect(page).not.toContain("const TESTIMONIALS");
   });
 
   it("has all 10 language pills (English active + 9 translated)", () => {

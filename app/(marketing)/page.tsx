@@ -6,6 +6,7 @@ import { jsonLdString } from "@/lib/seo/jsonld";
 import { PricingPlans } from "@/components/PricingPlans";
 import { HomeHero } from "@/components/home/HomeHero";
 import { ExploreLinks } from "@/components/home/ExploreLinks";
+import { FeatureGrid } from "@/components/home/FeatureGrid";
 import { StatsBar } from "@/components/home/StatsBar";
 import { SituationTiles } from "@/components/home/SituationTiles";
 import { Reveal } from "@/components/home/Reveal";
@@ -64,29 +65,6 @@ const TRUST = [
   },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Finally understood my HbA1c before my appointment. My doctor was impressed I came prepared with the right questions.",
-    initials: "PR",
-    name: "Priya R.",
-    role: "Mumbai · Managing diabetes",
-  },
-  {
-    quote:
-      "Used it for my father's reports in Hindi. He could read and understand his own results for the first time. Emotional moment.",
-    initials: "AK",
-    name: "Arjun K.",
-    role: "Delhi · Helping a parent",
-  },
-  {
-    quote:
-      "As someone living abroad with an Indian doctor, this bridged the gap perfectly. My lab report finally made sense.",
-    initials: "SM",
-    name: "Sunita M.",
-    role: "London · NRI patient",
-  },
-];
 
 // English first (active), then the 9 translated languages → each language's
 // parameter index. Native names only (no flags).
@@ -131,6 +109,9 @@ export default function LandingPage() {
       {/* 1 — Hero + data flow */}
       <HomeHero />
 
+      {/* 1b — Everything you can do (Dec 2026): visible, clickable feature boxes */}
+      <FeatureGrid />
+
       {/* 2 — Trust strip */}
       <section className="w-full bg-paper border-b border-hairline" data-testid="privacy-trust-strip">
       <div className="px-6 py-12 sm:py-8">
@@ -163,34 +144,6 @@ export default function LandingPage() {
         </p>
         <div className="mt-8">
           <SituationTiles />
-        </div>
-      </div>
-      </section>
-
-      {/* 5 — Testimonials */}
-      <section className="w-full bg-paper border-b border-hairline">
-      <div className="px-6 py-16 sm:py-8">
-        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">People understand their results</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal
-              key={t.name}
-              delayMs={i * 200}
-              testId="testimonial"
-              className="flex flex-col rounded-xl border border-hairline bg-surface p-6"
-            >
-              <p className="flex-1 text-ink">&ldquo;{t.quote}&rdquo;</p>
-              <div className="mt-5 flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground">
-                  {t.initials}
-                </span>
-                <span className="text-sm">
-                  <span className="block font-semibold text-ink">{t.name}</span>
-                  <span className="block text-muted">{t.role}</span>
-                </span>
-              </div>
-            </Reveal>
-          ))}
         </div>
       </div>
       </section>

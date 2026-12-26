@@ -34,7 +34,7 @@ describe("FIX 1 — containers widened, small gutters kept", () => {
       }
     }
     // 6 page sections: w-full + alternating background + hairline divider.
-    expect((page.match(/<section className="w-full bg-(?:surface|paper) border-b border-hairline"/g) ?? []).length).toBe(6);
+    expect((page.match(/<section className="w-full bg-(?:surface|paper) border-b border-hairline"/g) ?? []).length).toBe(5); // Dec 2026: testimonials removed
     expect(page).not.toContain("max-w-[1400px]");
     // Hero: full-width surface section.
     expect(hero).toContain('<section className="w-full border-b border-hairline bg-surface">');
@@ -45,7 +45,7 @@ describe("FIX 1 — containers widened, small gutters kept", () => {
 
   it("padding lives on the inner divs with 24px gutters (px-6); header keeps px-4 sm:px-6", () => {
     // 6 section inner divs + the bottom-CTA inner div carry px-6, uncapped.
-    expect((page.match(/<div className="px-6 py-1[26][^"]*"/g) ?? []).length).toBe(7);
+    expect((page.match(/<div className="px-6 py-1[26][^"]*"/g) ?? []).length).toBe(6);
     expect(page).not.toMatch(/<div className="[^"]*max-w-\[1400px\]/);
     expect(hero).toMatch(/<div className="grid gap-12 px-6 /);
     expect(header).toMatch(/px-4 py-4 sm:px-6/);
@@ -63,7 +63,7 @@ describe("FIX 2 — desktop vertical padding reduced, mobile unchanged", () => {
     // (Now on the inner divs: px-6 py-12 sm:py-8 / px-6 py-16 … sm:py-8.)
     const py12 = (page.match(/px-6 py-12 sm:py-8/g) ?? []).length;
     const py16 = (page.match(/px-6 py-16[^"]*sm:py-8/g) ?? []).length;
-    expect(py12 + py16).toBe(7);
+    expect(py12 + py16).toBe(6);
     expect(stats).toMatch(/py-12 sm:px-6 sm:py-8/);
     // mobile values (py-12 / py-16) are still present (unchanged).
     expect(page).toContain("py-12");
@@ -81,11 +81,11 @@ describe("NEGATIVE — no content or copy changed", () => {
     expect(page).toContain("Why not just ask a generic AI chatbot?");
   });
 
-  it("the section/content counts are unchanged (7 sections, 3 testimonials, 10 languages)", () => {
-    expect((page.match(/<section /g) ?? []).length).toBe(7); // trust, situation, testimonials, languages, comparison, pricing, bottom-cta
+  it("the section/content counts (6 sections, no testimonials, 10 languages)", () => {
+    // Dec 2026: the 3 testimonials were removed — they were not from real users.
+    expect((page.match(/<section /g) ?? []).length).toBe(6); // trust, situation, languages, comparison, pricing, bottom-cta
     const langs = page.slice(page.indexOf("const LANGUAGES"), page.indexOf("const COMPARE_US"));
     expect((langs.match(/href:\s*"\/(?:[a-z]{2}\/)?parameters"/g) ?? []).length).toBe(10);
-    const t = page.slice(page.indexOf("const TESTIMONIALS"), page.indexOf("const LANGUAGES"));
-    expect((t.match(/initials:/g) ?? []).length).toBe(3);
+    expect(page).not.toContain("const TESTIMONIALS");
   });
 });
