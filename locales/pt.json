@@ -266,6 +266,10 @@
     "billing": "Cobrança",
     "navigation": "Navegação",
     "expandSidebar": "Expandir barra lateral",
-    "collapseSidebar": "Recolher barra lateral"
+    "collapseSidebar": "Recolher barra lateral",
+    "forFamilies": "Para famílias",
+    "calculators": "Calculadoras",
+    "biologicalAge": "Calculadora de idade biológica",
+    "questionsNotebook": "Perguntas para o seu médico"
   }
 }

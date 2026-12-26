@@ -99,6 +99,8 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
     ...LEARN_LINKS,
     { href: "/learn/reading-your-report", label: t("readingYourReport") },
     { href: "/pregnancy", label: t("pregnancyTests") },
+    { href: "/calculators", label: t("calculators"), testid: "explore-calculators" },
+    { href: "/calculators/biological-age", label: t("biologicalAge"), testid: "explore-biological-age" },
   ];
 
   return (
@@ -145,6 +147,9 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         </Link>
         <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
           {t("whyUs")}
+        </Link>
+        <Link href="/parents-health" data-testid="nav-families" className="text-muted hover:text-ink">
+          {t("forFamilies")}
         </Link>
 
         {/* Pricing dropdown (N4): Plans + Compare free vs Pro. */}
@@ -328,6 +333,15 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
                   className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
                 >
                   {t("languages")}
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/parents-health"
+                  data-testid="mobile-nav-families"
+                  className="flex min-h-11 items-center rounded-md px-2 text-ink hover:bg-surface"
+                >
+                  {t("forFamilies")}
                 </Link>
               </li>
               {/* SIDEBAR_PRICING Fix 1/2 — Ask Meera in the mobile menu for

@@ -266,6 +266,10 @@
     "billing": "الفوترة",
     "navigation": "التنقل",
     "expandSidebar": "توسيع الشريط الجانبي",
-    "collapseSidebar": "طي الشريط الجانبي"
+    "collapseSidebar": "طي الشريط الجانبي",
+    "forFamilies": "للعائلات",
+    "calculators": "الحاسبات",
+    "biologicalAge": "حاسبة العمر البيولوجي",
+    "questionsNotebook": "أسئلة لطبيبك"
   }
 }

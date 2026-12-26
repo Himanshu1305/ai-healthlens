@@ -266,7 +266,11 @@
     "billing": "बिलिंग",
     "navigation": "नेविगेशन",
     "expandSidebar": "साइडबार बड़ा करें",
-    "collapseSidebar": "साइडबार छोटा करें"
+    "collapseSidebar": "साइडबार छोटा करें",
+    "forFamilies": "परिवार के लिए",
+    "calculators": "कैलकुलेटर",
+    "biologicalAge": "बायोलॉजिकल एज कैलकुलेटर",
+    "questionsNotebook": "डॉक्टर से पूछने वाले सवाल"
   },
   "pdf": {
     "readingOfReport": "आपकी रिपोर्ट का पाठ",

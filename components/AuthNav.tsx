@@ -122,7 +122,7 @@ export function AuthNav() {
           <ChevronDown className="size-4" aria-hidden />
         </button>
         {open && (
-          <div className="absolute right-0 z-20 w-40 translate-y-2 rounded-md border border-hairline bg-surface py-1 shadow-sm">
+          <div className="absolute right-0 z-20 w-56 translate-y-2 rounded-md border border-hairline bg-surface py-1 shadow-sm">
             {/* Finding F: the Dashboard was reachable only by typing the URL.
                 Surface it for every signed-in user, first in the account menu. */}
             {/* Close the menu on selection — the dropdown lives in the persistent
@@ -135,6 +135,14 @@ export function AuthNav() {
               className="block px-3 py-2 text-sm text-ink hover:bg-paper"
             >
               {t("dashboard")}
+            </Link>
+            <Link
+              href="/dashboard/questions"
+              data-testid="nav-questions"
+              onClick={() => setOpen(false)}
+              className="block px-3 py-2 text-sm text-ink hover:bg-paper"
+            >
+              {t("questionsNotebook")}
             </Link>
             <Link
               href="/profile"
