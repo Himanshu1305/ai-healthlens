@@ -100,7 +100,6 @@ select p.id, v.synonym, 'content-aka' from (values
   ('ca_27_29', 'Carbohydrate antigen 27.29'),
   ('ca_27_29', 'BR 27-29'),
   ('calcitonin', 'Serum calcitonin'),
-  ('calcitonin', 'CT'),
   ('ca_72_4', 'CA72-4'),
   ('ca_72_4', 'TAG-72'),
   ('ca_72_4', 'Cancer Antigen 72-4')
