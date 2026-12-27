@@ -545,5 +545,573 @@
    "Complement C4 normal range",
    "Complement C4 high meaning"
   ]
+ },
+ {
+  "canonical": "Plateletcrit (PCT)",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "%",
+  "sampleType": "blood",
+  "aka": [
+   "Plateletcrit",
+   "PCT platelet"
+  ],
+  "layTerm": "share of blood taken up by platelets",
+  "inPlainWords": "This shows how much of your blood volume is made up of platelets.",
+  "answerLede": "Plateletcrit follows the platelet count and platelet size. It is seldom judged without them.",
+  "whatItIs": "Plateletcrit is a calculated value from the automated blood count. It combines how many platelets you have with how big they are.",
+  "whyTested": "It is printed as part of a full blood count. Doctors may glance at it when the platelet count or size looks unusual.",
+  "purpose": "Platelets help stop bleeding, so their total bulk adds a little context to the simple count [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "set by each analyser; there is no single agreed adult range",
+  "rangeNote": "There is no single agreed range for plateletcrit, so use the range printed beside your result",
+  "highMeans": "A higher value usually goes with a high platelet count, larger platelets or both. It is read with the platelet count first.",
+  "lowMeans": "A lower value usually goes with a low platelet count. Your doctor looks at the count and any bruising or bleeding.",
+  "factors": [
+   "Platelet count",
+   "Platelet size",
+   "Recent infection or bleeding",
+   "Sample clumping",
+   "The analyser used"
+  ],
+  "indiaContext": "Indian blood count printouts often include plateletcrit. It can be confused with procalcitonin, which is also shortened to PCT.",
+  "relatedParameterCanonicals": [
+   "Platelet Count",
+   "MPV",
+   "PDW",
+   "Platelet Large Cell Ratio (P-LCR)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is plateletcrit the same as the procalcitonin PCT test?",
+    "a": "No. Procalcitonin is a separate blood protein test used when serious infection is suspected. Plateletcrit is a blood count index."
+   }
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Platelet Tests",
+   "url": "https://medlineplus.gov/lab-tests/platelet-tests/"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: MPV Blood Test",
+    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/"
+   }
+  ],
+  "primaryKeyword": "Plateletcrit (PCT)",
+  "secondaryKeywords": [
+   "Plateletcrit blood test",
+   "Plateletcrit normal range",
+   "Plateletcrit high meaning"
+  ]
+ },
+ {
+  "canonical": "Platelet Large Cell Ratio (P-LCR)",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "%",
+  "sampleType": "blood",
+  "aka": [
+   "P-LCR",
+   "PLCR",
+   "Platelet large cell ratio"
+  ],
+  "layTerm": "proportion of large platelets",
+  "inPlainWords": "This shows what share of your platelets are bigger than usual.",
+  "answerLede": "A P-LCR slightly outside range with a normal platelet count is common. The full blood count gives it meaning.",
+  "whatItIs": "P-LCR is the percentage of platelets above a set size, calculated by the blood analyser.",
+  "whyTested": "It comes automatically with many blood counts. It can add detail when doctors look into low or high platelets.",
+  "purpose": "Freshly made platelets tend to be larger, so size measures hint at how actively the marrow is producing them [MedlinePlus].",
+  "hasIndiaRange": true,
+  "rangeIndia": "11.9 to 66.9% in healthy blood donors at one Haryana hospital (2014)",
+  "rangeGlobal": "15.6 to 39.5% in a Brazilian study of healthy adults",
+  "rangeNote": "Study ranges differ widely, from 15.6 to 39.5% in Brazilian adults and 11.9 to 66.9% in Indian donors",
+  "highMeans": "A higher ratio means more large platelets. It can be seen when the body is replacing platelets quickly, among other reasons.",
+  "lowMeans": "A lower ratio means platelets are mostly small. It can be seen when the bone marrow is making fewer new ones.",
+  "factors": [
+   "Time between sampling and testing",
+   "The analyser model",
+   "Platelet count",
+   "Recent bleeding or infection",
+   "Population differences"
+  ],
+  "indiaContext": "A Haryana study of blood donors found a much wider healthy spread than a Brazilian study, so local lab ranges matter.",
+  "relatedParameterCanonicals": [
+   "Platelet Count",
+   "MPV",
+   "PDW",
+   "Plateletcrit (PCT)"
+  ],
+  "primarySource": {
+   "body": "Indian J Pathol Microbiol",
+   "detail": "Establishing biological reference intervals for novel platelet parameters",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/24943755/",
+   "year": "2014"
+  },
+  "extraSources": [
+   {
+    "body": "Platelets",
+    "detail": "Standardization and reference intervals of platelet volume indices: ELSA-Brasil",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/25101826/",
+    "year": "2015"
+   },
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: MPV Blood Test",
+    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/"
+   }
+  ],
+  "primaryKeyword": "Platelet Large Cell Ratio (P-LCR)",
+  "secondaryKeywords": [
+   "P-LCR blood test",
+   "P-LCR normal range",
+   "P-LCR high meaning"
+  ]
+ },
+ {
+  "canonical": "RDW-SD",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "fL",
+  "sampleType": "blood",
+  "aka": [
+   "Red cell distribution width SD",
+   "RDW SD"
+  ],
+  "layTerm": "spread of red cell sizes",
+  "inPlainWords": "This describes how much your red blood cells differ from one another in size.",
+  "answerLede": "RDW-SD makes most sense beside haemoglobin and average red cell size. A lone change is often not important.",
+  "whatItIs": "RDW-SD is one of the ways analysers report red cell size variation. SD stands for standard deviation, a measure of spread.",
+  "whyTested": "It is part of the routine blood count. Doctors use it to help sort out different kinds of anaemia.",
+  "purpose": "A mix of small and large cells can be an early hint that something is affecting red cell production [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "varies by analyser; no single agreed adult range",
+  "rangeNote": "RDW-SD ranges differ between analysers, so compare your value with the range printed on your report",
+  "highMeans": "A higher value means red cells vary more in size. It can be linked with iron shortage or other anaemia, or with liver, kidney or heart conditions.",
+  "lowMeans": "A lower value means your red cells are very alike in size. This is not usually something to worry about.",
+  "factors": [
+   "Iron levels",
+   "Recent blood loss or transfusion",
+   "Liver or kidney health",
+   "The analyser used",
+   "Age"
+  ],
+  "indiaContext": "Iron shortage is common in India, so doctors often read size spread together with ferritin.",
+  "relatedParameterCanonicals": [
+   "RDW",
+   "MCV",
+   "Hemoglobin",
+   "Ferritin"
+  ],
+  "extraFaqs": [
+   {
+    "q": "What is the difference between RDW-SD and RDW-CV?",
+    "a": "Both describe size variation, but they are calculated differently. Their numbers cannot be swapped, so compare each with its own range."
+   }
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: RDW (Red Cell Distribution Width)",
+   "url": "https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/"
+  },
+  "extraSources": [],
+  "primaryKeyword": "RDW-SD",
+  "secondaryKeywords": [
+   "RDW-SD blood test",
+   "RDW-SD normal range",
+   "RDW-SD high meaning"
+  ]
+ },
+ {
+  "canonical": "Immature Granulocytes (IG)",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "10^9/L",
+  "sampleType": "blood",
+  "aka": [
+   "IG",
+   "IG count",
+   "Absolute immature granulocytes",
+   "IG#"
+  ],
+  "layTerm": "young white cell count",
+  "inPlainWords": "This counts young white blood cells that have entered the blood before fully maturing.",
+  "answerLede": "A few young cells can be normal. Doctors pay more attention when the number is clearly raised or keeps rising.",
+  "whatItIs": "Granulocytes are a group of white cells made in the bone marrow. Immature ones are early stages that usually stay in the marrow.",
+  "whyTested": "Modern analysers count them during a blood count. The figure can support a doctor who is assessing infection or inflammation.",
+  "purpose": "When demand for white cells surges, the marrow may release them early, which the count picks up [Clin Lab, 2021].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "0 to 0.06 ×10^9/L in one study of healthy donors",
+  "rangeNote": "One study of healthy donors found 0 to 0.06 ×10^9/L on one analyser, and labs set their own ranges",
+  "highMeans": "A higher count can be seen with infection, inflammation or bone marrow conditions. A blood film or repeat test may be advised.",
+  "lowMeans": "A count of zero or near zero is normal. There is no concern attached to a low value.",
+  "factors": [
+   "Current infection",
+   "Inflammation",
+   "Acute stress",
+   "Bone marrow health",
+   "The analyser used"
+  ],
+  "indiaContext": "Indian lab reports increasingly print IG values from automated counters. A small value on its own is rarely significant.",
+  "relatedParameterCanonicals": [
+   "Immature Granulocyte %",
+   "WBC",
+   "Neutrophils",
+   "Absolute Neutrophil Count"
+  ],
+  "primarySource": {
+   "body": "Clin Lab",
+   "detail": "Definition of Reference Range for the Immature Granulocytes Parameter Provided by a Hematology Analyzer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33491418/",
+   "year": "2021"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Blood differential test",
+    "url": "https://medlineplus.gov/ency/article/003657.htm"
+   }
+  ],
+  "primaryKeyword": "Immature Granulocytes (IG)",
+  "secondaryKeywords": [
+   "Immature granulocytes blood test",
+   "Immature granulocytes normal range",
+   "Immature granulocytes high meaning"
+  ]
+ },
+ {
+  "canonical": "Immature Granulocyte %",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "%",
+  "sampleType": "blood",
+  "aka": [
+   "IG%",
+   "Immature granulocytes percent"
+  ],
+  "layTerm": "percentage of young white cells",
+  "inPlainWords": "This shows what fraction of your white blood cells are still young forms.",
+  "answerLede": "A percentage can change just because other white cells rose or fell. The absolute count helps to check this.",
+  "whatItIs": "The figure is the immature granulocyte share of all white cells, reported by the analyser as part of the differential count.",
+  "whyTested": "It is included in many blood counts. A doctor may look at it alongside fever, total white count and other findings.",
+  "purpose": "It gives a quick signal that the marrow may be pushing out white cells faster than usual [Clin Lab, 2021].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "0 to 0.63% in one study of healthy donors",
+  "rangeNote": "One study of healthy donors found 0 to 0.63% on one analyser, and your lab may use another range",
+  "highMeans": "A higher percentage can be associated with infection, inflammation or marrow conditions. It is interpreted with the rest of the count.",
+  "lowMeans": "A value of zero is normal. A low figure carries no concern.",
+  "factors": [
+   "Total white cell count",
+   "Infection or inflammation",
+   "Acute stress",
+   "Bone marrow health",
+   "The analyser used"
+  ],
+  "indiaContext": "Fever panels in India often include this value. It cannot tell one cause of fever from another.",
+  "relatedParameterCanonicals": [
+   "Immature Granulocytes (IG)",
+   "WBC",
+   "Neutrophils",
+   "CRP"
+  ],
+  "primarySource": {
+   "body": "Clin Lab",
+   "detail": "Definition of Reference Range for the Immature Granulocytes Parameter Provided by a Hematology Analyzer",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33491418/",
+   "year": "2021"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Blood differential test",
+    "url": "https://medlineplus.gov/ency/article/003657.htm"
+   }
+  ],
+  "primaryKeyword": "Immature Granulocyte %",
+  "secondaryKeywords": [
+   "Immature granulocyte percentage blood test",
+   "Immature granulocyte percentage normal range",
+   "Immature granulocyte percentage high meaning"
+  ]
+ },
+ {
+  "canonical": "HDL/LDL Ratio",
+  "reviewPending": true,
+  "panel": "lipid",
+  "unit": "ratio",
+  "sampleType": "blood",
+  "aka": [
+   "HDL:LDL ratio",
+   "HDL to LDL ratio"
+  ],
+  "layTerm": "good to bad cholesterol balance",
+  "inPlainWords": "This compares the protective cholesterol in your blood with the kind that can build up in arteries.",
+  "answerLede": "The two cholesterol values themselves matter more than this ratio. It is a summary, not a separate measurement.",
+  "whatItIs": "The ratio divides HDL cholesterol by LDL cholesterol. Some reports show the reverse, LDL divided by HDL.",
+  "whyTested": "It appears on many lipid profiles to summarise the balance. Treatment goals are usually set using LDL and overall risk.",
+  "purpose": "Seeing both kinds side by side can prompt a fuller talk about heart risk and daily habits [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "no standard target; LDL and HDL have their own targets",
+  "rangeNote": "There is no standard target for this ratio, while LDL and HDL each have their own goals",
+  "highMeans": "A higher ratio means HDL is large compared with LDL. This is generally seen as a friendlier pattern, though very high HDL is not always helpful.",
+  "lowMeans": "A lower ratio means LDL is large compared with HDL, or HDL is low. It can be linked with diet, inactivity, weight, diabetes or thyroid function.",
+  "factors": [
+   "Diet",
+   "Physical activity",
+   "Body weight",
+   "Diabetes and thyroid status",
+   "Some medicines"
+  ],
+  "indiaContext": "Low HDL is often reported in Indian adults, which pulls this ratio down. Check which way round your lab divides the numbers.",
+  "relatedParameterCanonicals": [
+   "HDL Cholesterol",
+   "LDL Cholesterol",
+   "LDL : HDL Ratio",
+   "TC/HDL Ratio"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: HDL test",
+   "url": "https://medlineplus.gov/ency/article/007810.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: LDL test",
+    "url": "https://medlineplus.gov/ency/article/007811.htm"
+   },
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Cholesterol Levels",
+    "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+   }
+  ],
+  "primaryKeyword": "HDL/LDL Ratio",
+  "secondaryKeywords": [
+   "HDL/LDL Ratio blood test",
+   "HDL/LDL Ratio normal range",
+   "HDL/LDL Ratio high meaning"
+  ]
+ },
+ {
+  "canonical": "Triglyceride/HDL Ratio",
+  "reviewPending": true,
+  "panel": "lipid",
+  "unit": "ratio",
+  "sampleType": "blood",
+  "aka": [
+   "TG/HDL ratio",
+   "Triglyceride to HDL ratio"
+  ],
+  "layTerm": "triglyceride to good cholesterol balance",
+  "inPlainWords": "This compares one blood fat from food and the liver with your protective cholesterol.",
+  "answerLede": "Research uses this ratio to study metabolism, but it is not a standard test target. Units also change the number.",
+  "whatItIs": "The ratio divides triglycerides by HDL cholesterol, using values from the same lipid profile.",
+  "whyTested": "Some reports print it as extra context about heart and metabolic health. Doctors still rely on the individual values.",
+  "purpose": "Studies link a higher value with how the body handles insulin, the hormone that moves sugar into cells [J Med Life, 2023].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "no agreed cut-off; studies use different values",
+  "rangeNote": "There is no agreed cut-off for this ratio, and published studies have used different values",
+  "highMeans": "A higher ratio has been associated in studies with a cluster of weight, sugar and blood pressure problems. It is not proof of any of them.",
+  "lowMeans": "A lower ratio is generally the more favourable pattern. It does not rule out heart or sugar problems.",
+  "factors": [
+   "Fasting before the test",
+   "Sugary foods and alcohol",
+   "Body weight",
+   "Physical activity",
+   "Units used (mg/dL or mmol/L)"
+  ],
+  "indiaContext": "High triglycerides with low HDL is a common pairing on Indian lipid reports, so this ratio is often high there.",
+  "relatedParameterCanonicals": [
+   "Triglycerides",
+   "HDL Cholesterol",
+   "HOMA-IR",
+   "Fasting Glucose"
+  ],
+  "primarySource": {
+   "body": "J Med Life",
+   "detail": "Triglyceride/high-density lipoprotein ratio as a predictor for insulin resistance in healthy adults",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37520476/",
+   "year": "2023"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: HDL test",
+    "url": "https://medlineplus.gov/ency/article/007810.htm"
+   },
+   {
+    "body": "Nutr Metab Cardiovasc Dis",
+    "detail": "Predictive cut-off values for the triglyceride-to-HDL cholesterol ratio to predict metabolic syndrome",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/38413357/",
+    "year": "2024"
+   }
+  ],
+  "primaryKeyword": "Triglyceride/HDL Ratio",
+  "secondaryKeywords": [
+   "Triglyceride/HDL Ratio blood test",
+   "Triglyceride/HDL Ratio normal range",
+   "Triglyceride/HDL Ratio high meaning"
+  ]
+ },
+ {
+  "canonical": "Anti-CCP",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "U/mL",
+  "sampleType": "blood",
+  "aka": [
+   "Anti-cyclic citrullinated peptide",
+   "CCP antibody",
+   "ACPA"
+  ],
+  "layTerm": "joint related antibody level",
+  "inPlainWords": "This looks for an antibody, made against the body's own proteins, that is tied to joint inflammation.",
+  "answerLede": "A positive anti-CCP is meaningful mainly when joints are painful or swollen. It is one clue among several.",
+  "whatItIs": "CCP antibodies are autoantibodies, meaning immune proteins that act against your own tissues. The result is reported as positive or negative, often with a number.",
+  "whyTested": "It is used when rheumatoid arthritis is being considered, often together with rheumatoid factor.",
+  "purpose": "These antibodies are rarely found in people without the joint condition, which helps a specialist [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "reported as negative or positive; cut-offs depend on the kit",
+  "rangeNote": "Results are reported as negative or positive, using a cut-off that depends on the laboratory kit",
+  "highMeans": "A positive result means the antibodies were found. With a positive rheumatoid factor and symptoms, it makes rheumatoid arthritis more likely. Only your doctor can conclude this.",
+  "lowMeans": "A negative result means the antibodies were not found. It does not fully rule out joint disease.",
+  "factors": [
+   "Rheumatoid factor status",
+   "The test kit",
+   "Stage of joint illness",
+   "Some medicines and supplements"
+  ],
+  "indiaContext": "In India, anti-CCP is often ordered with rheumatoid factor for persistent joint pain. A rheumatologist interprets both together.",
+  "relatedParameterCanonicals": [
+   "Rheumatoid Factor",
+   "ESR",
+   "CRP",
+   "ANA"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: CCP Antibody Test",
+   "url": "https://medlineplus.gov/lab-tests/ccp-antibody-test/"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Anti-CCP",
+  "secondaryKeywords": [
+   "Anti-CCP blood test",
+   "Anti-CCP normal range",
+   "Anti-CCP high meaning"
+  ]
+ },
+ {
+  "canonical": "ASO Titre",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "IU/mL",
+  "sampleType": "blood",
+  "aka": [
+   "ASO",
+   "ASLO",
+   "Antistreptolysin O",
+   "ASO titer"
+  ],
+  "layTerm": "recent strep germ antibody level",
+  "inPlainWords": "This looks for antibodies your body makes after meeting a common throat bacterium.",
+  "answerLede": "ASO points to a past encounter with the germ, not to what is happening today. A second sample can show the trend.",
+  "whatItIs": "ASO stands for antistreptolysin O, an antibody against a substance released by group A streptococcus bacteria.",
+  "whyTested": "It is requested when symptoms may follow an earlier strep infection, such as joint pain or certain kidney problems.",
+  "purpose": "The antibody can stay for weeks or months, so it helps trace an infection that has already passed [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "reported as negative or positive; numeric cut-offs vary by lab and age",
+  "rangeNote": "The result is reported as negative or positive, and numeric cut-offs vary between laboratories and by age",
+  "highMeans": "A positive or raised titre suggests a recent strep infection, even without symptoms. It cannot by itself show rheumatic fever or kidney trouble.",
+  "lowMeans": "A negative or low result makes recent strep less likely. A repeat after two to four weeks may still turn positive.",
+  "factors": [
+   "Time since the infection",
+   "Age",
+   "A second sample taken later",
+   "The laboratory method",
+   "Recent treatment"
+  ],
+  "indiaContext": "In India, ASO is commonly ordered for children and adults with joint pain. A single value should not be read as a rheumatic fever label.",
+  "relatedParameterCanonicals": [
+   "CRP",
+   "ESR",
+   "Rheumatoid Factor"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Antistreptolysin O titer",
+   "url": "https://medlineplus.gov/ency/article/003522.htm"
+  },
+  "extraSources": [],
+  "primaryKeyword": "ASO Titre",
+  "secondaryKeywords": [
+   "ASO titre blood test",
+   "ASO titre normal range",
+   "ASO titre high meaning"
+  ]
+ },
+ {
+  "canonical": "Total IgE",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "IU/mL",
+  "sampleType": "blood",
+  "aka": [
+   "IgE",
+   "Serum IgE",
+   "Immunoglobulin E"
+  ],
+  "layTerm": "allergy antibody level",
+  "inPlainWords": "This measures the overall amount of the antibody type linked with allergic reactions.",
+  "answerLede": "Total IgE cannot name what you react to. A high value needs your story and sometimes specific tests.",
+  "whatItIs": "Immunoglobulin E is an antibody the immune system makes. It is normally present in small amounts.",
+  "whyTested": "It may be ordered when allergy is being considered, often before or alongside allergen-specific IgE tests.",
+  "purpose": "Allergic reactions push this antibody up, which gives a doctor a broad sense of allergic activity [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "depends on age and laboratory",
+  "rangeNote": "Total IgE ranges depend on age and laboratory, so use the range printed on your own report",
+  "highMeans": "A higher level may mean some form of allergy, but parasite infections and smoking can also raise it. It does not show severity or the trigger.",
+  "lowMeans": "A low level is usually not a concern. It does not fully exclude allergy to a particular substance.",
+  "factors": [
+   "Allergies",
+   "Parasite infections",
+   "Smoking",
+   "Age",
+   "The laboratory method"
+  ],
+  "indiaContext": "Parasite infections can raise IgE in India, so a high value is not automatically an allergy.",
+  "relatedParameterCanonicals": [
+   "Eosinophils",
+   "Absolute Eosinophil Count"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Can total IgE tell me which food I am allergic to?",
+    "a": "No. A separate specific IgE test is done for each suspected allergen, and results are checked against your history."
+   }
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Allergy Blood Test",
+   "url": "https://medlineplus.gov/lab-tests/allergy-blood-test/"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Total IgE",
+  "secondaryKeywords": [
+   "Total IgE blood test",
+   "Total IgE normal range",
+   "Total IgE high meaning"
+  ]
  }
 ]
