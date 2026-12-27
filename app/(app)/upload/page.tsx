@@ -7,6 +7,7 @@ import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { canUploadReport } from "@/lib/entitlements";
+import { documentsAvailable } from "@/lib/documents/store";
 
 export const metadata: Metadata = {
   title: `Upload your report | ${brand.name}`,
@@ -63,6 +64,9 @@ async function loadFamilyMembers(): Promise<UploadMember[]> {
 export default async function UploadPage() {
   const t = await getTranslations("upload");
   const g = await getTranslations("gating");
+  const d = await getTranslations("documents");
+  // New copy only once migration 0035 is applied, so the page never over-promises.
+  const documents = await documentsAvailable(createServiceClient());
   const gated = await atReportLimit();
   const members = gated ? [] : await loadFamilyMembers();
 
@@ -71,6 +75,11 @@ export default async function UploadPage() {
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink">
         {t("title")}
       </h1>
+      {documents && (
+        <p className="mt-2 text-muted" data-testid="upload-accepts">
+          {d("uploadAccepts")}
+        </p>
+      )}
 
       {gated ? (
         <div className="mt-8" data-testid="upload-gated">
@@ -85,10 +94,10 @@ export default async function UploadPage() {
       ) : (
         <>
           <div className="mt-8">
-            <UploadForm members={members} />
+            <UploadForm members={members} documents={documents} />
           </div>
           <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
-            For a PDF, your name never reaches the AI. The original is deleted
+            For a {documents ? "lab report PDF" : "PDF"}, your name never reaches the AI. The original is deleted
             within seconds of being read. For a photo of a printed report, the
             full image — including any name printed on it — is read by our AI
             to transcribe the numbers; we do not store the image after it is
@@ -98,6 +107,11 @@ export default async function UploadPage() {
             </Link>
             .
           </p>
+          {documents && (
+            <p className="mt-2 text-xs text-muted" data-testid="upload-documents-privacy">
+              {d("uploadPrivacy")}
+            </p>
+          )}
           <p className="mt-2 text-xs text-muted" data-testid="upload-mechanics-link">
             New to lab reports?{" "}
             <Link

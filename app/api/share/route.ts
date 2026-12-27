@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { brand } from "@/lib/brand";
+import { loadDocumentTypes } from "@/lib/documents/store";
 import { shareLinkExpiry, buildShareUrl, whatsappShareMessage } from "@/lib/share/token";
 
 /**
@@ -37,6 +38,11 @@ export async function POST(req: NextRequest) {
   }
   if (report.status !== "complete") {
     return NextResponse.json({ error: "not_ready" }, { status: 409 });
+  }
+
+  // The read-only share page renders lab values only.
+  if ((await loadDocumentTypes(service, [reportId])).size) {
+    return NextResponse.json({ error: "not_a_lab_report" }, { status: 409 });
   }
 
   const nowISO = new Date().toISOString();

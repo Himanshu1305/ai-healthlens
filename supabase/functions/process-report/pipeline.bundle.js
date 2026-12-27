@@ -9403,15 +9403,13 @@ async function runEdgePipeline(reportId, deps = {}) {
         }
         const gate = checkLabReportStructure(extracted.rawText);
         if (narrativeHint(extracted.rawText, gate.isLabReport)) {
+          await deleteIntake(file.path);
           const explained = await explainAsDocument(extracted.rawText, gate.isLabReport, {
             inputKind: "pdf",
             tokensIn: 0,
             tokensOut: 0
           });
-          if (explained) {
-            await deleteIntake(file.path);
-            return explained;
-          }
+          if (explained) return explained;
         }
         if (!gate.isLabReport) {
           throw new DocumentGateRejection(gate, "pdf", "structure");

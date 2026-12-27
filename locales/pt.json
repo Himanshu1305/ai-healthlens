@@ -296,5 +296,32 @@
     "retestIcs": "Adicionar ao calendário",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "Data sugerida:"
+  },
+  "documents": {
+    "typeDischarge": "Resumo de alta",
+    "typePrescription": "Receita médica",
+    "typeRadiology": "Laudo de exame de imagem",
+    "intro": "Uma explicação em linguagem simples do seu documento. Ela pode omitir ou ler algo errado, então compare com o original. As orientações do seu médico vêm primeiro.",
+    "englishNote": "A explicação está em inglês, com trechos nas palavras do próprio documento.",
+    "summaryHeading": "O que este documento diz",
+    "findingsHeading": "Pontos principais do seu documento",
+    "meaningLabel": "Em palavras simples",
+    "termsHeading": "Termos médicos explicados",
+    "medicinesHeading": "Medicamentos citados no seu documento",
+    "medicineName": "Medicamento (como está escrito)",
+    "medicineUse": "Para que este tipo de medicamento costuma ser usado",
+    "medicineNoUse": "Pergunte ao seu médico ou farmacêutico para que serve este.",
+    "medicineSafety": "Tome exatamente como seu médico receitou. Não troque nem pare nenhum medicamento sem falar com seu médico.",
+    "doseNote": "Doses e horários não são repetidos aqui. Leia-os no documento original.",
+    "followUpHeading": "Acompanhamento",
+    "followUpNote": "Copiado do seu documento. Confira datas e orientações no original.",
+    "questionsHeading": "Perguntas que você pode fazer ao seu médico",
+    "uploadAccepts": "Exames de laboratório, resumos de alta, receitas e laudos de imagem",
+    "uploadPrivacy": "Em resumos de alta, receitas e laudos de imagem, o texto do documento vai para a nossa IA depois que nosso software remove os nomes, telefones, endereços e números de identificação que reconhece. Isso é automático e pode deixar passar alguns. Uma foto é lida inteira pela IA, incluindo tudo o que está impresso. Salvamos a explicação simples com trechos curtos do documento, nunca o arquivo.",
+    "formTrust": "Excluído segundos após a leitura. A foto é lida inteira pela nossa IA.",
+    "failedTitle": "Não conseguimos explicar este documento.",
+    "failedBody": "Não conseguimos reconhecê-lo como exame, resumo de alta, receita ou laudo de imagem. Verifique o arquivo e tente novamente.",
+    "privacyTitle": "Resumos de alta, receitas e laudos de imagem",
+    "privacyBody": "São textos livres, por isso são tratados de forma diferente dos exames de laboratório. Antes de o texto ir para a nossa IA, nosso software remove os nomes, telefones, endereços e números de identificação que reconhece. Isso é automático e pode deixar passar alguns, como um nome sem título ou rótulo, ou o nome de um hospital. Uma foto é lida inteira pela IA. Salvamos a explicação simples com trechos curtos, nunca o arquivo. Se isso preocupa você, cubra os dados pessoais antes de enviar uma foto."
   }
 }
