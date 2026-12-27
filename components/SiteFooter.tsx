@@ -50,18 +50,18 @@ export async function SiteFooter() {
 
   return (
     <footer className="border-t border-hairline">
-      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+      <div className="mx-auto max-w-[1400px] px-4 py-6 sm:px-6">
         {/* Product description, then the finalised tagline beneath it (from
             lib/brand — the single source, never hardcoded). */}
-        <p className="mb-2 max-w-md font-serif text-base text-ink">{t("tagline")}</p>
-        <p
-          data-testid="footer-tagline"
-          className="mb-6 max-w-md text-sm font-medium text-brand"
-        >
-          {brand.tagline}
-        </p>
-
-        <div className="mb-8 grid grid-cols-2 gap-6 text-sm sm:grid-cols-4">
+        {/* Dense layout: brand blurb + three link columns on one row on desktop;
+            the long Learn list flows into two columns. */}
+        <div className="mb-5 grid grid-cols-2 gap-6 text-sm lg:grid-cols-[minmax(0,1.3fr)_minmax(0,0.8fr)_minmax(0,1.6fr)_minmax(0,0.6fr)]">
+          <div className="col-span-2 lg:col-span-1">
+            <p className="mb-2 max-w-md font-serif text-base text-ink">{t("tagline")}</p>
+            <p data-testid="footer-tagline" className="max-w-md text-sm font-medium text-brand">
+              {brand.tagline}
+            </p>
+          </div>
           <div>
             <p className="mb-2 font-medium text-ink">{t("product")}</p>
             <ul className="space-y-1 text-muted">
@@ -76,7 +76,7 @@ export async function SiteFooter() {
           </div>
           <div>
             <p className="mb-2 font-medium text-ink">{t("learn")}</p>
-            <ul className="space-y-1 text-muted" data-testid="footer-learn">
+            <ul className="gap-x-6 text-muted sm:columns-2 [&>li]:pb-1" data-testid="footer-learn">
               {learn.map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-ink">
@@ -100,13 +100,12 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <div className="mb-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
           <MedicalDisclaimer variant="inline" />
+          <p className="text-xs text-muted">
+            © {brand.name}. {t("rightsReserved")}
+          </p>
         </div>
-
-        <p className="text-xs text-muted">
-          © {brand.name}. {t("rightsReserved")}
-        </p>
       </div>
     </footer>
   );

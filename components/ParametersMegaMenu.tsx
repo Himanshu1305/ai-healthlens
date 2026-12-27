@@ -12,7 +12,7 @@ import type { NavPanel } from "@/lib/nav-panels";
  * right. Closes on outside click and Escape, returning focus to the trigger (A3).
  * Arrow keys move between panels. The parameter column scrolls WITHIN its container
  * so a long panel (CBC has 21) never pushes the page (journey step 15). The whole
- * menu is `hidden md:block` — at 390px the accordion is used instead, never this.
+ * menu is `hidden lg:block` — at 390px the accordion is used instead, never this.
  */
 export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
   const t = useTranslations("nav");
@@ -84,7 +84,7 @@ export function ParametersMegaMenu({ panels }: { panels: NavPanel[] }) {
 
   return (
     <div
-      className="relative hidden md:block"
+      className="relative hidden lg:block"
       ref={containerRef}
       onMouseEnter={openMenu}
       onMouseLeave={scheduleClose}

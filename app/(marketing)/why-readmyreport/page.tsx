@@ -126,22 +126,48 @@ export default async function WhyReadMyReportPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <div className="mx-auto flex max-w-[1400px] flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8">
       <BreadcrumbJsonLd trail={[["Why ReadMyReport", "/why-readmyreport"]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      {/* Hero */}
-      <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
-        Your lab report deserves better than a chatbot.
-      </h1>
-      <p className="mt-4 text-lg text-muted">
-        ChatGPT and Gemini are remarkable tools. But they were not built for lab
-        reports — and the differences matter.
-      </p>
+      {/* Hero + calls to action side by side on desktop */}
+      <div className="flex flex-col gap-4">
+        <div>
+          <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
+            Your lab report deserves better than a chatbot.
+          </h1>
+          <p className="pt-2 text-lg text-muted">
+            ChatGPT and Gemini are remarkable tools. But they were not built for lab
+            reports — and the differences matter.
+          </p>
+        </div>
+        <div className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
+        <Link
+          href="/privacy-first"
+          data-testid="why-privacy-link"
+          className="inline-flex min-h-11 items-center justify-center rounded-full bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
+        >
+          See exactly how ReadMyReport protects your data →
+        </Link>
+        <Link
+          href="/security"
+          data-testid="why-security-link"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-hairline px-5 py-3 text-sm font-medium text-ink hover:border-ink/40"
+        >
+          Read our security practices →
+        </Link>
+        <Link
+          href="/upload"
+          className="inline-flex min-h-11 items-center justify-center rounded-full border border-hairline px-5 py-3 text-sm font-medium text-ink hover:border-ink/40"
+        >
+          Try it free — your first two reports are free
+        </Link>
+        </div>
+      </div>
 
       {/* Comparison — a real <table> for desktop + AI extraction; a card layout on
           mobile so nothing overflows at 390px. */}
-      <section className="mt-12" data-testid="why-comparison" aria-label="ReadMyReport compared with ChatGPT and Gemini">
+      <section className="rounded-2xl border border-hairline bg-surface px-4 py-2 sm:px-5" data-testid="why-comparison" aria-label="ReadMyReport compared with ChatGPT and Gemini">
         {/* Desktop table */}
         <div className="hidden sm:block">
           <table className="w-full border-collapse text-sm" data-testid="why-table">
@@ -196,20 +222,25 @@ export default async function WhyReadMyReportPage() {
         </div>
       </section>
 
-      {/* Why this matters — a real example */}
-      <section className="mt-14">
-        <h2 className="font-serif text-2xl font-semibold text-ink">Why this matters — a real example</h2>
-        <p className="mt-4 text-ink">
+      <div className="grid gap-4 lg:grid-cols-3">
+        {/* Why this matters — a real example */}
+        <section className="flex flex-col gap-3">
+          <h2 className="font-serif text-2xl font-semibold text-ink">Why this matters — a real example</h2>
+        <p className="text-ink">
           {"You paste your blood test into ChatGPT. It sees your name, your doctor's name, your hospital ID, and your date of birth — everything printed on the report. It estimates whether your values are high or low from its training data, which may not match your lab's specific ranges. And on the free tier, that submission may be used to improve the model."}
         </p>
-        <p className="mt-4 text-ink">
+          <p className="text-ink">
           {"ReadMyReport strips your identity before analysis. It checks your values against the ranges your lab printed — not a model's approximation. And Google's paid API terms prohibit training on your data."}
         </p>
+
+        </section>
 
         {/* Three concrete, verifiable examples (N3 — every figure/format is real).
             The HbA1c and platelet examples link to the parameter pages that explain
             them (Task 13 internal-linking invariant 5). */}
-        <div className="mt-6 space-y-3" data-testid="why-examples">
+        <section className="flex flex-col gap-3" aria-label="Three examples">
+          <h2 className="font-serif text-2xl font-semibold text-ink">Three examples</h2>
+        <div className="flex flex-col gap-3" data-testid="why-examples">
           <div className="rounded-xl border border-hairline bg-surface p-4" data-testid="example-identity">
             <p className="text-ink">
               {"You paste a 14-page report into ChatGPT. It sees your name, your doctor's name and your patient ID, and estimates your cholesterol range from training data. On ReadMyReport a PDF's name never reaches the AI (a photo is read only to copy the numbers), and your cholesterol is checked against the range your specific lab printed."}
@@ -232,31 +263,29 @@ export default async function WhyReadMyReportPage() {
             </p>
           </div>
         </div>
-      </section>
+        </section>
 
-      {/* The honest section — builds trust */}
-      <section className="mt-14 rounded-xl border border-hairline bg-surface p-6" data-testid="why-honest">
-        <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-ink">
-          <ShieldCheck className="size-5 text-brand" aria-hidden />
-          {"What we won't claim"}
-        </h2>
-        <ul className="mt-4 space-y-3">
+        <div className="flex flex-col gap-4">
+          {/* The honest section — builds trust */}
+          <section className="rounded-2xl border border-hairline bg-surface p-5" data-testid="why-honest">
+            <h2 className="flex items-center gap-2 font-serif text-2xl font-semibold text-ink">
+              <ShieldCheck className="size-5 text-brand" aria-hidden />
+              {"What we won't claim"}
+            </h2>
+        <ul className="space-y-2.5 pt-3">
           {HONEST.map((h) => (
             <li key={h} className="text-ink">{h}</li>
           ))}
         </ul>
-      </section>
+          </section>
 
-      {/* NIGHT23 Task 35 — lab-agnostic + no-test-selling positioning, mirrored
-          from the homepage so the claim is consistent wherever we compare. */}
-      <section
-        className="mt-14 rounded-xl border border-hairline bg-surface p-6"
-        data-testid="why-positioning"
-      >
-        <h2 className="font-serif text-2xl font-semibold text-ink">
-          Built around your lab, not ours
-        </h2>
-        <ul className="mt-4 space-y-3 text-ink">
+          {/* NIGHT23 Task 35 — lab-agnostic + no-test-selling positioning, mirrored
+              from the homepage so the claim is consistent wherever we compare. */}
+          <section className="rounded-2xl border border-hairline bg-surface p-5" data-testid="why-positioning">
+            <h2 className="font-serif text-2xl font-semibold text-ink">
+              Built around your lab, not ours
+            </h2>
+        <ul className="space-y-2.5 pt-3 text-ink">
           <li>
             We read any lab&apos;s report and check every value against that same
             lab&apos;s printed reference range. We are not tied to one laboratory.
@@ -266,33 +295,11 @@ export default async function WhyReadMyReportPage() {
             Nothing here is an ad for a test you should buy.
           </li>
         </ul>
-      </section>
-
-      {/* CTAs */}
-      <div className="mt-14 flex flex-col gap-3 sm:flex-row">
-        <Link
-          href="/privacy-first"
-          data-testid="why-privacy-link"
-          className="inline-flex min-h-11 items-center justify-center rounded-md bg-brand px-5 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
-        >
-          See exactly how ReadMyReport protects your data →
-        </Link>
-        <Link
-          href="/security"
-          data-testid="why-security-link"
-          className="inline-flex min-h-11 items-center justify-center rounded-md border border-hairline px-5 py-3 text-sm font-medium text-ink hover:border-ink/40"
-        >
-          Read our security practices →
-        </Link>
-        <Link
-          href="/upload"
-          className="inline-flex min-h-11 items-center justify-center rounded-md border border-hairline px-5 py-3 text-sm font-medium text-ink hover:border-ink/40"
-        >
-          Try it free — your first two reports are free
-        </Link>
+          </section>
+        </div>
       </div>
 
-      <MedicalDisclaimer className="mt-14" />
+      <MedicalDisclaimer />
     </div>
   );
 }

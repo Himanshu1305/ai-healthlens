@@ -69,7 +69,9 @@ describe("SIDEBAR_PRICING Fix 1 — sidebar restructure", () => {
 
 describe("SIDEBAR_PRICING Fix 1 — Ask Meera in the top nav", () => {
   it("Ask Meera is a secondary text link in the desktop top nav (not the primary CTA style)", () => {
-    expect(header).toMatch(/href="\/meera"\s+data-testid="nav-ask-meera"\s+className="text-muted hover:text-ink"/);
+    // From xl up (1280px); below that the header is too narrow, and the link
+    // stays in the mobile menu and the signed-in sidebar.
+    expect(header).toMatch(/href="\/meera"\s+data-testid="nav-ask-meera"\s+className="hidden text-muted hover:text-ink xl:inline"/);
     // It is NOT styled like the primary CTA (bg-brand button).
     expect(header).not.toMatch(/data-testid="nav-ask-meera"[\s\S]{0,80}bg-brand px/);
   });

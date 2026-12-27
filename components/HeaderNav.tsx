@@ -108,7 +108,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
   return (
     <>
       {/* Desktop */}
-      <nav className="hidden items-center gap-5 text-sm md:flex" aria-label="Primary">
+      <nav className="hidden items-center gap-4 whitespace-nowrap text-sm lg:flex xl:gap-5" aria-label="Primary">
         <div className="relative" ref={learnRef}>
           <button
             type="button"
@@ -144,10 +144,10 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
 
         <ParametersMegaMenu panels={navPanels} />
         {/* NIGHT5 Task 26 — the Languages hub, sitting beside Parameters. */}
-        <Link href="/languages" data-testid="nav-languages" className="text-muted hover:text-ink">
+        <Link href="/languages" data-testid="nav-languages" className="hidden text-muted hover:text-ink xl:inline">
           {t("languages")}
         </Link>
-        <Link href="/why-readmyreport" data-testid="nav-why" className="text-muted hover:text-ink">
+        <Link href="/why-readmyreport" data-testid="nav-why" className="hidden text-muted hover:text-ink xl:inline">
           {t("whyUs")}
         </Link>
         <Link href="/parents-health" data-testid="nav-families" className="text-muted hover:text-ink">
@@ -219,7 +219,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
         <Link
           href="/meera"
           data-testid="nav-ask-meera"
-          className="text-muted hover:text-ink"
+          className="hidden text-muted hover:text-ink xl:inline"
         >
           {t("askMeera")}
         </Link>
@@ -232,7 +232,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
       </nav>
 
       {/* Mobile trigger */}
-      <div className="flex items-center gap-2 md:hidden">
+      <div className="flex items-center gap-2 lg:hidden">
         <SiteSearch />
         {/* NAV_UX Fix 1 — one hamburger per auth state (never two): signed-in users
             open the sidebar slide-over drawer; everyone else opens the legacy
@@ -243,7 +243,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
             data-testid="sidebar-hamburger"
             aria-label={t("openMenu")}
             onClick={openDrawer}
-            className="inline-flex size-11 items-center justify-center rounded-md border border-hairline text-ink"
+            className="inline-flex size-11 md:hidden items-center justify-center rounded-md border border-hairline text-ink"
           >
             <Menu className="size-5" aria-hidden />
           </button>
@@ -265,7 +265,7 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
       {mobileOpen && (
         <div
           data-testid="mobile-menu"
-          className="fixed inset-0 z-50 flex flex-col bg-paper md:hidden"
+          className="fixed inset-0 z-50 flex flex-col bg-paper lg:hidden"
         >
           <div className="flex items-center justify-between border-b border-hairline px-4 py-4">
             <span className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
