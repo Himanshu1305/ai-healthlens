@@ -11,7 +11,7 @@ import { RetestReminder } from "@/components/RetestReminder";
  *   3. one chip per body system: good / needs attention / see a doctor soon
  *   4. food tips for LOW results that have a cited food hub
  *   5. a typical recheck date you can drop into your calendar
- *   6. an action row (GlanceActions): share a summary image
+ *   6. an action row (GlanceActions): listen, share a summary image
  * Every line comes from the lab's flags. No diagnosis, no prescription.
  */
 export interface GlanceLabels {
