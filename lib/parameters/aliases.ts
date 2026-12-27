@@ -185,7 +185,7 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["DHEA-S", "DHEA-S"], ["DHEAS", "DHEA-S"], ["Dehydroepiandrosterone Sulphate", "DHEA-S"], ["Dehydroepiandrosterone Sulfate", "DHEA-S"],
   ["Estradiol", "Estradiol (E2)"], ["E2", "Estradiol (E2)"],
   ["PTH", "Parathyroid Hormone (PTH)"], ["Intact PTH", "Parathyroid Hormone (PTH)"], ["Parathyroid Hormone", "Parathyroid Hormone (PTH)"],
-  ["Vitamin D", "Vitamin D (25-OH)"], ["25-OH Vitamin D", "Vitamin D (25-OH)"], ["25 Hydroxy Vitamin D", "Vitamin D (25-OH)"], ["Vitamin D Total", "Vitamin D (25-OH)"], ["Vitamin D3", "Vitamin D (25-OH)"],
+  ["Vitamin D", "Vitamin D (25-OH)"], ["25-OH Vitamin D", "Vitamin D (25-OH)"], ["25 Hydroxy Vitamin D", "Vitamin D (25-OH)"], ["Vitamin D Total", "Vitamin D (25-OH)"],
   ["Vitamin B12", "Vitamin B12"], ["Cyanocobalamin", "Vitamin B12"], ["B12", "Vitamin B12"],
   ["CK-MB", "CK-MB"], ["CKMB", "CK-MB"], ["Creatine Kinase-MB", "CK-MB"], ["Creatine Kinase MB", "CK-MB"],
   ["CPK", "CPK (CK Total)"], ["CK", "CPK (CK Total)"], ["Creatine Kinase", "CPK (CK Total)"], ["Creatine Phosphokinase", "CPK (CK Total)"],

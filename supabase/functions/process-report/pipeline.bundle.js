@@ -1822,7 +1822,6 @@ var RAW_ALIASES = [
   ["25-OH Vitamin D", "Vitamin D (25-OH)"],
   ["25 Hydroxy Vitamin D", "Vitamin D (25-OH)"],
   ["Vitamin D Total", "Vitamin D (25-OH)"],
-  ["Vitamin D3", "Vitamin D (25-OH)"],
   ["Vitamin B12", "Vitamin B12"],
   ["Cyanocobalamin", "Vitamin B12"],
   ["B12", "Vitamin B12"],
