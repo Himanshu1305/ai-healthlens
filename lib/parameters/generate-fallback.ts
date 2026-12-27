@@ -53,9 +53,9 @@ export function firstSentence(text: string): string {
   return (m ? m[0] : t).trim();
 }
 
-// gemini-flash-latest regularly takes 3–6s; at 3s almost every call timed out and
+// gemini-flash-latest takes ~9–11s in production (Dec 2026); at 3s and then 10s almost every call timed out and
 // the card fell to Tier 3 ("we don't recognise this test"). Answers are cached.
-const TIMEOUT_MS = 10000;
+const TIMEOUT_MS = 25000; // measured: the live call takes ~9–11s; the card updates when it lands
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | null> {
   return new Promise((resolve) => {

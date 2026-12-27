@@ -89,6 +89,21 @@ export function nameCandidates(raw: string): NameCandidates {
   // Absolute-count shorthand: "ABS. NEUTROPHIL COUNT", "NEU Absolute".
   push(primary, cleaned.replace(/^abs\b\.?\s*/i, "Absolute "));
 
+  // US/UK/Canadian labs invert names with a comma: "Bilirubin, Total",
+  // "Carbon Dioxide, Total", "Calcium, Adjusted", "Protein, Total, Serum",
+  // "Vitamin D, 25-Hydroxy, Total, Immunoassay". Try "<tail> <head>" too, after
+  // dropping method/specimen words that only describe how it was measured.
+  if (/,/.test(cleaned)) {
+    const NOISE = /^(serum|plasma|blood|whole blood|urine|random|quantitative|qualitative|calculated|calc|immunoassay|ia|ms|lc\/ms\/ms|lc ms ms|ultrasensitive|high sensitivity|nih|eia|elisa)$/i;
+    const segs = cleaned.split(",").map((x) => x.trim()).filter((x) => x && !NOISE.test(x));
+    if (segs.length >= 2) {
+      push(primary, `${segs.slice(1).join(" ")} ${segs[0]}`);
+      push(primary, segs.join(" "));
+    } else if (segs.length === 1) {
+      push(primary, segs[0]);
+    }
+  }
+
   // Parentheticals: qualifiers move to the front, everything else is a part.
   const parens = [...cleaned.matchAll(/\(([^()]*)\)/g)].map((m) => m[1].trim()).filter(Boolean);
   const outside = cleaned.replace(/\([^()]*\)/g, " ").replace(/\s+/g, " ").trim().replace(/[,;]\s*$/, "");
