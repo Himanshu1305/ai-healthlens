@@ -1,189 +1,283 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
-import { Check, ShieldCheck, FileText, UserX, ListChecks } from "lucide-react";
+import { Pause, Play } from "lucide-react";
+import { ORBIT_TOPICS, HERO_I18N, type MarkerFlag } from "@/content/home/orbit";
+import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { TopicArt } from "@/components/home/TopicArt";
+import { TestSearch, type SearchItem } from "@/components/home/TestSearch";
+import { SampleReport, FLAG_TEXT } from "@/components/home/SampleReport";
 
 /**
- * HomeHero — the redesigned homepage hero (client island for the on-load
- * animations; all vanilla, no animation library):
- *   • the left column fades up element-by-element with a 0.1s stagger on mount;
- *   • the green rule bar under the H1 grows from width 0 → 40px over 0.8s on load;
- *   • the data-flow steps slide in from the left (−12px → 0) with a 0.1s stagger
- *     when the diagram enters the viewport (IntersectionObserver, threshold 0.1).
- * All copy is server-rendered too (the island's first render is SSR), so the hero
- * text is in the static HTML for SEO. Spacing uses space-y (D4: no mt-* here).
+ * HomeHero — the "health in orbit" homepage hero (client island).
+ *
+ * Seven health topics (tabs). Each shows an animated illustration in the centre
+ * with its lab markers orbiting it; tapping a marker shows what it measures and a
+ * question to bring to a doctor, with a link to the full guide. Every value is a
+ * labelled SAMPLE. The H1 is the brand tagline ("Understand the report. Not just
+ * the numbers.") and follows the header language selector (rmr_lang_pref). The
+ * topics advance on their own until the visitor interacts or presses Pause, and
+ * never under prefers-reduced-motion (WCAG 2.2.2). First render is SSR, so all
+ * copy is in the static HTML.
  */
-const META = ["PDFs and photos", "No sign-up needed", "Any lab worldwide", "Free to start"];
+const RING = 222;
+const CENTRE = 280;
 
-const FLOW = [
-  {
-    title: "Your report arrives",
-    chip: "Encrypted",
-    body: "PDF or photo. TATA 1mg, Apollo, NHS, Kaiser — or any lab worldwide.",
-    icon: FileText,
-  },
-  {
-    title: "Your identity is removed",
-    chip: "Name · DOB · Doctor stripped",
-    body: "Your name never reaches the AI (for photo uploads, the full image including any printed text goes to the AI for analysis). Original deleted within seconds of being read.",
-    icon: UserX,
-  },
-  {
-    title: "Every parameter explained",
-    chip: null,
-    body: "Plain language. Your lab's own reference ranges. Context, not diagnosis.",
-    icon: ListChecks,
-  },
-];
+const LINE_COLOR: Record<MarkerFlag, string> = {
+  Low: "var(--status-warn)",
+  High: "var(--status-warn)",
+  Borderline: "var(--status-warn)",
+  Normal: "var(--status-good)",
+};
 
-const RESULT_TAGS = [
-  "What each value means",
-  "What's worth discussing",
-  "Questions for your doctor",
-  "Trends over time",
-  "Doctor-ready PDF",
-  "In your language",
-];
+export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; counts: Record<string, number> }) {
+  const { lang } = useLanguagePreference();
+  const t = HERO_I18N[lang] ?? HERO_I18N.en;
+  const rtl = lang === "ar";
 
-export function HomeHero() {
-  const [mounted, setMounted] = useState(false);
-  const flowRef = useRef<HTMLOListElement | null>(null);
-  const [flowShown, setFlowShown] = useState(false);
-
-  useEffect(() => setMounted(true), []);
+  const [ti, setTi] = useState(0);
+  const [mi, setMi] = useState(0);
+  const [si, setSi] = useState(false);
+  const [touched, setTouched] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const [sample, setSample] = useState(false);
 
   useEffect(() => {
-    const el = flowRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setFlowShown(true);
-      return;
-    }
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setFlowShown(true);
-          io.disconnect();
-        }
-      },
-      { threshold: 0.1 },
-    );
-    io.observe(el);
-    return () => io.disconnect();
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setPaused(true);
   }, []);
 
-  // On-load stagger: fade up, delayed by index.
-  const up = (i: number) =>
-    ({
-      className: `transition-all duration-500 ease-out motion-reduce:transition-none ${
-        mounted ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-      }`,
-      style: { transitionDelay: `${i * 100}ms` },
-    }) as const;
+  useEffect(() => {
+    if (paused || touched || sample) return;
+    const id = window.setInterval(() => {
+      setTi((x) => (x + 1) % ORBIT_TOPICS.length);
+      setMi(0);
+    }, 6000);
+    return () => window.clearInterval(id);
+  }, [paused, touched, sample]);
+
+  const closeSample = useCallback(() => setSample(false), []);
+
+  const topic = ORBIT_TOPICS[ti];
+  const markers = topic.markers;
+  const m = markers[Math.min(mi, markers.length - 1)];
+  const flagged = markers.filter((x) => x.flag !== "Normal").length;
+  const pos = markers.map((_, i) => {
+    const a = -Math.PI / 2 + (i * 2 * Math.PI) / markers.length;
+    return [Math.round(CENTRE + RING * Math.cos(a)), Math.round(CENTRE + RING * Math.sin(a))];
+  });
+  const [mv, mu] = si ? m.si : m.us;
 
   return (
-    <section className="w-full border-b border-hairline bg-surface">
-    <div className="grid gap-12 px-6 pb-8 pt-14 sm:pb-10 sm:pt-10 lg:grid-cols-2 lg:items-center">
-      {/* Left — copy */}
-      <div className="space-y-6">
-        <p {...up(0)} className={`${up(0).className} flex flex-wrap items-center gap-2`}>
-          <span className="text-sm font-medium uppercase tracking-wide text-brand">Lab report analysis</span>
-          <span className="rounded-md bg-brand/10 px-2.5 py-1 text-xs font-medium text-brand">
-            10 languages · Any lab, anywhere
-          </span>
-        </p>
-
-        <div className="space-y-4">
-          <h1 {...up(1)} className={`${up(1).className} font-serif text-4xl font-bold leading-[1.1] tracking-tight text-ink sm:text-5xl`}>
-            Understand the report.
-            <br />
-            <span className="text-brand">Not just the numbers.</span>
-          </h1>
-
-          {/* Green rule bar — grows 0 → 40px over 0.8s on load. */}
-          <div
-            data-testid="hero-rule"
-            style={{ transitionDuration: "800ms" }}
-            className={`h-1 rounded-full bg-brand transition-[width] ease-out motion-reduce:transition-none ${
-              mounted ? "w-10" : "w-0"
-            }`}
-          />
-        </div>
-
-        <p {...up(2)} className={`${up(2).className} max-w-xl text-lg text-muted`}>
-          Your lab prints numbers. We explain what they measure, how they connect, and{" "}
-          <strong className="font-semibold text-ink">what&rsquo;s worth a conversation with your doctor</strong> — in
-          your language, from any lab, anywhere.
-        </p>
-
-        <div {...up(4)} className={`${up(4).className} flex flex-col gap-3 sm:flex-row sm:items-center`}>
-          <Link
-            href="/upload"
-            data-testid="hero-cta"
-            className="inline-flex items-center justify-center rounded-md bg-brand px-6 py-3 text-base font-medium text-brand-foreground hover:opacity-95"
+    <section className="w-full border-b border-hairline bg-paper" data-testid="home-hero">
+      <div className="mx-auto max-w-[1560px] px-5 pb-5 pt-3">
+        <div className="flex flex-wrap items-center justify-center gap-2">
+          <div role="tablist" aria-label="Health topics" className="-mx-5 flex max-w-[100vw] gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
+            {ORBIT_TOPICS.map((tp, i) => {
+              const on = i === ti;
+              return (
+                <button
+                  key={tp.key}
+                  type="button"
+                  role="tab"
+                  aria-selected={on}
+                  aria-controls="home-orbit-panel"
+                  onClick={() => {
+                    setTi(i);
+                    setMi(0);
+                    setTouched(true);
+                  }}
+                  className={`flex min-h-[42px] shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[15px] font-bold transition ${
+                    on ? "text-white shadow-md" : "border-hairline bg-surface text-ink hover:border-brand"
+                  }`}
+                  style={on ? { background: tp.color, borderColor: tp.color } : undefined}
+                >
+                  <span className="size-2.5 rounded-full" style={{ background: on ? "white" : tp.color }} aria-hidden />
+                  {tp.label}
+                  <span className={`rounded-full px-1.5 text-xs ${on ? "bg-white/25" : "bg-paper text-muted"}`}>
+                    {counts[tp.system] ?? ""}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setPaused((p) => !p);
+              setTouched(false);
+            }}
+            className="flex min-h-[42px] items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-muted hover:text-ink"
+            aria-pressed={paused || touched}
           >
-            Analyse a report — free →
-          </Link>
-          <Link href="#how-it-works" className="inline-flex items-center text-base font-medium text-brand hover:underline">
-            See how it works
-          </Link>
+            {paused || touched ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
+            {paused || touched ? "Play tour" : "Pause tour"}
+          </button>
         </div>
 
-        <ul {...up(5)} className={`${up(5).className} flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted`}>
-          {META.map((m) => (
-            <li key={m} className="inline-flex items-center gap-1.5">
-              <Check className="size-4 shrink-0 text-brand" aria-hidden />
-              {m}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Right — data flow diagram */}
-      <div className="space-y-4 lg:pl-4">
-        <p className="text-sm font-medium uppercase tracking-wide text-muted" id="how-it-works">
-          What happens when you upload
-        </p>
-        <ol ref={flowRef} className="space-y-3">
-          {FLOW.map((step, i) => {
-            const Icon = step.icon;
-            return (
-              <li
-                key={step.title}
-                data-testid="flow-step"
-                style={{ transitionDelay: `${i * 100}ms` }}
-                className={`flex gap-3 rounded-xl border border-hairline bg-surface p-4 transition-all duration-500 ease-out motion-reduce:transition-none ${
-                  flowShown ? "translate-x-0 opacity-100" : "-translate-x-3 opacity-0"
-                }`}
+        <div className="grid items-center gap-6 pt-3 lg:grid-cols-[minmax(0,1fr)_470px_minmax(0,1fr)]">
+          <div className="flex flex-col gap-3">
+            <h1 className="font-serif text-[clamp(26px,2.6vw,36px)] font-bold leading-tight text-brand" lang={lang} dir={rtl ? "rtl" : "ltr"}>
+              {t.tagline[0]} <span className="text-ink">{t.tagline[1]}</span>
+            </h1>
+            <p className="font-serif text-[clamp(22px,2.2vw,30px)] font-bold leading-tight text-ink">
+              What your report says about your <em style={{ color: topic.color }}>{topic.word}</em>
+            </p>
+            <p className="text-[17px] leading-normal text-muted">{topic.intro}</p>
+            <TestSearch items={searchItems} />
+            <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface px-3.5 py-2.5">
+              <span className="grid size-10 shrink-0 place-items-center rounded-xl text-xl font-extrabold text-white" style={{ background: topic.color }}>
+                {flagged}
+              </span>
+              <span className="text-[15px] text-muted">
+                of <strong className="text-ink">{markers.length} markers</strong> sit outside the sample lab’s range.{" "}
+                <Link href={`/systems/${topic.system}`} className="font-semibold text-brand hover:underline">
+                  All {counts[topic.system] ?? ""} {topic.label.toLowerCase()} guides →
+                </Link>
+              </span>
+            </div>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Link
+                href="/upload"
+                data-testid="hero-cta"
+                lang={lang}
+                dir={rtl ? "rtl" : "ltr"}
+                className="rounded-full bg-brand px-5 py-3.5 text-[17px] font-bold text-brand-foreground shadow-lg shadow-brand/30 hover:opacity-95"
               >
-                <span className="flex size-9 shrink-0 items-center justify-center rounded-md bg-brand/10 text-brand">
-                  <Icon className="size-5" aria-hidden />
-                </span>
-                <div className="space-y-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="font-semibold text-ink">{step.title}</span>
-                    {step.chip && (
-                      <span className="inline-flex items-center gap-1 rounded-md bg-brand/10 px-2 py-0.5 text-xs font-medium text-brand">
-                        <ShieldCheck className="size-3" aria-hidden />
-                        {step.chip}
-                      </span>
-                    )}
-                  </div>
-                  <p className="text-sm text-muted">{step.body}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-        <ul className="flex flex-wrap gap-2" data-testid="result-tags">
-          {RESULT_TAGS.map((tag) => (
-            <li key={tag} className="rounded-md border border-hairline bg-paper px-2.5 py-1 text-xs text-ink">
-              {tag}
-            </li>
-          ))}
-        </ul>
+                {t.cta}
+              </Link>
+              <button
+                type="button"
+                onClick={() => {
+                  setSample(true);
+                  setTouched(true);
+                }}
+                className="min-h-[48px] rounded-full border-[1.5px] border-ink bg-surface px-5 text-base font-bold text-ink hover:border-brand hover:text-brand"
+              >
+                Try a sample report →
+              </button>
+            </div>
+            <p className="text-[13px] text-muted">
+              Sample values · educational only, not a diagnosis
+              {t.guides && (
+                <>
+                  {" · "}
+                  <Link href={`/${lang}/parameters`} lang={lang} className="font-semibold text-brand hover:underline">
+                    {t.guides} →
+                  </Link>
+                </>
+              )}
+            </p>
+          </div>
+
+          <div className="flex justify-center" id="home-orbit-panel" role="tabpanel" aria-label={`${topic.label} markers`}>
+            <div className="home-orbit relative size-[560px]">
+              <div className="home-spin-slow absolute left-10 top-10 size-[480px] rounded-full border border-dashed border-hairline" aria-hidden />
+              <div
+                className="home-glow absolute left-[150px] top-[150px] size-[260px] rounded-full"
+                style={{ background: `radial-gradient(circle, ${topic.color}33, transparent 70%)` }}
+                aria-hidden
+              />
+              <svg width="560" height="560" className="absolute inset-0" aria-hidden>
+                {markers.map((x, i) => (
+                  <line
+                    key={`${topic.key}-${x.slug}-l`}
+                    x1={CENTRE}
+                    y1={CENTRE}
+                    x2={pos[i][0]}
+                    y2={pos[i][1]}
+                    stroke={LINE_COLOR[x.flag]}
+                    strokeOpacity={x.flag === "Normal" ? 0.45 : 0.85}
+                    strokeWidth={i === mi ? 3 : 2}
+                    strokeDasharray="4 8"
+                    strokeLinecap="round"
+                    className="home-dash"
+                  />
+                ))}
+              </svg>
+              <div className="absolute left-[180px] top-[170px] grid h-[220px] w-[200px] place-items-center">
+                <TopicArt topic={topic} />
+              </div>
+              {markers.map((x, i) => {
+                const on = i === mi;
+                const [v, u] = si ? x.si : x.us;
+                return (
+                  <button
+                    key={`${topic.key}-${x.slug}`}
+                    type="button"
+                    aria-pressed={on}
+                    onClick={() => {
+                      setMi(i);
+                      setTouched(true);
+                    }}
+                    className={`home-pop absolute flex min-w-[112px] max-w-[132px] flex-col items-center gap-0.5 rounded-2xl px-2.5 py-2 text-center shadow-lg transition hover:scale-110 ${
+                      on ? "border-2 bg-ink text-white" : "border border-hairline bg-surface text-ink"
+                    }`}
+                    style={{
+                      left: pos[i][0],
+                      top: pos[i][1],
+                      transform: "translate(-50%, -50%)",
+                      animationDelay: `${i * 0.07}s`,
+                      borderColor: on ? topic.color : undefined,
+                    }}
+                  >
+                    <span className="text-xs font-bold opacity-80">{x.name}</span>
+                    <strong className="text-[17px] tabular-nums">
+                      {v} <span className="text-[11px] font-medium opacity-75">{u}</span>
+                    </strong>
+                    <span className={`rounded-full px-2 text-[11px] font-bold ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{x.flag}</span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div aria-live="polite" key={`${topic.key}-${mi}`} className="home-in flex flex-col gap-2.5 rounded-3xl border border-hairline bg-surface p-[18px] shadow-xl shadow-ink/5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-xs font-bold uppercase tracking-widest text-brand">{topic.eyebrow}</span>
+              <span className="rounded-md bg-paper px-2 py-0.5 text-xs text-muted">Sample</span>
+            </div>
+            <h2 className="font-serif text-[26px] font-bold leading-tight text-ink">{m.name}</h2>
+            <p className="flex items-baseline gap-2.5">
+              <span className="text-[34px] font-bold tabular-nums text-ink">{mv}</span>
+              <span className="text-muted">{mu}</span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${FLAG_TEXT[m.flag]}`}>{m.flag}</span>
+            </p>
+            <div>
+              <p className="text-[13px] font-bold uppercase text-muted">Why it matters here</p>
+              <p className="pt-1 text-base leading-normal text-ink">{m.why}</p>
+            </div>
+            <div className="rounded-2xl bg-brand-wash px-3.5 py-3">
+              <p className="text-[13px] font-bold uppercase text-brand">Ask your doctor</p>
+              <p className="pt-1 text-[15px] leading-snug text-ink">“{m.ask}”</p>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <Link href={`/parameters/${m.slug}`} className="font-bold text-brand hover:underline">
+                Read the {m.name} guide →
+              </Link>
+              <div role="group" aria-label="Units" className="flex rounded-full bg-paper p-[3px]">
+                {(
+                  [
+                    ["US units", false],
+                    ["SI units", true],
+                  ] as const
+                ).map(([label, v]) => (
+                  <button
+                    key={label}
+                    type="button"
+                    aria-pressed={si === v}
+                    onClick={() => setSi(v)}
+                    className={`min-h-[30px] rounded-full px-2.5 text-[13px] ${si === v ? "bg-brand font-bold text-white" : "text-ink"}`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-    </div>
+      <SampleReport open={sample} onClose={closeSample} cta={t.cta} />
     </section>
   );
 }

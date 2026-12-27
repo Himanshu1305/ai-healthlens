@@ -30,8 +30,11 @@ describe("Phase 6 — report-analyzer intent (positive)", () => {
     const src = read("app/(marketing)/page.tsx");
     expect(hero).toContain('data-testid="hero-cta"');
     expect(hero).toMatch(/href="\/upload"/);
-    expect(src).toContain('data-testid="bottom-cta-button"');
-    expect(src).toMatch(/href="\/upload"/);
+    // Dec 2026 orbit homepage — the bottom CTA lives in the pricing strip.
+    const strip = read("components/home/PricingStrip.tsx");
+    expect(src).toContain("<PricingStrip");
+    expect(strip).toContain('data-testid="bottom-cta-button"');
+    expect(strip).toMatch(/href="\/upload"/);
     // the en.landing analyze copy stays natural (no banned marketing — checked below).
     expect(locale.landing.analyzeTitle.toLowerCase()).toContain("analyse your lab report");
   });

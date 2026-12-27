@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Lock, Ban, Scale, Check, X } from "lucide-react";
+import { Lock, Ban, Scale } from "lucide-react";
 import { brand } from "@/lib/brand";
 import { jsonLdString } from "@/lib/seo/jsonld";
-import { PricingPlans } from "@/components/PricingPlans";
 import { HomeHero } from "@/components/home/HomeHero";
+import { BloodAgeMini } from "@/components/home/BloodAgeMini";
+import { PricingStrip } from "@/components/home/PricingStrip";
 import { ExploreLinks } from "@/components/home/ExploreLinks";
-import { StatsBar } from "@/components/home/StatsBar";
-import { SituationTiles } from "@/components/home/SituationTiles";
-import { Reveal } from "@/components/home/Reveal";
-import { GuidesAndToolsLinks } from "@/components/GuidesAndToolsLinks";
+import { PARAMETER_PAGES } from "@/content/parameters/data";
+import { BODY_SYSTEMS, type SystemSlug } from "@/content/systems/taxonomy";
+import { parametersForSystem } from "@/content/systems/data";
+import { ORBIT_TOPICS } from "@/content/home/orbit";
+import { CALCULATORS } from "@/lib/calculators/registry";
 
 /**
- * app/(marketing)/page.tsx — the redesigned homepage (HOMEPAGE_REDESIGN). Server
- * component at the top level (SEO metadata + MedicalOrganization JSON-LD) with
- * client islands for the animated sections (HomeHero, StatsBar, SituationTiles,
- * and Reveal wrappers — all vanilla IntersectionObserver, no animation library).
- * Pricing reuses <PricingPlans /> so the existing currencyForCountry() logic shows
- * INR for India / USD elsewhere, with the real plans and prices (no hardcoding).
+ * app/(marketing)/page.tsx — the "health in orbit" homepage (Dec 2026).
+ *
+ * Server component (SEO metadata + MedicalOrganization JSON-LD) with client
+ * islands only where needed: the hero (topics, markers, search, sample report),
+ * the blood-age try-it and the pricing strip. Dense by design — every major
+ * offering is visible as a box, a ticker or a link within ~1.5 screens:
+ *   ticker → hero → numbers + privacy → more you can do → calculators →
+ *   common questions → pricing → test library (all 180 guides).
+ * Every value shown is a labelled sample. Copy stays educational (T2): no
+ * diagnosis, no risk scores, no reviews or user counts we cannot back up.
  */
 export const metadata: Metadata = {
   alternates: { canonical: "https://readmyreport.com/" },
@@ -30,9 +36,7 @@ export const metadata: Metadata = {
   },
 };
 
-// Session 2 Task 4 — MedicalOrganization schema (a YMYL authority signal). Kept
-// from the previous homepage; invisible structured data, unrelated to the visible
-// redesign.
+// Session 2 Task 4 — MedicalOrganization schema (a YMYL authority signal).
 function medicalOrganizationJsonLd(): string {
   const base = brand.deployedUrl;
   return jsonLdString({
@@ -46,259 +50,212 @@ function medicalOrganizationJsonLd(): string {
   });
 }
 
+/** Thin ticker under the header — real guide pages only. */
+const TICKER_SLUGS = [
+  "hemoglobin", "hba1c", "tsh", "ldl-cholesterol", "vitamin-d-25-oh", "vitamin-b12", "ferritin", "egfr", "crp",
+  "esr", "uric-acid", "free-t4-ft4", "creatinine", "platelet-count", "homa-ir", "psa", "calcium", "serum-iron",
+  "alt-sgpt", "ast-sgot", "hdl-cholesterol", "triglycerides", "albumin", "total-bilirubin", "rdw", "mcv",
+  "sodium", "potassium", "fasting-glucose", "ggt",
+];
+
+const STATS = [
+  { n: "180+", l: "Parameters explained" },
+  { n: "10", l: "Languages, written natively" },
+  { n: "80+", l: "Cross-parameter patterns" },
+  { n: "Any", l: "Lab, worldwide" },
+];
+
 const TRUST = [
-  {
-    icon: Lock,
-    title: "File deleted within seconds of being read",
-    body: "Only extracted values are stored — never your original report.",
-  },
-  {
-    icon: Ban,
-    title: "Never used to train AI",
-    body: "We use Google's paid API, which contractually prohibits Google from training on your data. Not sold to insurers or advertisers.",
-  },
-  {
-    icon: Scale,
-    title: "Built around DPDP & GDPR rights",
-    body: "Designed to align with India's Digital Personal Data Protection Act 2023. For EU users, we support GDPR data rights on request — contact hello@readmyreport.com. Delete everything, anytime.",
-  },
+  { icon: Lock, title: "File deleted within seconds", body: "Only the extracted values are kept" },
+  { icon: Ban, title: "Never used to train AI", body: "Not sold to insurers or advertisers" },
+  { icon: Scale, title: "Built around DPDP & GDPR rights", body: "Delete everything, anytime" },
 ];
 
-const TESTIMONIALS = [
-  {
-    quote:
-      "Finally understood my HbA1c before my appointment. My doctor was impressed I came prepared with the right questions.",
-    initials: "PR",
-    name: "Priya R.",
-    role: "Mumbai · Managing diabetes",
-  },
-  {
-    quote:
-      "Used it for my father's reports in Hindi. He could read and understand his own results for the first time. Emotional moment.",
-    initials: "AK",
-    name: "Arjun K.",
-    role: "Delhi · Helping a parent",
-  },
-  {
-    quote:
-      "As someone living abroad with an Indian doctor, this bridged the gap perfectly. My lab report finally made sense.",
-    initials: "SM",
-    name: "Sunita M.",
-    role: "London · NRI patient",
-  },
+const MORE = [
+  { k: "PDF", t: "Read my report", b: "Every value against your own lab’s range", href: "/upload", tag: "" },
+  { k: "Age", t: "Biological age", b: "Blood age from 9 routine values", href: "/calculators/biological-age", tag: "New" },
+  { k: "Δ", t: "Compare reports", b: "See what changed since last time", href: "/dashboard/compare", tag: "" },
+  { k: "Fam", t: "Family", b: "Your parents’ reports, from any country", href: "/parents-health", tag: "Pro" },
+  { k: "?", t: "Doctor questions", b: "Save them, tick them off at the visit", href: "/dashboard/questions", tag: "New" },
+  { k: "M", t: "Ask Meera", b: "Follow-up questions, in your language", href: "/meera", tag: "Pro" },
+  { k: "Fe", t: "Foods by nutrient", b: "Iron, B12, vitamin D, calcium", href: "/foods", tag: "" },
+  { k: "A–Z", t: "180+ test guides", b: "CBC to vitamin D, in 10 languages", href: "/parameters", tag: "" },
 ];
 
-// English first (active), then the 9 translated languages → each language's
-// parameter index. Native names only (no flags).
-const LANGUAGES: { label: string; href: string; active?: boolean }[] = [
-  { label: "English", href: "/parameters", active: true },
-  { label: "हिंदी", href: "/hi/parameters" },
-  { label: "తెలుగు", href: "/te/parameters" },
-  { label: "ಕನ್ನಡ", href: "/kn/parameters" },
-  { label: "മലയാളം", href: "/ml/parameters" },
-  { label: "தமிழ்", href: "/ta/parameters" },
-  { label: "বাংলা", href: "/bn/parameters" },
-  { label: "العربية", href: "/ar/parameters" },
-  { label: "Español", href: "/es/parameters" },
-  { label: "Português", href: "/pt/parameters" },
-];
+/** Calculators, most-searched first (BMI, A1C, eGFR … ). */
+const CALC_ORDER = ["bmi", "a1c", "egfr", "cholesterol-ratio", "biological-age", "homa-ir", "corrected-calcium", "anion-gap"];
+const CALC_BADGE: Record<string, [string, string]> = {
+  bmi: ["BMI", "With Asian cut-offs"],
+  a1c: ["A1C", "A1C ↔ average sugar"],
+  egfr: ["eGFR", "From creatinine, age, sex"],
+  "cholesterol-ratio": ["TC/HDL", "Total ÷ HDL"],
+  "biological-age": ["41.8", "PhenoAge, 9 values"],
+  "homa-ir": ["IR", "Insulin resistance"],
+  "corrected-calcium": ["Ca", "Adjusted for albumin"],
+  "anion-gap": ["AG", "From electrolytes"],
+};
 
-const COMPARE_US = [
-  "Works with any lab worldwide — not just a handful",
-  "10 languages, written by native speakers",
-  "180+ parameters with full plain-language explanations",
-  "80+ cross-parameter patterns — sees the full picture",
-  "Doctor-ready PDF with appointment guide built in",
-  "Tracks trends across multiple reports over time",
-  "No ads in the app. No test-selling. Zero conflict of interest.",
-];
-
-const COMPARE_THEM = [
-  "Global reference ranges — not calibrated for your lab",
-  "No guarantee it read your PDF correctly",
-  "Your data may train the AI model",
-  "No cross-parameter context or patterns",
-  "No appointment preparation or doctor questions",
-  "No trend tracking across reports",
-  "No deletion, no compliance, no control",
+const QUESTIONS = [
+  { tag: "CBC", q: "Is haemoglobin of 11 low for a woman?", b: "What the range means, what labs check next", href: "/parameters/hemoglobin" },
+  { tag: "Thyroid", q: "My TSH is 5.2 — what does that mean?", b: "How TSH, T3 and T4 read together", href: "/parameters/tsh" },
+  { tag: "Diabetes", q: "HbA1c 6.1: should I worry?", b: "What the bands mean and what to ask", href: "/parameters/hba1c" },
+  { tag: "Vitamins", q: "Why is my B12 low if I eat well?", b: "Common reasons, explained simply", href: "/parameters/vitamin-b12" },
+  { tag: "Kidney", q: "What does eGFR tell me?", b: "Calculate it free from creatinine", href: "/parameters/egfr" },
+  { tag: "Lipids", q: "Is my LDL good or bad?", b: "Your number against your lab’s range", href: "/parameters/ldl-cholesterol" },
 ];
 
 export default function LandingPage() {
+  const bySlug = new Map(PARAMETER_PAGES.map((p) => [p.slug, p]));
+  const ticker = TICKER_SLUGS.map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+  const searchItems = PARAMETER_PAGES.map((p) => ({
+    n: p.canonical,
+    slug: p.slug,
+    g: BODY_SYSTEMS[p.primarySystem as SystemSlug]?.name ?? "",
+  }));
+  const counts = Object.fromEntries(
+    ORBIT_TOPICS.map((t) => [t.system, parametersForSystem(t.system as SystemSlug).length]),
+  );
+  const calcs = CALC_ORDER.map((s) => CALCULATORS.find((c) => c.slug === s)).filter(
+    (c): c is NonNullable<typeof c> => Boolean(c),
+  );
+
   return (
-    <div>
+    <div className="bg-paper">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: medicalOrganizationJsonLd() }} />
 
-      {/* 1 — Hero + data flow */}
-      <HomeHero />
-
-      {/* 2 — Trust strip */}
-      <section className="w-full bg-paper border-b border-hairline" data-testid="privacy-trust-strip">
-      <div className="px-6 py-12 sm:py-8">
-        <div className="grid gap-4 sm:grid-cols-3">
-          {TRUST.map(({ icon: Icon, title, body }, i) => (
-            <Reveal key={title} delayMs={i * 100} testId="trust-item" className="rounded-xl border border-hairline bg-surface p-5">
-              <Icon className="size-6 text-brand" aria-hidden />
-              <h3 className="mt-3 font-semibold text-ink">{title}</h3>
-              <p className="mt-1 text-sm text-muted">{body}</p>
-            </Reveal>
+      {/* Ticker — real guide links, paused on hover, static under reduced motion */}
+      <div className="overflow-hidden border-b border-ink/20 bg-brand" data-testid="home-ticker">
+        <div className="home-ticker flex w-max gap-6 py-1.5 text-[13px] font-semibold text-brand-wash">
+          {[0, 1].map((copy) => (
+            <div key={copy} className="flex gap-6" aria-hidden={copy === 1 ? true : undefined}>
+              {ticker.map((p) => (
+                <Link key={`${copy}-${p.slug}`} href={`/parameters/${p.slug}`} tabIndex={copy === 1 ? -1 : undefined} className="whitespace-nowrap hover:underline">
+                  {p.canonical} <span className="opacity-60">·</span>
+                </Link>
+              ))}
+            </div>
           ))}
         </div>
-        <p className="mt-4 text-sm" data-testid="privacy-first-link">
-          <Link href="/privacy-first" className="text-brand hover:underline">
-            Read our privacy commitment →
-          </Link>
-        </p>
       </div>
-      </section>
 
-      {/* 3 — Stats bar (count-up) */}
-      <StatsBar />
+      <HomeHero searchItems={searchItems} counts={counts} />
 
-      {/* 4 — Situation tiles */}
-      <section className="w-full bg-surface border-b border-hairline" data-testid="situation-section">
-      <div className="px-6 py-16 sm:py-8">
-        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">What brings you here?</h2>
-        <p className="mt-2 max-w-xl text-muted">
-          Pick what fits — it just frames how we open your explanation. Never saved, never sent.
-        </p>
-        <div className="mt-8">
-          <SituationTiles />
-        </div>
-      </div>
-      </section>
-
-      {/* 5 — Testimonials */}
-      <section className="w-full bg-paper border-b border-hairline">
-      <div className="px-6 py-16 sm:py-8">
-        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">People understand their results</h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((t, i) => (
-            <Reveal
-              key={t.name}
-              delayMs={i * 200}
-              testId="testimonial"
-              className="flex flex-col rounded-xl border border-hairline bg-surface p-6"
-            >
-              <p className="flex-1 text-ink">&ldquo;{t.quote}&rdquo;</p>
-              <div className="mt-5 flex items-center gap-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-brand text-sm font-semibold text-brand-foreground">
-                  {t.initials}
-                </span>
-                <span className="text-sm">
-                  <span className="block font-semibold text-ink">{t.name}</span>
-                  <span className="block text-muted">{t.role}</span>
-                </span>
+      <div className="mx-auto flex max-w-[1560px] flex-col gap-4 px-5 pb-5 pt-3">
+        {/* Numbers + privacy */}
+        <section className="grid gap-2.5 lg:grid-cols-[4fr_3fr]" data-testid="privacy-trust-strip" aria-label="What ReadMyReport covers and how it handles your data">
+          <div className="grid grid-cols-2 items-center gap-3 rounded-2xl bg-brand px-4 py-2.5 text-brand-foreground sm:grid-cols-4">
+            {STATS.map((s) => (
+              <div key={s.l}>
+                <strong className="font-serif text-[28px] leading-none">{s.n}</strong>
+                <p className="text-[13px] text-brand-foreground/85">{s.l}</p>
               </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-      </section>
+            ))}
+          </div>
+          <div className="grid gap-2.5 sm:grid-cols-3">
+            {TRUST.map(({ icon: Icon, title, body }) => (
+              <Link
+                key={title}
+                href="/privacy-first"
+                data-testid="trust-item"
+                className="flex items-center gap-2.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 text-ink hover:border-brand"
+              >
+                <Icon className="size-[22px] shrink-0 text-brand" aria-hidden />
+                <span className="text-[13px] leading-tight">
+                  <strong className="block text-sm">{title}</strong>
+                  <span className="text-muted">{body}</span>
+                </span>
+              </Link>
+            ))}
+          </div>
+          <p className="text-[13px] lg:col-span-2" data-testid="privacy-first-link">
+            <Link href="/privacy-first" className="text-brand hover:underline">
+              Read our privacy commitment →
+            </Link>
+            <span className="px-2 text-muted">·</span>
+            <Link href="/why-readmyreport" data-testid="why-link" className="text-brand hover:underline">
+              Why not just ask a generic AI chatbot? →
+            </Link>
+            <span className="px-2 text-muted">·</span>
+            <span className="text-muted">Works with any lab worldwide. No ads in the app. No test-selling. Zero conflict of interest.</span>
+          </p>
+        </section>
 
-      {/* 6 — Languages strip */}
-      <section className="w-full bg-surface border-b border-hairline" data-testid="languages-strip">
-      <div className="px-6 py-12 sm:py-8">
-        <div className="flex flex-col gap-4 rounded-xl border border-hairline bg-surface p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-semibold text-ink">Read in your language</p>
-          <ul className="flex flex-wrap gap-2">
-            {LANGUAGES.map((l) => (
-              <li key={l.href}>
-                <Link
-                  href={l.href}
-                  data-testid="language-pill"
-                  data-active={l.active ? "true" : undefined}
-                  lang={l.href === "/parameters" ? "en" : l.href.slice(1, 3)}
-                  className={
-                    l.active
-                      ? "inline-flex rounded-md bg-brand px-3 py-1.5 text-sm font-medium text-brand-foreground"
-                      : "inline-flex rounded-md border border-hairline px-3 py-1.5 text-sm font-medium text-ink hover:border-brand/40"
-                  }
-                >
-                  {l.label}
+        {/* More you can do */}
+        <section aria-labelledby="home-more" data-testid="home-more">
+          <div className="flex items-baseline justify-between gap-2 pb-2.5">
+            <h2 id="home-more" className="font-serif text-[28px] font-bold text-ink">More you can do</h2>
+            <Link href="/calculators" className="text-[15px] font-bold text-brand hover:underline">All tools →</Link>
+          </div>
+          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+            {MORE.map((m) => (
+              <li key={m.t}>
+                <Link href={m.href} className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-hairline bg-surface px-3 py-2.5 text-ink transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md">
+                  <span className="grid size-[38px] shrink-0 place-items-center rounded-xl bg-brand-wash text-xs font-extrabold text-brand">{m.k}</span>
+                  <span className="flex min-w-0 flex-col">
+                    <strong className="flex items-center gap-1.5 text-base">
+                      {m.t}
+                      {m.tag && (
+                        <span className={`rounded-full px-1.5 text-[10px] font-bold ${m.tag === "New" ? "bg-brand text-brand-foreground" : "bg-brand-wash text-brand"}`}>{m.tag}</span>
+                      )}
+                    </strong>
+                    <span className="text-[13px] text-muted">{m.b}</span>
+                  </span>
                 </Link>
               </li>
             ))}
           </ul>
-        </div>
-        <GuidesAndToolsLinks className="mt-6" />
-      </div>
-      </section>
+        </section>
 
-      {/* 7 — Comparison table */}
-      <section className="w-full bg-paper border-b border-hairline">
-      <div className="px-6 py-16 sm:py-8">
-        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">
-          Why not just ask a generic AI chatbot?
-        </h2>
-        <div className="mt-8 grid gap-6 md:grid-cols-2">
-          <Reveal testId="comparison-us" className="rounded-xl border border-brand/40 bg-surface p-6">
-            <h3 className="font-serif text-xl font-bold text-ink">{brand.name}</h3>
-            <ul className="mt-4 space-y-3">
-              {COMPARE_US.map((row) => (
-                <li key={row} data-testid="cmp-us-row" className="flex gap-3 text-sm text-ink">
-                  <Check className="size-5 shrink-0 text-brand" aria-hidden />
-                  <span>{row}</span>
+        {/* Calculators + blood-age try-it */}
+        <section aria-labelledby="home-calc" data-testid="home-calculators">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5">
+            <h2 id="home-calc" className="font-serif text-[28px] font-bold text-ink">
+              Free health calculators <span className="font-sans text-[15px] font-semibold text-muted">· formula shown, no sign-up</span>
+            </h2>
+            <Link href="/calculators" className="text-[15px] font-bold text-brand hover:underline">All calculators →</Link>
+          </div>
+          <div className="grid gap-2.5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,2fr)]">
+            <BloodAgeMini />
+            <ul className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
+              {calcs.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/calculators/${c.slug}`} className="flex h-full flex-col gap-0.5 rounded-2xl border border-hairline bg-surface px-3 py-2.5 text-ink transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md">
+                    <span className="font-serif text-[22px] font-bold leading-tight text-brand">{CALC_BADGE[c.slug]?.[0]}</span>
+                    <strong className="text-sm leading-snug">{c.short}</strong>
+                    <span className="text-xs text-muted">{CALC_BADGE[c.slug]?.[1]}</span>
+                  </Link>
                 </li>
               ))}
             </ul>
-          </Reveal>
-          <Reveal testId="comparison-them" className="rounded-xl border border-hairline bg-paper p-6">
-            <h3 className="font-serif text-xl font-bold text-muted">Generic AI tools</h3>
-            <ul className="mt-4 space-y-3">
-              {COMPARE_THEM.map((row) => (
-                <li key={row} data-testid="cmp-them-row" className="flex gap-3 text-sm text-muted">
-                  <X className="size-5 shrink-0 text-muted" aria-hidden />
-                  <span>{row}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
-        <p className="mt-6 text-sm">
-          <Link href="/why-readmyreport" data-testid="why-link" className="font-medium text-brand hover:underline">
-            Why ReadMyReport is safer than a generic chatbot →
-          </Link>
-        </p>
-      </div>
-      </section>
+          </div>
+        </section>
 
-      {/* 8 — Pricing teaser (reuses the real currency-aware PricingPlans) */}
-      {/* Crawl hub: links every content hub + the most-searched tests. */}
+        {/* Common questions */}
+        <section aria-labelledby="home-questions" data-testid="home-questions">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 pb-2.5">
+            <div>
+              <h2 id="home-questions" className="font-serif text-[28px] font-bold text-ink">Questions people ask about their reports</h2>
+              <p className="text-sm text-muted">{brand.tagline}</p>
+            </div>
+            <Link href="/parameters" className="text-[15px] font-bold text-brand hover:underline">Browse 180+ test guides →</Link>
+          </div>
+          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
+            {QUESTIONS.map((q) => (
+              <li key={q.q}>
+                <Link href={q.href} className="flex flex-col gap-0.5 rounded-2xl border border-hairline bg-surface px-3.5 py-2.5 text-ink transition hover:border-brand hover:shadow-md">
+                  <span className="text-[11px] font-bold uppercase tracking-widest text-brand">{q.tag}</span>
+                  <strong className="text-base leading-snug">{q.q}</strong>
+                  <span className="text-[13px] text-muted">{q.b}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <PricingStrip cta="Upload my report — free" />
+      </div>
+
       <ExploreLinks />
-
-      <section className="w-full bg-surface border-b border-hairline" data-testid="pricing-teaser">
-      <div className="px-6 py-16 sm:py-8">
-        <h2 className="font-serif text-2xl font-bold text-ink sm:text-3xl">Simple, honest pricing</h2>
-        <p className="mt-2 max-w-xl text-muted">Start free. Upgrade only when it helps.</p>
-        <div className="mt-8">
-          <PricingPlans />
-        </div>
-      </div>
-      </section>
-
-      {/* 9 — Bottom CTA */}
-      <section className="bg-brand text-brand-foreground" data-testid="bottom-cta">
-        <div className="px-6 py-16 text-center sm:py-8">
-          {/* The finalised brand tagline (verbatim, from lib/brand — never hardcoded). */}
-          <p data-testid="hero-tagline" className="text-sm font-medium uppercase tracking-wide text-brand-foreground/80">
-            {brand.tagline}
-          </p>
-          <h2 className="mt-3 font-serif text-3xl font-bold sm:text-4xl">Start with one report — free</h2>
-          <p className="mx-auto mt-3 max-w-xl text-brand-foreground/90">
-            No sign-up needed. Upload a PDF or photo and get your first explanation in under a minute.
-          </p>
-          <Link
-            href="/upload"
-            data-testid="bottom-cta-button"
-            className="mt-8 inline-flex items-center justify-center rounded-md bg-white px-6 py-3 text-base font-medium text-brand hover:opacity-95"
-          >
-            Analyse a report — free →
-          </Link>
-          <p className="mt-6 text-sm text-brand-foreground/80">
-            Informational only · Not medical advice · Always confirm decisions with your doctor
-          </p>
-        </div>
-      </section>
     </div>
   );
 }

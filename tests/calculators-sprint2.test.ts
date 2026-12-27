@@ -134,7 +134,12 @@ describe("breadcrumb JSON-LD on static pages", () => {
 
 describe("internal links to guides and calculators", () => {
   it("the homepage and /learn hub render the guides-and-tools block", () => {
-    expect(read("app/(marketing)/page.tsx")).toContain("<GuidesAndToolsLinks");
+    // Dec 2026 orbit homepage — calculators are a section of their own and the
+    // blog guides are listed in the test library (ExploreLinks).
+    const home = read("app/(marketing)/page.tsx");
+    expect(home).toContain("CALCULATORS");
+    expect(home).toContain("<ExploreLinks />");
+    expect(read("components/home/ExploreLinks.tsx")).toContain("BLOG_ARTICLES.map");
     expect(read("app/learn/page.tsx")).toContain("<GuidesAndToolsLinks");
   });
   it("the block lists every blog article and every calculator from the registries", () => {
