@@ -23,18 +23,20 @@ export default async function LearnHubPage() {
   const t = await getTranslations("learn");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6">
       <BreadcrumbJsonLd trail={[["Learn", "/learn"]]} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("hubTitle")}
       </h1>
       <p className="mt-2 text-lg text-muted">{t("hubSubtitle")}</p>
 
+      <div className="grid items-start gap-4 pt-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+
       {/* Day 8: report-mechanics cluster, featured at the top of the hub. */}
       <Link
         href="/learn/reading-your-report"
         data-testid="learn-mechanics-link"
-        className="mt-8 block rounded-xl border border-hairline bg-surface p-5 hover:border-brand/50"
+        className="block rounded-xl border border-hairline bg-surface p-5 hover:border-brand/50"
       >
         <span className="font-serif text-lg font-semibold text-ink">
           {t("mechanicsCardTitle")}
@@ -42,7 +44,8 @@ export default async function LearnHubPage() {
         <span className="mt-1 block text-sm text-muted">{t("mechanicsCardBody")}</span>
       </Link>
 
-      <GuidesAndToolsLinks className="mt-6" />
+      <GuidesAndToolsLinks />
+      </div>
 
       <div className="mt-10 space-y-10">
         {Object.values(CATEGORIES).map((cat) => {
@@ -58,12 +61,12 @@ export default async function LearnHubPage() {
               {articles.length === 0 ? (
                 <p className="mt-3 text-sm text-muted">{t("emptyCategory")}</p>
               ) : (
-                <ul className="mt-4 space-y-2">
+                <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                   {articles.map((a) => (
                     <li key={a.slug}>
                       <Link
                         href={`/learn/${a.category}/${a.slug}`}
-                        className="block rounded-lg border border-hairline bg-surface p-4 hover:border-brand/50"
+                        className="block h-full rounded-lg border border-hairline bg-surface p-4 hover:border-brand/50"
                       >
                         <span className="font-medium text-ink">{a.title}</span>
                         <span className="mt-1 block text-sm text-muted">

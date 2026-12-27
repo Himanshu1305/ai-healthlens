@@ -161,7 +161,7 @@ describe("NIGHT6 Task 5 — EDGE", () => {
   it("the i18n loader can import every new locale file (dynamic import path)", async () => {
     for (const code of CODES) {
       const mod = (await import(`../locales/${code}.json`)).default as Msgs;
-      expect(Object.keys(mod).sort()).toEqual([...NS, "glance"].sort()); // Dec 2026: + glance (At a glance box)
+      expect(Object.keys(mod).sort()).toEqual([...NS, "glance", "readingSidebar"].sort()); // Dec 2026: + glance (At a glance box), readingSidebar (long-read sidebar)
     }
   });
 });

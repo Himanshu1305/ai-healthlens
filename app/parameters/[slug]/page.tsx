@@ -49,6 +49,7 @@ import {
 } from "@/lib/seo/jsonld";
 import { RelatedParameters } from "@/components/RelatedParameters";
 import { relatedNetworkFor } from "@/lib/parameters/related-network";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 // NOTE: no `dynamicParams = false`. On OpenNext/Cloudflare Workers a fully-static
 // dynamic segment 404s prerendered params at the edge; leaving dynamicParams at
@@ -214,7 +215,7 @@ export default async function ParameterPage({
 
   return (
     // NIGHT6 Task 9 — data-param-page scopes the parameter-page print stylesheet.
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" data-param-page>
+    <ReadingLayout className="py-10 sm:py-14" data-param-page related={[...toolLinksFor(p.canonical), ...relatedParams]}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
@@ -894,6 +895,6 @@ export default async function ParameterPage({
       <div className="mt-10">
         <MedicalDisclaimer />
       </div>
-    </div>
+    </ReadingLayout>
   );
 }

@@ -10,6 +10,7 @@ import {
   medicalTest,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -183,8 +184,13 @@ export function BlogArticleView({ article: a, path }: { article: BlogArticle; pa
     ]),
   );
 
+  // The article's own test page first, then its related links, without repeats.
+  const sidebarLinks = [...(a.parameter ? [a.parameter] : []), ...(a.relatedLinks ?? [])].filter(
+    (l, i, all) => all.findIndex((x) => x.href === l.href) === i,
+  );
+
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14" related={sidebarLinks}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -276,6 +282,6 @@ export function BlogArticleView({ article: a, path }: { article: BlogArticle; pa
       </div>
 
       <MedicalDisclaimer className="mt-10 max-w-2xl" />
-    </div>
+    </ReadingLayout>
   );
 }

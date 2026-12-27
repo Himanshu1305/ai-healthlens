@@ -67,7 +67,7 @@ export default async function SystemHub({ params }: { params: Promise<{ slug: st
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <nav className="text-sm text-muted" aria-label="Breadcrumb" data-testid="system-breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>
@@ -80,11 +80,11 @@ export default async function SystemHub({ params }: { params: Promise<{ slug: st
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl" data-testid="system-h1">
         {s.name}
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-ink">{s.description}</p>
+      <p className="mt-4 max-w-[72ch] text-lg leading-relaxed text-ink">{s.description}</p>
 
       <section className="mt-8">
         <h2 className="mb-block font-serif text-xl font-semibold text-ink">Tests in this group</h2>
-        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="system-primaries">
+        <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="system-primaries">
           {primaries.map((p) => (
             <li key={p.slug}>
               <Link href={`/parameters/${p.slug}`} data-testid="system-param" className="block rounded-xl border border-hairline bg-surface p-3 hover:border-brand/40">
@@ -101,7 +101,7 @@ export default async function SystemHub({ params }: { params: Promise<{ slug: st
           <p className="mb-block text-sm text-muted">
             These tests have their home in another group but are read alongside {s.name.toLowerCase()}.
           </p>
-          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="system-secondaries">
+          <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="system-secondaries">
             {secondaries.map((p) => (
               <li key={p.slug}>
                 <Link href={`/parameters/${p.slug}`} data-testid="system-secondary-param" className="block rounded-xl border border-hairline bg-surface p-3 hover:border-brand/40">
@@ -113,6 +113,7 @@ export default async function SystemHub({ params }: { params: Promise<{ slug: st
         </section>
       )}
 
+      <div className="grid gap-x-6 sm:grid-cols-2">
       {patterns.length > 0 && (
         <section className="mt-8">
           <h2 className="mb-block font-serif text-xl font-semibold text-ink">Related patterns</h2>
@@ -138,6 +139,8 @@ export default async function SystemHub({ params }: { params: Promise<{ slug: st
           </ul>
         </section>
       )}
+
+      </div>
 
       <div className="mt-10">
         <MedicalDisclaimer />

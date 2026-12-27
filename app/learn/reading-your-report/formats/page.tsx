@@ -11,6 +11,7 @@ import {
   breadcrumbList,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -53,7 +54,7 @@ export default async function FormatsIndex() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -96,6 +97,6 @@ export default async function FormatsIndex() {
           ← {t("backToPillar")}
         </Link>
       </p>
-    </div>
+    </ReadingLayout>
   );
 }

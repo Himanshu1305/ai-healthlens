@@ -30,7 +30,7 @@ export default function SystemsIndex() {
     ]),
   );
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>
@@ -38,12 +38,12 @@ export default function SystemsIndex() {
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Lab tests by body system
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-ink">
+      <p className="mt-4 max-w-[72ch] text-lg leading-relaxed text-ink">
         Every test on ReadMyReport belongs to one body system and may be cross-listed under others
         that read it in context. These pages group the tests so you can find the ones that go
         together. They are educational, never a diagnosis.
       </p>
-      <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2" data-testid="systems-list">
+      <ul className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" data-testid="systems-list">
         {SYSTEM_INDEX.map((s) => (
           <li key={s.slug}>
             <Link

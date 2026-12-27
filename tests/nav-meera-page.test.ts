@@ -61,8 +61,8 @@ describe("NAV Phase 4 — negative (critical)", () => {
 
 describe("NAV Phase 4 — edge", () => {
   it("the hero is tightened (smaller vertical padding than the old py-20)", () => {
-    expect(meera).toMatch(/py-8 sm:px-6 sm:py-12/);
-    expect(meera).not.toMatch(/py-14 sm:px-6 sm:py-20/);
+    expect(meera).toMatch(/py-8 sm:py-12/);
+    expect(meera).not.toMatch(/py-14 sm:py-20/);
   });
 
   it("the page is server-rendered (public, indexed) — no client-only body", () => {

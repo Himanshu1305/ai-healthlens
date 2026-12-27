@@ -54,7 +54,7 @@ export default function GlossaryPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
@@ -67,7 +67,7 @@ export default function GlossaryPage() {
         {GLOSSARY_PAGE.h1}
       </h1>
 
-      <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="answer-lede">
+      <p className="mt-4 max-w-[72ch] text-lg leading-relaxed text-ink" data-testid="answer-lede">
         {GLOSSARY_PAGE.intro}
       </p>
 
@@ -88,7 +88,7 @@ export default function GlossaryPage() {
         ))}
       </nav>
 
-      <div className="mt-8 space-y-8" data-testid="glossary-entries">
+      <div className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3" data-testid="glossary-entries">
         {GLOSSARY.map((e) => (
           <section
             key={e.anchor}

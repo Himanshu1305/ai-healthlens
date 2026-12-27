@@ -28,12 +28,12 @@ export default function UnderstandIndex() {
   const comparisons = all.filter((p): p is UnderstandComparison => p.kind === "comparison");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 sm:py-14">
       <BreadcrumbJsonLd trail={[["Understanding your test results", "/understand"]]} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         Understanding your test results
       </h1>
-      <p className="mt-4 text-lg leading-relaxed text-ink">
+      <p className="mt-4 max-w-[72ch] text-lg leading-relaxed text-ink">
         Just got a lab report? These guides explain what each result means in plain
         words — the normal range, what a high or low value can mean, and what your
         doctor will consider.
@@ -42,7 +42,7 @@ export default function UnderstandIndex() {
       {conditions.length > 0 && (
         <section className="mt-10">
           <h2 className="font-serif text-xl font-semibold text-ink">By condition</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {conditions.map((c) => (
               <li key={c.slug}>
                 <Link href={`/understand/${c.slug}`} className="text-brand hover:underline">
@@ -56,7 +56,7 @@ export default function UnderstandIndex() {
 
       <section className="mt-10">
         <h2 className="font-serif text-xl font-semibold text-ink">By test</h2>
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+        <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {landings.map((l) => (
             <li key={l.slug}>
               <Link href={`/understand/${l.slug}`} className="text-brand hover:underline">
@@ -70,7 +70,7 @@ export default function UnderstandIndex() {
       {comparisons.length > 0 && (
         <section className="mt-10">
           <h2 className="font-serif text-xl font-semibold text-ink">Compare two tests</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {comparisons.map((c) => (
               <li key={c.slug}>
                 <Link href={`/understand/${c.slug}`} className="text-brand hover:underline">

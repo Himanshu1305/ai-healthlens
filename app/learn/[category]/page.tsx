@@ -40,7 +40,7 @@ export default async function CategoryPage({
   const articles = getArticlesByCategory(category);
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6">
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">
           {t("breadcrumbHome")}
@@ -54,17 +54,17 @@ export default async function CategoryPage({
       <h1 className="mt-4 font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {cat.title}
       </h1>
-      <p className="mt-2 text-lg text-muted">{cat.description}</p>
+      <p className="mt-2 max-w-[72ch] text-lg text-muted">{cat.description}</p>
 
       {articles.length === 0 ? (
         <p className="mt-8 text-muted">{t("emptyCategory")}</p>
       ) : (
-        <ul className="mt-8 space-y-2">
+        <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {articles.map((a) => (
             <li key={a.slug}>
               <Link
                 href={`/learn/${a.category}/${a.slug}`}
-                className="block rounded-lg border border-hairline bg-surface p-4 hover:border-brand/50"
+                className="block h-full rounded-lg border border-hairline bg-surface p-4 hover:border-brand/50"
               >
                 <span className="font-medium text-ink">{a.title}</span>
                 <span className="mt-1 block text-sm text-muted">{a.description}</span>

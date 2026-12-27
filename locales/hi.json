@@ -353,5 +353,12 @@
     "retestIcs": "कैलेंडर में जोड़ें",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "सुझाई गई तारीख:"
+  },
+  "readingSidebar": {
+    "onThisPage": "इस पेज पर",
+    "related": "संबंधित टेस्ट और कैलकुलेटर",
+    "ctaTitle": "अपनी रिपोर्ट को समझें",
+    "ctaBody": "लैब रिपोर्ट अपलोड करें और हर मान को सरल भाषा में समझें।",
+    "ctaButton": "मेरी रिपोर्ट अपलोड करें"
   }
 }

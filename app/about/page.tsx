@@ -3,6 +3,7 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -50,7 +51,7 @@ export default function AboutPage() {
     ]),
   );
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14" data-testid="about-page">
+    <ReadingLayout className="py-10 sm:py-14" data-testid="about-page">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-ink">Home</Link>
@@ -84,6 +85,6 @@ export default function AboutPage() {
       </p>
 
       <MedicalDisclaimer className="mt-10" />
-    </div>
+    </ReadingLayout>
   );
 }
