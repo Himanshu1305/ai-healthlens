@@ -207,6 +207,12 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Billi Indirect (Unconjugated)", "Indirect Bilirubin"], ["Billi Direct (Conjugated)", "Direct Bilirubin"],
   ["Bilirubin Indirect (Unconjugated)", "Indirect Bilirubin"], ["Bilirubin Direct (Conjugated)", "Direct Bilirubin"],
   ["BUN/Creatinine Ratio", "BUN/Creatinine Ratio"], ["BUN / Sr.Creatinine Ratio", "BUN/Creatinine Ratio"], ["BUN Creatinine Ratio", "BUN/Creatinine Ratio"],
+  ["Average Blood Glucose", "Estimated Average Glucose"], ["eAG", "Estimated Average Glucose"],
+  ["Urinary Glucose", "Urine Glucose"], ["Urinary Protein", "Urine Protein"], ["Urine Protein (Random)", "Urine Protein"],
+  ["Urinary Leucocytes (Pus Cells)", "Urine WBC"], ["Pus Cells", "Urine WBC"], ["Pus Cells (WBCs)", "Urine WBC"],
+  ["ESR 1st hr", "ESR"], ["SGOT/SGPT Ratio", "AST/ALT Ratio"], ["SGOT / SGPT Ratio", "AST/ALT Ratio"],
+  ["Urine Albumin-to-Creatinine Ratio", "Albumin-Creatinine Ratio (ACR)"],
+  ["Vitamin B9", "Folate"], ["Folic Acid", "Folate"],
   // ── NIGHT23 Task 13 — coagulation panel ──
   ["PT", "PT (Prothrombin Time)"],
   ["Prothrombin Time", "PT (Prothrombin Time)"],
