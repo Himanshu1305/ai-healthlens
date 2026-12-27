@@ -33,6 +33,7 @@ import {
   type SynthParam,
 } from "@/lib/results/synthesis";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { curatedOneLinerFor } from "@/content/parameters/curated-one-liners";
 import {
   generateReportQuestions,
   generateComparisonQuestions,
@@ -236,7 +237,7 @@ export default async function ResultsPage({
   }
   const fallbackByCanonical = new Map<string, string>();
   {
-    const noPage = [...new Set(ordered.map((p) => p.canonical).filter((c) => c && !getParameterPageByCanonical(c)))];
+    const noPage = [...new Set(ordered.map((p) => p.canonical).filter((c) => c && !getParameterPageByCanonical(c) && !curatedOneLinerFor(c)))];
     if (noPage.length > 0) {
       const { data: fbRows } = await service
         .from("parameter_fallbacks")

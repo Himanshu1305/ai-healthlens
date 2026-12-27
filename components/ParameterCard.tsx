@@ -221,11 +221,12 @@ export async function ParameterCard({
           page-less one-liner exists, an honest note is shown rather than a blank —
           so no card on the page is ever without an explanation. */}
       {/* NIGHT23 Task 6 — three-tier display. Tier 1: content-page one-liner.
+          Tier 1.5: curated sentence (content/parameters/curated-one-liners.ts).
           Tier 2: cached Gemini fallback. Tier 3: rewritten ask-your-doctor message
           (never the old flat dead-end). The value + range above render regardless,
           so nothing here blocks on the fallback. */}
       {m.oneLiner ? (
-        <p data-testid="param-oneliner" data-tier={1} className="text-sm text-ink/80">
+        <p data-testid="param-oneliner" data-tier={1} data-source={m.isCurated ? "curated" : "page"} className="text-sm text-ink/80">
           {m.oneLiner}
         </p>
       ) : (
