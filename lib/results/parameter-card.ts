@@ -18,6 +18,7 @@ import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { cardExplanation } from "@/lib/results/build";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { extraOneLinerFor } from "@/content/parameters/one-liners";
+import { curatedOneLinerFor } from "@/content/parameters/curated-one-liners";
 import { getParameterPageUrl } from "@/lib/results/parameter-page-links";
 
 export interface CardModel {
@@ -33,6 +34,8 @@ export interface CardModel {
    * (no dictionary entry → nothing to invent).
    */
   oneLiner: string;
+  /** The one-liner is the checked sentence for a test with no guide page (Tier 1.5). */
+  isCurated: boolean;
   /**
    * What THIS value means — the model's prose, when it wrote about this parameter
    * (matched, non-unparsed). "" when the model did not (e.g. an in-range value it
@@ -66,12 +69,16 @@ export function buildCardModel(p: DisplayParam, a: AnalysisParam | undefined): C
   // Absolute Monocyte/Eosinophil/Basophil counts) still needs its one-liner. Fall
   // back to the page-less one-liner map; only when BOTH are absent is the card
   // truly without a description (then the component shows an honest note).
-  const oneLiner = page?.inPlainWords || extraOneLinerFor(p.canonical) || "";
+  // Then the curated sentence (Tier 1.5), which outranks any cached Gemini one.
+  const pageLine = page?.inPlainWords || extraOneLinerFor(p.canonical) || "";
+  const curated = pageLine ? null : curatedOneLinerFor(p.canonical);
+  const oneLiner = pageLine || curated || "";
   return {
     isUnparsed,
     realFlagged,
     enrich,
     oneLiner,
+    isCurated: curated !== null,
     valueMeaning: cardExplanation(p, a),
     // The direction chip stays flagged-only for density (unchanged behaviour).
     direction: enrich ? page?.direction : undefined,
