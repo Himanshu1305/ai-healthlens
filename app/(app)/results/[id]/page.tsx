@@ -350,6 +350,7 @@ export default async function ResultsPage({
     (c) => categoryByCanonical.get(c),
   );
   const gl = await getTranslations({ locale, namespace: "glance" });
+  const sc = await getTranslations({ locale, namespace: "shareCard" });
   const triageKey =
     reportSummary.triageLevel === "all-clear"
       ? "triageAllClear"
@@ -617,6 +618,24 @@ export default async function ResultsPage({
         <div className="mt-4">
           <ReportGlance
             glance={glance}
+            actions={{
+              share: {
+                reportId: id,
+                locale,
+                labels: {
+                  button: sc("button"),
+                  preparing: sc("preparing"),
+                  error: sc("error"),
+                  shareImage: sc("shareImage"),
+                  whatsapp: sc("whatsapp"),
+                  download: sc("download"),
+                  previewAlt: sc("previewAlt"),
+                  privacyNote: sc("privacyNote"),
+                  linkNote: sc("linkNote"),
+                  message: sc("message"),
+                },
+              },
+            }}
             labels={{
               heading: gl("heading"),
               scoreLabel: gl("scoreLabel"),
