@@ -26,6 +26,8 @@ const EXPECTED_ORDER = [
   "Apolipoprotein B",
   "Apolipoprotein A1",
   "ApoB/ApoA1 Ratio",
+  "HDL/LDL Ratio",
+  "Triglyceride/HDL Ratio",
 ];
 
 function lipidNames(): string[] {

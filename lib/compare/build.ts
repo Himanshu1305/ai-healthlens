@@ -147,6 +147,8 @@ export const LIPID_CLINICAL_ORDER: string[] = [
   "Apolipoprotein B",
   "Apolipoprotein A1",
   "ApoB/ApoA1 Ratio",
+  "HDL/LDL Ratio",
+  "Triglyceride/HDL Ratio",
 ];
 const LIPID_ORDER_INDEX = new Map(LIPID_CLINICAL_ORDER.map((n, i) => [n, i]));
 
