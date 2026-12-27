@@ -63,6 +63,7 @@ async function loadFamilyMembers(): Promise<UploadMember[]> {
 export default async function UploadPage() {
   const t = await getTranslations("upload");
   const g = await getTranslations("gating");
+  const m = await getTranslations("manual");
   const gated = await atReportLimit();
   const members = gated ? [] : await loadFamilyMembers();
 
@@ -87,6 +88,11 @@ export default async function UploadPage() {
           <div className="mt-8">
             <UploadForm members={members} />
           </div>
+          <p className="mt-4 text-sm" data-testid="upload-manual-link">
+            <Link href="/enter-results" className="font-medium text-brand underline underline-offset-2">
+              {m("noPdfLink")}
+            </Link>
+          </p>
           <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
             For a PDF, your name never reaches the AI. The original is deleted
             within seconds of being read. For a photo of a printed report, the

@@ -84,7 +84,9 @@ export async function ParameterCard({
   const bands = parseDisplayBands(p.refText);
   // NIGHT1B task-13 — the published (KDIGO/ADA/…) scale for this parameter, used
   // only when the lab printed no bands of its own and the value is placeable.
-  const authoredScale = p.isQualitative ? null : valueBandScale(p.canonical, p.value);
+  const authoredScale = p.isQualitative
+    ? null
+    : valueBandScale(p.canonical, p.value, p.enteredByHand ? p.unit : undefined);
   // FIX-6 — a one-sided printed range must read "<high" / ">low", never "—–55":
   // the two-bound rangeLabel template renders a null bound as an empty side plus a
   // bare dash. Pick the matching template from the bounds the lab actually printed.
