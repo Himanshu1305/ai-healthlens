@@ -145,8 +145,11 @@ export function buildGlance(
   }
 
   // Retest: the SHORTEST typical interval among systems with an out-of-range
-  // result that has a suggested interval; none flagged → routine yearly.
-  let retest: Glance["retest"] = { weeks: ROUTINE_RETEST_WEEKS, systemName: null, tests: [] };
+  // result that has a suggested interval. Routine yearly ONLY when every result
+  // was compared and none is out of range: a result we could not compare (no
+  // printed range, or a text result such as "Reactive") leaves it to the doctor.
+  const allCompared = comparable.length > 0 && comparable.length === params.length;
+  let retest: Glance["retest"] = { weeks: allCompared ? ROUTINE_RETEST_WEEKS : 0, systemName: null, tests: [] };
   if (flaggedParams.length > 0) {
     let best: { weeks: number; slug: SystemSlug } | null = null;
     for (const s of systems) {

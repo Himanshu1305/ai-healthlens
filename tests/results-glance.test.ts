@@ -48,6 +48,12 @@ describe("At a glance — retest", () => {
   it("all within range → yearly", () => {
     expect(buildGlance([P("TSH", "normal")]).retest.weeks).toBe(ROUTINE_RETEST_WEEKS);
   });
+  it("never says everything is in range when a result could not be compared", () => {
+    const reactive = { canonical: "HBsAg", flag: "unparsed", hasRange: false, isQualitative: true };
+    expect(buildGlance([reactive]).retest.weeks).toBe(0);
+    expect(buildGlance([P("TSH", "normal"), reactive]).retest.weeks).toBe(0);
+    expect(buildGlance([P("X", "unparsed", false)]).retest.weeks).toBe(0);
+  });
   it("never suggests a schedule for tumour markers alone (left to the doctor)", () => {
     const g = buildGlance([P("CA-125", "high")]);
     expect(g.retest.weeks).toBe(0);
