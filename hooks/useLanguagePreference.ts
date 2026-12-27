@@ -14,6 +14,8 @@ import { LANG_CODES } from "@/content/i18n/config";
  * NEVER auto-navigates — it only stores/clears; the UI decides what to offer.
  */
 const KEY = "rmr_lang_pref";
+/** Broadcast so every mounted instance of the hook sees a change made by another. */
+const CHANGE_EVENT = "rmr:lang-pref";
 const SUPPORTED = new Set<string>([...LANG_CODES, "hi"]);
 
 export function useLanguagePreference(): {
@@ -32,6 +34,14 @@ export function useLanguagePreference(): {
       stored = null;
     }
     setState({ lang: stored && SUPPORTED.has(stored) ? stored : "en", ready: true });
+    // Keep every mounted instance in step (e.g. the header selector and the
+    // homepage hero) when the preference changes anywhere on the page.
+    const onChange = (e: Event) => {
+      const code = (e as CustomEvent<string>).detail;
+      setState({ lang: code && SUPPORTED.has(code) ? code : "en", ready: true });
+    };
+    window.addEventListener(CHANGE_EVENT, onChange);
+    return () => window.removeEventListener(CHANGE_EVENT, onChange);
   }, []);
 
   const setLang = useCallback((code: string) => {
@@ -42,6 +52,7 @@ export function useLanguagePreference(): {
       /* storage unavailable — preference simply is not remembered */
     }
     setState({ lang: SUPPORTED.has(code) ? code : "en", ready: true });
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: code }));
   }, []);
 
   const clearLang = useCallback(() => {
@@ -51,6 +62,7 @@ export function useLanguagePreference(): {
       /* ignore */
     }
     setState({ lang: "en", ready: true });
+    window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: "en" }));
   }, []);
 
   return { lang: state.lang, ready: state.ready, setLang, clearLang };

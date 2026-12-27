@@ -40,8 +40,10 @@ describe("homepage hero — negative (single h1, no absolutes)", () => {
     // The single <h1> lives in the HomeHero island; the page shell renders none.
     expect((PAGE.match(/<h1/g) ?? []).length).toBe(0);
     expect((HERO.match(/<h1/g) ?? []).length).toBe(1);
-    expect(HERO).toContain("Understand the report.");
-    expect(HERO).toContain("Not just the numbers.");
+    // The H1 copy lives in the hero's i18n table (English + 9 languages).
+    const ORBIT = read("content/home/orbit.ts");
+    expect(ORBIT).toContain('"Understand the report.", "Not just the numbers."');
+    expect(HERO).toContain("{t.tagline[0]}");
   });
 
   it("the old 'medical degree' headline is gone from the visible homepage copy", () => {

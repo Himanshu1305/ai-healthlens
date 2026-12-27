@@ -56,7 +56,9 @@ export function HeaderNav({ navPanels }: { navPanels: NavPanel[] }) {
   // it actually navigates to a language variant; hidden everywhere else (route
   // predicate, not a page list).
   const pathname = usePathname() || "/";
-  const showLangSelector = isLanguageSwitchableRoute(pathname);
+  // The homepage also shows it: there the choice switches the hero tagline + CTA
+  // language and is remembered for results pages (no navigation).
+  const showLangSelector = isLanguageSwitchableRoute(pathname) || pathname === "/";
   const [learnOpen, setLearnOpen] = useState(false);
   const [pricingOpen, setPricingOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
