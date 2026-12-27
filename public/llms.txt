@@ -152,19 +152,19 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 
 ## Tests by body system
 - All body systems: https://readmyreport.com/systems
-- Heart & cholesterol (20 tests): https://readmyreport.com/systems/heart-cholesterol
-- Blood sugar (11 tests): https://readmyreport.com/systems/blood-sugar
-- Liver (14 tests): https://readmyreport.com/systems/liver
-- Kidney (26 tests): https://readmyreport.com/systems/kidney
+- Heart & cholesterol (23 tests): https://readmyreport.com/systems/heart-cholesterol
+- Blood sugar (13 tests): https://readmyreport.com/systems/blood-sugar
+- Liver (16 tests): https://readmyreport.com/systems/liver
+- Kidney (31 tests): https://readmyreport.com/systems/kidney
 - Thyroid (8 tests): https://readmyreport.com/systems/thyroid
-- Blood & haemoglobin (33 tests): https://readmyreport.com/systems/blood-haemoglobin
-- Vitamins & minerals (14 tests): https://readmyreport.com/systems/vitamins-minerals
-- Bone & calcium (3 tests): https://readmyreport.com/systems/bone-calcium
-- Pancreas & insulin (2 tests): https://readmyreport.com/systems/pancreas
-- Inflammation & immunity (11 tests): https://readmyreport.com/systems/inflammation-immunity
+- Blood & haemoglobin (44 tests): https://readmyreport.com/systems/blood-haemoglobin
+- Vitamins & minerals (17 tests): https://readmyreport.com/systems/vitamins-minerals
+- Bone & calcium (4 tests): https://readmyreport.com/systems/bone-calcium
+- Pancreas & insulin (5 tests): https://readmyreport.com/systems/pancreas
+- Inflammation & immunity (20 tests): https://readmyreport.com/systems/inflammation-immunity
 - Hormones (19 tests): https://readmyreport.com/systems/hormones
 - Tumour markers (16 tests): https://readmyreport.com/systems/cancer-markers
-- Infection (3 tests): https://readmyreport.com/systems/infection
+- Infection (14 tests): https://readmyreport.com/systems/infection
 
 ## Tests by condition
 - Blood tests commonly used when evaluating diabetes: https://readmyreport.com/conditions/diabetes
@@ -204,7 +204,7 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Spanish (Español): 44 parameters — https://readmyreport.com/es/parameters
 - All languages: https://readmyreport.com/languages
 
-## All parameters (180 pages), by panel
+## All parameters (230 pages), by panel
 ### Complete Blood Count (CBC)
 - Hemoglobin: https://readmyreport.com/parameters/hemoglobin
 - RBC: https://readmyreport.com/parameters/rbc
@@ -230,6 +230,13 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Absolute Monocyte Count: https://readmyreport.com/parameters/absolute-monocyte-count
 - Absolute Eosinophil Count: https://readmyreport.com/parameters/absolute-eosinophil-count
 - Absolute Basophil Count: https://readmyreport.com/parameters/absolute-basophil-count
+- Plateletcrit (PCT): https://readmyreport.com/parameters/plateletcrit-pct
+- Platelet Large Cell Ratio (P-LCR): https://readmyreport.com/parameters/platelet-large-cell-ratio-p-lcr
+- RDW-SD: https://readmyreport.com/parameters/rdw-sd
+- Immature Granulocytes (IG): https://readmyreport.com/parameters/immature-granulocytes-ig
+- Immature Granulocyte %: https://readmyreport.com/parameters/immature-granulocyte
+- Neutrophil/Lymphocyte Ratio: https://readmyreport.com/parameters/neutrophil-lymphocyte-ratio
+- Blood Group (ABO): https://readmyreport.com/parameters/blood-group-abo
 ### Lipid Profile
 - LDL Cholesterol: https://readmyreport.com/parameters/ldl-cholesterol
 - HDL Cholesterol: https://readmyreport.com/parameters/hdl-cholesterol
@@ -243,6 +250,8 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Apolipoprotein B: https://readmyreport.com/parameters/apolipoprotein-b
 - Apolipoprotein A1: https://readmyreport.com/parameters/apolipoprotein-a1
 - ApoB/ApoA1 Ratio: https://readmyreport.com/parameters/apob-apoa1-ratio
+- HDL/LDL Ratio: https://readmyreport.com/parameters/hdl-ldl-ratio
+- Triglyceride/HDL Ratio: https://readmyreport.com/parameters/triglyceride-hdl-ratio
 ### Liver Function
 - Total Bilirubin: https://readmyreport.com/parameters/total-bilirubin
 - Direct Bilirubin: https://readmyreport.com/parameters/direct-bilirubin
@@ -257,6 +266,10 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - A/G Ratio: https://readmyreport.com/parameters/a-g-ratio
 - AST/ALT Ratio: https://readmyreport.com/parameters/ast-alt-ratio
 - Ammonia: https://readmyreport.com/parameters/ammonia
+- Amylase: https://readmyreport.com/parameters/amylase
+- Lipase: https://readmyreport.com/parameters/lipase
+- FIB-4 Index: https://readmyreport.com/parameters/fib-4-index
+- Valproic Acid: https://readmyreport.com/parameters/valproic-acid
 ### Kidney Function
 - Creatinine: https://readmyreport.com/parameters/creatinine
 - Urea: https://readmyreport.com/parameters/urea
@@ -265,6 +278,8 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Cystatin C: https://readmyreport.com/parameters/cystatin-c
 - BUN/Creatinine Ratio: https://readmyreport.com/parameters/bun-creatinine-ratio
 - Beta-2 Microglobulin: https://readmyreport.com/parameters/beta-2-microglobulin
+- BUN (Blood Urea Nitrogen): https://readmyreport.com/parameters/bun-blood-urea-nitrogen
+- Urea/Creatinine Ratio: https://readmyreport.com/parameters/urea-creatinine-ratio
 ### Thyroid
 - TSH: https://readmyreport.com/parameters/tsh
 - Total T3: https://readmyreport.com/parameters/total-t3
@@ -288,6 +303,9 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Glucose Challenge Test: https://readmyreport.com/parameters/glucose-challenge-test
 - Beta Cell Function (%B): https://readmyreport.com/parameters/beta-cell-function-b
 - Insulin Sensitivity (%S): https://readmyreport.com/parameters/insulin-sensitivity-s
+- Blood Glucose: https://readmyreport.com/parameters/blood-glucose
+- Glucose (2 Hours): https://readmyreport.com/parameters/glucose-2-hours
+- Post-Prandial Insulin: https://readmyreport.com/parameters/post-prandial-insulin
 ### Vitamins
 - Vitamin D (25-OH): https://readmyreport.com/parameters/vitamin-d-25-oh
 - Vitamin B12: https://readmyreport.com/parameters/vitamin-b12
@@ -299,6 +317,7 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Vitamin C: https://readmyreport.com/parameters/vitamin-c
 - Vitamin B1 (Thiamine): https://readmyreport.com/parameters/vitamin-b1-thiamine
 - Vitamin B2 (Riboflavin): https://readmyreport.com/parameters/vitamin-b2-riboflavin
+- Vitamin D3: https://readmyreport.com/parameters/vitamin-d3
 ### Minerals
 - Calcium: https://readmyreport.com/parameters/calcium
 - Ionised Calcium: https://readmyreport.com/parameters/ionised-calcium
@@ -307,6 +326,9 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Zinc: https://readmyreport.com/parameters/zinc
 - Copper: https://readmyreport.com/parameters/copper
 - Selenium: https://readmyreport.com/parameters/selenium
+- Corrected Calcium: https://readmyreport.com/parameters/corrected-calcium
+- Lead (Blood): https://readmyreport.com/parameters/lead-blood
+- Lithium: https://readmyreport.com/parameters/lithium
 ### Electrolytes
 - Sodium: https://readmyreport.com/parameters/sodium
 - Potassium: https://readmyreport.com/parameters/potassium
@@ -314,6 +336,7 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Bicarbonate: https://readmyreport.com/parameters/bicarbonate
 - Anion Gap: https://readmyreport.com/parameters/anion-gap
 - Serum Osmolality: https://readmyreport.com/parameters/serum-osmolality
+- Lactate: https://readmyreport.com/parameters/lactate
 ### Iron Studies
 - Serum Iron: https://readmyreport.com/parameters/serum-iron
 - Ferritin: https://readmyreport.com/parameters/ferritin
@@ -321,6 +344,8 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - UIBC: https://readmyreport.com/parameters/uibc
 - Transferrin Saturation: https://readmyreport.com/parameters/transferrin-saturation
 - Transferrin: https://readmyreport.com/parameters/transferrin
+- Stool Occult Blood: https://readmyreport.com/parameters/stool-occult-blood
+- Faecal Immunochemical Test (FIT): https://readmyreport.com/parameters/faecal-immunochemical-test-fit
 ### Cardiac Markers
 - hs-CRP: https://readmyreport.com/parameters/hs-crp
 - Homocysteine: https://readmyreport.com/parameters/homocysteine
@@ -332,6 +357,7 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - BNP: https://readmyreport.com/parameters/bnp
 - Myoglobin: https://readmyreport.com/parameters/myoglobin
 - High-Sensitivity Troponin T: https://readmyreport.com/parameters/high-sensitivity-troponin-t
+- High-Sensitivity Troponin I: https://readmyreport.com/parameters/high-sensitivity-troponin-i
 ### Inflammation
 - ESR: https://readmyreport.com/parameters/esr
 - CRP: https://readmyreport.com/parameters/crp
@@ -343,6 +369,24 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - IgM (Immunoglobulin M): https://readmyreport.com/parameters/igm-immunoglobulin-m
 - Serum Protein Electrophoresis (SPEP): https://readmyreport.com/parameters/serum-protein-electrophoresis-spep
 - Free Light Chains (Kappa/Lambda): https://readmyreport.com/parameters/free-light-chains-kappa-lambda
+- Complement C3: https://readmyreport.com/parameters/complement-c3
+- Complement C4: https://readmyreport.com/parameters/complement-c4
+- Anti-CCP: https://readmyreport.com/parameters/anti-ccp
+- ASO Titre: https://readmyreport.com/parameters/aso-titre
+- Total IgE: https://readmyreport.com/parameters/total-ige
+- Anti-dsDNA: https://readmyreport.com/parameters/anti-dsdna
+- Anti-tTG IgA: https://readmyreport.com/parameters/anti-ttg-iga
+- Widal S. Typhi O: https://readmyreport.com/parameters/widal-s-typhi-o
+- Widal S. Typhi H: https://readmyreport.com/parameters/widal-s-typhi-h
+- HBsAg: https://readmyreport.com/parameters/hbsag
+- Anti-HBs: https://readmyreport.com/parameters/anti-hbs
+- Anti-HCV: https://readmyreport.com/parameters/anti-hcv
+- VDRL: https://readmyreport.com/parameters/vdrl
+- Dengue NS1 Antigen: https://readmyreport.com/parameters/dengue-ns1-antigen
+- Dengue IgM: https://readmyreport.com/parameters/dengue-igm
+- Dengue IgG: https://readmyreport.com/parameters/dengue-igg
+- Typhoid IgM: https://readmyreport.com/parameters/typhoid-igm
+- Faecal Calprotectin: https://readmyreport.com/parameters/faecal-calprotectin
 ### Urine (Urinalysis)
 - Urine pH: https://readmyreport.com/parameters/urine-ph
 - Urine Specific Gravity: https://readmyreport.com/parameters/urine-specific-gravity
@@ -360,6 +404,9 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - Epithelial Cells: https://readmyreport.com/parameters/epithelial-cells
 - Urinary Casts: https://readmyreport.com/parameters/urinary-casts
 - Urine Crystals: https://readmyreport.com/parameters/urine-crystals
+- Urine Creatinine: https://readmyreport.com/parameters/urine-creatinine
+- Urine Protein/Creatinine Ratio: https://readmyreport.com/parameters/urine-protein-creatinine-ratio
+- Urine Bilirubin: https://readmyreport.com/parameters/urine-bilirubin
 ### Hormones
 - Total Testosterone: https://readmyreport.com/parameters/total-testosterone
 - Free Testosterone: https://readmyreport.com/parameters/free-testosterone
@@ -402,6 +449,9 @@ A PDF is read on our own server; a photo is sent over the internet to Google Gem
 - INR: https://readmyreport.com/parameters/inr
 - aPTT: https://readmyreport.com/parameters/aptt
 - D-dimer: https://readmyreport.com/parameters/d-dimer
+- Fibrinogen: https://readmyreport.com/parameters/fibrinogen
+- Bleeding Time: https://readmyreport.com/parameters/bleeding-time
+- Clotting Time: https://readmyreport.com/parameters/clotting-time
 
 ## Pregnancy (antenatal) tests
 - Pillar: https://readmyreport.com/pregnancy

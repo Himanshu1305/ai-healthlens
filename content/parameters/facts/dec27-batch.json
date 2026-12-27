@@ -12,7 +12,7 @@
   ],
   "layTerm": "urea nitrogen level",
   "inPlainWords": "This shows how much of one protein waste product is waiting in your blood for the kidneys to remove.",
-  "answerLede": "A BUN number moves with fluid intake and food as well as kidney function. That is why it is rarely read alone.",
+  "answerLede": "A BUN (Blood Urea Nitrogen) number moves with fluid intake and food as well as kidney function. That is why it is rarely read alone.",
   "whatItIs": "Urea nitrogen is the nitrogen part of urea, which forms when the body breaks down protein. The kidneys pass it out in urine.",
   "whyTested": "It is often ordered with creatinine in a kidney or metabolic panel. It can also help follow a known kidney condition over time.",
   "purpose": "Kidneys that clear waste poorly let this compound build up, so it offers a simple window on filtering [MedlinePlus].",
@@ -44,13 +44,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: BUN - blood test",
-   "url": "https://medlineplus.gov/ency/article/003474.htm"
+   "url": "https://medlineplus.gov/ency/article/003474.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: BUN (Blood Urea Nitrogen)",
-    "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+    "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "BUN (Blood Urea Nitrogen)",
@@ -73,14 +75,14 @@
   ],
   "layTerm": "blood sugar level",
   "inPlainWords": "This shows the amount of sugar travelling in your blood at the moment the sample was taken.",
-  "answerLede": "The meaning of a sugar reading depends heavily on when you last ate. Check whether your report says fasting, random or post-meal.",
+  "answerLede": "The meaning of a Blood Glucose reading depends heavily on when you last ate. Check whether your report says fasting, random or post-meal.",
   "whatItIs": "Glucose is the main sugar in blood and a key energy source. Hormones such as insulin keep its level within limits.",
   "whyTested": "Doctors use it to look for high or low sugar and to follow diabetes care. It may be done fasting or at any time of day.",
   "purpose": "A sugar reading tells a clinician whether the body is moving fuel from the blood into its cells well [MedlinePlus].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "fasting 70 to 99 mg/dL; a random reading is mostly 125 mg/dL or lower",
-  "rangeNote": "A fasting level of 70 to 99 mg/dL is considered normal, and random readings depend on when you last ate",
+  "rangeNote": "A fasting level of 70 to 99 mg/dL is considered normal, and random readings vary with meal timing",
   "highMeans": "A higher result can be associated with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
   "lowMeans": "A lower result can be associated with some diabetes medicines, too little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical attention.",
   "factors": [
@@ -100,13 +102,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Blood sugar test",
-   "url": "https://medlineplus.gov/ency/article/003482.htm"
+   "url": "https://medlineplus.gov/ency/article/003482.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Blood Glucose Test",
-    "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+    "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Blood Glucose",
@@ -151,13 +155,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Amylase - blood",
-   "url": "https://medlineplus.gov/ency/article/003464.htm"
+   "url": "https://medlineplus.gov/ency/article/003464.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Amylase Test",
-    "url": "https://medlineplus.gov/lab-tests/amylase-test/"
+    "url": "https://medlineplus.gov/lab-tests/amylase-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Amylase",
@@ -201,13 +207,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Lipase test",
-   "url": "https://medlineplus.gov/ency/article/003465.htm"
+   "url": "https://medlineplus.gov/ency/article/003465.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Lipase Tests",
-    "url": "https://medlineplus.gov/lab-tests/lipase-tests/"
+    "url": "https://medlineplus.gov/lab-tests/lipase-tests/",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Lipase",
@@ -229,7 +237,7 @@
   ],
   "layTerm": "urea to creatinine ratio",
   "inPlainWords": "This compares two waste products in your blood to give extra context about the kidneys and body fluid.",
-  "answerLede": "A ratio is only as useful as the two numbers inside it. Look at urea and creatinine first.",
+  "answerLede": "The Urea/Creatinine Ratio is only as useful as the two numbers inside it. Look at urea and creatinine first.",
   "whatItIs": "The ratio is a calculation that divides the urea result by the creatinine result. No separate sample is needed.",
   "whyTested": "Doctors may glance at it when urea is raised, to help think about fluid loss, protein load or kidney function.",
   "purpose": "Urea responds to hydration and diet more than creatinine does, so their balance can hint at the reason [MedlinePlus].",
@@ -255,7 +263,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: BUN (Blood Urea Nitrogen), including the BUN to creatinine ratio",
-   "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+   "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/",
+   "year": "2024"
   },
   "extraSources": [],
   "primaryKeyword": "Urea/Creatinine Ratio",
@@ -278,7 +287,7 @@
   ],
   "layTerm": "urine creatinine level",
   "inPlainWords": "This measures a muscle waste product that has left your body in urine.",
-  "answerLede": "On its own, a single urine sample mostly reflects how concentrated it is. It is often used to adjust other urine results.",
+  "answerLede": "On its own, Urine Creatinine mostly reflects how concentrated it is. It is often used to adjust other urine results.",
   "whatItIs": "Creatinine forms as muscles use energy, and the kidneys remove it. The urine test counts how much is present.",
   "whyTested": "It helps assess kidney function and is used to correct protein or albumin readings for urine dilution.",
   "purpose": "Because the body releases it fairly steadily, it works as a yardstick for other substances in the same sample [MedlinePlus].",
@@ -305,13 +314,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Creatinine urine test",
-   "url": "https://medlineplus.gov/ency/article/003610.htm"
+   "url": "https://medlineplus.gov/ency/article/003610.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Creatinine Test",
-    "url": "https://medlineplus.gov/lab-tests/creatinine-test/"
+    "url": "https://medlineplus.gov/lab-tests/creatinine-test/",
+    "year": "2023"
    }
   ],
   "primaryKeyword": "Urine Creatinine",
@@ -334,7 +345,7 @@
   ],
   "layTerm": "urine protein to creatinine ratio",
   "inPlainWords": "This estimates how much protein is slipping into your urine, allowing for how watery the sample is.",
-  "answerLede": "One raised reading is often repeated before anyone draws conclusions. Stress or hard exercise can push protein up for a short time.",
+  "answerLede": "One raised Urine Protein/Creatinine Ratio is often repeated before anyone draws conclusions. Stress or hard exercise can push protein up for a short time.",
   "whatItIs": "The ratio divides urine protein by urine creatinine from the same spot sample. It stands in for a longer timed collection.",
   "whyTested": "It is used to check the kidneys, follow known kidney disease and watch blood pressure in pregnancy.",
   "purpose": "Healthy filters hold back most protein, so leakage is an early sign worth tracking over time [Crit Rev Clin Lab Sci, 2020].",
@@ -368,7 +379,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Protein in Urine",
-    "url": "https://medlineplus.gov/lab-tests/protein-in-urine/"
+    "url": "https://medlineplus.gov/lab-tests/protein-in-urine/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Urine Protein/Creatinine Ratio",
@@ -390,7 +402,7 @@
   ],
   "layTerm": "adjusted calcium estimate",
   "inPlainWords": "This is an estimate of your calcium after allowing for the level of a carrier protein in blood.",
-  "answerLede": "It is a formula, not a direct measurement. Where the answer matters, doctors may check ionised calcium instead.",
+  "answerLede": "Corrected Calcium is a formula, not a direct measurement. Where the answer matters, doctors may check ionised calcium instead.",
   "whatItIs": "Part of blood calcium rides on the protein albumin. A formula adjusts total calcium when albumin is unusual.",
   "whyTested": "It appears on many reports beside total calcium, especially when albumin is low during illness.",
   "purpose": "The adjustment aims to stop a low carrier protein from making calcium look falsely low [JAMA Netw Open, 2025].",
@@ -430,7 +442,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Calcium Blood Test",
-    "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+    "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Corrected Calcium",
@@ -452,7 +465,7 @@
   ],
   "layTerm": "complement protein C3 level",
   "inPlainWords": "This measures one of the immune system proteins that helps antibodies clear germs.",
-  "answerLede": "C3 is usually read next to C4. The pattern across both, and over time, says more than one value.",
+  "answerLede": "Complement C3 is usually read next to C4. The pattern across both, and over time, says more than one value.",
   "whatItIs": "The complement system is a group of blood proteins that support immune defence. C3 is one of its central members.",
   "whyTested": "It may be checked when an autoimmune condition such as lupus is being looked into or followed.",
   "purpose": "Levels drop when the immune system is using these proteins up, which helps doctors judge activity [MedlinePlus].",
@@ -477,13 +490,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Complement component 3 (C3)",
-   "url": "https://medlineplus.gov/ency/article/003539.htm"
+   "url": "https://medlineplus.gov/ency/article/003539.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Complement Blood Test",
-    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/"
+    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Complement C3",
@@ -505,7 +520,7 @@
   ],
   "layTerm": "complement protein C4 level",
   "inPlainWords": "This measures a second immune helper protein that works early in the chain of defence.",
-  "answerLede": "A low C4 can be inherited as well as acquired. That is one reason doctors compare it with C3.",
+  "answerLede": "A low Complement C4 can be inherited as well as acquired. That is one reason doctors compare it with C3.",
   "whatItIs": "C4 is one of the proteins of the complement system. It takes part near the start of the immune cascade.",
   "whyTested": "Doctors request it to help assess autoimmune illness, recurrent infections or unexplained swelling.",
   "purpose": "Tracking this protein helps show whether immune complexes are consuming complement [MedlinePlus].",
@@ -530,13 +545,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Complement component 4",
-   "url": "https://medlineplus.gov/ency/article/003354.htm"
+   "url": "https://medlineplus.gov/ency/article/003354.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Complement Blood Test",
-    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/"
+    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Complement C4",
@@ -558,7 +575,7 @@
   ],
   "layTerm": "share of blood taken up by platelets",
   "inPlainWords": "This shows how much of your blood volume is made up of platelets.",
-  "answerLede": "Plateletcrit follows the platelet count and platelet size. It is seldom judged without them.",
+  "answerLede": "Plateletcrit (PCT) follows the platelet count and platelet size. It is seldom judged without them.",
   "whatItIs": "Plateletcrit is a calculated value from the automated blood count. It combines how many platelets you have with how big they are.",
   "whyTested": "It is printed as part of a full blood count. Doctors may glance at it when the platelet count or size looks unusual.",
   "purpose": "Platelets help stop bleeding, so their total bulk adds a little context to the simple count [MedlinePlus].",
@@ -591,13 +608,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: Platelet Tests",
-   "url": "https://medlineplus.gov/lab-tests/platelet-tests/"
+   "url": "https://medlineplus.gov/lab-tests/platelet-tests/",
+   "year": "2024"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: MPV Blood Test",
-    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/"
+    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Plateletcrit (PCT)",
@@ -620,7 +639,7 @@
   ],
   "layTerm": "proportion of large platelets",
   "inPlainWords": "This shows what share of your platelets are bigger than usual.",
-  "answerLede": "A P-LCR slightly outside range with a normal platelet count is common. The full blood count gives it meaning.",
+  "answerLede": "A Platelet Large Cell Ratio (P-LCR) slightly outside range with a normal platelet count is common. The full blood count gives it meaning.",
   "whatItIs": "P-LCR is the percentage of platelets above a set size, calculated by the blood analyser.",
   "whyTested": "It comes automatically with many blood counts. It can add detail when doctors look into low or high platelets.",
   "purpose": "Freshly made platelets tend to be larger, so size measures hint at how actively the marrow is producing them [MedlinePlus].",
@@ -660,7 +679,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: MPV Blood Test",
-    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/"
+    "url": "https://medlineplus.gov/lab-tests/mpv-blood-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Platelet Large Cell Ratio (P-LCR)",
@@ -715,7 +735,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: RDW (Red Cell Distribution Width)",
-   "url": "https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/"
+   "url": "https://medlineplus.gov/lab-tests/rdw-red-cell-distribution-width/",
+   "year": "2024"
   },
   "extraSources": [],
   "primaryKeyword": "RDW-SD",
@@ -739,7 +760,7 @@
   ],
   "layTerm": "young white cell count",
   "inPlainWords": "This counts young white blood cells that have entered the blood before fully maturing.",
-  "answerLede": "A few young cells can be normal. Doctors pay more attention when the number is clearly raised or keeps rising.",
+  "answerLede": "A few Immature Granulocytes (IG) can be normal. Doctors pay more attention when the number is clearly raised or keeps rising.",
   "whatItIs": "Granulocytes are a group of white cells made in the bone marrow. Immature ones are early stages that usually stay in the marrow.",
   "whyTested": "Modern analysers count them during a blood count. The figure can support a doctor who is assessing infection or inflammation.",
   "purpose": "When demand for white cells surges, the marrow may release them early, which the count picks up [Clin Lab, 2021].",
@@ -773,7 +794,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Blood differential test",
-    "url": "https://medlineplus.gov/ency/article/003657.htm"
+    "url": "https://medlineplus.gov/ency/article/003657.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Immature Granulocytes (IG)",
@@ -795,7 +817,7 @@
   ],
   "layTerm": "percentage of young white cells",
   "inPlainWords": "This shows what fraction of your white blood cells are still young forms.",
-  "answerLede": "A percentage can change just because other white cells rose or fell. The absolute count helps to check this.",
+  "answerLede": "The Immature Granulocyte % can change just because other white cells rose or fell. The absolute count helps to check this.",
   "whatItIs": "The figure is the immature granulocyte share of all white cells, reported by the analyser as part of the differential count.",
   "whyTested": "It is included in many blood counts. A doctor may look at it alongside fever, total white count and other findings.",
   "purpose": "It gives a quick signal that the marrow may be pushing out white cells faster than usual [Clin Lab, 2021].",
@@ -829,7 +851,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Blood differential test",
-    "url": "https://medlineplus.gov/ency/article/003657.htm"
+    "url": "https://medlineplus.gov/ency/article/003657.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Immature Granulocyte %",
@@ -851,7 +874,7 @@
   ],
   "layTerm": "good to bad cholesterol balance",
   "inPlainWords": "This compares the protective cholesterol in your blood with the kind that can build up in arteries.",
-  "answerLede": "The two cholesterol values themselves matter more than this ratio. It is a summary, not a separate measurement.",
+  "answerLede": "The two cholesterol values themselves matter more than the HDL/LDL Ratio. It is a summary, not a separate measurement.",
   "whatItIs": "The ratio divides HDL cholesterol by LDL cholesterol. Some reports show the reverse, LDL divided by HDL.",
   "whyTested": "It appears on many lipid profiles to summarise the balance. Treatment goals are usually set using LDL and overall risk.",
   "purpose": "Seeing both kinds side by side can prompt a fuller talk about heart risk and daily habits [MedlinePlus].",
@@ -878,18 +901,21 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: HDL test",
-   "url": "https://medlineplus.gov/ency/article/007810.htm"
+   "url": "https://medlineplus.gov/ency/article/007810.htm",
+   "year": "2026"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: LDL test",
-    "url": "https://medlineplus.gov/ency/article/007811.htm"
+    "url": "https://medlineplus.gov/ency/article/007811.htm",
+    "year": "2026"
    },
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Cholesterol Levels",
-    "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/"
+    "url": "https://medlineplus.gov/lab-tests/cholesterol-levels/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "HDL/LDL Ratio",
@@ -911,7 +937,7 @@
   ],
   "layTerm": "triglyceride to good cholesterol balance",
   "inPlainWords": "This compares one blood fat from food and the liver with your protective cholesterol.",
-  "answerLede": "Research uses this ratio to study metabolism, but it is not a standard test target. Units also change the number.",
+  "answerLede": "Research uses the Triglyceride/HDL Ratio to study metabolism, but it is not a standard test target. Units also change the number.",
   "whatItIs": "The ratio divides triglycerides by HDL cholesterol, using values from the same lipid profile.",
   "whyTested": "Some reports print it as extra context about heart and metabolic health. Doctors still rely on the individual values.",
   "purpose": "Studies link a higher value with how the body handles insulin, the hormone that moves sugar into cells [J Med Life, 2023].",
@@ -945,7 +971,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: HDL test",
-    "url": "https://medlineplus.gov/ency/article/007810.htm"
+    "url": "https://medlineplus.gov/ency/article/007810.htm",
+    "year": "2026"
    },
    {
     "body": "Nutr Metab Cardiovasc Dis",
@@ -1000,7 +1027,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: CCP Antibody Test",
-   "url": "https://medlineplus.gov/lab-tests/ccp-antibody-test/"
+   "url": "https://medlineplus.gov/lab-tests/ccp-antibody-test/",
+   "year": "2024"
   },
   "extraSources": [],
   "primaryKeyword": "Anti-CCP",
@@ -1024,7 +1052,7 @@
   ],
   "layTerm": "recent strep germ antibody level",
   "inPlainWords": "This looks for antibodies your body makes after meeting a common throat bacterium.",
-  "answerLede": "ASO points to a past encounter with the germ, not to what is happening today. A second sample can show the trend.",
+  "answerLede": "An ASO Titre points to a past encounter with the germ, not to what is happening today. A second sample can show the trend.",
   "whatItIs": "ASO stands for antistreptolysin O, an antibody against a substance released by group A streptococcus bacteria.",
   "whyTested": "It is requested when symptoms may follow an earlier strep infection, such as joint pain or certain kidney problems.",
   "purpose": "The antibody can stay for weeks or months, so it helps trace an infection that has already passed [MedlinePlus].",
@@ -1050,7 +1078,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Antistreptolysin O titer",
-   "url": "https://medlineplus.gov/ency/article/003522.htm"
+   "url": "https://medlineplus.gov/ency/article/003522.htm",
+   "year": "2026"
   },
   "extraSources": [],
   "primaryKeyword": "ASO Titre",
@@ -1104,7 +1133,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: Allergy Blood Test",
-   "url": "https://medlineplus.gov/lab-tests/allergy-blood-test/"
+   "url": "https://medlineplus.gov/lab-tests/allergy-blood-test/",
+   "year": "2024"
   },
   "extraSources": [],
   "primaryKeyword": "Total IgE",
@@ -1127,7 +1157,7 @@
   ],
   "layTerm": "antibody against the body's own DNA",
   "inPlainWords": "This looks for antibodies that act against the body's own genetic material.",
-  "answerLede": "This result is read with symptoms and other blood and urine tests. Different kits can give different answers.",
+  "answerLede": "An Anti-dsDNA result is read with symptoms and other blood and urine tests. Different kits can give different answers.",
   "whatItIs": "Anti-dsDNA antibodies are autoantibodies aimed at double stranded DNA. Laboratories use several methods to measure them.",
   "whyTested": "It is mainly requested when lupus is suspected, often after a positive ANA, and to follow people who have it.",
   "purpose": "These antibodies are fairly specific to lupus, so they help a specialist weigh that possibility [Lupus, 2002].",
@@ -1185,7 +1215,7 @@
   ],
   "layTerm": "coeliac related antibody level",
   "inPlainWords": "This looks for an antibody linked with a reaction to gluten in wheat, barley and rye.",
-  "answerLede": "The result is only reliable if you have been eating gluten. Do not cut it out before testing.",
+  "answerLede": "An Anti-tTG IgA result is only reliable if you have been eating gluten. Do not cut it out before testing.",
   "whatItIs": "Tissue transglutaminase IgA is an antibody that many people with coeliac disease have in their blood.",
   "whyTested": "It is usually the first blood test when coeliac disease is considered, and it can help follow a gluten free diet.",
   "purpose": "A blood clue of this kind helps decide who needs a closer look at the small intestine [NIDDK].",
@@ -1218,13 +1248,15 @@
   "primarySource": {
    "body": "NIDDK",
    "detail": "Celiac disease: information for health care professionals",
-   "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals"
+   "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals",
+   "year": "2021"
   },
   "extraSources": [
    {
     "body": "NHS",
     "detail": "Coeliac disease: diagnosis",
-    "url": "https://www.nhs.uk/conditions/coeliac-disease/diagnosis/"
+    "url": "https://www.nhs.uk/conditions/coeliac-disease/diagnosis/",
+    "year": "2026"
    }
   ],
   "primaryKeyword": "Anti-tTG IgA",
@@ -1247,7 +1279,7 @@
   ],
   "layTerm": "Widal O antibody level",
   "inPlainWords": "This measures your immune reply to the main body of the typhoid germ.",
-  "answerLede": "One Widal reading can mislead. Fever history and culture results matter more than a single titre.",
+  "answerLede": "One Widal S. Typhi O reading can mislead. Fever history and culture results matter more than a single titre.",
   "whatItIs": "Widal O checks for antibodies against the body surface antigen of Salmonella Typhi. The answer is given as a dilution titre.",
   "whyTested": "It is often requested when a person has a fever lasting several days.",
   "purpose": "Doctors may use it in places where culture facilities are limited, knowing it can mislead [Cureus, 2021].",
@@ -1299,7 +1331,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Typhoid fever",
-    "url": "https://medlineplus.gov/ency/article/001332.htm"
+    "url": "https://medlineplus.gov/ency/article/001332.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Widal S. Typhi O",
@@ -1322,7 +1355,7 @@
   ],
   "layTerm": "Widal H antibody level",
   "inPlainWords": "This measures your immune reply to the tiny whip-like threads of the typhoid germ.",
-  "answerLede": "An H titre on its own says little. It is normally reported as part of a full Widal panel.",
+  "answerLede": "A Widal S. Typhi H titre on its own says little. It is normally reported as part of a full Widal panel.",
   "whatItIs": "Widal H checks for antibodies against the flagella antigen of Salmonella Typhi. Flagella are the whip-like threads the germ uses to move.",
   "whyTested": "It is run together with the O antigen test during a fever workup.",
   "purpose": "Reading the flagella result next to the body antigen result gives a slightly fuller picture [Cureus, 2021].",
@@ -1374,7 +1407,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Typhoid fever",
-    "url": "https://medlineplus.gov/ency/article/001332.htm"
+    "url": "https://medlineplus.gov/ency/article/001332.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Widal S. Typhi H",
@@ -1397,8 +1431,8 @@
   ],
   "layTerm": "hepatitis B surface marker",
   "inPlainWords": "This looks for a protein from the surface of the hepatitis B virus in your blood.",
-  "answerLede": "A reactive result is a reason for follow-up tests, not for alarm. Good care is available, and your doctor will guide the next step.",
-  "whatItIs": "HBsAg is the hepatitis B surface antigen. It is reported as reactive or non-reactive, sometimes written as positive or negative.",
+  "answerLede": "A reactive HBsAg result is a reason for follow-up tests, not for alarm. Good care is available, and your doctor will guide the next step.",
+  "whatItIs": "HBsAg is the hepatitis B surface antigen. Labs may also word the finding as positive or negative.",
   "whyTested": "It is checked before surgery or blood donation, in pregnancy, and when the liver is being assessed.",
   "purpose": "Finding the viral protein shows that further liver checks may be worthwhile, and protects others too [WHO].",
   "hasIndiaRange": false,
@@ -1429,13 +1463,15 @@
   "primarySource": {
    "body": "WHO",
    "detail": "Hepatitis B fact sheet",
-   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b",
+   "year": "2026"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Hepatitis Testing",
-    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/",
+    "year": "2025"
    },
    {
     "body": "Pediatr Transplant",
@@ -1464,7 +1500,7 @@
   ],
   "layTerm": "hepatitis B antibody level",
   "inPlainWords": "This shows whether your body carries defences that can block the hepatitis B germ.",
-  "answerLede": "For this marker a positive result is often good news. It can follow vaccination or a cleared past infection.",
+  "answerLede": "For Anti-HBs a positive result is often good news. It can follow vaccination or a cleared past infection.",
   "whatItIs": "Anti-HBs is the antibody against the hepatitis B surface antigen. Some labs give a number and some say positive or negative.",
   "whyTested": "It is used to check response to vaccination, often in health workers, and as part of a hepatitis B panel.",
   "purpose": "The level shows whether the immune system has a ready defence against this virus [Clin Liver Dis, 2004].",
@@ -1497,7 +1533,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Hepatitis Testing",
-    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Anti-HBs",
@@ -1520,8 +1557,8 @@
   ],
   "layTerm": "hepatitis C antibody marker",
   "inPlainWords": "This looks for antibodies showing that your body has met the hepatitis C virus.",
-  "answerLede": "A reactive result does not tell whether the virus is still there. A second kind of test answers that.",
-  "whatItIs": "Anti-HCV is a screening antibody test, reported as reactive or non-reactive.",
+  "answerLede": "A reactive Anti-HCV result does not tell whether the virus is still there. A second kind of test answers that.",
+  "whatItIs": "Anti-HCV is a screening antibody test. It looks for the body response rather than the virus itself.",
   "whyTested": "It is often included in pre-surgery, blood donation and liver assessment panels.",
   "purpose": "It picks up who should have a viral genetic test, since effective treatment exists for this infection [WHO].",
   "hasIndiaRange": false,
@@ -1553,13 +1590,15 @@
   "primarySource": {
    "body": "WHO",
    "detail": "Hepatitis C fact sheet",
-   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c",
+   "year": "2026"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Hepatitis Testing",
-    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Anti-HCV",
@@ -1582,7 +1621,7 @@
   "layTerm": "syphilis screening antibody",
   "inPlainWords": "This is a blood check for antibodies that can appear with a particular bacterial infection called syphilis.",
   "answerLede": "VDRL is only a first step. A reactive result needs a second, more specific test before anything is concluded.",
-  "whatItIs": "VDRL is named after the laboratory that developed it. It reports reactive or non-reactive, sometimes with a titre.",
+  "whatItIs": "VDRL is named after the laboratory that developed it. A titre shows how far the sample can be diluted.",
   "whyTested": "It is routinely done in pregnancy, before some procedures and whenever exposure is a concern.",
   "purpose": "Early detection matters because this infection responds well to treatment and can pass to a baby [MedlinePlus].",
   "hasIndiaRange": false,
@@ -1606,13 +1645,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: VDRL test",
-   "url": "https://medlineplus.gov/ency/article/003515.htm"
+   "url": "https://medlineplus.gov/ency/article/003515.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Syphilis Tests",
-    "url": "https://medlineplus.gov/lab-tests/syphilis-tests/"
+    "url": "https://medlineplus.gov/lab-tests/syphilis-tests/",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "VDRL",
@@ -1634,8 +1675,8 @@
   ],
   "layTerm": "early dengue virus protein",
   "inPlainWords": "This looks for a dengue virus protein that appears early in the illness.",
-  "answerLede": "The day of fever matters a lot here. A test taken late can come back negative even with dengue.",
-  "whatItIs": "NS1 is a protein released by dengue virus. The result is reported as positive or negative.",
+  "answerLede": "The day of fever matters a lot for the Dengue NS1 Antigen. A test taken late can come back negative even with dengue.",
+  "whatItIs": "NS1 is a protein released by dengue virus. Labs answer with a plain yes or no style finding.",
   "whyTested": "It is ordered in the first days of fever with body ache, especially during the mosquito season.",
   "purpose": "Picking up the virus early lets your doctor plan monitoring for warning signs [WHO].",
   "hasIndiaRange": false,
@@ -1660,7 +1701,8 @@
   "primarySource": {
    "body": "WHO",
    "detail": "Dengue and severe dengue fact sheet",
-   "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+   "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+   "year": "2025"
   },
   "extraSources": [
    {
@@ -1672,7 +1714,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Dengue Fever Testing",
-    "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+    "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/",
+    "year": "2026"
    }
   ],
   "primaryKeyword": "Dengue NS1 Antigen",
@@ -1694,8 +1737,8 @@
   ],
   "layTerm": "recent dengue antibody",
   "inPlainWords": "This looks for the first wave of antibodies your body makes against dengue.",
-  "answerLede": "Antibodies need a few days to appear. Testing about four days or more after symptoms start is more accurate.",
-  "whatItIs": "IgM is the early antibody class. The dengue version is reported as positive, negative or as a measured index.",
+  "answerLede": "Dengue IgM antibodies need a few days to appear. Testing about four days or more after symptoms start is more accurate.",
+  "whatItIs": "IgM is the early antibody class. Some labs add a measured index beside the finding.",
   "whyTested": "It is used when fever has lasted several days and dengue is possible.",
   "purpose": "A positive early antibody helps date the illness when the virus itself may no longer show [MedlinePlus].",
   "hasIndiaRange": false,
@@ -1719,13 +1762,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: Dengue Fever Testing",
-   "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+   "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/",
+   "year": "2026"
   },
   "extraSources": [
    {
     "body": "WHO",
     "detail": "Dengue and severe dengue fact sheet",
-    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Dengue IgM",
@@ -1747,7 +1792,7 @@
   ],
   "layTerm": "longer lasting dengue antibody",
   "inPlainWords": "This looks for longer lasting antibodies that remember a dengue infection.",
-  "answerLede": "A positive IgG often reflects an older encounter. On its own it does not show that dengue is causing today's fever.",
+  "answerLede": "A positive Dengue IgG often reflects an older encounter. On its own it does not show that dengue is causing today's fever.",
   "whatItIs": "IgG is the antibody class that usually appears later and stays. The dengue result is positive, negative or an index.",
   "whyTested": "It is read with NS1 and IgM to tell a first infection apart from a repeat one.",
   "purpose": "Knowing about an earlier infection matters, since a second one carries a greater risk of severe illness [WHO].",
@@ -1772,13 +1817,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: Dengue Fever Testing",
-   "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+   "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/",
+   "year": "2026"
   },
   "extraSources": [
    {
     "body": "WHO",
     "detail": "Dengue and severe dengue fact sheet",
-    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Dengue IgG",
@@ -1800,7 +1847,7 @@
   ],
   "layTerm": "recent typhoid antibody",
   "inPlainWords": "This looks for early antibodies your body makes against the typhoid germ.",
-  "answerLede": "A rapid typhoid card test is a clue, not a final answer. Culture of the blood remains the usual reference.",
+  "answerLede": "A rapid Typhoid IgM card test is a clue, not a final answer. Culture of the blood remains the usual reference.",
   "whatItIs": "Typhoid IgM detects the early antibody class against Salmonella Typhi, often with a rapid card or ELISA method.",
   "whyTested": "It may be ordered when fever has continued for several days and typhoid is being considered.",
   "purpose": "It can give a quicker hint than culture while a doctor decides on further steps [PLoS Negl Trop Dis, 2019].",
@@ -1833,7 +1880,8 @@
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Typhoid fever",
-    "url": "https://medlineplus.gov/ency/article/001332.htm"
+    "url": "https://medlineplus.gov/ency/article/001332.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Typhoid IgM",
@@ -1881,7 +1929,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Fibrinogen blood test",
-   "url": "https://medlineplus.gov/ency/article/003650.htm"
+   "url": "https://medlineplus.gov/ency/article/003650.htm",
+   "year": "2025"
   },
   "extraSources": [],
   "primaryKeyword": "Fibrinogen",
@@ -1929,7 +1978,8 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Bleeding time",
-   "url": "https://medlineplus.gov/ency/article/003656.htm"
+   "url": "https://medlineplus.gov/ency/article/003656.htm",
+   "year": "2025"
   },
   "extraSources": [],
   "primaryKeyword": "Bleeding Time",
@@ -2034,13 +2084,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Lactic acid test",
-   "url": "https://medlineplus.gov/ency/article/003507.htm"
+   "url": "https://medlineplus.gov/ency/article/003507.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Lactic Acid Test",
-    "url": "https://medlineplus.gov/lab-tests/lactic-acid-test/"
+    "url": "https://medlineplus.gov/lab-tests/lactic-acid-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Lactate",
@@ -2063,7 +2115,7 @@
   ],
   "layTerm": "vitamin D from sunlight and animal foods",
   "inPlainWords": "This measures the form of vitamin D that your skin makes in sunshine.",
-  "answerLede": "Look for the total vitamin D figure on your report. It usually matters more than D3 alone.",
+  "answerLede": "Look for the total figure, not only Vitamin D3. It usually matters more than D3 alone.",
   "whatItIs": "Vitamin D3 comes from sun on bare skin, animal foods and some supplements. The test measures its 25-hydroxy form.",
   "whyTested": "It may be reported separately from D2 to show the source, or when supplement effect is being followed.",
   "purpose": "Adequate vitamin D supports bones, so knowing your supply helps plan sensible habits [MedlinePlus].",
@@ -2096,13 +2148,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: 25-hydroxy vitamin D test",
-   "url": "https://medlineplus.gov/ency/article/003569.htm"
+   "url": "https://medlineplus.gov/ency/article/003569.htm",
+   "year": "2026"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Vitamin D Test",
-    "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/"
+    "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Vitamin D3",
@@ -2125,7 +2179,7 @@
   ],
   "layTerm": "lead exposure level",
   "inPlainWords": "This measures how much of the metal lead is present in your blood.",
-  "answerLede": "Lead has no useful role in the body. Finding and removing the source matters most.",
+  "answerLede": "Lead (Blood) checks a metal with no useful role. Finding and removing the source matters most.",
   "whatItIs": "The test counts lead in a sample from a vein or finger prick. It reflects fairly recent and ongoing exposure.",
   "whyTested": "It is used for workers around lead and for children at risk, and when exposure is suspected.",
   "purpose": "Children's growing brains are especially sensitive, so checking early protects development [MedlinePlus].",
@@ -2150,13 +2204,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Lead levels - blood",
-   "url": "https://medlineplus.gov/ency/article/003360.htm"
+   "url": "https://medlineplus.gov/ency/article/003360.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Lead poisoning",
-    "url": "https://medlineplus.gov/ency/article/002473.htm"
+    "url": "https://medlineplus.gov/ency/article/002473.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Lead (Blood)",
@@ -2178,7 +2234,7 @@
   ],
   "layTerm": "bile pigment in urine",
   "inPlainWords": "This checks whether a yellow bile pigment has appeared in your urine.",
-  "answerLede": "Bilirubin is not normally in urine. A positive dipstick is usually checked against liver blood tests.",
+  "answerLede": "Urine Bilirubin is not normally present. A positive dipstick is usually checked against liver blood tests.",
   "whatItIs": "Bilirubin comes from the breakdown of red cells and is handled by the liver. The dipstick shows negative or positive.",
   "whyTested": "It is part of a routine urine test and can flag liver or bile duct trouble early.",
   "purpose": "Its presence can show up before the skin or eyes look yellow, prompting liver checks [MedlinePlus].",
@@ -2204,13 +2260,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Encyclopedia: Bilirubin - urine",
-   "url": "https://medlineplus.gov/ency/article/003595.htm"
+   "url": "https://medlineplus.gov/ency/article/003595.htm",
+   "year": "2025"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Tests: Bilirubin in Urine",
-    "url": "https://medlineplus.gov/lab-tests/bilirubin-in-urine/"
+    "url": "https://medlineplus.gov/lab-tests/bilirubin-in-urine/",
+    "year": "2024"
    }
   ],
   "primaryKeyword": "Urine Bilirubin",
@@ -2233,7 +2291,7 @@
   ],
   "layTerm": "hidden blood in stool",
   "inPlainWords": "This looks for tiny amounts of blood in stool that you cannot see.",
-  "answerLede": "A positive result means further checks, not a conclusion. Many causes are benign.",
+  "answerLede": "A positive Stool Occult Blood result means further checks, not a conclusion. Many causes are benign.",
   "whatItIs": "Occult means hidden. The test can use a chemical card or an antibody method on a small stool sample.",
   "whyTested": "It is requested when anaemia or bowel complaints need explaining, and in some bowel health programmes.",
   "purpose": "Slow bleeding in the gut can drain iron unnoticed, and this is a simple way to spot it [MedlinePlus].",
@@ -2258,13 +2316,15 @@
   "primarySource": {
    "body": "MedlinePlus",
    "detail": "MedlinePlus Medical Tests: Fecal Occult Blood Test (FOBT)",
-   "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/"
+   "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/",
+   "year": "2024"
   },
   "extraSources": [
    {
     "body": "MedlinePlus",
     "detail": "MedlinePlus Medical Encyclopedia: Stool guaiac test",
-    "url": "https://medlineplus.gov/ency/article/003393.htm"
+    "url": "https://medlineplus.gov/ency/article/003393.htm",
+    "year": "2025"
    }
   ],
   "primaryKeyword": "Stool Occult Blood",
@@ -2272,6 +2332,546 @@
    "Stool Occult Blood stool test",
    "Stool Occult Blood normal range",
    "Stool Occult Blood high meaning"
+  ]
+ },
+ {
+  "canonical": "Faecal Immunochemical Test (FIT)",
+  "reviewPending": true,
+  "panel": "iron",
+  "unit": "µg Hb/g",
+  "sampleType": "stool",
+  "aka": [
+   "FIT",
+   "Fecal immunochemical test",
+   "iFOBT",
+   "Faecal haemoglobin"
+  ],
+  "layTerm": "measured human blood in stool",
+  "inPlainWords": "This measures small traces of human blood protein in a stool sample.",
+  "answerLede": "The Faecal Immunochemical Test (FIT) is a sorting tool that helps decide who needs a closer look. A single number is not an answer on its own.",
+  "whatItIs": "FIT uses antibodies that react only to human haemoglobin, the oxygen carrying protein in red cells.",
+  "whyTested": "Doctors use it when bowel changes, anaemia or tummy complaints need checking, to decide on further examination.",
+  "purpose": "Bleeding too slight to see can still be counted, which helps decide who should have a colonoscopy sooner [NICE, 2023].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "10 µg of haemoglobin per gram or more prompts referral under UK guidance",
+  "rangeNote": "UK guidance uses 10 µg haemoglobin per gram of stool or more to prompt referral in people with symptoms",
+  "highMeans": "At or above the cut-off, referral for bowel examination is advised. Most causes of bleeding are still not cancer.",
+  "lowMeans": "Below the cut-off, serious bowel disease is less likely. Ongoing symptoms still need medical review.",
+  "factors": [
+   "Piles and other bleeding sources",
+   "Time between sampling and testing",
+   "The test kit",
+   "Bleeding that comes and goes"
+  ],
+  "indiaContext": "The 10 µg/g threshold comes from UK guidance, not an Indian one. Ask your doctor which cut-off your lab applies.",
+  "relatedParameterCanonicals": [
+   "Stool Occult Blood",
+   "Hemoglobin",
+   "Ferritin",
+   "Faecal Calprotectin"
+  ],
+  "primarySource": {
+   "body": "NICE",
+   "detail": "Quantitative faecal immunochemical testing to guide colorectal cancer pathway referral in primary care (HTG690, formerly DG56)",
+   "url": "https://www.nice.org.uk/guidance/htg690/chapter/1-Recommendations",
+   "year": "2023"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Fecal Occult Blood Test (FOBT)",
+    "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/",
+    "year": "2024"
+   }
+  ],
+  "primaryKeyword": "Faecal Immunochemical Test (FIT)",
+  "secondaryKeywords": [
+   "FIT stool test",
+   "FIT normal range",
+   "FIT high meaning"
+  ]
+ },
+ {
+  "canonical": "Faecal Calprotectin",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "µg/g",
+  "sampleType": "stool",
+  "aka": [
+   "Calprotectin",
+   "Fecal calprotectin",
+   "Stool calprotectin"
+  ],
+  "layTerm": "gut inflammation marker",
+  "inPlainWords": "This measures a white cell protein in stool that rises when the bowel is inflamed.",
+  "answerLede": "Faecal Calprotectin helps separate an inflamed bowel from other causes of tummy trouble. It cannot name the condition.",
+  "whatItIs": "Calprotectin is released by white blood cells called neutrophils, which gather in inflamed tissue.",
+  "whyTested": "It is used for long-lasting diarrhoea or pain, and to follow known inflammatory bowel disease.",
+  "purpose": "A simple stool sample can show whether an invasive look inside is likely to be useful [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "studies often use a cut-off of 50 µg/g; labs vary",
+  "rangeNote": "Studies often use 50 µg/g as a cut-off, and laboratories may set different limits",
+  "highMeans": "A higher level usually means bowel inflammation. Infection, coeliac disease, some pain medicines and inflammatory bowel disease are possible reasons.",
+  "lowMeans": "A low level makes inflammatory bowel disease less likely. False negatives can happen, especially in children.",
+  "factors": [
+   "Gut infections",
+   "Anti-inflammatory pain medicines",
+   "Age",
+   "Sample handling",
+   "Treatment already given"
+  ],
+  "indiaContext": "Gut infections are common in India and can raise this marker. A repeat test after recovery may be suggested.",
+  "relatedParameterCanonicals": [
+   "CRP",
+   "Faecal Immunochemical Test (FIT)",
+   "Anti-tTG IgA"
+  ],
+  "primarySource": {
+   "body": "Aliment Pharmacol Ther",
+   "detail": "Diagnostic performance of faecal calprotectin in distinguishing inflammatory bowel disease from irritable bowel syndrome in adults: systematic review with meta-analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/37823411/",
+   "year": "2023"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Calprotectin Stool Test",
+    "url": "https://medlineplus.gov/lab-tests/calprotectin-stool-test/",
+    "year": "2024"
+   }
+  ],
+  "primaryKeyword": "Faecal Calprotectin",
+  "secondaryKeywords": [
+   "Faecal Calprotectin stool test",
+   "Faecal Calprotectin normal range",
+   "Faecal Calprotectin high meaning"
+  ]
+ },
+ {
+  "canonical": "Neutrophil/Lymphocyte Ratio",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "ratio",
+  "sampleType": "blood",
+  "aka": [
+   "NLR",
+   "Neutrophil to lymphocyte ratio",
+   "N/L ratio"
+  ],
+  "layTerm": "balance of two white cell types",
+  "inPlainWords": "This compares two kinds of white blood cells that respond differently to stress.",
+  "answerLede": "The Neutrophil/Lymphocyte Ratio shifts with ordinary illness. It is a rough signal, not a specific test.",
+  "whatItIs": "The ratio divides the neutrophil count by the lymphocyte count from the same blood count.",
+  "whyTested": "Some reports print it as extra context about inflammation. Doctors mostly rely on the counts themselves.",
+  "purpose": "It condenses the body's two-sided white cell response into one figure that is easy to track [BMC Res Notes, 2017].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "0.78 to 3.53 in one study of healthy non-elderly adults",
+  "rangeNote": "One study of healthy adults who were not elderly found 0.78 to 3.53",
+  "highMeans": "A higher ratio can be seen with infection, inflammation and several long-term conditions. It does not point to one cause.",
+  "lowMeans": "A lower ratio means neutrophils are few compared with lymphocytes. Your doctor checks the actual counts.",
+  "factors": [
+   "Recent infection",
+   "Inflammation",
+   "Long-term heart or immune conditions",
+   "Age",
+   "The blood analyser used"
+  ],
+  "indiaContext": "The quoted healthy range does not come from an Indian study. A single raised value is rarely meaningful alone.",
+  "relatedParameterCanonicals": [
+   "Neutrophils",
+   "Lymphocytes",
+   "Absolute Neutrophil Count",
+   "Absolute Lymphocyte Count"
+  ],
+  "primarySource": {
+   "body": "BMC Res Notes",
+   "detail": "What is the normal value of the neutrophil-to-lymphocyte ratio?",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/28057051/",
+   "year": "2017"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Blood differential test",
+    "url": "https://medlineplus.gov/ency/article/003657.htm",
+    "year": "2025"
+   }
+  ],
+  "primaryKeyword": "Neutrophil/Lymphocyte Ratio",
+  "secondaryKeywords": [
+   "NLR blood test",
+   "NLR normal range",
+   "NLR high meaning"
+  ]
+ },
+ {
+  "canonical": "FIB-4 Index",
+  "reviewPending": true,
+  "panel": "liver",
+  "unit": "index",
+  "sampleType": "blood",
+  "aka": [
+   "FIB-4",
+   "Fibrosis-4 score"
+  ],
+  "layTerm": "liver scarring estimate score",
+  "inPlainWords": "This is a calculated score that estimates how likely the liver is to have significant scarring.",
+  "answerLede": "The FIB-4 Index mainly helps sort out who needs a liver stiffness scan. It is not a direct view of the liver.",
+  "whatItIs": "The score combines your age, two liver enzymes called AST and ALT, and your platelet count.",
+  "whyTested": "It is used in people with fatty liver or long-term liver conditions to decide on further checks.",
+  "purpose": "Using routine results, it can spare many people a biopsy while flagging those to assess further [Medicine, 2024].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "below 1.30 suggests low likelihood; above 2.67 suggests higher likelihood of advanced scarring",
+  "rangeNote": "In fatty liver studies, 1.30 and 2.67 are used as the lower and upper cut-offs",
+  "highMeans": "Above 2.67 points to a higher chance of advanced scarring. A specialist confirms with a scan or other tests.",
+  "lowMeans": "Below 1.30 makes advanced scarring unlikely. It does not exclude fat or mild damage in the liver.",
+  "factors": [
+   "Age",
+   "Temporary rises in liver enzymes",
+   "Low platelets from other causes",
+   "Recent illness or alcohol"
+  ],
+  "indiaContext": "If a scan mentions fatty liver, ask your doctor whether a FIB-4 score would help.",
+  "relatedParameterCanonicals": [
+   "AST (SGOT)",
+   "ALT (SGPT)",
+   "Platelet Count",
+   "GGT"
+  ],
+  "primarySource": {
+   "body": "Medicine (Baltimore)",
+   "detail": "Diagnostic role of the fibrosis-4 index and nonalcoholic fatty liver disease fibrosis score",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39470560/",
+   "year": "2024"
+  },
+  "extraSources": [],
+  "primaryKeyword": "FIB-4 Index",
+  "secondaryKeywords": [
+   "FIB-4 Index blood test",
+   "FIB-4 Index normal range",
+   "FIB-4 Index high meaning"
+  ]
+ },
+ {
+  "canonical": "High-Sensitivity Troponin I",
+  "reviewPending": true,
+  "panel": "cardiac",
+  "unit": "ng/L",
+  "sampleType": "blood",
+  "aka": [
+   "hs-TnI",
+   "hsTnI",
+   "High sensitivity troponin I"
+  ],
+  "layTerm": "very sensitive heart muscle protein test",
+  "inPlainWords": "This detects very small amounts of a protein released when heart muscle is injured.",
+  "answerLede": "Chest pain or breathlessness is an emergency, whatever your High-Sensitivity Troponin I shows. Do not wait to interpret this yourself.",
+  "whatItIs": "Troponin I sits inside heart muscle cells. A high-sensitivity assay measures much lower levels than older tests.",
+  "whyTested": "It is mainly used in emergency care for suspected heart injury, often repeated after a few hours.",
+  "purpose": "Comparing repeat values shows whether injury is happening right now or has been steady [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "limits are assay-specific and often differ for women and men",
+  "rangeNote": "Upper limits are specific to each assay and often differ for women and men",
+  "highMeans": "A raised level means heart muscle injury. A heart attack is one cause; kidney disease, heart failure, infection and clots are others.",
+  "lowMeans": "A very low level makes recent injury less likely, especially when repeated. Doctors still weigh your symptoms.",
+  "factors": [
+   "Time since symptoms began",
+   "Kidney disease",
+   "Very long hard exercise",
+   "Sex and age",
+   "The assay used"
+  ],
+  "indiaContext": "In India, call emergency services or go to hospital for chest pain. Do not delay to book a lab test.",
+  "relatedParameterCanonicals": [
+   "Troponin I",
+   "High-Sensitivity Troponin T",
+   "CK-MB",
+   "NT-proBNP"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Troponin Test",
+   "url": "https://medlineplus.gov/lab-tests/troponin-test/",
+   "year": "2026"
+  },
+  "extraSources": [
+   {
+    "body": "Clin Chem Lab Med",
+    "detail": "Determination of sex-specific 99th percentile upper reference limits for a point of care high sensitivity cardiac troponin I assay",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/34022125/",
+    "year": "2021"
+   }
+  ],
+  "primaryKeyword": "High-Sensitivity Troponin I",
+  "secondaryKeywords": [
+   "High-Sensitivity Troponin I blood test",
+   "High-Sensitivity Troponin I normal range",
+   "High-Sensitivity Troponin I high meaning"
+  ]
+ },
+ {
+  "canonical": "Lithium",
+  "reviewPending": true,
+  "panel": "minerals",
+  "unit": "mmol/L",
+  "sampleType": "blood",
+  "aka": [
+   "Serum lithium",
+   "Lithium level"
+  ],
+  "layTerm": "lithium medicine level",
+  "inPlainWords": "This checks how much of the mood medicine lithium is in your blood.",
+  "answerLede": "Timing is essential for a Lithium test. A sample taken too soon after a dose reads falsely high.",
+  "whatItIs": "Lithium is a medicine used for bipolar disorder. The test measures its level, usually half a day after the last tablet.",
+  "whyTested": "The useful amount and the harmful amount are close, so regular checks are part of treatment.",
+  "purpose": "Keeping the level inside its window helps the medicine work while limiting harm [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "0.5 to 1.2 mmol/L, measured 12 hours after a dose",
+  "highMeans": "A higher level can build up with dehydration, other medicines or kidney problems. Contact your doctor promptly, urgently if unwell.",
+  "lowMeans": "A lower level may mean the dose is missed or not enough. Never change your dose without your prescriber.",
+  "factors": [
+   "Time since the last dose",
+   "Dehydration",
+   "Other medicines",
+   "Kidney function",
+   "Missed doses"
+  ],
+  "indiaContext": "Hot weather and fluid loss matter in India. Ask your doctor what to do during fever, vomiting or diarrhoea.",
+  "relatedParameterCanonicals": [
+   "Creatinine",
+   "Sodium",
+   "TSH",
+   "Calcium"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Therapeutic drug levels",
+   "url": "https://medlineplus.gov/ency/article/003430.htm",
+   "year": "2025"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Lithium toxicity",
+    "url": "https://medlineplus.gov/ency/article/002667.htm",
+    "year": "2025"
+   }
+  ],
+  "primaryKeyword": "Lithium",
+  "secondaryKeywords": [
+   "Lithium blood test",
+   "Lithium normal range",
+   "Lithium high meaning"
+  ]
+ },
+ {
+  "canonical": "Valproic Acid",
+  "reviewPending": true,
+  "panel": "liver",
+  "unit": "µg/mL",
+  "sampleType": "blood",
+  "aka": [
+   "Valproate level",
+   "Sodium valproate level",
+   "Serum valproate"
+  ],
+  "layTerm": "seizure medicine level",
+  "inPlainWords": "This checks the amount of the medicine valproic acid in your blood.",
+  "answerLede": "The Valproic Acid target band is a guide, not a rule for everyone. How you feel matters alongside the number.",
+  "whatItIs": "Valproic acid is used for seizures and some other conditions. The test measures how much is circulating.",
+  "whyTested": "It helps a doctor adjust the dose, check that it is taken as planned, or look into side effects.",
+  "purpose": "A measured level shows whether the amount reaching your blood matches what was intended [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "50 to 100 µg/mL",
+  "highMeans": "A higher level may mean the dose needs review. Unusual sleepiness or confusion needs urgent care.",
+  "lowMeans": "A lower level may follow missed doses or interactions. Do not change the dose on your own.",
+  "factors": [
+   "Time of the sample after a dose",
+   "Missed doses",
+   "Other medicines",
+   "How your body processes it"
+  ],
+  "indiaContext": "Bring your dose timing and a list of all medicines, including traditional remedies, when you review this result.",
+  "relatedParameterCanonicals": [
+   "ALT (SGPT)",
+   "Platelet Count",
+   "Ammonia"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Therapeutic drug levels",
+   "url": "https://medlineplus.gov/ency/article/003430.htm",
+   "year": "2025"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Valproic Acid",
+  "secondaryKeywords": [
+   "Valproic acid blood test",
+   "Valproic acid normal range",
+   "Valproic acid high meaning"
+  ]
+ },
+ {
+  "canonical": "Glucose (2 Hours)",
+  "reviewPending": true,
+  "panel": "diabetes",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "2 hour glucose",
+   "2-hr plasma glucose",
+   "Glucose 2 hr"
+  ],
+  "layTerm": "sugar two hours after a drink or meal",
+  "inPlainWords": "This shows how your blood sugar looks two hours after taking sugar or food.",
+  "answerLede": "For Glucose (2 Hours), check whether your sample followed a measured glucose drink or an ordinary meal. The limits are meant for the drink.",
+  "whatItIs": "In an oral glucose tolerance test you drink 75 grams of glucose, and blood is sampled two hours later.",
+  "whyTested": "It shows how quickly the body clears sugar, and can pick up problems a fasting sample misses.",
+  "purpose": "Handling a sugar load tests the system under strain rather than at rest [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "below 140 mg/dL normal; 140 to 199 impaired glucose tolerance; 200 or above in the diabetes range (75 g test, not pregnant)",
+  "rangeNote": "Two hours after a 75 gram glucose drink, below 140 mg/dL is considered normal in non-pregnant adults",
+  "highMeans": "From 140 to 199 mg/dL is called impaired glucose tolerance, and 200 or above falls in the diabetes range. Your doctor confirms this.",
+  "lowMeans": "A low value can follow a delayed sample or certain medicines. Tell your doctor if you felt shaky or faint.",
+  "factors": [
+   "Whether it was a glucose drink or a meal",
+   "Exact timing",
+   "Activity during the wait",
+   "Recent illness",
+   "Some medicines"
+  ],
+  "indiaContext": "Indian labs often report post-meal sugar as PPBS. Pregnancy testing uses different limits.",
+  "relatedParameterCanonicals": [
+   "Fasting Glucose",
+   "Postprandial Glucose",
+   "OGTT",
+   "HbA1c"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Glucose tolerance test - non-pregnant",
+   "url": "https://medlineplus.gov/ency/article/003466.htm",
+   "year": "2025"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Glucose (2 Hours)",
+  "secondaryKeywords": [
+   "Glucose (2 Hours) blood test",
+   "Glucose (2 Hours) normal range",
+   "Glucose (2 Hours) high meaning"
+  ]
+ },
+ {
+  "canonical": "Post-Prandial Insulin",
+  "reviewPending": true,
+  "panel": "diabetes",
+  "unit": "µIU/mL",
+  "sampleType": "blood",
+  "aka": [
+   "PP insulin",
+   "Post meal insulin",
+   "2 hour insulin"
+  ],
+  "layTerm": "insulin level after a meal",
+  "inPlainWords": "This measures how much insulin is in your blood after eating.",
+  "answerLede": "Post-Prandial Insulin has no widely agreed normal value. Sugar measured at the same time gives it meaning.",
+  "whatItIs": "Insulin is the pancreas hormone that moves glucose into cells. This version is sampled after food.",
+  "whyTested": "A doctor may order it when looking at how the body responds to sugar or when lows happen after meals.",
+  "purpose": "Seeing insulin beside glucose shows how hard the pancreas is working to keep levels steady [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "no standard adult range after meals",
+  "rangeNote": "There is no standard post-meal insulin range, and laboratories may print their own",
+  "highMeans": "A higher level with normal or slightly high sugar can mean cells respond less to insulin. It is not proof alone.",
+  "lowMeans": "A low level alongside high sugar can mean the pancreas is not making enough. Further tests are needed.",
+  "factors": [
+   "What and when you ate",
+   "Body weight",
+   "Insulin treatment",
+   "Exercise",
+   "The laboratory method"
+  ],
+  "indiaContext": "Some Indian health packages add this test. Its value without a paired glucose reading is limited.",
+  "relatedParameterCanonicals": [
+   "Fasting Insulin",
+   "Postprandial Glucose",
+   "C-Peptide",
+   "HOMA-IR"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Insulin in Blood Test",
+   "url": "https://medlineplus.gov/lab-tests/insulin-in-blood/",
+   "year": "2026"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Post-Prandial Insulin",
+  "secondaryKeywords": [
+   "Post prandial insulin blood test",
+   "Post prandial insulin normal range",
+   "Post prandial insulin high meaning"
+  ]
+ },
+ {
+  "canonical": "Blood Group (ABO)",
+  "reviewPending": true,
+  "panel": "cbc",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "Blood group",
+   "ABO group",
+   "Blood type",
+   "ABO and Rh typing"
+  ],
+  "layTerm": "blood type",
+  "inPlainWords": "This tells which markers sit on your red blood cells.",
+  "answerLede": "A Blood Group (ABO) is a fixed trait, not a health score. No type is better than another.",
+  "whatItIs": "ABO typing looks for two markers on red cells. A separate Rh check is done alongside.",
+  "whyTested": "It is needed before transfusion or transplant and is routine in pregnancy.",
+  "purpose": "Matching donated blood correctly prevents a serious immune reaction [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "A, B, AB or O, each Rh positive or negative",
+  "rangeNote": "The result is a type, A, B, AB or O with Rh positive or negative, rather than a range",
+  "highMeans": "A blood group is not high or low. Your report simply names your type.",
+  "lowMeans": "There is no low result. If two reports differ, ask the laboratory to repeat and confirm.",
+  "factors": [
+   "Inherited genes",
+   "Recent transfusion",
+   "Marrow transplant",
+   "Sample labelling errors"
+  ],
+  "indiaContext": "Keep your blood group record handy, but hospitals will still test again before any transfusion.",
+  "relatedParameterCanonicals": [
+   "Hemoglobin"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Why does the Rh result matter in pregnancy?",
+    "a": "If the Rh types of parent and baby differ, careful testing and care can prevent anaemia and jaundice in the newborn."
+   }
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Blood typing",
+   "url": "https://medlineplus.gov/ency/article/003345.htm",
+   "year": "2026"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Blood Group (ABO)",
+  "secondaryKeywords": [
+   "Blood group blood test",
+   "Blood group normal range",
+   "Blood group high meaning"
   ]
  }
 ]

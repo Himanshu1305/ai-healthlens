@@ -181,7 +181,9 @@ function buildAnswerBlock(f: ParameterFact, citation: string, primaryBody: strin
   const sampleLower = f.sampleType;
   const s1 = `${f.canonical}${akaClause} is a ${sampleLower} test that reports your ${measuresTerm(f)} result.`;
 
-  const s2 = f.rangeNote ? `${f.rangeNote} ${citation}.` : rangeClause(f, citation, primaryBody);
+  const s2 = f.rangeNote
+    ? `${f.hasIndiaRange ? "" : `No India-specific interval is published for ${f.canonical}. `}${f.rangeNote} ${citation}.`
+    : rangeClause(f, citation, primaryBody);
 
   const dir = DIRECTION_OVERRIDES[f.canonical]?.direction;
   let s3: string;

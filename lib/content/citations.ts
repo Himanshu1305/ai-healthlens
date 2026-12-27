@@ -111,6 +111,32 @@ export const APPROVED_CITATION_BODIES: string[] = [
   // Consistent with the existing acceptance of peer-reviewed journals above
   // (British Journal of Haematology, Diabetes Care).
   "StatPearls",
+  // --- Dec 2026 guide batch: patient references and peer-reviewed journals ----
+  "Aliment Pharmacol Ther",
+  "Am J Trop Med Hyg",
+  "BMC Infect Dis",
+  "BMC Res Notes",
+  "Clin Chem Lab Med",
+  "Clin Chim Acta",
+  "Clin Lab",
+  "Clin Liver Dis",
+  "Crit Rev Clin Lab Sci",
+  "Cureus",
+  "East Afr Med J",
+  "Indian J Pathol Microbiol",
+  "Indian J Pediatr",
+  "J Med Life",
+  "JAMA Netw Open",
+  "Lupus",
+  "Medicine (Baltimore)",
+  "MedlinePlus",
+  "NHS",
+  "NIDDK",
+  "Nutr Metab Cardiovasc Dis",
+  "PLoS Negl Trop Dis",
+  "Pediatr Transplant",
+  "Platelets",
+  "Toxins",
 ];
 
 const APPROVED_LOWER = APPROVED_CITATION_BODIES.map((b) => b.toLowerCase());
