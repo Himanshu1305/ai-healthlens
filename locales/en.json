@@ -1212,5 +1212,12 @@
     "retestIcs": "Add to calendar",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "Suggested date:"
+  },
+  "readingSidebar": {
+    "onThisPage": "On this page",
+    "related": "Related tests and calculators",
+    "ctaTitle": "Understand your own report",
+    "ctaBody": "Upload a lab report and get every value explained in plain language.",
+    "ctaButton": "Upload my report"
   }
 }

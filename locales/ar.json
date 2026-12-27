@@ -296,5 +296,12 @@
     "retestIcs": "أضف إلى التقويم",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "التاريخ المقترح:"
+  },
+  "readingSidebar": {
+    "onThisPage": "في هذه الصفحة",
+    "related": "تحاليل وحاسبات ذات صلة",
+    "ctaTitle": "افهم تقريرك الخاص",
+    "ctaBody": "ارفع تقرير المختبر واحصل على شرح لكل قيمة بلغة بسيطة.",
+    "ctaButton": "ارفع تقريري"
   }
 }

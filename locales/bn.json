@@ -296,5 +296,12 @@
     "retestIcs": "ক্যালেন্ডারে যোগ করুন",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "প্রস্তাবিত তারিখ:"
+  },
+  "readingSidebar": {
+    "onThisPage": "এই পৃষ্ঠায়",
+    "related": "সম্পর্কিত পরীক্ষা ও ক্যালকুলেটর",
+    "ctaTitle": "নিজের রিপোর্ট বুঝুন",
+    "ctaBody": "ল্যাব রিপোর্ট আপলোড করুন এবং প্রতিটি মান সহজ ভাষায় বুঝে নিন।",
+    "ctaButton": "আমার রিপোর্ট আপলোড করুন"
   }
 }

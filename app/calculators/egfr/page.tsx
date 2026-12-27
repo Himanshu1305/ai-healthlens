@@ -11,6 +11,7 @@ import {
   medicalDevice,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -97,7 +98,7 @@ export default function EgfrCalculatorPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14" related={[{ label: "eGFR", href: "/parameters/egfr" }, { label: "Creatinine", href: "/parameters/creatinine" }, { label: "Urea", href: "/parameters/urea" }, { label: "Creatinine test guide", href: "/blog/creatinine-blood-test" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -230,6 +231,6 @@ Scr = serum creatinine in mg/dL
       </div>
 
       <MedicalDisclaimer className="mt-10 max-w-2xl" />
-    </div>
+    </ReadingLayout>
   );
 }

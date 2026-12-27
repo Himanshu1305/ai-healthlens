@@ -296,5 +296,12 @@
     "retestIcs": "Añadir al calendario",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "Fecha sugerida:"
+  },
+  "readingSidebar": {
+    "onThisPage": "En esta página",
+    "related": "Análisis y calculadoras relacionados",
+    "ctaTitle": "Entienda su propio informe",
+    "ctaBody": "Suba un informe de laboratorio y lea cada valor explicado en lenguaje sencillo.",
+    "ctaButton": "Subir mi informe"
   }
 }

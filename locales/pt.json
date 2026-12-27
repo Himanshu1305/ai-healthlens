@@ -296,5 +296,12 @@
     "retestIcs": "Adicionar ao calendário",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "Data sugerida:"
+  },
+  "readingSidebar": {
+    "onThisPage": "Nesta página",
+    "related": "Exames e calculadoras relacionados",
+    "ctaTitle": "Entenda o seu próprio laudo",
+    "ctaBody": "Envie um laudo de laboratório e veja cada valor explicado em linguagem simples.",
+    "ctaButton": "Enviar meu laudo"
   }
 }

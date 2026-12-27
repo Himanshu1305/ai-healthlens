@@ -14,6 +14,7 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { MeeraAccess } from "@/components/MeeraAccess";
 import { breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 /**
  * app/(marketing)/meera/page.tsx — the dedicated, INDEXED Meera page (OVERNIGHT
@@ -83,7 +84,7 @@ export default async function MeeraPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 sm:py-12">
+    <ReadingLayout className="py-8 sm:py-12">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
@@ -275,6 +276,6 @@ export default async function MeeraPage() {
       />
 
       <MedicalDisclaimer className="mt-10" />
-    </div>
+    </ReadingLayout>
   );
 }

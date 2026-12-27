@@ -11,6 +11,7 @@ import { shouldShowDraftBanner } from "@/lib/publish";
 import { slugFromCanonical } from "@/lib/parameters/catalog";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 /** Extract FAQ Q&A from an article's "Frequently asked questions" H3/P pairs. */
 function extractArticleFaqs(html: string): Array<{ q: string; a: string }> {
@@ -102,7 +103,11 @@ export default async function ArticlePage({
     .filter((p): p is { cn: string; slug: string } => p.slug !== null);
 
   return (
-    <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout
+      className="py-10 sm:py-14"
+      related={relatedParams.map((p) => ({ label: p.cn, href: `/parameters/${p.slug}` }))}
+    >
+    <article>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
@@ -190,5 +195,6 @@ export default async function ArticlePage({
         <MedicalDisclaimer />
       </div>
     </article>
+    </ReadingLayout>
   );
 }
