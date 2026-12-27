@@ -14,6 +14,7 @@ import { BandedScale } from "@/components/BandedScale";
 import { valueBandScale } from "@/lib/results/value-band-scale";
 import { FallbackOneLiner } from "@/components/FallbackOneLiner";
 import { isBorderline } from "@/lib/results/borderline";
+import { plainLabel } from "@/lib/results/glance";
 
 /**
  * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
@@ -130,7 +131,13 @@ export async function ParameterCard({
 
       {/* Row 1 — name + value */}
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="font-medium text-ink">{p.canonical}</h3>
+        <h3 className="font-medium text-ink">
+          {p.canonical}
+          {/* Dec 2026 — plain words next to the lab name, only when they add meaning. */}
+          {plainLabel(p.canonical) && (
+            <span data-testid="card-plain-label" className="font-normal text-muted"> · {plainLabel(p.canonical)}</span>
+          )}
+        </h3>
         {(showValue || p.isQualitative) && (
           <span
             className="whitespace-nowrap tabular-nums font-semibold text-ink"

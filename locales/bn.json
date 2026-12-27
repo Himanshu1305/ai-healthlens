@@ -272,5 +272,29 @@
     "calculators": "ক্যালকুলেটর",
     "biologicalAge": "বায়োলজিক্যাল এজ ক্যালকুলেটর",
     "questionsNotebook": "ডাক্তারকে জিজ্ঞাসা করার প্রশ্ন"
+  },
+  "glance": {
+    "heading": "এক নজরে আপনার রিপোর্ট",
+    "scoreLabel": "সীমার-মধ্যে স্কোর",
+    "scoreExplain": "{total}টির মধ্যে {within}টি ফলাফল আপনার ল্যাবের সীমার মধ্যে।",
+    "noScore": "আপনার ল্যাব তুলনার জন্য সীমা ছাপেনি।",
+    "nextStep": "পরের ধাপ",
+    "urgencyWeek": "এই সপ্তাহে ডাক্তারের সঙ্গে যোগাযোগ করুন",
+    "urgencyNextVisit": "পরের ভিজিটে আলোচনা করুন",
+    "urgencyRoutine": "নিয়মিত",
+    "systemsHeading": "শরীরের তন্ত্র অনুযায়ী",
+    "statusGood": "ভালো",
+    "statusAttention": "মনোযোগ দিন",
+    "statusUrgent": "শীঘ্রই ডাক্তার দেখান",
+    "outOf": "{tested}টির মধ্যে {out}টি সীমার বাইরে",
+    "foodHeading": "সহায়ক খাবার",
+    "foodRichIn": "{nutrient} সমৃদ্ধ খাবার",
+    "retestHeading": "কবে আবার পরীক্ষা করবেন",
+    "retestTextSystem": "{system}-এর পুনঃপরীক্ষা সাধারণত প্রায় {weeks} সপ্তাহ পরে হয়। আপনার ডাক্তার অন্য পরামর্শ দিতে পারেন।",
+    "retestTextRoutine": "সব কিছু সীমার মধ্যে। বেশিরভাগ মানুষ বছরে একবার পরীক্ষা করান।",
+    "retestNoInterval": "এই পরীক্ষাগুলি কবে আবার করবেন, ডাক্তারকে জিজ্ঞাসা করুন।",
+    "retestIcs": "ক্যালেন্ডারে যোগ করুন",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "প্রস্তাবিত তারিখ:"
   }
 }

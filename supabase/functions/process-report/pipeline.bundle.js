@@ -224,6 +224,215 @@ var init_gemini = __esm({
   }
 });
 
+// lib/content/synthesis-safety.ts
+function diagnosticInferenceViolations(text) {
+  const t = text ?? "";
+  if (!t.trim()) return [];
+  const out = [];
+  INFERENCE_CONDITION_RE.lastIndex = 0;
+  let m;
+  while ((m = INFERENCE_CONDITION_RE.exec(t)) !== null) {
+    out.push(m[0].replace(/\s+/g, " ").trim());
+    if (m.index === INFERENCE_CONDITION_RE.lastIndex) INFERENCE_CONDITION_RE.lastIndex++;
+  }
+  return out;
+}
+function predictionViolations(text) {
+  const t = (text ?? "").toLowerCase();
+  if (!t.trim()) return [];
+  return PREDICTION_PHRASES.filter((p) => t.includes(p));
+}
+var CONDITION_NOUNS, INFERENCE_PHRASES, PREDICTION_PHRASES, WORD, CONDITION_ALT, INFERENCE_ALT, WINDOW_WORDS, INFERENCE_CONDITION_RE;
+var init_synthesis_safety = __esm({
+  "lib/content/synthesis-safety.ts"() {
+    CONDITION_NOUNS = [
+      "metabolic syndrome",
+      "insulin resistance",
+      "insulin-resistance",
+      "prediabetes",
+      "pre-diabetes",
+      "diabetes",
+      "diabetic",
+      "hypertension",
+      "hypertensive",
+      "an?emia",
+      "an?aemia",
+      "an?emic",
+      "hypothyroidism",
+      "hyperthyroidism",
+      "thyroid disorder",
+      "thyroid disease",
+      "subclinical hypothyroidism",
+      "kidney disease",
+      "chronic kidney disease",
+      "renal failure",
+      "liver disease",
+      "fatty liver",
+      "hepatitis",
+      "cirrhosis",
+      "heart disease",
+      "cardiovascular disease",
+      "coronary artery disease",
+      "atherosclerosis",
+      "dyslipidaemia",
+      "dyslipidemia",
+      "osteoporosis",
+      "cancer",
+      "malignancy",
+      "infection"
+    ];
+    INFERENCE_PHRASES = [
+      "suggest",
+      "suggests",
+      "suggesting",
+      "suggestive of",
+      "indicate",
+      "indicates",
+      "indicating",
+      "indicative of",
+      "consistent with",
+      "point to",
+      "points to",
+      "pointing to",
+      "signs of",
+      "sign of",
+      "evidence of",
+      "diagnostic of",
+      "characteristic of",
+      "typical of",
+      "hallmark of",
+      "in keeping with",
+      "may indicate",
+      "could indicate",
+      "may mean you have",
+      "means you have",
+      "a marker of"
+    ];
+    PREDICTION_PHRASES = [
+      "will develop",
+      "will cause",
+      "will get",
+      "you will get",
+      "will lead to",
+      "you will have",
+      "you will suffer",
+      "is going to",
+      "are going to",
+      "guaranteed to",
+      "inevitably",
+      "over time you will"
+    ];
+    WORD = "[A-Za-z][A-Za-z'-]*";
+    CONDITION_ALT = CONDITION_NOUNS.join("|");
+    INFERENCE_ALT = INFERENCE_PHRASES.map((p) => p.replace(/\s+/g, "\\s+")).join("|");
+    WINDOW_WORDS = 6;
+    INFERENCE_CONDITION_RE = new RegExp(
+      `\\b(?:${INFERENCE_ALT})\\b(?:\\s+${WORD}){0,${WINDOW_WORDS}}\\s+(?:a|an|the|early|likely|possible|probable|some)?\\s*\\b(?:${CONDITION_ALT})\\b`,
+      "gi"
+    );
+  }
+});
+
+// lib/parameters/fallback-cache.ts
+var fallback_cache_exports = {};
+__export(fallback_cache_exports, {
+  getCachedFallback: () => getCachedFallback,
+  setCachedFallback: () => setCachedFallback
+});
+async function getCachedFallback(supabase, name) {
+  try {
+    const { data, error } = await supabase.from("parameter_fallbacks").select("description, t2_passed").eq("name", name).maybeSingle();
+    if (error || !data || data.t2_passed === false) return null;
+    return data.description ?? null;
+  } catch {
+    return null;
+  }
+}
+async function setCachedFallback(supabase, name, description) {
+  try {
+    await supabase.from("parameter_fallbacks").upsert({ name, description, t2_passed: true }, { onConflict: "name" });
+  } catch {
+  }
+}
+var init_fallback_cache = __esm({
+  "lib/parameters/fallback-cache.ts"() {
+  }
+});
+
+// lib/parameters/generate-fallback.ts
+var generate_fallback_exports = {};
+__export(generate_fallback_exports, {
+  firstSentence: () => firstSentence,
+  generateParameterFallback: () => generateParameterFallback
+});
+function firstSentence(text) {
+  let body = text.trim();
+  if (body.startsWith("{") || body.startsWith("[")) {
+    try {
+      const v = JSON.parse(body);
+      const first = (x) => typeof x === "string" ? x : Array.isArray(x) ? x.map(first).find(Boolean) ?? null : x && typeof x === "object" ? Object.values(x).map(first).find(Boolean) ?? null : null;
+      body = first(v) ?? "";
+    } catch {
+      return "";
+    }
+  }
+  const t = body.trim().replace(/^["'\s]+/, "");
+  const m = t.match(/^.*?[.!?](?=\s|$)/);
+  return (m ? m[0] : t).trim();
+}
+function withTimeout2(p, ms) {
+  return new Promise((resolve) => {
+    let done = false;
+    const timer = setTimeout(() => {
+      if (!done) resolve(null);
+    }, ms);
+    p.then((v) => {
+      done = true;
+      clearTimeout(timer);
+      resolve(v);
+    }).catch(() => {
+      done = true;
+      clearTimeout(timer);
+      resolve(null);
+    });
+  });
+}
+async function generateParameterFallback(parameterName, call) {
+  const name = (parameterName ?? "").trim();
+  if (!name || name.length > 120) return null;
+  const caller = call ?? (async (system, user) => {
+    const { callGeminiWithSystem: callGeminiWithSystem2 } = await Promise.resolve().then(() => (init_gemini(), gemini_exports));
+    const r = await callGeminiWithSystem2(system, user, "flash");
+    return r.text;
+  });
+  const raw = await withTimeout2(caller(SYSTEM2, `Parameter name: ${name}`), TIMEOUT_MS2);
+  if (raw === null) return null;
+  const sentence = firstSentence(raw);
+  if (!sentence || sentence.length < 10) return null;
+  if (diagnosticInferenceViolations(sentence).length > 0) return null;
+  if (predictionViolations(sentence).length > 0) return null;
+  if (/\b(indicates?|suggests?|means|diagnos|predicts?)\b/i.test(sentence)) return null;
+  return sentence;
+}
+var SYSTEM2, TIMEOUT_MS2;
+var init_generate_fallback = __esm({
+  "lib/parameters/generate-fallback.ts"() {
+    init_synthesis_safety();
+    SYSTEM2 = `You write ONE factual sentence describing what a lab parameter measures, for a patient-education library. You never interpret a value.
+
+Use EXACTLY this template:
+"[Parameter name] is a measure of [what it measures], used by labs to assess [what system or function]."
+
+Examples:
+- "Total Leukocyte Count (TLC) is a measure of white blood cells in your blood, used by labs to assess immune system activity and infection response."
+- "Packed Cell Volume (PCV) is a measure of the proportion of red blood cells in your blood, used by labs to assess for anaemia and hydration status."
+- "Serum Albumin is a measure of the main protein in your blood, used by labs to assess liver and kidney function and nutrition."
+
+Rules: output ONE sentence only. Never reference a patient's value or result. Never use the words indicates, suggests, means, diagnoses, or predicts. Never imply anyone has a condition. No preamble, no list \u2014 just the sentence.`;
+    TIMEOUT_MS2 = 25e3;
+  }
+});
+
 // supabase/functions/_shared/pipeline.ts
 import { createClient } from "npm:@supabase/supabase-js@2.112.3";
 
@@ -3101,111 +3310,8 @@ function questionViolations(q) {
   return errs;
 }
 
-// lib/content/synthesis-safety.ts
-var CONDITION_NOUNS = [
-  "metabolic syndrome",
-  "insulin resistance",
-  "insulin-resistance",
-  "prediabetes",
-  "pre-diabetes",
-  "diabetes",
-  "diabetic",
-  "hypertension",
-  "hypertensive",
-  "an?emia",
-  "an?aemia",
-  "an?emic",
-  "hypothyroidism",
-  "hyperthyroidism",
-  "thyroid disorder",
-  "thyroid disease",
-  "subclinical hypothyroidism",
-  "kidney disease",
-  "chronic kidney disease",
-  "renal failure",
-  "liver disease",
-  "fatty liver",
-  "hepatitis",
-  "cirrhosis",
-  "heart disease",
-  "cardiovascular disease",
-  "coronary artery disease",
-  "atherosclerosis",
-  "dyslipidaemia",
-  "dyslipidemia",
-  "osteoporosis",
-  "cancer",
-  "malignancy",
-  "infection"
-];
-var INFERENCE_PHRASES = [
-  "suggest",
-  "suggests",
-  "suggesting",
-  "suggestive of",
-  "indicate",
-  "indicates",
-  "indicating",
-  "indicative of",
-  "consistent with",
-  "point to",
-  "points to",
-  "pointing to",
-  "signs of",
-  "sign of",
-  "evidence of",
-  "diagnostic of",
-  "characteristic of",
-  "typical of",
-  "hallmark of",
-  "in keeping with",
-  "may indicate",
-  "could indicate",
-  "may mean you have",
-  "means you have",
-  "a marker of"
-];
-var PREDICTION_PHRASES = [
-  "will develop",
-  "will cause",
-  "will get",
-  "you will get",
-  "will lead to",
-  "you will have",
-  "you will suffer",
-  "is going to",
-  "are going to",
-  "guaranteed to",
-  "inevitably",
-  "over time you will"
-];
-var WORD = "[A-Za-z][A-Za-z'-]*";
-var CONDITION_ALT = CONDITION_NOUNS.join("|");
-var INFERENCE_ALT = INFERENCE_PHRASES.map((p) => p.replace(/\s+/g, "\\s+")).join("|");
-var WINDOW_WORDS = 6;
-var INFERENCE_CONDITION_RE = new RegExp(
-  `\\b(?:${INFERENCE_ALT})\\b(?:\\s+${WORD}){0,${WINDOW_WORDS}}\\s+(?:a|an|the|early|likely|possible|probable|some)?\\s*\\b(?:${CONDITION_ALT})\\b`,
-  "gi"
-);
-function diagnosticInferenceViolations(text) {
-  const t = text ?? "";
-  if (!t.trim()) return [];
-  const out = [];
-  INFERENCE_CONDITION_RE.lastIndex = 0;
-  let m;
-  while ((m = INFERENCE_CONDITION_RE.exec(t)) !== null) {
-    out.push(m[0].replace(/\s+/g, " ").trim());
-    if (m.index === INFERENCE_CONDITION_RE.lastIndex) INFERENCE_CONDITION_RE.lastIndex++;
-  }
-  return out;
-}
-function predictionViolations(text) {
-  const t = (text ?? "").toLowerCase();
-  if (!t.trim()) return [];
-  return PREDICTION_PHRASES.filter((p) => t.includes(p));
-}
-
 // lib/ai/validate.ts
+init_synthesis_safety();
 var DISEASE = "(diabetes|prediabetes|hypertension|cancer|tumou?r|anaemia|anemia|thyroid disorder|hypothyroidism|hyperthyroidism|kidney disease|liver disease|heart disease|cardiovascular disease|stroke|infection|deficiency disease)";
 var DIAGNOSIS_PATTERNS = [
   new RegExp(`\\byou (?:have|'ve got|are having)\\b[^.!?]{0,40}\\b${DISEASE}\\b`, "i"),
@@ -5632,6 +5738,9 @@ function buildHba1cQuestion(param) {
     param.flag
   )} \u2014 if I have not been diagnosed with diabetes, is this high enough to warrant a confirmatory test; and if I have, is it on target for someone like me? What would you recommend? [ADA; RSSDI]`;
 }
+
+// lib/results/synthesis.ts
+init_synthesis_safety();
 
 // lib/publish.ts
 var IS_PRODUCTION_BUILD = process.env.NEXT_PUBLIC_PUBLISH_ENV === "production";
@@ -8695,6 +8804,19 @@ function keepQualityMatch(m) {
   const isQualitative = (m.qualityFlags ?? []).includes("qualitative") && !!(m.rawValue && m.rawValue.trim());
   return isQualitative || hasValue && hasRange2 && hasUnit2;
 }
+async function prewarmFallbacks(supabase, rawNames) {
+  const names = [...new Set(rawNames.map((n) => (n ?? "").trim()).filter((n) => n && n.length <= 120))].slice(0, 12);
+  if (names.length === 0) return;
+  const { getCachedFallback: getCachedFallback2, setCachedFallback: setCachedFallback2 } = await Promise.resolve().then(() => (init_fallback_cache(), fallback_cache_exports));
+  const { generateParameterFallback: generateParameterFallback2 } = await Promise.resolve().then(() => (init_generate_fallback(), generate_fallback_exports));
+  await Promise.all(
+    names.map(async (name) => {
+      if (await getCachedFallback2(supabase, name)) return;
+      const d = await generateParameterFallback2(name);
+      if (d) await setCachedFallback2(supabase, name, d);
+    })
+  );
+}
 function derivePanelSummary(matches) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
@@ -8808,6 +8930,13 @@ async function runEdgePipeline(reportId, deps = {}) {
       await doNotify(supabase, { id: r.id, owner_id: r.owner_id }, matches);
     } catch (err) {
       console.error(`[edge] onComplete emails failed report=${reportId}: ${err?.message}`);
+    }
+    if (nameResolver) {
+      try {
+        await prewarmFallbacks(supabase, matches.filter((m) => !m.parameterId).map((m) => m.rawName));
+      } catch (err) {
+        console.warn(`[edge] fallback prewarm failed report=${reportId}: ${err?.message}`);
+      }
     }
     return { ok: true, status: "complete" };
   };

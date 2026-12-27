@@ -272,5 +272,29 @@
     "calculators": "Calculadoras",
     "biologicalAge": "Calculadora de idade biológica",
     "questionsNotebook": "Perguntas para o seu médico"
+  },
+  "glance": {
+    "heading": "Seu relatório num relance",
+    "scoreLabel": "Pontuação dentro da faixa",
+    "scoreExplain": "{within} de {total} resultados estão dentro da faixa do seu laboratório.",
+    "noScore": "Seu laboratório não imprimiu faixas para comparar.",
+    "nextStep": "Próximo passo",
+    "urgencyWeek": "Contate um médico esta semana",
+    "urgencyNextVisit": "Converse na próxima consulta",
+    "urgencyRoutine": "Rotina",
+    "systemsHeading": "Por sistema do corpo",
+    "statusGood": "Bom",
+    "statusAttention": "Requer atenção",
+    "statusUrgent": "Procure um médico em breve",
+    "outOf": "{out} de {tested} fora da faixa",
+    "foodHeading": "Alimentos que podem ajudar",
+    "foodRichIn": "Alimentos ricos em {nutrient}",
+    "retestHeading": "Quando repetir",
+    "retestTextSystem": "Uma repetição típica para {system} é em cerca de {weeks} semanas. Seu médico pode orientar de outra forma.",
+    "retestTextRoutine": "Tudo está dentro da faixa. A maioria repete uma vez por ano.",
+    "retestNoInterval": "Pergunte ao seu médico quando repetir estes exames.",
+    "retestIcs": "Adicionar ao calendário",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "Data sugerida:"
   }
 }

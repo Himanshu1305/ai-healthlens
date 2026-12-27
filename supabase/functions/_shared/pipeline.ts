@@ -350,6 +350,21 @@ export function keepQualityMatch(m: ParameterMatch): boolean {
   return isQualitative || (hasValue && hasRange && hasUnit);
 }
 
+/** Generate + cache Tier-2 one-liners for unknown names (max 12, in parallel). */
+async function prewarmFallbacks(supabase: SupabaseClient, rawNames: string[]): Promise<void> {
+  const names = [...new Set(rawNames.map((n) => (n ?? "").trim()).filter((n) => n && n.length <= 120))].slice(0, 12);
+  if (names.length === 0) return;
+  const { getCachedFallback, setCachedFallback } = await import("@/lib/parameters/fallback-cache");
+  const { generateParameterFallback } = await import("@/lib/parameters/generate-fallback");
+  await Promise.all(
+    names.map(async (name) => {
+      if (await getCachedFallback(supabase, name)) return;
+      const d = await generateParameterFallback(name);
+      if (d) await setCachedFallback(supabase, name, d);
+    }),
+  );
+}
+
 /**
  * Derive panel_summary — the distinct panel keys present in the report — from
  * the matched parameters' categories, in the dictionary's own order. Never AI.
@@ -555,6 +570,17 @@ export async function runEdgePipeline(
       await doNotify(supabase, { id: r.id, owner_id: r.owner_id }, matches);
     } catch (err) {
       console.error(`[edge] onComplete emails failed report=${reportId}: ${(err as Error)?.message}`);
+    }
+    // Dec 2026 — write the one-line explanation for every still-unrecognised test
+    // NOW (cached by name), so the results page opens complete instead of showing
+    // a placeholder while the browser waits ~10s per test. Production path only;
+    // best effort — a failure never touches the finished report.
+    if (nameResolver) {
+      try {
+        await prewarmFallbacks(supabase, matches.filter((m) => !m.parameterId).map((m) => m.rawName));
+      } catch (err) {
+        console.warn(`[edge] fallback prewarm failed report=${reportId}: ${(err as Error)?.message}`);
+      }
     }
     return { ok: true, status: "complete" };
   };
