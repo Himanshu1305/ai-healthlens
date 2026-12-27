@@ -29,7 +29,26 @@ export type FallbackModelCall = (system: string, user: string) => Promise<string
 
 /** Keep only the first sentence (the model is told to return one, but enforce it). */
 export function firstSentence(text: string): string {
-  const t = text.trim().replace(/^["'\s]+/, "");
+  // The Gemini helper runs in JSON mode, so the reply can arrive as
+  // {"sentence": "..."}: unwrap the first string value before anything else.
+  let body = text.trim();
+  if (body.startsWith("{") || body.startsWith("[")) {
+    try {
+      const v: unknown = JSON.parse(body);
+      const first = (x: unknown): string | null =>
+        typeof x === "string"
+          ? x
+          : Array.isArray(x)
+            ? x.map(first).find(Boolean) ?? null
+            : x && typeof x === "object"
+              ? Object.values(x as Record<string, unknown>).map(first).find(Boolean) ?? null
+              : null;
+      body = first(v) ?? "";
+    } catch {
+      return "";
+    }
+  }
+  const t = body.trim().replace(/^["'\s]+/, "");
   const m = t.match(/^.*?[.!?](?=\s|$)/);
   return (m ? m[0] : t).trim();
 }

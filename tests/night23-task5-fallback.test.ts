@@ -63,4 +63,8 @@ describe("Task 5 — fallback generator", () => {
     } as never;
     expect(await getCachedFallback(supa, "TLC")).toBe(ok);
   });
+  it("EDGE: a JSON-wrapped reply is unwrapped, never shown raw", async () => {
+    const r = await generateParameterFallback("BUN", async () => '{\n  "sentence": "Blood Urea Nitrogen (BUN) is a measure of urea nitrogen in your blood, used by labs to assess kidney function."\n}');
+    expect(r).toBe("Blood Urea Nitrogen (BUN) is a measure of urea nitrogen in your blood, used by labs to assess kidney function.");
+  });
 });
