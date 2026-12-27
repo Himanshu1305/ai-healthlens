@@ -1734,5 +1734,544 @@
    "Dengue IgM normal range",
    "Dengue IgM high meaning"
   ]
+ },
+ {
+  "canonical": "Dengue IgG",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "Dengue antibody IgG",
+   "IgG dengue"
+  ],
+  "layTerm": "longer lasting dengue antibody",
+  "inPlainWords": "This looks for longer lasting antibodies that remember a dengue infection.",
+  "answerLede": "A positive IgG often reflects an older encounter. On its own it does not show that dengue is causing today's fever.",
+  "whatItIs": "IgG is the antibody class that usually appears later and stays. The dengue result is positive, negative or an index.",
+  "whyTested": "It is read with NS1 and IgM to tell a first infection apart from a repeat one.",
+  "purpose": "Knowing about an earlier infection matters, since a second one carries a greater risk of severe illness [WHO].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "negative is the usual result without past exposure",
+  "rangeNote": "The result is reported as positive or negative, sometimes with an index value",
+  "highMeans": "Positive suggests past or current dengue infection, and related viruses can cross-react. Your doctor and confirmatory testing decide which.",
+  "lowMeans": "Negative means the antibody was not found. It may be too early in the illness.",
+  "factors": [
+   "Past dengue infection",
+   "Day of illness",
+   "Related viruses such as Zika",
+   "The test kit"
+  ],
+  "indiaContext": "Dengue spreads in much of India, so a past infection is possible. A positive IgG alone needs context.",
+  "relatedParameterCanonicals": [
+   "Dengue NS1 Antigen",
+   "Dengue IgM",
+   "Platelet Count"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Dengue Fever Testing",
+   "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+  },
+  "extraSources": [
+   {
+    "body": "WHO",
+    "detail": "Dengue and severe dengue fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+   }
+  ],
+  "primaryKeyword": "Dengue IgG",
+  "secondaryKeywords": [
+   "Dengue IgG blood test",
+   "Dengue IgG normal range",
+   "Dengue IgG high meaning"
+  ]
+ },
+ {
+  "canonical": "Typhoid IgM",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "Typhidot IgM",
+   "S. Typhi IgM"
+  ],
+  "layTerm": "recent typhoid antibody",
+  "inPlainWords": "This looks for early antibodies your body makes against the typhoid germ.",
+  "answerLede": "A rapid typhoid card test is a clue, not a final answer. Culture of the blood remains the usual reference.",
+  "whatItIs": "Typhoid IgM detects the early antibody class against Salmonella Typhi, often with a rapid card or ELISA method.",
+  "whyTested": "It may be ordered when fever has continued for several days and typhoid is being considered.",
+  "purpose": "It can give a quicker hint than culture while a doctor decides on further steps [PLoS Negl Trop Dis, 2019].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "negative is the usual result",
+  "rangeNote": "The result is reported as positive or negative rather than as a number",
+  "highMeans": "Positive supports a recent typhoid infection, but false positives happen. Confirmatory testing and your doctor decide.",
+  "lowMeans": "Negative does not exclude typhoid. Timing and the kit both affect the result.",
+  "factors": [
+   "Day of fever",
+   "The test method",
+   "Past infection",
+   "Other infections"
+  ],
+  "indiaContext": "Typhoid spreads through contaminated food and water. Indian fever panels often add this test beside Widal.",
+  "relatedParameterCanonicals": [
+   "Widal S. Typhi O",
+   "Widal S. Typhi H",
+   "WBC",
+   "CRP"
+  ],
+  "primarySource": {
+   "body": "PLoS Negl Trop Dis",
+   "detail": "Comparative accuracy of typhoid diagnostic tools: a Bayesian latent-class network analysis",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/31067228/",
+   "year": "2019"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Typhoid fever",
+    "url": "https://medlineplus.gov/ency/article/001332.htm"
+   }
+  ],
+  "primaryKeyword": "Typhoid IgM",
+  "secondaryKeywords": [
+   "Typhoid IgM blood test",
+   "Typhoid IgM normal range",
+   "Typhoid IgM high meaning"
+  ]
+ },
+ {
+  "canonical": "Fibrinogen",
+  "reviewPending": true,
+  "panel": "coagulation",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "Factor I",
+   "Plasma fibrinogen"
+  ],
+  "layTerm": "clotting protein level",
+  "inPlainWords": "This measures a liver protein that forms the threads of a blood clot.",
+  "answerLede": "Fibrinogen rises and falls for many reasons. It is usually read with other clotting tests.",
+  "whatItIs": "Fibrinogen is made by the liver. During clotting it turns into fibrin, the mesh that holds a clot together.",
+  "whyTested": "Doctors request it for unexplained bleeding, abnormal PT or aPTT results, or suspected clotting trouble.",
+  "purpose": "Knowing how much of this building material is available helps judge the ability to form a firm clot [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "200 to 400 mg/dL",
+  "highMeans": "A higher level can be seen with infection or inflammation. Your doctor looks at the wider picture.",
+  "lowMeans": "A lower level can be associated with using it up quickly, heavy bleeding, clot breakdown or an inherited shortage. Liver health is also considered.",
+  "factors": [
+   "Infection or inflammation",
+   "Recent heavy bleeding",
+   "Liver health",
+   "Pregnancy",
+   "Some medicines"
+  ],
+  "indiaContext": "In India it is often part of coagulation profiles before procedures or during serious illness.",
+  "relatedParameterCanonicals": [
+   "PT (Prothrombin Time)",
+   "aPTT",
+   "D-dimer",
+   "INR"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Fibrinogen blood test",
+   "url": "https://medlineplus.gov/ency/article/003650.htm"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Fibrinogen",
+  "secondaryKeywords": [
+   "Fibrinogen blood test",
+   "Fibrinogen normal range",
+   "Fibrinogen high meaning"
+  ]
+ },
+ {
+  "canonical": "Bleeding Time",
+  "reviewPending": true,
+  "panel": "coagulation",
+  "unit": "minutes",
+  "sampleType": "blood",
+  "aka": [
+   "BT",
+   "Ivy bleeding time",
+   "Duke bleeding time"
+  ],
+  "layTerm": "time taken for a small skin cut to stop bleeding",
+  "inPlainWords": "This times how quickly a tiny skin prick stops bleeding.",
+  "answerLede": "Bleeding time is a simple but variable test. Many doctors now rely on newer methods too.",
+  "whatItIs": "A small cut or prick is made and the time until bleeding stops is recorded.",
+  "whyTested": "It is used to look at how well platelets and small blood vessels work, often before minor procedures.",
+  "purpose": "A delayed stop can point towards a platelet or vessel problem that deserves closer testing [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "1 to 9 minutes",
+  "highMeans": "A longer time can be linked with low platelets, platelets that clump poorly or a vessel defect.",
+  "lowMeans": "A short time is not usually a concern. It is rarely looked at further.",
+  "factors": [
+   "Some pain and blood thinning medicines",
+   "Platelet count",
+   "Skin temperature and technique",
+   "Who performs the test"
+  ],
+  "indiaContext": "Indian pre-operative panels still often include bleeding and clotting time. Tell your doctor about any easy bruising or family bleeding.",
+  "relatedParameterCanonicals": [
+   "Clotting Time",
+   "Platelet Count",
+   "PT (Prothrombin Time)",
+   "aPTT"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Bleeding time",
+   "url": "https://medlineplus.gov/ency/article/003656.htm"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Bleeding Time",
+  "secondaryKeywords": [
+   "Bleeding Time blood test",
+   "Bleeding Time normal range",
+   "Bleeding Time high meaning"
+  ]
+ },
+ {
+  "canonical": "Clotting Time",
+  "reviewPending": true,
+  "panel": "coagulation",
+  "unit": "minutes",
+  "sampleType": "blood",
+  "aka": [
+   "CT",
+   "Whole blood clotting time",
+   "Lee-White clotting time"
+  ],
+  "layTerm": "time taken for blood to clot in a tube",
+  "inPlainWords": "This times how long a fresh blood sample takes to form a clot.",
+  "answerLede": "Clotting time is a rough bedside check. A normal result does not rule out a clotting problem.",
+  "whatItIs": "Blood is placed in glass tubes and watched until it clots. The Lee-White method is one version.",
+  "whyTested": "It may be done at the bedside, for example after a snake bite, or in older pre-procedure panels.",
+  "purpose": "A very slow clot can warn that clotting proteins are badly depleted [Am J Trop Med Hyg, 2018].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "depends on the method used",
+  "rangeNote": "Normal limits depend on the method, so use the range printed on your own report",
+  "highMeans": "A longer time can mean clotting proteins such as fibrinogen are low. PT and aPTT give a better picture.",
+  "lowMeans": "A short time is not usually acted on by itself.",
+  "factors": [
+   "Tube type and temperature",
+   "Method used",
+   "Blood thinning medicines",
+   "Fibrinogen level",
+   "Who reads the tube"
+  ],
+  "indiaContext": "Bedside clotting tests are used in India and other places for snake bite care. A suspected bite needs emergency care at once.",
+  "relatedParameterCanonicals": [
+   "Bleeding Time",
+   "PT (Prothrombin Time)",
+   "aPTT",
+   "Fibrinogen"
+  ],
+  "primarySource": {
+   "body": "Am J Trop Med Hyg",
+   "detail": "Accuracy of the Lee-White clotting time performed in the hospital routine",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/29611503/",
+   "year": "2018"
+  },
+  "extraSources": [
+   {
+    "body": "Toxins",
+    "detail": "Bedside coagulation tests in diagnosing venom-induced consumption coagulopathy in snakebite",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/32927702/",
+    "year": "2020"
+   }
+  ],
+  "primaryKeyword": "Clotting Time",
+  "secondaryKeywords": [
+   "Clotting Time blood test",
+   "Clotting Time normal range",
+   "Clotting Time high meaning"
+  ]
+ },
+ {
+  "canonical": "Lactate",
+  "reviewPending": true,
+  "panel": "electrolytes",
+  "unit": "mmol/L",
+  "sampleType": "blood",
+  "aka": [
+   "Lactic acid",
+   "Blood lactate"
+  ],
+  "layTerm": "lactic acid level",
+  "inPlainWords": "This measures a substance your cells make more of when oxygen runs short.",
+  "answerLede": "Lactate is mostly a hospital test. Exercise and how the sample was taken can change it.",
+  "whatItIs": "Lactate is made mainly by muscles and red blood cells. The liver and kidneys clear it.",
+  "whyTested": "It is checked in serious illness, such as shock or severe infection, and to follow response.",
+  "purpose": "A raised level signals that tissues may be struggling, which guides how urgently to act [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "0.5 to 2.2 mmol/L (4.5 to 19.8 mg/dL)",
+  "highMeans": "A higher level can be associated with shock, serious infection, liver or kidney disease, some medicines, toxins or hard exercise. It does not show which one.",
+  "lowMeans": "Low levels are rare and not considered a medical concern.",
+  "factors": [
+   "Recent exercise",
+   "Tourniquet or fist clenching",
+   "Some medicines",
+   "Liver and kidney health",
+   "Delay before testing"
+  ],
+  "indiaContext": "In Indian hospitals lactate often comes with blood gas analysis. Ward and ICU doctors read it with vital signs.",
+  "relatedParameterCanonicals": [
+   "Bicarbonate",
+   "Anion Gap",
+   "Procalcitonin"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Lactic acid test",
+   "url": "https://medlineplus.gov/ency/article/003507.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Lactic Acid Test",
+    "url": "https://medlineplus.gov/lab-tests/lactic-acid-test/"
+   }
+  ],
+  "primaryKeyword": "Lactate",
+  "secondaryKeywords": [
+   "Lactate blood test",
+   "Lactate normal range",
+   "Lactate high meaning"
+  ]
+ },
+ {
+  "canonical": "Vitamin D3",
+  "reviewPending": true,
+  "panel": "vitamins",
+  "unit": "ng/mL",
+  "sampleType": "blood",
+  "aka": [
+   "25-hydroxy vitamin D3",
+   "Cholecalciferol level",
+   "25(OH)D3"
+  ],
+  "layTerm": "vitamin D from sunlight and animal foods",
+  "inPlainWords": "This measures the form of vitamin D that your skin makes in sunshine.",
+  "answerLede": "Look for the total vitamin D figure on your report. It usually matters more than D3 alone.",
+  "whatItIs": "Vitamin D3 comes from sun on bare skin, animal foods and some supplements. The test measures its 25-hydroxy form.",
+  "whyTested": "It may be reported separately from D2 to show the source, or when supplement effect is being followed.",
+  "purpose": "Adequate vitamin D supports bones, so knowing your supply helps plan sensible habits [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "many experts advise 30 to 80 ng/mL, and this refers to total 25-hydroxy vitamin D",
+  "rangeNote": "Many experts advise a total 25-hydroxy vitamin D of 30 to 80 ng/mL, and D3 is one part of it",
+  "highMeans": "A high level usually comes from too much supplement. It can raise blood calcium and harm the kidneys.",
+  "lowMeans": "A low level can be linked with little sun, darker skin, diet, poor absorption, liver or kidney disease or some medicines.",
+  "factors": [
+   "Sun exposure and sunscreen",
+   "Skin colour",
+   "Supplements",
+   "Body absorption",
+   "Liver and kidney health"
+  ],
+  "indiaContext": "Low vitamin D is frequently reported in India despite sunshine. Check total vitamin D, then discuss next steps with your doctor.",
+  "relatedParameterCanonicals": [
+   "Vitamin D (25-OH)",
+   "Calcium",
+   "Phosphorus",
+   "Parathyroid Hormone (PTH)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is Vitamin D3 different from the total vitamin D test?",
+    "a": "Total vitamin D adds the D2 and D3 forms together. It is the number usually used to judge your status."
+   }
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: 25-hydroxy vitamin D test",
+   "url": "https://medlineplus.gov/ency/article/003569.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Vitamin D Test",
+    "url": "https://medlineplus.gov/lab-tests/vitamin-d-test/"
+   }
+  ],
+  "primaryKeyword": "Vitamin D3",
+  "secondaryKeywords": [
+   "Vitamin D3 blood test",
+   "Vitamin D3 normal range",
+   "Vitamin D3 high meaning"
+  ]
+ },
+ {
+  "canonical": "Lead (Blood)",
+  "reviewPending": true,
+  "panel": "minerals",
+  "unit": "µg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "Blood lead level",
+   "BLL",
+   "Serum lead"
+  ],
+  "layTerm": "lead exposure level",
+  "inPlainWords": "This measures how much of the metal lead is present in your blood.",
+  "answerLede": "Lead has no useful role in the body. Finding and removing the source matters most.",
+  "whatItIs": "The test counts lead in a sample from a vein or finger prick. It reflects fairly recent and ongoing exposure.",
+  "whyTested": "It is used for workers around lead and for children at risk, and when exposure is suspected.",
+  "purpose": "Children's growing brains are especially sensitive, so checking early protects development [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "adults: 5 µg/dL or more is elevated; children: 3.5 µg/dL or more needs follow-up",
+  "rangeNote": "In adults 5 µg/dL or more is called elevated, and in children 3.5 µg/dL or more needs follow-up",
+  "highMeans": "A raised level means lead exposure. Your doctor decides about repeat testing, finding the source and any treatment.",
+  "lowMeans": "A low level is the hoped-for finding. No lower value is a concern.",
+  "factors": [
+   "Work with batteries or paint",
+   "Old paint and household dust",
+   "Water from old pipes",
+   "Some toys and traditional products",
+   "Sample contamination"
+  ],
+  "indiaContext": "Battery recycling and repair work are common in India. Mention your job and home surroundings to your doctor.",
+  "relatedParameterCanonicals": [
+   "Hemoglobin",
+   "Creatinine"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Lead levels - blood",
+   "url": "https://medlineplus.gov/ency/article/003360.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Lead poisoning",
+    "url": "https://medlineplus.gov/ency/article/002473.htm"
+   }
+  ],
+  "primaryKeyword": "Lead (Blood)",
+  "secondaryKeywords": [
+   "Blood lead blood test",
+   "Blood lead normal range",
+   "Blood lead high meaning"
+  ]
+ },
+ {
+  "canonical": "Urine Bilirubin",
+  "reviewPending": true,
+  "panel": "urine",
+  "unit": "",
+  "sampleType": "urine",
+  "aka": [
+   "Bilirubin urine",
+   "Urine bile pigment"
+  ],
+  "layTerm": "bile pigment in urine",
+  "inPlainWords": "This checks whether a yellow bile pigment has appeared in your urine.",
+  "answerLede": "Bilirubin is not normally in urine. A positive dipstick is usually checked against liver blood tests.",
+  "whatItIs": "Bilirubin comes from the breakdown of red cells and is handled by the liver. The dipstick shows negative or positive.",
+  "whyTested": "It is part of a routine urine test and can flag liver or bile duct trouble early.",
+  "purpose": "Its presence can show up before the skin or eyes look yellow, prompting liver checks [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "negative (not normally found)",
+  "rangeNote": "Urine normally contains no bilirubin, so the usual result is negative",
+  "highMeans": "A positive result can be associated with liver disease such as hepatitis or cirrhosis, blocked bile ducts or tumours. Blood tests and your doctor decide.",
+  "lowMeans": "Negative is the expected result.",
+  "factors": [
+   "Light exposure of the sample",
+   "Delay before testing",
+   "Some medicines",
+   "Liver and bile duct health"
+  ],
+  "indiaContext": "Indian urine routine reports list this as bile pigments or bilirubin. Jaundice with fever needs prompt medical review.",
+  "relatedParameterCanonicals": [
+   "Total Bilirubin",
+   "Direct Bilirubin",
+   "Urobilinogen",
+   "ALT (SGPT)"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Bilirubin - urine",
+   "url": "https://medlineplus.gov/ency/article/003595.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Bilirubin in Urine",
+    "url": "https://medlineplus.gov/lab-tests/bilirubin-in-urine/"
+   }
+  ],
+  "primaryKeyword": "Urine Bilirubin",
+  "secondaryKeywords": [
+   "Urine Bilirubin urine test",
+   "Urine Bilirubin normal range",
+   "Urine Bilirubin high meaning"
+  ]
+ },
+ {
+  "canonical": "Stool Occult Blood",
+  "reviewPending": true,
+  "panel": "iron",
+  "unit": "",
+  "sampleType": "stool",
+  "aka": [
+   "FOBT",
+   "Faecal occult blood",
+   "Stool guaiac test"
+  ],
+  "layTerm": "hidden blood in stool",
+  "inPlainWords": "This looks for tiny amounts of blood in stool that you cannot see.",
+  "answerLede": "A positive result means further checks, not a conclusion. Many causes are benign.",
+  "whatItIs": "Occult means hidden. The test can use a chemical card or an antibody method on a small stool sample.",
+  "whyTested": "It is requested when anaemia or bowel complaints need explaining, and in some bowel health programmes.",
+  "purpose": "Slow bleeding in the gut can drain iron unnoticed, and this is a simple way to spot it [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "negative is the usual result",
+  "rangeNote": "The result is reported as positive or negative",
+  "highMeans": "Positive can be associated with ulcers, piles, polyps, benign growths or bowel cancer. A colonoscopy is often the next step.",
+  "lowMeans": "Negative means no blood was detected in that sample. It can still miss small or occasional bleeding.",
+  "factors": [
+   "Some foods with guaiac cards",
+   "Anti-inflammatory pain medicines",
+   "Piles or menstrual blood",
+   "Sample handling"
+  ],
+  "indiaContext": "Piles are a frequent cause of blood in stool, but do not assume it. Tell your doctor about any change in bowel habit.",
+  "relatedParameterCanonicals": [
+   "Hemoglobin",
+   "Ferritin",
+   "Faecal Immunochemical Test (FIT)"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Fecal Occult Blood Test (FOBT)",
+   "url": "https://medlineplus.gov/lab-tests/fecal-occult-blood-test-fobt/"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Stool guaiac test",
+    "url": "https://medlineplus.gov/ency/article/003393.htm"
+   }
+  ],
+  "primaryKeyword": "Stool Occult Blood",
+  "secondaryKeywords": [
+   "Stool Occult Blood stool test",
+   "Stool Occult Blood normal range",
+   "Stool Occult Blood high meaning"
+  ]
  }
 ]
