@@ -58,10 +58,10 @@ describe("NAV Phase 2 — negative (critical)", () => {
   });
 
   it("the desktop mega menu is desktop-only (hidden at 390px) and the accordion is the mobile pattern", () => {
-    // The mega menu root is hidden below md; the accordion carries no such gate.
-    expect(mega).toMatch(/className="relative hidden md:block"/);
-    // HeaderNav renders the accordion inside the md:hidden mobile panel, and the
-    // mega menu in the hidden md:flex desktop nav.
+    // The mega menu root is hidden below lg; the accordion carries no such gate.
+    expect(mega).toMatch(/className="relative hidden lg:block"/);
+    // HeaderNav renders the accordion inside the lg:hidden mobile panel, and the
+    // mega menu in the hidden lg:flex desktop nav.
     expect(header).toMatch(/<ParametersMegaMenu panels=\{navPanels\}/);
     expect(header).toMatch(/<ParametersAccordion[\s\S]*?panels=\{navPanels\}/);
   });
