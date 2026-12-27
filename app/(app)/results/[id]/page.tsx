@@ -61,6 +61,7 @@ import {
 } from "@/lib/results/build";
 import { allWithinRange } from "@/lib/results/summary";
 import { buildGlance } from "@/lib/results/glance";
+import { buildVoiceScript, type VoiceTranslators } from "@/lib/results/voice-script";
 import { ReportGlance } from "@/components/ReportGlance";
 import type { AnalysisOutput } from "@/lib/types";
 import {
@@ -351,6 +352,22 @@ export default async function ResultsPage({
   );
   const gl = await getTranslations({ locale, namespace: "glance" });
   const sc = await getTranslations({ locale, namespace: "shareCard" });
+  // "Listen" — the spoken summary, in the page language and in English (for a
+  // phone with no voice for that language). Test names only, never values.
+  const voiceScript = async (lang: string) => {
+    const [voice, glanceT, results, shareCard] = await Promise.all(
+      (["voice", "glance", "results", "shareCard"] as const).map((namespace) => getTranslations({ locale: lang, namespace })),
+    );
+    return buildVoiceScript(glance, reportSummary.triageLevel, lang, {
+      voice,
+      glance: glanceT,
+      results,
+      shareCard,
+    } as unknown as VoiceTranslators);
+  };
+  const spoken = await voiceScript(locale);
+  const spokenEnglish = locale === "en" ? spoken : await voiceScript("en");
+  const vo = await getTranslations({ locale, namespace: "voice" });
   const triageKey =
     reportSummary.triageLevel === "all-clear"
       ? "triageAllClear"
@@ -619,6 +636,21 @@ export default async function ResultsPage({
           <ReportGlance
             glance={glance}
             actions={{
+              listen: {
+                locale,
+                sentences: spoken,
+                englishSentences: spokenEnglish,
+                labels: {
+                  button: vo("button"),
+                  pause: vo("pause"),
+                  resume: vo("resume"),
+                  stop: vo("stop"),
+                  speaking: vo("speaking"),
+                  paused: vo("paused"),
+                  fallbackNote: vo("fallbackNote"),
+                  error: vo("error"),
+                },
+              },
               share: {
                 reportId: id,
                 locale,

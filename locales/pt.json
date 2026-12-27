@@ -325,5 +325,23 @@
     "system_cancer-markers": "Marcadores tumorais",
     "system_infection": "Infecção",
     "system_other": "Outros exames"
+  },
+  "voice": {
+    "button": "Ouvir",
+    "pause": "Pausar",
+    "resume": "Continuar",
+    "stop": "Parar",
+    "speaking": "Lendo em voz alta",
+    "paused": "Em pausa",
+    "fallbackNote": "Este aparelho não tem voz no seu idioma, então o resumo é lido em inglês.",
+    "error": "Não foi possível ler em voz alta neste aparelho.",
+    "greeting": "Olá. Este é um breve resumo falado do seu exame.",
+    "score": "Sua pontuação dentro da faixa é {score} de 100.",
+    "urgentIntro": "Procure um médico em breve sobre estas áreas.",
+    "attentionIntro": "Estas áreas requerem atenção.",
+    "systemLine": "{system}: {names}.",
+    "more": "e mais {count}",
+    "noneNeedAttention": "Nenhum sistema do corpo neste exame está marcado para atenção.",
+    "discuss": "Converse sobre estes resultados com seu médico."
   }
 }

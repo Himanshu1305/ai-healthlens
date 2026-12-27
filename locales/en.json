@@ -1241,5 +1241,23 @@
     "system_cancer-markers": "Tumour markers",
     "system_infection": "Infection",
     "system_other": "Other tests"
+  },
+  "voice": {
+    "button": "Listen",
+    "pause": "Pause",
+    "resume": "Resume",
+    "stop": "Stop",
+    "speaking": "Reading aloud",
+    "paused": "Paused",
+    "fallbackNote": "This device has no voice for your language, so the summary is read in English.",
+    "error": "We couldn't read this aloud on this device.",
+    "greeting": "Hello. Here is a short spoken summary of your report.",
+    "score": "Your in-range score is {score} out of 100.",
+    "urgentIntro": "Please see a doctor soon about these areas.",
+    "attentionIntro": "These areas need attention.",
+    "systemLine": "{system}: {names}.",
+    "more": "and {count} more",
+    "noneNeedAttention": "No body system on this report needs attention.",
+    "discuss": "Please discuss these results with your doctor."
   }
 }

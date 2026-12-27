@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Download, MessageCircle, Share2 } from "lucide-react";
+import { ListenButton, type ListenButtonProps } from "@/components/ListenButton";
 
 /**
  * GlanceActions — Dec 2026. The small action row at the bottom of the "At a
@@ -23,11 +24,13 @@ export interface ShareSummaryLabels {
 
 export interface GlanceActionsProps {
   share: { reportId: string; locale: string; labels: ShareSummaryLabels };
+  listen: ListenButtonProps;
 }
 
-export function GlanceActions({ share }: GlanceActionsProps) {
+export function GlanceActions({ share, listen }: GlanceActionsProps) {
   return (
     <div data-testid="glance-actions" data-print-hide className="flex flex-wrap items-center gap-2 border-t border-hairline pt-4">
+      <ListenButton {...listen} />
       <ShareSummaryButton {...share} />
     </div>
   );
