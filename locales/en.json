@@ -1188,5 +1188,29 @@
     "dir_up": "Up",
     "dir_down": "Down",
     "dir_none": "No change"
+  },
+  "glance": {
+    "heading": "Your report at a glance",
+    "scoreLabel": "In-range score",
+    "scoreExplain": "{within} of {total} results are inside your lab's range.",
+    "noScore": "Your lab did not print ranges we can compare against.",
+    "nextStep": "Next step",
+    "urgencyWeek": "Contact a doctor this week",
+    "urgencyNextVisit": "Discuss at your next visit",
+    "urgencyRoutine": "Routine",
+    "systemsHeading": "By body system",
+    "statusGood": "Good",
+    "statusAttention": "Needs attention",
+    "statusUrgent": "See a doctor soon",
+    "outOf": "{out} of {tested} outside range",
+    "foodHeading": "Foods that can help",
+    "foodRichIn": "Foods rich in {nutrient}",
+    "retestHeading": "When to recheck",
+    "retestTextSystem": "A typical recheck for {system} is about {weeks} weeks. Your doctor may advise differently.",
+    "retestTextRoutine": "Everything is in range. Most people recheck once a year.",
+    "retestNoInterval": "Ask your doctor when to repeat these tests.",
+    "retestIcs": "Add to calendar",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "Suggested date:"
   }
 }

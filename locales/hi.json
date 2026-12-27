@@ -329,5 +329,29 @@
     "dir_up": "ऊपर",
     "dir_down": "नीचे",
     "dir_none": "कोई बदलाव नहीं"
+  },
+  "glance": {
+    "heading": "आपकी रिपोर्ट एक नज़र में",
+    "scoreLabel": "सामान्य-सीमा स्कोर",
+    "scoreExplain": "{total} में से {within} नतीजे आपकी लैब की सीमा के अंदर हैं।",
+    "noScore": "आपकी लैब ने तुलना के लिए सीमाएँ नहीं छापीं।",
+    "nextStep": "अगला कदम",
+    "urgencyWeek": "इसी हफ़्ते डॉक्टर से संपर्क करें",
+    "urgencyNextVisit": "अगली विज़िट पर बात करें",
+    "urgencyRoutine": "नियमित",
+    "systemsHeading": "शरीर के तंत्र के अनुसार",
+    "statusGood": "ठीक",
+    "statusAttention": "ध्यान दें",
+    "statusUrgent": "जल्द डॉक्टर से मिलें",
+    "outOf": "{tested} में से {out} सीमा से बाहर",
+    "foodHeading": "मददगार खाद्य पदार्थ",
+    "foodRichIn": "{nutrient} से भरपूर खाद्य पदार्थ",
+    "retestHeading": "दोबारा जाँच कब करें",
+    "retestTextSystem": "{system} की दोबारा जाँच आम तौर पर लगभग {weeks} हफ़्ते बाद होती है। आपके डॉक्टर अलग सलाह दे सकते हैं।",
+    "retestTextRoutine": "सब कुछ सीमा में है। ज़्यादातर लोग साल में एक बार जाँच कराते हैं।",
+    "retestNoInterval": "इन जाँचों को दोबारा कब कराना है, अपने डॉक्टर से पूछें।",
+    "retestIcs": "कैलेंडर में जोड़ें",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "सुझाई गई तारीख:"
   }
 }

@@ -272,5 +272,29 @@
     "calculators": "الحاسبات",
     "biologicalAge": "حاسبة العمر البيولوجي",
     "questionsNotebook": "أسئلة لطبيبك"
+  },
+  "glance": {
+    "heading": "تقريرك في لمحة",
+    "scoreLabel": "نسبة النتائج ضمن المعدل",
+    "scoreExplain": "{within} من {total} نتيجة ضمن معدل مختبرك.",
+    "noScore": "لم يطبع مختبرك معدلات يمكن المقارنة بها.",
+    "nextStep": "الخطوة التالية",
+    "urgencyWeek": "تواصل مع طبيب هذا الأسبوع",
+    "urgencyNextVisit": "ناقشها في زيارتك القادمة",
+    "urgencyRoutine": "روتيني",
+    "systemsHeading": "حسب أجهزة الجسم",
+    "statusGood": "جيد",
+    "statusAttention": "يحتاج انتباهاً",
+    "statusUrgent": "راجع طبيباً قريباً",
+    "outOf": "{out} من {tested} خارج المعدل",
+    "foodHeading": "أطعمة قد تساعد",
+    "foodRichIn": "أطعمة غنية بـ {nutrient}",
+    "retestHeading": "متى تعيد الفحص",
+    "retestTextSystem": "تُعاد فحوص {system} عادةً بعد نحو {weeks} أسابيع. قد ينصحك طبيبك بغير ذلك.",
+    "retestTextRoutine": "كل النتائج ضمن المعدل. يعيد معظم الناس الفحص مرة في السنة.",
+    "retestNoInterval": "اسأل طبيبك متى تعيد هذه الفحوص.",
+    "retestIcs": "أضف إلى التقويم",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "التاريخ المقترح:"
   }
 }

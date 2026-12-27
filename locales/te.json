@@ -329,5 +329,29 @@
     "dir_up": "పెరిగింది",
     "dir_down": "తగ్గింది",
     "dir_none": "మార్పు లేదు"
+  },
+  "glance": {
+    "heading": "మీ రిపోర్ట్ ఒక్క చూపులో",
+    "scoreLabel": "పరిధిలో స్కోర్",
+    "scoreExplain": "{total} ఫలితాల్లో {within} మీ ల్యాబ్ పరిధిలో ఉన్నాయి.",
+    "noScore": "పోల్చడానికి మీ ల్యాబ్ పరిధులను ముద్రించలేదు.",
+    "nextStep": "తదుపరి అడుగు",
+    "urgencyWeek": "ఈ వారం డాక్టర్‌ను సంప్రదించండి",
+    "urgencyNextVisit": "తదుపరి సందర్శనలో చర్చించండి",
+    "urgencyRoutine": "సాధారణం",
+    "systemsHeading": "శరీర వ్యవస్థల వారీగా",
+    "statusGood": "బాగుంది",
+    "statusAttention": "శ్రద్ధ అవసరం",
+    "statusUrgent": "త్వరలో డాక్టర్‌ను కలవండి",
+    "outOf": "{tested}లో {out} పరిధి బయట",
+    "foodHeading": "సహాయపడే ఆహారాలు",
+    "foodRichIn": "{nutrient} అధికంగా ఉండే ఆహారాలు",
+    "retestHeading": "మళ్లీ ఎప్పుడు పరీక్షించాలి",
+    "retestTextSystem": "{system} మళ్లీ పరీక్ష సాధారణంగా సుమారు {weeks} వారాల తర్వాత చేస్తారు. మీ డాక్టర్ వేరే సలహా ఇవ్వవచ్చు.",
+    "retestTextRoutine": "అన్నీ పరిధిలో ఉన్నాయి. చాలామంది ఏడాదికి ఒకసారి పరీక్షిస్తారు.",
+    "retestNoInterval": "ఈ పరీక్షలను మళ్లీ ఎప్పుడు చేయించాలో డాక్టర్‌ను అడగండి.",
+    "retestIcs": "క్యాలెండర్‌కు జోడించండి",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "సూచించిన తేదీ:"
   }
 }

@@ -60,6 +60,8 @@ import {
   type DbReportParameter,
 } from "@/lib/results/build";
 import { allWithinRange } from "@/lib/results/summary";
+import { buildGlance } from "@/lib/results/glance";
+import { ReportGlance } from "@/components/ReportGlance";
 import type { AnalysisOutput } from "@/lib/types";
 import {
   getArticlesForParameter,
@@ -188,7 +190,7 @@ export default async function ResultsPage({
   // breaks the results page (fall back to the base column set on an undefined-column
   // error). Once 0028 is applied the extended select simply succeeds.
   const BASE_COLS =
-    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit)";
+    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit, category)";
   const EXT_COLS = `${BASE_COLS}, value_text, value_operator`;
   let paramRows: unknown[] | null = null;
   {
@@ -223,6 +225,28 @@ export default async function ResultsPage({
   const { summary, analysisByName } = view;
   const ordered = view.params;
   const urgent = view.urgent;
+
+  // Dec 2026 — dictionary category per test (for the body-system strip of tests
+  // that have no guide page yet), and the cached one-line explanation for those
+  // same tests, read server-side so the card opens complete (no client wait).
+  const categoryByCanonical = new Map<string, string>();
+  for (const r of (paramRows ?? []) as Array<{ raw_name?: string | null; parameters?: { display_name?: string | null; category?: string | null } | null }>) {
+    const name = r.parameters?.display_name || r.raw_name || "";
+    if (name && r.parameters?.category) categoryByCanonical.set(name, r.parameters.category);
+  }
+  const fallbackByCanonical = new Map<string, string>();
+  {
+    const noPage = [...new Set(ordered.map((p) => p.canonical).filter((c) => c && !getParameterPageByCanonical(c)))];
+    if (noPage.length > 0) {
+      const { data: fbRows } = await service
+        .from("parameter_fallbacks")
+        .select("name, description, t2_passed")
+        .in("name", noPage);
+      for (const r of (fbRows ?? []) as Array<{ name: string; description: string | null; t2_passed: boolean | null }>) {
+        if (r.description && r.t2_passed !== false) fallbackByCanonical.set(r.name, r.description);
+      }
+    }
+  }
 
   // Day 7: report-derived doctor questions. Deterministic — the numbers come
   // from the report data, never from a model. Trend questions use the owner's
@@ -321,6 +345,11 @@ export default async function ResultsPage({
     params: engineParams.map((p) => ({ canonical: p.canonical, flag: p.flag })),
     questions: singleReportQuestions.flatMap((grp) => grp.questions),
   });
+  const glance = buildGlance(
+    ordered.map((p) => ({ canonical: p.canonical, flag: p.flag, hasRange: p.hasRange, isQualitative: p.isQualitative })),
+    (c) => categoryByCanonical.get(c),
+  );
+  const gl = await getTranslations({ locale, namespace: "glance" });
   const triageKey =
     reportSummary.triageLevel === "all-clear"
       ? "triageAllClear"
@@ -507,7 +536,7 @@ export default async function ResultsPage({
             <ParameterCard
               key={`crit-${p.canonical}-${i}`}
               p={p}
-              analysisParam={analysisByName[p.canonical]}
+              analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null}
               locale={locale}
             />
           ))}
@@ -582,6 +611,40 @@ export default async function ResultsPage({
         </ul>
       </section>
 
+      {/* Dec 2026 — At a glance: score, next step, body systems, food tips and a
+          typical recheck date. Deterministic, from the lab's own flags. */}
+      {ordered.length > 0 && (
+        <div className="mt-4">
+          <ReportGlance
+            glance={glance}
+            labels={{
+              heading: gl("heading"),
+              scoreLabel: gl("scoreLabel"),
+              scoreExplain: gl("scoreExplain", { within: glance.within, total: glance.comparable }),
+              noScore: gl("noScore"),
+              nextStep: gl("nextStep"),
+              triageText: t(triageKey as "summaryReadingHeading"),
+              urgencyLabel: gl(
+                glance.critical > 0 ? "urgencyWeek" : glance.flagged > 0 ? "urgencyNextVisit" : "urgencyRoutine",
+              ),
+              systemsHeading: gl("systemsHeading"),
+              status: { good: gl("statusGood"), attention: gl("statusAttention"), urgent: gl("statusUrgent") },
+              outOf: (out, tested) => gl("outOf", { out, tested }),
+              foodHeading: gl("foodHeading"),
+              foodRichIn: (nutrient) => gl("foodRichIn", { nutrient }),
+              retestHeading: gl("retestHeading"),
+              retestText: glance.retest.systemName
+                ? gl("retestTextSystem", { system: glance.retest.systemName, weeks: glance.retest.weeks })
+                : gl("retestTextRoutine"),
+              retestNoInterval: gl("retestNoInterval"),
+              retestIcs: gl("retestIcs"),
+              retestGoogle: gl("retestGoogle"),
+              retestDateLabel: gl("retestDateLabel"),
+            }}
+          />
+        </div>
+      )}
+
       {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
           free users too), so it sits OUTSIDE the Pro-gated summary above. */}
       <div className="mt-6" data-testid="appointment-guide-slot">
@@ -608,7 +671,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
               </SectionErrorBoundary>
             ))}
           </div>
@@ -634,7 +697,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
               </SectionErrorBoundary>
             ))}
           </div>
@@ -693,7 +756,7 @@ export default async function ResultsPage({
                   message={sectionErrorParameter}
                   testId="parameter-card-error"
                 >
-                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
+                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
                 </SectionErrorBoundary>
               ))}
             </PanelGroup>
@@ -720,7 +783,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} locale={locale} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
               </SectionErrorBoundary>
             ))}
           </PanelGroup>

@@ -329,5 +329,29 @@
     "dir_up": "ಏರಿಕೆ",
     "dir_down": "ಇಳಿಕೆ",
     "dir_none": "ಬದಲಾವಣೆ ಇಲ್ಲ"
+  },
+  "glance": {
+    "heading": "ನಿಮ್ಮ ವರದಿ ಒಂದೇ ನೋಟದಲ್ಲಿ",
+    "scoreLabel": "ವ್ಯಾಪ್ತಿಯೊಳಗಿನ ಸ್ಕೋರ್",
+    "scoreExplain": "{total} ಫಲಿತಾಂಶಗಳಲ್ಲಿ {within} ನಿಮ್ಮ ಲ್ಯಾಬ್ ವ್ಯಾಪ್ತಿಯೊಳಗಿವೆ.",
+    "noScore": "ಹೋಲಿಸಲು ನಿಮ್ಮ ಲ್ಯಾಬ್ ವ್ಯಾಪ್ತಿಗಳನ್ನು ಮುದ್ರಿಸಿಲ್ಲ.",
+    "nextStep": "ಮುಂದಿನ ಹೆಜ್ಜೆ",
+    "urgencyWeek": "ಈ ವಾರ ವೈದ್ಯರನ್ನು ಸಂಪರ್ಕಿಸಿ",
+    "urgencyNextVisit": "ಮುಂದಿನ ಭೇಟಿಯಲ್ಲಿ ಚರ್ಚಿಸಿ",
+    "urgencyRoutine": "ನಿಯಮಿತ",
+    "systemsHeading": "ದೇಹದ ವ್ಯವಸ್ಥೆಯ ಪ್ರಕಾರ",
+    "statusGood": "ಉತ್ತಮ",
+    "statusAttention": "ಗಮನ ಬೇಕು",
+    "statusUrgent": "ಶೀಘ್ರ ವೈದ್ಯರನ್ನು ಕಾಣಿ",
+    "outOf": "{tested}ರಲ್ಲಿ {out} ವ್ಯಾಪ್ತಿಯ ಹೊರಗೆ",
+    "foodHeading": "ಸಹಾಯಕ ಆಹಾರಗಳು",
+    "foodRichIn": "{nutrient} ಹೆಚ್ಚಿರುವ ಆಹಾರಗಳು",
+    "retestHeading": "ಮತ್ತೆ ಯಾವಾಗ ಪರೀಕ್ಷಿಸಬೇಕು",
+    "retestTextSystem": "{system} ಮರುಪರೀಕ್ಷೆ ಸಾಮಾನ್ಯವಾಗಿ ಸುಮಾರು {weeks} ವಾರಗಳ ನಂತರ. ನಿಮ್ಮ ವೈದ್ಯರು ಬೇರೆ ಸಲಹೆ ನೀಡಬಹುದು.",
+    "retestTextRoutine": "ಎಲ್ಲವೂ ವ್ಯಾಪ್ತಿಯೊಳಗಿದೆ. ಹೆಚ್ಚಿನವರು ವರ್ಷಕ್ಕೊಮ್ಮೆ ಪರೀಕ್ಷಿಸುತ್ತಾರೆ.",
+    "retestNoInterval": "ಈ ಪರೀಕ್ಷೆಗಳನ್ನು ಮತ್ತೆ ಯಾವಾಗ ಮಾಡಿಸಬೇಕು ಎಂದು ವೈದ್ಯರನ್ನು ಕೇಳಿ.",
+    "retestIcs": "ಕ್ಯಾಲೆಂಡರ್‌ಗೆ ಸೇರಿಸಿ",
+    "retestGoogle": "Google Calendar",
+    "retestDateLabel": "ಸೂಚಿಸಿದ ದಿನಾಂಕ:"
   }
 }
