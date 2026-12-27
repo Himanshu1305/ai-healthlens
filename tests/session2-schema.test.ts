@@ -62,3 +62,16 @@ describe("Task 4 — MedicalWebPage schema", () => {
     expect(home).toContain('medicalSpecialty: "Laboratory Medicine"');
   });
 });
+
+describe("Dec 2026 — brand signals on the homepage", () => {
+  const home = readFileSync("app/(marketing)/page.tsx", "utf8");
+  it("emits WebSite JSON-LD with the brand spellings and a search action", () => {
+    expect(home).toContain('"@type": "WebSite"');
+    expect(home).toContain('"Read My Report"');
+    expect(home).toContain("search?q={search_term_string}");
+  });
+  it("links the organisation to its own profiles (sameAs)", () => {
+    expect(home).toContain("https://www.youtube.com/@ReadMyReport");
+    expect(home).toContain("sameAs: BRAND_SAME_AS");
+  });
+});
