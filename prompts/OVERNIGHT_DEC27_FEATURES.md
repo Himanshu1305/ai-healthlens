@@ -59,6 +59,27 @@ the night early.
    or use the Playwright bundled browser). Save screenshots under
    `screenshots/overnight-dec27/` and reference them in the PRs.
 9. Keep replies/notes short; put detail in the report file.
+10. **Time-box.** Items 1–6: at most ~90 minutes of work each. Item 7 gets
+    whatever time is left. If an item runs over, ship what is solid: it must
+    still pass every check, any unfinished UI stays hidden behind a constant
+    flag (e.g. `const SHOW_X = false`), and the gap is written in the report.
+    A half-built feature must never be visible or break an existing page.
+11. **Keep your own context small.** Run each work item in its own sub-agent
+    (Task/Agent tool) with this file + the item text as its brief; the main
+    session only coordinates, reviews the diff, re-runs the checks and merges
+    branches into `overnight/dec27-all`. If sub-agents are unavailable, do the
+    items yourself and summarise each one in the report before starting the next.
+12. **Environment.** This may run on Windows (Git Bash). If the dev server or
+    screenshots fail, try `npx playwright install chromium`; if they still fail,
+    skip screenshots and say so — never block an item on screenshots.
+    `.dev.vars` holds local secrets: never print, copy or commit it.
+13. **Money and keys.** Do not touch Razorpay, pricing, plans, entitlements or any
+    API key. New AI calls (item 7) count against the SAME free-report quota and
+    rate limits as an upload — reuse the existing guards, never bypass them.
+14. **Double-check medical content.** For every medical fact you write (items 1,
+    2, 7 prompts): the number or claim must come from the cited source, not from
+    memory. After writing a batch, re-open each source and verify it. When a
+    source does not give a number, leave the range out rather than guess.
 
 ---
 
@@ -90,6 +111,14 @@ the night early.
   (exact `display_name`s) that have NO guide page today.
 
 ---
+
+## BEFORE YOU START
+- `git status` — if the working tree has local changes, `git stash -u` them (note
+  it in the report). Then `git fetch origin` and branch every item from
+  `origin/main`.
+- `npm install`, then run `npm test` once on a clean `origin/main` checkout and
+  record the baseline (pass count, any already-failing test). Never "fix" a
+  failure that was already there unless it blocks your item — just report it.
 
 ## WORK ITEM 1 (do first) — A curated one-liner for every test without a guide page
 Branch: `overnight/1-curated-one-liners`
@@ -154,6 +183,10 @@ Rules:
   reactive/non-reactive/titre, never give a diagnosis, always "confirmatory
   testing and your doctor decide".
 - Infection markers: calm, factual; no stigma language.
+- Set `reviewPending: true` on every new page (no doctor has reviewed them yet;
+  existing pages use the same flag). Keep them published (`publishEnv` unset =
+  production) unless a test or the publish gate requires otherwise — list this
+  in the report as a decision for the founder.
 - Add each new canonical to the right body system so `groupResultsBySystem` places it.
 - Run `npm run verify:content` and `npm run verify:seo` — both must pass. The
   sitemap and llms.txt builders must include the new pages.
@@ -186,7 +219,9 @@ Branch: `overnight/4-share-card`
 Read the existing share pieces first (`WhatsAppShareButton`, `ShareWithDoctorButton`,
 `app/api/share`, `lib/share/token.ts`) and extend them — do not duplicate.
 
-- Add a "Share summary" button in the At a glance box (`ReportGlance`).
+- Create `components/GlanceActions.tsx` (a small action row rendered inside
+  `ReportGlance`) and put the "Share summary" button there. Item 5 adds its
+  "Listen" button to the same component.
 - It shares an IMAGE card (1080×1350, PNG) generated server-side with `next/og`
   `ImageResponse` at a route like `/api/share/card/[token]`: brand, in-range
   score, body-system chips (Good / Needs attention), the next-step line, and
@@ -201,7 +236,8 @@ Read the existing share pieces first (`WhatsAppShareButton`, `ShareWithDoctorBut
 - Tests: the card route never includes name/values; token required; 404 for bad token.
 
 ## WORK ITEM 5 — "Listen to your report" (voice summary, Hindi + others)
-Branch: `overnight/5-listen`
+Branch: `overnight/5-listen` — branch it from `overnight/4-share-card` (it
+reuses `GlanceActions`) and open its PR against that branch, noting "merge #4 first".
 
 - Add a "Listen" button to the At a glance box. Free, no server, no API keys:
   use the browser Web Speech API (`speechSynthesis`) with the voice matching the
@@ -237,7 +273,9 @@ online" — 590 searches/month, low difficulty).
   `/results/<id>`. Flags come only from the entered range (or the dictionary
   range when none is given — same rule as uploads).
 - Same auth/anonymous rules, rate limits and consent as `/upload` (read
-  `app/api/reports/route.ts` and copy its guards).
+  `app/api/reports/route.ts` and copy its guards). This is a new public write
+  endpoint: cap the payload (≤ 60 rows, ≤ 120 chars per name, ≤ 32 KB body),
+  validate with a schema, and reject anything else with 400.
 - Link it from the homepage "More you can do" row, the upload page ("No PDF?
   Enter values instead") and the header search results.
 - Tests: validation (numbers only, max rows, units free text), the route never
