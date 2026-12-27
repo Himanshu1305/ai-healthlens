@@ -34,7 +34,9 @@ export function firstSentence(text: string): string {
   return (m ? m[0] : t).trim();
 }
 
-const TIMEOUT_MS = 3000;
+// gemini-flash-latest regularly takes 3–6s; at 3s almost every call timed out and
+// the card fell to Tier 3 ("we don't recognise this test"). Answers are cached.
+const TIMEOUT_MS = 10000;
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T | null> {
   return new Promise((resolve) => {

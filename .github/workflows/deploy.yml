@@ -30,3 +30,26 @@ jobs:
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+
+  # The report pipeline runs as a Supabase Edge Function, deployed separately from
+  # the website. It was last deployed by hand in Sep 2026, so three months of
+  # matcher fixes never reached real reports. This job redeploys it on every push
+  # to main. It is skipped (not failed) until the SUPABASE_ACCESS_TOKEN repo
+  # secret exists.
+  deploy-edge:
+    runs-on: ubuntu-26.04
+    env:
+      SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+    steps:
+      - uses: actions/checkout@v5
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+      - uses: actions/setup-node@v5
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+      - name: Build + deploy process-report
+        if: env.SUPABASE_ACCESS_TOKEN != ''
+        run: npm run deploy:edge

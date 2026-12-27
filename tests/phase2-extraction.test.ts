@@ -123,12 +123,12 @@ describe("canonicalize — match ladder", () => {
   it('"Hb" matches via synonym', async () => {
     const [m] = await canon([row("Hb")]);
     expect(m.parameterId).toBe("p-hb");
-    expect(m.matchMethod).toBe("synonym");
+    expect(m.matchMethod).toMatch(/^(alias|synonym)$/); // Dec 2026: curated alias now catches it first
   });
   it('"haemoglobin" (normalized) matches via synonym', async () => {
     const [m] = await canon([row("haemoglobin")]);
     expect(m.parameterId).toBe("p-hb");
-    expect(m.matchMethod).toBe("synonym");
+    expect(m.matchMethod).toMatch(/^(alias|synonym)$/); // Dec 2026: curated alias now catches it first
   });
   it('fuzzy: "Haemoglob1n" typo matches with distance ≤ 2', async () => {
     const [m] = await canon([row("Haemoglob1n")]);

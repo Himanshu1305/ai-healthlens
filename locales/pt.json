@@ -146,7 +146,8 @@
     "pdfError": "Não conseguimos gerar o PDF agora. Tente novamente.",
     "summaryHeading": "Entenda seu exame completo",
     "summaryBody": "O Pro lê seus resultados em conjunto e explica, em palavras simples, o que um médico olharia primeiro.",
-    "benefitSummary": "Leitura em linguagem simples do seu exame completo"
+    "benefitSummary": "Leitura em linguagem simples do seu exame completo",
+    "proStripHeading": "Vá mais longe com o Pro"
   },
   "parameters": {
     "indexTitle": "Parâmetros laboratoriais explicados",

@@ -582,38 +582,6 @@ export default async function ResultsPage({
         </ul>
       </section>
 
-      {/* Report-level summary (Phase 1) — a calm reading of the whole report.
-          Gated behind Pro (interpretation, not data); the critical urgent-care
-          message above is ALWAYS visible and unblurred for free users (T8). */}
-      {reportSummary.hasContent && (
-        <div className="mt-6" data-testid="report-summary-slot">
-          <LockedSection
-            locked={!entitlements.trendInsights}
-            heading={g("summaryHeading")}
-            body={g("summaryBody")}
-            benefits={[g("benefitSummary"), g("benefitTrends")]}
-            ctaLabel={g("cta")}
-            placeholderLines={4}
-            testId="report-summary-lock"
-          >
-            {/* Phase 1: a bug in the summary render degrades THIS section only,
-                never the whole page. The critical urgent callout above stays
-                outside any boundary, so it can never be swallowed (T8). */}
-            <SectionErrorBoundary
-              reportId={id}
-              label="report-summary"
-              message={sectionErrorSummary}
-              testId="report-summary-error"
-            >
-              <ReportSummary
-                summary={reportSummary}
-                labels={summaryLabels}
-              />
-            </SectionErrorBoundary>
-          </LockedSection>
-        </div>
-      )}
-
       {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
           free users too), so it sits OUTSIDE the Pro-gated summary above. */}
       <div className="mt-6" data-testid="appointment-guide-slot">
@@ -769,6 +737,29 @@ export default async function ResultsPage({
         </div>
       )}
 
+      {/* Slim Pro card — AFTER the free results, never above them, never blurred.
+          Shown only to readers who don't already have the Pro features. */}
+      {!entitlements.assistant && ordered.length > 0 && (
+        <aside
+          data-testid="pro-strip"
+          data-print-hide
+          className="mt-8 flex flex-col gap-3 rounded-xl border border-hairline bg-brand-wash px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="text-sm">
+            <p className="font-semibold text-ink">{g("proStripHeading")}</p>
+            <p className="text-muted">
+              {[g("benefitAssistant"), g("benefitPdf"), g("benefitTrends")].join(" · ")}
+            </p>
+          </div>
+          <Link
+            href="/pricing"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-foreground"
+          >
+            {g("cta")}
+          </Link>
+        </aside>
+      )}
+
       {/* SECONDARY SECTIONS AS TABS (Phase 5). These are things a reader goes to
           deliberately — questions, guidance, and the doctor PDF (which the founder
           noted was "almost not visible"). Tabs are NEVER used for the parameters
@@ -793,6 +784,23 @@ export default async function ResultsPage({
                   >
                     {t("signpostSummary")}
                   </p>
+                  {/* The report summary is rule-based (no AI cost), so it is FREE for
+                      everyone, signed in or not. It used to sit near the top as a
+                      blurred Pro teaser, which pushed real results down and left this
+                      tab empty for anonymous visitors. Pro sells Meera, the doctor
+                      PDF and trends — never the plain reading of your own report. */}
+                  {reportSummary.hasContent && (
+                    <div data-testid="report-summary-slot">
+                      <SectionErrorBoundary
+                        reportId={id}
+                        label="report-summary"
+                        message={sectionErrorSummary}
+                        testId="report-summary-error"
+                      >
+                        <ReportSummary summary={reportSummary} labels={summaryLabels} />
+                      </SectionErrorBoundary>
+                    </div>
+                  )}
                   {user ? (
                     <LockedSection
                       locked={!entitlements.assistant}

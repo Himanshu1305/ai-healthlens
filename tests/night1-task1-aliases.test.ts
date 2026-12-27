@@ -55,7 +55,7 @@ describe("Task 1 — parameter alias canonicalization", () => {
 
   it("NEGATIVE: an unknown string passes through unchanged (null), not force-matched", () => {
     expect(resolveAlias("Some Novel Marker XYZ")).toBeNull();
-    expect(resolveAlias("CA 19-9")).toBeNull();
+    expect(resolveAlias("CA 50 Novel Antigen")).toBeNull(); // CA 19-9 is in the dictionary since Dec 2026
   });
 
   it("EDGE: empty / whitespace / case / double spaces / trailing period / parenthetical", () => {

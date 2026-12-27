@@ -66,7 +66,7 @@ describe("NIGHT6 Task 5 — POSITIVE", () => {
   for (const code of CODES) {
     const cfg = LOCALES[code];
 
-    it(`${code}: full 261-key parity, placeholders preserved, no extra keys, Western digits only`, () => {
+    it(`${code}: full 262-key parity, placeholders preserved, no extra keys, Western digits only`, () => {
       let n = 0;
       for (const ns of NS) {
         expect(Object.keys(cfg.m[ns]).sort(), `${code}.${ns} keys`).toEqual(Object.keys(EN[ns]).sort());
@@ -78,7 +78,7 @@ describe("NIGHT6 Task 5 — POSITIVE", () => {
           n++;
         }
       }
-      expect(n).toBe(261); // Dec 2026: + results.foodsRichIn, + 4 nav keys
+      expect(n).toBe(262); // Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading
     });
 
     it(`${code}: every string parses + formats as ICU under the '${code}' locale (plurals 1 and 5)`, () => {
@@ -127,7 +127,7 @@ describe("NIGHT6 Task 5 — NEGATIVE", () => {
     expect(EN.results.triageTimely).toMatch(/^One or more results are significantly outside/);
   });
 
-  it("T2: every string (5 langs × 261) passes both checkers + a native 'you have X' scan", () => {
+  it("T2: every string (5 langs × 262) passes both checkers + a native 'you have X' scan", () => {
     let checked = 0;
     for (const code of CODES) {
       const cfg = LOCALES[code];
@@ -140,7 +140,7 @@ describe("NIGHT6 Task 5 — NEGATIVE", () => {
         }
       }
     }
-    expect(checked).toBe(5 * 261);
+    expect(checked).toBe(5 * 262);
   });
 
   it("brand + product names are never translated", () => {
