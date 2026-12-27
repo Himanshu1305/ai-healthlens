@@ -1,0 +1,7 @@
+Fonts used to draw the shareable summary card (lib/share/card-svg.ts).
+All are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+
+- latin, devanagari, tamil, telugu, kannada, malayalam, arabic: Noto Sans family.
+  Copyright The Noto Project Authors (https://github.com/notofonts).
+- bengali: Hind Siliguri. Copyright Indian Type Foundry (https://github.com/itfoundry/hind-siliguri).
+  Used instead of Noto Sans Bengali, whose conjuncts fontkit shapes wrongly.
