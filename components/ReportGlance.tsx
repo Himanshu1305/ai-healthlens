@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Check, TriangleAlert, OctagonAlert, Utensils, CalendarClock } from "lucide-react";
 import type { Glance, SystemStatus } from "@/lib/results/glance";
+import { GlanceActions, type GlanceActionsProps } from "@/components/GlanceActions";
 import { RetestReminder } from "@/components/RetestReminder";
 
 /**
@@ -10,6 +11,7 @@ import { RetestReminder } from "@/components/RetestReminder";
  *   3. one chip per body system: good / needs attention / see a doctor soon
  *   4. food tips for LOW results that have a cited food hub
  *   5. a typical recheck date you can drop into your calendar
+ *   6. an action row (GlanceActions): share a summary image
  * Every line comes from the lab's flags. No diagnosis, no prescription.
  */
 export interface GlanceLabels {
@@ -51,7 +53,15 @@ function scoreTone(g: Glance): string {
   return g.score >= 85 ? "text-status-good" : "text-status-warn";
 }
 
-export function ReportGlance({ glance, labels }: { glance: Glance; labels: GlanceLabels }) {
+export function ReportGlance({
+  glance,
+  labels,
+  actions,
+}: {
+  glance: Glance;
+  labels: GlanceLabels;
+  actions?: GlanceActionsProps;
+}) {
   const ring = glance.score ?? 0;
   const tone = scoreTone(glance);
   return (
@@ -178,6 +188,8 @@ export function ReportGlance({ glance, labels }: { glance: Glance; labels: Glanc
           </div>
         </div>
       )}
+
+      {actions && <GlanceActions {...actions} />}
     </section>
   );
 }
