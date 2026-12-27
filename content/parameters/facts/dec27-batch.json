@@ -1,0 +1,549 @@
+[
+ {
+  "canonical": "BUN (Blood Urea Nitrogen)",
+  "reviewPending": true,
+  "panel": "kidney",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "BUN",
+   "Blood urea nitrogen",
+   "Urea nitrogen"
+  ],
+  "layTerm": "urea nitrogen level",
+  "inPlainWords": "This shows how much of one protein waste product is waiting in your blood for the kidneys to remove.",
+  "answerLede": "A BUN number moves with fluid intake and food as well as kidney function. That is why it is rarely read alone.",
+  "whatItIs": "Urea nitrogen is the nitrogen part of urea, which forms when the body breaks down protein. The kidneys pass it out in urine.",
+  "whyTested": "It is often ordered with creatinine in a kidney or metabolic panel. It can also help follow a known kidney condition over time.",
+  "purpose": "Kidneys that clear waste poorly let this compound build up, so it offers a simple window on filtering [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "about 6 to 20 mg/dL",
+  "highMeans": "A higher result can be linked with dehydration, a high-protein diet, some medicines, or reduced kidney function. One raised value does not show which of these applies.",
+  "lowMeans": "A lower result can be linked with a low-protein diet, liver problems or drinking a lot of fluid. It is often not a concern on its own.",
+  "factors": [
+   "How much water you drink",
+   "Protein in your diet",
+   "Some medicines",
+   "Pregnancy",
+   "Liver and kidney health"
+  ],
+  "indiaContext": "Many Indian reports print blood urea instead of BUN. The two are different numbers, so check which one your report shows.",
+  "relatedParameterCanonicals": [
+   "Creatinine",
+   "Urea",
+   "BUN/Creatinine Ratio",
+   "eGFR"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is BUN the same as blood urea?",
+    "a": "No. BUN counts only the nitrogen inside urea, so the figure is lower than the urea figure for the same sample."
+   }
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: BUN - blood test",
+   "url": "https://medlineplus.gov/ency/article/003474.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: BUN (Blood Urea Nitrogen)",
+    "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+   }
+  ],
+  "primaryKeyword": "BUN (Blood Urea Nitrogen)",
+  "secondaryKeywords": [
+   "BUN blood test",
+   "BUN normal range",
+   "BUN high meaning"
+  ]
+ },
+ {
+  "canonical": "Blood Glucose",
+  "reviewPending": true,
+  "panel": "diabetes",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "Blood sugar",
+   "Glucose",
+   "Plasma glucose"
+  ],
+  "layTerm": "blood sugar level",
+  "inPlainWords": "This shows the amount of sugar travelling in your blood at the moment the sample was taken.",
+  "answerLede": "The meaning of a sugar reading depends heavily on when you last ate. Check whether your report says fasting, random or post-meal.",
+  "whatItIs": "Glucose is the main sugar in blood and a key energy source. Hormones such as insulin keep its level within limits.",
+  "whyTested": "Doctors use it to look for high or low sugar and to follow diabetes care. It may be done fasting or at any time of day.",
+  "purpose": "A sugar reading tells a clinician whether the body is moving fuel from the blood into its cells well [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "fasting 70 to 99 mg/dL; a random reading is mostly 125 mg/dL or lower",
+  "rangeNote": "A fasting level of 70 to 99 mg/dL is considered normal, and random readings depend on when you last ate",
+  "highMeans": "A higher result can be associated with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
+  "lowMeans": "A lower result can be associated with some diabetes medicines, too little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical attention.",
+  "factors": [
+   "Timing of your last meal",
+   "Physical activity",
+   "Stress or acute illness",
+   "Some medicines",
+   "Alcohol"
+  ],
+  "indiaContext": "Indian labs often report fasting and post-meal sugar separately. Note the label and the time of sampling on your report.",
+  "relatedParameterCanonicals": [
+   "Fasting Glucose",
+   "Postprandial Glucose",
+   "Random Glucose",
+   "HbA1c"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Blood sugar test",
+   "url": "https://medlineplus.gov/ency/article/003482.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Blood Glucose Test",
+    "url": "https://medlineplus.gov/lab-tests/blood-glucose-test/"
+   }
+  ],
+  "primaryKeyword": "Blood Glucose",
+  "secondaryKeywords": [
+   "Blood Glucose blood test",
+   "Blood Glucose normal range",
+   "Blood Glucose high meaning"
+  ]
+ },
+ {
+  "canonical": "Amylase",
+  "reviewPending": true,
+  "panel": "liver",
+  "unit": "U/L",
+  "sampleType": "blood",
+  "aka": [
+   "Serum amylase",
+   "Blood amylase"
+  ],
+  "layTerm": "amylase enzyme level",
+  "inPlainWords": "This measures an enzyme that helps you digest starchy foods, as found in your blood.",
+  "answerLede": "Amylase can rise for reasons in the pancreas or elsewhere. Your symptoms give the number its context.",
+  "whatItIs": "Amylase is made mainly by the pancreas and the salivary glands. A small amount normally circulates in blood.",
+  "whyTested": "It is mostly checked when tummy pain suggests the pancreas may be irritated. Lipase is frequently ordered at the same time.",
+  "purpose": "Enzyme leaking from an inflamed or blocked gland reaches the bloodstream, which makes a useful clue [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "40 to 140 U/L (ranges differ between laboratory methods)",
+  "highMeans": "A higher result can be linked with pancreas inflammation, gallbladder or bile duct problems, salivary gland swelling, a blocked bowel or some cancers. It is read with symptoms and other tests.",
+  "lowMeans": "A lower result can be linked with long-term pancreas damage, kidney or liver disease, cystic fibrosis or pre-eclampsia. It is less often used on its own.",
+  "factors": [
+   "Alcohol",
+   "Some medicines",
+   "Kidney function",
+   "Recent salivary gland illness",
+   "The laboratory method"
+  ],
+  "indiaContext": "Amylase and lipase are commonly ordered together in Indian emergency and outpatient labs when upper tummy pain is assessed.",
+  "relatedParameterCanonicals": [
+   "Lipase"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Amylase - blood",
+   "url": "https://medlineplus.gov/ency/article/003464.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Amylase Test",
+    "url": "https://medlineplus.gov/lab-tests/amylase-test/"
+   }
+  ],
+  "primaryKeyword": "Amylase",
+  "secondaryKeywords": [
+   "Amylase blood test",
+   "Amylase normal range",
+   "Amylase high meaning"
+  ]
+ },
+ {
+  "canonical": "Lipase",
+  "reviewPending": true,
+  "panel": "liver",
+  "unit": "U/L",
+  "sampleType": "blood",
+  "aka": [
+   "Serum lipase"
+  ],
+  "layTerm": "lipase enzyme level",
+  "inPlainWords": "This measures a pancreas enzyme that breaks down the fats you eat.",
+  "answerLede": "Lipase results are read together with how you feel. A small rise without pain can have other explanations.",
+  "whatItIs": "Lipase is released by the pancreas into the gut to digest fat. Only small amounts are usually found in blood.",
+  "whyTested": "It is usually requested when a doctor wants to check the pancreas. It is often paired with amylase.",
+  "purpose": "When pancreatic tissue is stressed, more of this enzyme spills into the circulation, where it can be counted [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "0 to 160 U/L (cut-offs differ between laboratories)",
+  "highMeans": "A higher result can be linked with pancreas inflammation or blockage, gallbladder disease, bowel problems or kidney disease. It is read with symptoms and imaging.",
+  "lowMeans": "A low result is uncommon and can be linked with long-term pancreas damage. It is rarely acted on by itself.",
+  "factors": [
+   "Kidney function",
+   "Some medicines",
+   "Alcohol",
+   "Gallbladder or bowel illness",
+   "The laboratory method"
+  ],
+  "indiaContext": "Indian labs use different kits, so lipase cut-offs vary widely. Compare your value only with the range on the same report.",
+  "relatedParameterCanonicals": [
+   "Amylase"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Lipase test",
+   "url": "https://medlineplus.gov/ency/article/003465.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Lipase Tests",
+    "url": "https://medlineplus.gov/lab-tests/lipase-tests/"
+   }
+  ],
+  "primaryKeyword": "Lipase",
+  "secondaryKeywords": [
+   "Lipase blood test",
+   "Lipase normal range",
+   "Lipase high meaning"
+  ]
+ },
+ {
+  "canonical": "Urea/Creatinine Ratio",
+  "reviewPending": true,
+  "panel": "kidney",
+  "unit": "ratio",
+  "sampleType": "blood",
+  "aka": [
+   "Urea creatinine ratio",
+   "Urea:Creatinine"
+  ],
+  "layTerm": "urea to creatinine ratio",
+  "inPlainWords": "This compares two waste products in your blood to give extra context about the kidneys and body fluid.",
+  "answerLede": "A ratio is only as useful as the two numbers inside it. Look at urea and creatinine first.",
+  "whatItIs": "The ratio is a calculation that divides the urea result by the creatinine result. No separate sample is needed.",
+  "whyTested": "Doctors may glance at it when urea is raised, to help think about fluid loss, protein load or kidney function.",
+  "purpose": "Urea responds to hydration and diet more than creatinine does, so their balance can hint at the reason [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "no single agreed range; units differ between laboratories",
+  "rangeNote": "There is no single agreed range for this calculated ratio, so read it against the range printed on your report",
+  "highMeans": "A higher ratio can be associated with dehydration, high protein intake or bleeding in the digestive tract. It does not identify a cause on its own.",
+  "lowMeans": "A lower ratio can be associated with low protein intake or liver problems. It is usually read only alongside the two source values.",
+  "factors": [
+   "Fluid intake",
+   "Protein in your diet",
+   "Muscle mass",
+   "Some medicines",
+   "Which units your lab uses"
+  ],
+  "indiaContext": "Some Indian reports show a urea ratio and others a BUN ratio. They are not interchangeable.",
+  "relatedParameterCanonicals": [
+   "Urea",
+   "Creatinine",
+   "BUN/Creatinine Ratio"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: BUN (Blood Urea Nitrogen), including the BUN to creatinine ratio",
+   "url": "https://medlineplus.gov/lab-tests/bun-blood-urea-nitrogen/"
+  },
+  "extraSources": [],
+  "primaryKeyword": "Urea/Creatinine Ratio",
+  "secondaryKeywords": [
+   "Urea/Creatinine Ratio blood test",
+   "Urea/Creatinine Ratio normal range",
+   "Urea/Creatinine Ratio high meaning"
+  ]
+ },
+ {
+  "canonical": "Urine Creatinine",
+  "reviewPending": true,
+  "panel": "urine",
+  "unit": "mg/dL",
+  "sampleType": "urine",
+  "aka": [
+   "Creatinine urine",
+   "Spot urine creatinine",
+   "U. creatinine"
+  ],
+  "layTerm": "urine creatinine level",
+  "inPlainWords": "This measures a muscle waste product that has left your body in urine.",
+  "answerLede": "On its own, a single urine sample mostly reflects how concentrated it is. It is often used to adjust other urine results.",
+  "whatItIs": "Creatinine forms as muscles use energy, and the kidneys remove it. The urine test counts how much is present.",
+  "whyTested": "It helps assess kidney function and is used to correct protein or albumin readings for urine dilution.",
+  "purpose": "Because the body releases it fairly steadily, it works as a yardstick for other substances in the same sample [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "500 to 2000 mg in a full 24-hour collection",
+  "rangeNote": "A 24-hour collection typically holds 500 to 2000 mg, but a single spot sample has no one normal value",
+  "highMeans": "A higher amount can be linked with a concentrated sample, high meat intake or more muscle mass. Unusual values can also reflect kidney problems or muscle breakdown.",
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "factors": [
+   "How much you drank",
+   "Muscle mass and age",
+   "Meat intake",
+   "Some medicines",
+   "Whether the whole 24-hour sample was collected"
+  ],
+  "indiaContext": "Indian reports usually show urine creatinine next to protein or microalbumin, mainly in diabetes follow-up.",
+  "relatedParameterCanonicals": [
+   "Creatinine",
+   "Albumin-Creatinine Ratio (ACR)",
+   "Microalbumin",
+   "Urine Protein/Creatinine Ratio"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Creatinine urine test",
+   "url": "https://medlineplus.gov/ency/article/003610.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Creatinine Test",
+    "url": "https://medlineplus.gov/lab-tests/creatinine-test/"
+   }
+  ],
+  "primaryKeyword": "Urine Creatinine",
+  "secondaryKeywords": [
+   "Urine Creatinine urine test",
+   "Urine Creatinine normal range",
+   "Urine Creatinine high meaning"
+  ]
+ },
+ {
+  "canonical": "Urine Protein/Creatinine Ratio",
+  "reviewPending": true,
+  "panel": "urine",
+  "unit": "mg/mg",
+  "sampleType": "urine",
+  "aka": [
+   "UPCR",
+   "PCR urine",
+   "Protein creatinine ratio"
+  ],
+  "layTerm": "urine protein to creatinine ratio",
+  "inPlainWords": "This estimates how much protein is slipping into your urine, allowing for how watery the sample is.",
+  "answerLede": "One raised reading is often repeated before anyone draws conclusions. Stress or hard exercise can push protein up for a short time.",
+  "whatItIs": "The ratio divides urine protein by urine creatinine from the same spot sample. It stands in for a longer timed collection.",
+  "whyTested": "It is used to check the kidneys, follow known kidney disease and watch blood pressure in pregnancy.",
+  "purpose": "Healthy filters hold back most protein, so leakage is an early sign worth tracking over time [Crit Rev Clin Lab Sci, 2020].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "above 0.2 mg/mg is the most commonly used cut-off for raised protein; above 3.5 mg/mg is very high",
+  "rangeNote": "A value above 0.2 mg/mg is the most commonly reported cut-off for raised urine protein, and pregnancy uses 0.3 mg/mg",
+  "highMeans": "A higher ratio can be associated with kidney damage, for example from diabetes or high blood pressure, or with pregnancy complications. Short-lived rises can follow exercise, dehydration or stress.",
+  "lowMeans": "A low ratio is the expected finding. It means little protein was found in that sample.",
+  "factors": [
+   "Strenuous exercise",
+   "Dehydration",
+   "Stress",
+   "Diet",
+   "Pregnancy"
+  ],
+  "indiaContext": "With diabetes and high blood pressure common in India, urine protein checks are a routine part of many follow-ups.",
+  "relatedParameterCanonicals": [
+   "Urine Protein",
+   "Urine Creatinine",
+   "Albumin-Creatinine Ratio (ACR)",
+   "eGFR"
+  ],
+  "primarySource": {
+   "body": "Crit Rev Clin Lab Sci",
+   "detail": "Diagnostic utility of protein to creatinine ratio in spot urine sample within routine clinical practice",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/32058809/",
+   "year": "2020"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Protein in Urine",
+    "url": "https://medlineplus.gov/lab-tests/protein-in-urine/"
+   }
+  ],
+  "primaryKeyword": "Urine Protein/Creatinine Ratio",
+  "secondaryKeywords": [
+   "Urine protein creatinine ratio urine test",
+   "Urine protein creatinine ratio normal range",
+   "Urine protein creatinine ratio high meaning"
+  ]
+ },
+ {
+  "canonical": "Corrected Calcium",
+  "reviewPending": true,
+  "panel": "minerals",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "Albumin-corrected calcium",
+   "Albumin-adjusted calcium"
+  ],
+  "layTerm": "adjusted calcium estimate",
+  "inPlainWords": "This is an estimate of your calcium after allowing for the level of a carrier protein in blood.",
+  "answerLede": "It is a formula, not a direct measurement. Where the answer matters, doctors may check ionised calcium instead.",
+  "whatItIs": "Part of blood calcium rides on the protein albumin. A formula adjusts total calcium when albumin is unusual.",
+  "whyTested": "It appears on many reports beside total calcium, especially when albumin is low during illness.",
+  "purpose": "The adjustment aims to stop a low carrier protein from making calcium look falsely low [JAMA Netw Open, 2025].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "usually compared with your lab's total calcium range",
+  "rangeNote": "Adjusted calcium is usually compared with the total calcium range printed by your own laboratory",
+  "highMeans": "A higher result can be associated with overactive parathyroid glands, some cancers, bone conditions or too much vitamin D. It is confirmed before any action.",
+  "lowMeans": "A lower result can be associated with low vitamin D or magnesium, kidney disease or parathyroid problems. It is read with symptoms and other tests.",
+  "factors": [
+   "Albumin level",
+   "Kidney disease",
+   "The formula your lab uses",
+   "Acute illness",
+   "Supplements"
+  ],
+  "indiaContext": "Many Indian reports add this figure automatically. Studies show the formula can misjudge calcium status in some patients.",
+  "relatedParameterCanonicals": [
+   "Calcium",
+   "Ionised Calcium",
+   "Albumin",
+   "Vitamin D (25-OH)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Is corrected calcium more accurate than total calcium?",
+    "a": "Not always. A large study found that unadjusted total calcium often agreed better with ionised calcium than adjusted formulas did."
+   }
+  ],
+  "primarySource": {
+   "body": "JAMA Netw Open",
+   "detail": "Use of Albumin-Adjusted Calcium Measurements in Clinical Practice",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39836424/",
+   "year": "2025"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Calcium Blood Test",
+    "url": "https://medlineplus.gov/lab-tests/calcium-blood-test/"
+   }
+  ],
+  "primaryKeyword": "Corrected Calcium",
+  "secondaryKeywords": [
+   "Corrected Calcium blood test",
+   "Corrected Calcium normal range",
+   "Corrected Calcium high meaning"
+  ]
+ },
+ {
+  "canonical": "Complement C3",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "C3",
+   "C3 complement"
+  ],
+  "layTerm": "complement protein C3 level",
+  "inPlainWords": "This measures one of the immune system proteins that helps antibodies clear germs.",
+  "answerLede": "C3 is usually read next to C4. The pattern across both, and over time, says more than one value.",
+  "whatItIs": "The complement system is a group of blood proteins that support immune defence. C3 is one of its central members.",
+  "whyTested": "It may be checked when an autoimmune condition such as lupus is being looked into or followed.",
+  "purpose": "Levels drop when the immune system is using these proteins up, which helps doctors judge activity [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "88 to 201 mg/dL",
+  "highMeans": "A higher level can be seen with short-term or long-term inflammation, and with some cancers or bowel inflammation.",
+  "lowMeans": "A lower level can be associated with lupus, some kidney conditions, serious infection, liver disease or inherited shortage. It does not name the cause by itself.",
+  "factors": [
+   "Active immune illness",
+   "Infection",
+   "Liver health",
+   "Inherited differences",
+   "The laboratory method"
+  ],
+  "indiaContext": "In India, C3 and C4 are often ordered with ANA when a specialist is assessing joint, skin or kidney complaints.",
+  "relatedParameterCanonicals": [
+   "Complement C4",
+   "Anti-dsDNA",
+   "ANA"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Complement component 3 (C3)",
+   "url": "https://medlineplus.gov/ency/article/003539.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Complement Blood Test",
+    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/"
+   }
+  ],
+  "primaryKeyword": "Complement C3",
+  "secondaryKeywords": [
+   "Complement C3 blood test",
+   "Complement C3 normal range",
+   "Complement C3 high meaning"
+  ]
+ },
+ {
+  "canonical": "Complement C4",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "mg/dL",
+  "sampleType": "blood",
+  "aka": [
+   "C4",
+   "C4 complement"
+  ],
+  "layTerm": "complement protein C4 level",
+  "inPlainWords": "This measures a second immune helper protein that works early in the chain of defence.",
+  "answerLede": "A low C4 can be inherited as well as acquired. That is one reason doctors compare it with C3.",
+  "whatItIs": "C4 is one of the proteins of the complement system. It takes part near the start of the immune cascade.",
+  "whyTested": "Doctors request it to help assess autoimmune illness, recurrent infections or unexplained swelling.",
+  "purpose": "Tracking this protein helps show whether immune complexes are consuming complement [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "15 to 45 mg/dL",
+  "highMeans": "A higher level can go along with inflammation, and sometimes with certain cancers or bowel inflammation.",
+  "lowMeans": "A lower level can be associated with lupus, some kidney or liver conditions, or an inherited swelling disorder. Further tests sort these out.",
+  "factors": [
+   "Inherited gene copies",
+   "Active autoimmune illness",
+   "Infection",
+   "Liver health",
+   "The laboratory method"
+  ],
+  "indiaContext": "Complement tests are usually sent to larger reference laboratories in India. Method and units can differ between them.",
+  "relatedParameterCanonicals": [
+   "Complement C3",
+   "Anti-dsDNA",
+   "ANA"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: Complement component 4",
+   "url": "https://medlineplus.gov/ency/article/003354.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Complement Blood Test",
+    "url": "https://medlineplus.gov/lab-tests/complement-blood-test/"
+   }
+  ],
+  "primaryKeyword": "Complement C4",
+  "secondaryKeywords": [
+   "Complement C4 blood test",
+   "Complement C4 normal range",
+   "Complement C4 high meaning"
+  ]
+ }
+]

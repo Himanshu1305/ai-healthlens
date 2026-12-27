@@ -128,7 +128,7 @@ export interface ParameterFact {
   panel: PanelKey;
   extraPanels?: PanelKey[];
   unit: string;
-  sampleType: "blood" | "urine";
+  sampleType: "blood" | "urine" | "stool";
   aka: string[];
   layTerm: string;
   /**
@@ -161,6 +161,12 @@ export interface ParameterFact {
   hasIndiaRange: boolean;
   rangeIndia: string;
   rangeGlobal: string;
+  /**
+   * For tests with no single numeric adult range (qualitative results, calculated
+   * indices, lab- or method-specific cut-offs): the sentence shown in the answer
+   * block and range FAQ instead of "a typical adult range is …".
+   */
+  rangeNote?: string;
   primarySource: Source;
   extraSources?: Source[];
   highMeans: string;
@@ -326,7 +332,7 @@ export interface ParameterPageContent {
   group: string; // display group (from panel)
   panel: PanelKey;
   panels: PanelKey[]; // primary + extra
-  sampleType: "blood" | "urine";
+  sampleType: "blood" | "urine" | "stool";
   unit: string;
   layTerm: string;
   title: string;

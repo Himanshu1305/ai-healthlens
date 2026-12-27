@@ -41,6 +41,7 @@ import urine from "./facts/urine.json";
 import tumourMarkers from "./facts/tumour-markers.json";
 import coagulation from "./facts/coagulation.json";
 import oncologyBatch2 from "./facts/oncology-batch2.json";
+import dec27Batch from "./facts/dec27-batch.json";
 
 export type { ParameterPageContent, PanelKey, Source } from "@/content/parameters/types";
 export { PANELS, PANEL_BY_KEY } from "@/content/parameters/types";
@@ -65,6 +66,7 @@ const FACTS: ParameterFact[] = [
   ...(tumourMarkers as unknown as ParameterFact[]),
   ...(coagulation as unknown as ParameterFact[]),
   ...(oncologyBatch2 as unknown as ParameterFact[]),
+  ...(dec27Batch as unknown as ParameterFact[]),
 ];
 
 /** Article cluster links keyed by canonical (falls back to the how-to-read guide). */
@@ -95,8 +97,8 @@ const ARTICLE_LINKS: Record<string, string[]> = {
   Calcium: ["why-is-vitamin-d-low-in-indians"],
 };
 
-function sampleWord(sampleType: "blood" | "urine"): string {
-  return sampleType === "urine" ? "Urine" : "Blood";
+function sampleWord(sampleType: ParameterFact["sampleType"]): string {
+  return sampleType === "urine" ? "Urine" : sampleType === "stool" ? "Stool" : "Blood";
 }
 
 function clampMeta(s: string): string {
@@ -176,10 +178,10 @@ function rangeClause(f: ParameterFact, citation: string, primaryBody: string): s
 function buildAnswerBlock(f: ParameterFact, citation: string, primaryBody: string): string {
   const aka = (f.aka ?? []).filter((a) => a && a.trim() && a !== f.canonical).slice(0, 2);
   const akaClause = aka.length ? ` (also written as ${aka.join(", ")})` : "";
-  const sampleLower = f.sampleType === "urine" ? "urine" : "blood";
+  const sampleLower = f.sampleType;
   const s1 = `${f.canonical}${akaClause} is a ${sampleLower} test that reports your ${measuresTerm(f)} result.`;
 
-  const s2 = rangeClause(f, citation, primaryBody);
+  const s2 = f.rangeNote ? `${f.rangeNote} ${citation}.` : rangeClause(f, citation, primaryBody);
 
   const dir = DIRECTION_OVERRIDES[f.canonical]?.direction;
   let s3: string;
@@ -187,6 +189,8 @@ function buildAnswerBlock(f: ParameterFact, citation: string, primaryBody: strin
     s3 = `For ${f.canonical}, a higher result is generally considered better; your doctor interprets any value with your symptoms, history and related tests.`;
   else if (dir === "lower_is_better")
     s3 = `For ${f.canonical}, a lower result is generally considered better; your doctor interprets any value with your symptoms, history and related tests.`;
+  else if (f.rangeNote)
+    s3 = `Your doctor interprets the result together with your symptoms, history and related tests.`;
   else
     s3 = `A value outside this range is interpreted by your doctor together with your symptoms, history and related tests.`;
 
@@ -204,7 +208,9 @@ function relatedInPanel(f: ParameterFact, all: ParameterFact[]): string[] {
 }
 
 function buildFaqs(f: ParameterFact): Faq[] {
-  const rangeText = f.hasIndiaRange
+  const rangeText = f.rangeNote
+    ? `${f.rangeNote} ${RANGE_NOTE}`
+    : f.hasIndiaRange
     ? `In India a typical adult range is ${f.rangeIndia}. Internationally it is around ${f.rangeGlobal}. ${RANGE_NOTE}`
     : `A typical adult range is around ${f.rangeGlobal}. ${NO_INDIA_RANGE} ${RANGE_NOTE}`;
   return [
