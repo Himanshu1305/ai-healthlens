@@ -1113,5 +1113,626 @@
    "Total IgE normal range",
    "Total IgE high meaning"
   ]
+ },
+ {
+  "canonical": "Anti-dsDNA",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "IU/mL",
+  "sampleType": "blood",
+  "aka": [
+   "Anti double stranded DNA",
+   "dsDNA antibody",
+   "Anti-DNA"
+  ],
+  "layTerm": "antibody against the body's own DNA",
+  "inPlainWords": "This looks for antibodies that act against the body's own genetic material.",
+  "answerLede": "This result is read with symptoms and other blood and urine tests. Different kits can give different answers.",
+  "whatItIs": "Anti-dsDNA antibodies are autoantibodies aimed at double stranded DNA. Laboratories use several methods to measure them.",
+  "whyTested": "It is mainly requested when lupus is suspected, often after a positive ANA, and to follow people who have it.",
+  "purpose": "These antibodies are fairly specific to lupus, so they help a specialist weigh that possibility [Lupus, 2002].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "reported as negative or positive; cut-offs differ by method",
+  "rangeNote": "Results are reported against a cut-off that differs between test methods",
+  "highMeans": "A positive or raised result can support a lupus assessment and sometimes tracks its activity. It does not confirm anything alone.",
+  "lowMeans": "A negative result means the antibodies were not found at a measurable level. Lupus can still be present.",
+  "factors": [
+   "The test method",
+   "Disease activity",
+   "Treatment",
+   "Other immune conditions",
+   "Repeat timing"
+  ],
+  "indiaContext": "In India this test is usually sent after ANA testing. Ask which method your lab used before comparing two reports.",
+  "relatedParameterCanonicals": [
+   "ANA",
+   "Complement C3",
+   "Complement C4",
+   "ESR"
+  ],
+  "primarySource": {
+   "body": "Clin Chim Acta",
+   "detail": "Laboratory evaluation of anti-dsDNA antibodies",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/35016875/",
+   "year": "2022"
+  },
+  "extraSources": [
+   {
+    "body": "Lupus",
+    "detail": "Lowering anti-dsDNA antibodies: what's new?",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/12529055/",
+    "year": "2002"
+   }
+  ],
+  "primaryKeyword": "Anti-dsDNA",
+  "secondaryKeywords": [
+   "Anti-dsDNA blood test",
+   "Anti-dsDNA normal range",
+   "Anti-dsDNA high meaning"
+  ]
+ },
+ {
+  "canonical": "Anti-tTG IgA",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "U/mL",
+  "sampleType": "blood",
+  "aka": [
+   "tTG IgA",
+   "Tissue transglutaminase antibody",
+   "anti-tissue transglutaminase"
+  ],
+  "layTerm": "coeliac related antibody level",
+  "inPlainWords": "This looks for an antibody linked with a reaction to gluten in wheat, barley and rye.",
+  "answerLede": "The result is only reliable if you have been eating gluten. Do not cut it out before testing.",
+  "whatItIs": "Tissue transglutaminase IgA is an antibody that many people with coeliac disease have in their blood.",
+  "whyTested": "It is usually the first blood test when coeliac disease is considered, and it can help follow a gluten free diet.",
+  "purpose": "A blood clue of this kind helps decide who needs a closer look at the small intestine [NIDDK].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "reported against your lab's cut-off",
+  "rangeNote": "Results are read against the upper limit set by your own laboratory",
+  "highMeans": "A positive result makes coeliac disease more likely. A specialist usually confirms it with a biopsy of the small intestine.",
+  "lowMeans": "A negative result makes it less likely. It can be falsely negative with low total IgA or a gluten free diet.",
+  "factors": [
+   "Eating gluten before the test",
+   "Low total IgA",
+   "Age under two years",
+   "The test kit",
+   "Time on a gluten free diet"
+  ],
+  "indiaContext": "Wheat foods such as roti contain gluten, so keep eating them until testing is complete and your doctor advises.",
+  "relatedParameterCanonicals": [
+   "Ferritin",
+   "Vitamin D (25-OH)",
+   "Vitamin B12",
+   "Hemoglobin"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Why is total IgA sometimes checked with this test?",
+    "a": "People with low IgA can get a falsely negative result. Checking total IgA shows whether a different antibody test is needed."
+   }
+  ],
+  "primarySource": {
+   "body": "NIDDK",
+   "detail": "Celiac disease: information for health care professionals",
+   "url": "https://www.niddk.nih.gov/health-information/professionals/clinical-tools-patient-management/digestive-diseases/celiac-disease-health-care-professionals"
+  },
+  "extraSources": [
+   {
+    "body": "NHS",
+    "detail": "Coeliac disease: diagnosis",
+    "url": "https://www.nhs.uk/conditions/coeliac-disease/diagnosis/"
+   }
+  ],
+  "primaryKeyword": "Anti-tTG IgA",
+  "secondaryKeywords": [
+   "Anti-tTG IgA blood test",
+   "Anti-tTG IgA normal range",
+   "Anti-tTG IgA high meaning"
+  ]
+ },
+ {
+  "canonical": "Widal S. Typhi O",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "titre",
+  "sampleType": "blood",
+  "aka": [
+   "S. Typhi O",
+   "Salmonella Typhi O antibody",
+   "Widal O"
+  ],
+  "layTerm": "Widal O antibody level",
+  "inPlainWords": "This measures your immune reply to the main body of the typhoid germ.",
+  "answerLede": "One Widal reading can mislead. Fever history and culture results matter more than a single titre.",
+  "whatItIs": "Widal O checks for antibodies against the body surface antigen of Salmonella Typhi. The answer is given as a dilution titre.",
+  "whyTested": "It is often requested when a person has a fever lasting several days.",
+  "purpose": "Doctors may use it in places where culture facilities are limited, knowing it can mislead [Cureus, 2021].",
+  "hasIndiaRange": true,
+  "rangeIndia": "One South Indian study counted a titre of 1:80 or more as positive (2021); labs set their own cut-off",
+  "rangeGlobal": "reported as a titre; no universal cut-off",
+  "rangeNote": "Results are a titre such as 1:80, and each laboratory sets its own positive cut-off",
+  "highMeans": "A raised titre can occur with typhoid, but also after past infection, vaccination or other fevers. Confirmatory testing and your doctor decide what it means.",
+  "lowMeans": "A low or negative titre does not rule typhoid out, especially early in a fever. A blood culture is usually the firmer test.",
+  "factors": [
+   "Past typhoid infection",
+   "Typhoid vaccination",
+   "Timing within the fever",
+   "Other infections",
+   "The laboratory cut-off used"
+  ],
+  "indiaContext": "Widal is still widely used in India. Studies note it is often relied on despite its limits.",
+  "relatedParameterCanonicals": [
+   "Typhoid IgM",
+   "Widal S. Typhi H",
+   "CRP",
+   "WBC"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Can Widal alone confirm typhoid?",
+    "a": "No. Its positive predictive value is low, so confirmatory testing and your doctor decide."
+   }
+  ],
+  "primarySource": {
+   "body": "Cureus",
+   "detail": "Traditional Widal Agglutination Test Versus Rapid Immunochromatographic Test in the Diagnosis of Enteric Fever: A Prospective Study From South India",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34754639/",
+   "year": "2021"
+  },
+  "extraSources": [
+   {
+    "body": "East Afr Med J",
+    "detail": "The Widal test in a normal healthy population in the Sudan",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1914976/",
+    "year": "1991"
+   },
+   {
+    "body": "BMC Infect Dis",
+    "detail": "Diagnostic tools used in the evaluation of acute febrile illness in South India: a scoping review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31722678/",
+    "year": "2019"
+   },
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Typhoid fever",
+    "url": "https://medlineplus.gov/ency/article/001332.htm"
+   }
+  ],
+  "primaryKeyword": "Widal S. Typhi O",
+  "secondaryKeywords": [
+   "Widal S. Typhi O blood test",
+   "Widal S. Typhi O normal range",
+   "Widal S. Typhi O high meaning"
+  ]
+ },
+ {
+  "canonical": "Widal S. Typhi H",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "titre",
+  "sampleType": "blood",
+  "aka": [
+   "S. Typhi H",
+   "Salmonella Typhi H antibody",
+   "Widal H"
+  ],
+  "layTerm": "Widal H antibody level",
+  "inPlainWords": "This measures your immune reply to the tiny whip-like threads of the typhoid germ.",
+  "answerLede": "An H titre on its own says little. It is normally reported as part of a full Widal panel.",
+  "whatItIs": "Widal H checks for antibodies against the flagella antigen of Salmonella Typhi. Flagella are the whip-like threads the germ uses to move.",
+  "whyTested": "It is run together with the O antigen test during a fever workup.",
+  "purpose": "Reading the flagella result next to the body antigen result gives a slightly fuller picture [Cureus, 2021].",
+  "hasIndiaRange": true,
+  "rangeIndia": "One South Indian study counted a titre of 1:80 or more as positive (2021); labs set their own cut-off",
+  "rangeGlobal": "reported as a titre; no universal cut-off",
+  "rangeNote": "Results are a titre such as 1:80, and each laboratory sets its own positive cut-off",
+  "highMeans": "A raised titre can occur with typhoid, but also after past infection, vaccination or other fevers. Confirmatory testing and your doctor decide what it means.",
+  "lowMeans": "A low or negative titre does not rule typhoid out, especially early in a fever. A blood culture is usually the firmer test.",
+  "factors": [
+   "Past typhoid infection",
+   "Typhoid vaccination",
+   "Timing within the fever",
+   "Other infections",
+   "The laboratory cut-off used"
+  ],
+  "indiaContext": "Widal is still widely used in India. Studies note it is often relied on despite its limits.",
+  "relatedParameterCanonicals": [
+   "Typhoid IgM",
+   "Widal S. Typhi O",
+   "CRP",
+   "WBC"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Why can H titres stay raised?",
+    "a": "Past infection or vaccination can leave antibodies behind, so a raised H result may not reflect a current illness."
+   }
+  ],
+  "primarySource": {
+   "body": "Cureus",
+   "detail": "Traditional Widal Agglutination Test Versus Rapid Immunochromatographic Test in the Diagnosis of Enteric Fever: A Prospective Study From South India",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/34754639/",
+   "year": "2021"
+  },
+  "extraSources": [
+   {
+    "body": "East Afr Med J",
+    "detail": "The Widal test in a normal healthy population in the Sudan",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/1914976/",
+    "year": "1991"
+   },
+   {
+    "body": "BMC Infect Dis",
+    "detail": "Diagnostic tools used in the evaluation of acute febrile illness in South India: a scoping review",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/31722678/",
+    "year": "2019"
+   },
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Encyclopedia: Typhoid fever",
+    "url": "https://medlineplus.gov/ency/article/001332.htm"
+   }
+  ],
+  "primaryKeyword": "Widal S. Typhi H",
+  "secondaryKeywords": [
+   "Widal S. Typhi H blood test",
+   "Widal S. Typhi H normal range",
+   "Widal S. Typhi H high meaning"
+  ]
+ },
+ {
+  "canonical": "HBsAg",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "Hepatitis B surface antigen",
+   "Australia antigen",
+   "HBs antigen"
+  ],
+  "layTerm": "hepatitis B surface marker",
+  "inPlainWords": "This looks for a protein from the surface of the hepatitis B virus in your blood.",
+  "answerLede": "A reactive result is a reason for follow-up tests, not for alarm. Good care is available, and your doctor will guide the next step.",
+  "whatItIs": "HBsAg is the hepatitis B surface antigen. It is reported as reactive or non-reactive, sometimes written as positive or negative.",
+  "whyTested": "It is checked before surgery or blood donation, in pregnancy, and when the liver is being assessed.",
+  "purpose": "Finding the viral protein shows that further liver checks may be worthwhile, and protects others too [WHO].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "non-reactive is the usual result",
+  "rangeNote": "The result is reported as reactive or non-reactive rather than as a number",
+  "highMeans": "Reactive means the surface protein was found, so hepatitis B infection may be present. Confirmatory testing and your doctor decide whether it is recent or long-term.",
+  "lowMeans": "Non-reactive means the protein was not found. It does not show whether you are protected.",
+  "factors": [
+   "Timing after exposure",
+   "Recent hepatitis B vaccination",
+   "The test kit",
+   "Rapid versus laboratory method"
+  ],
+  "indiaContext": "In India, HBsAg is often part of pre-surgery and antenatal panels. A rapid card result is usually confirmed by a laboratory method.",
+  "relatedParameterCanonicals": [
+   "Anti-HBs",
+   "ALT (SGPT)",
+   "AST (SGOT)",
+   "Anti-HCV"
+  ],
+  "extraFaqs": [
+   {
+    "q": "What makes hepatitis B long-term?",
+    "a": "It is usually called chronic when the surface antigen stays in the blood for six months or more."
+   }
+  ],
+  "primarySource": {
+   "body": "WHO",
+   "detail": "Hepatitis B fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-b"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Hepatitis Testing",
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+   },
+   {
+    "body": "Pediatr Transplant",
+    "detail": "Hepatitis B in children: complexities in management",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/16176431/",
+    "year": "2005"
+   }
+  ],
+  "primaryKeyword": "HBsAg",
+  "secondaryKeywords": [
+   "HBsAg blood test",
+   "HBsAg normal range",
+   "HBsAg high meaning"
+  ]
+ },
+ {
+  "canonical": "Anti-HBs",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "mIU/mL",
+  "sampleType": "blood",
+  "aka": [
+   "Hepatitis B surface antibody",
+   "HBsAb",
+   "Anti-HBsAg"
+  ],
+  "layTerm": "hepatitis B antibody level",
+  "inPlainWords": "This shows whether your body carries defences that can block the hepatitis B germ.",
+  "answerLede": "For this marker a positive result is often good news. It can follow vaccination or a cleared past infection.",
+  "whatItIs": "Anti-HBs is the antibody against the hepatitis B surface antigen. Some labs give a number and some say positive or negative.",
+  "whyTested": "It is used to check response to vaccination, often in health workers, and as part of a hepatitis B panel.",
+  "purpose": "The level shows whether the immune system has a ready defence against this virus [Clin Liver Dis, 2004].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "10 mIU/mL or more is taken as protective after vaccination",
+  "rangeNote": "After vaccination a level of 10 mIU/mL or more is taken as protective",
+  "highMeans": "A level of 10 mIU/mL or more after vaccination suggests protection. It can also appear after recovery from infection.",
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet, or fading antibodies. Your doctor may suggest a booster or further tests.",
+  "factors": [
+   "Number of vaccine doses taken",
+   "Time since vaccination",
+   "Age",
+   "Smoking and body weight",
+   "Weakened immunity"
+  ],
+  "indiaContext": "Many Indian adults are unsure whether they were vaccinated. Bring any vaccination record to your appointment.",
+  "relatedParameterCanonicals": [
+   "HBsAg",
+   "Anti-HCV",
+   "ALT (SGPT)"
+  ],
+  "primarySource": {
+   "body": "Clin Liver Dis",
+   "detail": "Hepatitis B vaccines",
+   "url": "https://pubmed.ncbi.nlm.nih.gov/15481341/",
+   "year": "2004"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Hepatitis Testing",
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+   }
+  ],
+  "primaryKeyword": "Anti-HBs",
+  "secondaryKeywords": [
+   "Anti-HBs blood test",
+   "Anti-HBs normal range",
+   "Anti-HBs high meaning"
+  ]
+ },
+ {
+  "canonical": "Anti-HCV",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "Hepatitis C antibody",
+   "HCV antibody",
+   "HCV Ab"
+  ],
+  "layTerm": "hepatitis C antibody marker",
+  "inPlainWords": "This looks for antibodies showing that your body has met the hepatitis C virus.",
+  "answerLede": "A reactive result does not tell whether the virus is still there. A second kind of test answers that.",
+  "whatItIs": "Anti-HCV is a screening antibody test, reported as reactive or non-reactive.",
+  "whyTested": "It is often included in pre-surgery, blood donation and liver assessment panels.",
+  "purpose": "It picks up who should have a viral genetic test, since effective treatment exists for this infection [WHO].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "non-reactive is the usual result",
+  "rangeNote": "The result is reported as reactive or non-reactive rather than as a number",
+  "highMeans": "Reactive means antibodies were found. An HCV RNA test is needed to show current infection, and your doctor decides the next step.",
+  "lowMeans": "Non-reactive means antibodies were not found. A very recent exposure may not show yet, so retesting may be advised.",
+  "factors": [
+   "Time since exposure",
+   "Past infection that cleared",
+   "Weakened immunity",
+   "The test kit",
+   "False reactive results"
+  ],
+  "indiaContext": "Indian panels often use a rapid card for this test. A reactive card result should be followed by an RNA test.",
+  "relatedParameterCanonicals": [
+   "HBsAg",
+   "Anti-HBs",
+   "ALT (SGPT)",
+   "AST (SGOT)"
+  ],
+  "extraFaqs": [
+   {
+    "q": "Can Anti-HCV stay positive after the virus has gone?",
+    "a": "Yes. WHO notes about 30% of people clear the infection on their own, yet still test antibody positive."
+   }
+  ],
+  "primarySource": {
+   "body": "WHO",
+   "detail": "Hepatitis C fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/hepatitis-c"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Hepatitis Testing",
+    "url": "https://medlineplus.gov/lab-tests/hepatitis-testing/"
+   }
+  ],
+  "primaryKeyword": "Anti-HCV",
+  "secondaryKeywords": [
+   "Anti-HCV blood test",
+   "Anti-HCV normal range",
+   "Anti-HCV high meaning"
+  ]
+ },
+ {
+  "canonical": "VDRL",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "VDRL test",
+   "Venereal Disease Research Laboratory test"
+  ],
+  "layTerm": "syphilis screening antibody",
+  "inPlainWords": "This is a blood check for antibodies that can appear with a particular bacterial infection called syphilis.",
+  "answerLede": "VDRL is only a first step. A reactive result needs a second, more specific test before anything is concluded.",
+  "whatItIs": "VDRL is named after the laboratory that developed it. It reports reactive or non-reactive, sometimes with a titre.",
+  "whyTested": "It is routinely done in pregnancy, before some procedures and whenever exposure is a concern.",
+  "purpose": "Early detection matters because this infection responds well to treatment and can pass to a baby [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "non-reactive is the usual result",
+  "rangeNote": "The result is reported as reactive or non-reactive, sometimes with a titre",
+  "highMeans": "Reactive means the antibodies were found. Other conditions can cause this too, so confirmatory testing and your doctor decide.",
+  "lowMeans": "Non-reactive suggests infection is unlikely. It can be falsely negative in very early or very late stages.",
+  "factors": [
+   "Stage of infection",
+   "Hepatitis C or HIV",
+   "Malaria and some pneumonias",
+   "Lyme disease",
+   "Lupus and other autoimmune conditions"
+  ],
+  "indiaContext": "VDRL often appears on Indian antenatal and pre-procedure panels. Results are private and are discussed with your doctor.",
+  "relatedParameterCanonicals": [
+   "HBsAg",
+   "Anti-HCV"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Encyclopedia: VDRL test",
+   "url": "https://medlineplus.gov/ency/article/003515.htm"
+  },
+  "extraSources": [
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Syphilis Tests",
+    "url": "https://medlineplus.gov/lab-tests/syphilis-tests/"
+   }
+  ],
+  "primaryKeyword": "VDRL",
+  "secondaryKeywords": [
+   "VDRL blood test",
+   "VDRL normal range",
+   "VDRL high meaning"
+  ]
+ },
+ {
+  "canonical": "Dengue NS1 Antigen",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "NS1 antigen",
+   "Dengue NS1"
+  ],
+  "layTerm": "early dengue virus protein",
+  "inPlainWords": "This looks for a dengue virus protein that appears early in the illness.",
+  "answerLede": "The day of fever matters a lot here. A test taken late can come back negative even with dengue.",
+  "whatItIs": "NS1 is a protein released by dengue virus. The result is reported as positive or negative.",
+  "whyTested": "It is ordered in the first days of fever with body ache, especially during the mosquito season.",
+  "purpose": "Picking up the virus early lets your doctor plan monitoring for warning signs [WHO].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "negative is the usual result",
+  "rangeNote": "The result is reported as positive or negative rather than as a number",
+  "highMeans": "Positive suggests current dengue infection. Your doctor confirms this against your symptoms and blood counts.",
+  "lowMeans": "Negative does not rule dengue out, particularly after the first week. An antibody test may be added.",
+  "factors": [
+   "Day of illness",
+   "Test method, rapid card or ELISA",
+   "Earlier dengue infection",
+   "Sample handling"
+  ],
+  "indiaContext": "Dengue testing is common in India in mosquito season. Seek urgent care for severe tummy pain, bleeding or persistent vomiting.",
+  "relatedParameterCanonicals": [
+   "Dengue IgM",
+   "Dengue IgG",
+   "Platelet Count",
+   "Hematocrit (PCV)"
+  ],
+  "primarySource": {
+   "body": "WHO",
+   "detail": "Dengue and severe dengue fact sheet",
+   "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+  },
+  "extraSources": [
+   {
+    "body": "Indian J Pediatr",
+    "detail": "Dengue and chikungunya infections in children",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/30511272/",
+    "year": "2019"
+   },
+   {
+    "body": "MedlinePlus",
+    "detail": "MedlinePlus Medical Tests: Dengue Fever Testing",
+    "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+   }
+  ],
+  "primaryKeyword": "Dengue NS1 Antigen",
+  "secondaryKeywords": [
+   "Dengue NS1 Antigen blood test",
+   "Dengue NS1 Antigen normal range",
+   "Dengue NS1 Antigen high meaning"
+  ]
+ },
+ {
+  "canonical": "Dengue IgM",
+  "reviewPending": true,
+  "panel": "inflammation",
+  "unit": "",
+  "sampleType": "blood",
+  "aka": [
+   "Dengue antibody IgM",
+   "IgM dengue"
+  ],
+  "layTerm": "recent dengue antibody",
+  "inPlainWords": "This looks for the first wave of antibodies your body makes against dengue.",
+  "answerLede": "Antibodies need a few days to appear. Testing about four days or more after symptoms start is more accurate.",
+  "whatItIs": "IgM is the early antibody class. The dengue version is reported as positive, negative or as a measured index.",
+  "whyTested": "It is used when fever has lasted several days and dengue is possible.",
+  "purpose": "A positive early antibody helps date the illness when the virus itself may no longer show [MedlinePlus].",
+  "hasIndiaRange": false,
+  "rangeIndia": null,
+  "rangeGlobal": "negative is the usual result",
+  "rangeNote": "The result is reported as positive or negative, sometimes with an index value",
+  "highMeans": "Positive suggests a recent infection. Related mosquito viruses can cross-react, so your doctor may confirm with another test.",
+  "lowMeans": "Negative can simply mean the sample was too early. A repeat after a few days may be advised.",
+  "factors": [
+   "Day of illness",
+   "Related viruses such as Zika",
+   "Past dengue infection",
+   "The test kit"
+  ],
+  "indiaContext": "Indian fever panels often pair NS1, IgM and IgG. Platelet counts are usually followed alongside.",
+  "relatedParameterCanonicals": [
+   "Dengue NS1 Antigen",
+   "Dengue IgG",
+   "Platelet Count"
+  ],
+  "primarySource": {
+   "body": "MedlinePlus",
+   "detail": "MedlinePlus Medical Tests: Dengue Fever Testing",
+   "url": "https://medlineplus.gov/lab-tests/dengue-fever-test/"
+  },
+  "extraSources": [
+   {
+    "body": "WHO",
+    "detail": "Dengue and severe dengue fact sheet",
+    "url": "https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue"
+   }
+  ],
+  "primaryKeyword": "Dengue IgM",
+  "secondaryKeywords": [
+   "Dengue IgM blood test",
+   "Dengue IgM normal range",
+   "Dengue IgM high meaning"
+  ]
  }
 ]
