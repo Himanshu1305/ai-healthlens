@@ -26,6 +26,8 @@ import {
 import { PersonSelector } from "@/components/PersonSelector";
 import { DeleteReportControl } from "@/components/DeleteReportControl";
 import { compareAvailability } from "@/lib/dashboard/compare-availability";
+import { loadDocumentTypes } from "@/lib/documents/store";
+import { DOCUMENT_TYPE_KEY } from "@/components/DocumentExplanation";
 
 function EmptyIllustration() {
   return (
@@ -59,7 +61,16 @@ function FlagSummary({ vm }: { vm: ReportCardVM }) {
   );
 }
 
-function ReportCard({ vm, personLabel }: { vm: ReportCardVM; personLabel?: string | null }) {
+function ReportCard({
+  vm,
+  personLabel,
+  documentLabel,
+}: {
+  vm: ReportCardVM;
+  personLabel?: string | null;
+  /** Set for an explained document, which has no flag count. */
+  documentLabel?: string | null;
+}) {
   // Whose report (S4): the extracted name if we have one, else — when a family
   // member is selected — that person's name, so EVERY card in a filtered view
   // is unmistakably theirs, not only the selector.
@@ -91,7 +102,13 @@ function ReportCard({ vm, personLabel }: { vm: ReportCardVM; personLabel?: strin
             {vm.labName}
           </p>
         </div>
-        <FlagSummary vm={vm} />
+        {documentLabel ? (
+          <span className="text-sm font-medium text-brand" data-testid="card-document-type">
+            {documentLabel}
+          </span>
+        ) : (
+          <FlagSummary vm={vm} />
+        )}
       </div>
 
       {vm.panels.labels.length > 0 && (
@@ -247,7 +264,9 @@ export default async function DashboardPage({
   const personLabel = selectedPerson.isSelf ? null : selectedPerson.name;
   // Comparison availability is PER-PERSON (Phase 5) — computed from this
   // person's reports only, so it never offers to compare across people.
-  const compare = compareAvailability(reports.length);
+  const documents = await loadDocumentTypes(supabase, reports.map((r) => r.id));
+  const d = await getTranslations("documents");
+  const compare = compareAvailability(reports.filter((r) => !documents.has(r.id)).length);
 
   // Load all parameters for the selected person's COMPLETE reports in one query,
   // grouped by report. Deterministic flags/values only — the AI is never here.
@@ -402,7 +421,11 @@ export default async function DashboardPage({
             <li key={r.id}>
               <div className="overflow-hidden rounded-xl border border-hairline bg-surface hover:border-brand/50">
                 {r.status === "complete" ? (
-                  <ReportCard vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])} personLabel={personLabel} />
+                  <ReportCard
+                    vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])}
+                    personLabel={personLabel}
+                    documentLabel={documents.has(r.id) ? d(DOCUMENT_TYPE_KEY[documents.get(r.id)!]) : null}
+                  />
                 ) : (
                   <PendingCard
                     id={r.id}

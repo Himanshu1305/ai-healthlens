@@ -11,6 +11,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { AnnualReport, AnnualParameterReading } from "@/lib/engagement/annual-review";
 import type { Reading } from "@/lib/engagement/trends";
 import type { FamilyMemberReportState } from "@/lib/engagement/family";
+import { loadDocumentTypes } from "@/lib/documents/store";
 
 export interface EngagementData {
   reports: AnnualReport[];
@@ -42,7 +43,9 @@ export async function loadEngagementData(
       .from("reports")
       .select("id, created_at, member_id")
       .eq("owner_id", userId);
-    const reports = reportRows ?? [];
+    // Explained documents carry no lab values: they are not part of any series.
+    const documents = await loadDocumentTypes(supabase, (reportRows ?? []).map((r) => r.id as string));
+    const reports = (reportRows ?? []).filter((r) => !documents.has(r.id as string));
     if (reports.length === 0) return { ...EMPTY, seriesByCanonical: new Map() };
 
     const reportDate = new Map<string, string>(

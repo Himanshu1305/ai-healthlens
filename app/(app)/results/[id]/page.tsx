@@ -55,6 +55,8 @@ import { getUserEntitlements } from "@/lib/plans/current";
 import { entitlementsFor } from "@/lib/entitlements";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
 import { decideResultsView } from "@/lib/results/access";
+import { DocumentExplanation, DOCUMENT_TYPE_KEY } from "@/components/DocumentExplanation";
+import { documentsAvailable, loadDocument, loadDocumentTypes } from "@/lib/documents/store";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
   buildResultsView,
@@ -159,6 +161,11 @@ export default async function ResultsPage({
     // never the "low-quality photo" wording — since the user did nothing wrong.
     const isDocType = rep.failure_stage === "document_type";
     const stageKey = failureKey(rep.failure_stage);
+    // Where documents can be explained (0035), the lab-only wording is untrue.
+    const dt =
+      isDocType && (await documentsAvailable(service))
+        ? await getTranslations({ locale, namespace: "documents" })
+        : null;
     return (
       <div
         className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6"
@@ -168,10 +175,10 @@ export default async function ResultsPage({
           <TriangleAlert className="size-6" aria-hidden />
         </span>
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
-          {t(failureTitleKey(rep.failure_stage))}
+          {dt ? dt("failedTitle") : t(failureTitleKey(rep.failure_stage))}
         </h1>
         <p className="mt-2 text-muted" data-testid="failed-message">
-          {t(stageKey as "failedBody")}
+          {dt ? dt("failedBody") : t(stageKey as "failedBody")}
         </p>
         <Link
           href="/upload"
@@ -179,6 +186,68 @@ export default async function ResultsPage({
         >
           {t("failedCta")}
         </Link>
+      </div>
+    );
+  }
+
+  // Discharge summary / prescription / scan report: its own view. Reached only
+  // after the same access decision as a lab report. Null before 0035.
+  const explained = await loadDocument(service, id);
+  if (explained) {
+    const d = await getTranslations({ locale, namespace: "documents" });
+    const owner = !!(user && rep.owner_id);
+    return (
+      <div
+        className={`mx-auto max-w-[1400px] space-y-block px-4 py-10 sm:px-6${localeDir(locale) === "rtl" ? " rtl-mixed-text" : ""}`}
+        lang={locale}
+        dir={localeDir(locale)}
+      >
+        <LangCookieSync />
+        {owner && (
+          <Link
+            href="/dashboard"
+            data-testid="back-to-reports"
+            data-print-hide
+            className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
+          >
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
+            {t("backToReports")}
+          </Link>
+        )}
+        <MedicalDisclaimer />
+        <p data-testid="file-deleted-confirmation" className="flex items-center gap-1.5 text-sm text-muted">
+          <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
+          {t("fileDeleted")}
+        </p>
+        <div data-print-hide>
+          <SaveResultsBanner authed={!!user} />
+        </div>
+        <DocumentExplanation
+          docType={explained.docType}
+          explanation={explained.explanation}
+          labels={{
+            type: d(DOCUMENT_TYPE_KEY[explained.docType]),
+            intro: d("intro"),
+            englishNote: locale === "en" ? null : d("englishNote"),
+            summaryHeading: d("summaryHeading"),
+            findingsHeading: d("findingsHeading"),
+            meaningLabel: d("meaningLabel"),
+            termsHeading: d("termsHeading"),
+            medicinesHeading: d("medicinesHeading"),
+            medicineName: d("medicineName"),
+            medicineUse: d("medicineUse"),
+            medicineNoUse: d("medicineNoUse"),
+            medicineSafety: d("medicineSafety"),
+            doseNote: d("doseNote"),
+            followUpHeading: d("followUpHeading"),
+            followUpNote: d("followUpNote"),
+            questionsHeading: d("questionsHeading"),
+          }}
+        />
+        <div data-print-hide>
+          <PrintButton />
+        </div>
+        <MedicalDisclaimer variant="inline" />
       </div>
     );
   }
@@ -262,12 +331,15 @@ export default async function ResultsPage({
       .eq("status", "complete")
       .neq("id", id)
       .order("created_at", { ascending: false })
-      .limit(1);
-    if (prev && prev.length) {
+      .limit(10);
+    // An explained document has no values to compare against.
+    const documents = await loadDocumentTypes(service, (prev ?? []).map((r) => r.id as string));
+    const previous = (prev ?? []).find((r) => !documents.has(r.id as string));
+    if (previous) {
       const { data: prevParams } = await service
         .from("report_parameters")
         .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
-        .eq("report_id", prev[0].id);
+        .eq("report_id", previous.id);
       priorReports = [
         {
           // Finding 11 — the question is spoken by the PATIENT to their doctor,
@@ -471,7 +543,8 @@ export default async function ResultsPage({
       service.from("family_members").select("id, label").eq("owner_id", user.id).is("deleted_at", null),
     ]);
     const famLabel = new Map((famRows ?? []).map((f) => [f.id as string, f.label as string]));
-    for (const r of myReports ?? []) {
+    const myDocuments = await loadDocumentTypes(service, (myReports ?? []).map((r) => r.id as string));
+    for (const r of (myReports ?? []).filter((x) => !myDocuments.has(x.id as string))) {
       const rr = r as { id: string; lab_name: string | null; report_date: string | null; member_id: string | null };
       const date = rr.report_date
         ? new Date(rr.report_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })

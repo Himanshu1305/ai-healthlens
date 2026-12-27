@@ -407,5 +407,32 @@
     "q4": "¿Sirve para cualquier laboratorio?",
     "a4": "Sí. Copia la unidad y el rango de referencia de tu laboratorio, porque los rangos varían entre laboratorios.",
     "resultsNote": "Escribiste estos valores a mano; compruébalos con tu informe del laboratorio."
+  },
+  "documents": {
+    "typeDischarge": "Informe de alta",
+    "typePrescription": "Receta médica",
+    "typeRadiology": "Informe de imagen",
+    "intro": "Una explicación en lenguaje sencillo de su documento. Puede omitir o leer mal algo, así que compárela con el original. Las indicaciones de su médico van primero.",
+    "englishNote": "La explicación está en inglés, con citas en las palabras del propio documento.",
+    "summaryHeading": "Qué dice este documento",
+    "findingsHeading": "Puntos clave de su documento",
+    "meaningLabel": "En palabras sencillas",
+    "termsHeading": "Términos médicos explicados",
+    "medicinesHeading": "Medicamentos nombrados en su documento",
+    "medicineName": "Medicamento (tal como está escrito)",
+    "medicineUse": "Para qué se usa en general este tipo de medicamento",
+    "medicineNoUse": "Pregunte a su médico o farmacéutico para qué es este.",
+    "medicineSafety": "Tómelo exactamente como se lo indicó su médico. No cambie ni deje ningún medicamento sin hablar con su médico.",
+    "doseNote": "Las dosis y los horarios no se repiten aquí. Léalos en su documento original.",
+    "followUpHeading": "Seguimiento",
+    "followUpNote": "Copiado de su documento. Compruebe fechas e indicaciones en el original.",
+    "questionsHeading": "Preguntas que podría hacer a su médico",
+    "uploadAccepts": "Análisis de laboratorio, informes de alta, recetas e informes de imagen",
+    "uploadPrivacy": "En los informes de alta, recetas e informes de imagen, el texto del documento llega a nuestra IA después de que nuestro software elimine los nombres, teléfonos, direcciones y números de identificación que reconoce. Es automático y puede dejar pasar algunos. Una foto la lee completa la IA, incluido todo lo impreso. Guardamos la explicación sencilla con citas breves de su documento, nunca el archivo.",
+    "formTrust": "Se elimina segundos después de leerse. Nuestra IA lee la foto completa.",
+    "failedTitle": "No pudimos explicar este documento.",
+    "failedBody": "No pudimos reconocerlo como un análisis, informe de alta, receta o informe de imagen. Revise el archivo e inténtelo de nuevo.",
+    "privacyTitle": "Informes de alta, recetas e informes de imagen",
+    "privacyBody": "Son textos libres, así que se tratan de forma distinta a los análisis de laboratorio. Antes de que el texto llegue a nuestra IA, nuestro software elimina los nombres, teléfonos, direcciones y números de identificación que reconoce. Es automático y puede dejar pasar algunos, como un nombre sin tratamiento ni etiqueta, o el nombre de un hospital. Una foto la lee completa la IA. Guardamos la explicación sencilla con citas breves, nunca el archivo. Si le preocupa, tape los datos personales antes de subir una foto."
   }
 }

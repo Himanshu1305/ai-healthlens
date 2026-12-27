@@ -34,8 +34,16 @@ function formatBytes(bytes: number): string {
 
 type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | "too_many" | null;
 
-export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
+export function UploadForm({
+  members = [],
+  documents = false,
+}: {
+  members?: UploadMember[];
+  /** Other medical documents can be explained (server-detected). */
+  documents?: boolean;
+}) {
   const t = useTranslations("upload");
+  const d = useTranslations("documents");
   const router = useRouter();
   const [tab, setTab] = useState<"file" | "camera">("file");
   // A report is a set of ORDERED pages: one PDF, one photo, or several photos.
@@ -389,7 +397,7 @@ export function UploadForm({ members = [] }: { members?: UploadMember[] }) {
           className="flex items-center gap-2 text-sm text-muted"
         >
           <ShieldCheck className="size-4 shrink-0 text-brand" aria-hidden />
-          {t("trust")}
+          {documents ? d("formTrust") : t("trust")}
         </p>
 
         {/* Selected / error feedback */}

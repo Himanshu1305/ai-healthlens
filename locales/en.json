@@ -1323,5 +1323,32 @@
     "q4": "Can I enter results from any lab?",
     "a4": "Yes. Copy the unit and reference range your own lab printed, because ranges differ between labs.",
     "resultsNote": "You typed these values in, so please check them against your lab report."
+  },
+  "documents": {
+    "typeDischarge": "Discharge summary",
+    "typePrescription": "Prescription",
+    "typeRadiology": "Scan report",
+    "intro": "A plain-language explanation of your document. It can miss or misread things, so check it against the original. Your doctor's instructions come first.",
+    "englishNote": "The explanation below is in English, with quotes in the document's own words.",
+    "summaryHeading": "What this document says",
+    "findingsHeading": "Key points from your document",
+    "meaningLabel": "In plain words",
+    "termsHeading": "Medical words explained",
+    "medicinesHeading": "Medicines named in your document",
+    "medicineName": "Medicine (as written)",
+    "medicineUse": "What this kind of medicine is generally used for",
+    "medicineNoUse": "Ask your doctor or pharmacist what this one is for.",
+    "medicineSafety": "Take exactly as your doctor prescribed. Do not change or stop any medicine without speaking to your doctor.",
+    "doseNote": "Doses and timings are not repeated here. Read them on your original document.",
+    "followUpHeading": "Follow-up",
+    "followUpNote": "Copied from your document. Check dates and instructions on the original.",
+    "questionsHeading": "Questions you could ask your doctor",
+    "uploadAccepts": "Lab reports, discharge summaries, prescriptions and scan reports",
+    "uploadPrivacy": "For discharge summaries, prescriptions and scan reports, the document's text goes to our AI after our software removes the names, phone numbers, addresses and ID numbers it can recognise. This is automatic and can miss some. A photo is read whole by the AI, including anything printed on it. We save the plain-language explanation with short quotes from your document, never the file.",
+    "formTrust": "Deleted within seconds of being read. A photo is read whole by our AI.",
+    "failedTitle": "We couldn't explain this document.",
+    "failedBody": "We couldn't recognise this as a lab report, discharge summary, prescription or scan report. Please check the file and try again.",
+    "privacyTitle": "Discharge summaries, prescriptions and scan reports",
+    "privacyBody": "These are free text, so they are handled differently from lab reports. Our software removes the names, phone numbers, addresses and ID numbers it can recognise before the text goes to our AI. This is automatic and can miss some, such as a name written with no title or label, or a hospital name. A photo is read whole by the AI, including anything printed on it. We save the plain-language explanation with short quotes from your document, never the file. If that is a concern, cover personal details before you upload a photo."
   }
 }

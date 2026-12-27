@@ -27,6 +27,8 @@ export function ProcessingScreen({
   processingHint?: boolean;
 }) {
   const t = useTranslations("processing");
+  const d = useTranslations("documents");
+  const [documentsSupported, setDocumentsSupported] = useState(false);
   const router = useRouter();
   const [view, setView] = useState<View>("processing");
   const [status, setStatus] = useState<string>("queued");
@@ -66,6 +68,7 @@ export function ProcessingScreen({
         const res = await fetch(`/api/reports/${reportId}`, { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
+          setDocumentsSupported(!!data.documentsSupported);
           apply(data.status ?? "queued", data.failureStage ?? null);
         }
       } catch {
@@ -136,10 +139,10 @@ export function ProcessingScreen({
           <TriangleAlert className="size-6" aria-hidden />
         </span>
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
-          {t(failureTitleKey(failureStage))}
+          {isDocType && documentsSupported ? d("failedTitle") : t(failureTitleKey(failureStage))}
         </h1>
         <p className="mt-2 text-muted" data-testid="failed-message">
-          {t(failureKey(failureStage))}
+          {isDocType && documentsSupported ? d("failedBody") : t(failureKey(failureStage))}
         </p>
         <Link
           href="/upload"

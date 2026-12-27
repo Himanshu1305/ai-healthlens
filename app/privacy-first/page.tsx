@@ -1,3 +1,5 @@
+import { createServiceClient } from "@/lib/supabase/server";
+import { documentsAvailable } from "@/lib/documents/store";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -71,6 +73,11 @@ function StatusBadge({
 
 export default async function PrivacyFirstPage() {
   const t = await getTranslations("privacyFirst");
+  const d = await getTranslations("documents");
+  // Shown only once documents can actually be explained (migration 0035).
+  const documents = await Promise.resolve()
+    .then(() => documentsAvailable(createServiceClient()))
+    .catch(() => false);
   const base = baseUrl();
   const url = `${base}/privacy-first`;
 
@@ -191,6 +198,13 @@ export default async function PrivacyFirstPage() {
           </Link>
         </p>
       </section>
+
+      {documents && (
+        <section className="mt-12" data-testid="documents-privacy">
+          <h2 className="font-serif text-2xl font-semibold text-ink">{d("privacyTitle")}</h2>
+          <p className="mt-4 leading-relaxed text-muted">{d("privacyBody")}</p>
+        </section>
+      )}
 
       {/* Deletion + lawful retention (FIXES4 10.6) — a user told "everything is
           deleted" who then learns invoices remain has been misled, even though
