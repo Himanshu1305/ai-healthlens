@@ -48,6 +48,8 @@ export interface DoctorSummaryParam {
   /** NIGHT1B task-3 — the printed assay method, or null. Shown as a small note
    *  under the test name; never invented. */
   method?: string | null;
+  /** Typed in by hand: published scales apply only in their own unit. */
+  enteredByHand?: boolean;
   /** NIGHT1B task-12 — up to 3 PRIOR readings (most-recent-first), each with the
    *  reference range AS PRINTED THEN, so the comparison is honest across labs. */
   priorReadings?: PriorReading[];
@@ -331,7 +333,7 @@ function bandsCell(p: DoctorSummaryParam): string {
   let bands = printed;
   let active = bandIndexForValue(printed, p.value);
   if (printed.length < 2) {
-    const scale = valueBandScale(p.name, p.value);
+    const scale = valueBandScale(p.name, p.value, p.enteredByHand ? p.unit : undefined);
     if (!scale || scale.activeIndex < 0) return "";
     bands = scale.bands;
     active = scale.activeIndex;
@@ -658,6 +660,7 @@ export interface DoctorSummaryParamInput {
   refText?: string | null;
   /** NIGHT1B task-3 — printed assay method, or null. */
   method?: string | null;
+  enteredByHand?: boolean;
 }
 
 /**
@@ -813,6 +816,7 @@ export function buildDoctorSummaryData(input: {
       valueDisplay: p.valueDisplay,
       refText: p.refText ?? null,
       method: p.method ?? null,
+      ...(p.enteredByHand ? { enteredByHand: true } : {}),
       // NIGHT1B task-12 — up to 3 prior readings with their then-printed range.
       priorReadings: (input.priorReadings?.get(p.canonical) ?? []).slice(0, 3),
     })),

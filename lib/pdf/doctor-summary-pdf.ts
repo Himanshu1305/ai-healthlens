@@ -592,7 +592,7 @@ export async function renderDoctorSummaryPdf(
       let bands = printed;
       let active = bandIndexForValue(printed, p.value);
       if (printed.length < 2) {
-        const scale = valueBandScale(p.name, p.value);
+        const scale = valueBandScale(p.name, p.value, p.enteredByHand ? p.unit : undefined);
         if (!scale || scale.activeIndex < 0) continue;
         bands = scale.bands;
         active = scale.activeIndex;

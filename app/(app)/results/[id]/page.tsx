@@ -93,7 +93,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id, review_candidates")
+    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id, review_candidates, input_kind")
     .eq("id", id)
     .maybeSingle();
 
@@ -500,13 +500,20 @@ export default async function ResultsPage({
 
       {/* C2 — visible trust at the moment it matters: the original file is gone.
           Only rendered on a COMPLETED report (a failed report returns earlier). */}
-      <p
-        data-testid="file-deleted-confirmation"
-        className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted"
-      >
-        <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
-        {t("fileDeleted")}
-      </p>
+      {(rep as { input_kind?: string | null }).input_kind === "manual" ? (
+        // Hand-entered: there was never a file, so never claim one was deleted.
+        <p data-testid="entered-by-hand" className="mt-4 text-sm text-muted">
+          {(await getTranslations({ locale, namespace: "manual" }))("resultsNote")}
+        </p>
+      ) : (
+        <p
+          data-testid="file-deleted-confirmation"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted"
+        >
+          <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
+          {t("fileDeleted")}
+        </p>
+      )}
 
       <div className="mt-4" data-print-hide>
         <SaveResultsBanner authed={!!user} />

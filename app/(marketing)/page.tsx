@@ -106,6 +106,7 @@ const TRUST = [
 
 const MORE = [
   { k: "PDF", t: "Read my report", b: "Every value against your own lab’s range", href: "/upload", tag: "" },
+  { k: "123", t: "Type your results", b: "No PDF? Enter the values by hand", href: "/enter-results", tag: "New" },
   { k: "Age", t: "Biological age", b: "Blood age from 9 routine values", href: "/calculators/biological-age", tag: "New" },
   { k: "Δ", t: "Compare reports", b: "See what changed since last time", href: "/dashboard/compare", tag: "" },
   { k: "Fam", t: "Family", b: "Your parents’ reports, from any country", href: "/parents-health", tag: "Pro" },
@@ -220,7 +221,7 @@ export default function LandingPage() {
             <h2 id="home-more" className="font-serif text-[28px] font-bold text-ink">More you can do</h2>
             <Link href="/calculators" className="text-[15px] font-bold text-brand hover:underline">All tools →</Link>
           </div>
-          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {MORE.map((m) => (
               <li key={m.t}>
                 <Link href={m.href} className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-hairline bg-surface px-3 py-2.5 text-ink transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md">

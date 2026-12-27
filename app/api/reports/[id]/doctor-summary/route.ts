@@ -180,6 +180,7 @@ export async function GET(
     valueDisplay: p.displayValue,
     refText: p.refText,
     method: p.method,
+    enteredByHand: p.enteredByHand,
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,
