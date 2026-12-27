@@ -146,7 +146,8 @@
     "pdfError": "No pudimos crear el PDF en este momento. Inténtelo de nuevo.",
     "summaryHeading": "Comprenda su informe completo",
     "summaryBody": "Pro lee sus resultados en conjunto y explica, con palabras sencillas, qué miraría primero un médico.",
-    "benefitSummary": "Lectura en lenguaje sencillo de su informe completo"
+    "benefitSummary": "Lectura en lenguaje sencillo de su informe completo",
+    "proStripHeading": "Llega más lejos con Pro"
   },
   "parameters": {
     "indexTitle": "Parámetros de laboratorio explicados",

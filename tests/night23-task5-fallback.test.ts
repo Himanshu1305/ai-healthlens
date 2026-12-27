@@ -35,10 +35,13 @@ describe("Task 5 — fallback generator", () => {
     expect(await generateParameterFallback("X", async () => "X suggests you have an infection.")).toBeNull();
   });
 
-  it("EDGE: a 3s+ model call times out and returns null", async () => {
-    const slow = () => new Promise<string>((res) => setTimeout(() => res(ok), 5000));
-    const r = await generateParameterFallback("TLC", slow);
-    expect(r).toBeNull();
+  it("EDGE: a 10s+ model call times out and returns null", async () => {
+    vi.useFakeTimers();
+    const slow = () => new Promise<string>((res) => setTimeout(() => res(ok), 12000));
+    const p = generateParameterFallback("TLC", slow);
+    await vi.advanceTimersByTimeAsync(10500);
+    expect(await p).toBeNull();
+    vi.useRealTimers();
   });
 
   it("EDGE: Indic-script and parenthetical names are accepted by the input gate", async () => {

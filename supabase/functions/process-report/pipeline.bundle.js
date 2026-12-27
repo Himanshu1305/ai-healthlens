@@ -1,3 +1,229 @@
+var __defProp = Object.defineProperty;
+var __getOwnPropNames = Object.getOwnPropertyNames;
+var __esm = (fn, res) => function __init() {
+  return fn && (res = (0, fn[__getOwnPropNames(fn)[0]])(fn = 0)), res;
+};
+var __export = (target, all) => {
+  for (var name in all)
+    __defProp(target, name, { get: all[name], enumerable: true });
+};
+
+// lib/ai/providers/gemini.ts
+var gemini_exports = {};
+__export(gemini_exports, {
+  FAILOVER_PREFIX: () => FAILOVER_PREFIX,
+  callGemini: () => callGemini,
+  callGeminiChat: () => callGeminiChat,
+  callGeminiText: () => callGeminiText,
+  callGeminiVision: () => callGeminiVision,
+  callGeminiWithSystem: () => callGeminiWithSystem,
+  callWithKeyFailover: () => callWithKeyFailover,
+  isTransportFailure: () => isTransportFailure
+});
+import { GoogleGenerativeAI } from "npm:@google/generative-ai@0.24.1";
+function readEnv(name) {
+  const fromProcess = typeof process !== "undefined" && process.env ? process.env[name] : void 0;
+  if (fromProcess) return fromProcess;
+  const deno = globalThis.Deno;
+  try {
+    return deno?.env?.get?.(name) ?? void 0;
+  } catch {
+    return void 0;
+  }
+}
+function isTransportFailure(err) {
+  const msg = err instanceof Error ? err.message : typeof err === "string" ? err : String(err ?? "");
+  return TRANSPORT_FAILURE.test(msg);
+}
+async function callWithKeyFailover(attempt, label) {
+  const primary = readEnv("GEMINI_API_KEY");
+  const fallback = readEnv("GEMINI_API_KEY_FALLBACK");
+  if (!primary) {
+    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
+  }
+  try {
+    return { value: await attempt(primary, "primary"), keyUsed: "primary" };
+  } catch (err) {
+    if (!fallback || !isTransportFailure(err)) throw err;
+    console.error(
+      `${FAILOVER_PREFIX} ${label}: primary key hit a transport failure; retrying once on the fallback key. cause=${err?.message ?? "unknown"}`
+    );
+    try {
+      const value = await attempt(fallback, "fallback");
+      console.error(
+        `${FAILOVER_PREFIX} ${label}: fallback key SERVED the request \u2014 the primary GEMINI_API_KEY project may be revoked, rate-limited, or down.`
+      );
+      return { value, keyUsed: "fallback" };
+    } catch (err2) {
+      console.error(
+        `${FAILOVER_PREFIX} ${label}: BOTH keys failed. primary=${err?.message ?? "unknown"} | fallback=${err2?.message ?? "unknown"}`
+      );
+      throw err2;
+    }
+  }
+}
+async function generateWithBackoff(key, model, build, logLabel) {
+  const genAI = new GoogleGenerativeAI(key);
+  let lastErr;
+  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+    try {
+      const client = genAI.getGenerativeModel({ model: MODEL_IDS[model] });
+      return await build(client);
+    } catch (err) {
+      lastErr = err;
+      const msg = err?.message ?? "";
+      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+        console.warn(`[gemini] retry ${attempt + 1} for ${logLabel} model=${model}`);
+        await sleep(BACKOFF_MS[attempt]);
+        continue;
+      }
+      break;
+    }
+  }
+  throw new Error(
+    `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
+  );
+}
+async function callGemini(prompt, model) {
+  const { value } = await callWithKeyFailover(
+    (key) => generateWithBackoff(
+      key,
+      model,
+      async (client) => (await client.generateContent(prompt)).response.text(),
+      "plain"
+    ),
+    `plain:${model}`
+  );
+  return value;
+}
+async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke) {
+  const { value, keyUsed } = await callWithKeyFailover(
+    (key) => invoke(key, system, user, model),
+    `analysis:${model}`
+  );
+  return { ...value, keyUsed };
+}
+async function callGeminiVision(system, imageBytes, mimeType, model, invoke = realVisionInvoke) {
+  const { value } = await callWithKeyFailover(
+    (key) => invoke(key, system, imageBytes, mimeType, model),
+    `vision:${model}`
+  );
+  return value;
+}
+async function callGeminiChat(system, user, invoke) {
+  const runner = invoke ?? (async (key, sys, usr) => {
+    const genAI = new GoogleGenerativeAI(key);
+    const client = genAI.getGenerativeModel({ model: MODEL_IDS.flash, systemInstruction: sys });
+    const result = await client.generateContent(usr);
+    const usage = result.response.usageMetadata;
+    return {
+      text: result.response.text(),
+      tokensIn: usage?.promptTokenCount ?? 0,
+      tokensOut: usage?.candidatesTokenCount ?? 0
+    };
+  });
+  const { value, keyUsed } = await callWithKeyFailover(
+    (key) => runner(key, system, user),
+    "agent:flash"
+  );
+  return { ...value, keyUsed };
+}
+async function callGeminiText(system, user) {
+  const { value } = await callWithKeyFailover(async (key) => {
+    const genAI = new GoogleGenerativeAI(key);
+    const client = genAI.getGenerativeModel({
+      model: MODEL_IDS.flash,
+      systemInstruction: system
+    });
+    const result = await client.generateContent(user);
+    return result.response.text();
+  }, "assistant:flash");
+  return value;
+}
+var MODEL_IDS, RETRIABLE, TRANSPORT_FAILURE, BACKOFF_MS, sleep, FAILOVER_PREFIX, realSystemInvoke, realVisionInvoke;
+var init_gemini = __esm({
+  "lib/ai/providers/gemini.ts"() {
+    MODEL_IDS = {
+      flash: "gemini-flash-latest",
+      pro: "gemini-pro-latest"
+    };
+    RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
+    TRANSPORT_FAILURE = /\b(401|403|408|409|429|500|502|503|504)\b|quota|rate.?limit|exhaust|resource.?exhausted|unauthenticated|unauthorized|permission.?denied|forbidden|invalid.?api.?key|api.?key.?not.?valid|expired|overloaded|unavailable|service.?unavailable|internal error|timeout|timed.?out|deadline|network|fetch failed|socket|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN/i;
+    BACKOFF_MS = [1e3, 2e3];
+    sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+    FAILOVER_PREFIX = "[gemini][FAILOVER]";
+    realSystemInvoke = async (key, system, user, model) => {
+      const genAI = new GoogleGenerativeAI(key);
+      let lastErr;
+      for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+        try {
+          const client = genAI.getGenerativeModel({
+            model: MODEL_IDS[model],
+            systemInstruction: system,
+            generationConfig: { responseMimeType: "application/json" }
+          });
+          const result = await client.generateContent(user);
+          const usage = result.response.usageMetadata;
+          return {
+            text: result.response.text(),
+            tokensIn: usage?.promptTokenCount ?? 0,
+            tokensOut: usage?.candidatesTokenCount ?? 0
+          };
+        } catch (err) {
+          lastErr = err;
+          const msg = err?.message ?? "";
+          if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+            console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
+            await sleep(BACKOFF_MS[attempt]);
+            continue;
+          }
+          break;
+        }
+      }
+      throw new Error(
+        `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
+      );
+    };
+    realVisionInvoke = async (key, system, imageBytes, mimeType, model) => {
+      const genAI = new GoogleGenerativeAI(key);
+      const base64 = Buffer.from(imageBytes).toString("base64");
+      const parts = [
+        { inlineData: { data: base64, mimeType } },
+        { text: "Transcribe this lab report as JSON per your instructions." }
+      ];
+      let lastErr;
+      for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
+        try {
+          const client = genAI.getGenerativeModel({
+            model: MODEL_IDS[model],
+            systemInstruction: system,
+            generationConfig: { responseMimeType: "application/json" }
+          });
+          const result = await client.generateContent(parts);
+          const usage = result.response.usageMetadata;
+          return {
+            text: result.response.text(),
+            tokensIn: usage?.promptTokenCount ?? 0,
+            tokensOut: usage?.candidatesTokenCount ?? 0
+          };
+        } catch (err) {
+          lastErr = err;
+          const msg = err?.message ?? "";
+          if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
+            console.warn(`[gemini] vision retry ${attempt + 1} for model=${model}`);
+            await sleep(BACKOFF_MS[attempt]);
+            continue;
+          }
+          break;
+        }
+      }
+      throw new Error(
+        `gemini-${model} vision failed: ${lastErr?.message ?? "unknown error"}`
+      );
+    };
+  }
+});
+
 // supabase/functions/_shared/pipeline.ts
 import { createClient } from "npm:@supabase/supabase-js@2.112.3";
 
@@ -753,143 +979,8 @@ function extractCandidateRows(ocrResult) {
   return rows;
 }
 
-// lib/ai/providers/gemini.ts
-import { GoogleGenerativeAI } from "npm:@google/generative-ai@0.24.1";
-var MODEL_IDS = {
-  flash: "gemini-flash-latest",
-  pro: "gemini-pro-latest"
-};
-var RETRIABLE = /\b(429|500|503)\b|overloaded|unavailable|rate.?limit|quota/i;
-var TRANSPORT_FAILURE = /\b(401|403|408|409|429|500|502|503|504)\b|quota|rate.?limit|exhaust|resource.?exhausted|unauthenticated|unauthorized|permission.?denied|forbidden|invalid.?api.?key|api.?key.?not.?valid|expired|overloaded|unavailable|service.?unavailable|internal error|timeout|timed.?out|deadline|network|fetch failed|socket|ECONNRESET|ETIMEDOUT|ENOTFOUND|EAI_AGAIN/i;
-var BACKOFF_MS = [1e3, 2e3];
-var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-function readEnv(name) {
-  const fromProcess = typeof process !== "undefined" && process.env ? process.env[name] : void 0;
-  if (fromProcess) return fromProcess;
-  const deno = globalThis.Deno;
-  try {
-    return deno?.env?.get?.(name) ?? void 0;
-  } catch {
-    return void 0;
-  }
-}
-function isTransportFailure(err) {
-  const msg = err instanceof Error ? err.message : typeof err === "string" ? err : String(err ?? "");
-  return TRANSPORT_FAILURE.test(msg);
-}
-var FAILOVER_PREFIX = "[gemini][FAILOVER]";
-async function callWithKeyFailover(attempt, label) {
-  const primary = readEnv("GEMINI_API_KEY");
-  const fallback = readEnv("GEMINI_API_KEY_FALLBACK");
-  if (!primary) {
-    throw new Error("Gemini not configured \u2014 add GEMINI_API_KEY to .dev.vars");
-  }
-  try {
-    return { value: await attempt(primary, "primary"), keyUsed: "primary" };
-  } catch (err) {
-    if (!fallback || !isTransportFailure(err)) throw err;
-    console.error(
-      `${FAILOVER_PREFIX} ${label}: primary key hit a transport failure; retrying once on the fallback key. cause=${err?.message ?? "unknown"}`
-    );
-    try {
-      const value = await attempt(fallback, "fallback");
-      console.error(
-        `${FAILOVER_PREFIX} ${label}: fallback key SERVED the request \u2014 the primary GEMINI_API_KEY project may be revoked, rate-limited, or down.`
-      );
-      return { value, keyUsed: "fallback" };
-    } catch (err2) {
-      console.error(
-        `${FAILOVER_PREFIX} ${label}: BOTH keys failed. primary=${err?.message ?? "unknown"} | fallback=${err2?.message ?? "unknown"}`
-      );
-      throw err2;
-    }
-  }
-}
-var realSystemInvoke = async (key, system, user, model) => {
-  const genAI = new GoogleGenerativeAI(key);
-  let lastErr;
-  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
-    try {
-      const client = genAI.getGenerativeModel({
-        model: MODEL_IDS[model],
-        systemInstruction: system,
-        generationConfig: { responseMimeType: "application/json" }
-      });
-      const result = await client.generateContent(user);
-      const usage = result.response.usageMetadata;
-      return {
-        text: result.response.text(),
-        tokensIn: usage?.promptTokenCount ?? 0,
-        tokensOut: usage?.candidatesTokenCount ?? 0
-      };
-    } catch (err) {
-      lastErr = err;
-      const msg = err?.message ?? "";
-      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
-        console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
-        await sleep(BACKOFF_MS[attempt]);
-        continue;
-      }
-      break;
-    }
-  }
-  throw new Error(
-    `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
-  );
-};
-async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke) {
-  const { value, keyUsed } = await callWithKeyFailover(
-    (key) => invoke(key, system, user, model),
-    `analysis:${model}`
-  );
-  return { ...value, keyUsed };
-}
-var realVisionInvoke = async (key, system, imageBytes, mimeType, model) => {
-  const genAI = new GoogleGenerativeAI(key);
-  const base64 = Buffer.from(imageBytes).toString("base64");
-  const parts = [
-    { inlineData: { data: base64, mimeType } },
-    { text: "Transcribe this lab report as JSON per your instructions." }
-  ];
-  let lastErr;
-  for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
-    try {
-      const client = genAI.getGenerativeModel({
-        model: MODEL_IDS[model],
-        systemInstruction: system,
-        generationConfig: { responseMimeType: "application/json" }
-      });
-      const result = await client.generateContent(parts);
-      const usage = result.response.usageMetadata;
-      return {
-        text: result.response.text(),
-        tokensIn: usage?.promptTokenCount ?? 0,
-        tokensOut: usage?.candidatesTokenCount ?? 0
-      };
-    } catch (err) {
-      lastErr = err;
-      const msg = err?.message ?? "";
-      if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
-        console.warn(`[gemini] vision retry ${attempt + 1} for model=${model}`);
-        await sleep(BACKOFF_MS[attempt]);
-        continue;
-      }
-      break;
-    }
-  }
-  throw new Error(
-    `gemini-${model} vision failed: ${lastErr?.message ?? "unknown error"}`
-  );
-};
-async function callGeminiVision(system, imageBytes, mimeType, model, invoke = realVisionInvoke) {
-  const { value } = await callWithKeyFailover(
-    (key) => invoke(key, system, imageBytes, mimeType, model),
-    `vision:${model}`
-  );
-  return value;
-}
-
 // supabase/functions/_shared/vision-extract.ts
+init_gemini();
 var VisionExtractError = class extends Error {
   constructor(reason) {
     super(`vision_extract_failed:${reason}`);
@@ -902,7 +993,7 @@ var VISION_SYSTEM_PROMPT = `You are a precise OCR transcriber for a printed medi
 Return ONLY a JSON object of this exact shape:
 {
   "rows": [
-    { "name": string, "value": string, "unit": string|null, "reference_range": string|null, "unreadable": boolean }
+    { "name": string, "value": string, "unit": string|null, "reference_range": string|null, "method": string|null, "unreadable": boolean }
   ],
   "report_date": string|null,
   "lab_name": string|null,
@@ -921,6 +1012,7 @@ Rules:
 - "patient_name" is the person the report is for, or null if not printed.
 - "age" is the patient's printed age exactly as printed (e.g. "46 years", "46 Y"), or null if not printed.
 - "sex" is the patient's printed sex/gender exactly as printed (e.g. "Male", "M", "Female"), or null if not printed.
+- "method" is the assay/method printed for that row EXACTLY as printed (e.g. "HPLC", "CMIA", "Enzymatic", "GOD-POD", "Calculated"), or null if none is printed for that row. NEVER infer or guess a method; if it is not printed, use null.
 - NEVER say whether a value is high, low, normal or abnormal. NEVER add commentary, analysis, notes or interpretation of any kind. Output the JSON object and nothing else.`;
 var INTERPRETATION_RE = /\bthis (value |result )?is\b|\bis (high|low|elevated|raised|decreased|increased|normal|abnormal|deficient)\b|\b(above|below|within|outside|out of|beyond)\s+(the\s+)?(normal|reference|range)\b|\b(suggest|indicat|consistent with|points to|deficien|elevated|abnormal)/i;
 function stripFence(text) {
@@ -975,6 +1067,8 @@ function parseVisionResponse(text) {
       printedRangeLow: range.low ?? null,
       printedRangeHigh: range.high ?? null,
       printedRangeText: (rangeStr ?? "").trim() || null,
+      // NIGHT1B task-3 — the printed method verbatim, or null. Never inferred.
+      method: (asStringOrNull(r.method) ?? "").trim() || null,
       unreadable
     });
   }
@@ -1035,6 +1129,7 @@ Your previous response was rejected (${lastReason}). Respond again with ONLY the
 }
 
 // lib/pipeline/structured-extract.ts
+init_gemini();
 import { GoogleGenerativeAI as GoogleGenerativeAI2 } from "npm:@google/generative-ai@0.24.1";
 
 // lib/pipeline/extraction-schema.ts
@@ -1351,6 +1446,8 @@ function toCandidateRow(row, index) {
   if (!unit) qualityFlags2.push("missing_unit");
   if (low == null && high == null) qualityFlags2.push("missing_range");
   if (row.resultType === "qualitative" || row.value === null) qualityFlags2.push("qualitative");
+  const isQualitative = row.resultType === "qualitative" || row.value === null;
+  const valueText = isQualitative ? (row.valueText ?? "").trim() || null : row.valueOperator && row.valueOperator !== "none" ? (row.valueText ?? "").trim() || null : null;
   return {
     rawName: row.name.trim(),
     rawValue,
@@ -1360,7 +1457,9 @@ function toCandidateRow(row, index) {
     printedRangeText: (row.refText ?? "").trim() || void 0,
     confidence: CONFIDENCE_SCORE[row.confidence] ?? 0.7,
     sourceLocation: `structured:${index}`,
-    qualityFlags: qualityFlags2
+    qualityFlags: qualityFlags2,
+    valueText,
+    valueOperator: row.valueOperator ?? "none"
   };
 }
 async function extractStructuredRows(documentText, invoke) {
@@ -1397,6 +1496,493 @@ function computeFlag(value, refLow, refHigh, criticalLow, criticalHigh) {
     return value - refHigh <= highMargin ? "borderline_high" : "high";
   }
   return "normal";
+}
+
+// lib/parameters/aliases.ts
+function normalizeAlias(raw) {
+  let s = (raw ?? "").toLowerCase();
+  s = s.replace(
+    /\s*\(([^)]*)\)\s*$/,
+    (m, inner) => /^\s*(total|direct|indirect|free|fasting|random|adjusted|corrected|ionised|ionized|conjugated|unconjugated|absolute|relative|urine|urinary|sd|csf|ratio)\s*$/i.test(inner) ? ` ${inner} ` : " "
+  );
+  s = s.replace(/^\s*(s\.|serum|plasma|p\.)\s+/i, "");
+  s = s.replace(/[.\-/]/g, " ");
+  s = s.replace(/\s+/g, " ").trim();
+  return s;
+}
+var RAW_ALIASES = [
+  // ── AST / SGOT ──
+  ["AST", "AST (SGOT)"],
+  ["SGOT", "AST (SGOT)"],
+  ["SGOT (Aspartate Aminotransferase)", "AST (SGOT)"],
+  ["Aspartate Aminotransferase", "AST (SGOT)"],
+  // ── ALT / SGPT ──
+  ["ALT", "ALT (SGPT)"],
+  ["SGPT", "ALT (SGPT)"],
+  ["SGPT (Alanine Transaminase)", "ALT (SGPT)"],
+  ["Alanine Transaminase", "ALT (SGPT)"],
+  ["Alanine Aminotransferase", "ALT (SGPT)"],
+  // ── eGFR ──
+  ["eGFR", "eGFR"],
+  ["Glomerular Filtration Rate (estimated)", "eGFR"],
+  ["Estimated Glomerular Filtration Rate", "eGFR"],
+  ["GFR Estimated", "eGFR"],
+  // ── TSH ──
+  ["TSH", "TSH"],
+  ["Thyroid Stimulating Hormone", "TSH"],
+  ["Thyroid Stimulating Hormone - Ultrasensitive", "TSH"],
+  ["Thyroid Stimulating Hormone Ultrasensitive", "TSH"],
+  // ── Creatinine (NOT BUN / Urea) ──
+  ["Creatinine", "Creatinine"],
+  ["Creat", "Creatinine"],
+  // ── GGT ──
+  ["GGT", "GGT"],
+  ["Gamma Glutamyl Transferase", "GGT"],
+  ["Gamma Glutamyltransferase (GGT)", "GGT"],
+  ["Gamma GT", "GGT"],
+  // ── Uric Acid ──
+  ["Uric Acid", "Uric Acid"],
+  // ── Urea (distinct from BUN) ──
+  ["Urea", "Urea"],
+  ["Blood Urea", "Urea"],
+  // ── Bilirubin subtypes — each a distinct canonical parameter ──
+  ["Total Bilirubin", "Total Bilirubin"],
+  ["Bilirubin - Total", "Total Bilirubin"],
+  ["Bilirubin Total", "Total Bilirubin"],
+  ["Direct Bilirubin", "Direct Bilirubin"],
+  ["Bilirubin - Direct", "Direct Bilirubin"],
+  ["Bilirubin Direct", "Direct Bilirubin"],
+  ["Conjugated Bilirubin", "Direct Bilirubin"],
+  ["Indirect Bilirubin", "Indirect Bilirubin"],
+  ["Bilirubin - Indirect", "Indirect Bilirubin"],
+  ["Bilirubin Indirect", "Indirect Bilirubin"],
+  ["Unconjugated Bilirubin", "Indirect Bilirubin"],
+  // ── NIGHT23 Task 3 — CBC Indian-lab names → existing canonicals ──
+  // normalizeAlias lowercases, strips a trailing "(…)", S./Serum/Plasma prefixes
+  // and punctuation — so "TLC", "tlc", "TLC." and "S. TLC" all reach "tlc".
+  ["TLC", "WBC"],
+  ["Total Leukocyte Count", "WBC"],
+  ["Total Leucocyte Count", "WBC"],
+  ["Total Leukocyte Count (TLC)", "WBC"],
+  ["PCV", "Hematocrit (PCV)"],
+  ["Packed Cell Volume", "Hematocrit (PCV)"],
+  ["Packed Cell Volume (PCV)", "Hematocrit (PCV)"],
+  ["ANC", "Absolute Neutrophil Count"],
+  ["Absolute Neutrophil Count (ANC)", "Absolute Neutrophil Count"],
+  ["ALC", "Absolute Lymphocyte Count"],
+  ["Absolute Lymphocyte Count (ALC)", "Absolute Lymphocyte Count"],
+  // ── NIGHT23 Task 4 — absolute differential counts (pages created this task) ──
+  ["AMC", "Absolute Monocyte Count"],
+  ["Absolute Monocyte Count (AMC)", "Absolute Monocyte Count"],
+  ["AEC", "Absolute Eosinophil Count"],
+  ["Absolute Eosinophil Count (AEC)", "Absolute Eosinophil Count"],
+  ["ABC", "Absolute Basophil Count"],
+  ["Absolute Basophil Count (ABC)", "Absolute Basophil Count"],
+  // ── DEC 2026 — common printed names that were showing as "not recognised".
+  // RHS = the dictionary display_name (= the guide page's canonical). Same-analyte only.
+  // Thyroid
+  ["TT3", "Total T3"],
+  ["T3", "Total T3"],
+  ["T3 Total", "Total T3"],
+  ["Total T3", "Total T3"],
+  ["Tri-iodothyronine Total", "Total T3"],
+  ["Triiodothyronine", "Total T3"],
+  ["Tri-iodothyronine", "Total T3"],
+  ["TT4", "Total T4"],
+  ["T4", "Total T4"],
+  ["T4 Total", "Total T4"],
+  ["Total T4", "Total T4"],
+  ["Thyroxine - Total", "Total T4"],
+  ["Thyroxine", "Total T4"],
+  ["FT3", "Free T3 (FT3)"],
+  ["Free T3", "Free T3 (FT3)"],
+  ["Free Triiodothyronine", "Free T3 (FT3)"],
+  ["Free Tri-iodothyronine", "Free T3 (FT3)"],
+  ["FT4", "Free T4 (FT4)"],
+  ["Free T4", "Free T4 (FT4)"],
+  ["Free Thyroxine", "Free T4 (FT4)"],
+  ["TSH Ultrasensitive", "TSH"],
+  ["Ultrasensitive TSH", "TSH"],
+  ["US TSH", "TSH"],
+  ["TSH 3rd Generation", "TSH"],
+  ["TSH Third Generation", "TSH"],
+  ["Thyrotropin", "TSH"],
+  // CBC indices
+  ["MCV", "MCV"],
+  ["Mean Corpuscular Volume", "MCV"],
+  ["Mean Cell Volume", "MCV"],
+  ["Red Blood Cell Mean Cell Volume", "MCV"],
+  ["MCH", "MCH"],
+  ["Mean Corpuscular Hemoglobin", "MCH"],
+  ["Mean Corpuscular Haemoglobin", "MCH"],
+  ["Mean Cell Haemoglobin", "MCH"],
+  ["Mean Cell Hemoglobin", "MCH"],
+  ["MCHC", "MCHC"],
+  ["Mean Corpuscular Hemoglobin Concentration", "MCHC"],
+  ["Mean Corpuscular Haemoglobin Concentration", "MCHC"],
+  ["Mean Corpuscular Haemoglobin Concen", "MCHC"],
+  ["Mean Corpuscular Hb Conc", "MCHC"],
+  ["Mean Cell Haemoglobin Concentration", "MCHC"],
+  ["RBC", "RBC"],
+  ["RBC Count", "RBC"],
+  ["Red Blood Cells", "RBC"],
+  ["Red Blood Cell Count", "RBC"],
+  ["Total RBC Count", "RBC"],
+  ["Erythrocyte Count", "RBC"],
+  ["Erythrocytes", "RBC"],
+  ["WBC", "WBC"],
+  ["WBCs", "WBC"],
+  ["White Blood Cells", "WBC"],
+  ["White Blood Cell Count", "WBC"],
+  ["Total WBC Count", "WBC"],
+  ["Leucocytes", "WBC"],
+  ["Leukocytes", "WBC"],
+  ["RDW", "RDW"],
+  ["RDW CV", "RDW"],
+  ["RDW-CV", "RDW"],
+  ["Red Cell Distribution Width", "RDW"],
+  ["Red Cell Distribution Width CV", "RDW"],
+  ["MPV", "MPV"],
+  ["Mean Platelet Volume", "MPV"],
+  ["PDW", "PDW"],
+  ["Platelet Distribution Width", "PDW"],
+  ["Platelets", "Platelet Count"],
+  ["Platelet Count", "Platelet Count"],
+  ["Total Platelet Count", "Platelet Count"],
+  ["PLT", "Platelet Count"],
+  ["Hb", "Hemoglobin"],
+  ["Haemoglobin", "Hemoglobin"],
+  ["Hemoglobin", "Hemoglobin"],
+  ["HGB", "Hemoglobin"],
+  ["HCT", "Hematocrit (PCV)"],
+  ["Haematocrit", "Hematocrit (PCV)"],
+  ["Hematocrit", "Hematocrit (PCV)"],
+  ["ESR", "ESR"],
+  ["Erythrocyte Sedimentation Rate", "ESR"],
+  ["ESR After One Hour", "ESR"],
+  ["ESR 1st Hour", "ESR"],
+  // Differential — percentages
+  ["Neutrophils", "Neutrophils"],
+  ["Polymorphs", "Neutrophils"],
+  ["Segmented Neutrophils", "Neutrophils"],
+  ["NEU%", "Neutrophils"],
+  ["NEU% Relative", "Neutrophils"],
+  ["Lymphocytes", "Lymphocytes"],
+  ["LYM% Relative", "Lymphocytes"],
+  ["Monocytes", "Monocytes"],
+  ["MON% Relative", "Monocytes"],
+  ["Eosinophils", "Eosinophils"],
+  ["EOS% Relative", "Eosinophils"],
+  ["Basophils", "Basophils"],
+  // Differential — absolute counts
+  ["Absolute Neutrophils", "Absolute Neutrophil Count"],
+  ["Neutrophils Absolute Count", "Absolute Neutrophil Count"],
+  ["Absolute Neutrophil Count", "Absolute Neutrophil Count"],
+  ["NEU Absolute", "Absolute Neutrophil Count"],
+  ["Neutrophil Count", "Absolute Neutrophil Count"],
+  ["Absolute Lymphocytes", "Absolute Lymphocyte Count"],
+  ["Lymphocytes Absolute Count", "Absolute Lymphocyte Count"],
+  ["Absolute Lymphocyte Count", "Absolute Lymphocyte Count"],
+  ["LYM Absolute", "Absolute Lymphocyte Count"],
+  ["Lymphocyte Count", "Absolute Lymphocyte Count"],
+  ["Absolute Monocytes", "Absolute Monocyte Count"],
+  ["Monocyte Absolute Count", "Absolute Monocyte Count"],
+  ["Absolute Monocyte Count", "Absolute Monocyte Count"],
+  ["MON Absolute", "Absolute Monocyte Count"],
+  ["Monocyte Count", "Absolute Monocyte Count"],
+  ["Absolute Eosinophils", "Absolute Eosinophil Count"],
+  ["Eosinophils Absolute Count", "Absolute Eosinophil Count"],
+  ["Absolute Eosinophil Count", "Absolute Eosinophil Count"],
+  ["EOS Absolute", "Absolute Eosinophil Count"],
+  ["Eosinophil Count", "Absolute Eosinophil Count"],
+  ["Absolute Basophils", "Absolute Basophil Count"],
+  ["Basophils Absolute Count", "Absolute Basophil Count"],
+  ["Absolute Basophil Count", "Absolute Basophil Count"],
+  ["BAS Absolute", "Absolute Basophil Count"],
+  ["Basophil Count", "Absolute Basophil Count"],
+  // Sugar
+  ["Glucose Random", "Random Glucose"],
+  ["Random Blood Sugar", "Random Glucose"],
+  ["RBS", "Random Glucose"],
+  ["Random Glucose", "Random Glucose"],
+  ["Glucose Fasting", "Fasting Glucose"],
+  ["Fasting Blood Sugar", "Fasting Glucose"],
+  ["FBS", "Fasting Glucose"],
+  ["Fasting Plasma Glucose", "Fasting Glucose"],
+  ["FPG", "Fasting Glucose"],
+  ["Glucose PP", "Postprandial Glucose"],
+  ["Post Prandial Blood Sugar", "Postprandial Glucose"],
+  ["PPBS", "Postprandial Glucose"],
+  ["Glucose Post Prandial", "Postprandial Glucose"],
+  ["HbA1c", "HbA1c"],
+  ["Glycosylated Haemoglobin", "HbA1c"],
+  ["Glycosylated Hemoglobin", "HbA1c"],
+  ["Glycated Haemoglobin", "HbA1c"],
+  ["Glycated Hemoglobin", "HbA1c"],
+  ["A1c", "HbA1c"],
+  ["Fasting Insulin", "Fasting Insulin"],
+  ["Insulin Fasting", "Fasting Insulin"],
+  // Inflammation
+  ["CRP", "CRP"],
+  ["C-Reactive Protein", "CRP"],
+  ["C Reactive Protein", "CRP"],
+  ["hsCRP", "hs-CRP"],
+  ["hs-CRP", "hs-CRP"],
+  ["High Sensitivity C-Reactive Protein", "hs-CRP"],
+  ["High Sensitivity CRP", "hs-CRP"],
+  // Iron studies & minerals
+  ["Iron", "Serum Iron"],
+  ["Fe", "Serum Iron"],
+  ["Serum Iron", "Serum Iron"],
+  ["TIBC", "TIBC"],
+  ["Total Iron Binding Capacity", "TIBC"],
+  ["UIBC", "UIBC"],
+  ["Unsaturated Iron Binding Capacity", "UIBC"],
+  ["Transferrin Saturation", "Transferrin Saturation"],
+  ["% Saturation", "Transferrin Saturation"],
+  ["Iron Saturation", "Transferrin Saturation"],
+  ["Magnesium", "Magnesium"],
+  ["Mg", "Magnesium"],
+  ["Sodium", "Sodium"],
+  ["Na", "Sodium"],
+  ["Potassium", "Potassium"],
+  ["K", "Potassium"],
+  ["Chloride", "Chloride"],
+  ["Cl", "Chloride"],
+  ["Calcium", "Calcium"],
+  ["Total Calcium", "Calcium"],
+  ["Ca", "Calcium"],
+  ["Phosphorus", "Phosphorus"],
+  ["Inorganic Phosphorus", "Phosphorus"],
+  ["Phosphate", "Phosphorus"],
+  // Proteins, kidney, liver
+  ["Albumin", "Albumin"],
+  ["ALB", "Albumin"],
+  ["Total Protein", "Total Protein"],
+  ["TP", "Total Protein"],
+  ["Proteins Total", "Total Protein"],
+  ["Globulin", "Globulin"],
+  ["A/G Ratio", "A/G Ratio"],
+  ["Albumin/Globulin Ratio", "A/G Ratio"],
+  ["Crea", "Creatinine"],
+  ["Creatinine Blood", "Creatinine"],
+  ["UA", "Uric Acid"],
+  ["ALP", "Alkaline Phosphatase (ALP)"],
+  ["Alkaline Phosphatase", "Alkaline Phosphatase (ALP)"],
+  ["TBIL", "Total Bilirubin"],
+  ["DBIL", "Direct Bilirubin"],
+  ["IBIL", "Indirect Bilirubin"],
+  ["Bilirubin Conjugated", "Direct Bilirubin"],
+  ["Bilirubin Unconjugated", "Indirect Bilirubin"],
+  ["LDH", "LDH"],
+  ["Lactate Dehydrogenase", "LDH"],
+  // Lipids
+  ["Cholesterol", "Total Cholesterol"],
+  ["Total Cholesterol", "Total Cholesterol"],
+  ["Chol", "Total Cholesterol"],
+  ["HDL", "HDL Cholesterol"],
+  ["HDL Cholesterol", "HDL Cholesterol"],
+  ["HDL-C", "HDL Cholesterol"],
+  ["HDLD", "HDL Cholesterol"],
+  ["HDL Direct", "HDL Cholesterol"],
+  ["LDL", "LDL Cholesterol"],
+  ["LDL Cholesterol", "LDL Cholesterol"],
+  ["LDL-C", "LDL Cholesterol"],
+  ["LDLC", "LDL Cholesterol"],
+  ["LDL Direct", "LDL Cholesterol"],
+  ["VLDL", "VLDL Cholesterol"],
+  ["VLDL Cholesterol", "VLDL Cholesterol"],
+  ["Triglycerides", "Triglycerides"],
+  ["Triglyceride", "Triglycerides"],
+  ["TG", "Triglycerides"],
+  ["TGL", "Triglycerides"],
+  ["Non HDL Cholesterol", "Non-HDL Cholesterol"],
+  ["Total Cholesterol / HDL Cholesterol Ratio", "TC/HDL Ratio"],
+  ["Total Cholesterol/HDL Ratio", "TC/HDL Ratio"],
+  ["Chol/HDL Ratio", "TC/HDL Ratio"],
+  ["TC/HDL Ratio", "TC/HDL Ratio"],
+  // Hormones, vitamins, cardiac
+  ["Testosterone", "Total Testosterone"],
+  ["Total Testosterone", "Total Testosterone"],
+  ["AMH", "AMH"],
+  ["Anti-Mullerian Hormone", "AMH"],
+  ["Anti Mullerian Hormone", "AMH"],
+  ["DHEA-S", "DHEA-S"],
+  ["DHEAS", "DHEA-S"],
+  ["Dehydroepiandrosterone Sulphate", "DHEA-S"],
+  ["Dehydroepiandrosterone Sulfate", "DHEA-S"],
+  ["Estradiol", "Estradiol (E2)"],
+  ["E2", "Estradiol (E2)"],
+  ["PTH", "Parathyroid Hormone (PTH)"],
+  ["Intact PTH", "Parathyroid Hormone (PTH)"],
+  ["Parathyroid Hormone", "Parathyroid Hormone (PTH)"],
+  ["Vitamin D", "Vitamin D (25-OH)"],
+  ["25-OH Vitamin D", "Vitamin D (25-OH)"],
+  ["25 Hydroxy Vitamin D", "Vitamin D (25-OH)"],
+  ["Vitamin D Total", "Vitamin D (25-OH)"],
+  ["Vitamin D3", "Vitamin D (25-OH)"],
+  ["Vitamin B12", "Vitamin B12"],
+  ["Cyanocobalamin", "Vitamin B12"],
+  ["B12", "Vitamin B12"],
+  ["CK-MB", "CK-MB"],
+  ["CKMB", "CK-MB"],
+  ["Creatine Kinase-MB", "CK-MB"],
+  ["Creatine Kinase MB", "CK-MB"],
+  ["CPK", "CPK (CK Total)"],
+  ["CK", "CPK (CK Total)"],
+  ["Creatine Kinase", "CPK (CK Total)"],
+  ["Creatine Phosphokinase", "CPK (CK Total)"],
+  ["PSA", "PSA"],
+  ["Total PSA", "PSA"],
+  ["Prostate Specific Antigen", "PSA"],
+  ["Neutrophils Percentage", "Neutrophils"],
+  ["Lymphocytes Percentage", "Lymphocytes"],
+  ["Monocytes Percentage", "Monocytes"],
+  ["Eosinophils Percentage", "Eosinophils"],
+  ["Basophils Percentage", "Basophils"],
+  ["Total RBC", "RBC"],
+  ["Alk Phosphatase", "Alkaline Phosphatase (ALP)"],
+  ["Alk.Phosphatase", "Alkaline Phosphatase (ALP)"],
+  ["Billi Total", "Total Bilirubin"],
+  ["Billi Direct", "Direct Bilirubin"],
+  ["Billi Indirect", "Indirect Bilirubin"],
+  ["Bilirubin Congugated", "Direct Bilirubin"],
+  ["Bilirubin Uncongugated", "Indirect Bilirubin"],
+  ["Rheumatoid Factor", "Rheumatoid Factor"],
+  ["RA Factor", "Rheumatoid Factor"],
+  ["Rheumatoid Arthritis Factor", "Rheumatoid Factor"],
+  ["Sodium Na", "Sodium"],
+  ["Potassium K", "Potassium"],
+  ["Chloride Cl", "Chloride"],
+  ["Protein Total", "Total Protein"],
+  ["Protein, Total", "Total Protein"],
+  ["T Protein", "Total Protein"],
+  ["T.Protein", "Total Protein"],
+  ["HDL Cholesterol Direct", "HDL Cholesterol"],
+  ["LDL Cholesterol Direct", "LDL Cholesterol"],
+  ["Vitamin D Total 25 Hydroxy", "Vitamin D (25-OH)"],
+  ["Vitamin D 25 Hydroxy", "Vitamin D (25-OH)"],
+  ["25 OH Vitamin D Total", "Vitamin D (25-OH)"],
+  ["LDL/HDL Ratio", "LDL : HDL Ratio"],
+  ["LDL : HDL Cholesterol", "LDL : HDL Ratio"],
+  ["LDL HDL Ratio", "LDL : HDL Ratio"],
+  ["TC/ HDL Cholesterol Ratio", "TC/HDL Ratio"],
+  ["Cholesterol : HDL Cholesterol", "TC/HDL Ratio"],
+  ["CA 19.9", "CA 19-9"],
+  ["CA 15.3", "CA 15-3"],
+  ["Alpha Foetoprotein", "AFP"],
+  ["Alpha Fetoprotein", "AFP"],
+  ["Serum Albumin/Globulin Ratio", "A/G Ratio"],
+  ["Alb/Globulin Ratio", "A/G Ratio"],
+  ["Billi Indirect (Unconjugated)", "Indirect Bilirubin"],
+  ["Billi Direct (Conjugated)", "Direct Bilirubin"],
+  ["Bilirubin Indirect (Unconjugated)", "Indirect Bilirubin"],
+  ["Bilirubin Direct (Conjugated)", "Direct Bilirubin"],
+  ["BUN/Creatinine Ratio", "BUN/Creatinine Ratio"],
+  ["BUN / Sr.Creatinine Ratio", "BUN/Creatinine Ratio"],
+  ["BUN Creatinine Ratio", "BUN/Creatinine Ratio"],
+  // ── NIGHT23 Task 13 — coagulation panel ──
+  ["PT", "PT (Prothrombin Time)"],
+  ["Prothrombin Time", "PT (Prothrombin Time)"],
+  ["International Normalised Ratio", "INR"],
+  ["International Normalized Ratio", "INR"],
+  ["APTT", "aPTT"],
+  ["Activated Partial Thromboplastin Time", "aPTT"],
+  ["PTT", "aPTT"],
+  ["D dimer", "D-dimer"],
+  ["D-Dimer", "D-dimer"],
+  // ── NIGHT23 Task 21 — CA 72-4 ──
+  ["CA72-4", "CA 72-4"],
+  ["TAG-72", "CA 72-4"],
+  ["Cancer Antigen 72-4", "CA 72-4"]
+];
+var ALIAS_TO_CANONICAL = new Map(
+  RAW_ALIASES.map(([alias, canonical]) => [normalizeAlias(alias), canonical])
+);
+function resolveAlias(raw) {
+  const key = normalizeAlias(raw);
+  if (!key) return null;
+  return ALIAS_TO_CANONICAL.get(key) ?? null;
+}
+
+// lib/parameters/name-candidates.ts
+var QUALIFIERS = /* @__PURE__ */ new Set([
+  "total",
+  "direct",
+  "indirect",
+  "free",
+  "fasting",
+  "random",
+  "adjusted",
+  "corrected",
+  "ionised",
+  "ionized",
+  "conjugated",
+  "unconjugated",
+  "absolute",
+  "relative",
+  "ratio",
+  "urine",
+  "urinary",
+  "sd",
+  "csf"
+]);
+function collapseDots(s) {
+  return s.replace(/\b(?:[A-Za-z]\.){1,}[A-Za-z]?\.?(?=\s|$|[(),/-])/g, (m) => m.replace(/\./g, ""));
+}
+function cleanName2(raw) {
+  let s = collapseDots(raw ?? "").trim();
+  s = s.replace(/^\s*\((?:s|k|p|b|u|se|pl)\)\s*/i, "");
+  s = s.replace(/^\s*(?:s|p|b)\s*[./]\s*/i, "");
+  s = s.replace(/^\s*(?:serum|plasma|blood|whole blood)\s+/i, "");
+  s = s.replace(/\(\s*\*\s*\d*\s*\)/g, " ");
+  s = s.replace(/\s*\bvalue\b\.?\s*$/i, "");
+  s = s.replace(/\s*[,;-]\s*(?:serum|plasma|blood|quantitative|qualitative|calculated)\s*$/i, "");
+  s = s.replace(/\(\s*(?:serum|plasma|suero|sangre|blood|quantitative|qualitative|calculated)\s*\)/gi, " ");
+  s = s.replace(/\s*\.\s*$/, "");
+  return s.replace(/\s+/g, " ").trim();
+}
+function nameCandidates(raw) {
+  const primary = [];
+  const parts = [];
+  const splitParts = [];
+  const push = (arr, v) => {
+    const t = (v ?? "").replace(/\s+/g, " ").trim();
+    if (t && !arr.includes(t)) arr.push(t);
+  };
+  const original = (raw ?? "").trim();
+  const cleaned = cleanName2(original);
+  push(primary, original);
+  push(primary, cleaned);
+  push(primary, cleaned.replace(/(\w)-(\w)/g, "$1$2"));
+  push(primary, cleaned.replace(/^abs\b\.?\s*/i, "Absolute "));
+  const parens = [...cleaned.matchAll(/\(([^()]*)\)/g)].map((m) => m[1].trim()).filter(Boolean);
+  const outside = cleaned.replace(/\([^()]*\)/g, " ").replace(/\s+/g, " ").trim().replace(/[,;]\s*$/, "");
+  if (parens.length > 0) {
+    const quals = parens.filter((p) => QUALIFIERS.has(p.toLowerCase()));
+    const rest = parens.filter((p) => !QUALIFIERS.has(p.toLowerCase()));
+    if (quals.length > 0) {
+      const re = `${quals.join(" ")} ${outside}`;
+      push(primary, re);
+      push(primary, cleanName2(re));
+    } else {
+      push(parts, outside);
+      push(parts, cleanName2(outside));
+    }
+    for (const p of rest) {
+      push(parts, p);
+      push(parts, p.replace(/(\w)-(\w)/g, "$1$2"));
+    }
+  }
+  const base = outside || cleaned;
+  const dash = base.match(/^([A-Za-z0-9]{2,8})\s*-\s*(.{4,})$/) ?? base.match(/^(.+?)\s+-\s+(.+)$/);
+  if (dash) {
+    push(splitParts, dash[1]);
+    push(splitParts, dash[2]);
+  } else if (/\//.test(base) && !/ratio|index|factor|[:]/i.test(original)) {
+    for (const side of base.split("/")) push(splitParts, side);
+  }
+  return { primary, parts, splitParts };
 }
 
 // lib/pipeline/canonicalize.ts
@@ -1450,7 +2036,7 @@ async function selectAll(supabase, table, columns) {
   }
   return data ?? [];
 }
-async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
+async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
   const params = await selectAll(supabase, "parameters", "id, canonical_name, display_name, category, canonical_unit");
   const synonyms = await selectAll(
     supabase,
@@ -1492,30 +2078,69 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
   const fuzzyKeys = [];
   for (const [key, paramId] of canonicalKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
   for (const [key, paramId] of synonymKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
+  const lookup = (s) => {
+    const n = normalize(s);
+    if (!n) return null;
+    if (canonicalKeys.has(n)) return { id: canonicalKeys.get(n), how: "exact" };
+    const aliasCanonical = resolveAlias(s);
+    const aliasKey = aliasCanonical ? normalize(aliasCanonical) : null;
+    if (aliasKey && canonicalKeys.has(aliasKey)) return { id: canonicalKeys.get(aliasKey), how: "alias" };
+    if (synonymKeys.has(n)) return { id: synonymKeys.get(n), how: "synonym" };
+    return null;
+  };
+  const resolveName = (raw) => {
+    const { primary, parts, splitParts } = nameCandidates(raw);
+    for (const c of primary) {
+      const hit = lookup(c);
+      if (hit) return hit;
+    }
+    const partHits = parts.map(lookup).filter((h) => !!h);
+    if (partHits.length > 0 && partHits.every((h) => h.id === partHits[0].id)) {
+      return { id: partHits[0].id, how: "alias" };
+    }
+    if (splitParts.length >= 2) {
+      const sides = splitParts.map(lookup);
+      if (sides.every((h) => h && h.id === sides[0].id)) return { id: sides[0].id, how: "alias" };
+    }
+    const norm = normalize(primary[1] ?? raw);
+    if (norm.length >= FUZZY_MIN_LEN) {
+      let best = null;
+      const maxD = norm.length >= 9 ? FUZZY_MAX_DISTANCE : norm.length >= 5 ? 1 : 0;
+      for (const { key, paramId: pid } of fuzzyKeys) {
+        if (maxD === 0) break;
+        if (Math.abs(key.length - norm.length) > maxD) continue;
+        const d = distance(norm, key);
+        if (d <= maxD && (!best || d < best.d)) best = { paramId: pid, d };
+      }
+      if (best) return { id: best.paramId, how: "fuzzy" };
+    }
+    return null;
+  };
+  const resolved = /* @__PURE__ */ new Map();
+  for (const row of rows) {
+    const name = row?.rawName?.trim();
+    if (name && !resolved.has(name)) resolved.set(name, resolveName(name));
+  }
+  const unknown = [...resolved.entries()].filter(([, v]) => !v).map(([k]) => k);
+  if (unknown.length > 0 && opts.resolver) {
+    try {
+      const dict = params.map((p) => ({ canonical_name: p.canonical_name, display_name: p.display_name }));
+      const ai = await opts.resolver(unknown, dict);
+      const idByCanonical = new Map(params.map((p) => [p.canonical_name, p.id]));
+      for (const name of unknown) {
+        const canon = ai.get(name);
+        const id = canon ? idByCanonical.get(canon) : void 0;
+        if (id) resolved.set(name, { id, how: "ai" });
+      }
+    } catch {
+    }
+  }
   const matches = [];
   for (const row of rows) {
     if (!row?.rawName?.trim()) continue;
-    const norm = normalize(row.rawName);
-    let paramId = null;
-    let matchMethod = "unmatched";
-    if (canonicalKeys.has(norm)) {
-      paramId = canonicalKeys.get(norm);
-      matchMethod = "exact";
-    } else if (synonymKeys.has(norm)) {
-      paramId = synonymKeys.get(norm);
-      matchMethod = "synonym";
-    } else if (norm.length >= FUZZY_MIN_LEN) {
-      let best = null;
-      for (const { key, paramId: pid } of fuzzyKeys) {
-        if (Math.abs(key.length - norm.length) > FUZZY_MAX_DISTANCE + 1) continue;
-        const d = distance(norm, key);
-        if (d <= FUZZY_MAX_DISTANCE && (!best || d < best.d)) best = { paramId: pid, d };
-      }
-      if (best) {
-        paramId = best.paramId;
-        matchMethod = "fuzzy";
-      }
-    }
+    const hit = resolved.get(row.rawName.trim()) ?? null;
+    const paramId = hit?.id ?? null;
+    const matchMethod = hit?.how ?? "unmatched";
     const printedValue = parseNumeric(row.rawValue);
     const printedLow = Number.isFinite(row.printedRangeLow) ? row.printedRangeLow : null;
     const printedHigh = Number.isFinite(row.printedRangeHigh) ? row.printedRangeHigh : null;
@@ -1557,7 +2182,12 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
     let criticalLow = null;
     let criticalHigh = null;
     let refSource;
-    if (chosen) {
+    const aiMatched = matchMethod === "ai";
+    if (aiMatched && (printedLow !== null || printedHigh !== null)) {
+      refLow = printedLow;
+      refHigh = printedHigh;
+      refSource = "printed_range";
+    } else if (chosen) {
       refLow = num(chosen.low);
       refHigh = num(chosen.high);
       criticalLow = num(chosen.critical_low);
@@ -1597,6 +2227,112 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL") {
     });
   }
   return matches;
+}
+
+// lib/parameters/ai-resolve.ts
+var SYSTEM = `You map lab-report test names (any language, any lab wording, possibly OCR-damaged) to a fixed dictionary of analytes.
+
+For each input name, answer with EXACTLY one canonical_name from the dictionary that is the SAME analyte, or null.
+
+Hard rules:
+- Same analyte only. Never map to a related but different test.
+- BUN (blood urea nitrogen) is NOT urea. Total, direct and indirect bilirubin are different. Free and total hormones are different (free T4 \u2260 total T4, free testosterone \u2260 total testosterone). hs-CRP \u2260 CRP. A percentage differential (e.g. "Neutrophils %") \u2260 an absolute count.
+- Ratios, indexes and calculated risk factors map only to a dictionary entry that is that exact ratio; otherwise null.
+- Plain "Glucose" with no fasting/random/post-meal qualifier \u2192 null.
+- Urine tests map only to urine_* entries; blood tests never map to urine_* entries.
+- If unsure, null.
+
+Reply with JSON only: {"<input name>": "<canonical_name or null>", ...}`;
+function normKey(name) {
+  return (name ?? "").toLowerCase().normalize("NFKC").replace(/\s+/g, " ").trim();
+}
+function parseResolution(raw, names, dict) {
+  const allowed = new Set(dict.map((d) => d.canonical_name));
+  const out = /* @__PURE__ */ new Map();
+  let obj = {};
+  try {
+    const m = raw.match(/\{[\s\S]*\}/);
+    obj = m ? JSON.parse(m[0]) : {};
+  } catch {
+    obj = {};
+  }
+  for (const n of names) {
+    const v = obj[n];
+    out.set(n, typeof v === "string" && allowed.has(v) ? v : null);
+  }
+  return out;
+}
+function withTimeout(p, ms) {
+  return new Promise((resolve) => {
+    const t = setTimeout(() => resolve(null), ms);
+    p.then((v) => {
+      clearTimeout(t);
+      resolve(v);
+    }).catch(() => {
+      clearTimeout(t);
+      resolve(null);
+    });
+  });
+}
+var TIMEOUT_MS = 15e3;
+var MAX_NAMES = 60;
+function makeNameResolver(supabase, call) {
+  const caller = call ?? (async (system, user) => {
+    const { callGeminiWithSystem: callGeminiWithSystem2 } = await Promise.resolve().then(() => (init_gemini(), gemini_exports));
+    const r = await callGeminiWithSystem2(system, user, "flash");
+    return r.text;
+  });
+  return async (names, dict) => {
+    const result = /* @__PURE__ */ new Map();
+    const list = [...new Set(names.map((n) => n.trim()).filter((n) => n && n.length <= 160))].slice(0, MAX_NAMES);
+    if (list.length === 0) return result;
+    const keyOf = new Map(list.map((n) => [n, normKey(n)]));
+    const cached = /* @__PURE__ */ new Map();
+    try {
+      const { data } = await supabase.from("parameter_name_resolutions").select("name_key, canonical_name").in("name_key", [...new Set(keyOf.values())]);
+      for (const r of data ?? []) {
+        cached.set(r.name_key, r.canonical_name);
+      }
+    } catch {
+    }
+    const todo = [];
+    for (const n of list) {
+      const k = keyOf.get(n);
+      if (cached.has(k)) result.set(n, cached.get(k) ?? null);
+      else todo.push(n);
+    }
+    if (todo.length > 0) {
+      const dictText = dict.map((d) => `${d.canonical_name} \u2014 ${d.display_name}`).join("\n");
+      const user = `Dictionary (canonical_name \u2014 display name):
+${dictText}
+
+Input names (JSON array):
+${JSON.stringify(todo)}`;
+      const raw = await withTimeout(caller(SYSTEM, user), TIMEOUT_MS);
+      if (raw !== null) {
+        const parsed = parseResolution(raw, todo, dict);
+        const rows = [];
+        for (const n of todo) {
+          const v = parsed.get(n) ?? null;
+          result.set(n, v);
+          rows.push({ name_key: keyOf.get(n), raw_name: n, canonical_name: v });
+        }
+        try {
+          await supabase.from("parameter_name_resolutions").upsert(rows, { onConflict: "name_key" });
+        } catch {
+        }
+      }
+    }
+    const missing = list.filter((n) => !result.get(n));
+    if (missing.length > 0) await logMissingParameters(supabase, missing);
+    return result;
+  };
+}
+async function logMissingParameters(supabase, names) {
+  try {
+    await supabase.rpc("log_missing_parameters", { p_names: names });
+  } catch {
+  }
 }
 
 // lib/pipeline/dedupe.ts
@@ -2066,6 +2802,9 @@ function routeModel(avgConfidence, failedModels = []) {
   throw new Error("all-models-exhausted");
 }
 
+// lib/ai/index.ts
+init_gemini();
+
 // lib/ai/providers/openai.ts
 var MODEL = "gpt-4o-mini";
 var RETRIABLE2 = /* @__PURE__ */ new Set([429, 500, 503]);
@@ -2459,6 +3198,7 @@ PLAIN-LANGUAGE STANDARD (follow every rule):
 - Spell out an abbreviation the first time you use it.
 - Active voice, second person ("your body", "you may notice").
 - Contextualise every number \u2014 never a bare figure.
+- For count-based blood markers (WBC, platelets, lymphocytes, neutrophils, eosinophils, basophils, monocytes), always include the \xD710\xB3/\xB5L multiplier when writing a value or reference range in prose (e.g. "your white cell count is 6.5 \xD710\xB3/\xB5L, within the 4.0\u201311.0 \xD710\xB3/\xB5L range"). Never drop the multiplier and write a bare integer such as "6500" or "11000".
 - Calm register. Never call a likely result "dangerous", "alarming" or "severe".
   A slightly-out-of-range result is "worth discussing with your doctor".
 
@@ -2669,6 +3409,15 @@ var DIRECTION_OVERRIDES = {
     explanation: "Lower is generally better here, as this marker tends to rise when there is inflammation in the body.",
     source: AHA_CDC
   },
+  "HOMA-IR": {
+    direction: "lower_is_better",
+    explanation: "A lower score generally suggests your cells are responding to insulin well. This is the more reassuring direction.",
+    source: {
+      body: "RSSDI",
+      detail: "RSSDI Clinical Practice Recommendations for the Management of Type 2 Diabetes Mellitus",
+      year: "2022"
+    }
+  },
   "Albumin-Creatinine Ratio (ACR)": {
     direction: "lower_is_better",
     explanation: "A lower value is generally better, as it means very little protein is leaking into your urine.",
@@ -2679,8 +3428,407 @@ function directionFor(canonical) {
   return DIRECTION_OVERRIDES[canonical]?.direction ?? "balance";
 }
 
-// lib/questions/combinations.ts
+// lib/questions/combinations-night6.ts
 var fmt = (v) => `${v.value} ${v.unit}`.trim();
+var ENDO_PRL = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on the diagnosis and treatment of hyperprolactinemia", year: "2011" };
+var AHA_HCY = {
+  body: "American Heart Association",
+  detail: "American Heart Association Nutrition Committee, Homocyst(e)ine, diet and cardiovascular diseases (1999); population meta-analysis: Wald DS et al., Homocysteine and cardiovascular disease, BMJ 2002;325:1202 (PMC135491)",
+  year: "1999"
+};
+var BSH_B12 = { body: "British Society for Haematology", detail: "British Society for Haematology, diagnosis and treatment of cobalamin and folate disorders", year: "2014" };
+var BSH_EOS = { body: "British Society for Haematology", detail: "British Society for Haematology, Guideline for the investigation and management of eosinophilia", year: "2017" };
+var NICE_NA = { body: "NICE", detail: "NICE Clinical Knowledge Summaries, Hyponatraemia \u2014 interpreting serum and urine sodium and osmolality", year: "2023" };
+var KDIGO2 = { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease \u2014 potassium and acid-base", year: "2024" };
+var ATA_HYPO = { body: "ATA", detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism \u2014 thyroid function and prolactin", year: "2014" };
+var AASLD = { body: "AASLD", detail: "American Association for the Study of Liver Diseases, evaluation of abnormal liver tests \u2014 isolated GGT", year: "2023" };
+var ENDO_PCOS = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on polycystic ovary syndrome \u2014 insulin, SHBG and lipids", year: "2013" };
+var BSH_ANAEMIA = { body: "British Society for Haematology", detail: "British Society for Haematology, guidance on the laboratory investigation of anaemia \u2014 reticulocytes and marrow assessment", year: "2021" };
+var STATPEARLS_LDH = { body: "StatPearls", detail: "StatPearls (NCBI Bookshelf), Lactate Dehydrogenase \u2014 LDH, uric acid and phosphate released with cell breakdown", year: "2023" };
+var STATPEARLS_ALB = { body: "StatPearls", detail: "StatPearls (NCBI Bookshelf), Hypoalbuminemia \u2014 albumin as a negative acute-phase protein", year: "2023" };
+var ACR_ANA = { body: "American College of Rheumatology", detail: "American College of Rheumatology, position statement on antinuclear antibody testing; classification requires clinical and serological criteria", year: "2015" };
+var ENDO_CORT = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on the evaluation of high cortisol", year: "2008" };
+var ENDO_VITD = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on vitamin D \u2014 calcium, PTH and ALP", year: "2011" };
+var ENDO_T = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on testosterone \u2014 reading testosterone with LH and FSH", year: "2018" };
+var EAS_TG = { body: "European Atherosclerosis Society", detail: "European Atherosclerosis Society consensus statement on triglyceride-rich lipoproteins", year: "2021" };
+var BSH_IRON = { body: "British Society for Haematology", detail: "British Society for Haematology, guideline for the laboratory diagnosis of iron deficiency \u2014 ferritin, transferrin saturation, TIBC and RDW", year: "2021" };
+var AASLD_MET = { body: "AASLD", detail: "American Association for the Study of Liver Diseases, practice guidance on metabolic dysfunction-associated steatotic liver disease \u2014 ferritin as an inflammation marker", year: "2023" };
+var AHA_CDC2 = { body: "AHA/CDC", detail: "AHA/CDC Scientific Statement, markers of inflammation \u2014 CRP, ESR and platelet count as acute-phase measures", year: "2003" };
+var KDIGO_CYS = { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease \u2014 confirming eGFR with cystatin C", year: "2024" };
+var NIGHT6_COMBINATION_RULES = [
+  // 81 (substitute — spec 81 already existed as calcium-pth-inverse)
+  {
+    id: "prolactin-lh-cycle",
+    params: [
+      { canonical: "Prolactin", pattern: "high" },
+      { canonical: "LH", pattern: "low" }
+    ],
+    question: ([prl, lh]) => `My prolactin is high at ${fmt(prl)} and my LH is low at ${fmt(lh)} \u2014 could these be related to changes in my cycle, and should prolactin be repeated?`,
+    groupLabel: "prolactin and LH",
+    readTogether: "because raised prolactin can quieten the hormone signals that drive the menstrual cycle",
+    source: ENDO_PRL,
+    nextTests: "a repeat morning prolactin, thyroid tests and a pregnancy test where relevant",
+    nextTestsSource: ENDO_PRL,
+    cannotConclude: "A high prolactin with a low LH does not by itself explain why prolactin is raised \u2014 stress, sleep, pregnancy, medicines and thyroid function all play a part.",
+    cannotConcludeSource: ENDO_PRL
+  },
+  // 82
+  {
+    id: "homocysteine-b12-folate",
+    params: [
+      { canonical: "Homocysteine", pattern: "high" },
+      { canonical: "Vitamin B12", pattern: "low" },
+      { canonical: "Folate", pattern: "low" }
+    ],
+    question: ([hcy, b12, fol]) => `My homocysteine is high at ${fmt(hcy)} while my vitamin B12 is low at ${fmt(b12)} and my folate is low at ${fmt(fol)} \u2014 are these linked, and how does this fit with my overall heart health?`,
+    groupLabel: "homocysteine with vitamin B12 and folate",
+    readTogether: "because the body needs B12 and folate to clear homocysteine, and in population data all three together are associated with higher cardiovascular risk",
+    source: AHA_HCY,
+    patternName: "a B-vitamin and homocysteine pattern",
+    patternSource: BSH_B12,
+    nextTests: "repeat B12 and folate and a blood count with MCV",
+    nextTestsSource: BSH_B12,
+    cannotConclude: "These three values describe a vitamin-linked rise in homocysteine, not a personal heart-risk figure \u2014 population associations describe groups, not individuals.",
+    cannotConcludeSource: AHA_HCY
+  },
+  // 83
+  {
+    id: "eosinophils-absolute-count",
+    params: [
+      { canonical: "Eosinophils", pattern: "high" },
+      { canonical: "Absolute Eosinophil Count", pattern: "high" }
+    ],
+    question: ([eos, aec]) => `My eosinophils are high at ${fmt(eos)} with an absolute count of ${fmt(aec)} \u2014 could this relate to allergies or a parasite, and would an IgE or stool test help?`,
+    groupLabel: "the eosinophil percentage and absolute count",
+    readTogether: "because the absolute count confirms a true rise, and a raised IgE alongside it helps a doctor weigh an allergic or parasitic process \u2014 clinical history determines which",
+    source: BSH_EOS,
+    patternName: "an allergy-or-parasite context pattern",
+    patternSource: BSH_EOS,
+    nextTests: "total IgE and a stool test for parasites",
+    nextTestsSource: BSH_EOS,
+    cannotConclude: "A raised eosinophil count does not by itself tell an allergy from a parasite \u2014 your history, IgE and a stool test tell them apart.",
+    cannotConcludeSource: BSH_EOS
+  },
+  // 84
+  {
+    id: "sodium-osmolality-low",
+    params: [
+      { canonical: "Sodium", pattern: "low" },
+      { canonical: "Serum Osmolality", pattern: "low" }
+    ],
+    question: ([na, osm]) => `My sodium is low at ${fmt(na)} and my serum osmolality is low at ${fmt(osm)} \u2014 should my urine sodium be checked, and could my fluids or medicines be involved?`,
+    groupLabel: "sodium and serum osmolality",
+    readTogether: "because osmolality shows whether the blood is genuinely dilute, and urine sodium then shows whether the kidneys are holding on to or losing salt",
+    source: NICE_NA,
+    nextTests: "urine sodium and urine osmolality",
+    nextTestsSource: NICE_NA,
+    cannotConclude: "A low sodium with a low osmolality does not by itself explain the cause \u2014 fluids, medicines, hormones and kidney handling each play a part.",
+    cannotConcludeSource: NICE_NA
+  },
+  // 85
+  {
+    id: "potassium-egfr-bicarbonate",
+    params: [
+      { canonical: "Potassium", pattern: "high" },
+      { canonical: "eGFR", pattern: "low" },
+      { canonical: "Bicarbonate", pattern: "low" }
+    ],
+    question: ([k, egfr, hco3]) => `My potassium is high at ${fmt(k)}, my eGFR is low at ${fmt(egfr)} and my bicarbonate is low at ${fmt(hco3)} \u2014 should these be repeated together, and what would you check?`,
+    groupLabel: "potassium, eGFR and bicarbonate",
+    readTogether: "because the kidneys clear potassium and help keep the body's acid balance, so a doctor reads filtration, potassium and bicarbonate as a triad",
+    source: KDIGO2,
+    patternName: "a kidney-electrolyte triad",
+    patternSource: KDIGO2,
+    nextTests: "a repeat potassium and kidney function with a review of medicines",
+    nextTestsSource: KDIGO2,
+    cannotConclude: "These values do not by themselves show whether the potassium rise is in the body or the sample, or how long eGFR has been lower \u2014 repeat tests answer both.",
+    cannotConcludeSource: KDIGO2
+  },
+  // 86
+  {
+    id: "prolactin-tsh",
+    params: [
+      { canonical: "Prolactin", pattern: "high" },
+      { canonical: "TSH", pattern: "high" }
+    ],
+    question: ([prl, tsh]) => `My prolactin is high at ${fmt(prl)} and my TSH is high at ${fmt(tsh)} \u2014 should my thyroid be looked at before the prolactin on its own?`,
+    groupLabel: "thyroid function and prolactin",
+    readTogether: "because a slower thyroid can raise prolactin, so thyroid function is interpreted alongside prolactin",
+    source: ATA_HYPO,
+    patternName: "a thyroid-prolactin link pattern",
+    patternSource: ENDO_PRL,
+    nextTests: "free T4 and a repeat prolactin",
+    nextTestsSource: ENDO_PRL,
+    cannotConclude: "A high TSH with a high prolactin does not by itself show which came first or whether stress or a medicine is involved.",
+    cannotConcludeSource: ENDO_PRL
+  },
+  // 87
+  {
+    id: "ggt-isolated-alt-ast-normal",
+    params: [
+      { canonical: "GGT", pattern: "high" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" }
+    ],
+    question: ([ggt]) => `My GGT is high at ${fmt(ggt)} while my ALT and AST are within range \u2014 could alcohol, a medicine or my weight be behind this, and should it be repeated?`,
+    groupLabel: "GGT with ALT and AST",
+    readTogether: "because GGT can rise with alcohol, certain medicines, extra weight or bile-flow irritation without liver-cell stress, which ALT and AST reflect",
+    source: AASLD,
+    patternName: "an isolated GGT pattern",
+    patternSource: AASLD,
+    nextTests: "a repeat GGT with ALP and bilirubin",
+    nextTestsSource: AASLD,
+    cannotConclude: "A raised GGT with normal ALT and AST does not by itself say which everyday factor is responsible.",
+    cannotConcludeSource: AASLD
+  },
+  // 88
+  {
+    id: "shbg-insulin-tg",
+    params: [
+      { canonical: "SHBG", pattern: "low" },
+      { canonical: "Fasting Insulin", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" }
+    ],
+    question: ([shbg, ins, tg]) => `My SHBG is low at ${fmt(shbg)}, my fasting insulin is high at ${fmt(ins)} and my triglycerides are high at ${fmt(tg)} \u2014 are these connected, and would glucose tests help?`,
+    groupLabel: "SHBG, fasting insulin and triglycerides",
+    readTogether: "because higher insulin lowers SHBG production and raises triglycerides, so a doctor reads the three as markers of how the body is handling insulin",
+    source: ENDO_PCOS,
+    patternName: "an insulin-SHBG-lipid triad",
+    patternSource: ENDO_PCOS,
+    nextTests: "fasting glucose and HbA1c",
+    nextTestsSource: ENDO_PCOS,
+    cannotConclude: "These three values describe how the body is handling insulin, not a diagnosis, which a doctor confirms with glucose tests and your history.",
+    cannotConcludeSource: ENDO_PCOS
+  },
+  // 89
+  {
+    id: "normocytic-normal-stores",
+    params: [
+      { canonical: "RBC", pattern: "low" },
+      { canonical: "MCV", pattern: "normal" },
+      { canonical: "Serum Iron", pattern: "normal" },
+      { canonical: "Vitamin B12", pattern: "normal" },
+      { canonical: "Folate", pattern: "normal" }
+    ],
+    question: ([rbc]) => `My red-cell count is low at ${fmt(rbc)} while my red-cell size, iron, B12 and folate are within range \u2014 would a reticulocyte count help show what is going on?`,
+    groupLabel: "the red-cell count with red-cell size, iron, B12 and folate",
+    readTogether: "because normal-sized red cells with normal iron and vitamin stores narrow where a doctor looks next",
+    source: BSH_ANAEMIA,
+    nextTests: "a reticulocyte count, kidney and thyroid function and a blood film",
+    nextTestsSource: BSH_ANAEMIA,
+    cannotConclude: "A low red-cell count with normal stores does not by itself explain the cause; a reticulocyte count comes first, and bone marrow assessment is only occasionally needed.",
+    cannotConcludeSource: BSH_ANAEMIA
+  },
+  // 90
+  {
+    id: "ldh-urate-phosphate",
+    params: [
+      { canonical: "LDH", pattern: "high" },
+      { canonical: "Uric Acid", pattern: "high" },
+      { canonical: "Phosphorus", pattern: "high" }
+    ],
+    question: ([ldh, ua, p]) => `My LDH is high at ${fmt(ldh)}, my uric acid is high at ${fmt(ua)} and my phosphate is high at ${fmt(p)} \u2014 could the sample or recent exercise explain this, and should it be repeated?`,
+    groupLabel: "LDH, uric acid and phosphate",
+    readTogether: "because all three are released when cells break down rapidly, so a doctor reads them as a cell-turnover triad and the clinical picture determines the cause",
+    source: STATPEARLS_LDH,
+    patternName: "a cell turnover pattern",
+    patternSource: STATPEARLS_LDH,
+    nextTests: "a promptly handled repeat sample with potassium, calcium and kidney function",
+    nextTestsSource: STATPEARLS_LDH,
+    cannotConclude: "These three values do not by themselves show whether the rise happened in the body or in the tube, or why.",
+    cannotConcludeSource: STATPEARLS_LDH
+  },
+  // 91
+  {
+    id: "albumin-crp-esr-protein",
+    params: [
+      { canonical: "Albumin", pattern: "low" },
+      { canonical: "CRP", pattern: "high" },
+      { canonical: "ESR", pattern: "high" },
+      { canonical: "Total Protein", pattern: "low" }
+    ],
+    question: ([alb, crp, esr, tp]) => `My albumin is low at ${fmt(alb)} and total protein low at ${fmt(tp)}, while my CRP is ${fmt(crp)} and ESR ${fmt(esr)} are high \u2014 is inflammation lowering my albumin rather than my diet?`,
+    groupLabel: "albumin and total protein with CRP and ESR",
+    readTogether: "because inflammation suppresses albumin production independently of dietary intake, so the protein results are read alongside the inflammation markers",
+    source: STATPEARLS_ALB,
+    patternName: "an inflammation-protein pattern",
+    patternSource: STATPEARLS_ALB,
+    nextTests: "repeat tests once any illness settles, with liver, kidney and urine protein checks",
+    nextTestsSource: STATPEARLS_ALB,
+    cannotConclude: "These values do not by themselves show whether food intake is involved, because inflammation lowers albumin on its own.",
+    cannotConcludeSource: STATPEARLS_ALB
+  },
+  // 92 — closest to the T2 line: context only, never a diagnosis.
+  {
+    id: "ana-esr-autoimmune-context",
+    params: [
+      { canonical: "ANA", pattern: "high" },
+      { canonical: "ESR", pattern: "high" }
+    ],
+    question: ([ana, esr]) => `My ANA is positive at ${fmt(ana)} and my ESR is high at ${fmt(esr)} \u2014 given my symptoms, are anti-dsDNA or complement tests worth doing, or is this commonly seen in healthy people?`,
+    groupLabel: "ANA and ESR",
+    readTogether: "because an antibody screen and a general inflammation marker are interpreted together, and doctors may add anti-dsDNA and complement C3 and C4 when symptoms fit \u2014 any conclusion requires clinical and serological criteria",
+    source: ACR_ANA,
+    nextTests: "anti-dsDNA and complement C3 and C4, guided by symptoms",
+    nextTestsSource: ACR_ANA,
+    cannotConclude: "A positive ANA with a high ESR describes laboratory markers only; a positive ANA is common in healthy people, and only a clinical assessment with agreed criteria can say more.",
+    cannotConcludeSource: ACR_ANA
+  },
+  // 93 (blood pressure = context)
+  {
+    id: "cortisol-glucose-stress",
+    params: [
+      { canonical: "Cortisol", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "high" }
+    ],
+    question: ([cort, glu]) => `My cortisol is high at ${fmt(cort)} and my fasting glucose is high at ${fmt(glu)} \u2014 could stress or the timing of the test explain both, and should my blood pressure be checked too?`,
+    groupLabel: "cortisol and fasting glucose",
+    readTogether: "because cortisol raises blood sugar, and in population data chronic stress and raised cortisol are associated with both higher glucose and higher blood pressure",
+    source: ENDO_CORT,
+    patternName: "a stress-metabolic pattern",
+    patternSource: ENDO_CORT,
+    nextTests: "a repeat cortisol at a set time, HbA1c and a blood-pressure check",
+    nextTestsSource: ENDO_CORT,
+    cannotConclude: "A single cortisol result depends heavily on the time of day, stress and sleep, so these values do not by themselves explain either rise.",
+    cannotConcludeSource: ENDO_CORT
+  },
+  // 94
+  {
+    id: "alp-vitd-ca-pth",
+    params: [
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" },
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "Calcium", pattern: "low" },
+      { canonical: "Parathyroid Hormone (PTH)", pattern: "high" }
+    ],
+    question: ([alp, vd, ca, pth]) => `My ALP is high at ${fmt(alp)}, vitamin D low at ${fmt(vd)}, calcium low at ${fmt(ca)} and PTH high at ${fmt(pth)} \u2014 how are these connected, and what should we check next?`,
+    groupLabel: "ALP, vitamin D, calcium and PTH",
+    readTogether: "because together they describe how the body is balancing bone minerals \u2014 vitamin D for absorption, PTH defending calcium and ALP reflecting bone activity",
+    source: ENDO_VITD,
+    patternName: "a bone mineral pattern",
+    patternSource: ENDO_VITD,
+    nextTests: "repeat calcium and vitamin D with phosphate and kidney function",
+    nextTestsSource: ENDO_VITD,
+    cannotConclude: "These four values describe a significant shift in bone-mineral balance, not its cause or the state of the bones.",
+    cannotConcludeSource: ENDO_VITD
+  },
+  // 95
+  {
+    id: "testosterone-lh-fsh",
+    params: [
+      { canonical: "Total Testosterone", pattern: "low" },
+      { canonical: "LH", pattern: "high" },
+      { canonical: "FSH", pattern: "high" }
+    ],
+    question: ([t, lh, fsh]) => `My testosterone is low at ${fmt(t)} while my LH is high at ${fmt(lh)} and FSH high at ${fmt(fsh)} \u2014 should this be confirmed with early-morning tests, and what would you look at next?`,
+    groupLabel: "testosterone with LH and FSH",
+    readTogether: "because LH and FSH are the brain's signals to the testes \u2014 high signals with a low testosterone show the signal is present while the gland's response is reduced",
+    source: ENDO_T,
+    patternName: "a primary gonadal context pattern",
+    patternSource: ENDO_T,
+    nextTests: "repeat early-morning testosterone and prolactin",
+    nextTestsSource: ENDO_T,
+    cannotConclude: "These values describe where the signal-and-response balance sits, not a diagnosis; testosterone varies through the day, so repeat morning tests come first.",
+    cannotConcludeSource: ENDO_T
+  },
+  // 96
+  {
+    id: "tg-vldl-hdl-ldl-normal",
+    params: [
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "VLDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" },
+      { canonical: "LDL Cholesterol", pattern: "normal" }
+    ],
+    question: ([tg, vldl, hdl]) => `My triglycerides are high at ${fmt(tg)} and VLDL high at ${fmt(vldl)}, with HDL low at ${fmt(hdl)} while my LDL is within range \u2014 how should we read my lipids given the normal LDL?`,
+    groupLabel: "triglycerides and VLDL with HDL and LDL",
+    readTogether: "because with a normal LDL the lipid picture is read through the triglyceride-to-HDL balance and the size of the cholesterol-carrying particles",
+    source: EAS_TG,
+    patternName: "an isolated triglyceride pattern",
+    patternSource: EAS_TG,
+    nextTests: "non-HDL cholesterol or ApoB and a fasting glucose or HbA1c",
+    nextTestsSource: EAS_TG,
+    cannotConclude: "These values describe the shape of the lipid result, not a personal heart-risk figure, which a doctor estimates from all your risk factors.",
+    cannotConcludeSource: EAS_TG
+  },
+  // 97
+  {
+    id: "ferritin-tsat-tibc-rdw",
+    params: [
+      { canonical: "Ferritin", pattern: "low" },
+      { canonical: "Transferrin Saturation", pattern: "low" },
+      { canonical: "TIBC", pattern: "high" },
+      { canonical: "RDW", pattern: "high" }
+    ],
+    question: ([fer, tsat, tibc, rdw]) => `My ferritin is low at ${fmt(fer)} and transferrin saturation low at ${fmt(tsat)}, with TIBC high at ${fmt(tibc)} and RDW high at ${fmt(rdw)} \u2014 what do these iron results mean together, and what is the next step?`,
+    groupLabel: "the iron studies with RDW",
+    readTogether: "because low stores, low saturation and a high binding capacity describe iron supply, and a high RDW reflects the mixed red-cell sizes produced when iron runs short",
+    source: BSH_IRON,
+    patternName: "an iron-deficient pattern with anisocytosis",
+    patternSource: BSH_IRON,
+    nextTests: "a blood count review and a look at possible sources of iron loss",
+    nextTestsSource: BSH_IRON,
+    cannotConclude: "These values describe iron supply and red-cell sizes, not why iron is low \u2014 diet, absorption and blood loss are worked out by your doctor.",
+    cannotConcludeSource: BSH_IRON
+  },
+  // 98
+  {
+    id: "alt-ggt-ferritin-tg",
+    params: [
+      { canonical: "ALT (SGPT)", pattern: "high" },
+      { canonical: "GGT", pattern: "high" },
+      { canonical: "Ferritin", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" }
+    ],
+    question: ([alt, ggt, fer, tg]) => `My ALT is high at ${fmt(alt)}, GGT high at ${fmt(ggt)}, ferritin high at ${fmt(fer)} and triglycerides high at ${fmt(tg)} \u2014 could these be related to my weight, diet or alcohol, and what should we check?`,
+    groupLabel: "ALT and GGT with ferritin and triglycerides",
+    readTogether: "because ferritin is an inflammation marker as well as an iron marker, so the liver enzymes, ferritin and triglycerides are read together as a metabolic-inflammatory liver cluster",
+    source: AASLD_MET,
+    patternName: "a metabolic-inflammatory liver cluster",
+    patternSource: AASLD_MET,
+    nextTests: "transferrin saturation, fasting glucose or HbA1c and a liver ultrasound where your doctor advises",
+    nextTestsSource: AASLD_MET,
+    cannotConclude: "These four values describe the shape of the result, not a diagnosis; a high ferritin here does not by itself mean too much iron.",
+    cannotConcludeSource: AASLD_MET
+  },
+  // 99 (fibrinogen = next test)
+  {
+    id: "hscrp-esr-platelets-inflammation",
+    params: [
+      { canonical: "hs-CRP", pattern: "high" },
+      { canonical: "ESR", pattern: "high" },
+      { canonical: "Platelet Count", pattern: "high" }
+    ],
+    question: ([crp, esr, plt]) => `My hs-CRP is high at ${fmt(crp)}, my ESR is high at ${fmt(esr)} and my platelets are high at ${fmt(plt)} \u2014 could a recent illness explain this, and should they be repeated?`,
+    groupLabel: "hs-CRP, ESR and the platelet count",
+    readTogether: "because these three respond through different inflammation pathways, so when all three are raised together a doctor reads it as significant systemic inflammation",
+    source: AHA_CDC2,
+    nextTests: "a repeat after any illness settles, with fibrinogen and a blood film where your doctor advises",
+    nextTestsSource: AHA_CDC2,
+    cannotConclude: "Three raised inflammation markers do not by themselves say where the inflammation is or what is causing it.",
+    cannotConcludeSource: AHA_CDC2
+  },
+  // 100
+  {
+    id: "egfr-creatinine-cystatin",
+    params: [
+      { canonical: "eGFR", pattern: "low" },
+      { canonical: "Creatinine", pattern: "high" },
+      { canonical: "Cystatin C", pattern: "high" }
+    ],
+    question: ([egfr, cr, cys]) => `My eGFR is low at ${fmt(egfr)}, with creatinine high at ${fmt(cr)} and cystatin C high at ${fmt(cys)} \u2014 since both markers agree, what does this mean for how we follow my kidney function?`,
+    groupLabel: "the creatinine-based and cystatin C-based kidney markers",
+    readTogether: "because cystatin C does not depend on muscle mass, so when both kidney estimates agree a doctor has a firmer picture of filtration",
+    source: KDIGO_CYS,
+    nextTests: "a urine albumin-to-creatinine ratio and a repeat in three months",
+    nextTestsSource: KDIGO_CYS,
+    cannotConclude: "Agreement between the two markers describes filtration at one point in time; kidney function is judged on repeat results over months, not one set.",
+    cannotConcludeSource: KDIGO_CYS
+  }
+];
+
+// lib/questions/combinations.ts
+var fmt2 = (v) => `${v.value} ${v.unit}`.trim();
 var COMBINATION_RULES = [
   {
     id: "b12-mcv",
@@ -2688,14 +3836,15 @@ var COMBINATION_RULES = [
       { canonical: "Vitamin B12", pattern: "low" },
       { canonical: "MCV", pattern: "high" }
     ],
-    question: ([b12, mcv]) => `My vitamin B12 is low at ${fmt(b12)} and my red cells are larger than usual (MCV ${fmt(mcv)}) \u2014 could these be linked, and what would you suggest?`,
+    question: ([b12, mcv]) => `My vitamin B12 is low at ${fmt2(b12)} and my red cells are larger than usual (MCV ${fmt2(mcv)}) \u2014 could these be linked, and what would you suggest?`,
     groupLabel: "vitamin B12 and red-cell size",
     readTogether: "because a doctor often checks them side by side",
     source: {
       body: "BSH",
       detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
       year: "2014"
-    }
+    },
+    cannotConclude: "A low B12 alongside larger red cells does not by itself explain the cause \u2014 that depends on diet, absorption and further tests your doctor may order."
   },
   {
     id: "ferritin-hb",
@@ -2703,7 +3852,7 @@ var COMBINATION_RULES = [
       { canonical: "Ferritin", pattern: "low" },
       { canonical: "Hemoglobin", pattern: "low" }
     ],
-    question: ([fer, hb]) => `My ferritin (iron stores) is low at ${fmt(fer)} and my haemoglobin is low at ${fmt(hb)} \u2014 is my low blood count due to low iron, and how should we approach it?`,
+    question: ([fer, hb]) => `My ferritin (iron stores) is low at ${fmt2(fer)} and my haemoglobin is low at ${fmt2(hb)} \u2014 is my low blood count due to low iron, and how should we approach it?`,
     groupLabel: "iron stores and the blood count",
     readTogether: "because a doctor commonly reviews them together",
     source: {
@@ -2716,6 +3865,12 @@ var COMBINATION_RULES = [
       body: "BSH",
       detail: "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
       year: "2013"
+    },
+    cannotConclude: "Low iron stores with a low blood count describe a pattern, not its cause \u2014 confirming what is behind it needs the full iron studies and your history.",
+    cannotConcludeSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013"
     }
   },
   {
@@ -2724,7 +3879,7 @@ var COMBINATION_RULES = [
       { canonical: "Triglycerides", pattern: "high" },
       { canonical: "HDL Cholesterol", pattern: "low" }
     ],
-    question: ([tg, hdl]) => `My triglycerides are high at ${fmt(tg)} and my good cholesterol (HDL) is low at ${fmt(hdl)} \u2014 together, what does this pattern mean for my heart risk?`,
+    question: ([tg, hdl]) => `My triglycerides are high at ${fmt2(tg)} and my good cholesterol (HDL) is low at ${fmt2(hdl)} \u2014 together, what does this pattern mean for my heart risk?`,
     groupLabel: "the lipid markers",
     readTogether: "because the balance between them matters more than either number alone",
     source: {
@@ -2737,18 +3892,118 @@ var COMBINATION_RULES = [
       body: "NCEP ATP III",
       detail: "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
       year: "2002"
+    },
+    cannotConclude: "This lipid pattern describes the balance of your cholesterol numbers, not your overall heart risk, which a doctor weighs with blood pressure, history and other factors.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III (atherogenic dyslipidaemia pattern)",
+      year: "2002"
     }
   },
   {
+    // FIX-3 ROOT CAUSE: the report asked for a "High LDL + Low HDL" rule and a
+    // "Non-HDL high + HDL low" rule that the existing set lacked — the only lipid
+    // rule was tg-hdl, which needs Triglycerides HIGH (in the MedPlus/TATA reports
+    // Triglycerides is in range while LDL/Non-HDL are high and HDL is low, so no
+    // rule fired). These two rules cover that common pattern, using the real
+    // canonicals ("LDL Cholesterol", "HDL Cholesterol", "Non-HDL Cholesterol").
+    id: "ldl-high-hdl-low",
+    params: [
+      { canonical: "LDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: () => `My LDL came back above range and my HDL below \u2014 what does that combination mean for me, and is there anything I should look into?`,
+    groupLabel: "the LDL and HDL cholesterol markers",
+    readTogether: "because a doctor reads LDL and HDL together \u2014 they have opposing effects, so the balance matters more than either number alone",
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    },
+    patternName: "an unfavourable lipid balance",
+    patternSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    },
+    cannotConclude: "LDL and HDL together describe the balance of your cholesterol numbers, not your overall cardiovascular risk, which a doctor weighs with blood pressure, age, history and other factors.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    }
+  },
+  {
+    id: "non-hdl-high-hdl-low",
+    params: [
+      { canonical: "Non-HDL Cholesterol", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: () => `My non-HDL came back above range and my HDL below \u2014 what does that combination mean for me?`,
+    groupLabel: "the non-HDL and HDL cholesterol markers",
+    readTogether: "because non-HDL gathers every cholesterol fraction thought to trouble the vessels while HDL offsets it",
+    source: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    },
+    patternName: "an unfavourable lipid balance",
+    patternSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    },
+    nextTests: "a full fasting lipid profile",
+    nextTestsSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    },
+    cannotConclude: "These values describe the shape of your cholesterol balance, not your overall cardiovascular risk.",
+    cannotConcludeSource: {
+      body: "NCEP ATP III",
+      detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+      year: "2002"
+    }
+  },
+  {
+    // FIX-3 — the liver-enzyme pairing already existed (ALT + GGT both high) but
+    // carried no patternName/nextTests, so it never fed the appointment guide's
+    // "what your doctor may check next". Adding both (correct canonicals, ACG
+    // citation) makes the liver pattern surface in Section D as the report asked.
     id: "alt-ggt",
     params: [
       { canonical: "ALT (SGPT)", pattern: "high" },
       { canonical: "GGT", pattern: "high" }
     ],
-    question: ([alt, ggt]) => `Both my liver enzymes ALT (${fmt(alt)}) and GGT (${fmt(ggt)}) are raised \u2014 what could be affecting my liver, and what would you check next?`,
+    question: ([alt, ggt]) => `Both my liver enzymes ALT (${fmt2(alt)}) and GGT (${fmt2(ggt)}) are raised \u2014 what could be affecting my liver, and what would you check next?`,
     groupLabel: "the liver enzymes",
     readTogether: "because a doctor usually reads them as a group",
     source: {
+      body: "ACG",
+      detail: "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017"
+    },
+    patternName: "a liver enzyme pattern",
+    patternSource: {
+      body: "ACG",
+      detail: "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017"
+    },
+    nextTests: "a full liver panel and an ultrasound of the abdomen",
+    nextTestsSource: {
+      body: "ACG",
+      detail: "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      year: "2017"
+    },
+    cannotConclude: "Raised liver enzymes show the liver is being stressed but not why \u2014 alcohol, medication, diet and further tests all feed into the answer.",
+    cannotConcludeSource: {
       body: "ACG",
       detail: "American College of Gastroenterology, Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
       year: "2017"
@@ -2760,7 +4015,7 @@ var COMBINATION_RULES = [
       { canonical: "TSH", pattern: "high" },
       { canonical: "Free T4 (FT4)", pattern: "normal" }
     ],
-    question: ([tsh, ft4]) => `My TSH is high at ${fmt(tsh)} but my Free T4 is still in range at ${fmt(ft4)} \u2014 does this early thyroid pattern need treatment or just monitoring?`,
+    question: ([tsh, ft4]) => `My TSH is high at ${fmt2(tsh)} but my Free T4 is still in range at ${fmt2(ft4)} \u2014 does this early thyroid pattern need treatment or just monitoring?`,
     groupLabel: "the thyroid markers",
     readTogether: "because a doctor interprets them together, not one at a time",
     source: {
@@ -2779,6 +4034,12 @@ var COMBINATION_RULES = [
       body: "ATA",
       detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
       year: "2014"
+    },
+    cannotConclude: "An early thyroid pattern like this does not settle whether anything needs treatment \u2014 that is decided with repeat testing, antibodies and how you feel.",
+    cannotConcludeSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism (subclinical hypothyroidism)",
+      year: "2014"
     }
   },
   {
@@ -2787,14 +4048,15 @@ var COMBINATION_RULES = [
       { canonical: "Fasting Glucose", pattern: "high" },
       { canonical: "HbA1c", pattern: "high" }
     ],
-    question: ([glu, a1c]) => `My fasting sugar (${fmt(glu)}) and my HbA1c average (${fmt(a1c)}) are both high \u2014 what does this say about my blood-sugar control, and what happens next?`,
+    question: ([glu, a1c]) => `My fasting sugar (${fmt2(glu)}) and my HbA1c average (${fmt2(a1c)}) are both high \u2014 what does this say about my blood-sugar control, and what happens next?`,
     groupLabel: "the blood-sugar markers",
     readTogether: "because one is a single-moment reading and the other is a longer average",
     source: {
       body: "ADA",
       detail: "American Diabetes Association, Standards of Care in Diabetes",
       year: "2024"
-    }
+    },
+    cannotConclude: "A single set of sugar readings describes your numbers on that day, not a conclusion \u2014 confirming blood-sugar control needs repeat testing and your doctor's review."
   },
   {
     id: "vitd-calcium",
@@ -2802,14 +4064,15 @@ var COMBINATION_RULES = [
       { canonical: "Vitamin D (25-OH)", pattern: "low" },
       { canonical: "Calcium", pattern: "low" }
     ],
-    question: ([vd, ca]) => `My vitamin D is low at ${fmt(vd)} and my calcium is low at ${fmt(ca)} \u2014 could the low vitamin D be affecting my calcium, and how should we correct it?`,
+    question: ([vd, ca]) => `My vitamin D is low at ${fmt2(vd)} and my calcium is low at ${fmt2(ca)} \u2014 could the low vitamin D be affecting my calcium, and how should we correct it?`,
     groupLabel: "vitamin D and calcium",
     readTogether: "because a doctor often looks at them together",
     source: {
       body: "Endocrine Society",
       detail: "Endocrine Society, Evaluation, Treatment, and Prevention of Vitamin D Deficiency",
       year: "2011"
-    }
+    },
+    cannotConclude: "Low vitamin D alongside low calcium does not establish the cause on its own \u2014 diet, sunlight, absorption and further tests all matter here."
   },
   {
     id: "creatinine-egfr",
@@ -2817,14 +4080,15 @@ var COMBINATION_RULES = [
       { canonical: "Creatinine", pattern: "high" },
       { canonical: "eGFR", pattern: "low" }
     ],
-    question: ([cr, egfr]) => `My creatinine is raised at ${fmt(cr)} and my eGFR (kidney filtering score) is low at ${fmt(egfr)} \u2014 what does this mean for my kidney health, and what should we do?`,
+    question: ([cr, egfr]) => `My creatinine is raised at ${fmt2(cr)} and my eGFR (kidney filtering score) is low at ${fmt2(egfr)} \u2014 what does this mean for my kidney health, and what should we do?`,
     groupLabel: "the kidney markers",
     readTogether: "because the eGFR score is calculated from the creatinine value",
     source: {
       body: "KDIGO",
       detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
       year: "2012"
-    }
+    },
+    cannotConclude: "A single raised creatinine and low eGFR reflect one moment in time, not long-term kidney health, which needs repeat testing over several weeks."
   },
   {
     // FIXES3 Phase 10 — the founder's own report shape (haemoglobin + RBC below
@@ -2836,7 +4100,7 @@ var COMBINATION_RULES = [
       { canonical: "RBC", pattern: "low" },
       { canonical: "MCV", pattern: "normal" }
     ],
-    question: ([hb, rbc, mcv]) => `My haemoglobin (${fmt(hb)}) and red cell count (${fmt(rbc)}) are below range while my red-cell size (MCV ${fmt(mcv)}) is normal \u2014 what would you check to understand why?`,
+    question: ([hb, rbc, mcv]) => `My haemoglobin (${fmt2(hb)}) and red cell count (${fmt2(rbc)}) are below range while my red-cell size (MCV ${fmt2(mcv)}) is normal \u2014 what would you check to understand why?`,
     groupLabel: "the red-cell markers",
     readTogether: "because a doctor reads the blood count and the red-cell size together",
     source: {
@@ -2855,71 +4119,1303 @@ var COMBINATION_RULES = [
       body: "BSH",
       detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
       year: "2014"
+    },
+    cannotConclude: "This red-cell pattern describes the shape of the blood count, not its cause \u2014 a doctor looks at iron, B12, folate and your history to understand why.",
+    cannotConcludeSource: {
+      body: "WHO",
+      detail: "WHO, Nutritional anaemias: tools for effective prevention and control (morphological classification by red-cell size)",
+      year: "2017"
     }
-  }
+  },
+  // ===========================================================================
+  // Session 1 Task 6 — 15 high-value patterns (CBC, thyroid, diabetes, liver,
+  // kidney). Two of the fifteen (High TSH + normal FT4 = subclinical hypothyroid,
+  // and High ALT + high GGT) already exist above as `tsh-ft4` and `alt-ggt`, so
+  // they are NOT duplicated here (a second identical rule would double-fire). The
+  // remaining thirteen are added below. Every rule names a source; named patterns
+  // carry a cannotConclude and stay on the factual side of the T2 line.
+  // ===========================================================================
+  // --- CBC (BSH, ICMR-NIN) ---------------------------------------------------
+  {
+    id: "hb-mcv-ferritin-iron-deficiency",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "MCV", pattern: "low" },
+      { canonical: "Ferritin", pattern: "low" }
+    ],
+    question: ([hb, mcv, fer]) => `My haemoglobin (${fmt2(hb)}), red-cell size (MCV ${fmt2(mcv)}) and iron stores (ferritin ${fmt2(fer)}) are all low \u2014 what would you check to understand why?`,
+    groupLabel: "the blood count, red-cell size and iron stores",
+    readTogether: "because a doctor reads the three together when iron looks low",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the management of iron deficiency anaemia",
+      year: "2021"
+    },
+    patternName: "iron-deficiency anaemia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the management of iron deficiency anaemia",
+      year: "2021"
+    },
+    nextTests: "iron studies and a review of diet and blood loss",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the management of iron deficiency anaemia",
+      year: "2021"
+    },
+    cannotConclude: "Small red cells with low iron stores describe a pattern, not its cause \u2014 diet, blood loss and absorption all need looking into before anything is confirmed."
+  },
+  {
+    id: "hb-mcv-macrocytic",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "MCV", pattern: "high" }
+    ],
+    question: ([hb, mcv]) => `My haemoglobin is low at ${fmt2(hb)} and my red cells are larger than usual (MCV ${fmt2(mcv)}) \u2014 what would you check next?`,
+    groupLabel: "the blood count and red-cell size",
+    readTogether: "because larger red cells with a low count point a doctor to particular tests",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the investigation and management of macrocytosis",
+      year: "2018"
+    },
+    patternName: "macrocytic anaemia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the investigation and management of macrocytosis",
+      year: "2018"
+    },
+    nextTests: "vitamin B12 and folate",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014"
+    },
+    cannotConclude: "Larger red cells with a low count describe the shape of the result, not the cause \u2014 B12, folate and other tests are what a doctor looks at next."
+  },
+  {
+    id: "hb-rdw-anisocytosis",
+    params: [
+      { canonical: "Hemoglobin", pattern: "low" },
+      { canonical: "RDW", pattern: "high" }
+    ],
+    question: ([hb, rdw]) => `My haemoglobin is low at ${fmt2(hb)} and my red cells vary more in size than usual (RDW ${fmt2(rdw)}) \u2014 what does this tell you about what to check?`,
+    groupLabel: "the blood count and red-cell size variation",
+    readTogether: "because uneven red-cell size with a low count guides which tests come next",
+    source: {
+      body: "ICMR-NIN",
+      detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, guidance on anaemia assessment",
+      year: "2020"
+    },
+    patternName: "anisocytosis",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, laboratory guidance on red-cell indices",
+      year: "2018"
+    },
+    nextTests: "iron studies, vitamin B12 and folate",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014"
+    },
+    cannotConclude: "Uneven red-cell size with a low count describes the result, not the reason \u2014 it does not on its own tell you which deficiency or process is behind it."
+  },
+  {
+    id: "wbc-neutrophils-neutrophilia",
+    params: [
+      { canonical: "WBC", pattern: "high" },
+      { canonical: "Neutrophils", pattern: "high" }
+    ],
+    question: ([wbc, neu]) => `My white-cell count is high at ${fmt2(wbc)} with a high neutrophil share (${fmt2(neu)}) \u2014 what could be driving this and what would you check?`,
+    groupLabel: "the white-cell count and neutrophils",
+    readTogether: "because a doctor reads the total count and the neutrophil share together",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, guidance on the investigation of a raised white-cell count",
+      year: "2012"
+    },
+    patternName: "neutrophilia",
+    patternSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, guidance on the investigation of a raised white-cell count",
+      year: "2012"
+    },
+    nextTests: "a repeat count and inflammation markers",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology, guidance on the investigation of a raised white-cell count",
+      year: "2012"
+    },
+    cannotConclude: "A raised neutrophil count can follow ordinary things like a recent infection or stress, so on its own it does not tell you the cause."
+  },
+  {
+    id: "platelets-mpv",
+    params: [
+      { canonical: "Platelet Count", pattern: "low" },
+      { canonical: "MPV", pattern: "low" }
+    ],
+    question: ([plt, mpv]) => `My platelet count is low at ${fmt2(plt)} and my platelet size (MPV ${fmt2(mpv)}) is low too \u2014 what would you check to understand this?`,
+    groupLabel: "the platelet count and platelet size",
+    readTogether: "because the count and the size of platelets are read side by side",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology, Guidelines for the investigation and management of thrombocytopenia",
+      year: "2003"
+    },
+    cannotConclude: "A low platelet count with small platelets describes the reading, not its cause \u2014 a repeat sample and a blood film are how a doctor looks into it."
+  },
+  // --- Thyroid (ATA 2023, AACE/ATA) ------------------------------------------
+  {
+    id: "tsh-ft4-overt-hypothyroid",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Free T4 (FT4)", pattern: "low" }
+    ],
+    question: ([tsh, ft4]) => `My TSH is high at ${fmt2(tsh)} and my Free T4 is low at ${fmt2(ft4)} \u2014 what does this thyroid pattern mean for next steps?`,
+    groupLabel: "the thyroid markers",
+    readTogether: "because a doctor reads the signal (TSH) and the hormone (FT4) together",
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+      year: "2014"
+    },
+    patternName: "overt hypothyroidism",
+    patternSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+      year: "2014"
+    },
+    nextTests: "thyroid antibodies and a repeat thyroid panel",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+      year: "2014"
+    },
+    cannotConclude: "This thyroid pattern describes where the numbers sit, not the cause or the plan \u2014 antibodies, a repeat test and your symptoms all feed into that."
+  },
+  {
+    id: "tsh-ft4-hyperthyroid",
+    params: [
+      { canonical: "TSH", pattern: "low" },
+      { canonical: "Free T4 (FT4)", pattern: "high" }
+    ],
+    question: ([tsh, ft4]) => `My TSH is low at ${fmt2(tsh)} and my Free T4 is high at ${fmt2(ft4)} \u2014 what would you look at to understand this thyroid pattern?`,
+    groupLabel: "the thyroid markers",
+    readTogether: "because a low signal with a high hormone is read as one picture",
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+      year: "2016"
+    },
+    patternName: "hyperthyroidism",
+    patternSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+      year: "2016"
+    },
+    nextTests: "thyroid antibodies and, where needed, a thyroid scan",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+      year: "2016"
+    },
+    cannotConclude: "This pattern shows where the thyroid numbers sit, not the cause \u2014 which tests come next depends on antibodies, symptoms and your history."
+  },
+  {
+    id: "tsh-antitpo-autoimmune",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Anti-TPO Antibody", pattern: "high" }
+    ],
+    question: ([tsh, tpo]) => `My TSH is high at ${fmt2(tsh)} and my thyroid antibodies (anti-TPO ${fmt2(tpo)}) are raised \u2014 what does reading these together add?`,
+    groupLabel: "the thyroid signal and thyroid antibodies",
+    readTogether: "because a doctor reads the TSH alongside the antibody result",
+    source: {
+      body: "AACE/ATA",
+      detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+      year: "2012"
+    },
+    patternName: "an autoimmune thyroid pattern",
+    patternSource: {
+      body: "AACE/ATA",
+      detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+      year: "2012"
+    },
+    nextTests: "a repeat TSH and free T4",
+    nextTestsSource: {
+      body: "AACE/ATA",
+      detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+      year: "2012"
+    },
+    cannotConclude: "Raised thyroid antibodies with a high signal describe the pattern, not what you will experience \u2014 monitoring and your symptoms guide what happens next."
+  },
+  // --- Diabetes / metabolic (ADA 2024, RSSDI 2022) ---------------------------
+  {
+    id: "hba1c-tg-hdl-metabolic",
+    params: [
+      { canonical: "HbA1c", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: ([a1c, tg, hdl]) => `My HbA1c (${fmt2(a1c)}), triglycerides (${fmt2(tg)}) and HDL (${fmt2(hdl)}) together show a sugar-and-lipid pattern \u2014 what would you focus on?`,
+    groupLabel: "the blood-sugar and lipid markers",
+    readTogether: "because a doctor often reads long-term sugar and these lipids as one group",
+    source: {
+      body: "RSSDI",
+      detail: "Research Society for the Study of Diabetes in India, Clinical Practice Recommendations",
+      year: "2022"
+    },
+    nextTests: "a fasting lipid profile and a review of blood pressure and waist size",
+    nextTestsSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024"
+    },
+    cannotConclude: "These sugar and lipid numbers describe a pattern, not a verdict on your overall risk, which a doctor weighs with blood pressure, weight and history."
+  },
+  {
+    id: "glucose-hba1c-acute-vs-chronic",
+    params: [
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "HbA1c", pattern: "normal" }
+    ],
+    question: ([glu, a1c]) => `My fasting sugar is high at ${fmt2(glu)} but my HbA1c average is in range at ${fmt2(a1c)} \u2014 what does this difference tell you, and should it be repeated?`,
+    groupLabel: "the single-moment sugar and the longer average",
+    readTogether: "because one is a single reading and the other is a months-long average",
+    source: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024"
+    },
+    nextTests: "a repeat fasting glucose and, where needed, an OGTT",
+    nextTestsSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2024"
+    },
+    cannotConclude: "A single high fasting sugar with an in-range average does not settle anything on its own \u2014 fasting, timing and a repeat test all matter here."
+  },
+  // --- Liver (AASLD 2023) ----------------------------------------------------
+  {
+    id: "alt-ast-bilirubin-hepatocellular",
+    params: [
+      { canonical: "ALT (SGPT)", pattern: "high" },
+      { canonical: "AST (SGOT)", pattern: "high" },
+      { canonical: "Total Bilirubin", pattern: "high" }
+    ],
+    question: ([alt, ast, bil]) => `My ALT (${fmt2(alt)}), AST (${fmt2(ast)}) and bilirubin (${fmt2(bil)}) are all raised \u2014 what would you check to understand my liver?`,
+    groupLabel: "the liver enzymes and bilirubin",
+    readTogether: "because a doctor reads the enzymes and bilirubin together to see the liver picture",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023"
+    },
+    patternName: "a hepatocellular pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023"
+    },
+    nextTests: "a liver ultrasound and tests for viral hepatitis",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023"
+    },
+    cannotConclude: "Raised enzymes with a high bilirubin describe the shape of the liver results, not the cause \u2014 imaging, history and further tests are what a doctor uses."
+  },
+  {
+    id: "alp-ggt-cholestatic",
+    params: [
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" },
+      { canonical: "GGT", pattern: "high" }
+    ],
+    question: ([alp, ggt]) => `My ALP (${fmt2(alp)}) and GGT (${fmt2(ggt)}) are both raised \u2014 what does this liver pattern point you toward checking?`,
+    groupLabel: "the bile-flow liver markers",
+    readTogether: "because a raised ALP with a raised GGT is read as one picture",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023"
+    },
+    patternName: "a cholestatic pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023"
+    },
+    nextTests: "a liver ultrasound",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, guidance on evaluation of abnormal liver tests",
+      year: "2023"
+    },
+    cannotConclude: "This bile-flow pattern describes where the numbers sit, not the cause \u2014 the raised GGT confirms the ALP is liver-related but imaging is what looks further."
+  },
+  // --- Kidney (KDIGO 2024) ---------------------------------------------------
+  {
+    id: "creatinine-normal-egfr-low",
+    params: [
+      { canonical: "Creatinine", pattern: "normal" },
+      { canonical: "eGFR", pattern: "low" }
+    ],
+    question: ([cr, egfr]) => `My creatinine is in range at ${fmt2(cr)} but my eGFR is low at ${fmt2(egfr)} \u2014 how should I read these two together?`,
+    groupLabel: "the kidney markers",
+    readTogether: "because eGFR is estimated from creatinine along with age and sex",
+    source: {
+      body: "KDIGO",
+      detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      year: "2024"
+    },
+    nextTests: "a repeat eGFR over time and, where needed, a cystatin C",
+    nextTestsSource: {
+      body: "KDIGO",
+      detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+      year: "2024"
+    },
+    cannotConclude: "An in-range creatinine with a low eGFR can reflect age or muscle mass, so a single reading does not confirm kidney health \u2014 a repeat over time is what counts."
+  },
+  // --- NIGHT1B Task 8 — ratio-parameter combinations (24 → 28) ---------------
+  {
+    // Both cholesterol ratios elevated. Dormant until the "LDL : HDL Ratio" page
+    // (Task 6) exists; authored now so it fires the moment that canonical lands.
+    id: "tc-hdl-ldl-hdl-ratio",
+    params: [
+      { canonical: "TC/HDL Ratio", pattern: "high" },
+      { canonical: "LDL : HDL Ratio", pattern: "high" }
+    ],
+    question: () => `Both of my cholesterol ratios came back above range \u2014 what does that combination tell you, and is there anything worth looking into?`,
+    groupLabel: "the cholesterol ratios",
+    readTogether: "because a doctor reads the ratios together \u2014 they summarise the balance between your harmful and protective cholesterol",
+    source: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    patternName: "a lipid ratio pattern",
+    patternSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    cannotConclude: "Ratios summarise the balance of your cholesterol numbers, not your overall cardiovascular risk, which a doctor weighs with blood pressure, age, history and other factors.",
+    cannotConcludeSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" }
+  },
+  {
+    id: "hdl-nonhdl-ratio-atherogenic",
+    params: [
+      { canonical: "HDL Cholesterol", pattern: "low" },
+      { canonical: "Non-HDL Cholesterol", pattern: "high" },
+      { canonical: "TC/HDL Ratio", pattern: "high" }
+    ],
+    question: () => `My HDL is low, my non-HDL is high and my cholesterol ratio is above range \u2014 together, what does this picture mean for me?`,
+    groupLabel: "the HDL, non-HDL and ratio markers",
+    readTogether: "because a doctor reads them as one picture \u2014 a low HDL with a high non-HDL and ratio describes the overall balance, which the Lipid Association of India notes a low HDL-C is a common part of in the Indian population",
+    source: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    patternName: "an unfavourable lipid balance",
+    patternSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    nextTests: "a full fasting lipid profile and a review of overall cardiovascular risk",
+    nextTestsSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" },
+    cannotConclude: "These values describe the shape of your cholesterol balance, not your overall cardiovascular risk.",
+    cannotConcludeSource: { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" }
+  },
+  {
+    id: "insulin-homair-glucose-resistance",
+    params: [
+      { canonical: "Fasting Insulin", pattern: "high" },
+      { canonical: "HOMA-IR", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "normal" }
+    ],
+    question: () => `My fasting insulin and HOMA-IR are both above range while my fasting glucose is still in range \u2014 how do these fit together?`,
+    groupLabel: "the insulin markers",
+    readTogether: "because a doctor reads fasting insulin and HOMA-IR alongside glucose \u2014 the body can keep glucose in range for a while by making more insulin",
+    source: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+    patternName: "an insulin resistance pattern",
+    patternSource: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+    nextTests: "a repeat fasting insulin and glucose over time, alongside the lipid profile",
+    nextTestsSource: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" },
+    cannotConclude: "A raised insulin with in-range glucose describes the pattern, not a diagnosis \u2014 confirming what it means needs repeat testing and your doctor's assessment.",
+    cannotConcludeSource: { body: "ADA", detail: "American Diabetes Association, Standards of Care", year: "2024" }
+  },
+  {
+    // Context-note rule (no pattern name): reassures that the low ratio with normal
+    // kidney markers is usually a dietary/protein-intake context, not kidney-driven.
+    id: "bun-creatinine-ratio-context",
+    params: [
+      { canonical: "BUN/Creatinine Ratio", pattern: "low" },
+      { canonical: "Creatinine", pattern: "normal" },
+      { canonical: "eGFR", pattern: "normal" }
+    ],
+    question: () => `My BUN-to-creatinine ratio is a little low while my creatinine and eGFR are both in range \u2014 is that something to worry about?`,
+    groupLabel: "the kidney markers read together",
+    readTogether: "because the ratio is read alongside creatinine and eGFR \u2014 when those two are in range, a low ratio usually reflects everyday factors like protein intake or hydration",
+    source: { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" },
+    cannotConclude: "A low ratio alongside an in-range creatinine and eGFR describes the numbers, not a problem \u2014 diet, hydration and recent meals all feed into it."
+  },
+  // ===== NIGHT23 Task 22 — anaemia subtype rules (Wintrobe/WHO MCV classes) =====
+  ...(() => {
+    const WHO2 = { body: "WHO", detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity", year: "2011" };
+    const BSH2 = { body: "BSH", detail: "British Society for Haematology, iron deficiency and anaemia guidelines", year: "2021" };
+    const ctx = (read, cannot, id, params, group, pattern, next) => ({
+      id,
+      params,
+      question: () => "Several of my blood-count results were flagged together \u2014 what does this combination describe, and what would you look at next?",
+      groupLabel: group,
+      readTogether: read,
+      source: WHO2,
+      ...pattern ? { patternName: pattern, patternSource: BSH2 } : {},
+      ...next ? { nextTests: next, nextTestsSource: BSH2 } : {},
+      cannotConclude: cannot,
+      ...pattern ? { cannotConcludeSource: BSH2 } : {}
+    });
+    return [
+      ctx(
+        "because a doctor reads haemoglobin, red-cell size and iron stores together to describe the shape of an anaemia",
+        "This pattern describes low iron stores with small red cells; confirming the cause still needs the full iron studies and your history.",
+        "anaemia-micro-low-ferritin",
+        [{ canonical: "Hemoglobin", pattern: "low" }, { canonical: "MCV", pattern: "low" }, { canonical: "Ferritin", pattern: "low" }],
+        "the blood count and iron stores",
+        "an iron-deficiency pattern",
+        "a full iron panel and a review of possible sources of loss"
+      ),
+      ctx(
+        "because small red cells with iron stores that are not low point a doctor away from simple iron deficiency",
+        "Small red cells with a ferritin that is not low do not fit simple iron deficiency \u2014 a doctor considers thalassaemia trait or anaemia of chronic disease, which need other tests.",
+        "anaemia-micro-high-ferritin",
+        [{ canonical: "Hemoglobin", pattern: "low" }, { canonical: "MCV", pattern: "low" }, { canonical: "Ferritin", pattern: "high" }],
+        "the blood count and iron stores",
+        void 0,
+        "haemoglobin electrophoresis and inflammatory markers"
+      ),
+      ctx(
+        "because large red cells alongside a low B12 are read together as a possible cause of the anaemia",
+        "Large red cells with a low B12 describe a pattern; the cause and whether folate is also involved need further tests.",
+        "anaemia-macro-b12",
+        [{ canonical: "Hemoglobin", pattern: "low" }, { canonical: "MCV", pattern: "high" }, { canonical: "Vitamin B12", pattern: "low" }],
+        "the blood count, red-cell size and B12",
+        "a B12-related megaloblastic pattern",
+        "folate, and tests for the cause of low B12"
+      ),
+      ctx(
+        "because large red cells alongside a low folate are read together as a possible cause of the anaemia",
+        "Large red cells with a low folate describe a pattern; the B12 result is needed too, since the two deficiencies look identical.",
+        "anaemia-macro-folate",
+        [{ canonical: "Hemoglobin", pattern: "low" }, { canonical: "MCV", pattern: "high" }, { canonical: "Folate", pattern: "low" }],
+        "the blood count, red-cell size and folate",
+        "a folate-related megaloblastic pattern",
+        "a B12 level to complete the picture"
+      ),
+      ctx(
+        "because when both B12 and folate are low they are addressed together",
+        "A low B12 and a low folate together both need addressing; which contributes more is a clinical judgement with further tests.",
+        "anaemia-macro-b12-folate",
+        [{ canonical: "Vitamin B12", pattern: "low" }, { canonical: "Folate", pattern: "low" }, { canonical: "MCV", pattern: "high" }],
+        "B12, folate and red-cell size",
+        "a combined B12 and folate pattern",
+        "review of diet, absorption and the cause of each deficiency"
+      ),
+      ctx(
+        "because a normal average cell size with a wide spread can hide two problems at once",
+        "A normal MCV with a high RDW can mask a mix of deficiencies (for example iron plus B12 or folate); the individual studies are what separate them.",
+        "anaemia-normo-high-rdw",
+        [{ canonical: "Hemoglobin", pattern: "low" }, { canonical: "MCV", pattern: "normal" }, { canonical: "RDW", pattern: "high" }],
+        "the blood count, red-cell size and spread",
+        void 0,
+        "iron studies plus B12 and folate"
+      ),
+      ctx(
+        "because an anaemia with normal-sized cells and normal iron and vitamin studies is read as a starting point for more tests",
+        "A normal-sized-cell anaemia with normal iron and B12/folate describes the picture so far, not the cause \u2014 a reticulocyte count may be the next step.",
+        "anaemia-normo-normal-studies",
+        [{ canonical: "Hemoglobin", pattern: "low" }, { canonical: "MCV", pattern: "normal" }, { canonical: "Ferritin", pattern: "normal" }],
+        "the blood count and iron stores",
+        void 0,
+        "a reticulocyte count and a review of other causes"
+      ),
+      ctx(
+        "because iron stores can fall before the blood count does",
+        "A low ferritin with a normal haemoglobin describes early iron depletion \u2014 stores are low before the blood count drops, which is worth a doctor's note.",
+        "iron-depletion-pre-anaemia",
+        [{ canonical: "Ferritin", pattern: "low" }, { canonical: "Hemoglobin", pattern: "normal" }],
+        "iron stores and the blood count",
+        void 0,
+        "a review of iron intake and any sources of loss"
+      ),
+      ctx(
+        "because the iron studies are read as a set to describe iron status",
+        "Low iron with a high iron-binding capacity and low stores describes an iron-deficiency pattern across the studies; the source still needs looking into.",
+        "iron-studies-deficiency",
+        [{ canonical: "Serum Iron", pattern: "low" }, { canonical: "TIBC", pattern: "high" }, { canonical: "Ferritin", pattern: "low" }],
+        "the iron studies",
+        "an iron-deficiency pattern",
+        "a review of possible sources of iron loss"
+      ),
+      ctx(
+        "because iron that is low while stores are not, with a low binding capacity, points a doctor away from simple iron deficiency",
+        "Low iron with a normal-or-high ferritin and a low binding capacity fits anaemia of chronic disease rather than iron deficiency \u2014 the distinction needs clinical context.",
+        "iron-studies-chronic-disease",
+        [{ canonical: "Serum Iron", pattern: "low" }, { canonical: "TIBC", pattern: "low" }, { canonical: "Ferritin", pattern: "high" }],
+        "the iron studies",
+        void 0,
+        "inflammatory markers and a review of any long-term condition"
+      )
+    ];
+  })(),
+  // ===== NIGHT23 Task 23 — PCOS panel rules (CONTEXT NOTES ONLY) =====
+  ...(() => {
+    const R = { body: "ESHRE/ASRM", detail: "Rotterdam ESHRE/ASRM-Sponsored PCOS Consensus Workshop", year: "2004" };
+    const pcos = (id, params, group, read, cannot) => ({
+      id,
+      params,
+      question: () => "A few of my hormone results were flagged together \u2014 what does that combination describe, and what would you look at next?",
+      groupLabel: group,
+      readTogether: `${read}, as a context note only \u2014 a blood test alone cannot confirm PCOS, which needs the Rotterdam criteria`,
+      source: R,
+      cannotConclude: `${cannot} These values are a context note, not a diagnosis: PCOS is confirmed by the Rotterdam criteria (two of three \u2014 irregular ovulation, raised androgens, polycystic ovaries on ultrasound), which a blood test cannot establish.`
+    });
+    return [
+      pcos(
+        "pcos-androgen-excess",
+        [{ canonical: "LH", pattern: "high" }, { canonical: "Total Testosterone", pattern: "high" }, { canonical: "DHEA-S", pattern: "high" }],
+        "the reproductive and adrenal hormones",
+        "because a doctor reads LH alongside the androgens, where a higher LH relative to FSH and raised androgens are read together",
+        "Raised androgens with a higher LH describe one hormonal picture, not a cause."
+      ),
+      pcos(
+        "pcos-insulin-hormonal",
+        [{ canonical: "Fasting Insulin", pattern: "high" }, { canonical: "HOMA-IR", pattern: "high" }, { canonical: "LH", pattern: "high" }],
+        "the insulin and reproductive-hormone markers",
+        "because insulin resistance and a higher LH are often read together in this setting",
+        "A raised insulin with a higher LH describes an insulin-resistance-plus-hormonal picture, not a cause."
+      ),
+      pcos(
+        "pcos-bioavailable-androgen",
+        [{ canonical: "SHBG", pattern: "low" }, { canonical: "Free Testosterone", pattern: "high" }, { canonical: "Total Testosterone", pattern: "high" }],
+        "the androgen and binding-protein markers",
+        "because a low SHBG leaves more free androgen available, so it is read with the testosterone results",
+        "A low SHBG with raised free and total testosterone describes more bioavailable androgen, not a cause."
+      ),
+      pcos(
+        "pcos-adrenal-consideration",
+        [{ canonical: "Total Testosterone", pattern: "high" }, { canonical: "LH", pattern: "normal" }, { canonical: "FSH", pattern: "normal" }],
+        "the androgen and pituitary-hormone markers",
+        "because raised testosterone with normal pituitary hormones prompts a doctor to weigh an adrenal source alongside an ovarian one",
+        "Raised testosterone with normal LH and FSH suggests an adrenal source should be considered alongside an ovarian one \u2014 it is not itself a PCOS finding."
+      ),
+      pcos(
+        "pcos-ovarian-reserve",
+        [{ canonical: "AMH", pattern: "high" }, { canonical: "LH", pattern: "high" }],
+        "the ovarian-reserve and reproductive-hormone markers",
+        "because a higher AMH with a higher LH is noted together as an ovarian-reserve context",
+        "A higher AMH with a higher LH is an ovarian-reserve context note only."
+      )
+    ];
+  })(),
+  // ===== NIGHT23 Task 24 — thyroid antibody combination rules =====
+  ...(() => {
+    const ATA = { body: "ATA", detail: "American Thyroid Association, guidelines for hypothyroidism in adults", year: "2014" };
+    const mk = (id, params, read, cannot, pattern, next) => ({
+      id,
+      params,
+      question: () => "My thyroid results were flagged together \u2014 what does this combination describe, and what would you check next?",
+      groupLabel: "the thyroid markers",
+      readTogether: read,
+      source: ATA,
+      ...pattern ? { patternName: pattern, patternSource: ATA } : {},
+      ...next ? { nextTests: next, nextTestsSource: ATA } : {},
+      cannotConclude: cannot,
+      ...pattern ? { cannotConcludeSource: ATA } : {}
+    });
+    return [
+      mk(
+        "tsh-ft4-tpo-subclinical-autoimmune",
+        [{ canonical: "TSH", pattern: "high" }, { canonical: "Free T4 (FT4)", pattern: "normal" }, { canonical: "Anti-TPO Antibody", pattern: "high" }],
+        "because a raised TSH with a normal free T4 and positive antibodies are read together",
+        "This describes a subclinical picture with antibodies present; whether and when it progresses is a clinical judgement over time, not something a single set can tell you.",
+        "a subclinical hypothyroid pattern with an autoimmune component",
+        "a repeat TSH and free T4 over time"
+      ),
+      mk(
+        "tsh-ft4-no-tpo-subclinical",
+        [{ canonical: "TSH", pattern: "high" }, { canonical: "Free T4 (FT4)", pattern: "normal" }, { canonical: "Anti-TPO Antibody", pattern: "normal" }],
+        "because a raised TSH with a normal free T4 and negative antibodies describe a different trajectory from the autoimmune form",
+        "A subclinical picture without antibodies tends to follow a different course; only repeat testing over time clarifies it.",
+        "a subclinical hypothyroid pattern without an autoimmune component",
+        "a repeat TSH over a few months"
+      ),
+      mk(
+        "tsh-normal-tpo-euthyroid-autoimmune",
+        [{ canonical: "TSH", pattern: "normal" }, { canonical: "Free T4 (FT4)", pattern: "normal" }, { canonical: "Anti-TPO Antibody", pattern: "high" }],
+        "because normal thyroid function with positive antibodies is read as antibodies present while function is currently normal",
+        "Antibodies present with normal function describe current thyroid activity, not a future course \u2014 monitoring over time is how a doctor follows it.",
+        "euthyroid autoimmune thyroiditis",
+        "periodic TSH monitoring"
+      ),
+      mk(
+        "tsh-ft4-tpo-overt-autoimmune",
+        [{ canonical: "TSH", pattern: "high" }, { canonical: "Free T4 (FT4)", pattern: "low" }, { canonical: "Anti-TPO Antibody", pattern: "high" }],
+        "because a raised TSH with a low free T4 and positive antibodies are read together",
+        "This describes an overt picture with antibodies present; the management is a clinical decision for your doctor, not something these numbers settle alone.",
+        "an overt hypothyroid pattern with an autoimmune component",
+        "a clinical review with your doctor"
+      ),
+      mk(
+        "tsh-hscrp-inflammation",
+        [{ canonical: "TSH", pattern: "high" }, { canonical: "hs-CRP", pattern: "high" }],
+        "because a raised TSH alongside a raised inflammation marker is noted together",
+        "Inflammation can occur alongside a subclinical thyroid picture, but which came first, or whether they are related at all, cannot be told from these values alone."
+      )
+    ];
+  })(),
+  // ===== NIGHT23 Task 25 — metabolic syndrome cluster rules (context notes) =====
+  ...(() => {
+    const IDF = { body: "IDF", detail: "International Diabetes Federation, consensus definition of the metabolic syndrome", year: "2006" };
+    const LAI = { body: "Lipid Association of India", detail: "Lipid Association of India, Consensus Statement IV", year: "2024" };
+    const mk = (id, params, group, read, cannot, src, pattern) => ({
+      id,
+      params,
+      question: () => "Several metabolic results were flagged together \u2014 what does this combination describe for me?",
+      groupLabel: group,
+      readTogether: read,
+      source: src,
+      ...pattern ? { patternName: pattern, patternSource: src } : {},
+      cannotConclude: cannot,
+      ...pattern ? { cannotConcludeSource: src } : {}
+    });
+    return [
+      mk(
+        "metsyn-tg-hdl-glucose-homa",
+        [{ canonical: "Triglycerides", pattern: "high" }, { canonical: "HDL Cholesterol", pattern: "low" }, { canonical: "Fasting Glucose", pattern: "high" }, { canonical: "HOMA-IR", pattern: "high" }],
+        "the metabolic markers",
+        "because a doctor reads triglycerides, HDL, glucose and insulin resistance together as a cluster",
+        "This cluster of markers describes a metabolic picture; the metabolic syndrome is defined by clinical criteria (IDF), so these values are a context note, not a diagnosis.",
+        IDF,
+        "a metabolic syndrome marker cluster"
+      ),
+      mk(
+        "metsyn-tg-hdl-hscrp",
+        [{ canonical: "Triglycerides", pattern: "high" }, { canonical: "HDL Cholesterol", pattern: "low" }, { canonical: "hs-CRP", pattern: "high" }],
+        "the lipid and inflammation markers",
+        "because an atherogenic lipid balance and a raised inflammation marker are read together",
+        "A high-triglyceride, low-HDL balance with raised inflammation describes a combination, not a cause or a risk figure.",
+        IDF
+      ),
+      mk(
+        "metsyn-ldl-nonhdl-hdl-glucose",
+        [{ canonical: "LDL Cholesterol", pattern: "high" }, { canonical: "Non-HDL Cholesterol", pattern: "high" }, { canonical: "HDL Cholesterol", pattern: "low" }, { canonical: "Fasting Glucose", pattern: "high" }],
+        "the cholesterol and glucose markers",
+        "because these cardiovascular markers are read together, as the Lipid Association of India describes for the Indian population",
+        "This combination describes the shape of several cardiovascular markers, not overall risk, which a doctor weighs with blood pressure, age and history.",
+        LAI,
+        "a combined cardiovascular-risk marker pattern"
+      ),
+      mk(
+        "metsyn-hba1c-insulin-homa-glucose",
+        [{ canonical: "HbA1c", pattern: "high" }, { canonical: "Fasting Insulin", pattern: "high" }, { canonical: "HOMA-IR", pattern: "high" }, { canonical: "Fasting Glucose", pattern: "high" }],
+        "the glycaemic and insulin markers",
+        "because average sugar, fasting glucose and insulin resistance are read together",
+        "This describes an insulin-resistance-plus-glycaemic picture; what it means for you is a clinical judgement with repeat testing.",
+        IDF,
+        "an insulin resistance and glycaemic pattern"
+      ),
+      mk(
+        "metsyn-urate-tg-glucose-triad",
+        [{ canonical: "Uric Acid", pattern: "high" }, { canonical: "Triglycerides", pattern: "high" }, { canonical: "Fasting Glucose", pattern: "high" }],
+        "the urate, lipid and glucose markers",
+        "because raised urate, triglycerides and glucose are a combination a doctor commonly sees together, including in Indian males",
+        "This metabolic triad describes three markers moving together, not a cause or a diagnosis.",
+        IDF
+      )
+    ];
+  })(),
+  // ===== NIGHT23 Task 26 — liver / kidney / cardiac cross-system rules =====
+  ...(() => {
+    const SP = { body: "StatPearls", detail: "StatPearls, metabolic dysfunction-associated steatotic liver disease (MASLD)", year: "2023" };
+    const KD = { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" };
+    const AASLD4 = { body: "AASLD", detail: "American Association for the Study of Liver Diseases, evaluation of abnormal liver chemistries", year: "2017" };
+    const NCEP4 = { body: "NCEP ATP III", detail: "National Cholesterol Education Program, Adult Treatment Panel III", year: "2002" };
+    const mk = (id, params, group, read, cannot, src, pattern, next) => ({
+      id,
+      params,
+      question: () => "Results across a few systems were flagged together \u2014 what does that combination describe?",
+      groupLabel: group,
+      readTogether: read,
+      source: src,
+      ...pattern ? { patternName: pattern, patternSource: src } : {},
+      ...next ? { nextTests: next, nextTestsSource: src } : {},
+      cannotConclude: cannot,
+      ...pattern ? { cannotConcludeSource: src } : {}
+    });
+    return [
+      mk(
+        "xsys-alt-ggt-tg-glucose-masld",
+        [{ canonical: "ALT (SGPT)", pattern: "high" }, { canonical: "GGT", pattern: "high" }, { canonical: "Triglycerides", pattern: "high" }, { canonical: "Fasting Glucose", pattern: "high" }],
+        "the liver and metabolic markers",
+        "because raised liver enzymes alongside a metabolic picture are read together",
+        "This describes a metabolic-plus-liver-enzyme picture; confirming fatty liver needs imaging and a doctor's assessment, not these values alone.",
+        SP,
+        "a metabolic fatty-liver (MASLD) context",
+        "a liver ultrasound and a full metabolic review"
+      ),
+      mk(
+        "xsys-albumin-bili-deritis-liver",
+        [{ canonical: "Albumin", pattern: "low" }, { canonical: "Total Bilirubin", pattern: "high" }, { canonical: "AST/ALT Ratio", pattern: "high" }],
+        "the liver-function markers",
+        "because a low albumin, a raised bilirubin and a higher AST/ALT ratio are read together as more than an isolated enzyme change",
+        "These three together point a doctor to look more closely at liver function, but the cause and severity need imaging, history and further tests.",
+        AASLD4,
+        "a liver-dysfunction pattern",
+        "a full liver panel and imaging"
+      ),
+      mk(
+        "xsys-creat-egfr-urate-kidney",
+        [{ canonical: "Creatinine", pattern: "high" }, { canonical: "eGFR", pattern: "low" }, { canonical: "Uric Acid", pattern: "high" }],
+        "the kidney markers",
+        "because creatinine, eGFR and urate are read together for kidney function and gout risk",
+        "This describes kidney-function markers with a raised urate; what it means needs repeat testing and clinical context.",
+        KD,
+        "a kidney-function and gout-risk cluster",
+        "a repeat eGFR and a urate review"
+      ),
+      mk(
+        "xsys-hscrp-ldl-hdl-inflammatory",
+        [{ canonical: "hs-CRP", pattern: "high" }, { canonical: "LDL Cholesterol", pattern: "high" }, { canonical: "HDL Cholesterol", pattern: "low" }],
+        "the inflammation and cholesterol markers",
+        "because a raised inflammation marker with an atherogenic lipid balance is read together",
+        "This describes an inflammatory-plus-atherogenic combination, not overall cardiovascular risk, which a doctor weighs with other factors.",
+        NCEP4
+      ),
+      mk(
+        "xsys-egfr-bun-creat-ratio",
+        [{ canonical: "eGFR", pattern: "low" }, { canonical: "BUN/Creatinine Ratio", pattern: "high" }],
+        "the kidney markers",
+        "because a low eGFR with a high BUN-to-creatinine ratio is noted together for a doctor's review",
+        "Reduced filtering affects how metabolites are cleared, but a single set cannot tell you why \u2014 this is a note for discussion with your doctor, not a conclusion.",
+        KD
+      )
+    ];
+  })(),
+  // ===== NIGHT23 Task 27 — oncology supportive rules (REVIEWER-GATED: reviewPending) =====
+  // Wired but NOT surfaced in the summary until a clinician signs off. Non-specific
+  // markers only; no condition is named; T2 reviewed line by line.
+  {
+    id: "onco-anc-esr-context",
+    params: [{ canonical: "Absolute Neutrophil Count", pattern: "low" }, { canonical: "ESR", pattern: "high" }],
+    question: () => "Two of my results were flagged together \u2014 what should I do with them?",
+    groupLabel: "the neutrophil count and the inflammation marker",
+    readTogether: "because a low neutrophil count alongside a raised inflammation marker is worth bringing to your treating team's attention together",
+    source: { body: "BSH", detail: "British Society for Haematology, laboratory haematology guidance", year: "2021" },
+    cannotConclude: "A low neutrophil count with a raised inflammation marker is a context note only; please bring both values to your treating team's attention at your next appointment, who will interpret them with your clinical picture.",
+    reviewPending: true
+  },
+  {
+    id: "onco-ldh-hb-esr-context",
+    params: [{ canonical: "LDH", pattern: "high" }, { canonical: "Hemoglobin", pattern: "low" }, { canonical: "ESR", pattern: "high" }],
+    question: () => "A few of my results were flagged together \u2014 what does that mean for me?",
+    groupLabel: "the LDH, haemoglobin and inflammation markers",
+    readTogether: "because these markers are sometimes looked at together, though many ordinary things move them",
+    source: { body: "BSH", detail: "British Society for Haematology, laboratory haematology guidance", year: "2021" },
+    cannotConclude: "This combination of markers can arise in many conditions; your treating team will interpret them together with your clinical picture, and a single set cannot tell you the cause.",
+    reviewPending: true
+  },
+  // NIGHT5 Group D (Tasks 12-15) — rules 61-80.
+  {
+    id: "tsh-tg-hdl",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: ([tsh, tg, hdl]) => `My TSH is high at ${fmt2(tsh)}, my triglycerides are high at ${fmt2(tg)} and my HDL is low at ${fmt2(hdl)} \u2014 could my thyroid be shaping this lipid picture, and would sorting the thyroid help?`,
+    groupLabel: "the thyroid and lipid markers",
+    readTogether: "because a doctor reviews the thyroid result alongside the lipids",
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association, association of subclinical hypothyroidism with atherogenic dyslipidaemia and lipid response to thyroid optimisation",
+      year: "2014"
+    },
+    nextTests: "a repeat thyroid panel together with a fasting lipid profile",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association, guidance on repeat thyroid and lipid testing",
+      year: "2014"
+    }
+  },
+  {
+    id: "tsh-egfr",
+    params: [
+      { canonical: "TSH", pattern: "high" },
+      { canonical: "eGFR", pattern: "low" }
+    ],
+    question: ([tsh, egfr]) => `My TSH is high at ${fmt2(tsh)} and my eGFR is low at ${fmt2(egfr)} \u2014 should my kidney result change how you read the thyroid number?`,
+    groupLabel: "the thyroid and kidney-function markers",
+    readTogether: "because a doctor reads the thyroid result in the context of kidney function",
+    source: {
+      body: "National Kidney Foundation",
+      detail: "National Kidney Foundation, association of reduced kidney function with higher TSH and the need for kidney context when interpreting thyroid results",
+      year: "2012"
+    }
+  },
+  {
+    id: "hba1c-tg-hdl",
+    params: [
+      { canonical: "HbA1c", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: ([hba1c, tg, hdl]) => `My HbA1c is high at ${fmt2(hba1c)}, my triglycerides are high at ${fmt2(tg)} and my HDL is low at ${fmt2(hdl)} \u2014 do these tend to travel together, and what would you look at next?`,
+    groupLabel: "the blood-sugar and lipid markers",
+    readTogether: "because a doctor reviews the sugar and lipid results side by side",
+    source: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care \u2014 high triglycerides with low HDL as the commonest lipid abnormality in type 2 diabetes",
+      year: "2023"
+    },
+    patternName: "diabetic dyslipidaemia",
+    patternSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care \u2014 diabetic dyslipidaemia (high triglycerides, low HDL)",
+      year: "2023"
+    },
+    cannotConclude: "These three values describe the shape of the sugar and lipid results together, not a diagnosis or your overall risk, which a doctor weighs with your history and further tests.",
+    cannotConcludeSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care \u2014 limits of lipid and glucose values",
+      year: "2023"
+    }
+  },
+  {
+    id: "hscrp-hba1c-tg",
+    params: [
+      { canonical: "hs-CRP", pattern: "high" },
+      { canonical: "HbA1c", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" }
+    ],
+    question: ([crp, hba1c, tg]) => `My hs-CRP is high at ${fmt2(crp)}, my HbA1c is high at ${fmt2(hba1c)} and my triglycerides are high at ${fmt2(tg)} \u2014 read together, what should we make of this?`,
+    groupLabel: "the inflammatory, blood-sugar and lipid markers",
+    readTogether: "because a doctor reads the inflammatory, sugar and lipid results as one picture",
+    source: {
+      body: "American Heart Association",
+      detail: "American Heart Association, scientific statement on the overlapping metabolic and inflammatory burden reflected by hs-CRP, glucose and triglycerides",
+      year: "2003"
+    }
+  },
+  {
+    id: "vitd-tsh",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "TSH", pattern: "high" }
+    ],
+    question: ([vitd, tsh]) => `My vitamin D is low at ${fmt2(vitd)} and my TSH is high at ${fmt2(tsh)} \u2014 is it worth looking at both together?`,
+    groupLabel: "the vitamin D and thyroid markers",
+    readTogether: "because a doctor may review the vitamin D and thyroid results together",
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guidance noting that vitamin D deficiency and subclinical hypothyroidism frequently co-occur (context only, no causal direction)",
+      year: "2011"
+    }
+  },
+  {
+    id: "vitd-ca-alp",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "Calcium", pattern: "low" },
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" }
+    ],
+    question: ([vitd, ca, alp]) => `My vitamin D is low at ${fmt2(vitd)}, my calcium is low at ${fmt2(ca)} and my ALP is high at ${fmt2(alp)} \u2014 what does this combination point you towards checking?`,
+    groupLabel: "the vitamin D, calcium and ALP markers",
+    readTogether: "because a doctor reads the vitamin D, calcium and ALP results as a group",
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guideline on evaluation of vitamin D deficiency with calcium and alkaline phosphatase",
+      year: "2011"
+    },
+    patternName: "disordered bone metabolism",
+    patternSource: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guideline on vitamin D and bone metabolism",
+      year: "2011"
+    },
+    cannotConclude: "This trio describes the shape of the bone-related results together, not its cause, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guideline \u2014 limits of vitamin D, calcium and ALP values",
+      year: "2011"
+    }
+  },
+  {
+    id: "b12-folate-mcv",
+    params: [
+      { canonical: "Vitamin B12", pattern: "low" },
+      { canonical: "Folate", pattern: "low" },
+      { canonical: "MCV", pattern: "high" }
+    ],
+    question: ([b12, folate, mcv]) => `My vitamin B12 is low at ${fmt2(b12)}, my folate is low at ${fmt2(folate)} and my MCV is high at ${fmt2(mcv)} \u2014 should both deficiencies be addressed together?`,
+    groupLabel: "the vitamin B12, folate and red-cell size markers",
+    readTogether: "because a doctor reviews the B12, folate and red-cell size results together",
+    source: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guidelines for the diagnosis and treatment of cobalamin and folate disorders",
+      year: "2014"
+    },
+    patternName: "combined megaloblastic anaemia",
+    patternSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guidelines on cobalamin and folate disorders",
+      year: "2014"
+    },
+    cannotConclude: "These values describe the shape of the result; both deficiencies need addressing together, because treating one may mask the other, and the cause depends on further tests your doctor may order.",
+    cannotConcludeSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guidelines on cobalamin and folate disorders",
+      year: "2014"
+    }
+  },
+  {
+    id: "ferritin-tg-ldl",
+    params: [
+      { canonical: "Ferritin", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "LDL Cholesterol", pattern: "high" }
+    ],
+    question: ([fer, tg, ldl]) => `My ferritin is high at ${fmt2(fer)}, my triglycerides are high at ${fmt2(tg)} and my LDL is high at ${fmt2(ldl)} \u2014 could these be linked, and what would you check?`,
+    groupLabel: "the ferritin and lipid markers",
+    readTogether: "because a doctor may review the ferritin result alongside the lipids",
+    source: {
+      body: "American Heart Association",
+      detail: "American Heart Association, population data associating elevated ferritin with dyslipidaemia, possibly reflecting metabolic inflammation",
+      year: "2003"
+    }
+  },
+  {
+    id: "vitd-ca-alp-normal",
+    params: [
+      { canonical: "Vitamin D (25-OH)", pattern: "low" },
+      { canonical: "Calcium", pattern: "low" },
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "normal" }
+    ],
+    question: ([vitd, ca, alp]) => `My vitamin D is low at ${fmt2(vitd)} and my calcium is low at ${fmt2(ca)}, but my ALP is normal at ${fmt2(alp)} \u2014 does the normal ALP change how you read the other two?`,
+    groupLabel: "the vitamin D, calcium and ALP markers",
+    readTogether: "because a doctor reads the vitamin D, calcium and ALP results as a group",
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guideline on evaluation of vitamin D deficiency with calcium and alkaline phosphatase \u2014 an ALP not yet raised may indicate an earlier stage or a different cause",
+      year: "2011"
+    }
+  },
+  {
+    id: "iron-ferritin-tsat-hb-normal",
+    params: [
+      { canonical: "Serum Iron", pattern: "low" },
+      { canonical: "Ferritin", pattern: "low" },
+      { canonical: "Transferrin Saturation", pattern: "low" },
+      { canonical: "Hemoglobin", pattern: "normal" }
+    ],
+    question: ([iron, fer, tsat, hb]) => `My serum iron is low at ${fmt2(iron)}, my ferritin is low at ${fmt2(fer)} and my transferrin saturation is low at ${fmt2(tsat)}, but my haemoglobin is normal at ${fmt2(hb)} \u2014 could my iron stores be running down before my blood count shows it?`,
+    groupLabel: "the iron-study markers and the blood count",
+    readTogether: "because a doctor reads the iron studies alongside the blood count",
+    source: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guideline for the laboratory diagnosis of functional iron deficiency \u2014 stores fall before the blood count is affected",
+      year: "2013"
+    },
+    patternName: "iron depletion before anaemia",
+    patternSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013"
+    },
+    cannotConclude: "Low iron stores with a normal blood count describe the shape of the result \u2014 the stores are depleted before the count changes \u2014 not the cause, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guideline for the laboratory diagnosis of functional iron deficiency",
+      year: "2013"
+    }
+  },
+  {
+    id: "ggt-tg-glucose-alt-normal",
+    params: [
+      { canonical: "GGT", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "ALT (SGPT)", pattern: "normal" }
+    ],
+    question: ([ggt, tg, glu, alt]) => `My GGT is high at ${fmt2(ggt)}, my triglycerides are high at ${fmt2(tg)} and my fasting glucose is high at ${fmt2(glu)}, while my ALT is normal at ${fmt2(alt)} \u2014 does this combination warrant a closer look at my liver?`,
+    groupLabel: "the GGT, lipid, blood-sugar and ALT markers",
+    readTogether: "because a doctor reads the GGT alongside the metabolic results and the other liver enzyme",
+    source: {
+      body: "AASLD",
+      detail: "AASLD practice guidance on metabolic dysfunction-associated steatotic liver disease \u2014 GGT can rise early, before ALT",
+      year: "2023"
+    },
+    patternName: "early metabolic fatty liver (MASLD)",
+    patternSource: {
+      body: "AASLD",
+      detail: "AASLD practice guidance on metabolic dysfunction-associated steatotic liver disease",
+      year: "2023"
+    },
+    cannotConclude: "These values describe the shape of the result \u2014 GGT rising before ALT \u2014 not a diagnosis, which a doctor confirms with imaging, history and further tests.",
+    cannotConcludeSource: {
+      body: "AASLD",
+      detail: "AASLD practice guidance on metabolic dysfunction-associated steatotic liver disease",
+      year: "2023"
+    }
+  },
+  {
+    id: "alp-ggt-alt-ast-cholestatic",
+    params: [
+      { canonical: "Alkaline Phosphatase (ALP)", pattern: "high" },
+      { canonical: "GGT", pattern: "high" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" }
+    ],
+    question: ([alp, ggt, alt, ast]) => `My ALP is high at ${fmt2(alp)} and my GGT is high at ${fmt2(ggt)}, while my ALT is normal at ${fmt2(alt)} and my AST normal at ${fmt2(ast)} \u2014 could this point more to the bile ducts than the liver cells?`,
+    groupLabel: "the ALP, GGT and liver-cell enzyme markers",
+    readTogether: "because a doctor reads ALP and GGT alongside the liver-cell enzymes",
+    source: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries \u2014 a raised ALP with GGT and normal ALT/AST suggests a bile-duct rather than liver-cell origin",
+      year: "2017"
+    },
+    patternName: "cholestatic pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017"
+    },
+    cannotConclude: "This combination describes the shape of the liver results \u2014 pointing towards the bile ducts rather than the liver cells \u2014 not the cause, which a doctor confirms with imaging and further tests.",
+    cannotConcludeSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017"
+    }
+  },
+  {
+    id: "albumin-protein-enzymes-normal",
+    params: [
+      { canonical: "Albumin", pattern: "low" },
+      { canonical: "Total Protein", pattern: "low" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" }
+    ],
+    question: ([alb, tp, alt, ast]) => `My albumin is low at ${fmt2(alb)} and my total protein is low at ${fmt2(tp)}, but my ALT is normal at ${fmt2(alt)} and my AST normal at ${fmt2(ast)} \u2014 with the enzymes normal, where would you look for the cause?`,
+    groupLabel: "the protein and liver-enzyme markers",
+    readTogether: "because a doctor reads the protein results alongside the liver enzymes",
+    source: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries \u2014 normal enzymes suggest intact liver cells, so low proteins may reflect nutrition or absorption rather than liver disease",
+      year: "2017"
+    }
+  },
+  {
+    id: "alt-ast-deritis-low",
+    params: [
+      { canonical: "ALT (SGPT)", pattern: "high" },
+      { canonical: "AST (SGOT)", pattern: "high" },
+      { canonical: "AST/ALT Ratio", pattern: "low" }
+    ],
+    question: ([alt, ast, ratio]) => `My ALT is high at ${fmt2(alt)}, my AST is high at ${fmt2(ast)} and my AST/ALT ratio is low at ${fmt2(ratio)} \u2014 what does this combination suggest we look into?`,
+    groupLabel: "the liver-cell enzymes and their ratio",
+    readTogether: "because a doctor reads the two liver-cell enzymes together with their ratio",
+    source: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries \u2014 a ratio under 1 is typical of viral or non-alcoholic causes",
+      year: "2017"
+    },
+    patternName: "acute hepatocellular pattern",
+    patternSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017"
+    },
+    cannotConclude: "This combination describes the shape of the liver-cell results \u2014 a ratio under 1 is typical of viral or non-alcoholic causes \u2014 not a diagnosis, which a doctor confirms with history and further tests.",
+    cannotConcludeSource: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries",
+      year: "2017"
+    }
+  },
+  {
+    id: "bilirubin-low-enzymes-normal",
+    params: [
+      { canonical: "Total Bilirubin", pattern: "low" },
+      { canonical: "ALT (SGPT)", pattern: "normal" },
+      { canonical: "AST (SGOT)", pattern: "normal" }
+    ],
+    question: ([bili, alt, ast]) => `My total bilirubin is low at ${fmt2(bili)}, with my ALT normal at ${fmt2(alt)} and my AST normal at ${fmt2(ast)} \u2014 is a slightly low bilirubin anything to worry about?`,
+    groupLabel: "the bilirubin and liver-enzyme markers",
+    readTogether: "because a doctor reads the bilirubin alongside the liver enzymes",
+    source: {
+      body: "AASLD",
+      detail: "AASLD guidance on the evaluation of abnormal liver chemistries \u2014 a mildly low bilirubin is common and usually benign, worth noting only alongside other abnormal markers",
+      year: "2017"
+    }
+  },
+  {
+    id: "insulin-homair-s-glucose",
+    params: [
+      { canonical: "Fasting Insulin", pattern: "high" },
+      { canonical: "HOMA-IR", pattern: "high" },
+      { canonical: "Insulin Sensitivity (%S)", pattern: "low" },
+      { canonical: "Fasting Glucose", pattern: "high" }
+    ],
+    question: ([ins, homa, s, glu]) => `My fasting insulin is high at ${fmt2(ins)}, my HOMA-IR is high at ${fmt2(homa)}, my insulin sensitivity is low at ${fmt2(s)} and my fasting glucose is high at ${fmt2(glu)} \u2014 do these four together tell you more than any one alone?`,
+    groupLabel: "the insulin, HOMA-IR, insulin-sensitivity and glucose markers",
+    readTogether: "because a doctor reads these four results together rather than one at a time",
+    source: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care \u2014 assessment of insulin resistance using fasting insulin, HOMA-IR, insulin sensitivity and glucose",
+      year: "2023"
+    },
+    patternName: "insulin resistance",
+    patternSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care \u2014 insulin resistance",
+      year: "2023"
+    },
+    cannotConclude: "These four values describe the shape of the result \u2014 clearer together than any one alone \u2014 not a diagnosis, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care \u2014 limits of insulin and glucose values",
+      year: "2023"
+    }
+  },
+  {
+    id: "urate-tg-glucose-hdl",
+    params: [
+      { canonical: "Uric Acid", pattern: "high" },
+      { canonical: "Triglycerides", pattern: "high" },
+      { canonical: "Fasting Glucose", pattern: "high" },
+      { canonical: "HDL Cholesterol", pattern: "low" }
+    ],
+    question: ([ua, tg, glu, hdl]) => `My uric acid is high at ${fmt2(ua)}, my triglycerides are high at ${fmt2(tg)} and my fasting glucose is high at ${fmt2(glu)}, while my HDL is low at ${fmt2(hdl)} \u2014 do these tend to cluster, and what would you watch?`,
+    groupLabel: "the uric acid, lipid and blood-sugar markers",
+    readTogether: "because a doctor reads the uric acid alongside the lipid and sugar results",
+    source: {
+      body: "EULAR",
+      detail: "EULAR recommendations for the management of gout \u2014 clustering of raised uric acid with high triglycerides, high glucose and low HDL, each component compounding cardiovascular risk",
+      year: "2016"
+    },
+    patternName: "metabolic-gout cluster",
+    patternSource: {
+      body: "EULAR",
+      detail: "EULAR recommendations for the management of gout",
+      year: "2016"
+    },
+    cannotConclude: "These values describe the shape of the result \u2014 a cluster where each component compounds cardiovascular risk \u2014 not a diagnosis, which a doctor confirms with your history and further tests.",
+    cannotConcludeSource: {
+      body: "EULAR",
+      detail: "EULAR recommendations for the management of gout \u2014 limits of the values",
+      year: "2016"
+    }
+  },
+  {
+    id: "anc-esr-hscrp",
+    params: [
+      { canonical: "Absolute Neutrophil Count", pattern: "low" },
+      { canonical: "ESR", pattern: "high" },
+      { canonical: "hs-CRP", pattern: "high" }
+    ],
+    question: ([anc, esr, crp]) => `My absolute neutrophil count is low at ${fmt2(anc)}, while my ESR is high at ${fmt2(esr)} and my hs-CRP is high at ${fmt2(crp)} \u2014 should we discuss this combination with the treating team?`,
+    groupLabel: "the neutrophil count and inflammatory markers",
+    readTogether: "because a doctor reads the neutrophil count alongside the inflammatory markers",
+    source: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology, guidance on the investigation of neutropenia read together with inflammatory markers",
+      year: "2021"
+    }
+  },
+  {
+    id: "ldh-albumin-esr",
+    params: [
+      { canonical: "LDH", pattern: "high" },
+      { canonical: "Albumin", pattern: "low" },
+      { canonical: "ESR", pattern: "high" }
+    ],
+    question: ([ldh, alb, esr]) => `My LDH is high at ${fmt2(ldh)}, my albumin is low at ${fmt2(alb)} and my ESR is high at ${fmt2(esr)} \u2014 taken together, is this worth a closer look?`,
+    groupLabel: "the LDH, albumin and ESR markers",
+    readTogether: "because a doctor reads these three results together rather than one at a time",
+    source: {
+      body: "NACB",
+      detail: "National Academy of Clinical Biochemistry, laboratory medicine practice guidelines \u2014 LDH, albumin and ESR are individually non-specific but together may reflect a significant systemic process",
+      year: "2011"
+    }
+  },
+  {
+    id: "calcium-pth-inverse",
+    params: [
+      { canonical: "Calcium", pattern: "high" },
+      { canonical: "Parathyroid Hormone (PTH)", pattern: "low" }
+    ],
+    question: ([ca, pth]) => `My calcium is high at ${fmt2(ca)} while my PTH is low at ${fmt2(pth)} \u2014 I understand these usually move together, so what should we make of them moving apart?`,
+    groupLabel: "the calcium and parathyroid-hormone markers",
+    readTogether: "because a doctor reads calcium and PTH alongside each other, watching how they move relative to one another",
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, clinical practice guidance on interpreting calcium alongside parathyroid hormone \u2014 normally they move together, so a rising calcium with a falling PTH needs clinical context",
+      year: "2011"
+    }
+  },
+  // NIGHT6 Task 8 — rules 81–100 (80 → 100), lib/questions/combinations-night6.ts.
+  ...NIGHT6_COMBINATION_RULES
 ];
 
 // lib/questions/actionable.ts
-var fmt2 = (v, u) => `${v} ${u}`.trim();
 var ageClause = (c) => c.hasAge ? "at my age, " : "";
 var RULES = [
   {
     canonical: "LDL Cholesterol",
     direction: "high",
-    build: (c) => `My LDL cholesterol is ${fmt2(c.value, c.unit)}, above range \u2014 ${ageClause(c)}does this add to my heart risk, and would you recommend changes to diet or exercise, or is treatment worth discussing? [ACC/AHA]`
+    build: (c, level) => `My LDL \u2014 the "bad" cholesterol \u2014 came back ${level} \u2014 ${ageClause(c)}what does that usually mean for my heart health, and what would you suggest I look into? [ACC/AHA]`
   },
   {
     canonical: "HDL Cholesterol",
     direction: "low",
-    build: (c) => `My HDL \u2014 the "good" cholesterol \u2014 is ${fmt2(c.value, c.unit)}, below the healthy level${c.sexNoun ? ` (which differs for men and women [NCEP ATP III])` : ""}. What can I do to raise it: diet, exercise, or would you consider treatment?`
+    build: (c, level) => `My HDL \u2014 the "good" cholesterol \u2014 came back ${level}${c.sexNoun ? ` (the healthy level differs for men and women [NCEP ATP III])` : ""}. What does that usually mean, and is there anything I could do about it?`
   },
   {
     canonical: "Triglycerides",
     direction: "high",
-    build: (c) => `My triglycerides are ${fmt2(c.value, c.unit)}, above range \u2014 what would help bring them down: diet, exercise, or is it worth treating?`
+    build: (_c, level) => `My triglycerides \u2014 a blood fat \u2014 came back ${level}. What does that usually mean, and what would you suggest I look into?`
   },
   {
     canonical: "Total Cholesterol",
     direction: "high",
-    build: (c) => `My total cholesterol is ${fmt2(c.value, c.unit)}, above range \u2014 ${ageClause(c)}would you recommend diet and exercise changes first, or is this something to treat?`
+    build: (c, level) => `My total cholesterol came back ${level} \u2014 ${ageClause(c)}what does that usually mean, and would you suggest lifestyle changes first?`
   },
   {
     canonical: "Calcium",
     direction: "low",
-    build: (c) => `My calcium is ${fmt2(c.value, c.unit)}, below range \u2014 would you recommend supplements or more sunlight, or should we look for a cause first?`
+    build: (_c, level) => `My calcium came back ${level}. What does that usually mean, and would you want to look for a cause?`
   },
   {
     canonical: "Vitamin D (25-OH)",
     direction: "low",
-    build: (c) => `My vitamin D is ${fmt2(c.value, c.unit)}, low \u2014 would supplements or more sun help, and when would you recheck it?`
+    build: (_c, level) => `My vitamin D came back ${level}. What does that usually mean, and how is it usually addressed?`
   },
   {
     // WHO sets sex-specific low-haemoglobin thresholds, so naming the sex is
     // genuinely clinically relevant here — but the question still asks WHAT TO DO,
-    // never "how do you read mine", and never names a condition (S5).
+    // never names a condition (S5), and carries no number.
     canonical: "Hemoglobin",
     direction: "low",
-    build: (c) => c.sexNoun ? `My hemoglobin is ${fmt2(c.value, c.unit)}, below the healthy range for a ${c.sexNoun} [WHO] \u2014 could this be iron- or diet-related, and what would you recommend to find the cause?` : `My hemoglobin is ${fmt2(c.value, c.unit)}, below range \u2014 could this be iron- or diet-related, and what would you recommend to find the cause? [WHO]`
+    build: (c, level) => c.sexNoun ? `My haemoglobin came back ${level} for a ${c.sexNoun} [WHO] \u2014 could this be iron- or diet-related, and what would you want to check?` : `My haemoglobin came back ${level} [WHO] \u2014 could this be iron- or diet-related, and what would you want to check?`
   },
   {
     canonical: "Ferritin",
     direction: "low",
-    build: (c) => `My ferritin is ${fmt2(c.value, c.unit)}, low \u2014 is my iron low, and would you recommend diet changes, supplements, or further tests?`
+    build: (_c, level) => `My iron store result came back ${level}. What does that usually mean, and should I be doing anything about it?`
   },
   {
     canonical: "TSH",
     direction: "high",
-    build: (c) => `My TSH is ${fmt2(c.value, c.unit)}, above range \u2014 does this need treatment or just monitoring, and would you retest to confirm?`
+    build: (_c, level) => `My thyroid result (TSH) came back ${level}. Does that usually need treatment or just monitoring, and would you retest to confirm?`
   },
   {
     canonical: "Vitamin B12",
     direction: "low",
-    build: (c) => `My vitamin B12 is ${fmt2(c.value, c.unit)}, low \u2014 would diet changes or supplements help, and would you check the cause?`
+    build: (_c, level) => `My vitamin B12 came back ${level}. What does that usually mean, and would you want to check the cause?`
   },
   {
     canonical: "Fasting Glucose",
     direction: "high",
-    build: (c) => `My fasting glucose is ${fmt2(c.value, c.unit)}, above range \u2014 ${ageClause(c)}would you recommend lifestyle changes or further testing to check for diabetes?`
+    build: (c, level) => `My fasting sugar came back ${level} \u2014 ${ageClause(c)}what does that usually mean, and would you want further testing?`
   }
 ];
 function directionOf(flag) {
@@ -2927,27 +5423,2297 @@ function directionOf(flag) {
   if (flag === "high" || flag === "critical_high" || flag === "borderline_high") return "high";
   return null;
 }
+function levelPhrase(flag) {
+  const dir = directionOf(flag);
+  if (!dir) return "outside range";
+  const side = dir === "low" ? "below range" : "above range";
+  if (flag.startsWith("borderline")) return `a little ${side}`;
+  if (flag.startsWith("critical")) return `well ${side}`;
+  return side;
+}
 function buildActionableQuestion(param, ctx) {
   const dir = directionOf(param.flag);
   if (!dir) return null;
   const rule = RULES.find((r) => r.canonical === param.canonical && r.direction === dir);
   if (!rule) return null;
-  return rule.build({ value: param.value, unit: param.unit, sexNoun: ctx.sexNoun, hasAge: ctx.hasAge });
+  return rule.build(ctx, levelPhrase(param.flag));
 }
 function buildHba1cQuestion(param) {
   if (param.canonical !== "HbA1c") return null;
   if (!directionOf(param.flag)) return null;
-  return `My HbA1c is ${fmt2(param.value, param.unit)} \u2014 if I have not been diagnosed with diabetes, is this high enough to warrant a confirmatory test; and if I have, is it on target for someone like me? What would you recommend? [ADA; RSSDI]`;
+  return `My long-term sugar result (HbA1c) came back ${levelPhrase(
+    param.flag
+  )} \u2014 if I have not been diagnosed with diabetes, is this high enough to warrant a confirmatory test; and if I have, is it on target for someone like me? What would you recommend? [ADA; RSSDI]`;
 }
 
-// lib/questions/generate.ts
-var DEFAULT_MAX = 6;
-function sexNoun(sex) {
-  const s = sex.trim().toLowerCase();
-  if (s === "male") return "man";
-  if (s === "female") return "woman";
-  return s;
+// lib/publish.ts
+var IS_PRODUCTION_BUILD = process.env.NEXT_PUBLIC_PUBLISH_ENV === "production";
+
+// content/patterns/night6.ts
+var REVIEWED = "2026-09-18";
+var ENDO_CA = { body: "Endocrine Society", detail: "Endocrine Society, guidance on the evaluation of hypercalcaemia and parathyroid disorders", year: "2022" };
+var NICE_PTH = { body: "NICE", detail: "NICE guideline NG132, Hyperparathyroidism (primary): diagnosis, assessment and initial management", year: "2019" };
+var NICE_NA2 = { body: "NICE", detail: "NICE Clinical Knowledge Summaries, Hyponatraemia", year: "2023" };
+var KDIGO3 = { body: "KDIGO", detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease", year: "2024" };
+var ENDO_VITD2 = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on vitamin D", year: "2011" };
+var ENDO_PRL2 = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on the diagnosis and treatment of hyperprolactinemia", year: "2011" };
+var ENDO_PCOS2 = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on the diagnosis and treatment of polycystic ovary syndrome", year: "2013" };
+var ENDO_CORT2 = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on the evaluation of high cortisol", year: "2008" };
+var ADA2 = { body: "ADA", detail: "American Diabetes Association, Standards of Care in Diabetes", year: "2024" };
+var BSH_ANAEMIA2 = { body: "British Society for Haematology", detail: "British Society for Haematology, guidance on the laboratory investigation of anaemia", year: "2021" };
+var BSH_EOS2 = { body: "British Society for Haematology", detail: "British Society for Haematology, Guideline for the investigation and management of eosinophilia", year: "2017" };
+var BSH_B122 = { body: "British Society for Haematology", detail: "British Society for Haematology, diagnosis and treatment of cobalamin and folate disorders", year: "2014" };
+var STATPEARLS_LDH2 = { body: "StatPearls", detail: "StatPearls (NCBI Bookshelf), Lactate Dehydrogenase", year: "2023" };
+var CLSI_HIL = { body: "CLSI", detail: "CLSI C56-A, Hemolysis, Icterus, and Lipemia/Turbidity Indices as Indicators of Interference", year: "2012" };
+var STATPEARLS_ALB2 = { body: "StatPearls", detail: "StatPearls (NCBI Bookshelf), Hypoalbuminemia", year: "2023" };
+var WHO_CRP = { body: "WHO", detail: "WHO, C-reactive protein concentrations as a marker of inflammation or infection", year: "2014" };
+var AASLD2 = { body: "AASLD", detail: "American Association for the Study of Liver Diseases, evaluation of abnormal liver tests", year: "2023" };
+var NCEP2 = { body: "NCEP ATP III", detail: "National Cholesterol Education Program, Adult Treatment Panel III", year: "2002" };
+var EAS_TG2 = { body: "European Atherosclerosis Society", detail: "European Atherosclerosis Society consensus statement on triglyceride-rich lipoproteins", year: "2021" };
+var ATA_HYPO2 = { body: "ATA", detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism", year: "2014" };
+var ENDO_T2 = { body: "Endocrine Society", detail: "Endocrine Society, Clinical Practice Guideline on testosterone in men with low testosterone", year: "2018" };
+var ACR_ANA2 = { body: "American College of Rheumatology", detail: "American College of Rheumatology, position statement on methodology of testing for antinuclear antibodies", year: "2015" };
+var WHO_NUTRITION = { body: "WHO", detail: "WHO, guidance on vitamin and mineral nutrition", year: "2013" };
+var ICMR_NIN = { body: "ICMR-NIN", detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Dietary Guidelines for Indians", year: "2024" };
+var WORRIED = "Should I be worried about these results?";
+var NIGHT6_PATTERNS = [
+  // 1 — High Calcium + Low PTH
+  {
+    slug: "high-calcium-low-pth",
+    patternName: "a calcium-PTH inverse pattern",
+    params: [
+      { label: "Calcium", direction: "high", paramSlug: "calcium" },
+      { label: "PTH", direction: "low", paramSlug: "parathyroid-hormone-pth" }
+    ],
+    primaryKeyword: "high calcium low PTH",
+    whyTogether: "a doctor reads calcium alongside parathyroid hormone because PTH is the body's main calcium thermostat, so when calcium is up the expected response is for PTH to fall, and the two are read as a pair",
+    source: ENDO_CA,
+    nextTests: "a repeat calcium (often adjusted for albumin or measured as ionised calcium), vitamin D, phosphate and kidney function, and a review of supplements",
+    nextTestsSource: NICE_PTH,
+    cannotDetermine: "This combination describes how calcium and PTH are moving relative to each other, not why. It cannot on its own tell you the source of the extra calcium, which depends on repeat testing, supplements, vitamin D and your history.",
+    relatedPanelSlug: "minerals",
+    relatedConditionSlug: "hypercalcaemia",
+    comfortNote: "Seeing calcium flagged high can feel unsettling. A low PTH alongside it is the body's normal response to calcium that is up, and the reason is frequently something everyday, such as supplements.",
+    commonCauses: [
+      { cause: "Taking calcium or vitamin D supplements, sometimes in more than one product", source: ENDO_CA },
+      { cause: "Dehydration or a tight tourniquet at the blood draw, which can concentrate calcium in the sample", source: NICE_PTH },
+      { cause: "A calcium result that has not been adjusted for albumin", source: NICE_PTH }
+    ],
+    faqs: [
+      { q: WORRIED, a: "A high calcium with a low PTH is a commonly seen pairing, and it usually has ordinary causes such as supplements or dehydration [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Why is my PTH low when my calcium is high?", a: "PTH normally falls when calcium rises, so a low PTH alongside a high calcium is the expected hormone response rather than a separate problem [Endocrine Society]. Your doctor reads the two together." },
+      { q: "Could my supplements be involved?", a: "They can be. Calcium and vitamin D supplements, especially when taken in more than one product, are a common reason for a raised calcium [Endocrine Society]. Mention every supplement to your doctor." },
+      { q: "What happens next?", a: "Your doctor may repeat calcium and check vitamin D, phosphate and kidney function, and review your supplements, to understand what is behind the pattern [NICE]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 2 — Low Sodium + (Low Osmolality) — urine sodium is the next test
+  {
+    slug: "low-sodium-low-osmolality",
+    patternName: "a low-sodium context pattern",
+    params: [
+      { label: "Sodium", direction: "low", paramSlug: "sodium" },
+      { label: "Serum Osmolality", direction: "low", paramSlug: "serum-osmolality" }
+    ],
+    primaryKeyword: "low sodium low osmolality",
+    whyTogether: "a doctor reads sodium alongside serum osmolality because osmolality shows whether the blood is genuinely dilute, and a urine sodium result is then used to see how the kidneys are handling salt",
+    source: NICE_NA2,
+    nextTests: "urine sodium and urine osmolality, a review of fluid intake and medicines, and sometimes thyroid and cortisol tests",
+    nextTestsSource: NICE_NA2,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why sodium is low \u2014 fluid intake, medicines, hormones and kidney handling each play a part, which is why urine sodium is usually checked next.",
+    relatedPanelSlug: "electrolytes",
+    relatedConditionSlug: "hyponatraemia",
+    comfortNote: "Seeing sodium flagged low can feel worrying. Mildly low sodium is a commonly seen result, and it often has everyday reasons such as drinking a lot of water.",
+    commonCauses: [
+      { cause: "Drinking large amounts of water or other fluids in a short time", source: NICE_NA2 },
+      { cause: "Some commonly used medicines, such as certain water tablets and antidepressants", source: NICE_NA2 },
+      { cause: "Recent vomiting, diarrhoea or heavy sweating", source: NICE_NA2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "Mildly low sodium is commonly seen and usually has ordinary causes such as high fluid intake or a medicine [NICE]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause and how quickly to recheck." },
+      { q: "Why does my doctor want a urine sodium test?", a: "Urine sodium shows how the kidneys are handling salt, which helps your doctor tell apart the everyday reasons for a low blood sodium [NICE]." },
+      { q: "Could my medicines be involved?", a: "They can be. Some commonly used medicines can lower sodium [NICE]. Bring a list of everything you take, and do not stop anything without speaking to your doctor." },
+      { q: "What happens next?", a: "Your doctor may check urine sodium and urine osmolality and review fluids and medicines, to understand what is behind the pattern [NICE]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 3 — High Potassium + Low eGFR
+  {
+    slug: "high-potassium-low-egfr",
+    patternName: "a kidney-electrolyte pattern",
+    params: [
+      { label: "Potassium", direction: "high", paramSlug: "potassium" },
+      { label: "eGFR", direction: "low", paramSlug: "egfr" }
+    ],
+    primaryKeyword: "high potassium low eGFR",
+    whyTogether: "a doctor reads potassium alongside eGFR because the kidneys clear most of the body's potassium, so a lower filtration estimate and a higher potassium are looked at together",
+    source: KDIGO3,
+    nextTests: "a repeat potassium (drawn without a tight tourniquet and processed promptly), bicarbonate, repeat kidney function and a review of medicines and diet",
+    nextTestsSource: KDIGO3,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you whether the potassium is truly raised in your body or raised in the sample, or how long the eGFR has been lower \u2014 repeat tests answer both.",
+    relatedPanelSlug: "kidney",
+    relatedConditionSlug: "hyperkalaemia",
+    comfortNote: "Seeing potassium and kidney numbers flagged together can feel worrying. A raised potassium is often a sample-handling effect, and a single eGFR is always confirmed with a repeat before anything is concluded.",
+    commonCauses: [
+      { cause: "Red cells breaking open in the sample during the draw or a delay in processing, which releases potassium", source: CLSI_HIL },
+      { cause: "Dehydration on the day of the test, which can lower eGFR temporarily", source: KDIGO3 },
+      { cause: "Some commonly used blood-pressure medicines or potassium-based salt substitutes", source: KDIGO3 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "This pairing is commonly seen, and a raised potassium is often a sample-handling effect [KDIGO]. It is a starting point, not a diagnosis \u2014 your doctor confirms both values with a repeat test." },
+      { q: "Could the potassium result be a lab effect?", a: "It can be. Potassium can leak out of red cells if the sample is shaken, drawn with a tight tourniquet or processed late, which raises the reading [CLSI]." },
+      { q: "Does one low eGFR mean my kidneys are damaged?", a: "No. A single eGFR can dip with dehydration, a high-protein meal or exercise. Kidney function is judged on repeat results over time, not one number [KDIGO]." },
+      { q: "What happens next?", a: "Your doctor may repeat potassium and kidney function, check bicarbonate and review medicines and diet, to understand what is behind the pattern [KDIGO]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 4 — High ALP + Low Vitamin D + Low Calcium + High PTH
+  {
+    slug: "high-alp-low-vitamin-d-low-calcium-high-pth",
+    patternName: "a bone mineral pattern",
+    params: [
+      { label: "ALP", direction: "high", paramSlug: "alkaline-phosphatase-alp" },
+      { label: "Vitamin D", direction: "low", paramSlug: "vitamin-d-25-oh" },
+      { label: "Calcium", direction: "low", paramSlug: "calcium" },
+      { label: "PTH", direction: "high", paramSlug: "parathyroid-hormone-pth" }
+    ],
+    primaryKeyword: "high ALP low vitamin D high PTH",
+    whyTogether: "a doctor reads these four together because vitamin D helps absorb calcium, PTH rises when calcium runs low, and bone-building activity lifts ALP, so together they describe how the body is balancing bone minerals",
+    source: ENDO_VITD2,
+    nextTests: "repeat calcium and vitamin D, phosphate, kidney function and, where helpful, a bone-specific ALP",
+    nextTestsSource: ENDO_VITD2,
+    cannotDetermine: "This combination describes how bone minerals are being balanced, not why. It cannot on its own tell you the cause or the state of your bones, which depends on repeat tests, diet, sunlight, absorption and your history.",
+    relatedPanelSlug: "vitamins",
+    relatedConditionSlug: "vitamin-d-deficiency",
+    comfortNote: "Seeing four values flagged together can feel a lot to take in. They are linked by one chain \u2014 vitamin D, calcium, PTH and bone activity \u2014 and the most common starting point is simply low vitamin D, which is very common in India.",
+    commonCauses: [
+      { cause: "Limited sunlight exposure from indoor routines or covering up", source: ENDO_VITD2 },
+      { cause: "Lower vitamin D and calcium in an everyday diet", source: ICMR_NIN },
+      { cause: "Higher needs during pregnancy, breastfeeding or growth", source: WHO_NUTRITION }
+    ],
+    foodHubSlug: "calcium-rich-foods",
+    faqs: [
+      { q: WORRIED, a: "This is a commonly seen chain of results and it usually starts with ordinary low vitamin D [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Why are four results flagged at once?", a: "They are linked. Low vitamin D lowers calcium absorption, PTH rises to protect calcium, and bone activity lifts ALP \u2014 so one change can flag all four [Endocrine Society]." },
+      { q: "Should I take vitamin D or calcium on my own?", a: "It is best not to before the cause and the right approach are known. Your doctor confirms what is going on first and advises on any steps that suit you." },
+      { q: "What happens next?", a: "Your doctor may repeat calcium and vitamin D and check phosphate and kidney function, to understand what is behind the pattern [Endocrine Society]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 5 — High Prolactin (+ cycle context) — LH low
+  {
+    slug: "high-prolactin-low-lh",
+    patternName: "a prolactin-cycle context pattern",
+    params: [
+      { label: "Prolactin", direction: "high", paramSlug: "prolactin" },
+      { label: "LH", direction: "low", paramSlug: "lh" }
+    ],
+    primaryKeyword: "high prolactin low LH",
+    whyTogether: "a doctor reads prolactin alongside LH because raised prolactin can quieten the signals that drive the menstrual cycle, which is why these results are often reviewed together with any change in periods",
+    source: ENDO_PRL2,
+    nextTests: "a repeat prolactin taken calmly in the morning, a pregnancy test where relevant, thyroid tests and a review of medicines",
+    nextTestsSource: ENDO_PRL2,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why prolactin is raised or explain a change in your cycle \u2014 stress, sleep, medicines, pregnancy and thyroid function all play a part.",
+    relatedPanelSlug: "hormones",
+    relatedConditionSlug: "hyperprolactinaemia",
+    comfortNote: "Seeing hormone values flagged, especially alongside changes in your periods, can feel worrying. Prolactin is sensitive to everyday things like stress and a poor night's sleep, and a repeat test is common.",
+    commonCauses: [
+      { cause: "Stress, a difficult blood draw or exercise shortly before the test", source: ENDO_PRL2 },
+      { cause: "Pregnancy or breastfeeding", source: ENDO_PRL2 },
+      { cause: "Some commonly used medicines, such as certain anti-sickness and mental-health medicines", source: ENDO_PRL2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "A mildly raised prolactin is commonly seen and often has ordinary causes such as stress or a medicine [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor usually repeats it first." },
+      { q: "Could this explain my irregular periods?", a: "It can be part of the picture, because prolactin can quieten the cycle signals [Endocrine Society]. Your doctor looks at your cycle history, pregnancy status and other hormones before linking the two." },
+      { q: "Why might my doctor repeat the test?", a: "Prolactin rises with stress, sleep and even the blood draw itself, so a calm morning repeat is the usual next step [Endocrine Society]." },
+      { q: "What happens next?", a: "Your doctor may repeat prolactin, check thyroid function and pregnancy status where relevant, and review medicines, to understand what is behind the pattern [Endocrine Society]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 6 — Low SHBG + High Fasting Insulin
+  {
+    slug: "low-shbg-high-fasting-insulin",
+    patternName: "an insulin-SHBG link pattern",
+    params: [
+      { label: "SHBG", direction: "low", paramSlug: "shbg" },
+      { label: "Fasting Insulin", direction: "high", paramSlug: "fasting-insulin" }
+    ],
+    primaryKeyword: "low SHBG high fasting insulin",
+    whyTogether: "a doctor reads SHBG alongside fasting insulin because higher insulin levels lower SHBG production in the liver, which in turn leaves more hormone free in the blood, so the two are read as a pair",
+    source: ENDO_PCOS2,
+    nextTests: "fasting glucose, HbA1c and a lipid profile, and for women a review of cycle history and androgen levels",
+    nextTestsSource: ADA2,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you how your body handles glucose over time or explain any hormone symptoms, which needs glucose tests and your history.",
+    relatedPanelSlug: "hormones",
+    relatedConditionSlug: "pcos",
+    comfortNote: "Seeing these two values flagged together can feel confusing. They are connected by one everyday mechanism, and this pairing often responds to changes in activity and diet.",
+    commonCauses: [
+      { cause: "Lower physical activity in day-to-day routines", source: ADA2 },
+      { cause: "Carrying extra weight, especially around the middle", source: ENDO_PCOS2 },
+      { cause: "Everyday diet patterns high in refined carbohydrates", source: ICMR_NIN }
+    ],
+    foodHubSlug: "fibre-rich-foods",
+    lifestyleNote: "Regular physical activity improves how the body responds to insulin, which is linked to SHBG levels [Endocrine Society]. Your doctor can suggest an activity level that suits you.",
+    lifestyleSource: ENDO_PCOS2,
+    faqs: [
+      { q: WORRIED, a: "This is a commonly seen pairing and it usually relates to everyday factors such as activity and weight [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor works out what it means for you." },
+      { q: "Why would insulin affect SHBG?", a: "Higher insulin signals the liver to make less SHBG, the protein that carries sex hormones, so the two often move in opposite directions [Endocrine Society]." },
+      { q: "Could my lifestyle be involved?", a: "It can be. Lower activity, extra weight and refined-carbohydrate-heavy eating are common reasons for this pairing [ADA]. Your doctor can advise on changes that fit you." },
+      { q: "What happens next?", a: "Your doctor may check fasting glucose, HbA1c and lipids, and review cycle history where relevant, to understand what is behind the pattern [ADA]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 7 — High Cortisol + High Fasting Glucose (blood pressure = context)
+  {
+    slug: "high-cortisol-high-fasting-glucose",
+    patternName: "a stress-metabolic pattern",
+    params: [
+      { label: "Cortisol", direction: "high", paramSlug: "cortisol" },
+      { label: "Fasting Glucose", direction: "high", paramSlug: "fasting-glucose" }
+    ],
+    primaryKeyword: "high cortisol high fasting glucose",
+    whyTogether: "a doctor reads cortisol alongside fasting glucose because cortisol raises blood sugar as part of the stress response, and both are usually read together with blood pressure readings",
+    source: ENDO_CORT2,
+    nextTests: "a repeat cortisol at a set time of day (or a specialised cortisol test), HbA1c, and a blood-pressure check",
+    nextTestsSource: ENDO_CORT2,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. A single cortisol result depends heavily on the time of day, stress and sleep, so it cannot on its own tell you why either value is raised.",
+    relatedPanelSlug: "hormones",
+    comfortNote: "Seeing a stress hormone and blood sugar flagged together can feel unsettling. Cortisol swings a great deal through the day and with stress or poor sleep, so a single high reading is very common.",
+    commonCauses: [
+      { cause: "Physical or emotional stress, including the stress of the blood draw", source: ENDO_CORT2 },
+      { cause: "A test taken at a different time of day than intended, or after a poor night's sleep", source: ENDO_CORT2 },
+      { cause: "Some commonly used medicines, including steroid creams, inhalers or tablets", source: ENDO_CORT2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "This pairing is commonly seen, and a single high cortisol usually reflects ordinary stress, sleep or timing [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor decides whether to retest." },
+      { q: "Can stress really raise my blood sugar?", a: "Yes. Cortisol is a stress hormone that raises blood sugar, so the two often rise together on the same day [Endocrine Society]." },
+      { q: "Does my blood pressure matter here?", a: "Your doctor usually looks at blood pressure alongside these two results, because cortisol affects both. Bring any home blood-pressure readings with you." },
+      { q: "What happens next?", a: "Your doctor may repeat cortisol at a set time or use a specialised cortisol test, and check HbA1c and blood pressure, to understand what is behind the pattern [Endocrine Society]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 8 — Low RBC + Normal MCV + Low Reticulocyte
+  {
+    slug: "low-rbc-normal-mcv-low-reticulocyte",
+    patternName: "a low red-cell production pattern",
+    params: [
+      { label: "RBC", direction: "low", paramSlug: "rbc" },
+      { label: "MCV", direction: "normal", paramSlug: "mcv" },
+      { label: "Reticulocyte Count", direction: "low", paramSlug: "reticulocyte-count" }
+    ],
+    primaryKeyword: "low RBC normal MCV low reticulocyte count",
+    whyTogether: "a doctor reads these together because the reticulocyte count shows how many new red cells the bone marrow is releasing, and a normal MCV means the cells are a usual size, which narrows where to look",
+    source: BSH_ANAEMIA2,
+    nextTests: "iron studies, B12 and folate, kidney and thyroid function, and a blood film",
+    nextTestsSource: BSH_ANAEMIA2,
+    cannotDetermine: "This combination describes red-cell production, not its cause. It cannot on its own tell you why fewer new red cells are being released \u2014 that needs the follow-up tests and your history, and only occasionally a specialist bone marrow assessment.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia-of-chronic-disease",
+    comfortNote: "Seeing red-cell values flagged can feel worrying. A slower release of new red cells is commonly temporary, for example after a recent illness, and your doctor has clear tests to look at next.",
+    commonCauses: [
+      { cause: "A recent viral illness, which can briefly slow red-cell production", source: BSH_ANAEMIA2 },
+      { cause: "An early shortfall of iron, B12 or folate, before cell size has changed", source: BSH_ANAEMIA2 },
+      { cause: "Long-running inflammation from an everyday condition such as arthritis", source: BSH_ANAEMIA2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "This is a commonly seen combination and it often has ordinary, temporary causes such as a recent illness [British Society for Haematology]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "What does the reticulocyte count tell my doctor?", a: "It shows how many new red cells are being released into the blood, which tells your doctor whether production is keeping pace [British Society for Haematology]." },
+      { q: "Will I need a bone marrow test?", a: "Usually not. Blood tests such as iron studies, B12, folate and kidney and thyroid function come first, and most causes are found that way [British Society for Haematology]." },
+      { q: "What happens next?", a: "Your doctor may check iron studies, B12, folate, kidney and thyroid function and a blood film, to understand what is behind the pattern [British Society for Haematology]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 9 — High Eosinophils (+ IgE as next test)
+  {
+    slug: "high-eosinophils-high-absolute-eosinophil-count",
+    patternName: "an allergy-or-parasite context pattern",
+    params: [
+      { label: "Eosinophils", direction: "high", paramSlug: "eosinophils" },
+      { label: "Absolute Eosinophil Count", direction: "high", paramSlug: "absolute-eosinophil-count" }
+    ],
+    primaryKeyword: "high eosinophil count",
+    whyTogether: "a doctor reads the eosinophil percentage alongside the absolute eosinophil count because the absolute count confirms a true rise, and a total IgE test is then often used to see whether an allergic process is involved",
+    source: BSH_EOS2,
+    nextTests: "total IgE, a stool test for parasites where relevant, and a review of allergies, asthma, skin conditions and travel",
+    nextTestsSource: BSH_EOS2,
+    cannotDetermine: "This combination describes a rise in eosinophils, not its cause. It cannot on its own tell you whether an allergy or a parasite is responsible \u2014 your history, IgE and a stool test tell those apart.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "eosinophilia",
+    comfortNote: "Seeing eosinophils flagged can feel puzzling. A raised eosinophil count is commonly seen, and most often it reflects everyday allergies or, in many regions, a treatable parasite.",
+    commonCauses: [
+      { cause: "Allergies such as hay fever, asthma or eczema", source: BSH_EOS2 },
+      { cause: "Intestinal worms, which are common in many regions including India", source: BSH_EOS2 },
+      { cause: "A reaction to a recently started medicine", source: BSH_EOS2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "A raised eosinophil count is commonly seen and usually has ordinary causes such as allergies or a parasite [British Society for Haematology]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Why might my doctor check IgE?", a: "IgE is the antibody linked to allergic reactions, so a raised IgE alongside high eosinophils helps your doctor weigh up an allergic cause [British Society for Haematology]." },
+      { q: "Could this be worms?", a: "It can be, especially after travel or in regions where intestinal worms are common. A stool test and your history help your doctor decide [British Society for Haematology]." },
+      { q: "What happens next?", a: "Your doctor may check total IgE and a stool test and review allergies, skin, breathing and medicines, to understand what is behind the pattern [British Society for Haematology]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 10 — High Homocysteine + Low B12 + Low Folate
+  {
+    slug: "high-homocysteine-low-b12-low-folate",
+    patternName: "a B-vitamin and homocysteine pattern",
+    params: [
+      { label: "Homocysteine", direction: "high", paramSlug: "homocysteine" },
+      { label: "Vitamin B12", direction: "low", paramSlug: "vitamin-b12" },
+      { label: "Folate", direction: "low", paramSlug: "folate" }
+    ],
+    primaryKeyword: "high homocysteine low B12 low folate",
+    whyTogether: "a doctor reads homocysteine alongside B12 and folate because the body needs both vitamins to clear homocysteine, and in population studies raised homocysteine is associated with higher cardiovascular risk",
+    source: BSH_B122,
+    nextTests: "repeat B12 and folate, a full blood count with MCV, and sometimes methylmalonic acid, with a review of diet and absorption",
+    nextTestsSource: BSH_B122,
+    cannotDetermine: "This combination describes a vitamin-linked rise in homocysteine, not a personal risk figure. Population associations cannot tell you what will happen to you, and the combination cannot on its own tell you why B12 and folate are low.",
+    relatedPanelSlug: "vitamins",
+    relatedConditionSlug: "vitamin-b12-deficiency",
+    comfortNote: "Seeing three linked values flagged can feel worrying, especially when you read about heart risk. The link runs through two vitamins, and low B12 and folate are commonly seen, frequently with dietary reasons.",
+    commonCauses: [
+      { cause: "A vegetarian or vegan diet with little B12 from dairy, eggs or fortified foods", source: BSH_B122 },
+      { cause: "Lower intake of green leafy vegetables and pulses, the main folate sources", source: ICMR_NIN },
+      { cause: "Regular alcohol intake, which lowers folate", source: BSH_B122 }
+    ],
+    foodHubSlug: "folate-rich-foods",
+    faqs: [
+      { q: WORRIED, a: "This is a commonly seen combination and it usually starts with ordinary low B12 or folate intake [British Society for Haematology]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Does high homocysteine mean I will have heart trouble?", a: "No. The link comes from population studies and describes groups, not individuals. Your doctor weighs homocysteine with your other heart-health factors [British Society for Haematology]." },
+      { q: "Could my diet be involved?", a: "It can be. Low B12 is common on vegetarian diets and folate comes mainly from leafy greens and pulses [British Society for Haematology]. The food guide shows good sources." },
+      { q: "What happens next?", a: "Your doctor may repeat B12 and folate and check a blood count, to understand what is behind the pattern and whether absorption needs a look [British Society for Haematology]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 11 — High LDH + High Uric Acid + High Phosphate
+  {
+    slug: "high-ldh-high-uric-acid-high-phosphorus",
+    patternName: "a cell turnover pattern",
+    params: [
+      { label: "LDH", direction: "high", paramSlug: "ldh" },
+      { label: "Uric Acid", direction: "high", paramSlug: "uric-acid" },
+      { label: "Phosphorus", direction: "high", paramSlug: "phosphorus" }
+    ],
+    primaryKeyword: "high LDH high uric acid high phosphorus",
+    whyTogether: "a doctor reads these three together because all three are released when cells break down, so a rise in all of them at once points the doctor to look at cell turnover and at how the sample was handled",
+    source: STATPEARLS_LDH2,
+    nextTests: "a repeat sample handled promptly, potassium, calcium and kidney function, and a full blood count",
+    nextTestsSource: STATPEARLS_LDH2,
+    cannotDetermine: "This combination describes cell turnover, not its cause. It cannot on its own tell you whether the rise happened in your body or in the tube, or why \u2014 a promptly handled repeat and the clinical picture answer that.",
+    relatedPanelSlug: "kidney",
+    comfortNote: "Seeing three values flagged together can feel alarming. This trio very often comes from the blood sample itself \u2014 red cells breaking in the tube \u2014 or from hard exercise, so a repeat is a common first step.",
+    commonCauses: [
+      { cause: "Red cells breaking open in the tube during the draw, transport or a delay in processing", source: CLSI_HIL },
+      { cause: "Strenuous exercise or heavy muscle work in the days before the test", source: STATPEARLS_LDH2 },
+      { cause: "Dehydration or a diet high in red meat, seafood or alcohol, which raises uric acid", source: STATPEARLS_LDH2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "This trio is commonly seen when a sample has been handled slowly or after hard exercise, and those are ordinary causes [CLSI]. It is a starting point, not a diagnosis \u2014 a repeat usually comes first." },
+      { q: "Could this be a problem with the sample?", a: "It can be. When red cells break in the tube they release LDH and phosphate, which can raise the readings without any change in your body [CLSI]." },
+      { q: "Can exercise affect these results?", a: "Yes. Hard exercise releases LDH from muscle and can nudge uric acid up, especially if you were short of fluids [StatPearls]." },
+      { q: "What happens next?", a: "Your doctor may repeat the tests with prompt handling and check potassium, calcium, kidney function and a blood count, to understand what is behind the pattern [StatPearls]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 12 — Low Albumin + High CRP + Low Total Protein
+  {
+    slug: "low-albumin-high-crp-low-total-protein",
+    patternName: "an inflammation-protein pattern",
+    params: [
+      { label: "Albumin", direction: "low", paramSlug: "albumin" },
+      { label: "CRP", direction: "high", paramSlug: "crp" },
+      { label: "Total Protein", direction: "low", paramSlug: "total-protein" }
+    ],
+    primaryKeyword: "low albumin high CRP low total protein",
+    whyTogether: "a doctor reads albumin alongside CRP and total protein because inflammation signals the liver to make less albumin, so a low albumin with a raised CRP is read differently from a low albumin on its own",
+    source: STATPEARLS_ALB2,
+    nextTests: "a repeat once any illness has settled, liver and kidney function, urine protein, and a review of recent illness, appetite and weight",
+    nextTestsSource: STATPEARLS_ALB2,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you whether food intake is involved, because inflammation lowers albumin by itself \u2014 the clinical picture and a repeat after recovery answer that.",
+    relatedPanelSlug: "liver",
+    comfortNote: "Seeing protein values low and an inflammation marker high can feel worrying. This pairing very commonly follows a recent illness or infection, and it often settles as you recover.",
+    commonCauses: [
+      { cause: "A recent illness, infection or surgery, during which the liver makes less albumin", source: STATPEARLS_ALB2 },
+      { cause: "Eating less than usual for a while because of illness or low appetite", source: STATPEARLS_ALB2 },
+      { cause: "A sample taken lying down or after a large amount of intravenous fluid", source: STATPEARLS_ALB2 }
+    ],
+    foodHubSlug: "protein-rich-foods",
+    faqs: [
+      { q: WORRIED, a: "This pairing is commonly seen during or after an ordinary illness, and it often settles with recovery [StatPearls]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Does low albumin mean I am not eating enough protein?", a: "Not necessarily. Inflammation lowers albumin on its own, so with a raised CRP your doctor reads it as an inflammation effect first [StatPearls]." },
+      { q: "Why is CRP read alongside albumin?", a: "CRP rises as albumin falls during inflammation, so seeing both helps your doctor understand why albumin is low [WHO]." },
+      { q: "What happens next?", a: "Your doctor may repeat the tests after recovery and check liver, kidney and urine protein, to understand what is behind the pattern [StatPearls]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 13 — High GGT + Normal ALT/AST
+  {
+    slug: "high-ggt-normal-alt-ast",
+    patternName: "an isolated GGT pattern",
+    params: [
+      { label: "GGT", direction: "high", paramSlug: "ggt" },
+      { label: "ALT", direction: "normal", paramSlug: "alt-sgpt" },
+      { label: "AST", direction: "normal", paramSlug: "ast-sgot" }
+    ],
+    primaryKeyword: "high GGT normal ALT and AST",
+    whyTogether: "a doctor reads GGT alongside ALT and AST because ALT and AST reflect liver-cell stress, while GGT also responds to alcohol, medicines and bile-flow irritation, so a GGT rise on its own is read differently",
+    source: AASLD2,
+    nextTests: "a repeat GGT after a period without alcohol, ALP and bilirubin, and a review of medicines, weight and alcohol intake",
+    nextTestsSource: AASLD2,
+    cannotDetermine: "This combination describes an isolated GGT rise, not its cause. It cannot on its own tell you why GGT is raised \u2014 alcohol, medicines, weight and bile flow can each lift it without liver-cell damage.",
+    relatedPanelSlug: "liver",
+    comfortNote: "Seeing a liver enzyme flagged can feel worrying. When GGT is up but ALT and AST are normal, the reason is very often everyday, such as alcohol or a medicine.",
+    commonCauses: [
+      { cause: "Regular alcohol intake, even at moderate levels", source: AASLD2 },
+      { cause: "Some commonly used medicines, including certain anti-seizure medicines", source: AASLD2 },
+      { cause: "Carrying extra weight, which can lift GGT", source: AASLD2 }
+    ],
+    lifestyleNote: "Cutting down on alcohol often lowers GGT within weeks, which is why doctors sometimes repeat it after a break [AASLD].",
+    lifestyleSource: AASLD2,
+    faqs: [
+      { q: WORRIED, a: "An isolated GGT rise is commonly seen and usually has ordinary causes such as alcohol, weight or a medicine [AASLD]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Why are my ALT and AST normal if GGT is high?", a: "GGT responds to things like alcohol and medicines that do not necessarily stress liver cells, so it can rise alone [AASLD]." },
+      { q: "Could alcohol be the reason?", a: "It can be, even at moderate intake. GGT often falls within weeks of cutting down, which is why a repeat is useful [AASLD]." },
+      { q: "What happens next?", a: "Your doctor may repeat GGT and check ALP and bilirubin, and review medicines, weight and alcohol, to understand what is behind the pattern [AASLD]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 14 — High Triglycerides + Normal LDL + Low HDL
+  {
+    slug: "high-triglycerides-normal-ldl-low-hdl",
+    patternName: "an isolated triglyceride pattern",
+    params: [
+      { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+      { label: "LDL Cholesterol", direction: "normal", paramSlug: "ldl-cholesterol" },
+      { label: "HDL Cholesterol", direction: "low", paramSlug: "hdl-cholesterol" }
+    ],
+    primaryKeyword: "high triglycerides normal LDL low HDL",
+    whyTogether: "a doctor reads triglycerides with LDL and HDL because a normal LDL does not tell the whole story \u2014 high triglycerides with low HDL describe a different lipid picture that is read through the triglyceride-to-HDL balance",
+    source: EAS_TG2,
+    nextTests: "a repeat fasting lipid profile, non-HDL cholesterol or ApoB, fasting glucose or HbA1c, and a review of alcohol and diet",
+    nextTestsSource: NCEP2,
+    cannotDetermine: "This combination describes the shape of the lipid result, not a personal risk figure. It cannot on its own tell you your heart risk, which your doctor estimates from all your risk factors together.",
+    relatedPanelSlug: "lipid",
+    relatedConditionSlug: "dyslipidaemia",
+    comfortNote: "Seeing lipid values flagged can feel worrying even when your LDL is normal. High triglycerides with low HDL is a commonly seen picture, and it often responds well to everyday changes.",
+    commonCauses: [
+      { cause: "A diet high in refined carbohydrates, sweets or sugary drinks", source: EAS_TG2 },
+      { cause: "Regular alcohol intake", source: EAS_TG2 },
+      { cause: "Lower physical activity and extra weight around the middle", source: NCEP2 }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    lifestyleNote: "Regular aerobic activity and cutting back on refined carbohydrates and alcohol lower triglycerides and can raise HDL [European Atherosclerosis Society].",
+    lifestyleSource: EAS_TG2,
+    faqs: [
+      { q: WORRIED, a: "This is a commonly seen lipid picture and it usually relates to ordinary factors such as diet, alcohol and activity [European Atherosclerosis Society]. It is a starting point, not a diagnosis \u2014 your doctor reads your overall risk." },
+      { q: "Why does my doctor care if my LDL is normal?", a: "LDL is only part of the picture. Triglycerides and HDL describe other cholesterol-carrying particles that your doctor also takes into account [European Atherosclerosis Society]." },
+      { q: "Could my diet be involved?", a: "It can be. Refined carbohydrates, sugary drinks and alcohol are among the most common reasons for high triglycerides [European Atherosclerosis Society]. Your doctor can advise on changes that fit you." },
+      { q: "What happens next?", a: "Your doctor may repeat a fasting lipid profile and check glucose or HbA1c, to understand what is behind the pattern [NCEP ATP III]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 15 — High TSH + High Prolactin
+  {
+    slug: "high-tsh-high-prolactin",
+    patternName: "a thyroid-prolactin link pattern",
+    params: [
+      { label: "TSH", direction: "high", paramSlug: "tsh" },
+      { label: "Prolactin", direction: "high", paramSlug: "prolactin" }
+    ],
+    primaryKeyword: "high TSH high prolactin",
+    whyTogether: "a doctor reads TSH alongside prolactin because the brain signal that stimulates the thyroid can also stimulate prolactin, so an underactive thyroid picture is checked before prolactin is looked at on its own",
+    source: ATA_HYPO2,
+    nextTests: "Free T4 and a repeat TSH, a repeat prolactin taken calmly in the morning, and a review of medicines",
+    nextTestsSource: ENDO_PRL2,
+    cannotDetermine: "This combination describes a link between two hormones, not its cause. It cannot on its own tell you whether the prolactin rise comes from the thyroid, stress or a medicine \u2014 Free T4 and repeat tests help answer that.",
+    relatedPanelSlug: "thyroid",
+    relatedConditionSlug: "hypothyroidism",
+    comfortNote: "Seeing two hormones flagged together can feel confusing. These two are linked by one brain signal, and prolactin often settles once the thyroid picture is sorted out.",
+    commonCauses: [
+      { cause: "A thyroid that is working a little slowly, which can raise both values", source: ATA_HYPO2 },
+      { cause: "Stress or a difficult blood draw, which raises prolactin", source: ENDO_PRL2 },
+      { cause: "Some commonly used medicines that affect either hormone", source: ENDO_PRL2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "This pairing is commonly seen and usually has ordinary explanations linked to the thyroid, stress or a medicine [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "How can the thyroid raise prolactin?", a: "The brain signal that tells the thyroid to work harder can also stimulate prolactin, so the two can rise together [American Thyroid Association]." },
+      { q: "Why check the thyroid before prolactin?", a: "If the thyroid picture explains both values, prolactin often settles once that is addressed, so doctors usually look at thyroid tests first [Endocrine Society]." },
+      { q: "What happens next?", a: "Your doctor may check Free T4, repeat TSH and prolactin, and review medicines, to understand what is behind the pattern [ATA]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 16 — Low Testosterone + High LH
+  {
+    slug: "low-testosterone-high-lh",
+    patternName: "a testosterone-LH context pattern",
+    params: [
+      { label: "Total Testosterone", direction: "low", paramSlug: "total-testosterone" },
+      { label: "LH", direction: "high", paramSlug: "lh" }
+    ],
+    primaryKeyword: "low testosterone high LH",
+    whyTogether: "a doctor reads testosterone alongside LH because LH is the brain's signal to make testosterone, so reading them together shows whether the signal or the response is where the change sits",
+    source: ENDO_T2,
+    nextTests: "a repeat early-morning testosterone, FSH, SHBG or free testosterone, and prolactin",
+    nextTestsSource: ENDO_T2,
+    cannotDetermine: "This combination describes where the signal-and-response balance sits, not its cause. It cannot on its own confirm a lasting change, because testosterone varies through the day and with illness \u2014 early-morning repeats are needed.",
+    relatedPanelSlug: "hormones",
+    relatedConditionSlug: "low-testosterone",
+    comfortNote: "Seeing testosterone flagged can feel personal and worrying. A single low reading is common \u2014 testosterone varies through the day and dips with illness or poor sleep \u2014 so doctors confirm it with repeats.",
+    commonCauses: [
+      { cause: "A test taken later in the day, when testosterone is naturally lower", source: ENDO_T2 },
+      { cause: "A recent illness, poor sleep or heavy training", source: ENDO_T2 },
+      { cause: "Natural changes with age", source: ENDO_T2 }
+    ],
+    faqs: [
+      { q: WORRIED, a: "A single low testosterone is commonly seen and often reflects ordinary timing, sleep or recent illness [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor confirms with repeat tests." },
+      { q: "Why does a high LH matter?", a: "LH is the signal to make testosterone. A high LH with low testosterone tells your doctor the signal is present and helps them decide which tests to do next [Endocrine Society]." },
+      { q: "Why an early-morning test?", a: "Testosterone is highest in the morning, so guidelines recommend confirming a low result with morning samples on two separate days [Endocrine Society]." },
+      { q: "What happens next?", a: "Your doctor may repeat an early-morning testosterone and check FSH, SHBG and prolactin, to understand what is behind the pattern [Endocrine Society]." }
+    ],
+    lastReviewed: REVIEWED
+  },
+  // 17 — Autoimmune marker cluster: ANA + ESR (anti-dsDNA / complement = next tests)
+  {
+    slug: "high-ana-high-esr",
+    patternName: "an autoimmune marker context pattern",
+    params: [
+      { label: "ANA", direction: "high", paramSlug: "ana" },
+      { label: "ESR", direction: "high", paramSlug: "esr" }
+    ],
+    primaryKeyword: "high ANA high ESR",
+    whyTogether: "a doctor reads ANA alongside ESR because ANA is an antibody screen and ESR a general inflammation marker, and when both are raised the doctor may add anti-dsDNA and complement C3 and C4 to the picture",
+    source: ACR_ANA2,
+    nextTests: "anti-dsDNA and other specific antibodies, complement C3 and C4, a full blood count, kidney function and urine tests, guided by symptoms",
+    nextTestsSource: ACR_ANA2,
+    cannotDetermine: "This combination describes laboratory markers, not a condition. It cannot on its own tell you whether any autoimmune condition is present \u2014 that needs clinical assessment, specific antibody tests and agreed clinical criteria, and many people with this pairing never develop one.",
+    relatedPanelSlug: "inflammation",
+    comfortNote: "Seeing antibody and inflammation markers flagged can feel frightening. A positive ANA is commonly found in healthy people, and ESR rises with many everyday things, so this pairing on its own is only a starting point.",
+    commonCauses: [
+      { cause: "A positive ANA at a low titre, which is found in many healthy people, especially women and older adults", source: ACR_ANA2 },
+      { cause: "A recent cold, infection or injury, which raises ESR for a while", source: ACR_ANA2 },
+      { cause: "Age, pregnancy or a lower haemoglobin, which each raise ESR", source: WHO_CRP }
+    ],
+    faqs: [
+      { q: WORRIED, a: "This pairing is commonly seen and a positive ANA is usually found in healthy people too [American College of Rheumatology]. It is a starting point, not a diagnosis \u2014 your doctor decides whether more tests are useful." },
+      { q: "Does a positive ANA mean I have an autoimmune condition?", a: "No. ANA is a screening test and is positive in many healthy people. Only a clinical assessment with specific tests can say more [American College of Rheumatology]." },
+      { q: "What are anti-dsDNA and complement tests?", a: "They are more specific tests a doctor may add when ANA is positive and symptoms fit, to understand the picture better [American College of Rheumatology]." },
+      { q: "What happens next?", a: "Your doctor may review symptoms and add specific antibody tests, complement C3 and C4, kidney and urine tests where relevant [American College of Rheumatology]." }
+    ],
+    lastReviewed: REVIEWED
+  }
+];
+
+// content/patterns/data.ts
+var LAST_REVIEWED = "2026-09-10";
+var BSH = { body: "BSH", detail: "British Society for Haematology guidelines", year: "2021" };
+var BSH_B123 = {
+  body: "BSH",
+  detail: "British Society for Haematology, diagnosis and treatment of cobalamin and folate disorders",
+  year: "2014"
+};
+var WHO = {
+  body: "WHO",
+  detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
+  year: "2011"
+};
+var ICMR_NIN2 = {
+  body: "ICMR-NIN",
+  detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Nutrient Requirements for Indians",
+  year: "2020"
+};
+var ATA_HYPO3 = {
+  body: "ATA",
+  detail: "American Thyroid Association, Guidelines for the treatment of hypothyroidism",
+  year: "2014"
+};
+var ATA_HYPER = {
+  body: "ATA",
+  detail: "American Thyroid Association, Guidelines for diagnosis and management of hyperthyroidism",
+  year: "2016"
+};
+var AACE_ATA = {
+  body: "AACE/ATA",
+  detail: "AACE/ATA, Clinical Practice Guidelines for Hypothyroidism in Adults",
+  year: "2012"
+};
+var ADA3 = { body: "ADA", detail: "American Diabetes Association, Standards of Care in Diabetes", year: "2024" };
+var RSSDI = {
+  body: "RSSDI",
+  detail: "Research Society for the Study of Diabetes in India, Clinical Practice Recommendations",
+  year: "2022"
+};
+var AASLD3 = {
+  body: "AASLD",
+  detail: "American Association for the Study of Liver Diseases, evaluation of abnormal liver tests",
+  year: "2023"
+};
+var KDIGO4 = {
+  body: "KDIGO",
+  detail: "KDIGO, Clinical Practice Guideline for the Evaluation and Management of Chronic Kidney Disease",
+  year: "2024"
+};
+var NCEP3 = {
+  body: "NCEP ATP III",
+  detail: "National Cholesterol Education Program, Adult Treatment Panel III",
+  year: "2002"
+};
+var PATTERN_PAGES = [
+  // ---- CBC ----------------------------------------------------------------
+  {
+    slug: "low-hemoglobin-low-mcv",
+    patternName: "a microcytic pattern",
+    params: [
+      { label: "Hemoglobin", direction: "low", paramSlug: "hemoglobin" },
+      { label: "MCV", direction: "low", paramSlug: "mcv" }
+    ],
+    primaryKeyword: "low hemoglobin low MCV",
+    whyTogether: "a doctor reads the blood count together with the red-cell size to see the shape of the result",
+    source: BSH,
+    nextTests: "iron studies and a review of diet and any blood loss",
+    nextTestsSource: BSH,
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the cells are small, which depends on iron status, diet, blood loss and your history.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing two blood count values flagged can feel worrying. This is one of the most commonly seen patterns in Indian blood reports, and it frequently has straightforward, addressable causes.",
+    commonCauses: [
+      { cause: "Iron from food not being absorbed as well as usual", source: BSH },
+      { cause: "Increased iron needs during pregnancy or growth", source: WHO },
+      { cause: "Lower iron intake from an everyday diet", source: ICMR_NIN2 }
+    ],
+    foodHubSlug: "iron-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is one of the most common patterns in blood reports, and it usually has ordinary causes such as lower iron from food [BSH]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Could my diet be causing this?", a: "It can be. Lower dietary iron, and how well iron is absorbed, are among the common reasons for this pattern [ICMR-NIN]. Iron-rich foods are worth knowing about, and your doctor can advise on what fits you." },
+      { q: "Should I take iron supplements on my own?", a: "It is best not to before the cause is known. Starting iron before understanding why can hide what is going on, so your doctor confirms the cause first." },
+      { q: "What happens next?", a: "Your doctor may want to check iron studies such as ferritin, and review your diet and any blood loss, to understand what is behind the pattern [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "low-hemoglobin-high-mcv",
+    patternName: "a macrocytic pattern",
+    params: [
+      { label: "Hemoglobin", direction: "low", paramSlug: "hemoglobin" },
+      { label: "MCV", direction: "high", paramSlug: "mcv" }
+    ],
+    primaryKeyword: "low hemoglobin high MCV",
+    whyTogether: "larger red cells with a low count point a doctor to a particular set of tests",
+    source: BSH_B123,
+    nextTests: "vitamin B12 and folate",
+    nextTestsSource: BSH_B123,
+    cannotDetermine: "Larger red cells with a low count describe the result, not the cause. This pattern cannot tell you on its own whether B12, folate or something else is behind it \u2014 that needs further tests.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing two blood count values flagged can feel unsettling. This is a common pattern in blood reports, and it usually points a doctor toward a small set of straightforward checks.",
+    commonCauses: [
+      { cause: "Vitamin B12 or folate that is lower than the body needs", source: BSH_B123 },
+      { cause: "Lower dietary vitamin B12, which is common on a mostly plant-based diet", source: ICMR_NIN2 },
+      { cause: "A recent change in diet or in how nutrients are absorbed", source: WHO }
+    ],
+    foodHubSlug: "vitamin-b12-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a common pattern, and it usually has ordinary causes such as B12 or folate being lower than needed [BSH]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      { q: "Could my diet be causing this?", a: "It can be. Dietary vitamin B12 is often lower on a mostly plant-based diet [ICMR-NIN]. Foods rich in B12 are worth knowing about, and your doctor can advise on what fits you." },
+      { q: "Should I take supplements on my own?", a: "It is best not to before the cause is known. Starting a supplement first can hide what is going on, so your doctor confirms the cause before anything is decided." },
+      { q: "What happens next?", a: "Your doctor may want to check vitamin B12 and folate, alongside your history, to understand what is behind the larger cell size [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "low-hemoglobin-high-rdw",
+    patternName: "an anisocytosis pattern",
+    params: [
+      { label: "Hemoglobin", direction: "low", paramSlug: "hemoglobin" },
+      { label: "RDW", direction: "high", paramSlug: "rdw" }
+    ],
+    primaryKeyword: "low hemoglobin high RDW",
+    whyTogether: "uneven red-cell size with a low count guides which tests a doctor considers next",
+    source: BSH,
+    nextTests: "iron studies, vitamin B12 and folate",
+    nextTestsSource: BSH_B123,
+    cannotDetermine: "Uneven red-cell size with a low count describes the result, not the reason. It cannot on its own tell you which deficiency or process is behind it.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing flagged blood count values can feel worrying. Uneven red-cell size with a low count is a common finding, and it usually has ordinary, checkable causes.",
+    commonCauses: [
+      { cause: "Iron, vitamin B12 or folate that is lower than the body needs", source: BSH_B123 },
+      { cause: "The body recovering from a recent illness over some weeks", source: WHO },
+      { cause: "Lower iron intake from an everyday diet", source: ICMR_NIN2 }
+    ],
+    foodHubSlug: "iron-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Uneven red-cell size with a low count is a common finding, usually with ordinary causes such as iron, B12 or folate being lower than needed [BSH]. It is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It is worth noticing how you feel \u2014 for example any tiredness \u2014 and mentioning that to your doctor at your appointment." },
+      { q: "Could my diet be a factor?", a: "It can be. Lower iron or vitamins from an everyday diet is a common reason for this pattern [ICMR-NIN], and your doctor can advise on foods that fit you." },
+      { q: "What happens next?", a: "Your doctor may want to check iron studies, vitamin B12 and folate to understand which cause is behind the uneven cell size [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "low-hemoglobin-normal-mcv",
+    patternName: "a normocytic pattern",
+    params: [
+      { label: "Hemoglobin", direction: "low", paramSlug: "hemoglobin" },
+      { label: "MCV", direction: "normal", paramSlug: "mcv" }
+    ],
+    primaryKeyword: "low hemoglobin normal MCV",
+    whyTogether: "a doctor reads the blood count together with the red-cell size even when the size is normal",
+    source: WHO,
+    nextTests: "iron studies, vitamin B12 and folate",
+    nextTestsSource: BSH_B123,
+    cannotDetermine: "A low count with a normal cell size describes the shape of the result, not its cause. It cannot on its own explain why, which depends on further tests and your history.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing a low blood count value can feel concerning. A low count with a normal cell size is a common pattern, and it often reflects something temporary that the body recovers from.",
+    commonCauses: [
+      { cause: "A recent or ongoing illness the body recovers from over weeks", source: WHO },
+      { cause: "Lower iron or vitamin intake from an everyday diet", source: ICMR_NIN2 },
+      { cause: "A temporary dip that a repeat test can clarify", source: WHO }
+    ],
+    foodHubSlug: "iron-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "A low count with a normal cell size is a common pattern, and it often reflects something temporary the body recovers from [WHO]. It is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It is worth noticing any tiredness and mentioning it to your doctor, who reads the result with your symptoms and history." },
+      { q: "Could my diet be a factor?", a: "It can be. Lower iron or vitamin intake from an everyday diet is a common contributor [ICMR-NIN], and your doctor can advise on foods that fit you." },
+      { q: "What happens next?", a: "Your doctor may want to check iron studies, vitamin B12 and folate, since a normal cell size does not narrow down the cause by itself [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-wbc-high-neutrophils",
+    patternName: "a neutrophilia pattern",
+    params: [
+      { label: "WBC", direction: "high", paramSlug: "wbc" },
+      { label: "Neutrophils", direction: "high", paramSlug: "neutrophils" }
+    ],
+    primaryKeyword: "high WBC high neutrophils",
+    whyTogether: "a doctor reads the total white-cell count together with the neutrophil share",
+    source: BSH,
+    nextTests: "a repeat count and inflammation markers",
+    nextTestsSource: BSH,
+    cannotDetermine: "A raised neutrophil count can follow ordinary things such as a recent infection, stress or exercise. This pattern cannot on its own tell you the cause.",
+    relatedPanelSlug: "cbc",
+    comfortNote: "Seeing white-cell values flagged can feel alarming. A raised count with more neutrophils is one of the most common findings, and it very often reflects an everyday response the body makes.",
+    commonCauses: [
+      { cause: "A recent infection the body is responding to", source: BSH },
+      { cause: "Physical stress or recent exercise", source: BSH },
+      { cause: "The body recovering from a recent illness", source: WHO }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "A raised white-cell count with more neutrophils is very common, and it often just reflects the body responding to a recent infection or exercise [BSH]. It is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there is nothing to change immediately. It helps to mention any recent illness or infection to your doctor, who reads the result in context." },
+      { q: "Could my lifestyle be a factor?", a: "Recent exercise or physical stress can raise it briefly [BSH], which is one reason a doctor often repeats the count before drawing any conclusion." },
+      { q: "What happens next?", a: "Your doctor may want to repeat the count and check inflammation markers to see whether the change settles or persists [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- Thyroid ------------------------------------------------------------
+  {
+    slug: "high-tsh-normal-ft4",
+    patternName: "a subclinical hypothyroid pattern",
+    params: [
+      { label: "TSH", direction: "high", paramSlug: "tsh" },
+      { label: "Free T4 (FT4)", direction: "normal", paramSlug: "free-t4-ft4" }
+    ],
+    primaryKeyword: "high TSH normal FT4",
+    whyTogether: "a doctor reads the thyroid signal (TSH) together with the thyroid hormone (FT4)",
+    source: ATA_HYPO3,
+    nextTests: "thyroid antibodies and a repeat TSH",
+    nextTestsSource: ATA_HYPO3,
+    cannotDetermine: "This thyroid pattern describes where the numbers sit, not whether any treatment is needed \u2014 that is decided with repeat testing, antibodies and how you feel.",
+    relatedPanelSlug: "thyroid",
+    relatedConditionSlug: "thyroid-disorders",
+    comfortNote: "A TSH above your lab's range with a normal T4 is a common finding. Many people with this pattern feel completely well, and it is frequently discovered incidentally during routine testing.",
+    commonCauses: [
+      { cause: "The thyroid working slightly harder than usual without a significant drop in hormone output", source: ATA_HYPO3 },
+      { cause: "A normal variation that resolves on its own", source: AACE_ATA },
+      { cause: "An early-stage change that doctors often monitor before any action", source: ATA_HYPO3 }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a common finding, often discovered by chance, and many people with it feel completely well [ATA]. It is a starting point that doctors usually monitor, not a diagnosis." },
+      { q: "I feel completely fine \u2014 is that normal?", a: "Yes. Many people with this subclinical pattern feel well, which is common [AACE/ATA]. How you feel is one thing your doctor weighs alongside the results." },
+      { q: "Could my diet or lifestyle be a factor?", a: "For the thyroid, everyday habits have less direct impact. This pattern is usually monitored over time rather than driven by diet or activity." },
+      { q: "What happens next?", a: "Your doctor may want to repeat the TSH and check thyroid antibodies, because a single reading is rarely enough to act on [ATA]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-tsh-low-ft4",
+    patternName: "an overt hypothyroid pattern",
+    params: [
+      { label: "TSH", direction: "high", paramSlug: "tsh" },
+      { label: "Free T4 (FT4)", direction: "low", paramSlug: "free-t4-ft4" }
+    ],
+    primaryKeyword: "high TSH low FT4",
+    whyTogether: "a doctor reads the signal (TSH) and the hormone (FT4) as one picture",
+    source: ATA_HYPO3,
+    nextTests: "thyroid antibodies and a repeat thyroid panel",
+    nextTestsSource: ATA_HYPO3,
+    cannotDetermine: "This pattern describes where the thyroid numbers sit, not the cause or the plan \u2014 antibodies, a repeat test and your symptoms all feed into that.",
+    relatedPanelSlug: "thyroid",
+    relatedConditionSlug: "thyroid-disorders",
+    comfortNote: "Seeing thyroid values flagged can feel worrying. This is a recognised pattern doctors see regularly, and it usually develops slowly, which gives time to understand it properly.",
+    commonCauses: [
+      { cause: "The thyroid producing less hormone than usual", source: ATA_HYPO3 },
+      { cause: "An autoimmune tendency that doctors commonly check for", source: AACE_ATA },
+      { cause: "A change that often develops gradually over time", source: ATA_HYPO3 }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a recognised pattern doctors see regularly, and it usually develops slowly, which gives time to understand it properly [ATA]. It is a starting point, not a diagnosis." },
+      { q: "I feel completely fine \u2014 is that normal?", a: "Some people feel well and others notice symptoms. How you feel is one thing your doctor weighs alongside the results before deciding anything." },
+      { q: "Could my diet or lifestyle be a factor?", a: "For the thyroid, everyday habits have limited direct impact. What happens next is guided by testing and your doctor rather than by diet or activity." },
+      { q: "What happens next?", a: "Your doctor may want to check thyroid antibodies and repeat the panel to understand the cause and confirm the pattern [ATA]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "low-tsh-high-ft4",
+    patternName: "a hyperthyroid pattern",
+    params: [
+      { label: "TSH", direction: "low", paramSlug: "tsh" },
+      { label: "Free T4 (FT4)", direction: "high", paramSlug: "free-t4-ft4" }
+    ],
+    primaryKeyword: "low TSH high FT4",
+    whyTogether: "a low signal with a high hormone is read by a doctor as one picture",
+    source: ATA_HYPER,
+    nextTests: "thyroid antibodies and, where needed, a thyroid scan",
+    nextTestsSource: ATA_HYPER,
+    cannotDetermine: "This pattern shows where the thyroid numbers sit, not the cause \u2014 which tests come next depends on antibodies, symptoms and your history.",
+    relatedPanelSlug: "thyroid",
+    relatedConditionSlug: "thyroid-disorders",
+    comfortNote: "Seeing thyroid values flagged can feel unsettling. This is a recognised pattern, and doctors usually confirm it with a repeat test before drawing any conclusion.",
+    commonCauses: [
+      { cause: "The thyroid being temporarily more active than usual", source: ATA_HYPER },
+      { cause: "A change doctors confirm with repeat testing", source: ATA_HYPER },
+      { cause: "A normal variation seen in some people", source: AACE_ATA }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a recognised pattern, and doctors usually confirm it with a repeat test before drawing any conclusion [ATA]. It is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It helps to note any symptoms \u2014 such as a racing heart or feeling warm \u2014 and mention them to your doctor." },
+      { q: "Could my diet or lifestyle be a factor?", a: "The thyroid is not usually driven by everyday habits. What happens next is guided by testing and your doctor rather than by diet or activity." },
+      { q: "What happens next?", a: "Your doctor may want to check thyroid antibodies and, where needed, arrange a scan to understand the cause [ATA]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-tsh-high-anti-tpo",
+    patternName: "an autoimmune thyroid pattern",
+    params: [
+      { label: "TSH", direction: "high", paramSlug: "tsh" },
+      { label: "Anti-TPO Antibody", direction: "high", paramSlug: "anti-tpo-antibody" }
+    ],
+    primaryKeyword: "high TSH high anti-TPO",
+    whyTogether: "a doctor reads the thyroid signal alongside the thyroid antibody result",
+    source: AACE_ATA,
+    nextTests: "a repeat TSH and free T4",
+    nextTestsSource: AACE_ATA,
+    cannotDetermine: "Raised thyroid antibodies with a high signal describe the pattern, not what you will experience \u2014 monitoring and your symptoms guide what happens next.",
+    relatedPanelSlug: "thyroid",
+    relatedConditionSlug: "thyroid-disorders",
+    comfortNote: "Seeing a raised TSH alongside thyroid antibodies can feel worrying. This is a common finding, and many people with it feel well and simply have it monitored over time.",
+    commonCauses: [
+      { cause: "An autoimmune tendency that is common and often stable", source: AACE_ATA },
+      { cause: "A pattern doctors monitor over time rather than act on immediately", source: ATA_HYPO3 },
+      { cause: "A finding many people have without feeling unwell", source: AACE_ATA }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a common finding, and many people with it feel well and simply have it monitored over time [AACE/ATA]. It is a starting point, not a diagnosis." },
+      { q: "I feel completely fine \u2014 is that normal?", a: "Yes, that is common with this pattern. Your doctor monitors it over time and weighs how you feel alongside the results [ATA]." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Everyday habits have limited direct effect here. Monitoring over time is the usual approach rather than changes to diet or activity." },
+      { q: "What happens next?", a: "Your doctor may want to repeat the TSH and free T4 over time, because monitoring matters more than a single reading [AACE/ATA]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- Diabetes / metabolic ----------------------------------------------
+  {
+    slug: "high-hba1c-normal-fasting-glucose",
+    patternName: "a long-term sugar pattern",
+    params: [
+      { label: "HbA1c", direction: "high", paramSlug: "hba1c" },
+      { label: "Fasting Glucose", direction: "normal", paramSlug: "fasting-glucose" }
+    ],
+    primaryKeyword: "high HbA1c normal fasting glucose",
+    whyTogether: "one reading is a months-long average while the other is a single fasting moment",
+    source: ADA3,
+    nextTests: "a repeat HbA1c and, where needed, a post-meal glucose",
+    nextTestsSource: ADA3,
+    cannotDetermine: "A raised average with an in-range fasting value does not settle anything on its own \u2014 timing, the testing method and a repeat test all matter.",
+    relatedPanelSlug: "diabetes",
+    relatedConditionSlug: "diabetes",
+    comfortNote: "Seeing a raised long-term sugar value can feel worrying. This is a common pattern, and everyday habits often play a meaningful role in it, which usually means there is something to work with.",
+    commonCauses: [
+      { cause: "A diet higher in refined carbohydrates and sugars", source: ADA3 },
+      { cause: "Lower physical activity in recent months", source: RSSDI },
+      { cause: "A gradual rise in average sugar that builds over time", source: ADA3 }
+    ],
+    foodHubSlug: "fibre-rich-foods",
+    lifestyleNote: "Walking after meals is cited by the ADA as one of the most practical everyday approaches for blood sugar.",
+    lifestyleSource: ADA3,
+    faqs: [
+      { q: "Should I be worried about these results?", a: "A raised long-term sugar with a normal fasting value is common, and everyday habits often play a role [ADA]. It is a starting point, not a diagnosis \u2014 your doctor works out the picture." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It is worth discussing with your doctor what to watch for and any everyday steps that fit you." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Yes. Diet and activity often influence this, and walking after meals is cited by the ADA as one of the most practical everyday approaches [ADA]." },
+      { q: "Is this reversible?", a: "This pattern often responds to everyday changes over time. Your doctor can discuss specific steps that suit your situation." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-hba1c-high-triglycerides-low-hdl",
+    patternName: "a metabolic pattern",
+    params: [
+      { label: "HbA1c", direction: "high", paramSlug: "hba1c" },
+      { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+      { label: "HDL Cholesterol", direction: "low", paramSlug: "hdl-cholesterol" }
+    ],
+    primaryKeyword: "high HbA1c high triglycerides low HDL",
+    whyTogether: "a doctor often reads long-term sugar and these two lipids as one group",
+    source: RSSDI,
+    nextTests: "a fasting lipid profile and a review of blood pressure and waist size",
+    nextTestsSource: ADA3,
+    cannotDetermine: "These sugar and lipid numbers describe a pattern, not a verdict on your overall risk, which a doctor weighs with blood pressure, weight and history.",
+    relatedPanelSlug: "lipid",
+    relatedConditionSlug: "heart-health",
+    comfortNote: "Seeing three lipid and sugar-related values together can feel overwhelming. This is a pattern that doctors commonly see together, and lifestyle factors play a meaningful role in it.",
+    commonCauses: [
+      { cause: "A diet high in refined carbohydrates and sugars", source: ADA3 },
+      { cause: "Low physical activity levels", source: RSSDI },
+      { cause: "A family tendency toward this pattern", source: ADA3 }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    lifestyleNote: "Regular aerobic activity \u2014 even 30 minutes of brisk walking on most days \u2014 is cited by both the ADA and RSSDI as one of the most effective approaches for this pattern.",
+    lifestyleSource: ADA3,
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Doctors see this combination commonly, and lifestyle plays a meaningful role, so there is usually something to work with [ADA]. It describes a pattern, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It is worth discussing with your doctor what to watch for and the everyday steps that fit you." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Yes. Diet and activity strongly influence this, and regular aerobic activity is cited by the ADA and RSSDI as one of the most effective approaches [ADA]." },
+      { q: "Is this reversible?", a: "This pattern often responds to lifestyle changes over time. Your doctor can discuss specific steps that suit your situation." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-fasting-glucose-normal-hba1c",
+    patternName: "a single-moment sugar pattern",
+    params: [
+      { label: "Fasting Glucose", direction: "high", paramSlug: "fasting-glucose" },
+      { label: "HbA1c", direction: "normal", paramSlug: "hba1c" }
+    ],
+    primaryKeyword: "high fasting glucose normal HbA1c",
+    whyTogether: "one is a single fasting reading and the other is a months-long average",
+    source: ADA3,
+    nextTests: "a repeat fasting glucose and, where needed, an OGTT",
+    nextTestsSource: ADA3,
+    cannotDetermine: "A single high fasting sugar with an in-range average does not settle anything on its own \u2014 fasting, timing and a repeat test all matter.",
+    relatedPanelSlug: "diabetes",
+    relatedConditionSlug: "diabetes",
+    comfortNote: "Seeing a single high sugar reading can feel worrying. A raised fasting value with a normal long-term average is a common finding, and a repeat test often clarifies the picture.",
+    commonCauses: [
+      { cause: "A single-day reading affected by timing or stress", source: ADA3 },
+      { cause: "Recent changes in diet or sleep", source: RSSDI },
+      { cause: "Normal day-to-day variation in blood sugar", source: ADA3 }
+    ],
+    foodHubSlug: "fibre-rich-foods",
+    lifestyleNote: "The ADA cites 150 minutes of moderate aerobic activity per week as a meaningful everyday factor for blood sugar.",
+    lifestyleSource: ADA3,
+    faqs: [
+      { q: "Should I be worried about these results?", a: "A single high fasting reading with a normal long-term average is common, and it can be affected by timing or stress [ADA]. A repeat often clarifies it \u2014 it is not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It helps to mention recent meals, sleep or stress to your doctor, who reads the reading in context." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Yes. Recent diet, sleep and activity can all influence a single reading [RSSDI], which is one reason a repeat test is common." },
+      { q: "What happens next?", a: "Your doctor may want to repeat the fasting glucose and, where needed, arrange an oral glucose tolerance test to confirm the picture [ADA]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- Liver --------------------------------------------------------------
+  {
+    slug: "high-alt-high-ggt",
+    patternName: "a liver-enzyme pattern",
+    params: [
+      { label: "ALT (SGPT)", direction: "high", paramSlug: "alt-sgpt" },
+      { label: "GGT", direction: "high", paramSlug: "ggt" }
+    ],
+    primaryKeyword: "high ALT high GGT",
+    whyTogether: "a doctor usually reads these liver enzymes as a group",
+    source: AASLD3,
+    nextTests: "a liver ultrasound and a review of alcohol and medicines",
+    nextTestsSource: AASLD3,
+    cannotDetermine: "Raised liver enzymes show the liver is being stressed but not why \u2014 alcohol, medication, diet and further tests all feed into the answer.",
+    relatedPanelSlug: "liver",
+    relatedConditionSlug: "fatty-liver",
+    comfortNote: "Two liver-related values outside your lab's range can feel alarming. This pattern has several common, reversible causes and is frequently seen in routine health checks.",
+    commonCauses: [
+      { cause: "Fatty deposits in the liver, which are very common and often respond to dietary changes", source: AASLD3 },
+      { cause: "Recent use of certain medications or supplements", source: AASLD3 },
+      { cause: "Higher alcohol intake than usual", source: AASLD3 }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This pattern has several common, reversible causes and is often seen in routine checks [AASLD]. Raised enzymes show the liver is under some stress \u2014 a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It helps to mention your alcohol intake, medicines and any supplements to your doctor, who reads the result in context." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Often yes. Fatty deposits in the liver are common and frequently respond to dietary changes, and alcohol can play a role [AASLD]." },
+      { q: "What happens next?", a: "Your doctor may want to arrange a liver ultrasound and review your medicines and alcohol to understand the cause [AASLD]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-alt-high-ast-high-bilirubin",
+    patternName: "a hepatocellular pattern",
+    params: [
+      { label: "ALT (SGPT)", direction: "high", paramSlug: "alt-sgpt" },
+      { label: "AST (SGOT)", direction: "high", paramSlug: "ast-sgot" },
+      { label: "Total Bilirubin", direction: "high", paramSlug: "total-bilirubin" }
+    ],
+    primaryKeyword: "high ALT high AST high bilirubin",
+    whyTogether: "a doctor reads the liver enzymes and bilirubin together to see the liver picture",
+    source: AASLD3,
+    nextTests: "a liver ultrasound and tests for viral hepatitis",
+    nextTestsSource: AASLD3,
+    cannotDetermine: "Raised enzymes with a high bilirubin describe the shape of the liver results, not the cause \u2014 imaging, history and further tests are what a doctor uses.",
+    relatedPanelSlug: "liver",
+    relatedConditionSlug: "fatty-liver",
+    comfortNote: "Seeing several liver values flagged together can feel alarming. This pattern has common, often reversible causes, and doctors have clear next steps to understand it.",
+    commonCauses: [
+      { cause: "Fatty deposits in the liver, which are very common", source: AASLD3 },
+      { cause: "Recent use of certain medications or supplements", source: AASLD3 },
+      { cause: "The body recovering from a recent illness", source: WHO }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing several liver values together can feel alarming, but this pattern has common, often reversible causes, and doctors have clear next steps [AASLD]. It is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It helps to mention any recent illness, medicines or supplements to your doctor, who reads the group together." },
+      { q: "Could my diet or lifestyle be a factor?", a: "It can be. Fatty deposits in the liver are very common and often respond to dietary changes [AASLD]; your doctor weighs this with imaging and your history." },
+      { q: "What happens next?", a: "Your doctor may want to arrange a liver ultrasound and tests for viral hepatitis to understand what is behind the pattern [AASLD]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-alp-high-ggt",
+    patternName: "a cholestatic pattern",
+    params: [
+      { label: "Alkaline Phosphatase (ALP)", direction: "high", paramSlug: "alkaline-phosphatase-alp" },
+      { label: "GGT", direction: "high", paramSlug: "ggt" }
+    ],
+    primaryKeyword: "high ALP high GGT",
+    whyTogether: "a raised ALP with a raised GGT is read by a doctor as one picture",
+    source: AASLD3,
+    nextTests: "a liver ultrasound",
+    nextTestsSource: AASLD3,
+    cannotDetermine: "This pattern describes where the numbers sit, not the cause \u2014 the raised GGT confirms the ALP is liver-related, but imaging is what looks further.",
+    relatedPanelSlug: "liver",
+    relatedConditionSlug: "fatty-liver",
+    comfortNote: "Seeing two liver-related values flagged can feel worrying. This is a recognised pattern, and it often has ordinary causes that imaging and a review can clarify.",
+    commonCauses: [
+      { cause: "Changes in bile flow that are often temporary", source: AASLD3 },
+      { cause: "Recent use of certain medications", source: AASLD3 },
+      { cause: "A finding doctors commonly confirm with imaging", source: AASLD3 }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a recognised pattern with often ordinary causes that imaging can clarify [AASLD]. The two values are read together as one picture \u2014 it is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It helps to mention any recent medicines to your doctor, who reads the two values together." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Less directly than for some liver patterns. Imaging usually guides the next step here, and your doctor weighs it with your history [AASLD]." },
+      { q: "What happens next?", a: "Your doctor may want to arrange a liver ultrasound to look further at what is behind the pattern [AASLD]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- Kidney -------------------------------------------------------------
+  {
+    slug: "normal-creatinine-low-egfr",
+    patternName: "an age-and-muscle pattern",
+    params: [
+      { label: "Creatinine", direction: "normal", paramSlug: "creatinine" },
+      { label: "eGFR", direction: "low", paramSlug: "egfr" }
+    ],
+    primaryKeyword: "normal creatinine low eGFR",
+    whyTogether: "eGFR is estimated from creatinine along with age and sex",
+    source: KDIGO4,
+    nextTests: "a repeat eGFR over time and, where needed, a cystatin C",
+    nextTestsSource: KDIGO4,
+    cannotDetermine: "An in-range creatinine with a low eGFR can reflect age or muscle mass, so a single reading does not confirm kidney health \u2014 a repeat over time is what counts.",
+    relatedPanelSlug: "kidney",
+    relatedConditionSlug: "kidney-disease",
+    comfortNote: "Seeing a normal creatinine but a lower eGFR can be confusing. This combination is not uncommon, especially as we age, and often reflects how the calculation accounts for age and body size.",
+    commonCauses: [
+      { cause: "Normal variation based on age, sex and body composition", source: KDIGO4 },
+      { cause: "Muscle mass being lower than the calculation assumes", source: KDIGO4 }
+    ],
+    lifestyleNote: "Staying well-hydrated supports kidney function. Your doctor is the right person to advise on any specific steps.",
+    lifestyleSource: KDIGO4,
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This combination is not uncommon, especially as we age, and often reflects how the estimate accounts for age and body size [KDIGO]. It is one estimate, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. Staying well-hydrated supports kidney function, and your doctor can advise on any specific steps [KDIGO]." },
+      { q: "Could my diet or lifestyle be a factor?", a: "For the kidneys this is complex. Hydration helps, and your doctor is the right person to advise on anything specific for you [KDIGO]." },
+      { q: "What happens next?", a: "Your doctor may want to repeat the eGFR over time and, where needed, check a cystatin C to see whether the estimate is stable [KDIGO]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "high-creatinine-low-egfr",
+    patternName: "a kidney-filtration pattern",
+    params: [
+      { label: "Creatinine", direction: "high", paramSlug: "creatinine" },
+      { label: "eGFR", direction: "low", paramSlug: "egfr" }
+    ],
+    primaryKeyword: "high creatinine low eGFR",
+    whyTogether: "the eGFR score is calculated from the creatinine value",
+    source: KDIGO4,
+    nextTests: "a repeat test over time and a urine albumin-creatinine ratio",
+    nextTestsSource: KDIGO4,
+    cannotDetermine: "A single raised creatinine with a low eGFR reflects one moment in time, not long-term kidney health, which needs repeat testing over several weeks.",
+    relatedPanelSlug: "kidney",
+    relatedConditionSlug: "kidney-disease",
+    comfortNote: "Seeing kidney-related values flagged can feel worrying. A single reading is one moment in time, and doctors judge kidney function over weeks rather than from one result.",
+    commonCauses: [
+      { cause: "Being less hydrated than usual on the test day", source: KDIGO4 },
+      { cause: "Normal variation based on muscle mass and body size", source: KDIGO4 },
+      { cause: "A single reading that a repeat test can clarify", source: KDIGO4 }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "A single reading is one moment in time, and doctors judge kidney function over weeks rather than from one result [KDIGO]. It is a starting point, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It helps to mention your hydration and any medicines to your doctor, who reads the values together." },
+      { q: "Could my diet or lifestyle be a factor?", a: "For the kidneys this is complex. Hydration matters, and your doctor guides any specific steps rather than a general rule." },
+      { q: "What happens next?", a: "Your doctor may want to repeat the test over time and check a urine albumin-creatinine ratio to understand the picture [KDIGO]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- Iron ---------------------------------------------------------------
+  {
+    slug: "low-ferritin-low-serum-iron-high-tibc",
+    patternName: "an iron-studies pattern",
+    params: [
+      { label: "Ferritin", direction: "low", paramSlug: "ferritin" },
+      { label: "Serum Iron", direction: "low", paramSlug: "serum-iron" },
+      { label: "TIBC", direction: "high", paramSlug: "tibc" }
+    ],
+    primaryKeyword: "low ferritin low serum iron high TIBC",
+    whyTogether: "a doctor reads the iron stores, the circulating iron and the carrying capacity together",
+    source: BSH,
+    nextTests: "a review of diet and any blood loss, and a repeat of the iron studies",
+    nextTestsSource: BSH,
+    cannotDetermine: "These iron studies describe the shape of the result, not the cause. They cannot on their own tell you why iron is low, which depends on diet, blood loss and your history.",
+    relatedPanelSlug: "iron",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing several iron values flagged can feel worrying. This is one of the most common patterns in Indian blood reports, and it frequently has straightforward, addressable causes.",
+    commonCauses: [
+      { cause: "Lower iron intake from an everyday diet", source: ICMR_NIN2 },
+      { cause: "Iron from food not being absorbed as well as usual", source: BSH },
+      { cause: "Increased iron needs during growth or pregnancy", source: WHO }
+    ],
+    foodHubSlug: "iron-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is one of the most common patterns in Indian reports, usually with straightforward causes such as lower dietary iron [ICMR-NIN]. It is a starting point, not a diagnosis." },
+      { q: "Could my diet be causing this?", a: "Often yes. Lower iron intake and how well iron is absorbed are common reasons, and iron-rich foods are worth knowing about [BSH]." },
+      { q: "Should I take iron supplements on my own?", a: "It is best not to before the cause is known. Self-supplementing can hide the picture, so your doctor confirms the cause first." },
+      { q: "What happens next?", a: "Your doctor may want to review your diet and any blood loss and repeat the iron studies to understand the cause [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  {
+    slug: "low-ferritin-normal-hemoglobin",
+    patternName: "an early iron-stores pattern",
+    params: [
+      { label: "Ferritin", direction: "low", paramSlug: "ferritin" },
+      { label: "Hemoglobin", direction: "normal", paramSlug: "hemoglobin" }
+    ],
+    primaryKeyword: "low ferritin normal hemoglobin",
+    whyTogether: "a doctor reads the iron stores together with the blood count even when the count is normal",
+    source: BSH,
+    nextTests: "a review of diet and any blood loss, and a repeat ferritin",
+    nextTestsSource: BSH,
+    cannotDetermine: "Low stores with a normal count describe the shape of the result, not its cause. This pattern cannot on its own tell you why the stores are low.",
+    relatedPanelSlug: "iron",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing your iron stores flagged while your blood count is normal can feel confusing. This is a common early pattern, and it often reflects stores being drawn down before the count changes.",
+    commonCauses: [
+      { cause: "Iron stores being drawn down before the blood count changes", source: BSH },
+      { cause: "Lower iron intake from an everyday diet", source: ICMR_NIN2 },
+      { cause: "Increased iron needs during growth or pregnancy", source: WHO }
+    ],
+    foodHubSlug: "iron-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a common early pattern \u2014 stores can be low before the blood count changes \u2014 and it usually has ordinary causes [BSH]. It is a starting point, not a diagnosis." },
+      { q: "Could my diet be causing this?", a: "Often yes. Lower dietary iron is a common reason for low stores, and iron-rich foods are worth knowing about [ICMR-NIN]." },
+      { q: "Should I take iron supplements on my own?", a: "It is best not to before the cause is known. Your doctor confirms why the stores are low before anything is decided." },
+      { q: "What happens next?", a: "Your doctor may want to review your diet and any blood loss and repeat the ferritin to see how the stores change [BSH]." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- Lipid --------------------------------------------------------------
+  {
+    slug: "high-ldl-high-triglycerides-low-hdl",
+    patternName: "an atherogenic lipid pattern",
+    params: [
+      { label: "LDL Cholesterol", direction: "high", paramSlug: "ldl-cholesterol" },
+      { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+      { label: "HDL Cholesterol", direction: "low", paramSlug: "hdl-cholesterol" }
+    ],
+    primaryKeyword: "high LDL high triglycerides low HDL",
+    whyTogether: "the balance between these lipids matters more to a doctor than any single number",
+    source: NCEP3,
+    nextTests: "a repeat fasting lipid profile and a review of blood pressure and family history",
+    nextTestsSource: NCEP3,
+    cannotDetermine: "This lipid pattern describes the balance of your cholesterol numbers, not your overall heart risk, which a doctor weighs with blood pressure, family history and other factors.",
+    relatedPanelSlug: "lipid",
+    relatedConditionSlug: "heart-health",
+    comfortNote: "Seeing several cholesterol values flagged together can feel overwhelming. This is a common pattern, and lifestyle factors play a meaningful role, which usually means there is something to work with.",
+    commonCauses: [
+      { cause: "A diet higher in saturated fat and refined carbohydrates", source: NCEP3 },
+      { cause: "Lower physical activity levels", source: NCEP3 },
+      { cause: "A family tendency toward this pattern", source: NCEP3 }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    lifestyleNote: "Regular aerobic activity is cited by NCEP ATP III as one of the most effective lifestyle factors for this pattern. Even 30 minutes of brisk walking on most days is considered meaningful.",
+    lifestyleSource: NCEP3,
+    faqs: [
+      { q: "Should I be worried about these results?", a: "This is a common pattern, and lifestyle plays a meaningful role, so there is usually something to work with [NCEP ATP III]. It describes a pattern, not a diagnosis." },
+      { q: "What does this mean for my daily life?", a: "Usually there are no immediate restrictions. It is worth discussing your overall heart-health picture with your doctor and the everyday steps that fit you." },
+      { q: "Could my diet or lifestyle be a factor?", a: "Yes. Diet and activity strongly influence this, and regular aerobic activity is cited by NCEP ATP III as one of the most effective factors [NCEP ATP III]." },
+      { q: "Is this reversible?", a: "This pattern often responds to lifestyle changes over time. Your doctor can discuss specific steps that suit your situation." }
+    ],
+    lastReviewed: LAST_REVIEWED
+  },
+  // ---- NIGHT5 Group E (Task 16) — 10 new patterns ----
+  {
+    slug: "low-vitamin-d-low-calcium",
+    patternName: "a low-bone-nutrient pattern",
+    params: [
+      { label: "Vitamin D (25-OH)", direction: "low", paramSlug: "vitamin-d-25-oh" },
+      { label: "Calcium", direction: "low", paramSlug: "calcium" }
+    ],
+    primaryKeyword: "low vitamin D low calcium",
+    whyTogether: "a doctor reads vitamin D alongside calcium because vitamin D helps the body take in calcium, so the two are looked at together to see the shape of the result",
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+      year: "2011"
+    },
+    nextTests: "repeat vitamin D and calcium, and a review of diet, sunlight exposure and any symptoms",
+    nextTestsSource: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+      year: "2011"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the two values are low, which depends on diet, sunlight, absorption and your history.",
+    relatedPanelSlug: "vitamins",
+    comfortNote: "Seeing two values flagged together can feel worrying. Low vitamin D is one of the most commonly seen findings in Indian reports, and it frequently has straightforward, addressable reasons.",
+    commonCauses: [
+      {
+        cause: "Limited sunlight exposure from indoor routines or covering up",
+        source: {
+          body: "Endocrine Society",
+          detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+          year: "2011"
+        }
+      },
+      {
+        cause: "Lower vitamin D and calcium from an everyday diet",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Nutrient Requirements for Indians",
+          year: "2020"
+        }
+      },
+      {
+        cause: "Higher needs during pregnancy, breastfeeding or growth",
+        source: {
+          body: "WHO",
+          detail: "WHO, guidance on vitamin and mineral nutrition",
+          year: "2013"
+        }
+      }
+    ],
+    foodHubSlug: "vitamin-d-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This is a very commonly seen pattern and it usually has ordinary reasons such as limited sunlight or lower dietary intake [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Could my diet or lifestyle be causing this?",
+        a: "It can be. Limited sunlight and lower dietary vitamin D and calcium are among the common reasons for this pattern [Endocrine Society]. Foods that carry these nutrients are worth knowing about, and your doctor can advise on what fits you."
+      },
+      {
+        q: "Should I take vitamin D or calcium on my own?",
+        a: "It is best not to before the cause and the right approach are known. Your doctor confirms what is going on first and advises on any steps that suit you."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat vitamin D and calcium and review your diet, sunlight and any symptoms, to understand what is behind the pattern [Endocrine Society]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "high-fasting-insulin-high-homa-ir",
+    patternName: "an insulin-resistance pattern",
+    params: [
+      { label: "Fasting Insulin", direction: "high", paramSlug: "fasting-insulin" },
+      { label: "HOMA-IR", direction: "high", paramSlug: "homa-ir" }
+    ],
+    primaryKeyword: "high fasting insulin high HOMA-IR",
+    whyTogether: "a doctor reads fasting insulin together with HOMA-IR because HOMA-IR is worked out from insulin, so the two are looked at together to see the shape of the result",
+    source: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2023"
+    },
+    nextTests: "fasting glucose and HbA1c, and a review of weight, activity and diet",
+    nextTestsSource: {
+      body: "ADA",
+      detail: "American Diabetes Association, Standards of Care in Diabetes",
+      year: "2023"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why insulin is higher, which depends on weight, activity, diet, sleep and your history.",
+    relatedPanelSlug: "diabetes",
+    comfortNote: "Seeing insulin-related values flagged can feel unsettling. This is a commonly seen pattern, and it often responds to everyday changes your doctor can guide you through.",
+    commonCauses: [
+      {
+        cause: "Lower physical activity in day-to-day routines",
+        source: {
+          body: "ADA",
+          detail: "American Diabetes Association, Standards of Care in Diabetes",
+          year: "2023"
+        }
+      },
+      {
+        cause: "Carrying extra weight, especially around the middle",
+        source: {
+          body: "ADA",
+          detail: "American Diabetes Association, Standards of Care in Diabetes",
+          year: "2023"
+        }
+      },
+      {
+        cause: "Everyday diet patterns high in refined carbohydrates",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Dietary Guidelines for Indians",
+          year: "2024"
+        }
+      }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This is a commonly seen pattern and it often relates to everyday factors such as activity and weight [ADA]. It is a starting point, not a diagnosis \u2014 your doctor works out what it means for you."
+      },
+      {
+        q: "Could my lifestyle be causing this?",
+        a: "It can be. Lower activity, extra weight and refined-carbohydrate-heavy eating are among the common reasons for this pattern [ADA]. Your doctor can advise on changes that fit you."
+      },
+      {
+        q: "Does this mean I have diabetes?",
+        a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at glucose, HbA1c and your history together before drawing any conclusion [ADA]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to check fasting glucose and HbA1c and review weight, activity and diet, to understand what is behind the pattern [ADA]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "high-alt-high-ggt-high-triglycerides",
+    patternName: "a metabolic-liver pattern",
+    params: [
+      { label: "ALT (SGPT)", direction: "high", paramSlug: "alt-sgpt" },
+      { label: "GGT", direction: "high", paramSlug: "ggt" },
+      { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" }
+    ],
+    primaryKeyword: "high ALT high GGT high triglycerides",
+    whyTogether: "a doctor reads the liver enzymes together with triglycerides because these results are often looked at side by side to see the shape of the result",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+      year: "2023"
+    },
+    nextTests: "repeat liver enzymes, a lipid profile and a liver ultrasound, with a review of weight, alcohol and diet",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+      year: "2023"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are raised, which depends on weight, alcohol, diet, medicines and your history.",
+    relatedPanelSlug: "liver",
+    relatedConditionSlug: "fatty-liver",
+    comfortNote: "Seeing several liver and lipid values flagged together can feel worrying. This is a commonly seen pattern, and it frequently has addressable reasons your doctor can guide you through.",
+    commonCauses: [
+      {
+        cause: "Carrying extra weight, especially around the middle",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      },
+      {
+        cause: "Everyday diet patterns high in refined carbohydrates or sugars",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Dietary Guidelines for Indians",
+          year: "2024"
+        }
+      },
+      {
+        cause: "Regular alcohol intake",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This is a commonly seen pattern and it often relates to everyday factors such as weight and diet [AASLD]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Could my diet or weight be causing this?",
+        a: "It can be. Extra weight, refined-carbohydrate-heavy eating and alcohol are among the common reasons for this pattern [AASLD]. Your doctor can advise on changes that fit you."
+      },
+      {
+        q: "Does this mean my liver is damaged?",
+        a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, an ultrasound and your history together before drawing any conclusion [AASLD]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat the liver enzymes and lipid profile and consider an ultrasound, to understand what is behind the pattern [AASLD]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "high-uric-acid-high-triglycerides",
+    patternName: "a metabolic pattern",
+    params: [
+      { label: "Uric Acid", direction: "high", paramSlug: "uric-acid" },
+      { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" }
+    ],
+    primaryKeyword: "high uric acid high triglycerides",
+    whyTogether: "a doctor reads uric acid alongside triglycerides because these results often move together, so they are looked at side by side to see the shape of the result",
+    source: {
+      body: "EULAR",
+      detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+      year: "2016"
+    },
+    nextTests: "repeat uric acid and a lipid profile, with a review of weight, alcohol and diet",
+    nextTestsSource: {
+      body: "EULAR",
+      detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+      year: "2016"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are raised, which depends on weight, alcohol, diet and your history.",
+    relatedPanelSlug: "lipid",
+    comfortNote: "Seeing two values flagged together can feel worrying. This is a commonly seen pairing, and it frequently has everyday reasons your doctor can guide you through.",
+    commonCauses: [
+      {
+        cause: "Carrying extra weight, especially around the middle",
+        source: {
+          body: "EULAR",
+          detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+          year: "2016"
+        }
+      },
+      {
+        cause: "Everyday diet patterns high in refined carbohydrates or sugary drinks",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Dietary Guidelines for Indians",
+          year: "2024"
+        }
+      },
+      {
+        cause: "Regular alcohol intake",
+        source: {
+          body: "EULAR",
+          detail: "European Alliance of Associations for Rheumatology, recommendations on the management of gout",
+          year: "2016"
+        }
+      }
+    ],
+    foodHubSlug: "fibre-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This is a commonly seen pairing and it often relates to everyday factors such as weight and diet [EULAR]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Could my diet be causing this?",
+        a: "It can be. Extra weight, sugary drinks and alcohol are among the common reasons for this pattern [EULAR]. Your doctor can advise on changes that fit you."
+      },
+      {
+        q: "Does this mean I have gout?",
+        a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, symptoms and your history together before drawing any conclusion [EULAR]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat uric acid and a lipid profile and review weight, alcohol and diet, to understand what is behind the pattern [EULAR]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "low-anc-high-esr",
+    patternName: "a low-neutrophil-with-inflammation pattern",
+    params: [
+      { label: "Absolute Neutrophil Count", direction: "low", paramSlug: "absolute-neutrophil-count" },
+      { label: "ESR", direction: "high", paramSlug: "esr" }
+    ],
+    primaryKeyword: "low neutrophil count high ESR",
+    whyTogether: "a doctor reads the neutrophil count alongside ESR because a marker of inflammation is read together with the white-cell count to see the shape of the result",
+    source: {
+      body: "BSH",
+      detail: "British Society for Haematology guidelines",
+      year: "2021"
+    },
+    nextTests: "a repeat full blood count with differential and a blood film, and a review of any recent illness and medicines",
+    nextTestsSource: {
+      body: "BSH",
+      detail: "British Society for Haematology guidelines",
+      year: "2021"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the neutrophils are lower or the ESR raised, which depends on recent illness, medicines and your history.",
+    relatedPanelSlug: "cbc",
+    comfortNote: "Seeing two blood count values flagged can feel worrying. These values often shift with everyday causes such as a recent viral illness, and a repeat test usually helps clarify the picture.",
+    commonCauses: [
+      {
+        cause: "A recent viral infection temporarily lowering neutrophils",
+        source: {
+          body: "BSH",
+          detail: "British Society for Haematology guidelines",
+          year: "2021"
+        }
+      },
+      {
+        cause: "Everyday inflammation raising the ESR after an infection or minor illness",
+        source: {
+          body: "BSH",
+          detail: "British Society for Haematology guidelines",
+          year: "2021"
+        }
+      },
+      {
+        cause: "Some common medicines affecting the neutrophil count",
+        source: {
+          body: "BSH",
+          detail: "British Society for Haematology guidelines",
+          year: "2021"
+        }
+      }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "These values often shift with everyday causes such as a recent viral illness [BSH]. It is a starting point, not a diagnosis \u2014 your doctor works out what it means for you."
+      },
+      {
+        q: "Could a recent illness explain this?",
+        a: "It can. A recent viral infection commonly lowers neutrophils for a while, and everyday inflammation can raise the ESR [BSH]. Your doctor may repeat the test to see how it changes."
+      },
+      {
+        q: "Is this a sign of something serious?",
+        a: "This pattern shows the shape of the result, not a diagnosis. Your doctor looks at a repeat count, a blood film and your history together before drawing any conclusion [BSH]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want a repeat full blood count with a differential and a blood film, and to review any recent illness and medicines, to understand what is behind the pattern [BSH]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "low-albumin-high-bilirubin-high-de-ritis",
+    patternName: "a liver-function-strain pattern",
+    params: [
+      { label: "Albumin", direction: "low", paramSlug: "albumin" },
+      { label: "Total Bilirubin", direction: "high", paramSlug: "total-bilirubin" },
+      { label: "AST/ALT Ratio", direction: "high", paramSlug: "ast-alt-ratio" }
+    ],
+    primaryKeyword: "low albumin high bilirubin high AST ALT ratio",
+    whyTogether: "a doctor reads albumin, bilirubin and the AST/ALT ratio together because these results reflect different aspects of how the liver is working and are looked at side by side to see the shape of the result",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+      year: "2023"
+    },
+    nextTests: "repeat liver function tests, clotting tests and a liver ultrasound, with a review of alcohol, medicines and your history",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+      year: "2023"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are shifted, which depends on nutrition, alcohol, medicines and your history.",
+    relatedPanelSlug: "liver",
+    comfortNote: "Seeing several liver values flagged together can feel worrying. Some of these values shift with everyday factors, and repeat testing usually helps your doctor clarify the picture.",
+    commonCauses: [
+      {
+        cause: "Lower protein intake or reduced appetite affecting albumin",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Nutrient Requirements for Indians",
+          year: "2020"
+        }
+      },
+      {
+        cause: "Regular alcohol intake",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      },
+      {
+        cause: "Some common medicines affecting liver values",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "Some of these values shift with everyday factors such as diet or alcohol [AASLD]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Could my diet or alcohol be involved?",
+        a: "They can be. Lower protein intake can affect albumin, and regular alcohol can affect liver values [AASLD]. Your doctor can advise on what fits you."
+      },
+      {
+        q: "Does this mean my liver is failing?",
+        a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, clotting tests, an ultrasound and your history together before drawing any conclusion [AASLD]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat liver function and clotting tests and consider an ultrasound, to understand what is behind the pattern [AASLD]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "high-ldh-low-hemoglobin-high-esr",
+    patternName: "a non-specific systemic pattern",
+    params: [
+      { label: "LDH", direction: "high", paramSlug: "ldh" },
+      { label: "Hemoglobin", direction: "low", paramSlug: "hemoglobin" },
+      { label: "ESR", direction: "high", paramSlug: "esr" }
+    ],
+    primaryKeyword: "high LDH low hemoglobin high ESR",
+    whyTogether: "a doctor reads LDH, haemoglobin and ESR together because these are broad, non-specific markers that are looked at side by side to see the shape of the result",
+    source: {
+      body: "NACB",
+      detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+      year: "2011"
+    },
+    nextTests: "a repeat full blood count with a blood film, iron studies and a review of your symptoms and history",
+    nextTestsSource: {
+      body: "NACB",
+      detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+      year: "2011"
+    },
+    cannotDetermine: "These are broad, non-specific markers that describe a picture, not a cause. LDH and ESR rise in many everyday situations and haemoglobin shifts for many reasons, so this combination cannot on its own tell you what is behind the numbers \u2014 that depends on repeat testing, your symptoms and your history.",
+    relatedPanelSlug: "cbc",
+    comfortNote: "Seeing several general markers flagged together can feel worrying. These are non-specific values that move with many ordinary causes, and repeat testing usually helps your doctor clarify the picture.",
+    commonCauses: [
+      {
+        cause: "A recent infection or minor illness raising ESR and LDH",
+        source: {
+          body: "NACB",
+          detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+          year: "2011"
+        }
+      },
+      {
+        cause: "Lower iron from food contributing to a lower haemoglobin",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Nutrient Requirements for Indians",
+          year: "2020"
+        }
+      },
+      {
+        cause: "Everyday sample handling factors that can raise LDH",
+        source: {
+          body: "NACB",
+          detail: "National Academy of Clinical Biochemistry, Laboratory Medicine Practice Guidelines",
+          year: "2011"
+        }
+      }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "These are broad, non-specific markers that move with many ordinary causes such as a recent illness [NACB]. It is a starting point, not a diagnosis \u2014 your doctor works out what it means for you."
+      },
+      {
+        q: "What does a non-specific pattern mean?",
+        a: "It means these values describe a picture rather than pointing to one cause. LDH and ESR rise in many everyday situations, so your doctor uses repeat tests and your history to make sense of them [NACB]."
+      },
+      {
+        q: "Is this a sign of something serious?",
+        a: "This pattern shows the shape of the result, not a diagnosis. Your doctor looks at a repeat count, a blood film and your history together before drawing any conclusion [NACB]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want a repeat full blood count with a blood film and iron studies, and to review your symptoms, to understand what is behind the pattern [NACB]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "high-alp-high-ggt-normal-transaminases",
+    patternName: "a cholestatic pattern",
+    params: [
+      { label: "Alkaline Phosphatase (ALP)", direction: "high", paramSlug: "alkaline-phosphatase-alp" },
+      { label: "GGT", direction: "high", paramSlug: "ggt" },
+      { label: "ALT (SGPT)", direction: "normal", paramSlug: "alt-sgpt" },
+      { label: "AST (SGOT)", direction: "normal", paramSlug: "ast-sgot" }
+    ],
+    primaryKeyword: "high ALP GGT normal ALT AST",
+    whyTogether: "a doctor reads ALP together with GGT because GGT helps show whether a raised ALP is coming from the liver, and the transaminases are read alongside them to see the shape of the result",
+    source: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+      year: "2023"
+    },
+    nextTests: "repeat liver function tests and a liver ultrasound, with a review of medicines and your history",
+    nextTestsSource: {
+      body: "AASLD",
+      detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+      year: "2023"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why ALP and GGT are raised while the transaminases are normal, which depends on medicines, imaging and your history.",
+    relatedPanelSlug: "liver",
+    comfortNote: "Seeing liver-related values flagged together can feel worrying. This pattern has several everyday explanations, and repeat testing usually helps your doctor clarify the picture.",
+    commonCauses: [
+      {
+        cause: "Some common medicines raising ALP and GGT",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      },
+      {
+        cause: "Regular alcohol intake raising GGT",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      },
+      {
+        cause: "Everyday fatty-liver-related changes affecting these enzymes",
+        source: {
+          body: "AASLD",
+          detail: "American Association for the Study of Liver Diseases, Practice Guidance",
+          year: "2023"
+        }
+      }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This pattern has several everyday explanations such as medicines or alcohol [AASLD]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Why are ALP and GGT read together?",
+        a: "Because GGT helps show whether a raised ALP is coming from the liver rather than elsewhere, your doctor reads them side by side [AASLD]."
+      },
+      {
+        q: "Does this mean something is blocking my liver?",
+        a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, an ultrasound and your history together before drawing any conclusion [AASLD]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat liver function tests and consider an ultrasound, and review your medicines, to understand what is behind the pattern [AASLD]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "low-vitamin-d-low-calcium-high-alp",
+    patternName: "a disordered-bone-metabolism pattern",
+    params: [
+      { label: "Vitamin D (25-OH)", direction: "low", paramSlug: "vitamin-d-25-oh" },
+      { label: "Calcium", direction: "low", paramSlug: "calcium" },
+      { label: "Alkaline Phosphatase (ALP)", direction: "high", paramSlug: "alkaline-phosphatase-alp" }
+    ],
+    primaryKeyword: "low vitamin D low calcium high ALP",
+    whyTogether: "a doctor reads vitamin D, calcium and ALP together because these results reflect how the body handles bone minerals and are looked at side by side to see the shape of the result",
+    source: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+      year: "2011"
+    },
+    nextTests: "repeat vitamin D, calcium and ALP, with a review of diet, sunlight and any symptoms",
+    nextTestsSource: {
+      body: "Endocrine Society",
+      detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+      year: "2011"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. It cannot on its own tell you why the values are shifted, which depends on diet, sunlight, absorption, growth and your history.",
+    relatedPanelSlug: "vitamins",
+    comfortNote: "Seeing three related values flagged together can feel worrying. Low vitamin D is very commonly seen in Indian reports, and this pattern frequently has straightforward, addressable reasons.",
+    commonCauses: [
+      {
+        cause: "Limited sunlight exposure from indoor routines or covering up",
+        source: {
+          body: "Endocrine Society",
+          detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+          year: "2011"
+        }
+      },
+      {
+        cause: "Lower vitamin D and calcium from an everyday diet",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Nutrient Requirements for Indians",
+          year: "2020"
+        }
+      },
+      {
+        cause: "Naturally higher ALP during growth, pregnancy or breastfeeding",
+        source: {
+          body: "Endocrine Society",
+          detail: "Endocrine Society, Clinical Practice Guideline on vitamin D",
+          year: "2011"
+        }
+      }
+    ],
+    foodHubSlug: "vitamin-d-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This pattern frequently has straightforward reasons such as limited sunlight or lower dietary intake [Endocrine Society]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Why is ALP read with vitamin D and calcium?",
+        a: "Because ALP relates to how bone minerals are handled, your doctor reads it alongside vitamin D and calcium to see the fuller shape of the result [Endocrine Society]."
+      },
+      {
+        q: "Should I take vitamin D or calcium on my own?",
+        a: "It is best not to before the cause and the right approach are known. Your doctor confirms what is going on first and advises on any steps that suit you."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat vitamin D, calcium and ALP and review your diet, sunlight and any symptoms, to understand what is behind the pattern [Endocrine Society]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "high-ferritin-high-triglycerides-high-ldl",
+    patternName: "a raised-ferritin-with-lipids pattern",
+    params: [
+      { label: "Ferritin", direction: "high", paramSlug: "ferritin" },
+      { label: "Triglycerides", direction: "high", paramSlug: "triglycerides" },
+      { label: "LDL Cholesterol", direction: "high", paramSlug: "ldl-cholesterol" }
+    ],
+    primaryKeyword: "high ferritin high triglycerides high LDL",
+    whyTogether: "a doctor reads ferritin alongside the lipid values because these results can move together, so they are looked at side by side to see the shape of the result",
+    source: {
+      body: "American Heart Association",
+      detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+      year: "2021"
+    },
+    nextTests: "a repeat lipid profile, repeat ferritin with inflammation markers, and a review of weight, alcohol and diet",
+    nextTestsSource: {
+      body: "American Heart Association",
+      detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+      year: "2021"
+    },
+    cannotDetermine: "This combination describes the shape of the result, not its cause. Ferritin also rises with everyday inflammation, so this cannot on its own tell you why the values are raised, which depends on repeat testing, weight, alcohol, diet and your history.",
+    relatedPanelSlug: "lipid",
+    comfortNote: "Seeing ferritin and lipid values flagged together can feel worrying. Ferritin often rises with ordinary factors such as recent inflammation, and repeat testing usually helps your doctor clarify the picture.",
+    commonCauses: [
+      {
+        cause: "Everyday inflammation, such as after a recent illness, raising ferritin",
+        source: {
+          body: "American Heart Association",
+          detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+          year: "2021"
+        }
+      },
+      {
+        cause: "Carrying extra weight, especially around the middle",
+        source: {
+          body: "American Heart Association",
+          detail: "American Heart Association, scientific statement on cardiovascular risk factors",
+          year: "2021"
+        }
+      },
+      {
+        cause: "Everyday diet patterns high in saturated fat or refined carbohydrates",
+        source: {
+          body: "ICMR-NIN",
+          detail: "Indian Council of Medical Research \u2013 National Institute of Nutrition, Dietary Guidelines for Indians",
+          year: "2024"
+        }
+      }
+    ],
+    foodHubSlug: "omega-3-rich-foods",
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Should I be worried about these results?",
+        a: "This pattern often relates to everyday factors, and ferritin in particular rises with ordinary inflammation [American Heart Association]. It is a starting point, not a diagnosis \u2014 your doctor works out the cause."
+      },
+      {
+        q: "Why might ferritin be raised here?",
+        a: "Ferritin goes up with everyday inflammation as well as with iron stores, so a raised value on its own is not specific. Your doctor may repeat it with inflammation markers to make sense of it [American Heart Association]."
+      },
+      {
+        q: "Does this mean I have heart disease?",
+        a: "No. This pattern shows the shape of the result, not a diagnosis. Your doctor looks at repeat tests, your overall risk and your history together before drawing any conclusion [American Heart Association]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may want to repeat the lipid profile and ferritin with inflammation markers, and review weight, alcohol and diet, to understand what is behind the pattern [American Heart Association]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  // ---- NIGHT5 Task 28 — 3 bridge pattern pages ----
+  {
+    slug: "pcos-markers",
+    patternName: "a PCOS marker pattern",
+    params: [
+      {
+        label: "LH",
+        direction: "high",
+        paramSlug: "lh"
+      },
+      {
+        label: "FSH",
+        direction: "normal",
+        paramSlug: "fsh"
+      },
+      {
+        label: "Total Testosterone",
+        direction: "high",
+        paramSlug: "total-testosterone"
+      }
+    ],
+    primaryKeyword: "PCOS marker",
+    whyTogether: "a doctor reads LH alongside FSH and testosterone together, because the balance between these hormones \u2014 an LH that sits higher than FSH with a raised androgen \u2014 is one recognised shape of result, not a single value on its own",
+    source: {
+      body: "American Society for Reproductive Medicine",
+      detail: "American Society for Reproductive Medicine, evaluation of androgen excess and ovulatory dysfunction",
+      year: "2018"
+    },
+    nextTests: "a pelvic ultrasound and a review of your cycle history",
+    nextTestsSource: {
+      body: "American Society for Reproductive Medicine",
+      detail: "American Society for Reproductive Medicine, guidance on assessing ovulatory dysfunction",
+      year: "2018"
+    },
+    cannotDetermine: "Blood markers alone cannot confirm PCOS. The Rotterdam criteria require at least two of three findings \u2014 irregular ovulation, elevated androgens, and polycystic ovaries on ultrasound. An elevated androgen together with an LH:FSH ratio is one criterion, not a complete picture, so this pattern describes the shape of the result and not its cause.",
+    relatedPanelSlug: "hormones",
+    relatedConditionSlug: "pcos",
+    comfortNote: "Seeing hormone values flagged together can feel unsettling. This is a commonly seen pattern, and it has several possible explanations \u2014 PCOS is only one of them, and this result is a starting point for a conversation with your doctor, never a conclusion.",
+    commonCauses: [
+      {
+        cause: "Normal variation between individuals and across the menstrual cycle, since these hormones shift naturally through the month",
+        source: {
+          body: "American Society for Reproductive Medicine",
+          detail: "American Society for Reproductive Medicine, on cyclical variation in reproductive hormones",
+          year: "2018"
+        }
+      },
+      {
+        cause: "Ordinary ovarian function that produces a higher LH relative to FSH without any underlying condition",
+        source: {
+          body: "Endocrine Society",
+          detail: "Endocrine Society clinical practice guideline on androgen excess",
+          year: "2018"
+        }
+      },
+      {
+        cause: "Adrenal sources of androgens, which can raise testosterone independently of the ovaries",
+        source: {
+          body: "Endocrine Society",
+          detail: "Endocrine Society clinical practice guideline on evaluating androgen excess",
+          year: "2018"
+        }
+      },
+      {
+        cause: "Thyroid or prolactin differences, which can affect the balance of these hormones and are checked separately",
+        source: {
+          body: "Endocrine Society",
+          detail: "Endocrine Society guidance on the workup of menstrual and androgen concerns",
+          year: "2018"
+        }
+      }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Does this pattern mean I have PCOS?",
+        a: "No. Blood markers on their own cannot confirm PCOS \u2014 the Rotterdam criteria need at least two of three findings, including an ultrasound and a picture of your cycles [American Society for Reproductive Medicine]. This is one criterion, not a diagnosis, and your doctor puts it together with the rest."
+      },
+      {
+        q: "Why are LH and FSH read together?",
+        a: "The balance between them matters more than either value alone \u2014 an LH that sits higher than FSH is one recognised shape of result, but it is only meaningful alongside your androgen level, cycle history and an ultrasound [American Society for Reproductive Medicine]."
+      },
+      {
+        q: "Could there be another explanation for a raised testosterone?",
+        a: "Yes. Androgens can come from the adrenal glands as well as the ovaries, and there is also normal variation between people, so a single raised value has several possible explanations that your doctor works through [Endocrine Society]."
+      },
+      {
+        q: "What happens next?",
+        a: "Your doctor may suggest a pelvic ultrasound and a review of your cycle history to understand what is behind the pattern [American Society for Reproductive Medicine]. These are steps to gather more information, not treatment."
+      },
+      {
+        q: "Should I start any treatment based on this result?",
+        a: "No. This pattern is a starting point, not a diagnosis, so the sensible next step is understanding the cause with your doctor rather than acting on the numbers alone [Endocrine Society]."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "thyroid-antibody",
+    patternName: "a thyroid-antibody pattern",
+    params: [
+      {
+        label: "Anti-TPO Antibody",
+        direction: "high",
+        paramSlug: "anti-tpo-antibody"
+      },
+      {
+        label: "TSH",
+        direction: "normal",
+        paramSlug: "tsh"
+      }
+    ],
+    primaryKeyword: "thyroid antibody",
+    whyTogether: "a doctor reads thyroid antibodies alongside the TSH, because the antibodies describe an immune process while the TSH shows how the thyroid is currently working \u2014 the two answer different questions and are read side by side",
+    source: {
+      body: "ATA",
+      detail: "American Thyroid Association guidelines on thyroid antibodies and autoimmune thyroid disease",
+      year: "2016"
+    },
+    nextTests: "periodic TSH monitoring over time",
+    nextTestsSource: {
+      body: "ATA",
+      detail: "American Thyroid Association guidance on monitoring thyroid function",
+      year: "2016"
+    },
+    cannotDetermine: "Antibodies present with a normal TSH cannot say whether or when thyroid function will change. That question can only be answered by monitoring over time, so this pattern describes the shape of the result and not what will happen next.",
+    relatedPanelSlug: "thyroid",
+    relatedConditionSlug: "thyroid-disorders",
+    comfortNote: "Having thyroid antibodies does not mean your thyroid is currently malfunctioning. Many people with positive antibodies have normal thyroid function for years. Antibodies indicate an autoimmune process \u2014 the body producing antibodies against thyroid tissue \u2014 while a normal TSH shows the thyroid is working within its usual range for now. Over time, doctors watch the TSH to see whether that picture stays steady.",
+    commonCauses: [
+      {
+        cause: "A common and often stable autoimmune tendency, since positive thyroid antibodies are frequently found in people whose thyroid keeps working normally",
+        source: {
+          body: "ATA",
+          detail: "American Thyroid Association, on the prevalence of thyroid antibodies in the general population",
+          year: "2016"
+        }
+      },
+      {
+        cause: "A family or personal history of autoimmune conditions, which is a recognised reason antibodies may be present",
+        source: {
+          body: "ATA",
+          detail: "American Thyroid Association guidance on autoimmune thyroid disease",
+          year: "2016"
+        }
+      },
+      {
+        cause: "An earlier immune response that has left antibodies detectable while thyroid function remains within its usual range",
+        source: {
+          body: "ATA",
+          detail: "American Thyroid Association, on antibody positivity with normal thyroid function",
+          year: "2016"
+        }
+      }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "Do thyroid antibodies mean my thyroid is not working?",
+        a: "No. Antibodies point to an autoimmune process, but many people with positive antibodies keep normal thyroid function for years, which is why a normal TSH alongside them is reassuring [ATA]."
+      },
+      {
+        q: "What is the difference between the antibodies and the TSH?",
+        a: "They answer different questions: the antibodies describe an immune process, while the TSH shows how the thyroid is currently working [ATA]. That is why a doctor reads them together rather than either one alone."
+      },
+      {
+        q: "Will my thyroid definitely change over time?",
+        a: "Not necessarily. Antibodies present with a normal TSH cannot say whether or when function will change \u2014 only monitoring over time can show that, so this is watched rather than predicted [ATA]."
+      },
+      {
+        q: "What do doctors do about this pattern?",
+        a: "They typically keep an eye on it with periodic TSH monitoring, so any change is noticed early [ATA]. This is observation to gather information, not treatment."
+      },
+      {
+        q: "Should I be worried about these results?",
+        a: "This is a commonly seen pattern, and positive antibodies with a normal TSH often stay stable for a long time [ATA]. It is a reason to monitor, not a diagnosis, and your doctor guides what fits you."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  {
+    slug: "anaemia-subtypes",
+    patternName: "an anaemia-subtype pattern",
+    params: [
+      {
+        label: "Hemoglobin",
+        direction: "low",
+        paramSlug: "hemoglobin"
+      },
+      {
+        label: "MCV",
+        direction: "low",
+        paramSlug: "mcv"
+      }
+    ],
+    primaryKeyword: "anaemia subtype MCV",
+    whyTogether: "a doctor reads the haemoglobin together with the MCV, because the red-cell size sorts a low haemoglobin into subtypes \u2014 small cells, normal-sized cells, or large cells \u2014 and that sorting points to which investigations come next",
+    source: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology guidelines on the investigation of anaemia",
+      year: "2021"
+    },
+    nextTests: "iron studies, and vitamin B12 and folate levels",
+    nextTestsSource: {
+      body: "British Society for Haematology",
+      detail: "British Society for Haematology guidance on investigating the cause of anaemia",
+      year: "2021"
+    },
+    cannotDetermine: "MCV sorts anaemia by red-cell size but not by its cause. Confirming why the cells are the size they are needs iron studies, vitamin B12 and folate, and your history, so this pattern describes the shape of the result and not its cause.",
+    relatedPanelSlug: "cbc",
+    relatedConditionSlug: "anaemia",
+    comfortNote: "Seeing a low haemoglobin with a red-cell size flagged can feel worrying. The MCV is helpful because it groups a low haemoglobin into subtypes \u2014 microcytic with small cells (low MCV, often related to iron), normocytic with normal-sized cells, and macrocytic with large cells (high MCV, often related to vitamin B12 or folate). Each subtype simply points to a different next investigative step, and this is a very commonly seen pattern with straightforward things to check.",
+    commonCauses: [
+      {
+        cause: "Lower iron availability, the most common reason for small cells (a low MCV) with a low haemoglobin",
+        source: {
+          body: "British Society for Haematology",
+          detail: "British Society for Haematology guidelines on iron deficiency and microcytic anaemia",
+          year: "2021"
+        }
+      },
+      {
+        cause: "Increased iron needs during pregnancy or growth, which can shift red cells towards the small end",
+        source: {
+          body: "WHO",
+          detail: "WHO, Haemoglobin concentrations for the diagnosis of anaemia and assessment of severity",
+          year: "2011"
+        }
+      },
+      {
+        cause: "Lower vitamin B12 or folate, a common reason for large cells (a high MCV) that is checked with the same next tests",
+        source: {
+          body: "British Society for Haematology",
+          detail: "British Society for Haematology guidelines on the investigation of macrocytosis",
+          year: "2021"
+        }
+      }
+    ],
+    faqs: [
+      { q: "Should I be worried about these results?", a: "Seeing flagged results can feel worrying, but this is a commonly seen pattern and usually has ordinary, addressable causes. It is a starting point, not a diagnosis \u2014 your doctor works out the cause." },
+      {
+        q: "What does the MCV tell my doctor?",
+        a: "It sorts a low haemoglobin by red-cell size into subtypes \u2014 microcytic (small cells), normocytic (normal-sized), and macrocytic (large cells) \u2014 which points to the next investigations, but it does not by itself give the cause [British Society for Haematology]."
+      },
+      {
+        q: "Does a low MCV mean I am iron deficient?",
+        a: "Not on its own. Small cells with a low haemoglobin are often related to iron, but that has to be confirmed with iron studies rather than assumed from the size alone [British Society for Haematology]."
+      },
+      {
+        q: "What about the other MCV bands?",
+        a: "Normal-sized cells (a normal MCV) and large cells (a high MCV) each suggest different next steps; large cells are often related to vitamin B12 or folate, which is why those are checked [British Society for Haematology]."
+      },
+      {
+        q: "What tests come next?",
+        a: "Your doctor may check iron studies along with vitamin B12 and folate, and review your history, to understand what is behind the pattern [British Society for Haematology]. These are steps to find the cause, not treatment."
+      },
+      {
+        q: "Should I be worried about these results?",
+        a: "This is one of the most commonly seen patterns in blood reports, and it usually has ordinary, checkable causes [WHO]. It is a starting point for finding the cause, not a diagnosis."
+      }
+    ],
+    lastReviewed: "2026-09-14"
+  },
+  // ---- NIGHT6 Task 6 — 17 new patterns (33 → 50), content/patterns/night6.ts ----
+  ...NIGHT6_PATTERNS
+];
+var BY_SLUG = new Map(PATTERN_PAGES.map((p) => [p.slug, p]));
+function getPatternPage(slug) {
+  return BY_SLUG.get(slug) ?? null;
 }
+var ALL_PATTERN_SLUGS = PATTERN_PAGES.map((p) => p.slug);
+
+// lib/results/synthesis.ts
+var RULE_ID_TO_PATTERN_SLUG = {
+  "b12-mcv": "low-hemoglobin-high-mcv",
+  "ferritin-hb": "low-hemoglobin-low-mcv",
+  "tg-hdl": "high-ldl-high-triglycerides-low-hdl",
+  "alt-ggt": "high-alt-high-ggt",
+  "tsh-ft4": "high-tsh-normal-ft4",
+  "creatinine-egfr": "high-creatinine-low-egfr",
+  "normocytic-anaemia": "low-hemoglobin-normal-mcv",
+  "hb-mcv-ferritin-iron-deficiency": "low-hemoglobin-low-mcv",
+  "hb-mcv-macrocytic": "low-hemoglobin-high-mcv",
+  "hb-rdw-anisocytosis": "low-hemoglobin-high-rdw",
+  "wbc-neutrophils-neutrophilia": "high-wbc-high-neutrophils",
+  "tsh-ft4-overt-hypothyroid": "high-tsh-low-ft4",
+  "tsh-ft4-hyperthyroid": "low-tsh-high-ft4",
+  "tsh-antitpo-autoimmune": "high-tsh-high-anti-tpo",
+  "hba1c-tg-hdl-metabolic": "high-hba1c-high-triglycerides-low-hdl",
+  "glucose-hba1c-acute-vs-chronic": "high-fasting-glucose-normal-hba1c",
+  "alt-ast-bilirubin-hepatocellular": "high-alt-high-ast-high-bilirubin",
+  "alp-ggt-cholestatic": "high-alp-high-ggt",
+  "creatinine-normal-egfr-low": "normal-creatinine-low-egfr",
+  // NIGHT5 Group D↔E — new rules link to the new pattern pages.
+  "insulin-homair-s-glucose": "high-fasting-insulin-high-homa-ir",
+  "urate-tg-glucose-hdl": "high-uric-acid-high-triglycerides",
+  "anc-esr-hscrp": "low-anc-high-esr",
+  "ldh-albumin-esr": "high-ldh-low-hemoglobin-high-esr",
+  "alp-ggt-alt-ast-cholestatic": "high-alp-high-ggt-normal-transaminases",
+  "vitd-ca-alp": "low-vitamin-d-low-calcium-high-alp",
+  "ferritin-tg-ldl": "high-ferritin-high-triglycerides-high-ldl",
+  "alt-ast-deritis-low": "low-albumin-high-bilirubin-high-de-ritis",
+  "ggt-tg-glucose-alt-normal": "high-alt-high-ggt-high-triglycerides",
+  // NIGHT6 Task 8 — rules 81–100 link to their pattern pages.
+  "prolactin-lh-cycle": "high-prolactin-low-lh",
+  "homocysteine-b12-folate": "high-homocysteine-low-b12-low-folate",
+  "eosinophils-absolute-count": "high-eosinophils-high-absolute-eosinophil-count",
+  "sodium-osmolality-low": "low-sodium-low-osmolality",
+  "potassium-egfr-bicarbonate": "high-potassium-low-egfr",
+  "prolactin-tsh": "high-tsh-high-prolactin",
+  "ggt-isolated-alt-ast-normal": "high-ggt-normal-alt-ast",
+  "shbg-insulin-tg": "low-shbg-high-fasting-insulin",
+  "normocytic-normal-stores": "low-rbc-normal-mcv-low-reticulocyte",
+  "ldh-urate-phosphate": "high-ldh-high-uric-acid-high-phosphorus",
+  "albumin-crp-esr-protein": "low-albumin-high-crp-low-total-protein",
+  "ana-esr-autoimmune-context": "high-ana-high-esr",
+  "cortisol-glucose-stress": "high-cortisol-high-fasting-glucose",
+  "alp-vitd-ca-pth": "high-alp-low-vitamin-d-low-calcium-high-pth",
+  "testosterone-lh-fsh": "low-testosterone-high-lh",
+  "tg-vldl-hdl-ldl-normal": "high-triglycerides-normal-ldl-low-hdl",
+  "ferritin-tsat-tibc-rdw": "low-ferritin-low-serum-iron-high-tibc",
+  "alt-ggt-ferritin-tg": "high-alt-high-ggt-high-triglycerides",
+  "hscrp-esr-platelets-inflammation": "low-albumin-high-crp-low-total-protein",
+  "egfr-creatinine-cystatin": "high-creatinine-low-egfr"
+};
+function patternSlugForRule(ruleId) {
+  const slug = RULE_ID_TO_PATTERN_SLUG[ruleId];
+  return slug && getPatternPage(slug) ? slug : void 0;
+}
+var MAX_PART_A_SENTENCES = 4;
+var MAX_PART_B_STATEMENTS = 4;
 function isLow(flag) {
   return flag === "low" || flag === "critical_low" || flag === "borderline_low";
 }
@@ -2965,109 +7731,6 @@ function matchesPattern(flag, pattern) {
       return isHigh(flag);
     case "flagged":
       return isFlagged(flag);
-    case "normal":
-      return flag === "normal";
-  }
-}
-function severity(flag) {
-  if (flag.startsWith("critical")) return 0;
-  if (flag === "low" || flag === "high") return 1;
-  if (flag.startsWith("borderline")) return 2;
-  return 3;
-}
-function generateReportQuestions(params, opts = {}) {
-  const max = opts.max ?? DEFAULT_MAX;
-  const byName = new Map(params.map((p) => [p.canonical, p]));
-  const flagged = params.filter((p) => isFlagged(p.flag)).sort((a, b) => severity(a.flag) - severity(b.flag));
-  const aboutThis = [];
-  const whatNext = [];
-  const retest = [];
-  const bigger = [];
-  for (const rule of COMBINATION_RULES) {
-    const matched = rule.params.map((rp) => {
-      const p = byName.get(rp.canonical);
-      return p && matchesPattern(p.flag, rp.pattern) ? p : null;
-    });
-    if (matched.every((m) => m !== null)) {
-      const vals = matched.map((p) => ({ value: p.value, unit: p.unit }));
-      aboutThis.push(rule.question(vals));
-    }
-  }
-  const sex = (opts.sex ?? "").trim();
-  const actionCtx = {
-    sexNoun: sex ? sexNoun(sex) : null,
-    hasAge: !!(opts.ageBand ?? "").trim()
-  };
-  for (const p of flagged) {
-    const hba1c = buildHba1cQuestion(p);
-    if (hba1c) {
-      whatNext.push(hba1c);
-      continue;
-    }
-    const q = buildActionableQuestion(p, actionCtx);
-    if (q) whatNext.push(q);
-  }
-  if (flagged.length > 0) {
-    whatNext.push(
-      `Given my out-of-range results, is there anything you would suggest I do or change?`
-    );
-    whatNext.push(
-      `Which of these results matters most for someone like me, and which can I set aside for now?`
-    );
-  }
-  if (flagged.length > 0) {
-    retest.push(`Which of my results should be repeated, and when?`);
-  }
-  for (const cov of opts.coverage ?? []) {
-    if (cov.tested < cov.total) {
-      bigger.push(
-        `My ${cov.panelName} was only partly done (${cov.tested} of ${cov.total} tests) \u2014 is it worth completing the rest?`
-      );
-    }
-  }
-  if (flagged.length === 0 && aboutThis.length === 0) {
-    aboutThis.push(
-      `All my results are within range \u2014 is there anything in them you would still want to keep an eye on?`
-    );
-  }
-  const rawGroups = [
-    { group: "about_this_result", questions: aboutThis },
-    { group: "what_to_do_next", questions: whatNext },
-    { group: "about_retesting", questions: retest },
-    { group: "about_the_bigger_picture", questions: bigger }
-  ];
-  let budget = max;
-  const out = [];
-  for (const g of rawGroups) {
-    if (budget <= 0) break;
-    const take = g.questions.slice(0, budget);
-    if (take.length === 0) continue;
-    budget -= take.length;
-    out.push({ group: g.group, questions: take });
-  }
-  return out;
-}
-
-// lib/results/synthesis.ts
-var MAX_PART_A_SENTENCES = 4;
-var MAX_PART_B_STATEMENTS = 4;
-function isLow2(flag) {
-  return flag === "low" || flag === "critical_low" || flag === "borderline_low";
-}
-function isHigh2(flag) {
-  return flag === "high" || flag === "critical_high" || flag === "borderline_high";
-}
-function isFlagged2(flag) {
-  return isLow2(flag) || isHigh2(flag);
-}
-function matchesPattern2(flag, pattern) {
-  switch (pattern) {
-    case "low":
-      return isLow2(flag);
-    case "high":
-      return isHigh2(flag);
-    case "flagged":
-      return isFlagged2(flag);
     case "normal":
       return flag === "normal";
   }
@@ -3111,12 +7774,12 @@ function proportionalDistance(p) {
   if (refLow === null || refHigh === null) return 0;
   const width = refHigh - refLow;
   if (!Number.isFinite(width) || width <= 0) return 0;
-  if (isHigh2(flag)) return (value - refHigh) / width;
-  if (isLow2(flag)) return (refLow - value) / width;
+  if (isHigh(flag)) return (value - refHigh) / width;
+  if (isLow(flag)) return (refLow - value) / width;
   return 0;
 }
 function orderFlaggedForSummary(params) {
-  return params.filter((p) => isFlagged2(p.flag)).map((p, i) => ({ p, i })).sort((a, b) => {
+  return params.filter((p) => isFlagged(p.flag)).map((p, i) => ({ p, i })).sort((a, b) => {
     const cr = criticalRank(a.p.flag) - criticalRank(b.p.flag);
     if (cr !== 0) return cr;
     const dd = proportionalDistance(b.p) - proportionalDistance(a.p);
@@ -3124,29 +7787,24 @@ function orderFlaggedForSummary(params) {
     return a.i - b.i;
   }).map((x) => x.p);
 }
-function buildSynthesisPartA(params) {
+function buildSynthesisPartA(params, cap = MAX_PART_A_SENTENCES) {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
-  const named = ordered.slice(0, MAX_PART_A_SENTENCES);
-  const sentences = named.map((p) => {
-    return `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`;
-  });
-  const remaining = ordered.length - named.length;
-  if (remaining > 0) {
-    sentences.push(
-      `Another ${remaining} ${remaining === 1 ? "value is" : "values are"} outside your lab's range, listed below.`
-    );
-  }
-  return sentences;
+  const named = ordered.slice(0, cap);
+  return named.map((p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`);
+}
+function partAOverflowCount(params, cap = MAX_PART_A_SENTENCES) {
+  return Math.max(0, orderFlaggedForSummary(params).length - cap);
 }
 function buildSynthesisPartB(params) {
   const byName = new Map(params.map((p) => [p.canonical, p]));
   const out = [];
   for (const rule of COMBINATION_RULES) {
     if (out.length >= MAX_PART_B_STATEMENTS) break;
+    if (rule.reviewPending) continue;
     const matched = rule.params.map((rp) => {
       const p = byName.get(rp.canonical);
-      return p && matchesPattern2(p.flag, rp.pattern) ? p : null;
+      return p && matchesPattern(p.flag, rp.pattern) ? p : null;
     });
     if (!matched.every((m) => m !== null)) continue;
     const involved = matched;
@@ -3166,10 +7824,66 @@ function buildSynthesisPartB(params) {
       ruleId: rule.id,
       text,
       citation: rule.source.body,
-      params: involved.map((p) => p.canonical)
+      params: involved.map((p) => p.canonical),
+      patternPageSlug: patternSlugForRule(rule.id)
     });
   }
   return out;
+}
+var REASSURING_PRIORITY = [
+  "HbA1c",
+  "Fasting Glucose",
+  "Creatinine",
+  "eGFR",
+  "TSH",
+  "Free T4 (FT4)",
+  "LDL Cholesterol",
+  "HDL Cholesterol",
+  "Total Cholesterol",
+  "Triglycerides",
+  "Hemoglobin",
+  "Ferritin",
+  "Vitamin D (25-OH)",
+  "Vitamin B12",
+  "Calcium",
+  "Uric Acid",
+  "CRP",
+  "ALT (SGPT)",
+  "AST (SGOT)",
+  "Total Bilirubin",
+  "Albumin",
+  "Platelet Count",
+  "WBC",
+  "Sodium",
+  "Potassium",
+  "GGT",
+  "ALP"
+];
+var REASSURING_INDEX = new Map(REASSURING_PRIORITY.map((n, i) => [n, i]));
+var MAX_REASSURING = 3;
+function buildSynthesisReassuring(params) {
+  const candidates = params.filter(
+    (p) => p.flag === "normal" && isComparable(p) && REASSURING_INDEX.has(p.canonical)
+  );
+  const ordered = candidates.map((p, i) => ({ p, i })).sort((a, b) => {
+    const br = Number(Boolean(b.p.bodyRole)) - Number(Boolean(a.p.bodyRole));
+    if (br !== 0) return br;
+    const pr = (REASSURING_INDEX.get(a.p.canonical) ?? Infinity) - (REASSURING_INDEX.get(b.p.canonical) ?? Infinity);
+    if (pr !== 0) return pr;
+    return a.i - b.i;
+  }).map((x) => x.p);
+  return ordered.slice(0, MAX_REASSURING).map((p) => `Your ${p.canonical} (${fmt3(p.value, p.unit)}) is within your lab's range.`);
+}
+var GLOBAL_CANNOT_DETERMINE = "This summary is based on the values in your report. It does not account for your symptoms, medications, or medical history \u2014 your doctor interprets results with all of that context.";
+function buildCannotDetermine(partB) {
+  const byId = new Map(COMBINATION_RULES.map((r) => [r.id, r]));
+  const out = [];
+  for (const b of partB) {
+    const rule = byId.get(b.ruleId);
+    if (rule?.cannotConclude) out.push(rule.cannotConclude);
+  }
+  out.push(GLOBAL_CANNOT_DETERMINE);
+  return [...new Set(out)];
 }
 function buildSynthesisPartC(params) {
   const total = params.length;
@@ -3180,18 +7894,182 @@ function buildSynthesisPartC(params) {
   }
   return `${normal} of your ${total} results are within your lab's range.`;
 }
-function buildReportSummary(params) {
-  const partA = buildSynthesisPartA(params);
+function isComparable(p) {
+  return p.refLow !== null || p.refHigh !== null;
+}
+function buildSummaryOpener(flaggedCount, comparableCount) {
+  if (comparableCount === 0) return void 0;
+  if (flaggedCount === 0)
+    return `All ${comparableCount} results with a reference range are within your lab's ranges.`;
+  if (flaggedCount === 1)
+    return `1 of ${comparableCount} results is outside your lab's reference range.`;
+  return `${flaggedCount} of ${comparableCount} results are outside your lab's reference ranges.`;
+}
+var TRIAGE_TEXT = {
+  "all-clear": "All results with a reference range are within your lab's ranges. Worth keeping for your next routine check-up.",
+  routine: "Some results are worth mentioning at your next routine appointment. There is no need to rush.",
+  timely: "One or more results are significantly outside your lab's range. Consider contacting your doctor this week rather than waiting for your next routine appointment."
+};
+function buildTriage(params) {
+  const hasCritical = params.some(
+    (p) => p.flag === "critical_high" || p.flag === "critical_low"
+  );
+  const anyFlagged = params.some((p) => isFlagged(p.flag));
+  const level = hasCritical ? "timely" : anyFlagged ? "routine" : "all-clear";
+  return { level, text: TRIAGE_TEXT[level] };
+}
+function buildReportSummary(params, opts = {}) {
+  const cap = opts.partACap ?? MAX_PART_A_SENTENCES;
+  const partA = buildSynthesisPartA(params, cap);
+  const partAOverflow = partAOverflowCount(params, cap);
   const partB = buildSynthesisPartB(params);
   const partC = buildSynthesisPartC(params);
   const orderedFlagged = orderFlaggedForSummary(params).map((p) => p.canonical);
+  const comparable = params.filter(isComparable);
+  const comparableCount = comparable.length;
+  const flaggedCount = comparable.filter((p) => isFlagged(p.flag)).length;
+  const opener = buildSummaryOpener(flaggedCount, comparableCount);
+  const reassuring = buildSynthesisReassuring(params);
+  const cannotDetermine = buildCannotDetermine(partB);
+  const triage = buildTriage(params);
   return {
+    triageLevel: triage.level,
+    triageText: triage.text,
+    opener,
+    flaggedCount,
+    comparableCount,
+    reassuring,
+    cannotDetermine,
     partA,
+    partAOverflow,
     partB,
     partC,
     orderedFlagged,
-    hasContent: partA.length > 0 || partB.length > 0 || partC.trim().length > 0
+    hasContent: partA.length > 0 || partB.length > 0 || partC.trim().length > 0 || reassuring.length > 0
   };
+}
+
+// lib/questions/generate.ts
+var DEFAULT_MAX = 6;
+function sexNoun(sex) {
+  const s = sex.trim().toLowerCase();
+  if (s === "male") return "man";
+  if (s === "female") return "woman";
+  return s;
+}
+function isLow2(flag) {
+  return flag === "low" || flag === "critical_low" || flag === "borderline_low";
+}
+function isHigh2(flag) {
+  return flag === "high" || flag === "critical_high" || flag === "borderline_high";
+}
+function isFlagged2(flag) {
+  return isLow2(flag) || isHigh2(flag);
+}
+function matchesPattern2(flag, pattern) {
+  switch (pattern) {
+    case "low":
+      return isLow2(flag);
+    case "high":
+      return isHigh2(flag);
+    case "flagged":
+      return isFlagged2(flag);
+    case "normal":
+      return flag === "normal";
+  }
+}
+function severity(flag) {
+  if (flag.startsWith("critical")) return 0;
+  if (flag === "low" || flag === "high") return 1;
+  if (flag.startsWith("borderline")) return 2;
+  return 3;
+}
+function generateReportQuestions(params, opts = {}) {
+  const max = opts.max ?? DEFAULT_MAX;
+  const byName = new Map(params.map((p) => [p.canonical, p]));
+  const flagged = params.filter((p) => isFlagged2(p.flag)).sort((a, b) => severity(a.flag) - severity(b.flag));
+  const aboutThis = [];
+  const whatNext = [];
+  const retest = [];
+  const bigger = [];
+  const firedRules = COMBINATION_RULES.filter(
+    (rule) => rule.params.every((rp) => {
+      const p = byName.get(rp.canonical);
+      return p != null && matchesPattern2(p.flag, rp.pattern);
+    })
+  );
+  for (const rule of firedRules) {
+    aboutThis.push(
+      `Two of my results came back flagged together \u2014 ${rule.groupLabel}. Could these be connected, and is there something I should look into?`
+    );
+  }
+  if (firedRules.length > 0) {
+    const first = firedRules[0];
+    whatNext.push(
+      `What would the next step usually be when ${first.groupLabel} show up flagged together?`
+    );
+    const slug = patternSlugForRule(first.id);
+    const pattern = slug ? getPatternPage(slug) : null;
+    if (pattern && (pattern.foodHubSlug || pattern.lifestyleNote)) {
+      whatNext.push(
+        `Is there anything I could try in terms of diet or activity that might help with ${first.groupLabel}?`
+      );
+    }
+    bigger.push(`Is this the kind of thing that changes quickly, or is it usually slow-moving?`);
+  }
+  const sex = (opts.sex ?? "").trim();
+  const actionCtx = {
+    sexNoun: sex ? sexNoun(sex) : null,
+    hasAge: !!(opts.ageBand ?? "").trim()
+  };
+  for (const p of flagged) {
+    const hba1c = buildHba1cQuestion({ canonical: p.canonical, flag: p.flag });
+    if (hba1c) {
+      whatNext.push(hba1c);
+      continue;
+    }
+    const q = buildActionableQuestion({ canonical: p.canonical, flag: p.flag }, actionCtx);
+    if (q) whatNext.push(q);
+  }
+  if (flagged.length > 0) {
+    whatNext.push(
+      `Given my out-of-range results, is there anything you would suggest I do or change?`
+    );
+    whatNext.push(
+      `Which of these results matters most for someone like me, and which can I set aside for now?`
+    );
+  }
+  if (flagged.length > 0) {
+    retest.push(`Which of my results should be repeated, and when?`);
+  }
+  for (const cov of opts.coverage ?? []) {
+    if (cov.tested < cov.total) {
+      bigger.push(
+        `My ${cov.panelName} was only partly done (${cov.tested} of ${cov.total} tests) \u2014 is it worth completing the rest?`
+      );
+    }
+  }
+  if (flagged.length === 0 && aboutThis.length === 0) {
+    aboutThis.push(
+      `All my results are within range \u2014 is there anything in them you would still want to keep an eye on?`
+    );
+  }
+  const rawGroups = [
+    { group: "about_this_result", questions: aboutThis },
+    { group: "what_to_do_next", questions: whatNext },
+    { group: "about_retesting", questions: retest },
+    { group: "about_the_bigger_picture", questions: bigger }
+  ];
+  let budget = max;
+  const out = [];
+  for (const g of rawGroups) {
+    if (budget <= 0) break;
+    const take = g.questions.slice(0, budget);
+    if (take.length === 0) continue;
+    budget -= take.length;
+    out.push({ group: g.group, questions: take });
+  }
+  return out;
 }
 
 // lib/ai/index.ts
@@ -3385,7 +8263,11 @@ async function storeResults(supabase, params, deps = {}) {
     flag: m.flag,
     extraction_confidence: Number.isFinite(m.confidence) ? m.confidence : null,
     source_location: m.sourceLocation,
-    quality_flags: m.qualityFlags ?? []
+    quality_flags: m.qualityFlags ?? [],
+    // EXTRACTION2 display fields (FINAL task-2) — plaintext printed form + operator,
+    // so the card renders "<0.005" / "Non-Reactive". Non-PII (a value, not a name).
+    value_text: m.valueText ?? null,
+    value_operator: m.valueOperator ?? "none"
   }));
   if (rows.length) {
     const { error } = await supabase.from("report_parameters").insert(rows);
@@ -3663,6 +8545,7 @@ async function runEdgePipeline(reportId, deps = {}) {
   const doExtract = deps.extract ?? extractCandidateRows;
   const doStructured = deps.structured ?? (deps.extract || deps.extractPdf ? void 0 : extractStructuredRows);
   const doCanon = deps.canonicalize ?? canonicalizeRows;
+  const nameResolver = deps.nameResolver ?? (deps.extract || deps.extractPdf || deps.structured || deps.canonicalize || deps.vision || deps.download || deps.downloadAll ? void 0 : makeNameResolver(supabase));
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
   const doNotify = deps.notify ?? sendCompletionEmails;
@@ -3889,7 +8772,7 @@ async function runEdgePipeline(reportId, deps = {}) {
     let labComments = [];
     let panelSummary = [];
     try {
-      const allMatches = await doCanon(rows, supabase, region);
+      const allMatches = await doCanon(rows, supabase, region, { resolver: nameResolver });
       labComments = collectLabComments(allMatches.filter(keepQualityMatch));
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");

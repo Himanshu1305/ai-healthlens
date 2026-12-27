@@ -49,6 +49,7 @@ import { extractCandidateRows, normalizeUnit, parseNumeric } from "@/lib/pipelin
 import { extractStructuredRows, scrubForExtraction } from "@/lib/pipeline/structured-candidates";
 import { sanitizeUnit } from "@/lib/results/unit";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
+import { makeNameResolver, type NameResolver } from "@/lib/parameters/ai-resolve";
 import { dedupeMatches } from "@/lib/pipeline/dedupe";
 import { collectLabComments, type LabComment } from "@/lib/pipeline/lab-comments";
 import {
@@ -211,6 +212,8 @@ export interface PipelineDeps {
    *  drive the deterministic regex path via a custom extract/extractPdf. */
   structured?: typeof extractStructuredRows;
   canonicalize?: typeof canonicalizeRows;
+  /** Last-step AI name resolver (cached, dictionary-constrained). Production default only. */
+  nameResolver?: NameResolver;
   analyze?: typeof analyzeReport;
   store?: typeof storeResults;
   notify?: typeof sendCompletionEmails;
@@ -419,6 +422,13 @@ export async function runEdgePipeline(
   const doStructured: typeof extractStructuredRows | undefined =
     deps.structured ?? (deps.extract || deps.extractPdf ? undefined : extractStructuredRows);
   const doCanon = deps.canonicalize ?? canonicalizeRows;
+  // The AI name resolver runs only on the real production path (same rule as the
+  // structured extractor): a test that injects extraction never calls a model.
+  const nameResolver: NameResolver | undefined =
+    deps.nameResolver ??
+    (deps.extract || deps.extractPdf || deps.structured || deps.canonicalize || deps.vision || deps.download || deps.downloadAll
+      ? undefined
+      : makeNameResolver(supabase));
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
   const doNotify = deps.notify ?? sendCompletionEmails;
@@ -749,7 +759,7 @@ export async function runEdgePipeline(
     let labComments: LabComment[] = [];
     let panelSummary: string[] = [];
     try {
-      const allMatches = await doCanon(rows, supabase, region);
+      const allMatches = await doCanon(rows, supabase, region, { resolver: nameResolver });
       // Collect qualitative morphology comments BEFORE dedupe drops them (9B).
       labComments = collectLabComments(allMatches.filter(keepQualityMatch));
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));

@@ -83,7 +83,7 @@ describe("PHASE 1 positive — printed range flags an unmatched value", () => {
 
     it(`${name} ${value} in ${low}–${high} → ${expected} (canonicalize, parameter_id null)`, async () => {
       const [m] = await canonicalizeRows(
-        [row(name + " (unknown)", String(value), low, high)],
+        [row(name + " zz-unmapped", String(value), low, high)],
         mockSupabase(),
         "IN",
       );
@@ -102,7 +102,7 @@ describe("PHASE 1 positive — printed range flags an unmatched value", () => {
       "IN",
     );
     const [unmatched] = await canonicalizeRows(
-      [row("Serum Ca (unknown lab name)", "8.5", 8.8, 10.6)],
+      [row("Serum Xq (unknown lab name)", "8.5", 8.8, 10.6)],
       mockSupabase(),
       "IN",
     );

@@ -37,7 +37,8 @@
     "pdfError": "We couldn't make the PDF just now. Please try again.",
     "summaryHeading": "Understand your whole report",
     "summaryBody": "Pro reads your results together and explains, in plain words, what a doctor would look at first.",
-    "benefitSummary": "Plain-language reading of your whole report"
+    "benefitSummary": "Plain-language reading of your whole report",
+    "proStripHeading": "Go further with Pro"
   },
   "nav": {
     "home": "Home",

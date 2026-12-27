@@ -26,7 +26,14 @@
  */
 export function normalizeAlias(raw: string | null | undefined): string {
   let s = (raw ?? "").toLowerCase();
-  s = s.replace(/\s*\([^)]*\)\s*$/, " "); // trailing "(Enzymatic)" / "(Aspartate Aminotransferase)"
+  // Drop a trailing "(Enzymatic)" / "(Aspartate Aminotransferase)" — but never a
+  // QUALIFIER: "Calcium (adjusted)" or "Bilirubin (Direct)" is a different test
+  // from plain "Calcium" / "Bilirubin", so those brackets must survive.
+  s = s.replace(/\s*\(([^)]*)\)\s*$/, (m, inner: string) =>
+    /^\s*(total|direct|indirect|free|fasting|random|adjusted|corrected|ionised|ionized|conjugated|unconjugated|absolute|relative|urine|urinary|sd|csf|ratio)\s*$/i.test(inner)
+      ? ` ${inner} `
+      : " ",
+  );
   s = s.replace(/^\s*(s\.|serum|plasma|p\.)\s+/i, ""); // Indian serum/plasma prefixes
   s = s.replace(/[.\-/]/g, " "); // "- Total", "Creat.", "S/Creatinine" → spaces
   s = s.replace(/\s+/g, " ").trim();
@@ -103,6 +110,103 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Absolute Eosinophil Count (AEC)", "Absolute Eosinophil Count"],
   ["ABC", "Absolute Basophil Count"],
   ["Absolute Basophil Count (ABC)", "Absolute Basophil Count"],
+  // ── DEC 2026 — common printed names that were showing as "not recognised".
+  // RHS = the dictionary display_name (= the guide page's canonical). Same-analyte only.
+  // Thyroid
+  ["TT3", "Total T3"], ["T3", "Total T3"], ["T3 Total", "Total T3"], ["Total T3", "Total T3"],
+  ["Tri-iodothyronine Total", "Total T3"], ["Triiodothyronine", "Total T3"], ["Tri-iodothyronine", "Total T3"],
+  ["TT4", "Total T4"], ["T4", "Total T4"], ["T4 Total", "Total T4"], ["Total T4", "Total T4"],
+  ["Thyroxine - Total", "Total T4"], ["Thyroxine", "Total T4"],
+  ["FT3", "Free T3 (FT3)"], ["Free T3", "Free T3 (FT3)"], ["Free Triiodothyronine", "Free T3 (FT3)"], ["Free Tri-iodothyronine", "Free T3 (FT3)"],
+  ["FT4", "Free T4 (FT4)"], ["Free T4", "Free T4 (FT4)"], ["Free Thyroxine", "Free T4 (FT4)"],
+  ["TSH Ultrasensitive", "TSH"], ["Ultrasensitive TSH", "TSH"], ["US TSH", "TSH"], ["TSH 3rd Generation", "TSH"],
+  ["TSH Third Generation", "TSH"], ["Thyrotropin", "TSH"],
+  // CBC indices
+  ["MCV", "MCV"], ["Mean Corpuscular Volume", "MCV"], ["Mean Cell Volume", "MCV"], ["Red Blood Cell Mean Cell Volume", "MCV"],
+  ["MCH", "MCH"], ["Mean Corpuscular Hemoglobin", "MCH"], ["Mean Corpuscular Haemoglobin", "MCH"], ["Mean Cell Haemoglobin", "MCH"], ["Mean Cell Hemoglobin", "MCH"],
+  ["MCHC", "MCHC"], ["Mean Corpuscular Hemoglobin Concentration", "MCHC"], ["Mean Corpuscular Haemoglobin Concentration", "MCHC"],
+  ["Mean Corpuscular Haemoglobin Concen", "MCHC"], ["Mean Corpuscular Hb Conc", "MCHC"], ["Mean Cell Haemoglobin Concentration", "MCHC"],
+  ["RBC", "RBC"], ["RBC Count", "RBC"], ["Red Blood Cells", "RBC"], ["Red Blood Cell Count", "RBC"], ["Total RBC Count", "RBC"], ["Erythrocyte Count", "RBC"], ["Erythrocytes", "RBC"],
+  ["WBC", "WBC"], ["WBCs", "WBC"], ["White Blood Cells", "WBC"], ["White Blood Cell Count", "WBC"], ["Total WBC Count", "WBC"], ["Leucocytes", "WBC"], ["Leukocytes", "WBC"],
+  ["RDW", "RDW"], ["RDW CV", "RDW"], ["RDW-CV", "RDW"], ["Red Cell Distribution Width", "RDW"], ["Red Cell Distribution Width CV", "RDW"],
+  ["MPV", "MPV"], ["Mean Platelet Volume", "MPV"],
+  ["PDW", "PDW"], ["Platelet Distribution Width", "PDW"],
+  ["Platelets", "Platelet Count"], ["Platelet Count", "Platelet Count"], ["Total Platelet Count", "Platelet Count"], ["PLT", "Platelet Count"],
+  ["Hb", "Hemoglobin"], ["Haemoglobin", "Hemoglobin"], ["Hemoglobin", "Hemoglobin"], ["HGB", "Hemoglobin"],
+  ["HCT", "Hematocrit (PCV)"], ["Haematocrit", "Hematocrit (PCV)"], ["Hematocrit", "Hematocrit (PCV)"],
+  ["ESR", "ESR"], ["Erythrocyte Sedimentation Rate", "ESR"], ["ESR After One Hour", "ESR"], ["ESR 1st Hour", "ESR"],
+  // Differential — percentages
+  ["Neutrophils", "Neutrophils"], ["Polymorphs", "Neutrophils"], ["Segmented Neutrophils", "Neutrophils"], ["NEU%", "Neutrophils"], ["NEU% Relative", "Neutrophils"],
+  ["Lymphocytes", "Lymphocytes"], ["LYM% Relative", "Lymphocytes"], ["Monocytes", "Monocytes"], ["MON% Relative", "Monocytes"],
+  ["Eosinophils", "Eosinophils"], ["EOS% Relative", "Eosinophils"], ["Basophils", "Basophils"],
+  // Differential — absolute counts
+  ["Absolute Neutrophils", "Absolute Neutrophil Count"], ["Neutrophils Absolute Count", "Absolute Neutrophil Count"], ["Absolute Neutrophil Count", "Absolute Neutrophil Count"], ["NEU Absolute", "Absolute Neutrophil Count"], ["Neutrophil Count", "Absolute Neutrophil Count"],
+  ["Absolute Lymphocytes", "Absolute Lymphocyte Count"], ["Lymphocytes Absolute Count", "Absolute Lymphocyte Count"], ["Absolute Lymphocyte Count", "Absolute Lymphocyte Count"], ["LYM Absolute", "Absolute Lymphocyte Count"], ["Lymphocyte Count", "Absolute Lymphocyte Count"],
+  ["Absolute Monocytes", "Absolute Monocyte Count"], ["Monocyte Absolute Count", "Absolute Monocyte Count"], ["Absolute Monocyte Count", "Absolute Monocyte Count"], ["MON Absolute", "Absolute Monocyte Count"], ["Monocyte Count", "Absolute Monocyte Count"],
+  ["Absolute Eosinophils", "Absolute Eosinophil Count"], ["Eosinophils Absolute Count", "Absolute Eosinophil Count"], ["Absolute Eosinophil Count", "Absolute Eosinophil Count"], ["EOS Absolute", "Absolute Eosinophil Count"], ["Eosinophil Count", "Absolute Eosinophil Count"],
+  ["Absolute Basophils", "Absolute Basophil Count"], ["Basophils Absolute Count", "Absolute Basophil Count"], ["Absolute Basophil Count", "Absolute Basophil Count"], ["BAS Absolute", "Absolute Basophil Count"], ["Basophil Count", "Absolute Basophil Count"],
+  // Sugar
+  ["Glucose Random", "Random Glucose"], ["Random Blood Sugar", "Random Glucose"], ["RBS", "Random Glucose"], ["Random Glucose", "Random Glucose"],
+  ["Glucose Fasting", "Fasting Glucose"], ["Fasting Blood Sugar", "Fasting Glucose"], ["FBS", "Fasting Glucose"], ["Fasting Plasma Glucose", "Fasting Glucose"], ["FPG", "Fasting Glucose"],
+  ["Glucose PP", "Postprandial Glucose"], ["Post Prandial Blood Sugar", "Postprandial Glucose"], ["PPBS", "Postprandial Glucose"], ["Glucose Post Prandial", "Postprandial Glucose"],
+  ["HbA1c", "HbA1c"], ["Glycosylated Haemoglobin", "HbA1c"], ["Glycosylated Hemoglobin", "HbA1c"], ["Glycated Haemoglobin", "HbA1c"], ["Glycated Hemoglobin", "HbA1c"], ["A1c", "HbA1c"],
+  ["Fasting Insulin", "Fasting Insulin"], ["Insulin Fasting", "Fasting Insulin"],
+  // Inflammation
+  ["CRP", "CRP"], ["C-Reactive Protein", "CRP"], ["C Reactive Protein", "CRP"],
+  ["hsCRP", "hs-CRP"], ["hs-CRP", "hs-CRP"], ["High Sensitivity C-Reactive Protein", "hs-CRP"], ["High Sensitivity CRP", "hs-CRP"],
+  // Iron studies & minerals
+  ["Iron", "Serum Iron"], ["Fe", "Serum Iron"], ["Serum Iron", "Serum Iron"],
+  ["TIBC", "TIBC"], ["Total Iron Binding Capacity", "TIBC"], ["UIBC", "UIBC"], ["Unsaturated Iron Binding Capacity", "UIBC"],
+  ["Transferrin Saturation", "Transferrin Saturation"], ["% Saturation", "Transferrin Saturation"], ["Iron Saturation", "Transferrin Saturation"],
+  ["Magnesium", "Magnesium"], ["Mg", "Magnesium"],
+  ["Sodium", "Sodium"], ["Na", "Sodium"], ["Potassium", "Potassium"], ["K", "Potassium"], ["Chloride", "Chloride"], ["Cl", "Chloride"],
+  ["Calcium", "Calcium"], ["Total Calcium", "Calcium"], ["Ca", "Calcium"],
+  ["Phosphorus", "Phosphorus"], ["Inorganic Phosphorus", "Phosphorus"], ["Phosphate", "Phosphorus"],
+  // Proteins, kidney, liver
+  ["Albumin", "Albumin"], ["ALB", "Albumin"], ["Total Protein", "Total Protein"], ["TP", "Total Protein"], ["Proteins Total", "Total Protein"],
+  ["Globulin", "Globulin"], ["A/G Ratio", "A/G Ratio"], ["Albumin/Globulin Ratio", "A/G Ratio"],
+  ["Crea", "Creatinine"], ["Creatinine Blood", "Creatinine"],
+  ["UA", "Uric Acid"],
+  ["ALP", "Alkaline Phosphatase (ALP)"], ["Alkaline Phosphatase", "Alkaline Phosphatase (ALP)"],
+  ["TBIL", "Total Bilirubin"], ["DBIL", "Direct Bilirubin"], ["IBIL", "Indirect Bilirubin"],
+  ["Bilirubin Conjugated", "Direct Bilirubin"], ["Bilirubin Unconjugated", "Indirect Bilirubin"],
+  ["LDH", "LDH"], ["Lactate Dehydrogenase", "LDH"],
+  // Lipids
+  ["Cholesterol", "Total Cholesterol"], ["Total Cholesterol", "Total Cholesterol"], ["Chol", "Total Cholesterol"],
+  ["HDL", "HDL Cholesterol"], ["HDL Cholesterol", "HDL Cholesterol"], ["HDL-C", "HDL Cholesterol"], ["HDLD", "HDL Cholesterol"], ["HDL Direct", "HDL Cholesterol"],
+  ["LDL", "LDL Cholesterol"], ["LDL Cholesterol", "LDL Cholesterol"], ["LDL-C", "LDL Cholesterol"], ["LDLC", "LDL Cholesterol"], ["LDL Direct", "LDL Cholesterol"],
+  ["VLDL", "VLDL Cholesterol"], ["VLDL Cholesterol", "VLDL Cholesterol"],
+  ["Triglycerides", "Triglycerides"], ["Triglyceride", "Triglycerides"], ["TG", "Triglycerides"], ["TGL", "Triglycerides"],
+  ["Non HDL Cholesterol", "Non-HDL Cholesterol"],
+  ["Total Cholesterol / HDL Cholesterol Ratio", "TC/HDL Ratio"], ["Total Cholesterol/HDL Ratio", "TC/HDL Ratio"], ["Chol/HDL Ratio", "TC/HDL Ratio"], ["TC/HDL Ratio", "TC/HDL Ratio"],
+  // Hormones, vitamins, cardiac
+  ["Testosterone", "Total Testosterone"], ["Total Testosterone", "Total Testosterone"],
+  ["AMH", "AMH"], ["Anti-Mullerian Hormone", "AMH"], ["Anti Mullerian Hormone", "AMH"],
+  ["DHEA-S", "DHEA-S"], ["DHEAS", "DHEA-S"], ["Dehydroepiandrosterone Sulphate", "DHEA-S"], ["Dehydroepiandrosterone Sulfate", "DHEA-S"],
+  ["Estradiol", "Estradiol (E2)"], ["E2", "Estradiol (E2)"],
+  ["PTH", "Parathyroid Hormone (PTH)"], ["Intact PTH", "Parathyroid Hormone (PTH)"], ["Parathyroid Hormone", "Parathyroid Hormone (PTH)"],
+  ["Vitamin D", "Vitamin D (25-OH)"], ["25-OH Vitamin D", "Vitamin D (25-OH)"], ["25 Hydroxy Vitamin D", "Vitamin D (25-OH)"], ["Vitamin D Total", "Vitamin D (25-OH)"], ["Vitamin D3", "Vitamin D (25-OH)"],
+  ["Vitamin B12", "Vitamin B12"], ["Cyanocobalamin", "Vitamin B12"], ["B12", "Vitamin B12"],
+  ["CK-MB", "CK-MB"], ["CKMB", "CK-MB"], ["Creatine Kinase-MB", "CK-MB"], ["Creatine Kinase MB", "CK-MB"],
+  ["CPK", "CPK (CK Total)"], ["CK", "CPK (CK Total)"], ["Creatine Kinase", "CPK (CK Total)"], ["Creatine Phosphokinase", "CPK (CK Total)"],
+  ["PSA", "PSA"], ["Total PSA", "PSA"], ["Prostate Specific Antigen", "PSA"],
+  ["Neutrophils Percentage", "Neutrophils"], ["Lymphocytes Percentage", "Lymphocytes"], ["Monocytes Percentage", "Monocytes"],
+  ["Eosinophils Percentage", "Eosinophils"], ["Basophils Percentage", "Basophils"],
+  ["Total RBC", "RBC"], ["Alk Phosphatase", "Alkaline Phosphatase (ALP)"], ["Alk.Phosphatase", "Alkaline Phosphatase (ALP)"],
+  ["Billi Total", "Total Bilirubin"], ["Billi Direct", "Direct Bilirubin"], ["Billi Indirect", "Indirect Bilirubin"],
+  ["Bilirubin Congugated", "Direct Bilirubin"], ["Bilirubin Uncongugated", "Indirect Bilirubin"],
+  ["Rheumatoid Factor", "Rheumatoid Factor"], ["RA Factor", "Rheumatoid Factor"], ["Rheumatoid Arthritis Factor", "Rheumatoid Factor"],
+  ["Sodium Na", "Sodium"], ["Potassium K", "Potassium"], ["Chloride Cl", "Chloride"],
+  ["Protein Total", "Total Protein"], ["Protein, Total", "Total Protein"], ["T Protein", "Total Protein"], ["T.Protein", "Total Protein"],
+  ["HDL Cholesterol Direct", "HDL Cholesterol"], ["LDL Cholesterol Direct", "LDL Cholesterol"],
+  ["Vitamin D Total 25 Hydroxy", "Vitamin D (25-OH)"], ["Vitamin D 25 Hydroxy", "Vitamin D (25-OH)"], ["25 OH Vitamin D Total", "Vitamin D (25-OH)"],
+  ["LDL/HDL Ratio", "LDL : HDL Ratio"], ["LDL : HDL Cholesterol", "LDL : HDL Ratio"], ["LDL HDL Ratio", "LDL : HDL Ratio"],
+  ["TC/ HDL Cholesterol Ratio", "TC/HDL Ratio"], ["Cholesterol : HDL Cholesterol", "TC/HDL Ratio"],
+  ["CA 19.9", "CA 19-9"], ["CA 15.3", "CA 15-3"], ["Alpha Foetoprotein", "AFP"], ["Alpha Fetoprotein", "AFP"],
+  ["Serum Albumin/Globulin Ratio", "A/G Ratio"], ["Alb/Globulin Ratio", "A/G Ratio"],
+  ["Billi Indirect (Unconjugated)", "Indirect Bilirubin"], ["Billi Direct (Conjugated)", "Direct Bilirubin"],
+  ["Bilirubin Indirect (Unconjugated)", "Indirect Bilirubin"], ["Bilirubin Direct (Conjugated)", "Direct Bilirubin"],
+  ["BUN/Creatinine Ratio", "BUN/Creatinine Ratio"], ["BUN / Sr.Creatinine Ratio", "BUN/Creatinine Ratio"], ["BUN Creatinine Ratio", "BUN/Creatinine Ratio"],
   // ── NIGHT23 Task 13 — coagulation panel ──
   ["PT", "PT (Prothrombin Time)"],
   ["Prothrombin Time", "PT (Prothrombin Time)"],

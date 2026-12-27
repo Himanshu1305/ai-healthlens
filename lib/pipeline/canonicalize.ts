@@ -13,6 +13,8 @@ import type { CandidateRow, ParameterMatch, Flag } from "@/lib/types";
 import { computeFlag } from "@/lib/pipeline/flagging";
 import { parseNumeric } from "@/lib/pipeline/extract";
 import { resolveAlias } from "@/lib/parameters/aliases";
+import { nameCandidates } from "@/lib/parameters/name-candidates";
+import type { NameResolver } from "@/lib/parameters/ai-resolve";
 
 export type Region = "IN" | "GLOBAL";
 
@@ -150,6 +152,7 @@ export async function canonicalizeRows(
   rows: CandidateRow[],
   supabase: SupabaseClient,
   region: Region = "GLOBAL",
+  opts: { resolver?: NameResolver } = {},
 ): Promise<ParameterMatch[]> {
   const params = await selectAll<{
     id: string;
@@ -206,44 +209,85 @@ export async function canonicalizeRows(
   for (const [key, paramId] of canonicalKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
   for (const [key, paramId] of synonymKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
 
+  /** Exact canonical/display → curated alias → synonym, for ONE string. */
+  const lookup = (s: string): { id: string; how: ParameterMatch["matchMethod"] } | null => {
+    const n = normalize(s);
+    if (!n) return null;
+    if (canonicalKeys.has(n)) return { id: canonicalKeys.get(n)!, how: "exact" };
+    const aliasCanonical = resolveAlias(s);
+    const aliasKey = aliasCanonical ? normalize(aliasCanonical) : null;
+    if (aliasKey && canonicalKeys.has(aliasKey)) return { id: canonicalKeys.get(aliasKey)!, how: "alias" };
+    if (synonymKeys.has(n)) return { id: synonymKeys.get(n)!, how: "synonym" };
+    return null;
+  };
+
+  /**
+   * The full deterministic ladder for one printed name. Whole-name candidates
+   * first (one hit is enough); then name PARTS, accepted only when every part
+   * that resolves agrees on the same parameter ("PCV / HCT" yes, "Fe/TIBC" no);
+   * then fuzzy on the cleaned whole name. BUN stays unaliased (≠ Urea).
+   */
+  const resolveName = (raw: string): { id: string; how: ParameterMatch["matchMethod"] } | null => {
+    const { primary, parts, splitParts } = nameCandidates(raw);
+    for (const c of primary) {
+      const hit = lookup(c);
+      if (hit) return hit;
+    }
+    const partHits = parts.map(lookup).filter((h): h is NonNullable<typeof h> => !!h);
+    if (partHits.length > 0 && partHits.every((h) => h.id === partHits[0].id)) {
+      return { id: partHits[0].id, how: "alias" };
+    }
+    if (splitParts.length >= 2) {
+      const sides = splitParts.map(lookup);
+      if (sides.every((h) => h && h.id === sides[0]!.id)) return { id: sides[0]!.id, how: "alias" };
+    }
+    const norm = normalize(primary[1] ?? raw);
+    if (norm.length >= FUZZY_MIN_LEN) {
+      let best: { paramId: string; d: number } | null = null;
+      // Edit distance must be small RELATIVE to the name: 1 typo needs ≥ 5 chars,
+      // 2 typos need ≥ 9 — so "APTT" can never fuzz into "OGTT".
+      const maxD = norm.length >= 9 ? FUZZY_MAX_DISTANCE : norm.length >= 5 ? 1 : 0;
+      for (const { key, paramId: pid } of fuzzyKeys) {
+        if (maxD === 0) break;
+        if (Math.abs(key.length - norm.length) > maxD) continue;
+        const d = distance(norm, key);
+        if (d <= maxD && (!best || d < best.d)) best = { paramId: pid, d };
+      }
+      if (best) return { id: best.paramId, how: "fuzzy" };
+    }
+    return null;
+  };
+
+  // First pass: deterministic. Names still unknown go, once, to the optional AI
+  // resolver (cached, constrained to our own dictionary; see ai-resolve.ts).
+  const resolved = new Map<string, { id: string; how: ParameterMatch["matchMethod"] } | null>();
+  for (const row of rows) {
+    const name = row?.rawName?.trim();
+    if (name && !resolved.has(name)) resolved.set(name, resolveName(name));
+  }
+  const unknown = [...resolved.entries()].filter(([, v]) => !v).map(([k]) => k);
+  if (unknown.length > 0 && opts.resolver) {
+    try {
+      const dict = params.map((p) => ({ canonical_name: p.canonical_name, display_name: p.display_name }));
+      const ai = await opts.resolver(unknown, dict);
+      const idByCanonical = new Map(params.map((p) => [p.canonical_name, p.id]));
+      for (const name of unknown) {
+        const canon = ai.get(name);
+        const id = canon ? idByCanonical.get(canon) : undefined;
+        if (id) resolved.set(name, { id, how: "ai" });
+      }
+    } catch {
+      // Resolver is enrichment only — any failure leaves the rows unmatched.
+    }
+  }
+
   const matches: ParameterMatch[] = [];
 
   for (const row of rows) {
     if (!row?.rawName?.trim()) continue; // empty name → dropped
-    const norm = normalize(row.rawName);
-
-    let paramId: string | null = null;
-    let matchMethod: ParameterMatch["matchMethod"] = "unmatched";
-
-    // NIGHT1 Task 1 — curated alias map runs between exact and synonym matching,
-    // BEFORE the unmatched branch. Resolves printed variants ("SGOT (Aspartate
-    // Aminotransferase)", "S. Creatinine", "Thyroid Stimulating Hormone -
-    // Ultrasensitive") to the canonical display_name; BUN is deliberately NOT an
-    // alias of Urea (distinct analytes), so it still falls through to logging.
-    const aliasCanonical = resolveAlias(row.rawName);
-    const aliasKey = aliasCanonical ? normalize(aliasCanonical) : null;
-
-    if (canonicalKeys.has(norm)) {
-      paramId = canonicalKeys.get(norm)!;
-      matchMethod = "exact";
-    } else if (aliasKey && canonicalKeys.has(aliasKey)) {
-      paramId = canonicalKeys.get(aliasKey)!;
-      matchMethod = "alias";
-    } else if (synonymKeys.has(norm)) {
-      paramId = synonymKeys.get(norm)!;
-      matchMethod = "synonym";
-    } else if (norm.length >= FUZZY_MIN_LEN) {
-      let best: { paramId: string; d: number } | null = null;
-      for (const { key, paramId: pid } of fuzzyKeys) {
-        if (Math.abs(key.length - norm.length) > FUZZY_MAX_DISTANCE + 1) continue;
-        const d = distance(norm, key);
-        if (d <= FUZZY_MAX_DISTANCE && (!best || d < best.d)) best = { paramId: pid, d };
-      }
-      if (best) {
-        paramId = best.paramId;
-        matchMethod = "fuzzy";
-      }
-    }
+    const hit = resolved.get(row.rawName.trim()) ?? null;
+    const paramId: string | null = hit?.id ?? null;
+    const matchMethod: ParameterMatch["matchMethod"] = hit?.how ?? "unmatched";
 
     const printedValue = parseNumeric(row.rawValue);
     const printedLow = Number.isFinite(row.printedRangeLow as number)
@@ -300,7 +344,14 @@ export async function canonicalizeRows(
     let criticalHigh: number | null = null;
     let refSource: string;
 
-    if (chosen) {
+    const aiMatched = matchMethod === "ai";
+    if (aiMatched && (printedLow !== null || printedHigh !== null)) {
+      // An AI-resolved name is trusted for enrichment (guide page, explanation),
+      // not for the range: the lab's own printed range keeps deciding the flag.
+      refLow = printedLow;
+      refHigh = printedHigh;
+      refSource = "printed_range";
+    } else if (chosen) {
       refLow = num(chosen.low);
       refHigh = num(chosen.high);
       criticalLow = num(chosen.critical_low);

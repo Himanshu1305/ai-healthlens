@@ -41,8 +41,10 @@ describe("PHASE 8 — critical stays outside any boundary / accordion / lock (S1
 });
 
 describe("PHASE 8 — gating line holds", () => {
-  it("the report summary is gated (LockedSection) but the critical section is not", () => {
-    expect(page).toContain('testId="report-summary-lock"');
+  it("the report summary is free (no lock, no blurred teaser) and the critical section is not gated", () => {
+    expect(page).not.toContain('testId="report-summary-lock"');
+    expect(page).toContain('data-testid="report-summary-slot"');
+    expect(page).toContain('data-testid="pro-strip"');
     const crit = block('data-testid="critical-section"', 'data-testid="results-summary"');
     expect(crit).not.toContain("locked=");
   });
