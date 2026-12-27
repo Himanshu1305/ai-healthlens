@@ -1793,7 +1793,7 @@
   "layTerm": "longer lasting dengue antibody",
   "inPlainWords": "This looks for longer lasting antibodies that remember a dengue infection.",
   "answerLede": "A positive Dengue IgG often reflects an older encounter. On its own it does not show that dengue is causing today's fever.",
-  "whatItIs": "IgG is the antibody class that usually appears later and stays. The dengue result is positive, negative or an index.",
+  "whatItIs": "IgG is one of the antibody types made against dengue. The dengue result is positive, negative or an index.",
   "whyTested": "It is read with NS1 and IgM to tell a first infection apart from a repeat one.",
   "purpose": "Knowing about an earlier infection matters, since a second one carries a greater risk of severe illness [WHO].",
   "hasIndiaRange": false,
@@ -1808,7 +1808,7 @@
    "Related viruses such as Zika",
    "The test kit"
   ],
-  "indiaContext": "Dengue spreads in much of India, so a past infection is possible. A positive IgG alone needs context.",
+  "indiaContext": "Dengue is common in tropical parts of Asia, so a past infection is possible. A positive IgG alone needs context.",
   "relatedParameterCanonicals": [
    "Dengue NS1 Antigen",
    "Dengue IgM",
@@ -1863,7 +1863,7 @@
    "Past infection",
    "Other infections"
   ],
-  "indiaContext": "Typhoid spreads through contaminated food and water. Indian fever panels often add this test beside Widal.",
+  "indiaContext": "Typhoid spreads through contaminated food and water. This result is sometimes read beside a Widal test.",
   "relatedParameterCanonicals": [
    "Widal S. Typhi O",
    "Widal S. Typhi H",
@@ -1905,7 +1905,7 @@
   "inPlainWords": "This measures a liver protein that forms the threads of a blood clot.",
   "answerLede": "Fibrinogen rises and falls for many reasons. It is usually read with other clotting tests.",
   "whatItIs": "Fibrinogen is made by the liver. During clotting it turns into fibrin, the mesh that holds a clot together.",
-  "whyTested": "Doctors request it for unexplained bleeding, abnormal PT or aPTT results, or suspected clotting trouble.",
+  "whyTested": "It can help when a doctor is looking into unusual bleeding or clotting problems.",
   "purpose": "Knowing how much of this building material is available helps judge the ability to form a firm clot [MedlinePlus].",
   "hasIndiaRange": false,
   "rangeIndia": null,
@@ -1916,10 +1916,10 @@
    "Infection or inflammation",
    "Recent heavy bleeding",
    "Liver health",
-   "Pregnancy",
-   "Some medicines"
+   "Placenta problems in pregnancy",
+   "Inherited differences"
   ],
-  "indiaContext": "In India it is often part of coagulation profiles before procedures or during serious illness.",
+  "indiaContext": "Ask your doctor why it was ordered. The reason shapes how your number is read.",
   "relatedParameterCanonicals": [
    "PT (Prothrombin Time)",
    "aPTT",
@@ -1953,22 +1953,22 @@
   ],
   "layTerm": "time taken for a small skin cut to stop bleeding",
   "inPlainWords": "This times how quickly a tiny skin prick stops bleeding.",
-  "answerLede": "Bleeding time is a simple but variable test. Many doctors now rely on newer methods too.",
+  "answerLede": "Bleeding time is hard to perform correctly. For that reason it is rarely used today.",
   "whatItIs": "A small cut or prick is made and the time until bleeding stops is recorded.",
-  "whyTested": "It is used to look at how well platelets and small blood vessels work, often before minor procedures.",
+  "whyTested": "It is used to look at how well platelets and small blood vessels work when there is a bleeding concern.",
   "purpose": "A delayed stop can point towards a platelet or vessel problem that deserves closer testing [MedlinePlus].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "1 to 9 minutes",
   "highMeans": "A longer time can be linked with low platelets, platelets that clump poorly or a vessel defect.",
-  "lowMeans": "A short time is not usually a concern. It is rarely looked at further.",
+  "lowMeans": "A short time is not listed as a concern in the source used here.",
   "factors": [
    "Some pain and blood thinning medicines",
    "Platelet count",
-   "Skin temperature and technique",
+   "How the small cuts are made",
    "Who performs the test"
   ],
-  "indiaContext": "Indian pre-operative panels still often include bleeding and clotting time. Tell your doctor about any easy bruising or family bleeding.",
+  "indiaContext": "If this appears on your report, tell your doctor about any easy bruising or family bleeding.",
   "relatedParameterCanonicals": [
    "Clotting Time",
    "Platelet Count",
@@ -2004,22 +2004,21 @@
   "inPlainWords": "This times how long a fresh blood sample takes to form a clot.",
   "answerLede": "Clotting time is a rough bedside check. A normal result does not rule out a clotting problem.",
   "whatItIs": "Blood is placed in glass tubes and watched until it clots. The Lee-White method is one version.",
-  "whyTested": "It may be done at the bedside, for example after a snake bite, or in older pre-procedure panels.",
+  "whyTested": "It may be done at the bedside, for example after a snake bite.",
   "purpose": "A very slow clot can warn that clotting proteins are badly depleted [Am J Trop Med Hyg, 2018].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "depends on the method used",
   "rangeNote": "Normal limits depend on the method, so use the range printed on your own report",
-  "highMeans": "A longer time can mean clotting proteins such as fibrinogen are low. PT and aPTT give a better picture.",
+  "highMeans": "A longer time can mean clotting proteins such as fibrinogen are low. Other clotting tests may be needed to explain why.",
   "lowMeans": "A short time is not usually acted on by itself.",
   "factors": [
-   "Tube type and temperature",
    "Method used",
-   "Blood thinning medicines",
-   "Fibrinogen level",
-   "Who reads the tube"
+   "When the tube is checked",
+   "Snake venom effects",
+   "Fibrinogen level"
   ],
-  "indiaContext": "Bedside clotting tests are used in India and other places for snake bite care. A suspected bite needs emergency care at once.",
+  "indiaContext": "Bedside clotting tests matter in snake bite care where laboratory facilities are limited. A suspected bite needs emergency care at once.",
   "relatedParameterCanonicals": [
    "Bleeding Time",
    "PT (Prothrombin Time)",
@@ -2060,22 +2059,21 @@
   "layTerm": "lactic acid level",
   "inPlainWords": "This measures a substance your cells make more of when oxygen runs short.",
   "answerLede": "Lactate is mostly a hospital test. Exercise and how the sample was taken can change it.",
-  "whatItIs": "Lactate is made mainly by muscles and red blood cells. The liver and kidneys clear it.",
+  "whatItIs": "Lactate is made mainly by muscles and red blood cells. More builds up when cells cannot get enough oxygen.",
   "whyTested": "It is checked in serious illness, such as shock or severe infection, and to follow response.",
   "purpose": "A raised level signals that tissues may be struggling, which guides how urgently to act [MedlinePlus].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "0.5 to 2.2 mmol/L (4.5 to 19.8 mg/dL)",
   "highMeans": "A higher level can be associated with shock, serious infection, liver or kidney disease, some medicines, toxins or hard exercise. It does not show which one.",
-  "lowMeans": "Low levels are rare and not considered a medical concern.",
+  "lowMeans": "The test is mainly concerned with high levels. Your doctor will say if a low figure matters.",
   "factors": [
    "Recent exercise",
    "Tourniquet or fist clenching",
    "Some medicines",
-   "Liver and kidney health",
-   "Delay before testing"
+   "Liver and kidney disease"
   ],
-  "indiaContext": "In Indian hospitals lactate often comes with blood gas analysis. Ward and ICU doctors read it with vital signs.",
+  "indiaContext": "A lactate value may arrive with a blood gas sample. Ward and ICU doctors read it with vital signs.",
   "relatedParameterCanonicals": [
    "Bicarbonate",
    "Anion Gap",
@@ -2132,7 +2130,7 @@
    "Body absorption",
    "Liver and kidney health"
   ],
-  "indiaContext": "Low vitamin D is frequently reported in India despite sunshine. Check total vitamin D, then discuss next steps with your doctor.",
+  "indiaContext": "Sunlight, skin colour and sunscreen all affect levels, even in sunny places. Discuss your total vitamin D with your doctor.",
   "relatedParameterCanonicals": [
    "Vitamin D (25-OH)",
    "Calcium",
@@ -2180,7 +2178,7 @@
   "layTerm": "lead exposure level",
   "inPlainWords": "This measures how much of the metal lead is present in your blood.",
   "answerLede": "Lead (Blood) checks a metal with no useful role. Finding and removing the source matters most.",
-  "whatItIs": "The test counts lead in a sample from a vein or finger prick. It reflects fairly recent and ongoing exposure.",
+  "whatItIs": "The test counts lead in a sample from a vein or finger prick.",
   "whyTested": "It is used for workers around lead and for children at risk, and when exposure is suspected.",
   "purpose": "Children's growing brains are especially sensitive, so checking early protects development [MedlinePlus].",
   "hasIndiaRange": false,
@@ -2193,10 +2191,10 @@
    "Work with batteries or paint",
    "Old paint and household dust",
    "Water from old pipes",
-   "Some toys and traditional products",
-   "Sample contamination"
+   "Some painted toys",
+   "Age"
   ],
-  "indiaContext": "Battery recycling and repair work are common in India. Mention your job and home surroundings to your doctor.",
+  "indiaContext": "Tell your doctor if you work with batteries or paint, or live near such work.",
   "relatedParameterCanonicals": [
    "Hemoglobin",
    "Creatinine"
@@ -2246,11 +2244,11 @@
   "lowMeans": "Negative is the expected result.",
   "factors": [
    "Light exposure of the sample",
-   "Delay before testing",
+   "Gallstones or blocked ducts",
    "Some medicines",
    "Liver and bile duct health"
   ],
-  "indiaContext": "Indian urine routine reports list this as bile pigments or bilirubin. Jaundice with fever needs prompt medical review.",
+  "indiaContext": "Your urine report may list it among the dipstick findings. Jaundice with fever needs prompt medical review.",
   "relatedParameterCanonicals": [
    "Total Bilirubin",
    "Direct Bilirubin",
@@ -2307,7 +2305,7 @@
    "Piles or menstrual blood",
    "Sample handling"
   ],
-  "indiaContext": "Piles are a frequent cause of blood in stool, but do not assume it. Tell your doctor about any change in bowel habit.",
+  "indiaContext": "Piles are one possible cause of blood in stool, but do not assume it. Tell your doctor about any change in bowel habit.",
   "relatedParameterCanonicals": [
    "Hemoglobin",
    "Ferritin",
@@ -2349,18 +2347,18 @@
   "layTerm": "measured human blood in stool",
   "inPlainWords": "This measures small traces of human blood protein in a stool sample.",
   "answerLede": "The Faecal Immunochemical Test (FIT) is a sorting tool that helps decide who needs a closer look. A single number is not an answer on its own.",
-  "whatItIs": "FIT uses antibodies that react only to human haemoglobin, the oxygen carrying protein in red cells.",
+  "whatItIs": "FIT uses antibodies that attach to haemoglobin, the oxygen carrying protein in red cells.",
   "whyTested": "Doctors use it when bowel changes, anaemia or tummy complaints need checking, to decide on further examination.",
   "purpose": "Bleeding too slight to see can still be counted, which helps decide who should have a colonoscopy sooner [NICE, 2023].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "10 µg of haemoglobin per gram or more prompts referral under UK guidance",
   "rangeNote": "UK guidance uses 10 µg haemoglobin per gram of stool or more to prompt referral in people with symptoms",
-  "highMeans": "At or above the cut-off, referral for bowel examination is advised. Most causes of bleeding are still not cancer.",
+  "highMeans": "At or above the cut-off, referral for bowel examination is advised. A positive finding does not always mean cancer.",
   "lowMeans": "Below the cut-off, serious bowel disease is less likely. Ongoing symptoms still need medical review.",
   "factors": [
    "Piles and other bleeding sources",
-   "Time between sampling and testing",
+   "How the sample was collected",
    "The test kit",
    "Bleeding that comes and goes"
   ],
@@ -2422,7 +2420,7 @@
    "Sample handling",
    "Treatment already given"
   ],
-  "indiaContext": "Gut infections are common in India and can raise this marker. A repeat test after recovery may be suggested.",
+  "indiaContext": "A gut infection can raise this marker. Tell your doctor about recent stomach upsets.",
   "relatedParameterCanonicals": [
    "CRP",
    "Faecal Immunochemical Test (FIT)",
@@ -2464,7 +2462,7 @@
   "inPlainWords": "This compares two kinds of white blood cells that respond differently to stress.",
   "answerLede": "The Neutrophil/Lymphocyte Ratio shifts with ordinary illness. It is a rough signal, not a specific test.",
   "whatItIs": "The ratio divides the neutrophil count by the lymphocyte count from the same blood count.",
-  "whyTested": "Some reports print it as extra context about inflammation. Doctors mostly rely on the counts themselves.",
+  "whyTested": "Some reports print it as extra context about inflammation. The two counts themselves add useful detail.",
   "purpose": "It condenses the body's two-sided white cell response into one figure that is easy to track [BMC Res Notes, 2017].",
   "hasIndiaRange": false,
   "rangeIndia": null,
@@ -2519,21 +2517,21 @@
   ],
   "layTerm": "liver scarring estimate score",
   "inPlainWords": "This is a calculated score that estimates how likely the liver is to have significant scarring.",
-  "answerLede": "The FIB-4 Index mainly helps sort out who needs a liver stiffness scan. It is not a direct view of the liver.",
+  "answerLede": "The FIB-4 Index mainly helps sort out who needs closer liver checks. It is not a direct view of the liver.",
   "whatItIs": "The score combines your age, two liver enzymes called AST and ALT, and your platelet count.",
-  "whyTested": "It is used in people with fatty liver or long-term liver conditions to decide on further checks.",
+  "whyTested": "It is used in people with fatty liver to decide on further checks.",
   "purpose": "Using routine results, it can spare many people a biopsy while flagging those to assess further [Medicine, 2024].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "below 1.30 suggests low likelihood; above 2.67 suggests higher likelihood of advanced scarring",
   "rangeNote": "In fatty liver studies, 1.30 and 2.67 are used as the lower and upper cut-offs",
-  "highMeans": "Above 2.67 points to a higher chance of advanced scarring. A specialist confirms with a scan or other tests.",
+  "highMeans": "Above 2.67 points to a higher chance of advanced scarring. Further liver tests are needed to confirm it.",
   "lowMeans": "Below 1.30 makes advanced scarring unlikely. It does not exclude fat or mild damage in the liver.",
   "factors": [
    "Age",
-   "Temporary rises in liver enzymes",
-   "Low platelets from other causes",
-   "Recent illness or alcohol"
+   "AST and ALT levels",
+   "Platelet count",
+   "Other causes of low platelets"
   ],
   "indiaContext": "If a scan mentions fatty liver, ask your doctor whether a FIB-4 score would help.",
   "relatedParameterCanonicals": [
@@ -2626,14 +2624,14 @@
   ],
   "layTerm": "lithium medicine level",
   "inPlainWords": "This checks how much of the mood medicine lithium is in your blood.",
-  "answerLede": "Timing is essential for a Lithium test. A sample taken too soon after a dose reads falsely high.",
+  "answerLede": "Timing is essential for a Lithium test. A sample taken too soon after a dose may read higher than usual.",
   "whatItIs": "Lithium is a medicine used for bipolar disorder. The test measures its level, usually half a day after the last tablet.",
   "whyTested": "The useful amount and the harmful amount are close, so regular checks are part of treatment.",
   "purpose": "Keeping the level inside its window helps the medicine work while limiting harm [MedlinePlus].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "0.5 to 1.2 mmol/L, measured 12 hours after a dose",
-  "highMeans": "A higher level can build up with dehydration, other medicines or kidney problems. Contact your doctor promptly, urgently if unwell.",
+  "highMeans": "A higher level can build up with dehydration, other medicines or other health problems. Contact your doctor promptly, urgently if unwell.",
   "lowMeans": "A lower level may mean the dose is missed or not enough. Never change your dose without your prescriber.",
   "factors": [
    "Time since the last dose",
@@ -2733,14 +2731,14 @@
   "inPlainWords": "This shows how your blood sugar looks two hours after taking sugar or food.",
   "answerLede": "For Glucose (2 Hours), check whether your sample followed a measured glucose drink or an ordinary meal. The limits are meant for the drink.",
   "whatItIs": "In an oral glucose tolerance test you drink 75 grams of glucose, and blood is sampled two hours later.",
-  "whyTested": "It shows how quickly the body clears sugar, and can pick up problems a fasting sample misses.",
+  "whyTested": "It shows how your body moves sugar out of the blood after a measured drink.",
   "purpose": "Handling a sugar load tests the system under strain rather than at rest [MedlinePlus].",
   "hasIndiaRange": false,
   "rangeIndia": null,
   "rangeGlobal": "below 140 mg/dL normal; 140 to 199 impaired glucose tolerance; 200 or above in the diabetes range (75 g test, not pregnant)",
   "rangeNote": "Two hours after a 75 gram glucose drink, below 140 mg/dL is considered normal in non-pregnant adults",
   "highMeans": "From 140 to 199 mg/dL is called impaired glucose tolerance, and 200 or above falls in the diabetes range. Your doctor confirms this.",
-  "lowMeans": "A low value can follow a delayed sample or certain medicines. Tell your doctor if you felt shaky or faint.",
+  "lowMeans": "Hard exercise and some medicines can lower glucose. Tell your doctor if you felt shaky or faint.",
   "factors": [
    "Whether it was a glucose drink or a meal",
    "Exact timing",
@@ -2748,7 +2746,7 @@
    "Recent illness",
    "Some medicines"
   ],
-  "indiaContext": "Indian labs often report post-meal sugar as PPBS. Pregnancy testing uses different limits.",
+  "indiaContext": "A sugar test after an ordinary meal is not the same as this drink test. Pregnancy testing uses different limits.",
   "relatedParameterCanonicals": [
    "Fasting Glucose",
    "Postprandial Glucose",
@@ -2799,7 +2797,7 @@
    "Exercise",
    "The laboratory method"
   ],
-  "indiaContext": "Some Indian health packages add this test. Its value without a paired glucose reading is limited.",
+  "indiaContext": "Ask whether glucose was measured on the same sample. Insulin alone says little.",
   "relatedParameterCanonicals": [
    "Fasting Insulin",
    "Postprandial Glucose",
@@ -2846,9 +2844,9 @@
   "lowMeans": "There is no low result. If two reports differ, ask the laboratory to repeat and confirm.",
   "factors": [
    "Inherited genes",
-   "Recent transfusion",
-   "Marrow transplant",
-   "Sample labelling errors"
+   "ABO markers on red cells",
+   "Antibodies in plasma",
+   "Rh marker"
   ],
   "indiaContext": "Keep your blood group record handy, but hospitals will still test again before any transfusion.",
   "relatedParameterCanonicals": [
