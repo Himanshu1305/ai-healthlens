@@ -153,7 +153,7 @@ const RAW_ALIASES: Array<[string, string]> = [
   ["Fasting Insulin", "Fasting Insulin"], ["Insulin Fasting", "Fasting Insulin"],
   // Inflammation
   ["CRP", "CRP"], ["C-Reactive Protein", "CRP"], ["C Reactive Protein", "CRP"],
-  ["hsCRP", "hs-CRP"], ["hs-CRP", "hs-CRP"], ["High Sensitivity C-Reactive Protein", "hs-CRP"], ["High Sensitivity CRP", "hs-CRP"],
+  ["hs-C Reactive Protein", "hs-CRP"], ["hs C Reactive Protein", "hs-CRP"], ["hsCRP", "hs-CRP"], ["hs-CRP", "hs-CRP"], ["High Sensitivity C-Reactive Protein", "hs-CRP"], ["High Sensitivity CRP", "hs-CRP"],
   // Iron studies & minerals
   ["Iron", "Serum Iron"], ["Fe", "Serum Iron"], ["Serum Iron", "Serum Iron"],
   ["TIBC", "TIBC"], ["Total Iron Binding Capacity", "TIBC"], ["UIBC", "UIBC"], ["Unsaturated Iron Binding Capacity", "UIBC"],

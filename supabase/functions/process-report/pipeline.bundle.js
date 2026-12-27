@@ -1726,6 +1726,8 @@ var RAW_ALIASES = [
   ["CRP", "CRP"],
   ["C-Reactive Protein", "CRP"],
   ["C Reactive Protein", "CRP"],
+  ["hs-C Reactive Protein", "hs-CRP"],
+  ["hs C Reactive Protein", "hs-CRP"],
   ["hsCRP", "hs-CRP"],
   ["hs-CRP", "hs-CRP"],
   ["High Sensitivity C-Reactive Protein", "hs-CRP"],
