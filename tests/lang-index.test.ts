@@ -104,9 +104,9 @@ describe("LANG_INDEX Task 1 — edge (search behaviour)", () => {
     expect(filter(te, nativeWord).some((i) => i.slug === "hemoglobin")).toBe(true);
   });
 
-  it('"zzz" returns nothing; empty shows all 44', () => {
+  it('"zzz" returns nothing; empty shows every page', () => {
     expect(filter(te, "zzz").length).toBe(0);
-    expect(filter(te, "").length).toBe(44);
+    expect(filter(te, "").length).toBe(te.length);
   });
 
   it("Arabic search on testName works (TSH)", () => {
