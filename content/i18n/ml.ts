@@ -11,6 +11,9 @@ export const ML_LABELS: LangLabels = {
   labsVary: "ഓരോ ലാബിലെയും സാധാരണ അളവുകളിൽ നേരിയ വ്യത്യാസങ്ങൾ ഉണ്ടാകാം. അതിനാൽ നിങ്ങളുടെ റിപ്പോർട്ടിൽ രേഖപ്പെടുത്തിയിരിക്കുന്ന അളവുകളാണ് പ്രധാനമായും നോക്കേണ്ടത്.",
   readInEnglish: "ഇംഗ്ലീഷിൽ വായിക്കാം",
   fullInfoEnglish: "പൂർണ്ണ വിവരങ്ങൾ ഇംഗ്ലീഷിൽ",
+  shareRow: "ഈ പേജ് ഷെയർ ചെയ്യൂ",
+  langRow: "നിങ്ങളുടെ ഭാഷയിൽ വായിക്കൂ",
+  shareWhatsApp: "WhatsApp-ൽ ഷെയർ ചെയ്യൂ",
   cannotTellYou: "ഈ ടെസ്റ്റ് മാത്രം കൊണ്ട് അറിയാനാവാത്തത്",
 };
 export const ML_PAGES: LangParameterPage[] = [

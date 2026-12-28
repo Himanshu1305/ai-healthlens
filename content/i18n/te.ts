@@ -12,6 +12,9 @@ export const TE_LABELS: LangLabels = {
   labsVary: "ల్యాబ్ ల్యాబ్‌కు సాధారణ పరిధి కొద్దిగా మారవచ్చు — మీ ల్యాబ్ రిపోర్టులో పేర్కొన్న పరిధినే ప్రామాణికంగా తీసుకోవాలి.",
   readInEnglish: "ఇంగ్లీషులో చదవండి",
   fullInfoEnglish: "పూర్తి సమాచారం ఇంగ్లీషులో",
+  shareRow: "ఈ పేజీని షేర్ చేయండి",
+  langRow: "మీ భాషలో చదవండి",
+  shareWhatsApp: "WhatsApp లో షేర్ చేయండి",
 };
 export const TE_PAGES: LangParameterPage[] = [
   {

@@ -11,6 +11,9 @@ export const TA_LABELS: LangLabels = {
   labsVary: "நார்மல் அளவு லேப்புக்கு லேப் கொஞ்சம் மாறலாம். உங்கள் ரிப்போர்ட்டில் உள்ள அளவையே எடுத்துக்கொள்ளுங்கள்.",
   readInEnglish: "ஆங்கிலத்தில் படியுங்கள்",
   fullInfoEnglish: "முழு தகவல் ஆங்கிலத்தில்",
+  shareRow: "இந்தப் பக்கத்தை ஷேர் செய்யுங்கள்",
+  langRow: "உங்கள் மொழியில் படிங்க",
+  shareWhatsApp: "WhatsApp-ல் ஷேர் செய்யுங்கள்",
   cannotTellYou: "இந்த ஒரு டெஸ்ட் மட்டும் சொல்ல முடியாதவை",
 };
 export const TA_PAGES: LangParameterPage[] = [

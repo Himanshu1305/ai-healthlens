@@ -12,6 +12,9 @@ export const BN_LABELS: LangLabels = {
   labsVary: "এক ল্যাবের রেঞ্জ অন্য ল্যাবের থেকে একটু আলাদা হতে পারে। আপনার রিপোর্টে যে রেঞ্জ লেখা আছে, সেটাই ধরুন।",
   readInEnglish: "ইংরেজিতে পড়ুন",
   fullInfoEnglish: "ইংরেজিতে পুরো তথ্য",
+  shareRow: "এই পেজটি শেয়ার করুন",
+  langRow: "আপনার ভাষায় পড়ুন",
+  shareWhatsApp: "WhatsApp-এ শেয়ার করুন",
 };
 export const BN_PAGES: LangParameterPage[] = [
   {

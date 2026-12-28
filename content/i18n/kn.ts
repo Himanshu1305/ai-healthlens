@@ -11,6 +11,9 @@ export const KN_LABELS: LangLabels = {
   labsVary: "ಪ್ರತಿ ಲ್ಯಾಬ್‌ನ ಸಾಮಾನ್ಯ ಪ್ರಮಾಣದಲ್ಲಿ ಕೊಂಚ ವ್ಯತ್ಯಾಸವಿರಬಹುದು — ನಿಮ್ಮ ರಿಪೋರ್ಟ್‌ನಲ್ಲಿ ಕೊಟ್ಟಿರುವ ಪ್ರಮಾಣವನ್ನೇ ನೋಡಿ.",
   readInEnglish: "ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಓದಿ",
   fullInfoEnglish: "ಸಂಪೂರ್ಣ ಮಾಹಿತಿ ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ",
+  shareRow: "ಈ ಪೇಜ್ ಶೇರ್ ಮಾಡಿ",
+  langRow: "ನಿಮ್ಮ ಭಾಷೆಯಲ್ಲಿ ಓದಿ",
+  shareWhatsApp: "WhatsApp ನಲ್ಲಿ ಶೇರ್ ಮಾಡಿ",
   cannotTellYou: "ಈ ಟೆಸ್ಟ್ ಒಂದರಿಂದಲೇ ತಿಳಿಯದ ವಿಷಯ",
 };
 export const KN_PAGES: LangParameterPage[] = [
