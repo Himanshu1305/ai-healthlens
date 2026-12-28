@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When looking into anaemia or planning pregnancy.",
+    "Alcohol is a factor.",
+    "Pregnancy and breastfeeding can affect it.",
+    "Some drugs, such as methotrexate, can affect it.",
+    "Gut absorption problems can affect it."
+  ],
+  "lowMeans": "A low level can cause anaemia with large red cells and tiredness; in early pregnancy it can raise the risk of certain birth problems.",
+  "highMeans": "A high level is usually not a problem and often means more from supplements than needed from food.",
+  "cannotTellYou": "A low folate cannot be fully read without B12; both shortages look the same."
+}

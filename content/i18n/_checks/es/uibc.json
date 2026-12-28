@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "With serum iron to work out saturation.",
+    "Helps show iron status without measuring TIBC directly.",
+    "Transferrin comes from the liver, so yes.",
+    "Inflammation is a factor.",
+    "Dietary protein and iron stores matter."
+  ],
+  "lowMeans": "A low UIBC means the carrier is nearly full; can happen with iron overload.",
+  "highMeans": "A high UIBC means lots of spare room; can appear when stores are low.",
+  "cannotTellYou": "It does not show iron status alone."
+}

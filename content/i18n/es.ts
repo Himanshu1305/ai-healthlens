@@ -2,15 +2,16 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const ES_LABELS: LangLabels = {
   normalRange: "Rango normal",
-  whatItMeasures: "Qué mide esta prueba",
-  lowMeans: "Qué significa un resultado bajo",
-  highMeans: "Qué significa un resultado alto",
-  foods: "Alimentos relacionados",
+  whatItMeasures: "Qué mide este test",
+  lowMeans: "Qué puede querer decir un valor bajo",
+  highMeans: "Qué puede querer decir un valor alto",
+  cannotTellYou: "Lo que este test solo no puede decirte",
+  foods: "Comidas relacionadas",
   faq: "Preguntas frecuentes",
   source: "Fuente",
-  labsVary: "Los rangos normales pueden variar entre laboratorios — usa siempre el rango indicado en tu informe de laboratorio.",
+  labsVary: "Cada laboratorio puede usar un rango distinto. Mira siempre el rango de tu informe.",
   readInEnglish: "Leer en inglés",
-  fullInfoEnglish: "Información completa en inglés",
+  fullInfoEnglish: "Toda la información en inglés",
 };
 export const ES_PAGES: LangParameterPage[] = [
   {

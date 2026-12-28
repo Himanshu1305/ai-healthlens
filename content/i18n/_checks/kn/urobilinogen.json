@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Showing none at all can mean bile is not flowing into the gut as it should. Discuss with a doctor.",
+ "highMeans": "A raised result can go with faster red cell breakdown or the liver handling it less smoothly. Discuss with a doctor.",
+ "cannotTellYou": "Alone it does not give the cause; a doctor reads it with bilirubin and liver tests.",
+ "faqAnswers": [
+  "A stale or light-exposed sample can mislead.",
+  "Afternoon samples read higher.",
+  "Some antibiotics and other medicines can change it.",
+  "High fluid intake can affect it.",
+  "No, a small amount is normal."
+ ]
+}

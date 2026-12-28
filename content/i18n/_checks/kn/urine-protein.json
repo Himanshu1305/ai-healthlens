@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result is normal and suggests no meaningful protein leak.",
+ "highMeans": "A positive result can go with kidney strain, high blood pressure or other conditions. Discuss with a doctor.",
+ "cannotTellYou": "One strip result is not enough; a doctor uses repeat tests and symptoms.",
+ "faqAnswers": [
+  "Recent hard exercise can cause protein.",
+  "Fever or illness can cause it.",
+  "Long standing beforehand can affect it.",
+  "Very concentrated or dilute urine can change it.",
+  "Some painkillers can affect it; tell your doctor."
+ ]
+}

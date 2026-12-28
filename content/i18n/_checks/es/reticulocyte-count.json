@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When the red cell count is low.",
+    "Response to treatment changes the number.",
+    "It can rise after recent blood loss.",
+    "Iron and vitamin levels matter.",
+    "Some drugs can affect it."
+  ],
+  "lowMeans": "A low count may mean fewer red cells made, linked to nutrient shortage or low marrow activity.",
+  "highMeans": "A high count means the marrow is busy, e.g. after blood loss or recovery from nutritional anaemia.",
+  "cannotTellYou": "It does not say why by itself; read with other blood values."
+}

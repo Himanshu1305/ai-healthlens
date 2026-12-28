@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Total includes protein-bound; free is only the unbound part.",
+    "Pregnancy can affect it.",
+    "Changes in blood proteins can shift it.",
+    "Sudden illness can change it.",
+    "Nutrition and some drugs can affect it."
+  ],
+  "lowMeans": "A low value can mean less hormone available, sometimes with tiredness.",
+  "highMeans": "A high value can mean the thyroid is making more; restlessness or fast heartbeat can occur.",
+  "cannotTellYou": "Not enough alone; read with TSH, T4 and symptoms."
+}

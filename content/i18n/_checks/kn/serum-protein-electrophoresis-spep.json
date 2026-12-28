@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low albumin or gamma can reflect nutrition, protein loss or reduced antibodies; a doctor reads it with symptoms.",
+ "highMeans": "A broad gamma rise is most often benign; a narrow band prompts follow-up, and MGUS, which is common, is considered first.",
+ "cannotTellYou": "An M-spike needs follow-up with free light chains and sometimes marrow biopsy; SPEP alone cannot tell.",
+ "faqAnswers": [
+  "A single narrow gamma band from one clone, most commonly from benign MGUS.",
+  "No; most are MGUS, far more common than myeloma, and further tests are arranged.",
+  "The shape and balance of all bands together tell the story.",
+  "Dehydration can affect it.",
+  "Pregnancy can affect it, and interpretation varies between labs."
+ ]
+}

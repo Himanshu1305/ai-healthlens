@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A shorter time is read with the rest of the panel; discuss with a doctor.",
+ "highMeans": "A longer time is read with the INR and medicines; discuss with a doctor.",
+ "cannotTellYou": "One time alone does not give the cause; a doctor uses medicines, liver and other tests.",
+ "faqAnswers": [
+  "Yes, anticoagulants change it; do not stop them yourself.",
+  "Vitamin K level affects it.",
+  "Liver function affects clotting time.",
+  "INR helps compare results between labs.",
+  "Yes, the reagent can change the seconds."
+ ]
+}

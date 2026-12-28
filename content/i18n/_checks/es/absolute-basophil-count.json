@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It is part of the full white cell differential.",
+    "Allergic responses are a factor.",
+    "Chronic inflammation can affect it.",
+    "Marrow activity matters.",
+    "Some drugs can; tell the doctor."
+  ],
+  "lowMeans": "A low count has little meaning on its own and is read with the rest.",
+  "highMeans": "A high count is uncommon and is read with the rest of the blood count.",
+  "cannotTellYou": "It explains little alone; needs the full count and history."
+}

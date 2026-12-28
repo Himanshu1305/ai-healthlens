@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value can reflect reduced early antibody output; read with infection history and other classes.",
+ "highMeans": "A higher value most often has a benign cause such as a recent infection, or an autoimmune or liver condition.",
+ "cannotTellYou": "One reading cannot identify the cause or tell benign from significant; more tests and context are needed.",
+ "faqAnswers": [
+  "It is the first antibody to a new germ; IgG takes over later.",
+  "Most often not; a recent infection is the commonest reason.",
+  "Sometimes a repeat or electrophoresis; routine follow-up.",
+  "A recent or current viral infection can raise it.",
+  "Yes, results vary between labs."
+ ]
+}

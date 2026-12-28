@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A sudden illness can change it.",
+    "Lab methods differ; compare with the range on your report.",
+    "Fasting status can affect it; ask the lab.",
+    "Age can affect it.",
+    "To see the active form of T3 when checking the thyroid."
+  ],
+  "lowMeans": "A low value can mean less active hormone, sometimes with tiredness or sluggishness.",
+  "highMeans": "A high value can mean more active hormone; some feel warm, jittery or a fast heartbeat. Discuss it.",
+  "cannotTellYou": "This result alone is not enough; it is read with TSH, T4, history and symptoms."
+}

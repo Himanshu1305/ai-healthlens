@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is reassuring when following a known condition, read with exam and scan.",
+ "highMeans": "A raised value often reflects a benign breast or liver condition.",
+ "cannotTellYou": "It is not a screening test; a normal result does not rule cancer out.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof on its own.",
+  "Yes, benign kidney conditions can raise it.",
+  "Pregnancy and breastfeeding can affect it.",
+  "Long-standing liver disease can raise it.",
+  "The same lab is used for monitoring."
+ ]
+}

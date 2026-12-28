@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Not necessarily; it reflects longer-term stores.",
+    "IgG lasting immunity, IgA mucosa, IgM first responder.",
+    "A small difference is common and often harmless; trend matters.",
+    "Repeated infections, immune problem or raised total protein.",
+    "Results vary between labs."
+  ],
+  "lowMeans": "A low IgG can reflect reduced antibody production; read with infection history and other classes.",
+  "highMeans": "A high IgG most often reflects a benign cause; the doctor checks whether the rise is from many clones or one.",
+  "cannotTellYou": "One raised immunoglobulin cannot identify the cause; a normal one does not rule out an immune problem."
+}

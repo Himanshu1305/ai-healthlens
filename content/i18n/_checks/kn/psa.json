@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or in-range value is reassuring but not a guarantee.",
+ "highMeans": "A raised value most often has a benign cause such as an enlarged or inflamed prostate, which a doctor weighs first.",
+ "cannotTellYou": "It is not a cancer test; high does not mean cancer and normal does not rule it out. Finasteride and dutasteride roughly halve it, so tell your doctor your medicines.",
+ "faqAnswers": [
+  "It is often called one, more precisely a tumour marker; never proof of cancer on its own.",
+  "Yes, ejaculation within about two days can affect it.",
+  "Recent cycling or a prostate exam can affect it.",
+  "A urinary or prostate infection can raise it.",
+  "It tends to rise gradually with age."
+ ]
+}

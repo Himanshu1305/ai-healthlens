@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Without a meal being handled, the steady background amount is seen.",
+    "Weight and where fat is carried can affect it.",
+    "Activity level and diet can affect it.",
+    "With sugar, it helps estimate how well cells respond to insulin.",
+    "Some drugs can change the result, so tell the doctor what you take."
+  ],
+  "lowMeans": "A low value can mean the pancreas is making less insulin than usual; a doctor reads it with sugar results.",
+  "highMeans": "A high value can mean extra insulin, sometimes when cells respond less well; discuss it with a doctor.",
+  "cannotTellYou": "Insulin alone does not explain everything; it is read with sugar, history and symptoms."
+}

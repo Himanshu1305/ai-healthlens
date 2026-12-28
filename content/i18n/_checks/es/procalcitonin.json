@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It can guide sensible antibiotic use by the doctor.",
+    "Viruses raise it less.",
+    "Serious kidney problems can raise it.",
+    "It usually falls within a day or two once the source is controlled.",
+    "A rare thyroid cancer can keep it high."
+  ],
+  "lowMeans": "A low level goes with a lower chance of major bacterial infection.",
+  "highMeans": "A high level goes with a greater chance of body-wide bacterial infection.",
+  "cannotTellYou": "It does not identify the infection alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is fairly common and sometimes of no consequence, read with history and other classes.",
+  "highMeans": "A higher level most often reflects chronic infection, autoimmune or liver disease, weighed first.",
+  "cannotTellYou": "One value cannot identify the cause, and a low or normal level alone confirms nothing.",
+  "faqAnswers": [
+    "It helps stop germs entering through gut, nose and lung linings.",
+    "Often harmless, though sometimes linked to more frequent infections.",
+    "Yes. Long-standing liver disease is a known benign reason for a raised level.",
+    "Yes. Results vary between labs.",
+    "No. Change across tests is tracked."
+  ]
+}

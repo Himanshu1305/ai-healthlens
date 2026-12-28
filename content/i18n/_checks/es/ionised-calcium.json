@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When protein levels are off or in intensive care.",
+    "Blood acid level can change it.",
+    "Magnesium is a factor.",
+    "Vitamin D can affect it.",
+    "Parathyroid hormone helps regulate it."
+  ],
+  "lowMeans": "A low level can cause spasms and tingling and, if very low, affect heart rhythm.",
+  "highMeans": "A high level can come from overactive parathyroids, vitamin D states or bone conditions.",
+  "cannotTellYou": "It does not explain the cause alone."
+}

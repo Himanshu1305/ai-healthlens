@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Yes, it is a standard check in pregnancy.",
+    "Recent diet and fasting length matter.",
+    "Illness can change it; tell them first.",
+    "Recent activity can affect it.",
+    "Some drugs can affect it."
+  ],
+  "lowMeans": "A low two-hour value can mean sugar was brought down quickly.",
+  "highMeans": "A high two-hour value can mean slower lowering.",
+  "cannotTellYou": "Not enough alone."
+}

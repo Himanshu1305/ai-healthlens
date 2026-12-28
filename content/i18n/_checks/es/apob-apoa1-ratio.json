@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It reflects both particle systems at once.",
+    "Physical activity is a factor.",
+    "Insulin resistance can matter.",
+    "Family history is a factor.",
+    "Diet and smoking are factors."
+  ],
+  "lowMeans": "A lower ratio points to a healthier balance and is more reassuring.",
+  "highMeans": "A higher ratio means harmful outnumber protective more; linked to greater heart risk.",
+  "cannotTellYou": "A summary; read with blood pressure, history and other tests."
+}

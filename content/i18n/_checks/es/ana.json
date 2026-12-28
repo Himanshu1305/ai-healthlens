@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Low levels occur in healthy people, more with age.",
+    "Some drugs such as hydralazine and procainamide can.",
+    "The pattern guides which antibody tests follow.",
+    "The method strongly shifts sensitivity and specificity.",
+    "When signs suggest connective tissue disease."
+  ],
+  "lowMeans": "A negative ANA makes many autoimmune connective tissue diseases less likely.",
+  "highMeans": "A meaningful positive with a pattern raises the chance of an autoimmune condition and calls for specific tests.",
+  "cannotTellYou": "A positive result does not stand alone."
+}

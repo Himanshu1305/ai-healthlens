@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Activity and body composition are factors.",
+    "It moves if either input moves.",
+    "The sample should truly be fasting.",
+    "With beta-cell function.",
+    "No, a calculated estimate."
+  ],
+  "lowMeans": "A low figure points to weaker response; read with glucose and insulin.",
+  "highMeans": "A high figure points to readier response than reference.",
+  "cannotTellYou": "Not enough alone; depends on two results and fasting."
+}

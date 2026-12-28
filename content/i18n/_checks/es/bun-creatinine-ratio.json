@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To tell fluid or blood-flow issues from kidney problems.",
+    "Hydration is a factor.",
+    "Dietary protein can affect it.",
+    "Liver urea making affects it.",
+    "Muscle mass can change it."
+  ],
+  "lowMeans": "A low ratio can go with low protein intake, less urea from the liver or muscle breakdown.",
+  "highMeans": "A high ratio can mean less blood to the kidneys, more protein breakdown or gut bleeding.",
+  "cannotTellYou": "It does not give the cause by itself."
+}

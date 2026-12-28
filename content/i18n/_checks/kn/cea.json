@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is usual and reassuring when following a condition, still read with symptoms.",
+ "highMeans": "A raised value most often has a benign cause such as smoking or inflammation, weighed first.",
+ "cannotTellYou": "It is not a screening test; smoking raises it most, and a normal result does not rule cancer out.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof of cancer on its own.",
+  "Smoking can raise it; tell your doctor.",
+  "Inflammatory bowel and long-standing liver disease can raise it.",
+  "Yes, for monitoring use the same lab.",
+  "A recent infection or inflammation can affect it."
+ ]
+}

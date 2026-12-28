@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Together they give a fuller picture of the thyroid.",
+    "Pregnancy can affect it; tell the doctor.",
+    "Kidney problems and body weight can affect it.",
+    "Lab interference can happen; ask about repeating.",
+    "Some drugs can change the number."
+  ],
+  "lowMeans": "A low value can mean less active hormone, sometimes with tiredness, feeling cold or low mood.",
+  "highMeans": "A high value can mean more active hormone; some feel warm, anxious or lose weight. Discuss it.",
+  "cannotTellYou": "Free T4 alone is not the whole picture; it is read with TSH and symptoms."
+}

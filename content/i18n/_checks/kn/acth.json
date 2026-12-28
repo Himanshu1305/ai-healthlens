@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low result with high cortisol can point to adrenals acting alone, or follow outside steroids. Discuss with a doctor.",
+ "highMeans": "A high result can link to low adrenal cortisol or an ACTH source outside the pituitary. A doctor can interpret.",
+ "cannotTellYou": "ACTH is not read alone; a doctor reads it with cortisol and symptoms.",
+ "faqAnswers": [
+  "It peaks early in the morning, so timing matters.",
+  "It breaks down fast and needs cold transport.",
+  "Outside steroids lower it; tell your doctor.",
+  "Recent physical or emotional stress can change it.",
+  "Yes, sleep and wake pattern affects it."
+ ]
+}

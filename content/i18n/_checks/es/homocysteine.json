@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Low folate, B6 or B12 is commonest.",
+    "Reduced kidney clearance lets it build up.",
+    "Some inherited MTHFR forms can raise it.",
+    "Smoking and red meat are linked with higher levels.",
+    "It tends to rise a little with age."
+  ],
+  "lowMeans": "A low level is usually a good sign.",
+  "highMeans": "A higher level has been linked in studies with stiffer arteries and vessel stress.",
+  "cannotTellYou": "It does not show why without more data."
+}

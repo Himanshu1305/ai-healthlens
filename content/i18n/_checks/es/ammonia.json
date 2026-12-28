@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "The value can change if the sample is not kept on ice.",
+    "Tourniquet use can affect it.",
+    "Dietary protein is a factor.",
+    "Gut bacteria help form it.",
+    "To check how well the liver clears it."
+  ],
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean slower clearing or more protein breakdown.",
+  "cannotTellYou": "One value is not enough; sample handling can change it."
+}

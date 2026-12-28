@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "They interfere with the measurement.",
+    "Healthy thyroid cells also make it.",
+    "Goitre, nodules, thyroiditis and overactive thyroid can.",
+    "The same lab is used."
+  ],
+  "lowMeans": "Very low after treatment is reassuring; read with antibodies, which can mask the value.",
+  "highMeans": "Detectable or rising after treatment may reflect leftover tissue or returning disease.",
+  "cannotTellYou": "Not a screening test; healthy tissue and inflammation raise it and antibodies can make it unreliable."
+}

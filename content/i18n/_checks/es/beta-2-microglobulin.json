@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Reduced kidney clearance is the commonest reason.",
+    "Inflammatory and autoimmune conditions raise turnover.",
+    "Viral infections such as HIV or CMV can raise it.",
+    "Dialysis and age are factors.",
+    "In known blood conditions it is used with other markers, never alone."
+  ],
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean the tubes reabsorb less, or more cell turnover or immune activity.",
+  "cannotTellYou": "Alone it cannot tell reduced kidney clearance from a blood or immune condition."
+}

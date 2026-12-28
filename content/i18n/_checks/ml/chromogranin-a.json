@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is usual and reassuring when following a known condition.",
+  "highMeans": "A raised level most often reflects acid-reducing tablets or reduced kidney clearance.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "Yes, markedly, with omeprazole or pantoprazole. Stop only on a doctor's advice.",
+    "No. Kidney, liver and bowel conditions or high blood pressure can lift it.",
+    "No. It monitors a diagnosed tumour and is not for screening.",
+    "No. Doctors watch change across tests.",
+    "Use the same lab for monitoring."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level can cause cramps and tingling; very low can affect heart rhythm. Discuss with a doctor.",
+ "highMeans": "A high level can come from overactive parathyroids, too much vitamin D or bone conditions. Discuss with a doctor.",
+ "cannotTellYou": "Without albumin context, total calcium alone cannot tell your true status.",
+ "faqAnswers": [
+  "Intake is often below recommended, especially in vegetarians avoiding dairy.",
+  "Vitamin D levels affect it.",
+  "Yes, kidney function affects it.",
+  "Small neck glands that control calcium.",
+  "Age and hormones can change it."
+ ]
+}

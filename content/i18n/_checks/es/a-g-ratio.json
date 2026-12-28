@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "How well the liver builds proteins matters.",
+    "Immune activity changes globulin.",
+    "Hydration can affect it.",
+    "To compare albumin with globulin.",
+    "Ask which protein changed and whether to repeat."
+  ],
+  "lowMeans": "A low ratio can mean less albumin or more globulin.",
+  "highMeans": "A high ratio is often not meaningful alone but can reflect low globulin.",
+  "cannotTellYou": "It does not explain why; read with albumin, globulin and others."
+}

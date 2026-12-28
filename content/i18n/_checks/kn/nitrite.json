@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result does not rule out urine infection, as many bacteria do not make this marker.",
+ "highMeans": "A positive result suggests certain bacteria may be present; a doctor may send a culture.",
+ "cannotTellYou": "It does not say which bacteria; a doctor uses culture and symptoms.",
+ "faqAnswers": [
+  "If urine stays only briefly, there is not time to form nitrite.",
+  "A low-nitrate diet can give a negative.",
+  "Vitamin C can affect it.",
+  "No, some bacteria cannot do the conversion.",
+  "Delay before testing can change it."
+ ]
+}

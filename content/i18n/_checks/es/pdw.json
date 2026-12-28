@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Together they help show whether platelets are made evenly.",
+    "Infections are a factor.",
+    "Marrow function and production speed matter.",
+    "Nutrition can affect it.",
+    "Take it to a doctor to view with everything else."
+  ],
+  "lowMeans": "A low value means platelets are very even in size, usually nothing to worry about.",
+  "highMeans": "A high value means more variation; can go with some inflammatory or blood conditions.",
+  "cannotTellYou": "This alone is not enough; read with MPV, count and history."
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower percentage makes further checks more likely; it is one input among several.",
+ "highMeans": "A higher percentage is generally the more reassuring direction, still read with everything else.",
+ "cannotTellYou": "It is not a cancer test; it only shifts odds. A reassuring value does not rule cancer out and a low one does not confirm it.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof on its own.",
+  "Yes, prostate size affects it.",
+  "Infection or inflammation can affect it.",
+  "Yes, sample handling matters.",
+  "From the total and free PSA."
+ ]
+}

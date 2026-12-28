@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level can reflect reduced antibody production, read with infection history and other classes.",
+  "highMeans": "A higher level most often reflects long-standing infection, autoimmune or liver disease; a doctor checks the pattern.",
+  "cannotTellYou": "One value cannot identify the cause, and a normal level does not rule out an immune problem.",
+  "faqAnswers": [
+    "Not necessarily; it reflects longer-term stores and many benign things raise it.",
+    "IgG gives lasting immunity, IgA guards mucosal surfaces, IgM responds first.",
+    "A small difference is common and often harmless; the trend matters.",
+    "Results vary between lab methods.",
+    "No. Doctors watch change across tests."
+  ]
+}

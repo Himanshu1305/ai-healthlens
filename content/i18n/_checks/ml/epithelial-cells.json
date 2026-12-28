@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is expected, and none at all is also normal.",
+  "highMeans": "Many skin cells usually mean contamination; raised deeper cells can reflect the bladder or kidney tubes.",
+  "cannotTellYou": "The count alone cannot show that anything is wrong.",
+  "faqAnswers": [
+    "Yes. It is more common in women.",
+    "Clean first and collect mid-stream.",
+    "The sample may have been contaminated.",
+    "Recent urinary procedures can affect it.",
+    "They are expected to be rare or absent; show a doctor if present."
+  ]
+}

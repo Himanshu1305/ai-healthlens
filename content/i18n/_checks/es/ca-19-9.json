@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "They lack the Lewis antigen needed to make it.",
+    "Cholestasis with jaundice can raise it markedly.",
+    "Pancreatitis, cholangitis, cirrhosis, some thyroid and lung conditions.",
+    "The same lab is used for monitoring."
+  ],
+  "lowMeans": "Low is reassuring when monitoring, but some people never make it.",
+  "highMeans": "A raised value often reflects blocked bile or inflammation; assessed first with a scan.",
+  "cannotTellYou": "Not a screening test; about one in ten cannot make it; normal does not rule cancer out."
+}

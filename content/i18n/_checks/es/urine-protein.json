@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Recent hard exercise can.",
+    "Fever or illness can.",
+    "Long standing can.",
+    "Both can affect it.",
+    "Some painkillers can."
+  ],
+  "lowMeans": "A negative result is the normal finding.",
+  "highMeans": "A positive result means more protein than usual passes; can go with kidney strain or high pressure.",
+  "cannotTellYou": "One positive is not enough."
+}

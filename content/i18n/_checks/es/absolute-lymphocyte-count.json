@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "With viral infections or immunity-lowering therapies.",
+    "Age is a factor.",
+    "Nutrition can affect it.",
+    "Viral infections can raise it.",
+    "Ask whether to repeat it when well."
+  ],
+  "lowMeans": "A low count may point to lowered immunity, poor nutrition or some long-term illnesses.",
+  "highMeans": "A high count often means fighting a virus or a normal immune reaction.",
+  "cannotTellYou": "The count alone does not explain the cause; read with symptoms and tests."
+}

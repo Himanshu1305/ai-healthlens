@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result is normal; the kidneys are holding on to sugar.",
+ "highMeans": "A positive result may mean blood sugar spilled over, or the kidneys let it through at a lower level. Discuss with a doctor.",
+ "cannotTellYou": "Alone it cannot judge blood sugar control; a doctor uses blood sugar tests.",
+ "faqAnswers": [
+  "A carb-heavy meal can affect it.",
+  "Some diabetes medicines can affect it; do not stop them yourself.",
+  "Vitamin C supplements can affect it.",
+  "Pregnancy can affect it; tell your doctor.",
+  "Yes, often, but alone it is not enough to judge sugar control."
+ ]
+}

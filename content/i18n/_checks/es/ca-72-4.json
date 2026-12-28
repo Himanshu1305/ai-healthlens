@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Pancreatitis, cirrhosis and rheumatoid arthritis.",
+    "Ovarian cysts and benign lung disease.",
+    "Mainly to follow a known condition.",
+    "No; its accuracy alone varies."
+  ],
+  "lowMeans": "A normal or low value is read with the rest of the picture.",
+  "highMeans": "A higher value has many ordinary causes, read by a specialist in context.",
+  "cannotTellYou": "Raised does not mean cancer and normal does not rule it out; read in a panel."
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A recent infection or illness can raise it for a while.",
+    "Reading it on two days avoids being misled by a short spike.",
+    "Extra weight, metabolic syndrome and smoking are linked with higher values.",
+    "It looks at inflammation and adds to what a cholesterol test shows.",
+    "Some cholesterol-lowering drugs can lower it; tell the doctor what you take."
+  ],
+  "lowMeans": "A low value is usually seen as a good sign and is not a concern.",
+  "highMeans": "A high value points to more inflammation; studies link it to more chance of heart problems over time. Discuss it with a doctor.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests."
+}

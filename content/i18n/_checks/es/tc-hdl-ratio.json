@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A quick summary of heart risk weighing both kinds.",
+    "Physical activity is a factor.",
+    "Diet quality and fat type matter.",
+    "Smoking is a factor.",
+    "Age, hormones and body composition matter."
+  ],
+  "lowMeans": "A lower ratio points to a healthier balance and generally lower heart risk.",
+  "highMeans": "A higher ratio tips toward the harmful side; less favourable, discuss it.",
+  "cannotTellYou": "A summary; it does not replace individual values and history."
+}

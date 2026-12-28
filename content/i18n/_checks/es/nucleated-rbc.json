@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "They are normal in newborns.",
+    "They are unusual in adults and may prompt a look at the marrow.",
+    "Low oxygen is a factor.",
+    "Marked anaemia is a factor.",
+    "Take the report to a doctor."
+  ],
+  "lowMeans": "Finding none in an adult is normal and needs no action.",
+  "highMeans": "Seeing them can mean marrow strain or early release; usually calls for a closer look.",
+  "cannotTellYou": "The finding alone does not give the cause."
+}

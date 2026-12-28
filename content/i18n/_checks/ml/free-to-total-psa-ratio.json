@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower percentage raises the chance a doctor suggests looking further; it is one input among several.",
+  "highMeans": "A higher percentage generally goes with a lower chance of prostate cancer, still read with total PSA.",
+  "cannotTellYou": "The ratio does not confirm or rule out cancer.",
+  "faqAnswers": [
+    "An enlarged prostate tends to push it higher.",
+    "No. It is often repeated before any decision.",
+    "No. The lab method shifts the cut-off.",
+    "Infection or inflammation can affect it.",
+    "Yes. Handling before testing matters."
+  ]
+}

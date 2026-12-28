@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Before procedures, bleeding, or monitoring heparin.",
+    "Heparin and some other drugs do.",
+    "Liver function matters.",
+    "Clotting protein levels change it.",
+    "Reagents differ; use your report's range."
+  ],
+  "lowMeans": "A shorter time is read with the panel.",
+  "highMeans": "A longer time is read with PT and drugs.",
+  "cannotTellYou": "It does not say which factor alone."
+}

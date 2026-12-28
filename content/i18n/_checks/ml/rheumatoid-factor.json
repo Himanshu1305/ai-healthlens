@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result does not rule out inflammatory joint disease. Some forms show no RF.",
+  "highMeans": "A positive result goes with some autoimmune conditions. Discuss it with a doctor.",
+  "cannotTellYou": "RF alone settles nothing. Symptoms, exam and other tests are needed.",
+  "faqAnswers": [
+    "Yes. Healthy older people can have low positive levels.",
+    "Long-lasting infections such as hepatitis C and tuberculosis can turn it positive.",
+    "Anti-CCP is usually seen as more specific for rheumatoid arthritis.",
+    "Higher levels are more likely to matter than low positives.",
+    "Other autoimmune conditions such as Sjogren syndrome can also make it positive."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low result is reassuring and goes with a lower chance of major heart wall stress.",
+ "highMeans": "A raised result goes with higher filling pressure in the heart. Talk with a doctor.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with the exam, scans and other tests.",
+ "faqAnswers": [
+  "No, they are different tests with their own cut-offs.",
+  "BNP clears faster and reacts sooner to treatment changes.",
+  "Kidney disease slows clearance so levels run higher.",
+  "Extra weight goes with lower BNP even when heart load is up.",
+  "Irregular heartbeat or lung pressure can raise it."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It gives a steadier read of the kidney filter, especially with those conditions.",
+    "Recent hard exercise can change it.",
+    "Fever or illness can affect it; tell the doctor.",
+    "Menstrual blood in the sample can change it.",
+    "Low muscle mass and sample timing can affect it."
+  ],
+  "lowMeans": "A value in the normal range is reassuring; little albumin is leaking into urine.",
+  "highMeans": "A higher value can mean more albumin passes the filter; it can go with strain from high sugar or blood pressure. Discuss it.",
+  "cannotTellYou": "One sample is not enough; a doctor reads it with other kidney tests and history."
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No, it does not detect pregnancy; it checks sugar during pregnancy.",
+    "No fasting needed.",
+    "Time of day and whether you ate can matter.",
+    "A sudden illness can affect it.",
+    "A follow-up test is usually done."
+  ],
+  "lowMeans": "Below the threshold is generally within the expected range.",
+  "highMeans": "Above the threshold usually leads to a further test.",
+  "cannotTellYou": "It is only a first check and does not settle the question alone."
+}

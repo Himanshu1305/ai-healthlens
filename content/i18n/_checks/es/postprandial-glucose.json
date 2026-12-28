@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "What and how much you ate matter.",
+    "Moving after eating can change it.",
+    "Stomach emptying speed is a factor.",
+    "Often paired with a fasting test.",
+    "Stress and some drugs can affect it."
+  ],
+  "lowMeans": "A low after-meal value can mean sugar cleared quickly or a low-carb meal.",
+  "highMeans": "A high value can mean slower clearing after eating.",
+  "cannotTellYou": "One reading is not enough; read with fasting sugar and history."
+}

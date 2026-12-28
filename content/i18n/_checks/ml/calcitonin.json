@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is reassuring, read with history.",
+  "highMeans": "A raised level often reflects reduced kidney function or some medicines; a mild rise is repeated.",
+  "cannotTellYou": "It is not a routine cancer screen, and one result settles nothing.",
+  "faqAnswers": [
+    "Some acid-reducing medicines taken long term. Tell a doctor; do not stop them yourself.",
+    "Yes. Smoking can raise it.",
+    "A high blood calcium can raise it.",
+    "A mild rise is usually repeated first.",
+    "It can be for one uncommon thyroid cancer, but is never proof on its own."
+  ]
+}

@@ -53,7 +53,8 @@ describe("LANG_EXPAND Task 1 — Spanish (es)", () => {
       expect(p.faqs.length, `${p.slug} faqs`).toBeGreaterThanOrEqual(5);
       // New and rewritten pages keep the range in its own box, not in prose.
       if (LEGACY.has(p.slug)) expect(p.whatItMeasures.includes(p.rangeFact), `${p.slug} rangeFact verbatim`).toBe(true);
-      expect(p.rangeFact.includes(p.citation), `${p.slug} citation in range`).toBe(true);
+      // A page with no clean English range leaves it out (the range box is hidden).
+      if (p.rangeFact) expect(p.rangeFact.includes(p.citation), `${p.slug} citation in range`).toBe(true);
     }
   });
 

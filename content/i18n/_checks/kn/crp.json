@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low CRP suggests no major body-wide inflammation at that time.",
+ "highMeans": "A higher CRP means an inflammatory response from infection, autoimmune activity, injury or other causes. Discuss with a doctor.",
+ "cannotTellYou": "CRP alone cannot say where the inflammation is or what causes it.",
+ "faqAnswers": [
+  "Bacterial infections usually raise it more than viral ones.",
+  "Rises within about 6 to 8 hours and peaks in a day or two.",
+  "Extra weight and metabolic syndrome can nudge the baseline up.",
+  "Medicines that lower immune response can blunt the rise.",
+  "To track fever, rheumatic fever and post-surgery infection."
+ ]
+}

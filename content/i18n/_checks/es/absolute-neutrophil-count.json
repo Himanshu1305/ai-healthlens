@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To judge infection risk, especially with chemotherapy or weak immunity.",
+    "Viral illness is a factor.",
+    "Steroids can raise it; tell the doctor.",
+    "Marrow suppression can change it.",
+    "The percentage is a share; the absolute count is the real number."
+  ],
+  "lowMeans": "A low count can leave you more open to bacterial infections, often linked to chemotherapy or certain drugs.",
+  "highMeans": "A high count often means fighting a bacterial infection; stress or steroids can raise it.",
+  "cannotTellYou": "Watched during chemotherapy, but a single reading without the treating team's context is hard to interpret."
+}

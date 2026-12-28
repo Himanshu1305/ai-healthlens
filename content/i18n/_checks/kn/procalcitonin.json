@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low result goes with a lower chance of major bacterial infection, especially sepsis.",
+ "highMeans": "A higher result, especially large values, goes with a greater chance of body-wide bacterial infection. Talk to a doctor promptly.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+ "faqAnswers": [
+  "It rises less with viral infections, which makes it useful.",
+  "Levels usually fall within a day or two once the source is controlled.",
+  "Serious kidney problems or a rare thyroid cancer can raise it.",
+  "Repeat results over time tell more than one.",
+  "Indian intensive care units use it more to guide antibiotics and watch for sepsis."
+ ]
+}

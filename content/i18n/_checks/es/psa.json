@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof of cancer on its own.",
+    "Ejaculation within about two days can raise it.",
+    "Cycling, a recent exam, a catheter or urine infection can raise it.",
+    "Finasteride and dutasteride roughly halve it; always note current drugs.",
+    "It tends to rise with age and prostate size."
+  ],
+  "lowMeans": "A low or in-range PSA is reassuring but not a guarantee; read with history.",
+  "highMeans": "A raised PSA most often reflects a benign cause such as enlargement or inflammation; the doctor weighs these first.",
+  "cannotTellYou": "PSA is not a cancer test; high does not mean cancer and normal does not rule it out."
+}

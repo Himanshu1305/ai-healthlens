@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It peaks then falls, so repeats tell more.",
+    "Timing matters.",
+    "Large damage in other muscle can raise it.",
+    "Kidney failure can slow clearing.",
+    "Troponin tests have largely replaced it."
+  ],
+  "lowMeans": "A normal CK-MB makes major heart muscle injury unlikely at that time; repeats and symptoms still matter.",
+  "highMeans": "A higher value, especially over 6% of total CK, points to the heart being part of the injury.",
+  "cannotTellYou": "One value is not enough; it changes over time."
+}

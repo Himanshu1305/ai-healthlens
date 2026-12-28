@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "The contraceptive pill can change it.",
+    "Pregnancy is a factor.",
+    "Liver problems can affect it.",
+    "Total adds both, so protein changes can shift it.",
+    "Some drugs; tell the doctor."
+  ],
+  "lowMeans": "A low value can mean less hormone made; tiredness, cold or dry skin may occur.",
+  "highMeans": "A high value can mean more hormone in the blood; warmth, anxiety or weight loss may occur.",
+  "cannotTellYou": "Alone it does not tell how the thyroid is; TSH, other tests and symptoms are needed."
+}

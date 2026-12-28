@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower values are read with the ratio and kidney function.",
+  "highMeans": "Both rising with a normal ratio usually reflects reduced kidney clearance; a skewed ratio prompts more testing.",
+  "cannotTellYou": "A single reading cannot be interpreted alone; ratio, kidney results and serial checks are needed.",
+  "faqAnswers": [
+    "Benign causes move both together, keeping the ratio near normal.",
+    "Yes. The kidneys clear them.",
+    "Often yes; doctors watch values over time.",
+    "Yes. The reference ratio varies between labs.",
+    "Liver disease can alter the balance of proteins."
+  ]
+}

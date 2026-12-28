@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is usual and reassuring when following a known condition.",
+  "highMeans": "A raised level most often reflects reduced kidney clearance, a lung condition or smoking.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "No. Kidney or liver disease, benign lung conditions and smoking can lift it.",
+    "No. It monitors a diagnosed cancer and is not a screening test.",
+    "Reassuring, but it does not rule cancer out.",
+    "Smoking can lift the baseline.",
+    "Use the same lab for monitoring."
+  ]
+}

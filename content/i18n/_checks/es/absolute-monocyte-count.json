@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To see the balance between cell lines.",
+    "A recent or resolving infection can change it.",
+    "Chronic inflammation is a factor.",
+    "Marrow activity can matter.",
+    "Certain drugs can change the count."
+  ],
+  "lowMeans": "A low count is read with the rest of the blood count. Discuss it.",
+  "highMeans": "A high count can go with recovery from infection or ongoing inflammation.",
+  "cannotTellYou": "Not enough alone; read with symptoms, history and other tests."
+}

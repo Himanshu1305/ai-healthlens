@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To compare over time and between labs and monitor some drugs.",
+    "Warfarin changes it; never change the dose alone.",
+    "Diet and vitamin K can matter.",
+    "Liver function matters.",
+    "Ask about the target and how often to check."
+  ],
+  "lowMeans": "A lower value is read with the rest of the panel.",
+  "highMeans": "A higher value is read in the context of blood-thinning drugs and the clinical picture.",
+  "cannotTellYou": "The printed range is for people not on blood thinners; this page cannot give a target."
+}
