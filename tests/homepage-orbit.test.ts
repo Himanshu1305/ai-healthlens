@@ -114,3 +114,16 @@ describe("homepage orbit — honesty + pricing (negative)", () => {
     }
   });
 });
+
+describe("homepage orbit — phone layout (Dec 2026)", () => {
+  it("phones get the compact marker grid; the 560px orbit is tablet/desktop only", () => {
+    expect(HERO).toMatch(/data-testid="home-orbit-compact"/);
+    expect(HERO).toMatch(/grid grid-cols-3 gap-1\.5 sm:hidden/);
+    expect(HERO).toMatch(/hidden justify-center sm:flex/);
+    expect(CSS).not.toMatch(/max-width: 640px\) \{ \.home-orbit/);
+  });
+  it("the topic art is rendered twice with distinct SVG ids", () => {
+    expect(HERO).toMatch(/uid="home-m"/);
+    expect(read("components/home/TopicArt.tsx")).not.toMatch(/id="home-(drop|vessel)"/);
+  });
+});

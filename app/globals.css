@@ -289,4 +289,4 @@ body:has([data-share-view]) footer {
   [class*="home-"] { animation: none !important; }
 }
 .home-orbit { zoom: .84; }
-@media (max-width: 640px) { .home-orbit { zoom: .6; } }
+@media (max-width: 1023px) { .home-orbit { zoom: .74; } }

@@ -170,65 +170,107 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
             </p>
           </div>
 
-          <div className="flex justify-center" id="home-orbit-panel" role="tabpanel" aria-label={`${topic.label} markers`}>
-            <div className="home-orbit relative size-[560px]">
-              <div className="home-spin-slow absolute left-10 top-10 size-[480px] rounded-full border border-dashed border-hairline" aria-hidden />
-              <div
-                className="home-glow absolute left-[150px] top-[150px] size-[260px] rounded-full"
-                style={{ background: `radial-gradient(circle, ${topic.color}33, transparent 70%)` }}
+          <div id="home-orbit-panel" role="tabpanel" aria-label={`${topic.label} markers`}>
+            {/* Phones — a compact panel instead of the 560px orbit (Dec 2026): the
+                topic art in the first cell and the markers as a tappable 3-column
+                grid, about half the orbit's height. Same state, same taps. */}
+            <ul className="grid grid-cols-3 gap-1.5 sm:hidden" data-testid="home-orbit-compact">
+              <li
+                className="grid h-[60px] place-items-center overflow-hidden rounded-2xl"
+                style={{ background: `radial-gradient(circle, ${topic.color}33, transparent 75%)` }}
                 aria-hidden
-              />
-              <svg width="560" height="560" className="absolute inset-0" aria-hidden>
-                {markers.map((x, i) => (
-                  <line
-                    key={`${topic.key}-${x.slug}-l`}
-                    x1={CENTRE}
-                    y1={CENTRE}
-                    x2={pos[i][0]}
-                    y2={pos[i][1]}
-                    stroke={LINE_COLOR[x.flag]}
-                    strokeOpacity={x.flag === "Normal" ? 0.45 : 0.85}
-                    strokeWidth={i === mi ? 3 : 2}
-                    strokeDasharray="4 8"
-                    strokeLinecap="round"
-                    className="home-dash"
-                  />
-                ))}
-              </svg>
-              <div className="absolute left-[180px] top-[170px] grid h-[220px] w-[200px] place-items-center">
-                <TopicArt topic={topic} />
-              </div>
+              >
+                <div style={{ zoom: 0.29 }}>
+                  <TopicArt topic={topic} uid="home-m" />
+                </div>
+              </li>
               {markers.map((x, i) => {
                 const on = i === mi;
                 const [v, u] = si ? x.si : x.us;
                 return (
-                  <button
-                    key={`${topic.key}-${x.slug}`}
-                    type="button"
-                    aria-pressed={on}
-                    onClick={() => {
-                      setMi(i);
-                      setTouched(true);
-                    }}
-                    className={`home-pop absolute flex min-w-[112px] max-w-[132px] flex-col items-center gap-0.5 rounded-2xl px-2.5 py-2 text-center shadow-lg transition hover:scale-110 ${
-                      on ? "border-2 bg-ink text-white" : "border border-hairline bg-surface text-ink"
-                    }`}
-                    style={{
-                      left: pos[i][0],
-                      top: pos[i][1],
-                      transform: "translate(-50%, -50%)",
-                      animationDelay: `${i * 0.07}s`,
-                      borderColor: on ? topic.color : undefined,
-                    }}
-                  >
-                    <span className="text-xs font-bold opacity-80">{x.name}</span>
-                    <strong className="text-[17px] tabular-nums">
-                      {v} <span className="text-[11px] font-medium opacity-75">{u}</span>
-                    </strong>
-                    <span className={`rounded-full px-2 text-[11px] font-bold ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{x.flag}</span>
-                  </button>
+                  <li key={`${topic.key}-${x.slug}-m`}>
+                    <button
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        setMi(i);
+                        setTouched(true);
+                      }}
+                      className={`home-in flex h-[60px] w-full flex-col items-center justify-center gap-0.5 rounded-2xl px-1 text-center ${
+                        on ? "border-2 bg-ink text-white" : "border border-hairline bg-surface text-ink"
+                      }`}
+                      style={{ animationDelay: `${i * 0.05}s`, borderColor: on ? topic.color : undefined }}
+                    >
+                      <span className="w-full truncate text-[11px] font-bold opacity-80">{x.name}</span>
+                      <strong className="text-sm leading-none tabular-nums">
+                        {v} <span className="text-[10px] font-medium opacity-75">{u}</span>
+                      </strong>
+                      <span className={`rounded-full px-1.5 text-[10px] font-bold leading-tight ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{x.flag}</span>
+                    </button>
+                  </li>
                 );
               })}
+            </ul>
+            <div className="hidden justify-center sm:flex">
+              <div className="home-orbit relative size-[560px]">
+                <div className="home-spin-slow absolute left-10 top-10 size-[480px] rounded-full border border-dashed border-hairline" aria-hidden />
+                <div
+                  className="home-glow absolute left-[150px] top-[150px] size-[260px] rounded-full"
+                  style={{ background: `radial-gradient(circle, ${topic.color}33, transparent 70%)` }}
+                  aria-hidden
+                />
+                <svg width="560" height="560" className="absolute inset-0" aria-hidden>
+                  {markers.map((x, i) => (
+                    <line
+                      key={`${topic.key}-${x.slug}-l`}
+                      x1={CENTRE}
+                      y1={CENTRE}
+                      x2={pos[i][0]}
+                      y2={pos[i][1]}
+                      stroke={LINE_COLOR[x.flag]}
+                      strokeOpacity={x.flag === "Normal" ? 0.45 : 0.85}
+                      strokeWidth={i === mi ? 3 : 2}
+                      strokeDasharray="4 8"
+                      strokeLinecap="round"
+                      className="home-dash"
+                    />
+                  ))}
+                </svg>
+                <div className="absolute left-[180px] top-[170px] grid h-[220px] w-[200px] place-items-center">
+                  <TopicArt topic={topic} />
+                </div>
+                {markers.map((x, i) => {
+                  const on = i === mi;
+                  const [v, u] = si ? x.si : x.us;
+                  return (
+                    <button
+                      key={`${topic.key}-${x.slug}`}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => {
+                        setMi(i);
+                        setTouched(true);
+                      }}
+                      className={`home-pop absolute flex min-w-[112px] max-w-[132px] flex-col items-center gap-0.5 rounded-2xl px-2.5 py-2 text-center shadow-lg transition hover:scale-110 ${
+                        on ? "border-2 bg-ink text-white" : "border border-hairline bg-surface text-ink"
+                      }`}
+                      style={{
+                        left: pos[i][0],
+                        top: pos[i][1],
+                        transform: "translate(-50%, -50%)",
+                        animationDelay: `${i * 0.07}s`,
+                        borderColor: on ? topic.color : undefined,
+                      }}
+                    >
+                      <span className="text-xs font-bold opacity-80">{x.name}</span>
+                      <strong className="text-[17px] tabular-nums">
+                        {v} <span className="text-[11px] font-medium opacity-75">{u}</span>
+                      </strong>
+                      <span className={`rounded-full px-2 text-[11px] font-bold ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{x.flag}</span>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           </div>
 
