@@ -60,3 +60,6 @@ fixtures/samples/
 content/understand/_pipeline/*
 !content/understand/_pipeline/index.json
 !content/understand/_pipeline/lang-*.json
+
+# local marketing videos (never tracked)
+/marketing/
