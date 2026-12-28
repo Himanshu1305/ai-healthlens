@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "See a doctor promptly and take your results.",
+    "It can distort the result; the lab may ask for another sample.",
+    "Fasting before the test can affect it.",
+    "Some medicines can; show the doctor your list.",
+    "Total is all bilirubin; direct is processed by the liver, indirect is still waiting."
+  ],
+  "lowMeans": "A low level is normal and usually not a concern.",
+  "highMeans": "Bile may not be flowing well out of the liver or bile ducts. Discuss with a doctor.",
+  "cannotTellYou": "This number cannot show where or what a blockage is; other liver tests, symptoms and sometimes a scan are needed."
+}

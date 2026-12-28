@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Yes. Cereal and legume diets contain compounds that block zinc, as ICMR-NIN surveys show.",
+    "Vegetarian or vegan diet is a factor.",
+    "Yes, it matters during growth.",
+    "Copper can fall; let a doctor decide the duration.",
+    "Yes, poor absorption lowers it.",
+    "When wounds heal slowly, infections recur or growth lags."
+  ],
+  "lowMeans": "A low level can slow healing, dull taste and smell, thin hair and weaken infection fighting.",
+  "highMeans": "A very high level, usually from supplements, can lower copper absorption and weaken immunity; discuss with a doctor.",
+  "cannotTellYou": "It cannot alone show that hair loss or taste change is due to zinc; other causes need checking."
+}

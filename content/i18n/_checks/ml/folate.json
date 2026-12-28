@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Doctors may order it when planning pregnancy; folate protects a baby's early spine and brain.",
+    "Spinach, fenugreek leaves, dals, beans and citrus fruit are good sources.",
+    "Alcohol can affect folate, as can breastfeeding, pregnancy and gut absorption problems.",
+    "Some medicines like methotrexate can affect it; tell the doctor what you take.",
+    "Diets low in green vegetables can make folate shortage more likely in India."
+  ],
+  "lowMeans": "Low folate can cause a type of anaemia with large red cells and tiredness. In early pregnancy it can raise the risk of certain birth problems.",
+  "highMeans": "A high level is usually not a problem and often just means more folate from supplements than needed.",
+  "cannotTellYou": "A low folate cannot be fully read without vitamin B12, since both shortages look the same."
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "The range itself starts at zero; the doctor reads it with the other counts.",
+    "No. The count does not say what you are allergic to.",
+    "Chronic inflammation, marrow activity and certain medicines can affect it.",
+    "From the white cell count and the basophil share.",
+    "Show the report at your next visit; do not delay if you feel unwell."
+  ],
+  "lowMeans": "A lower count has little standalone meaning and is read with the rest of the count.",
+  "highMeans": "A higher count is uncommon and is read with the rest of the blood count.",
+  "cannotTellYou": "The numbers are so small that this alone cannot settle allergy or anything else."
+}

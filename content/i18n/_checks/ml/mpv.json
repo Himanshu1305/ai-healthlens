@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Do not worry over one number; the doctor reads it with the count and decides on follow-up.",
+    "The range varies slightly between labs; compare with your own report.",
+    "Blood-thinning medicines are among the factors. Do not stop them yourself; tell the doctor.",
+    "When the body releases new ones quickly to cover a shortfall, the average size can rise.",
+    "Nutrition can affect MPV; other tests are needed to find which nutrient."
+  ],
+  "lowMeans": "The marrow may be making fewer platelets; it can link to some nutrient shortages. Discuss with a doctor.",
+  "highMeans": "The body may be making or activating more platelets, seen in some inflammatory or heart-related settings. Discuss with a doctor.",
+  "cannotTellYou": "MPV alone cannot tell whether there is a platelet problem; it is read with the platelet count and symptoms."
+}

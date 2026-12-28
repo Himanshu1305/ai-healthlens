@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Yes, zinc supplements can; tell the doctor.",
+    "It is sensible to tell the doctor about daily habits and supplements.",
+    "A carrier protein in blood, whose level affects the result.",
+    "Poor absorption can lower it.",
+    "Tell the doctor, who can advise on family testing.",
+    "Usually not; it is done for a specific question."
+  ],
+  "lowMeans": "A low level can cause anaemia that does not improve with iron, nerve problems and bone changes.",
+  "highMeans": "A high level can point to a liver problem or an inherited build-up condition such as Wilson disease; discuss with a doctor.",
+  "cannotTellYou": "One blood copper value cannot show whether there is build-up; more tests are needed."
+}

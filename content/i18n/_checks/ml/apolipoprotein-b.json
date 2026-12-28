@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "LDL is the cholesterol carried; ApoB counts the particles, and they can differ.",
+    "Insulin resistance and diabetes can affect ApoB; ask a doctor.",
+    "Family history is a factor; tell the doctor.",
+    "Diet quality is one factor that affects it.",
+    "Kidney health can also influence the level."
+  ],
+  "lowMeans": "Fewer harmful particles; generally a more favourable heart picture.",
+  "highMeans": "More harmful particles are circulating, linked to greater heart risk. Discuss with a doctor.",
+  "cannotTellYou": "The test cannot show whether anything has built up in the vessels; a doctor reads it with symptoms and other results."
+}

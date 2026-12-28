@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "TIBC is all seats; UIBC is the empty ones.",
+    "No. Some labs measure UIBC and calculate the rest.",
+    "If serum iron changes so does this; tell the doctor what you take.",
+    "Transferrin made by the liver.",
+    "Yes, as can dietary protein.",
+    "Let the doctor look for the cause; diet helps but may not be enough."
+  ],
+  "lowMeans": "The carrier is nearly full, which can happen with iron overload.",
+  "highMeans": "Plenty of spare room; can appear when iron stores are low.",
+  "cannotTellYou": "It cannot alone decide low or high iron; ferritin and serum iron are needed."
+}

@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Confirm the timing rule with your lab.",
+    "Moving after eating can affect the value; ask the lab what to do on the test day.",
+    "RSSDI notes that carbohydrate-rich South Asian meals can push after-meal sugar higher.",
+    "They are often paired, showing two different situations.",
+    "Stress, some medicines and stomach emptying can affect it.",
+    "Speak with a doctor or dietitian before big diet changes."
+  ],
+  "lowMeans": "The body may have cleared sugar quickly, or the meal was low in carbohydrates. A doctor can explain.",
+  "highMeans": "The body may be slower than usual at clearing sugar after eating. Show it to a doctor with other results.",
+  "cannotTellYou": "This is one moment after one meal and cannot alone settle overall sugar control."
+}

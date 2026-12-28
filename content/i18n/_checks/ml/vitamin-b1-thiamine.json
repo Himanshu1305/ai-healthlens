@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Heavy reliance on polished rice can raise the risk; ICMR suggests whole grains.",
+    "Long cooking can reduce it.",
+    "Water pills and dialysis can affect it; tell the doctor.",
+    "Long-term heavy drinking is a main risk.",
+    "Tiredness has many causes; see a doctor first.",
+    "Nerve cells use much energy and thiamine helps release it."
+  ],
+  "lowMeans": "Low levels can cause tiredness and nerve damage over time; severe shortage affects heart and nerves, called beriberi.",
+  "highMeans": "High levels are rare from food, usually from supplements, and not generally linked to harm.",
+  "cannotTellYou": "It cannot alone show that tingling or tiredness is due to thiamine; a doctor checks other causes."
+}

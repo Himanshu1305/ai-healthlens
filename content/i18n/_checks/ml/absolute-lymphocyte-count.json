@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It often rises with viral infection; the doctor decides whether to recheck.",
+    "Age is a factor, so do not compare children's and adults' reports directly.",
+    "Treatments that lower immunity can reduce the count, so doctors monitor it.",
+    "Both are read, but the count shows the true strength of targeted defences.",
+    "Poor nutrition can be one reason for a low count; other checks are needed to confirm."
+  ],
+  "lowMeans": "A lower count may point to lowered immunity, poor nutrition or some long-term illnesses. Discuss with a doctor.",
+  "highMeans": "A higher count often means the body is fighting a viral infection, or it is a normal immune reaction. Discuss with a doctor.",
+  "cannotTellYou": "The count alone cannot show which virus or how good immunity is; symptoms and other tests are needed."
+}

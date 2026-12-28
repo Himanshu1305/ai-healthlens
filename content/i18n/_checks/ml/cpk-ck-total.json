@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Hard exercise is a common cause of a brief rise; tell the doctor.",
+    "Injections into muscle can raise it for a few days.",
+    "An underactive thyroid can keep it higher.",
+    "Yes. Sex and muscle mass shift the range.",
+    "Some long-term medicines can; ask before stopping any.",
+    "Injections, thyroid function and some medicines can also raise it; discuss with a doctor."
+  ],
+  "lowMeans": "A low CK is usually not important; very low values sometimes go with less muscle mass.",
+  "highMeans": "A higher total can reflect injury to muscle, heart or rarely brain; pattern and symptoms help find the source; discuss with a doctor.",
+  "cannotTellYou": "The total does not pin down where; even recent exercise can raise it."
+}

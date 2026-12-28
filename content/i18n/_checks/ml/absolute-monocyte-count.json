@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It can be raised while an infection resolves; the doctor decides about rechecking.",
+    "They clear debris and worn-out cells and help coordinate the longer immune response.",
+    "Percentages can mislead when the total changes; show both to a doctor.",
+    "It usually comes as part of the CBC differential.",
+    "Certain medicines can have an effect; tell the doctor what you take."
+  ],
+  "lowMeans": "A lower count is read with the rest of the blood count. Discuss with a doctor.",
+  "highMeans": "A higher count can accompany recovery from infection or ongoing inflammation. Discuss with a doctor.",
+  "cannotTellYou": "The count alone cannot say which infection or whether it has passed; a doctor looks at symptoms and history."
+}

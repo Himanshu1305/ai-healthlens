@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It reflects only the body's own insulin, separate from injected doses; still tell the doctor.",
+    "Fasting and sample timing affect it; follow the lab.",
+    "Kidney function can affect it.",
+    "RSSDI guidance uses it to help tell diabetes types apart when treatment is unclear.",
+    "Weight is one factor, as are some medicines."
+  ],
+  "lowMeans": "The pancreas may be making less insulin than usual; a doctor can explain.",
+  "highMeans": "The body may be making plenty of its own insulin; the doctor reads it with sugar results. Discuss it.",
+  "cannotTellYou": "The number alone cannot decide the type of sugar problem; sugar levels, history and other tests are needed."
+}

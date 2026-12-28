@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "When a shorter view helps, or HbA1c may be unreliable.",
+    "RSSDI notes it can help with haemoglobin variants that disturb HbA1c.",
+    "It can look low; the doctor checks albumin too.",
+    "Thyroid function can affect it, as can kidney or liver problems.",
+    "Follow the lab's instructions; it reflects weeks, not a moment.",
+    "Some can; tell the doctor everything you take."
+  ],
+  "lowMeans": "May mean lower average sugar, or low blood protein; a doctor can explain.",
+  "highMeans": "Average sugar may have been raised in recent weeks; discuss with a doctor alongside other results.",
+  "cannotTellYou": "If protein levels change it may not reflect sugar properly, and it does not show daily swings."
+}

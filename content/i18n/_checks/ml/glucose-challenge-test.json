@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "No. It checks blood sugar during pregnancy, not whether you are pregnant.",
+    "No fasting is needed, but recent food can affect it, so ask the lab.",
+    "It varies by institution; ask which cutoff yours uses.",
+    "FOGSI and DIPSI describe it as an early, convenient pregnancy screen needing no fasting.",
+    "Illness, some medicines and time of day can affect it; tell the doctor.",
+    "Do not be alarmed by this one result; do the follow-up test and get the doctor's advice."
+  ],
+  "lowMeans": "A result below the threshold is generally within the expected range for this early check; a doctor can explain.",
+  "highMeans": "Above the threshold usually leads to a further test that gives a clearer picture; discuss with a doctor.",
+  "cannotTellYou": "It is only a first screen; a high result alone confirms nothing and needs follow-up."
+}

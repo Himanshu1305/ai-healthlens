@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To judge infection risk; it matters most during chemotherapy or with weak immunity.",
+    "Tell the doctor promptly if you have a fever or feel unwell; they will advise precautions.",
+    "Yes. If total white cells are low, the count can be low even with a normal percentage.",
+    "Viral illness is one of the factors that can affect it.",
+    "It is a direct read on how well protected you are against infection right now."
+  ],
+  "lowMeans": "A lower count can leave you more open to bacterial infections, often linked to chemotherapy or some medicines. Tell a doctor.",
+  "highMeans": "A higher count often means the body is fighting a bacterial infection; stress or steroids can also raise it. Discuss with a doctor.",
+  "cannotTellYou": "A single reading without the treating team's context is hard to interpret."
+}

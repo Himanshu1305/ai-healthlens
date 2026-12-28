@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Not directly; each machine has its own cutoff.",
+    "Time since symptoms began strongly affects the result.",
+    "It can briefly raise it in some people.",
+    "Slower clearance can raise it.",
+    "Serious illness such as sepsis can raise it.",
+    "No. Kidney disease, hard exercise or serious illness can also raise it; a doctor weighs everything."
+  ],
+  "lowMeans": "A level within range is usually reassuring and suggests no major heart muscle injury at the time of the test.",
+  "highMeans": "Above the cutoff with symptoms can mean heart muscle cells were stressed or hurt; it is read with the full clinical picture.",
+  "cannotTellYou": "One value cannot settle what happened to the heart; symptoms, timing and other tests are needed."
+}

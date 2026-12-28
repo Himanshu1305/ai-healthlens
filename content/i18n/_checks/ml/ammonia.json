@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Tourniquet use can affect it; the lab takes care.",
+    "Dietary protein is a factor; follow pre-test instructions.",
+    "They make ammonia when breaking down protein.",
+    "A build-up can cloud thinking, which is why doctors watch it.",
+    "Usually not; a doctor orders it when needed."
+  ],
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "The liver may be clearing it less well, or more protein is being broken down. Discuss with a doctor.",
+  "cannotTellYou": "The level alone cannot judge thinking or alertness, and sample handling can change it."
+}

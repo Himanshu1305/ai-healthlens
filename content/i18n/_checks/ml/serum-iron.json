@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Yes. The value swings with the time of day and meals.",
+    "Yes. Extra iron intake can affect the level; ask the doctor whether to pause before the test.",
+    "Vitamin C intake is one of the factors affecting iron.",
+    "Menstrual blood loss can affect iron levels, so mention it.",
+    "Iron from meat and fish is absorbed more easily; greens, dals and jaggery also help."
+  ],
+  "lowMeans": "A low level may mean too little iron in the diet, poor absorption or extra loss. Other iron tests help confirm.",
+  "highMeans": "A high level can reflect extra intake, less use, or problems with storage and release. Discuss with a doctor.",
+  "cannotTellYou": "It is not read alone; it is interpreted together with TIBC, transferrin saturation and ferritin."
+}

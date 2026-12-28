@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "About eight hours without food is usual. Follow the lab's instruction.",
+    "Yes. Stress, sleep, activity, recent food or drink and some medicines can affect it.",
+    "Not necessarily. The printed range is usually for people without diabetes. The doctor sets an individual target by age and other conditions.",
+    "The ADA cites 150 minutes of moderate aerobic activity a week as a meaningful factor for blood sugar. You can ask a doctor before starting.",
+    "Extra glucose sticks to proteins in blood vessels and nerves and affects them over time."
+  ],
+  "lowMeans": "Blood sugar has dropped below the usual fasting range. Some people feel shaky, sweaty or lightheaded. A doctor can explain what it means.",
+  "highMeans": "A higher value can mean the body is not keeping blood sugar steady while fasting. Show it to a doctor with other results.",
+  "cannotTellYou": "One reading on one day is not enough on its own. A doctor also looks at symptoms, history and related tests."
+}
