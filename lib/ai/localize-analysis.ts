@@ -15,7 +15,7 @@
  *                 T2 (diagnosis) and T3 (prediction) checkers run on that
  */
 import { callGeminiWithSystem } from "@/lib/ai/providers/gemini";
-import { AVOID_WORDS } from "@/content/i18n/plain-words";
+import { AVOID_WORDS, HARD_AVOID_WORDS } from "@/content/i18n/plain-words";
 import {
   CONDITION_NOUNS,
   diagnosticInferenceViolations,
@@ -124,9 +124,9 @@ export function numbersIn(text: string): string[] {
 
 const escapeRe = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-export function avoidWordsIn(text: string, lang: LocalizeLang): string[] {
+export function avoidWordsIn(text: string, lang: LocalizeLang, words = HARD_AVOID_WORDS): string[] {
   const t = text.normalize("NFC").toLowerCase();
-  return AVOID_WORDS[lang].filter((w) => {
+  return words[lang].filter((w) => {
     const word = w.normalize("NFC").toLowerCase();
     // Latin words match whole ("renal" must not hit "adrenal"); others are stems.
     return lang === "es" || lang === "pt"
