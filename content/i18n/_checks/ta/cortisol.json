@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Levels change through the day, so note the draw time.",
+  "Recent stress, illness or surgery can change it.",
+  "Poor sleep can affect it.",
+  "Higher body weight can affect it.",
+  "Tell the doctor before the test; do not stop on your own."
+ ],
+ "lowMeans": "A low result can go with adrenal glands making too little, or reduced brain signals. Discuss with a doctor.",
+ "highMeans": "A high result can link to overactive adrenals, stress or outside steroids.",
+ "cannotTellYou": "A single timed result is not enough; read with symptoms and related tests."
+}

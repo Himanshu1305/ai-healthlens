@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Asthma can raise it.",
+  "Skin conditions can.",
+  "Medicines like aspirin or antibiotics.",
+  "Things like worm infections.",
+  "Ask a doctor first."
+ ],
+ "lowMeans": "Low is usually nothing to worry about.",
+ "highMeans": "High can point to allergies, asthma or parasites.",
+ "cannotTellYou": "The share does not say which allergy."
+}

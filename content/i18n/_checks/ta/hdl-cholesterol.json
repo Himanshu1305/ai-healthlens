@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Regular aerobic exercise matters.",
+  "Smoking lowers it.",
+  "Weight and waist affect it.",
+  "Alcohol intake affects it.",
+  "It matters."
+ ],
+ "lowMeans": "Low means less clean-up and can go with higher heart risk.",
+ "highMeans": "Higher is generally seen as helpful.",
+ "cannotTellYou": "HDL alone does not give heart risk."
+}

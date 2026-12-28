@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Short time in the bladder can give a negative.",
+  "A low-nitrate diet can affect it.",
+  "Vitamin C can affect it.",
+  "Delay can change it.",
+  "Tell the doctor about symptoms even if negative."
+ ],
+ "lowMeans": "A negative does not rule out infection; many bacteria do not make it.",
+ "highMeans": "Positive suggests certain bacteria; doctor may send a culture.",
+ "cannotTellYou": "It alone cannot confirm or rule out infection; read with symptoms."
+}

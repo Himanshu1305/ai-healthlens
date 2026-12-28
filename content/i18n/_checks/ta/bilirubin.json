@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Fasting can affect it.",
+  "Hydration affects it.",
+  "Bile flow affects it.",
+  "No, red cell breakdown too.",
+  "See a doctor promptly."
+ ],
+ "lowMeans": "Very low is usually nothing to worry about.",
+ "highMeans": "Raised can mean poor clearing or faster red cell breakdown.",
+ "cannotTellYou": "It can rise for ordinary reasons; needs other liver markers."
+}

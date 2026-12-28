@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Inflammation affects it.",
+  "Liver function affects it.",
+  "Nutrition matters.",
+  "Age matters.",
+  "Total protein minus albumin."
+ ],
+ "lowMeans": "Low can mean fewer immune proteins.",
+ "highMeans": "High can reflect a more active immune system.",
+ "cannotTellYou": "It alone does not say which protein or why."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Hydration affects it.",
+  "Dietary protein affects it.",
+  "Fever or injury raise breakdown.",
+  "The liver makes it.",
+  "No, diet, hydration and liver also matter."
+ ],
+ "lowMeans": "Low can go with low protein intake or liver making less.",
+ "highMeans": "High can mean less clearing, high protein intake or more breakdown.",
+ "cannotTellYou": "One result is not enough; read with related tests."
+}

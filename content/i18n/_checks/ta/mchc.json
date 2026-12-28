@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No, MCH is amount per cell, MCHC concentration.",
+  "Yes.",
+  "Ongoing blood loss affects it.",
+  "Red cell membrane conditions affect it.",
+  "Dehydration can raise it."
+ ],
+ "lowMeans": "Low can link to low iron or thalassemia trait.",
+ "highMeans": "High can be seen in inherited red cell conditions or strong dehydration.",
+ "cannotTellYou": "It alone does not give the cause."
+}

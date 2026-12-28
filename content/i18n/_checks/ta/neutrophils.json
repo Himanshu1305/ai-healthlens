@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Steroids can raise it.",
+  "Stress or hard exercise can.",
+  "Viral illness can lower it.",
+  "Marrow suppression lowers it.",
+  "Read with total WBC."
+ ],
+ "lowMeans": "Low may point to viral illness, medicines or less marrow output.",
+ "highMeans": "High often means fighting bacterial infection; stress or steroids can raise it.",
+ "cannotTellYou": "The share alone does not give the cause."
+}

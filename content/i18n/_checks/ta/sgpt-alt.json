@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, alcohol affects it.",
+  "Hard exercise can affect it.",
+  "Some medicines and supplements affect it.",
+  "Body weight affects it.",
+  "Time of day can affect it."
+ ],
+ "lowMeans": "Very low is usually not a concern.",
+ "highMeans": "High can mean liver cells are inflamed or hurt. Discuss with a doctor.",
+ "cannotTellYou": "Alone cannot say why or how the liver works overall."
+}

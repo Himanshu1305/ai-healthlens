@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "SHBG is a carrier protein that lowers the free share.",
+  "Yes, age and body mass index affect it.",
+  "Yes, calculated versus dialysis methods matter.",
+  "Time of day affects it.",
+  "A doctor reads it with total testosterone, SHBG and symptoms."
+ ],
+ "lowMeans": "A low result, even with normal total, can go with low-androgen symptoms. Discuss with a doctor.",
+ "highMeans": "A high result can link to extra androgen production or less binding protein.",
+ "cannotTellYou": "One result is not enough; read with symptoms, history and related tests."
+}

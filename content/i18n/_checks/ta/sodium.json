@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Vomiting, diarrhoea and sweating affect it.",
+  "Water pills affect it.",
+  "Salt intake matters.",
+  "They control it.",
+  "Ask a doctor first."
+ ],
+ "lowMeans": "Low can come from holding water, hormone imbalance or too much fluid.",
+ "highMeans": "High usually means water lost more than salt.",
+ "cannotTellYou": "It cannot give the cause alone."
+}

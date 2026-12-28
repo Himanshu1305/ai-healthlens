@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes.",
+  "Hydration affects it.",
+  "Immune activity matters.",
+  "Posture during the draw matters.",
+  "Liver protein making matters."
+ ],
+ "lowMeans": "Low can mean fewer proteins made or not enough in food.",
+ "highMeans": "High can reflect more globulins or low fluid.",
+ "cannotTellYou": "It alone does not say which protein changed or why."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Bacterial infections usually raise it more.",
+  "Rises within 6 to 8 hours and peaks in a day or two.",
+  "Extra weight can nudge the baseline up.",
+  "Immune-lowering medicines can blunt the rise.",
+  "Read with symptoms and other tests."
+ ],
+ "lowMeans": "Low suggests no major body-wide inflammation then.",
+ "highMeans": "High means an inflammatory response from infection, autoimmune activity, injury or others.",
+ "cannotTellYou": "Alone it cannot say where or why."
+}

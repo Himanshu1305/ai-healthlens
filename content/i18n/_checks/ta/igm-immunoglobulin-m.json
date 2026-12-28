@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It is the first antibody to a new germ and later settles.",
+  "Most often not; recent infection is commonest.",
+  "Sometimes repeat or electrophoresis; routine follow-up.",
+  "Varies between labs.",
+  "Recent viral infection affects it."
+ ],
+ "lowMeans": "Lower can reflect reduced early antibody output.",
+ "highMeans": "Raised is most often a recent infection, autoimmune or liver condition.",
+ "cannotTellYou": "One reading cannot tell benign from significant."
+}

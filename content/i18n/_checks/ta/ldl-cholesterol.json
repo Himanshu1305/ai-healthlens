@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Saturated and trans fat and fibre affect it.",
+  "Yes.",
+  "Weight and activity affect it.",
+  "Diabetes affects it.",
+  "Ask a doctor."
+ ],
+ "lowMeans": "Lower LDL is reassuring and linked to lower heart risk.",
+ "highMeans": "Higher means more settling into walls and raised heart risk.",
+ "cannotTellYou": "LDL alone cannot give overall risk."
+}

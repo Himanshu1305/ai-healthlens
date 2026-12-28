@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It is the main antibody at mucosal surfaces.",
+  "Often harmless, sometimes more infections.",
+  "Long-standing liver disease can raise it.",
+  "Results vary between labs.",
+  "Ongoing inflammation affects it."
+ ],
+ "lowMeans": "Low IgA is fairly common and sometimes of no consequence.",
+ "highMeans": "Raised most often reflects chronic infection, autoimmune or liver disease.",
+ "cannotTellYou": "Cannot identify cause alone."
+}

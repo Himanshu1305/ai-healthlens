@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, the cycle phase changes the level.",
+  "Outside hormones change the result; tell the doctor.",
+  "Yes, body weight affects it.",
+  "The liver helps process estrogen.",
+  "Smaller amounts come from testes and adrenals."
+ ],
+ "lowMeans": "A low result can go with menopause, early ovarian failure or reduced brain signals. Discuss with a doctor.",
+ "highMeans": "A high result can link to ovarian cysts, certain growths or outside estrogen.",
+ "cannotTellYou": "One result is not enough; read with cycle day, symptoms and related tests."
+}

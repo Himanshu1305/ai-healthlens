@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "A stale or light-exposed sample affects it.",
+  "Afternoon samples read higher.",
+  "Some antibiotics affect it.",
+  "High fluid intake affects it.",
+  "Some medicines affect it."
+ ],
+ "lowMeans": "None at all can mean bile is not reaching the gut. Discuss with a doctor.",
+ "highMeans": "Raised can go with faster red cell breakdown or the liver handling it less smoothly.",
+ "cannotTellYou": "It does not describe liver status alone; read with related tests."
+}

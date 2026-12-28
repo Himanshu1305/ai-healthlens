@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, haemolysis raises it falsely; the doctor may repeat.",
+  "No; brain injury, stroke or seizures raise it.",
+  "Not recommended for screening.",
+  "Cardiac arrest can raise it.",
+  "Results vary between labs."
+ ],
+ "lowMeans": "Within range is usual and reassuring when following.",
+ "highMeans": "Raised most often reflects a haemolysed sample or recent neurological event.",
+ "cannotTellYou": "It cannot confirm or rule out cancer alone."
+}

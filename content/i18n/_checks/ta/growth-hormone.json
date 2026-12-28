@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It peaks in deep sleep.",
+  "Exercise raises it briefly.",
+  "Blood sugar level lowers it.",
+  "Women often have higher random levels.",
+  "IGF-1 is steadier; ask the doctor."
+ ],
+ "lowMeans": "A low single result is common in healthy adults and does not show a shortage.",
+ "highMeans": "High can link to pituitary overproduction or other sources.",
+ "cannotTellYou": "One random result tells little; read with other tests."
+}

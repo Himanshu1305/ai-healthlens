@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It rises gradually with age.",
+  "A recent ejaculation within about 2 days can affect it.",
+  "Recent cycling or prostate exam can affect it.",
+  "Finasteride and dutasteride roughly halve PSA; mention current medicines.",
+  "It is called a tumour marker but is never proof of cancer alone."
+ ],
+ "lowMeans": "Within range is reassuring but not a guarantee.",
+ "highMeans": "Raised is most often from a benign cause like enlargement or inflammation.",
+ "cannotTellYou": "PSA is not a cancer test; high does not mean cancer and normal does not rule it out."
+}

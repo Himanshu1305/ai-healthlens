@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes; omeprazole and pantoprazole are common causes; stop only on doctor advice.",
+  "No; kidney, liver disease and bowel inflammation raise it.",
+  "High blood pressure and atrophic gastritis can affect it.",
+  "Not for screening.",
+  "Results vary between labs."
+ ],
+ "lowMeans": "Within range is usual and reassuring when following.",
+ "highMeans": "Raised most often from acid-reducing tablets or reduced kidney clearance.",
+ "cannotTellYou": "It cannot confirm or rule out cancer alone."
+}

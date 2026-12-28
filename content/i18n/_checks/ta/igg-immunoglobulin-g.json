@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Not necessarily; it reflects longer-term stores.",
+  "IgG lasting immunity, IgA mucosal surfaces, IgM first responder.",
+  "Small differences are common; trend matters.",
+  "Results vary between labs.",
+  "Chronic liver disease can."
+ ],
+ "lowMeans": "Lower can reflect reduced antibody production; context for the doctor.",
+ "highMeans": "Raised most often reflects long infection, autoimmune or liver disease; they check many clones or one.",
+ "cannotTellYou": "Cannot identify cause alone; normal does not rule out an immune problem."
+}

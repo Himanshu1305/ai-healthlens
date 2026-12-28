@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, body position at the draw matters.",
+  "Yes, salt intake affects it.",
+  "Yes, potassium level affects it.",
+  "Some blood pressure and pain medicines can change it; do not stop on your own.",
+  "Time of day affects it."
+ ],
+ "lowMeans": "A low result can go with too little of this hormone, shifting salt balance.",
+ "highMeans": "A high result can link to extra production, affecting sodium retention and potassium release.",
+ "cannotTellYou": "One result is not enough; read with renin, potassium, posture and medicines."
+}

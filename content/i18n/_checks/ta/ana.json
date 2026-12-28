@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, low-level ANA occurs in healthy people, more with age.",
+  "Some medicines, such as hydralazine and procainamide, can cause a positive ANA.",
+  "The pattern guides which antibody tests come next.",
+  "The lab method strongly shifts sensitivity and specificity.",
+  "Show the report and symptoms to a doctor."
+ ],
+ "lowMeans": "A negative ANA makes many body-wide autoimmune diseases less likely, with rare exceptions.",
+ "highMeans": "A positive ANA at a meaningful level raises the chance of an autoimmune condition and calls for more specific tests.",
+ "cannotTellYou": "ANA does not stand alone; it is read with the clinical picture."
+}

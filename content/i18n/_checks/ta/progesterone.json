@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "The level changes greatly with cycle phase.",
+  "Yes, pregnancy status affects it.",
+  "Time of day can affect it.",
+  "Outside progesterone changes the result; tell the doctor.",
+  "Adrenal function also affects it."
+ ],
+ "lowMeans": "Low in the second half can suggest weaker egg release and make early pregnancy harder to sustain. Discuss with a doctor.",
+ "highMeans": "High outside the expected phase can link to adrenal conditions or ovarian cysts.",
+ "cannotTellYou": "One result is not enough; read with cycle timing, symptoms and related tests."
+}

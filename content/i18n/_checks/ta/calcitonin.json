@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Some acid-reducing medicines can raise it.",
+  "Smoking can raise it.",
+  "High blood calcium affects it.",
+  "Kidney disease can raise it.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Low or within range is reassuring; read with history.",
+ "highMeans": "Raised often reflects kidney function or medicines; mild rise is repeated.",
+ "cannotTellYou": "Not a routine cancer screen; a specialist interprets it."
+}

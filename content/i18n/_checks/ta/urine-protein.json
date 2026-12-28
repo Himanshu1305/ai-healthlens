@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Recent hard exercise can cause protein to show.",
+  "Fever or illness affects it.",
+  "Long standing beforehand can affect it.",
+  "Very concentrated or dilute urine changes it.",
+  "Some painkillers can affect it."
+ ],
+ "lowMeans": "Negative is the usual normal finding.",
+ "highMeans": "Positive means more protein passing the filter; can go with kidney strain or high blood pressure. Discuss with a doctor.",
+ "cannotTellYou": "One strip result is not enough; read with symptoms and related tests."
+}

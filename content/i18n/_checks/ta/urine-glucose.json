@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "A carb-heavy meal can affect it.",
+  "Some diabetes medicines affect it.",
+  "Vitamin C supplements can affect it.",
+  "Pregnancy can affect it.",
+  "Concentration also matters."
+ ],
+ "lowMeans": "Negative is the usual normal finding.",
+ "highMeans": "Positive may mean blood sugar spilled over, or the kidneys let it through at a lower level. Discuss with a doctor.",
+ "cannotTellYou": "It does not describe blood sugar status alone; read with blood tests."
+}

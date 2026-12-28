@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Muscle injury, including hard exercise, is the most common cause.",
+  "Yes, it rises and clears quickly.",
+  "Kidney disease slows clearance and raises the baseline.",
+  "Very high levels can be hard on the kidneys; see a doctor.",
+  "Its use has faded as sensitive troponin tests spread."
+ ],
+ "lowMeans": "A normal value soon after an event helps rule out major muscle injury, but not later-rising markers.",
+ "highMeans": "A higher value can reflect muscle or heart injury; it is read with more specific markers.",
+ "cannotTellYou": "One result cannot say where the injury is; read with symptoms and related tests."
+}

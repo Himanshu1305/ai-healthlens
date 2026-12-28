@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Peaks in teens, then falls.",
+  "It drops when nutrition is poor.",
+  "The liver is its main source.",
+  "Thyroid status affects it.",
+  "Outside growth hormone or IGF-1 changes it."
+ ],
+ "lowMeans": "Low can go with low growth hormone, poor nutrition, liver problems or underactive thyroid.",
+ "highMeans": "High can link to too much growth hormone.",
+ "cannotTellYou": "One result does not give the cause; read with age, nutrition and related tests."
+}

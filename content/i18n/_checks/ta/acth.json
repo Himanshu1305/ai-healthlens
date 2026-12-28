@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It peaks early morning.",
+  "It breaks down fast and needs cold transport.",
+  "Recent stress affects it.",
+  "Outside steroids lower it.",
+  "Sleep-wake pattern affects it."
+ ],
+ "lowMeans": "Low with high cortisol can point to adrenals acting on their own, or outside steroids.",
+ "highMeans": "High can link to adrenals making too little cortisol or an outside source of ACTH.",
+ "cannotTellYou": "ACTH alone is not enough without cortisol and symptoms."
+}

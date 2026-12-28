@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Red meat before the test can affect it.",
+  "Muscle mass affects it.",
+  "Both affect it.",
+  "Hydration affects it.",
+  "One result is not enough; show a doctor."
+ ],
+ "lowMeans": "Low often reflects less muscle rather than kidney trouble.",
+ "highMeans": "High can mean less filtering or more muscle breakdown. Discuss with a doctor.",
+ "cannotTellYou": "One value cannot separate a short dip from long-term health; needs repeats."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Lungs adjust it by releasing CO2.",
+  "Medicines affect it.",
+  "Diarrhoea and vomiting affect it.",
+  "Kidneys hold or dump it.",
+  "Acid made by the body affects it."
+ ],
+ "lowMeans": "Low leans toward more acid; kidney conditions, poorly controlled diabetes, severe diarrhoea.",
+ "highMeans": "High leans toward less acid; vomiting, water pills, heavy antacid use.",
+ "cannotTellYou": "Alone it cannot give the cause."
+}
