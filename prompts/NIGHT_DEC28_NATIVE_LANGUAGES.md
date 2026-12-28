@@ -6,6 +6,20 @@ end to end, without asking for approval. The founder is asleep and will check
 everything in the morning. If something is blocked, write down why in the
 report, skip it, and move on. Never stop the night early.
 
+**You may be one of several runs tonight.** A loop restarts you after a usage
+limit. So: first look at what earlier runs already did (open PRs, pushed
+branches, `prompts/data/native-progress.json` on `origin/night/C-native-guides`)
+and continue from there (see RESUMING). Only when Parts 0, A, B and C are all
+finished — or nothing more can be done tonight (e.g. the bundle limit in Part C
+is reached) — write the MORNING REPORT and then create the empty file named in
+the run command as the DONE marker (`$HOME/rmr-native-DONE`). Never create it
+earlier. Every run, before it ends for any reason, pushes its work and updates
+the report.
+
+**This file lives outside git** (the run command copies it to
+`$HOME/rmr-native-PROMPT.md`), so switching branches never hides it. Give that
+path to every sub-agent.
+
 **The goal, in the founder's words:** when someone picks Hindi (or any of our
 10 languages), *everything* they see is in Hindi: the homepage, the upload,
 their own report explained, and every test guide. And it must be **written
@@ -73,11 +87,24 @@ natively in simple everyday words, never translated, never formal or bookish.**
     Chrome or `npx playwright install chromium`). Include Arabic (right-to-left).
     Save screenshots in `screenshots/night-dec28/` and reference them in the PRs.
     If screenshots fail on this machine, say so — never block a part on them.
-12. **Keep your own context small.** Run each part (and each Part C language
-    batch) in its own sub-agent with this file + the part text as its brief; the
-    main session coordinates, reviews diffs, re-runs checks and merges. At most 3
-    sub-agents at once.
-13. **Time-box:** Part A ≈ 3 h, Part B ≈ 3 h, Part C = all remaining time. Ship
+12. **Keep your own context small, and never let git collide.** There is ONE
+    working folder, so Parts 0, A, B, C run ONE AFTER ANOTHER, each in its own
+    sub-agent (brief = this file + the part text). Only in Part C may up to 3
+    sub-agents run at the same time, each writing ONLY its own language's files.
+    **Only the main session runs git** (checkout, commit, merge, push) — sub-agents
+    edit files and run tests, then report back; the main session reviews the
+    diff, re-runs checks and commits.
+13. **Add no new medical claims.** Every native page and string says only what
+    the matching English page/string already says (facts, cautions, food notes,
+    FAQ answers), written fresh in simple words. If the English page does not
+    say it, the native page does not say it either.
+14. **Fresh-eyes review.** After each language in Part A and Part C, start a NEW
+    sub-agent that has NOT seen the writing, acting as a native-speaking
+    everyday reader. It reads 15 random pages/sections of that language and
+    flags: tough or bookish words, translated-sounding sentences, anything that
+    sounds like a diagnosis, any number not in the English source. Fix every
+    flag, then note "reviewed: N flagged, N fixed" in the progress file.
+15. **Time-box:** Part A ≈ 3 h, Part B ≈ 3 h, Part C = all remaining time. Ship
     what is solid; anything unfinished stays hidden behind a constant flag and is
     written in the report. A half-built feature must never break a live page.
 
@@ -181,14 +208,21 @@ every other homepage word is hard-coded English.
    else the English guide. Search box placeholder/labels native; results may
    stay English test names.
 4. **Language selector.** On `/` or any `/<lang>` homepage, picking a language
-   goes to that language's homepage and saves the choice (existing
-   `rmr_lang_pref` hook + cookie). A returning visitor whose saved choice is not
+   goes to that language's homepage and saves the choice in BOTH localStorage
+   (existing `rmr_lang_pref` hook) AND the `rmr_lang_pref` cookie at the moment
+   of picking. Check `components/LangCookieSync.tsx` and
+   `components/LanguageSelector.tsx`: the cookie must be set on every page the
+   selector appears on, not only where the results page mirrors it — the upload
+   page and the `/` redirect depend on it. A returning visitor whose saved choice is not
    English and who opens `/` is sent to `/<lang>` by `middleware.ts` — ONLY when
    the cookie is present (Google and first-time visitors always get `/`), with
    `Cache-Control: private, no-store` on that redirect. Picking English clears it.
 5. **Upload in the reader's language.** The upload page and the processing /
    "reading your report" screen show their words in the saved language (new
-   `upload` namespace in all 10 `locales/*.json`, written natively).
+   `upload` namespace in all 10 `locales/*.json`, written natively). The
+   "Try a sample report" page must also show in that language (it uses the same
+   results components — make sure the sample has native text too, written by
+   you, since no Gemini call runs for it).
 6. **SEO.** Native `<title>` and meta description per language, self canonical,
    `hreflang` alternates for all 10 + `x-default` → `/`, all 9 homepages in
    `app/sitemap.ts`.
@@ -261,7 +295,8 @@ is safety-checked again before anyone sees it.
    English stays, with a one-line native note. The PDF for the doctor stays
    English. Prewarm: when the upload/processing screen sees the report finish
    and the saved language is not English, it fires the same POST before
-   redirecting.
+   redirecting. The page must never feel stuck: show the native banner with a
+   gentle progress line, poll at most every 4 s for at most 90 s, then fall back.
 5. **Simplify the results UI words.** Re-read every string in the 9 non-English
    `locales/*.json` (results, glance, gating, compare, nav, common, …) and rewrite
    tough or bookish ones per HOW TO WRITE. Key sets must not change.
@@ -358,8 +393,13 @@ everyday words. That is ~1,190 new pages + rewriting the ~430 existing ones.
    - Final `npm test` / `tsc` / `verify:content` / `verify:seo` results.
 3. Then stop.
 
-## RESUMING ON A LATER NIGHT
-If `prompts/data/native-progress.json` exists on `origin/night/C-native-guides`:
-check out that branch, `git merge origin/main`, skip Parts 0/A/B if their PRs
-exist, continue Part C from the progress file, then redo MERGE + MORNING REPORT
-(report file name: `prompts/NIGHT_<date>_REPORT.md`).
+## RESUMING (a later run tonight, or a later night)
+1. `git fetch origin`. A part is finished when its branch is pushed, its PR is
+   open and its checks pass — skip it. A part whose branch exists but is
+   unfinished: check out that branch and continue it (do not start over).
+2. Part C: check out `origin/night/C-native-guides`, `git merge origin/main`,
+   continue from `prompts/data/native-progress.json`.
+3. Then redo MERGE + MORNING REPORT. Same night → update
+   `prompts/NIGHT_DEC28_REPORT.md`; a later night → `prompts/NIGHT_<date>_REPORT.md`.
+4. A later night's run command deletes the old DONE marker first, so this file
+   works unchanged for every night until Part C is complete.
