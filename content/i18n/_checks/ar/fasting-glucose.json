@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low fasting sugar is below the usual range. Some feel shaky, sweaty or lightheaded. A doctor can explain.",
+  "highMeans": "A high value can mean sugar is not held steady while fasting. Discuss it with your doctor with other results.",
+  "cannotTellYou": "One reading is not enough. A doctor reads it with symptoms, history and other sugar tests.",
+  "faqAnswers": [
+    "Food raises sugar, so fasting shows the resting level.",
+    "Recent food or drink, activity, stress, sleep and some medicines.",
+    "The printed range is usually for people without diabetes; doctors set individual targets otherwise.",
+    "Extra sugar can stick to proteins in vessels and nerves over time.",
+    "The ADA cites 150 minutes of moderate activity a week; ask what suits you."
+  ]
+}

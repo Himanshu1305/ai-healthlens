@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low gap is uncommon; it can follow low albumin, protein conditions or lab error.",
+  "highMeans": "A high gap means extra acids built up; causes a doctor looks at include diabetes control, starvation, kidneys and poisonings.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is calculated.",
+    "Yes, there is an albumin-corrected range.",
+    "How breathing adjusts is a factor.",
+    "Yes, they clear acid.",
+    "Yes, they can."
+  ]
+}

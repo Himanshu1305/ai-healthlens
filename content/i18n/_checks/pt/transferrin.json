@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can appear with long-term inflammation, liver strain or poor nutrition.",
+  "highMeans": "A high level often means more carrier protein to grab iron, usually with low stores.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, transferrin carries iron; ferritin stores it.",
+    "Yes, pregnancy is a factor.",
+    "Yes, so liver health matters.",
+    "Long-term inflammation is a factor.",
+    "Yes, it can."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause weakness, cramps and tiredness. It can affect heart rhythm. Discuss it.",
+  "highMeans": "A high level can affect heart rhythm. It is often linked to kidney conditions, some tablets or tissue breakdown. Discuss it soon.",
+  "cannotTellYou": "How the sample was taken can change the value. A repeat is sometimes needed to confirm it.",
+  "faqAnswers": [
+    "Banana, coconut water, lentils, potatoes, beans and leafy greens.",
+    "No. Speak to your doctor first, especially with kidney conditions.",
+    "Yes, because of how the sample was taken.",
+    "Some do. List them all.",
+    "Yes, they help remove potassium."
+  ]
+}

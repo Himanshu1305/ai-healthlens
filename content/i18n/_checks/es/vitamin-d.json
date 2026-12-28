@@ -1,0 +1,12 @@
+{
+  "lowMeans": "With low vitamin D you absorb less calcium. It is often linked to little sun, low intake or some health conditions. Tiredness and aching bones or muscles are common.",
+  "highMeans": "A very high level usually comes from too much supplement. It can raise blood calcium. Discuss it with your doctor.",
+  "cannotTellYou": "A single result cannot tell the cause of a low value or how much it affects your bones.",
+  "faqAnswers": [
+    "It helps use calcium and keeps bones and muscles strong.",
+    "Yes. Little sun is linked to low values.",
+    "Yes, mostly from too many supplements.",
+    "Oily fish, egg yolk and fortified milk or cereals.",
+    "Yes. Tell your doctor everything you take."
+  ]
+}

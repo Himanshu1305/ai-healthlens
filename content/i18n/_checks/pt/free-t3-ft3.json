@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can mean less active hormone, sometimes with tiredness or sluggishness.",
+  "highMeans": "A higher value can mean more active hormone; some feel warm, jittery or have a fast heartbeat.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "To look at the active form, or when a total reading leaves doubt.",
+    "Yes, a sudden illness can affect it.",
+    "Different lab methods can differ.",
+    "Fasting status and age can influence it.",
+    "Yes, it sets the pace for energy, warmth and heart rate."
+  ]
+}

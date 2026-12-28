@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value points to fewer harmful particles. It is linked to a favourable heart picture.",
+  "highMeans": "A high value means more harmful particles that can build up in arteries. Discuss it.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total cholesterol minus HDL.",
+    "Yes, plus others such as VLDL.",
+    "It gives a combined view of harmful cholesterol.",
+    "It depends on your risk. Ask your doctor.",
+    "Blood pressure and family history, among others."
+  ]
+}

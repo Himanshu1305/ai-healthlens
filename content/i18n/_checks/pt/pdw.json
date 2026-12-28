@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means very even platelets, usually nothing to worry about.",
+  "highMeans": "A higher value means more variation, which can go with some inflammatory or blood conditions.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "MPV is average size; PDW is the spread.",
+    "Infections are one factor.",
+    "Nutrition is one factor.",
+    "Yes, marrow function and production rate matter.",
+    "Alone it says little; take the full count to the doctor."
+  ]
+}

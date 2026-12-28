@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower figure suggests estimated insulin output is below reference; read with glucose and insulin.",
+  "highMeans": "A higher figure suggests estimated output above reference; read with other markers.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is an estimate.",
+    "Fasting glucose and fasting insulin.",
+    "Yes, whether the sample was truly fasting.",
+    "Yes, they can.",
+    "No, it is read with other tests."
+  ]
+}

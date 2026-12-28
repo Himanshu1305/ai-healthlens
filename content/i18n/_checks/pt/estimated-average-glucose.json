@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower eAG reflects lower average sugar over recent months.",
+  "highMeans": "A higher eAG reflects higher average sugar; read with HbA1c.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is calculated from HbA1c.",
+    "It makes average sugar easier to picture.",
+    "Yes, anaemia and red cell lifespan matter.",
+    "Yes, unusual haemoglobin types can.",
+    "The HbA1c method and calibration can."
+  ]
+}

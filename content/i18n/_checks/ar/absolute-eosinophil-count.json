@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is common and read with the rest of the count.",
+  "highMeans": "A high count can go with allergies, asthma or parasites.",
+  "cannotTellYou": "It does not name the cause alone; read with symptoms and history.",
+  "faqAnswers": [
+    "When allergy, asthma or parasites are considered.",
+    "Some skin conditions can change it.",
+    "Some medicines can; tell your doctor.",
+    "A low value alone says little.",
+    "It shows the actual number, not only the share."
+  ]
+}

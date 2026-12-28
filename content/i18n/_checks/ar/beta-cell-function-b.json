@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low figure means estimated output is below reference.",
+  "highMeans": "A high figure means estimated output is above reference.",
+  "cannotTellYou": "Unclear alone; needs sensitivity, sugar and history.",
+  "faqAnswers": [
+    "No, it is derived.",
+    "The two values, true fasting, insulin or sugar medicines.",
+    "To show balance between output and response.",
+    "Neither direction is better alone.",
+    "Ask how to read it with %S."
+  ]
+}

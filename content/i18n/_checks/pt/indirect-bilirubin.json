@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is normal and usually not a concern.",
+  "highMeans": "A raised level can mean more red cells breaking down or slower liver uptake.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, long fasting is a factor.",
+    "Yes, inherited traits can affect it.",
+    "Some medicines can.",
+    "Yes, red cell breakdown affects it.",
+    "A doctor usually reads the fractions together with history."
+  ]
+}

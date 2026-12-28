@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can mean less insulin is made.",
+  "highMeans": "High can mean plenty of own insulin; read with sugar.",
+  "cannotTellYou": "Not enough alone; read with sugar, kidney function and history.",
+  "faqAnswers": [
+    "Weight, kidneys, fasting, medicines, timing.",
+    "It is separate from injected insulin.",
+    "To help tell diabetes types apart when the plan is unclear.",
+    "Less insulin, so sugar leaves the blood less easily.",
+    "Ask the lab; fasting affects it."
+  ]
+}

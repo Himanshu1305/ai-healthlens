@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often means the thyroid is more active than usual. A fast heartbeat, feeling warm or weight loss can follow.",
+  "highMeans": "A high TSH often means the thyroid works more slowly. Some people notice tiredness, cold or gradual weight gain.",
+  "cannotTellYou": "TSH alone cannot tell the cause or whether anything is needed. It is read with thyroid hormones and symptoms.",
+  "faqAnswers": [
+    "For most non-pregnant adults it is the range above. It varies with lab, age and pregnancy.",
+    "The thyroid may be slower. Your doctor looks at other tests and symptoms.",
+    "The thyroid may be making more hormone. More tests may be ordered.",
+    "Yes. It varies with time of day, pregnancy, recent illness and some tablets.",
+    "Yes. A result is read with symptoms and sometimes a repeat."
+  ]
+}

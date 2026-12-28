@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low UIBC means carrier nearly full; can happen with iron overload.",
+  "highMeans": "High UIBC means plenty of room; can appear with low stores.",
+  "cannotTellYou": "Not enough alone; read with serum iron and ferritin.",
+  "faqAnswers": [
+    "TIBC is total; UIBC is unused.",
+    "Serum iron, liver transferrin, stores, inflammation, protein.",
+    "It can show status without direct TIBC.",
+    "Dietary protein matters.",
+    "Ask what the iron tests say together."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low with high calcium can mean the body senses enough calcium; low with low calcium can point to underactive glands.",
+  "highMeans": "A high result can link to overactive glands, low vitamin D or long-term kidney disease.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "PTH is read against the calcium level.",
+    "Yes, it keeps pulling calcium from bone and can weaken it.",
+    "Yes, vitamin D, kidneys and magnesium are factors.",
+    "There is mild daily variation.",
+    "No, it comes from the parathyroid glands."
+  ]
+}

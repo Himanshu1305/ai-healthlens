@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can slow healing, dull taste and smell, thin hair and weaken immunity.",
+  "highMeans": "A very high level, usually from supplements, can reduce copper absorption and weaken immunity.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It competes with copper for absorption.",
+    "Plant compounds in cereals and legumes block absorption.",
+    "Yes, it is a factor.",
+    "Yes, growth stage matters.",
+    "Yes, according to Indian nutrition surveys."
+  ]
+}

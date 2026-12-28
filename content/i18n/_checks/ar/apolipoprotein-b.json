@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level means fewer harmful particles.",
+  "highMeans": "A higher level means more harmful particles that can settle in arteries; discuss it.",
+  "cannotTellYou": "Not enough alone; read with other lipids, sugar and family history.",
+  "faqAnswers": [
+    "When LDL may understate risk, as with high triglycerides.",
+    "LDL and VLDL, insulin resistance, diet, family history and kidneys.",
+    "Yes, lower is generally better.",
+    "No, it adds to the lipid test.",
+    "Ask what target suits your risk factors."
+  ]
+}

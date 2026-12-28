@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is usually seen as a good sign and is not a concern.",
+  "highMeans": "A higher value points to more inflammation. Studies link this to a greater chance of heart problems over the years. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It adds information to the cholesterol test about heart-linked inflammation.",
+    "Yes, a recent infection or illness can briefly raise it.",
+    "Reading it on two separate days avoids a short-lived spike.",
+    "Yes, extra body weight and smoking are linked to higher values.",
+    "No. It is a signal, not a verdict, read with other results."
+  ]
+}

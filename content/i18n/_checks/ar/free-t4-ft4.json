@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low Free T4 can mean less active hormone, sometimes with tiredness, cold or low mood.",
+  "highMeans": "High Free T4 can mean more active hormone; some feel warm, anxious or lose weight.",
+  "cannotTellYou": "Not enough alone; read with TSH, symptoms and history.",
+  "faqAnswers": [
+    "Together they give a fuller picture of thyroid function.",
+    "Pregnancy, some medicines, kidney problems and body weight.",
+    "Lab interference can happen; the doctor may repeat it.",
+    "Free T4 is the unbound part available to tissues.",
+    "Neither; the body keeps it in a narrow band."
+  ]
+}

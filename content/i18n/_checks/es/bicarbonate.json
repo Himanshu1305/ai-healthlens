@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means more acid. Kidney conditions, poorly controlled diabetes or severe diarrhoea can cause it. Discuss it.",
+  "highMeans": "A high level means less acid. Long vomiting, water pills or heavy antacid use can cause it. Discuss it.",
+  "cannotTellYou": "Alone it cannot tell the cause. It is read with the other electrolytes.",
+  "faqAnswers": [
+    "Salts in the blood such as sodium and potassium.",
+    "Severe diarrhoea can lower it.",
+    "Heavy use can raise it.",
+    "Yes, they help keep the balance.",
+    "Often yes."
+  ]
+}

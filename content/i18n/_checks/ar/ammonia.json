@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "High can mean less clearing or more protein breakdown; build-up can cloud thinking.",
+  "cannotTellYou": "Not enough alone; sample handling matters; read with symptoms and liver tests.",
+  "faqAnswers": [
+    "Keeping it on ice affects accuracy.",
+    "Tourniquet use is a factor.",
+    "Protein in the diet can affect it.",
+    "Gut bacteria help produce it.",
+    "The liver turns it into urea, which the kidneys remove."
+  ]
+}

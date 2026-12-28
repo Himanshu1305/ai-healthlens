@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often means a more active thyroid. A low T3 can mean less hormone available, sometimes with tiredness or sluggishness.",
+  "highMeans": "A high TSH often means a slower thyroid. A high T3 can mean more hormone, with warmth, restlessness or a fast heartbeat.",
+  "cannotTellYou": "No single value tells the cause. They are read together, with symptoms and sometimes repeat testing.",
+  "faqAnswers": [
+    "The signal and hormones give a fuller picture.",
+    "No. It is usually the reverse, slower.",
+    "Yes. Tell your doctor and the lab.",
+    "Some do. Mention everything you take.",
+    "TSH can vary with the time of day."
+  ]
+}

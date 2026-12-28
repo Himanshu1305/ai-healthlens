@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can go with low protein intake, less urea from the liver or muscle breakdown.",
+  "highMeans": "A high ratio can mean less blood to kidneys, more protein breakdown or gut bleeding.",
+  "cannotTellYou": "It does not give the cause alone.",
+  "faqAnswers": [
+    "Yes, hydration matters.",
+    "Dietary protein, kidney blood flow, urea making, muscle.",
+    "It is calculated from two values.",
+    "To help see why kidney markers are raised.",
+    "Both directions matter."
+  ]
+}

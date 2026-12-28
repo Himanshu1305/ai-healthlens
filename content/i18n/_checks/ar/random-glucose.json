@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low means below usual then; some feel shaky or lightheaded.",
+  "highMeans": "High means raised then; the doctor may repeat it.",
+  "cannotTellYou": "Not enough alone; read with other sugar tests and symptoms.",
+  "faqAnswers": [
+    "No fasting needed.",
+    "Time since food, what you ate, activity, stress, medicines.",
+    "No, it is a quick view; more tests may follow.",
+    "Food and timing change it a lot.",
+    "Yes, stress can change the result."
+  ]
+}

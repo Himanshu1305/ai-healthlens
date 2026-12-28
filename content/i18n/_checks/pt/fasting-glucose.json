@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means blood sugar dropped below the usual fasting range; some feel shaky, sweaty or lightheaded.",
+  "highMeans": "A higher value can mean the body is not keeping sugar steady while fasting; a doctor reads it with other results.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, it reads sugar after about eight hours without food.",
+    "For someone with diabetes the target may differ; the doctor sets it.",
+    "Recent food or drink, activity, stress, sleep and some medicines.",
+    "Yes, high sugar over time can affect blood vessels and nerves.",
+    "The ADA cites 150 minutes of moderate aerobic activity a week as a meaningful factor."
+  ]
+}

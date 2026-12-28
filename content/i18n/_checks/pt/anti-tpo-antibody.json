@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative level is common and reassuring, suggesting little immune activity against the enzyme.",
+  "highMeans": "A higher level can mean immune activity on the thyroid, often seen in ongoing thyroid conditions.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is an antibody.",
+    "Yes, personal or family immune history matters.",
+    "Iodine intake is one factor.",
+    "Yes, smoking, pregnancy and age can influence it.",
+    "Not on its own; the doctor also looks at thyroid hormones."
+  ]
+}

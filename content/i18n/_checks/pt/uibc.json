@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low UIBC means the carrier is nearly full, as can happen with iron overload.",
+  "highMeans": "A high UIBC means plenty of spare room, which can appear when iron stores are low.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is calculated as TIBC minus serum iron.",
+    "Yes, serum iron matters.",
+    "Transferrin is made by the liver.",
+    "Dietary protein is a factor.",
+    "Yes, it can."
+  ]
+}

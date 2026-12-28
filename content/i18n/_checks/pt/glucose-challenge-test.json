@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A result below the threshold is generally within the expected range.",
+  "highMeans": "A result above the threshold usually leads to a further test.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No fasting is needed.",
+    "No, a follow-up test is usually done.",
+    "No, it varies by institution.",
+    "Yes, as can time of day and activity.",
+    "Yes, and some medicines."
+  ]
+}

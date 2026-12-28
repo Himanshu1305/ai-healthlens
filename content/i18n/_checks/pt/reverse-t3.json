@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value alone is usually not a concern.",
+  "highMeans": "A higher value can mean hormone is shifted to the inactive form, often during illness or physical stress.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Under strain the body can route T4 to this quiet form and slow its pace.",
+    "Fasting is a factor.",
+    "Yes, serious illness and physical stress.",
+    "Liver function is a factor.",
+    "Some medicines can."
+  ]
+}

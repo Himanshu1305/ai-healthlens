@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal result is usually reassuring at the time of testing.",
+  "highMeans": "Above cut-off with symptoms can mean heart muscle stress or hurt.",
+  "cannotTellYou": "One reading is not enough; timing, symptoms and history matter.",
+  "faqAnswers": [
+    "Timing after symptoms strongly affects it.",
+    "Kidney disease, hard exercise, serious illness like sepsis.",
+    "Each machine has its own cut-off.",
+    "When a heart problem is being looked into.",
+    "Ask whether a repeat is needed."
+  ]
+}
