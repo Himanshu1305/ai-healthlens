@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level can slow healing, dull taste and smell, thin hair and weaken defence against infection.",
+ "highMeans": "A very high level, usually from supplements, can lower copper absorption and weaken immunity.",
+ "cannotTellYou": "Hair loss or slow healing have many reasons.",
+ "faqAnswers": [
+  "Cereal and legume diets contain compounds that block absorption, per ICMR-NIN surveys.",
+  "Whole grains, dals, sesame, nuts, meat, seafood, beans.",
+  "Vegetarian or vegan diets can affect it.",
+  "It competes with copper in the gut.",
+  "When growth lags."
+ ]
+}

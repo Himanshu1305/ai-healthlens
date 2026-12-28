@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value can mean lower average sugar or low blood protein.",
+ "highMeans": "A higher value can mean average sugar was raised in recent weeks; over long periods this affects vessels and nerves.",
+ "cannotTellYou": "It does not show day by day sugar and is not enough alone.",
+ "faqAnswers": [
+  "HbA1c shows a longer time, fructosamine recent weeks.",
+  "For example with haemoglobin variants seen in parts of India.",
+  "Albumin, thyroid, kidney or liver problems, medicines, red cell breakdown.",
+  "To see recent changes sooner.",
+  "No, it varies by laboratory."
+ ]
+}
