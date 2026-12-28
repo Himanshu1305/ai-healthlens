@@ -7,6 +7,12 @@ import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { canUploadReport } from "@/lib/entitlements";
+import { LocalizedSection } from "@/components/LocalizedSection";
+import { LangCookieSync } from "@/components/LangCookieSync";
+import { savedLocale } from "@/lib/i18n/saved-lang";
+import { langFontStyle } from "@/content/i18n/fonts";
+import { localeDir } from "@/lib/i18n";
+import { htmlLangFor } from "@/lib/i18n/home-lang";
 
 export const metadata: Metadata = {
   title: `Upload your report | ${brand.name}`,
@@ -61,13 +67,21 @@ async function loadFamilyMembers(): Promise<UploadMember[]> {
 }
 
 export default async function UploadPage() {
-  const t = await getTranslations("upload");
-  const g = await getTranslations("gating");
+  // The language picked on the homepage (cookie), else English.
+  const locale = await savedLocale();
+  const t = await getTranslations({ locale, namespace: "upload" });
+  const g = await getTranslations({ locale, namespace: "gating" });
   const gated = await atReportLimit();
   const members = gated ? [] : await loadFamilyMembers();
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
+    <div
+      className="mx-auto max-w-lg px-4 py-12 sm:px-6"
+      lang={htmlLangFor(locale)}
+      dir={localeDir(locale)}
+      style={langFontStyle(locale) as React.CSSProperties}
+    >
+      <LangCookieSync />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink">
         {t("title")}
       </h1>
@@ -85,26 +99,24 @@ export default async function UploadPage() {
       ) : (
         <>
           <div className="mt-8">
-            <UploadForm members={members} />
+            <LocalizedSection locale={locale} namespaces={["upload"]}>
+              <UploadForm members={members} />
+            </LocalizedSection>
           </div>
           <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
-            For a PDF, your name never reaches the AI. The original is deleted
-            within seconds of being read. For a photo of a printed report, the
-            full image — including any name printed on it — is read by our AI
-            to transcribe the numbers; we do not store the image after it is
-            read.{" "}
+            {t("privacyNote")}{" "}
             <Link href="/privacy-first" className="text-brand hover:underline">
-              See exactly where your data goes
+              {t("privacyLink")}
             </Link>
             .
           </p>
           <p className="mt-2 text-xs text-muted" data-testid="upload-mechanics-link">
-            New to lab reports?{" "}
+            {t("mechanicsQ")}{" "}
             <Link
               href="/learn/reading-your-report"
               className="text-brand hover:underline"
             >
-              Learn how to read a blood test report
+              {t("mechanicsLink")}
             </Link>
             .
           </p>
@@ -112,7 +124,7 @@ export default async function UploadPage() {
       )}
 
       <div className="mt-10">
-        <MedicalDisclaimer variant="inline" />
+        <MedicalDisclaimer variant="inline" locale={locale} />
       </div>
     </div>
   );

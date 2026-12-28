@@ -8,11 +8,13 @@ import { describe, it, expect } from "vitest";
 import { readFileSync, existsSync } from "node:fs";
 import { PARAMETER_PAGES } from "@/content/parameters/data";
 import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
-import { ORBIT_TOPICS, HERO_I18N } from "@/content/home/orbit";
+import { ORBIT_TOPICS } from "@/content/home/orbit";
+import { HOME_DICTS } from "@/content/home/i18n";
 import { CALCULATORS } from "@/lib/calculators/registry";
 
 const read = (p: string) => readFileSync(p, "utf8");
-const PAGE = read("app/(marketing)/page.tsx");
+// The homepage body moved to HomeView (shared with the native homepages).
+const PAGE = `${read("app/(marketing)/page.tsx")}\n${read("components/home/HomeView.tsx")}`;
 const HERO = read("components/home/HomeHero.tsx");
 const STRIP = read("components/home/PricingStrip.tsx");
 const CSS = read("app/globals.css");
@@ -41,7 +43,10 @@ describe("homepage orbit — every link is real (positive)", () => {
     const tickerSlugs = [...tick.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
     expect(tickerSlugs.length).toBeGreaterThanOrEqual(25);
     for (const s of tickerSlugs) expect(SLUGS.has(s), s).toBe(true);
-    for (const m of PAGE.matchAll(/href: "\/parameters\/([a-z0-9-]+)"/g)) expect(SLUGS.has(m[1]), m[1]).toBe(true);
+    const q = PAGE.slice(PAGE.indexOf("QUESTION_SLUGS = ["), PAGE.indexOf("]", PAGE.indexOf("QUESTION_SLUGS = [")));
+    const questionSlugs = [...q.matchAll(/"([a-z0-9-]+)"/g)].map((m) => m[1]);
+    expect(questionSlugs.length).toBe(6);
+    for (const s of questionSlugs) expect(SLUGS.has(s), s).toBe(true);
     for (const m of read("components/home/SampleReport.tsx").matchAll(/slug: "([a-z0-9-]+)"/g)) expect(SLUGS.has(m[1]), m[1]).toBe(true);
   });
 
@@ -68,10 +73,10 @@ describe("homepage orbit — hero + language (positive)", () => {
   });
 
   it("the tagline + CTA exist in all 10 site languages", () => {
-    expect(Object.keys(HERO_I18N).sort()).toEqual(["ar", "bn", "en", "es", "hi", "kn", "ml", "pt", "ta", "te"]);
-    for (const [code, v] of Object.entries(HERO_I18N)) {
-      expect(v.tagline.every((x) => x.length > 0), code).toBe(true);
-      expect(v.cta.length, code).toBeGreaterThan(0);
+    expect(Object.keys(HOME_DICTS).sort()).toEqual(["ar", "bn", "en", "es", "hi", "kn", "ml", "pt", "ta", "te"]);
+    for (const [code, v] of Object.entries(HOME_DICTS)) {
+      expect(v.hero.tagline.every((x) => x.length > 0), code).toBe(true);
+      expect(v.hero.cta.length, code).toBeGreaterThan(0);
     }
   });
 
@@ -83,7 +88,8 @@ describe("homepage orbit — hero + language (positive)", () => {
   });
 
   it("the auto-advancing tour can be paused and never runs under reduced motion (WCAG 2.2.2)", () => {
-    expect(HERO).toContain("Pause tour");
+    expect(HERO).toContain("t.pauseTour");
+    expect(HOME_DICTS.en.hero.pauseTour).toContain("Pause tour");
     expect(HERO).toMatch(/prefers-reduced-motion: reduce/);
     expect(CSS).toMatch(/@media \(prefers-reduced-motion: reduce\)\s*\{\s*\[class\*="home-"\]\s*\{\s*animation: none !important;/);
   });

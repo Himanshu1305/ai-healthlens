@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { homepageSource } from "./_homepage";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import en from "@/locales/en.json";
@@ -26,7 +27,8 @@ describe("Task 34 — 4-step explainer + persona tiles + session context flag", 
     // topics with sample markers and a "Try a sample report" dialog.
     const hero = read("components/home/HomeHero.tsx");
     expect(hero).toContain("ORBIT_TOPICS");
-    expect(hero).toContain("Try a sample report");
+    expect(hero).toContain("t.trySample");
+    expect(read("content/home/i18n/en.ts")).toContain("Try a sample report");
     expect(read("components/home/SampleReport.tsx")).toContain('role="dialog"');
   });
 
@@ -77,7 +79,7 @@ describe("Task 34 — 4-step explainer + persona tiles + session context flag", 
 describe("Task 35 — lab-agnostic + no-test-selling positioning", () => {
   it("POSITIVE: the homepage carries the lab-agnostic + no-test-selling positioning (comparison)", () => {
     // Dec 2026 orbit homepage — positioning line under the trust strip.
-    const page = read("app/(marketing)/page.tsx");
+    const page = homepageSource();
     expect(page).toMatch(/Works with any lab worldwide/);
     expect(page).toMatch(/No ads in the app\. No test-selling\. Zero conflict of interest\./);
     // the en.landing positioning copy is retained + T2-clean (checked below).

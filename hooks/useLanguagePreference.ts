@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useCallback } from "react";
 import { LANG_CODES } from "@/content/i18n/config";
+import { writeLangCookie } from "@/lib/i18n/lang-cookie";
 
 /**
  * useLanguagePreference — Session 4 Task 2. A remembered reading-language choice,
@@ -51,6 +52,9 @@ export function useLanguagePreference(): {
     } catch {
       /* storage unavailable — preference simply is not remembered */
     }
+    // The cookie is written at the moment of picking, on every page, so the
+    // upload page and the "/" redirect see the choice straight away.
+    if (code === "en" || SUPPORTED.has(code)) writeLangCookie(code);
     setState({ lang: SUPPORTED.has(code) ? code : "en", ready: true });
     window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: code }));
   }, []);
@@ -61,6 +65,7 @@ export function useLanguagePreference(): {
     } catch {
       /* ignore */
     }
+    writeLangCookie("en");
     setState({ lang: "en", ready: true });
     window.dispatchEvent(new CustomEvent(CHANGE_EVENT, { detail: "en" }));
   }, []);

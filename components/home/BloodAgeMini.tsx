@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import type { HomeDict } from "@/content/home/i18n/types";
+import { fill } from "@/lib/i18n/home-format";
 import { phenoAge, phenoAgeBand, type PhenoAgeInputs } from "@/lib/calculators/phenoage";
 
 /**
@@ -17,19 +19,20 @@ const BASE: PhenoAgeInputs = {
 };
 
 type Key = "age" | "glucoseMgdl" | "crpMgL" | "rdwPct";
-const ROWS: { k: Key; label: string; step: number; min: number; max: number; fmt: (v: number) => string }[] = [
-  { k: "age", label: "Age", step: 1, min: 25, max: 85, fmt: (v) => `${v} yrs` },
-  { k: "glucoseMgdl", label: "Fasting glucose", step: 10, min: 70, max: 200, fmt: (v) => `${v} mg/dL` },
+const ROWS: { k: Key; label?: string; step: number; min: number; max: number; fmt?: (v: number) => string }[] = [
+  { k: "age", step: 1, min: 25, max: 85 },
+  { k: "glucoseMgdl", step: 10, min: 70, max: 200, fmt: (v) => `${v} mg/dL` },
   { k: "crpMgL", label: "CRP", step: 0.5, min: 0.5, max: 15, fmt: (v) => `${v.toFixed(1)} mg/L` },
   { k: "rdwPct", label: "RDW", step: 0.5, min: 11, max: 18, fmt: (v) => `${v.toFixed(1)} %` },
 ];
 
-export function BloodAgeMini() {
+export function BloodAgeMini({ t }: { t: HomeDict["bloodAge"] }) {
+  const label = (r: (typeof ROWS)[number]) => r.label ?? (r.k === "age" ? t.age : t.glucose);
   const [vals, setVals] = useState<Record<Key, number>>({ age: 50, glucoseMgdl: 90, crpMgL: 1, rdwPct: 13 });
   const result = phenoAge({ ...BASE, ...vals });
   const gap = result - vals.age;
   const angle = Math.max(-80, Math.min(80, gap * 4));
-  const band = phenoAgeBand(result, vals.age).label.replace("Your blood markers", "These sample markers");
+  const band = t[phenoAgeBand(result, vals.age).key];
   const bump = (r: (typeof ROWS)[number], dir: 1 | -1) =>
     setVals((v) => ({ ...v, [r.k]: +Math.max(r.min, Math.min(r.max, v[r.k] + dir * r.step)).toFixed(1) }));
 
@@ -53,29 +56,29 @@ export function BloodAgeMini() {
         <strong className="font-serif text-4xl leading-none" aria-live="polite">
           {Number.isFinite(result) ? result.toFixed(1) : "—"}
         </strong>
-        <span className="text-xs text-white/60">blood age · age {vals.age}</span>
+        <span className="text-xs text-white/60">{fill(t.caption, { n: vals.age })}</span>
       </div>
       <div className="flex flex-col gap-1.5">
-        <span className="text-[11px] font-bold uppercase tracking-widest text-brand-wash">Try it · biological age</span>
+        <span className="text-[11px] font-bold uppercase tracking-widest text-brand-wash">{t.tryIt}</span>
         <strong className="text-[15px] leading-snug">{band}</strong>
         {ROWS.map((r) => (
           <div key={r.k} className="flex items-center justify-between gap-2 text-[13px]">
-            <span className="text-white/75">{r.label}</span>
+            <span className="text-white/75">{label(r)}</span>
             <span className="flex items-center gap-1.5">
-              <button type="button" aria-label={`Lower ${r.label}`} onClick={() => bump(r, -1)} className="size-7 rounded-lg border border-white/25 font-bold hover:bg-white/10">
+              <button type="button" aria-label={fill(t.lower, { label: label(r) })} onClick={() => bump(r, -1)} className="size-7 rounded-lg border border-white/25 font-bold hover:bg-white/10">
                 −
               </button>
-              <strong className="min-w-[70px] text-center tabular-nums">{r.fmt(vals[r.k])}</strong>
-              <button type="button" aria-label={`Raise ${r.label}`} onClick={() => bump(r, 1)} className="size-7 rounded-lg border border-white/25 font-bold hover:bg-white/10">
+              <strong className="min-w-[70px] text-center tabular-nums">{r.fmt ? r.fmt(vals[r.k]) : r.k === "age" ? fill(t.years, { n: vals.age }) : `${vals[r.k]} mg/dL`}</strong>
+              <button type="button" aria-label={fill(t.raise, { label: label(r) })} onClick={() => bump(r, 1)} className="size-7 rounded-lg border border-white/25 font-bold hover:bg-white/10">
                 +
               </button>
             </span>
           </div>
         ))}
         <span className="text-[11px] text-white/60">
-          The other 5 values are held at sample levels ·{" "}
+          {t.held}{" "}
           <Link href="/calculators/biological-age" className="font-bold text-brand-wash hover:underline">
-            Use all 9 of yours →
+            {t.useAll}
           </Link>
         </span>
       </div>

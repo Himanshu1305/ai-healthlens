@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { homepageSource } from "./_homepage";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
@@ -18,7 +19,7 @@ const BANNED_MARKETING = [
 
 describe("Phase 6 — report-analyzer intent (positive)", () => {
   it("the homepage links /privacy-first in the trust strip (the Day-5 gap)", () => {
-    const src = read("app/(marketing)/page.tsx");
+    const src = homepageSource();
     expect(src).toContain('data-testid="privacy-first-link"');
     expect(src).toContain("/privacy-first");
   });
@@ -27,7 +28,7 @@ describe("Phase 6 — report-analyzer intent (positive)", () => {
     // HOMEPAGE_REDESIGN — the standalone analyze-section became the hero CTA + the
     // full-width bottom CTA, both to /upload.
     const hero = read("components/home/HomeHero.tsx");
-    const src = read("app/(marketing)/page.tsx");
+    const src = homepageSource();
     expect(hero).toContain('data-testid="hero-cta"');
     expect(hero).toMatch(/href="\/upload"/);
     // Dec 2026 orbit homepage — the bottom CTA lives in the pricing strip.

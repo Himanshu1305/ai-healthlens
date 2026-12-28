@@ -118,7 +118,10 @@
     "linkPatterns": "Test patterns",
     "linkConditions": "Tests by condition",
     "linkMethodology": "Editorial methodology",
-    "linkMedicalSafety": "Medical safety"
+    "linkMedicalSafety": "Medical safety",
+    "linkEditorial": "Editorial policy",
+    "linkGrievance": "Grievance redressal",
+    "brandTagline": "Understand the report. Not just the numbers."
   },
   "meera": {
     "metaTitle": "Ask Meera — Your AI Health Guide",
@@ -290,7 +293,11 @@
     "attestPermission": "I have this person's permission to upload and analyse their report.",
     "attestMinor": "This person is under 18 and I am their parent or legal guardian.",
     "attestSignatureLabel": "Type your full name to sign.",
-    "attestSignaturePlaceholder": "Your full name"
+    "attestSignaturePlaceholder": "Your full name",
+    "privacyNote": "For a PDF, your name never reaches the AI. The original is deleted within seconds of being read. For a photo of a printed report, the full image — including any name printed on it — is read by our AI to transcribe the numbers; we do not store the image after it is read.",
+    "privacyLink": "See exactly where your data goes",
+    "mechanicsQ": "New to lab reports?",
+    "mechanicsLink": "Learn how to read a blood test report"
   },
   "processing": {
     "stage1": "Reading your report…",
@@ -1212,5 +1219,16 @@
     "retestIcs": "Add to calendar",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "Suggested date:"
+  },
+  "chrome": {
+    "tests": "Tests",
+    "languages": "Languages",
+    "families": "For families",
+    "pricing": "Pricing",
+    "signIn": "Sign in",
+    "upload": "Upload report",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "chooseLanguage": "Choose language"
   }
 }

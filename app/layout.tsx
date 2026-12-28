@@ -7,6 +7,9 @@ import { brand } from "@/lib/brand";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { AppShell } from "@/components/AppShell";
+import { HideOnNativeHome } from "@/components/home/native/HideOnNativeHome";
+import { localeDir } from "@/lib/i18n";
+import { HOME_LANG_HEADER, htmlLangFor, isHomeLang } from "@/lib/i18n/home-lang";
 import "./globals.css";
 
 // Self-hosted (build-time inlined) subsets. Inter is banned by the design system.
@@ -109,10 +112,13 @@ export default async function RootLayout({
 }) {
   const locale = await getLocale();
   const messages = await getMessages();
+  // Set by middleware for /hi, /ta, … so <html lang dir> is right in the HTML.
+  const homeLang = (await headers()).get(HOME_LANG_HEADER);
 
   return (
     <html
-      lang={locale}
+      lang={isHomeLang(homeLang) ? htmlLangFor(homeLang) : locale}
+      dir={isHomeLang(homeLang) ? localeDir(homeLang) : undefined}
       className={`${fraunces.variable} ${sourceSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
@@ -121,9 +127,13 @@ export default async function RootLayout({
               users and shifts this content right on desktop via a CSS margin. It
               renders nothing extra for signed-out users or on /share/[token]. */}
           <AppShell>
-            <SiteHeader />
+            <HideOnNativeHome>
+              <SiteHeader />
+            </HideOnNativeHome>
             <main className="flex-1">{children}</main>
-            <SiteFooter />
+            <HideOnNativeHome>
+              <SiteFooter />
+            </HideOnNativeHome>
           </AppShell>
         </NextIntlClientProvider>
       </body>

@@ -91,7 +91,8 @@ describe("phase 7 — sitemap", () => {
       1 + // Dec 2026: /best-ai-medical-report-readers
       1 + // Dec 2026: /calculators/biological-age
       1 + // Dec 2026: /parents-health
-      2; // SEO overnight: /te/glossary, /ml/glossary (staging only)
+      2 + // SEO overnight: /te/glossary, /ml/glossary (staging only)
+      9; // Dec 2026: native homepages /hi /bn /te /ta /kn /ml /es /pt /ar
     expect(entries.length).toBe(expected);
   });
 

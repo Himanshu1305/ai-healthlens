@@ -12,11 +12,16 @@ import { cn } from "@/lib/utils";
 export async function MedicalDisclaimer({
   variant = "block",
   className,
+  locale,
 }: {
   variant?: "inline" | "block";
   className?: string;
+  /** Only for surfaces shown in the reader's language; default is English. */
+  locale?: string;
 }) {
-  const t = await getTranslations("disclaimer");
+  const t = locale
+    ? await getTranslations({ locale, namespace: "disclaimer" })
+    : await getTranslations("disclaimer");
 
   if (variant === "inline") {
     return (
