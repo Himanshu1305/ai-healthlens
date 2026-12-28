@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Carrier protein is nearly full; can happen with iron overload.",
+  "highMeans": "Plenty of spare room; can appear when iron stores are low.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No: TIBC is total room, UIBC the empty part.",
+    "Serum iron and iron stores change it.",
+    "Dietary protein can affect it.",
+    "Inflammation and liver-made transferrin move it.",
+    "Ask whether ferritin should be checked."
+  ]
+}

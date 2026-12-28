@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Slow healing, dull taste and smell, thinning hair, weaker infection defence.",
+  "highMeans": "Usually supplements; lowers copper absorption and weakens immunity; discuss with doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Cereal and legume diets have compounds blocking absorption (ICMR-NIN).",
+    "Vegetarian or vegan diet can affect it.",
+    "Needed for growth; growth stage matters.",
+    "They compete in the gut; too much zinc lowers copper.",
+    "Absorption problems can lower it."
+  ]
+}

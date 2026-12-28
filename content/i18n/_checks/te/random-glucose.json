@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Sugar was below the usual range at that moment; some feel shaky or lightheaded.",
+  "highMeans": "Sugar was raised at that moment; the doctor may repeat the test.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No fasting needed; tell the doctor when and what you ate.",
+    "No, it rises and falls with food, activity and rest.",
+    "Drinks can change the value; mention them.",
+    "Activity, stress and some medicines.",
+    "Ask whether fasting or HbA1c tests are also needed."
+  ]
+}

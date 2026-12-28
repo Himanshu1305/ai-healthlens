@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Seen when the carrier protein is reduced: long-term illness, poor nutrition, too much stored iron.",
+  "highMeans": "Often much spare room; raised when iron is low.",
+  "cannotTellYou": "Part of the iron-studies pattern; read with serum iron, transferrin saturation and ferritin.",
+  "faqAnswers": [
+    "Serum iron and ferritin.",
+    "Pregnancy can affect it.",
+    "The carrier protein is made in the liver.",
+    "Inflammation, nutrition and protein can affect it.",
+    "Ask what the iron tests show together."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Usually not important; very low sometimes with less muscle.",
+  "highMeans": "Can reflect injury to muscle, heart or rarely brain; discuss with doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Hard exercise is a common cause of a brief rise.",
+    "Muscle injections can raise it for a few days.",
+    "Underactive thyroid can keep it higher.",
+    "Some long-term medicines can raise it; do not stop on your own, ask the doctor.",
+    "Sex and muscle mass shift the range."
+  ]
+}

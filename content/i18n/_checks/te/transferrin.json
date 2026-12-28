@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Can be low with long-term inflammation, liver strain or poor nutrition.",
+  "highMeans": "Often more carrier protein being made, usually when iron stores are low.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Pregnancy can affect it.",
+    "Dietary protein can affect it.",
+    "No: transferrin carries iron, ferritin reflects storage.",
+    "It keeps loose iron from harm.",
+    "Ask whether liver tests should be read with it."
+  ]
+}

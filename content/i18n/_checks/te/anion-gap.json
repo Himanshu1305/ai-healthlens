@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Uncommon; low albumin, some protein conditions or a lab issue.",
+  "highMeans": "Extra acids built up: poorly controlled diabetes, starvation, kidney failure, certain poisons; discuss with doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, calculated from electrolytes.",
+    "Albumin changes the number so it is corrected.",
+    "Lactate and ketones.",
+    "Kidneys clear acid and breathing adjusts.",
+    "Some medicines and poisons; tell the doctor."
+  ]
+}
