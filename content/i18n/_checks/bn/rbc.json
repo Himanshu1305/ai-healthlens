@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may mean fewer cells are made, lost or broken down faster; people often feel tired.",
+  "highMeans": "A high count can come with dehydration, high altitude or extra cell production. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Fewer red cells carry less oxygen, so people feel tired or short of breath.",
+    "Blood flows thicker and slower, so the heart works harder.",
+    "Altitude, hydration, bone marrow health, nutrition, sex and age.",
+    "Yes, especially in women, children and people with low dietary iron.",
+    "The doctor reads it with haemoglobin and related measures."
+  ]
+}

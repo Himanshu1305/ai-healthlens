@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often means the thyroid is more active than usual, with fast heartbeat, warmth or weight loss. A doctor can explain.",
+  "highMeans": "A high TSH often means the thyroid is slower, with tiredness, feeling cold or weight gain. Discuss with a doctor.",
+  "cannotTellYou": "TSH alone cannot tell the cause or whether treatment is needed without thyroid hormones and symptoms.",
+  "faqAnswers": [
+    "Yes. The range differs by trimester; the doctor says which applies.",
+    "Yes. Time of day, pregnancy and a recent illness can change it.",
+    "Biotin can cause falsely low TSH in some tests; a doctor may ask to stop it for 2 days before retesting.",
+    "After a significant illness or a change in thyroid dose it can take 4-6 weeks to settle.",
+    "Thyroid conditions can run in families; if far outside range, close relatives may be told."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is rarely a concern; it can appear with conditions that change red cell shape.",
+  "highMeans": "A high value can mean more inflammatory proteins, as with infection, inflammation or anaemia. Discuss with a doctor.",
+  "cannotTellYou": "ESR is non-specific and does not point to any single cause.",
+  "faqAnswers": [
+    "Infections, autoimmune conditions, anaemia, some cancers and pregnancy; ESR alone cannot say which.",
+    "Yes, it rises gradually with age and is higher in women.",
+    "Westergren and Wintrobe methods have different reference ranges; check the report.",
+    "It is low-cost and helps track conditions such as tuberculosis.",
+    "It is a broad first signal that often leads to more specific tests."
+  ]
+}

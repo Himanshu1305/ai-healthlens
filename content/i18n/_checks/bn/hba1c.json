@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A lower value usually reflects lower average sugar; very low values can also occur when red cells live shorter. The doctor can explain.",
+  "highMeans": "A higher value can mean average sugar was raised over recent months, which over time affects vessels and nerves. Discuss with a doctor.",
+  "cannotTellYou": "A single HbA1c cannot confirm or rule out diabetes; that needs repeat testing and a doctor's review.",
+  "faqAnswers": [
+    "Not necessarily. The printed range is for people without diabetes; the doctor sets an individual target.",
+    "Yes. It can be falsely low in some anaemias and falsely high with iron deficiency.",
+    "Unusual haemoglobin types such as HbS trait make it less accurate; a doctor may use another measure.",
+    "Changes typically take at least 3 months to show.",
+    "The ADA cites walking after meals as a practical approach.",
+    "Type 2 diabetes runs in families; close relatives may discuss testing with their doctor."
+  ]
+}

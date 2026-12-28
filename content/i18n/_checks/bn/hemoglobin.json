@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value often means fewer or smaller red cells. People may feel tired or breathless on stairs. It can be linked to low iron or other nutrients.",
+  "highMeans": "It can be higher with dehydration or living at high altitude, or when extra red cells are made. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Low haemoglobin means blood carries less oxygen, so people often feel tired or breathless.",
+    "Yes. Men and women have separate ranges, and pregnancy is different again.",
+    "Iron intake, altitude, hydration, menstrual blood loss and chronic illness can change it.",
+    "With high haemoglobin the blood holds more red cells, flows more thickly and the heart pushes harder.",
+    "Do not decide from one number; a doctor looks at other blood tests and symptoms."
+  ]
+}

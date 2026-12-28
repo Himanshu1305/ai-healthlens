@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is generally reassuring and linked to lower heart risk.",
+  "highMeans": "A higher value likely means more cholesterol settling in artery walls, which can raise heart risk. Discuss with a doctor.",
+  "cannotTellYou": "LDL alone cannot tell overall heart risk; the doctor weighs blood pressure, family history and more.",
+  "faqAnswers": [
+    "No. The printed range is general; higher-risk people usually get a lower goal.",
+    "Regular activity helps; 30 minutes of brisk walking most days counts.",
+    "Dietary changes typically take 4-6 weeks to show.",
+    "South Asians may have more small dense particles, raising risk even at similar LDL.",
+    "Saturated and trans fat, fibre, family history, weight, activity and diabetes."
+  ]
+}
