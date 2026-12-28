@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low UIBC means the carrier is nearly full, which can happen with iron overload.",
+ "highMeans": "A high UIBC means plenty of spare room, which can appear when iron stores are low.",
+ "cannotTellYou": "It alone cannot settle iron stores; ferritin and others are needed.",
+ "faqAnswers": [
+  "To work out transferrin saturation with serum iron.",
+  "Yes, it shows iron status without measuring TIBC directly.",
+  "Serum iron, transferrin, iron stores, inflammation and dietary protein.",
+  "This number alone cannot say that.",
+  "Yes, intervals vary."
+ ]
+}

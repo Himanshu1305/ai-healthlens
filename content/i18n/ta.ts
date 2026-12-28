@@ -11,6 +11,7 @@ export const TA_LABELS: LangLabels = {
   labsVary: "ஆய்வகத்திற்கு ஆய்வகம் சாதாரண அளவு சற்று மாறுபடலாம் — உங்கள் ஆய்வக அறிக்கையில் குறிப்பிடப்பட்டுள்ள அளவையே அடிப்படையாக எடுத்துக்கொள்ள வேண்டும்.",
   readInEnglish: "ஆங்கிலத்தில் படிக்கவும்",
   fullInfoEnglish: "முழு தகவல் ஆங்கிலத்தில்",
+  cannotTellYou: "இந்த ஒரு டெஸ்ட் மட்டும் சொல்ல முடியாதவை",
 };
 export const TA_PAGES: LangParameterPage[] = [
   {

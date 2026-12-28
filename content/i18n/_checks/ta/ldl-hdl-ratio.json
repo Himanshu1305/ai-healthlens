@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower ratio leans towards the protective side and is generally viewed favourably.",
+ "highMeans": "A higher ratio leans towards the harmful side and is generally less favourable. Discuss it.",
+ "cannotTellYou": "The ratio can hide the individual numbers and does not settle heart risk on its own.",
+ "faqAnswers": [
+  "It matters more to read it with the individual numbers; follow your report and doctor.",
+  "Yes, fasting status can affect it.",
+  "Diet quality, fat type and activity affect it; ask what suits you.",
+  "Yes, body composition and smoking play a part.",
+  "This compares only LDL, rather than total cholesterol, with HDL."
+ ]
+}

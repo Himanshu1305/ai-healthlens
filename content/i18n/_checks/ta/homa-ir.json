@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower score suggests cells are responding to insulin well, generally the reassuring direction.",
+ "highMeans": "A higher score suggests cells may respond less well. A doctor reads it with weight and other results; discuss it.",
+ "cannotTellYou": "The score alone does not settle your sugar status, and cut-offs vary by population and study. Symptoms, history and other tests are needed.",
+ "faqAnswers": [
+  "Usually not; it is calculated from fasting sugar and insulin you may already have.",
+  "No. HOMA2 is valid only for fasting insulin 2.9-57.6 and glucose 54.1-450.5, and not for anyone on injected insulin.",
+  "Studies such as ICMR-INDIAB found insulin resistance often appears at a lower body weight in Indians.",
+  "Whether you had fasted, weight, where fat sits, some medicines and a sudden illness.",
+  "Cells not responding well to insulin, which shapes long-term blood sugar control."
+ ]
+}

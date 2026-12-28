@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower count is read alongside the rest of the blood count. Discuss it with a doctor.",
+ "highMeans": "A higher count can accompany recovery from infection or ongoing inflammation. Discuss it.",
+ "cannotTellYou": "The number does not show which infection or why there is inflammation; a doctor reads it with symptoms.",
+ "faqAnswers": [
+  "No; the percentage is a share, the absolute count is the real number.",
+  "It can happen while recovering; ask the doctor if unsure.",
+  "Recent or resolving infection, chronic inflammation, marrow activity and certain medicines.",
+  "Tell the doctor everything you take.",
+  "No; the balance with other white cell types is what matters."
+ ]
+}

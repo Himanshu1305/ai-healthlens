@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level strongly suggests iron stores are running down, with possible tiredness, less stamina or paleness.",
+ "highMeans": "A high level can mean high stored iron, but inflammation, infection or liver strain also raise it, so a doctor reads it in context.",
+ "cannotTellYou": "It can rise with infection or inflammation, so on its own it cannot confirm the cause of a low or high reading.",
+ "faqAnswers": [
+  "Infections can raise it and mask low stores; the doctor may retest once you have recovered.",
+  "Stores typically take 3-6 months to rebuild even with consistent dietary changes.",
+  "Low stores are common in women of reproductive age; if tired, ask a doctor about testing.",
+  "No, men have a higher upper limit; check the range shown and your report.",
+  "Dietary iron, ongoing blood loss, inflammation or infection, liver health and family history."
+ ]
+}

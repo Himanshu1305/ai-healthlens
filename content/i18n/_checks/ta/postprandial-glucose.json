@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value can mean sugar was cleared quickly, or follow a low-carbohydrate meal. A doctor can explain.",
+ "highMeans": "A higher value can mean the body clears sugar more slowly than usual. Discuss it with a doctor, who reads it with other results.",
+ "cannotTellYou": "One reading after one meal does not show sugar over months; symptoms and other tests are needed.",
+ "faqAnswers": [
+  "Follow the lab; it is about two hours after the meal.",
+  "Yes; what and how much you ate, activity and stress affect it.",
+  "RSSDI notes high-carbohydrate South Asian meals can push after-meal sugar higher.",
+  "Some medicines, and how fast the stomach empties.",
+  "Moving after eating can change it."
+ ]
+}

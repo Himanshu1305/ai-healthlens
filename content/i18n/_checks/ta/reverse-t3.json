@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower level on its own is usually not a concern; a doctor reads it with other thyroid results.",
+ "highMeans": "A higher level can mean more hormone is shifting to the inactive form, often during illness or physical stress. Discuss it.",
+ "cannotTellYou": "It does not alone show whether the gland has a problem; TSH, T3 and T4 are needed.",
+ "faqAnswers": [
+  "In serious illness the body sends hormone down a different path.",
+  "Yes; fasting, serious illness, stress, some medicines and liver function.",
+  "No, it shows something different.",
+  "To weigh active against inactive hormone, mainly in serious illness.",
+  "Ask the doctor."
+ ]
+}

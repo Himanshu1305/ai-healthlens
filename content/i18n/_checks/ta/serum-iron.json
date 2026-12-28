@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level may mean too little dietary iron, poor absorption or extra loss; other iron tests help confirm.",
+ "highMeans": "A high level can reflect extra intake, less use, or issues with storage and release. Discuss it with a doctor.",
+ "cannotTellYou": "It cannot be read alone; it is interpreted together with TIBC, transferrin saturation and ferritin.",
+ "faqAnswers": [
+  "Yes, time of day can change it, as can vitamin C intake, recent illness and menstrual blood loss.",
+  "Reading it with TIBC and ferritin shows the iron balance.",
+  "Iron deficiency is very common in India, especially in women of childbearing age and children.",
+  "The lower limit is a bit lower for women, and intervals vary by laboratory.",
+  "Talk to the doctor about the cause; they will look at other tests and advise."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "None of these cells is the normal adult result and no action is needed.",
+ "highMeans": "Finding them in adults can mean the marrow is under strain or releasing cells early and usually needs a closer look. Discuss it.",
+ "cannotTellYou": "The count does not explain why they appear; the doctor may need to look further.",
+ "faqAnswers": [
+  "It is normal in newborns.",
+  "Marrow strain, marked anaemia, low oxygen or certain blood conditions.",
+  "Yes, that is the expected adult result.",
+  "Because it is unusual, it may lead to a closer look at the marrow.",
+  "Show the report to a doctor, who will advise next steps."
+ ]
+}

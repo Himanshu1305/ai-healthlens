@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Sugar was below the usual range at that moment; some feel shaky or lightheaded. A doctor can explain.",
+ "highMeans": "Sugar was raised at that moment; timing and food matter, so the doctor may repeat it. Discuss it.",
+ "cannotTellYou": "One random reading does not settle sugar status; controlled tests and symptoms may be needed.",
+ "faqAnswers": [
+  "Yes, any time; tell when and what you ate.",
+  "A value of 200 or more with symptoms may fit the range doctors check for diabetes. See a doctor rather than decide yourself.",
+  "Yes, as do stress and some medicines.",
+  "No, it is a rough snapshot.",
+  "No fasting is needed, so it is quick."
+ ]
+}

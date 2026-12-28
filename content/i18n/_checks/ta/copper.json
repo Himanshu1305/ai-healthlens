@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level can cause anaemia that does not improve with iron, with nerve problems and bone changes.",
+ "highMeans": "A high level can reflect a liver problem or an inherited condition such as Wilson disease. Discuss it.",
+ "cannotTellYou": "This one level does not confirm Wilson disease; more tests may be needed.",
+ "faqAnswers": [
+  "Yes, zinc supplements can affect it.",
+  "With unexplained anaemia, nerve symptoms or suspected build-up.",
+  "A carrier blood protein, which also affects the result.",
+  "Gut absorption problems can change it.",
+  "This test says nothing about that; ask a doctor about supplements."
+ ]
+}

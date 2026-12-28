@@ -1,0 +1,12 @@
+{
+ "lowMeans": "It can mean less active hormone, sometimes with tiredness, feeling cold or low mood. A doctor can explain.",
+ "highMeans": "It can mean more active hormone; some feel warm, anxious or lose weight. Discuss with a doctor.",
+ "cannotTellYou": "Free T4 alone does not give the full thyroid picture. A doctor reads it with TSH, symptoms and history.",
+ "faqAnswers": [
+  "Together they give a fuller picture of how the thyroid works.",
+  "Free T4 ignores the protein-bound portion and tracks the supply the body can actually reach.",
+  "Pregnancy, some medicines, kidney problems, lab test interference and body weight.",
+  "The range shown is for adults; also compare with the one on your report.",
+  "The body's pace speeds up, so over time you may feel warm or anxious."
+ ]
+}
