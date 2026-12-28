@@ -79,6 +79,8 @@ vi.mock("@/lib/supabase/server", () => ({
   createClient: async () => ({ auth: { getUser: async () => ({ data: { user: h.user } }) }, from: query }),
 }));
 vi.mock("@/lib/ai/providers/gemini", () => ({ callGeminiWithSystem: h.gemini }));
+// next/font only runs inside a Next build; the results page reaches it through LocalizedSection.
+vi.mock("@/content/i18n/fonts", () => ({ LANG_FONT_VAR: {}, langFontStyle: () => ({}) }));
 vi.mock("next/headers", () => ({
   cookies: async () => ({ get: () => (h.lang ? { value: h.lang } : undefined) }),
 }));
