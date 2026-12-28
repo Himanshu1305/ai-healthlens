@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means fewer harmful particles, generally favourable.",
+  "highMeans": "A high level means more harmful particles that can settle in vessel walls; linked to heart risk, talk to a doctor.",
+  "cannotTellYou": "One value does not decide the heart's future; blood pressure, sugar, history and tests are read together.",
+  "faqAnswers": [
+    "LDL gives cholesterol amount; ApoB counts particles.",
+    "LDL and VLDL, insulin resistance, diabetes, diet, family history and kidney health.",
+    "Lower is generally better.",
+    "It is usually on advanced panels; ask a doctor.",
+    "Ask how it compares with triglycerides and LDL."
+  ]
+}
