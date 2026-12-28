@@ -7,7 +7,7 @@ import type { OrbitTopic } from "@/content/home/orbit";
  * this component carries no hard-coded off-palette hex. Decorative: the topic
  * name is announced by the surrounding tab + heading, so the art is aria-hidden.
  */
-export function TopicArt({ topic }: { topic: OrbitTopic }) {
+export function TopicArt({ topic, uid = "home" }: { topic: OrbitTopic; uid?: string }) {
   const c = topic.color;
   switch (topic.key) {
     case "heart":
@@ -24,12 +24,12 @@ export function TopicArt({ topic }: { topic: OrbitTopic }) {
       return (
         <svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
           <defs>
-            <clipPath id="home-drop">
+            <clipPath id={`${uid}-drop`}>
               <path d="M100 18C78 58 44 92 44 128a56 56 0 0 0 112 0c0-36-34-70-56-110z" />
             </clipPath>
           </defs>
           <path d="M100 18C78 58 44 92 44 128a56 56 0 0 0 112 0c0-36-34-70-56-110z" fill={c} fillOpacity=".18" />
-          <g clipPath="url(#home-drop)">
+          <g clipPath={`url(#${uid}-drop)`}>
             <path className="home-wave" d="M20 120 Q 50 104 80 120 T 140 120 T 200 120 T 260 120 V 220 H 20 Z" fill={c} />
           </g>
           <g fill="white" stroke={c} strokeWidth="3">
@@ -78,13 +78,13 @@ export function TopicArt({ topic }: { topic: OrbitTopic }) {
       return (
         <svg viewBox="0 0 200 200" width="200" height="200" aria-hidden="true">
           <defs>
-            <clipPath id="home-vessel">
+            <clipPath id={`${uid}-vessel`}>
               <rect x="8" y="60" width="184" height="88" rx="44" />
             </clipPath>
           </defs>
           <circle cx="100" cy="104" r="92" fill={c} fillOpacity=".08" />
           <rect x="8" y="60" width="184" height="88" rx="44" fill={c} fillOpacity=".22" />
-          <g clipPath="url(#home-vessel)">
+          <g clipPath={`url(#${uid}-vessel)`}>
             {[
               [92, 17, "", 1],
               [118, 15, "home-d2", 0.85],
