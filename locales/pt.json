@@ -1,4 +1,21 @@
 {
+  "localize": {
+    "writing": "Estamos escrevendo seu laudo em português… Leva cerca de um minuto.",
+    "failed": "Não conseguimos escrever em português agora. Seu laudo aparece em inglês.",
+    "apptHeading": "Prepare-se para a consulta",
+    "apptBring": "O que levar",
+    "apptTell": "O que contar ao seu médico",
+    "apptQuestions": "Suas perguntas",
+    "apptQuestionsNote": "Estas perguntas são sobre os seus resultados.",
+    "apptNext": "O que seu médico pode olhar depois",
+    "groupThisResult": "Sobre este resultado",
+    "groupNext": "O que fazer agora",
+    "groupRetest": "Sobre repetir o exame",
+    "groupChanges": "O que mudou desde o último exame",
+    "groupBigger": "A visão geral",
+    "countResults": "{count, plural, one {# resultado} other {# resultados}}",
+    "unknownTest": "{name}: ainda não conhecemos este exame. Pergunte ao seu médico o que ele mede e se o seu valor está bom para você."
+  },
   "results": {
     "reportFor": "Exame de {name}",
     "summaryWithin": "{normal} de {total} resultados dentro do intervalo",

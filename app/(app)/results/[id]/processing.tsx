@@ -16,6 +16,8 @@ import {
   HARD_STOP_MS,
   POLL_INTERVAL_MS,
 } from "@/lib/results/processing";
+import { requestLocalize } from "@/lib/results/localize-client";
+import { MESSAGE_LOCALES } from "@/lib/i18n";
 
 type View = "processing" | "failed" | "slow";
 
@@ -49,6 +51,12 @@ export function ProcessingScreen({
         // PROCESSING for a beat instead of a false "couldn't load" error; a
         // genuine cross-user visit carries no hint and still gets forbidden.
         stopped = true;
+        // Start writing the report in the reader's language now, so it is
+        // ready sooner. Not awaited; the results page asks again if needed.
+        const lang = document.cookie.match(/(?:^|;\s*)rmr_lang_pref=([a-z]+)/)?.[1];
+        if (decision === "complete" && lang && MESSAGE_LOCALES.has(lang)) {
+          void requestLocalize(reportId, lang).catch(() => {});
+        }
         router.replace(resultsHref(reportId, processingHint));
       } else if (decision === "failed") {
         setView("failed");

@@ -24,6 +24,7 @@ export function PanelGroup({
   statusLabel,
   tone = "good",
   testId = "panel-group",
+  countText,
 }: {
   label: string;
   count: number;
@@ -33,9 +34,11 @@ export function PanelGroup({
   /** "good" (within range, green tick) or "muted" (couldn't compare). Never red. */
   tone?: "good" | "muted";
   testId?: string;
+  /** The "N results" words in the reader's language; absent → English. */
+  countText?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const countLabel = count === 1 ? "1 result" : `${count} results`;
+  const countLabel = countText ?? (count === 1 ? "1 result" : `${count} results`);
   const Icon = tone === "muted" ? HelpCircle : Check;
   const iconCls = tone === "muted" ? "text-muted" : "text-status-good";
 

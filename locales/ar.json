@@ -1,4 +1,21 @@
 {
+  "localize": {
+    "writing": "نكتب تقريرك الآن بالعربية… يستغرق الأمر نحو دقيقة.",
+    "failed": "لم نستطع كتابته بالعربية الآن. تقريرك معروض بالإنجليزية.",
+    "apptHeading": "استعد لموعدك مع الطبيب",
+    "apptBring": "ماذا تأخذ معك",
+    "apptTell": "ماذا تخبر طبيبك",
+    "apptQuestions": "أسئلتك",
+    "apptQuestionsNote": "هذه الأسئلة عن نتائجك أنت.",
+    "apptNext": "ماذا قد يفحص طبيبك بعد ذلك",
+    "groupThisResult": "عن هذه النتيجة",
+    "groupNext": "ماذا تفعل الآن",
+    "groupRetest": "عن إعادة التحليل",
+    "groupChanges": "ما الذي تغيّر منذ تقريرك الأخير",
+    "groupBigger": "الصورة الكاملة",
+    "countResults": "عدد النتائج: {count}",
+    "unknownTest": "{name}: لا نعرف هذا التحليل بعد. اسأل طبيبك ماذا يقيس، وهل رقمك مناسب لك."
+  },
   "results": {
     "reportFor": "تقرير {name}",
     "summaryWithin": "{normal} من أصل {total} نتيجة ضمن النطاق",

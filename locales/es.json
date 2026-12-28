@@ -1,4 +1,21 @@
 {
+  "localize": {
+    "writing": "Estamos escribiendo tu informe en español… Tarda más o menos un minuto.",
+    "failed": "Ahora no pudimos escribirlo en español. Tu informe se muestra en inglés.",
+    "apptHeading": "Prepárate para tu cita",
+    "apptBring": "Qué llevar",
+    "apptTell": "Qué contarle a tu médico",
+    "apptQuestions": "Tus preguntas",
+    "apptQuestionsNote": "Estas preguntas son sobre tus propios resultados.",
+    "apptNext": "Qué puede revisar tu médico después",
+    "groupThisResult": "Sobre este resultado",
+    "groupNext": "Qué hacer ahora",
+    "groupRetest": "Sobre repetir el análisis",
+    "groupChanges": "Cambios desde tu último informe",
+    "groupBigger": "El panorama general",
+    "countResults": "{count, plural, one {# resultado} other {# resultados}}",
+    "unknownTest": "{name}: todavía no conocemos esta prueba. Pregunta a tu médico qué mide y si tu valor está bien para ti."
+  },
   "results": {
     "reportFor": "Informe de {name}",
     "summaryWithin": "{normal} de {total} resultados dentro del rango",
