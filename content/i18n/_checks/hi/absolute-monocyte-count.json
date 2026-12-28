@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower count is read with the rest of the blood count.",
+  "highMeans": "A higher count can accompany recovery from infection or ongoing inflammation.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "From white count and monocyte share.",
+    "Real cell number is steadier.",
+    "Recent infection, chronic inflammation, marrow activity, medicines.",
+    "No, read with other white cells.",
+    "Discuss it with a doctor."
+  ]
+}

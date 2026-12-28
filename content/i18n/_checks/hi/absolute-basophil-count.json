@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower count has little standalone meaning.",
+  "highMeans": "A higher count is uncommon and read with the rest.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Take part in allergic and inflammatory responses.",
+    "They are the least common white cell.",
+    "Allergy, chronic inflammation, marrow activity, medicines.",
+    "No, with the full differential.",
+    "Discuss it with a doctor."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is read with the panel. Discuss it.",
+  "highMeans": "A higher value is read with blood thinners and the clinical picture.",
+  "cannotTellYou": "The range is for people not on blood thinners; a target for those on them is set by their own team.",
+  "faqAnswers": [
+    "Your own team sets it; it differs from the range.",
+    "So labs can be compared.",
+    "Yes, it moves with PT.",
+    "Anticoagulants, vitamin K, liver, diet.",
+    "Never; ask your doctor first."
+  ]
+}

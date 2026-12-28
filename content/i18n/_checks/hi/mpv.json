@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value may mean the marrow makes fewer platelets; can link to nutrient shortages.",
+  "highMeans": "A higher value can mean more platelets being made or activated; seen in some inflammatory or heart settings.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Average platelet size.",
+    "Most labs 7.5 to 12.5 fL; compare with your report.",
+    "Platelets larger than average, often fresh; doctor checks count.",
+    "Smaller than average; read with count and symptoms.",
+    "Marrow activity, turnover, inflammation, nutrition and blood thinners."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower figure suggests less ready response; read with glucose and insulin.",
+  "highMeans": "A higher figure suggests a more ready response than reference.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "%B estimates output; %S estimates response.",
+    "No, derived from two results.",
+    "The inputs, activity, body composition and fasting.",
+    "No.",
+    "Not alone; with a doctor and other numbers."
+  ]
+}

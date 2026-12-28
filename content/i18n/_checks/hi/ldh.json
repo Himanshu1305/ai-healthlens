@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low LDH is not important.",
+  "highMeans": "A higher LDH points to cell damage somewhere; other findings show where.",
+  "cannotTellYou": "It cannot tell which cells, where or why; a single reading is not interpretable alone.",
+  "faqAnswers": [
+    "Viral infection, haemolysis, muscle injury or exercise, liver disease, alcohol.",
+    "Yes, cells breaking during collection can falsely raise it.",
+    "Yes, hard exercise can briefly raise it.",
+    "It is watched in some cancers and blood disorders, but not interpretable alone.",
+    "It lingers longer than CK-MB or troponin."
+  ]
+}

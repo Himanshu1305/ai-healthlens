@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value suggests little iron reaches tissues; can go with low iron or long-term inflammation.",
+  "highMeans": "A high value means more iron circulating; can appear with iron overload or too much intake.",
+  "cannotTellYou": "It is calculated from serum iron and TIBC, so it moves with either; read with the full iron studies.",
+  "faqAnswers": [
+    "From serum iron and TIBC.",
+    "To tell apart kinds of iron imbalance.",
+    "Iron stores and diet, inflammation, inherited conditions, liver and recent iron or transfusion.",
+    "Tissues may be getting little iron.",
+    "No, ask a doctor first."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean the liver makes fewer proteins or food protein is low.",
+  "highMeans": "A high level can reflect more globulins or too little body fluid. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Albumin plus globulin.",
+    "A doctor looks at the two groups separately.",
+    "Yes, posture and hydration at the draw can affect it.",
+    "Nutrition, hydration, liver protein making and immune activity.",
+    "No, it gives only a broad view."
+  ]
+}

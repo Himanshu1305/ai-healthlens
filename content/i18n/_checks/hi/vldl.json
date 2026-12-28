@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower VLDL generally reflects lower triglycerides, usually reassuring.",
+  "highMeans": "A higher VLDL reflects more fat-carrying particles and can go with metabolic issues and heart risk.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Commonly triglycerides divided by 5.",
+    "VLDL shrinks into LDL.",
+    "Carbs and sugar, alcohol, insulin resistance, weight and family history.",
+    "Lower is generally better.",
+    "Discuss it with a doctor."
+  ]
+}

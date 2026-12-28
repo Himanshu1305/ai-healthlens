@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio leans to the protective side, viewed more favourably.",
+  "highMeans": "A higher ratio leans to the harmful side. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is calculated from LDL and HDL.",
+    "As a quick summary of the balance.",
+    "Whether the sample was fasting can affect it.",
+    "Diet, activity, body composition and smoking.",
+    "No, individual numbers are read too."
+  ]
+}
