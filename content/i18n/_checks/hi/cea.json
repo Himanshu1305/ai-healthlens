@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low or in range is usual and reassuring when being monitored.",
+ "highMeans": "A raised value most often has a benign cause such as smoking or inflammation.",
+ "cannotTellYou": "Not used to find cancer in people without symptoms; normal does not rule it out.",
+ "faqAnswers": [
+  "Smokers often have a higher baseline.",
+  "Inflammatory bowel disease, pancreatitis, stomach ulcer.",
+  "Long-standing liver disease and chest infection can raise it.",
+  "Results vary between labs, so the same lab is used.",
+  "It is sometimes called that; read with history, scans and other tests."
+ ]
+}

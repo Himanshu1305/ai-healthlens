@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low albumin or reduced gamma can reflect nutrition, protein loss or fewer antibodies.",
+ "highMeans": "A broad gamma rise usually has a benign cause; a narrow band prompts follow-up, MGUS considered first.",
+ "cannotTellYou": "SPEP alone cannot tell the significance of an M-spike; further tests needed.",
+ "faqAnswers": [
+  "A narrow band showing one antibody clone.",
+  "No; most come from MGUS, far more common than myeloma and benign.",
+  "The shape and balance of all bands matter.",
+  "Dehydration raises all bands together.",
+  "Pregnancy typically raises alpha-2."
+ ]
+}

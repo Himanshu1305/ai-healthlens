@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower free fraction lowers the ratio and may be looked into; it decides nothing alone.",
+ "highMeans": "A higher free fraction is generally more reassuring; read with total PSA.",
+ "cannotTellYou": "Free PSA alone says very little and is not a cancer test.",
+ "faqAnswers": [
+  "Only the ratio to total PSA carries meaning.",
+  "An enlarged prostate tends to raise the free fraction, which is reassuring.",
+  "Different lab methods can shift the figure.",
+  "Time before testing matters.",
+  "Sometimes called so, but never proof of cancer on its own."
+ ]
+}

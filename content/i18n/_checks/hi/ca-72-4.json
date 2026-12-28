@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A normal or low value is read with the rest of the picture.",
+ "highMeans": "A higher value has many ordinary causes, read by a specialist in context.",
+ "cannotTellYou": "A raised value does not mean cancer and a normal one does not rule it out.",
+ "faqAnswers": [
+  "Pancreatitis, cirrhosis, rheumatoid arthritis, ovarian cysts, benign lung disease.",
+  "Its accuracy alone varies, so it is read in a panel.",
+  "Mainly stomach; sometimes bowel, ovary or pancreas.",
+  "Talk to the doctor; the trend is read.",
+  "Yes, but it is not specific to one disease."
+ ]
+}

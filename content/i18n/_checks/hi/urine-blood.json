@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Negative is usual and suggests no meaningful blood.",
+ "highMeans": "Positive means red cells or their pigment are showing; discuss with a doctor to find the cause.",
+ "cannotTellYou": "The strip alone does not say where or why the blood came; symptoms and other tests are needed.",
+ "faqAnswers": [
+  "Menstrual blood can mix into the sample, so tell the lab and doctor.",
+  "Hard running can cause it.",
+  "Beetroot or berries can change colour only; colour alone is not blood.",
+  "Treat it as a prompt to follow up, not a verdict; the doctor looks for the source.",
+  "Bleach in the container can upset the result; use a clean lab container."
+ ]
+}

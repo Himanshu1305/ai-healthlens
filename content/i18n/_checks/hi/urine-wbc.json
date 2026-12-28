@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A count in range is expected and shows little inflammatory activity.",
+ "highMeans": "A raised count can go with inflammation or infection; a culture may be sent.",
+ "cannotTellYou": "The count alone does not confirm infection; some kidney conditions raise it without infection.",
+ "faqAnswers": [
+  "Let a little pass first, then collect; less outside material gets in.",
+  "Genital secretions can raise the count; the doctor may ask for a repeat.",
+  "Mention burning and a frequent urge.",
+  "Rough catheter use can change the count.",
+  "Delay makes the result less reliable; hand it in quickly."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "In range is reassuring but not a guarantee; some ovarian conditions do not raise it.",
+ "highMeans": "A raised value most often has a benign cause, especially before menopause; weighed with scan and symptoms.",
+ "cannotTellYou": "Not a test for ovarian cancer; high does not mean cancer, normal does not rule it out.",
+ "faqAnswers": [
+  "It is often higher around a period; tell the doctor the date.",
+  "Fibroids, endometriosis, pelvic infection, benign cysts.",
+  "It can rise, especially in the first three months.",
+  "The doctor may follow the change over time with a scan.",
+  "The lab method can affect the figure."
+ ]
+}

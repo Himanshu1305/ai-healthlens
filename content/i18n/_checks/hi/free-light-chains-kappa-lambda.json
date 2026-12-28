@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Lower values are read with the ratio and kidney function.",
+ "highMeans": "Both raised with normal ratio often reflects reduced clearance or inflammation; a skewed ratio prompts further testing.",
+ "cannotTellYou": "A single reading cannot be interpreted alone.",
+ "faqAnswers": [
+  "Both move together for benign reasons; a skewed ratio is more specific.",
+  "Both rise, so kidney tests are read too.",
+  "Often yes, over time.",
+  "Liver disease can alter the balance.",
+  "Methods and reference ratio vary."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value can reflect less early antibody; read with other classes and history.",
+ "highMeans": "A high value most often reflects recent infection, also autoimmune or liver disease.",
+ "cannotTellYou": "One reading cannot tell minor from serious; further tests may be needed.",
+ "faqAnswers": [
+  "It is the first antibody; it settles as IgG takes over.",
+  "Most often not; benign causes are considered first.",
+  "Sometimes a repeat or electrophoresis; routine follow-up.",
+  "In primary biliary cholangitis.",
+  "Yes, results vary between labs."
+ ]
+}
