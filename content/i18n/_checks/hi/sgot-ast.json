@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean injury to liver cells, heart muscle or body muscles. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "None; two names for the same enzyme.",
+    "10 to 40 U/L.",
+    "Yes, recent hard exercise or muscle injury can raise it.",
+    "AST is also in muscle; with ALT it hints where the strain sits.",
+    "Alcohol, some medicines, surgery and red cells breaking in the sample."
+  ]
+}

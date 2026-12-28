@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often means the thyroid is more active than usual. A fast heartbeat, feeling warm or weight loss can go with it. A doctor can explain.",
+  "highMeans": "A higher TSH often means the thyroid is slower. Some notice tiredness, feeling cold or gradual weight gain. Discuss it with a doctor.",
+  "cannotTellYou": "TSH is a first signal. Alone it cannot tell the cause or whether anything needs to be done without thyroid hormones and symptoms.",
+  "faqAnswers": [
+    "For most non-pregnant adults about 0.4 to 4.0 mIU/L. Lab, age and pregnancy can change it.",
+    "About 0.1 to 2.5 in the first trimester, 0.2 to 3.0 in the second, 0.3 to 3.0 in the third. A doctor sets the range.",
+    "Yes. Time of day, pregnancy, some medicines and recent illness can change it.",
+    "Yes, biotin can make TSH read falsely low in some tests. It is in many hair and nail supplements. Tell the doctor before testing.",
+    "After a change in thyroid medicine or a significant illness it can take 4-6 weeks."
+  ]
+}

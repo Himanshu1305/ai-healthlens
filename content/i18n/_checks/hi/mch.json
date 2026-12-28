@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means less haemoglobin per cell, often linked to low iron.",
+  "highMeans": "A high value often goes with larger cells, possibly low B12 or folate. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "27 to 33 pg.",
+    "It helps make sense of anaemia.",
+    "Iron, B12 and folate, thalassemia trait, liver function and hydration.",
+    "MCV is cell size; MCH is haemoglobin per cell.",
+    "Yes, and blood can deliver less oxygen then."
+  ]
+}

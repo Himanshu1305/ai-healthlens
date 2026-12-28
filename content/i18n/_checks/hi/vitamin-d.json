@@ -1,0 +1,12 @@
+{
+  "lowMeans": "With a low level the body absorbs less calcium. Limited sun, low food intake or some health conditions can be reasons. Tiredness and aching bones or muscles are common.",
+  "highMeans": "A very high level usually comes from taking too much in supplements. It can raise blood calcium, so discuss it with a doctor.",
+  "cannotTellYou": "It shows the current level. One reading cannot tell the cause of a low value or how much it affects the bones.",
+  "faqAnswers": [
+    "Below 12 ng/mL is deficiency, 12 to 20 is insufficiency, above 20 is sufficiency.",
+    "When there is tiredness, bone or muscle aches, or little sunlight.",
+    "ICMR cites 15 to 20 minutes of midday sun on most days on arms and legs. Levels typically take 2-3 months to respond.",
+    "Yes, winter or early-morning samples tend to be lower, and lab methods can differ slightly.",
+    "Deficiency is very common in India at all ages. Family members, especially children and older adults, may ask a doctor about testing."
+  ]
+}

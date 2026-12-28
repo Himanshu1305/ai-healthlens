@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may mean fewer cells are made or more used up, leaving people more open to infection.",
+  "highMeans": "A high count often means the body is fighting infection or inflammation. Stress can raise it too. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "4,000 to 11,000 per microlitre.",
+    "Neutrophils, lymphocytes, monocytes, eosinophils, basophils.",
+    "Sudden infection, medicines such as steroids or chemotherapy, stress, marrow function, smoking.",
+    "Rarely alone; read with the differential and symptoms.",
+    "No, it only shows immune activity."
+  ]
+}

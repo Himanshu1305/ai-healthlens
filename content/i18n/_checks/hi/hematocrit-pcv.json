@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can go with low red cells, blood loss or excess fluid; tiredness or breathlessness may be felt.",
+  "highMeans": "A high level can mean dehydration or more red cells; blood flows thicker. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Two names for the same measure; PCV is Packed Cell Volume.",
+    "Men 41 to 53%, women 36 to 46%.",
+    "Yes, dehydration can make the share look higher.",
+    "Hydration, altitude, sex and age, marrow and nutrition.",
+    "Anaemia is very common, especially among women of reproductive age."
+  ]
+}
