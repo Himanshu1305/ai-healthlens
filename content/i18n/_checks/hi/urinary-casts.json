@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A few plain casts are normal; no cellular casts is expected.",
+ "highMeans": "Casts carrying cells can reflect an effect on kidney tubes or filters; discuss.",
+ "cannotTellYou": "Casts alone do not name a disease; other tests and symptoms are read.",
+ "faqAnswers": [
+  "Yes, a few plain casts can follow hard exercise.",
+  "Concentrated or acidic urine can affect them.",
+  "They form inside kidney tubes, so the kidneys need a closer look.",
+  "Long storage can upset the reading.",
+  "Correct spinning of the sample matters."
+ ]
+}

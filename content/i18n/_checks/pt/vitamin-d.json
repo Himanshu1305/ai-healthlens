@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means less calcium absorption, often from little sun or intake; tiredness and aches are common.",
+  "highMeans": "A very high level usually comes from too much supplement and can raise blood calcium.",
+  "cannotTellYou": "A single reading cannot tell the cause of a low value or how much bones are affected.",
+  "faqAnswers": [
+    "Little sun, low intake or some health conditions.",
+    "Skin tone matters.",
+    "Age and weight can change it.",
+    "Kidney and liver function matter.",
+    "Winter or early morning results tend to be lower."
+  ]
+}

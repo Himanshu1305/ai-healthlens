@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower count can mean platelets are used up, broken down or made less, for example with dengue; bruising or slow stopping of cuts may occur.",
+  "highMeans": "A higher count can follow infection, low iron or inflammation and is often short-term. Discuss it.",
+  "cannotTellYou": "One number is not enough; a doctor reads it with symptoms and tests.",
+  "faqAnswers": [
+    "Viral infections such as dengue can lower it.",
+    "Nutrient shortages are a factor.",
+    "Some medicines affect it.",
+    "Bone marrow activity affects it.",
+    "Spleen size is a factor."
+  ]
+}

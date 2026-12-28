@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value means each cell holds less haemoglobin, often linked to low iron. Less oxygen may reach the body even if the count looks fine.",
+ "highMeans": "A high value often goes with larger red cells and can be linked to low B12 or folate. Discuss with a doctor.",
+ "cannotTellYou": "MCH alone cannot say whether iron, vitamins or something else is the reason. Other tests are needed.",
+ "faqAnswers": [
+  "MCV shows cell size; MCH shows the amount of haemoglobin in each cell.",
+  "Iron, B12 and folate, thalassemia trait, liver function and hydration.",
+  "It can. With less haemoglobin, less oxygen is carried.",
+  "Neither. It is normal for it to stay in a band.",
+  "Show the full CBC report to a doctor."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Reduced kidney function raises it.",
+    "Older age, especially after menopause, nudges it up.",
+    "Some benign lung conditions can.",
+    "When assessing a pelvic mass or following a known ovarian condition."
+  ],
+  "lowMeans": "Low is reassuring with CA-125; scan and exam still guide.",
+  "highMeans": "A raised value often reflects reduced kidney clearance or age.",
+  "cannotTellYou": "Not a stand-alone cancer test; normal does not rule cancer out."
+}

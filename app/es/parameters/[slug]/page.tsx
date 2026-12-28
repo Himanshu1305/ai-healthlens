@@ -4,6 +4,9 @@ import { langParamRedirect } from "@/lib/i18n/slug-redirects";
 import { brand } from "@/lib/brand";
 import { isPublished } from "@/lib/publish";
 import { LangParameterView } from "@/components/LangParameterView";
+import { hreflangFor } from "@/lib/i18n/hreflang";
+import { robotsFor } from "@/lib/parameters/review-pending";
+import { getParameterPage } from "@/content/parameters/data";
 import { langPagesAll, getLangPage, langLabels, langConfig } from "@/content/i18n/data";
 
 // es parameter pages (LANG_EXPAND — native Spanish, production).
@@ -25,7 +28,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${p.h1} — ${p.testName} | ${brand.name}`,
     description: p.metaDescription,
-    alternates: { canonical: url, languages: { [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
+    robots: robotsFor(getParameterPage(p.enSlug)),
+    alternates: { canonical: url, languages: { ...hreflangFor(p.enSlug, base), [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
     openGraph: { title: `${p.h1} — ${p.testName}`, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };
 }

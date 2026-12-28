@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "LDL gives cholesterol amount; ApoB gives particle number.",
+  "LDL and VLDL levels, insulin resistance and diabetes, diet quality.",
+  "Yes, as can kidney health.",
+  "Show it with your full lipid report to a doctor.",
+  "Diabetes is linked to it; ask your doctor if you need it."
+ ],
+ "lowMeans": "Fewer harmful particles; generally a more favourable heart picture.",
+ "highMeans": "More harmful particles that can settle in artery walls; linked to greater heart risk. Discuss with a doctor.",
+ "cannotTellYou": "ApoB alone does not show your whole heart state; a doctor reads it with lipids and history."
+}

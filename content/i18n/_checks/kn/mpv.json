@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It is average platelet size; within range means typical for most healthy adults.",
+  "Usually 7.5 to 12.5 fL in adults; compare with your report's range.",
+  "Platelets are larger than average, often freshly released from marrow.",
+  "Smaller than average; can link to lower marrow production or nutritional factors.",
+  "Blood-thinning medicines can affect it; tell your doctor."
+ ],
+ "lowMeans": "Marrow may be making fewer platelets; can link to some nutrient shortages. Discuss with a doctor.",
+ "highMeans": "More platelets may be made or activated; seen in some inflammatory or heart-related settings. Discuss with a doctor.",
+ "cannotTellYou": "MPV alone confirms nothing; a doctor reads it with platelet count and symptoms."
+}

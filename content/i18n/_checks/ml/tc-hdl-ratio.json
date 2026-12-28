@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Yes, if HDL is good, though the doctor also reads each number.",
+    "Activity, fat type in the diet and body composition all play a part.",
+    "Smoking influences the ratio; ask a doctor for help stopping.",
+    "No. It is calculated from two lipid profile numbers.",
+    "Yes, so comparing with past results helps."
+  ],
+  "lowMeans": "A lower ratio suggests a healthier balance and is generally linked to lower heart risk.",
+  "highMeans": "A higher ratio tips towards the harmful side; this is less favourable and worth discussing with a doctor.",
+  "cannotTellYou": "Heart health does not fit in one ratio; a doctor also looks at blood pressure, sugar, smoking and family history."
+}

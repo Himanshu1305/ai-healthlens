@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "%B is about output and %S about response; the doctor reads them together.",
+    "No. The calculator is not valid for people on injected insulin.",
+    "No. Insulin and glucose must be within set limits.",
+    "A sample that was not truly fasting distorts the estimate.",
+    "Glucose-lowering medicines or insulin can affect it; mention them.",
+    "No fixed range is given here; go by the doctor's reading."
+  ],
+  "lowMeans": "The estimate of insulin output is below the reference; it is read with glucose and insulin.",
+  "highMeans": "The estimate of insulin output is above the reference; a doctor reads it with other insulin markers.",
+  "cannotTellYou": "It does not measure the cells directly, and reading it alone can mislead."
+}

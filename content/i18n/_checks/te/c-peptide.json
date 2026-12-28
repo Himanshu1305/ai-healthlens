@@ -1,0 +1,12 @@
+{
+  "lowMeans": "The pancreas may be making less insulin than usual, so sugar may leave the blood less easily.",
+  "highMeans": "The body may be making plenty of its own insulin; read with sugar results.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It reflects your own insulin, not injected insulin; tell the doctor what you take.",
+    "Fasting status and sample timing affect it; follow lab instructions.",
+    "Kidney function, weight and some medicines can affect it.",
+    "RSSDI guidance uses it to help tell apart types when the right approach is unclear.",
+    "Ask how your own insulin looks alongside sugar results."
+  ]
+}

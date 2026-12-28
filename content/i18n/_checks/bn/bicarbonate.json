@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means the blood leans toward more acid, as with kidney conditions, poorly controlled diabetes or severe diarrhoea.",
+  "highMeans": "A high level means less acid, as after long vomiting, water pills or heavy antacid use.",
+  "cannotTellYou": "On its own it cannot tell the cause; it is read with other electrolytes.",
+  "faqAnswers": [
+    "Lungs adjust it by releasing carbon dioxide.",
+    "Kidneys hold or release it.",
+    "Yes, vomiting or diarrhoea can affect it.",
+    "Some medicines can.",
+    "Usually part of a metabolic panel."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count can come from lowered immunity, poor nutrition or some long-term illnesses. Talk to a doctor.",
+  "highMeans": "A high count often means the body is fighting a viral infection, or a normal immune reaction. Show a doctor.",
+  "cannotTellYou": "One count does not show all of immunity; symptoms, history and other tests are needed.",
+  "faqAnswers": [
+    "Yes, it shows the real number of lymphocytes among white cells.",
+    "It often rises in viral infections.",
+    "Viral infections, immunity lowering treatments, nutrition, age and chronic illness.",
+    "Yes, the real number shows defence strength.",
+    "Ask when to recheck and mention recent illness."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower count has little meaning on its own and is read with the rest. Discuss it.",
+ "highMeans": "A higher count is uncommon and read with the rest of the blood count. Discuss it.",
+ "cannotTellYou": "It does not say what causes an allergy, and no conclusion comes from it alone.",
+ "faqAnswers": [
+  "These are very few, and the range starts at 0.",
+  "Allergic responses, chronic inflammation, marrow activity and certain medicines.",
+  "It is part of the white cell differential.",
+  "To see the overall picture with the other white cell counts.",
+  "Stay calm and show the report to a doctor."
+ ]
+}

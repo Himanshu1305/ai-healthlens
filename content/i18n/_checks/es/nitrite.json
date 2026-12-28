@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Some bacteria lack it, or short bladder time.",
+    "Low-nitrate diet can.",
+    "Vitamin C can.",
+    "Delay can.",
+    "Talk to the doctor and do not take anything on your own."
+  ],
+  "lowMeans": "A negative result does not rule out a urine infection.",
+  "highMeans": "A positive suggests certain bacteria may be present; a culture may follow.",
+  "cannotTellYou": "It does not name or count bacteria."
+}

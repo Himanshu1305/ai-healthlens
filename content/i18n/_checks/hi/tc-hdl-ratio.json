@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio suggests a healthier balance, linked to lower heart risk.",
+  "highMeans": "A higher ratio means the balance is tipped to the harmful side. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total cholesterol divided by HDL.",
+    "A lone figure hides whether the protective side keeps up.",
+    "Diet, activity, body composition, smoking, age and hormones.",
+    "Generally yes.",
+    "Show it to a doctor who will look at individual numbers."
+  ]
+}

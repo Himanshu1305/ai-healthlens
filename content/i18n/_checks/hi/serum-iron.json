@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level may mean little dietary iron, poor absorption or extra loss; other tests confirm.",
+  "highMeans": "A high level can reflect extra intake, less use or storage and release issues. Discuss it.",
+  "cannotTellYou": "It is read as part of the iron studies, not alone.",
+  "faqAnswers": [
+    "Yes, with meals and the hour.",
+    "With TIBC, transferrin saturation and ferritin.",
+    "Red cells carry less oxygen.",
+    "Iron deficiency is very common, especially in women and children.",
+    "Diet iron, vitamin C, time, recent illness, menstrual loss."
+  ]
+}

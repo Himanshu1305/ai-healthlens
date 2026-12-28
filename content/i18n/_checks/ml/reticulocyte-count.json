@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A busy marrow often follows once a nutrient gap is being fixed; the doctor guides next steps.",
+    "When red cell count is low, to see whether production is keeping up.",
+    "Yes. New cells can rise to make up blood loss.",
+    "Do not decide without knowing the cause; the doctor will check related tests.",
+    "Some medicines can affect it; show the doctor your list."
+  ],
+  "lowMeans": "The marrow may be making fewer red cells, linked to nutrient shortages or lower marrow activity. Discuss with a doctor.",
+  "highMeans": "The marrow is busy making new cells, as after blood loss or treatment for nutrient-related anaemia. Discuss with a doctor.",
+  "cannotTellYou": "The percentage alone cannot explain low red cells; a doctor reads it with haemoglobin, iron and vitamin tests."
+}

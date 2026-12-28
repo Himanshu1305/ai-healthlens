@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower free share lowers the ratio, which may be looked into; alone it decides nothing.",
+  "highMeans": "A higher free share is generally the more reassuring direction.",
+  "cannotTellYou": "On its own free PSA says very little and is never a cancer test; it matters only as a ratio to total PSA.",
+  "faqAnswers": [
+    "It is read against total PSA.",
+    "An enlarged prostate tends to raise the free share.",
+    "Lab methods can shift the figure.",
+    "Prostate inflammation or infection can affect it.",
+    "Time before testing can affect it."
+  ]
+}

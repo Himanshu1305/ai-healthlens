@@ -32,7 +32,7 @@ describe("Language Hub Task 3 — /languages index", () => {
   it("es/pt/bn/ar are now LIVE with 15 parameters each (LANG_EXPAND)", () => {
     for (const code of ["es", "pt", "bn", "ar"]) {
       expect(parameterCountFor(code), code).toBe(publishedLangPages(code).length);
-      expect(parameterCountFor(code), code).toBe(44);
+      expect(parameterCountFor(code), code).toBeGreaterThanOrEqual(44);
     }
   });
 

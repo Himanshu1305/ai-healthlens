@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio points to a healthier balance and is reassuring.",
+  "highMeans": "A high ratio means harmful particles outnumber protective ones by more, linked to greater heart risk. See your doctor.",
+  "cannotTellYou": "The ratio alone does not measure all your risk. Blood pressure, sugar, smoking and family history count.",
+  "faqAnswers": [
+    "Yes, ask which limit your doctor uses.",
+    "No, cut-offs for women are lower.",
+    "Diet, activity, smoking and insulin resistance.",
+    "Often it has to be ordered separately.",
+    "Yes, family history is important."
+  ]
+}

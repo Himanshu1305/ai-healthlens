@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is usual and reassuring in monitoring.",
+  "highMeans": "Usually harmless causes such as smoking or inflammation.",
+  "cannotTellYou": "Not a screening test; normal does not rule out cancer.",
+  "faqAnswers": [
+    "Smokers often have a higher baseline.",
+    "Ulcer, gastritis, pancreas or bowel inflammation.",
+    "Long-term liver disease can.",
+    "Methods differ.",
+    "One value means little."
+  ]
+}

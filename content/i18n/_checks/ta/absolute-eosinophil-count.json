@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower count is common and read with the rest of the blood count. Discuss it.",
+ "highMeans": "A higher count can accompany allergies, asthma or a parasitic cause. Discuss it.",
+ "cannotTellYou": "It does not say what the allergy is to or which parasite; that needs other assessment.",
+ "faqAnswers": [
+  "Yes, skin conditions and some medicines can affect it.",
+  "The count can rise with parasites, but confirmation needs other checks.",
+  "It gives a clue about allergic activity.",
+  "Do not decide from a small change; show the report to a doctor.",
+  "Yes, mention everything you take."
+ ]
+}

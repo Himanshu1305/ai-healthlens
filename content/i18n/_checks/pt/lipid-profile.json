@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often reflects a healthy balance; very low can be linked to other issues.",
+  "highMeans": "A higher value means more cholesterol and can point to higher heart risk.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Saturated and trans fat, family history and low activity.",
+    "Thyroid function matters.",
+    "Age and sex affect it.",
+    "Not on its own; it is one factor a doctor weighs.",
+    "Yes, with LDL, HDL and triglycerides."
+  ]
+}

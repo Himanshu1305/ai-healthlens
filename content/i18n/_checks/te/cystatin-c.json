@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually no concern.",
+  "highMeans": "A high level can mean kidneys filter less well and may pick up early changes. Show a doctor.",
+  "cannotTellYou": "The value does not say why; urine tests, pressure, history and symptoms are needed.",
+  "faqAnswers": [
+    "Creatinine depends on muscle; this does not.",
+    "Thyroid function and steroids can change it.",
+    "Age, inflammation and filtering ability.",
+    "Usually added for more clarity.",
+    "Ask whether it changes the kidney estimate."
+  ]
+}

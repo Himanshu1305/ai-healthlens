@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in range is reassuring but not a guarantee.",
+  "highMeans": "A raised value most often has a benign cause, especially before menopause.",
+  "cannotTellYou": "It is not an ovarian cancer test; high does not mean cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "Yes, often higher around a period.",
+    "Endometriosis, fibroids, pelvic infection, early pregnancy and benign cysts.",
+    "A single value is hard to read; change over time says more.",
+    "It is a tumour marker but never proof alone.",
+    "The doctor reads it with a scan and examination."
+  ]
+}

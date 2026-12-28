@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means smaller red cells, which can be linked to low iron or thalassemia trait.",
+  "highMeans": "A high value means larger red cells, which can be linked to low vitamin B12 or folate. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A single high value does not on its own mean a serious problem; discuss with a doctor.",
+    "Often linked to low B12, low folate or high alcohol intake; some medicines can raise it.",
+    "The doctor reads it alongside ferritin and haemoglobin.",
+    "Thalassemia trait is common in some Indian communities and often lowers MCV.",
+    "Yes, ranges vary between labs; compare with the one on your report."
+  ]
+}

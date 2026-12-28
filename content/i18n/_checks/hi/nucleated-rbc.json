@@ -1,0 +1,12 @@
+{
+  "lowMeans": "None in adult blood is the normal result; no action needed.",
+  "highMeans": "Seeing them can mean the marrow is under strain or releasing cells early; calls for a closer look.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Zero.",
+    "Normal in newborns.",
+    "A strained marrow pushes them out early.",
+    "Marrow strain, marked anaemia, low oxygen, certain blood conditions.",
+    "Talk to a doctor soon."
+  ]
+}

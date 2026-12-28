@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Unexplained anaemia, nerve symptoms or suspected build-up.",
+    "Zinc supplements can affect it.",
+    "A carrier protein affects the number.",
+    "Organ meat and shellfish.",
+    "Yes, absorption problems can change the level."
+  ],
+  "lowMeans": "A low level can cause anaemia that does not improve with iron, nerve problems and bone changes.",
+  "highMeans": "A high level can point to a liver problem or an inherited condition like Wilson disease.",
+  "cannotTellYou": "It does not confirm any cause alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low CRP suggests no major body-wide inflammation at the time of the test.",
+  "highMeans": "A high CRP means the body may be responding with inflammation, from infection, injury, immune activity or other causes. Ask a doctor.",
+  "cannotTellYou": "It cannot tell where the inflammation is or what causes it.",
+  "faqAnswers": [
+    "No. Bacterial infections usually raise it more than viral ones.",
+    "It starts rising within about 6 to 8 hours and peaks around a day or two.",
+    "Extra weight and metabolic syndrome can nudge the baseline up.",
+    "Medicines that lower immunity can blunt the rise. Tell the doctor what you take.",
+    "As an affordable way to track fever, rheumatic fever and infection after surgery."
+  ]
+}

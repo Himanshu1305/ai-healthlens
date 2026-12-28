@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, a resolving infection can keep it raised.",
+  "Recent infection, chronic inflammation, marrow activity and some medicines.",
+  "A type of white cell that does clean-up work in immunity.",
+  "The percentage depends on total white cells, so a doctor looks at both.",
+  "Before worrying, show the full blood count to a doctor."
+ ],
+ "lowMeans": "Read with the rest of the blood count; discuss with a doctor.",
+ "highMeans": "Can accompany recovery from infection or ongoing inflammation; discuss with a doctor.",
+ "cannotTellYou": "This number alone does not say why; a doctor reads it with symptoms, history and tests."
+}

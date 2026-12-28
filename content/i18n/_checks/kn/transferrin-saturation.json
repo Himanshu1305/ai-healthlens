@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Recent iron or a transfusion can affect it; tell your doctor.",
+  "Inherited iron conditions affect it; mention family history.",
+  "Yes, liver health can change it.",
+  "Long-term inflammation can lower it.",
+  "No, it is calculated from iron and TIBC."
+ ],
+ "lowMeans": "Too little iron reaching tissues; can go with low iron or long-term inflammation.",
+ "highMeans": "More iron circulating; can appear with overload or high intake. Discuss with a doctor.",
+ "cannotTellYou": "It is calculated from serum iron and TIBC, so read it with the whole iron pattern."
+}

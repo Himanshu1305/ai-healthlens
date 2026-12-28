@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower than expected level can point to a pregnancy outside the womb or early complication.",
+  "highMeans": "A very high level can go with twins, molar pregnancy or rare growths; raised values in men need investigation.",
+  "cannotTellYou": "A raised value does not mean cancer and a normal value does not rule it out; pregnancy is checked first.",
+  "faqAnswers": [
+    "It roughly doubles every two to three days early on.",
+    "The trend over days shows how the pregnancy is settling.",
+    "Yes, after a recent pregnancy or miscarriage while the level settles.",
+    "Around menopause the pituitary can make small amounts.",
+    "The stage of pregnancy is needed to judge the number."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Hydration can affect it.",
+    "The liver makes albumin, so its protein building affects the ratio.",
+    "An active immune system can change globulin.",
+    "One number is no cause for alarm; the doctor checks albumin and globulin.",
+    "No, it is calculated from two values."
+  ],
+  "lowMeans": "There may be less albumin or more globulin. Discuss with a doctor.",
+  "highMeans": "A high ratio is often not meaningful on its own but can reflect low globulin.",
+  "cannotTellYou": "The ratio cannot say which protein changed or why; the separate levels must be read."
+}

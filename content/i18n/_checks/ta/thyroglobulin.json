@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "They interfere with measurement.",
+  "Thyroid inflammation can raise it.",
+  "Remaining tissue affects it.",
+  "Use the same lab for monitoring.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Very low after treatment is reassuring; antibodies can mask a true value.",
+ "highMeans": "Detectable or rising may reflect leftover tissue or return of disease.",
+ "cannotTellYou": "Not a screening test; antibodies can make it unreliable."
+}

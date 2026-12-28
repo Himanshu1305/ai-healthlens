@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is usually nothing to worry about, as these cells are very few anyway.",
+ "highMeans": "A high share can appear with some allergic reactions or inflammatory conditions. Discuss with a doctor.",
+ "cannotTellYou": "This number alone cannot say whether it is allergy or something else. A doctor reads it with the full CBC and symptoms.",
+ "faqAnswers": [
+  "Usually not. The range itself starts at 0.",
+  "Thyroid conditions are one of the factors.",
+  "Allergies, inflammation, medicines and infection.",
+  "Yes. Though few, the signals they release have a large effect.",
+  "Do not panic; show the full CBC to a doctor."
+ ]
+}

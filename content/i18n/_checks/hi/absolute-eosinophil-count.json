@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower count is common and read with the rest of the count.",
+  "highMeans": "A higher count can accompany allergies, asthma or a parasitic cause.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "When allergy, asthma or parasites are considered.",
+    "Allergens and some parasites.",
+    "Allergies, asthma, parasites, skin conditions, medicines.",
+    "It is common.",
+    "Discuss it with a doctor."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value lower than expected for the stage can point to a pregnancy outside the womb or early complication.",
+  "highMeans": "A very high value can go with twins, molar pregnancy or certain rare growths.",
+  "cannotTellYou": "The hormone is not tumour-specific: a raised result does not mean cancer and a normal one does not rule it out. In women of reproductive age check pregnancy first; in men a raised value needs investigation.",
+  "faqAnswers": [
+    "It roughly doubles every 2 to 3 days early on.",
+    "It can after a recent pregnancy or miscarriage, or slightly in perimenopause.",
+    "Twins, timing and lab method.",
+    "Doctors read the trend across several readings.",
+    "It is monitored in germ-cell and trophoblastic conditions."
+  ]
+}

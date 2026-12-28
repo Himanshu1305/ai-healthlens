@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level means diluted blood, often from too much water or hormone conditions that lower sodium.",
+ "highMeans": "A high level means concentrated blood, often from dehydration, high sugar or urea, with thirst and confusion. Discuss it.",
+ "cannotTellYou": "It does not alone say why; sodium, sugar and urea results are needed.",
+ "faqAnswers": [
+  "Yes, it checks hydration.",
+  "It helps look into low sodium or unusual substances.",
+  "Yes, alcohol and other active substances.",
+  "Fluid intake affects it.",
+  "Do not act without knowing the cause; follow the doctor."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level usually reflects healthy handling of fats; very low levels are occasionally seen with poor nutrition.",
+  "highMeans": "A high level can reflect extra calories, insulin resistance or metabolic changes, linked to heart risk. Discuss it.",
+  "cannotTellYou": "One number is not enough.",
+  "faqAnswers": [
+    "Refined carbs and sugar affect it.",
+    "Alcohol affects it.",
+    "Inactivity affects it.",
+    "Uncontrolled diabetes is a factor.",
+    "Family history matters."
+  ]
+}

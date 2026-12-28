@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Low iron, B12 and folate levels, thalassemia or chronic illness can affect it.",
+  "A recent transfusion can change it; tell the doctor.",
+  "A doctor may also consider related blood counts and iron, B12 and folate.",
+  "Usually not; it just means the cells are even.",
+  "It measures variation in size, so it is given as a percentage."
+ ],
+ "lowMeans": "Cells are very even in size; usually nothing to worry about.",
+ "highMeans": "Cell sizes vary more, which is sometimes seen with mixed nutrient shortages or early low red cells. Discuss with a doctor.",
+ "cannotTellYou": "RDW alone does not show the cause; a doctor reads it with symptoms, history and related tests."
+}

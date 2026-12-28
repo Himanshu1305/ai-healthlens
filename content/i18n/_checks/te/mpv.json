@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means smaller platelets, which can link to lower marrow production or some nutrient shortages. Show a doctor.",
+  "highMeans": "A high value means larger platelets, possibly from more production or activation; seen in some inflammatory or heart settings.",
+  "cannotTellYou": "Size alone is not enough; it is read with count, symptoms and other tests.",
+  "faqAnswers": [
+    "It reports average platelet size; within the lab range is typical for most adults.",
+    "Ranges differ slightly; use the printed one.",
+    "Larger ones are often newly released; a doctor checks the count and other results.",
+    "Marrow activity, turnover, inflammation, nutrition and blood thinners.",
+    "Ask how it looks with the platelet count."
+  ]
+}

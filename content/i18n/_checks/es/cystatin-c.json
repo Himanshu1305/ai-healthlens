@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When creatinine-based estimates may be less exact.",
+    "Thyroid function can affect it.",
+    "Steroids can affect it.",
+    "Yes, age can affect it.",
+    "Inflammation can affect it."
+  ],
+  "lowMeans": "A very low level is usually not a concern.",
+  "highMeans": "A high level can mean weaker filtering and may catch early changes creatinine misses.",
+  "cannotTellYou": "Not the whole picture alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower score suggests cells respond well to insulin, generally the reassuring side.",
+  "highMeans": "A higher score suggests cells may respond less well; a doctor reads it with weight and other results.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it uses fasting sugar and insulin you may already have.",
+    "No, values vary by population and study method.",
+    "Yes, whether you fasted matters.",
+    "No, and it is valid only within certain insulin and sugar values.",
+    "Indian studies found insulin resistance often appears at a lower body weight."
+  ]
+}

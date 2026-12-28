@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Timing after symptoms strongly affects it.",
+    "Kidney disease can raise it.",
+    "Hard exercise can briefly raise it.",
+    "Serious illness such as sepsis can raise it.",
+    "No; each machine has its own cut-off."
+  ],
+  "lowMeans": "A normal result is usually reassuring: no major heart muscle injury at the time of the test.",
+  "highMeans": "Above the cut-off with symptoms can mean heart muscle cells were stressed or hurt; read in full context.",
+  "cannotTellYou": "One number does not tell everything; timing and symptoms matter."
+}

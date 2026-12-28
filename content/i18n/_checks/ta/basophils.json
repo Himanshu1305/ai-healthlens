@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Some thyroid conditions affect it.",
+  "Infection can affect it.",
+  "Some medicines affect it.",
+  "A signal released in allergic responses.",
+  "No."
+ ],
+ "lowMeans": "Low is usually nothing to worry about; normally very few.",
+ "highMeans": "High can appear with allergic or inflammatory conditions.",
+ "cannotTellYou": "The share alone does not give the cause."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level often reflects less muscle rather than a kidney problem.",
+  "highMeans": "A high level can mean less filtering or more muscle breakdown.",
+  "cannotTellYou": "A single value cannot separate a short-term dip from long-term kidney health.",
+  "faqAnswers": [
+    "Meat, especially red meat before the test, affects it.",
+    "Strenuous exercise in the day before can temporarily raise it.",
+    "Dehydration can raise it.",
+    "Muscle mass affects it.",
+    "Age and sex matter."
+  ]
+}

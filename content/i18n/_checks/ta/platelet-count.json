@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Viral infections, nutrients, medicines, marrow, spleen.",
+  "It can drop in infections such as dengue.",
+  "Tell a doctor promptly.",
+  "Spleen size affects the count.",
+  "The doctor decides."
+ ],
+ "lowMeans": "Low may mean used up, broken down or made less; infections like dengue; easy bruising.",
+ "highMeans": "High can follow infection, low iron or inflammation; often short-term.",
+ "cannotTellYou": "The count alone does not give the cause."
+}

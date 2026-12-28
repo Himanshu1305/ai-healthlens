@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may mean fewer made, lost or destroyed faster, often with tiredness.",
+  "highMeans": "A high count can come from dehydration, altitude or extra production.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Altitude affects it.",
+    "Hydration matters.",
+    "The bone marrow makes them.",
+    "Nutrition matters.",
+    "Sex and age matter."
+  ]
+}

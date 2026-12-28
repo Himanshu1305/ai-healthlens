@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the panel. Discuss it.",
+  "highMeans": "A longer time is read with PT and medicines.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They check different arms; together map more.",
+    "Before procedures, for bleeding and to monitor some blood thinners.",
+    "Some medicines, clotting proteins, liver, reagent.",
+    "No, it varies by lab.",
+    "Discuss it with a doctor."
+  ]
+}

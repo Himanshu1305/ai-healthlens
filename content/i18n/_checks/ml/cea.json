@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is usual, and reassuring when following a known condition.",
+  "highMeans": "A raised level most often reflects a benign cause such as smoking or inflammation.",
+  "cannotTellYou": "It is not a screening test for cancer and a normal result does not rule it out.",
+  "faqAnswers": [
+    "Yes. Regular smokers often have a higher baseline.",
+    "Pancreatitis, liver disease, stomach ulcer, chest infections and inflammatory bowel disease.",
+    "Yes for monitoring, as results vary between labs.",
+    "No. Doctors watch the change across tests.",
+    "Sometimes called one, but never proof on its own."
+  ]
+}

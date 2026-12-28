@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is expected and no concern.",
+  "highMeans": "Many skin cells usually mean contamination; raised deeper cells can reflect bladder or kidney tubes.",
+  "cannotTellYou": "It does not settle any problem alone.",
+  "faqAnswers": [
+    "Usually not; skin cells got into the sample.",
+    "The deeper tubule lining cells matter most.",
+    "It is more common in women's samples.",
+    "Clean, discard the first stream and catch the middle.",
+    "A recent urinary procedure can raise the count."
+  ]
+}

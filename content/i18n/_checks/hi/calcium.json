@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause cramps and tingling. Very low can affect heart rhythm, so discuss it.",
+  "highMeans": "A high level can come from overactive parathyroid glands, too much vitamin D or some bone conditions. Discuss it.",
+  "cannotTellYou": "Total calcium is affected by albumin, so one value alone cannot show true status without that.",
+  "faqAnswers": [
+    "8.5 to 10.5 mg/dL is normal. In pregnancy about 8.1 to 9.5 mg/dL.",
+    "Nerves and muscles fire less readily, which can slow the gut and affect the heartbeat.",
+    "Dairy and greens, vitamin D, parathyroid hormone, kidneys, age and hormones.",
+    "Intake is often below the recommended amount, more among vegetarians avoiding dairy.",
+    "Often part of a routine panel; it can flag bone, kidney or parathyroid issues."
+  ]
+}

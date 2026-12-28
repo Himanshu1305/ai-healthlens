@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may point to lowered immunity, poor nutrition or some long-term illnesses.",
+  "highMeans": "A high count often means the body is fighting a virus, or a normal immune reaction.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They make antibodies and remember germs.",
+    "With viral infections or treatments that lower immunity.",
+    "Yes, age is a factor.",
+    "Nutrition is a factor.",
+    "Fewer antibodies, so viruses are harder to hold off."
+  ]
+}

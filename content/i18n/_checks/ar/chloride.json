@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can follow long vomiting, kidney conditions or a shift toward too little acid.",
+  "highMeans": "A high level is often linked to dehydration, kidney issues or a shift toward acid. Discuss it.",
+  "cannotTellYou": "It cannot show the cause alone; read with other electrolytes.",
+  "faqAnswers": [
+    "Salt intake affects it.",
+    "Kidneys control it.",
+    "Acid balance affects it.",
+    "Vomiting affects it.",
+    "Sweating affects it."
+  ]
+}

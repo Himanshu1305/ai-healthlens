@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Total cholesterol minus HDL.",
+  "Diet quality affects it.",
+  "Inactivity affects it.",
+  "It affects it.",
+  "It matters."
+ ],
+ "lowMeans": "Lower points to fewer harmful particles.",
+ "highMeans": "Higher means more particles that can build up in artery walls.",
+ "cannotTellYou": "It alone does not give overall heart risk."
+}

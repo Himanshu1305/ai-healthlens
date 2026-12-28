@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can reflect reduced early antibody output.",
+  "highMeans": "A higher value most often has a benign cause, above all recent infection.",
+  "cannotTellYou": "A raised value cannot identify the cause without more tests; one reading cannot tell benign from significant.",
+  "faqAnswers": [
+    "A recent viral infection is the commonest reason.",
+    "It usually settles.",
+    "Some such as primary biliary cholangitis raise it.",
+    "Liver disease and chronic inflammation can.",
+    "Doctors watch the change across tests."
+  ]
+}

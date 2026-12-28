@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean the liver makes fewer proteins or not enough protein in food.",
+  "highMeans": "A high level can reflect more globulin or too little body fluid. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Albumin made by the liver and globulins, which include antibodies.",
+    "Yes, hydration and posture at the blood draw can sway it.",
+    "A doctor looks at albumin and globulin separately.",
+    "Yes, more antibody activity can raise the total.",
+    "Yes, the body needs enough dietary protein."
+  ]
+}

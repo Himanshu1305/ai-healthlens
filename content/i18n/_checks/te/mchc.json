@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can be linked to low iron or thalassemia trait; cells are less densely filled.",
+  "highMeans": "A higher value can be seen in some inherited red cell conditions or strong dehydration. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "How densely haemoglobin fills the red cells.",
+    "MCH is the amount per cell; MCHC is the concentration.",
+    "A low value often goes with iron shortage.",
+    "Iron, red cell membrane conditions, hydration, thalassemia trait and ongoing blood loss.",
+    "It usually comes with a full blood count."
+  ]
+}

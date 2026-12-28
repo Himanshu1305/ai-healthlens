@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can mean little iron, poor absorption or extra loss; other tests confirm.",
+  "highMeans": "High can reflect extra intake, less use or storage issues.",
+  "cannotTellYou": "Read together with TIBC, saturation and ferritin.",
+  "faqAnswers": [
+    "Meals and time of day affect it.",
+    "Diet, vitamin C, time, recent illness, menstrual loss.",
+    "Yes, especially women of childbearing age and children.",
+    "Ferritin shows stores; this shows circulating iron.",
+    "It is central to carrying oxygen in red cells."
+  ]
+}

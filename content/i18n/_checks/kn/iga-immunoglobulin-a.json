@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low IgA is fairly common and may be of no consequence; read with infection history and other classes.",
+ "highMeans": "A higher value most often has a benign cause; the doctor considers whether it is from a single clone.",
+ "cannotTellYou": "One value cannot identify the cause; a normal or low value does not alone confirm a problem.",
+ "faqAnswers": [
+  "It is the main antibody at gut, nose and lung linings, helping stop germs.",
+  "Often harmless; sometimes linked to more infections.",
+  "Yes, long-standing liver disease is a known reason for a raised value.",
+  "Ongoing inflammation can raise it.",
+  "No, results vary between lab methods."
+ ]
+}

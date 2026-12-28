@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count in range is expected; a few red cells now and then need not mean anything is wrong.",
+  "highMeans": "A raised count can mean bleeding or inflammation in the urinary tract, or menstrual blood in the sample.",
+  "cannotTellYou": "The count alone does not show the source or cause.",
+  "faqAnswers": [
+    "Menstrual blood is the most common cause.",
+    "The shape can help show where they came from.",
+    "Blood-thinning medicines can affect it; tell a doctor, do not stop them yourself.",
+    "Long-distance running can affect it.",
+    "Delay before processing can change it."
+  ]
+}

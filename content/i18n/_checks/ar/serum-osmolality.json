@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low means diluted blood; much water or hormone conditions lowering sodium.",
+  "highMeans": "High means concentrated: dehydration, high sugar or urea; thirst and confusion.",
+  "cannotTellYou": "It does not give the cause alone.",
+  "faqAnswers": [
+    "Fluids, sugar, urea, sodium, alcohol.",
+    "Dehydration is common but not the only cause.",
+    "To help understand why sodium is low.",
+    "Yes, too much water dilutes blood.",
+    "Follow lab instructions and mention drinks."
+  ]
+}

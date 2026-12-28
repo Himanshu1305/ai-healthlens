@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Your treating team sets it; do not change doses yourself.",
+  "Vitamin K and diet affect it.",
+  "Liver function affects it.",
+  "INR is calculated from PT.",
+  "It corrects for reagent differences."
+ ],
+ "lowMeans": "Read with the rest of the panel.",
+ "highMeans": "Read with blood thinners and clinical picture.",
+ "cannotTellYou": "The printed range is for people not on blood thinners; targets are set by the treating team."
+}

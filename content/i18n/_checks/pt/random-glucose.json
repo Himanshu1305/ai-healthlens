@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means sugar was below range at that moment; some feel shaky or lightheaded.",
+  "highMeans": "A high value means sugar was raised then; because timing and food matter, a doctor may repeat it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it can be taken at any time.",
+    "Because timing and food affect it.",
+    "Stress is a factor.",
+    "Yes, physical activity matters.",
+    "No, a doctor reads it with symptoms and other tests."
+  ]
+}

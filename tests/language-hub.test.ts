@@ -80,10 +80,9 @@ describe("Language Hub Task 1 — positive", () => {
 
 describe("Language Hub Task 1 — negative (critical)", () => {
   it("a language NOT published for a slug does not appear as live", () => {
-    // Pick a real parameter that has NO native language version.
-    const noLang = publishedParameterPages().find((p) => languageCountFor(p.slug) === 1);
-    expect(noLang, "expected at least one English-only parameter").toBeTruthy();
-    expect(liveLanguagesFor(noLang!.slug).map((l) => l.code)).toEqual(["en"]);
+    // Dec 2026: every published test now has native versions, so use a slug
+    // that has none.
+    expect(liveLanguagesFor("no-such-parameter").map((l) => l.code)).toEqual(["en"]);
   });
 
   it("no flag emoji anywhere in the hub route or helper", () => {

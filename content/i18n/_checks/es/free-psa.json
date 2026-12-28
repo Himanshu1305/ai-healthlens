@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "When total PSA is borderline.",
+    "An enlarged prostate tends to raise the free fraction.",
+    "Methods differ.",
+    "Time before testing can matter."
+  ],
+  "lowMeans": "A low free fraction lowers the ratio and may prompt a closer look; alone it decides nothing.",
+  "highMeans": "A higher free fraction is generally more reassuring.",
+  "cannotTellYou": "Alone it says very little and is never a cancer test."
+}

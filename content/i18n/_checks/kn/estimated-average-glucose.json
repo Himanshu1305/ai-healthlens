@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No; a meter shows one moment, eAG a months-long average.",
+  "Low blood and red cell lifespan can affect it; tell your doctor.",
+  "Unusual haemoglobin types, the HbA1c method and lab calibration can affect it.",
+  "In line with RSSDI, it is often shown next to HbA1c to make the average easy to picture.",
+  "No, it is calculated from HbA1c."
+ ],
+ "lowMeans": "Lower average sugar over recent months; a doctor can explain.",
+ "highMeans": "Higher average sugar over recent months; a doctor reads it with HbA1c.",
+ "cannotTellYou": "It is only an average, not daily ups and downs, and red cell factors can mislead it."
+}

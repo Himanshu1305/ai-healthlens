@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value usually reflects lower average blood sugar. Very low values can also occur when red cells live a shorter time. A doctor can explain it.",
+  "highMeans": "A higher value can mean average blood sugar has been raised over recent months. Lower is generally the goal. Worth discussing with a doctor.",
+  "cannotTellYou": "It shows average sugar; on its own it cannot confirm or rule out diabetes, which needs repeat testing and a doctor's review.",
+  "faqAnswers": [
+    "A regular sugar test shows one moment; HbA1c shows an average over months.",
+    "The printed range is usually for people without diabetes; the doctor sets an individual target for those with it.",
+    "Unusual haemoglobin types, low iron, anaemia, some medicines and the lab method can affect it.",
+    "Because it is an average, changes usually take at least about three months to show.",
+    "The ADA cites walking after meals as a practical habit for blood sugar."
+  ]
+}

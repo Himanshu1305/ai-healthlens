@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Within range means little inflammation.",
+  "highMeans": "Higher can be inflammation or infection; a culture may be done.",
+  "cannotTellYou": "The count does not show which germ.",
+  "faqAnswers": [
+    "Discard the first part and collect the middle.",
+    "Some kidney conditions.",
+    "Catheter rubbing can raise it.",
+    "It raises the count.",
+    "Delay changes the report."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Doctors usually read T3 with TSH and T4.",
+    "Pregnancy can affect it through blood proteins; tell the doctor.",
+    "Nutrition is a factor affecting the level.",
+    "A sudden illness can change T3; tell the doctor.",
+    "The doctor chooses; total counts everything, free only the unbound part."
+  ],
+  "lowMeans": "Less thyroid hormone may be available; can go with tiredness or sluggishness. A doctor reads it with other results.",
+  "highMeans": "The thyroid may be making more hormone than usual; some feel restless, warm or notice a fast heartbeat. Discuss with a doctor.",
+  "cannotTellYou": "Total T3 moves with blood proteins, so it cannot describe the thyroid on its own."
+}

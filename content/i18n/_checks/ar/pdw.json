@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low means very even sizes; usually fine.",
+  "highMeans": "High means more variation; can go with some inflammatory or blood conditions.",
+  "cannotTellYou": "Not enough alone; read with MPV and count.",
+  "faqAnswers": [
+    "Together they show whether production is even.",
+    "Production speed, inflammation, marrow, infections, nutrition.",
+    "Infections are a factor.",
+    "No, it is size variation.",
+    "Ask whether other platelet numbers are normal."
+  ]
+}

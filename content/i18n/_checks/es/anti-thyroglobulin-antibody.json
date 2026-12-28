@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Its presence can affect a thyroglobulin result.",
+    "Family history can matter.",
+    "Yes, iodine intake can affect it.",
+    "Sex and age can affect it.",
+    "Immune conditions can matter."
+  ],
+  "lowMeans": "A low or negative level is common and reassuring.",
+  "highMeans": "A higher level can mean immune activity on thyroid proteins; read with other thyroid results.",
+  "cannotTellYou": "It does not show how the thyroid works by itself."
+}

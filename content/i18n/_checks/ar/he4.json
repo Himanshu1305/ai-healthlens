@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring with CA-125, but a scan and exam still guide.",
+  "highMeans": "A raised value often reflects reduced kidney clearance or age, weighed by a specialist with a scan.",
+  "cannotTellYou": "It is not a stand-alone cancer test and normal does not rule cancer out.",
+  "faqAnswers": [
+    "The kidneys clear it, so weak kidneys raise it.",
+    "It rises with age, especially after menopause.",
+    "Together they give a better picture.",
+    "A specialist watches the trend.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Do not decide yourself; ask a doctor before changing greens intake.",
+    "Antibiotics affecting gut bacteria can influence it.",
+    "Newborns can be short of it, with a bleeding risk, which doctors guard against.",
+    "Yes, it also helps lay down healthy bone.",
+    "Not necessarily; see a doctor or dentist if it keeps happening.",
+    "Yes, it is a fat-stored vitamin."
+  ],
+  "lowMeans": "A low level slows clotting so you bruise easily; in newborns it raises bleeding risk.",
+  "highMeans": "High levels are uncommon and follow heavy intake; if on blood thinners, discuss with a doctor.",
+  "cannotTellYou": "Bleeding has many causes; this level alone cannot settle which."
+}

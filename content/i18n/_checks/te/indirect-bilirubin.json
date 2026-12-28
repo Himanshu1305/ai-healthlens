@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is normal.",
+  "highMeans": "A raised level can mean more red cells breaking down or slower liver uptake. Show a doctor.",
+  "cannotTellYou": "It alone cannot say which reason; blood count, liver tests and history are looked at.",
+  "faqAnswers": [
+    "Long fasting is one factor.",
+    "Inherited traits such as Gilbert syndrome can affect it.",
+    "Some medicines can.",
+    "To look for faster red cell breakdown or slower liver uptake.",
+    "Ask whether anything more should be checked."
+  ]
+}

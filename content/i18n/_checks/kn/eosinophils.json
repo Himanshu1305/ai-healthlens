@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low share is usually nothing to worry about.",
+ "highMeans": "A high share can be seen with allergies, asthma or a parasite infection. Discuss with a doctor.",
+ "cannotTellYou": "The number alone cannot tell allergy, parasite or another cause apart. A doctor reads it with symptoms and tests.",
+ "faqAnswers": [
+  "Soil-spread parasites are still common in places and are a known cause of a raised count.",
+  "Some medicines can raise it. Tell your doctor what you take.",
+  "Yes, skin conditions are among the factors.",
+  "Usually not. Ask a doctor if unsure.",
+  "It usually comes within the white cell breakdown of a CBC."
+ ]
+}

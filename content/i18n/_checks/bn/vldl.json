@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value generally reflects lower blood fats and is usually reassuring.",
+  "highMeans": "A higher value means more fat-carrying particles and can go with metabolic issues and raised heart risk.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is commonly estimated as triglycerides divided by 5.",
+    "Carbohydrate and sugar intake affect it.",
+    "Body weight, insulin resistance and diabetes affect it.",
+    "After unloading fat it becomes LDL, and remnants can settle in artery walls.",
+    "Family history and alcohol can affect it."
+  ]
+}

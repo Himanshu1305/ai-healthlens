@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Mainly in the hardest total range.",
+    "Enlargement tends to push it higher.",
+    "Inflammation or infection can.",
+    "Sample handling matters."
+  ],
+  "lowMeans": "A lower percentage raises the chance a doctor suggests looking further.",
+  "highMeans": "A higher percentage is generally the more reassuring direction.",
+  "cannotTellYou": "The ratio is not a cancer test; a reassuring value does not rule cancer out."
+}

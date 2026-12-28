@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count can leave you more open to bacterial infections, often linked to chemotherapy or certain medicines.",
+  "highMeans": "A high count often means the body is fighting a bacterial infection; stress or steroids can raise it.",
+  "cannotTellYou": "It is watched during chemotherapy; one reading without the team's context is hard to interpret.",
+  "faqAnswers": [
+    "The real number shows how many cells are actually there.",
+    "Yes, viral illness is a factor.",
+    "Yes, steroid medicines can raise it.",
+    "Yes, marrow suppression can affect it.",
+    "It can let everyday germs gain a foothold; talk to a doctor."
+  ]
+}

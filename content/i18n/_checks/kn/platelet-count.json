@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower count may mean platelets used, broken down or made less, e.g. dengue; easy bruising. Talk to a doctor promptly.",
+ "highMeans": "A higher count can follow infection, low iron or inflammation and is often short-term. Discuss with a doctor.",
+ "cannotTellYou": "The count alone does not give the cause; a doctor reads it with symptoms and other tests.",
+ "faqAnswers": [
+  "Dengue is a frequent reason for a short-term drop in India.",
+  "Yes, nutrient shortages can change it.",
+  "Some medicines can; tell your doctor what you take.",
+  "Spleen size affects it.",
+  "Easy bruising or cuts that are slow to stop bleeding."
+ ]
+}

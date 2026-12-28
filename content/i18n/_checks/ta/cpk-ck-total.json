@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is usually not important; very low values can go with less muscle mass.",
+ "highMeans": "A higher level can reflect injury to muscle, heart or rarely brain; the pattern and symptoms point to the source. Discuss it.",
+ "cannotTellYou": "Total CK alone does not say which tissue or why; subtypes, history and other tests may be needed.",
+ "faqAnswers": [
+  "Hard exercise is a very common cause of a brief rise; mention it.",
+  "Injections into muscle can raise it for a few days.",
+  "An underactive thyroid can keep it higher.",
+  "Some long-term medicines can raise it; do not stop them yourself, tell the doctor.",
+  "Yes; sex and muscle mass shift the range."
+ ]
+}

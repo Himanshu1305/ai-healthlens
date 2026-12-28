@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not something to worry about.",
+  "highMeans": "A raised level can mean poor clearing by the liver or faster red cell breakdown; it can turn skin and eyes yellow. Discuss with a doctor.",
+  "cannotTellYou": "It can rise for several ordinary reasons; a single value cannot tell the cause without other liver markers.",
+  "faqAnswers": [
+    "Yes, fasting before the test can affect it.",
+    "Hydration can affect it.",
+    "Built-up yellow pigment spreads into skin and eyes.",
+    "It leaves in bile, so bile flow affects the level.",
+    "No, read with other liver markers."
+  ]
+}

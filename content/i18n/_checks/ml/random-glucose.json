@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Recent food or drink can raise it; say what and when.",
+    "The ADA lists 200 or higher with symptoms as a level for a doctor to look at soon.",
+    "It gives a rough idea; decisions need a lab test and a doctor.",
+    "This is a moment; HbA1c reflects a few months.",
+    "Physical activity can change it; mention it.",
+    "It gives a quick read when fasting is not practical."
+  ],
+  "lowMeans": "Sugar was below the usual range at that moment; some feel shaky or lightheaded. A doctor can explain.",
+  "highMeans": "Sugar was raised at that moment; because timing and food matter, the doctor may repeat it. Show it to a doctor.",
+  "cannotTellYou": "Without knowing the time since food the number has limited meaning and confirms nothing alone."
+}

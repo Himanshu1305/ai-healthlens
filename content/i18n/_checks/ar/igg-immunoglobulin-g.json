@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can reflect reduced antibody production, read with infection history and other classes.",
+  "highMeans": "A higher value most often reflects long infection, autoimmune disease or liver disease, weighed first.",
+  "cannotTellYou": "It cannot identify the cause alone and needs further tests such as protein electrophoresis.",
+  "faqAnswers": [
+    "The body keeps making antibodies over months or years.",
+    "Such as rheumatoid arthritis or lupus.",
+    "Chronic hepatitis or cirrhosis.",
+    "A normal level does not rule it out on its own.",
+    "Results vary between labs."
+  ]
+}

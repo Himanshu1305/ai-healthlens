@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Stores usually take 3-6 months to rebuild.",
+    "It is often the first marker to change.",
+    "Low stores are especially common in women of reproductive age.",
+    "Female relatives may ask about testing, especially if tired.",
+    "Diet iron, ongoing blood loss, inflammation, liver health and family history."
+  ],
+  "lowMeans": "A low level strongly points to iron stores running down; tiredness, less stamina or paleness may be noticed.",
+  "highMeans": "A high level can mean high stored iron; it also rises with inflammation, infection or liver strain.",
+  "cannotTellYou": "Ferritin also rises with infection or inflammation, so alone it cannot confirm the cause."
+}

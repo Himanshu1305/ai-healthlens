@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Yes. Blood acid level and albumin change the free share.",
+    "No. It is mainly useful when proteins are off or in intensive care.",
+    "Magnesium levels affect calcium.",
+    "It is a main hormone controlling it.",
+    "Only the unit differs; read each report with its own unit and range.",
+    "No. Find the cause first with a doctor."
+  ],
+  "lowMeans": "A low level can cause spasms and tingling; if very low it can affect heart rhythm; discuss with a doctor.",
+  "highMeans": "A high level can come from overactive parathyroid glands, some vitamin D states or bone conditions; discuss with a doctor.",
+  "cannotTellYou": "It does not say why calcium changed; PTH, magnesium and vitamin D may need checking."
+}

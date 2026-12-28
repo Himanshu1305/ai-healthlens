@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the threshold is generally within the expected range for this early check.",
+  "highMeans": "Above the threshold usually leads to a further test. Talk to your doctor.",
+  "cannotTellYou": "It is only a screen and cannot settle the question alone.",
+  "faqAnswers": [
+    "Pregnancy hormones can lower the response to insulin.",
+    "No fasting is needed but food can affect it.",
+    "Time of day can matter.",
+    "Sudden illness can affect it.",
+    "FOGSI and DIPSI describe it as an early screen without fasting."
+  ]
+}

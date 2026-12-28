@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, during recovery.",
+  "Some medicines affect it.",
+  "Inflammatory conditions raise it.",
+  "Marrow activity matters.",
+  "Read within the full differential."
+ ],
+ "lowMeans": "Low is less common; linked to lower marrow output.",
+ "highMeans": "High can be seen with long-lasting infection, inflammation or recovery.",
+ "cannotTellYou": "The share alone does not give the cause."
+}

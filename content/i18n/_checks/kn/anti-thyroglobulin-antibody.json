@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "High antibodies can stick to thyroglobulin in the sample and skew that reading.",
+  "Family history is relevant; tell your doctor.",
+  "Iodine intake is one factor.",
+  "Sex and age can both affect it.",
+  "No; it signals immune activity only, and other tests show function."
+ ],
+ "lowMeans": "A low or negative level is common and reassuring, suggesting little immune activity.",
+ "highMeans": "The immune system may be acting on thyroid proteins; a doctor reads it with other thyroid results.",
+ "cannotTellYou": "It does not show how the thyroid is working now; a doctor looks at symptoms, history and other tests."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Benign breast, liver and kidney conditions raise it.",
+  "Same protein, different antibody.",
+  "Pregnancy and breastfeeding affect it.",
+  "Use the same lab for monitoring.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Reassuring when following; read with exam and scan.",
+ "highMeans": "Often a benign breast or liver condition.",
+ "cannotTellYou": "Not a screening test; normal does not rule cancer out."
+}

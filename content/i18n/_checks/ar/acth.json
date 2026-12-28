@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result with high cortisol can point to the adrenals acting on their own or outside steroids. Discuss it.",
+  "highMeans": "A high result can link to adrenals making too little cortisol or a source outside the pituitary. A doctor interprets it.",
+  "cannotTellYou": "It is not read alone; its value matters most next to cortisol.",
+  "faqAnswers": [
+    "It peaks in the early morning.",
+    "Recent physical or emotional stress affects it.",
+    "Outside steroids lower it.",
+    "It breaks down fast and needs cold transport.",
+    "Your sleep and wake pattern affects it."
+  ]
+}

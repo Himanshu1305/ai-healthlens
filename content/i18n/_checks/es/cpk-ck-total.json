@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Hard exercise is a common cause of a brief rise.",
+    "Injections into muscle can raise it for a few days.",
+    "Underactive thyroid can keep it higher.",
+    "Some long-term drugs can raise it.",
+    "Sex and muscle mass shift the normal range."
+  ],
+  "lowMeans": "A low value is usually unimportant; very low can go with less muscle mass.",
+  "highMeans": "A high value can reflect injury to muscle, heart or rarely brain.",
+  "cannotTellYou": "It does not say which tissue without symptoms or more tests."
+}

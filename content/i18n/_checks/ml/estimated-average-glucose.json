@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "The meter shows a moment; eAG is an average over months.",
+    "Yes. Anaemia and red cell lifespan affect HbA1c and so eAG.",
+    "Unusual haemoglobin types can distort it; tell the doctor.",
+    "No, the HbA1c result is enough.",
+    "The HbA1c method and lab calibration can change it.",
+    "It is easier to picture; Indian care often shows it in line with RSSDI guidance."
+  ],
+  "lowMeans": "Reflects a lower average sugar over recent months; a doctor can explain.",
+  "highMeans": "Reflects a higher average sugar over recent months; the doctor reads it with HbA1c.",
+  "cannotTellYou": "An average hides daily ups and downs and can be off with some blood differences."
+}

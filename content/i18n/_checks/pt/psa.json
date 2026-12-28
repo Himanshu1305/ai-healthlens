@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal PSA is reassuring but not a guarantee; it is read with symptoms and history.",
+  "highMeans": "A raised PSA most often has a benign cause such as enlarged prostate or inflammation.",
+  "cannotTellYou": "PSA is not a cancer test. A high value does not mean cancer and a normal one does not rule it out. Some prostate medicines roughly halve it.",
+  "faqAnswers": [
+    "It tends to rise with age.",
+    "A recent ejaculation within about 2 days can raise it.",
+    "Recent vigorous cycling can raise it.",
+    "Urine or prostate infection can raise it.",
+    "Doctors look at how it changes over time."
+  ]
+}

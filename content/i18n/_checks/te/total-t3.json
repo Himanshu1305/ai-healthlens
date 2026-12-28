@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean less thyroid hormone, with tiredness or sluggishness. A doctor reads it with others.",
+  "highMeans": "A high level can mean more hormone is made, with restlessness, warmth or fast heartbeat. Tell a doctor.",
+  "cannotTellYou": "The value alone is not the whole story; TSH and symptoms matter.",
+  "faqAnswers": [
+    "Free counts the unbound part; total counts all.",
+    "It can, as can changes in blood proteins.",
+    "Some medicines, sudden illness and nutrition.",
+    "To see how much hormone the thyroid makes.",
+    "Ask which other test is needed."
+  ]
+}

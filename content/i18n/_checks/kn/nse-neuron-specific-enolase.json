@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is usual and reassuring when following a condition; read with symptoms.",
+ "highMeans": "A raised value most often has a benign cause, above all a haemolysed sample or a recent neurological event.",
+ "cannotTellYou": "It cannot confirm or rule out cancer alone; broken red cells falsely raise it.",
+ "faqAnswers": [
+  "Called one, but it does not mean cancer; mainly for monitoring.",
+  "Yes, broken cells release NSE; a repeat may be asked.",
+  "No; sample issues, brain injury, stroke or seizures can raise it.",
+  "No, not recommended for screening.",
+  "Methods vary, so the same lab is used."
+ ]
+}

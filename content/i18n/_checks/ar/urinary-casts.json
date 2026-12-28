@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A few plain casts are normal and no cell-carrying casts is expected.",
+  "highMeans": "Casts carrying cells can reflect something affecting kidney tubes or filters. Discuss it.",
+  "cannotTellYou": "They do not show the cause alone and usually call for a closer look.",
+  "faqAnswers": [
+    "Hard exercise can bring a few plain casts.",
+    "Concentrated or acidic urine is a factor.",
+    "Long storage affects it.",
+    "Correct spinning of the sample matters.",
+    "Hydration is a factor."
+  ]
+}

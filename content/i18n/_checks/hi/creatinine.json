@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level often reflects less muscle rather than a kidney problem.",
+  "highMeans": "A high level can mean the kidneys filter less well or more muscle breaks down. Discuss it with a doctor.",
+  "cannotTellYou": "One value cannot separate a short-term dip from long-term kidney health. Repeat testing over time is needed.",
+  "faqAnswers": [
+    "Males 0.7 to 1.3 mg/dL, females 0.6 to 1.1 mg/dL.",
+    "Hard exercise in the last 24 hours, dehydration and a very high protein meal can raise it briefly.",
+    "Yes, if such a reason applies the doctor may suggest retesting.",
+    "It rises quickly and usually returns to baseline within days of recovery.",
+    "Muscle mass, age, sex and meat in the diet affect it."
+  ]
+}

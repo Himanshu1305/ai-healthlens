@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause weakness, cramps, tiredness and affect heart rhythm. Discuss it.",
+  "highMeans": "A high level can affect heart rhythm; often linked to kidney conditions, some medicines or tissue breakdown.",
+  "cannotTellYou": "Sample handling can affect it, so a repeat test may be needed to confirm a high or low.",
+  "faqAnswers": [
+    "Heartbeat, muscle movement and nerve signals.",
+    "Food, kidneys, water or BP pills, vomiting or diarrhoea, insulin and acid balance.",
+    "Yes, so a repeat test is sometimes done.",
+    "When checking heart rhythm or kidney function.",
+    "Bananas, potatoes, beans, dals and leafy greens."
+  ]
+}

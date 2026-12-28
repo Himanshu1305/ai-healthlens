@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Physical activity raises it.",
+    "Yes, smoking lowers it.",
+    "No. The usual range for women is somewhat higher.",
+    "Studies in Indian groups often find lower ApoA1, fitting the low HDL pattern in South Asians.",
+    "HDL measures the cholesterol in those particles; this measures their protein.",
+    "Weight and insulin resistance can affect it."
+  ],
+  "lowMeans": "May mean fewer or weaker protective particles, which can go with higher heart risk. Discuss with a doctor.",
+  "highMeans": "Usually more protective HDL particles; a more favourable heart picture.",
+  "cannotTellYou": "A good ApoA1 cannot confirm there is no heart risk; LDL, blood pressure and sugar matter too."
+}

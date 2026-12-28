@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It catches changes before a standard test.",
+    "Recent hard exercise can.",
+    "Fever or urine infection can.",
+    "Blood pressure swings can.",
+    "Menstrual blood can."
+  ],
+  "lowMeans": "A normal result suggests no leakage at these low levels.",
+  "highMeans": "An above-range result can be an early sign of filter change, often with long-standing high sugar or pressure.",
+  "cannotTellYou": "One sample is not enough."
+}

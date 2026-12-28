@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, time of day can change it, as can recent illness and menstrual loss.",
+  "Green leafy vegetables, dals, jaggery, dates; iron from meat and fish is absorbed more easily.",
+  "Fewer healthy red cells are made, so blood carries less oxygen.",
+  "Iron deficiency is very common in India, especially in women of childbearing age and children.",
+  "Yes, vitamin C intake is one factor that affects it."
+ ],
+ "lowMeans": "Diet, absorption or extra loss may be involved; other iron tests help confirm stores.",
+ "highMeans": "Can reflect extra intake, less use, or storage and release issues. Discuss with a doctor.",
+ "cannotTellYou": "It is read with TIBC, transferrin saturation and ferritin, not alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low TIBC with reduced carrier: long illness, poor nutrition, much stored iron.",
+  "highMeans": "High TIBC often means much spare room; raised when iron is low.",
+  "cannotTellYou": "Read with serum iron, saturation and ferritin.",
+  "faqAnswers": [
+    "Iron stores, nutrition, liver, inflammation, pregnancy.",
+    "No, it is carrying capacity.",
+    "Yes, pregnancy can affect it.",
+    "Ask how the whole picture reads.",
+    "Each shows a different side of iron."
+  ]
+}

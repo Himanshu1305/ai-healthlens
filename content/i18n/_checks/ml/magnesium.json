@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Acid-lowering drugs and water pills can affect it; tell the doctor.",
+    "Alcohol is one factor.",
+    "Poor gut absorption can lower it; tell a doctor.",
+    "Not without asking a doctor, especially with kidney trouble.",
+    "The kidneys clear extra magnesium.",
+    "A steady level supports a regular heartbeat; tell a doctor if it feels uneven."
+  ],
+  "lowMeans": "A low level can cause cramps, tiredness and uneven heartbeat, and pull down calcium and potassium.",
+  "highMeans": "High levels are uncommon, after too many supplements or reduced kidney function; may bring low blood pressure and weakness; discuss with a doctor.",
+  "cannotTellYou": "The blood level may not fully reflect body stores; a doctor looks at symptoms and other minerals."
+}

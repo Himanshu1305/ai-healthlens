@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal value is reassuring and read with history.",
+  "highMeans": "A raised value often reflects kidney function or certain medicines; a mild rise is repeated first.",
+  "cannotTellYou": "It is not a routine cancer screen; kidney disease, some acid-reducing medicines and smoking raise it.",
+  "faqAnswers": [
+    "Smoking can raise it.",
+    "High blood calcium can raise it.",
+    "Some long-term anti-reflux medicines can.",
+    "A mild rise is often repeated.",
+    "The lab assay matters."
+  ]
+}

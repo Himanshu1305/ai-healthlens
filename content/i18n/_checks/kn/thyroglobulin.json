@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A very low value after treatment is reassuring, but antibodies can mask a true value.",
+ "highMeans": "A detectable or rising value after treatment may reflect leftover tissue or return of disease, weighed with antibodies and scan.",
+ "cannotTellYou": "It is not a screening test; healthy tissue and inflammation raise it and antibodies can make it unreliable.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof on its own.",
+  "They interfere with the measurement.",
+  "Thyroid inflammation can raise it.",
+  "Remaining tissue affects the result.",
+  "The same lab assay keeps comparisons fair."
+ ]
+}

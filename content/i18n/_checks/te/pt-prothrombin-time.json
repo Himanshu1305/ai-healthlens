@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel.",
+  "highMeans": "A longer time is read with INR and medicines.",
+  "cannotTellYou": "It does not give a cause alone.",
+  "faqAnswers": [
+    "Yes, anticoagulants affect it; do not change doses yourself.",
+    "Vitamin K level can change it.",
+    "Liver function affects it.",
+    "Reagents differ, which is why INR is used.",
+    "Used before some procedures to check clotting."
+  ]
+}

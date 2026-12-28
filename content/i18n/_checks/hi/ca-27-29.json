@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or in-range value is reassuring when following a known condition, with exam and scan.",
+ "highMeans": "A raised value often has a benign breast or liver cause.",
+ "cannotTellYou": "Not a screening test; normal does not rule cancer out.",
+ "faqAnswers": [
+  "Both detect the same protein with different antibodies.",
+  "Reduced kidney function can raise it.",
+  "Fibroadenoma or a breast cyst.",
+  "It can rise in the first months of pregnancy.",
+  "No; the change across tests is watched, in the same lab."
+ ]
+}

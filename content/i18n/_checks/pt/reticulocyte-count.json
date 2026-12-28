@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may mean fewer red cells are made, linked to nutrient shortages or lowered marrow activity.",
+  "highMeans": "A high count means the marrow is busy, e.g. after blood loss or treatment of a nutrient-related anaemia.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "To see if red cell production is keeping up.",
+    "Yes, recent blood loss is a factor.",
+    "Yes, iron and vitamin levels matter.",
+    "Yes, medicines and response to treatment can.",
+    "They have just left the marrow."
+  ]
+}

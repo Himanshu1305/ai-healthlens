@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio points to a healthier balance, more reassuring.",
+  "highMeans": "A higher ratio means harmful particles outnumber protective ones more, linked to greater heart risk.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Which way the balance of the two particle types leans.",
+    "Yes; thresholds also vary by guideline.",
+    "As a combined heart risk marker.",
+    "Diet, activity, insulin resistance, family history and smoking.",
+    "Discuss it with a doctor."
+  ]
+}

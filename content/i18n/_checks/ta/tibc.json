@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low TIBC can appear when the carrier protein is reduced, seen in long illness, poor nutrition or excess iron.",
+ "highMeans": "A high TIBC often means lots of spare room, raised when iron is low.",
+ "cannotTellYou": "It is read with serum iron, transferrin saturation and ferritin, not alone.",
+ "faqAnswers": [
+  "No, it is carrying capacity.",
+  "Yes; pregnancy, iron stores, protein, liver and inflammation.",
+  "TIBC is total room; UIBC is the unused room.",
+  "Yes, check your report.",
+  "To show the type and cause of an iron imbalance."
+ ]
+}

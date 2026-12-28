@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Saturated and trans fat affect it.",
+  "Family history matters.",
+  "Physical activity affects it.",
+  "Thyroid function affects it.",
+  "Age and sex affect it."
+ ],
+ "lowMeans": "Lower often reflects healthy balance.",
+ "highMeans": "Higher can point to raised heart risk.",
+ "cannotTellYou": "The total alone does not give heart risk; read with HDL, LDL and other factors."
+}

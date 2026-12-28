@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Muscle involvement can change the enzymes.",
+    "Yes, alcohol can change the ratio; be honest about how much you drink.",
+    "Vitamin B6 levels can affect it.",
+    "Yes, liver scarring can change the ratio.",
+    "No, alongside individual enzyme levels."
+  ],
+  "lowMeans": "A lower ratio can reflect a pattern often seen in liver conditions not linked to alcohol.",
+  "highMeans": "A higher ratio can go with alcohol-related strain or other injury patterns.",
+  "cannotTellYou": "The ratio does not give the exact cause."
+}

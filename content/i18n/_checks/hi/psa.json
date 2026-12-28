@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or in-range value is reassuring but no guarantee.",
+ "highMeans": "A raised PSA most often has a benign cause such as enlargement or inflammation; the doctor weighs these first.",
+ "cannotTellYou": "PSA is not a cancer test; high does not confirm and normal does not rule out.",
+ "faqAnswers": [
+  "Yes, it rises gradually with age; prostate size also matters.",
+  "Ejaculation within about two days or cycling can raise it; tell the doctor.",
+  "Infection, inflammation, a recent exam or catheter can raise it.",
+  "Some prostate enlargement medicines roughly halve it; tell the doctor.",
+  "It is sometimes called a marker but is read with history, imaging and other tests."
+ ]
+}

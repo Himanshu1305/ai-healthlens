@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Heparin and other medicines affect it.",
+  "Clotting protein levels affect it.",
+  "Liver function affects it.",
+  "Lab reagent matters.",
+  "Together they give a fuller picture of clotting."
+ ],
+ "lowMeans": "Read with the panel.",
+ "highMeans": "Read with PT and medicines.",
+ "cannotTellYou": "It does not give the cause alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can mean the kidneys filter less well. Discuss with a doctor.",
+  "highMeans": "A higher value usually reflects well-working kidneys.",
+  "cannotTellYou": "It is an estimate and cannot confirm kidney health without repeat testing and the fuller picture.",
+  "faqAnswers": [
+    "Strenuous exercise, dehydration or a high-protein meal can lower it temporarily.",
+    "NSAIDs and some antibiotics can affect kidney markers.",
+    "Muscle mass affects it.",
+    "Following it over visits is the main way to track kidneys.",
+    "The formula uses them; some older equations also adjust for ancestry."
+  ]
+}

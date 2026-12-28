@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in range is usual and reassuring when following a known condition.",
+  "highMeans": "A raised value most often has a benign cause such as smoking or inflammation.",
+  "cannotTellYou": "It is not a screening test and a normal result does not rule cancer out.",
+  "faqAnswers": [
+    "Yes, smokers often have a higher baseline.",
+    "Bowel inflammation, pancreatitis, liver disease, chest infection or stomach ulcer.",
+    "Results vary between labs.",
+    "No, the trend over tests matters.",
+    "It is called a tumour marker but is never proof alone."
+  ]
+}

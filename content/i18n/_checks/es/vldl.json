@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low VLDL reflects lower triglycerides. It is usually reassuring.",
+  "highMeans": "A high VLDL reflects more fat-carrying particles. It can go with metabolic issues and heart risk. Discuss it.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Often from triglycerides.",
+    "How the body uses food and energy.",
+    "Yes, closely.",
+    "No. With the rest of the lipid profile.",
+    "Ask how to lower triglycerides if high."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal level makes major heart muscle injury unlikely at the time of testing. Repeat tests and symptoms still matter.",
+  "highMeans": "A higher level, especially above 6% of total CK, can mean the heart is part of the muscle injury. Discuss it with a doctor.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. CK-MB rises and then falls, so repeat tests tell more.",
+    "Yes. Large damage in other muscles can also raise it.",
+    "Kidney failure can slow how fast CK-MB clears.",
+    "Troponin tests have largely taken its place, though a doctor may still look at CK-MB too.",
+    "It is not simply that higher or lower is better; the body keeps it in a narrow band."
+  ]
+}

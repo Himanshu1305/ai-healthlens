@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Having none in adult blood is the normal result and needs no action.",
+  "highMeans": "Seeing them in adults can mean the marrow is under strain or releasing cells early; it usually calls for a closer look. Talk to a doctor.",
+  "cannotTellYou": "The test alone does not say why they appear; symptoms, history and other blood reports are needed.",
+  "faqAnswers": [
+    "That is the usual adult result.",
+    "It is normal in newborns.",
+    "Marrow strain, marked anaemia, low oxygen and some blood conditions.",
+    "Other tests may be asked to look at the marrow.",
+    "Ask whether to repeat and how other counts look."
+  ]
+}

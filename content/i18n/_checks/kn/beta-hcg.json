@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A result lower than expected for the stage can point to a pregnancy outside the womb or an early complication. Talk to a doctor promptly.",
+ "highMeans": "A very high result can go with twins, a molar pregnancy or certain rare growths. A doctor can interpret.",
+ "cannotTellYou": "A raised result does not mean cancer and a normal one does not rule it out. In women of childbearing age pregnancy is checked first; in men a raised value always needs investigation.",
+ "faqAnswers": [
+  "Early on it roughly doubles every two to three days.",
+  "Twins or more can raise it.",
+  "Timing relative to the last period matters.",
+  "Certain rare growths can raise it outside pregnancy.",
+  "Yes, the lab method can change the result."
+ ]
+}

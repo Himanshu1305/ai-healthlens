@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can come from too much water or some hormone imbalances, with nausea, headache or confusion. Ask a doctor.",
+  "highMeans": "A high level usually means more water lost than salt, often dehydration, with thirst and confusion. Ask a doctor.",
+  "cannotTellYou": "It reflects fluid and salt balance but one value cannot show the cause.",
+  "faqAnswers": [
+    "Yes, vomiting, diarrhoea or heavy sweating can affect it.",
+    "Water pills can change it; tell the doctor.",
+    "Kidneys and hormones together control it.",
+    "Salt intake is one factor; fluid balance matters as much.",
+    "Yes, water shifts into cells and brain swelling can occur; tell a doctor about confusion."
+  ]
+}

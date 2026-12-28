@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is read with the ratio and kidney function, not alone.",
+  "highMeans": "If both rise with a normal ratio, it is usually slower kidney clearance. Infection or inflammation can also do it. An altered ratio needs more tests.",
+  "cannotTellYou": "A single reading cannot be interpreted. The ratio, kidney tests and repeats over time are needed.",
+  "faqAnswers": [
+    "Both rise together for benign reasons. An imbalance is a more specific signal.",
+    "Yes. If they clear less, both kappa and lambda rise.",
+    "Often yes, along with kidney tests.",
+    "Long infections, immune problems, inflammation and liver disease.",
+    "No. The method and ratio range differ between labs."
+  ]
+}

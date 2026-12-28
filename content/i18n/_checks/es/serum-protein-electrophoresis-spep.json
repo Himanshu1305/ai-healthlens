@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A low albumin or small gamma region can come from diet, protein loss or making fewer antibodies.",
+  "highMeans": "A broad gamma rise is usually benign: infection, inflammation or liver. A single narrow band needs more tests. It is often MGUS, a common finding that is watched.",
+  "cannotTellYou": "The test alone cannot tell what a narrow band means. Other tests such as free light chains are needed, sometimes a bone marrow study.",
+  "faqAnswers": [
+    "It is a narrow band in the gamma region from one antibody type. It needs more tests.",
+    "Not always. The commonest cause is MGUS, a benign finding that is watched.",
+    "Because the bands together tell the story. One band alone can mislead.",
+    "Yes. It can concentrate the blood and raise all bands.",
+    "It typically raises the alpha-2 band.",
+    "If there is a small M protein, it is usually repeated to see whether it stays the same."
+  ]
+}

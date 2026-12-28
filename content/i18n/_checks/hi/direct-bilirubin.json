@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is normal and usually not a concern.",
+ "highMeans": "A raised level can mean bile is not flowing well from the liver or bile ducts.",
+ "cannotTellYou": "It cannot show where or why flow is held up.",
+ "faqAnswers": [
+  "It helps see whether raised bilirubin relates to the liver or the bile ducts.",
+  "Yes, blood cells breaking in the sample can change it.",
+  "Possibly; some medicines too.",
+  "Direct is processed; indirect is still waiting.",
+  "Low is usually normal."
+ ]
+}

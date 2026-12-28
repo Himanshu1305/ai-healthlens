@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower level can mean the pancreas is making less insulin than usual. A doctor can explain.",
+ "highMeans": "A higher level can mean plenty of own insulin; a doctor reads it with sugar results. Discuss it.",
+ "cannotTellYou": "This alone does not settle the type of sugar problem; sugar levels, kidney function and symptoms are considered.",
+ "faqAnswers": [
+  "Yes; it reflects own output separate from injected insulin.",
+  "Yes; kidney function, weight, fasting, medicines and timing.",
+  "RSSDI guidance uses it to help tell apart diabetes types when treatment is unclear.",
+  "The range shown is a fasting reference; follow the lab.",
+  "It isolates the body's own production."
+ ]
+}

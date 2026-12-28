@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in range is reassuring when following a known condition.",
+  "highMeans": "A raised value often reflects a benign breast or liver condition.",
+  "cannotTellYou": "Not a screening test; normal does not rule cancer out.",
+  "faqAnswers": [
+    "Both detect the same protein; the specialist chooses.",
+    "Reduced kidney function can raise it.",
+    "Early pregnancy can raise it.",
+    "Breast cysts and fibroadenoma can raise it.",
+    "One reading means little; talk to a doctor."
+  ]
+}

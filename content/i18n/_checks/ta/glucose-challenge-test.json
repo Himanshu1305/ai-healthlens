@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A result below the threshold is generally within the expected range for this early check.",
+ "highMeans": "A result above the threshold usually leads to a further test that gives a clearer picture. Discuss it.",
+ "cannotTellYou": "This one reading does not confirm anything; it is only a screening step.",
+ "faqAnswers": [
+  "No; FOGSI and DIPSI describe it as needing no fasting.",
+  "The threshold varies by institution.",
+  "Time of day can affect it; follow the lab or doctor.",
+  "Prior food, activity, sudden illness and medicines.",
+  "No, it is for clarification."
+ ]
+}

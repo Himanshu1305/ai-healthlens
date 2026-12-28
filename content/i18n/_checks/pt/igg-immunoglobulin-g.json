@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can reflect reduced antibody production, read with infection history.",
+  "highMeans": "A higher value most often has a benign cause such as long infection, autoimmune or liver disease.",
+  "cannotTellYou": "A raised value cannot identify the cause without more tests; a normal value does not rule out an immune problem.",
+  "faqAnswers": [
+    "Long-standing infection keeps antibodies high.",
+    "Autoimmune conditions can raise it.",
+    "Chronic liver disease often raises it.",
+    "Results vary between labs.",
+    "Doctors watch the trend."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low PTH with high calcium can mean the body senses enough calcium; with low calcium it can point to underactive glands. Discuss it.",
+ "highMeans": "A high result can link to overactive glands, low vitamin D or long-term kidney disease; a doctor interprets it with calcium.",
+ "cannotTellYou": "Without calcium this number is hard to understand, and it does not give the cause by itself.",
+ "faqAnswers": [
+  "Low calcium raises PTH as the body tries to bring calcium up.",
+  "There is mild daily variation; vitamin D, kidney function and magnesium also affect it.",
+  "No, ranges vary by laboratory and assay; check the one on your report.",
+  "Yes, low vitamin D can go with a high PTH.",
+  "To check calcium and phosphate balance and how the parathyroid glands work."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Often higher around a period.",
+    "Endometriosis, fibroids, pelvic infection and benign cysts.",
+    "Pregnancy, especially the first three months.",
+    "To follow a known condition or assess a scan finding."
+  ],
+  "lowMeans": "Within range is reassuring but not a guarantee.",
+  "highMeans": "A raised value most often reflects a benign cause, especially before menopause.",
+  "cannotTellYou": "Not a test for ovarian cancer; high does not mean cancer and normal does not rule it out."
+}

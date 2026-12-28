@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Genital secretions can.",
+    "Some antibiotics can.",
+    "High sugar can.",
+    "Delay can.",
+    "Concentrated or dilute urine can."
+  ],
+  "lowMeans": "A negative result is normal.",
+  "highMeans": "A positive suggests white cells, with inflammation or possible infection; mention burning or frequency.",
+  "cannotTellYou": "It does not confirm infection alone."
+}

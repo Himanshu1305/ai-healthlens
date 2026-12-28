@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can reflect reduced early antibody output, read with history and other classes.",
+  "highMeans": "A higher value most often reflects a recent infection or an autoimmune or liver condition, weighed first.",
+  "cannotTellYou": "One reading cannot tell benign from significant and needs further tests.",
+  "faqAnswers": [
+    "A recent or current viral infection.",
+    "Chronic infection can keep it elevated.",
+    "Primary biliary cholangitis characteristically raises it.",
+    "Liver disease and chronic inflammation lift antibodies.",
+    "It varies by assay."
+  ]
+}

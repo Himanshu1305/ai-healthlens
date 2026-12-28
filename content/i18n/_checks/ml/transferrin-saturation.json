@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Recent iron or transfusion can raise it; mention it.",
+    "Yes. Inherited iron conditions can affect it; share family history.",
+    "Liver health is a factor.",
+    "Yes. A higher capacity lowers the percentage.",
+    "Ferritin shows stores and this shows supply; together they help tell iron problems apart.",
+    "Iron stores and diet are main factors."
+  ],
+  "lowMeans": "Too little iron may be reaching tissues; can go with low iron or long-term inflammation.",
+  "highMeans": "More iron than usual is circulating; can appear with overload or high intake; discuss with a doctor.",
+  "cannotTellYou": "It is calculated from two inputs, so the whole iron studies must be read."
+}

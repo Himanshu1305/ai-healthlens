@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value can mean lower average sugar, or low blood protein. A doctor can explain.",
+ "highMeans": "A higher value can mean raised average sugar over recent weeks. Discuss it with a doctor.",
+ "cannotTellYou": "It does not show meal-by-meal swings, and changed albumin can mislead it.",
+ "faqAnswers": [
+  "RSSDI notes it helps when haemoglobin variants make HbA1c unreliable.",
+  "Yes; albumin, thyroid, kidney or liver problems, medicines and red cell breakdown.",
+  "No, it varies by laboratory.",
+  "About two to three weeks.",
+  "No; the doctor decides which fits."
+ ]
+}

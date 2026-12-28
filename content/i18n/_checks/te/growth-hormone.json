@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or undetectable single result is common in healthy adults and does not show a shortage.",
+  "highMeans": "A high result can link to the pituitary or other sources making too much.",
+  "cannotTellYou": "One random value cannot show true output; stimulation tests or IGF-1 may be needed.",
+  "faqAnswers": [
+    "It is released in bursts.",
+    "It peaks in deep sleep.",
+    "Exercise raises it briefly.",
+    "Blood sugar lowers it.",
+    "Women often have higher random levels; age matters."
+  ]
+}

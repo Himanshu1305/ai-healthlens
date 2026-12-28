@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When allergy, asthma or a parasite is considered.",
+    "Skin conditions can change it.",
+    "Certain drugs can affect it.",
+    "It is usually common; the whole picture matters.",
+    "Ask whether symptoms or history explain the number."
+  ],
+  "lowMeans": "A low count is common and read with the rest of the blood count.",
+  "highMeans": "A high count can go with allergies, asthma or a parasitic cause.",
+  "cannotTellYou": "The number does not show which allergy or cause it is."
+}

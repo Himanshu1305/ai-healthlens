@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A low TSH often means a more active thyroid. Low T3 or T4 can mean less hormone, with tiredness or feeling cold.",
+  "highMeans": "A high TSH often means a slower thyroid. High T3 or T4 can mean more hormone, with warmth or fast heartbeat. Discuss with a doctor.",
+  "cannotTellYou": "A single number cannot tell the cause; the doctor reads all three with symptoms.",
+  "faqAnswers": [
+    "Some notice tiredness, feeling cold, dry skin or gradual weight gain.",
+    "Yes, TSH ranges differ in pregnancy and total T3 and T4 can change with blood proteins.",
+    "The contraceptive pill can affect total T4.",
+    "Biotin can cause falsely low TSH; a doctor may ask to stop it for 2 days.",
+    "TSH can take 4-6 weeks to settle.",
+    "A sudden illness can change results, so a repeat may be asked."
+  ]
+}

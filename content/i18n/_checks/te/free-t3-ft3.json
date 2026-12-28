@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean less active hormone, sometimes with tiredness or sluggishness. A doctor can read it with other results.",
+  "highMeans": "A high value can mean more active hormone, with feeling warm, jittery or a fast heartbeat. Tell a doctor.",
+  "cannotTellYou": "This test alone does not tell everything about the thyroid. Symptoms, history and other tests are needed.",
+  "faqAnswers": [
+    "It can sharpen the picture when a total reading leaves doubt.",
+    "A sudden illness can change it.",
+    "Lab methods differ; some medicines, fasting and age can matter.",
+    "No, they are two different thyroid hormones.",
+    "Ask what FT3 and TSH show together and whether to repeat."
+  ]
+}

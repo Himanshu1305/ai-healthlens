@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Hydration can affect it; mention it.",
+    "Dietary protein is a factor; tell the doctor.",
+    "Muscle mass affects creatinine and so the ratio.",
+    "Bleeding in the gut can be one reason for a high ratio; a doctor assesses it.",
+    "The liver makes urea, so less of it lowers BUN."
+  ],
+  "lowMeans": "Can go with low protein intake, liver disease making less urea, or muscle breakdown raising creatinine.",
+  "highMeans": "Can mean less blood reaching the kidneys, more protein breakdown or gut bleeding. Discuss with a doctor.",
+  "cannotTellYou": "The ratio is only a pointer; a doctor needs BUN, creatinine, eGFR and symptoms."
+}

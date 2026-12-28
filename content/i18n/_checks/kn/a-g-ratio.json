@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Hydration can affect it.",
+  "The liver makes albumin, so its protein building matters.",
+  "How active the immune system is affects globulin.",
+  "Not necessarily; also check the two values.",
+  "Ask which of albumin or globulin has changed."
+ ],
+ "lowMeans": "Less albumin or more globulin; discuss with a doctor.",
+ "highMeans": "Often not meaningful alone, but can reflect low globulin.",
+ "cannotTellYou": "The ratio does not show which protein changed or why; a doctor reads both values and history."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Within range is usual and reassuring in monitoring.",
+  "highMeans": "First check for broken red cells; recent head injury, stroke or seizure also raise it.",
+  "cannotTellYou": "NSE alone confirms nothing about cancer.",
+  "faqAnswers": [
+    "Broken cells release it.",
+    "Yes, a clean sample is needed.",
+    "It can rise if the brain was affected.",
+    "Small-cell lung cancer and neuroblastoma.",
+    "No, use the same lab."
+  ]
+}

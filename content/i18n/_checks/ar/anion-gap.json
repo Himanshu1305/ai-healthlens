@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is uncommon: low albumin, some protein conditions or lab issue.",
+  "highMeans": "High means extra acids built up; can happen with poorly controlled sugar disease, starvation, kidney failure or poisonings.",
+  "cannotTellYou": "It does not name the acid or cause alone.",
+  "faqAnswers": [
+    "No, it is a subtraction from electrolytes.",
+    "Albumin, lactate or ketones, kidneys, breathing, medicines and poisons.",
+    "Low albumin can lower it.",
+    "To help tell acid imbalances apart.",
+    "Ask about the cause and next tests."
+  ]
+}

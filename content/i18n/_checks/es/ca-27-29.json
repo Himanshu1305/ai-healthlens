@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "A breast cyst or fibroadenoma can.",
+    "Reduced kidney function can.",
+    "The first months of pregnancy can.",
+    "To follow an already-found breast cancer."
+  ],
+  "lowMeans": "Low or in range is reassuring when following a known condition.",
+  "highMeans": "A raised value often reflects a benign breast or liver condition.",
+  "cannotTellYou": "Not a screening test; normal does not rule cancer out."
+}

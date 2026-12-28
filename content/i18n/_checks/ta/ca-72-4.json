@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Pancreatitis can raise it.",
+  "Cirrhosis can.",
+  "Rheumatoid arthritis can affect it.",
+  "Ovarian cysts and benign lung disease can.",
+  "Standalone accuracy varies, so it is read in a panel."
+ ],
+ "lowMeans": "Read with the rest of the picture.",
+ "highMeans": "Many ordinary causes; read in full context.",
+ "cannotTellYou": "Raised does not mean cancer and normal does not rule it out."
+}

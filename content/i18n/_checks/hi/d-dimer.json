@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal or low value makes a recent clot less likely.",
+  "highMeans": "A higher value has many ordinary causes, read with the clinical picture.",
+  "cannotTellYou": "A raised value cannot show the cause; surgery, infection, pregnancy and ageing raise it, so more checks are needed.",
+  "faqAnswers": [
+    "Helps rule out a clot when suspicion is low.",
+    "No, it is sensitive but not specific.",
+    "Recent surgery, infection, pregnancy, older age.",
+    "With the clinical picture, not alone.",
+    "Discuss it with a doctor."
+  ]
+}

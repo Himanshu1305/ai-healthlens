@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "They are opposite views of the same thing.",
+  "Yes, activity and body composition affect it.",
+  "The calculation can mislead; a true fasting sample is needed.",
+  "It moves whenever either input moves.",
+  "Show your full sugar reports to a doctor and ask about next steps."
+ ],
+ "lowMeans": "The body may be responding less readily; a doctor reads it with glucose and insulin.",
+ "highMeans": "Responding more readily than reference; read with other insulin markers.",
+ "cannotTellYou": "It is an estimate, not a direct measure, and alone settles nothing about sugar status."
+}

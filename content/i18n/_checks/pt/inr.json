@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is read with the rest of the panel.",
+  "highMeans": "A higher value is read considering blood thinners and your clinical picture.",
+  "cannotTellYou": "The printed range is for people not on blood thinners; those who take them have a target set by their own team, which this page cannot give.",
+  "faqAnswers": [
+    "Diet can affect it.",
+    "Vitamin K level changes it.",
+    "Liver function matters.",
+    "Blood thinners change it.",
+    "Your treating team sets it."
+  ]
+}

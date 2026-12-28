@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower score suggests cells respond to insulin well.",
+  "highMeans": "A higher score suggests cells may respond less well; read with weight and other results.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No extra procedure; from fasting sugar and insulin.",
+    "Indian studies found insulin resistance at lower body weight.",
+    "No, the HOMA2 calculator is not valid for injected insulin.",
+    "Fasting, weight, fat location, some medicines and sudden illness.",
+    "No, it varies by population and method."
+  ]
+}

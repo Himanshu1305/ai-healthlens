@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is reassuring, read with history.",
+ "highMeans": "A raised value often reflects reduced kidney function or medicines; a mild rise is repeated.",
+ "cannotTellYou": "It is not a routine cancer screen; kidney disease, some acid-reducing medicines and smoking raise it.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof on its own.",
+  "Yes, smoking can raise it.",
+  "A high blood calcium can affect it.",
+  "Tell your doctor; do not stop it yourself.",
+  "The assay can change the result."
+ ]
+}

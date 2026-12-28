@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low with long inflammation, liver strain or poor nutrition.",
+  "highMeans": "High often means more carrier made when stores are low.",
+  "cannotTellYou": "Not enough alone; read with other iron tests.",
+  "faqAnswers": [
+    "In the liver.",
+    "Stores, liver, dietary protein, inflammation, pregnancy.",
+    "Pregnancy changes it.",
+    "TIBC mainly reflects its amount.",
+    "Ask if ferritin is needed too."
+  ]
+}

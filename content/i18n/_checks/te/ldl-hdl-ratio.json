@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio leans to the protective side, generally favourable.",
+  "highMeans": "A higher ratio leans to the harmful side; talk to a doctor.",
+  "cannotTellYou": "The ratio alone should not decide; separate values and health details are needed.",
+  "faqAnswers": [
+    "It is derived from two results and read with them.",
+    "Fasting can affect it.",
+    "Fat type, exercise, body composition and smoking.",
+    "No, one uses total cholesterol and this uses LDL.",
+    "Ask how LDL and HDL look separately."
+  ]
+}

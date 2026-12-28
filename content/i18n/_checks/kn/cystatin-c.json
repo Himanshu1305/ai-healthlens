@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Unlike creatinine, it does not depend on muscle mass.",
+  "Yes, thyroid function can affect it.",
+  "Steroid medicines can change it; tell your doctor.",
+  "Both can affect it.",
+  "Some early changes may not show in creatinine."
+ ],
+ "lowMeans": "Usually not a concern.",
+ "highMeans": "Kidneys may filter less well; may catch early changes creatinine misses. Discuss with a doctor.",
+ "cannotTellYou": "One result does not settle anything about the kidneys; a doctor looks at other tests and history."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low figure means the body responds less readily.",
+  "highMeans": "A high figure means readier response compared with reference.",
+  "cannotTellYou": "Not enough alone; read with %B, sugar, insulin, history.",
+  "faqAnswers": [
+    "From fasting glucose and insulin via HOMA2.",
+    "Activity, body composition, the two values, true fasting.",
+    "Activity is a factor.",
+    "No, it moves with either input.",
+    "Ask what may improve your body's response."
+  ]
+}

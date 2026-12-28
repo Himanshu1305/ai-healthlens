@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Only without a meal can you see the pancreas's steady background output.",
+  "With less insulin, sugar leaves the blood less easily and levels can stay higher.",
+  "Weight, fat location, activity, diet and some medicines.",
+  "No, it varies between labs; use the one on your report.",
+  "Ask what it shows when read with your sugar results."
+ ],
+ "lowMeans": "The pancreas may be making less insulin than usual. A doctor reads it with sugar results.",
+ "highMeans": "The pancreas may be making extra insulin, sometimes because cells respond less well. Discuss with a doctor.",
+ "cannotTellYou": "Insulin alone does not give the full sugar picture. A doctor reads it with sugar results and history."
+}

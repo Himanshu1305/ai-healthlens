@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It can show inherited heart risk that standard cholesterol tests miss.",
+    "It usually stays fairly steady because genes set most of it.",
+    "Ancestry, kidney health, menopause and low thyroid activity also play a part.",
+    "No; it is a risk factor, weighed together with everything else.",
+    "Because it is inherited, you can ask a doctor about relatives."
+  ],
+  "lowMeans": "A low level is usually reassuring and not linked with extra heart risk.",
+  "highMeans": "A higher level can mean more inherited heart risk; it is worth discussing with a doctor.",
+  "cannotTellYou": "This number alone is not the whole story; a doctor reads it with family history and other tests."
+}

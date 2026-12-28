@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value may mean the marrow is making fewer platelets, or link to some nutrient shortages. Discuss it.",
+ "highMeans": "A higher value can mean the body is making or activating more platelets, seen in some inflammatory or heart-related settings. Discuss it.",
+ "cannotTellYou": "MPV does not tell the platelet number or how well blood clots; a doctor reads it with the count.",
+ "faqAnswers": [
+  "The two together show platelet production and turnover; let the doctor judge.",
+  "Marrow activity, turnover speed, inflammatory conditions, nutrition and blood-thinning medicines.",
+  "Tell the doctor and lab; do not stop it yourself.",
+  "Freshly released platelets tend to be larger, hinting at brisk production.",
+  "Yes, both directions can matter."
+ ]
+}

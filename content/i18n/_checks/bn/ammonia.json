@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean the liver clears less or more protein is broken down. Talk with your doctor.",
+  "cannotTellYou": "Sample handling changes the number. One reading cannot show liver state, symptoms and tests are needed.",
+  "faqAnswers": [
+    "The level can change if left out.",
+    "Tourniquet use can affect it.",
+    "Diet protein plays a role.",
+    "They make ammonia while breaking down protein.",
+    "The liver turns ammonia into less harmful urea for the kidneys to remove."
+  ]
+}

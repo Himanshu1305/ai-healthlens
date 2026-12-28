@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level may go with anaemia, blood loss or too much fluid, with tiredness or breathlessness.",
+  "highMeans": "A high level can mean dehydration or more red cells than usual. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Together they show red cell levels and possible dehydration.",
+    "Yes, with less fluid the share of cells looks higher.",
+    "Yes. Altitude, sex and age affect it.",
+    "Anaemia is very common, especially in women of reproductive age, and can show as low PCV.",
+    "Thicker blood flows slowly, so the heart works harder."
+  ]
+}

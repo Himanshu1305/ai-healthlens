@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result suggests little white cell activity.",
+  "highMeans": "A positive result suggests white cells, possibly inflammation or urine infection; mention burning or frequency.",
+  "cannotTellYou": "It does not alone confirm infection or name the germ.",
+  "faqAnswers": [
+    "Genital secretions can cause it; give a clean mid-stream sample.",
+    "Some antibiotics can change it.",
+    "High urine sugar can affect it.",
+    "Delay changes the result; hand it in quickly.",
+    "A culture grows germs from the sample to identify them."
+  ]
+}

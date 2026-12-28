@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean the pancreas is making less insulin, so sugar leaves the blood less easily. A doctor reads it with sugar results.",
+  "highMeans": "A higher value can mean the pancreas is working harder because cells respond less well. This can affect sugar over time. Tell your doctor.",
+  "cannotTellYou": "Insulin alone does not give the full picture of sugar. Symptoms, history and other tests are needed.",
+  "faqAnswers": [
+    "Insulin shows how hard the body works to hold sugar. A doctor reads both together.",
+    "Weight, where fat sits and activity all affect it.",
+    "No, ranges vary by lab. Use the range on your report.",
+    "The pancreas releases insulin after meals and small amounts while fasting.",
+    "Ask how it is read with your sugar and HOMA-IR, and what to change in diet and activity."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To help rule out a clot when suspicion is low.",
+    "Older age raises it.",
+    "Pregnancy raises it.",
+    "Recent surgery raises it.",
+    "Infection can."
+  ],
+  "lowMeans": "A normal or low value makes a recent clot less likely and is often the more useful result.",
+  "highMeans": "A higher value has many ordinary causes and is read with the clinical picture.",
+  "cannotTellYou": "A raised value cannot tell the cause; surgery, infection, pregnancy and age raise it."
+}

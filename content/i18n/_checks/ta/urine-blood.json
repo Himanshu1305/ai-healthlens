@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Menstrual blood can turn it positive; tell the doctor.",
+  "Long-distance running can affect it.",
+  "Beetroot or berries change colour only.",
+  "Bleach in the container can affect it.",
+  "Collection method matters."
+ ],
+ "lowMeans": "Negative is the usual normal finding.",
+ "highMeans": "Positive means red cells or pigments are showing; discuss so the cause can be looked into.",
+ "cannotTellYou": "It does not say where the blood comes from; read with symptoms and related tests."
+}

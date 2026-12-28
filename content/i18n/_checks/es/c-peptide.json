@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It measures your own output, separate from injected insulin.",
+    "Kidney function can change it.",
+    "Yes, weight can affect it.",
+    "Sample timing and fasting can affect it.",
+    "To help understand a blood sugar problem."
+  ],
+  "lowMeans": "A low value can mean less insulin being made than usual.",
+  "highMeans": "A high value can mean plenty of own insulin; read with sugar results.",
+  "cannotTellYou": "It does not explain a sugar problem alone."
+}

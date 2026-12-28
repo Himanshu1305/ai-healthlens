@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often reflects a healthy balance of blood fats. Very low levels are occasionally linked to other health matters worth checking.",
+  "highMeans": "A higher value means more cholesterol in the blood. It can point to a raised heart risk and is worth discussing.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Below 200 mg/dL is desirable, 200 to 239 borderline high, 240 or more high.",
+    "Not always. A high total can reflect plenty of protective HDL, so the split matters.",
+    "Saturated and trans fat, family history, activity, thyroid, age and sex.",
+    "South Asians often develop heart disease younger, even at lower cholesterol levels.",
+    "Doctors also look at the good and bad cholesterol split."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can mean the pancreas makes less insulin than usual; read with sugar results.",
+  "highMeans": "A higher value can mean extra insulin, sometimes when cells respond less well.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Reference values vary between laboratories.",
+    "Weight, fat location, activity, diet and some medicines.",
+    "With no meal being handled, it shows the baseline.",
+    "A doctor usually reads it with blood sugar results.",
+    "Not always; the pancreas may make more insulin to keep sugar in check."
+  ]
+}

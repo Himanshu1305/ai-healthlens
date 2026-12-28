@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means smaller cells. It can be linked to low iron or a thalassaemia trait, an inherited condition.",
+  "highMeans": "A high value means larger cells. It can be linked to low B12 or folate, or a lot of alcohol. Discuss it with your doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is the average volume of each red cell.",
+    "Often low B12 or folate, alcohol or some tablets. Your doctor checks.",
+    "Ferritin and haemoglobin, because of iron.",
+    "A single value does not show something serious. Discuss it.",
+    "Yes. Compare with your report's range."
+  ]
+}

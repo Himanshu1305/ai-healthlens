@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal count is expected and a few cells now and then mean nothing wrong.",
+  "highMeans": "A raised count can mean bleeding or inflammation in the urinary tract or menstrual blood. Discuss it.",
+  "cannotTellYou": "It does not show the cause alone; a doctor reads it with symptoms and tests.",
+  "faqAnswers": [
+    "Menstrual blood is the most common cause.",
+    "Long-distance running can raise it.",
+    "The collection method matters.",
+    "Delay before spinning the sample can change it.",
+    "Blood-thinning medicines are a factor."
+  ]
+}

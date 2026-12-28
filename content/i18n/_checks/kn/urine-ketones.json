@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result is normal and suggests no extra ketones.",
+ "highMeans": "A positive result usually means more fat burning from little food or low carbs; sometimes a change in sugar use. Discuss with a doctor.",
+ "cannotTellYou": "Ketones alone do not give the cause; a doctor reads them with sugar and symptoms.",
+ "faqAnswers": [
+  "Yes, fasting or low carb can cause them.",
+  "Long hard exercise can too.",
+  "Vomiting or eating little can cause them.",
+  "The first morning sample can differ.",
+  "Some medicines can affect it."
+ ]
+}

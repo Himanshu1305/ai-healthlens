@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No, it is a no-fasting check.",
+    "Time since eating and what you had change it.",
+    "Physical activity can change it.",
+    "Stress can affect it.",
+    "Some drugs can; tell the doctor."
+  ],
+  "lowMeans": "A low value means it was below the usual range at that moment; some feel shaky or dizzy.",
+  "highMeans": "A high value means it was raised then; the doctor may repeat it because timing and food matter.",
+  "cannotTellYou": "Alone it gives no answer; repeating or other tests may be needed."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Salt intake affects it.",
+  "Sweating and fluid loss affect it.",
+  "Kidneys control it.",
+  "Stomach fluid loss lowers it.",
+  "Acid balance is linked."
+ ],
+ "lowMeans": "Low can follow long vomiting, kidney conditions or less acid.",
+ "highMeans": "High often linked to dehydration, kidney issues or more acid.",
+ "cannotTellYou": "It alone does not give the cause."
+}

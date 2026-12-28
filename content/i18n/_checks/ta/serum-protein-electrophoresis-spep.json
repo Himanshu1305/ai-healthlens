@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "A single narrow band showing one antibody clone.",
+  "No; most come from MGUS, a benign condition.",
+  "The overall pattern tells the story.",
+  "Yes, also pregnancy and liver disease.",
+  "Interpretation varies between labs."
+ ],
+ "lowMeans": "Low albumin or gamma can reflect nutrition, protein loss or antibody production.",
+ "highMeans": "Broad rise is usually benign; a narrow band prompts follow-up; MGUS is considered first.",
+ "cannotTellYou": "SPEP alone cannot determine significance of an M-spike."
+}

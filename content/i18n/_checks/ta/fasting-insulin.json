@@ -1,0 +1,12 @@
+{
+ "lowMeans": "It can mean the pancreas is making less insulin than usual. A doctor reads it with sugar results.",
+ "highMeans": "It can mean extra insulin is being made, which sometimes happens when cells respond less well. Discuss it with a doctor.",
+ "cannotTellYou": "This number alone cannot describe your sugar status. A doctor reads it with symptoms, history and sugar tests.",
+ "faqAnswers": [
+  "No. It varies by laboratory, so look at the range on your report.",
+  "The pancreas makes extra insulin to keep up, which affects blood sugar over time.",
+  "Sugar has a harder time leaving the blood, so levels can stay higher.",
+  "Weight, where fat is carried, activity, diet and some medicines.",
+  "Neither is simply better; the body keeps it in a narrow band and both directions can matter."
+ ]
+}

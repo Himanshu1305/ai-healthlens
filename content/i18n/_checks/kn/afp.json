@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is reassuring when watching a liver, still read with imaging.",
+ "highMeans": "A raised adult value often reflects a healing or inflamed liver, or pregnancy, weighed with a scan.",
+ "cannotTellYou": "It is not a stand-alone cancer test; a normal result does not rule cancer out.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof on its own.",
+  "Pregnancy raises it; tell your doctor.",
+  "Long-standing liver disease or a hepatitis flare can raise it.",
+  "To follow how the liver recovers over time.",
+  "Same lab for monitoring to avoid method differences."
+ ]
+}

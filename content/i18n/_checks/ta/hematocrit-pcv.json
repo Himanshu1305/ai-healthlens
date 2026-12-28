@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Hydration affects it.",
+  "Altitude affects it.",
+  "Sex and age affect it.",
+  "Nutrition affects it.",
+  "No, they are read together."
+ ],
+ "lowMeans": "Low can be seen with anaemia, blood loss or excess fluid.",
+ "highMeans": "High can mean dehydration or more red cells.",
+ "cannotTellYou": "It alone does not give the cause."
+}

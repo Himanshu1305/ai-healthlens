@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low fasting insulin can mean less is being made. A doctor reads it with sugar results.",
+  "highMeans": "High insulin can mean extra is made, sometimes when cells respond less well. Discuss it with your doctor.",
+  "cannotTellYou": "This number alone is not enough. A doctor reads it with sugar, symptoms and history.",
+  "faqAnswers": [
+    "Yes, it is usually measured after an overnight fast.",
+    "Weight, fat location, activity, diet and some medicines.",
+    "When cells respond less, the pancreas works harder, which affects sugar over time.",
+    "Sugar leaves the blood less easily, so levels can stay higher.",
+    "Yes, compare with the range on your own report."
+  ]
+}

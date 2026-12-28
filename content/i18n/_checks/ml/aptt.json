@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel; discuss with a doctor.",
+  "highMeans": "A longer time is read with PT and your medicines; discuss with a doctor.",
+  "cannotTellYou": "The number alone does not show the cause.",
+  "faqAnswers": [
+    "Yes. Heparin and some other medicines affect it.",
+    "Clotting protein levels affect the time.",
+    "Yes. Liver function matters.",
+    "Yes. It varies with the lab reagent.",
+    "They look at different pathways and give a fuller picture together."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low often just means lots of water; sometimes kidneys not concentrating, ask a doctor.",
+  "highMeans": "High often means dehydration; sometimes kidneys holding water.",
+  "cannotTellYou": "One number does not show kidney health.",
+  "faqAnswers": [
+    "Like strength of a squash drink.",
+    "It will read low; drink normally.",
+    "Water pills affect it.",
+    "Scan dye can change it.",
+    "They can raise it."
+  ]
+}

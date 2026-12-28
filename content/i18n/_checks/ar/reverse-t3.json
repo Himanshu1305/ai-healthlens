@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value alone is usually not a concern.",
+  "highMeans": "A high value can mean a shift to the inactive form during illness or stress.",
+  "cannotTellYou": "Not enough alone; read with TSH, T3, T4 and general condition.",
+  "faqAnswers": [
+    "Under strain it slows its pace to save resources.",
+    "Serious illness, fasting, medicines, stress, liver function.",
+    "No, it does little in cells.",
+    "Sometimes during serious illness or heavy stress.",
+    "Ask how it fits with the other thyroid tests."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A normal result makes major heart muscle injury unlikely at the time of the test. Repeat tests and symptoms still matter.",
+ "highMeans": "A raised result, especially above 6 percent of total CK, can mean the heart is part of the muscle injury. Talk with a doctor.",
+ "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and other tests.",
+ "faqAnswers": [
+  "Yes, it peaks and then falls, so timing matters.",
+  "Yes, large damage to other muscles can raise it too.",
+  "Kidney failure can slow how fast it clears.",
+  "Repeat results over time tell more than one.",
+  "Troponin tests have largely replaced it."
+ ]
+}

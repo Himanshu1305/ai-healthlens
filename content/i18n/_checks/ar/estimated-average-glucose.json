@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low reflects a lower recent average.",
+  "highMeans": "High reflects a higher recent average; read with HbA1c.",
+  "cannotTellYou": "It does not show daily swings; needs symptoms and history.",
+  "faqAnswers": [
+    "No, it is calculated from HbA1c.",
+    "Unusual haemoglobin, red cell lifespan, anaemia, lab method.",
+    "To make the average easier to picture.",
+    "It is an average, so single readings differ.",
+    "Ask whether HbA1c suits you and your target."
+  ]
+}

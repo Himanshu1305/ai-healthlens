@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No need to panic; it signals immune activity and a doctor can advise what to check.",
+  "Yes, personal or family history of immune conditions matters.",
+  "Pregnancy, iodine intake, smoking and age.",
+  "The gland uses it to build hormones; activity against it can strain that step over time.",
+  "No, it varies by lab; use your report's range."
+ ],
+ "lowMeans": "A low or negative level is common and reassuring, suggesting little immune activity.",
+ "highMeans": "The immune system may be acting on the thyroid; often seen in ongoing thyroid conditions. Discuss with a doctor.",
+ "cannotTellYou": "The antibody result does not show how well the thyroid is working now; a doctor reads it with other tests."
+}

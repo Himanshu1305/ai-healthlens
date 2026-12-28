@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "An inherited trait with which many healthy people have a slightly higher level; let a doctor confirm.",
+    "Long fasting can raise it.",
+    "The liver attaches a sugar group so it can be excreted.",
+    "Some medicines can affect it; tell the doctor.",
+    "The doctor decides from the other liver results and your situation."
+  ],
+  "lowMeans": "A low level is normal and usually not a concern.",
+  "highMeans": "More red cells may be breaking down, or the liver is taking it up more slowly. Discuss with a doctor.",
+  "cannotTellYou": "This alone cannot settle whether the reason is in the blood or the liver; other tests may be needed."
+}

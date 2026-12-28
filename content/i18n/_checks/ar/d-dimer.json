@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal or low value makes a recent clot less likely and is often the more useful result.",
+  "highMeans": "A higher value has many ordinary causes and is read with the clinical picture. Discuss it.",
+  "cannotTellYou": "It cannot say what raises it; a high value needs further investigation rather than a conclusion.",
+  "faqAnswers": [
+    "Recent surgery raises it.",
+    "Infection raises it.",
+    "Pregnancy raises it.",
+    "Normal ageing raises it.",
+    "A normal result is more informative."
+  ]
+}

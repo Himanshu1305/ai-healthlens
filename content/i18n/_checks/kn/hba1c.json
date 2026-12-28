@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value usually reflects lower average sugar; very low values can point to shorter red cell life.",
+ "highMeans": "A higher value can mean average sugar has been raised over recent months; lower is generally the goal. Discuss with a doctor.",
+ "cannotTellYou": "A single value cannot confirm or rule out diabetes; repeat testing and a doctor's review are needed.",
+ "faqAnswers": [
+  "Yes, it can be falsely low in some anaemias and falsely high in iron deficiency.",
+  "Some have unusual haemoglobin types such as HbS trait; the doctor may use another measure.",
+  "Changes take at least 3 months to show.",
+  "The ADA cites walking after meals as a practical approach.",
+  "Type 2 diabetes runs in families; close relatives may ask their doctor about testing."
+ ]
+}

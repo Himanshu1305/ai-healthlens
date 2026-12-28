@@ -1,0 +1,12 @@
+{
+ "lowMeans": "It can mean less active hormone, sometimes with tiredness or sluggishness. A doctor reads it with other results.",
+ "highMeans": "It can mean more active hormone; some feel warm, jittery or notice a fast heartbeat. Discuss it.",
+ "cannotTellYou": "This result alone does not give a conclusion about the thyroid; it needs TSH, T4, symptoms and history.",
+ "faqAnswers": [
+  "To look at the active T3 available while judging the thyroid.",
+  "A sudden illness can change it, so tell the doctor.",
+  "Some medicines, differences between lab methods, fasting state and age.",
+  "Cells slow their pace, so over time you may feel tired or sluggish.",
+  "Neither alone; the body keeps it in a narrow band and both directions matter."
+ ]
+}

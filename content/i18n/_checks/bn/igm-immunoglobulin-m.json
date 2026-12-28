@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low may mean less early antibody; read with other classes.",
+  "highMeans": "Usually a recent infection, or autoimmune or liver condition; single clone is checked.",
+  "cannotTellYou": "One raised value cannot tell benign from significant.",
+  "faqAnswers": [
+    "It can be temporarily raised.",
+    "It can stay up.",
+    "Primary biliary cholangitis.",
+    "A rare condition with single clone IgM; common causes are considered first.",
+    "Often repeated."
+  ]
+}

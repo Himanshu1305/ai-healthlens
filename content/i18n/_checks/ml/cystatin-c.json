@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Muscle size does not sway it, so a doctor may consider it.",
+    "Yes. Thyroid function can affect it.",
+    "They can change the level; tell the doctor.",
+    "Age is a factor and is taken into account.",
+    "It is usually a further check when creatinine estimates may be less exact."
+  ],
+  "lowMeans": "A very low level is usually not a concern.",
+  "highMeans": "Kidneys may filter less well, and early changes creatinine misses may show. Discuss with a doctor.",
+  "cannotTellYou": "It cannot say what is happening in the kidneys or why; thyroid, steroids and inflammation can change it."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count means little on its own and is read with the rest.",
+  "highMeans": "A high count is uncommon and is read with the full blood count. Tell your doctor.",
+  "cannotTellYou": "The count cannot give the cause of allergy or anything else and says little alone.",
+  "faqAnswers": [
+    "The range starts at zero, so zero is not unusual.",
+    "Allergic responses and long inflammation can affect it.",
+    "Marrow activity and some tablets. Tell your doctor what you take.",
+    "It is the split of white cell types.",
+    "Usually not, read the whole report with your doctor."
+  ]
+}

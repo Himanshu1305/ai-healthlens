@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower share may point to a viral illness, some medicines or less marrow output.",
+  "highMeans": "A higher share often means fighting bacteria; physical stress or steroids can raise it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Stress or hard exercise can change it.",
+    "Steroids can raise it.",
+    "A viral illness can lower it.",
+    "The marrow makes them.",
+    "No, the doctor also looks at the total white count."
+  ]
+}

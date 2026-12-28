@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower VLDL reflects lower triglycerides and is usually reassuring.",
+  "highMeans": "A higher VLDL reflects more fat-carrying particles and can go with metabolic issues and heart risk. Worth discussing.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "VLDL mainly carries triglycerides; LDL mostly carries cholesterol.",
+    "It is commonly estimated from triglycerides.",
+    "They shrink into LDL and leave remnants that can settle in artery walls.",
+    "Carbs and sugar, alcohol, insulin resistance, diabetes, weight and family history.",
+    "It comes as part of a lipid profile."
+  ]
+}

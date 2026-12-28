@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring when following a known condition, with exam and scan.",
+  "highMeans": "A raised value often reflects a benign breast or liver condition, weighed first.",
+  "cannotTellYou": "It is not a breast cancer screening test and normal does not rule cancer out.",
+  "faqAnswers": [
+    "Fibroadenoma, mastitis, liver disease and some ovarian or womb conditions.",
+    "Pregnancy and breastfeeding are factors.",
+    "The same lab is used for monitoring.",
+    "A specialist watches the change across tests.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can go with fewer red cells, blood loss or too much fluid; tiredness or breathlessness can occur.",
+  "highMeans": "A high value can mean dehydration or more red cells than usual. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, less fluid makes the red cell share look higher.",
+    "Yes, anaemia is very common, especially in women of reproductive age.",
+    "Hydration, altitude, sex, age, bone marrow function and nutrition.",
+    "Blood flows thicker and slower, so the heart works harder.",
+    "Usually along with haemoglobin."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is the usual normal finding.",
+  "highMeans": "A positive result means more protein is passing the kidney filter, which can go with kidney strain or high blood pressure.",
+  "cannotTellYou": "One positive does not show kidney disease; fever or exercise can cause it, so it may be repeated.",
+  "faqAnswers": [
+    "Fever can cause it; a repeat after recovery may help.",
+    "Recent hard exercise can cause a temporary positive.",
+    "Long standing beforehand can affect it.",
+    "Some painkillers can affect it.",
+    "Very concentrated or dilute urine can change the reading."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is normal.",
+  "highMeans": "Positive means more protein passing; kidney strain, pressure or other; see a doctor.",
+  "cannotTellYou": "One positive does not prove kidney disease.",
+  "faqAnswers": [
+    "Fever can cause it temporarily.",
+    "It can appear.",
+    "It can.",
+    "Very concentrated or dilute samples can change it.",
+    "Some painkillers can; tell the doctor."
+  ]
+}

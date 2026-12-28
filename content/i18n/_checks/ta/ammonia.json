@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is usually not a concern.",
+ "highMeans": "A high level can mean the liver clears it less well, or more protein is being broken down. Discuss it.",
+ "cannotTellYou": "Sample handling affects it, and one number cannot describe liver status.",
+ "faqAnswers": [
+  "Keeping it on ice helps accuracy; tourniquet use also affects it.",
+  "Yes, dietary protein and gut bacteria affect it.",
+  "Kidneys remove the urea the liver makes.",
+  "To check how well the liver clears it.",
+  "Show the report to a doctor and discuss it."
+ ]
+}

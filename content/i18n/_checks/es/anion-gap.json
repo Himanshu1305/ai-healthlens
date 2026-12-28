@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Calculated from electrolytes.",
+    "Lactate or ketones can change it.",
+    "Breathing adjustment matters.",
+    "Kidneys clear acid.",
+    "Some drugs and poisons can."
+  ],
+  "lowMeans": "A low gap is uncommon, from low albumin, protein conditions or lab issues.",
+  "highMeans": "A high gap means extra acids have built up, which has several possible causes worth discussing.",
+  "cannotTellYou": "A calculation, not an answer."
+}

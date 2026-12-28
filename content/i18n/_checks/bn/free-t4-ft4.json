@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean less active hormone. Some feel tired, cold or low. A doctor can explain it.",
+  "highMeans": "A high value can mean more active hormone. Some feel warm, anxious or lose weight. See your doctor.",
+  "cannotTellYou": "Free T4 alone does not give the full thyroid picture. A doctor reads it with TSH, symptoms and history.",
+  "faqAnswers": [
+    "Reading both together gives a clearer picture of thyroid function.",
+    "It can change. Tell the doctor and lab if you are pregnant.",
+    "It can. Body weight and interference in the lab test can also shift it.",
+    "No. Total T4 includes the protein-bound part, Free T4 only the free part.",
+    "Do not panic. Show the report to a doctor who will read it with everything else."
+  ]
+}

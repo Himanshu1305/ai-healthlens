@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low TSH often means a more active thyroid; low T3 or T4 can mean less hormone.",
+  "highMeans": "High TSH often means a slower thyroid; high T3 or T4 can mean more hormone.",
+  "cannotTellYou": "One test alone cannot tell the cause; a doctor reads all three with symptoms and history.",
+  "faqAnswers": [
+    "Pregnancy changes TSH ranges and can change T3 and T4.",
+    "The pill can change total T4.",
+    "Liver problems can change total T4 through blood proteins.",
+    "Biotin can make TSH falsely low.",
+    "A recent sudden illness can change it."
+  ]
+}

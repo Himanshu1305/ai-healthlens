@@ -11,6 +11,7 @@ import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { HINDI_PARAMETERS, getHindiParameter } from "@/content/hi/parameters";
 import { getParameterPage } from "@/content/parameters/data";
+import { expectedRangeFact } from "@/scripts/native-lib";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 const route = readFileSync(join(root, "app/hi/parameters/[slug]/page.tsx"), "utf8");
@@ -36,7 +37,9 @@ describe("GROWTH Tasks 6-7 — Hindi parameter pages", () => {
 
   it("each carries the cited range and ≥4 Hindi FAQs", () => {
     for (const p of HINDI_PARAMETERS) {
-      expect(p.rangeFact.trim().length, p.slug).toBeGreaterThan(0);
+      // "" only where the English page has no clean range to copy.
+      expect(p.rangeFact, p.slug).toBe(p.rangeFact.trim());
+      if (!p.rangeFact) expect(expectedRangeFact(p), p.slug).toBe("");
       expect(p.citation, p.slug).toMatch(/\[[^\]]+\]/);
       expect(p.faqs.length, p.slug).toBeGreaterThanOrEqual(4);
       for (const f of p.faqs) {

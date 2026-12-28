@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal value is reassuring in follow-up, but some people never make it.",
+  "highMeans": "A raised value often reflects blocked bile or inflammation.",
+  "cannotTellYou": "It is not a screening test; about 1 in 10 people cannot make it and a normal result does not rule cancer out.",
+  "faqAnswers": [
+    "A common inherited variation means some cannot produce it.",
+    "Blocked bile with jaundice can raise it markedly.",
+    "Pancreatitis or cholangitis can raise it.",
+    "It falls once the blockage is relieved.",
+    "Long-standing liver disease can affect it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Very low or undetectable goes with a low chance of major heart muscle injury at that time.",
+  "highMeans": "Above the cut-off and changing on repeat goes with fresh heart strain; with chest pain go to hospital promptly.",
+  "cannotTellYou": "One sample does not show the cause.",
+  "faqAnswers": [
+    "Samples at 0 and 1 or 3 hours show change.",
+    "Kidney disease can raise it.",
+    "Cut-off shifts with age, sex and body size.",
+    "Each machine has its own cut-off.",
+    "Long-standing heart conditions can keep it mildly raised."
+  ]
+}

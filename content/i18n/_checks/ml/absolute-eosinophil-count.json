@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "These cells are linked to allergic responses; the doctor reads it with symptoms.",
+    "Some skin conditions can also affect the count.",
+    "Do not take anything on your own from the report; let the doctor find the cause.",
+    "The absolute number is steadier than the percentage when the total shifts.",
+    "Certain medicines can; show the doctor the names."
+  ],
+  "lowMeans": "A lower count is common and is read with the rest of the blood count.",
+  "highMeans": "A higher count can accompany allergies, asthma or a parasitic cause. Discuss with a doctor.",
+  "cannotTellYou": "The count cannot show what you are allergic to or whether there are parasites; symptoms and other checks are needed."
+}

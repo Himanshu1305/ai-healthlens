@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not a worry.",
+  "highMeans": "A raised level can mean the liver is not clearing bilirubin well or red cells are breaking down faster. Worth discussing with a doctor.",
+  "cannotTellYou": "Bilirubin can rise for ordinary reasons, so one value cannot show the cause without other liver markers.",
+  "faqAnswers": [
+    "The yellow pigment can spread into skin and eyes.",
+    "Fasting before the test can change the value.",
+    "Red cell breakdown, liver processing, bile flow and hydration.",
+    "See a doctor without delay.",
+    "This page is about the total; a doctor may look at other liver markers too."
+  ]
+}

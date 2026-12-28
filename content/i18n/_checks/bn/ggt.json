@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean strained liver cells, irritated bile ducts or alcohol use. Discuss with a doctor.",
+  "cannotTellYou": "It rises for many reasons, so it cannot tell the cause without other liver tests and history.",
+  "faqAnswers": [
+    "Yes, it tends to reflect regular alcohol.",
+    "Yes, smoking and extra weight can.",
+    "A raised GGT points to a bile cause rather than bone.",
+    "Some long-term medicines can raise it.",
+    "No, men and women have different ranges."
+  ]
+}

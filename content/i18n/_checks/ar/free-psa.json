@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower free fraction lowers the ratio, which a doctor may look into; alone it decides nothing.",
+  "highMeans": "A higher free fraction is generally the more reassuring direction, read with total PSA.",
+  "cannotTellYou": "On its own it says very little and is never a cancer test.",
+  "faqAnswers": [
+    "When total PSA sits in a borderline band.",
+    "An enlarged prostate tends to raise the free fraction.",
+    "Lab methods can shift the figure.",
+    "Time the sample sits before testing affects it.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

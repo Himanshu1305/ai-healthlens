@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can link to low iron or thalassemia trait.",
+  "highMeans": "A high value can be seen in inherited red cell conditions or strong dehydration.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Iron matters.",
+    "Red cell membrane conditions can change it.",
+    "Strong dehydration can raise it.",
+    "Ongoing blood loss affects it.",
+    "Thalassemia trait can affect it."
+  ]
+}

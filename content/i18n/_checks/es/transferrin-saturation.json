@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Calculated; moves if either input moves.",
+    "Yes, some inherited iron conditions change the result.",
+    "Recent iron or transfusion can affect it.",
+    "Yes, liver health can affect it.",
+    "Inflammation can change it."
+  ],
+  "lowMeans": "A low value points to too little iron reaching tissues, with low iron or long inflammation.",
+  "highMeans": "A high value means more iron circulating, seen with overload or high intake.",
+  "cannotTellYou": "It is calculated from serum iron and TIBC and read with the iron panel."
+}

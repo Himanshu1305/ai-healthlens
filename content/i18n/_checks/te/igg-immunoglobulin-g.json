@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can reflect reduced antibody production and is context for the doctor.",
+  "highMeans": "A high level most often reflects a benign cause such as long infection, autoimmune or liver disease.",
+  "cannotTellYou": "One value cannot show which condition; a normal value does not rule out an immune problem.",
+  "faqAnswers": [
+    "Not necessarily; it reflects longer-term stores.",
+    "IgG lasting immunity, IgA at surfaces, IgM first responder.",
+    "A small difference is common and often harmless.",
+    "Results vary between labs.",
+    "Chronic inflammation can raise several classes."
+  ]
+}

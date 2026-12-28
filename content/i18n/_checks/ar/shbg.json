@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result leaves a larger usable share and often goes with higher weight, insulin resistance or an underactive thyroid. Discuss it.",
+  "highMeans": "A high result means more hormone is held, leaving a smaller usable share. A doctor interprets it.",
+  "cannotTellYou": "It rarely stands alone; a doctor pairs it with hormone results and symptoms.",
+  "faqAnswers": [
+    "Estrogen pills raise it.",
+    "Higher weight and insulin resistance lower it.",
+    "Thyroid status changes it.",
+    "It tends to rise with age in men.",
+    "When symptoms do not match the total hormone figures."
+  ]
+}

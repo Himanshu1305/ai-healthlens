@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means fewer harmful particles and a more favourable heart picture.",
+  "highMeans": "A higher value means more harmful particles that can build up in artery walls. Discuss it.",
+  "cannotTellYou": "One number is not enough.",
+  "faqAnswers": [
+    "High LDL or VLDL affect it.",
+    "Metabolic syndrome affects it.",
+    "Diet quality affects it.",
+    "Inactivity affects it.",
+    "Family history matters."
+  ]
+}

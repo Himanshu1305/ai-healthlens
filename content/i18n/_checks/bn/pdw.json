@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means platelets are very even in size, usually nothing to worry about.",
+  "highMeans": "A high value means more size variation, which can go with some inflammatory or blood states. Discuss with your doctor.",
+  "cannotTellYou": "PDW alone settles nothing. A doctor reads it with platelet count, MPV and your condition.",
+  "faqAnswers": [
+    "Infection can change it, so tell your doctor if unwell.",
+    "Do not panic over one number. Show the whole CBC to your doctor.",
+    "Speed of platelet making, marrow function, inflammation and nutrition.",
+    "It is the soft inner part of bone where blood cells and platelets are made.",
+    "Ask how it fits with MPV and count, and whether to repeat the CBC."
+  ]
+}

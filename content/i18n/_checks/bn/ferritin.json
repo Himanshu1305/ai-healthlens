@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low ferritin points to iron stores running down, with possible tiredness, less stamina or pale look, and fewer resources for red cells.",
+  "highMeans": "A high value can mean more stored iron, but inflammation, infection or liver strain also raise it, so a doctor reads the whole situation.",
+  "cannotTellYou": "Ferritin also rises with infection or inflammation, so the number alone cannot confirm why it is low or high.",
+  "faqAnswers": [
+    "Fever or inflammation can raise ferritin and hide low stores. A doctor may retest after recovery.",
+    "Stores usually take 3 to 6 months to rebuild.",
+    "Low iron is common in women of childbearing age. Ask a doctor about testing if tired.",
+    "Include greens, dals, beans, jaggery and dates, with vitamin C foods.",
+    "Iron shortage is very common in India, especially in women and young children, so surveys use it."
+  ]
+}

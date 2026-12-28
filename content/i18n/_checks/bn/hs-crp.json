@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low hs-CRP is usually seen as a good sign and reflects less quiet inflammation in blood vessel walls.",
+  "highMeans": "A higher hs-CRP points to more inflammation. Studies link long-term higher levels to a greater chance of heart problems. Talk with your doctor.",
+  "cannotTellYou": "This test alone does not show where or why the inflammation is. A doctor reads it with symptoms, history and other reports.",
+  "faqAnswers": [
+    "A recent infection or illness can raise it for a while. Tell your doctor if you were unwell.",
+    "Testing on two separate days removes a short-lived spike.",
+    "Extra weight can keep levels higher and smoking is linked to higher values.",
+    "It is the same protein. The high-sensitivity method detects very small amounts linked to blood vessel health.",
+    "Some large Indian studies found higher hs-CRP in city populations, possibly reflecting diet and body patterns."
+  ]
+}

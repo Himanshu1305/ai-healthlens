@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value goes with a lower chance of a major bacterial infection, especially body-wide.",
+  "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection. Discuss it with your doctor.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It rises less with viruses than with bacteria.",
+    "Serious kidney problems can raise it apart from infection.",
+    "It usually falls within a day or two once the source is controlled.",
+    "A rare thyroid cancer can keep it high.",
+    "The trend tells more than a single value."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low HDL is linked with higher heart risk. Discuss with a doctor.",
+ "highMeans": "A higher HDL is generally protective.",
+ "cannotTellYou": "HDL alone does not give heart risk; LDL, triglycerides and blood pressure are read together.",
+ "faqAnswers": [
+  "Regular aerobic exercise such as brisk walking can help.",
+  "Yes, smoking lowers it.",
+  "Weight and waist size both matter.",
+  "It is often lower in Indians.",
+  "Yes, family history and alcohol are also factors."
+ ]
+}

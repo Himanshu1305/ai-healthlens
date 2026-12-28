@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "This variation can appear before other counts change much. Show it to a doctor.",
+    "A recent blood transfusion can change it, so mention it.",
+    "Thalassemia is one of the factors that can affect it, so mention any family history.",
+    "Iron, vitamin B12 and folate levels can affect it.",
+    "Evenness of red cell size gives a clue to help tell apart causes of anaemia."
+  ],
+  "lowMeans": "Red cells are very even in size; usually nothing to worry about.",
+  "highMeans": "Red cells vary more in size, which is seen with mixed nutrient shortages or early anaemia. Discuss with a doctor.",
+  "cannotTellYou": "RDW alone cannot tell the cause; haemoglobin, MCV and symptoms are also needed."
+}

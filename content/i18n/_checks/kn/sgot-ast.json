@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is usually not a concern.",
+ "highMeans": "A high level can mean injury to liver cells, heart muscle or body muscles. Discuss with a doctor.",
+ "cannotTellYou": "AST alone cannot say which organ raised it or why. A doctor reads it with symptoms and other tests.",
+ "faqAnswers": [
+  "Yes, two names for the same enzyme.",
+  "Yes. Recent hard exercise or muscle injury can raise it.",
+  "Alcohol, some medicines, surgery and cells breaking in the sample.",
+  "ALT is mostly in the liver; AST is also in muscle, so it is less specific.",
+  "No. It is read with other liver tests."
+ ]
+}

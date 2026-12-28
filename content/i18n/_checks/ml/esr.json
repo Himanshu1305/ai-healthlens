@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is rarely a concern and can appear with conditions that change red cell shape.",
+  "highMeans": "A high value can mean more inflammatory proteins, seen with infection, inflammation or anaemia. Worth discussing with a doctor.",
+  "cannotTellYou": "Many different things raise ESR, so a raised value alone does not point to any single cause.",
+  "faqAnswers": [
+    "Yes, values rise gradually with age and tend to be higher in women.",
+    "It is a method of measuring ESR; the range depends on whether Westergren or Wintrobe was used.",
+    "It gives a broad early hint and helps decide whether more specific tests are needed.",
+    "It is a low-cost test and helps track conditions such as tuberculosis.",
+    "It can rise in pregnancy, and a doctor takes that into account."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level can go with anaemia, blood loss or excess fluid, sometimes with tiredness or breathlessness.",
+  "highMeans": "A higher level can mean dehydration or more red cells than usual. Discuss it.",
+  "cannotTellYou": "It cannot show the cause alone; a doctor reads it with other results.",
+  "faqAnswers": [
+    "Hydration affects it.",
+    "Altitude affects it.",
+    "Sex and age affect it.",
+    "Bone marrow function matters.",
+    "Nutrition can affect it."
+  ]
+}

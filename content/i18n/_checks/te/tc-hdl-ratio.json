@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio shows a healthier balance, generally linked to lower heart risk.",
+  "highMeans": "A higher ratio shows the balance tipped to the harmful side; discuss with a doctor.",
+  "cannotTellYou": "The ratio alone is not enough; actual cholesterol values, history and tests are needed.",
+  "faqAnswers": [
+    "No, it is calculated from the lipid test.",
+    "Fat type in diet, activity, body composition, smoking, age and hormones.",
+    "It shows more protective HDL share.",
+    "Maybe not; HDL matters too.",
+    "Ask which habits to change."
+  ]
+}

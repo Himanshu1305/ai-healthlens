@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower is read with the panel.",
+  "highMeans": "Higher is read with blood thinners; see a doctor quickly if bleeding.",
+  "cannotTellYou": "The range is for people not on blood thinners; the doctor sets your target.",
+  "faqAnswers": [
+    "Target differs; do not change dose yourself.",
+    "Yes, vitamin K food.",
+    "Yes, derived from PT.",
+    "It can rise.",
+    "INR equalises labs."
+  ]
+}

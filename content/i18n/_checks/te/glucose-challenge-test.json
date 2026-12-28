@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the threshold is generally within the expected range for this early check.",
+  "highMeans": "Above the threshold usually leads to a fuller follow-up test.",
+  "cannotTellYou": "It is only a first screen; the follow-up test and history matter.",
+  "faqAnswers": [
+    "No fasting needed; mention if you ate.",
+    "No, the threshold varies by institution.",
+    "Time, activity, sudden illness and some medicines can affect it.",
+    "FOGSI and DIPSI describe it as a convenient early pregnancy screen without fasting.",
+    "Ask whether and when a follow-up test is needed."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can sometimes mean fewer immune proteins.",
+  "highMeans": "A high level can reflect a more active immune system or more antibodies.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Inflammation matters.",
+    "Liver function matters.",
+    "Nutrition matters.",
+    "Age matters.",
+    "Immune activity matters."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can appear when the carrier protein is reduced, as in long illness, poor nutrition or excess iron.",
+  "highMeans": "High means spare carrier room, often when iron is low.",
+  "cannotTellYou": "It is read with serum iron, saturation and ferritin.",
+  "faqAnswers": [
+    "The body makes more carriers to grab iron.",
+    "Liver health affects it.",
+    "Pregnancy affects it.",
+    "Inflammation can affect it.",
+    "Methods differ; use your report range."
+  ]
+}

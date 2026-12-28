@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is normal and usually no concern.",
+  "highMeans": "A raised level can mean bile is not flowing well from liver or ducts. Talk to a doctor.",
+  "cannotTellYou": "One value does not show where or why; other liver tests and symptoms are needed.",
+  "faqAnswers": [
+    "Direct is processed; indirect is not yet.",
+    "Fasting can affect it; follow lab instructions.",
+    "Broken cells in the sample can affect it.",
+    "Bile flow, liver cell function and some medicines.",
+    "Ask whether any other test is needed."
+  ]
+}

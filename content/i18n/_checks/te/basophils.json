@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is usually nothing to worry about.",
+  "highMeans": "A higher share can appear with some allergic or inflammatory conditions. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "In allergic reactions they release signals that widen blood vessels and drive swelling.",
+    "Usually not; they are normally very few.",
+    "Thyroid conditions can affect it.",
+    "Allergic reactions, inflammatory conditions, medicines and infection.",
+    "No, it is read with the other white cell counts."
+  ]
+}

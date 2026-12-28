@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not a concern and is common in healthy people.",
+  "highMeans": "A high level can mean liver cells are inflamed or hurt. Worth discussing with a doctor.",
+  "cannotTellYou": "A raised value shows some stress on liver cells but cannot alone show why or how the liver works overall.",
+  "faqAnswers": [
+    "Yes, intense exercise in the day or two before the test can raise it.",
+    "Statins, paracetamol and herbal supplements can affect it; tell your doctor what you take.",
+    "Yes, both body weight and alcohol can affect it.",
+    "The time of day can change it a little.",
+    "No, they are two names for the same test."
+  ]
+}

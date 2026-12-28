@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower ratio points to a healthier balance between the two particle types and is more reassuring.",
+ "highMeans": "A higher ratio means harmful particles outnumber protective ones more, linked to greater heart risk. Discuss it.",
+ "cannotTellYou": "The ratio does not say whether heart disease is present or coming, and cut-offs vary by guideline.",
+ "faqAnswers": [
+  "Typical levels differ between sexes; see the range shown.",
+  "Yes; diet, activity, insulin resistance and family history too.",
+  "A doctor uses it as a combined marker of both particle systems.",
+  "A lower ratio is generally better.",
+  "See a doctor with the report and discuss all risk factors."
+ ]
+}

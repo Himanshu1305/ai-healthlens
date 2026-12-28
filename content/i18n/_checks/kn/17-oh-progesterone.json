@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low result is usually within the expected range and does not typically mean anything alone.",
+ "highMeans": "A high result can suggest an adrenal step for cortisol is working less well. A doctor can interpret.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, age and other tests.",
+ "faqAnswers": [
+  "Levels are highest in the morning; follow the doctor's timing.",
+  "Yes, cycle phase changes it in women.",
+  "Yes, age and puberty stage matter.",
+  "Inherited enzyme differences can affect it.",
+  "Recent illness or stress can raise it."
+ ]
+}

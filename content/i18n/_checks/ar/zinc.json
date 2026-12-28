@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can slow healing, dull taste and smell, thin hair and weaken defence.",
+  "highMeans": "Very high, usually from supplements, can lower copper uptake and immunity.",
+  "cannotTellYou": "Not enough alone; read with diet, symptoms, other tests.",
+  "faqAnswers": [
+    "Cereal and legume diets have compounds that block absorption.",
+    "Diet, vegetarian diet, growth, absorption.",
+    "They compete for uptake.",
+    "Ask first; too much can harm.",
+    "Growth concerns, frequent infections, low-zinc diet."
+  ]
+}

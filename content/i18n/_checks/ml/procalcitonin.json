@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level goes with a lower chance of a major bacterial infection, especially body-wide sepsis.",
+  "highMeans": "A higher level, especially a large one, goes with a greater chance of body-wide bacterial infection. Discuss it with a doctor.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms and other tests.",
+  "faqAnswers": [
+    "It rises less with viral infection than with bacterial, which makes the split useful.",
+    "Serious kidney problems or a rare thyroid cancer can raise it.",
+    "Levels usually fall within a day or two once the source is controlled, so repeats show the course.",
+    "No. A doctor decides about antibiotics.",
+    "Indian intensive care units use it more and more to guide antibiotics and watch for sepsis."
+  ]
+}

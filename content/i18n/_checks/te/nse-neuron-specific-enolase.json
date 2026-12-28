@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in range is reassuring when following a known condition.",
+  "highMeans": "A raised value most often reflects a haemolysed sample or recent neurological event.",
+  "cannotTellYou": "It cannot confirm or rule out cancer alone.",
+  "faqAnswers": [
+    "It is used mainly to monitor known cancer.",
+    "Yes, haemolysis falsely raises it; a repeat may be done.",
+    "No, several benign things raise it.",
+    "No, it is not for screening.",
+    "Brain injury after cardiac arrest can raise it."
+  ]
+}

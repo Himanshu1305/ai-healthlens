@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can mean less iron reaches tissues, seen with low iron or long inflammation.",
+  "highMeans": "High means more iron is circulating; tell your doctor.",
+  "cannotTellYou": "It is calculated and read with the whole iron panel.",
+  "faqAnswers": [
+    "Recent iron or transfusion can change it.",
+    "Some inherited iron conditions affect it.",
+    "Liver health matters.",
+    "The share of carrier that is filled.",
+    "No, the doctor reads it with ferritin and others."
+  ]
+}

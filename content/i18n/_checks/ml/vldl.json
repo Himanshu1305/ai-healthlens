@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower VLDL generally reflects lower triglycerides and is usually reassuring.",
+  "highMeans": "A higher VLDL reflects more fat-carrying particles and can go with metabolic issues and raised heart risk. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is commonly estimated from triglycerides.",
+    "High carbohydrate and sugar intake, alcohol, body weight and family history.",
+    "Yes, insulin resistance and diabetes can affect it.",
+    "As they unload fat, VLDL particles shrink into LDL.",
+    "Read it with the other lipid numbers."
+  ]
+}

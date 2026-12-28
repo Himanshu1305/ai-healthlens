@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower TSH often means the thyroid is more active, sometimes with fast heartbeat, warmth or weight loss.",
+  "highMeans": "A higher TSH often means the thyroid works slower, sometimes with tiredness, cold or gradual weight gain. Discuss it.",
+  "cannotTellYou": "On its own it cannot tell the cause or next steps without the hormones and symptoms.",
+  "faqAnswers": [
+    "Age is a factor.",
+    "Pregnancy changes it.",
+    "The time of day matters.",
+    "Some medicines can change it.",
+    "A recent illness can affect it."
+  ]
+}

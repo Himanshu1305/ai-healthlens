@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, estrogen pills raise it.",
+  "Higher weight and insulin resistance lower it.",
+  "Thyroid status changes it.",
+  "The liver is where it is mainly made.",
+  "It tends to rise with age in men."
+ ],
+ "lowMeans": "A low result leaves more usable hormone; often with higher weight, insulin resistance or underactive thyroid.",
+ "highMeans": "A high result holds more hormone, leaving less usable.",
+ "cannotTellYou": "SHBG alone does not describe hormone status."
+}

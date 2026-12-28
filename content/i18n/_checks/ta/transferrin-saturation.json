@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value suggests too little iron reaching tissues, which can go with low iron or long-term inflammation.",
+ "highMeans": "A high value means more iron circulating, with overload or too much intake. Discuss it.",
+ "cannotTellYou": "It is calculated from serum iron and TIBC and is read with the whole iron study.",
+ "faqAnswers": [
+  "Recent iron or transfusion can affect it; tell the doctor.",
+  "Some inherited iron conditions can affect it.",
+  "That is the range shown; check your report too.",
+  "Yes, liver health plays a part.",
+  "Ferritin shows stores; this shows how loaded the carriers are."
+ ]
+}

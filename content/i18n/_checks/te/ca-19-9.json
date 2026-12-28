@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is reassuring in follow-up but some people never make it, so imaging is also needed.",
+  "highMeans": "A raised value often reflects blocked bile or inflammation.",
+  "cannotTellYou": "Not a screening test; about one in 10 cannot make it and normal does not rule cancer out.",
+  "faqAnswers": [
+    "Some lack the Lewis antigen needed to make it.",
+    "Yes, blocked bile alone can raise it a lot and it falls when relieved.",
+    "Pancreatitis, bile duct infection, cirrhosis and some thyroid and lung conditions.",
+    "So changes can be compared properly.",
+    "Yes, but never proof alone."
+  ]
+}

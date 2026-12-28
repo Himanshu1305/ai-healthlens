@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low share is less common and can be linked to lower marrow output. Ask a doctor.",
+  "highMeans": "A high share can go with long-lasting infection or inflammation, or recovery from illness. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They clear debris and call in other immune cells.",
+    "It can be raised during recovery.",
+    "Some medicines can affect it; tell your doctor what you take.",
+    "Not much alone; it is read with the other white cell results.",
+    "It is watched as a clue in long-lasting infections and inflammatory conditions."
+  ]
+}

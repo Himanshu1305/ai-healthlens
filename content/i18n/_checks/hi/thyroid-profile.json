@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often points to a more active thyroid. Low T3 or T4 can mean less hormone available, with tiredness or feeling cold.",
+  "highMeans": "A high TSH often points to a slower thyroid. High T3 or T4 can come with warmth, restlessness, fast heartbeat or weight loss. Discuss it.",
+  "cannotTellYou": "No single number gives the cause. A doctor reads TSH, T3, T4 and symptoms together.",
+  "faqAnswers": [
+    "Adults: TSH 0.4 to 4.0, Total T3 80 to 200, Total T4 5.0 to 12.0.",
+    "TSH range changes by trimester; first trimester about 0.1 to 2.5.",
+    "Yes, TSH varies with time of day; recent illness and some medicines also matter.",
+    "Tell about pregnancy, medicines, contraceptive pill and biotin.",
+    "Thyroid conditions can run in families; close relatives may ask their doctors."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is read with the rest of the panel. Discuss it.",
+  "highMeans": "A higher value is read with any blood-thinning medicines and your picture. Discuss it.",
+  "cannotTellYou": "It cannot set your target; if on an anticoagulant your own team sets the intended INR.",
+  "faqAnswers": [
+    "The printed range is for people not taking blood thinners.",
+    "Vitamin K level is a factor.",
+    "Diet is a factor.",
+    "Liver function affects it.",
+    "PT and INR are read together."
+  ]
+}

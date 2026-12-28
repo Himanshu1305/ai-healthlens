@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low T3 can mean less hormone, sometimes with tiredness.",
+  "highMeans": "High T3 can mean more hormone; some feel restless, warm or a fast heartbeat.",
+  "cannotTellYou": "Not enough alone; read with TSH, other thyroid tests and symptoms.",
+  "faqAnswers": [
+    "Total includes the bound part; Free T3 is only unbound.",
+    "Yes, pregnancy can affect it.",
+    "Blood protein changes, medicines, sudden illness, nutrition.",
+    "It sets how fast cells use energy.",
+    "No, both directions matter."
+  ]
+}

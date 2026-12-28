@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Altitude affects it.",
+  "Nutrition affects it.",
+  "Bone marrow health matters.",
+  "Dehydration can show it higher.",
+  "Sex and age affect the range."
+ ],
+ "lowMeans": "Low may mean fewer made, lost or broken faster; often tiredness.",
+ "highMeans": "High can be dehydration, altitude or extra production.",
+ "cannotTellYou": "The count alone does not give the cause."
+}

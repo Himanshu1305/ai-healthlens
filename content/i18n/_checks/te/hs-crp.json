@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low hs-CRP is usually a good sign. It shows less quiet inflammation in vessel walls. It is not a cause for worry.",
+  "highMeans": "A high hs-CRP shows more inflammation in the body. Studies link long-term high levels to a greater chance of heart problems. Talk to a doctor.",
+  "cannotTellYou": "One number is not enough. A doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "To look at inflammation linked to the heart. It adds to a cholesterol test.",
+    "A recent infection can raise it for a while, so checking on two separate days helps.",
+    "Extra weight, metabolic syndrome and smoking can keep it higher. Some cholesterol medicines can lower it.",
+    "Large Indian studies reported higher values in city groups, possibly from diet and metabolism.",
+    "Ask how it looks next to cholesterol and whether to repeat it."
+  ]
+}

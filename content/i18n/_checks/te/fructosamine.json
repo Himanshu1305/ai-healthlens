@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Average sugar may be lower, or blood protein may be low.",
+  "highMeans": "Average sugar over recent weeks may have been raised; over time this affects vessels and nerves.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Useful for a shorter view or when HbA1c is unreliable.",
+    "RSSDI notes it can help with haemoglobin variants.",
+    "Thyroid function can change it.",
+    "Kidney or liver problems can affect it; tell the doctor.",
+    "Some medicines and red cell breakdown."
+  ]
+}

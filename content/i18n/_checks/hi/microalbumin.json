@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Within range suggests no albumin leak at these low levels.",
+ "highMeans": "Above range can be an early sign of kidney filter change, often with long-standing high sugar or BP; discuss.",
+ "cannotTellYou": "One high reading does not settle it; it is often repeated and read with other tests.",
+ "faqAnswers": [
+  "With diabetes or high BP regular checks are advised to watch the kidneys.",
+  "A single high value can be temporary; repeating confirms it.",
+  "Fever or urine infection can raise it; tell the doctor.",
+  "Hard exercise can raise it; tell the lab.",
+  "Menstrual blood can affect the sample; ask about a suitable day."
+ ]
+}

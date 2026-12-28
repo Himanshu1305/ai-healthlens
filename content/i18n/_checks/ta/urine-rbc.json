@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Menstrual blood is the most common cause.",
+  "Long-distance running can raise it.",
+  "Delay before spinning changes it.",
+  "Blood thinners can affect it; do not stop on your own.",
+  "Collection method matters."
+ ],
+ "lowMeans": "A count within range is expected.",
+ "highMeans": "Above range can mean bleeding or inflammation, or menstrual blood; cell shape helps.",
+ "cannotTellYou": "The count alone does not give the cause."
+}

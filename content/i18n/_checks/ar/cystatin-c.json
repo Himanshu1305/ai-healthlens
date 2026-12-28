@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not a concern.",
+  "highMeans": "High can mean weaker filtering and may catch early changes.",
+  "cannotTellYou": "Not enough alone; read with creatinine, urine tests and history.",
+  "faqAnswers": [
+    "Filtering, thyroid, medicines, age, inflammation.",
+    "Far less than creatinine.",
+    "It is usually an extra check.",
+    "Yes, thyroid function can change it.",
+    "Ask about repeating to compare."
+  ]
+}

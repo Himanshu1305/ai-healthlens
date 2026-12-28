@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower two-hour value can mean sugar was brought down quickly.",
+  "highMeans": "A higher two-hour value can mean the body is slower to bring sugar down.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "One before the drink and one about two hours after.",
+    "Any illness or infection can affect it.",
+    "Yes, recent diet is a factor.",
+    "Yes, fasting length matters.",
+    "The DIPSI approach uses a single non-fasting 75g glucose test in pregnancy."
+  ]
+}

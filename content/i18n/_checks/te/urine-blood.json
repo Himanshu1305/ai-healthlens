@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result suggests no meaningful blood.",
+  "highMeans": "A positive result means red cells or pigment are present and the cause should be looked into with a doctor.",
+  "cannotTellYou": "The strip does not show where or why; microscopy and other checks are needed.",
+  "faqAnswers": [
+    "Menstrual blood gives a positive; tell the doctor.",
+    "Long hard running can trigger it.",
+    "Beetroot or berries change colour only; test if unsure.",
+    "Yes, bleach in the container can disturb it.",
+    "Discuss it with a doctor, who will look for the source."
+  ]
+}

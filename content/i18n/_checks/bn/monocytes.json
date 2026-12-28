@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low share is less common and can be linked to lower bone marrow output. Discuss with a doctor.",
+  "highMeans": "A high share can be seen with infection or inflammation that lasts long, or while recovering from illness. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, it can appear higher during recovery.",
+    "Yes, some medicines can; tell the doctor what you take.",
+    "Clues about infections or inflammation that last a long time.",
+    "They clear dead cells and debris and signal other immune cells.",
+    "It is usually part of the white cell breakdown."
+  ]
+}

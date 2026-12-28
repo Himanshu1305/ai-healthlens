@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is normal; the kidneys are keeping sugar.",
+  "highMeans": "A positive result may mean blood sugar spilled over, or the kidneys let it through at a lower level.",
+  "cannotTellYou": "Urine sugar alone is not enough to judge blood sugar control.",
+  "faqAnswers": [
+    "A carb-heavy meal can affect it.",
+    "Some diabetes medicines affect it.",
+    "Vitamin C supplements can affect it.",
+    "Pregnancy can affect it.",
+    "Urine concentration matters."
+  ]
+}

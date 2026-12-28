@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower hs-CRP is usually seen as a good sign and needs no concern.",
+ "highMeans": "A higher hs-CRP points to more inflammation in the body. Studies link it to a greater chance of heart problems over time. Discuss it with a doctor.",
+ "cannotTellYou": "This test does not tell where or why inflammation is present. One result alone is not enough.",
+ "faqAnswers": [
+  "Both measure the same protein; hs-CRP is a finer method that picks up very small amounts.",
+  "It looks at inflammation linked to the heart and adds to the cholesterol test.",
+  "Yes, a recent infection or illness can briefly raise it, so it is sometimes read on two separate days.",
+  "Extra weight, metabolic syndrome and smoking; some cholesterol-lowering medicines can lower it.",
+  "Large Indian studies reported higher hs-CRP in city populations, possibly from diet and metabolic patterns."
+ ]
+}

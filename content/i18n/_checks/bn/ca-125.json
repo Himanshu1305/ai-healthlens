@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Within range is reassuring but no guarantee.",
+  "highMeans": "Usually a harmless cause; checked with scan and symptoms.",
+  "cannotTellYou": "It is not an ovarian cancer test; high is not cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "Yes, often higher.",
+    "Can rise especially in the first three months.",
+    "Fibroids, endometriosis, pelvic infection, simple cysts.",
+    "Trend says more.",
+    "No; alone proves nothing."
+  ]
+}

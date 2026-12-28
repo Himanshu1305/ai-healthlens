@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "DIPSI supports a single non-fasting 75g glucose test in pregnancy; follow your doctor's method.",
+    "Ask the lab; usually nothing is eaten until the second sample.",
+    "Tell the lab staff; the test may need another day.",
+    "Illness can affect it; ask the doctor whether to postpone.",
+    "Recent diet and activity matter; ask before changing them for the test.",
+    "The loaded test gives a fuller picture of sugar handling."
+  ],
+  "lowMeans": "The body may have brought sugar down quickly; a doctor can explain.",
+  "highMeans": "The body may be slower than usual at bringing sugar down; discuss with a doctor alongside other results.",
+  "cannotTellYou": "Illness, diet and fasting time can change the result, so a doctor's review is needed."
+}

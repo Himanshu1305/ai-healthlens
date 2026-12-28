@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower FT3 can mean less active hormone, sometimes with tiredness or sluggishness.",
+ "highMeans": "A higher FT3 can mean more active hormone; some feel warm, jittery or a fast heartbeat.",
+ "cannotTellYou": "FT3 alone does not give the whole thyroid picture.",
+ "faqAnswers": [
+  "Total includes bound and free; free is only the unbound part.",
+  "Yes, a sudden illness can affect it.",
+  "Fasting status, medicines, age and lab method can affect it.",
+  "Lab methods differ; read with the printed range.",
+  "It shows the thyroid hormone form the body can put to work."
+ ]
+}

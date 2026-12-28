@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or in-range value is reassuring during follow-up, with exam and scan.",
+ "highMeans": "A raised value often has a benign breast or liver cause.",
+ "cannotTellYou": "Not a screening test; normal does not rule cancer out.",
+ "faqAnswers": [
+  "No, it is not used to screen.",
+  "Fibroadenoma or mastitis.",
+  "It can rise in pregnancy and breastfeeding.",
+  "Hepatitis or cirrhosis can raise it.",
+  "Very little alone; the change across tests is watched."
+ ]
+}

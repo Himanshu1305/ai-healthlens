@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No, it needs no fasting.",
+  "No, it is a first step; the doctor will advise the follow-up.",
+  "Whether you had eaten, time of day, activity, sudden illness and some medicines.",
+  "FOGSI and DIPSI describe it as an early, convenient non-fasting pregnancy screen.",
+  "No, it varies by institution; see your report and doctor."
+ ],
+ "lowMeans": "Generally within the expected range for this early check; a doctor can explain.",
+ "highMeans": "Usually leads to a further test for a clearer picture; discuss with a doctor.",
+ "cannotTellYou": "It is only a screen and cannot settle by itself whether there is diabetes."
+}

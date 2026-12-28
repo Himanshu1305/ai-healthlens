@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level can be seen with blood loss, extra fluid or low red cells; tiredness or breathlessness may occur.",
+  "highMeans": "A higher level can mean dehydration or more red cells than usual. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, being low on fluid can make it read higher.",
+    "Yes, altitude affects it.",
+    "Blood flows more thickly and the heart works harder.",
+    "Together they show red cell levels and possible dehydration.",
+    "Anaemia is very common in women of reproductive age in India, and a low value is one way it shows."
+  ]
+}

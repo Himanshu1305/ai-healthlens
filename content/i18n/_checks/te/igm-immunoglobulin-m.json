@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can reflect reduced early antibody output and is context for the doctor.",
+  "highMeans": "A high level most often reflects a recent infection, or autoimmune or liver conditions.",
+  "cannotTellYou": "One reading cannot tell benign from significant; repeats or further tests may be needed.",
+  "faqAnswers": [
+    "It is the first response and usually settles.",
+    "Most often not; recent infection is commonest.",
+    "Sometimes a repeat or electrophoresis, as routine follow-up.",
+    "Primary biliary cholangitis characteristically raises it.",
+    "Liver disease and inflammation can raise antibodies."
+  ]
+}

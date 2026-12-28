@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A ratio in the normal range is reassuring and suggests albumin is not leaking much.",
+ "highMeans": "A higher ratio can mean more albumin passing the kidney filter, which can go with strain from high sugar or blood pressure. Discuss it.",
+ "cannotTellYou": "One result does not settle kidney status or show the cause. A doctor follows it over time with other tests.",
+ "faqAnswers": [
+  "How dilute the sample is can distort a plain protein figure; the ratio cancels that out.",
+  "A first morning sample is preferred for the most reliable result.",
+  "Indian guidelines advise at least yearly ACR if you have diabetes or high blood pressure.",
+  "Recent hard exercise, illness or fever, menstrual blood in the sample and low muscle mass can affect it.",
+  "More protein is slipping through and the filter is under strain; a doctor tracks it over time."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Yes. Reduced kidney function is the commonest reason for a rise.",
+    "Some viral infections and inflammatory conditions can raise it through cell turnover.",
+    "One reading means little; doctors look at whether it is steady, rising or falling over time.",
+    "Dialysis is a factor; the care team takes it into account.",
+    "In a known blood condition it is one input alongside other tests, never a standalone finding."
+  ],
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "Kidney tubules may reabsorb less, or there is more cell turnover or immune activity. Discuss with a doctor.",
+  "cannotTellYou": "This number cannot separate reduced kidney clearance from a blood or immune cause; kidney tests and other information are needed."
+}

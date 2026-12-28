@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is reassuring in follow-up, but some never make it, so imaging matters.",
+ "highMeans": "A raised value often reflects blocked bile or inflammation.",
+ "cannotTellYou": "Not a screening test; a normal result does not rule cancer out.",
+ "faqAnswers": [
+  "An inherited variation means some lack the Lewis antigen.",
+  "Blocked bile can raise it a lot; it falls when relieved.",
+  "Pancreatitis or cholangitis.",
+  "Cirrhosis and similar can raise it.",
+  "Same method makes comparison over time sound."
+ ]
+}

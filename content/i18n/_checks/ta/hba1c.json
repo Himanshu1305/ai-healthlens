@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It is a months-long average; ask the lab about preparation.",
+  "Red cell life, unusual haemoglobin, iron deficiency, some medicines, lab method.",
+  "It is a long-term average, not one day.",
+  "Yes, iron-deficiency anaemia can affect it.",
+  "A doctor, with other tests."
+ ],
+ "lowMeans": "Lower usually reflects lower average sugar; very low can point to shorter red cell life.",
+ "highMeans": "Higher can mean raised average sugar over recent months; lower is generally the goal. Discuss with a doctor.",
+ "cannotTellYou": "One HbA1c cannot confirm or rule out diabetes; needs repeat testing and review."
+}

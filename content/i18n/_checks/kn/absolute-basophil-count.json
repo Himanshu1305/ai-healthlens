@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "These cells are naturally very few; check the report's range.",
+  "Allergies, chronic inflammation, marrow activity and some medicines.",
+  "No, it is only a count; a doctor decides further tests.",
+  "One cell type makes sense only within the whole picture.",
+  "That depends on other results and symptoms; the doctor will say."
+ ],
+ "lowMeans": "Little meaning on its own; read with the rest of the count.",
+ "highMeans": "Uncommon and read with the rest of the blood count; discuss with a doctor.",
+ "cannotTellYou": "No conclusion from this small number alone; a doctor looks at history and other tests."
+}

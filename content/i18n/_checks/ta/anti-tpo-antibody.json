@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or negative level is common and usually reassuring, suggesting little immune activity against the enzyme.",
+ "highMeans": "A higher level can mean the immune system is acting on the thyroid, often seen in ongoing thyroid conditions. Discuss it.",
+ "cannotTellYou": "It does not show how much hormone the thyroid makes now; that needs TSH, T4, symptoms and a doctor.",
+ "faqAnswers": [
+  "Usually reassuring, but still mention any symptoms to a doctor.",
+  "Personal or family history of immune conditions, pregnancy, iodine intake, smoking and age can affect it.",
+  "To understand what may sit behind a shifting thyroid pattern.",
+  "The hormone-making step can be strained over time.",
+  "Yes, check the range on your own report."
+ ]
+}

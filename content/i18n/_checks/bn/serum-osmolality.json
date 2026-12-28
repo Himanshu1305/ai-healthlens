@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low means diluted blood, from much water or hormone causes lowering sodium.",
+  "highMeans": "High means concentrated blood from dehydration, high sugar or urea. Tell your doctor.",
+  "cannotTellYou": "It does not say which substance is raising it.",
+  "faqAnswers": [
+    "Yes, fluid intake matters.",
+    "Glucose adds particles.",
+    "Alcohol and similar substances change it.",
+    "Sodium is a large part.",
+    "Talk to your doctor."
+  ]
+}

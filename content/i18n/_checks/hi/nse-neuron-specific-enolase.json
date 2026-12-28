@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or in-range value is reassuring during follow-up.",
+ "highMeans": "A raised value often reflects a haemolysed sample or recent brain event.",
+ "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+ "faqAnswers": [
+  "Yes; broken red cells release it, a repeat may follow.",
+  "Head injury, after cardiac arrest, stroke, seizures.",
+  "No; read with history and scans.",
+  "No, not used to screen.",
+  "Small-cell lung cancer and neuroblastoma once known."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean less hormone, with tiredness, cold or dry skin. A doctor explains.",
+  "highMeans": "A high level can mean more hormone, with warmth, anxiety or weight loss. Discuss with a doctor.",
+  "cannotTellYou": "One value is not final; TSH, symptoms and history are needed.",
+  "faqAnswers": [
+    "It can; tell the doctor.",
+    "Liver problems and blood protein changes can affect it.",
+    "Pregnancy can change it, so a doctor keeps that in mind.",
+    "The body turns T4 into the active form.",
+    "Ask whether your medicines change it."
+  ]
+}

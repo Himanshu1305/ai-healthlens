@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can mean the body cleared sugar quickly, or follow a low-carbohydrate meal.",
+  "highMeans": "A higher value can mean slower clearing of sugar; sugar that stays high affects blood vessels and nerves over time. Discuss with a doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Follow the lab or doctor's timing; the value changes with sampling time.",
+    "Yes, what and how much you ate changes the value.",
+    "Activity, stress, stomach emptying and some medicines can affect it.",
+    "South Asian meals are often high in carbohydrates, which RSSDI notes can push after-meal sugar higher.",
+    "Ask how it looks together with fasting sugar."
+  ]
+}

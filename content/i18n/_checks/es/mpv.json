@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Platelet size is typical for most healthy adults.",
+    "Ranges vary slightly between labs; use your report's.",
+    "Larger platelets are often freshly released.",
+    "Yes, nutrition can affect it.",
+    "Blood-thinning drugs can affect it."
+  ],
+  "lowMeans": "A low value may mean the marrow makes fewer platelets or link to nutrient shortages. Discuss it.",
+  "highMeans": "A high value can mean more platelets made or activated, seen in some inflammatory or heart settings.",
+  "cannotTellYou": "MPV alone says little; it is read with platelet count and symptoms."
+}

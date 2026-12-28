@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A first morning sample is preferred for reliability.",
+    "Indian guidelines advise an ACR check at least once a year with diabetes or high blood pressure.",
+    "Recent hard exercise can affect the result, so mention it.",
+    "Menstrual blood in the sample can affect it, so ask whether to give it another day.",
+    "Dilution can distort a plain protein figure; the ratio gives a steadier picture."
+  ],
+  "lowMeans": "A ratio in the normal range is reassuring and suggests little albumin leak.",
+  "highMeans": "More albumin may be passing the kidney filter. This can go with strain from high sugar or blood pressure. Discuss with a doctor.",
+  "cannotTellYou": "One sample cannot settle the state of the kidneys. Exercise or fever can change that day's value, and a doctor looks at other information."
+}

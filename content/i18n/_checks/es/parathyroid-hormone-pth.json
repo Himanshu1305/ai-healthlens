@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To check calcium and phosphate balance and gland function.",
+    "Vitamin D status affects PTH.",
+    "Yes, magnesium level can also change PTH.",
+    "There is mild daily variation.",
+    "Kidney function affects it, and low calcium raises it."
+  ],
+  "lowMeans": "With high calcium, a low result can mean the body senses enough; with low calcium it can point to underactive glands.",
+  "highMeans": "A high result can link to overactive glands, low vitamin D or long-term kidney disease; read with calcium.",
+  "cannotTellYou": "PTH alone says little; it is read with calcium and other tests."
+}

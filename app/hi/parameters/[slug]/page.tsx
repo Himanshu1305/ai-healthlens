@@ -12,6 +12,7 @@ import { hindiFaqsWithRomanized } from "@/content/hi/romanized";
 import { langFontClass, langFontStyle } from "@/content/i18n/fonts";
 import { ParameterShareLanguageBar } from "@/components/ParameterShareLanguageBar";
 import { liveLanguagesFor } from "@/content/i18n/hub";
+import { hreflangFor } from "@/lib/i18n/hreflang";
 import { article as articleLd, faqPage, breadcrumbList, medicalWebPage, jsonLdString } from "@/lib/seo/jsonld";
 
 /**
@@ -49,7 +50,7 @@ export async function generateMetadata({
       canonical: url,
       // Language Hub: x-default points to the per-parameter hub (the fallback for
       // unmatched languages); en points to the English page — reciprocal cluster.
-      languages: { hi: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` },
+      languages: { ...hreflangFor(p.enSlug, base), hi: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` },
     },
     openGraph: { title: `${p.h1} — ${p.testName}`, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };
@@ -138,14 +139,16 @@ export default async function HindiParameterPage({
       </section>
 
       {/* Reference range — the fixed, cited fact. */}
-      <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="hi-range">
-        <h2 className="font-serif text-xl font-semibold text-ink">सामान्य रेंज</h2>
-        <p className="mt-2 text-ink tabular-nums">{p.rangeFact}</p>
-        <p className="mt-2 text-xs text-muted">स्रोत (Source): {p.citation}</p>
-        <p className="mt-2 text-sm text-status-warn">
-          हर लैब की रेंज थोड़ी अलग हो सकती है — आपकी रिपोर्ट पर छपी रेंज ही आप पर लागू होती है।
-        </p>
-      </section>
+      {p.rangeFact && (
+        <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="hi-range">
+          <h2 className="font-serif text-xl font-semibold text-ink">सामान्य रेंज</h2>
+          <p className="mt-2 text-ink tabular-nums">{p.rangeFact}</p>
+          <p className="mt-2 text-xs text-muted">स्रोत (Source): {p.citation}</p>
+          <p className="mt-2 text-sm text-status-warn">
+            हर लैब की रेंज थोड़ी अलग हो सकती है — आपकी रिपोर्ट पर छपी रेंज ही आप पर लागू होती है।
+          </p>
+        </section>
+      )}
 
       <section className="mt-6">
         <h2 className="font-serif text-xl font-semibold text-ink">स्तर कम होने का क्या मतलब है?</h2>
@@ -168,7 +171,9 @@ export default async function HindiParameterPage({
 
       {p.foodsNote && (
         <section className="mt-6" data-testid="hi-foods">
-          <h2 className="font-serif text-xl font-semibold text-ink">आयरन से भरपूर खाद्य पदार्थ</h2>
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {p.foodHubSlug === "iron-rich-foods" ? "आयरन से भरपूर खाद्य पदार्थ" : "खाने से जुड़ी बात"}
+          </h2>
           <p className="mt-2 leading-relaxed text-muted">{p.foodsNote}</p>
           {p.foodHubSlug && (
             <p className="mt-3 text-sm">
@@ -177,7 +182,7 @@ export default async function HindiParameterPage({
                 data-testid="hi-food-hub"
                 className="font-medium text-brand underline underline-offset-4"
               >
-                आयरन से भरपूर खाद्य पदार्थ देखें (English) →
+                {p.foodHubSlug === "iron-rich-foods" ? "आयरन से भरपूर खाद्य पदार्थ देखें" : "इससे जुड़े खाने की चीज़ें देखें"} (English) →
               </Link>
             </p>
           )}

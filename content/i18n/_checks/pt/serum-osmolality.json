@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means diluted blood, often from too much water or hormone conditions lowering sodium.",
+  "highMeans": "A high level means concentrated blood, often from dehydration, high sugar or urea; thirst and confusion can occur.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, fluid intake matters.",
+    "Yes, blood sugar matters.",
+    "Sodium is a main particle.",
+    "Alcohol and other substances can.",
+    "Yes, urea is a factor."
+  ]
+}

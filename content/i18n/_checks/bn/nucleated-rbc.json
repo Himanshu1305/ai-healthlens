@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Having none in adult blood is the normal result and needs no action.",
+  "highMeans": "Seeing them in adults can mean marrow strain or early release, and usually needs a closer look. Take the report to your doctor.",
+  "cannotTellYou": "The count alone cannot say why these cells are in blood. A doctor checks other tests, symptoms and history.",
+  "faqAnswers": [
+    "It is normal in newborns. Still show the report to the child's doctor.",
+    "Marrow strain, marked anaemia, low oxygen and some blood states.",
+    "No. Zero is normal for adults.",
+    "Mature red cells have no nucleus, as it is removed before they enter blood.",
+    "A doctor may ask for another CBC or other tests."
+  ]
+}

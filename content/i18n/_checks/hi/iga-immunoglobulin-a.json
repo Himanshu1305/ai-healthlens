@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is fairly common and sometimes of no consequence.",
+ "highMeans": "A high value often reflects chronic infection, autoimmune or liver disease.",
+ "cannotTellYou": "A raised value alone cannot identify the cause.",
+ "faqAnswers": [
+  "It guards gut, nose and lung linings; blood level is only part.",
+  "Often harmless; sometimes links with more infections.",
+  "Yes, alcohol-related liver disease or cirrhosis can raise it.",
+  "Long inflammation can raise several antibody classes.",
+  "No; change across tests is tracked."
+ ]
+}

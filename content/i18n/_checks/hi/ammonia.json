@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is usually not a concern.",
+ "highMeans": "A high level can mean the liver is clearing ammonia less well or more protein is being broken down; over time it can cloud thinking.",
+ "cannotTellYou": "Sample handling can change the number and one result does not show the cause.",
+ "faqAnswers": [
+  "So the reading stays true until it reaches the lab.",
+  "Dietary protein can affect it.",
+  "Tourniquet use can affect the result; lab staff manage this.",
+  "The liver clears it before it reaches the brain; build-up can cloud thinking.",
+  "To check how well the liver clears this protein waste."
+ ]
+}

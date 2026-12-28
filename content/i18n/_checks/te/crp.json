@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or undetectable level suggests no major body-wide inflammation at the time.",
+  "highMeans": "A higher level shows an inflammatory response, which can come from infection, injury, autoimmune activity or other causes. Worth discussing with a doctor.",
+  "cannotTellYou": "CRP rises with inflammation anywhere, so alone it cannot show where it is or why.",
+  "faqAnswers": [
+    "It usually rises within hours and peaks around a day or two.",
+    "It can; bacterial infections usually raise it more than viral ones.",
+    "Yes, extra weight and metabolic syndrome can nudge it up.",
+    "Some medicines that lower immunity can blunt the rise.",
+    "It helps track fever, rheumatic fever and infection after surgery."
+  ]
+}

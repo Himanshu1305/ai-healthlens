@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can go with low protein intake, the liver making less urea, or muscle breakdown.",
+  "highMeans": "A high ratio can mean less blood reaching kidneys, more protein breakdown or gut bleeding. Talk to a doctor.",
+  "cannotTellYou": "The ratio is only a clue; separate values, symptoms and tests are needed.",
+  "faqAnswers": [
+    "Hydration and kidney blood flow affect it.",
+    "Protein in diet can affect it.",
+    "Muscle mass can change creatinine and the ratio.",
+    "To understand the pattern when kidney values rise.",
+    "Ask how much water to drink and when to retest."
+  ]
+}

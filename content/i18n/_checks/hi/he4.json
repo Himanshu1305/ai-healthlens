@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value read with CA-125 is reassuring; scan and exam still guide.",
+ "highMeans": "A raised value often reflects reduced kidney clearance or age.",
+ "cannotTellYou": "Not a stand-alone cancer test; normal does not rule out.",
+ "faqAnswers": [
+  "It is less affected by endometriosis than CA-125.",
+  "The kidneys clear it; reduced function raises it.",
+  "Older age and post-menopause nudge it up.",
+  "Some benign lung conditions raise it.",
+  "The specialist decides; trend is often watched."
+ ]
+}

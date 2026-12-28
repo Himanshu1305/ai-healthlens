@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can reflect a different liver pattern, often not linked to alcohol.",
+  "highMeans": "A higher ratio can go with alcohol-related strain or other patterns of liver cell injury.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, alcohol is a factor.",
+    "Yes, muscle involvement matters.",
+    "Vitamin B6 level is a factor.",
+    "Yes, liver scarring can.",
+    "No, a doctor looks at each enzyme and other tests."
+  ]
+}

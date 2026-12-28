@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Unexpected milk leakage, cycle changes or trouble conceiving.",
+    "Highest during sleep.",
+    "Recent nipple stimulation or sexual activity can raise it.",
+    "Some drugs for mood, nausea or mental health.",
+    "Pregnancy and breastfeeding affect it."
+  ],
+  "lowMeans": "A low result is usually not a concern.",
+  "highMeans": "A high result can link to a benign pituitary growth, some drugs or underactive thyroid; stress or feeding also raise it.",
+  "cannotTellYou": "One high value does not give the cause."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, CK-MB peaks and then falls, so timing matters.",
+  "Yes, large amounts of other muscle damage can raise it.",
+  "Kidney failure can slow how fast CK-MB clears.",
+  "Repeat tests over time tell more than one result.",
+  "Troponin tests have largely taken its place."
+ ],
+ "lowMeans": "A normal CK-MB makes major heart muscle injury unlikely at the time of the test. Repeat tests and symptoms still matter.",
+ "highMeans": "A higher CK-MB, especially above 6% of total CK, can point to the heart being part of the muscle injury. Discuss with a doctor.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests."
+}

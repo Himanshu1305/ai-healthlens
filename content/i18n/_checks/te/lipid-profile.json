@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often reflects a healthy balance of blood fats; very low levels are occasionally linked to other matters.",
+  "highMeans": "A higher value means more cholesterol in the blood and can point to raised heart risk. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It includes cholesterol in LDL, HDL, VLDL and other particles.",
+    "Saturated and trans fat, family history, low activity, thyroid function and age.",
+    "Studies note South Asians often develop heart disease younger and at lower cholesterol levels.",
+    "Thyroid function can affect cholesterol.",
+    "No; it includes protective HDL, so the separate values matter too."
+  ]
+}

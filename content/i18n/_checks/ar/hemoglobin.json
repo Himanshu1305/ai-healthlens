@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A lower level often means fewer or smaller red cells, which is why people feel tired or breathless. It can be linked to low iron or other nutrients.",
+  "highMeans": "A higher level can happen with dehydration or high altitude, or extra red cells from the marrow. Discuss it.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The blood carries less oxygen to muscles and organs.",
+    "Iron intake affects it.",
+    "Hydration affects it and dehydration can raise it.",
+    "Menstrual blood loss can lower it.",
+    "Chronic illness is a factor.",
+    "The blood flows more thickly and the heart pushes harder."
+  ]
+}

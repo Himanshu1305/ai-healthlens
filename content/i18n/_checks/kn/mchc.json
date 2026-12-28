@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value means cells are less densely filled, which can be linked to low iron or thalassemia trait.",
+ "highMeans": "A high value can be seen in some inherited red cell conditions or strong dehydration. Discuss with a doctor.",
+ "cannotTellYou": "This number cannot give the cause. A doctor reads it with other CBC measures, symptoms and history.",
+ "faqAnswers": [
+  "No. MCH is the amount per cell; MCHC is how concentrated it is.",
+  "Iron, red cell membrane conditions, hydration, thalassemia trait and ongoing blood loss.",
+  "Ongoing blood loss can affect it. Tell your doctor about it.",
+  "Less densely filled cells carry less oxygen for their size.",
+  "No need. Show the full CBC report to a doctor."
+ ]
+}

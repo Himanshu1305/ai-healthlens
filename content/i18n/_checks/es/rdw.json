@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It helps tell apart causes of anaemia.",
+    "Low iron can change it.",
+    "B12 and folate levels also matter.",
+    "A recent transfusion can change it; tell the doctor.",
+    "Yes, thalassaemia and long-term illness can affect it."
+  ],
+  "lowMeans": "A low value means red cells are very even in size, usually nothing to worry about.",
+  "highMeans": "A high value means more size variation, seen with some nutrient shortages. Discuss it.",
+  "cannotTellYou": "It is a clue; a doctor reads it with other blood values and history."
+}

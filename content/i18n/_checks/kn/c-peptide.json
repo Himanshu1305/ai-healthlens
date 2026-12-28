@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It reflects only the body's own insulin, not injected.",
+  "RSSDI guidance uses it to help tell types apart when treatment is unclear.",
+  "Yes, kidney function affects it.",
+  "Fasting and timing matter; follow the lab's instructions.",
+  "With less of your own insulin, sugar may leave the blood less easily."
+ ],
+ "lowMeans": "The pancreas may be making less insulin than usual; a doctor can explain.",
+ "highMeans": "The body may be making plenty of insulin; a doctor reads it with sugar results.",
+ "cannotTellYou": "This alone does not answer diabetes questions; sugar results, history and sample timing are needed."
+}

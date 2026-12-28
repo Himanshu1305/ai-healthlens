@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Under strain it can route T4 here, dialling down metabolism.",
+  "Yes, fasting is one factor.",
+  "Serious illness can change it; a doctor takes that into account.",
+  "Yes, liver function and some medicines can affect it.",
+  "No; T3 is active, reverse T3 is inactive."
+ ],
+ "lowMeans": "Usually not a concern on its own; read with other thyroid results.",
+ "highMeans": "Hormone may be shifting to the inactive form, often during illness or physical stress. Discuss with a doctor.",
+ "cannotTellYou": "It cannot tell alone whether the thyroid has a problem; a doctor looks at TSH and history."
+}

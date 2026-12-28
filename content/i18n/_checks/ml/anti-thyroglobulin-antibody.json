@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No. Both are thyroid antibodies but target different proteins.",
+    "Antibodies can skew a thyroglobulin reading, so both are weighed together.",
+    "Sex and age are among the factors that affect it.",
+    "Iodine intake is a relevant factor.",
+    "Yes. Family history and immune conditions help the doctor."
+  ],
+  "lowMeans": "A low or negative level is common and reassuring, suggesting little immune activity against this protein.",
+  "highMeans": "The immune system may be acting on thyroid proteins. The doctor reads it with other thyroid results. Discuss it.",
+  "cannotTellYou": "This antibody does not show hormone levels; tests such as TSH are needed."
+}

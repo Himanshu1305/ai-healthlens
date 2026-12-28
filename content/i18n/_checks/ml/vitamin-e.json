@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Not without asking a doctor, as clotting can be affected.",
+    "Yes. Supplements raise the level.",
+    "Long-term gut conditions can affect absorption.",
+    "Inherited fat-carrying differences can affect it.",
+    "Nuts, seeds and oils are good sources, in moderation as part of a balanced diet.",
+    "By shielding cell walls it helps keep immune defences in order."
+  ],
+  "lowMeans": "Low levels can cause nerve and muscle symptoms; severe cases can break down red cells, mainly in premature babies.",
+  "highMeans": "A very high level, usually from supplements, can slow clotting; tell a doctor.",
+  "cannotTellYou": "The level alone cannot settle that symptoms are due to it; other checks are needed."
+}

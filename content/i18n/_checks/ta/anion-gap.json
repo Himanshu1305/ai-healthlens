@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low gap is uncommon and can follow low albumin, some protein conditions or a lab issue.",
+ "highMeans": "A high gap means extra acids have built up, which can reflect poorly controlled diabetes, starvation, kidney failure or some poisonings. Discuss it.",
+ "cannotTellYou": "The number does not say which acid or why; other results and symptoms are needed.",
+ "faqAnswers": [
+  "No, it is calculated.",
+  "Albumin changes it, so a corrected value is sometimes used.",
+  "How breathing adjusts is a factor.",
+  "To sort out the cause of too much acid.",
+  "Medicines and poisons can affect it; tell the doctor."
+ ]
+}

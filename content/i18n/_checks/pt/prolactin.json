@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is usually not a concern.",
+  "highMeans": "A high value can link to a benign pituitary growth, some medicines or an underactive thyroid; stress and recent feeding also raise it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is highest during sleep.",
+    "Recent nipple stimulation or sex can raise it.",
+    "Stress at the draw can raise it.",
+    "Some medicines for mood, nausea or mental health can change it.",
+    "Pregnancy and breastfeeding raise it."
+  ]
+}

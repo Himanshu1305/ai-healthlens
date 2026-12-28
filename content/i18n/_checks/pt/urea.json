@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can go with low protein intake or the liver making less.",
+  "highMeans": "A high level can mean less kidney clearance, high protein intake or more protein breakdown.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A high-protein diet can raise it.",
+    "Hydration matters.",
+    "Fever or injury can raise protein breakdown.",
+    "The liver makes urea.",
+    "The kidneys clear it."
+  ]
+}

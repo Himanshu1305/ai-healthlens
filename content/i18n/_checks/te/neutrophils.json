@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower share may point to a viral illness, some medicines or lower bone marrow output. Worth discussing with a doctor.",
+  "highMeans": "A higher share often means the body is fighting bacteria; stress or steroids can also raise it. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They swarm the site and swallow invading bacteria.",
+    "Hard exercise or stress can raise them.",
+    "Yes, some viral illnesses can lower the share.",
+    "Yes, steroids can raise them and some medicines lower them.",
+    "It is best read with the total white cell count."
+  ]
+}

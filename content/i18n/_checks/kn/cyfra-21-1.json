@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is usual and reassuring when following a condition; read with symptoms.",
+ "highMeans": "A raised value most often has a benign cause such as reduced kidney clearance, a lung condition or smoking.",
+ "cannotTellYou": "It cannot confirm or rule out cancer alone; read with history, exam and other tests.",
+ "faqAnswers": [
+  "It is called one, but that does not mean cancer is present; mainly used to monitor a known cancer.",
+  "No, it cannot confirm cancer; kidney, liver, lung conditions and smoking can raise it.",
+  "No, it is not recommended for screening.",
+  "Reassuring but it does not rule cancer out by itself.",
+  "Methods differ, so use the same lab for monitoring."
+ ]
+}

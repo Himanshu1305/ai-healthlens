@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means platelets are very even in size, usually nothing to worry about.",
+  "highMeans": "A higher value means more size variation, which can go with some inflammatory or blood conditions. Talk to a doctor.",
+  "cannotTellYou": "The number alone gives no cause; read it with count, MPV and health details.",
+  "faqAnswers": [
+    "MPV is average size; PDW is the spread of sizes.",
+    "With MPV it helps show whether platelets are made evenly.",
+    "Production rate, inflammation, marrow function, infections and nutrition.",
+    "It means sizes are close and usually not a concern.",
+    "Ask whether anything needs another look."
+  ]
+}

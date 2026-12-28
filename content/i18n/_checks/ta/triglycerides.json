@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Refined carbs and sugar affect it.",
+  "Alcohol affects it.",
+  "Inactivity affects it.",
+  "Uncontrolled diabetes raises it.",
+  "It matters."
+ ],
+ "lowMeans": "Low usually reflects healthy handling.",
+ "highMeans": "High can reflect extra calories or insulin resistance; linked to heart risk.",
+ "cannotTellYou": "It alone does not give cause or heart risk."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often reflects a healthy balance of blood fats; very low levels are occasionally linked to other health matters.",
+  "highMeans": "A higher value means more cholesterol in the blood and can point to raised heart risk. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Not always. Plenty of protective HDL can raise the total, so the split matters more.",
+    "Saturated and trans fat, family history, activity, thyroid function, age and sex.",
+    "Studies note heart disease in Indians can appear younger and at lower cholesterol levels.",
+    "The doctor looks at the good and bad split along with history.",
+    "Lower is generally better, but the doctor judges using the split."
+  ]
+}

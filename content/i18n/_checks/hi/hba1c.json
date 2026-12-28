@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low HbA1c usually reflects lower average sugar. Very low values can also come with things that shorten red cell life. A doctor can explain it.",
+  "highMeans": "A higher HbA1c can mean average sugar has been raised in recent months. Over time raised sugar affects blood vessels and nerves. Discuss it with a doctor.",
+  "cannotTellYou": "One HbA1c alone cannot confirm or rule out diabetes. That needs repeat testing and a doctor's review.",
+  "faqAnswers": [
+    "Below 5.7% is typical without diabetes. 5.7 to 6.4% is the prediabetes range. 6.5% or higher on a confirmed test supports diabetes.",
+    "A common target is below 7%, but the right target is individual and set with a doctor.",
+    "Iron deficiency, some anaemias, unusual haemoglobin types such as HbS trait, and some medicines can affect it.",
+    "It averages about 3 months, so changes take at least 3 months to show.",
+    "Walking after meals is cited by the ADA as a practical approach."
+  ]
+}

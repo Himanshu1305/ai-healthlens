@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can come from little iron in food, poor absorption or iron loss. Other tests check whether stores are low.",
+  "highMeans": "A high value can come from extra iron intake, less use, or issues with storing and releasing it. Talk with your doctor.",
+  "cannotTellYou": "Serum iron alone does not show iron status. It is read with TIBC, transferrin saturation and ferritin.",
+  "faqAnswers": [
+    "It can vary with time of day, so go when the lab says.",
+    "Vitamin C intake can affect the iron number.",
+    "Yes, menstrual blood loss and recent illness can affect it.",
+    "Greens, dals, beans, jaggery, dates, and meat or fish if eaten.",
+    "Iron shortage is very common in India, especially in women of childbearing age and children."
+  ]
+}

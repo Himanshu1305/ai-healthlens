@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means little sign of white cells.",
+  "highMeans": "Positive can be inflammation or urine infection; report burning or frequency.",
+  "cannotTellYou": "It does not confirm infection or germ.",
+  "faqAnswers": [
+    "A culture confirms germs.",
+    "Secretions can give false positives.",
+    "Some antibiotics affect it.",
+    "High sugar can affect it.",
+    "Delay or concentration can change it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low levels can go with anaemia, blood loss or too much fluid, with tiredness or breathlessness.",
+ "highMeans": "A high level may mean dehydration or more red cells. Thicker blood makes the heart work harder. Discuss with a doctor.",
+ "cannotTellYou": "Alone it cannot separate anaemia from fluid changes. A doctor reads it with symptoms and other tests.",
+ "faqAnswers": [
+  "Yes. PCV means Packed Cell Volume, the same measure.",
+  "Yes. With less watery part, the red cell share looks higher.",
+  "Anaemia is very common, especially in women of child-bearing age, and can show as a low value.",
+  "Hydration, altitude, sex, age, bone marrow function and nutrition.",
+  "Yes, the limits differ. Check the range on your report."
+ ]
+}

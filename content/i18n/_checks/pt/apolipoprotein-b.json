@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level means fewer harmful particles, generally more favourable.",
+  "highMeans": "A higher level means more harmful particles, linked to greater heart risk.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It counts particles, not only the fat inside them.",
+    "They can settle in artery walls.",
+    "Insulin resistance and diabetes are factors.",
+    "Yes, family history can.",
+    "Kidney health is a factor."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No, it is calculated from LDL and HDL.",
+    "Fasting status can matter.",
+    "Yes, physical activity can change the ratio.",
+    "Yes; tobacco, diet and body composition can change it.",
+    "Ask how it fits with the other cholesterol numbers."
+  ],
+  "lowMeans": "A low ratio leans to the protective side, viewed favourably.",
+  "highMeans": "A high ratio leans to the harmful side; less favourable, discuss it.",
+  "cannotTellYou": "Derived, not measured alone; look at each number too."
+}

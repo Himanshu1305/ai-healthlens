@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level after treatment is reassuring, read with antibody levels.",
+  "highMeans": "A detectable or rising level after treatment may reflect leftover tissue or return of disease.",
+  "cannotTellYou": "It is not a cancer screening test, and antibodies can make it unreliable.",
+  "faqAnswers": [
+    "Yes. Healthy thyroid cells also make it.",
+    "Thyroiditis, goitre, nodules or an overactive thyroid.",
+    "They interfere with measurement and can mask the true value.",
+    "Use the same lab for monitoring.",
+    "It is used so after treatment, but is never proof on its own."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A very low level after care is reassuring and suggests little thyroid tissue remains; it is read with antibody levels.",
+  "highMeans": "A detectable or rising level may reflect leftover tissue or a return of disease, weighed with antibodies and a scan.",
+  "cannotTellYou": "It is not a cancer screening test and antibodies in the blood can make it unreliable.",
+  "faqAnswers": [
+    "The antibodies interfere and can mask the true value.",
+    "Healthy thyroid cells also make it.",
+    "Thyroiditis, benign goitre or nodule, or an overactive thyroid.",
+    "Monitoring relies on the same assay.",
+    "A specialist watches the trend after care.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

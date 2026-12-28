@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Repeats at 0 and 1 or 3 hours tell more.",
+    "Age, sex and body size shift the cut-off.",
+    "Kidney disease raises the baseline.",
+    "Long-standing heart conditions can keep it mildly raised.",
+    "No, each machine has its own cut-off."
+  ],
+  "lowMeans": "A very low level goes with low chance of major injury at that time.",
+  "highMeans": "A rising or falling level above cut-off across repeats goes with fresh heart muscle strain.",
+  "cannotTellYou": "One sample tells little; repeats and history matter."
+}

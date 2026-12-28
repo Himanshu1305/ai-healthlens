@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, pregnancy affects it.",
+  "The pill can affect Total T4.",
+  "A sudden illness can affect T3.",
+  "Protein changes affect total values.",
+  "TSH varies by time of day; ask the lab or doctor."
+ ],
+ "lowMeans": "Low TSH often means a more active thyroid; low T3 or T4 means less hormone, with tiredness, cold, dry skin.",
+ "highMeans": "High TSH often means a slower thyroid; high T3 or T4 means more hormone, with warmth, anxiety, fast heartbeat.",
+ "cannotTellYou": "One number does not give the cause; read all three with symptoms."
+}

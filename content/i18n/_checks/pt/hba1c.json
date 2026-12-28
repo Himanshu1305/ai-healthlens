@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value usually reflects lower average sugar; very low can reflect shorter red cell life.",
+  "highMeans": "A higher value can mean raised average sugar over recent months; lower is generally the goal.",
+  "cannotTellYou": "A single result cannot confirm or rule out diabetes; it needs repeat testing and review.",
+  "faqAnswers": [
+    "No, the doctor sets an individual target.",
+    "Red cell lifespan and unusual haemoglobin types.",
+    "Iron deficiency can make it falsely high.",
+    "Some anaemias make it falsely low.",
+    "The ADA cites walking after meals as practical for sugar management."
+  ]
+}

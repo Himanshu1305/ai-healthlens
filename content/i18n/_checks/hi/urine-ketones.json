@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result is the usual normal finding and suggests no extra ketones.",
+ "highMeans": "A positive result often follows low food or low carb; sometimes it relates to how the body uses sugar. Discuss with a doctor.",
+ "cannotTellYou": "One report is not the whole picture; symptoms, history and other tests are read together.",
+ "faqAnswers": [
+  "Yes. Fasting, skipping meals or a low-carb diet can raise them, often harmlessly.",
+  "With high sugar it can signal the body is not using sugar well; speak to a doctor promptly.",
+  "Long hard exercise can make them show.",
+  "Vomiting or eating little can change the result; tell the doctor.",
+  "First morning urine after a night without food can read differently."
+ ]
+}

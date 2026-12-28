@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means platelets are very even; usually nothing to worry about.",
+  "highMeans": "A higher value means more variation; can go with some inflammatory or blood conditions.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "With MPV.",
+    "To see if platelets are made evenly.",
+    "Production speed, inflammation, marrow function, infections, nutrition.",
+    "Usually not.",
+    "Discuss it with a doctor."
+  ]
+}

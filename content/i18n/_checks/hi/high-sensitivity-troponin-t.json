@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A very low value goes with a low chance of major heart muscle injury at that time.",
+ "highMeans": "A rising or falling value above the lab cut-off across samples goes with fresh heart muscle strain.",
+ "cannotTellYou": "One number does not give the reason. Symptoms, history and other tests are needed.",
+ "faqAnswers": [
+  "Samples at set hours tell more than one reading.",
+  "Yes, kidney disease raises the baseline.",
+  "No, age, sex and body size change the cut-off.",
+  "Long standing heart conditions can keep it mildly raised.",
+  "Each machine has its own cut-off."
+ ]
+}

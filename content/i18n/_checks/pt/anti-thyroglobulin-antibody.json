@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative level is common and reassuring.",
+  "highMeans": "A higher level can mean immune activity on thyroid proteins; read with other thyroid results.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, high levels can skew a thyroglobulin reading.",
+    "Yes, family thyroid history matters.",
+    "Iodine intake is a factor.",
+    "Sex and age are factors.",
+    "No, it varies between laboratories."
+  ]
+}

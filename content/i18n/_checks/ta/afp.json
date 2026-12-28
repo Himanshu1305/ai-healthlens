@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Pregnancy raises it.",
+  "A hepatitis flare can raise it.",
+  "It changes as the liver recovers.",
+  "Use the same lab for monitoring.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Within range is reassuring; still read with imaging.",
+ "highMeans": "Raised often reflects a healing or inflamed liver, or pregnancy.",
+ "cannotTellYou": "Not a stand-alone cancer test; normal does not rule it out."
+}

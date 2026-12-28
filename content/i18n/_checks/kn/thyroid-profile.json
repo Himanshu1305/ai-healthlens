@@ -1,0 +1,13 @@
+{
+ "lowMeans": "A low TSH often means the thyroid is more active. A low T3 or T4 can mean less hormone for the body, with tiredness or feeling cold.",
+ "highMeans": "A high TSH often means a slower thyroid. High T3 or T4 can mean more hormone, with warmth, restlessness or fast heartbeat. Discuss with a doctor.",
+ "cannotTellYou": "No single number gives the cause. A doctor reads all three with the symptoms.",
+ "faqAnswers": [
+  "It often means the thyroid is working slowly, so the pituitary sends more TSH to push it.",
+  "Yes. In pregnancy the TSH limits differ by trimester. Your doctor says which applies.",
+  "Biotin in hair and nail supplements can show TSH falsely low. A doctor may ask you to pause it for some days.",
+  "After a change in thyroid tablets or a big illness it can take 4 to 6 weeks.",
+  "Pregnancy, the pill, some tablets, illness and changes in blood proteins.",
+  "Thyroid conditions can run in families, so tell close relatives if your TSH is far outside range."
+ ]
+}

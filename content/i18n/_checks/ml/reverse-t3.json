@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Fasting can affect it; tell the doctor about your eating before the test.",
+    "It dials down metabolic pace while resources are stretched.",
+    "Routine profiles usually cover TSH, T3 and T4; a doctor asks for rT3 separately when needed.",
+    "Liver function is one of the factors affecting it.",
+    "Some medicines can affect it; tell the doctor what you take."
+  ],
+  "lowMeans": "A low value on its own is usually not a concern; the doctor reads it with other thyroid results.",
+  "highMeans": "The body may be shifting hormone to the inactive form, often seen in illness or physical stress. Discuss with a doctor.",
+  "cannotTellYou": "This number alone cannot show whether the thyroid gland is the issue; TSH, T4, T3 and context are needed."
+}

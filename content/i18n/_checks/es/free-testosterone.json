@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When total testosterone does not explain symptoms, especially when binding is altered.",
+    "A carrier protein that lowers the free share.",
+    "Age and body mass index matter.",
+    "The lab method affects it.",
+    "Time of day matters."
+  ],
+  "lowMeans": "A low result, even with normal total, can go with low-androgen symptoms in some people.",
+  "highMeans": "A high result can link to extra androgen production or less binding protein.",
+  "cannotTellYou": "It does not explain symptoms alone; read with total, SHBG and symptoms."
+}

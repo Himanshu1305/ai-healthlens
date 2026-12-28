@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Spinach, methi, coriander and other greens.",
+  "The two affect each other; ask a doctor before changing diet.",
+  "Antibiotics that affect gut bacteria can change it.",
+  "Shortage can raise bleeding risk in newborns.",
+  "Fat absorption problems can lower it; tell your doctor."
+ ],
+ "lowMeans": "Slower clotting and easy bruising; in newborns it can raise bleeding risk.",
+ "highMeans": "Uncommon, after heavy intake; if on blood-thinning medicine, discuss with a doctor.",
+ "cannotTellYou": "It alone does not fully show how your blood clots; a doctor looks at other tests and history."
+}

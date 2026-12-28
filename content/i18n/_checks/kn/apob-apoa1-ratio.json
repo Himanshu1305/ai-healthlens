@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Diet quality, physical activity and insulin resistance.",
+  "Yes, it can.",
+  "Family history matters; tell your doctor.",
+  "Ask what it means alongside your full lipid report.",
+  "It compares particle counts rather than cholesterol amounts."
+ ],
+ "lowMeans": "Healthier balance; generally more reassuring.",
+ "highMeans": "Harmful particles outnumber protective ones by more; linked to greater heart risk. Discuss with a doctor.",
+ "cannotTellYou": "The ratio does not tell everything; a doctor reads it with symptoms, history and tests."
+}

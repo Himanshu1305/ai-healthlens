@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, the contraceptive pill can; tell your doctor.",
+  "Liver problems can change it.",
+  "Pregnancy affects the result and the doctor reads it accordingly.",
+  "The body turns T4 into the active hormone that sets metabolic pace.",
+  "Some medicines and sudden illness can change it."
+ ],
+ "lowMeans": "Less hormone may be made, sometimes with tiredness, feeling cold or dry skin. A doctor can explain.",
+ "highMeans": "More hormone in blood; some feel warm, anxious or lose weight. Discuss with a doctor.",
+ "cannotTellYou": "Changes in blood proteins also move this number, so it alone cannot confirm thyroid status."
+}

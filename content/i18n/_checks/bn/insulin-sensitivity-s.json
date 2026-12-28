@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower can mean the body is responding less readily to insulin.",
+  "highMeans": "Higher can mean the body is responding more readily than the reference.",
+  "cannotTellYou": "It cannot settle a sugar question alone and depends on two inputs.",
+  "faqAnswers": [
+    "Activity and body build affect it.",
+    "No, it is calculated.",
+    "One estimates output, the other the response.",
+    "A non-fasting sample can spoil it.",
+    "It does not apply to them."
+  ]
+}

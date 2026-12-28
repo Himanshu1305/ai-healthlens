@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause cramps and tingling; a large drop can affect heart rhythm, worth discussing with a doctor.",
+  "highMeans": "It can be high with overactive parathyroid glands, too much vitamin D or some bone conditions. Worth discussing with a doctor.",
+  "cannotTellYou": "Total calcium depends on albumin, so a single value cannot show the true status without that context.",
+  "faqAnswers": [
+    "To check the balance linked to bones, kidneys and parathyroid glands; often part of a routine panel.",
+    "Part of blood calcium is bound to albumin, so doctors read them together.",
+    "Dairy and greens, vitamin D, parathyroid hormone, kidney function and age can change it.",
+    "Yes, the total calcium range is a little lower in pregnancy.",
+    "No, it measures only calcium circulating in blood, which the body keeps tightly controlled."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It is calculated from fasting sugar and insulin values; no extra procedure is needed.",
+  "No, it varies by population and study method.",
+  "No; it is valid only within set insulin and glucose limits and not for people on injected insulin.",
+  "ICMR-INDIAB found insulin resistance often appears at lower body weight in Indians.",
+  "Whether you fasted, weight, fat location, some medicines and sudden illness."
+ ],
+ "lowMeans": "A lower score suggests cells respond to insulin well, which is the reassuring direction.",
+ "highMeans": "A higher score suggests cells may respond less well. A doctor reads it with weight and other results.",
+ "cannotTellYou": "It is only an estimate and cannot settle things alone. A doctor also looks at history and related tests."
+}

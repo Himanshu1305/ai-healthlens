@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, what and how much you ate matters.",
+  "Moving around after eating and stress can affect it.",
+  "Many meals are high in carbohydrates and RSSDI notes they can push after-meal sugar higher.",
+  "Extra glucose sticks to proteins in vessels and nerves and affects them over time.",
+  "Stomach emptying speed and some medicines affect it."
+ ],
+ "lowMeans": "Sugar may have cleared quickly, or the meal was low in carbohydrates. A doctor can explain.",
+ "highMeans": "The body may be slower at clearing sugar after eating; discuss with a doctor along with other results.",
+ "cannotTellYou": "One number after one meal does not show sugar every day; a doctor may look at other sugar tests and symptoms."
+}

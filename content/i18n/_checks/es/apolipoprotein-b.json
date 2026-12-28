@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "When LDL may understate risk, e.g. high triglycerides.",
+    "Yes, diabetes and insulin resistance can affect it.",
+    "It can; family history affects the result.",
+    "Kidney health can matter.",
+    "Yes, diet quality can affect it."
+  ],
+  "lowMeans": "A lower level means fewer harmful particles, generally more favourable.",
+  "highMeans": "A higher level means more harmful particles, linked to greater heart risk.",
+  "cannotTellYou": "ApoB alone decides nothing; read with other lipids and history."
+}

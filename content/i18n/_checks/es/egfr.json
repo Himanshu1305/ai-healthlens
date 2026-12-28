@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low eGFR can mean the kidneys filter less well. Discuss it with your doctor.",
+  "highMeans": "A higher eGFR usually reflects well-working kidneys. Higher is generally better.",
+  "cannotTellYou": "It is an estimate. Alone it cannot confirm kidney health. Repeat testing and the full picture are needed.",
+  "faqAnswers": [
+    "No. It is calculated from creatinine.",
+    "Yes, it is part of the calculation.",
+    "No. It is repeated over time.",
+    "Creatinine and urine tests, as your doctor decides.",
+    "Ask when to repeat it."
+  ]
+}

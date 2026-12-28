@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not a concern and is common in healthy people.",
+  "highMeans": "A high level can mean liver cells are inflamed or hurt. Worth discussing with a doctor.",
+  "cannotTellYou": "A raised value shows cell stress but not why or how the liver works overall without other liver markers.",
+  "faqAnswers": [
+    "Yes. Intense exercise in the 24-48 hours before the test can raise it.",
+    "Some medicines and herbal supplements can affect it. Tell the doctor about all of them.",
+    "Body weight and alcohol can nudge it up.",
+    "Yes, it can show strain before you notice anything yourself.",
+    "The time of day of the test can affect it."
+  ]
+}

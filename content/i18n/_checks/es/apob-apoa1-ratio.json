@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It reflects both particle systems at once.",
+    "Yes, physical activity can change it.",
+    "Insulin resistance can matter.",
+    "Yes, family history can affect the ratio.",
+    "Yes, smoking and diet can change it."
+  ],
+  "lowMeans": "A lower ratio points to a healthier balance and is more reassuring.",
+  "highMeans": "A higher ratio means harmful outnumber protective more; linked to greater heart risk.",
+  "cannotTellYou": "A summary; read with blood pressure, history and other tests."
+}

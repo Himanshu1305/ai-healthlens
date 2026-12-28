@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower fasting sugar means it dropped below the usual range. Some people feel shaky, sweaty or lightheaded. Ask a doctor what it means.",
+ "highMeans": "A higher value can mean the body is not holding sugar steady while fasting. Long-term high sugar affects blood vessels and nerves. Show it to a doctor.",
+ "cannotTellYou": "One reading does not tell the whole story.",
+ "faqAnswers": [
+  "Neither direction is better; both can matter.",
+  "The printed range is usually for people without diabetes; targets for people with diabetes are set individually.",
+  "Recent food or drink, exercise, stress, some medicines and sleep.",
+  "The ADA cites 150 minutes of moderate activity a week as meaningful for blood sugar.",
+  "Diabetes is common in India and ICMR-INDIAB data show the same cut-offs are used in Indian clinics."
+ ]
+}

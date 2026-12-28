@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Some long-term acid-reducing drugs raise it.",
+    "Smoking can.",
+    "High blood calcium can.",
+    "Thyroid lump, family history, or to follow medullary cancer."
+  ],
+  "lowMeans": "Low or in range is reassuring.",
+  "highMeans": "A raised value often reflects reduced kidney function or some drugs.",
+  "cannotTellYou": "Not a routine cancer screen."
+}

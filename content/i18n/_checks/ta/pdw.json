@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value means platelets are very even in size, usually nothing to worry about.",
+ "highMeans": "A higher value means platelets vary more, which can go with some inflammatory or blood conditions. Discuss it.",
+ "cannotTellYou": "PDW cannot name a cause and does not give the platelet number; a doctor reads it with other results.",
+ "faqAnswers": [
+  "MPV is the average size; PDW is how much sizes vary.",
+  "It can; production speed, inflammation, marrow function and nutrition also affect it.",
+  "Just follow the lab's instructions.",
+  "With MPV, platelet count and your symptoms.",
+  "Usually that is not a problem; it helps show whether platelets are made evenly."
+ ]
+}
