@@ -1,4 +1,21 @@
 {
+  "localize": {
+    "writing": "We are writing your report in your language. This takes about a minute.",
+    "failed": "We could not write this in your language just now. Your report is shown in English.",
+    "apptHeading": "Prepare for your appointment",
+    "apptBring": "What to bring",
+    "apptTell": "What to tell your doctor",
+    "apptQuestions": "Your questions",
+    "apptQuestionsNote": "These questions relate to your specific results.",
+    "apptNext": "What your doctor may check next",
+    "groupThisResult": "About this result",
+    "groupNext": "What to do next",
+    "groupRetest": "About retesting",
+    "groupChanges": "Changes since your last report",
+    "groupBigger": "The bigger picture",
+    "countResults": "{count, plural, one {# result} other {# results}}",
+    "unknownTest": "{name}: we do not know this test yet. Ask your doctor what it checks and whether your value is okay for you."
+  },
   "common": {
     "skipToContent": "Skip to content",
     "loading": "Loading…",

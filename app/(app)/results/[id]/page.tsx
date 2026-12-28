@@ -29,6 +29,13 @@ import { ReportSummary } from "@/components/ReportSummary";
 import { LangCookieSync } from "@/components/LangCookieSync";
 import { LocalizedSection } from "@/components/LocalizedSection";
 import { savedLocale } from "@/lib/i18n/saved-lang";
+import { LocalizeBanner } from "@/components/LocalizeBanner";
+import {
+  translator,
+  translateSummary,
+  translateGuide,
+  type Translate,
+} from "@/lib/results/report-prose";
 import { MESSAGE_LOCALES, localeDir } from "@/lib/i18n";
 import {
   buildReportSummary,
@@ -219,7 +226,7 @@ export default async function ResultsPage({
 
   const { data: analysisRow } = await service
     .from("analyses")
-    .select("output")
+    .select("id, output")
     .eq("report_id", id)
     .order("created_at", { ascending: false })
     .limit(1)
@@ -386,6 +393,39 @@ export default async function ResultsPage({
   const sectionErrorSummary = t("sectionErrorSummary");
   const sectionErrorParameter = t("sectionErrorParameter");
 
+  // The explanation in the reader's language, when it has been written. English
+  // readers skip all of this; any lookup error (e.g. migration 0036 not applied
+  // yet) leaves the plain English page.
+  let tr: Translate | null = null;
+  let needsLocalizing = false;
+  if (locale !== "en" && analysisRow?.id && analysis) {
+    const { data: loc, error: locError } = await service
+      .from("analysis_localizations")
+      .select("output")
+      .eq("analysis_id", analysisRow.id)
+      .eq("language", locale)
+      .maybeSingle();
+    if (!locError) {
+      tr = translator(loc?.output);
+      needsLocalizing = !tr;
+    }
+  }
+  const say: Translate = tr ?? ((s) => s);
+  const lz = locale === "en" ? null : await getTranslations({ locale, namespace: "localize" });
+  const groupLabels = lz
+    ? {
+        about_this_result: lz("groupThisResult"),
+        what_to_do_next: lz("groupNext"),
+        about_retesting: lz("groupRetest"),
+        about_changes: lz("groupChanges"),
+        about_the_bigger_picture: lz("groupBigger"),
+      }
+    : undefined;
+  const cardProps = {
+    translate: tr ?? undefined,
+    unknownTestText: lz ? (name: string) => lz("unknownTest", { name }) : undefined,
+  };
+
   // Bounded assistant is gated on ai_chat consent (authenticated users only).
   const aiChatConsent = user ? await hasAiChatConsent(supabase, user.id) : false;
 
@@ -512,6 +552,12 @@ export default async function ResultsPage({
       )}
       <MedicalDisclaimer />
 
+      {needsLocalizing && lz && (
+        <div className="mt-4">
+          <LocalizeBanner reportId={id} lang={locale} writingText={lz("writing")} failedText={lz("failed")} />
+        </div>
+      )}
+
       {/* C2 — visible trust at the moment it matters: the original file is gone.
           Only rendered on a COMPLETED report (a failed report returns earlier). */}
       <p
@@ -552,6 +598,7 @@ export default async function ResultsPage({
               p={p}
               analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null}
               locale={locale}
+              {...cardProps}
             />
           ))}
         </section>
@@ -630,7 +677,15 @@ export default async function ResultsPage({
       {ordered.length > 0 && (
         <div className="mt-4">
           <ReportGlance
-            glance={glance}
+            glance={
+              tr
+                ? {
+                    ...glance,
+                    systems: glance.systems.map((s) => ({ ...s, name: say(s.name) })),
+                    foodTips: glance.foodTips.map((f) => ({ ...f, nutrient: say(f.nutrient) })),
+                  }
+                : glance
+            }
             labels={{
               heading: gl("heading"),
               scoreLabel: gl("scoreLabel"),
@@ -648,7 +703,7 @@ export default async function ResultsPage({
               foodRichIn: (nutrient) => gl("foodRichIn", { nutrient }),
               retestHeading: gl("retestHeading"),
               retestText: glance.retest.systemName
-                ? gl("retestTextSystem", { system: glance.retest.systemName, weeks: glance.retest.weeks })
+                ? gl("retestTextSystem", { system: say(glance.retest.systemName), weeks: glance.retest.weeks })
                 : gl("retestTextRoutine"),
               retestNoInterval: gl("retestNoInterval"),
               retestIcs: gl("retestIcs"),
@@ -662,7 +717,21 @@ export default async function ResultsPage({
       {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
           free users too), so it sits OUTSIDE the Pro-gated summary above. */}
       <div className="mt-6" data-testid="appointment-guide-slot">
-        <AppointmentGuide guide={appointmentGuide} />
+        <AppointmentGuide
+          guide={tr ? translateGuide(appointmentGuide, tr) : appointmentGuide}
+          labels={
+            lz
+              ? {
+                  heading: lz("apptHeading"),
+                  bring: lz("apptBring"),
+                  tell: lz("apptTell"),
+                  questions: lz("apptQuestions"),
+                  questionsNote: lz("apptQuestionsNote"),
+                  next: lz("apptNext"),
+                }
+              : undefined
+          }
+        />
       </div>
 
       {/* SECTION 3 — Results needing attention. Every out-of-range (non-critical)
@@ -685,7 +754,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} {...cardProps} />
               </SectionErrorBoundary>
             ))}
           </div>
@@ -711,7 +780,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} {...cardProps} />
               </SectionErrorBoundary>
             ))}
           </div>
@@ -724,7 +793,10 @@ export default async function ResultsPage({
           panel sections above (which stay the primary, heavily-tested layout). */}
       <div className="mt-8">
         {(() => {
-          const grouped = groupResultsBySystem(view.params);
+          const bySystem = groupResultsBySystem(view.params);
+          const grouped = tr
+            ? { ...bySystem, systems: bySystem.systems.map((s) => ({ ...s, name: say(s.name) })) }
+            : bySystem;
           return (
             <SystemResults
               grouped={grouped}
@@ -758,8 +830,9 @@ export default async function ResultsPage({
           {triage.withinGroups.map((grp) => (
             <PanelGroup
               key={grp.key}
-              label={grp.label}
+              label={say(grp.label)}
               count={grp.params.length}
+              countText={lz?.("countResults", { count: grp.params.length })}
               statusLabel={t("withinAllStatus")}
             >
               {grp.params.map((p, i) => (
@@ -770,7 +843,7 @@ export default async function ResultsPage({
                   message={sectionErrorParameter}
                   testId="parameter-card-error"
                 >
-                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
+                  <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} {...cardProps} />
                 </SectionErrorBoundary>
               ))}
             </PanelGroup>
@@ -785,6 +858,7 @@ export default async function ResultsPage({
           <PanelGroup
             label={t("uncomparableHeading")}
             count={triage.uncomparable.length}
+            countText={lz?.("countResults", { count: triage.uncomparable.length })}
             statusLabel={t("uncomparableStatus")}
             tone="muted"
             testId="uncomparable-group"
@@ -797,7 +871,7 @@ export default async function ResultsPage({
                 message={sectionErrorParameter}
                 testId="parameter-card-error"
               >
-                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} />
+                <ParameterCard p={p} analysisParam={analysisByName[p.canonical]} fallbackDescription={fallbackByCanonical.get(p.canonical) ?? null} locale={locale} {...cardProps} />
               </SectionErrorBoundary>
             ))}
           </PanelGroup>
@@ -874,7 +948,7 @@ export default async function ResultsPage({
                         message={sectionErrorSummary}
                         testId="report-summary-error"
                       >
-                        <ReportSummary summary={reportSummary} labels={summaryLabels} />
+                        <ReportSummary summary={tr ? translateSummary(reportSummary, tr) : reportSummary} labels={summaryLabels} />
                       </SectionErrorBoundary>
                     </div>
                   )}
@@ -978,6 +1052,8 @@ export default async function ResultsPage({
                     {singleReportQuestions.length > 0 && (
                       <QuestionGroups
                         groups={singleReportQuestions}
+                        display={tr ?? undefined}
+                        groupLabels={groupLabels}
                         title={t("questionsTitle")}
                         intro={t("questionsIntro")}
                         testId="doctor-questions"
@@ -995,6 +1071,8 @@ export default async function ResultsPage({
                       >
                         <QuestionGroups
                           groups={comparisonQuestions}
+                          display={tr ?? undefined}
+                          groupLabels={groupLabels}
                           title={g("questionsHeading")}
                           intro={g("questionsBody")}
                           testId="comparison-questions"
