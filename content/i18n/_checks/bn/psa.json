@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is reassuring but no guarantee.",
+  "highMeans": "Usually harmless causes such as enlarged prostate or inflammation; doctor checks these first.",
+  "cannotTellYou": "PSA is not a cancer test; high does not mean cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "Ejaculation within two days or long cycling.",
+    "It can rise; tell the doctor.",
+    "Those two roughly halve it; mention them.",
+    "Tends to rise slowly; size matters.",
+    "No, change over time matters."
+  ]
+}

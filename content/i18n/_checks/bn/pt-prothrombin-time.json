@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Shorter is read with the panel.",
+  "highMeans": "Longer means this clotting step is slow; read with INR and what you take.",
+  "cannotTellYou": "PT alone does not say why.",
+  "faqAnswers": [
+    "It lengthens; do not stop on your own.",
+    "Vitamin K affects it.",
+    "Liver function changes it.",
+    "Reagents differ.",
+    "Checked before some procedures."
+  ]
+}

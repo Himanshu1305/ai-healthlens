@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal result makes major heart muscle injury unlikely at that time; symptoms and repeat tests still matter.",
+  "highMeans": "Higher, especially above 6% of total CK, the heart may be part of the muscle injury; talk to a doctor.",
+  "cannotTellYou": "One value is not enough; the doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "Timing matters as it rises then falls.",
+    "Troponin has largely replaced it but it may still be reviewed.",
+    "Large injury to other muscle can raise it.",
+    "Weak kidneys slow clearance.",
+    "The trend says more than one value."
+  ]
+}

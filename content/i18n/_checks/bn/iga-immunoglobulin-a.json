@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low IgA is common and often of no consequence; read with infection history.",
+  "highMeans": "Usually long infection, autoimmune or liver disease; doctor checks single or many clones.",
+  "cannotTellYou": "IgA alone does not show which condition.",
+  "faqAnswers": [
+    "Alcohol related liver disease classically raises it.",
+    "Other antibodies and electrophoresis.",
+    "Many have no problem; the doctor will advise.",
+    "Single clone rises are followed for blood conditions after benign causes.",
+    "Yes, methods differ."
+  ]
+}

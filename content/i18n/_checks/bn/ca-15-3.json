@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is reassuring in monitoring but exam and scan are needed.",
+  "highMeans": "Often a benign breast or liver condition; checked first.",
+  "cannotTellYou": "Not a screening test; normal does not rule out.",
+  "faqAnswers": [
+    "Fibroadenoma, mastitis, hepatitis, cirrhosis.",
+    "Pregnancy and breastfeeding can.",
+    "Not used for screening; see a doctor for a lump.",
+    "Methods differ.",
+    "Some benign ovary or womb lining conditions."
+  ]
+}

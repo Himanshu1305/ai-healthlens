@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule out infection.",
+  "highMeans": "Positive strongly points to bacteria; a culture is usually done.",
+  "cannotTellYou": "It does not say which germ or what to do.",
+  "faqAnswers": [
+    "Short bladder time can give negative.",
+    "Low nitrate diet can.",
+    "It can.",
+    "Delay can change it.",
+    "See a doctor if symptoms persist."
+  ]
+}

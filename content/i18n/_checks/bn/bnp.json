@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is reassuring for major wall stress in the right setting.",
+  "highMeans": "Higher goes with higher filling pressure; see a doctor.",
+  "cannotTellYou": "It does not say why; other information is needed.",
+  "faqAnswers": [
+    "No, different tests with different cut-offs.",
+    "BNP clears faster and reacts sooner.",
+    "Weak kidneys keep it higher.",
+    "Extra weight can lower it.",
+    "Lung pressure or irregular beat can raise it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Within range is reassuring but scan still needed.",
+  "highMeans": "Often inflamed or healing liver or pregnancy; checked with scan.",
+  "cannotTellYou": "Not a stand-alone cancer test; normal does not rule out cancer.",
+  "faqAnswers": [
+    "It rises normally in pregnancy.",
+    "It rises as cells regenerate then settles.",
+    "To watch for liver cancer with a scan.",
+    "Some germ-cell tumours.",
+    "Use the same lab."
+  ]
+}
