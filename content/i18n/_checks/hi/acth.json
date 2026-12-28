@@ -1,0 +1,12 @@
+{
+ "lowMeans": "With high cortisol a low value can suggest adrenals making cortisol on their own, or outside steroids. Talk to your doctor.",
+ "highMeans": "A high value can link to adrenals making too little or a source outside the pituitary.",
+ "cannotTellYou": "It alone does not find the source.",
+ "faqAnswers": [
+  "It peaks early in the morning.",
+  "It breaks down fast and needs cold transport.",
+  "They lower it. Tell your doctor.",
+  "Yes, recent stress.",
+  "Sleep and wake pattern affects it."
+ ]
+}

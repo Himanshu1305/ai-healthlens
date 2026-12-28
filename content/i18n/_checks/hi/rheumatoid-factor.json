@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result does not rule out inflammatory joint disease.",
+ "highMeans": "A positive result goes with some autoimmune conditions. Talk to your doctor.",
+ "cannotTellYou": "It alone does not show whether you have any disease.",
+ "faqAnswers": [
+  "Some healthy older people have low positive values.",
+  "Yes, long lasting infections such as hepatitis C and TB can.",
+  "Anti-CCP is usually seen as more specific.",
+  "Higher levels are more likely to matter.",
+  "Other autoimmune conditions can also turn it positive."
+ ]
+}

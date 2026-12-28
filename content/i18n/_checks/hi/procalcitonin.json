@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value goes with a lower chance of major bacterial infection.",
+ "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection. Talk to your doctor.",
+ "cannotTellYou": "It does not say where the infection is or which germ. Other checks are needed.",
+ "faqAnswers": [
+  "It rises much less with viruses.",
+  "A falling value over a day or two can show the infection is coming under control.",
+  "Yes, serious kidney problems can raise it.",
+  "A rare thyroid cancer can keep it high.",
+  "Indian intensive care units use it more to guide antibiotics and watch for sepsis."
+ ]
+}

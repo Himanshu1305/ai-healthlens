@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low SHBG leaves more free hormone and often goes with higher weight, insulin resistance or a slow thyroid. Talk to your doctor.",
+ "highMeans": "High SHBG binds more hormone, so less may be usable even with a normal total.",
+ "cannotTellYou": "It alone does not explain symptoms.",
+ "faqAnswers": [
+  "Estrogen pills raise it.",
+  "Higher weight and insulin resistance lower it.",
+  "It tends to rise with age in men.",
+  "Thyroid status changes it.",
+  "The liver is the main place it is made."
+ ]
+}

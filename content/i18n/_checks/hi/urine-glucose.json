@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Negative is the usual normal finding.",
+ "highMeans": "Positive may mean blood sugar rose high enough to spill, or kidneys let it through earlier. Talk to your doctor.",
+ "cannotTellYou": "It does not show how well sugar is controlled.",
+ "faqAnswers": [
+  "A carb heavy meal can affect it.",
+  "Some can. Ask your doctor about your medicines.",
+  "Vitamin C supplements can interfere.",
+  "Pregnancy can affect it.",
+  "No, it is not enough on its own."
+ ]
+}
