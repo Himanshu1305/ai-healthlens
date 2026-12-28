@@ -12,9 +12,9 @@ export const PART_04: LangParameterPage[] = [
     "whatItMeasures": "São anticorpos contra a tireoglobulina, que a tireoide guarda para fabricar hormônios. A presença deles mostra ação da defesa na glândula.",
     "rangeFact": "<115 IU/mL (reference varies by laboratory) [ATA, 2014]",
     "citation": "[ATA, 2014]",
-    "lowMeans": "Um nível baixo ou negativo é comum e costuma tranquilizar. Sugere pouca ação de defesa contra essa proteína.",
-    "highMeans": "Um nível mais alto pode significar que a defesa está agindo em proteínas da tireoide. O médico lê com os outros exames da tireoide.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um nível baixo ou negativo é comum e costuma ser um bom sinal. Costuma mostrar pouca ação de defesa contra essa proteína.",
+    "highMeans": "Um nível mais alto pode significar que a defesa está agindo em proteínas da tireoide. O médico avalia com os outros exames da tireoide.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Pode atrapalhar outro exame?",
@@ -51,9 +51,9 @@ export const PART_04: LangParameterPage[] = [
     "whatItMeasures": "O corpo faz o T3 reverso quando transforma o T4 por outro caminho. Essa forma faz pouco dentro das células.",
     "rangeFact": "9.2–24.1 ng/dL (adults) [Endocrine Society, 2016]",
     "citation": "[Endocrine Society, 2016]",
-    "lowMeans": "Um T3 reverso baixo sozinho em geral não preocupa. O médico lê junto com os outros exames da tireoide.",
+    "lowMeans": "Um T3 reverso baixo sozinho em geral não preocupa. O médico olha junto com os outros exames da tireoide.",
     "highMeans": "Um valor mais alto pode significar que o corpo está desviando hormônio para a forma parada. Isso é visto em doenças ou estresse físico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que o corpo faz T3 reverso?",
@@ -92,7 +92,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[AASLD, 2023]",
     "lowMeans": "Um valor baixo é normal e em geral não preocupa.",
     "highMeans": "Um valor alto pode significar que a bile não está saindo bem do fígado ou dos canais. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a diferença para a indireta?",
@@ -131,7 +131,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[AASLD, 2023]",
     "lowMeans": "Um valor baixo é normal e em geral não preocupa.",
     "highMeans": "Um valor alto pode significar que mais glóbulos vermelhos estão se desfazendo, ou que o fígado está pegando a bilirrubina mais devagar.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Ficar muito tempo sem comer muda?",
@@ -169,8 +169,8 @@ export const PART_04: LangParameterPage[] = [
     "rangeFact": "1.1–2.5 [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma relação baixa pode significar menos albumina ou mais globulina. Converse com seu médico.",
-    "highMeans": "Uma relação alta muitas vezes não diz nada sozinha. Pode refletir globulina baixa.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Uma relação alta muitas vezes não diz nada sozinha. Pode vir de globulina baixa.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O que pode mudar a relação?",
@@ -209,7 +209,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[AASLD, 2023]",
     "lowMeans": "Uma relação baixa pode mostrar outro padrão de envolvimento do fígado, muitas vezes visto em problemas não ligados ao álcool.",
     "highMeans": "Uma relação alta pode acompanhar um fígado sobrecarregado pelo álcool ou outros padrões de lesão. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O álcool mexe com a relação?",
@@ -248,7 +248,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[AASLD, 2022]",
     "lowMeans": "Um nível baixo em geral não preocupa.",
     "highMeans": "Um nível alto pode significar que o fígado está limpando menos a amônia, ou que o corpo está quebrando mais proteína. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Amônia alta afeta o cérebro?",
@@ -287,7 +287,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[KDIGO, 2024]",
     "lowMeans": "Um nível muito baixo em geral não preocupa.",
     "highMeans": "Um nível alto pode significar que os rins filtram menos. Às vezes mostra mudanças iniciais que a creatinina não pega. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a vantagem sobre a creatinina?",
@@ -326,7 +326,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[KDIGO, 2024]",
     "lowMeans": "Uma relação baixa pode vir com pouca proteína na comida, fígado fazendo menos ureia ou músculo se desfazendo e subindo a creatinina.",
     "highMeans": "Uma relação alta pode significar menos sangue chegando aos rins, mais quebra de proteína ou sangramento no intestino. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Beber pouca água muda a relação?",
@@ -365,7 +365,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[National Kidney Foundation (NKF), 2022]",
     "lowMeans": "Um nível baixo em geral não preocupa.",
     "highMeans": "Um nível alto pode significar que os tubinhos dos rins reaproveitam menos, ou que há mais renovação de células ou atividade de defesa.",
-    "cannotTellYou": "O número não separa filtragem fraca dos rins de um problema do sangue ou da defesa. O médico olha junto com exames dos rins e o quadro geral.",
+    "cannotTellYou": "O número não separa filtragem fraca dos rins de um problema do sangue ou da defesa. O médico olha junto com exames dos rins e todo o resto.",
     "faqs": [
       {
         "q": "Qual é a causa mais comum de valor alto?",
@@ -373,7 +373,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "Infecções por vírus podem subir?",
-        "a": "Sim, algumas infecções por vírus e inflamações podem subir o valor."
+        "a": "Sim, algumas infecções por vírus e inflamações podem aumentar o valor."
       },
       {
         "q": "Uma medida só basta?",

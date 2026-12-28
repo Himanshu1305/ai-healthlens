@@ -30,7 +30,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "¿Los riñones influyen?",
-        "a": "Un fallo del riñón puede hacer que se elimine más lento."
+        "a": "Sí. Si los riñones fallan, puede eliminarse más lento."
       },
       {
         "q": "¿Sigue siendo el test principal?",
@@ -90,8 +90,8 @@ export const PART_08: LangParameterPage[] = [
     "whatItMeasures": "Es una parte inactiva que se suelta cuando las cámaras que bombean se estiran, por más tensión o más líquido.",
     "rangeFact": "",
     "citation": "[ESC, 2021]",
-    "lowMeans": "Un valor bajo ayuda a ver menos probable una gran sobrecarga de líquido en el corazón, en el contexto adecuado.",
-    "highMeans": "Un valor alto va con más tensión en la pared del corazón. Coméntalo con tu doctor.",
+    "lowMeans": "Un valor bajo hace menos probable una gran sobrecarga de líquido en el corazón, según tu situación.",
+    "highMeans": "Un valor alto puede mostrar más tensión en la pared del corazón. Coméntalo con tu doctor.",
     "cannotTellYou": "No basta solo. Se lee junto con la exploración y las imágenes del corazón si las hay.",
     "faqs": [
       {
@@ -129,8 +129,8 @@ export const PART_08: LangParameterPage[] = [
     "whatItMeasures": "La liberan sobre todo las cámaras que bombean. Ayuda a eliminar sal y relajar los vasos.",
     "rangeFact": "",
     "citation": "[AHA/ACC, 2022]",
-    "lowMeans": "Un BNP bajo tranquiliza. Va con menos probabilidad de mucha tensión en el corazón, en el contexto adecuado.",
-    "highMeans": "Un BNP alto va con más presión de llenado en el corazón, cuando trabaja contra una carga mayor. Coméntalo con tu doctor.",
+    "lowMeans": "Un BNP bajo tranquiliza. Hace menos probable que el corazón tenga mucha tensión, según tu situación.",
+    "highMeans": "Un BNP alto puede mostrar más presión de llenado en el corazón, cuando trabaja contra una carga mayor. Coméntalo con tu doctor.",
     "cannotTellYou": "No resume solo el estado del corazón. Tu doctor lo junta con síntomas y otros estudios.",
     "faqs": [
       {
@@ -147,7 +147,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "¿El peso lo cambia?",
-        "a": "Más peso va con BNP más bajo, incluso si el corazón está cargado."
+        "a": "Con más peso, el BNP suele salir más bajo, incluso si el corazón está exigido."
       },
       {
         "q": "¿Los pulmones o el ritmo influyen?",
@@ -162,7 +162,7 @@ export const PART_08: LangParameterPage[] = [
     "slug": "myoglobin",
     "enSlug": "myoglobin",
     "testName": "Myoglobin",
-    "h1": "Myoglobin: la primera señal de un músculo lesionado",
+    "h1": "Mioglobina (Myoglobin): la primera señal de un músculo lesionado",
     "metaDescription": "La mioglobina aparece pronto tras lesionar un músculo. Aprende qué dice.",
     "intro": "Es una proteína del músculo que aparece en la sangre poco después de una lesión.",
     "whatItMeasures": "Guarda oxígeno en el corazón y en otros músculos. Se suelta rápido cuando se lesionan.",
@@ -203,17 +203,17 @@ export const PART_08: LangParameterPage[] = [
     "testName": "High-Sensitivity Troponin T",
     "h1": "Troponina T de alta sensibilidad: detecta cambios pequeños",
     "metaDescription": "El hs-TnT ve cambios mínimos en una proteína del corazón. Aprende a leerlo.",
-    "intro": "Es un test muy sensible para una proteína que aparece cuando el músculo del corazón está forzado.",
+    "intro": "Es un test muy sensible para una proteína que aparece cuando el músculo del corazón está sufriendo.",
     "whatItMeasures": "Mide la troponina T en niveles mucho más bajos que los tests antiguos, así los cambios pequeños se ven antes.",
     "rangeFact": "99th-percentile upper reference limit: approximately 19 ng/L (Roche Elecsys assay; laboratory- and assay-specific values must be used) [ESC, 2023]",
     "citation": "[ESC, 2023]",
-    "lowMeans": "Muy bajo, sobre todo si ni se detecta, va con poca probabilidad de un daño grande del corazón en ese momento.",
-    "highMeans": "Un valor que sube o baja por encima del límite, en varias muestras, va con un esfuerzo reciente del músculo del corazón. Se lee con todo el cuadro.",
+    "lowMeans": "Muy bajo, sobre todo si ni se detecta, hace poco probable un daño grande del corazón en ese momento.",
+    "highMeans": "Un valor que sube o baja por encima del límite, en varias muestras, puede mostrar que el músculo del corazón sufrió hace poco. Se lee junto con todo lo demás.",
     "cannotTellYou": "Una sola muestra cuenta poco. Las repeticiones, tus síntomas y la historia importan.",
     "faqs": [
       {
         "q": "¿Por qué me sacan sangre otra vez?",
-        "a": "Muestras a las 0 y 1 o 3 horas dicen más que una sola lectura."
+        "a": "Una muestra al inicio y otra 1 o 3 horas después dicen más que una sola."
       },
       {
         "q": "¿La edad y el sexo cambian el límite?",
@@ -240,14 +240,14 @@ export const PART_08: LangParameterPage[] = [
     "slug": "procalcitonin",
     "enSlug": "procalcitonin",
     "testName": "Procalcitonin",
-    "h1": "Procalcitonin: ¿bacteria o virus?",
+    "h1": "Procalcitonina: ¿bacteria o virus?",
     "metaDescription": "La procalcitonina sube sobre todo con infecciones por bacterias. Aprende a leerla.",
     "intro": "Es un marcador que sube sobre todo con infecciones por bacterias y mucho menos con virus.",
     "whatItMeasures": "El cuerpo la fabrica ante una infección por bacterias. Casi no se mueve con un virus común.",
     "rangeFact": "",
     "citation": "[IDSA, 2019]",
-    "lowMeans": "Un valor bajo o no detectable va con menos probabilidad de una infección bacteriana importante, sobre todo de sepsis.",
-    "highMeans": "Un valor alto, sobre todo si es grande, va con más probabilidad de una infección por bacterias en todo el cuerpo. Coméntalo con tu doctor.",
+    "lowMeans": "Un valor bajo o no detectable hace menos probable una infección bacteriana importante, sobre todo de sepsis.",
+    "highMeans": "Un valor alto, sobre todo si es grande, hace más probable una infección por bacterias en todo el cuerpo. Coméntalo con tu doctor.",
     "cannotTellYou": "No identifica por sí sola qué infección hay. Se lee con los síntomas y otros tests.",
     "faqs": [
       {
@@ -286,7 +286,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Negative: <14 IU/mL; weakly positive: 14–50 IU/mL; positive: >50 IU/mL (cut-offs vary by assay and laboratory) [ACR/EULAR, 2010]",
     "citation": "[ACR/EULAR, 2010]",
     "lowMeans": "Un resultado negativo no descarta un problema inflamatorio de articulaciones. Algunas formas no lo muestran.",
-    "highMeans": "Un resultado positivo va con algunos problemas de defensas con inflamación. A niveles altos puede apuntar a más afectación en el cuerpo. Coméntalo con tu doctor.",
+    "highMeans": "Un resultado positivo se ve en algunos problemas de las defensas que causan inflamación. A niveles altos puede apuntar a más afectación en el cuerpo. Coméntalo con tu doctor.",
     "cannotTellYou": "No basta solo para saber si hay artritis reumatoide. Se une a la exploración y otros tests.",
     "faqs": [
       {
@@ -357,13 +357,13 @@ export const PART_08: LangParameterPage[] = [
     "slug": "total-testosterone",
     "enSlug": "total-testosterone",
     "testName": "Total Testosterone",
-    "h1": "Total Testosterone: la hormona en hombres y mujeres",
+    "h1": "Testosterona total: la hormona en hombres y mujeres",
     "metaDescription": "La testosterona total influye en músculo y deseo. Aprende qué dice tu nivel.",
     "intro": "La testosterona es una hormona que influye en los rasgos sexuales, el músculo y el deseo, en hombres y mujeres.",
     "whatItMeasures": "Se hace sobre todo en testículos y ovarios, y algo en las glándulas suprarrenales. El test suma la parte unida a proteínas y la libre.",
     "rangeFact": "Men: 300–1000 ng/dL; Women: 15–70 ng/dL (varies by age and lab) [Endocrine Society, 2018]",
     "citation": "[Endocrine Society, 2018]",
-    "lowMeans": "Un resultado bajo puede ir con cansancio, menos deseo o cambios en músculo y hueso. Tu doctor puede ayudarte a entenderlo.",
+    "lowMeans": "Un resultado bajo puede relacionarse con cansancio, menos deseo o cambios en músculo y hueso. Tu doctor puede ayudarte a entenderlo.",
     "highMeans": "Un resultado alto puede relacionarse con ciertos problemas suprarrenales o de testículos u ovarios. También pasa si se toma testosterona. Coméntalo con tu doctor.",
     "cannotTellYou": "Una sola muestra no basta. La hora del día y cómo estás cambian mucho la cifra.",
     "faqs": [

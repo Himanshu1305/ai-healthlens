@@ -13,8 +13,8 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Activity: <25 U/L; CK-MB as percentage of total CK: <6% (laboratory-specific ranges apply) [AHA/ACC, 2012]",
     "citation": "[AHA/ACC, 2012]",
     "lowMeans": "Uma CK-MB normal torna pouco provável uma grande lesão do coração no momento do exame. Repetir o exame e olhar os sintomas ainda importa.",
-    "highMeans": "Uma CK-MB alta, principalmente acima de 6% da CK total, aponta que o coração pode ser parte da lesão muscular. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Uma CK-MB alta, principalmente acima de 6% da CK total, pode mostrar que o coração é parte da lesão muscular. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que o horário da coleta importa?",
@@ -22,7 +22,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "Outros músculos podem aumentar o valor?",
-        "a": "Sim. Muito dano em outros músculos também pode subir a CK-MB."
+        "a": "Sim. Muito dano em outros músculos também pode aumentar a CK-MB."
       },
       {
         "q": "Os rins influenciam?",
@@ -52,7 +52,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Adults: 140–280 U/L (ranges vary considerably by laboratory method and temperature) [IFCC, 2002]",
     "citation": "[IFCC, 2002]",
     "lowMeans": "Uma LDH baixa não é importante e, em geral, não é interpretada.",
-    "highMeans": "Uma LDH alta aponta dano em células em algum lugar do corpo. Outros exames e seus sintomas ajudam a achar onde. Converse com seu médico.",
+    "highMeans": "Uma LDH alta pode mostrar dano em células em algum lugar do corpo. Outros exames e seus sintomas ajudam a achar onde. Converse com seu médico.",
     "cannotTellYou": "A LDH alta não diz quais células sofreram, onde, nem por quê. Um valor sozinho não pode ser interpretado.",
     "faqs": [
       {
@@ -65,7 +65,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "Exercício conta?",
-        "a": "Exercício intenso pode subir a LDH por pouco tempo."
+        "a": "Exercício intenso pode aumentar a LDH por pouco tempo."
       },
       {
         "q": "A LDH aparece em casos de câncer?",
@@ -87,12 +87,12 @@ export const PART_08: LangParameterPage[] = [
     "h1": "NT-proBNP: quanto o coração está se esforçando",
     "metaDescription": "NT-proBNP sobe quando o coração é esticado ou trabalha mais. Entenda.",
     "intro": "O NT-proBNP é um pedaço liberado no sangue quando o coração está esticado ou fazendo mais força.",
-    "whatItMeasures": "Ele é um fragmento sem ação própria. O coração o solta quando as câmaras que bombeiam esticam, por mais pressão ou líquido. O médico compara o valor com sua idade.",
+    "whatItMeasures": "Ele é um pedaço de proteína sem ação própria. O coração o solta quando as câmaras que bombeiam esticam, por mais pressão ou líquido. O médico compara o valor com sua idade.",
     "rangeFact": "",
     "citation": "[ESC, 2021]",
-    "lowMeans": "Um NT-proBNP baixo torna menos provável um grande acúmulo de líquido por causa do coração, no contexto certo.",
+    "lowMeans": "Um NT-proBNP baixo torna menos provável um grande acúmulo de líquido por causa do coração, dependendo da situação.",
     "highMeans": "Um NT-proBNP mais alto anda junto com mais tensão na parede do coração. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A idade muda o resultado?",
@@ -112,7 +112,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "O exame vale sozinho?",
-        "a": "Não. Ele é lido junto com o exame clínico e exames de imagem."
+        "a": "Não. Ele é visto junto com a consulta e exames de imagem."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -129,9 +129,9 @@ export const PART_08: LangParameterPage[] = [
     "whatItMeasures": "Ele ajuda o corpo a eliminar sal e a relaxar os vasos do sangue. O nível no sangue acompanha a tensão na parede do coração.",
     "rangeFact": "",
     "citation": "[AHA/ACC, 2022]",
-    "lowMeans": "Um BNP baixo é tranquilizador. No contexto certo, anda junto com menor chance de grande tensão no coração.",
+    "lowMeans": "Um BNP baixo é um bom sinal. Dependendo da situação, anda junto com menor chance de grande tensão no coração.",
     "highMeans": "Um BNP alto anda junto com mais pressão de enchimento no coração. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "BNP e NT-proBNP são iguais?",
@@ -169,8 +169,8 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Males: <90 ng/mL; Females: <75 ng/mL (values vary by laboratory) [NACB, 2007]",
     "citation": "[NACB, 2007]",
     "lowMeans": "Uma mioglobina normal logo após o evento pode ajudar a afastar uma grande lesão muscular. Ela não afasta marcadores que sobem mais tarde.",
-    "highMeans": "Uma mioglobina alta pode refletir lesão nos músculos ou no coração. É lida junto com exames mais específicos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Uma mioglobina alta pode vir de lesão nos músculos ou no coração. É vista junto com exames mais específicos.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício pesado aumenta?",
@@ -208,8 +208,8 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "99th-percentile upper reference limit: approximately 19 ng/L (Roche Elecsys assay; laboratory- and assay-specific values must be used) [ESC, 2023]",
     "citation": "[ESC, 2023]",
     "lowMeans": "Um valor muito baixo anda junto com pouca chance de grande lesão do coração naquele momento.",
-    "highMeans": "Um valor acima do limite do laboratório, subindo ou caindo em coletas repetidas, anda junto com sofrimento recente do coração. O médico olha o quadro todo.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor acima do limite do laboratório, subindo ou caindo em coletas repetidas, anda junto com sofrimento recente do coração. O médico olha o conjunto todo.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que repetem o exame?",
@@ -217,7 +217,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "Doença nos rins muda o valor?",
-        "a": "Sim. O valor de base fica mais alto, mesmo sem problema direto no coração."
+        "a": "Sim. O valor costuma ficar mais alto, mesmo sem problema direto no coração."
       },
       {
         "q": "O limite é igual para todos?",
@@ -248,7 +248,7 @@ export const PART_08: LangParameterPage[] = [
     "citation": "[IDSA, 2019]",
     "lowMeans": "Um valor baixo anda junto com menor chance de infecção grave por bactéria, em especial no corpo todo.",
     "highMeans": "Um valor alto, ainda mais quando muito alto, anda junto com maior chance de infecção por bactéria no corpo todo. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Virose aumenta a procalcitonina?",
@@ -256,7 +256,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "Os rins podem interferir?",
-        "a": "Problemas sérios nos rins podem subir o valor sem infecção."
+        "a": "Problemas sérios nos rins podem aumentar o valor sem infecção."
       },
       {
         "q": "Quando o valor cai?",
@@ -282,12 +282,12 @@ export const PART_08: LangParameterPage[] = [
     "h1": "Fator reumatoide: um anticorpo para observar",
     "metaDescription": "O fator reumatoide é um anticorpo que pode agir contra o próprio corpo.",
     "intro": "É um anticorpo que pode aparecer quando a defesa do corpo age contra os próprios tecidos.",
-    "whatItMeasures": "Ele se liga, por engano, a outros anticorpos do corpo. Aparece mais em algumas doenças autoimunes e inflamações longas. O exame dá apoio a uma investigação, junto com o exame clínico.",
+    "whatItMeasures": "Ele se liga, por engano, a outros anticorpos do corpo. Aparece mais em algumas doenças autoimunes e inflamações longas. O exame dá apoio a uma busca da causa, junto com a consulta.",
     "rangeFact": "Negative: <14 IU/mL; weakly positive: 14–50 IU/mL; positive: >50 IU/mL (cut-offs vary by assay and laboratory) [ACR/EULAR, 2010]",
     "citation": "[ACR/EULAR, 2010]",
-    "lowMeans": "Um resultado negativo não descarta doença inflamatória nas juntas. Algumas não mostram o fator reumatoide.",
+    "lowMeans": "Um resultado negativo não garante que não há doença inflamatória nas juntas. Algumas não mostram o fator reumatoide.",
     "highMeans": "Um resultado positivo anda junto com algumas condições autoimunes. Níveis mais altos podem apontar envolvimento maior. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Pessoa saudável pode ter positivo?",
@@ -326,7 +326,7 @@ export const PART_08: LangParameterPage[] = [
     "citation": "[ACR, 2011]",
     "lowMeans": "Um ANA negativo torna menos provável várias doenças autoimunes do tecido conjuntivo. Há raras exceções.",
     "highMeans": "Um ANA positivo em nível relevante, com certo padrão, aumenta a chance de condição autoimune. Pede exames mais específicos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "ANA positivo pode aparecer em saudáveis?",
@@ -346,7 +346,7 @@ export const PART_08: LangParameterPage[] = [
       },
       {
         "q": "Positivo fecha o assunto?",
-        "a": "Não. Precisa ser lido junto com o quadro clínico."
+        "a": "Não. Precisa ser visto junto com o que você sente e com outros exames."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -365,7 +365,7 @@ export const PART_08: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2018]",
     "lowMeans": "Um valor abaixo da faixa pode andar junto com cansaço, menos desejo ou mudanças em músculos e ossos. Seu médico ajuda a entender.",
     "highMeans": "Um valor acima da faixa pode ter ligação com certas condições das suprarrenais, ovários ou testículos. Também pode vir de testosterona tomada de fora. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Que horas o valor é mais alto?",

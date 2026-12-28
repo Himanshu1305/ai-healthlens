@@ -68,7 +68,7 @@ export const PART_13: LangParameterPage[] = [
         "a": "Si funcionan menos, puede subir."
       },
       {
-        "q": "¿En el embarazo?",
+        "q": "¿El embarazo puede subirlo?",
         "a": "Los primeros meses pueden subirlo."
       },
       {
@@ -84,7 +84,7 @@ export const PART_13: LangParameterPage[] = [
     "slug": "thyroglobulin",
     "enSlug": "thyroglobulin",
     "testName": "Thyroglobulin",
-    "h1": "Thyroglobulin: una proteína que solo hace la tiroides",
+    "h1": "Tiroglobulina: una proteína que solo hace la tiroides",
     "metaDescription": "La tiroglobulina se vigila tras operar la tiroides. Aprende qué significa.",
     "intro": "Es una proteína que fabrica la glándula tiroides y que normalmente hay en poca cantidad.",
     "whatItMeasures": "Solo la hacen las células de la tiroides, sanas o de cáncer. Tras quitarla por cáncer, debería quedar muy poca. Es un marcador tumoral, o de cáncer.",
@@ -100,7 +100,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "¿Por qué miden también anticuerpos?",
-        "a": "Porque pueden interferir y dar un valor poco fiable."
+        "a": "Porque pueden interferir y dar un valor poco confiable."
       },
       {
         "q": "¿El tejido que queda la sube?",
@@ -123,7 +123,7 @@ export const PART_13: LangParameterPage[] = [
     "slug": "calcitonin",
     "enSlug": "calcitonin",
     "testName": "Calcitonin",
-    "h1": "Calcitonin: hormona de las células C de la tiroides",
+    "h1": "Calcitonina: hormona de las células C de la tiroides",
     "metaDescription": "La calcitonina sube por riñón, pastillas y tabaco. Aprende a leerla.",
     "intro": "Es una hormona de células especiales de la tiroides, presente normalmente en cantidades mínimas.",
     "whatItMeasures": "La fabrican las células C. Se usa como marcador de cáncer, o tumoral, para un cáncer de tiroides poco común.",
@@ -131,7 +131,7 @@ export const PART_13: LangParameterPage[] = [
     "citation": "[ATA, 2015]",
     "lowMeans": "Baja o en rango tranquiliza. Se lee con tu historia, porque ningún marcador responde solo.",
     "highMeans": "Alta suele reflejar riñones que funcionan menos o ciertas pastillas. Un especialista lo valora primero y repite una subida leve.",
-    "cannotTellYou": "No es un control de rutina para cáncer. Un resultado normal tranquiliza, pero se lee en contexto.",
+    "cannotTellYou": "No es un control de rutina para cáncer. Un resultado normal tranquiliza, pero se lee junto con todo lo demás.",
     "faqs": [
       {
         "q": "¿Es un marcador de cáncer?",
@@ -165,11 +165,11 @@ export const PART_13: LangParameterPage[] = [
     "h1": "CA 72-4: un marcador que sube por muchas cosas",
     "metaDescription": "El CA 72-4 sube por causas comunes. Aprende por qué no confirma cáncer.",
     "intro": "Es un marcador tumoral, o de cáncer, pero muchas situaciones corrientes también lo suben.",
-    "whatItMeasures": "Es un complejo de proteína y azúcar (TAG-72) que se mide en la sangre. Por eso se lee con todo el contexto.",
+    "whatItMeasures": "Es un complejo de proteína y azúcar (TAG-72) que se mide en la sangre. Por eso se lee junto con todo lo demás.",
     "rangeFact": "",
     "citation": "[NACB, 2008]",
-    "lowMeans": "Un valor normal o bajo se lee con el resto del cuadro. Coméntalo con tu doctor.",
-    "highMeans": "Un valor alto tiene muchas causas comunes y un especialista lo lee con todo el contexto. Coméntalo con tu doctor.",
+    "lowMeans": "Un valor normal o bajo se lee junto con todo lo demás. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto tiene muchas causas comunes y un especialista lo lee mirando todo en conjunto. Coméntalo con tu doctor.",
     "cannotTellYou": "Un valor alto no quiere decir cáncer y uno normal no lo descarta. Suele leerse junto con otros marcadores.",
     "faqs": [
       {
@@ -213,10 +213,10 @@ export const PART_13: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿Cuándo me lo piden?",
-        "a": "Antes de algunos procedimientos, por sangrados o para vigilar ciertas pastillas."
+        "a": "Antes de algunas intervenciones, por sangrados o para vigilar ciertas pastillas."
       },
       {
-        "q": "¿Las pastillas para aclarar la sangre?",
+        "q": "¿Las pastillas para adelgazar la sangre influyen?",
         "a": "Cambian mucho el resultado. No las ajustes tú; habla con tu doctor."
       },
       {
@@ -224,7 +224,7 @@ export const PART_13: LangParameterPage[] = [
         "a": "Sí, su nivel cuenta."
       },
       {
-        "q": "¿El hígado?",
+        "q": "¿El hígado influye?",
         "a": "Fabrica proteínas de coagulación, así que su función influye."
       },
       {
@@ -247,7 +247,7 @@ export const PART_13: LangParameterPage[] = [
     "rangeFact": "About 0.8–1.2 for someone NOT on anticoagulants [StatPearls, 2023]",
     "citation": "[StatPearls, 2023]",
     "lowMeans": "Un valor más bajo se lee con el resto del panel. Coméntalo con tu doctor.",
-    "highMeans": "Un valor alto se lee teniendo en cuenta las pastillas para aclarar la sangre y tu situación. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto se lee teniendo en cuenta las pastillas para adelgazar la sangre y tu situación. Coméntalo con tu doctor.",
     "cannotTellYou": "El rango impreso es para quien no toma anticoagulantes. Si los tomas, tu equipo marca tu meta. Esta página no puede decírtela.",
     "faqs": [
       {
@@ -264,7 +264,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "¿El hígado importa?",
-        "a": "Sí, su función es un factor."
+        "a": "Sí, cómo funciona el hígado puede cambiar el INR."
       },
       {
         "q": "¿Qué pregunto a mi doctor?",
@@ -291,7 +291,7 @@ export const PART_13: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿Cuándo se pide?",
-        "a": "Antes de algunos procedimientos, por sangrados o para vigilar la heparina."
+        "a": "Antes de algunas intervenciones, por sangrados o para vigilar la heparina."
       },
       {
         "q": "¿La heparina influye?",
@@ -299,7 +299,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "¿El hígado tiene que ver?",
-        "a": "Su función es un factor."
+        "a": "Sí, cómo funciona el hígado puede cambiar el resultado."
       },
       {
         "q": "¿Y las proteínas de coagulación?",
@@ -318,14 +318,14 @@ export const PART_13: LangParameterPage[] = [
     "slug": "d-dimer",
     "enSlug": "d-dimer",
     "testName": "D-dimer",
-    "h1": "D-dimer: restos de un coágulo que se deshace",
+    "h1": "Dímero D (D-dimer): restos de un coágulo que se deshace",
     "metaDescription": "El D-dímero ayuda sobre todo a descartar coágulos. Aprende qué significa alto.",
     "intro": "Detecta un trozo que el cuerpo suelta cuando deshace un coágulo.",
     "whatItMeasures": "Es un fragmento de proteína que aparece al romperse un coágulo. El test mide cuánto circula.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
     "lowMeans": "Un valor normal o bajo hace menos probable un coágulo reciente y suele ser lo más útil. Coméntalo con tu doctor.",
-    "highMeans": "Un valor alto tiene muchas causas comunes y se lee con el cuadro clínico. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto tiene muchas causas comunes y se lee junto con lo que te pasa. Coméntalo con tu doctor.",
     "cannotTellYou": "Un D-dímero alto no dice la causa. Una operación, una infección, el embarazo o la edad lo suben, así que hay que estudiar más.",
     "faqs": [
       {
@@ -337,15 +337,15 @@ export const PART_13: LangParameterPage[] = [
         "a": "Sí, envejecer lo sube."
       },
       {
-        "q": "¿El embarazo?",
+        "q": "¿El embarazo lo sube?",
         "a": "Sí, lo sube."
       },
       {
-        "q": "¿Una operación reciente?",
-        "a": "También. Avisa a tu doctor."
+        "q": "¿Una operación reciente lo sube?",
+        "a": "Sí, también puede subirlo. Avisa a tu doctor."
       },
       {
-        "q": "¿Una infección?",
+        "q": "¿Una infección lo sube?",
         "a": "Puede subirlo."
       }
     ],
@@ -363,7 +363,7 @@ export const PART_13: LangParameterPage[] = [
     "whatItMeasures": "Es la clase de anticuerpo más abundante. Guarda la protección de infecciones y vacunas pasadas y cruza la placenta para proteger al bebé.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Una IgG baja puede reflejar que se producen menos anticuerpos. Se lee con tu historia de infecciones y las otras clases. Es contexto, no una conclusión.",
+    "lowMeans": "Una IgG baja puede reflejar que se producen menos anticuerpos. Se lee con tu historia de infecciones y las otras clases. Ayuda a entender, pero no decide nada por sí sola.",
     "highMeans": "Una IgG alta suele tener una causa benigna, como infección larga, problema autoinmune o del hígado. Tu doctor mira si viene de muchos clones o de uno.",
     "cannotTellYou": "Una sola inmunoglobulina alta no dice qué la causa. Hacen falta otros estudios, como la electroforesis. Una IgG normal tampoco descarta problemas de defensas.",
     "faqs": [

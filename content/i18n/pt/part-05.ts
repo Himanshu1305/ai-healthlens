@@ -13,8 +13,8 @@ export const PART_05: LangParameterPage[] = [
     "rangeFact": "<140 mg/dL at 2 hours post-meal (normal, ICMR/RSSDI) [ADA, 2024]",
     "citation": "[ADA, 2024]",
     "lowMeans": "Um valor mais baixo pode significar que o corpo limpou o açúcar depressa. Também pode vir depois de uma refeição com pouco carboidrato.",
-    "highMeans": "Um valor mais alto pode significar que o corpo está mais lento para limpar o açúcar. O médico lê junto com seus outros resultados.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor mais alto pode significar que o corpo está mais lento para limpar o açúcar. O médico olha junto com seus outros resultados.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Em que momento é a coleta?",
@@ -34,7 +34,7 @@ export const PART_05: LangParameterPage[] = [
       },
       {
         "q": "A comida indiana pesa nisso?",
-        "a": "Muitas refeições do sul da Ásia têm muito carboidrato e podem subir mais o açúcar."
+        "a": "Muitas refeições do sul da Ásia têm muito carboidrato e podem aumentar mais o açúcar."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -53,7 +53,7 @@ export const PART_05: LangParameterPage[] = [
     "citation": "[ADA, 2024]",
     "lowMeans": "Um valor baixo quer dizer que o açúcar estava abaixo da faixa naquele momento. Algumas pessoas sentem tremor ou tontura.",
     "highMeans": "Um valor alto quer dizer que o açúcar estava elevado naquele momento. Como a hora e a comida pesam, o médico pode repetir o exame.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Precisa de jejum?",
@@ -91,8 +91,8 @@ export const PART_05: LangParameterPage[] = [
     "rangeFact": "0.5–2.0 ng/mL (fasting reference, adults) [ADA, 2024]",
     "citation": "[ADA, 2024]",
     "lowMeans": "Um valor baixo pode significar que o pâncreas está fazendo menos insulina do que o usual. Converse com seu médico.",
-    "highMeans": "Um valor alto pode significar que o corpo está fazendo bastante insulina. O médico lê junto com os exames de açúcar.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor alto pode significar que o corpo está fazendo bastante insulina. O médico olha junto com os exames de açúcar.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a diferença para a insulina?",
@@ -130,8 +130,8 @@ export const PART_05: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[ADA, 2024]",
     "lowMeans": "Um valor mais baixo em duas horas pode significar que o corpo baixou o açúcar depressa. Converse com seu médico.",
-    "highMeans": "Um valor mais alto em duas horas pode significar que o corpo está mais lento para baixar o açúcar. O médico lê com outros resultados.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor mais alto em duas horas pode significar que o corpo está mais lento para baixar o açúcar. O médico avalia com outros resultados.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Quantas coletas são feitas?",
@@ -165,12 +165,12 @@ export const PART_05: LangParameterPage[] = [
     "h1": "Glicose média estimada (eAG)",
     "metaDescription": "A eAG transforma a HbA1c no tipo de número que o medidor de casa mostra.",
     "intro": "A glicose média estimada transforma sua HbA1c em um número parecido com o do medidor de casa.",
-    "whatItMeasures": "Ela é calculada a partir da HbA1c, que reflete meses de açúcar no sangue. A conta muda a porcentagem em miligramas ou milimoles.",
+    "whatItMeasures": "Ela é calculada a partir da HbA1c, que mostra meses de açúcar no sangue. A conta muda a porcentagem em miligramas ou milimoles.",
     "rangeFact": "",
     "citation": "[ADA, 2008]",
-    "lowMeans": "Uma eAG mais baixa reflete um açúcar médio menor nos últimos meses. Converse com seu médico.",
-    "highMeans": "Uma eAG mais alta reflete um açúcar médio maior nos últimos meses. O médico lê junto com a HbA1c.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Uma eAG mais baixa mostra um açúcar médio menor nos últimos meses. Converse com seu médico.",
+    "highMeans": "Uma eAG mais alta mostra um açúcar médio maior nos últimos meses. O médico olha junto com a HbA1c.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "É um exame separado?",
@@ -203,17 +203,17 @@ export const PART_05: LangParameterPage[] = [
     "testName": "Fructosamine",
     "h1": "Frutosamina: o açúcar das últimas semanas",
     "metaDescription": "A frutosamina mostra o açúcar médio das últimas semanas. Saiba ler.",
-    "intro": "A frutosamina mostra o açúcar médio no sangue nas últimas semanas. É uma janela mais curta que a da HbA1c.",
+    "intro": "A frutosamina mostra o açúcar médio no sangue nas últimas semanas. Ele olha um período mais curto que a HbA1c.",
     "whatItMeasures": "Ela mede o açúcar grudado em proteínas do sangue, principalmente a albumina. Como essas proteínas se renovam rápido, mostra cerca de duas a três semanas.",
     "rangeFact": "200–285 µmol/L (typical reference range for non-diabetic adults; varies by laboratory) [Endocrine Society, 2014]",
     "citation": "[Endocrine Society, 2014]",
-    "lowMeans": "Um valor baixo pode significar açúcar médio menor. Também pode refletir pouca proteína no sangue.",
-    "highMeans": "Um valor alto pode significar que o açúcar médio esteve elevado nas últimas semanas. O médico lê com outros resultados.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um valor baixo pode significar açúcar médio menor. Também pode vir de pouca proteína no sangue.",
+    "highMeans": "Um valor alto pode significar que o açúcar médio esteve elevado nas últimas semanas. O médico avalia com outros resultados.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Quando ela é útil?",
-        "a": "Quando a HbA1c não é confiável, como em algumas variantes de hemoglobina."
+        "a": "Quando a HbA1c não é confiável, como em alguns tipos diferentes de hemoglobina."
       },
       {
         "q": "Albumina baixa interfere?",
@@ -248,7 +248,7 @@ export const PART_05: LangParameterPage[] = [
     "citation": "[ADA, 2024]",
     "lowMeans": "Um resultado abaixo do limite costuma estar dentro do esperado para essa primeira triagem.",
     "highMeans": "Um resultado acima do limite em geral leva a outro exame, que mostra melhor como você lida com o açúcar.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Precisa de jejum?",
@@ -285,9 +285,9 @@ export const PART_05: LangParameterPage[] = [
     "whatItMeasures": "A calculadora HOMA2 usa a glicemia e a insulina de jejum. Como é calculado, muda sempre que um dos dois muda.",
     "rangeFact": "",
     "citation": "[University of Oxford (HOMA2), 2004]",
-    "lowMeans": "Um número mais baixo sugere que a produção estimada de insulina está abaixo da referência. É lido com glicose e insulina.",
-    "highMeans": "Um número mais alto sugere que a produção estimada está acima da referência. O médico lê com os outros marcadores.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um número mais baixo pode mostrar que a produção estimada de insulina está abaixo da referência. É visto junto com glicose e insulina.",
+    "highMeans": "Um número mais alto pode mostrar que a produção estimada está acima da referência. O médico avalia com os outros marcadores.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O %B é medido direto no sangue?",
@@ -324,9 +324,9 @@ export const PART_05: LangParameterPage[] = [
     "whatItMeasures": "A calculadora HOMA2 usa a glicemia e a insulina de jejum. É o outro lado da resistência à insulina.",
     "rangeFact": "",
     "citation": "[University of Oxford (HOMA2), 2004]",
-    "lowMeans": "Um número mais baixo sugere que o corpo responde menos à insulina. O médico interpreta com glicose e insulina.",
-    "highMeans": "Um número mais alto sugere que o corpo responde mais prontamente à insulina, em relação à referência.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um número mais baixo pode mostrar que o corpo responde menos à insulina. O médico interpreta com glicose e insulina.",
+    "highMeans": "Um número mais alto pode mostrar que o corpo responde mais prontamente à insulina, em relação à referência.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "É a mesma coisa que resistência à insulina?",
@@ -365,7 +365,7 @@ export const PART_05: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 1998]",
     "lowMeans": "Um nível baixo pode causar mudanças na pele, sintomas nos nervos e um tipo de anemia.",
     "highMeans": "Um nível muito alto, em geral por doses altas de suplemento, se liga a sintomas nos nervos, como formigamento ou dormência.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Cereais integrais, banana, lentilhas, amendoim, frango, peixe e batata têm vitamina B6.",
     "faqs": [
       {

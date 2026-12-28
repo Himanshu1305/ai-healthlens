@@ -7,14 +7,14 @@ export const PART_13: LangParameterPage[] = [
     "enSlug": "psa",
     "testName": "PSA",
     "h1": "PSA: proteína da próstata",
-    "metaDescription": "O PSA é uma proteína da próstata. Muitas coisas comuns podem subir o valor.",
+    "metaDescription": "O PSA é uma proteína da próstata. Muitas coisas comuns podem aumentar o valor.",
     "intro": "É uma proteína da próstata que o sangue do homem carrega em pequena quantidade.",
     "whatItMeasures": "Células da próstata fazem o PSA, e um pouco passa para o sangue. Várias condições da próstata podem aumentar. Muitos o chamam de marcador de tumor.",
     "rangeFact": "",
     "citation": "[AUA, 2023]",
-    "lowMeans": "Um PSA baixo ou normal é tranquilizador, mas não é garantia. É lido com seus sintomas e histórico.",
-    "highMeans": "Um PSA alto na maioria das vezes vem de causa benigna, como próstata aumentada ou inflamação. O médico avalia isso primeiro, com um exame.",
-    "cannotTellYou": "O PSA não é um teste de câncer. Um valor alto não quer dizer que há câncer, e um normal não o descarta. Alguns remédios para próstata reduzem o valor cerca de pela metade.",
+    "lowMeans": "Um PSA baixo ou normal é um bom sinal, mas não é garantia. É visto junto com seus sintomas e histórico.",
+    "highMeans": "Um PSA alto na maioria das vezes vem de uma causa que não é câncer, como próstata aumentada ou inflamação. O médico olha essas causas primeiro, com um exame.",
+    "cannotTellYou": "O PSA não é um teste de câncer. Um valor alto não quer dizer que há câncer, e um normal não garante que não há. Alguns remédios para próstata reduzem o valor cerca de pela metade.",
     "faqs": [
       {
         "q": "A idade muda o PSA?",
@@ -26,7 +26,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "Pedalar muito conta?",
-        "a": "Pedaladas longas ou fortes recentes podem subir o valor."
+        "a": "Pedaladas longas ou fortes recentes podem aumentar o valor."
       },
       {
         "q": "Infecção urinária influencia?",
@@ -46,18 +46,18 @@ export const PART_13: LangParameterPage[] = [
     "enSlug": "free-psa",
     "testName": "Free PSA",
     "h1": "PSA livre: a parte solta do PSA",
-    "metaDescription": "O PSA livre é a parte solta da proteína da próstata. Lido com o total.",
+    "metaDescription": "O PSA livre é a parte solta da proteína da próstata. É visto com o total.",
     "intro": "É a parte da proteína da próstata que circula solta no sangue do homem.",
     "whatItMeasures": "O laboratório mede o PSA não preso a proteínas para comparar com o total. Faz parte dos chamados marcadores de tumor.",
     "rangeFact": "",
     "citation": "[AUA, 2023]",
     "lowMeans": "Uma parte livre menor baixa a relação, o que o médico pode querer investigar. Sozinha, não decide nada.",
-    "highMeans": "Uma parte livre maior, com relação mais alta, em geral é a direção mais tranquila. O médico lê com o PSA total.",
+    "highMeans": "Uma parte livre maior, com relação mais alta, em geral é a direção mais tranquila. O médico avalia com o PSA total.",
     "cannotTellYou": "O PSA livre sozinho diz muito pouco e nunca é um teste de câncer. O valor só faz sentido na relação com o PSA total.",
     "faqs": [
       {
-        "q": "Posso ler sem o PSA total?",
-        "a": "Não. Ele é lido sempre em relação ao total."
+        "q": "Posso olhar sem o PSA total?",
+        "a": "Não. Ele é sempre comparado com o total."
       },
       {
         "q": "O tamanho da próstata influencia?",
@@ -86,13 +86,13 @@ export const PART_13: LangParameterPage[] = [
     "testName": "Free-to-Total PSA Ratio",
     "h1": "Relação PSA livre/total",
     "metaDescription": "Compara a parte solta do PSA com o total. Usada em casos de dúvida.",
-    "intro": "Compara a parte solta da proteína da próstata com o total dela no sangue.",
+    "intro": "Este exame compara a parte solta da proteína da próstata com o total dela no sangue.",
     "whatItMeasures": "Divide o PSA livre pelo total e mostra em porcentagem. É usada principalmente quando o total fica entre 4 e 10, faixa em que é mais difícil decidir.",
     "rangeFact": "",
     "citation": "[AUA, 2023]",
     "lowMeans": "Uma porcentagem menor aumenta a chance de o médico querer investigar mais. Não é diagnóstico.",
-    "highMeans": "Uma porcentagem maior em geral aponta menor chance de câncer de próstata. O médico lê com o resto.",
-    "cannotTellYou": "A relação não é um teste de câncer e sozinha não fecha nada. Um número bom não descarta, e um baixo não confirma.",
+    "highMeans": "Uma porcentagem maior em geral aponta menor chance de câncer de próstata. O médico olha junto com o resto.",
+    "cannotTellYou": "A relação não é um teste de câncer e sozinha não fecha nada. Um número bom não garante que não há câncer, e um baixo não confirma.",
     "faqs": [
       {
         "q": "Quando ela é usada?",
@@ -129,9 +129,9 @@ export const PART_13: LangParameterPage[] = [
     "whatItMeasures": "Células que revestem partes do abdome, do tórax e dos órgãos reprodutivos a liberam. É um dos chamados marcadores de tumor.",
     "rangeFact": "",
     "citation": "[ACOG, 2016]",
-    "lowMeans": "Um CA-125 normal é tranquilizador, mas não garante, pois algumas condições do ovário não o aumentam.",
-    "highMeans": "Um CA-125 alto na maioria das vezes tem causa benigna, principalmente antes da menopausa. O médico avalia com ultrassom ou outro exame de imagem.",
-    "cannotTellYou": "O CA-125 não é um teste para câncer de ovário. Um valor alto não quer dizer câncer, e um normal não o descarta.",
+    "lowMeans": "Um CA-125 normal é um bom sinal, mas não garante, pois algumas condições do ovário não o aumentam.",
+    "highMeans": "Um CA-125 alto na maioria das vezes tem uma causa que não é câncer, principalmente antes da menopausa. O médico avalia com ultrassom ou outro exame de imagem.",
+    "cannotTellYou": "O CA-125 não é um teste para câncer de ovário. Um valor alto não quer dizer câncer, e um normal não garante que não há.",
     "faqs": [
       {
         "q": "A menstruação aumenta?",
@@ -147,7 +147,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "Infecção na pelve conta?",
-        "a": "Sim, pode subir o valor."
+        "a": "Sim, pode aumentar o valor."
       },
       {
         "q": "Um exame só basta?",
@@ -163,18 +163,18 @@ export const PART_13: LangParameterPage[] = [
     "enSlug": "cea",
     "testName": "CEA",
     "h1": "CEA: proteína que muitas coisas elevam",
-    "metaDescription": "O CEA pode subir com cigarro e inflamação. Veja como o médico lê.",
+    "metaDescription": "O CEA pode subir com cigarro e inflamação. Veja como o médico avalia.",
     "intro": "É uma proteína que algumas células fazem em pouca quantidade e que várias condições podem elevar.",
     "whatItMeasures": "O antígeno carcinoembrionário existe no bebê em formação e um pouco no adulto. Problemas no intestino, fígado e pulmões podem aumentar.",
     "rangeFact": "",
     "citation": "[ASCO, 2006]",
-    "lowMeans": "Um CEA baixo ou normal é tranquilizador quando uma condição já conhecida é acompanhada. Ainda se olham os sintomas.",
-    "highMeans": "Um CEA alto muitas vezes vem de causa benigna, como cigarro ou inflamação. O médico vê isso primeiro.",
-    "cannotTellYou": "O CEA não é exame de rastreio de câncer. O cigarro, acima de tudo, eleva o valor, e um normal não descarta câncer.",
+    "lowMeans": "Um CEA baixo ou normal é um bom sinal quando uma condição já conhecida é acompanhada. Ainda se olham os sintomas.",
+    "highMeans": "Um CEA alto muitas vezes vem de uma causa que não é câncer, como cigarro ou inflamação. O médico olha essas causas primeiro.",
+    "cannotTellYou": "O CEA não serve para achar câncer em quem não tem sintomas. O cigarro, acima de tudo, aumenta o valor. Um normal não garante que não há câncer.",
     "faqs": [
       {
         "q": "Fumar aumenta?",
-        "a": "Sim. Fumantes costumam ter valor de base mais alto."
+        "a": "Sim. Em quem fuma, o valor costuma ser mais alto."
       },
       {
         "q": "Doenças do intestino elevam?",
@@ -182,7 +182,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "O fígado influencia?",
-        "a": "Problemas longos no fígado podem subir o valor."
+        "a": "Problemas longos no fígado podem aumentar o valor."
       },
       {
         "q": "Devo usar o mesmo laboratório?",
@@ -207,9 +207,9 @@ export const PART_13: LangParameterPage[] = [
     "whatItMeasures": "Vem principalmente do pâncreas e dos canais da bile. Quando a bile não escoa ou há inflamação, aparece mais no sangue.",
     "rangeFact": "",
     "citation": "[ASCO, 2006]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador no acompanhamento. Mas algumas pessoas nunca produzem essa substância.",
-    "highMeans": "Um valor alto muitas vezes reflete bile bloqueada ou inflamação. O médico olha isso primeiro, com exame de imagem.",
-    "cannotTellYou": "Não é exame de rastreio de câncer. Cerca de 1 em cada 10 pessoas não consegue produzir o CA 19-9. Um normal não descarta câncer.",
+    "lowMeans": "Para quem já acompanha um problema, um valor baixo ou normal é um bom sinal. Mas algumas pessoas nunca produzem essa substância.",
+    "highMeans": "Um valor alto muitas vezes vem de bile bloqueada ou inflamação. O médico olha essas causas primeiro, com um exame de imagem.",
+    "cannotTellYou": "Não serve para achar câncer em quem não tem sintomas. Cerca de 1 em cada 10 pessoas não consegue produzir o CA 19-9. Um normal não garante que não há câncer.",
     "faqs": [
       {
         "q": "Por que algumas pessoas dão sempre zero?",
@@ -246,24 +246,24 @@ export const PART_13: LangParameterPage[] = [
     "whatItMeasures": "A alfa-fetoproteína é feita em grande quantidade pelo fígado do bebê. No adulto, um fígado sobrecarregado pode aumentá-la.",
     "rangeFact": "",
     "citation": "[AASLD, 2023]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador quando se acompanha o fígado. Ainda é lido com exames de imagem.",
-    "highMeans": "Um valor alto no adulto muitas vezes vem de fígado inflamado ou em recuperação, ou de gravidez. O médico vê isso primeiro.",
-    "cannotTellYou": "A AFP sozinha não é um teste de câncer. Um valor normal não descarta. O médico lê com ultrassom do fígado e seu histórico.",
+    "lowMeans": "Um valor baixo ou normal é um bom sinal quando se acompanha o fígado. Mesmo assim, é visto junto com exames de imagem.",
+    "highMeans": "Um valor alto no adulto muitas vezes vem de fígado inflamado ou em recuperação, ou de gravidez. O médico olha essas causas primeiro.",
+    "cannotTellYou": "A AFP sozinha não é um teste de câncer. Um valor normal não garante que não há câncer. O médico avalia com ultrassom do fígado e seu histórico.",
     "faqs": [
       {
         "q": "Grávida tem AFP alta?",
-        "a": "Sim, é normal subir, e é lida de outro jeito no pré-natal."
+        "a": "Sim, é normal subir, e é vista de outro jeito no pré-natal."
       },
       {
         "q": "Hepatite aumenta?",
-        "a": "Uma crise de hepatite pode subir o valor."
+        "a": "Uma crise de hepatite pode aumentar o valor."
       },
       {
         "q": "O valor volta ao normal?",
         "a": "Pode baixar enquanto o fígado se recupera."
       },
       {
-        "q": "Quem tem doença longa no fígado faz?",
+        "q": "Quem tem doença que dura muito no fígado faz?",
         "a": "Sim, é acompanhada junto com exame de imagem."
       },
       {
@@ -280,14 +280,14 @@ export const PART_13: LangParameterPage[] = [
     "enSlug": "he4",
     "testName": "HE4",
     "h1": "HE4: proteína eliminada pelos rins",
-    "metaDescription": "O HE4 pode subir quando os rins eliminam menos. Lido com o CA-125.",
+    "metaDescription": "O HE4 pode subir quando os rins eliminam menos. É visto com o CA-125.",
     "intro": "É uma proteína que alguns tecidos soltam, os rins eliminam e certas condições elevam.",
     "whatItMeasures": "A proteína HE4 é feita por vários tecidos. Quando os rins filtram menos, sobra mais no sangue. Também é chamada de marcador de tumor.",
     "rangeFact": "",
     "citation": "[SGO, 2020]",
-    "lowMeans": "Um HE4 baixo ou normal é tranquilizador quando lido com o CA-125. Exame e imagem ainda orientam.",
-    "highMeans": "Um HE4 alto muitas vezes reflete rins mais fracos ou a idade. O especialista avalia com CA-125 e exame de imagem.",
-    "cannotTellYou": "O HE4 não é um teste de câncer sozinho. Um valor normal não descarta. O especialista lê com CA-125 e imagem.",
+    "lowMeans": "Um HE4 baixo ou normal é um bom sinal quando visto junto com o CA-125. Exame e imagem ainda orientam.",
+    "highMeans": "Um HE4 alto muitas vezes vem de rins mais fracos ou da idade. O especialista avalia com CA-125 e exame de imagem.",
+    "cannotTellYou": "O HE4 não é um teste de câncer sozinho. Um valor normal não garante que não há câncer. O especialista avalia com CA-125 e imagem.",
     "faqs": [
       {
         "q": "Os rins mudam o valor?",
@@ -299,7 +299,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "Problema no pulmão conta?",
-        "a": "Algumas condições benignas do pulmão podem elevar."
+        "a": "Algumas problemas do pulmão que não são câncer podem aumentar o valor."
       },
       {
         "q": "Por que junto com CA-125?",
@@ -319,18 +319,18 @@ export const PART_13: LangParameterPage[] = [
     "enSlug": "ca-15-3",
     "testName": "CA 15-3",
     "h1": "CA 15-3: um marcador ligado à mama",
-    "metaDescription": "O CA 15-3 pode subir por causas benignas na mama e no fígado.",
-    "intro": "É um pedaço de proteína que algumas células soltam, e várias condições benignas podem elevar.",
+    "metaDescription": "O CA 15-3 pode subir por problemas na mama e no fígado que não são câncer.",
+    "intro": "É um pedaço de proteína que algumas células soltam, e vários problemas que não são câncer podem aumentar.",
     "whatItMeasures": "Ele fica na superfície de muitas células, inclusive da mama. Problemas na mama e no fígado podem soltar mais no sangue.",
     "rangeFact": "",
     "citation": "[ASCO, 2007]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador no acompanhamento. Ainda se fazem o exame clínico e a imagem.",
-    "highMeans": "Um valor alto muitas vezes reflete condição benigna da mama ou do fígado. O médico avalia isso primeiro.",
-    "cannotTellYou": "Não é exame de rastreio de câncer de mama. Um valor normal não descarta. O médico lê com exame e imagem.",
+    "lowMeans": "Para quem já acompanha um problema, um valor baixo ou normal é um bom sinal. Ainda se fazem o exame físico e os exames de imagem.",
+    "highMeans": "Um valor alto muitas vezes vem de um problema na mama ou no fígado que não é câncer. O médico olha essas causas primeiro.",
+    "cannotTellYou": "Não serve para achar câncer de mama em quem não tem sintomas. Um valor normal não garante que não há câncer. O médico avalia com exame e imagem.",
     "faqs": [
       {
         "q": "Nódulo benigno eleva?",
-        "a": "Condições como fibroadenoma ou mastite podem."
+        "a": "Problemas como fibroadenoma ou mastite podem aumentar o valor."
       },
       {
         "q": "Fígado conta?",
@@ -342,7 +342,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "Ovário e útero influenciam?",
-        "a": "Algumas condições benignas podem."
+        "a": "Alguns problemas nesses órgãos que não são câncer podem."
       },
       {
         "q": "Um resultado só diz algo?",
@@ -358,18 +358,18 @@ export const PART_13: LangParameterPage[] = [
     "enSlug": "ca-27-29",
     "testName": "CA 27-29",
     "h1": "CA 27-29: parente do CA 15-3",
-    "metaDescription": "O CA 27-29 mede a mesma proteína do CA 15-3. Causas benignas o elevam.",
-    "intro": "É um pedaço de proteína da superfície das células, que condições benignas também podem elevar.",
+    "metaDescription": "O CA 27-29 mede a mesma proteína do CA 15-3. Problemas que não são câncer também o aumentam.",
+    "intro": "É um pedaço de proteína da superfície das células, que problemas que não são câncer também podem aumentar.",
     "whatItMeasures": "Ele detecta a mesma proteína do CA 15-3, com outro anticorpo. Problemas na mama, fígado e rins podem aumentar.",
     "rangeFact": "",
     "citation": "[ASCO, 2007]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador no acompanhamento. Ainda é lido com exame clínico e imagem.",
-    "highMeans": "Um valor alto muitas vezes reflete condição benigna da mama ou do fígado. O médico avalia isso primeiro.",
-    "cannotTellYou": "Não é exame de rastreio de câncer de mama. Um valor normal não descarta. O médico lê com exame e imagem.",
+    "lowMeans": "Para quem já acompanha um problema, um valor baixo ou normal é um bom sinal. Mesmo assim, é visto junto com o exame físico e os exames de imagem.",
+    "highMeans": "Um valor alto muitas vezes vem de um problema na mama ou no fígado que não é câncer. O médico olha essas causas primeiro.",
+    "cannotTellYou": "Não serve para achar câncer de mama em quem não tem sintomas. Um valor normal não garante que não há câncer. O médico avalia com exame e imagem.",
     "faqs": [
       {
         "q": "Cisto na mama eleva?",
-        "a": "Condições benignas como cisto ou fibroadenoma podem."
+        "a": "Sim. Cisto ou fibroadenoma, que não são câncer, podem aumentar o valor."
       },
       {
         "q": "Os rins influenciam?",
@@ -380,7 +380,7 @@ export const PART_13: LangParameterPage[] = [
         "a": "Os primeiros meses de gravidez podem."
       },
       {
-        "q": "O fígado pesa?",
+        "q": "O fígado faz diferença?",
         "a": "Sim, hepatite ou cirrose podem elevar."
       },
       {
@@ -402,9 +402,9 @@ export const PART_13: LangParameterPage[] = [
     "whatItMeasures": "Só as células da tireoide a fazem. Depois de retirar a tireoide por câncer, deve sobrar pouco. Ela é acompanhada nesses casos.",
     "rangeFact": "",
     "citation": "[ATA, 2015]",
-    "lowMeans": "Um valor muito baixo depois da cirurgia é tranquilizador e sugere pouco tecido de tireoide. É lido com os anticorpos.",
-    "highMeans": "Um valor que aparece ou sobe depois da cirurgia pode refletir tecido que sobrou ou a doença voltando. O especialista avalia com anticorpos e imagem.",
-    "cannotTellYou": "Não é exame de rastreio de câncer. Tireoide saudável e inflamação também a elevam, e anticorpos podem atrapalhar o resultado.",
+    "lowMeans": "Um valor muito baixo depois da cirurgia é um bom sinal e costuma mostrar pouco tecido de tireoide. É visto junto com os anticorpos.",
+    "highMeans": "Um valor que aparece ou sobe depois da cirurgia pode vir de tecido que sobrou ou da doença voltando. O especialista avalia com anticorpos e imagem.",
+    "cannotTellYou": "Não serve para achar câncer em quem não tem sintomas. Tireoide saudável e inflamação também a elevam, e anticorpos podem atrapalhar o resultado.",
     "faqs": [
       {
         "q": "Anticorpos atrapalham?",
@@ -416,7 +416,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "Bócio ou nódulo contam?",
-        "a": "Condições benignas assim podem elevar."
+        "a": "Sim. Mesmo quando não são câncer, podem aumentar o valor."
       },
       {
         "q": "Tireoide muito ativa influencia?",
@@ -441,9 +441,9 @@ export const PART_13: LangParameterPage[] = [
     "whatItMeasures": "As células C da tireoide a produzem. Condições comuns e um câncer raro da tireoide podem aumentar o valor.",
     "rangeFact": "",
     "citation": "[ATA, 2015]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador. Ainda é lido com seu histórico.",
-    "highMeans": "Um valor alto muitas vezes reflete rins mais fracos ou certos remédios. O especialista repete uma subida leve antes de avançar.",
-    "cannotTellYou": "Não é rastreio de rotina para câncer. Doença dos rins, alguns remédios para acidez e cigarro elevam o valor.",
+    "lowMeans": "Um valor baixo ou normal é um bom sinal. Mesmo assim, é visto junto com seu histórico.",
+    "highMeans": "Um valor alto muitas vezes vem de rins mais fracos ou de certos remédios. O especialista repete uma subida leve antes de avançar.",
+    "cannotTellYou": "Não é um exame de rotina para achar câncer. Doença dos rins, alguns remédios para acidez e cigarro elevam o valor.",
     "faqs": [
       {
         "q": "Fumar aumenta?",
@@ -477,12 +477,12 @@ export const PART_13: LangParameterPage[] = [
     "h1": "CA 72-4: um marcador pouco específico",
     "metaDescription": "O CA 72-4 sobe por várias causas comuns, não só câncer. Entenda.",
     "intro": "É um marcador de tumor, mas muitas condições comuns podem elevá-lo.",
-    "whatItMeasures": "É um complexo de proteína e açúcar medido no sangue. Costuma ser lido dentro de um conjunto de exames, não sozinho.",
+    "whatItMeasures": "É um complexo de proteína e açúcar medido no sangue. Costuma ser visto junto com um conjunto de exames, não sozinho.",
     "rangeFact": "",
     "citation": "[NACB, 2008]",
-    "lowMeans": "Um valor baixo ou normal é lido junto com o resto do quadro. Converse com seu médico.",
-    "highMeans": "Um valor acima do habitual tem muitas causas comuns. O especialista lê no contexto completo.",
-    "cannotTellYou": "Um valor alto não quer dizer câncer, e um normal não o descarta. Ele varia muito quando olhado sozinho.",
+    "lowMeans": "Um valor baixo ou normal é visto junto com o resto. Converse com seu médico.",
+    "highMeans": "Um valor acima do habitual tem muitas causas comuns. O especialista olha o conjunto todo.",
+    "cannotTellYou": "Um valor alto não quer dizer câncer, e um normal não garante que não há. Ele varia muito quando olhado sozinho.",
     "faqs": [
       {
         "q": "Pancreatite eleva?",
@@ -498,7 +498,7 @@ export const PART_13: LangParameterPage[] = [
       },
       {
         "q": "Cisto no ovário influencia?",
-        "a": "Cistos no ovário e doenças benignas do pulmão podem."
+        "a": "Cistos no ovário e doenças do pulmão que não são câncer podem."
       },
       {
         "q": "Um resultado isolado serve?",

@@ -13,8 +13,8 @@ export const PART_02: LangParameterPage[] = [
     "rangeFact": "Adults: 60–170 µg/dL (men); 50–170 µg/dL (women) — reference intervals vary by laboratory [WHO, 2011]",
     "citation": "[WHO, 2011]",
     "lowMeans": "Um valor baixo pode vir de pouco ferro na comida, má absorção ou perda de ferro. Outros exames de ferro ajudam a confirmar.",
-    "highMeans": "Um valor alto pode refletir mais ferro ingerido, menos ferro sendo usado ou mudanças no modo de guardar e soltar. Converse com seu médico.",
-    "cannotTellYou": "Ele faz parte do conjunto de exames de ferro. É lido junto com TIBC, saturação da transferrina e ferritina.",
+    "highMeans": "Um valor alto pode vir de mais ferro ingerido, menos ferro sendo usado ou mudanças no modo de guardar e soltar. Converse com seu médico.",
+    "cannotTellYou": "Ele faz parte do conjunto de exames de ferro. É visto junto com TIBC, saturação da transferrina e ferritina.",
     "foodsNote": "Folhas verdes, lentilhas e outros grãos, açúcar mascavo de cana e tâmaras têm ferro. O ferro de carnes e peixes é absorvido com mais facilidade.",
     "faqs": [
       {
@@ -54,7 +54,7 @@ export const PART_02: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor mais baixo quer dizer que as células são bem iguais no tamanho. Em geral, não é motivo de preocupação.",
     "highMeans": "Um valor mais alto quer dizer que os tamanhos variam mais. Isso pode aparecer quando faltam nutrientes ou no começo de uma anemia. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O RDW vem em qual exame?",
@@ -102,7 +102,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "Por que olhar a B12 junto?",
-        "a": "Porque a falta de uma ou de outra causa um quadro igual no sangue."
+        "a": "Porque a falta de uma ou de outra causa o mesmo tipo de mudança no sangue."
       },
       {
         "q": "Álcool mexe com o folato?",
@@ -133,7 +133,7 @@ export const PART_02: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2022]",
     "lowMeans": "PTH baixo com cálcio alto pode significar que o corpo já percebe cálcio suficiente. PTH baixo com cálcio baixo pode apontar para glândulas pouco ativas.",
     "highMeans": "Um valor alto pode se ligar a paratireoides muito ativas, vitamina D baixa ou problema antigo nos rins. O médico interpreta junto com o cálcio.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que o médico pede cálcio junto?",
@@ -172,11 +172,11 @@ export const PART_02: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo quer dizer plaquetas menores. Pode significar menos produção na medula ou falta de alguns nutrientes. Converse com seu médico.",
     "highMeans": "Um valor alto quer dizer plaquetas maiores. O corpo pode estar fazendo ou ativando mais plaquetas, como em algumas inflamações ou problemas do coração.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O que o MPV significa no exame de sangue?",
-        "a": "É o tamanho médio das plaquetas. O médico lê junto com a contagem e seus sintomas."
+        "a": "É o tamanho médio das plaquetas. O médico olha junto com a contagem e seus sintomas."
       },
       {
         "q": "Qual é o valor normal do MPV?",
@@ -188,7 +188,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "MPV baixo quer dizer o quê?",
-        "a": "Plaquetas menores que a média. O médico vê junto com a contagem de plaquetas."
+        "a": "Plaquetas menores que a média. O médico olha junto com a contagem de plaquetas."
       },
       {
         "q": "Remédio para afinar o sangue influencia?",
@@ -211,7 +211,7 @@ export const PART_02: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor mais baixo quer dizer plaquetas bem iguais no tamanho. Em geral, não é motivo de preocupação.",
     "highMeans": "Um valor mais alto quer dizer que os tamanhos variam mais. Isso pode acompanhar algumas inflamações ou problemas do sangue. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a diferença entre PDW e MPV?",
@@ -249,8 +249,8 @@ export const PART_02: LangParameterPage[] = [
     "rangeFact": "1,800–7,700 /µL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma contagem baixa pode deixar você mais exposto a infecções por bactérias. Muitas vezes se liga à quimioterapia ou a certos remédios.",
-    "highMeans": "Uma contagem alta muitas vezes quer dizer que o corpo está lutando contra uma infecção por bactéria. Estresse ou remédios com corticoide também podem subir.",
-    "cannotTellYou": "Ela é muito acompanhada na quimioterapia. Sem o contexto da equipe médica, uma medida sozinha é difícil de interpretar.",
+    "highMeans": "Uma contagem alta muitas vezes quer dizer que o corpo está lutando contra uma infecção por bactéria. Estresse ou remédios com corticoide também podem aumentar a contagem.",
+    "cannotTellYou": "Ela é muito acompanhada na quimioterapia. Uma medida sozinha é difícil de entender sem a sua equipe médica.",
     "faqs": [
       {
         "q": "Por que olhar o número e não só a porcentagem?",
@@ -262,7 +262,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "Remédios com corticoide influenciam?",
-        "a": "Sim, eles podem subir a contagem."
+        "a": "Sim, eles podem aumentar a contagem."
       },
       {
         "q": "A medula tem relação?",
@@ -287,9 +287,9 @@ export const PART_02: LangParameterPage[] = [
     "whatItMeasures": "É a quantidade de linfócitos em uma pequena amostra de sangue, calculada com o total de glóbulos brancos e a porcentagem.",
     "rangeFact": "1,000–4,800 /µL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Uma contagem baixa pode apontar para defesa mais fraca, má nutrição ou algumas doenças de longa duração. Converse com seu médico.",
+    "lowMeans": "Uma contagem baixa pode apontar para defesa mais fraca, alimentação ruim ou algumas doenças de longa duração. Converse com seu médico.",
     "highMeans": "Uma contagem alta muitas vezes quer dizer que o corpo está lutando contra um vírus. Também pode ser uma reação normal de defesa.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O que os linfócitos fazem?",
@@ -326,9 +326,9 @@ export const PART_02: LangParameterPage[] = [
     "whatItMeasures": "É a parte de glóbulos vermelhos jovens no sangue. Ela mostra o quanto a medula óssea está trabalhando.",
     "rangeFact": "0.5–2.5% [CLSI, 2004]",
     "citation": "[CLSI, 2004]",
-    "lowMeans": "Uma contagem baixa pode significar que a medula está fazendo menos células. Pode se ligar à falta de nutrientes ou à medula menos ativa.",
+    "lowMeans": "Uma contagem baixa pode significar que a medula está fazendo menos células. Pode ter ligação com falta de nutrientes ou à medula menos ativa.",
     "highMeans": "Uma contagem alta quer dizer que a medula está fazendo muitas células novas. Pode vir depois de perda de sangue ou de repor nutrientes que faltavam.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Para que serve esse exame?",
@@ -344,10 +344,10 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "Remédios podem influenciar?",
-        "a": "Podem. O modo como o corpo responde aos cuidados também conta."
+        "a": "Podem. Como o corpo está respondendo aos cuidados médicos também conta."
       },
       {
-        "q": "Por que são chamadas de novas?",
+        "q": "Por que se diz que são células novas?",
         "a": "Porque acabaram de sair da medula para o sangue."
       }
     ],
@@ -367,7 +367,7 @@ export const PART_02: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Não ter nenhuma dessas células no sangue adulto é o resultado normal. Nada precisa ser feito.",
     "highMeans": "Achar essas células no adulto pode significar que a medula está sob esforço ou soltando células cedo. Costuma pedir um olhar mais atento.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "É normal em recém-nascido?",

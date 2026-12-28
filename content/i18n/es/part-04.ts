@@ -13,7 +13,7 @@ export const PART_04: LangParameterPage[] = [
     "rangeFact": "<115 IU/mL (reference varies by laboratory) [ATA, 2014]",
     "citation": "[ATA, 2014]",
     "lowMeans": "Un nivel bajo o negativo es común y suele tranquilizar. Apunta a poca actividad contra esta proteína.",
-    "highMeans": "Un nivel alto puede querer decir que tus defensas actúan sobre proteínas de la tiroides. Tu doctor lo lee con tus otros resultados. Coméntalo con tu doctor.",
+    "highMeans": "Un nivel alto puede querer decir que tus defensas actúan sobre proteínas de la tiroides. Coméntalo con tu doctor, que lo leerá con tus otros resultados.",
     "cannotTellYou": "No muestra por sí solo cómo funciona tu tiroides. Para eso hacen falta otros tests y tus síntomas.",
     "faqs": [
       {
@@ -26,14 +26,14 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿El yodo tiene que ver?",
-        "a": "La cantidad de yodo que recibes es uno de los factores."
+        "a": "Sí. La cantidad de yodo que recibes puede influir en el resultado."
       },
       {
         "q": "¿Cambia según el sexo o la edad?",
         "a": "Ambos pueden influir en el resultado."
       },
       {
-        "q": "¿Tengo otras cosas de defensas, cuenta?",
+        "q": "¿Importa si tengo otro problema de las defensas?",
         "a": "Sí, tener problemas del sistema de defensas puede influir. Cuéntaselo a tu doctor."
       }
     ],
@@ -45,19 +45,19 @@ export const PART_04: LangParameterPage[] = [
     "slug": "reverse-t3",
     "enSlug": "reverse-t3",
     "testName": "Reverse T3",
-    "h1": "Reverse T3: la versión inactiva de una hormona tiroidea",
-    "metaDescription": "La T3 reversa es una forma que casi no actúa. Aprende cuándo se mira y qué indica.",
+    "h1": "T3 reversa: la versión inactiva de una hormona tiroidea",
+    "metaDescription": "La T3 reversa es una forma que casi no actúa. Aprende cuándo se mira y qué puede mostrar.",
     "intro": "La T3 reversa es una versión inactiva de una hormona de la tiroides que tu cuerpo casi no usa.",
     "whatItMeasures": "El cuerpo la hace cuando convierte la T4 por otro camino. A diferencia de la T3 normal, casi no trabaja en las células.",
     "rangeFact": "9.2–24.1 ng/dL (adults) [Endocrine Society, 2016]",
     "citation": "[Endocrine Society, 2016]",
     "lowMeans": "Un valor bajo por sí solo normalmente no preocupa. Tu doctor lo lee con tus otros resultados de tiroides.",
-    "highMeans": "Un valor alto puede querer decir que el cuerpo está pasando hormona a la forma inactiva. Se ve a menudo con enfermedad o esfuerzo físico. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto puede querer decir que el cuerpo está pasando hormona a la forma inactiva. Se ve a menudo con una enfermedad o cuando el cuerpo está muy exigido. Coméntalo con tu doctor.",
     "cannotTellYou": "No explica sola cómo está tu tiroides. Hay que verla con TSH, T3 y T4 y con cómo estás.",
     "faqs": [
       {
         "q": "¿Cuándo se pide?",
-        "a": "Sobre todo durante una enfermedad seria o un esfuerzo fuerte para el cuerpo."
+        "a": "Sobre todo durante una enfermedad seria o cuando el cuerpo está muy exigido."
       },
       {
         "q": "¿El ayuno influye?",
@@ -65,7 +65,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿El hígado tiene algo que ver?",
-        "a": "La función del hígado es uno de los factores."
+        "a": "Sí, cómo funciona el hígado puede cambiar el resultado."
       },
       {
         "q": "¿Algo que tomo puede moverla?",
@@ -174,7 +174,7 @@ export const PART_04: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿Cómo trabaja el hígado aquí?",
-        "a": "Cómo de bien fabrica proteínas el hígado es uno de los factores."
+        "a": "Depende, entre otras cosas, de qué tan bien el hígado fabrica proteínas."
       },
       {
         "q": "¿Las defensas influyen?",
@@ -207,8 +207,8 @@ export const PART_04: LangParameterPage[] = [
     "whatItMeasures": "Divide el nivel de AST entre el de ALT. Como cada enzima está en cantidades distintas en los tejidos, la proporción da pistas sobre el origen del daño.",
     "rangeFact": "0.8–1.0 (typical in healthy adults) [AASLD, 2023]",
     "citation": "[AASLD, 2023]",
-    "lowMeans": "Un índice bajo puede reflejar otro patrón, que se ve a menudo en problemas del hígado no ligados al alcohol.",
-    "highMeans": "Un índice alto puede ir con esfuerzo del hígado por alcohol u otros patrones de daño en sus células. Coméntalo con tu doctor.",
+    "lowMeans": "Un índice bajo puede reflejar otro patrón, que se ve a menudo en problemas del hígado que no tienen que ver con el alcohol.",
+    "highMeans": "Un índice alto puede verse cuando el alcohol está afectando al hígado, o con otros tipos de daño. Coméntalo con tu doctor.",
     "cannotTellYou": "El índice no dice la causa exacta. Se mira junto con cada enzima, tus hábitos y tu historia.",
     "faqs": [
       {
@@ -217,7 +217,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿El alcohol importa?",
-        "a": "Sí, es uno de los factores. Sé sincero con tu doctor sobre cuánto bebes."
+        "a": "Sí, el alcohol puede cambiar este índice. Sé sincero con tu doctor sobre cuánto bebes."
       },
       {
         "q": "¿La vitamina B6 tiene que ver?",
@@ -225,7 +225,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿Las cicatrices del hígado cambian algo?",
-        "a": "Sí, son uno de los factores."
+        "a": "Sí, las cicatrices del hígado pueden cambiar este índice."
       },
       {
         "q": "¿Se usa solo?",
@@ -260,7 +260,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿Comer mucha proteína la sube?",
-        "a": "La proteína de la comida es uno de los factores."
+        "a": "Sí, la proteína que comes puede cambiar el resultado."
       },
       {
         "q": "¿El intestino participa?",
@@ -279,7 +279,7 @@ export const PART_04: LangParameterPage[] = [
     "slug": "cystatin-c",
     "enSlug": "cystatin-c",
     "testName": "Cystatin C",
-    "h1": "Cystatin C: otra forma de mirar tus riñones",
+    "h1": "Cistatina C (Cystatin C): otra forma de mirar tus riñones",
     "metaDescription": "La cistatina C revisa el filtrado del riñón sin depender del músculo. Míralo aquí.",
     "intro": "La cistatina C es una proteína pequeña que limpian los riñones. Sirve para ver cómo filtran.",
     "whatItMeasures": "Casi todas las células la sueltan a un ritmo constante. Los riñones la filtran, así que su nivel muestra el filtrado sin depender de cuánto músculo tienes.",
@@ -303,7 +303,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿La edad cuenta?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, la edad puede cambiar el resultado."
       },
       {
         "q": "¿La inflamación la mueve?",
@@ -320,11 +320,11 @@ export const PART_04: LangParameterPage[] = [
     "testName": "BUN/Creatinine Ratio",
     "h1": "Índice BUN/creatinina: qué patrón muestran tus riñones",
     "metaDescription": "El índice BUN/creatinina ayuda a separar falta de líquido de problema de riñón.",
-    "intro": "Compara dos desechos de los riñones para ver qué patrón de esfuerzo puede haber.",
-    "whatItMeasures": "Pone el nitrógeno de la urea (BUN) frente a la creatinina. Ayuda a entender qué hay detrás de un esfuerzo del riñón.",
+    "intro": "Compara dos desechos de los riñones para ver si los riñones pueden estar bajo presión.",
+    "whatItMeasures": "Pone el nitrógeno de la urea (BUN) frente a la creatinina. Ayuda a entender qué hay detrás de un riñón que está sufriendo.",
     "rangeFact": "10:1–20:1 [KDIGO, 2024]",
     "citation": "[KDIGO, 2024]",
-    "lowMeans": "Un índice bajo puede ir con poca proteína en la comida o con un hígado que hace menos urea. También si se rompe músculo y sube la creatinina.",
+    "lowMeans": "Un índice bajo puede relacionarse con poca proteína en la comida o con un hígado que hace menos urea. También si se rompe músculo y sube la creatinina.",
     "highMeans": "Un índice alto puede querer decir que llega menos sangre a los riñones, que se rompe más proteína o que hay sangrado en el intestino. Coméntalo con tu doctor.",
     "cannotTellYou": "No dice sola cuál es la causa. Tu doctor la lee con cada valor y con cómo te sientes.",
     "faqs": [
@@ -334,7 +334,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿Beber poco influye?",
-        "a": "Sí, la hidratación es uno de los factores."
+        "a": "Sí, cuánta agua tiene tu cuerpo puede cambiar el índice."
       },
       {
         "q": "¿Comer mucha proteína cuenta?",
@@ -365,7 +365,7 @@ export const PART_04: LangParameterPage[] = [
     "citation": "[National Kidney Foundation (NKF), 2022]",
     "lowMeans": "Un nivel bajo normalmente no preocupa.",
     "highMeans": "Un nivel alto puede querer decir que los tubos finos reabsorben menos, o que hay más recambio de células o actividad de defensa. Coméntalo con tu doctor.",
-    "cannotTellYou": "Sola no distingue un riñón que filtra menos de un problema de sangre o de defensas. Hacen falta ambos tipos de datos.",
+    "cannotTellYou": "Sola no distingue un riñón que filtra menos de un problema de sangre o de defensas. Para saberlo hacen falta más datos.",
     "faqs": [
       {
         "q": "¿Qué es lo más común si sale alta?",
@@ -381,7 +381,7 @@ export const PART_04: LangParameterPage[] = [
       },
       {
         "q": "¿La diálisis influye?",
-        "a": "Sí, es uno de los factores, igual que la edad."
+        "a": "Sí, la diálisis puede cambiar el resultado. La edad también."
       },
       {
         "q": "¿Sirve para algo en enfermedades de la sangre?",

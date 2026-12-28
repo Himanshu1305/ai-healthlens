@@ -22,7 +22,7 @@ export const PART_11: LangParameterPage[] = [
       },
       {
         "q": "¿El embarazo lo cambia?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, el embarazo puede cambiar el resultado. Díselo a tu doctor."
       },
       {
         "q": "¿La vitamina C afecta?",
@@ -33,7 +33,7 @@ export const PART_11: LangParameterPage[] = [
         "a": "Sí, algunas influyen. Dile a tu doctor cuáles tomas."
       },
       {
-        "q": "¿La orina concentrada?",
+        "q": "¿Importa si la orina está concentrada?",
         "a": "Lo concentrada que esté puede cambiar el color de la tira."
       }
     ],
@@ -64,15 +64,15 @@ export const PART_11: LangParameterPage[] = [
         "a": "Vomitar o comer poco puede hacer que aparezcan."
       },
       {
-        "q": "¿Mucho ejercicio?",
+        "q": "¿Hacer mucho ejercicio influye?",
         "a": "El ejercicio largo y duro puede influir."
       },
       {
-        "q": "¿La primera orina?",
+        "q": "¿Importa que sea la primera orina del día?",
         "a": "La de la mañana puede dar un valor distinto."
       },
       {
-        "q": "¿Algo que tomo?",
+        "q": "¿Lo que tomo puede influir?",
         "a": "Algunas pastillas pueden afectar. Cuéntaselo a tu doctor."
       }
     ],
@@ -142,7 +142,7 @@ export const PART_11: LangParameterPage[] = [
         "a": "Algunos antibióticos pueden alterar el resultado."
       },
       {
-        "q": "¿El azúcar en la orina?",
+        "q": "¿El azúcar en la orina influye?",
         "a": "Mucha azúcar puede influir."
       },
       {
@@ -150,7 +150,7 @@ export const PART_11: LangParameterPage[] = [
         "a": "Sí, esperar antes de analizarla puede cambiarla."
       },
       {
-        "q": "¿Una orina aguada?",
+        "q": "¿Importa si la orina está muy aguada?",
         "a": "La orina muy diluida o muy concentrada puede afectar la lectura."
       }
     ],
@@ -181,11 +181,11 @@ export const PART_11: LangParameterPage[] = [
         "a": "Comer pocos nitratos puede afectar."
       },
       {
-        "q": "¿La vitamina C?",
+        "q": "¿La vitamina C influye?",
         "a": "Puede alterar la lectura."
       },
       {
-        "q": "¿Si la muestra tarda?",
+        "q": "¿Importa si la muestra espera?",
         "a": "La demora antes de analizarla puede cambiarlo."
       },
       {
@@ -208,7 +208,7 @@ export const PART_11: LangParameterPage[] = [
     "rangeFact": "0.1–1.0 EU/dL (trace to normal) [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Si no hay nada, ni un rastro, puede querer decir que la bilis no llega bien al intestino. Coméntalo con tu doctor.",
-    "highMeans": "Un valor alto puede ir con glóbulos rojos que se rompen más rápido o un hígado que lo maneja peor. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto puede relacionarse con glóbulos rojos que se rompen más rápido o un hígado que lo maneja peor. Coméntalo con tu doctor.",
     "cannotTellYou": "No dice cuál de las causas es. Hacen falta tests de sangre.",
     "faqs": [
       {
@@ -259,15 +259,15 @@ export const PART_11: LangParameterPage[] = [
         "a": "El ejercicio duro reciente puede influir."
       },
       {
-        "q": "¿Una infección de orina?",
+        "q": "¿Una infección de orina influye?",
         "a": "La fiebre o infección de orina pueden subirla."
       },
       {
-        "q": "¿La presión que sube y baja?",
+        "q": "¿La presión que sube y baja influye?",
         "a": "Sí, puede moverla."
       },
       {
-        "q": "¿La regla?",
+        "q": "¿La regla puede cambiar el resultado?",
         "a": "La sangre menstrual puede cambiar el resultado."
       }
     ],
@@ -298,11 +298,11 @@ export const PART_11: LangParameterPage[] = [
         "a": "Correr largas distancias puede."
       },
       {
-        "q": "¿Pastillas para aclarar la sangre?",
-        "a": "Pueden influir. No las dejes; habla con tu doctor."
+        "q": "¿Las pastillas para adelgazar la sangre influyen?",
+        "a": "Pueden influir. No las dejes por tu cuenta; habla con tu doctor."
       },
       {
-        "q": "¿La forma de recogerla?",
+        "q": "¿Importa cómo recojo la muestra?",
         "a": "Sí, importa cómo se recoge."
       },
       {
@@ -333,7 +333,7 @@ export const PART_11: LangParameterPage[] = [
         "a": "Sí. Si no es orina del chorro medio, puede contaminarse."
       },
       {
-        "q": "¿Las secreciones genitales?",
+        "q": "¿Las secreciones genitales influyen?",
         "a": "Pueden cambiar el resultado."
       },
       {
@@ -341,7 +341,7 @@ export const PART_11: LangParameterPage[] = [
         "a": "Usar un catéter de forma brusca puede subirlo."
       },
       {
-        "q": "¿Esperar antes de analizar?",
+        "q": "¿Importa si la muestra espera?",
         "a": "Sí, la demora puede cambiarlo."
       },
       {
@@ -372,15 +372,15 @@ export const PART_11: LangParameterPage[] = [
         "a": "Toma una muestra limpia del chorro medio."
       },
       {
-        "q": "¿Por qué salen más en mujeres?",
-        "a": "Es más común en ellas."
+        "q": "¿Es más común en mujeres?",
+        "a": "Sí, estas células aparecen más en las mujeres."
       },
       {
         "q": "¿La higiene importa?",
-        "a": "La hora y la higiene influyen."
+        "a": "Sí. La higiene y la hora de la muestra pueden cambiar el resultado."
       },
       {
-        "q": "¿Un procedimiento urinario reciente?",
+        "q": "Me revisaron las vías de la orina hace poco, ¿cuenta?",
         "a": "Puede aumentar las células. Avisa a tu doctor."
       },
       {

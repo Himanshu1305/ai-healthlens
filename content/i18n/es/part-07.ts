@@ -26,7 +26,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿El magnesio tiene que ver?",
-        "a": "Sus niveles son uno de los factores."
+        "a": "Sí, el nivel de magnesio puede cambiar el resultado."
       },
       {
         "q": "¿La vitamina D importa?",
@@ -45,7 +45,7 @@ export const PART_07: LangParameterPage[] = [
     "slug": "magnesium",
     "enSlug": "magnesium",
     "testName": "Magnesium",
-    "h1": "Magnesium: músculos, nervios y latido",
+    "h1": "Magnesio (Magnesium): músculos, nervios y latido",
     "metaDescription": "El magnesio participa en cientos de tareas del cuerpo. Aprende a leer tu nivel.",
     "intro": "El magnesio ayuda a músculos y nervios, a tu energía y a mantener estable el latido.",
     "whatItMeasures": "Es un mineral que el cuerpo usa en cientos de tareas, como fabricar energía y proteínas. Este test mide cuánto hay en sangre.",
@@ -61,7 +61,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿El alcohol influye?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, el alcohol puede cambiar tu nivel de magnesio."
       },
       {
         "q": "¿Pastillas para orinar o para la acidez cuentan?",
@@ -104,7 +104,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿Ser vegetariano influye?",
-        "a": "Una dieta vegetariana o vegana puede ser un factor."
+        "a": "Puede. Una comida vegetariana o vegana puede influir en tu nivel."
       },
       {
         "q": "¿En qué comida está?",
@@ -112,7 +112,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿Crecer cambia la necesidad?",
-        "a": "La etapa de crecimiento es uno de los factores."
+        "a": "Sí, en etapas de crecimiento esto puede cambiar."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -123,7 +123,7 @@ export const PART_07: LangParameterPage[] = [
     "slug": "copper",
     "enSlug": "copper",
     "testName": "Copper",
-    "h1": "Copper: el cobre que ayuda a usar el hierro",
+    "h1": "Cobre (Copper): ayuda a usar el hierro",
     "metaDescription": "El cobre participa en sangre y nervios. Aprende cuándo se mide y qué dice.",
     "intro": "El cobre ayuda a usar el hierro, hacer glóbulos rojos y cuidar nervios y tejidos.",
     "whatItMeasures": "Es un mineral que el cuerpo necesita en muy poca cantidad y que forma parte de varias enzimas. Este test mide su nivel en sangre.",
@@ -151,7 +151,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿El intestino importa?",
-        "a": "Los problemas de absorción son un factor."
+        "a": "Sí. Si el intestino no absorbe bien, el nivel puede cambiar."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -162,8 +162,8 @@ export const PART_07: LangParameterPage[] = [
     "slug": "selenium",
     "enSlug": "selenium",
     "testName": "Selenium",
-    "h1": "Selenium: protege células y ayuda a la tiroides",
-    "metaDescription": "El selenio cuida las células y la tiroides. Aprende qué indica tu resultado.",
+    "h1": "Selenio (Selenium): protege células y ayuda a la tiroides",
+    "metaDescription": "El selenio cuida las células y la tiroides. Aprende a leer tu resultado.",
     "intro": "El selenio protege tus células del daño, apoya la tiroides y ayuda a las defensas.",
     "whatItMeasures": "Es un mineral que necesitas en pequeñas cantidades y forma parte de proteínas protectoras. Este test mide tu nivel.",
     "rangeFact": "Normal: 7–25 µg/dL (70–250 µg/L) [Institute of Medicine, 2000]",
@@ -186,7 +186,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿Los riñones influyen?",
-        "a": "Su función es uno de los factores."
+        "a": "Sí, cómo funcionan tus riñones puede cambiar el nivel."
       },
       {
         "q": "¿Y la absorción del intestino?",
@@ -201,19 +201,19 @@ export const PART_07: LangParameterPage[] = [
     "slug": "anion-gap",
     "enSlug": "anion-gap",
     "testName": "Anion Gap",
-    "h1": "Anion Gap: una cuenta para entender la acidez",
+    "h1": "Anion Gap (brecha aniónica): una cuenta para entender la acidez",
     "metaDescription": "El anion gap ayuda a buscar la causa de exceso de ácido en la sangre.",
     "intro": "Es un número calculado con tus sales que ayuda a tu doctor a entender un desequilibrio de ácidos.",
-    "whatItMeasures": "Resta las cargas negativas medidas a las positivas. Lo que sobra estima ácidos que el panel normal no mide.",
+    "whatItMeasures": "Toma las sales con carga positiva y les resta las de carga negativa. Lo que sobra estima ácidos que el panel normal no mide.",
     "rangeFact": "Normal: 8–12 mEq/L (without albumin correction); albumin-corrected normal 6–14 mEq/L [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Un valor bajo es poco común. Puede venir de albúmina baja, algunos problemas de proteínas o un fallo de medición.",
-    "highMeans": "Un valor alto quiere decir que se juntaron ácidos de más. Puede apuntar a azúcar mal controlada, ayuno extremo, fallo del riñón o algunos venenos. Coméntalo con tu doctor.",
+    "lowMeans": "Un valor bajo es poco común. Puede venir de albúmina baja, algunos problemas de proteínas o un error al medir.",
+    "highMeans": "Un valor alto quiere decir que se juntaron ácidos de más. Puede apuntar a azúcar mal controlada, ayuno extremo, falla del riñón o algunos venenos. Coméntalo con tu doctor.",
     "cannotTellYou": "Es un cálculo, no una respuesta. Se lee con el resto de sales, la historia y cómo estás.",
     "faqs": [
       {
         "q": "¿Es una medición directa?",
-        "a": "No. Se calcula restando unas cargas de otras."
+        "a": "No. Se calcula restando unas sales de otras."
       },
       {
         "q": "¿Los ácidos como el lactato cuentan?",
@@ -256,7 +256,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "¿Cuánto bebo importa?",
-        "a": "Sí, lo que bebes es uno de los factores."
+        "a": "Sí, cuánto bebes puede cambiar el resultado."
       },
       {
         "q": "¿El alcohol la cambia?",
@@ -279,7 +279,7 @@ export const PART_07: LangParameterPage[] = [
     "slug": "homocysteine",
     "enSlug": "homocysteine",
     "testName": "Homocysteine",
-    "h1": "Homocysteine: lo que dicen tus vitaminas B",
+    "h1": "Homocisteína (Homocysteine): lo que dicen tus vitaminas B",
     "metaDescription": "La homocisteína se relaciona con vitaminas B y vasos de sangre. Aprende a leerla.",
     "intro": "Es una pieza que el cuerpo fabrica y elimina con ayuda de ciertas vitaminas.",
     "whatItMeasures": "Es un aminoácido que queda cuando las células usan la metionina. El folato y las vitaminas B6 y B12 lo transforman.",
@@ -318,14 +318,14 @@ export const PART_07: LangParameterPage[] = [
     "slug": "troponin-i",
     "enSlug": "troponin-i",
     "testName": "Troponin I",
-    "h1": "Troponin I: una señal del músculo del corazón",
+    "h1": "Troponina I: una señal del músculo del corazón",
     "metaDescription": "La troponina I se escapa cuando el músculo del corazón sufre. Aprende qué dice.",
-    "intro": "Es una proteína que pasa a la sangre cuando el músculo del corazón está forzado o dañado.",
+    "intro": "Es una proteína que pasa a la sangre cuando el músculo del corazón está sufriendo o dañado.",
     "whatItMeasures": "La troponina I está en las fibras que hacen contraer el corazón. Si esas células se lesionan, se escapa y este test la mide.",
     "rangeFact": "",
     "citation": "[ESC, 2023]",
     "lowMeans": "Dentro del rango normal suele tranquilizar. Apunta a que no hay un daño grande del corazón en el momento de la muestra.",
-    "highMeans": "Por encima del límite del laboratorio y con síntomas, puede querer decir que las células del corazón sufrieron. Se lee con todo el cuadro clínico.",
+    "highMeans": "Por encima del límite del laboratorio y con síntomas, puede querer decir que las células del corazón sufrieron. Se lee junto con todo lo que te pasa.",
     "cannotTellYou": "Un solo número no lo dice todo. El momento de la muestra y tus síntomas importan mucho.",
     "faqs": [
       {
@@ -363,7 +363,7 @@ export const PART_07: LangParameterPage[] = [
     "whatItMeasures": "La creatina quinasa recarga energía en músculo, corazón y cerebro. Si esas células se rompen, sale a la sangre.",
     "rangeFact": "Males: 39–308 U/L; Females: 26–192 U/L (ranges vary by laboratory and method) [IFCC, 2010]",
     "citation": "[IFCC, 2010]",
-    "lowMeans": "Un valor bajo normalmente no importa. Muy bajo a veces va con poco músculo.",
+    "lowMeans": "Un valor bajo normalmente no importa. Muy bajo a veces se ve cuando hay poco músculo.",
     "highMeans": "Un valor alto puede reflejar daño del músculo, del corazón o, pocas veces, del cerebro. Coméntalo con tu doctor.",
     "cannotTellYou": "No dice de qué tejido viene. Para eso hacen falta tus síntomas y a veces otros tests.",
     "faqs": [
@@ -380,7 +380,7 @@ export const PART_07: LangParameterPage[] = [
         "a": "Una tiroides poco activa puede mantenerla alta."
       },
       {
-        "q": "¿Algo que tomo desde hace tiempo?",
+        "q": "¿Las pastillas que tomo pueden subirla?",
         "a": "Algunas pastillas pueden subirla. Dile a tu doctor cuáles."
       },
       {

@@ -12,9 +12,9 @@ export const PART_03: LangParameterPage[] = [
     "whatItMeasures": "O número sai do total de glóbulos brancos e da porcentagem de monócitos. Assim você vê a quantidade real de células.",
     "rangeFact": "200–950 /µL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Uma contagem baixa é lida junto com o resto do hemograma. Converse com seu médico.",
+    "lowMeans": "Uma contagem baixa é vista junto com o resto do hemograma. Converse com seu médico.",
     "highMeans": "Uma contagem alta pode acompanhar a recuperação de uma infecção ou uma inflamação que continua. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Infecção recente muda os monócitos?",
@@ -51,7 +51,7 @@ export const PART_03: LangParameterPage[] = [
     "whatItMeasures": "A conta usa o total de glóbulos brancos e a porcentagem de eosinófilos para chegar ao número real de células.",
     "rangeFact": "30–500 /µL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Uma contagem baixa é comum. É lida junto com o resto do hemograma.",
+    "lowMeans": "Uma contagem baixa é comum. É vista junto com o resto do hemograma.",
     "highMeans": "Uma contagem alta pode acompanhar alergias, asma ou uma causa ligada a parasitas. Converse com seu médico.",
     "cannotTellYou": "O número sozinho não mostra qual é a alergia ou a causa. O médico precisa olhar outras coisas.",
     "faqs": [
@@ -90,9 +90,9 @@ export const PART_03: LangParameterPage[] = [
     "whatItMeasures": "O número real é calculado com o total de glóbulos brancos e a porcentagem de basófilos.",
     "rangeFact": "0–200 /µL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Uma contagem baixa tem pouco significado sozinha. É lida com o restante do hemograma.",
+    "lowMeans": "Uma contagem baixa tem pouco significado sozinha. É vista junto com o restante do hemograma.",
     "highMeans": "Uma contagem alta é pouco comum. O médico olha junto com o resto do hemograma.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que o número de basófilos é tão pequeno?",
@@ -103,7 +103,7 @@ export const PART_03: LangParameterPage[] = [
         "a": "As reações alérgicas estão entre os fatores."
       },
       {
-        "q": "Inflamação longa conta?",
+        "q": "Inflamação que dura muito conta?",
         "a": "Sim, pode influenciar o valor."
       },
       {
@@ -129,9 +129,9 @@ export const PART_03: LangParameterPage[] = [
     "whatItMeasures": "É o colesterol total dividido pelo HDL.",
     "rangeFact": "Optimal: <3.5; Acceptable: <5.0; High risk: ≥5.0 [American Heart Association, 2020]",
     "citation": "[American Heart Association, 2020]",
-    "lowMeans": "Uma relação mais baixa sugere um equilíbrio melhor entre o colesterol que faz mal e o que protege. Em geral, se liga a menos risco para o coração.",
-    "highMeans": "Uma relação mais alta sugere que a balança pende para o lado que faz mal. Vale conversar com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Uma relação mais baixa costuma mostrar um equilíbrio melhor entre o colesterol que faz mal e o que protege. Em geral, se liga a menos risco para o coração.",
+    "highMeans": "Uma relação mais alta pode mostrar que a balança pende para o lado que faz mal. Vale conversar com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O que é o HDL?",
@@ -151,7 +151,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "Preciso olhar outros exames?",
-        "a": "Sim. O médico lê junto com o resto do colesterol e sua saúde em geral."
+        "a": "Sim. O médico olha junto com o resto do colesterol e sua saúde em geral."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -170,7 +170,7 @@ export const PART_03: LangParameterPage[] = [
     "citation": "[Lipid Association of India, 2024]",
     "lowMeans": "Uma relação mais baixa quer dizer que o equilíbrio pende para o lado que protege. Em geral, isso é visto com bons olhos.",
     "highMeans": "Uma relação mais alta quer dizer que o equilíbrio pende para o lado que faz mal. Vale conversar com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "É um exame separado?",
@@ -207,9 +207,9 @@ export const PART_03: LangParameterPage[] = [
     "whatItMeasures": "Há uma proteína ApoB em cada partícula de colesterol ruim. Medir a proteína é contar as partículas.",
     "rangeFact": "Optimal: <80 mg/dL; Near optimal: 80–89 mg/dL; Borderline high: 90–99 mg/dL; High: ≥100 mg/dL [AHA/ACC, 2018]",
     "citation": "[AHA/ACC, 2018]",
-    "lowMeans": "Um nível mais baixo quer dizer menos partículas nocivas no sangue. Em geral, se liga a um quadro melhor para o coração.",
-    "highMeans": "Um nível mais alto quer dizer mais partículas nocivas circulando. Isso se liga a mais risco para o coração. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um nível mais baixo quer dizer menos partículas ruins no sangue. Em geral, se liga a uma situação melhor para o coração.",
+    "highMeans": "Um nível mais alto quer dizer mais partículas ruins circulando. Isso se liga a mais risco para o coração. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que medir ApoB e não só colesterol?",
@@ -248,7 +248,7 @@ export const PART_03: LangParameterPage[] = [
     "citation": "[European Atherosclerosis Society, 2021]",
     "lowMeans": "Um nível baixo pode significar menos partículas protetoras ou mais fracas. Isso pode acompanhar mais risco para o coração.",
     "highMeans": "Um nível alto costuma significar mais partículas protetoras. Em geral, é um sinal favorável para o coração.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício sobe a ApoA1?",
@@ -282,23 +282,23 @@ export const PART_03: LangParameterPage[] = [
     "h1": "Relação ApoB/ApoA1: partículas ruins contra boas",
     "metaDescription": "ApoB/ApoA1 compara as partículas que fazem mal com as que protegem.",
     "intro": "Essa relação compara as partículas de colesterol que fazem mal com as que protegem. Ela mostra o equilíbrio das gorduras do sangue.",
-    "whatItMeasures": "A conta divide a contagem de partículas nocivas pela de partículas protetoras.",
+    "whatItMeasures": "A conta divide o número de partículas ruins pelo de partículas que protegem.",
     "rangeFact": "Low risk: <0.6 (men), <0.5 (women); High risk: >0.9 (men), >0.8 (women) — thresholds vary by guideline [INTERHEART Study, 2004]",
     "citation": "[INTERHEART Study, 2004]",
-    "lowMeans": "Uma relação mais baixa aponta para um equilíbrio melhor entre os dois tipos. Em geral, é mais tranquilizadora.",
-    "highMeans": "Uma relação mais alta quer dizer que as partículas nocivas superam mais as protetoras. Isso se liga a mais risco para o coração.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Uma relação mais baixa mostra um equilíbrio melhor entre os dois tipos. Em geral, é um sinal melhor.",
+    "highMeans": "Uma relação mais alta quer dizer que as partículas ruins superam mais as protetoras. Isso se liga a mais risco para o coração.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A faixa é igual para homem e mulher?",
-        "a": "Não. Os limites acima são diferentes e variam entre guias."
+        "a": "Não. Os limites acima são diferentes e mudam de uma orientação para outra."
       },
       {
         "q": "O que pode mudar essa relação?",
         "a": "Alimentação, atividade física, resistência à insulina, família e cigarro."
       },
       {
-        "q": "Fumar pesa?",
+        "q": "Fumar faz diferença?",
         "a": "Sim, é um dos fatores."
       },
       {
@@ -326,7 +326,7 @@ export const PART_03: LangParameterPage[] = [
     "citation": "[ATA, 2014]",
     "lowMeans": "Um T3 total baixo pode significar menos hormônio disponível. Às vezes vem com cansaço ou moleza.",
     "highMeans": "Um T3 total alto pode significar que a tireoide está fazendo mais hormônio. Algumas pessoas sentem inquietação, calor ou coração acelerado.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a diferença para o T3 livre?",
@@ -360,12 +360,12 @@ export const PART_03: LangParameterPage[] = [
     "h1": "T4 total: o principal hormônio da tireoide",
     "metaDescription": "O T4 total mostra quanto do principal hormônio da tireoide há no sangue.",
     "intro": "O T4 é o principal hormônio que a tireoide faz. O corpo o transforma na forma ativa.",
-    "whatItMeasures": "O exame conta o T4 ligado a proteínas e o T4 livre, dando a quantidade total.",
+    "whatItMeasures": "O exame conta o T4 ligado a proteínas e o T4 livre e mostra o total.",
     "rangeFact": "5.0–12.0 µg/dL (adults) [ATA, 2014]",
     "citation": "[ATA, 2014]",
     "lowMeans": "Um T4 total baixo pode significar que a tireoide faz menos hormônio. Às vezes vem com cansaço, frio ou pele seca.",
     "highMeans": "Um T4 total alto pode significar mais hormônio no sangue. Algumas pessoas sentem calor, ansiedade ou perdem peso.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Anticoncepcional muda o resultado?",
@@ -385,7 +385,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "O T4 age sozinho?",
-        "a": "O corpo o converte na forma ativa, que define o ritmo do metabolismo."
+        "a": "O corpo o transforma na forma ativa, que define o ritmo do metabolismo."
       }
     ],
     "lastReviewed": "2026-12-29",

@@ -3,10 +3,10 @@
     "When a shorter view helps or HbA1c is unreliable.",
     "Albumin level changes it.",
     "Thyroid function can affect it.",
-    "Kidney or liver problems are factors.",
+    "Yes, kidney or liver problems can affect it.",
     "Red cell breakdown and some drugs can affect it."
   ],
   "lowMeans": "A low value can mean lower average sugar or low blood protein.",
   "highMeans": "A high value can mean raised average sugar in recent weeks.",
-  "cannotTellYou": "It does not show the whole year's control."
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and other tests."
 }

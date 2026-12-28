@@ -190,7 +190,7 @@ export const PART_14: LangParameterPage[] = [
       },
       {
         "q": "Salió normal, ¿ya está descartado?",
-        "a": "No del todo. Es una sola pieza del cuadro."
+        "a": "No del todo. Es solo una parte de la historia."
       },
       {
         "q": "¿Debo usar el mismo laboratorio?",

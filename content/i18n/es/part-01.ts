@@ -46,7 +46,7 @@ export const PART_01: LangParameterPage[] = [
     "enSlug": "lipoprotein-a",
     "testName": "Lipoprotein(a)",
     "h1": "Lipoproteína(a): la partícula de colesterol que se hereda",
-    "metaDescription": "La Lipoprotein(a) se hereda en gran parte. Aprende qué significa un valor bajo o alto.",
+    "metaDescription": "La lipoproteína(a) se hereda en gran parte. Aprende qué significa un valor bajo o alto.",
     "intro": "La lipoproteína(a), o Lp(a), es una partícula de colesterol que viene de familia. Puede hacer que los vasos de sangre formen coágulos con más facilidad.",
     "whatItMeasures": "Se parece mucho al LDL, pero lleva una proteína extra pegada. Tus genes deciden casi todo su nivel, así que suele mantenerse estable toda la vida.",
     "rangeFact": "Desirable: <30 mg/dL (<75 nmol/L); Elevated risk: ≥50 mg/dL (≥125 nmol/L) [European Atherosclerosis Society, 2022]",
@@ -168,13 +168,13 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "Junta tu azúcar en ayunas y tu insulina en ayunas en una sola cifra. Si las células responden mal, el páncreas suelta más insulina y la puntuación sube.",
     "rangeFact": "<2.0 often used as a reference cutoff; values vary by population and study methodology [Endocrine Society, 2021]",
     "citation": "[Endocrine Society, 2021]",
-    "lowMeans": "Una puntuación baja apunta a que tus células responden bien a la insulina. Es, en general, la dirección tranquilizadora.",
+    "lowMeans": "Una puntuación baja apunta a que tus células responden bien a la insulina. En general es buena señal.",
     "highMeans": "Una puntuación alta apunta a que tus células quizá responden peor. Tu doctor la lee con tu peso y otros resultados.",
     "cannotTellYou": "Es un cálculo aproximado, no una respuesta final. Tu doctor lo ve con tus síntomas, tu historia y otros tests.",
     "faqs": [
       {
         "q": "¿Necesito otra muestra de sangre para esto?",
-        "a": "No hace falta un procedimiento extra. Se calcula con dos valores que quizá ya tengas."
+        "a": "No. Se calcula con dos valores que quizá ya tengas."
       },
       {
         "q": "¿Importa haber comido?",
@@ -208,7 +208,7 @@ export const PART_01: LangParameterPage[] = [
     "rangeFact": "<30 mg/g [KDIGO, 2013]",
     "citation": "[KDIGO, 2013]",
     "lowMeans": "Un valor dentro de lo normal tranquiliza. Apunta a que se escapa poca albúmina en la orina.",
-    "highMeans": "Un valor alto puede querer decir que pasa más albúmina por el filtro. Puede ir con el desgaste por azúcar o presión altas. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto puede querer decir que pasa más albúmina por el filtro. Puede relacionarse con el desgaste por azúcar o presión altas. Coméntalo con tu doctor.",
     "cannotTellYou": "Una sola muestra no basta. Tu doctor la mira con otros tests de los riñones y con tu historia.",
     "faqs": [
       {
@@ -240,13 +240,13 @@ export const PART_01: LangParameterPage[] = [
     "slug": "free-t4-ft4",
     "enSlug": "free-t4-ft4",
     "testName": "Free T4 (FT4)",
-    "h1": "Free T4 (FT4): la hormona tiroidea lista para usar",
+    "h1": "T4 libre (FT4): la hormona tiroidea lista para usar",
     "metaDescription": "Qué es la T4 libre, qué se ve con un valor bajo o alto y por qué se mira junto a la TSH.",
     "intro": "La T4 libre es la parte activa de la hormona principal que hace tu tiroides.",
     "whatItMeasures": "Mide solo la tiroxina (T4) que no va pegada a proteínas. Esa parte libre es la que tus tejidos pueden usar.",
     "rangeFact": "0.8–1.8 ng/dL (adults) [ATA, 2014]",
     "citation": "[ATA, 2014]",
-    "lowMeans": "Un valor bajo puede querer decir que hay menos hormona activa de lo usual. A veces va con cansancio, frío o ánimo bajo. Tu doctor puede explicarlo.",
+    "lowMeans": "Un valor bajo puede querer decir que hay menos hormona activa de lo usual. A veces aparece con cansancio, frío o ánimo bajo. Tu doctor puede explicarlo.",
     "highMeans": "Un valor alto puede querer decir más hormona activa de lo usual. Algunas personas sienten calor, nervios o pierden peso. Coméntalo con tu doctor.",
     "cannotTellYou": "La T4 libre sola no cuenta todo. Se suele leer junto a la TSH y con cómo te sientes.",
     "faqs": [
@@ -279,13 +279,13 @@ export const PART_01: LangParameterPage[] = [
     "slug": "free-t3-ft3",
     "enSlug": "free-t3-ft3",
     "testName": "Free T3 (FT3)",
-    "h1": "Free T3 (FT3): la otra hormona activa de la tiroides",
-    "metaDescription": "La T3 libre es la hormona que tus células pueden usar. Mira qué indica un número bajo o alto.",
+    "h1": "T3 libre (FT3): la otra hormona activa de la tiroides",
+    "metaDescription": "La T3 libre es la hormona que tus células pueden usar. Mira qué se ve con un número bajo o alto.",
     "intro": "La T3 libre es la parte activa y lista para usar de una de tus hormonas de la tiroides.",
     "whatItMeasures": "Mide la triyodotironina (T3) que no está pegada a proteínas. Es la que tus células pueden aprovechar.",
     "rangeFact": "2.3–4.2 pg/mL (adults) [ATA, 2014]",
     "citation": "[ATA, 2014]",
-    "lowMeans": "Un valor bajo puede querer decir que hay menos hormona activa disponible. A veces va con cansancio o sentirte lento. Tu doctor lo mira con tus otros resultados.",
+    "lowMeans": "Un valor bajo puede querer decir que hay menos hormona activa disponible. A veces aparece con cansancio o sentirte lento. Tu doctor lo mira con tus otros resultados.",
     "highMeans": "Un valor alto puede querer decir que circula más hormona activa. Algunas personas sienten calor, temblor o el corazón rápido. Coméntalo con tu doctor.",
     "cannotTellYou": "Este resultado solo no basta. Tu doctor lo une a TSH, T4, tu historia y tus síntomas.",
     "faqs": [
@@ -307,7 +307,7 @@ export const PART_01: LangParameterPage[] = [
       },
       {
         "q": "¿Para qué me la piden?",
-        "a": "Para ver la forma activa de T3 que tu cuerpo puede usar al revisar la tiroides."
+        "a": "Para saber cuánta hormona T3 lista para usar tienes, al revisar tu tiroides."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -342,7 +342,7 @@ export const PART_01: LangParameterPage[] = [
       },
       {
         "q": "¿Fumar influye?",
-        "a": "Sí, fumar es uno de los factores, igual que la edad."
+        "a": "Sí, fumar puede cambiar el resultado. La edad también."
       },
       {
         "q": "¿Por qué mi doctor quiere saberlo?",
@@ -357,14 +357,14 @@ export const PART_01: LangParameterPage[] = [
     "slug": "ferritin",
     "enSlug": "ferritin",
     "testName": "Ferritin",
-    "h1": "Ferritin: cuánto hierro guarda tu cuerpo",
+    "h1": "Ferritina (Ferritin): cuánto hierro guarda tu cuerpo",
     "metaDescription": "La ferritina muestra tus reservas de hierro. Aprende qué dicen un nivel bajo y uno alto.",
     "intro": "La ferritina muestra cuánto hierro tiene tu cuerpo guardado como reserva.",
     "whatItMeasures": "Es una proteína que almacena hierro dentro de las células. Su nivel en sangre refleja el tamaño de tus reservas.",
     "rangeFact": "Adults: 12–300 ng/mL (men); 12–150 ng/mL (women); <12 ng/mL may indicate depleted stores; >300 ng/mL may indicate excess [WHO, 2011]",
     "citation": "[WHO, 2011]",
     "lowMeans": "Un nivel bajo apunta con fuerza a que las reservas de hierro se están agotando. Puedes notar cansancio, menos aguante o palidez.",
-    "highMeans": "Un nivel alto puede querer decir que hay mucho hierro guardado. También sube con inflamación, infección o esfuerzo del hígado, así que tu doctor lo lee en contexto.",
+    "highMeans": "Un nivel alto puede querer decir que hay mucho hierro guardado. También sube con inflamación, infección o cuando el hígado sufre. Por eso tu doctor mira todo junto.",
     "cannotTellYou": "La ferritina sube también con infecciones o inflamación. Por sí sola no confirma la causa de un valor bajo o alto.",
     "faqs": [
       {

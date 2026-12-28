@@ -45,7 +45,7 @@ export const PART_10: LangParameterPage[] = [
     "slug": "17-oh-progesterone",
     "enSlug": "17-oh-progesterone",
     "testName": "17-OH Progesterone",
-    "h1": "17-OH Progesterone: un paso hacia las hormonas suprarrenales",
+    "h1": "17-OH progesterona: un paso hacia las hormonas suprarrenales",
     "metaDescription": "La 17-OH progesterona revisa la fábrica de hormonas suprarrenales. Míralo aquí.",
     "intro": "Es una hormona intermedia que el cuerpo usa para fabricar otras hormonas de las suprarrenales.",
     "whatItMeasures": "Es un paso en la cadena que construye el cortisol. La hacen las suprarrenales y las glándulas sexuales.",
@@ -84,13 +84,13 @@ export const PART_10: LangParameterPage[] = [
     "slug": "aldosterone",
     "enSlug": "aldosterone",
     "testName": "Aldosterone",
-    "h1": "Aldosterone: sal, agua y presión",
+    "h1": "Aldosterona: sal, agua y presión",
     "metaDescription": "La aldosterona equilibra sodio y potasio. Aprende cuándo se mide y qué dice.",
     "intro": "Ayuda a equilibrar la sal y el agua y a mantener estable la presión.",
     "whatItMeasures": "Sale de las suprarrenales, encima de los riñones. Regula sodio y potasio.",
     "rangeFact": "Upright position: 7–30 ng/dL; Supine position: 3–16 ng/dL (varies significantly with posture, salt intake, and lab) [Endocrine Society, 2016]",
     "citation": "[Endocrine Society, 2016]",
-    "lowMeans": "Un resultado bajo puede ir con suprarrenales que hacen muy poca. Puede cambiar tu equilibrio de sal. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo puede relacionarse con suprarrenales que hacen muy poca. Puede cambiar tu equilibrio de sal. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con suprarrenales que hacen de más. El cuerpo guarda sodio y suelta potasio. Tu doctor lo interpreta.",
     "cannotTellYou": "Sola no explica una presión alta. Se lee con la renina, el potasio y más.",
     "faqs": [
@@ -123,14 +123,14 @@ export const PART_10: LangParameterPage[] = [
     "slug": "renin",
     "enSlug": "renin",
     "testName": "Renin",
-    "h1": "Renin: la señal del riñón que sube la presión",
+    "h1": "Renina (Renin): la señal del riñón que sube la presión",
     "metaDescription": "La renina inicia una cadena que controla la presión. Aprende qué dice.",
     "intro": "Es una señal de los riñones que inicia varios pasos para controlar la presión.",
     "whatItMeasures": "Los riñones la sueltan cuando baja la presión o la sal. Eso estrecha los vasos y guarda sodio.",
     "rangeFact": "Plasma renin activity upright: 0.5–4.0 ng/mL/hr; Supine: 0.2–1.6 ng/mL/hr (varies by sodium status, posture, and lab) [Endocrine Society, 2016]",
     "citation": "[Endocrine Society, 2016]",
     "lowMeans": "Un resultado bajo, sobre todo con aldosterona alta, puede apuntar a suprarrenales que hacen hormona de más. Coméntalo con tu doctor.",
-    "highMeans": "Un resultado alto puede ir con menos sangre a los riñones, poco líquido en el cuerpo u otros problemas de presión. Tu doctor lo interpreta.",
+    "highMeans": "Un resultado alto puede relacionarse con menos sangre a los riñones, poco líquido en el cuerpo u otros problemas de presión. Tu doctor lo interpreta.",
     "cannotTellYou": "Una sola cifra no basta. Se lee con la aldosterona, tu postura y tus pastillas en mente.",
     "faqs": [
       {
@@ -143,15 +143,15 @@ export const PART_10: LangParameterPage[] = [
       },
       {
         "q": "¿La sal influye?",
-        "a": "Cuánta sal comes es uno de los factores."
+        "a": "Sí, cuánta sal comes puede cambiar el resultado."
       },
       {
-        "q": "¿La hora?",
-        "a": "La hora del día también."
+        "q": "¿La hora del día importa?",
+        "a": "Sí, la hora de la muestra también puede cambiar el resultado."
       },
       {
         "q": "¿Los riñones importan?",
-        "a": "Claro, su función influye."
+        "a": "Sí, cómo trabajan tus riñones puede cambiar el resultado."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -190,7 +190,7 @@ export const PART_10: LangParameterPage[] = [
       },
       {
         "q": "¿El sueño influye?",
-        "a": "Sí, tu ritmo de sueño y vigilia es un factor. Los esteroides la bajan."
+        "a": "Sí, tu horario de sueño puede cambiarlo. Los esteroides lo bajan."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -201,13 +201,13 @@ export const PART_10: LangParameterPage[] = [
     "slug": "growth-hormone",
     "enSlug": "growth-hormone",
     "testName": "Growth Hormone",
-    "h1": "Growth Hormone: crecimiento y tejidos",
+    "h1": "Hormona del crecimiento (Growth Hormone): crecimiento y tejidos",
     "metaDescription": "La hormona del crecimiento sale a pulsos. Aprende por qué una cifra dice poco.",
     "intro": "Ayuda a crecer, construir tejidos y usar la grasa y el azúcar.",
-    "whatItMeasures": "La suelta la hipófisis a golpes. Indica a las células que crezcan y cambia cómo se usan proteínas, grasas y azúcar.",
+    "whatItMeasures": "La hipófisis, una glándula bajo el cerebro, la suelta por ratos. Les dice a las células que crezcan y cambia cómo se usan proteínas, grasas y azúcar.",
     "rangeFact": "",
     "citation": "[Endocrine Society, 2011]",
-    "lowMeans": "Bajo o no detectable en una sola muestra es común en adultos sanos. Como sale a golpes, no muestra por sí solo una falta.",
+    "lowMeans": "Bajo o no detectable en una sola muestra es común en adultos sanos. Como sale por ratos, no muestra por sí solo una falta.",
     "highMeans": "Alto puede relacionarse con una hipófisis que hace demasiada, o con otras fuentes. Tu doctor lo interpreta.",
     "cannotTellYou": "Una muestra al azar dice muy poco. A menudo se necesitan otras pruebas.",
     "faqs": [
@@ -243,10 +243,10 @@ export const PART_10: LangParameterPage[] = [
     "h1": "IGF-1: la mensajera de la hormona del crecimiento",
     "metaDescription": "El IGF-1 es más estable que la hormona del crecimiento. Aprende a leerlo.",
     "intro": "Es una señal de crecimiento que hace el hígado y realiza muchos efectos de la hormona del crecimiento.",
-    "whatItMeasures": "La fabrica el hígado cuando se lo pide la hormona del crecimiento. Cambia poco durante el día, así que una muestra es más fiable.",
+    "whatItMeasures": "La fabrica el hígado cuando se lo pide la hormona del crecimiento. Cambia poco durante el día, así que una muestra es más confiable.",
     "rangeFact": "",
     "citation": "[Endocrine Society, 2014]",
-    "lowMeans": "Un resultado bajo puede ir con poca hormona del crecimiento, mala nutrición, hígado o tiroides poco activa. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo puede relacionarse con poca hormona del crecimiento, mala nutrición, hígado o tiroides poco activa. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con demasiada hormona del crecimiento y sus efectos. Tu doctor lo interpreta.",
     "cannotTellYou": "No dice sola la causa. Se une a otros tests y a cómo creces o te sientes.",
     "faqs": [
@@ -279,7 +279,7 @@ export const PART_10: LangParameterPage[] = [
     "slug": "urine-ph",
     "enSlug": "urine-ph",
     "testName": "Urine pH",
-    "h1": "Urine pH: qué tan ácida está tu orina",
+    "h1": "pH de la orina: qué tan ácida está",
     "metaDescription": "El pH de la orina muestra si es ácida o alcalina. Aprende qué la cambia.",
     "intro": "Mira si tu orina es ácida o alcalina, y eso puede cambiar con lo que comes y bebes.",
     "whatItMeasures": "Sitúa la orina en una escala de ácido a alcalino. Refleja el ácido que sacan los riñones.",
@@ -298,16 +298,16 @@ export const PART_10: LangParameterPage[] = [
         "a": "La primera de la mañana puede dar otro valor."
       },
       {
-        "q": "¿Si la muestra tarda?",
+        "q": "¿Importa si la muestra espera?",
         "a": "Esperar mucho antes de analizarla puede cambiarla."
       },
       {
-        "q": "¿Algo que tomo?",
+        "q": "¿Lo que tomo puede cambiarlo?",
         "a": "Algunas pastillas influyen."
       },
       {
-        "q": "¿Beber agua cambia?",
-        "a": "La hidratación es uno de los factores."
+        "q": "¿Beber agua lo cambia?",
+        "a": "Sí, cuánta agua bebes puede cambiar el pH."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -333,15 +333,15 @@ export const PART_10: LangParameterPage[] = [
         "a": "Sí, lo que bebiste hace poco cambia el resultado."
       },
       {
-        "q": "¿Las pastillas para orinar?",
+        "q": "¿Las pastillas para orinar influyen?",
         "a": "Los diuréticos pueden influir."
       },
       {
-        "q": "¿El contraste de un escáner?",
+        "q": "¿El tinte de un escáner influye?",
         "a": "El tinte de una exploración puede alterar la lectura."
       },
       {
-        "q": "¿El azúcar o las proteínas en la orina?",
+        "q": "¿El azúcar o las proteínas en la orina influyen?",
         "a": "También pueden subirla."
       },
       {
@@ -359,12 +359,12 @@ export const PART_10: LangParameterPage[] = [
     "testName": "Urine Protein",
     "h1": "Proteína en la orina: ¿se escapa algo por los riñones?",
     "metaDescription": "El test mira si hay proteína en la orina. Aprende qué dice positivo o negativo.",
-    "intro": "Comprueba si se escapa proteína a la orina, algo que puede pedir una mirada a tus riñones.",
+    "intro": "Comprueba si se escapa proteína a la orina, algo por lo que conviene revisar tus riñones.",
     "whatItMeasures": "Una tira con químicos cambia de color con la albúmina y otras proteínas. Los filtros sanos las retienen en la sangre.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Un resultado negativo es lo normal. Apunta a que no se escapa proteína de forma importante.",
-    "highMeans": "Un resultado positivo quiere decir que pasa más proteína de lo usual. Puede ir con desgaste del riñón, presión alta u otras cosas. Coméntalo con tu doctor.",
+    "highMeans": "Un resultado positivo quiere decir que pasa más proteína de lo usual. Puede relacionarse con desgaste del riñón, presión alta u otras cosas. Coméntalo con tu doctor.",
     "cannotTellYou": "Un solo positivo no basta. Se suele repetir y mirar junto con otros tests.",
     "faqs": [
       {
@@ -372,19 +372,19 @@ export const PART_10: LangParameterPage[] = [
         "a": "El ejercicio duro reciente puede influir."
       },
       {
-        "q": "¿Y la fiebre?",
+        "q": "¿La fiebre puede cambiar el resultado?",
         "a": "La fiebre o una enfermedad pueden influir."
       },
       {
-        "q": "¿Estar de pie mucho rato?",
+        "q": "¿Influye estar de pie mucho rato?",
         "a": "Estar mucho de pie antes puede cambiarlo."
       },
       {
-        "q": "¿La orina muy concentrada o aguada?",
+        "q": "¿Importa si la orina está concentrada o aguada?",
         "a": "Ambas pueden afectar la lectura."
       },
       {
-        "q": "¿Los calmantes?",
+        "q": "¿Los calmantes influyen?",
         "a": "Algunos analgésicos pueden influir. Díselo a tu doctor."
       }
     ],

@@ -14,7 +14,7 @@ export const PART_10: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2018]",
     "lowMeans": "Um valor baixo deixa mais hormônio livre. Muitas vezes anda junto com mais peso, resistência à insulina ou tireoide lenta. Converse com seu médico.",
     "highMeans": "Um valor alto quer dizer mais hormônio preso à proteína. Sobra menos para os tecidos usarem.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Pílula com estrogênio interfere?",
@@ -52,8 +52,8 @@ export const PART_10: LangParameterPage[] = [
     "rangeFact": "Women (follicular): 15–70 ng/dL; Women (luteal): 35–290 ng/dL; Men: 27–199 ng/dL; Children (prepubertal): <100 ng/dL (varies by sex and Tanner stage) [Endocrine Society, 2018]",
     "citation": "[Endocrine Society, 2018]",
     "lowMeans": "Um valor baixo em geral está dentro do esperado. Sozinho, não costuma significar nada.",
-    "highMeans": "Um valor alto pode sugerir que um passo das suprarrenais para fazer cortisol não anda tão bem. Seu médico ajuda a entender.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor alto pode mostrar que um passo das suprarrenais para fazer cortisol não anda tão bem. Seu médico ajuda a entender.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A fase do ciclo importa?",
@@ -73,7 +73,7 @@ export const PART_10: LangParameterPage[] = [
       },
       {
         "q": "Estresse ou doença mudam?",
-        "a": "Sim, um sinal de estresse pode subir o valor."
+        "a": "Sim, um sinal de estresse pode aumentar o valor."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -92,7 +92,7 @@ export const PART_10: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2016]",
     "lowMeans": "Um valor baixo pode andar junto com suprarrenais produzindo pouco desse hormônio. Isso mexe no equilíbrio do sal. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com suprarrenais fazendo hormônio demais. O corpo segura sódio e solta potássio, e a pressão pode subir.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A posição na coleta importa?",
@@ -131,7 +131,7 @@ export const PART_10: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2016]",
     "lowMeans": "Um valor baixo, principalmente com aldosterona alta, pode apontar suprarrenais fazendo hormônio demais. Converse com seu médico.",
     "highMeans": "Um valor alto pode andar junto com menos sangue chegando aos rins, pouco líquido no corpo ou outras condições de pressão.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Sentar muda o resultado?",
@@ -163,14 +163,14 @@ export const PART_10: LangParameterPage[] = [
     "enSlug": "acth",
     "testName": "ACTH",
     "h1": "ACTH: a ordem para fazer cortisol",
-    "metaDescription": "O ACTH manda as suprarrenais fazer cortisol. Veja como é lido.",
+    "metaDescription": "O ACTH manda as suprarrenais fazer cortisol. Saiba entender.",
     "intro": "Este hormônio avisa as suprarrenais para produzir cortisol, o principal hormônio do estresse.",
     "whatItMeasures": "Ele é solto pela hipófise, uma glândula sob o cérebro. Em geral é pedido junto com o cortisol. Ajuda a ver se a causa está na hipófise ou nas suprarrenais.",
     "rangeFact": "Morning (8 AM): 7–63 pg/mL (varies by lab; afternoon values are lower due to diurnal rhythm) [Endocrine Society, 2016]",
     "citation": "[Endocrine Society, 2016]",
     "lowMeans": "Um valor baixo com cortisol alto pode apontar suprarrenais fazendo cortisol por conta própria. Também pode vir de corticoide tomado de fora. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com suprarrenais que fazem pouco cortisol, ou com ACTH vindo de fora da hipófise.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual é o horário de pico?",
@@ -209,7 +209,7 @@ export const PART_10: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2011]",
     "lowMeans": "Um valor único baixo ou quase zero é comum em adultos saudáveis. Como vem em pulsos, um resultado só não mostra falta.",
     "highMeans": "Um valor alto pode ter ligação com a hipófise produzindo demais. Também pode vir de outras fontes.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que um resultado só diz pouco?",
@@ -248,7 +248,7 @@ export const PART_10: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2014]",
     "lowMeans": "Um valor baixo pode andar junto com pouco GH, má alimentação, problemas no fígado ou tireoide lenta. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com hormônio do crescimento demais. Se durar em adultos, pode engrossar mãos, pés e traços do rosto.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A idade muda o valor?",

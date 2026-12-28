@@ -14,7 +14,7 @@ export const PART_06: LangParameterPage[] = [
     "citation": "[WHO, 1996]",
     "lowMeans": "Um nível baixo pode dificultar a visão com pouca luz e deixar a pele seca. Também pode facilitar infecções.",
     "highMeans": "Um nível muito alto em geral vem de excesso de suplemento. Pode trazer dor de cabeça, dor nos ossos e mudanças no fígado.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Cenoura, abóbora, manga e mamão maduros, folhas verdes, gema de ovo, batata-doce, leite e derivados e fígado têm vitamina A.",
     "faqs": [
       {
@@ -54,7 +54,7 @@ export const PART_06: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 2000]",
     "lowMeans": "Um nível baixo pode causar sintomas nos nervos e músculos. Em casos graves, rompe glóbulos vermelhos, principalmente em bebês prematuros.",
     "highMeans": "Um nível muito alto, em geral por suplementos, pode deixar o sangue mais lento para coagular. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Óleos vegetais, amendoim, amêndoas e sementes de girassol têm vitamina E.",
     "faqs": [
       {
@@ -94,7 +94,7 @@ export const PART_06: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 2001]",
     "lowMeans": "Um nível baixo pode deixar o sangue mais lento para coagular, com roxos fáceis. Em recém-nascidos, pode aumentar o risco de sangramento.",
     "highMeans": "Um nível alto é raro e costuma vir de muito consumo. Se você usa remédio para afinar o sangue, converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Espinafre, feno-grego, coentro, couve, brócolis e óleos vegetais têm vitamina K.",
     "faqs": [
       {
@@ -134,7 +134,7 @@ export const PART_06: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 2000]",
     "lowMeans": "Um nível baixo pode trazer cansaço, gengiva sangrando e feridas que fecham devagar. Uma falta grave causa escorbuto.",
     "highMeans": "A sobra de vitamina C costuma sair na urina. Doses muito grandes podem aumentar o risco de pedra nos rins em algumas pessoas.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Amla, goiaba, frutas cítricas, pimentão, kiwi e morango têm bastante vitamina C.",
     "faqs": [
       {
@@ -173,8 +173,8 @@ export const PART_06: LangParameterPage[] = [
     "rangeFact": "Normal (whole blood thiamine): 70–180 ng/mL [Institute of Medicine, 1998]",
     "citation": "[Institute of Medicine, 1998]",
     "lowMeans": "Um nível baixo pode causar cansaço e, com o tempo, danos nos nervos. Uma falta grave afeta coração e nervos, chamada beribéri.",
-    "highMeans": "Um nível alto é raro pela comida e costuma refletir suplementos. Em geral, não se liga a danos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um nível alto é raro pela comida e costuma vir de suplementos. Em geral, não se liga a danos.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Cereais integrais, lentilhas, feijões, amendoim, trigo, carne de porco e cereais enriquecidos têm tiamina.",
     "faqs": [
       {
@@ -214,7 +214,7 @@ export const PART_06: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 1998]",
     "lowMeans": "Um nível baixo pode causar lábios rachados, dor de garganta, língua dolorida e mudanças na pele ao redor do nariz e da boca.",
     "highMeans": "A sobra sai na urina, que pode ficar amarelo forte. Em geral, não se liga a danos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Leite, coalhada, ovos, folhas verdes, carne magra e cereais enriquecidos têm riboflavina.",
     "faqs": [
       {
@@ -249,12 +249,12 @@ export const PART_06: LangParameterPage[] = [
     "h1": "TIBC: quanto ferro o sangue consegue carregar",
     "metaDescription": "A TIBC mostra quanto espaço o sangue tem para carregar ferro.",
     "intro": "A TIBC mostra quanto espaço o seu sangue tem para pegar e carregar ferro.",
-    "whatItMeasures": "Ela mede o máximo de ferro que o sangue poderia levar. Reflete principalmente a quantidade de transferrina, a proteína que carrega o ferro.",
+    "whatItMeasures": "Ela mede o máximo de ferro que o sangue poderia levar. Mostra principalmente a quantidade de transferrina, a proteína que carrega o ferro.",
     "rangeFact": "Normal: 250–370 µg/dL — reference intervals vary by laboratory [American Board of Internal Medicine, 2023]",
     "citation": "[American Board of Internal Medicine, 2023]",
-    "lowMeans": "Uma TIBC baixa pode aparecer quando há menos proteína transportadora. Isso é visto em doenças longas, má nutrição ou ferro guardado demais.",
+    "lowMeans": "Uma TIBC baixa pode aparecer quando há menos proteína transportadora. Isso é visto em doenças que duram muito, alimentação ruim ou ferro guardado demais.",
     "highMeans": "Uma TIBC alta muitas vezes quer dizer que a proteína tem bastante espaço livre. O corpo aumenta isso quando falta ferro.",
-    "cannotTellYou": "É lida no conjunto dos exames de ferro, junto com ferro sérico, saturação da transferrina e ferritina.",
+    "cannotTellYou": "É vista no conjunto dos exames de ferro, junto com ferro sérico, saturação da transferrina e ferritina.",
     "faqs": [
       {
         "q": "TIBC é o mesmo que ferro?",
@@ -293,7 +293,7 @@ export const PART_06: LangParameterPage[] = [
     "citation": "[American Board of Internal Medicine, 2023]",
     "lowMeans": "Uma UIBC baixa quer dizer que a proteína está quase cheia de ferro. Pode acontecer quando o corpo tem ferro demais.",
     "highMeans": "Uma UIBC alta quer dizer que há muito espaço livre para ferro. Pode aparecer quando o estoque está baixo.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Como a UIBC se liga à TIBC?",
@@ -330,9 +330,9 @@ export const PART_06: LangParameterPage[] = [
     "whatItMeasures": "A conta divide o ferro preso à transferrina pela capacidade total. Ela mostra o quanto os transportadores estão cheios.",
     "rangeFact": "Normal: 20–50%; Low (<20%) may suggest iron deficiency; High (>50%) may suggest iron overload [WHO, 2007]",
     "citation": "[WHO, 2007]",
-    "lowMeans": "Um valor baixo sugere que pouco ferro está chegando aos tecidos. Pode acompanhar ferro baixo ou inflamação longa.",
+    "lowMeans": "Um valor baixo pode mostrar que pouco ferro está chegando aos tecidos. Pode acompanhar ferro baixo ou inflamação que dura muito.",
     "highMeans": "Um valor alto quer dizer mais ferro circulando do que o usual. Pode aparecer com excesso de ferro. Converse com seu médico.",
-    "cannotTellYou": "Ela é calculada a partir do ferro sérico e da TIBC. É lida junto com todo o conjunto de exames de ferro.",
+    "cannotTellYou": "Ela é calculada a partir do ferro sérico e da TIBC. É vista junto com todo o conjunto de exames de ferro.",
     "faqs": [
       {
         "q": "Por que o valor muda se o ferro muda?",
@@ -369,9 +369,9 @@ export const PART_06: LangParameterPage[] = [
     "whatItMeasures": "Ela se liga ao ferro onde ele é absorvido e o leva às células. O exame mede quanto dela há.",
     "rangeFact": "Normal: 200–360 mg/dL — reference intervals vary by laboratory [American Board of Internal Medicine, 2023]",
     "citation": "[American Board of Internal Medicine, 2023]",
-    "lowMeans": "Um nível baixo pode aparecer com inflamação longa, fígado sobrecarregado ou má nutrição. Tudo isso reduz a produção no fígado.",
+    "lowMeans": "Um nível baixo pode aparecer com inflamação que dura muito, fígado sobrecarregado ou alimentação ruim. Tudo isso reduz a produção no fígado.",
     "highMeans": "Um nível alto muitas vezes quer dizer que o corpo está fazendo mais transportadora para pegar ferro. Isso é comum com estoque baixo.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Transferrina e ferritina são iguais?",
@@ -387,7 +387,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "Inflamação influencia?",
-        "a": "A inflamação longa é um dos fatores."
+        "a": "A inflamação que dura muito é um dos fatores."
       },
       {
         "q": "A proteína da comida conta?",

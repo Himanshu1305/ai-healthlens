@@ -1,10 +1,10 @@
 {
   "faqAnswers": [
     "When LDL may understate risk, e.g. high triglycerides.",
-    "Insulin resistance and diabetes are factors.",
-    "Family history is a factor.",
+    "Yes, diabetes and insulin resistance can affect it.",
+    "It can; family history affects the result.",
     "Kidney health can matter.",
-    "Diet quality is a factor."
+    "Yes, diet quality can affect it."
   ],
   "lowMeans": "A lower level means fewer harmful particles, generally more favourable.",
   "highMeans": "A higher level means more harmful particles, linked to greater heart risk.",

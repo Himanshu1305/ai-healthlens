@@ -14,7 +14,7 @@ export const PART_01: LangParameterPage[] = [
     "citation": "[AHA/CDC, 2003]",
     "lowMeans": "Um valor mais baixo costuma ser visto como um bom sinal. Em geral, não é motivo de preocupação.",
     "highMeans": "Um valor mais alto aponta para mais inflamação no corpo. Estudos ligam isso a uma chance maior de problemas no coração com o passar dos anos. Vale conversar com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O hs-CRP serve para quê?",
@@ -51,9 +51,9 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "Ela se parece com o LDL, mas tem uma proteína a mais. A quantidade que você tem depende quase toda dos genes.",
     "rangeFact": "Desirable: <30 mg/dL (<75 nmol/L); Elevated risk: ≥50 mg/dL (≥125 nmol/L) [European Atherosclerosis Society, 2022]",
     "citation": "[European Atherosclerosis Society, 2022]",
-    "lowMeans": "Um nível baixo costuma ser tranquilizador. Em geral, não se liga a mais risco para o coração.",
+    "lowMeans": "Um nível baixo costuma ser um bom sinal. Em geral, não se liga a mais risco para o coração.",
     "highMeans": "Um nível mais alto pode significar mais risco herdado para o coração. Essa partícula pode ajudar a formar coágulos e placas. Vale conversar com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Preciso repetir esse exame muitas vezes?",
@@ -92,7 +92,7 @@ export const PART_01: LangParameterPage[] = [
     "citation": "[ADA, 2024]",
     "lowMeans": "Um valor baixo quer dizer que o açúcar no sangue caiu abaixo da faixa de jejum. Algumas pessoas sentem tremor, suor ou tontura. Converse com seu médico.",
     "highMeans": "Um valor mais alto pode mostrar que o corpo não está mantendo o açúcar estável no jejum. O médico olha junto com seus outros resultados.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Precisa de jejum para fazer o exame?",
@@ -129,9 +129,9 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "O pâncreas solta insulina para o açúcar entrar nas células. Depois de uma noite sem comer, o exame mostra a quantidade de fundo que ele produz.",
     "rangeFact": "2–25 µU/mL (reference varies by laboratory; typical fasting reference) [Endocrine Society, 2021]",
     "citation": "[Endocrine Society, 2021]",
-    "lowMeans": "Um valor baixo pode significar que o pâncreas está fazendo menos insulina do que o usual. O médico lê junto com seus exames de açúcar.",
+    "lowMeans": "Um valor baixo pode significar que o pâncreas está fazendo menos insulina do que o usual. O médico olha junto com seus exames de açúcar.",
     "highMeans": "Um valor mais alto pode significar que o pâncreas está fazendo insulina a mais. Isso às vezes acontece quando as células respondem menos a ela. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A faixa é igual em todo laboratório?",
@@ -168,9 +168,9 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "A nota junta o açúcar e a insulina de jejum em um só número. Quando as células respondem mal, o pâncreas solta mais insulina e a nota sobe.",
     "rangeFact": "<2.0 often used as a reference cutoff; values vary by population and study methodology [Endocrine Society, 2021]",
     "citation": "[Endocrine Society, 2021]",
-    "lowMeans": "Uma nota mais baixa sugere que as células respondem bem à insulina. Em geral, é o lado mais tranquilo.",
-    "highMeans": "Uma nota mais alta sugere que as células podem estar respondendo menos à insulina. O médico lê junto com seu peso e outros resultados.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Uma nota mais baixa pode mostrar que as células respondem bem à insulina. Em geral, é o lado mais tranquilo.",
+    "highMeans": "Uma nota mais alta pode mostrar que as células podem estar respondendo menos à insulina. O médico olha junto com seu peso e outros resultados.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Preciso de um exame novo para calcular?",
@@ -207,9 +207,9 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "O exame divide a albumina pela creatinina na amostra de urina. Isso corrige o efeito de uma urina mais aguada ou mais concentrada.",
     "rangeFact": "<30 mg/g [KDIGO, 2013]",
     "citation": "[KDIGO, 2013]",
-    "lowMeans": "Um valor dentro da faixa é tranquilizador. Sugere que pouca albumina está escapando para a urina.",
+    "lowMeans": "Um valor dentro da faixa é um bom sinal. Pode mostrar que pouca albumina está escapando para a urina.",
     "highMeans": "Um valor mais alto pode significar que mais albumina passa pelo filtro do rim. Isso pode acompanhar açúcar ou pressão alta. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a melhor urina para esse exame?",
@@ -248,7 +248,7 @@ export const PART_01: LangParameterPage[] = [
     "citation": "[ATA, 2014]",
     "lowMeans": "Um T4 livre mais baixo pode significar menos hormônio ativo. Às vezes vem com cansaço, frio ou desânimo. Converse com seu médico.",
     "highMeans": "Um T4 livre mais alto pode significar mais hormônio ativo. Algumas pessoas sentem calor, ansiedade ou perdem peso. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual exame costuma vir junto?",
@@ -287,7 +287,7 @@ export const PART_01: LangParameterPage[] = [
     "citation": "[ATA, 2014]",
     "lowMeans": "Um T3 livre baixo pode significar menos hormônio ativo no corpo. Isso às vezes vem com cansaço ou moleza. O médico olha com outros resultados.",
     "highMeans": "Um T3 livre alto pode significar mais hormônio ativo circulando. Algumas pessoas sentem calor, agitação ou coração acelerado.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Quando o médico pede o T3 livre?",
@@ -324,9 +324,9 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "Os anticorpos anti-TPO agem contra uma enzima que a tireoide usa para fazer hormônios. Quando aparecem, a defesa do corpo pode estar mexendo com a tireoide.",
     "rangeFact": "<35 IU/mL (reference, varies by laboratory) [ATA, 2014]",
     "citation": "[ATA, 2014]",
-    "lowMeans": "Um valor baixo ou negativo é comum e costuma tranquilizar. Sugere pouca ação de defesa contra essa enzima.",
+    "lowMeans": "Um valor baixo ou negativo é comum e costuma ser um bom sinal. Costuma mostrar pouca ação de defesa contra essa enzima.",
     "highMeans": "Um valor mais alto pode significar que a defesa do corpo está agindo na tireoide. Isso é visto com frequência em problemas longos da tireoide. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Anti-TPO é um hormônio?",
@@ -363,10 +363,10 @@ export const PART_01: LangParameterPage[] = [
     "whatItMeasures": "A ferritina é uma proteína que guarda ferro dentro das células. O valor no sangue acompanha o tamanho da reserva.",
     "rangeFact": "Adults: 12–300 ng/mL (men); 12–150 ng/mL (women); <12 ng/mL may indicate depleted stores; >300 ng/mL may indicate excess [WHO, 2011]",
     "citation": "[WHO, 2011]",
-    "lowMeans": "Um valor baixo sugere fortemente que o estoque de ferro está acabando. Podem aparecer cansaço, menos fôlego ou palidez.",
-    "highMeans": "Um valor alto pode significar muito ferro guardado. Também pode subir com inflamação, infecção ou fígado sobrecarregado. O médico lê dentro do contexto.",
+    "lowMeans": "Um valor baixo costuma mostrar que o estoque de ferro está acabando. Podem aparecer cansaço, menos fôlego ou palidez.",
+    "highMeans": "Um valor alto pode significar muito ferro guardado. Também pode subir com inflamação, infecção ou fígado sobrecarregado. O médico avalia junto com o resto.",
     "cannotTellYou": "A ferritina mostra o estoque de ferro, mas sobe com infecção ou inflamação. Sozinha, não confirma a causa de um valor baixo ou alto.",
-    "foodsNote": "Folhas verdes, lentilhas e outros grãos, açúcar mascavo de cana e tâmaras ajudam a formar o estoque. Comer com vitamina C melhora a absorção. Carne vermelha, feijão, espinafre e cereais enriquecidos também têm ferro.",
+    "foodsNote": "Folhas verdes, lentilhas e outros grãos, açúcar mascavo de cana e tâmaras ajudam a formar o estoque. Comer junto com alimentos com vitamina C ajuda a absorver o ferro. Carne vermelha, feijão, espinafre e cereais enriquecidos também têm ferro.",
     "faqs": [
       {
         "q": "Qual a diferença entre ferritina e ferro no sangue?",

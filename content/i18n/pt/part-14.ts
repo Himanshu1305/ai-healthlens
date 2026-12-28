@@ -8,13 +8,13 @@ export const PART_14: LangParameterPage[] = [
     "testName": "PT (Prothrombin Time)",
     "h1": "TP (tempo de protrombina): coagulação",
     "metaDescription": "O TP mede em quantos segundos o sangue forma um coágulo. Veja como ler.",
-    "intro": "Mede a rapidez com que o sangue forma um coágulo por um dos caminhos da coagulação.",
-    "whatItMeasures": "Conta os segundos que o plasma leva para coagular depois de receber um reagente. Reflete várias proteínas da coagulação trabalhando em sequência.",
+    "intro": "Este exame mede a rapidez com que o sangue forma um coágulo por um dos caminhos da coagulação.",
+    "whatItMeasures": "Conta os segundos que o plasma leva para coagular depois de receber um reagente. Mostra o trabalho de várias proteínas da coagulação trabalhando em sequência.",
     "rangeFact": "Typically about 11–13.5 seconds; varies by lab reagent [StatPearls, 2023]",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Um tempo mais curto que o habitual é lido junto com os outros exames. Converse com seu médico.",
-    "highMeans": "Um tempo mais longo que o habitual é lido com o INR e os remédios que você usa. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um tempo mais curto que o habitual é visto junto com os outros exames. Converse com seu médico.",
+    "highMeans": "Um tempo mais longo que o habitual é visto junto com o INR e os remédios que você usa. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Remédios para afinar o sangue mudam o TP?",
@@ -34,7 +34,7 @@ export const PART_14: LangParameterPage[] = [
       },
       {
         "q": "Ele vale sozinho?",
-        "a": "Não. É lido com sintomas, histórico e outros exames."
+        "a": "Não. É visto junto com sintomas, histórico e outros exames."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -51,8 +51,8 @@ export const PART_14: LangParameterPage[] = [
     "whatItMeasures": "A razão normalizada internacional ajusta o tempo de protrombina. Assim, o resultado quer dizer a mesma coisa com qualquer reagente.",
     "rangeFact": "About 0.8–1.2 for someone NOT on anticoagulants [StatPearls, 2023]",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Um valor mais baixo é lido junto com os outros exames. Converse com seu médico.",
-    "highMeans": "Um valor mais alto é lido considerando remédios para afinar o sangue e seu quadro. Converse com seu médico.",
+    "lowMeans": "Um valor mais baixo é visto junto com os outros exames. Converse com seu médico.",
+    "highMeans": "Um valor mais alto é visto levando em conta remédios para afinar o sangue e sua situação. Converse com seu médico.",
     "cannotTellYou": "A faixa do laudo vale para quem não usa anticoagulante. Quem usa tem um alvo definido pela própria equipe, que esta página não pode dizer.",
     "faqs": [
       {
@@ -86,13 +86,13 @@ export const PART_14: LangParameterPage[] = [
     "testName": "aPTT",
     "h1": "TTPa (aPTT): outro caminho da coagulação",
     "metaDescription": "O TTPa mede a coagulação por um caminho diferente do TP. Entenda.",
-    "intro": "Mede o tempo de coagulação por um caminho diferente do TP.",
+    "intro": "Este exame mede o tempo de coagulação por um caminho diferente do TP.",
     "whatItMeasures": "Conta os segundos que o plasma precisa para formar um coágulo depois de receber um reagente.",
     "rangeFact": "Typically about 25–35 seconds; varies by lab reagent [StatPearls, 2023]",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Um tempo mais curto que o habitual é lido com os outros exames. Converse com seu médico.",
-    "highMeans": "Um tempo mais longo que o habitual é lido com o TP e os remédios em uso. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um tempo mais curto que o habitual é visto junto com os outros exames. Converse com seu médico.",
+    "highMeans": "Um tempo mais longo que o habitual é visto junto com o TP e os remédios em uso. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Remédios para afinar o sangue mudam o resultado?",
@@ -125,13 +125,13 @@ export const PART_14: LangParameterPage[] = [
     "testName": "D-dimer",
     "h1": "D-dímero: resto de um coágulo desfeito",
     "metaDescription": "O D-dímero aparece quando o corpo desfaz um coágulo. Veja como ler.",
-    "intro": "Detecta um fragmento que o corpo solta quando desfaz um coágulo.",
+    "intro": "Este exame detecta um pedaço de proteína que o corpo solta quando desfaz um coágulo.",
     "whatItMeasures": "É um pedaço de proteína que aparece quando um coágulo é desmanchado. O exame mede quanto está circulando.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Um valor normal ou baixo torna menos provável um coágulo recente e costuma ser o resultado mais útil. Converse com seu médico.",
-    "highMeans": "Um valor alto tem muitas causas comuns e é lido junto com o quadro. Converse com seu médico.",
-    "cannotTellYou": "Um D-dímero alto não diz a causa. Cirurgia, infecção, gravidez e idade elevam. Por isso, pede mais investigação.",
+    "lowMeans": "Um valor normal ou baixo mostra que um coágulo recente é menos provável. Costuma ser o resultado mais útil. Converse com seu médico.",
+    "highMeans": "Um valor alto tem muitas causas comuns e é visto junto com o que você sente. Converse com seu médico.",
+    "cannotTellYou": "Um D-dímero alto não diz a causa. Cirurgia, infecção, gravidez e idade elevam. Por isso, são precisos mais exames.",
     "faqs": [
       {
         "q": "Cirurgia recente aumenta?",
@@ -139,7 +139,7 @@ export const PART_14: LangParameterPage[] = [
       },
       {
         "q": "Infecção influencia?",
-        "a": "Sim, pode subir o valor."
+        "a": "Sim, pode aumentar o valor."
       },
       {
         "q": "Gravidez muda?",
@@ -164,16 +164,16 @@ export const PART_14: LangParameterPage[] = [
     "testName": "IgG (Immunoglobulin G)",
     "h1": "IgG: o anticorpo da memória",
     "metaDescription": "A IgG é o principal anticorpo de proteção duradoura. Entenda o exame.",
-    "intro": "Mede o principal anticorpo que o corpo mantém no sangue contra germes que já conheceu.",
+    "intro": "Este exame mede o principal anticorpo que o corpo mantém no sangue contra germes que já conheceu.",
     "whatItMeasures": "A imunoglobulina G é o anticorpo mais comum no sangue. Guarda a imunidade de infecções e vacinas e passa para o bebê pela placenta.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Uma IgG baixa pode refletir menos produção de anticorpos. É lida com seu histórico de infecções e outros anticorpos.",
-    "highMeans": "Uma IgG alta na maioria das vezes vem de causa benigna, como infecção longa, doença autoimune ou do fígado. O médico vê se é uma subida ampla ou de um só tipo de célula.",
-    "cannotTellYou": "Um valor alto não mostra qual a causa sem mais exames, como a eletroforese de proteínas. Um valor normal também não descarta problema de imunidade.",
+    "lowMeans": "Uma IgG baixa pode vir de menos produção de anticorpos. É vista junto com seu histórico de infecções e outros anticorpos.",
+    "highMeans": "Uma IgG alta na maioria das vezes vem de uma causa que não é câncer, como infecção que dura muito, doença autoimune ou do fígado. O médico vê se é uma subida ampla ou de um só tipo de célula.",
+    "cannotTellYou": "Um valor alto não mostra qual a causa sem mais exames, como a eletroforese de proteínas. Um valor normal também não garante que não há problema de imunidade.",
     "faqs": [
       {
-        "q": "Infecção longa aumenta?",
+        "q": "Infecção que dura muito aumenta?",
         "a": "Sim, o corpo segue fazendo anticorpos."
       },
       {
@@ -203,12 +203,12 @@ export const PART_14: LangParameterPage[] = [
     "testName": "IgA (Immunoglobulin A)",
     "h1": "IgA: a defesa das mucosas",
     "metaDescription": "A IgA protege intestino e vias respiratórias. Veja o que o exame mede.",
-    "intro": "Mede o principal anticorpo que protege superfícies úmidas, como intestino e vias respiratórias.",
+    "intro": "Este exame mede o principal anticorpo que protege superfícies úmidas, como intestino e vias respiratórias.",
     "whatItMeasures": "A imunoglobulina A domina no revestimento do intestino e das vias aéreas. Uma parte menor circula no sangue, e é ela que o exame mede.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Uma IgA baixa é bem comum e às vezes não tem importância. É lida com seu histórico de infecções.",
-    "highMeans": "Uma IgA alta na maioria das vezes vem de causa benigna, como infecção longa, doença autoimune ou do fígado.",
+    "lowMeans": "Uma IgA baixa é bem comum e às vezes não tem importância. É vista junto com seu histórico de infecções.",
+    "highMeans": "Uma IgA alta na maioria das vezes vem de uma causa que não é câncer, como infecção que dura muito, doença autoimune ou do fígado.",
     "cannotTellYou": "Um valor alto não mostra a causa sem mais exames. Um valor baixo é comum e sozinho não confirma problema.",
     "faqs": [
       {
@@ -220,7 +220,7 @@ export const PART_14: LangParameterPage[] = [
         "a": "Doença do fígado por álcool costuma elevar."
       },
       {
-        "q": "Inflamação longa conta?",
+        "q": "Inflamação que dura muito conta?",
         "a": "Sim, sobe vários anticorpos juntos."
       },
       {
@@ -242,12 +242,12 @@ export const PART_14: LangParameterPage[] = [
     "testName": "IgM (Immunoglobulin M)",
     "h1": "IgM: o primeiro anticorpo",
     "metaDescription": "A IgM é o anticorpo que aparece primeiro contra um germe novo.",
-    "intro": "Mede o anticorpo que o corpo faz primeiro, nos primeiros dias contra um germe novo.",
+    "intro": "Este exame mede o anticorpo que o corpo faz primeiro, nos primeiros dias contra um germe novo.",
     "whatItMeasures": "A imunoglobulina M aparece cedo numa infecção e costuma sumir quando a IgG, mais duradoura, assume.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Uma IgM baixa pode refletir menor resposta inicial de anticorpos. É lida com seu histórico de infecções.",
-    "highMeans": "Uma IgM alta na maioria das vezes vem de causa benigna, sobretudo infecção recente, ou condição autoimune ou do fígado.",
+    "lowMeans": "Uma IgM baixa pode vir de uma menor resposta inicial de anticorpos. É vista junto com seu histórico de infecções.",
+    "highMeans": "Uma IgM alta na maioria das vezes vem de uma causa que não é câncer, sobretudo infecção recente, ou condição autoimune ou do fígado.",
     "cannotTellYou": "Um valor alto não mostra a causa sem mais exames. Muitas vezes é só infecção recente, e um valor único não separa o que é importante.",
     "faqs": [
       {
@@ -264,7 +264,7 @@ export const PART_14: LangParameterPage[] = [
       },
       {
         "q": "Fígado influencia?",
-        "a": "Doenças do fígado e inflamação longa podem."
+        "a": "Doenças do fígado e inflamação que dura muito podem."
       },
       {
         "q": "Preciso repetir?",
@@ -280,13 +280,13 @@ export const PART_14: LangParameterPage[] = [
     "enSlug": "serum-protein-electrophoresis-spep",
     "testName": "Serum Protein Electrophoresis (SPEP)",
     "h1": "Eletroforese de proteínas (SPEP)",
-    "metaDescription": "Separa as proteínas do sangue em faixas. O médico lê o desenho todo.",
+    "metaDescription": "Separa as proteínas do sangue em faixas. O médico olha o desenho todo.",
     "intro": "Separa as proteínas do sangue em faixas para o médico ler o padrão geral.",
     "whatItMeasures": "As proteínas se separam em albumina, alfa-1, alfa-2, beta e gama. O que importa é o desenho do conjunto, não uma faixa isolada.",
     "rangeFact": "",
     "citation": "[StatPearls, 2023]",
-    "lowMeans": "Albumina baixa ou faixa gama reduzida pode refletir alimentação, perda de proteína ou menos anticorpos. É lida com sintomas e outros exames.",
-    "highMeans": "Uma subida larga na faixa gama costuma ter causa benigna, como infecção longa, inflamação ou doença do fígado. Uma faixa estreita pede mais exames. A causa mais comum é a MGUS, um achado benigno.",
+    "lowMeans": "Albumina baixa ou faixa gama reduzida pode vir da alimentação, de perda de proteína ou menos anticorpos. É vista junto com sintomas e outros exames.",
+    "highMeans": "Uma subida larga na faixa gama costuma ter uma causa que não é câncer, como infecção que dura muito, inflamação ou doença do fígado. Uma faixa estreita pede mais exames. A causa mais comum é a MGUS, um achado que não é câncer.",
     "cannotTellYou": "Um pico M precisa de outros exames, como cadeias leves livres e às vezes biópsia da medula. A eletroforese sozinha não dá diagnóstico.",
     "faqs": [
       {
@@ -299,7 +299,7 @@ export const PART_14: LangParameterPage[] = [
       },
       {
         "q": "O que é a MGUS?",
-        "a": "Um achado benigno, muitas vezes por acaso, só acompanhado. É bem mais comum que o mieloma."
+        "a": "Um achado que não é câncer, muitas vezes por acaso, só acompanhado. É bem mais comum que o mieloma."
       },
       {
         "q": "Por que repetir?",
@@ -320,13 +320,13 @@ export const PART_14: LangParameterPage[] = [
     "testName": "Free Light Chains (Kappa/Lambda)",
     "h1": "Cadeias leves livres: kappa e lambda",
     "metaDescription": "Mede kappa e lambda, pedaços de anticorpos, e a relação entre eles.",
-    "intro": "Mede dois pedaços pequenos de anticorpos, kappa e lambda, e o equilíbrio entre eles.",
+    "intro": "Este exame mede dois pedaços pequenos de anticorpos, kappa e lambda, e o equilíbrio entre eles.",
     "whatItMeasures": "São partes de anticorpos que circulam soltas no sangue. A relação entre kappa e lambda diz mais que cada valor sozinho.",
     "rangeFact": "",
     "citation": "[National Kidney Foundation, 2013]",
-    "lowMeans": "Valores baixos são lidos junto com a relação e o funcionamento dos rins.",
-    "highMeans": "Kappa e lambda altas com relação normal costumam refletir rins eliminando menos. Infecção ou inflamação longa também podem. Uma relação alterada pede mais exames.",
-    "cannotTellYou": "Um valor alto precisa da relação, dos exames dos rins e de medidas repetidas. Um resultado único não pode ser lido sozinho.",
+    "lowMeans": "Valores baixos são vistos junto com a relação e o funcionamento dos rins.",
+    "highMeans": "Kappa e lambda altas com relação normal costumam aparecer quando os rins eliminam menos. Infecção ou inflamação que dura muito também podem. Uma relação alterada pede mais exames.",
+    "cannotTellYou": "Um valor alto precisa da relação, dos exames dos rins e de medidas repetidas. Um resultado só não dá para avaliar sozinho.",
     "faqs": [
       {
         "q": "Os rins influenciam?",
@@ -337,7 +337,7 @@ export const PART_14: LangParameterPage[] = [
         "a": "A relação entre kappa e lambda."
       },
       {
-        "q": "Infecção longa aumenta?",
+        "q": "Infecção que dura muito aumenta?",
         "a": "Sim, e também condições autoimunes."
       },
       {
@@ -358,30 +358,30 @@ export const PART_14: LangParameterPage[] = [
     "enSlug": "cyfra-21-1",
     "testName": "CYFRA 21-1",
     "h1": "CYFRA 21-1: pedaço de proteína das células",
-    "metaDescription": "O CYFRA 21-1 pode subir por rins, pulmões ou cigarro. Entenda.",
-    "intro": "Mede um fragmento de uma proteína de sustentação das células, que várias condições comuns elevam.",
+    "metaDescription": "O CYFRA 21-1 pode subir com problema nos rins, no pulmão ou com cigarro. Entenda.",
+    "intro": "Este exame mede um pedaço de uma proteína de sustentação das células, que várias condições comuns elevam.",
     "whatItMeasures": "É um pedaço da citoqueratina 19, que ajuda a dar forma a células de revestimento. Também é chamado de marcador de tumor.",
     "rangeFact": "",
     "citation": "[NACB, 2010]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador no acompanhamento. Ainda é lido com seus sintomas.",
-    "highMeans": "Um valor alto na maioria das vezes tem causa benigna, como rins fracos, problema no pulmão ou cigarro.",
-    "cannotTellYou": "Ele sozinho não confirma nem descarta câncer. O médico lê com seu histórico, um exame clínico e outros testes.",
+    "lowMeans": "Para quem já acompanha um problema, um valor baixo ou normal é um bom sinal. Mesmo assim, é visto junto com seus sintomas.",
+    "highMeans": "Um valor alto na maioria das vezes tem uma causa que não é câncer, como rins fracos, problema no pulmão ou cigarro.",
+    "cannotTellYou": "Sozinho, ele não confirma que há câncer, nem garante que não há. O médico avalia com seu histórico, um exame físico e outros testes.",
     "faqs": [
       {
         "q": "Rins fracos aumentam?",
-        "a": "Sim, o fragmento se acumula."
+        "a": "Sim, esse pedaço de proteína se acumula."
       },
       {
         "q": "Fumar interfere?",
-        "a": "Pode subir o valor de base."
+        "a": "Pode deixar o valor um pouco mais alto no dia a dia."
       },
       {
         "q": "Pneumonia ou tuberculose contam?",
-        "a": "Sim, problemas benignos do pulmão podem elevar."
+        "a": "Sim, problemas do pulmão que não são câncer podem aumentar o valor."
       },
       {
         "q": "Fígado influencia?",
-        "a": "Doença longa do fígado pode."
+        "a": "Sim, problemas antigos no fígado podem."
       },
       {
         "q": "Devo usar o mesmo laboratório?",
@@ -398,13 +398,13 @@ export const PART_14: LangParameterPage[] = [
     "testName": "NSE (Neuron-Specific Enolase)",
     "h1": "NSE: enzima de nervos e hormônios",
     "metaDescription": "A NSE é uma enzima que o manuseio da amostra pode elevar. Entenda.",
-    "intro": "Mede uma enzima de células nervosas e hormonais, que o manuseio da amostra pode elevar.",
+    "intro": "Este exame mede uma enzima de células nervosas e hormonais, que o manuseio da amostra pode elevar.",
     "whatItMeasures": "A enolase específica de neurônios fica em neurônios e células neuroendócrinas. Glóbulos vermelhos e plaquetas também a têm.",
     "rangeFact": "",
     "citation": "[NACB, 2010]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador no acompanhamento. Ainda é lido com seus sintomas.",
-    "highMeans": "Um valor alto na maioria das vezes tem causa benigna, principalmente amostra com glóbulos rompidos, ou um evento neurológico recente.",
-    "cannotTellYou": "Sozinha, não confirma nem descarta câncer. Glóbulos rompidos na amostra elevam o valor sem ser real.",
+    "lowMeans": "Para quem já acompanha um problema, um valor baixo ou normal é um bom sinal. Mesmo assim, é visto junto com seus sintomas.",
+    "highMeans": "Um valor alto na maioria das vezes tem uma causa que não é grave, principalmente amostra com glóbulos rompidos, ou um evento neurológico recente.",
+    "cannotTellYou": "Sozinha, ela não confirma que há câncer, nem garante que não há. Glóbulos rompidos na amostra elevam o valor sem ser real.",
     "faqs": [
       {
         "q": "O que é hemólise?",
@@ -437,13 +437,13 @@ export const PART_14: LangParameterPage[] = [
     "testName": "Chromogranin A",
     "h1": "Cromogranina A: células que fazem hormônio",
     "metaDescription": "Remédios para acidez podem elevar a cromogranina A. Entenda o exame.",
-    "intro": "Mede uma proteína de células que fazem hormônios. Comprimidos para acidez podem elevá-la.",
+    "intro": "Este exame mede uma proteína de células que fazem hormônios. Comprimidos para acidez podem elevá-la.",
     "whatItMeasures": "Fica guardada em células neuroendócrinas, espalhadas pelo intestino, pâncreas e outros lugares. Aparece no sangue quando elas estão ativas.",
     "rangeFact": "",
     "citation": "[NCCN, 2024]",
-    "lowMeans": "Um valor baixo ou normal é tranquilizador no acompanhamento. Ainda é lido com seus sintomas.",
-    "highMeans": "Um valor alto na maioria das vezes tem causa benigna, sobretudo remédios para acidez ou rins eliminando menos.",
-    "cannotTellYou": "Sozinha, não confirma nem descarta câncer. O médico lê com seu histórico, um exame clínico e outros testes.",
+    "lowMeans": "Para quem já acompanha um problema, um valor baixo ou normal é um bom sinal. Mesmo assim, é visto junto com seus sintomas.",
+    "highMeans": "Um valor alto na maioria das vezes tem uma causa que não é câncer, sobretudo remédios para acidez ou rins eliminando menos.",
+    "cannotTellYou": "Sozinha, ela não confirma que há câncer, nem garante que não há. O médico avalia com seu histórico, um exame físico e outros testes.",
     "faqs": [
       {
         "q": "Remédio para o estômago interfere?",

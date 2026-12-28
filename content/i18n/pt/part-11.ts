@@ -8,13 +8,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Urine pH",
     "h1": "pH da urina: ácida ou alcalina",
     "metaDescription": "O pH mostra se a urina está ácida ou alcalina. Muda com o que você come.",
-    "intro": "Mostra o quanto sua urina está ácida ou alcalina, o que muda com o que você come e bebe.",
+    "intro": "Este exame mostra o quanto sua urina está ácida ou alcalina, o que muda com o que você come e bebe.",
     "whatItMeasures": "A leitura coloca a urina numa escala de ácida a alcalina. Ela mostra o ácido que os rins tiram para manter o sangue equilibrado.",
     "rangeFact": "4.5–8.0 [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Um resultado sempre ácido pode vir de dieta com muita proteína ou exercício pesado. Também pode ocorrer quando o corpo faz mais ácido que o normal.",
     "highMeans": "Um resultado sempre alcalino pode vir de muitos vegetais. Também pode ocorrer em certas condições dos rins ou infecção urinária. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A comida muda o pH?",
@@ -47,13 +47,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Urine Specific Gravity",
     "h1": "Densidade da urina: diluída ou concentrada",
     "metaDescription": "A densidade mostra se a urina está aguada ou concentrada. Entenda.",
-    "intro": "Mostra se sua urina está mais aguada ou mais concentrada, o que reflete o equilíbrio de líquido pelos rins.",
+    "intro": "Este exame mostra se sua urina está mais aguada ou mais concentrada, o que tem a ver com o equilíbrio de líquido feito pelos rins.",
     "whatItMeasures": "A leitura compara o peso da urina com o da água pura. Mostra se os rins estão guardando água ou eliminando urina bem diluída.",
     "rangeFact": "1.005–1.030 [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
-    "lowMeans": "Um valor baixo muitas vezes quer dizer que você bebeu bastante líquido. Às vezes sugere que os rins não concentram tão bem. Converse com seu médico.",
+    "lowMeans": "Um valor baixo muitas vezes quer dizer que você bebeu bastante líquido. Às vezes pode mostrar que os rins não concentram tão bem. Converse com seu médico.",
     "highMeans": "Um valor alto muitas vezes é só falta de água na hora da coleta. Às vezes mostra que os rins estão segurando mais água.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O quanto bebi antes muda?",
@@ -86,13 +86,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Urine Protein",
     "h1": "Proteína na urina: um olhar nos rins",
     "metaDescription": "Proteína na urina pode ser sinal de que os rins precisam de atenção.",
-    "intro": "Vê se há proteína escapando na urina, o que pode pedir um olhar nos rins.",
+    "intro": "Este exame vê se há proteína escapando na urina, o que pode pedir um olhar nos rins.",
     "whatItMeasures": "Uma tira reagente muda de cor com a albumina e outras proteínas. Os filtros saudáveis dos rins costumam manter a proteína no sangue.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
-    "lowMeans": "Um resultado negativo é o normal. Sugere que não há proteína escapando de forma importante.",
+    "lowMeans": "Um resultado negativo é o normal. Pode mostrar que não há proteína escapando de forma importante.",
     "highMeans": "Um resultado positivo mostra mais proteína passando pelo filtro. Pode andar junto com rins sobrecarregados, pressão alta ou outras condições. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício pesado interfere?",
@@ -125,7 +125,7 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Urine Glucose",
     "h1": "Glicose na urina: açúcar que escapa",
     "metaDescription": "Açúcar na urina pode aparecer quando o açúcar no sangue está alto.",
-    "intro": "Vê se há açúcar passando para a urina, o que pode acontecer quando o açúcar no sangue sobe.",
+    "intro": "Este exame vê se há açúcar passando para a urina, o que pode acontecer quando o açúcar no sangue sobe.",
     "whatItMeasures": "Uma tira reagente muda de cor se houver glicose. Normalmente os rins puxam o açúcar de volta e nada escapa.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
@@ -150,8 +150,8 @@ export const PART_11: LangParameterPage[] = [
         "a": "Sim, pode influenciar."
       },
       {
-        "q": "A concentração da urina importa?",
-        "a": "Sim, importa."
+        "q": "Urina muito concentrada pode mudar o resultado?",
+        "a": "Sim, pode mudar."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -164,13 +164,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Urine Ketones",
     "h1": "Cetonas na urina: queima de gordura",
     "metaDescription": "Cetonas aparecem quando o corpo queima gordura no lugar de açúcar.",
-    "intro": "Busca cetonas, que o corpo faz quando usa gordura como energia no lugar do açúcar.",
+    "intro": "Este exame busca cetonas, que o corpo faz quando usa gordura como energia no lugar do açúcar.",
     "whatItMeasures": "Uma tira reagente muda de cor com as cetonas. Elas surgem na quebra de gordura, por pouca comida ou muitas horas sem comer.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Um resultado negativo é o normal. O corpo não está fazendo cetonas a mais.",
-    "highMeans": "Um resultado positivo em geral quer dizer mais queima de gordura, por pouca comida ou pouco carboidrato. Às vezes aponta mudança no uso do açúcar. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um resultado positivo em geral quer dizer mais queima de gordura, por pouca comida ou pouco carboidrato. Às vezes mostra mudança no uso do açúcar. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Jejum dá positivo?",
@@ -203,13 +203,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Urine Blood",
     "h1": "Sangue na urina, mesmo invisível",
     "metaDescription": "O exame acha sangue na urina mesmo em quantidades que não se veem.",
-    "intro": "Busca sangue na urina, até em quantidades pequenas demais para ver. Vale conversar com o médico.",
+    "intro": "Este exame busca sangue na urina, até em quantidades pequenas demais para ver. Vale conversar com o médico.",
     "whatItMeasures": "Uma tira reagente muda de cor com a hemoglobina dos glóbulos vermelhos. Ela mostra até traços muito fracos.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Um resultado negativo é o normal. Não há sangue relevante na urina.",
     "highMeans": "Um resultado positivo mostra glóbulos vermelhos ou a cor deles na urina. Converse com seu médico para ver a causa.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Menstruação pode dar positivo?",
@@ -221,7 +221,7 @@ export const PART_11: LangParameterPage[] = [
       },
       {
         "q": "O jeito de coletar importa?",
-        "a": "Sim, importa."
+        "a": "Sim, pode mudar."
       },
       {
         "q": "Beterraba muda o exame?",
@@ -242,13 +242,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Leukocyte Esterase",
     "h1": "Esterase leucocitária: glóbulos brancos na urina",
     "metaDescription": "Sinal de glóbulos brancos na urina, que pode apontar inflamação.",
-    "intro": "Busca sinais de glóbulos brancos na urina, que podem apontar inflamação ou possível infecção.",
+    "intro": "Este exame busca sinais de glóbulos brancos na urina, que podem apontar inflamação ou possível infecção.",
     "whatItMeasures": "A tira detecta uma enzima que os glóbulos brancos soltam. A cor mostra que essas células se juntaram no trato urinário.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Um resultado negativo é o normal. Há pouca atividade de glóbulos brancos.",
-    "highMeans": "Um resultado positivo sugere glóbulos brancos na urina. Pode andar junto com inflamação ou possível infecção. Fale com o médico se houver ardor ou vontade frequente.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um resultado positivo pode mostrar glóbulos brancos na urina. Pode andar junto com inflamação ou possível infecção. Fale com o médico se houver ardor ou vontade frequente.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Secreção genital interfere?",
@@ -281,13 +281,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Nitrite",
     "h1": "Nitrito: uma pista de bactérias",
     "metaDescription": "Algumas bactérias deixam nitrito na urina. Veja o que isso pode dizer.",
-    "intro": "Busca uma marca que algumas bactérias deixam na urina, uma pista de possível infecção.",
+    "intro": "Este exame busca uma marca que algumas bactérias deixam na urina, uma pista de possível infecção.",
     "whatItMeasures": "A tira acha o nitrito que certas bactérias fazem a partir de nitratos da comida.",
     "rangeFact": "Negative [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
-    "lowMeans": "Um resultado negativo não descarta infecção urinária. Muitas bactérias não produzem nitrito.",
-    "highMeans": "Um resultado positivo sugere que certas bactérias podem estar na urina. O médico pode pedir uma cultura.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um resultado negativo não garante que não há infecção urinária. Muitas bactérias não produzem nitrito.",
+    "highMeans": "Um resultado positivo pode mostrar que certas bactérias podem estar na urina. O médico pode pedir uma cultura.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A urina ficar pouco na bexiga muda?",
@@ -321,12 +321,12 @@ export const PART_11: LangParameterPage[] = [
     "h1": "Urobilinogênio: ligado ao fígado",
     "metaDescription": "É um produto da bile na urina, ligado ao fígado e ao sangue.",
     "intro": "Olha um produto da reciclagem dos glóbulos vermelhos velhos, que tem ligação com o fígado.",
-    "whatItMeasures": "A tira mede um resto da bile na urina. Um pouco é normal. Mudanças podem refletir o fígado ou a quebra de glóbulos vermelhos.",
+    "whatItMeasures": "A tira mede um resto da bile na urina. Um pouco é normal. Mudanças podem ter a ver com o fígado ou a quebra de glóbulos vermelhos.",
     "rangeFact": "0.1–1.0 EU/dL (trace to normal) [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Não aparecer nada, nem um traço, pode mostrar que a bile não chega bem ao intestino. Converse com seu médico.",
-    "highMeans": "Um valor alto pode andar junto com quebra mais rápida de glóbulos vermelhos. Também pode indicar que o fígado não lida tão bem com ele. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor alto pode andar junto com quebra mais rápida de glóbulos vermelhos. Também pode aparecer quando o fígado não lida tão bem com ele. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A amostra velha interfere?",
@@ -359,13 +359,13 @@ export const PART_11: LangParameterPage[] = [
     "testName": "Microalbumin",
     "h1": "Microalbumina: pista precoce dos rins",
     "metaDescription": "Acha pequenos traços de proteína na urina, um aviso cedo sobre os rins.",
-    "intro": "Busca traços bem pequenos de proteína na urina, uma pista precoce de como estão os rins.",
+    "intro": "Este exame busca traços bem pequenos de proteína na urina, uma pista precoce de como estão os rins.",
     "whatItMeasures": "É uma medida sensível de albumina, uma proteína do sangue, na urina. Acha perdas bem menores que a tira comum. Pode mudar com diabetes ou pressão alta.",
     "rangeFact": "<30 mg/L (spot urine); <30 mg per 24 hours (timed collection) [KDIGO, 2013]",
     "citation": "[KDIGO, 2013]",
-    "lowMeans": "Um resultado dentro do normal sugere que a albumina não está escapando nesses níveis baixos.",
+    "lowMeans": "Um resultado dentro do normal pode mostrar que a albumina não está escapando nesses níveis baixos.",
     "highMeans": "Um resultado acima do normal pode ser um sinal cedo de mudança no filtro dos rins. Muitas vezes anda junto com açúcar ou pressão altos há tempo. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício pesado interfere?",

@@ -6,13 +6,13 @@ export const PART_02: LangParameterPage[] = [
     "slug": "serum-iron",
     "enSlug": "serum-iron",
     "testName": "Serum Iron",
-    "h1": "Serum Iron: el hierro que viaja hoy por tu sangre",
+    "h1": "Hierro en sangre (Serum Iron): el que viaja hoy por tus venas",
     "metaDescription": "El hierro en sangre muestra cuánto circula ahora. Se lee junto a ferritina y TIBC.",
     "intro": "El hierro sérico muestra cuánto hierro está viajando por tu sangre en este momento.",
     "whatItMeasures": "Mide el hierro que va en la sangre, cargado por una proteína llamada transferrina. Ayuda a revisar tu equilibrio de hierro.",
     "rangeFact": "Adults: 60–170 µg/dL (men); 50–170 µg/dL (women) — reference intervals vary by laboratory [WHO, 2011]",
     "citation": "[WHO, 2011]",
-    "lowMeans": "Un nivel bajo puede deberse a poco hierro en la comida, mala absorción o pérdidas. Puede ir con reservas bajas, así que otros tests de hierro lo confirman.",
+    "lowMeans": "Un nivel bajo puede deberse a poco hierro en la comida, mala absorción o pérdidas. Puede relacionarse con reservas bajas, así que otros tests de hierro lo confirman.",
     "highMeans": "Un nivel alto puede reflejar que tomas más hierro, que se usa menos o que cambió cómo se guarda y se libera. Coméntalo con tu doctor.",
     "cannotTellYou": "No se lee solo. Se interpreta junto con TIBC, saturación de transferrina y ferritina.",
     "faqs": [
@@ -73,7 +73,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿La talasemia puede tener que ver?",
-        "a": "Sí, la talasemia es uno de los factores, igual que las enfermedades largas."
+        "a": "Sí. La talasemia y las enfermedades largas pueden cambiar el resultado."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -84,7 +84,7 @@ export const PART_02: LangParameterPage[] = [
     "slug": "folate",
     "enSlug": "folate",
     "testName": "Folate",
-    "h1": "Folate: la vitamina B para crear células nuevas",
+    "h1": "Folato (Folate): la vitamina B para crear células nuevas",
     "metaDescription": "El folato ayuda a hacer glóbulos rojos y es clave al inicio del embarazo. Míralo aquí.",
     "intro": "El folato ayuda al cuerpo a crear células nuevas y glóbulos rojos sanos. Importa mucho al comienzo del embarazo.",
     "whatItMeasures": "Es una vitamina B que el cuerpo usa para copiar el ADN y dividir células. Este test mide cuánto circula en tu sangre.",
@@ -100,7 +100,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿El alcohol influye?",
-        "a": "Sí, el alcohol es uno de los factores."
+        "a": "Sí, el alcohol puede cambiar tu nivel de folato."
       },
       {
         "q": "¿La lactancia cambia algo?",
@@ -143,7 +143,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿El magnesio tiene que ver?",
-        "a": "Sí, los niveles de magnesio son otro factor."
+        "a": "Sí. El nivel de magnesio también puede cambiar la PTH."
       },
       {
         "q": "¿Cambia a lo largo del día?",
@@ -162,13 +162,13 @@ export const PART_02: LangParameterPage[] = [
     "slug": "mpv",
     "enSlug": "mpv",
     "testName": "MPV",
-    "h1": "MPV: el tamaño medio de tus plaquetas",
-    "metaDescription": "El MPV mide cuán grandes son tus plaquetas. Aprende a leerlo con el recuento.",
+    "h1": "MPV: el tamaño promedio de tus plaquetas",
+    "metaDescription": "El MPV mide qué tan grandes son tus plaquetas. Aprende a leerlo con el recuento.",
     "intro": "El MPV mide el tamaño promedio de tus plaquetas, las células que ayudan a coagular la sangre.",
-    "whatItMeasures": "Da el volumen medio de cada plaqueta. Las recién salidas suelen ser más grandes, así que la cifra da pistas sobre cuán rápido la médula las fabrica.",
+    "whatItMeasures": "Da el volumen medio de cada plaqueta. Las recién salidas suelen ser más grandes, así que la cifra da pistas sobre qué tan rápido la médula las fabrica.",
     "rangeFact": "7.5–12.5 fL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Un valor bajo puede querer decir que la médula ósea hace menos plaquetas. También puede ir con faltas de nutrientes. Coméntalo con tu doctor.",
+    "lowMeans": "Un valor bajo puede querer decir que la médula ósea hace menos plaquetas. También puede relacionarse con la falta de algunos nutrientes. Coméntalo con tu doctor.",
     "highMeans": "Un valor alto puede querer decir que el cuerpo hace o activa más plaquetas. Se ve en algunas situaciones de inflamación o del corazón. Coméntalo con tu doctor.",
     "cannotTellYou": "El MPV solo no dice mucho. Se lee junto con el recuento de plaquetas y cómo te sientes.",
     "faqs": [
@@ -186,11 +186,11 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿Lo que como influye?",
-        "a": "La nutrición es uno de los factores."
+        "a": "Sí. Lo que comes y cómo te nutres pueden influir."
       },
       {
-        "q": "¿Algo para que la sangre no coagule lo cambia?",
-        "a": "Las pastillas para aclarar la sangre pueden influir. Avisa a tu doctor."
+        "q": "¿Las pastillas para adelgazar la sangre lo cambian?",
+        "a": "Las pastillas para adelgazar la sangre pueden influir. Avisa a tu doctor."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -217,7 +217,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿Una infección puede cambiarlo?",
-        "a": "Sí, las infecciones son uno de los factores."
+        "a": "Sí, una infección puede cambiar el resultado. Cuéntaselo a tu doctor."
       },
       {
         "q": "¿La médula ósea influye?",
@@ -248,7 +248,7 @@ export const PART_02: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Un recuento bajo puede dejarte más expuesto a infecciones por bacterias. A menudo se relaciona con quimioterapia o ciertas pastillas. Coméntalo con tu doctor.",
     "highMeans": "Un recuento alto suele querer decir que tu cuerpo pelea contra una infección por bacterias. El estrés o los esteroides también lo suben. Coméntalo con tu doctor.",
-    "cannotTellYou": "Se vigila mucho durante la quimioterapia, pero una sola cifra, sin el contexto de tu equipo médico, es difícil de leer.",
+    "cannotTellYou": "Se vigila mucho durante la quimioterapia, pero una sola cifra, es difícil de leer sin lo que tu equipo médico sabe de ti.",
     "faqs": [
       {
         "q": "¿Para qué se calcula?",
@@ -256,7 +256,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿Un virus puede bajarlo?",
-        "a": "Sí, las enfermedades por virus son uno de los factores."
+        "a": "Sí, un virus puede cambiar el recuento. Cuéntale a tu doctor si estuviste enfermo."
       },
       {
         "q": "¿Los esteroides lo cambian?",
@@ -295,7 +295,7 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿La edad importa?",
-        "a": "Sí, la edad es uno de los factores."
+        "a": "Sí, la edad puede cambiar el número."
       },
       {
         "q": "¿Comer mal puede bajarlo?",
@@ -324,7 +324,7 @@ export const PART_02: LangParameterPage[] = [
     "whatItMeasures": "Muestra qué parte de tus glóbulos rojos es nueva. Así se ve cuánto trabaja la médula ósea para fabricarlos.",
     "rangeFact": "0.5–2.5% [CLSI, 2004]",
     "citation": "[CLSI, 2004]",
-    "lowMeans": "Un número bajo puede querer decir que la médula hace menos glóbulos rojos. Puede ir con falta de nutrientes o médula poco activa. Coméntalo con tu doctor.",
+    "lowMeans": "Un número bajo puede querer decir que la médula hace menos glóbulos rojos. Puede relacionarse con falta de nutrientes o médula poco activa. Coméntalo con tu doctor.",
     "highMeans": "Un número alto quiere decir que la médula está fabricando muchos. Puede pasar tras perder sangre o al recuperarse de una anemia por falta de nutrientes. Coméntalo con tu doctor.",
     "cannotTellYou": "No dice por sí solo por qué cambió. Se lee junto a tus otros valores de la sangre.",
     "faqs": [
@@ -357,14 +357,14 @@ export const PART_02: LangParameterPage[] = [
     "slug": "nucleated-rbc",
     "enSlug": "nucleated-rbc",
     "testName": "Nucleated RBC",
-    "h1": "Nucleated RBC: glóbulos rojos demasiado jóvenes en la sangre",
+    "h1": "RBC nucleados: glóbulos rojos demasiado jóvenes en la sangre",
     "metaDescription": "Los glóbulos rojos con núcleo casi no se ven en adultos. Aprende qué significa encontrarlos.",
     "intro": "Son glóbulos rojos muy jóvenes que normalmente no aparecen en la sangre de un adulto.",
     "whatItMeasures": "Cuenta glóbulos rojos inmaduros que todavía tienen núcleo, su centro de control. Normalmente lo pierden antes de salir de la médula.",
     "rangeFact": "0 /µL (absent in healthy adults; normal in newborns) [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "No encontrar ninguno en un adulto es lo normal. No hace falta hacer nada.",
-    "highMeans": "Verlos en un adulto puede querer decir que la médula está bajo esfuerzo o los suelta antes de tiempo. Suele pedir una mirada más a fondo. Coméntalo con tu doctor.",
+    "highMeans": "Verlos en un adulto puede querer decir que la médula está trabajando muy duro o los suelta antes de tiempo. Por eso suelen revisarlo más a fondo. Coméntalo con tu doctor.",
     "cannotTellYou": "Este dato solo no dice la causa. Tu doctor revisa otros tests, tu historia y cómo estás.",
     "faqs": [
       {
@@ -377,11 +377,11 @@ export const PART_02: LangParameterPage[] = [
       },
       {
         "q": "¿La falta de oxígeno influye?",
-        "a": "Sí, el poco oxígeno es uno de los factores."
+        "a": "Sí, la falta de oxígeno puede hacer que aparezcan."
       },
       {
         "q": "¿Una anemia fuerte puede hacerlos aparecer?",
-        "a": "Puede. Una anemia marcada es uno de los factores."
+        "a": "Sí, una anemia marcada puede hacerlos aparecer."
       },
       {
         "q": "¿Qué hago si aparecen en mi informe?",

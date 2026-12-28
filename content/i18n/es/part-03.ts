@@ -26,7 +26,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿La inflamación larga importa?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, la inflamación de larga duración puede cambiar el recuento."
       },
       {
         "q": "¿La médula tiene algo que ver?",
@@ -100,7 +100,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿Las alergias lo cambian?",
-        "a": "Las respuestas alérgicas son uno de los factores."
+        "a": "Sí, una reacción alérgica puede cambiar el recuento."
       },
       {
         "q": "¿La inflamación larga influye?",
@@ -139,7 +139,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿Moverme lo cambia?",
-        "a": "El nivel de actividad física es uno de los factores."
+        "a": "Sí, cuánto te mueves puede cambiar este índice."
       },
       {
         "q": "¿Lo que como importa?",
@@ -147,7 +147,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿Fumar tiene que ver?",
-        "a": "Sí, fumar es uno de los factores."
+        "a": "Sí, fumar puede cambiar este índice."
       },
       {
         "q": "¿La edad y las hormonas influyen?",
@@ -182,11 +182,11 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿El ejercicio ayuda a entenderlo?",
-        "a": "La actividad física es uno de los factores que influyen."
+        "a": "Sí, cuánto te mueves puede cambiar este índice."
       },
       {
         "q": "¿Fumar cambia la cifra?",
-        "a": "El tabaco es uno de los factores, igual que la comida y la composición del cuerpo."
+        "a": "Sí. El tabaco, la comida y la composición del cuerpo pueden cambiarlo."
       },
       {
         "q": "¿Qué le pregunto a mi doctor?",
@@ -217,11 +217,11 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿La diabetes influye?",
-        "a": "La resistencia a la insulina y la diabetes son factores."
+        "a": "Sí. La diabetes y la resistencia a la insulina pueden cambiar el resultado."
       },
       {
         "q": "¿Viene de familia?",
-        "a": "La historia familiar es uno de los factores."
+        "a": "Puede. La historia de tu familia influye en el resultado."
       },
       {
         "q": "¿Los riñones importan?",
@@ -229,7 +229,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿La comida cuenta?",
-        "a": "Sí, la calidad de lo que comes es un factor."
+        "a": "Sí, la calidad de lo que comes puede cambiar el resultado."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -246,13 +246,13 @@ export const PART_03: LangParameterPage[] = [
     "whatItMeasures": "Forma el esqueleto de cada partícula de HDL y activa enzimas que cargan el colesterol en ella. Su nivel refleja cuántas partículas útiles tienes.",
     "rangeFact": "Normal: 120–160 mg/dL (men); 140–180 mg/dL (women); values below 110 mg/dL may indicate increased risk [European Atherosclerosis Society, 2021]",
     "citation": "[European Atherosclerosis Society, 2021]",
-    "lowMeans": "Un nivel bajo puede querer decir menos partículas protectoras o más débiles. Puede ir con más riesgo para el corazón. Coméntalo con tu doctor.",
-    "highMeans": "Un nivel alto suele querer decir más partículas de HDL protectoras. En general apunta a un panorama mejor.",
+    "lowMeans": "Un nivel bajo puede querer decir menos partículas protectoras o más débiles. Puede relacionarse con más riesgo para el corazón. Coméntalo con tu doctor.",
+    "highMeans": "Un nivel alto suele querer decir más partículas de HDL protectoras. En general es buena señal para el corazón.",
     "cannotTellYou": "Solo no muestra todo tu riesgo. Se mira junto con otras grasas y tu historia.",
     "faqs": [
       {
         "q": "¿Para qué se pide?",
-        "a": "Para ver cómo está tu sistema de HDL protector y completar el panorama del corazón."
+        "a": "Para ver cómo está tu HDL, que protege, y entender mejor tu corazón."
       },
       {
         "q": "¿El ejercicio la sube?",
@@ -264,7 +264,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿El alcohol cuenta?",
-        "a": "Lo que bebes de alcohol es uno de los factores."
+        "a": "Sí, el alcohol que bebes puede cambiar el resultado."
       },
       {
         "q": "¿El peso influye?",
@@ -294,8 +294,8 @@ export const PART_03: LangParameterPage[] = [
         "a": "Refleja a la vez las partículas dañinas y las protectoras."
       },
       {
-        "q": "¿La actividad física ayuda a explicarlo?",
-        "a": "Sí, es uno de los factores."
+        "q": "¿La actividad física cambia el índice?",
+        "a": "Sí, cuánto te mueves puede cambiarlo."
       },
       {
         "q": "¿La insulina tiene que ver?",
@@ -303,11 +303,11 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿Hay parte hereditaria?",
-        "a": "La historia familiar es un factor."
+        "a": "Sí. La historia de tu familia puede influir en este índice."
       },
       {
         "q": "¿Fumar o comer mal influyen?",
-        "a": "Sí, la comida y el tabaco son factores."
+        "a": "Sí. Fumar y la forma en que comes pueden cambiarlo."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -318,13 +318,13 @@ export const PART_03: LangParameterPage[] = [
     "slug": "total-t3",
     "enSlug": "total-t3",
     "testName": "Total T3",
-    "h1": "Total T3: la hormona que marca el ritmo del cuerpo",
+    "h1": "T3 total: la hormona que marca el ritmo del cuerpo",
     "metaDescription": "La T3 total incluye la hormona libre y la unida a proteínas. Aprende a leerla.",
     "intro": "La T3 es una de las hormonas principales de la tiroides y ayuda a marcar el ritmo del cuerpo.",
     "whatItMeasures": "Mide toda la triyodotironina (T3): la que viaja pegada a proteínas y la que va libre.",
     "rangeFact": "80–200 ng/dL (adults) [ATA, 2014]",
     "citation": "[ATA, 2014]",
-    "lowMeans": "Un valor bajo puede querer decir que hay menos hormona disponible. A veces va con cansancio o lentitud. Tu doctor lo mira con tus otros resultados.",
+    "lowMeans": "Un valor bajo puede querer decir que hay menos hormona disponible. A veces aparece con cansancio o lentitud. Tu doctor lo mira con tus otros resultados.",
     "highMeans": "Un valor alto puede querer decir que la tiroides está haciendo más de lo usual. Algunas personas sienten inquietud, calor o el corazón rápido. Coméntalo con tu doctor.",
     "cannotTellYou": "La T3 total sola no basta. Se lee junto a TSH y T4, y con cómo te sientes.",
     "faqs": [
@@ -357,13 +357,13 @@ export const PART_03: LangParameterPage[] = [
     "slug": "total-t4",
     "enSlug": "total-t4",
     "testName": "Total T4",
-    "h1": "Total T4: lo que produce tu tiroides",
+    "h1": "T4 total: lo que produce tu tiroides",
     "metaDescription": "La T4 total es la principal hormona de la tiroides. Aprende qué significa verla fuera de rango.",
     "intro": "La T4 es la hormona principal que fabrica tu tiroides. El cuerpo la convierte en la forma activa.",
     "whatItMeasures": "Mide toda la tiroxina (T4), tanto la unida a proteínas como la libre. Da la cantidad total.",
     "rangeFact": "5.0–12.0 µg/dL (adults) [ATA, 2014]",
     "citation": "[ATA, 2014]",
-    "lowMeans": "Un valor bajo puede querer decir que la tiroides hace menos hormona. A veces va con cansancio, frío o piel seca. Tu doctor puede explicarlo.",
+    "lowMeans": "Un valor bajo puede querer decir que la tiroides hace menos hormona. A veces aparece con cansancio, frío o piel seca. Tu doctor puede explicarlo.",
     "highMeans": "Un valor alto puede querer decir que hay más hormona en la sangre. Algunas personas sienten calor, nervios o bajan de peso. Coméntalo con tu doctor.",
     "cannotTellYou": "No dice sola cómo está tu tiroides. Tu doctor mira TSH, otros tests y tus síntomas.",
     "faqs": [
@@ -373,7 +373,7 @@ export const PART_03: LangParameterPage[] = [
       },
       {
         "q": "¿El embarazo cuenta?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, el embarazo puede cambiar el resultado. Díselo a tu doctor."
       },
       {
         "q": "¿El hígado tiene algo que ver?",

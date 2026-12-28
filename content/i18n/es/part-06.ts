@@ -6,13 +6,13 @@ export const PART_06: LangParameterPage[] = [
     "slug": "vitamin-a",
     "enSlug": "vitamin-a",
     "testName": "Vitamin A",
-    "h1": "Vitamin A: ver con poca luz, piel y defensas",
+    "h1": "Vitamina A: ver con poca luz, piel y defensas",
     "metaDescription": "La vitamina A ayuda a la vista, la piel y las defensas. Aprende qué dice tu nivel.",
     "intro": "La vitamina A te ayuda a ver con poca luz y cuida la piel, las defensas y el crecimiento.",
     "whatItMeasures": "También se llama retinol y se guarda en la grasa del cuerpo. Este test mide cuánta hay en tu sangre.",
     "rangeFact": "Normal: 20–60 µg/dL [WHO, 1996]",
     "citation": "[WHO, 1996]",
-    "lowMeans": "Un nivel bajo puede hacer difícil ver con poca luz y secar la piel. También puedes coger infecciones con más facilidad.",
+    "lowMeans": "Un nivel bajo puede hacer difícil ver con poca luz y secar la piel. También te pueden dar infecciones con más facilidad.",
     "highMeans": "Un nivel muy alto suele venir de demasiados suplementos. Puede traer dolor de cabeza, de huesos y cambios en el hígado. Coméntalo con tu doctor.",
     "cannotTellYou": "El número solo no explica molestias. Tu doctor lo ve con tu comida, tu historia y otros tests.",
     "faqs": [
@@ -30,7 +30,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿El hígado importa?",
-        "a": "La función del hígado es uno de los factores."
+        "a": "Sí, cómo funciona tu hígado puede cambiar el nivel."
       },
       {
         "q": "Estoy con una infección, ¿cuenta?",
@@ -45,7 +45,7 @@ export const PART_06: LangParameterPage[] = [
     "slug": "vitamin-e",
     "enSlug": "vitamin-e",
     "testName": "Vitamin E",
-    "h1": "Vitamin E: protección para tus células",
+    "h1": "Vitamina E: protección para tus células",
     "metaDescription": "La vitamina E protege las células y apoya las defensas. Mira qué significa tu nivel.",
     "intro": "La vitamina E protege tus células del daño y ayuda a tus defensas.",
     "whatItMeasures": "Se guarda en la grasa y actúa como antioxidante. Recoge moléculas que dañarían las membranas de las células. Este test mide su nivel en sangre.",
@@ -69,7 +69,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿Importa haber nacido antes de tiempo?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, haber nacido antes de tiempo puede influir."
       },
       {
         "q": "¿Y el intestino?",
@@ -84,14 +84,14 @@ export const PART_06: LangParameterPage[] = [
     "slug": "vitamin-k",
     "enSlug": "vitamin-k",
     "testName": "Vitamin K",
-    "h1": "Vitamin K: ayuda a que las heridas dejen de sangrar",
-    "metaDescription": "La vitamina K participa en la coagulación y en los huesos. Aprende qué indica tu nivel.",
+    "h1": "Vitamina K: ayuda a que las heridas dejen de sangrar",
+    "metaDescription": "La vitamina K participa en la coagulación y en los huesos. Aprende a leer tu resultado.",
     "intro": "La vitamina K ayuda a que la sangre coagule y también cuida tus huesos.",
     "whatItMeasures": "Se guarda en la grasa. El cuerpo la necesita para fabricar las proteínas que hacen coagular la sangre. Este test mide tu nivel.",
     "rangeFact": "Normal (phylloquinone): 0.13–1.19 ng/mL [Institute of Medicine, 2001]",
     "citation": "[Institute of Medicine, 2001]",
     "lowMeans": "Un nivel bajo puede hacer que la sangre tarde en coagular y que te salgan moretones fácil. En recién nacidos sube el riesgo de sangrado.",
-    "highMeans": "Un nivel alto es raro y suele venir de mucha comida o suplementos. Si tomas pastillas para aclarar la sangre, coméntalo con tu doctor.",
+    "highMeans": "Un nivel alto es raro y suele venir de mucha comida o suplementos. Si tomas pastillas para adelgazar la sangre, coméntalo con tu doctor.",
     "cannotTellYou": "Sola no mide toda la coagulación. Tu doctor mira otros tests y tus síntomas.",
     "faqs": [
       {
@@ -99,20 +99,20 @@ export const PART_06: LangParameterPage[] = [
         "a": "Por moretones o sangrados fáciles sin razón clara, o por problemas para absorber grasa."
       },
       {
-        "q": "¿En qué comida está?",
-        "a": "Sobre todo en verduras de hoja verde."
+        "q": "¿Qué comidas la tienen?",
+        "a": "Sobre todo las verduras de hoja verde."
       },
       {
         "q": "¿Los antibióticos influyen?",
         "a": "Pueden afectarla porque actúan sobre las bacterias del intestino."
       },
       {
-        "q": "¿Las pastillas para aclarar la sangre importan?",
+        "q": "¿Las pastillas para adelgazar la sangre importan?",
         "a": "Sí. No cambies tu comida ni tus pastillas sin hablar con tu doctor."
       },
       {
         "q": "¿Los bebés son distintos?",
-        "a": "Ser recién nacido es uno de los factores."
+        "a": "Sí. En recién nacidos, un nivel bajo aumenta el riesgo de sangrado."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -123,7 +123,7 @@ export const PART_06: LangParameterPage[] = [
     "slug": "vitamin-c",
     "enSlug": "vitamin-c",
     "testName": "Vitamin C",
-    "h1": "Vitamin C: heridas, encías y hierro",
+    "h1": "Vitamina C: heridas, encías y hierro",
     "metaDescription": "La vitamina C ayuda a sanar heridas y absorber hierro. Aprende qué significa tu nivel.",
     "intro": "La vitamina C ayuda a cerrar heridas, mantener piel y encías sanas y absorber el hierro.",
     "whatItMeasures": "Se disuelve en agua y sirve para fabricar colágeno, además de apoyar las defensas. Este test mide tu nivel.",
@@ -143,7 +143,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿Fumar influye?",
-        "a": "Sí, fumar es uno de los factores."
+        "a": "Sí, fumar puede cambiar tu nivel de vitamina C."
       },
       {
         "q": "¿Estar enfermo la cambia?",
@@ -162,7 +162,7 @@ export const PART_06: LangParameterPage[] = [
     "slug": "vitamin-b1-thiamine",
     "enSlug": "vitamin-b1-thiamine",
     "testName": "Vitamin B1 (Thiamine)",
-    "h1": "Vitamin B1 (tiamina): de la comida a la energía",
+    "h1": "Vitamina B1 (tiamina): de la comida a la energía",
     "metaDescription": "La tiamina da energía a nervios y corazón. Aprende cuándo se mide y qué dice.",
     "intro": "La tiamina ayuda a convertir la comida en energía y cuida nervios y corazón.",
     "whatItMeasures": "Es una vitamina que se disuelve en agua y ayuda a las células a sacar energía de los carbohidratos. Este test mide tu nivel.",
@@ -178,7 +178,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿El arroz pulido influye?",
-        "a": "Depender mucho de arroz pulido es uno de los factores."
+        "a": "Sí, comer sobre todo arroz pulido puede influir en tu nivel."
       },
       {
         "q": "¿Cocinar mucho tiempo la quita?",
@@ -189,7 +189,7 @@ export const PART_06: LangParameterPage[] = [
         "a": "Sí, pueden influir."
       },
       {
-        "q": "¿En qué comida hay?",
+        "q": "¿Qué comidas la tienen?",
         "a": "En cereales integrales y legumbres."
       }
     ],
@@ -201,8 +201,8 @@ export const PART_06: LangParameterPage[] = [
     "slug": "vitamin-b2-riboflavin",
     "enSlug": "vitamin-b2-riboflavin",
     "testName": "Vitamin B2 (Riboflavin)",
-    "h1": "Vitamin B2 (riboflavina): energía, piel y ojos",
-    "metaDescription": "La riboflavina ayuda a sacar energía y cuida piel y ojos. Mira qué indica tu nivel.",
+    "h1": "Vitamina B2 (riboflavina): energía, piel y ojos",
+    "metaDescription": "La riboflavina ayuda a sacar energía y cuida piel y ojos. Mira cómo leer tu número.",
     "intro": "La riboflavina ayuda a sacar energía de la comida y cuida la piel y los ojos.",
     "whatItMeasures": "También se llama vitamina B2 y se disuelve en agua. Sirve para producir energía y usar las grasas. Este test mide tu nivel.",
     "rangeFact": "Normal serum riboflavin: 4–24 ng/mL [Institute of Medicine, 1998]",
@@ -217,7 +217,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "Soy vegano, ¿influye?",
-        "a": "Una dieta vegetariana o vegana puede ser un factor."
+        "a": "Puede. Una comida vegetariana o vegana puede influir en tu nivel."
       },
       {
         "q": "¿La tiroides importa?",
@@ -225,7 +225,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿El ejercicio cuenta?",
-        "a": "Lo activo que seas es uno de los factores."
+        "a": "Sí, qué tan activo eres puede influir en tu nivel."
       },
       {
         "q": "¿Dónde se encuentra?",
@@ -260,7 +260,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿El hígado influye?",
-        "a": "Sí, la salud del hígado es un factor."
+        "a": "Sí, la salud del hígado puede cambiar el resultado."
       },
       {
         "q": "¿La inflamación cuenta?",
@@ -303,7 +303,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿La inflamación lo mueve?",
-        "a": "Es uno de los factores."
+        "a": "Sí, la inflamación puede cambiar el resultado."
       },
       {
         "q": "¿Mi comida influye?",
@@ -324,7 +324,7 @@ export const PART_06: LangParameterPage[] = [
     "whatItMeasures": "Divide el hierro unido a la transferrina entre su capacidad total. La transferrina es como el autobús del hierro en la sangre.",
     "rangeFact": "Normal: 20–50%; Low (<20%) may suggest iron deficiency; High (>50%) may suggest iron overload [WHO, 2007]",
     "citation": "[WHO, 2007]",
-    "lowMeans": "Un valor bajo apunta a que llega poco hierro a los tejidos. Puede ir con poco hierro o inflamación de larga duración.",
+    "lowMeans": "Un valor bajo apunta a que llega poco hierro a los tejidos. Puede relacionarse con poco hierro o inflamación de larga duración.",
     "highMeans": "Un valor alto quiere decir que circula más hierro de lo usual. Puede pasar con sobrecarga o mucho hierro tomado. Coméntalo con tu doctor.",
     "cannotTellYou": "Es un cálculo a partir del hierro y el TIBC. Se lee como parte del grupo de tests del hierro.",
     "faqs": [
@@ -334,7 +334,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿Puede ser heredado?",
-        "a": "Hay problemas del hierro que se heredan y son un factor."
+        "a": "Sí, algunos problemas del hierro se heredan y cambian este resultado."
       },
       {
         "q": "Me pusieron hierro o una transfusión, ¿afecta?",
@@ -342,7 +342,7 @@ export const PART_06: LangParameterPage[] = [
       },
       {
         "q": "¿El hígado cuenta?",
-        "a": "La salud del hígado es un factor."
+        "a": "Sí, la salud del hígado puede cambiar el resultado."
       },
       {
         "q": "¿La inflamación importa?",
@@ -357,23 +357,23 @@ export const PART_06: LangParameterPage[] = [
     "slug": "transferrin",
     "enSlug": "transferrin",
     "testName": "Transferrin",
-    "h1": "Transferrin: el transportador de hierro de tu sangre",
+    "h1": "Transferrina (Transferrin): la que lleva el hierro en tu sangre",
     "metaDescription": "La transferrina lleva el hierro donde hace falta. Aprende qué dicen niveles bajos o altos.",
     "intro": "La transferrina es la proteína que lleva el hierro con seguridad a donde se necesita.",
     "whatItMeasures": "Es la proteína principal que se une al hierro y lo mueve desde donde se absorbe hasta las células.",
     "rangeFact": "Normal: 200–360 mg/dL — reference intervals vary by laboratory [American Board of Internal Medicine, 2023]",
     "citation": "[American Board of Internal Medicine, 2023]",
-    "lowMeans": "Un nivel bajo puede aparecer con inflamación larga, esfuerzo del hígado o mala nutrición. Todo eso hace que el hígado fabrique menos.",
+    "lowMeans": "Un nivel bajo puede aparecer con inflamación larga, un hígado que sufre o mala nutrición. Todo eso hace que el hígado fabrique menos.",
     "highMeans": "Un nivel alto suele querer decir que el cuerpo fabrica más para atrapar hierro. Pasa a menudo cuando las reservas están bajas.",
     "cannotTellYou": "Sola no dice cómo están tus reservas. Se lee junto con hierro, TIBC y ferritina.",
     "faqs": [
       {
         "q": "¿Qué aporta al estudiar el hierro?",
-        "a": "Da contexto al leer el hierro sérico y el TIBC."
+        "a": "Ayuda a entender mejor el hierro sérico y el TIBC."
       },
       {
         "q": "¿El embarazo influye?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, el embarazo puede cambiar el resultado. Díselo a tu doctor."
       },
       {
         "q": "¿Comer poca proteína la baja?",

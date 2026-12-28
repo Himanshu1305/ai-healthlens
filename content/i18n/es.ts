@@ -468,7 +468,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿Sirve para saber si hay infección?",
-        "a": "Puede subir con infección, pero también por otras cosas."
+        "a": "No por sí sola. Sube con infección, pero también por otras cosas."
       },
       {
         "q": "¿Un golpe la sube?",
@@ -775,7 +775,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "rangeFact": "27–33 pg [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Un valor bajo quiere decir menos hemoglobina en cada célula. Suele unirse a poco hierro.",
-    "highMeans": "Un valor alto suele ir con células más grandes. Puede unirse a poca vitamina B12 o folato. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto suele verse con células más grandes. Puede unirse a poca vitamina B12 o folato. Coméntalo con tu doctor.",
     "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
     "faqs": [
       {
@@ -807,9 +807,9 @@ export const ES_PAGES: LangParameterPage[] = [
     "slug": "mchc",
     "enSlug": "mchc",
     "testName": "MCHC",
-    "h1": "MCHC: cuán llenos están tus glóbulos rojos",
+    "h1": "MCHC: qué tan llenos están tus glóbulos rojos",
     "metaDescription": "El MCHC muestra cuánta hemoglobina va concentrada en cada célula.",
-    "intro": "El MCHC muestra cuán apretada está la hemoglobina dentro de tus glóbulos rojos.",
+    "intro": "El MCHC muestra qué tan apretada está la hemoglobina dentro de tus glóbulos rojos.",
     "whatItMeasures": "La hemoglobina es la proteína que lleva oxígeno. Este número compara su cantidad con el tamaño de las células.",
     "rangeFact": "32–36 g/dL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
@@ -831,7 +831,7 @@ export const ES_PAGES: LangParameterPage[] = [
       },
       {
         "q": "¿Se lee solo?",
-        "a": "No. Va con el resto del conteo de sangre."
+        "a": "No. Se lee con el resto del conteo de sangre."
       },
       {
         "q": "¿Qué pregunto?",
@@ -1061,7 +1061,7 @@ export const ES_PAGES: LangParameterPage[] = [
       },
       {
         "q": "¿El ejercicio importa?",
-        "a": "Cuenta a tu doctor si hiciste esfuerzo fuerte, porque los músculos influyen."
+        "a": "Cuenta a tu doctor si hiciste ejercicio fuerte, porque los músculos influyen."
       },
       {
         "q": "¿Qué otro valor la acompaña?",
@@ -1131,7 +1131,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿El alcohol la sube?",
-        "a": "Sí puede."
+        "a": "Sí, el alcohol puede subirla."
       },
       {
         "q": "¿Debo decir cuánto bebo?",
@@ -1322,7 +1322,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "citation": "[KDIGO, 2024]",
     "lowMeans": "Un eGFR bajo puede querer decir que los riñones filtran menos. Coméntalo con tu doctor.",
     "highMeans": "Un eGFR alto suele reflejar riñones que trabajan bien. En este test, más alto suele ser mejor.",
-    "cannotTellYou": "Es una estimación. Sola no confirma cómo están tus riñones. Hace falta repetir y ver el cuadro completo.",
+    "cannotTellYou": "Es una estimación. Sola no confirma cómo están tus riñones. Hace falta repetir y ver todo en conjunto.",
     "faqs": [
       {
         "q": "¿Es una medida directa?",
@@ -1595,7 +1595,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "whatItMeasures": "Este test mide cuánto HDL hay en tu sangre. A menudo lo llaman colesterol bueno.",
     "rangeFact": "Low (higher risk): <40 mg/dL (men), <50 mg/dL (women); Desirable: ≥60 mg/dL [NCEP ATP III, 2002]",
     "citation": "[NCEP ATP III, 2002]",
-    "lowMeans": "Un HDL bajo quiere decir menos ayuda para limpiar. Puede ir con más riesgo para el corazón. Coméntalo con tu doctor.",
+    "lowMeans": "Un HDL bajo quiere decir menos ayuda para limpiar. Puede relacionarse con más riesgo para el corazón. Coméntalo con tu doctor.",
     "highMeans": "Un HDL más alto suele verse como algo bueno para el corazón.",
     "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
     "faqs": [
@@ -1674,7 +1674,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "rangeFact": "Normal: 2–30 mg/dL (commonly estimated as triglycerides ÷ 5) [NCEP ATP III, 2002]",
     "citation": "[NCEP ATP III, 2002]",
     "lowMeans": "Un VLDL bajo suele reflejar menos triglicéridos en la sangre. Suele tranquilizar.",
-    "highMeans": "Un VLDL alto suele reflejar más partículas con grasa. Puede ir con cambios del metabolismo y más riesgo para el corazón. Coméntalo con tu doctor.",
+    "highMeans": "Un VLDL alto suele reflejar más partículas con grasa. Puede relacionarse con cambios del metabolismo y más riesgo para el corazón. Coméntalo con tu doctor.",
     "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
     "faqs": [
       {
@@ -1712,7 +1712,7 @@ export const ES_PAGES: LangParameterPage[] = [
     "whatItMeasures": "Se saca restando el HDL al colesterol total.",
     "rangeFact": "Desirable: <130 mg/dL; High Risk: ≥160 mg/dL [NCEP ATP III, 2002]",
     "citation": "[NCEP ATP III, 2002]",
-    "lowMeans": "Un valor bajo apunta a menos partículas dañinas. Suele ser un buen panorama para el corazón.",
+    "lowMeans": "Un valor bajo apunta a menos partículas dañinas. Suele ser buena señal para el corazón.",
     "highMeans": "Un valor alto quiere decir más partículas que se pueden acumular en las arterias. Coméntalo con tu doctor.",
     "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
     "faqs": [

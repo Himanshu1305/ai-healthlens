@@ -26,7 +26,7 @@ export const PART_05: LangParameterPage[] = [
       },
       {
         "q": "¿El estómago lento importa?",
-        "a": "Sí, la rapidez con que se vacía el estómago es un factor."
+        "a": "Sí, qué tan rápido se vacía el estómago puede cambiar el número."
       },
       {
         "q": "¿Se pide solo?",
@@ -52,7 +52,7 @@ export const PART_05: LangParameterPage[] = [
     "rangeFact": "<140 mg/dL (typical non-diabetic range); ≥200 mg/dL with symptoms may be consistent with diabetes [ADA, 2024]",
     "citation": "[ADA, 2024]",
     "lowMeans": "Un valor bajo quiere decir que en ese momento estaba por debajo de lo usual. Algunas personas sienten temblor o mareo. Tu doctor puede explicarlo.",
-    "highMeans": "Un valor alto quiere decir que en ese momento estaba subida. Como importan la hora y la comida, tu doctor quizá lo repita. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto quiere decir que en ese momento estaba subida. Coméntalo con tu doctor. Como importan la hora y la comida, quizá lo repita.",
     "cannotTellYou": "Por sí sola no da una respuesta. Suele hacer falta repetir o hacer otros tests.",
     "faqs": [
       {
@@ -84,7 +84,7 @@ export const PART_05: LangParameterPage[] = [
     "slug": "c-peptide",
     "enSlug": "c-peptide",
     "testName": "C-Peptide",
-    "h1": "C-Peptide: cuánta insulina fabrica tu propio cuerpo",
+    "h1": "Péptido C (C-Peptide): cuánta insulina fabrica tu cuerpo",
     "metaDescription": "El péptido C revela la insulina que hace tu páncreas. Aprende qué dice tu resultado.",
     "intro": "El péptido C muestra cuánta insulina está fabricando tu cuerpo por sí mismo.",
     "whatItMeasures": "Al crear insulina, el páncreas corta este trozo y lo suelta junto a ella. Así se ve su producción propia, aparte de la insulina inyectada.",
@@ -104,7 +104,7 @@ export const PART_05: LangParameterPage[] = [
       },
       {
         "q": "¿El peso tiene que ver?",
-        "a": "El peso es uno de los factores."
+        "a": "Sí, tu peso puede cambiar el resultado."
       },
       {
         "q": "¿Importa la hora de la muestra?",
@@ -162,15 +162,15 @@ export const PART_05: LangParameterPage[] = [
     "slug": "estimated-average-glucose",
     "enSlug": "estimated-average-glucose",
     "testName": "Estimated Average Glucose",
-    "h1": "eAG: tu azúcar media en números que ya conoces",
+    "h1": "eAG: tu azúcar promedio en números que ya conoces",
     "metaDescription": "La eAG convierte la HbA1c en un promedio de azúcar fácil de entender.",
     "intro": "Este valor traduce tu azúcar de largo plazo al mismo tipo de número que ves en un medidor casero.",
     "whatItMeasures": "Se calcula directamente a partir de tu HbA1c, que refleja meses de azúcar. La fórmula pasa el porcentaje a miligramos o milimoles.",
     "rangeFact": "",
     "citation": "[ADA, 2008]",
-    "lowMeans": "Una eAG baja refleja un azúcar media más baja en los últimos meses. Tu doctor puede explicarlo.",
-    "highMeans": "Una eAG alta refleja un azúcar media más alta en los últimos meses. Tu doctor la lee con tu HbA1c.",
-    "cannotTellYou": "Es una media. No muestra las subidas y bajadas de cada día.",
+    "lowMeans": "Una eAG baja refleja un azúcar promedio más bajo en los últimos meses. Tu doctor puede explicarlo.",
+    "highMeans": "Una eAG alta refleja un azúcar promedio más alto en los últimos meses. Tu doctor la lee con tu HbA1c.",
+    "cannotTellYou": "Es un promedio. No muestra las subidas y bajadas de cada día.",
     "faqs": [
       {
         "q": "¿Es otra muestra de sangre?",
@@ -201,19 +201,19 @@ export const PART_05: LangParameterPage[] = [
     "slug": "fructosamine",
     "enSlug": "fructosamine",
     "testName": "Fructosamine",
-    "h1": "Fructosamine: tu azúcar media de las últimas semanas",
+    "h1": "Fructosamina: tu azúcar promedio de las últimas semanas",
     "metaDescription": "La fructosamina muestra el azúcar de unas dos a tres semanas. Aprende cuándo se usa.",
-    "intro": "Muestra tu azúcar media de las últimas semanas, un plazo más corto que la HbA1c.",
+    "intro": "Muestra tu azúcar promedio de las últimas semanas. La HbA1c mira un tiempo más largo.",
     "whatItMeasures": "Mide el azúcar pegada a proteínas de la sangre, sobre todo la albúmina. Refleja unas dos a tres semanas.",
     "rangeFact": "200–285 µmol/L (typical reference range for non-diabetic adults; varies by laboratory) [Endocrine Society, 2014]",
     "citation": "[Endocrine Society, 2014]",
-    "lowMeans": "Un valor bajo puede querer decir azúcar media más baja. También puede reflejar pocas proteínas en la sangre. Tu doctor puede explicarlo.",
-    "highMeans": "Un valor alto puede querer decir que tu azúcar media estuvo alta en las últimas semanas. Coméntalo con tu doctor.",
-    "cannotTellYou": "No dice sola el control de todo el año. Tu doctor la lee con otros tests y tu historia.",
+    "lowMeans": "Un valor bajo puede querer decir azúcar promedio más bajo. También puede reflejar pocas proteínas en la sangre. Tu doctor puede explicarlo.",
+    "highMeans": "Un valor alto puede querer decir que tu azúcar promedio estuvo alto en las últimas semanas. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros tests.",
     "faqs": [
       {
         "q": "¿Cuándo se usa en vez de HbA1c?",
-        "a": "Cuando conviene ver un plazo corto o la HbA1c no es fiable."
+        "a": "Cuando conviene ver solo las últimas semanas, o si la HbA1c no es confiable."
       },
       {
         "q": "¿La albúmina importa?",
@@ -225,7 +225,7 @@ export const PART_05: LangParameterPage[] = [
       },
       {
         "q": "¿Los riñones o el hígado cuentan?",
-        "a": "Sí, problemas de riñón o hígado son factores."
+        "a": "Sí, los problemas de riñón o de hígado pueden cambiar el resultado."
       },
       {
         "q": "¿Y la rotura de glóbulos rojos?",
@@ -240,7 +240,7 @@ export const PART_05: LangParameterPage[] = [
     "slug": "glucose-challenge-test",
     "enSlug": "glucose-challenge-test",
     "testName": "Glucose Challenge Test",
-    "h1": "Glucose Challenge Test: primer paso para mirar el azúcar en el embarazo",
+    "h1": "Glucose Challenge Test: primera prueba de azúcar en el embarazo",
     "metaDescription": "En el embarazo, esta prueba mira cómo responde tu azúcar a una bebida dulce.",
     "intro": "Durante el embarazo, este test mira cómo responde tu azúcar a una bebida dulce. Es un primer paso sencillo.",
     "whatItMeasures": "Bebes una dosis fija de azúcar, sin ayuno, y te sacan sangre una hora después. Se ve cuánto sube.",
@@ -330,7 +330,7 @@ export const PART_05: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿El ejercicio influye?",
-        "a": "La actividad física y la composición del cuerpo son factores."
+        "a": "Sí. Cuánto te mueves y cuánta grasa y músculo tienes pueden cambiarlo."
       },
       {
         "q": "¿Por qué cambia si no cambió mi test de azúcar?",
@@ -357,7 +357,7 @@ export const PART_05: LangParameterPage[] = [
     "slug": "vitamin-b6",
     "enSlug": "vitamin-b6",
     "testName": "Vitamin B6",
-    "h1": "Vitamin B6: la vitamina para proteínas y nervios",
+    "h1": "Vitamina B6: la vitamina para proteínas y nervios",
     "metaDescription": "La vitamina B6 ayuda a usar proteínas y a los nervios. Aprende qué dice tu nivel.",
     "intro": "Ayuda al cuerpo a sacar energía de las proteínas y a fabricar sustancias para cerebro y nervios.",
     "whatItMeasures": "Es una vitamina que se disuelve en agua y participa en muchas reacciones. Este test mide tu nivel.",
@@ -372,7 +372,7 @@ export const PART_05: LangParameterPage[] = [
         "a": "Si hay señales de falta o exceso, o problemas para absorber nutrientes."
       },
       {
-        "q": "¿En qué comidas hay?",
+        "q": "¿Qué comidas la tienen?",
         "a": "En el pollo, el pescado y las patatas, entre otras."
       },
       {

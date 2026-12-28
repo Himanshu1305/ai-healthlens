@@ -27,7 +27,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[ICMR-NIN, 2020]",
     "lowMeans": "Um valor baixo muitas vezes mostra menos glóbulos vermelhos, ou menores que o normal. Por isso muita gente sente cansaço ou falta de ar na escada. Pode ter ligação com pouco ferro ou outros nutrientes.",
     "highMeans": "Um valor alto pode acontecer com pouca água no corpo ou em lugares muito altos. Às vezes a medula faz glóbulos vermelhos a mais. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Alimentos ricos em ferro ajudam a formar os glóbulos vermelhos, como folhas verdes e lentilhas.",
     "foodHubSlug": "iron-rich-foods",
     "faqs": [
@@ -36,7 +36,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "O corpo pode ter menos glóbulos vermelhos ou glóbulos menores. O médico busca a causa."
       },
       {
-        "q": "Hemoglobina alta é perigoso?",
+        "q": "Hemoglobina alta é perigosa?",
         "a": "Nem sempre. Pode ser só falta de água. Mesmo assim, vale conversar com o médico."
       },
       {
@@ -45,11 +45,11 @@ export const PT_PAGES: LangParameterPage[] = [
       },
       {
         "q": "O que muda a hemoglobina?",
-        "a": "Ferro na comida, altitude, hidratação, menstruação e doenças longas."
+        "a": "Ferro na comida, altitude, hidratação, menstruação e doenças que duram muito."
       },
       {
         "q": "Um resultado só basta?",
-        "a": "Não. O médico lê com seus sintomas e outros exames."
+        "a": "Não. O médico avalia com seus sintomas e outros exames."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -109,7 +109,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[ADA, 2024]",
     "lowMeans": "Um valor mais baixo em geral mostra média de açúcar menor. Valores muito baixos também podem vir de glóbulos vermelhos que duram menos.",
     "highMeans": "Um valor mais alto pode mostrar que o açúcar ficou elevado nos últimos meses. Em geral, o objetivo é baixar. Converse com seu médico.",
-    "cannotTellYou": "Um resultado só não confirma nem descarta diabetes. É preciso repetir e o médico avaliar.",
+    "cannotTellYou": "Um resultado só não basta para dizer que há ou não há diabetes. É preciso repetir e o médico avaliar.",
     "faqs": [
       {
         "q": "Quem já tem diabetes usa a mesma faixa?",
@@ -187,7 +187,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[NCEP ATP III, 2002]",
     "lowMeans": "Um valor mais baixo em geral mostra um bom equilíbrio das gorduras. Valores muito baixos às vezes pedem um olhar em outras questões.",
     "highMeans": "Um valor alto mostra mais colesterol circulando. Pode apontar mais risco para o coração. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O que aumenta o colesterol?",
@@ -226,7 +226,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[American College of Rheumatology (ACR), 2020]",
     "lowMeans": "Um nível muito baixo é raro e pode ter ligação com diferenças em algumas enzimas.",
     "highMeans": "Um nível alto pode mostrar que os rins eliminam menos, que entram mais purinas ou que mais células estão se quebrando. Converse com seu médico.",
-    "cannotTellYou": "O médico lê o ácido úrico com seus sintomas e histórico. Sozinho, ele não diz a causa nem o que significa para você.",
+    "cannotTellYou": "O médico olha o ácido úrico junto com o que você sente e seu histórico. Sozinho, ele não diz a causa nem o que significa para você.",
     "faqs": [
       {
         "q": "Que comidas pesam?",
@@ -237,7 +237,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "Sim, pode aumentar."
       },
       {
-        "q": "Remédios podem subir o valor?",
+        "q": "Remédios podem aumentar o valor?",
         "a": "Alguns, como os para urinar mais, podem. Conte ao médico o que usa."
       },
       {
@@ -273,7 +273,7 @@ export const PT_PAGES: LangParameterPage[] = [
       },
       {
         "q": "Exercício pesado interfere?",
-        "a": "Exercício forte no dia anterior pode subir o valor por um tempo."
+        "a": "Exercício forte no dia anterior pode aumentar o valor por um tempo."
       },
       {
         "q": "Pouca água altera?",
@@ -303,7 +303,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "Normal: 200–900 pg/mL; Deficiency: <200 pg/mL [WHO, 2015]",
     "citation": "[WHO, 2015]",
     "lowMeans": "Um nível baixo pode causar cansaço e dormência ou formigamento nas mãos e pés. Também pode deixar os glóbulos vermelhos maiores.",
-    "highMeans": "Um nível alto é raro só pela comida. Costuma vir de suplemento recente. Às vezes reflete problema no fígado ou no sangue.",
+    "highMeans": "É difícil o nível ficar alto só com a comida. Costuma vir de suplemento recente. Às vezes tem a ver com um problema no fígado ou no sangue.",
     "cannotTellYou": "A B12 sozinha pode enganar. Nem sempre mostra se o corpo está usando bem a vitamina. Às vezes faltam outros exames.",
     "foodsNote": "Carne, peixe, ovos, leite e derivados e cereais enriquecidos têm vitamina B12.",
     "foodHubSlug": "vitamin-b12-rich-foods",
@@ -386,7 +386,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma contagem baixa pode mostrar que elas estão sendo gastas, destruídas ou feitas em menor número. Infecções como a dengue podem causar isso. Manchas roxas e cortes que demoram a parar podem aparecer.",
     "highMeans": "Uma contagem alta pode vir depois de infecção, falta de ferro ou inflamação. Muitas vezes é passageira. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Dengue baixa as plaquetas?",
@@ -462,7 +462,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "whatItMeasures": "O exame mede a CRP no sangue. É um jeito barato e comum de ver inflamação.",
     "rangeFact": "<10 mg/L generally considered within the normal range for conventional CRP assays; values >10 mg/L suggest significant inflammation or infection [WHO, 2014]",
     "citation": "[WHO, 2014]",
-    "lowMeans": "Uma CRP baixa ou que não aparece sugere que não há grande inflamação no corpo naquele momento.",
+    "lowMeans": "Uma CRP baixa ou que não aparece pode mostrar que não há grande inflamação no corpo naquele momento.",
     "highMeans": "Uma CRP alta mostra que o corpo está reagindo. Pode vir de infecção, doença autoimune, lesão ou outras causas. Converse com seu médico.",
     "cannotTellYou": "A CRP sobe com inflamação em qualquer lugar. Sozinha, não diz onde nem por quê.",
     "faqs": [
@@ -476,7 +476,7 @@ export const PT_PAGES: LangParameterPage[] = [
       },
       {
         "q": "Excesso de gordura no corpo muda?",
-        "a": "Pode aumentar um pouco o valor de base."
+        "a": "Pode deixar o valor um pouco mais alto no dia a dia."
       },
       {
         "q": "Remédios podem diminuir a CRP?",
@@ -542,7 +542,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[KDIGO, 2024]",
     "lowMeans": "Um nível baixo pode ter ligação com pouca proteína na comida ou com o fígado fazendo menos ureia.",
     "highMeans": "Um nível alto pode mostrar que os rins eliminam menos, que há muita proteína na comida ou mais quebra de proteína no corpo. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Comer muita proteína sobe a ureia?",
@@ -581,7 +581,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[ATA, 2014]",
     "lowMeans": "TSH baixo muitas vezes mostra tireoide mais ativa. T3 ou T4 baixos podem mostrar menos hormônio, às vezes com cansaço ou frio.",
     "highMeans": "TSH alto muitas vezes mostra tireoide mais lenta. T3 ou T4 altos podem mostrar mais hormônio, às vezes com calor ou coração acelerado. Converse com seu médico.",
-    "cannotTellYou": "Um exame sozinho não diz a causa. O médico lê os três com seus sintomas e histórico.",
+    "cannotTellYou": "Um exame sozinho não diz a causa. O médico olha os três junto com o que você sente e seu histórico.",
     "faqs": [
       {
         "q": "A gravidez muda os valores?",
@@ -620,7 +620,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma contagem baixa pode mostrar que o corpo faz menos, perde ou destrói glóbulos vermelhos mais rápido. Muitas vezes vem com cansaço.",
     "highMeans": "Uma contagem alta pode ocorrer com pouca água no corpo, em lugares altos ou com produção a mais. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A altitude muda o RBC?",
@@ -659,7 +659,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma contagem baixa pode mostrar que o corpo faz menos células de defesa ou as está gastando. Isso pode deixar mais aberto a infecções.",
     "highMeans": "Uma contagem alta muitas vezes mostra o corpo lutando contra infecção ou inflamação. Estresse também pode subir. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Cigarro muda a contagem?",
@@ -698,7 +698,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo pode apontar anemia, perda de sangue ou líquido demais no corpo. Pode dar cansaço ou falta de ar.",
     "highMeans": "Um valor alto pode mostrar pouca água no corpo ou mais glóbulos vermelhos que o normal. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Pouca água muda o hematócrito?",
@@ -737,7 +737,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo quer dizer células menores. Pode ter ligação com pouco ferro ou com o traço de talassemia, uma condição herdada.",
     "highMeans": "Um valor alto quer dizer células maiores. Pode ter ligação com pouca vitamina B12 ou folato. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O ferro influencia o MCV?",
@@ -757,7 +757,7 @@ export const PT_PAGES: LangParameterPage[] = [
       },
       {
         "q": "Um número só basta?",
-        "a": "Não. O médico lê com o resto do hemograma."
+        "a": "Não. O médico avalia com o resto do hemograma."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -771,12 +771,12 @@ export const PT_PAGES: LangParameterPage[] = [
     "h1": "MCH: hemoglobina em cada célula",
     "metaDescription": "O MCH mostra quanta hemoglobina há em cada glóbulo vermelho.",
     "intro": "O MCH mostra quanta hemoglobina, em média, há em cada glóbulo vermelho.",
-    "whatItMeasures": "É um número do hemograma, lido junto com o tamanho das células.",
+    "whatItMeasures": "É um número do hemograma, visto junto com o tamanho das células.",
     "rangeFact": "27–33 pg [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo quer dizer menos hemoglobina em cada célula. Muitas vezes tem ligação com pouco ferro.",
     "highMeans": "Um valor alto costuma vir com células maiores. Pode ter ligação com pouca vitamina B12 ou folato. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O ferro influencia?",
@@ -815,7 +815,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo pode ter ligação com pouco ferro ou traço de talassemia. As células ficam menos cheias de hemoglobina.",
     "highMeans": "Um valor alto pode aparecer em algumas condições herdadas das células ou com muita falta de água. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O ferro influencia?",
@@ -853,8 +853,8 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "50–70% [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma parte menor pode apontar virose, alguns remédios ou menor produção na medula. Converse com seu médico.",
-    "highMeans": "Uma parte maior muitas vezes mostra o corpo lutando contra bactérias. Estresse físico ou corticoides também podem subir. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Uma parte maior muitas vezes mostra o corpo lutando contra bactérias. Estresse físico ou corticoides também podem aumentar essa parte. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício forte muda?",
@@ -893,7 +893,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma parte menor pode apontar infecção forte, remédios que baixam a defesa ou má alimentação. Converse com seu médico.",
     "highMeans": "Uma parte maior muitas vezes mostra luta contra um vírus. Também pode ser reação normal da defesa. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Virose aumenta linfócitos?",
@@ -912,7 +912,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "Sim."
       },
       {
-        "q": "Doença longa interfere?",
+        "q": "Doença que dura muito interfere?",
         "a": "Pode interferir."
       }
     ],
@@ -931,15 +931,15 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "2–8% [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Uma parte menor é menos comum. Pode ter ligação com menor produção na medula. Converse com seu médico.",
-    "highMeans": "Uma parte maior pode apontar infecção ou inflamação longa. Também aparece na recuperação de uma doença. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Uma parte maior pode apontar infecção ou inflamação que dura muito. Também aparece na recuperação de uma doença. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Depois de uma doença pode subir?",
         "a": "Sim, na recuperação."
       },
       {
-        "q": "Inflamação longa muda?",
+        "q": "Inflamação que dura muito muda?",
         "a": "Sim."
       },
       {
@@ -969,9 +969,9 @@ export const PT_PAGES: LangParameterPage[] = [
     "whatItMeasures": "O hemograma mostra qual parte dos glóbulos brancos são eosinófilos.",
     "rangeFact": "1–4% [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
-    "lowMeans": "Uma parte menor em geral não é motivo de preocupação.",
-    "highMeans": "Uma parte maior pode apontar alergias, asma ou infecção por parasitas. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Uma porcentagem menor em geral não é motivo de preocupação.",
+    "highMeans": "Uma porcentagem maior pode apontar alergias, asma ou infecção por parasitas. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Alergia aumenta eosinófilos?",
@@ -979,7 +979,7 @@ export const PT_PAGES: LangParameterPage[] = [
       },
       {
         "q": "Vermes influenciam?",
-        "a": "Parasitas, inclusive vindos do solo, podem subir a contagem."
+        "a": "Parasitas, inclusive os que vêm da terra, podem aumentar a contagem."
       },
       {
         "q": "Asma tem a ver?",
@@ -1010,7 +1010,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo em geral não preocupa, pois eles já são bem poucos.",
     "highMeans": "Uma parte maior pode aparecer com algumas reações alérgicas ou inflamações. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Alergia muda os basófilos?",
@@ -1049,7 +1049,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[AASLD, 2023]",
     "lowMeans": "Um nível baixo em geral não preocupa.",
     "highMeans": "Um nível alto pode mostrar lesão nas células do fígado, no coração ou nos músculos. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Treino forte aumenta?",
@@ -1243,8 +1243,8 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "6.0–8.3 g/dL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo pode mostrar que o fígado faz menos proteínas, ou que falta proteína na comida.",
-    "highMeans": "Um nível alto pode refletir mais globulinas ou pouco líquido no corpo. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um nível alto pode vir de mais globulinas ou pouco líquido no corpo. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A posição na coleta importa?",
@@ -1282,8 +1282,8 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "2.0–3.5 g/dL [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo às vezes mostra que o corpo faz menos proteínas de defesa.",
-    "highMeans": "Um nível alto pode refletir uma defesa mais ativa ou mais anticorpos. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um nível alto pode vir de uma defesa mais ativa ou mais anticorpos. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Inflamação muda a globulina?",
@@ -1302,7 +1302,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "Sim."
       },
       {
-        "q": "A defesa do corpo pesa?",
+        "q": "A defesa do corpo faz diferença?",
         "a": "Sim, a atividade do sistema de defesa conta muito."
       }
     ],
@@ -1321,8 +1321,8 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "≥60 mL/min/1.73m² (normal kidney function in adults) [KDIGO, 2024]",
     "citation": "[KDIGO, 2024]",
     "lowMeans": "Um eGFR mais baixo pode mostrar que os rins filtram menos. Converse com seu médico.",
-    "highMeans": "Um eGFR mais alto em geral reflete rins trabalhando bem. Neste exame, mais alto costuma ser melhor.",
-    "cannotTellYou": "É uma estimativa. Sozinho, não confirma a saúde dos rins sem repetir o exame e olhar o quadro completo.",
+    "highMeans": "Um eGFR mais alto em geral mostra rins trabalhando bem. Neste exame, mais alto costuma ser melhor.",
+    "cannotTellYou": "É uma estimativa. Sozinho, não confirma a saúde dos rins sem repetir o exame e olhar o conjunto todo.",
     "faqs": [
       {
         "q": "Exercício forte muda o eGFR?",
@@ -1361,7 +1361,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo pode vir de água demais retida, alguns desequilíbrios de hormônios ou beber muito líquido. Pode causar enjoo, dor de cabeça ou confusão. Converse com seu médico.",
     "highMeans": "Um nível alto em geral mostra que você perdeu mais água que sal, muitas vezes por desidratação. Pode dar sede e confusão. Converse com seu médico.",
-    "cannotTellYou": "Um valor só não diz a causa. É lido com a hidratação e os remédios em uso.",
+    "cannotTellYou": "Um valor só não diz a causa. É visto junto com a hidratação e os remédios em uso.",
     "faqs": [
       {
         "q": "Vômito ou diarreia mudam o sódio?",
@@ -1420,7 +1420,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "Sim."
       },
       {
-        "q": "A comida pesa?",
+        "q": "A comida faz diferença?",
         "a": "Frutas, verduras e feijões contam."
       }
     ],
@@ -1440,7 +1440,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo pode vir depois de vômitos prolongados, de alguns problemas nos rins ou de sangue com pouco ácido.",
     "highMeans": "Um nível alto costuma ter ligação com desidratação, problemas nos rins ou mais ácido no sangue. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O sal que como muda?",
@@ -1459,7 +1459,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "Sim, eles controlam."
       },
       {
-        "q": "É lido sozinho?",
+        "q": "É visto sozinho?",
         "a": "Não, o médico olha com os outros exames."
       }
     ],
@@ -1479,7 +1479,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo pode causar fraqueza nos músculos e dor nos ossos. Se cair muito, pode afetar a respiração e o pensamento. Converse com seu médico.",
     "highMeans": "Um nível alto muitas vezes mostra que os rins eliminam menos. Com o tempo, pode mexer no cálcio e nos ossos. Converse com seu médico.",
-    "cannotTellYou": "É lido junto com o cálcio e os exames dos rins. Sozinho, não diz a causa.",
+    "cannotTellYou": "É visto junto com o cálcio e os exames dos rins. Sozinho, não diz a causa.",
     "foodsNote": "Leite, lentilhas, castanhas, grãos integrais, carne, peixe e feijões têm fósforo.",
     "faqs": [
       {
@@ -1519,7 +1519,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo mostra o sangue pendendo para mais ácido. Pode vir com problemas nos rins, diabetes mal controlado ou diarreia forte. Converse com seu médico.",
     "highMeans": "Um nível alto mostra o sangue pendendo para menos ácido. Pode vir depois de muitos vômitos, remédios para urinar ou muito antiácido. Converse com seu médico.",
-    "cannotTellYou": "Sozinho, não diz a causa. É lido com os outros eletrólitos.",
+    "cannotTellYou": "Sozinho, não diz a causa. É visto junto com os outros eletrólitos.",
     "faqs": [
       {
         "q": "Os pulmões influenciam?",
@@ -1556,7 +1556,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "whatItMeasures": "O exame mostra o LDL no sangue. A faixa do laudo é geral. O médico define sua meta pelo risco do coração.",
     "rangeFact": "Optimal: <100 mg/dL; Near optimal: 100–129 mg/dL; Borderline High: 130–159 mg/dL; High: 160–189 mg/dL; Very High: ≥190 mg/dL [NCEP ATP III, 2002]",
     "citation": "[NCEP ATP III, 2002]",
-    "lowMeans": "Um LDL baixo em geral é tranquilizador e anda junto com menor risco do coração.",
+    "lowMeans": "Um LDL baixo em geral é um bom sinal e anda junto com menor risco do coração.",
     "highMeans": "Um LDL alto mostra mais colesterol indo para as paredes das artérias. Pode aumentar o risco do coração. Converse com seu médico.",
     "cannotTellYou": "O LDL é só uma parte do risco. O médico também olha pressão, histórico da família e outros fatores.",
     "faqs": [
@@ -1597,7 +1597,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[NCEP ATP III, 2002]",
     "lowMeans": "Um HDL baixo quer dizer menos desse colesterol fazendo a limpeza. Pode andar junto com mais risco para o coração. Converse com seu médico.",
     "highMeans": "Um HDL mais alto em geral é visto como bom para o coração.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício muda o HDL?",
@@ -1616,7 +1616,7 @@ export const PT_PAGES: LangParameterPage[] = [
         "a": "O consumo de álcool influencia."
       },
       {
-        "q": "A família pesa?",
+        "q": "A família faz diferença?",
         "a": "Sim, o histórico familiar conta."
       }
     ],
@@ -1635,12 +1635,12 @@ export const PT_PAGES: LangParameterPage[] = [
     "rangeFact": "Normal: <150 mg/dL; Borderline High: 150–199 mg/dL; High: 200–499 mg/dL; Very High: ≥500 mg/dL [NCEP ATP III, 2002]",
     "citation": "[NCEP ATP III, 2002]",
     "lowMeans": "Um nível baixo em geral mostra que o corpo lida bem com as gorduras. Valores muito baixos às vezes aparecem com má alimentação.",
-    "highMeans": "Um nível alto pode refletir calorias a mais, resistência à insulina ou mudanças no metabolismo. Tem ligação com risco do coração. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um nível alto pode vir de calorias a mais, resistência à insulina ou mudanças no metabolismo. Tem ligação com risco do coração. Converse com seu médico.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Doce e farinha branca influenciam?",
-        "a": "Sim, podem subir."
+        "a": "Sim, podem aumentar o valor."
       },
       {
         "q": "Álcool aumenta?",
@@ -1675,7 +1675,7 @@ export const PT_PAGES: LangParameterPage[] = [
     "citation": "[NCEP ATP III, 2002]",
     "lowMeans": "Um VLDL mais baixo em geral mostra menos triglicerídeos no sangue. Costuma ser um bom sinal.",
     "highMeans": "Um VLDL mais alto em geral mostra mais partículas carregando gordura. Pode andar junto com mudanças no metabolismo e risco do coração. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Açúcar na dieta muda o VLDL?",
@@ -1712,9 +1712,9 @@ export const PT_PAGES: LangParameterPage[] = [
     "whatItMeasures": "É um cálculo simples: colesterol total menos o HDL. Inclui o LDL e o VLDL.",
     "rangeFact": "Desirable: <130 mg/dL; High Risk: ≥160 mg/dL [NCEP ATP III, 2002]",
     "citation": "[NCEP ATP III, 2002]",
-    "lowMeans": "Um valor mais baixo mostra menos partículas prejudiciais no sangue. Em geral, é um quadro melhor para o coração.",
+    "lowMeans": "Um valor mais baixo mostra menos partículas ruins no sangue. Em geral, é melhor para o coração.",
     "highMeans": "Um valor mais alto mostra mais colesterol que pode se acumular nas artérias. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Como se calcula?",

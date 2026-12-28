@@ -14,7 +14,7 @@ export const PART_07: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo pode causar espasmos e formigamento. Se cair muito, pode afetar o ritmo do coração. Converse com seu médico.",
     "highMeans": "Um nível alto pode vir de paratireoides muito ativas, certos estados da vitamina D ou problemas nos ossos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a diferença para o cálcio total?",
@@ -53,7 +53,7 @@ export const PART_07: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 1997]",
     "lowMeans": "Um nível baixo pode causar cãibras, cansaço e batimento irregular. Também pode puxar para baixo o cálcio e o potássio.",
     "highMeans": "Um nível alto é raro. Pode vir de suplemento demais ou de rins mais fracos, com pressão baixa e fraqueza.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Cereais integrais, lentilhas, castanhas, sementes e folhas verdes têm magnésio.",
     "foodHubSlug": "magnesium-rich-foods",
     "faqs": [
@@ -94,7 +94,7 @@ export const PART_07: LangParameterPage[] = [
     "citation": "[WHO, 2007]",
     "lowMeans": "Um nível baixo pode deixar feridas lentas, reduzir paladar e olfato, afinar o cabelo e enfraquecer a defesa.",
     "highMeans": "Um nível muito alto, em geral por suplemento, pode reduzir a absorção de cobre e enfraquecer a defesa.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Cereais integrais, lentilhas, gergelim, castanhas, carne, frutos do mar, feijões e sementes têm zinco.",
     "faqs": [
       {
@@ -134,7 +134,7 @@ export const PART_07: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 2001]",
     "lowMeans": "Um nível baixo pode causar anemia que não melhora com ferro, além de problemas nos nervos e nos ossos.",
     "highMeans": "Um nível alto pode apontar para um problema no fígado ou uma condição herdada que acumula cobre. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Castanhas, sementes, cereais integrais, lentilhas e frutos do mar têm cobre.",
     "faqs": [
       {
@@ -174,7 +174,7 @@ export const PART_07: LangParameterPage[] = [
     "citation": "[Institute of Medicine, 2000]",
     "lowMeans": "Um nível baixo pode causar dor muscular, mudanças na tireoide e menos proteção para as células.",
     "highMeans": "Um nível alto, por suplemento ou solo rico em selênio, pode deixar cabelo e unhas quebradiços, hálito de alho e efeitos nos nervos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "foodsNote": "Cereais integrais, ovos, castanhas, castanha-do-pará e frutos do mar têm selênio.",
     "faqs": [
       {
@@ -214,7 +214,7 @@ export const PART_07: LangParameterPage[] = [
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um valor baixo é raro. Pode vir de albumina baixa, algumas condições das proteínas ou problema de medição no laboratório.",
     "highMeans": "Um valor alto quer dizer que ácidos extras se acumularam. Pode apontar para diabetes mal controlado, jejum extremo, falência dos rins ou certos envenenamentos.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "É um exame separado?",
@@ -247,13 +247,13 @@ export const PART_07: LangParameterPage[] = [
     "testName": "Serum Osmolality",
     "h1": "Osmolalidade: o sangue está concentrado?",
     "metaDescription": "A osmolalidade mostra o equilíbrio de água no corpo. Entenda.",
-    "intro": "Este exame mede o quanto o sangue está concentrado, o que reflete o equilíbrio de água.",
+    "intro": "Este exame mede o quanto o sangue está concentrado, o que tem a ver com o equilíbrio de água.",
     "whatItMeasures": "Ele conta as partículas dissolvidas num volume fixo de sangue, principalmente sódio, glicose e ureia.",
     "rangeFact": "Normal: 275–295 mOsm/kg [CLSI, 2010]",
     "citation": "[CLSI, 2010]",
     "lowMeans": "Um nível baixo quer dizer sangue diluído. Muitas vezes vem de beber água demais ou de hormônios que baixam o sódio.",
     "highMeans": "Um nível alto quer dizer sangue concentrado, muitas vezes por desidratação, açúcar alto ou ureia alta. Pode dar sede e confusão.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Quanto eu bebo influencia?",
@@ -285,14 +285,14 @@ export const PART_07: LangParameterPage[] = [
     "enSlug": "homocysteine",
     "testName": "Homocysteine",
     "h1": "Homocisteína: vitaminas e vasos",
-    "metaDescription": "A homocisteína reflete vitaminas como B12 e folato. Veja como ler.",
+    "metaDescription": "A homocisteína tem a ver com vitaminas como B12 e folato. Veja como ler.",
     "intro": "A homocisteína é uma substância que o corpo produz e limpa com ajuda de algumas vitaminas.",
-    "whatItMeasures": "É um aminoácido que sobra quando as células quebram a metionina. Folato, B6 e B12 o transformam, então o valor reflete essas vitaminas.",
+    "whatItMeasures": "É um aminoácido que sobra quando as células quebram a metionina. Folato, B6 e B12 o transformam, então o valor tem a ver com essas vitaminas.",
     "rangeFact": "Normal: 5–15 µmol/L; Mild hyperhomocysteinemia: 15–30 µmol/L; Moderate: 30–100 µmol/L; Severe: >100 µmol/L [European Heart Journal, 2005]",
     "citation": "[European Heart Journal, 2005]",
     "lowMeans": "Um valor mais baixo costuma ser visto como bom sinal. Não é motivo de preocupação.",
     "highMeans": "Um valor mais alto foi ligado em estudos a artérias mais duras e esforço nas paredes dos vasos. Converse com seu médico.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Qual a causa mais comum de valor alto?",
@@ -304,7 +304,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "Genes contam?",
-        "a": "Algumas formas herdadas do gene MTHFR podem subir o valor."
+        "a": "Algumas formas herdadas do gene MTHFR podem aumentar o valor."
       },
       {
         "q": "Cigarro e carne vermelha importam?",
@@ -312,7 +312,7 @@ export const PART_07: LangParameterPage[] = [
       },
       {
         "q": "Dieta vegetariana tem relação?",
-        "a": "A dieta vegetariana indiana pode ter pouca B12, o que pode subir a homocisteína."
+        "a": "A dieta vegetariana indiana pode ter pouca B12, o que pode aumentar a homocisteína."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -329,9 +329,9 @@ export const PART_07: LangParameterPage[] = [
     "whatItMeasures": "Ela fica nas fibras que contraem o coração. Quando essas células se lesam, ela cai no sangue e o exame mede isso.",
     "rangeFact": "",
     "citation": "[ESC, 2023]",
-    "lowMeans": "Um valor dentro da faixa normal costuma tranquilizar. Sugere que não há lesão importante do coração no momento do exame.",
-    "highMeans": "Um valor acima do limite do laboratório, junto com sintomas, pode significar células do coração estressadas ou lesadas. É lido no quadro completo.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "lowMeans": "Um valor dentro da faixa normal costuma ser um bom sinal. Pode mostrar que não há lesão importante do coração no momento do exame.",
+    "highMeans": "Um valor acima do limite do laboratório, junto com sintomas, pode significar células do coração estressadas ou lesadas. É visto junto com todo o resto.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A hora da coleta importa?",
@@ -369,8 +369,8 @@ export const PART_07: LangParameterPage[] = [
     "rangeFact": "Males: 39–308 U/L; Females: 26–192 U/L (ranges vary by laboratory and method) [IFCC, 2010]",
     "citation": "[IFCC, 2010]",
     "lowMeans": "Um valor baixo em geral não é importante. Valores muito baixos às vezes vêm com pouca massa muscular.",
-    "highMeans": "Um valor alto pode refletir lesão no músculo, no coração ou, raramente, no cérebro. Seus sintomas ajudam a achar a origem.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor alto pode vir de lesão no músculo, no coração ou, raramente, no cérebro. Seus sintomas ajudam a achar a origem.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Exercício pesado sobe a CPK?",

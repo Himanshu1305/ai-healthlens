@@ -12,7 +12,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Circula sin proteína transportadora. Por eso puede entrar en las células y activar sus receptores.",
     "rangeFact": "Men: 5–21 pg/mL; Women: 0.1–6.4 pg/mL (age-dependent; calculated or equilibrium dialysis methods vary) [Endocrine Society, 2018]",
     "citation": "[Endocrine Society, 2018]",
-    "lowMeans": "Un resultado bajo, incluso con total normal, puede ir con señales de pocas hormonas masculinas en algunas personas. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo, incluso con total normal, puede relacionarse con señales de pocas hormonas masculinas en algunas personas. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con más producción de andrógenos o con menos proteína para unirlos. Tu doctor te ayuda a leerlo.",
     "cannotTellYou": "Sola no explica cómo te sientes. Se mira junto a la total, SHBG y tus síntomas.",
     "faqs": [
@@ -51,7 +51,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Es el estrógeno natural más fuerte. En las mujeres sale sobre todo de los ovarios; algo también de testículos y suprarrenales.",
     "rangeFact": "",
     "citation": "[Endocrine Society, 2015]",
-    "lowMeans": "Un resultado bajo puede ir con la menopausia, ovarios que dejan de trabajar pronto o señales del cerebro apagadas. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo puede relacionarse con la menopausia, ovarios que dejan de trabajar pronto o un cerebro que manda poca señal. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con quistes en los ovarios, ciertos crecimientos o estrógeno tomado desde fuera. Tu doctor lo interpreta en tu caso.",
     "cannotTellYou": "Un número suelto dice poco si no se sabe en qué día del ciclo estás.",
     "faqs": [
@@ -73,7 +73,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "¿Y el peso?",
-        "a": "El peso corporal es uno de los factores."
+        "a": "Sí, el peso del cuerpo puede cambiar el resultado."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -84,7 +84,7 @@ export const PART_09: LangParameterPage[] = [
     "slug": "progesterone",
     "enSlug": "progesterone",
     "testName": "Progesterone",
-    "h1": "Progesterone: la hormona que prepara el útero",
+    "h1": "Progesterona: la hormona que prepara el útero",
     "metaDescription": "La progesterona confirma la ovulación y apoya el inicio del embarazo. Míralo aquí.",
     "intro": "La progesterona prepara el útero para un embarazo y ayuda a sostenerlo al principio.",
     "whatItMeasures": "Es una hormona esteroide. Después de soltar un óvulo la hace el ovario, y en el embarazo se encarga la placenta.",
@@ -112,7 +112,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "¿Las suprarrenales importan?",
-        "a": "Su función es uno de los factores."
+        "a": "Sí, cómo trabajan las suprarrenales puede cambiar el resultado."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -129,7 +129,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Viene de la hipófisis, una glándula pequeña en la base del cerebro. Conecta el cerebro con ovarios o testículos.",
     "rangeFact": "",
     "citation": "[Endocrine Society, 2017]",
-    "lowMeans": "Un resultado bajo puede ir con una señal de la hipófisis o del cerebro apagada. Afecta a los mensajes reproductivos. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo puede relacionarse con poca señal de la hipófisis o del cerebro. Afecta a los mensajes reproductivos. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con ovarios o testículos poco activos, síndrome de ovario poliquístico o menopausia. Tu doctor lo interpreta.",
     "cannotTellYou": "Como sale a ráfagas, una sola muestra puede no mostrar tu promedio.",
     "faqs": [
@@ -147,7 +147,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "¿El estrés cuenta?",
-        "a": "El estrés y la nutrición son factores."
+        "a": "Sí. El estrés y la forma en que te alimentas pueden cambiarla."
       },
       {
         "q": "¿Las hormonas que tomo?",
@@ -168,7 +168,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Sale de la hipófisis, en la base del cerebro. Sirve para valorar la reserva de óvulos, la hipófisis y el paso hacia la menopausia.",
     "rangeFact": "Women (early follicular, day 2–3): 3.5–12.5 mIU/mL; Women (mid-cycle): 4.7–22.5 mIU/mL; Postmenopausal women: 25–135 mIU/mL; Men: 1.5–12.4 mIU/mL [American Society for Reproductive Medicine, 2020]",
     "citation": "[American Society for Reproductive Medicine, 2020]",
-    "lowMeans": "Un resultado bajo puede ir con problemas de la hipófisis o del cerebro que bajan estas señales. Tu doctor puede ayudarte a entenderlo.",
+    "lowMeans": "Un resultado bajo puede relacionarse con problemas de la hipófisis o del cerebro que bajan estas señales. Tu doctor puede ayudarte a entenderlo.",
     "highMeans": "Alto, sobre todo el día tres del ciclo, puede apuntar a menos óvulos en reserva, o a ovarios o testículos poco activos. Coméntalo con tu doctor.",
     "cannotTellYou": "No dice por sí sola si puedes tener hijos. Se junta con otros tests y tu historia.",
     "faqs": [
@@ -182,7 +182,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "¿La edad importa?",
-        "a": "Sí, es uno de los factores."
+        "a": "Sí, la edad puede cambiar el resultado."
       },
       {
         "q": "¿Comer mal influye?",
@@ -201,19 +201,19 @@ export const PART_09: LangParameterPage[] = [
     "slug": "prolactin",
     "enSlug": "prolactin",
     "testName": "Prolactin",
-    "h1": "Prolactin: la hormona de la leche materna",
+    "h1": "Prolactina (Prolactin): la hormona de la leche materna",
     "metaDescription": "La prolactina ayuda a hacer leche. Aprende qué puede subirla y cómo leerla.",
     "intro": "La prolactina ayuda sobre todo al cuerpo a producir leche materna.",
-    "whatItMeasures": "Sale de la hipófisis. Impulsa la leche después del parto y también tiene tareas de defensas y metabolismo.",
+    "whatItMeasures": "Sale de la hipófisis, una glándula pequeña en la base del cerebro. Impulsa la leche después del parto y también ayuda en las defensas y en el metabolismo.",
     "rangeFact": "Non-pregnant women: 2–29 ng/mL; Men: 2–18 ng/mL; Pregnancy: up to 300 ng/mL (increases through gestation) [Endocrine Society, 2011]",
     "citation": "[Endocrine Society, 2011]",
     "lowMeans": "Un resultado bajo normalmente no preocupa. A veces sigue a ciertos problemas de la hipófisis; puedes comentarlo con tu doctor.",
-    "highMeans": "Un resultado alto puede relacionarse con un crecimiento benigno en la hipófisis, algunas pastillas o una tiroides poco activa. El estrés o haber dado el pecho también la suben.",
+    "highMeans": "Un resultado alto puede relacionarse con un bulto en la hipófisis que no es cáncer, algunas pastillas o una tiroides poco activa. El estrés o haber dado el pecho también la suben.",
     "cannotTellYou": "Una cifra alta aislada no dice la causa. Tu doctor mira pastillas, tiroides y síntomas.",
     "faqs": [
       {
         "q": "¿Para qué se pide?",
-        "a": "Por leche que sale sin esperarlo, cambios del ciclo o dificultad para quedar embarazada."
+        "a": "Si te sale leche del pecho sin esperarlo, cambia tu regla o cuesta quedar embarazada."
       },
       {
         "q": "¿A qué hora está más alta?",
@@ -246,7 +246,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Lo fabrican las glándulas suprarrenales, encima de los riñones. Participa en energía, defensas, presión y estrés.",
     "rangeFact": "Morning (8 AM): 6–23 µg/dL; Afternoon (4 PM): 2–12 µg/dL; Evening: 1–8 µg/dL (strong diurnal variation) [Endocrine Society, 2008]",
     "citation": "[Endocrine Society, 2008]",
-    "lowMeans": "Un resultado bajo puede ir con suprarrenales que hacen poco cortisol, o con señales del cerebro apagadas. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo puede relacionarse con suprarrenales que hacen poco cortisol, o con un cerebro que manda poca señal. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con suprarrenales muy activas, estrés físico o emocional, o esteroides tomados. Tu doctor lo interpreta.",
     "cannotTellYou": "Una sola muestra no dice si tu cortisol está mal. La hora y lo que te pasaba ese día pesan mucho.",
     "faqs": [
@@ -285,7 +285,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Es una forma guardada de DHEA. Las suprarrenales, encima de los riñones, fabrican casi toda.",
     "rangeFact": "",
     "citation": "[Endocrine Society, 2019]",
-    "lowMeans": "Un resultado bajo es común al envejecer. También puede ir con suprarrenales o hipófisis que producen poco. Coméntalo con tu doctor.",
+    "lowMeans": "Un resultado bajo es común al envejecer. También puede relacionarse con suprarrenales o hipófisis que producen poco. Coméntalo con tu doctor.",
     "highMeans": "Un resultado alto puede relacionarse con suprarrenales muy activas, ciertos crecimientos o una condición heredada. Tu doctor lo interpreta.",
     "cannotTellYou": "No dice sola de dónde viene un cambio en el pelo o la piel. Se mira con otras hormonas.",
     "faqs": [
@@ -299,7 +299,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "¿El sexo cambia el rango?",
-        "a": "El sexo es uno de los factores."
+        "a": "Sí, hombres y mujeres pueden tener valores distintos."
       },
       {
         "q": "¿Los esteroides influyen?",
@@ -330,7 +330,7 @@ export const PART_09: LangParameterPage[] = [
     "faqs": [
       {
         "q": "¿Sirve si busco ayuda para tener hijos?",
-        "a": "Ayuda a orientar las decisiones."
+        "a": "Sí. Ayuda a orientar las decisiones cuando buscas ayuda para tener hijos."
       },
       {
         "q": "¿La edad la baja?",
@@ -364,7 +364,7 @@ export const PART_09: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[ACOG, 2018]",
     "lowMeans": "Más baja de lo esperado para las semanas puede apuntar a un embarazo fuera del útero o un problema temprano. Coméntalo con tu doctor.",
-    "highMeans": "Muy alta puede ir con gemelos, un embarazo molar o ciertos crecimientos raros. Tu doctor la interpreta en tu caso.",
+    "highMeans": "Muy alta puede relacionarse con gemelos, un embarazo molar o ciertos crecimientos raros. Tu doctor la interpreta en tu caso.",
     "cannotTellYou": "Un valor alto no quiere decir cáncer y uno normal no lo descarta. En una mujer en edad fértil, primero se comprueba si hay embarazo.",
     "faqs": [
       {
@@ -377,7 +377,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "¿Y en un hombre?",
-        "a": "En un hombre, una beta-hCG alta siempre pide estudiarla."
+        "a": "En un hombre, una beta-hCG alta siempre se debe estudiar."
       },
       {
         "q": "¿Importa la fecha de mi última regla?",

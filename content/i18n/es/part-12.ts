@@ -13,7 +13,7 @@ export const PART_12: LangParameterPage[] = [
     "rangeFact": "Hyaline casts: 0–2 per HPF (may be normal); all other casts: none expected [CLSI, 2009]",
     "citation": "[CLSI, 2009]",
     "lowMeans": "Unos pocos cilindros simples (hialinos) se consideran normales. No tener cilindros con células es lo esperado.",
-    "highMeans": "Los cilindros con células dentro pueden reflejar algo en los tubos o filtros del riñón. Suele pedir una mirada más a fondo. Coméntalo con tu doctor.",
+    "highMeans": "Los cilindros con células dentro pueden reflejar algo en los tubos o filtros del riñón. Por eso suelen revisarlo más a fondo. Coméntalo con tu doctor.",
     "cannotTellYou": "No dicen solos qué le pasa al riñón. Se leen con tests de sangre y del resto de la orina.",
     "faqs": [
       {
@@ -34,7 +34,7 @@ export const PART_12: LangParameterPage[] = [
       },
       {
         "q": "¿Beber agua cuenta?",
-        "a": "La hidratación es uno de los factores."
+        "a": "Sí, cuánta agua bebes puede cambiar lo que se ve."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -64,15 +64,15 @@ export const PART_12: LangParameterPage[] = [
         "a": "Sí, la orina concentrada favorece los cristales."
       },
       {
-        "q": "¿La temperatura de la muestra?",
+        "q": "¿La temperatura de la muestra importa?",
         "a": "Puede cambiar lo que se forma."
       },
       {
         "q": "¿La acidez importa?",
-        "a": "Sí, la acidez de la orina es un factor."
+        "a": "Sí, qué tan ácida está la orina puede cambiar los cristales."
       },
       {
-        "q": "¿Algo que tomo?",
+        "q": "¿Lo que tomo puede influir?",
         "a": "Algunas pastillas pueden influir. Dile a tu doctor."
       }
     ],
@@ -130,7 +130,7 @@ export const PART_12: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[AUA, 2023]",
     "lowMeans": "Una fracción libre baja reduce el índice, y tu doctor puede querer mirar más. Por sí sola no decide nada.",
-    "highMeans": "Una fracción libre alta, con un índice más alto, suele ser la dirección más tranquilizadora. Se lee con el total y tu historia.",
+    "highMeans": "Una fracción libre alta, con un índice más alto, suele ser una señal más tranquilizadora. Se lee con el total y tu historia.",
     "cannotTellYou": "Solo dice muy poco y nunca es un test de cáncer. No confirma ni descarta nada.",
     "faqs": [
       {
@@ -182,7 +182,7 @@ export const PART_12: LangParameterPage[] = [
       },
       {
         "q": "¿La próstata agrandada cambia el índice?",
-        "a": "Suele subirlo, que es la dirección tranquilizadora."
+        "a": "Suele subirlo, y un índice más alto tranquiliza más."
       },
       {
         "q": "¿Una infección influye?",
@@ -337,7 +337,7 @@ export const PART_12: LangParameterPage[] = [
         "a": "Sí, sube con normalidad y en el control del embarazo se usa de otra manera."
       },
       {
-        "q": "¿Una hepatitis?",
+        "q": "¿Una hepatitis puede subirla?",
         "a": "Un brote o un hígado que se recupera pueden subirla."
       },
       {
@@ -380,7 +380,7 @@ export const PART_12: LangParameterPage[] = [
         "a": "Ser mayor, sobre todo tras la menopausia, lo sube un poco."
       },
       {
-        "q": "¿Los pulmones?",
+        "q": "¿Los problemas del pulmón influyen?",
         "a": "Algunos problemas benignos del pulmón pueden subirlo."
       },
       {

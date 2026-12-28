@@ -14,7 +14,7 @@ export const PART_09: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2018]",
     "lowMeans": "Um valor baixo, mesmo com o total normal, pode andar junto com sintomas de pouco hormônio masculino. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com mais produção de hormônio masculino. Também acontece quando há menos proteína para prender o hormônio.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O que é a SHBG nessa história?",
@@ -33,7 +33,7 @@ export const PART_09: LangParameterPage[] = [
         "a": "Sim. Pode ser calculado ou feito por diálise, e isso muda o número."
       },
       {
-        "q": "O horário da coleta pesa?",
+        "q": "O horário da coleta faz diferença?",
         "a": "Sim, a hora do dia influencia."
       }
     ],
@@ -53,7 +53,7 @@ export const PART_09: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2015]",
     "lowMeans": "Um valor baixo pode andar junto com menopausa, ovários que param cedo ou sinais fracos do cérebro. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com cistos no ovário, certos tumores ou estrogênio tomado de fora. Seu médico ajuda a entender.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O dia do ciclo importa?",
@@ -90,9 +90,9 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Depois que o óvulo é liberado, o ovário a produz. Na gravidez, a placenta assume. O exame confirma a ovulação e avalia a segunda metade do ciclo.",
     "rangeFact": "",
     "citation": "[American Society for Reproductive Medicine, 2021]",
-    "lowMeans": "Um valor baixo na segunda metade do ciclo pode sugerir ovulação mais fraca. Também pode dificultar manter o começo da gravidez. Converse com seu médico.",
+    "lowMeans": "Um valor baixo na segunda metade do ciclo pode mostrar ovulação mais fraca. Também pode dificultar manter o começo da gravidez. Converse com seu médico.",
     "highMeans": "Um valor alto fora da fase esperada pode ter ligação com certas condições das suprarrenais ou cistos no ovário.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Em que dia do ciclo se colhe importa?",
@@ -131,7 +131,7 @@ export const PART_09: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2017]",
     "lowMeans": "Um valor baixo pode andar junto com um sinal fraco da hipófise ou do cérebro. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com ovários ou testículos funcionando pouco, síndrome dos ovários policísticos ou menopausa.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O LH muda durante o ciclo?",
@@ -169,8 +169,8 @@ export const PART_09: LangParameterPage[] = [
     "rangeFact": "Women (early follicular, day 2–3): 3.5–12.5 mIU/mL; Women (mid-cycle): 4.7–22.5 mIU/mL; Postmenopausal women: 25–135 mIU/mL; Men: 1.5–12.4 mIU/mL [American Society for Reproductive Medicine, 2020]",
     "citation": "[American Society for Reproductive Medicine, 2020]",
     "lowMeans": "Um valor baixo pode andar junto com condições da hipófise ou do cérebro que reduzem esse sinal.",
-    "highMeans": "Um valor alto, principalmente no dia 3 do ciclo, pode sugerir menos óvulos. Também pode apontar ovários ou testículos funcionando pouco.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor alto, principalmente no dia 3 do ciclo, pode mostrar menos óvulos. Também pode apontar ovários ou testículos funcionando pouco.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Devo anotar o dia do ciclo?",
@@ -208,8 +208,8 @@ export const PART_09: LangParameterPage[] = [
     "rangeFact": "Non-pregnant women: 2–29 ng/mL; Men: 2–18 ng/mL; Pregnancy: up to 300 ng/mL (increases through gestation) [Endocrine Society, 2011]",
     "citation": "[Endocrine Society, 2011]",
     "lowMeans": "Um valor baixo em geral não preocupa. Às vezes vem depois de certas condições da hipófise.",
-    "highMeans": "Um valor alto pode ter ligação com um crescimento benigno na hipófise, alguns remédios ou tireoide lenta. Estresse e amamentação recente também sobem.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "highMeans": "Um valor alto pode ter ligação com um crescimento na hipófise que não é câncer, alguns remédios ou tireoide lenta. Estresse e amamentação recente também sobem.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A hora do dia importa?",
@@ -217,7 +217,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "Estímulo no mamilo ou sexo recente contam?",
-        "a": "Sim, podem subir o valor."
+        "a": "Sim, podem aumentar o valor."
       },
       {
         "q": "Estresse na coleta interfere?",
@@ -248,7 +248,7 @@ export const PART_09: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2008]",
     "lowMeans": "Um valor baixo pode andar junto com suprarrenais que produzem pouco, ou com sinal fraco do cérebro. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com suprarrenais muito ativas, estresse físico ou emocional, ou corticoides tomados de fora.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "Por que o horário importa?",
@@ -287,7 +287,7 @@ export const PART_09: LangParameterPage[] = [
     "citation": "[Endocrine Society, 2019]",
     "lowMeans": "Um valor baixo é comum com a idade. Também pode andar junto com suprarrenais ou hipófise produzindo pouco.",
     "highMeans": "Um valor alto pode ter ligação com suprarrenais muito ativas, certos tumores nelas ou uma condição herdada.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "A idade muda muito?",
@@ -307,7 +307,7 @@ export const PART_09: LangParameterPage[] = [
       },
       {
         "q": "O exame vale sozinho?",
-        "a": "Não. É lido junto com outros exames e sintomas."
+        "a": "Não. É visto junto com outros exames e sintomas."
       }
     ],
     "lastReviewed": "2026-12-29",
@@ -324,9 +324,9 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "O AMH é uma proteína feita por pequenos folículos nos ovários. É uma pista indireta da reserva de óvulos e ajuda em decisões de fertilidade.",
     "rangeFact": "",
     "citation": "[American Society for Reproductive Medicine, 2020]",
-    "lowMeans": "Um valor baixo pode sugerir menos óvulos. Sozinho, não diz com certeza se você vai engravidar. Converse com seu médico.",
+    "lowMeans": "Um valor baixo pode mostrar menos óvulos. Sozinho, não diz com certeza se você vai engravidar. Converse com seu médico.",
     "highMeans": "Um valor alto pode ter ligação com ovários policísticos ou com mais folículos que o habitual.",
-    "cannotTellYou": "Um resultado sozinho não basta. O médico lê junto com seus sintomas, seu histórico e outros exames.",
+    "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
         "q": "O AMH cai com a idade?",
@@ -365,7 +365,7 @@ export const PART_09: LangParameterPage[] = [
     "citation": "[ACOG, 2018]",
     "lowMeans": "Um valor menor que o esperado para o tempo de gravidez pode apontar gravidez fora do útero ou problema no começo. Converse com seu médico.",
     "highMeans": "Um valor muito alto pode andar junto com gêmeos, gravidez molar ou certos tumores raros. Seu médico ajuda a entender.",
-    "cannotTellYou": "O beta-hCG não é exclusivo de tumor: um valor alto não quer dizer câncer, e um normal não o descarta. Em mulher em idade fértil, primeiro se verifica gravidez. Em homens, um valor alto sempre pede investigação.",
+    "cannotTellYou": "O beta-hCG não é exclusivo de tumor: um valor alto não quer dizer câncer, e um normal não garante que não há. Em mulher em idade fértil, primeiro se verifica gravidez. Em homens, um valor alto sempre pede investigação.",
     "faqs": [
       {
         "q": "O valor muda rápido no começo?",
