@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low means the carrier is nearly full, which can happen with excess iron.",
+  "highMeans": "High means plenty of spare room, which can appear when stores are low.",
+  "cannotTellYou": "It does not give the whole iron picture alone.",
+  "faqAnswers": [
+    "TIBC is total capacity; UIBC is the empty part.",
+    "Dietary protein matters.",
+    "In the liver.",
+    "It can change with inflammation.",
+    "Show the full report to your doctor."
+  ]
+}

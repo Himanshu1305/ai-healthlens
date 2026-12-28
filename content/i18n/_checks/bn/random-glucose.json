@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Sugar was below the usual range then. Some feel shaky or lightheaded. A doctor can explain.",
+  "highMeans": "Sugar was raised then. Timing matters, so the doctor may repeat the test.",
+  "cannotTellYou": "It is one moment only and does not show the whole day or months.",
+  "faqAnswers": [
+    "No preparation is needed.",
+    "Food and drink affect it. Tell your doctor.",
+    "Exertion and stress can move it.",
+    "They are different; the doctor decides.",
+    "When and what you last ate and how you felt."
+  ]
+}

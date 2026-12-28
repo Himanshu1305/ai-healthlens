@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can slow healing, dull taste and smell, thin hair and weaken defence.",
+  "highMeans": "Very high is usually from supplements and can reduce copper uptake and weaken immunity.",
+  "cannotTellYou": "It cannot alone explain hair loss or repeated illness.",
+  "faqAnswers": [
+    "Some compounds in cereals and dals block uptake.",
+    "Diet pattern matters.",
+    "They compete for uptake in the gut.",
+    "Growth stage matters.",
+    "Poor absorption can lower it."
+  ]
+}

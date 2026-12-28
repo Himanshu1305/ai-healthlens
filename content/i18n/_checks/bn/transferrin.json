@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can appear with long inflammation, liver strain or poor nutrition.",
+  "highMeans": "High often means more carriers are being made, usually when stores are low.",
+  "cannotTellYou": "It does not show iron stores alone.",
+  "faqAnswers": [
+    "It binds iron so it does not cause harm.",
+    "Pregnancy affects it.",
+    "Low dietary protein can affect it.",
+    "The liver makes it.",
+    "This is the amount; saturation is how full."
+  ]
+}
