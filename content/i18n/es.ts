@@ -12,6 +12,9 @@ export const ES_LABELS: LangLabels = {
   labsVary: "Cada laboratorio puede usar un rango distinto. Mira siempre el rango de tu informe.",
   readInEnglish: "Leer en inglés",
   fullInfoEnglish: "Toda la información en inglés",
+  shareRow: "Comparte esta página",
+  langRow: "Lee en tu idioma",
+  shareWhatsApp: "Compartir por WhatsApp",
 };
 export const ES_PAGES: LangParameterPage[] = [
   {

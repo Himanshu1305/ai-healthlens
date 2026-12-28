@@ -12,6 +12,9 @@ export const AR_LABELS: LangLabels = {
   labsVary: "قد تختلف النطاقات الطبيعية من مختبر لآخر — اعتمد على النطاق المذكور في تقرير مختبرك.",
   readInEnglish: "اقرأ بالإنجليزية",
   fullInfoEnglish: "المعلومات الكاملة بالإنجليزية",
+  shareRow: "شارك هذه الصفحة",
+  langRow: "اقرأ بلغتك",
+  shareWhatsApp: "شارك عبر WhatsApp",
 };
 export const AR_PAGES: LangParameterPage[] = [
   {

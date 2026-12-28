@@ -11,6 +11,9 @@ export const PT_LABELS: LangLabels = {
   labsVary: "Os valores de referência podem variar entre laboratórios — use sempre o intervalo indicado no seu laudo.",
   readInEnglish: "Ler em inglês",
   fullInfoEnglish: "Informações completas em inglês",
+  shareRow: "Compartilhe esta página",
+  langRow: "Leia no seu idioma",
+  shareWhatsApp: "Compartilhar no WhatsApp",
   cannotTellYou: "O que este exame sozinho não mostra",
 };
 export const PT_PAGES: LangParameterPage[] = [

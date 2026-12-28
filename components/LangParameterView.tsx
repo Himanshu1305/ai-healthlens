@@ -72,7 +72,9 @@ export function LangParameterView({
       <ParameterShareLanguageBar
         dir={dir}
         shareMessage={`${brand.name} — ${page.testName}: ${baseUrl.replace(/^https?:\/\//, "").replace(/\/$/, "")}/${config.code}/parameters/${page.slug}`}
-        shareLabel="WhatsApp"
+        shareRowLabel={labels.shareRow}
+        langRowLabel={labels.langRow}
+        shareLabel={labels.shareWhatsApp}
         languages={liveLanguagesFor(page.enSlug).map((l) => ({ code: l.code, native: l.native, href: l.href }))}
         activeCode={config.code}
       />

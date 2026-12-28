@@ -23,6 +23,10 @@ export interface LangLabels {
   labsVary: string;
   readInEnglish: string;
   fullInfoEnglish: string;
+  /** The share and language bar under the intro. */
+  shareRow: string;
+  langRow: string;
+  shareWhatsApp: string;
 }
 
 export interface LangParameterPage {
