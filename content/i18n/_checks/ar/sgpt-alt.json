@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually no concern and common in healthy people.",
+  "highMeans": "A high level can mean liver cells are inflamed or hurt. Discuss it.",
+  "cannotTellYou": "On its own it cannot tell why or how the liver works overall.",
+  "faqAnswers": [
+    "Body weight is a factor.",
+    "Alcohol is a factor.",
+    "Hard exercise can affect it.",
+    "Some medicines and supplements can.",
+    "Time of day can affect it."
+  ]
+}

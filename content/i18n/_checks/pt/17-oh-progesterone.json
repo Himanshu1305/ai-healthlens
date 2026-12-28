@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is usually within the expected range and carries no meaning alone.",
+  "highMeans": "A high value can suggest an adrenal cortisol-making step is working less well.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The cycle phase matters in women.",
+    "Levels are highest in the morning.",
+    "Age and puberty stage change the range.",
+    "Inherited enzyme differences can.",
+    "Stress or illness can raise it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can go with low protein intake or the liver making less.",
+  "highMeans": "A high level can mean weaker clearance, high protein intake or more protein breakdown. Discuss it.",
+  "cannotTellYou": "One number is not enough; a doctor reads it with other tests and symptoms.",
+  "faqAnswers": [
+    "Protein in the diet affects it.",
+    "Hydration affects it.",
+    "Liver function affects it.",
+    "Fever or injury raising protein breakdown can raise it.",
+    "Kidney clearing matters."
+  ]
+}

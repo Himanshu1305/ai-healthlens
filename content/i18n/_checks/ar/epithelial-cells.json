@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is expected and none at all is also normal.",
+  "highMeans": "Many surface cells usually mean contamination; deeper lining cells can reflect the bladder or kidney tubes.",
+  "cannotTellYou": "It is mostly about sample quality and is read with the rest of the microscopy.",
+  "faqAnswers": [
+    "A clean mid-stream sample helps.",
+    "They are more common in women.",
+    "Timing and hygiene are factors.",
+    "Recent urinary procedures can affect it.",
+    "The sample may have picked up skin cells."
+  ]
+}

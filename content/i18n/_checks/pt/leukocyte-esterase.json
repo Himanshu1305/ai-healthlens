@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is normal.",
+  "highMeans": "A positive result suggests white cells; mention burning or frequent urge to a doctor.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Genital secretions can affect it.",
+    "Concentration can affect it.",
+    "Some antibiotics affect it.",
+    "High urine sugar can affect it.",
+    "Delay before testing affects it."
+  ]
+}

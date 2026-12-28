@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring on follow-up, but some people never make it.",
+  "highMeans": "A raised value often reflects blocked bile or inflammation, looked at first with a scan.",
+  "cannotTellYou": "It is not a screening test and a normal result does not rule cancer out.",
+  "faqAnswers": [
+    "About 1 in 10 cannot make it for an inherited reason.",
+    "Blocked bile alone can raise it a lot.",
+    "Pancreatitis, bile duct inflammation and long liver disease.",
+    "It falls once the blockage is relieved.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

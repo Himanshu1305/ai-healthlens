@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is fairly common and sometimes of no consequence, read with infection history.",
+  "highMeans": "A higher value most often has a benign cause such as chronic infection, autoimmune or liver disease.",
+  "cannotTellYou": "A raised value cannot identify the cause without more tests; a low value is common and alone confirms nothing.",
+  "faqAnswers": [
+    "Long gut or chest infection can raise it.",
+    "Alcohol-related liver disease classically raises it.",
+    "Chronic inflammation raises several antibodies.",
+    "Results vary between labs.",
+    "Often not; discuss it with a doctor."
+  ]
+}

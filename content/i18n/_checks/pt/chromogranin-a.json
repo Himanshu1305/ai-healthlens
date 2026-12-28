@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal value is reassuring in follow-up.",
+  "highMeans": "A raised value most often has a benign cause, above all acid-reducing tablets or reduced kidney clearance.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "Acid-reducing tablets raise it markedly; tell your doctor.",
+    "Kidney disease lets it build up.",
+    "High blood pressure and atrophic gastritis can raise it.",
+    "Inflammatory bowel and liver disease can raise it.",
+    "By the change across tests at the same lab."
+  ]
+}

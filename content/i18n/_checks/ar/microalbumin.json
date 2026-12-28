@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal result suggests albumin is not leaking at these low levels.",
+  "highMeans": "A raised result can be an early sign of change in the filter, often with long-standing high sugar or pressure. Discuss it.",
+  "cannotTellYou": "One high reading is not enough; it is often repeated.",
+  "faqAnswers": [
+    "Recent hard exercise can raise it.",
+    "Fever or a urine infection can affect it.",
+    "A poorly timed sample can affect it.",
+    "Blood pressure swings are a factor.",
+    "Menstrual blood can affect it."
+  ]
+}

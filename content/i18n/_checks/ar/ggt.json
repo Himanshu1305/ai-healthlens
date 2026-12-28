@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually no concern.",
+  "highMeans": "A high level can mean liver strain, irritated bile ducts or alcohol. Discuss it.",
+  "cannotTellYou": "It rises for many reasons and cannot tell the cause alone.",
+  "faqAnswers": [
+    "Alcohol affects it.",
+    "Some long-term medicines affect it.",
+    "Smoking affects it.",
+    "Extra weight can affect it.",
+    "Sex is a factor."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often means a more active thyroid, with fast heartbeat, warmth or weight loss.",
+  "highMeans": "A high TSH often means a slower thyroid, with tiredness, cold or weight gain.",
+  "cannotTellYou": "TSH alone cannot tell the cause or what is needed without thyroid hormones and symptoms.",
+  "faqAnswers": [
+    "It differs by trimester.",
+    "The upper limit can shift with age.",
+    "Time of day affects it.",
+    "Biotin supplements can cause falsely low TSH; tell your doctor.",
+    "A recent illness can affect it."
+  ]
+}

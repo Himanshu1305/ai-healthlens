@@ -1,0 +1,12 @@
+{
+  "lowMeans": "None at all can mean bile is not reaching the gut as it should. Discuss it.",
+  "highMeans": "A raised result can go with faster red cell breakdown or a liver handling it less smoothly. Discuss it.",
+  "cannotTellYou": "It does not show the cause alone; a doctor reads it with other tests.",
+  "faqAnswers": [
+    "A small trace is normal and expected.",
+    "A stale or light-exposed sample affects it.",
+    "Afternoon samples read higher.",
+    "Some antibiotics and medicines can affect it.",
+    "High fluid intake can affect it."
+  ]
+}

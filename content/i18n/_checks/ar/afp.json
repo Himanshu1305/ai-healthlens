@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring when watching a liver and is read with imaging.",
+  "highMeans": "A raised value in an adult often reflects a healing or inflamed liver, or pregnancy, weighed with a scan.",
+  "cannotTellYou": "It is not a stand-alone cancer test and a normal result does not rule cancer out.",
+  "faqAnswers": [
+    "It rises normally in pregnancy and is used differently in antenatal care.",
+    "A hepatitis flare can raise it and it settles as the liver recovers.",
+    "The same lab is used for monitoring.",
+    "Yes, with a liver scan and history.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

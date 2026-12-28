@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is usually nothing to worry about as they are very few.",
+  "highMeans": "A higher share can appear with allergic reactions or inflammation.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Allergic reactions can.",
+    "Thyroid conditions can.",
+    "Infection can.",
+    "Medicines can.",
+    "The range starts at zero percent."
+  ]
+}

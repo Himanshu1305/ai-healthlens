@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower TSH often means a more active thyroid; lower T3 or T4 can mean less hormone, sometimes with tiredness, cold or dry skin.",
+  "highMeans": "A higher TSH often means a slower thyroid; higher T3 or T4 can go with warmth, restlessness, fast heartbeat or weight loss. Discuss it.",
+  "cannotTellYou": "One value cannot tell the cause; a doctor reads them together with symptoms.",
+  "faqAnswers": [
+    "Pregnancy changes the results.",
+    "The contraceptive pill can affect T4.",
+    "Sudden illness, liver problems or nutrition can affect them.",
+    "The time of day matters for TSH.",
+    "Some medicines can change them."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring on follow-up and read with symptoms.",
+  "highMeans": "A raised value most often has a benign cause such as weak kidneys, a lung condition or smoking, weighed first.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "Reduced clearance lets it build up.",
+    "Smoking can lift the baseline.",
+    "Pneumonia, tuberculosis, COPD or interstitial lung disease.",
+    "Long-standing liver disease can.",
+    "Results vary between labs and assays."
+  ]
+}

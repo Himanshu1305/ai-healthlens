@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value with high aldosterone can point to adrenals making excess hormone.",
+  "highMeans": "A high value can go with less kidney blood flow, low body fluids or other pressure conditions.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Sitting up raises it.",
+    "Salt intake affects it.",
+    "Some medicines lower it, some raise it.",
+    "Time of day matters.",
+    "Kidney function affects it."
+  ]
+}

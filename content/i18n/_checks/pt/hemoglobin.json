@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level often means fewer or smaller red cells, with tiredness or breathlessness, and can link to low iron or other nutrients.",
+  "highMeans": "A high level can come from dehydration or high altitude, or extra red cell production.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "There may be fewer or smaller red cells; a doctor looks for the cause.",
+    "Not always; it may be dehydration, but discuss it.",
+    "Pregnancy changes the expected value.",
+    "Iron intake, altitude, hydration, menstrual loss and chronic illness.",
+    "No; it is read with symptoms and other tests."
+  ]
+}

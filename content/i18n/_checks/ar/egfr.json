@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can mean the kidneys filter less well. Discuss it.",
+  "highMeans": "A higher value usually reflects well-working kidneys; higher is generally better.",
+  "cannotTellYou": "It is an estimate and cannot confirm kidney health without repeat testing and the fuller picture.",
+  "faqAnswers": [
+    "It is calculated from creatinine.",
+    "Age is part of it.",
+    "Sex is part of it.",
+    "Muscle mass affects it.",
+    "Some older equations adjust for ancestry."
+  ]
+}

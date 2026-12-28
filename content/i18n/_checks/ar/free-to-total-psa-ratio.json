@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower percentage raises the chance a doctor suggests looking further; it is one input among several.",
+  "highMeans": "A higher percentage is generally the more reassuring direction.",
+  "cannotTellYou": "It neither confirms nor rules out cancer and is read with the rest.",
+  "faqAnswers": [
+    "It is built from total and free PSA.",
+    "An enlarged prostate tends to push it higher.",
+    "Prostate inflammation or infection can affect it.",
+    "Often it is repeated before any decision.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

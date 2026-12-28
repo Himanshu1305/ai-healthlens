@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean the liver makes fewer proteins or not enough dietary protein.",
+  "highMeans": "A high level can reflect more globulin or too little body fluid. Discuss it.",
+  "cannotTellYou": "One number is not enough; read with other results and symptoms.",
+  "faqAnswers": [
+    "Nutrition affects it.",
+    "Hydration affects it.",
+    "Liver protein making matters.",
+    "Immune activity is a factor.",
+    "Posture during the draw can affect it."
+  ]
+}

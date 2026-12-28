@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can link to low iron or thalassaemia trait.",
+  "highMeans": "A higher value can be seen in some inherited red cell conditions or strong dehydration. Discuss it.",
+  "cannotTellYou": "It cannot show the cause alone; read with other indices.",
+  "faqAnswers": [
+    "Iron levels affect it.",
+    "Red cell membrane conditions affect it.",
+    "Hydration is a factor.",
+    "Ongoing blood loss can affect it.",
+    "Thalassaemia trait is a factor."
+  ]
+}

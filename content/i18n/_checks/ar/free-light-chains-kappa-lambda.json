@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower values are read with the ratio and kidney function.",
+  "highMeans": "Both raised with a normal ratio most often reflects reduced kidney clearance; a skewed ratio prompts further testing.",
+  "cannotTellYou": "One reading cannot be interpreted alone; it needs the ratio, kidney context and monitoring.",
+  "faqAnswers": [
+    "The kidneys clear them, so weak kidneys raise both.",
+    "Chronic infection raises production.",
+    "Chronic inflammation lifts both.",
+    "Liver disease can alter protein balance.",
+    "The reference ratio varies between labs."
+  ]
+}

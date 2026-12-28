@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel.",
+  "highMeans": "A longer time is read with the INR and your medicines.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Blood thinners change it.",
+    "Vitamin K level matters.",
+    "Liver function affects it.",
+    "The reagent changes the number.",
+    "It is read with symptoms, history and other tests."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means smaller cells, which can link to low iron or an inherited thalassaemia trait.",
+  "highMeans": "A higher value means larger cells, which can link to low B12 or folate. Discuss it.",
+  "cannotTellYou": "It cannot pin the cause alone; read with the rest of the blood count.",
+  "faqAnswers": [
+    "Iron levels affect it.",
+    "B12 and folate affect it.",
+    "An inherited blood condition that can make cells smaller.",
+    "Alcohol intake is a factor.",
+    "A doctor reads red cell indices together."
+  ]
+}

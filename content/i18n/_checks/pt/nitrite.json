@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result does not rule out a urine infection, as many bacteria do not make nitrite.",
+  "highMeans": "A positive result suggests certain bacteria may be present; a culture may be done.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Short bladder time can give a negative result.",
+    "A low-nitrate diet can affect it.",
+    "Vitamin C can affect it.",
+    "Some bacteria lack this ability.",
+    "Delay can change the result."
+  ]
+}

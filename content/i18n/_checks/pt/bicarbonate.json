@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means more acid, seen with kidney conditions, poorly controlled diabetes or severe diarrhoea.",
+  "highMeans": "A high level means less acid, after long vomiting, water pills or heavy antacid use.",
+  "cannotTellYou": "Alone it cannot tell the cause.",
+  "faqAnswers": [
+    "The lungs clear carbon dioxide.",
+    "The kidneys handle it.",
+    "Diarrhoea affects it.",
+    "Medicines can affect it.",
+    "Acid made by the body matters."
+  ]
+}

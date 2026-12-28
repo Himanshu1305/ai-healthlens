@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A few hyaline casts are normal and no cell-carrying casts is expected.",
+  "highMeans": "Casts with cells can reflect something affecting kidney tubes or filters and call for a closer look.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Hard exercise can cause a few plain casts.",
+    "Concentrated or acidic urine affects it.",
+    "Long storage affects it.",
+    "Correct spinning matters.",
+    "Hydration matters."
+  ]
+}

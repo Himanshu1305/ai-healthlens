@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal or low value is read with the rest of the picture. Discuss it with your doctor.",
+  "highMeans": "A higher value has many ordinary causes and is read in full context by a specialist. Discuss it.",
+  "cannotTellYou": "A raised value does not mean cancer and a normal one does not rule it out.",
+  "faqAnswers": [
+    "Pancreatitis, cirrhosis, rheumatoid arthritis, ovarian cysts and benign lung disease.",
+    "Its standalone accuracy varies.",
+    "Some benign lung disease can.",
+    "Ovarian cysts are a possible cause.",
+    "A specialist who knows your history and tests."
+  ]
+}

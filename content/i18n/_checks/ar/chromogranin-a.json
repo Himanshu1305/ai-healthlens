@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring on follow-up and read with symptoms.",
+  "highMeans": "A raised value most often has a benign cause, above all acid-reducing medicines or weak kidneys.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "One kind raises it markedly, so tell your doctor what you take.",
+    "Reduced clearance lets it build up.",
+    "Such as ulcerative colitis or Crohn's disease.",
+    "High blood pressure and chronic atrophic gastritis are factors.",
+    "Long liver disease such as cirrhosis."
+  ]
+}

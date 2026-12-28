@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually no concern.",
+  "highMeans": "A high level can mean injury to liver, heart or skeletal muscle. Discuss it.",
+  "cannotTellYou": "It cannot identify the source alone.",
+  "faqAnswers": [
+    "Recent hard exercise can raise it.",
+    "Alcohol is a factor.",
+    "Some medicines affect it.",
+    "Muscle injury or surgery can raise it.",
+    "Blood cells breaking in the sample can affect it."
+  ]
+}

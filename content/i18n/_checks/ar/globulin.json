@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can sometimes mean fewer immune proteins are made.",
+  "highMeans": "A high level can reflect a more active immune system or more antibodies. Discuss it.",
+  "cannotTellYou": "It cannot show the cause alone.",
+  "faqAnswers": [
+    "Immune activity affects it.",
+    "Inflammation affects it.",
+    "Liver function can affect it.",
+    "Nutrition affects it.",
+    "Age is a factor."
+  ]
+}

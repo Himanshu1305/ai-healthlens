@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range value is reassuring but not a guarantee and is read with symptoms and history.",
+  "highMeans": "A raised value most often reflects a benign cause such as an enlarged or inflamed prostate, which a doctor weighs first.",
+  "cannotTellYou": "It is not a cancer test: a high value does not mean cancer and a normal one does not rule it out.",
+  "faqAnswers": [
+    "It is sometimes called a marker but is never proof on its own.",
+    "It tends to rise gradually with age.",
+    "A recent ejaculation, cycling, a recent exam or infection.",
+    "Some medicines for enlargement roughly halve the value.",
+    "No, doctors watch it over time."
+  ]
+}

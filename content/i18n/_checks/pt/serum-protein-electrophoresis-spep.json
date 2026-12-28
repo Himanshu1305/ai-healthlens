@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low albumin or a reduced gamma region can reflect nutrition, protein loss or fewer antibodies.",
+  "highMeans": "A broad gamma rise usually has a benign cause; a narrow band calls for follow-up, and MGUS, which is benign, is the commonest reason.",
+  "cannotTellYou": "An M-spike needs further tests such as free light chains and sometimes marrow biopsy; the test alone cannot give a diagnosis.",
+  "faqAnswers": [
+    "Dehydration raises all bands.",
+    "Pregnancy typically raises the alpha-2 band.",
+    "MGUS is a benign, often incidental finding that is monitored and far more common than myeloma.",
+    "To see whether a found protein stays stable.",
+    "Interpretation varies between labs."
+  ]
+}

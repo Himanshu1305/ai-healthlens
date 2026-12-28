@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel.",
+  "highMeans": "A longer time is read with the PT and your medicines.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Some blood thinners and other medicines change it.",
+    "Clotting protein levels matter.",
+    "Liver function affects it.",
+    "The lab reagent changes the number.",
+    "They look at different pathways."
+  ]
+}

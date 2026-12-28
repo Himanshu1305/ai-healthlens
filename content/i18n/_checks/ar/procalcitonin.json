@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or undetectable level goes with a lower chance of a major bacterial infection.",
+  "highMeans": "A higher level goes with a greater chance of body-wide bacterial infection. Discuss it with your doctor.",
+  "cannotTellYou": "It is not an answer on its own. A doctor reads it with symptoms and the wider picture.",
+  "faqAnswers": [
+    "Repeating it over a day or two helps show whether infection is easing.",
+    "Levels usually fall within a day or two once the source is controlled.",
+    "Serious kidney problems can raise it apart from infection.",
+    "A rare thyroid cancer can keep it high.",
+    "It rises less with viruses, which helps decisions about antibiotics."
+  ]
+}

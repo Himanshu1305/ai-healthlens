@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value usually reflects lower average sugar; very low values can point to shorter red cell life.",
+  "highMeans": "A higher value can mean average sugar has been raised over recent months. Discuss it.",
+  "cannotTellYou": "A single reading cannot confirm or rule out diabetes; it needs repeat testing and review.",
+  "faqAnswers": [
+    "Iron deficiency anaemia can change it.",
+    "Unusual haemoglobin types can affect it.",
+    "Some medicines can affect it.",
+    "The lab method is a factor.",
+    "It gives a long average, not one moment."
+  ]
+}

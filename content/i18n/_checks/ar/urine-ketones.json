@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is the usual normal finding and suggests no extra ketones.",
+  "highMeans": "A positive result usually means burning more fat, sometimes a change in how sugar is used. Discuss it.",
+  "cannotTellYou": "It does not show the cause alone; with high sugar it is worth a prompt word with a doctor.",
+  "faqAnswers": [
+    "Fasting or a low-carb diet raises it.",
+    "Long hard exercise can raise it.",
+    "Vomiting or eating little can raise it.",
+    "Some medicines are a factor.",
+    "First morning urine is a factor."
+  ]
+}

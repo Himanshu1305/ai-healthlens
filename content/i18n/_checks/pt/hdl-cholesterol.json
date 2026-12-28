@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low HDL means less clean-up and can go with higher heart risk.",
+  "highMeans": "A higher HDL is generally helpful for the heart.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Aerobic exercise has consistent evidence for raising HDL.",
+    "Smoking lowers it.",
+    "Weight and waist matter.",
+    "Alcohol intake affects it.",
+    "Family history matters."
+  ]
+}

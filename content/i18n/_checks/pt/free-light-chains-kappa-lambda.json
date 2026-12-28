@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower values are read with the ratio and kidney function.",
+  "highMeans": "Both raised with a normal ratio often reflects reduced kidney clearance; a skewed ratio calls for more tests.",
+  "cannotTellYou": "High values need the ratio, kidney results and serial testing; one reading cannot be read alone.",
+  "faqAnswers": [
+    "Reduced kidney function raises both.",
+    "The kappa to lambda ratio.",
+    "Long infection and autoimmune conditions raise them.",
+    "Liver disease can alter the balance.",
+    "Assay and reference ratio vary."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A result lower than expected can point to a pregnancy outside the womb or an early complication. Discuss it.",
+  "highMeans": "A very high result can go with twins, a molar pregnancy or certain rare growths. A doctor can help.",
+  "cannotTellYou": "It is not tumour-specific: a raised result does not mean cancer and a normal one does not rule it out.",
+  "faqAnswers": [
+    "A doctor follows the trend over days, not one value.",
+    "It roughly doubles every two to three days early on.",
+    "In a woman of reproductive age pregnancy is checked first.",
+    "A raised level in men always warrants investigation.",
+    "After a recent pregnancy or miscarriage it can stay raised while settling."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low LDH is not important and is usually not read into.",
+  "highMeans": "A high LDH points to cell damage somewhere in the body. Other tests and symptoms help find where.",
+  "cannotTellYou": "A high LDH cannot say which cells are damaged, where, or why. A single value cannot be read on its own.",
+  "faqAnswers": [
+    "Viral infection, muscle injury, hard exercise, liver disease or heavy alcohol, among others.",
+    "Red cells breaking during collection can falsely raise it.",
+    "Hard exercise can briefly raise LDH.",
+    "It is watched in some cancers and blood disorders, but alone it confirms nothing.",
+    "It stays in the blood longer than CK-MB or troponin."
+  ]
+}

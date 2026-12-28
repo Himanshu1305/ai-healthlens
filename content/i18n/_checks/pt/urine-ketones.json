@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is normal.",
+  "highMeans": "A positive result usually means more fat burning; sometimes a change in sugar use.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Fasting or low-carb diets can raise ketones.",
+    "Long hard exercise can.",
+    "Vomiting or eating little can raise it.",
+    "First morning urine can differ.",
+    "Some medicines can."
+  ]
+}

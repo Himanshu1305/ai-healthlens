@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower count can mean fewer immune cells made or used up, leaving you more open to infection.",
+  "highMeans": "A higher count often means fighting infection or inflammation; stress can also raise it. Discuss it.",
+  "cannotTellYou": "It cannot show the cause alone; a doctor reads it with cell types and symptoms.",
+  "faqAnswers": [
+    "Sudden infection affects it.",
+    "Medicines such as steroids or chemotherapy affect it.",
+    "Smoking is a factor.",
+    "Stress can raise it.",
+    "Bone marrow function matters."
+  ]
+}
