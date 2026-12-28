@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is normal.",
+  "highMeans": "A high level can mean more red cell breakdown or slower uptake by the liver. Discuss with your doctor.",
+  "cannotTellYou": "The number cannot show which reason. CBC, reticulocytes and liver tests are needed.",
+  "faqAnswers": [
+    "An inherited trait that can go with higher levels. A doctor will say if it applies.",
+    "Long fasting can raise it.",
+    "It carries bilirubin to the liver.",
+    "Yes, breakdown is normal, but if it speeds up bilirubin can build.",
+    "Tell your doctor, some things affect liver uptake."
+  ]
+}

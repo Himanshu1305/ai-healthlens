@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean kidney tubes take up less, or more cell turnover or immune activity. Reduced kidney function is the commonest reason. See your doctor.",
+  "cannotTellYou": "Kidney clearance and blood or immune states look the same in this number. Kidney tests and the wider picture are needed.",
+  "faqAnswers": [
+    "No, doctors watch the trend over time against kidney function.",
+    "Some viral infections such as HIV or CMV can raise it.",
+    "Dialysis affects it.",
+    "No. Kidney function is mostly the reason, and blood states are judged with other tests, never alone.",
+    "Age can affect it."
+  ]
+}

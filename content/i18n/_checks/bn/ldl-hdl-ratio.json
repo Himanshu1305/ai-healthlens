@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio leans to the protective side and is viewed favourably.",
+  "highMeans": "A higher ratio leans to the harmful side and is less favourable. Talk with your doctor.",
+  "cannotTellYou": "LDL may still be high even if the ratio looks fine. Other reports and history are needed.",
+  "faqAnswers": [
+    "Limits are not the same everywhere, use your lab and doctor.",
+    "Fasting status of the sample can affect it.",
+    "Body shape, activity and diet are factors.",
+    "TC/HDL uses total cholesterol, this uses LDL.",
+    "A doctor looks at both."
+  ]
+}

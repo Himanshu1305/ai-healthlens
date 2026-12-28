@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can mean less albumin or more globulin. Show your doctor.",
+  "highMeans": "A high ratio alone often means little, though low globulin can cause it.",
+  "cannotTellYou": "The ratio does not show which protein shifted or why. Separate values, symptoms and history are needed.",
+  "faqAnswers": [
+    "Hydration can affect protein results.",
+    "It relates to how well the liver makes protein.",
+    "Immune activity affects globulin.",
+    "Look at albumin and total protein first, then the ratio.",
+    "A doctor decides whether to repeat."
+  ]
+}

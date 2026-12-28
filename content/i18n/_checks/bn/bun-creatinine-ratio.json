@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can go with low protein intake, less urea made by the liver or muscle breakdown.",
+  "highMeans": "A high ratio can mean less blood to kidneys, more protein breakdown or gut bleeding. Tell your doctor.",
+  "cannotTellYou": "Both values can be high with a normal ratio, so actual values, symptoms and tests are needed.",
+  "faqAnswers": [
+    "Low water can affect it.",
+    "Yes, diet protein affects urea.",
+    "Creatinine comes from muscle.",
+    "BUN is 10 times creatinine, the low end of the range.",
+    "BUN counts the nitrogen in urea, so the numbers differ."
+  ]
+}

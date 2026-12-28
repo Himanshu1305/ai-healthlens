@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can reflect a different liver pattern, often in liver states not linked to alcohol.",
+  "highMeans": "A high ratio can go with alcohol-related liver strain or other liver cell injury. See your doctor.",
+  "cannotTellYou": "It shows a pattern, not a cause. Actual values, habits and symptoms are needed.",
+  "faqAnswers": [
+    "Muscle also releases AST, so it can shift.",
+    "Alcohol strongly affects it, so be open.",
+    "B6 levels can affect enzyme readings.",
+    "Usually less attention is paid, but the doctor decides.",
+    "Liver scarring can affect it."
+  ]
+}

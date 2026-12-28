@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means fewer harmful particles, generally favourable for the heart.",
+  "highMeans": "A high level means more harmful particles, linked to greater heart risk. See your doctor.",
+  "cannotTellYou": "It does not show how much build-up is in the vessels now. A doctor reads it with other reports.",
+  "faqAnswers": [
+    "LDL gives the amount of cholesterol, ApoB the number of particles.",
+    "Yes, insulin resistance and diabetes are factors.",
+    "Yes, tell your doctor about early heart problems in family.",
+    "Kidney health is a factor, as are LDL and VLDL.",
+    "Diet quality affects it, decide changes with your doctor."
+  ]
+}

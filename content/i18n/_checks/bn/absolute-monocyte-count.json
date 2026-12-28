@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is read with the rest of the blood count. Show the report to your doctor.",
+  "highMeans": "A high count can come with recovery from infection or ongoing inflammation. Talk with your doctor.",
+  "cannotTellYou": "The number does not say which infection or cause. Symptoms, history and other tests are needed.",
+  "faqAnswers": [
+    "It can, recent or resolving infection affects it.",
+    "It is usually in the white cell part of the CBC.",
+    "Percentage is the share, the absolute number is how many per microlitre.",
+    "Yes, marrow activity affects it.",
+    "The doctor decides and may repeat the CBC later."
+  ]
+}

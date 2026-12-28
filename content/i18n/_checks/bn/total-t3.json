@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean less hormone available, sometimes with tiredness. A doctor reads it with other results.",
+  "highMeans": "A high value can mean the thyroid is making more hormone, with restlessness, warmth or fast heartbeat. Tell your doctor.",
+  "cannotTellYou": "Changes in blood proteins change the total, so it cannot judge the thyroid alone.",
+  "faqAnswers": [
+    "It can, because blood proteins change. Mention pregnancy.",
+    "Nutrition and sudden illness affect it.",
+    "Both are useful. Total counts everything, free only the unbound part.",
+    "Doctors usually read it with TSH and T4.",
+    "The range is for adults. Show a child's report to their doctor."
+  ]
+}
