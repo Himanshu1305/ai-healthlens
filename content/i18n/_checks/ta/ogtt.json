@@ -1,7 +1,7 @@
 {
  "lowMeans": "A lower two-hour value can mean sugar was brought down quickly. A doctor can explain.",
  "highMeans": "A higher two-hour value can mean sugar is brought down more slowly. Discuss it with a doctor.",
- "cannotTellYou": "A single test does not show your long-term average; a doctor reads it in context.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
  "faqAnswers": [
   "Activity, illness, medicines, fasting length and recent diet affect it; tell the doctor.",
   "The DIPSI approach supports a single non-fasting 75g test; follow your doctor.",
