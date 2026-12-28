@@ -8,13 +8,14 @@
  * page keeps exactly one <h1>, and no banned privacy absolute appears in the
  * visible copy.
  */
+import { homepageSource } from "./_homepage";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), "utf8");
-const PAGE = read("app/(marketing)/page.tsx");
+const PAGE = homepageSource();
 const HERO = read("components/home/HomeHero.tsx");
 
 const BANNED_ABSOLUTES = [
@@ -41,8 +42,8 @@ describe("homepage hero — negative (single h1, no absolutes)", () => {
     expect((PAGE.match(/<h1/g) ?? []).length).toBe(0);
     expect((HERO.match(/<h1/g) ?? []).length).toBe(1);
     // The H1 copy lives in the hero's i18n table (English + 9 languages).
-    const ORBIT = read("content/home/orbit.ts");
-    expect(ORBIT).toContain('"Understand the report.", "Not just the numbers."');
+    const EN_COPY = read("content/home/i18n/en.ts");
+    expect(EN_COPY).toContain('"Understand the report.", "Not just the numbers."');
     expect(HERO).toContain("{t.tagline[0]}");
   });
 

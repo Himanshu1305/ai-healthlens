@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { brand } from "@/lib/brand";
+import { HOME_LANGS } from "@/lib/i18n/home-lang";
 import { publishedParameterPages, PANELS, getParameterPage } from "@/content/parameters/data";
 import { isReviewPending } from "@/lib/parameters/review-pending";
 import { SYSTEM_SLUGS } from "@/content/systems/taxonomy";
@@ -35,6 +36,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "weekly",
     priority: 1.0,
   });
+  // The nine native-language homepages.
+  for (const lang of HOME_LANGS) {
+    entries.push({ url: `${base}/${lang}`, lastModified: new Date("2026-12-28"), changeFrequency: "weekly", priority: 0.9 });
+  }
 
   for (const path of ["/how-it-works", "/privacy-first"]) {
     entries.push({ url: `${base}${path}`, lastModified: now, changeFrequency: "weekly", priority: 0.9 });

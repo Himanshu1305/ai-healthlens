@@ -27,6 +27,8 @@ import { LockedSection } from "@/components/LockedSection";
 import { SectionErrorBoundary } from "@/components/SectionErrorBoundary";
 import { ReportSummary } from "@/components/ReportSummary";
 import { LangCookieSync } from "@/components/LangCookieSync";
+import { LocalizedSection } from "@/components/LocalizedSection";
+import { savedLocale } from "@/lib/i18n/saved-lang";
 import { MESSAGE_LOCALES, localeDir } from "@/lib/i18n";
 import {
   buildReportSummary,
@@ -116,7 +118,15 @@ export default async function ResultsPage({
   });
 
   if (access === "not_found") notFound();
-  if (access === "processing") return <ProcessingScreen reportId={id} processingHint={processing === "true"} />;
+  // The waiting and check-your-numbers screens use the reader's saved language too.
+  const waitingLocale = await savedLocale();
+  if (access === "processing") {
+    return (
+      <LocalizedSection locale={waitingLocale} namespaces={["processing"]}>
+        <ProcessingScreen reportId={id} processingHint={processing === "true"} />
+      </LocalizedSection>
+    );
+  }
   if (access === "forbidden") {
     // Not the owner — surfaced by results/[id]/error.tsx.
     throw new Error("forbidden");
@@ -136,7 +146,11 @@ export default async function ResultsPage({
       page: m.sourcePage ?? 1,
       confidence: m.confidence ?? null,
     }));
-    return <ReviewStep reportId={id} candidates={candidates} />;
+    return (
+      <LocalizedSection locale={waitingLocale} namespaces={["review"]}>
+        <ReviewStep reportId={id} candidates={candidates} />
+      </LocalizedSection>
+    );
   }
   // From here `report` is present and terminal (complete or failed).
   const rep = report!;

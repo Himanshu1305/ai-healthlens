@@ -4,6 +4,7 @@
  * Google's published API terms; the honest section is present; no fabricated
  * claim. vitest is node-env, so 200/visibility live in the nav journey spec.
  */
+import { homepageSource } from "./_homepage";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
@@ -14,7 +15,7 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 const page = read("app/(marketing)/why-readmyreport/page.tsx");
 const sitemap = read("app/sitemap.ts");
 const footer = read("components/SiteFooter.tsx");
-const home = read("app/(marketing)/page.tsx");
+const home = homepageSource();
 const privacy = read("app/privacy-first/page.tsx");
 const proEmail = read("lib/email/templates/pro-welcome.ts");
 

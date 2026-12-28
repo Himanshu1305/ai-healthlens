@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { homepageSource } from "./_homepage";
 import { readFileSync, existsSync } from "node:fs";
 import { PARAMETER_PAGES } from "@/content/parameters/data";
 import { findArticleBySlug } from "@/content/learn/articles";
@@ -9,7 +10,7 @@ describe("homepage Explore links", () => {
   const hrefs = [...src.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
   it("has hubs, popular tests and guides", () => {
     expect(hrefs.length).toBeGreaterThanOrEqual(30);
-    expect(readFileSync("app/(marketing)/page.tsx", "utf8")).toContain("<ExploreLinks />");
+    expect(homepageSource()).toContain("<ExploreLinks ");
   });
   it("every parameter link is a real parameter page", () => {
     const slugs = new Set(PARAMETER_PAGES.map((p) => p.slug));

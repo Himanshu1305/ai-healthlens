@@ -5,6 +5,8 @@ import { consentGateTarget } from "@/lib/auth/consent-gate";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 import { AUTH_COOKIE } from "@/lib/auth/auth-cookie";
 import { PLAN_COOKIE } from "@/lib/auth/plan-cookie";
+import { HOME_LANG_HEADER, homeLangFromPath, isHomeLang } from "@/lib/i18n/home-lang";
+import { LANG_COOKIE } from "@/lib/i18n/lang-cookie";
 
 /**
  * Stamp the readable signed-in flag (finding 1). The middleware has the
@@ -132,6 +134,23 @@ function stripPrivateUseChars(request: NextRequest): NextResponse | null {
   return NextResponse.redirect(url, 301);
 }
 
+/**
+ * Dec 2026 — someone who chose a language before and opens "/" goes to that
+ * language's homepage. Only with the cookie (crawlers have none, so "/" stays
+ * the English page for them). Never cached: the answer depends on the cookie.
+ */
+function savedLanguageRedirect(request: NextRequest): NextResponse | null {
+  if (request.nextUrl.pathname !== "/") return null;
+  if (request.method !== "GET" && request.method !== "HEAD") return null;
+  const lang = request.cookies.get(LANG_COOKIE)?.value;
+  if (!isHomeLang(lang)) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = `/${lang}`;
+  const redirect = NextResponse.redirect(url, 307);
+  redirect.headers.set("Cache-Control", "private, no-store");
+  return redirect;
+}
+
 export async function middleware(request: NextRequest) {
   // Dec 2026 — Search Console found URLs with invisible private-use characters
   // stuck on the end (e.g. /upload%EE%85%8D…). Strip them with a 301.
@@ -152,8 +171,17 @@ export async function middleware(request: NextRequest) {
   // de-indexes dev/staging environments (:2096, :2083) on next crawl.
   const onDevPort = isNonStandardPort(request);
 
-  const { response, user, plan, consentComplete } = await updateSession(request);
+  const langRedirect = savedLanguageRedirect(request);
+  if (langRedirect) return langRedirect;
+
+  // Tell the root layout which native homepage this is (for <html lang dir>).
+  // Always drop an incoming value first so a client cannot set it.
+  request.headers.delete(HOME_LANG_HEADER);
   const { pathname } = request.nextUrl;
+  const homeLang = homeLangFromPath(pathname);
+  if (homeLang && pathname === `/${homeLang}`) request.headers.set(HOME_LANG_HEADER, homeLang);
+
+  const { response, user, plan, consentComplete } = await updateSession(request);
 
   if (onDevPort) {
     response.headers.set("X-Robots-Tag", "noindex, nofollow");

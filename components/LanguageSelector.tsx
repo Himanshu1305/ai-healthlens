@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { Globe, ChevronDown, Check } from "lucide-react";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 import { LANGUAGE_ORDER, languageEquivalentPath, currentLanguageFromPath } from "@/lib/i18n/equivalent-path";
+import { homeHref, homeLangFromPath } from "@/lib/i18n/home-lang";
 
 /**
  * LanguageSelector — NIGHT5 Task 3. A user-facing switcher for the 10 languages
@@ -13,6 +14,9 @@ import { LANGUAGE_ORDER, languageEquivalentPath, currentLanguageFromPath } from 
  *   2. navigates to the equivalent page in that language when one exists (parameter
  *      detail/index), otherwise stays put — the results page reads rmr_lang_pref
  *      for its own i18n switch (Night 4), so staying + recording is enough there.
+ *
+ * On a homepage ("/" or /hi, /ta, …) picking a language opens that language's
+ * homepage (full load, so <html lang dir> and fonts are right).
  *
  * Native names only (no flags). Client-only; SSR renders the trigger with the
  * path-implied language so there is no hydration flash before the stored
@@ -26,7 +30,10 @@ const NAMES: Record<string, string> = {
 export function LanguageSelector({
   variant = "nav",
   onChoose,
+  label = "Choose language",
 }: {
+  /** Accessible name, in the page's language. */
+  label?: string;
   variant?: "nav" | "block";
   /** Called after a language is chosen (e.g. to close a mobile menu). */
   onChoose?: () => void;
@@ -38,7 +45,10 @@ export function LanguageSelector({
   const ref = useRef<HTMLDivElement>(null);
 
   // Before the stored preference loads, reflect the language implied by the URL.
-  const active = ready ? lang : currentLanguageFromPath(pathname);
+  // A homepage IS a language, so there the page wins over the stored choice.
+  const homeLang = homeLangFromPath(pathname);
+  const onHome = pathname === "/" || homeLang !== null;
+  const active = onHome ? (homeLang ?? "en") : ready ? lang : currentLanguageFromPath(pathname);
 
   useEffect(() => {
     function onClick(e: MouseEvent) {
@@ -58,6 +68,11 @@ export function LanguageSelector({
   const choose = (code: string) => {
     setLang(code); // persist (removes the key for "en")
     setOpen(false);
+    if (onHome) {
+      onChoose?.();
+      if (code !== active) window.location.assign(homeHref(code));
+      return;
+    }
     const target = languageEquivalentPath(pathname, code);
     if (target) router.push(target);
     // No equivalent (results/home/etc.) → stay; the results page picks up the
@@ -74,7 +89,7 @@ export function LanguageSelector({
         data-testid="language-selector"
         aria-haspopup="menu"
         aria-expanded={open}
-        aria-label="Choose language"
+        aria-label={label}
         onClick={() => setOpen((v) => !v)}
         className="inline-flex items-center gap-1 text-muted hover:text-ink"
       >
@@ -86,7 +101,7 @@ export function LanguageSelector({
         <div
           role="menu"
           data-testid="language-selector-menu"
-          className="absolute right-0 top-full z-40 max-h-80 w-44 translate-y-2 overflow-y-auto rounded-xl border border-hairline bg-surface py-2 shadow-sm"
+          className="absolute end-0 top-full z-40 max-h-80 w-44 translate-y-2 overflow-y-auto rounded-xl border border-hairline bg-surface py-2 shadow-sm"
         >
           {LANGUAGE_ORDER.map((code) => (
             <button
@@ -96,7 +111,7 @@ export function LanguageSelector({
               aria-checked={active === code}
               data-testid={`language-option-${code}`}
               onClick={() => choose(code)}
-              className="flex w-full items-center justify-between gap-2 px-4 py-2 text-left text-sm text-ink hover:bg-paper"
+              className="flex w-full items-center justify-between gap-2 px-4 py-2 text-start text-sm text-ink hover:bg-paper"
             >
               <span lang={code}>{NAMES[code]}</span>
               {active === code && <Check className="size-4 shrink-0 text-brand" aria-hidden />}

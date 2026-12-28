@@ -6,14 +6,10 @@
  * guardrail from Phase 7 still holds: the homepage must NOT over-claim SOC 2 for
  * ReadMyReport itself (N2). The detailed /security page keeps the full detail.
  */
+import { homepageSource } from "./_homepage";
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-import { join } from "node:path";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
-const read = (p: string) => readFileSync(join(root, p), "utf8");
-const page = read("app/(marketing)/page.tsx");
+const page = homepageSource();
 
 describe("homepage trust strip — positive", () => {
   it("renders the compact trust strip with the three privacy claims", () => {
