@@ -71,6 +71,22 @@ describe("home dictionaries", () => {
   });
 });
 
+describe("placeholders", () => {
+  /** "{n}", "{price}", or the argument of an ICU "{count, plural, …}". */
+  const slots = (s: string) => [...new Set([...s.matchAll(/\{(\w+)\s*[,}]/g)].map((m) => m[1]))].sort();
+  const strings = (dict: unknown, upload: unknown) => new Map([...leaves(dict, "home"), ...leaves(upload, "upload")]);
+  const uploadOf = (lang: string) => JSON.parse(read(`locales/${lang}.json`)).upload;
+
+  it.each(HOME_LANGS)("%s keeps exactly the English {placeholders}", (lang) => {
+    const en = strings(HOME_DICTS.en, uploadOf("en"));
+    const loc = strings(HOME_DICTS[lang], uploadOf(lang));
+    const wrong = [...new Set([...en.keys(), ...loc.keys()])]
+      .map((k) => ({ key: k, en: slots(en.get(k) ?? ""), [lang]: slots(loc.get(k) ?? "") }))
+      .filter((r) => r.en.join() !== (r[lang] as string[]).join());
+    expect(wrong).toEqual([]);
+  });
+});
+
 describe("native routes", () => {
   it.each(HOME_LANGS)("/%s is a page with its own language, direction and SEO", (lang) => {
     const file = `app/${lang}/page.tsx`;
