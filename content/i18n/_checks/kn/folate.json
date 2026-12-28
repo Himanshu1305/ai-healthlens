@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Green leafy vegetables like spinach and methi, dals and citrus fruit.",
+  "Alcohol, pregnancy, breastfeeding, gut absorption problems and some medicines like methotrexate.",
+  "They are usually read together; ask your doctor.",
+  "ICMR treats folate supplements in pregnancy as a public health priority.",
+  "Diets low in green vegetables can make shortage more likely in India."
+ ],
+ "lowMeans": "Can cause anaemia with larger red cells and tiredness; in early pregnancy it can raise the risk of certain birth problems.",
+ "highMeans": "Usually not a problem; often more from supplements than needed.",
+ "cannotTellYou": "It cannot be fully read without B12, as both shortages look the same in the blood."
+}

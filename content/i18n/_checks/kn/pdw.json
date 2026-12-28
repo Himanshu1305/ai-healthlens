@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No; MPV is average size, PDW is the spread.",
+  "Yes, infections and inflammation can affect it.",
+  "Nutrition is one of the factors.",
+  "Platelets are made there; marrow function and production speed can change it.",
+  "Do not panic; show the full blood count to a doctor."
+ ],
+ "lowMeans": "Platelets are very even in size; usually nothing to worry about.",
+ "highMeans": "More variation in size; can go with some inflammatory or blood conditions. Discuss with a doctor.",
+ "cannotTellYou": "It does not show the cause; a doctor reads it with related tests and history."
+}

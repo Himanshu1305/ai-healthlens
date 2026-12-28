@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, fluid intake matters.",
+  "Alcohol or other active substances can affect it.",
+  "High sugar adds particles and can raise it.",
+  "Sodium makes up a large share of it.",
+  "Take them to hospital without delay."
+ ],
+ "lowMeans": "Diluted blood, often from too much water or hormone conditions lowering sodium.",
+ "highMeans": "Concentrated blood from dehydration, high sugar or urea; thirst and confusion worth discussing.",
+ "cannotTellYou": "This alone does not say the cause; a doctor reads it with sodium, sugar, urea and symptoms."
+}

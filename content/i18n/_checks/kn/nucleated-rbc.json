@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Presence is normal in newborns; the child's doctor can explain.",
+  "Yes, that is normal in healthy adults.",
+  "Marrow strain, marked anaemia, low oxygen or certain blood conditions.",
+  "The control part of a cell; mature red cells do not have it.",
+  "Show the report to a doctor without delay for next steps."
+ ],
+ "lowMeans": "None in adult blood is the normal result; no action needed.",
+ "highMeans": "In adults can mean marrow strain or early release; usually calls for a closer look. Discuss with a doctor.",
+ "cannotTellYou": "Even when present, this alone does not say why; a doctor needs other tests and history."
+}

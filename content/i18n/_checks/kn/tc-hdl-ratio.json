@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Total cholesterol divided by HDL cholesterol.",
+  "Diet quality and fat type, activity and body composition affect it.",
+  "Yes, smoking status is one factor.",
+  "Yes, age and hormones can change it.",
+  "The total alone does not show the balance; the ratio does."
+ ],
+ "lowMeans": "Suggests a healthier balance; generally linked to lower heart risk.",
+ "highMeans": "Balance is tipped to the harmful side; less favourable. Discuss with a doctor.",
+ "cannotTellYou": "The ratio alone does not give the full picture; a doctor looks at other numbers and history."
+}

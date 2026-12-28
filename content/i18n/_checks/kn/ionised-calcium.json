@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It directly shows the usable part.",
+  "Yes, blood acidity and albumin affect it.",
+  "Nerve and muscle cells become easier to trigger.",
+  "They fire less readily.",
+  "Magnesium level is one factor."
+ ],
+ "lowMeans": "Muscle spasms and tingling; a large drop can affect heart rhythm. Discuss with a doctor.",
+ "highMeans": "Can come from overactive parathyroid glands, some vitamin D states or bone conditions. Discuss with a doctor.",
+ "cannotTellYou": "It does not say the cause alone; a doctor may look at PTH, vitamin D, magnesium and symptoms."
+}

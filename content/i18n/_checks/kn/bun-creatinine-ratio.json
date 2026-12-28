@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Hydration affects the ratio.",
+  "Yes, protein in the diet matters.",
+  "Muscle mass affects creatinine and so the ratio.",
+  "The liver makes urea, so changes there shift the ratio.",
+  "Tell a doctor promptly; gut bleeding can raise the ratio."
+ ],
+ "lowMeans": "Can go with low protein intake, liver disease making less urea, or muscle breakdown.",
+ "highMeans": "Can mean less blood reaching the kidneys, more protein breakdown or gut bleeding. Discuss with a doctor.",
+ "cannotTellYou": "The ratio alone does not show how well the kidneys work; a doctor reads both values and history."
+}

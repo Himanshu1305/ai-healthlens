@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, pregnancy can change it.",
+  "The liver makes this protein.",
+  "Dietary protein can affect it.",
+  "The body sends more carriers to catch available iron.",
+  "Usually serum iron, TIBC and ferritin; the doctor decides."
+ ],
+ "lowMeans": "Long-term inflammation, liver strain or poor nutrition lower how much the liver makes.",
+ "highMeans": "The body makes more carrier to grab iron, usually when stores are low.",
+ "cannotTellYou": "It alone does not settle iron status; a doctor reads it with other iron tests and symptoms."
+}

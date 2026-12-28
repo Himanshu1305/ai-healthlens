@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No, it is calculated from electrolyte results.",
+  "How breathing adjusts affects acid balance.",
+  "Acids that can build up and raise the gap.",
+  "Some medicines and poisons change it; tell the doctor everything taken.",
+  "Go to hospital immediately."
+ ],
+ "lowMeans": "Uncommon; low albumin, some protein conditions or a lab issue.",
+ "highMeans": "Extra acids have built up, which is sometimes seen with sugar that is not well controlled, long fasting, very weak kidneys or some poisonings. Discuss with a doctor.",
+ "cannotTellYou": "It does not name the acid or the cause; a doctor looks at symptoms and other tests."
+}

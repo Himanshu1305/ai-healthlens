@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Both kinds of cause look the same in this number.",
+  "Dialysis affects it; your doctor reads it accordingly.",
+  "Immune and inflammatory activity can change it.",
+  "Yes, age is one factor.",
+  "This alone cannot say that; a doctor adds other tests."
+ ],
+ "lowMeans": "Usually not a concern.",
+ "highMeans": "Kidney tubes may reabsorb less, or there is more cell turnover or immune activity. Discuss with a doctor.",
+ "cannotTellYou": "It cannot separate reduced kidney clearance from a blood or immune cause; kidney tests and the wider picture are both needed."
+}

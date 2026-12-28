@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, muscle involvement can affect it.",
+  "Yes; tell your doctor honestly how much you drink.",
+  "B6 level is one factor.",
+  "It is mainly used to read the pattern when enzymes are raised.",
+  "Liver scarring can change it."
+ ],
+ "lowMeans": "A different pattern of liver involvement, often seen in liver conditions not linked to alcohol.",
+ "highMeans": "Can go with alcohol-related strain or other liver cell injury patterns; discuss with a doctor.",
+ "cannotTellYou": "The ratio is only a clue and cannot confirm a cause; a doctor looks at history, habits and other tests."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, asthma and allergies can raise it.",
+  "Some skin conditions can change it.",
+  "Some medicines can; tell your doctor.",
+  "It is a common finding; ask a doctor if unsure.",
+  "They respond to allergy triggers and parasites."
+ ],
+ "lowMeans": "Common, and read with the rest of the blood count.",
+ "highMeans": "Can accompany allergies, asthma or a parasitic cause; discuss with a doctor.",
+ "cannotTellYou": "It does not name the allergy or cause; a doctor looks at symptoms and other tests."
+}

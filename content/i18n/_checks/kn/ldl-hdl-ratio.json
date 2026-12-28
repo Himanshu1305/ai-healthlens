@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No, it is calculated from LDL and HDL.",
+  "Yes, whether the sample was fasting can matter.",
+  "Diet quality and the type of fat matter.",
+  "Activity is one factor; ask a doctor what suits you.",
+  "Yes, a low HDL raises the ratio."
+ ],
+ "lowMeans": "Balance leans protective, generally viewed favourably.",
+ "highMeans": "Balance leans harmful, viewed as less favourable. Discuss with a doctor.",
+ "cannotTellYou": "It is derived from two results and cannot settle things alone; a doctor looks at the full report and history."
+}

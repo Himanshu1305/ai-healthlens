@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "It gives a rough snapshot without preparation.",
+  "Yes, it helps in reading the result.",
+  "Food and drink, activity, stress and some medicines.",
+  "See a doctor without delay and describe your symptoms.",
+  "Fasting is a controlled measure; random has no timing rules."
+ ],
+ "lowMeans": "Sugar was below the usual range at that moment; some feel shaky or lightheaded. A doctor can explain.",
+ "highMeans": "Sugar was raised at that moment; a doctor may repeat the test.",
+ "cannotTellYou": "One random result settles nothing; a doctor looks at symptoms, history and other sugar tests."
+}

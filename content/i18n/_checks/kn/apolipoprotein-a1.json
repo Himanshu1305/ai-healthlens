@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Physical activity raises it.",
+  "Smoking lowers it; weight and insulin resistance also matter.",
+  "Alcohol intake is a factor; tell your doctor.",
+  "Indian studies often find lower levels, matching the low HDL pattern in South Asians.",
+  "Yes, family history affects it."
+ ],
+ "lowMeans": "Fewer or weaker protective particles; can go with higher heart risk. Discuss with a doctor.",
+ "highMeans": "Usually more protective particles; a more favourable heart picture.",
+ "cannotTellYou": "This level alone does not decide your risk; a doctor considers lipids and history together."
+}

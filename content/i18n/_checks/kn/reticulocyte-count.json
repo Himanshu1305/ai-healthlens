@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "The marrow releases more new cells to replace those lost.",
+  "It can hint whether the body is responding to treatment.",
+  "Iron and vitamin levels, recent blood loss, marrow function and medicines.",
+  "It is the share of young cells among red cells.",
+  "No need to panic; show the full report to a doctor."
+ ],
+ "lowMeans": "Marrow may be making fewer red cells; can link to nutrient shortages or lowered marrow activity. Discuss with a doctor.",
+ "highMeans": "Marrow is busy making cells; can follow blood loss or treatment for low-nutrient anaemia. Discuss with a doctor.",
+ "cannotTellYou": "This number does not show the cause; a doctor reads it with blood counts and other tests."
+}

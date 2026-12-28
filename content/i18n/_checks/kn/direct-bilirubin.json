@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Total is all bilirubin; direct is the liver-processed part.",
+  "Bile flow, liver cell function, some medicines and fasting.",
+  "Yes, blood cells breaking in the sample can affect it.",
+  "It is the same thing: the liver-changed form.",
+  "No need to panic; show the full liver report to a doctor."
+ ],
+ "lowMeans": "A low level is normal and usually not a concern.",
+ "highMeans": "Bile may not be flowing well out of the liver or ducts; discuss with a doctor.",
+ "cannotTellYou": "A high number alone does not say what is affecting flow; a doctor looks at symptoms and other liver tests."
+}

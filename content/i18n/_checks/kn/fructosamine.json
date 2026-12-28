@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "RSSDI notes it helps when HbA1c is unreliable, such as with haemoglobin variants.",
+  "Yes, thyroid function and some medicines can.",
+  "Kidney or liver problems and red cell breakdown can affect it.",
+  "Over time, sugar sticking this way affects vessels and nerves.",
+  "No, it varies; check your report."
+ ],
+ "lowMeans": "Lower average sugar, or low blood protein; a doctor can explain.",
+ "highMeans": "Average sugar may have been raised over recent weeks; discuss with a doctor.",
+ "cannotTellYou": "Changes in albumin can mislead it; a doctor does not decide from this alone."
+}
