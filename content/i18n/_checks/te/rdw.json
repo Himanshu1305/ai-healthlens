@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means cells are very even in size, usually nothing to worry about.",
+  "highMeans": "A higher value means more size variation, which can go with mixed nutrient shortages or early anaemia. Show a doctor.",
+  "cannotTellYou": "RDW alone does not give the cause. It is read with other counts, symptoms and history.",
+  "faqAnswers": [
+    "It helps tell apart different causes of anaemia.",
+    "Sometimes it shifts before other counts change much.",
+    "Low iron, B12 or folate levels, recent transfusion, thalassemia and chronic illness.",
+    "Usually no worry; ask about the rest of the report.",
+    "Ask whether another test is needed with the other counts."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level strongly points to running-down iron stores, with tiredness, less stamina or pale look, as less iron is available for red cells.",
+  "highMeans": "A high level can mean more stored iron, and also rises with inflammation, infection or liver strain, so a doctor reads it in context.",
+  "cannotTellYou": "Infection or inflammation also raises ferritin, so it cannot alone confirm why a value is low or high.",
+  "faqAnswers": [
+    "Yes it can; infection raises ferritin and may hide low stores. A doctor may retest after recovery.",
+    "Usually 3-6 months even with steady diet changes.",
+    "Low stores are common in women of childbearing age; tired relatives can ask a doctor about testing.",
+    "Iron deficiency is common in India, so it is used in health surveys, especially for women and children.",
+    "Dietary iron, ongoing blood loss, inflammation or infection, liver health and family history."
+  ]
+}

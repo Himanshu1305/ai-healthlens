@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low PTH with high calcium can mean the body senses enough calcium. With low calcium it can point to underactive glands. Talk to a doctor.",
+  "highMeans": "A high result can link to overactive glands, low vitamin D or long-term kidney disease, and can weaken bone over time. A doctor reads it with calcium.",
+  "cannotTellYou": "The number alone decides nothing; it is read with calcium, symptoms and history.",
+  "faqAnswers": [
+    "Both are needed to check calcium and phosphate balance and gland function.",
+    "Yes, vitamin D, kidney function and magnesium affect it.",
+    "There is mild daily variation.",
+    "Ranges differ by lab method; use the range on your report.",
+    "Ask how calcium, vitamin D and PTH look together."
+  ]
+}

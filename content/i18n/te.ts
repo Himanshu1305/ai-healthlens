@@ -5,6 +5,7 @@ export const TE_LABELS: LangLabels = {
   whatItMeasures: "ఈ టెస్ట్ దేనిని కొలుస్తుంది",
   lowMeans: "తక్కువగా ఉంటే అర్థం ఏమిటి",
   highMeans: "ఎక్కువగా ఉంటే అర్థం ఏమిటి",
+  cannotTellYou: "ఈ టెస్ట్ ఒక్కటే ఏం చెప్పలేదు",
   foods: "సంబంధిత ఆహారాలు",
   faq: "తరచుగా అడిగే ప్రశ్నలు",
   source: "మూలం",
