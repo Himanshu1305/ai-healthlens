@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or negative level is common and usually reassuring.",
+ "highMeans": "A higher level can mean the immune system is acting on thyroid proteins; read with other thyroid tests.",
+ "cannotTellYou": "This number alone does not show whether the thyroid is working well.",
+ "faqAnswers": [
+  "Both are thyroid antibodies with different targets; this one is aimed at thyroglobulin.",
+  "These antibodies can stick to a thyroglobulin sample and skew it.",
+  "People with immune conditions or family thyroid problems; iodine, sex and age matter.",
+  "No, it varies by laboratory.",
+  "Usually that little activity against this protein was seen."
+ ]
+}

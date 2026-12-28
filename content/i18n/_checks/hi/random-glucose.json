@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value means sugar was below the usual range at that moment; some feel shaky or lightheaded.",
+ "highMeans": "A higher value means sugar was raised at that moment; the doctor may repeat the test.",
+ "cannotTellYou": "One random reading does not settle things.",
+ "faqAnswers": [
+  "No, blood can be taken any time.",
+  "The number may be higher; tell the lab when and what you ate.",
+  "Last meal, drinks, activity, stress and some medicines.",
+  "It shows only one moment.",
+  "Fasting follows a night without food; random has no such condition."
+ ]
+}

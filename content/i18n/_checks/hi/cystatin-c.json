@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A very low level is usually not a concern.",
+ "highMeans": "A high level can mean the kidneys filter less well; it can pick up early changes creatinine misses.",
+ "cannotTellYou": "It does not show why; thyroid function or steroids can also change it.",
+ "faqAnswers": [
+  "It is a further check when creatinine estimates may be less exact.",
+  "It depends little on muscle, so it can help with high or low muscle mass.",
+  "Thyroid function, steroid medicines, age and inflammation.",
+  "No, it is an extra check.",
+  "Show the report to a doctor, who decides about further tests."
+ ]
+}

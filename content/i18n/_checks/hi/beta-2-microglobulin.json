@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is usually not a concern.",
+ "highMeans": "The commonest reason for a high level is reduced kidney clearance; inflammation, viral infections or immune activity can also raise it.",
+ "cannotTellYou": "This number alone cannot tell whether the reason is kidney, blood or immune.",
+ "faqAnswers": [
+  "One reading says little; the trend over time matters.",
+  "Yes, dialysis, age and tubule function affect it.",
+  "In some known blood conditions it is used with other tests as one input; never alone.",
+  "Yes, some viral infections such as HIV or CMV can raise it.",
+  "It points to the fine tubes rather than overall filtering."
+ ]
+}
