@@ -34,7 +34,7 @@ describe("LANG_INDEX Task 1 — positive", () => {
   it("index item count matches langPagesAll for the 8 staging langs, HINDI_PARAMETERS for hi", () => {
     for (const lang of LANG_CODES) {
       expect(langIndexItems(lang).length, lang).toBe(langPagesAll(lang).length);
-      expect(langIndexItems(lang).length, lang).toBe(44);
+      expect(langIndexItems(lang).length, lang).toBeGreaterThanOrEqual(44);
     }
     // NIGHT4 — Hindi expanded beyond 44; count follows HINDI_PARAMETERS length.
     expect(langIndexItems("hi").length).toBe(HINDI_PARAMETERS.length);

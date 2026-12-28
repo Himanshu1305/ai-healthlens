@@ -5,8 +5,10 @@
  * medicine — enforced by tests/growth-hindi.test.ts.
  */
 import type { HindiParameterPage } from "@/content/hi/types";
+import { NEW_PAGES } from "@/content/i18n/hi/index";
 
-export const HINDI_PARAMETERS: HindiParameterPage[] = [
+/** The older pages. New ones live in content/i18n/hi/part-NN.ts. */
+const BASE_PAGES: HindiParameterPage[] = [
   {
     slug: "hemoglobin",
     enSlug: "hemoglobin",
@@ -1697,6 +1699,8 @@ export const HINDI_PARAMETERS: HindiParameterPage[] = [
     lastReviewed: "2026-09-13",
   },
 ];
+
+export const HINDI_PARAMETERS: HindiParameterPage[] = [...BASE_PAGES, ...NEW_PAGES];
 
 export function getHindiParameter(slug: string): HindiParameterPage | null {
   return HINDI_PARAMETERS.find((p) => p.slug === slug) ?? null;

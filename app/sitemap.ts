@@ -248,7 +248,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Native staging languages (CONTENT_NIGHT Task 2) — only present in the sitemap
   // in the staging env (publishedLangPages filters them out in production).
   for (const { lang, page } of allPublishedLangPages().filter(
-    ({ page }) => !isReviewPending(getParameterPage(page.slug)),
+    ({ page }) => !isReviewPending(getParameterPage(page.enSlug)),
   )) {
     entries.push({
       url: `${base}/${lang}/parameters/${page.slug}`,

@@ -15,6 +15,8 @@ export interface LangLabels {
   whatItMeasures: string;
   lowMeans: string;
   highMeans: string;
+  /** Heading for cannotTellYou; needed once a page carries that note. */
+  cannotTellYou?: string;
   foods: string;
   faq: string;
   source: string;
@@ -37,11 +39,14 @@ export interface LangParameterPage {
   metaDescription: string;
   intro: string;
   whatItMeasures: string;
-  /** The fixed, already-cited range fact (verbatim from the English page). */
+  /** The fixed, already-cited range fact (verbatim from the English page).
+   *  "" when the English page has no clean range: the range box is then hidden. */
   rangeFact: string;
   citation: string;
   lowMeans: string;
   highMeans: string;
+  /** "What this test alone cannot tell you", when the page carries it. */
+  cannotTellYou?: string;
   foodsNote?: string;
   foodHubSlug?: string;
   faqs: LangFaq[];

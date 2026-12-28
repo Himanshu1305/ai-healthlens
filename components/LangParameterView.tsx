@@ -82,14 +82,16 @@ export function LangParameterView({
         <p className="leading-relaxed text-muted">{page.whatItMeasures}</p>
       </section>
 
-      <section className="space-y-2 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-range">
-        <h2 className="font-serif text-xl font-semibold text-ink">{labels.normalRange}</h2>
-        {/* The range is a scientific scale — always LTR (low→high), even on an
-            RTL page, so Western digits and units read left-to-right. */}
-        <p dir="ltr" className="text-ink tabular-nums" data-testid="lang-range-value">{page.rangeFact}</p>
-        <p className="text-xs text-muted">{labels.source}: {page.citation}</p>
-        <p className="text-sm text-status-warn">{labels.labsVary}</p>
-      </section>
+      {page.rangeFact && (
+        <section className="space-y-2 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-range">
+          <h2 className="font-serif text-xl font-semibold text-ink">{labels.normalRange}</h2>
+          {/* The range is a scientific scale — always LTR (low→high), even on an
+              RTL page, so Western digits and units read left-to-right. */}
+          <p dir="ltr" className="text-ink tabular-nums" data-testid="lang-range-value">{page.rangeFact}</p>
+          <p className="text-xs text-muted">{labels.source}: {page.citation}</p>
+          <p className="text-sm text-status-warn">{labels.labsVary}</p>
+        </section>
+      )}
 
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.lowMeans}</h2>
@@ -99,6 +101,15 @@ export function LangParameterView({
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.highMeans}</h2>
         <p className="leading-relaxed text-muted">{page.highMeans}</p>
       </section>
+
+      {page.cannotTellYou && (
+        <section className="space-y-2 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-cannot-tell">
+          {labels.cannotTellYou && (
+            <h2 className="font-serif text-xl font-semibold text-ink">{labels.cannotTellYou}</h2>
+          )}
+          <p className="leading-relaxed text-muted">{page.cannotTellYou}</p>
+        </section>
+      )}
 
       {page.foodsNote && (
         <section className="space-y-2" data-testid="lang-foods">

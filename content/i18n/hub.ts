@@ -12,23 +12,12 @@
  * native page's slug can differ — e.g. English "vitamin-d-25-oh" ↔ te "vitamin-d").
  */
 import { LANG_CODES } from "@/content/i18n/config";
+import { LANG_NAMES } from "@/content/i18n/names";
 import { publishedLangPages } from "@/content/i18n/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { publishedParameterPages, getParameterPage } from "@/content/parameters/data";
 
-/** Native + English display names for every supported language. NO flags. */
-export const LANG_NAMES: Record<string, { native: string; english: string }> = {
-  en: { native: "English", english: "English" },
-  hi: { native: "हिंदी", english: "Hindi" },
-  te: { native: "తెలుగు", english: "Telugu" },
-  kn: { native: "ಕನ್ನಡ", english: "Kannada" },
-  ml: { native: "മലയാളം", english: "Malayalam" },
-  ta: { native: "தமிழ்", english: "Tamil" },
-  es: { native: "Español", english: "Spanish" },
-  pt: { native: "Português", english: "Portuguese" },
-  bn: { native: "বাংলা", english: "Bengali" },
-  ar: { native: "العربية", english: "Arabic" },
-};
+export { LANG_NAMES };
 
 /**
  * Languages that are announced but not yet built — static placeholders only.
