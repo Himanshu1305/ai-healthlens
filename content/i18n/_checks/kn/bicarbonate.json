@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level can mean blood leans acidic, linked to kidney conditions, poorly controlled diabetes or severe diarrhoea. See a doctor promptly.",
+ "highMeans": "A high level can mean blood leans less acidic, with long vomiting, water pills or heavy antacid use. Discuss with a doctor.",
+ "cannotTellYou": "It alone cannot show the cause or seriousness; it is read with other electrolytes.",
+ "faqAnswers": [
+  "Lungs and kidneys together adjust the acid balance.",
+  "Heavy use can raise it. Tell your doctor.",
+  "It can fall in poorly controlled diabetes.",
+  "Severe diarrhoea can lower it.",
+  "If breathing is fast, or there is confusion or severe weakness."
+ ]
+}

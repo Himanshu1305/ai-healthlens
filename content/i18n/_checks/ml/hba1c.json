@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value usually reflects lower average sugar. Very low values can also point to conditions that shorten red cell life. Ask a doctor.",
+  "highMeans": "A high value can mean average sugar has been raised over recent months, which over time affects blood vessels and nerves. Worth discussing with a doctor.",
+  "cannotTellYou": "A single HbA1c cannot confirm or rule out diabetes; repeat testing and a doctor's review are needed.",
+  "faqAnswers": [
+    "It smooths out daily ups and downs and reflects the typical level over months, not one moment.",
+    "Yes. Targets are set individually by age, other conditions and how long someone has had diabetes.",
+    "Some anaemias, iron deficiency and unusual haemoglobin types can skew it. Some Indian populations carry these, so a doctor may use another measure.",
+    "The ADA cites walking after meals as one of the most practical lifestyle approaches for blood sugar.",
+    "It reflects about 3 months, so changes typically take at least 3 months to show."
+  ]
+}

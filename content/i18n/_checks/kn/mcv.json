@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low MCV means smaller cells, which can be linked to low iron or thalassemia trait, an inherited blood condition.",
+ "highMeans": "High MCV means larger cells, seen with low B12 or folate or much alcohol. Discuss with a doctor.",
+ "cannotTellYou": "A single result does not show a serious problem or its cause. A doctor reads it with other blood results.",
+ "faqAnswers": [
+  "Usually together with ferritin and haemoglobin.",
+  "Discuss it. One high result does not by itself mean something serious.",
+  "Yes, some tablets can raise it. Tell your doctor what you take.",
+  "It is common in some Indian communities and a frequent reason for low MCV.",
+  "It can differ slightly. Compare with the range on your own report."
+ ]
+}

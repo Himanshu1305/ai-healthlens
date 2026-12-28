@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value can mean the kidneys are filtering less well; discuss a low or falling value.",
+ "highMeans": "A higher value usually means the kidneys are filtering well.",
+ "cannotTellYou": "A single value cannot confirm kidney health without repeat testing.",
+ "faqAnswers": [
+  "It is estimated from creatinine rather than measured directly.",
+  "Yes. Hard exercise, dehydration or a high-protein meal can lower it temporarily.",
+  "Yes, muscle mass affects creatinine and so the estimate.",
+  "Some medicines can affect it. Tell your doctor what you take.",
+  "No need. Some reasons are temporary; repeat it if your doctor advises."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low TSH can mean a more active thyroid; low T3 or T4 can mean less hormone, with possible tiredness, feeling cold or dry skin.",
+  "highMeans": "High TSH can mean a slower thyroid; high T3 or T4 can go with feeling warm, anxious or a fast heartbeat. Worth discussing with a doctor.",
+  "cannotTellYou": "One value cannot show the cause; a doctor reads all three with symptoms and history.",
+  "faqAnswers": [
+    "TSH is the first signal; T3 and T4 are then read with it.",
+    "Yes, TSH ranges change by trimester and T3 and T4 are affected too.",
+    "The contraceptive pill and some medicines can change results; biotin can make TSH read falsely low.",
+    "The total includes both the protein-bound and the free part.",
+    "Values can be off for a while after a serious illness; ask when to test."
+  ]
+}

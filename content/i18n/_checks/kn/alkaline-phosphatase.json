@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is sometimes linked with certain nutrition gaps or thyroid conditions.",
+ "highMeans": "A high level can mean a blocked bile duct, liver inflammation or busier bone cells. Discuss with a doctor.",
+ "cannotTellYou": "ALP comes from liver or bone, so the source of a raised value cannot be told without further tests.",
+ "faqAnswers": [
+  "Growing children often have higher levels from bone activity.",
+  "Yes, pregnancy can raise it for harmless reasons.",
+  "Yes, a recent meal can change it.",
+  "GGT helps tell a bile source from a bone source.",
+  "Some medicines can. Tell your doctor what you take."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Too much water, hormone imbalance or heavy fluid intake can lower it, causing nausea, headache or confusion. See a doctor promptly.",
+ "highMeans": "It rises mostly when more water than salt is lost, often dehydration, with thirst or confusion. See a doctor.",
+ "cannotTellYou": "Sodium alone cannot give the cause; symptoms, medicines and other tests are needed.",
+ "faqAnswers": [
+  "Salt intake is one factor but water balance matters greatly; ask your doctor about diet.",
+  "Yes. Vomiting, diarrhoea and heavy sweating can change it.",
+  "Water pills can affect it. Do not stop them on your own.",
+  "Very large fluid intake can lower it.",
+  "If there is confusion, severe headache or feeling faint."
+ ]
+}

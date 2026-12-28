@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can sometimes mean fewer immune proteins are being made.",
+  "highMeans": "A high level can reflect a more active immune system or more antibody making. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total protein minus albumin.",
+    "It holds proteins used to fight infection.",
+    "Immune activity, inflammation, liver function, nutrition and age can affect it.",
+    "The ratio compares albumin with globulin.",
+    "A doctor may read it beside inflammation and liver findings."
+  ]
+}

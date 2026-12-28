@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level usually reflects healthy fat handling; very low levels are occasionally seen with poor nutrition.",
+  "highMeans": "A high level can reflect extra calories, insulin resistance or metabolic changes and is linked to heart risk. Worth discussing.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Refined carbs and sugar can raise them.",
+    "Yes, alcohol can raise them.",
+    "High-carbohydrate meals common in some Indian diets can raise them, often with low HDL.",
+    "Less refined carbs and sugar and more activity are cited as first steps.",
+    "Uncontrolled diabetes and family history can raise it."
+  ]
+}

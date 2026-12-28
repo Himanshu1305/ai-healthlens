@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low share is less common and can be linked to lower bone marrow output. Discuss with a doctor.",
+ "highMeans": "A high share can be seen with long-lasting infection or inflammation, or during recovery. Discuss with a doctor.",
+ "cannotTellYou": "This number alone cannot tell infection, recovery or another cause apart. A doctor reads it with other tests.",
+ "faqAnswers": [
+  "It can rise during recovery.",
+  "Long infections, inflammatory conditions, medicines, marrow activity and recovery.",
+  "It usually comes as part of the white cell breakdown in a CBC.",
+  "They engulf debris and dead cells and signal other immune cells.",
+  "Neither. Staying in range is usual."
+ ]
+}

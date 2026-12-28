@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is sometimes linked with certain nutrition gaps or thyroid conditions.",
+  "highMeans": "A high level can mean a blocked bile duct, liver inflammation or busier bone cells. Ask a doctor.",
+  "cannotTellYou": "It can come from liver or bone, so it cannot tell the source without further tests.",
+  "faqAnswers": [
+    "Yes, growing bones make it higher in children.",
+    "It can also rise harmlessly in pregnancy.",
+    "A recent meal can affect it.",
+    "GGT helps tell a bile source from a bone source.",
+    "Some medicines can change it."
+  ]
+}
