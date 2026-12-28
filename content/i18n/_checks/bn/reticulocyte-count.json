@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count can mean the marrow is making fewer red cells, linked to nutrient shortage or lower marrow activity. See your doctor.",
+  "highMeans": "A high count means the marrow is busy, as after blood loss or treatment of nutrient-related anaemia. Talk with your doctor.",
+  "cannotTellYou": "The count alone does not show why red cells are low. Haemoglobin, iron tests and history are needed.",
+  "faqAnswers": [
+    "The share of new cells helps show whether the body is responding.",
+    "Yes, after blood loss the marrow sends new cells quickly.",
+    "Iron and some vitamin levels affect new cell making, and a doctor will say which to check.",
+    "Often it must be ordered separately, so ask your doctor.",
+    "It shows the share of new cells among all red cells."
+  ]
+}

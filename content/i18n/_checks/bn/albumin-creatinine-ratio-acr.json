@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in the normal range is reassuring, with little albumin leaking compared with creatinine.",
+  "highMeans": "A higher ratio can mean more protein is passing through the kidney filter, which can happen with high sugar or blood pressure. Talk to your doctor.",
+  "cannotTellYou": "One sample does not show the full state of the kidneys. A doctor follows it over time with other tests and symptoms.",
+  "faqAnswers": [
+    "The first morning urine is preferred.",
+    "Indian guidelines advise at least a yearly check with diabetes or high blood pressure.",
+    "Hard exercise, fever or illness can shift it for a while.",
+    "Menstrual blood can disturb the result. Tell the lab and give it later if needed.",
+    "Low muscle means low creatinine, which can affect the ratio, and a doctor keeps that in mind."
+  ]
+}

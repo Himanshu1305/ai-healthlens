@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means small platelets and can link to lower marrow production or some nutrient shortages. Talk with your doctor.",
+  "highMeans": "A high value means larger platelets, possibly more being made or activated, seen in some inflammatory or heart settings. Show your doctor.",
+  "cannotTellYou": "MPV alone says little. A doctor uses platelet count, the CBC and symptoms.",
+  "faqAnswers": [
+    "fL is femtolitre, a very small volume unit.",
+    "Ranges differ slightly by lab, so use the printed one.",
+    "It can, so tell your doctor first.",
+    "Nutrition can matter, as can marrow activity, inflammation and platelet turnover.",
+    "MPV is average size, PDW is how spread out sizes are."
+  ]
+}

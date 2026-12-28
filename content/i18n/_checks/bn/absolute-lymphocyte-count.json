@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count can go with lower immunity, poor nutrition or some long-term illness. Discuss with your doctor.",
+  "highMeans": "A high count often means the body is fighting a virus and can be a normal immune response. Tell your doctor.",
+  "cannotTellYou": "The count alone cannot give the cause. Symptoms, past illness and the CBC are needed.",
+  "faqAnswers": [
+    "Age is one factor, so show your own report to your doctor.",
+    "Lymphocytes commonly rise with viral illness, and a doctor may recheck.",
+    "Treatments that lower immunity can reduce it.",
+    "Poor nutrition can lower it.",
+    "Not always, the actual number also depends on total white cells."
+  ]
+}

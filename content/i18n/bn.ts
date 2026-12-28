@@ -5,6 +5,7 @@ export const BN_LABELS: LangLabels = {
   whatItMeasures: "এই পরীক্ষা কী পরিমাপ করে",
   lowMeans: "কম হলে কী বোঝায়",
   highMeans: "বেশি হলে কী বোঝায়",
+  cannotTellYou: "শুধু এই টেস্ট থেকে যা জানা যায় না",
   foods: "সংশ্লিষ্ট খাবার",
   faq: "সাধারণ প্রশ্নোত্তর",
   source: "সূত্র",

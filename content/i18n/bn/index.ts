@@ -3,5 +3,7 @@
  * and the spread here. See prompts/data/native-writer-guide.md.
  */
 import type { LangParameterPage } from "@/content/i18n/types";
+import { PART_01 } from "./part-01";
+import { PART_02 } from "./part-02";
 
-export const NEW_PAGES: LangParameterPage[] = [];
+export const NEW_PAGES: LangParameterPage[] = [...PART_01, ...PART_02];

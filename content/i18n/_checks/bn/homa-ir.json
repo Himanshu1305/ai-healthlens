@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low score is taken to mean cells respond well to insulin, the more reassuring direction.",
+  "highMeans": "A high score may mean cells respond less well and the pancreas is strained. A doctor reads it with weight and other reports.",
+  "cannotTellYou": "The score is a calculation, not the whole story. Your condition and other tests are needed too.",
+  "faqAnswers": [
+    "A value below 2.0 is often used as a reference, but it varies by population and method.",
+    "If fasting sugar and insulin are already available, the score is calculated from them.",
+    "It could give a wrong picture because it is meant for fasting blood.",
+    "Yes. Sudden illness can change it, and weight and belly fat also matter.",
+    "Indian studies such as ICMR-INDIAB found insulin resistance appears at lower body weight in Indians."
+  ]
+}
