@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower free share lowers the ratio and may lead to further checks; it decides nothing alone.",
+  "highMeans": "A higher free share is generally the more reassuring direction.",
+  "cannotTellYou": "Alone it says very little and is not a cancer test.",
+  "faqAnswers": [
+    "When total PSA is borderline.",
+    "An enlarged prostate tends to raise the free share, which is reassuring.",
+    "Lab methods can shift the figure.",
+    "Time before testing can change it.",
+    "Called a tumour marker but never proof alone."
+  ]
+}

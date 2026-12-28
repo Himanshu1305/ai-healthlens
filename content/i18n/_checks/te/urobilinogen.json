@@ -1,0 +1,12 @@
+{
+  "lowMeans": "No trace at all can mean bile is not reaching the gut.",
+  "highMeans": "A raised result can go with faster red cell breakdown or the liver handling it less smoothly.",
+  "cannotTellYou": "It does not settle a liver question alone.",
+  "faqAnswers": [
+    "Afternoon samples read higher.",
+    "A stale or light-exposed sample can mislead.",
+    "High fluid intake can affect it.",
+    "Some antibiotics and medicines can change it.",
+    "Trace to range is normal."
+  ]
+}

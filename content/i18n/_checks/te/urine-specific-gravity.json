@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result often means a lot of fluid was drunk, sometimes weaker kidney concentration.",
+  "highMeans": "A high result often means dehydration at sampling, sometimes kidneys holding water.",
+  "cannotTellYou": "One sample only shows that moment and cannot alone show kidney disease.",
+  "faqAnswers": [
+    "No need; drinking a lot dilutes urine and changes the result.",
+    "Yes, water tablets can change it.",
+    "Dye from a scan can affect it.",
+    "Sugar or protein in urine can affect it.",
+    "A steady inability to concentrate is worth raising."
+  ]
+}

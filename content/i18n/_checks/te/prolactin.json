@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result is usually not a concern.",
+  "highMeans": "A high result can link to a benign pituitary growth, some medicines, underactive thyroid, stress or recent feeding.",
+  "cannotTellYou": "It does not give the cause; thyroid tests and symptoms are also needed.",
+  "faqAnswers": [
+    "It is highest during sleep; ask when to sample.",
+    "Stress at the draw can raise it.",
+    "Some medicines for mood, nausea or mental health can raise it; do not stop on your own.",
+    "Long high levels can quiet periods and lower fertility.",
+    "Yes, recent nipple stimulation or sexual activity can raise it."
+  ]
+}

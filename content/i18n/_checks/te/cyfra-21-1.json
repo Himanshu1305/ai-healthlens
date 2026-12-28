@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in range is reassuring when following a known condition.",
+  "highMeans": "A raised value most often reflects a benign cause such as reduced kidney clearance, lung condition or smoking.",
+  "cannotTellYou": "It cannot confirm or rule out cancer alone.",
+  "faqAnswers": [
+    "It is called a tumour marker but does not mean cancer is present.",
+    "No, many benign things can raise it.",
+    "No, it is not recommended for screening.",
+    "Reassuring but does not rule it out.",
+    "Yes, results vary between labs."
+  ]
+}

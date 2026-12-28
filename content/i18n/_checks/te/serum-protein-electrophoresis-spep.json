@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low albumin or gamma region can reflect nutrition, protein loss or reduced antibody production.",
+  "highMeans": "A broad gamma rise most often reflects infection, inflammation or liver disease; a narrow band needs follow-up, with MGUS considered first.",
+  "cannotTellYou": "An M-spike needs further tests; the pattern cannot name a diagnosis without clinical context.",
+  "faqAnswers": [
+    "A single narrow band, most often MGUS, a benign monitored finding.",
+    "No, most come from MGUS, far commoner than myeloma.",
+    "The overall shape and balance tell the story.",
+    "Yes, dehydration raises all bands.",
+    "Pregnancy typically raises the alpha-2 band."
+  ]
+}

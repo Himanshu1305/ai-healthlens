@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result leaves a larger usable share of sex hormones and often goes with higher weight, insulin resistance or underactive thyroid.",
+  "highMeans": "A high result holds more hormone, leaving a smaller usable share.",
+  "cannotTellYou": "It does not settle a hormone question alone.",
+  "faqAnswers": [
+    "Yes, estrogen pills raise it; tell the doctor.",
+    "Thyroid status changes it, so thyroid may be checked.",
+    "In men it tends to rise with age.",
+    "Mainly in the liver, so liver function affects it.",
+    "No, it depends on age, sex and lab."
+  ]
+}

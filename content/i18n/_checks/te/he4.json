@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value with CA-125 is reassuring but scan and exam still guide.",
+  "highMeans": "A raised value often reflects reduced kidney clearance or age.",
+  "cannotTellYou": "It is not a stand-alone cancer test.",
+  "faqAnswers": [
+    "The kidneys clear it, so reduced function raises it.",
+    "It nudges up after menopause.",
+    "Together they help the assessment.",
+    "No, trend, scan and exam are read together.",
+    "Yes, a tumour marker, never proof alone."
+  ]
+}

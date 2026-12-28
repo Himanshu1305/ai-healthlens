@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is not important and is usually not read into.",
+  "highMeans": "A higher value points to cell damage somewhere; the sub-type pattern and symptoms help locate it.",
+  "cannotTellYou": "It cannot say which cells, where or why; a single reading cannot be interpreted alone.",
+  "faqAnswers": [
+    "Ordinary causes include viral infection, muscle injury, hard exercise, liver disease, heavy drinking and red cells breaking.",
+    "Yes, red cells breaking during collection can falsely raise it.",
+    "Some cancers and blood disorders go with high LDH, but a high value does not mean cancer.",
+    "It stays in blood longer than CK-MB or troponin.",
+    "Ask which further tests would show where it is coming from."
+  ]
+}

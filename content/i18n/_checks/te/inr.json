@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is read with the rest of the panel.",
+  "highMeans": "A higher value is read in the context of blood-thinning medicines and the clinical picture.",
+  "cannotTellYou": "The printed range is for people not on blood thinners; the target on a blood thinner is set by the treating team.",
+  "faqAnswers": [
+    "The doctor sets the target; do not change the dose yourself.",
+    "Diet, especially vitamin K, can affect it.",
+    "INR is calculated from PT.",
+    "Liver function can change it.",
+    "To compare clotting over time and between labs."
+  ]
+}

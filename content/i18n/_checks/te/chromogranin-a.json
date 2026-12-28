@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value in range is reassuring when following a known condition.",
+  "highMeans": "A raised value most often reflects acidity tablets or reduced kidney clearance.",
+  "cannotTellYou": "It cannot confirm or rule out cancer alone.",
+  "faqAnswers": [
+    "Yes, markedly, e.g. omeprazole and pantoprazole; stop only on doctor's advice, then retest.",
+    "It is called a tumour marker but a rise does not mean cancer.",
+    "Kidney and liver disease, bowel inflammation, high BP and chronic gastritis.",
+    "No, it is for monitoring a known tumour.",
+    "No, the trend and history matter."
+  ]
+}

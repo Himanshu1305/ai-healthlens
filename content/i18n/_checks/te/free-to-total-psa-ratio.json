@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower percentage raises the chance a doctor suggests further checks; it is never a diagnosis.",
+  "highMeans": "A higher percentage generally is the reassuring direction.",
+  "cannotTellYou": "It is not a cancer test and neither confirms nor rules it out.",
+  "faqAnswers": [
+    "It helps weigh a biopsy when PSA is borderline.",
+    "An enlarged prostate pushes it higher.",
+    "Inflammation or infection can affect it.",
+    "No, lab method shifts the cutoff.",
+    "No, it is often repeated and read with exam and history."
+  ]
+}

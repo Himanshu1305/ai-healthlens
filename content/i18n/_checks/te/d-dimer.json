@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal value makes a recent clot less likely.",
+  "highMeans": "A higher value has many ordinary causes and needs clinical context.",
+  "cannotTellYou": "It cannot say what is causing a rise.",
+  "faqAnswers": [
+    "Yes, pregnancy raises it.",
+    "Infection can raise it.",
+    "Older age raises it.",
+    "Recent surgery raises it.",
+    "Mainly to help rule out a clot when suspicion is low."
+  ]
+}
