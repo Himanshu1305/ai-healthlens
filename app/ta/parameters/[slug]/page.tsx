@@ -5,6 +5,8 @@ import { brand } from "@/lib/brand";
 import { isPublished } from "@/lib/publish";
 import { LangParameterView } from "@/components/LangParameterView";
 import { hreflangFor } from "@/lib/i18n/hreflang";
+import { robotsFor } from "@/lib/parameters/review-pending";
+import { getParameterPage } from "@/content/parameters/data";
 import { langPagesAll, getLangPage, langLabels, langConfig } from "@/content/i18n/data";
 
 // ta parameter pages — native Tamil, production for review.
@@ -26,6 +28,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   return {
     title: `${p.h1} — ${p.testName} | ${brand.name}`,
     description: p.metaDescription,
+    robots: robotsFor(getParameterPage(p.enSlug)),
     alternates: { canonical: url, languages: { ...hreflangFor(p.enSlug, base), [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
     openGraph: { title: `${p.h1} — ${p.testName}`, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
   };

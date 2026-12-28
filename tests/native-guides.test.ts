@@ -14,6 +14,7 @@ import { getLangPage } from "@/content/i18n/data";
 import { getHindiParameter } from "@/content/hi/parameters";
 import { diagnosticInferenceViolations, predictionViolations } from "@/lib/content/synthesis-safety";
 import sitemap from "@/app/sitemap";
+import { isReviewPending } from "@/lib/parameters/review-pending";
 import existing from "./fixtures/native-existing-slugs.json";
 
 const en = getParameterPage("hemoglobin")!;
@@ -96,7 +97,9 @@ describe.each(LANGS)("%s guides", (lang) => {
 
   it("every old URL still resolves, and every page is in the sitemap", () => {
     for (const slug of existing[lang]) expect(find(lang, slug), slug).not.toBeNull();
-    for (const p of all) expect(urls.has(`/${lang}/parameters/${p.slug}`), p.slug).toBe(true);
+    // A review-pending English page is noindex and left out of the sitemap, so its native pages are too.
+    for (const p of all)
+      expect(urls.has(`/${lang}/parameters/${p.slug}`), p.slug).toBe(!isReviewPending(getParameterPage(p.enSlug)));
     for (const u of urls) {
       const m = u.match(new RegExp(`^/${lang}/parameters/(.+)$`));
       if (m) expect(find(lang, m[1]), u).not.toBeNull();
