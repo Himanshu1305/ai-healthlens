@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means the antibody was not found. It may be too early in the illness.",
+  "highMeans": "A positive result can be linked with past or current dengue, and related viruses can cross-react. Your doctor and confirming tests decide which.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Dengue is common in tropical Asia, so it may be a past infection. It needs context.",
+    "A second infection carries a greater risk of severe illness.",
+    "Yes. Related viruses such as Zika can change the result.",
+    "Yes. The day of illness and the test kit can affect the result.",
+    "No. A doctor reads it with NS1, IgM and symptoms."
+  ]
+}

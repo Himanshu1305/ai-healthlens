@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be linked with some diabetes medicines, too little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical help.",
+  "highMeans": "A higher result can be linked with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Fasting is taken without having eaten. Random can be taken at any time of day.",
+    "Indian labs often report fasting and after-meal sugar separately. Note the label and sampling time.",
+    "It can. Stress and sudden illness can change the number.",
+    "Yes. Physical activity, alcohol and some medicines can change sugar.",
+    "No. A doctor decides after a repeat test or HbA1c."
+  ]
+}

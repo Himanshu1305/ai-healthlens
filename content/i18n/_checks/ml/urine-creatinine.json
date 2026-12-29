@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "highMeans": "A higher amount can be linked with a concentrated sample, high meat intake or more muscle. Unusual values can also be linked with kidney problems or muscle breakdown.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Yes. If part of the collection is missed, the result is affected.",
+    "Yes. Drinking more makes urine dilute.",
+    "Yes. Muscle mass and age change the amount.",
+    "Indian reports often show it beside protein or microalbumin, mainly in diabetes follow-up.",
+    "Yes. Some tablets can also change it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count of zero or near zero is normal. No concern goes with a low value.",
+  "highMeans": "A higher count can be seen with infection, inflammation or bone marrow conditions. A blood film or repeat test may be advised.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Acute stress on the body can affect it.",
+    "Indian labs increasingly print IG values from automated counters.",
+    "A small value on its own is rarely significant.",
+    "Yes. Current infection and marrow health matter too.",
+    "The analyser used can affect the result."
+  ]
+}

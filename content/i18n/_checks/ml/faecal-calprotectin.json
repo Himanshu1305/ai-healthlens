@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level makes inflammatory bowel disease less likely. False negatives can happen, especially in children.",
+  "highMeans": "A higher level is usually linked with bowel inflammation. Infection, coeliac disease, some pain medicines and inflammatory bowel disease are possible reasons.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "It can raise this marker. Tell your doctor.",
+    "Anti-inflammatory pain medicines can affect it.",
+    "Yes. Age can affect the level.",
+    "Treatment already given can change the result.",
+    "Sample handling can affect the result."
+  ]
+}

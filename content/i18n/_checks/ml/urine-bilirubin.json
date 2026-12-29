@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is the expected result.",
+  "highMeans": "A positive result can be linked with liver disease such as hepatitis or cirrhosis, blocked bile ducts or tumours. Blood tests and your doctor decide.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Light exposure of the sample can affect the result.",
+    "It can. Gallstones or blocked ducts can be a factor.",
+    "Some medicines can. Tell your doctor what you take.",
+    "Jaundice with fever needs prompt medical review.",
+    "It may be listed among the dipstick findings on your urine report."
+  ]
+}

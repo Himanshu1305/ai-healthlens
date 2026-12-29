@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not exclude typhoid. Timing and the kit both affect the result.",
+  "highMeans": "A positive result can be linked with a recent typhoid infection, but false positives happen. Confirming tests and your doctor decide.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Sometimes it is read beside a Widal test.",
+    "Through contaminated food and water.",
+    "Yes. The day of fever and the method can change the result.",
+    "It can. Other infections can also affect the result.",
+    "No. See a doctor first."
+  ]
+}

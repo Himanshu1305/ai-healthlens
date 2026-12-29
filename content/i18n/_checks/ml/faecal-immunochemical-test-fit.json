@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the cut-off, serious bowel disease is less likely. Ongoing symptoms still need medical review.",
+  "highMeans": "At or above the cut-off, referral for bowel examination is advised. A positive result does not always mean cancer.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "No. The 10 µg/g level is from UK guidance. Ask your doctor which cut-off your lab uses.",
+    "Piles and other bleeding sources can affect the result.",
+    "Bleeding that comes and goes may be missed.",
+    "Yes. The way of collecting and the kit affect the result.",
+    "Still see your doctor."
+  ]
+}

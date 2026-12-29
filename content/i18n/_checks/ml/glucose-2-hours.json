@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Hard exercise and some tablets can lower glucose. Tell your doctor if you felt shaky or faint.",
+  "highMeans": "140 to 199 mg/dL is called impaired glucose tolerance, and 200 or above falls in the diabetes range. Your doctor confirms this.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "No. This is a test with a measured glucose drink.",
+    "No. Pregnancy testing uses different limits.",
+    "Yes. Exact timing matters.",
+    "Activity during the wait can affect the result. Follow the lab's advice.",
+    "It can affect the result. Tell your doctor."
+  ]
+}

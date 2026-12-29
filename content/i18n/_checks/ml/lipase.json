@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result is uncommon and can be linked with long-term pancreas damage. It is rarely acted on by itself.",
+  "highMeans": "A higher result can be linked with pancreas inflammation or blockage, gallbladder disease, bowel problems or kidney disease. It is read with symptoms and scans.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Yes. Indian labs use different kits. Compare only with the range on your own report.",
+    "It can. Kidney function can change the level.",
+    "Yes. Some medicines and alcohol can affect it.",
+    "Gallbladder or bowel illness can also change it.",
+    "A small rise can have other explanations. Talk to your doctor."
+  ]
+}

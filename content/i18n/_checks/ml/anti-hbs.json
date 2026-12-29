@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet, or fading antibodies. Your doctor may suggest a booster or further tests.",
+  "highMeans": "A level of 10 mIU/mL or more after vaccination can be linked with protection. It can also appear after recovery from infection.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Yes. The number of doses and time since vaccination matter.",
+    "Many are unsure. Bring any vaccination record to your appointment.",
+    "It can. Age and body weight can also affect the response.",
+    "Weakened immunity can affect the level.",
+    "Yes. Antibodies can fade with time."
+  ]
+}

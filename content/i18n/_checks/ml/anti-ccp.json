@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means the antibodies were not found. It does not fully rule out joint disease.",
+  "highMeans": "Positive means the antibodies were found. With a positive rheumatoid factor and symptoms, rheumatoid arthritis becomes more likely. Only your doctor can conclude this.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Rheumatoid factor status changes how the result is read.",
+    "A rheumatologist reads both together.",
+    "Yes. Results can vary with the kit.",
+    "The stage of joint illness can affect it.",
+    "Some can. Tell your doctor about all of them."
+  ]
+}
