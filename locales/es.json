@@ -537,7 +537,7 @@
     "submit": "Ver mis resultados",
     "submitting": "Estamos preparando tus resultados…",
     "errNoRows": "Añade por lo menos una prueba con su valor.",
-    "errRows": "Revisa las filas marcadas. Cada una necesita el nombre y un número solo (usa punto para los decimales). El «desde» no puede ser mayor que el «hasta».",
+    "errRows": "Revisa las filas marcadas. Cada una necesita el nombre y un número solo (para los decimales vale punto o coma). El «desde» no puede ser mayor que el «hasta».",
     "errMax": "Puedes escribir hasta {max} pruebas a la vez.",
     "errRate": "Vas muy rápido. Espera {seconds} segundos y prueba otra vez.",
     "errLimit": "Ya usaste todos tus informes gratis.",

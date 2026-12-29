@@ -537,7 +537,7 @@
     "submit": "Ver meus resultados",
     "submitting": "Montando seus resultados…",
     "errNoRows": "Coloque pelo menos um exame com o valor dele.",
-    "errRows": "Veja as linhas marcadas. Cada uma precisa do nome do exame e de um número simples (use ponto nas casas decimais). O início da faixa não pode ser maior que o fim.",
+    "errRows": "Veja as linhas marcadas. Cada uma precisa do nome do exame e de um número simples (nas casas decimais vale ponto ou vírgula). O início da faixa não pode ser maior que o fim.",
     "errMax": "Você pode colocar até {max} exames de cada vez.",
     "errRate": "Você está enviando rápido demais. Espere {seconds} segundos e tente de novo.",
     "errLimit": "Você chegou ao limite de relatórios grátis.",
