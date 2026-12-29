@@ -303,7 +303,8 @@ describe("page copy, links and migration", () => {
     }
   });
   it("is linked from the homepage, upload page and search index", () => {
-    expect(read("app/(marketing)/page.tsx")).toContain('href: "/enter-results"');
+    // The homepage tiles moved into components/home/HomeView.tsx (native homepages, Dec 2026).
+    expect(read("components/home/HomeView.tsx")).toContain('href: "/enter-results"');
     expect(read("app/(app)/upload/page.tsx")).toContain('href="/enter-results"');
     expect(read("public/search-index.json")).toContain('"/enter-results"');
   });
