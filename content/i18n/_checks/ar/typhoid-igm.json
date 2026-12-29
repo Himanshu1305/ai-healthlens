@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not exclude typhoid. Timing and the kit both affect the result.",
+  "highMeans": "Positive can support a recent typhoid infection, but false positives happen. Confirmatory testing and your doctor decide.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "When fever has continued for several days and typhoid is being considered.",
+    "It can give a quicker hint than culture while the doctor decides on next steps.",
+    "Day of fever, the test method, past infection and other infections.",
+    "Typhoid spreads through contaminated food and water.",
+    "It is sometimes read beside a Widal test."
+  ]
+}

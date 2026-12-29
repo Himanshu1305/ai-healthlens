@@ -13,12 +13,12 @@ const ACUTE: Record<string, string> = {
   "NT-proBNP": "nt-probnp",
   Procalcitonin: "procalcitonin",
   "Beta-hCG": "beta-hcg",
-  // 27 Dec batch (native versions follow in the next native-guides run).
+  // 27 Dec batch.
   "High-Sensitivity Troponin I": "high-sensitivity-troponin-i",
   Lactate: "lactate",
 };
 /** Guides that already have native versions carrying the signs. */
-const NATIVE_DONE = ["troponin-i", "high-sensitivity-troponin-t", "ck-mb", "myoglobin", "bnp", "nt-probnp", "procalcitonin", "beta-hcg"];
+const NATIVE_DONE = ["troponin-i", "high-sensitivity-troponin-t", "ck-mb", "myoglobin", "bnp", "nt-probnp", "procalcitonin", "beta-hcg", "high-sensitivity-troponin-i", "lactate"];
 const LANGS = ["hi", "bn", "te", "ta", "kn", "ml", "es", "pt", "ar"];
 
 describe("urgent-help signs on acute-marker guides", () => {

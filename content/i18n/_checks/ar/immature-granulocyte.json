@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value of zero is normal. A low figure carries no concern.",
+  "highMeans": "A higher percentage can be associated with infection, inflammation or marrow conditions. It is interpreted with the rest of the count.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "The percentage is affected by other cells; the absolute count helps check it.",
+    "A quick signal that the marrow may be pushing out white cells faster than usual.",
+    "With fever, total white count and other findings.",
+    "Total white count, infection or inflammation, acute stress, marrow health and the analyser.",
+    "No. It appears in Indian fever panels but cannot tell one cause from another."
+  ]
+}

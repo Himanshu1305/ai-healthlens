@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative titre does not rule typhoid out, especially early in a fever. A blood culture is usually the firmer test.",
+  "highMeans": "A raised titre can occur with typhoid, but also after past infection, vaccination or other fevers. Confirmatory testing and your doctor decide what it means.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "Past infection or vaccination can leave antibodies, so a raised H result may not reflect a current illness.",
+    "Together with the O antigen test during a fever workup.",
+    "Reading both gives a slightly fuller picture.",
+    "Past typhoid, vaccination, timing in the fever, other infections and the lab cut-off.",
+    "Widal is still widely used in India and often relied on despite its limits."
+  ]
+}

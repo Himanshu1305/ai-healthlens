@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the cut-off, serious bowel disease is less likely. Ongoing symptoms still need medical review.",
+  "highMeans": "At or above the cut-off, referral for bowel examination is advised. A positive finding does not always mean cancer.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "When bowel changes, anaemia or tummy complaints need checking, to decide on further examination.",
+    "It counts bleeding too slight to see, helping decide who should have a colonoscopy sooner.",
+    "Piles and other bleeding, how the sample was collected, the kit and bleeding that comes and goes.",
+    "The 10 µg/g threshold comes from UK guidance. Ask which cut-off your lab applies.",
+    "No, it is a sorting tool, not an answer on its own."
+  ]
+}

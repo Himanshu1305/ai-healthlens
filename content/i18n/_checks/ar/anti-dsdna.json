@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result means the antibodies were not found at a measurable level. Lupus can still be present.",
+  "highMeans": "A positive or raised result can support a lupus assessment and sometimes tracks its activity. It does not confirm anything alone.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "When lupus is suspected, often after a positive ANA, and to follow people who have it.",
+    "The antibodies are fairly specific to lupus and help a specialist weigh it.",
+    "Test method, disease activity, treatment, other immune conditions and repeat timing.",
+    "Ask which method each lab used before comparing.",
+    "In India it is usually sent after ANA testing."
+  ]
+}

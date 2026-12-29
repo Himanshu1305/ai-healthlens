@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet, or fading antibodies. Your doctor may suggest a booster or further tests.",
+  "highMeans": "A level of 10 mIU/mL or more after vaccination suggests protection. It can also appear after recovery from infection.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "To check response to vaccination, often in health workers, and as part of a hepatitis B panel.",
+    "Number of doses, time since vaccination, age, smoking and body weight, and weakened immunity.",
+    "Many Indian adults are unsure. Bring any vaccination record to your appointment.",
+    "Whether the immune system has a ready defence against the virus.",
+    "It is the antibody against the hepatitis B surface antigen."
+  ]
+}

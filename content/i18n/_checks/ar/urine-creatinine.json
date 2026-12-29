@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "highMeans": "A higher amount can be linked with a concentrated sample, high meat intake or more muscle mass. Unusual values can also reflect kidney problems or muscle breakdown.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "The body releases it fairly steadily, so it works as a yardstick for other substances in the sample.",
+    "Fluid intake, muscle mass and age, meat, some medicines and whether all 24 hours were collected.",
+    "Yes, it helps assess kidney function.",
+    "Usually beside protein or microalbumin, mainly in diabetes follow-up.",
+    "No. Both directions can matter."
+  ]
+}

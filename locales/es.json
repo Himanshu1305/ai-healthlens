@@ -497,7 +497,7 @@
     "fallbackNote": "Este aparato no tiene voz en tu idioma, así que el resumen se lee en inglés.",
     "error": "No pudimos leerlo en voz alta en este aparato.",
     "greeting": "Hola. Te voy a contar en pocas palabras lo que dice tu informe.",
-    "score": "Tienes {score} de 100 en valores dentro del rango.",
+    "score": "Valores dentro del rango: {score} de 100.",
     "urgentIntro": "Ve pronto al médico para revisar estas partes.",
     "attentionIntro": "Estas partes necesitan atención.",
     "systemLine": "{system}: {names}.",
