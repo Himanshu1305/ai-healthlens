@@ -1,8 +1,10 @@
 "use client";
 
 import { useMemo } from "react";
+import { useLocale } from "next-intl";
 import { CalendarPlus } from "lucide-react";
 import { googleCalendarUrl, retestIcs } from "@/lib/results/glance";
+import { htmlLangFor, isHomeLang } from "@/lib/i18n/home-lang";
 
 /**
  * RetestReminder — Dec 2026. Adds a "recheck" date to the reader's own calendar
@@ -29,7 +31,10 @@ export function RetestReminder({
     () => `data:text/calendar;charset=utf-8,${encodeURIComponent(retestIcs(date, tests))}`,
     [date, tests],
   );
-  const pretty = date.toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" });
+  // Dec 2026 — the date in the reader's language, with everyday 0–9 digits.
+  const locale = useLocale();
+  const dateLocale = isHomeLang(locale) ? `${htmlLangFor(locale)}-u-nu-latn` : undefined;
+  const pretty = date.toLocaleDateString(dateLocale, { day: "numeric", month: "short", year: "numeric" });
 
   return (
     <div data-testid="retest-reminder" className="flex flex-col gap-2 text-sm">

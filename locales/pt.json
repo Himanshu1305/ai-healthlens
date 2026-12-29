@@ -444,5 +444,12 @@
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
     "chooseLanguage": "Escolher idioma"
+  },
+  "scale": {
+    "yourResult": "Seu resultado",
+    "scale": "Escala"
+  },
+  "urgent": {
+    "title": "Procure ajuda agora"
   }
 }

@@ -9,7 +9,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { AppShell } from "@/components/AppShell";
 import { HideOnNativeHome } from "@/components/home/native/HideOnNativeHome";
 import { localeDir } from "@/lib/i18n";
-import { HOME_LANG_HEADER, htmlLangFor, isHomeLang } from "@/lib/i18n/home-lang";
+import { HOME_LANG_HEADER, UI_LANG_HEADER, htmlLangFor, isHomeLang, parseUiLang } from "@/lib/i18n/home-lang";
 import "./globals.css";
 
 // Self-hosted (build-time inlined) subsets. Inter is banned by the design system.
@@ -111,18 +111,24 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const locale = await getLocale();
-  const messages = await getMessages();
+  const h = await headers();
   // Set by middleware for /hi, /ta, … so <html lang dir> is right in the HTML.
-  const homeLang = (await headers()).get(HOME_LANG_HEADER);
+  const homeLang = h.get(HOME_LANG_HEADER);
+  // Dec 2026 — on /<lang>/… pages and on the reader's own upload/results pages the
+  // top menu, footer and every client component speak the reader's language.
+  const ui = isHomeLang(homeLang) ? null : parseUiLang(h.get(UI_LANG_HEADER));
+  const messages = ui ? await getMessages({ locale: ui.lang }) : await getMessages();
+  const htmlLang = isHomeLang(homeLang) ? htmlLangFor(homeLang) : ui ? htmlLangFor(ui.lang) : locale;
+  const htmlDir = isHomeLang(homeLang) ? localeDir(homeLang) : ui?.fromPath ? localeDir(ui.lang) : undefined;
 
   return (
     <html
-      lang={isHomeLang(homeLang) ? htmlLangFor(homeLang) : locale}
-      dir={isHomeLang(homeLang) ? localeDir(homeLang) : undefined}
+      lang={htmlLang}
+      dir={htmlDir}
       className={`${fraunces.variable} ${sourceSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
-        <NextIntlClientProvider messages={messages}>
+        <NextIntlClientProvider locale={ui?.lang ?? locale} messages={messages}>
           {/* NAV_UX Fix 1 — AppShell adds the persistent left sidebar for signed-in
               users and shifts this content right on desktop via a CSS margin. It
               renders nothing extra for signed-out users or on /share/[token]. */}
@@ -132,7 +138,7 @@ export default async function RootLayout({
             </HideOnNativeHome>
             <main className="flex-1">{children}</main>
             <HideOnNativeHome>
-              <SiteFooter />
+              <SiteFooter lang={ui?.lang} />
             </HideOnNativeHome>
           </AppShell>
         </NextIntlClientProvider>

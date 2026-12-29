@@ -444,5 +444,12 @@
     "openMenu": "মেনু খুলুন",
     "closeMenu": "মেনু বন্ধ করুন",
     "chooseLanguage": "ভাষা বাছুন"
+  },
+  "scale": {
+    "yourResult": "আপনার রেজাল্ট",
+    "scale": "স্কেল"
+  },
+  "urgent": {
+    "title": "এখনই সাহায্য নিন"
   }
 }

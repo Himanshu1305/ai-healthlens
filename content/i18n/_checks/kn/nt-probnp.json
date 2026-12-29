@@ -1,12 +1,12 @@
 {
- "lowMeans": "In the right setting, a low result makes major heart fluid overload less likely.",
- "highMeans": "A raised result goes with more heart wall stress. Talk with a doctor.",
- "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history, scans and other tests.",
- "faqAnswers": [
-  "Yes, it rises with age, so age-adjusted values are used.",
-  "Kidney disease slows clearance and pushes it up.",
-  "Extra weight can lower it and hide an expected rise.",
-  "An irregular heartbeat can raise it apart from pumping strength.",
-  "India has much rheumatic heart disease and BP-related strain, often in younger adults, so hospitals use it more."
- ]
+  "lowMeans": "In the right setting, a low result makes major heart fluid overload less likely.",
+  "highMeans": "A raised result goes with more heart wall stress. Talk with a doctor. Sudden breathlessness much worse than usual needs help at once. So do chest pain or feeling faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history, scans and other tests.",
+  "faqAnswers": [
+    "Yes, it rises with age, so age-adjusted values are used.",
+    "Kidney disease slows clearance and pushes it up.",
+    "Extra weight can lower it and hide an expected rise.",
+    "An irregular heartbeat can raise it apart from pumping strength.",
+    "India has much rheumatic heart disease and BP-related strain, often in younger adults, so hospitals use it more."
+  ]
 }

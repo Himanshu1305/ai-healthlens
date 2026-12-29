@@ -363,7 +363,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Ele é feito por células da placenta no início. O exame confirma a gravidez e acompanha como ela vai. Também ajuda a investigar alguns tumores raros.",
     "rangeFact": "",
     "citation": "[ACOG, 2018]",
-    "lowMeans": "Um valor menor que o esperado para o tempo de gravidez pode apontar gravidez fora do útero ou problema no começo. Converse com seu médico.",
+    "lowMeans": "Um valor menor que o esperado para o tempo de gravidez pode apontar gravidez fora do útero ou problema no começo. Converse com seu médico. Na gravidez, dor forte e repentina na barriga ou dor na ponta do ombro precisa de ajuda na hora. Também sangramento forte, muita tontura ou sensação de desmaio. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "highMeans": "Um valor muito alto pode andar junto com gêmeos, gravidez molar ou certos tumores raros. Seu médico ajuda a entender.",
     "cannotTellYou": "O beta-hCG não é exclusivo de tumor: um valor alto não quer dizer câncer, e um normal não garante que não há. Em mulher em idade fértil, primeiro se verifica gravidez. Em homens, um valor alto sempre pede investigação.",
     "faqs": [

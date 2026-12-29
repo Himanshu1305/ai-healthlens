@@ -165,6 +165,9 @@ export interface ParameterFact {
   extraSources?: Source[];
   highMeans: string;
   lowMeans: string;
+  /** Dec 2026 — "get help now" signs for acute markers (heart, sepsis, early
+   *  pregnancy), shown in its own box. Based on NHS emergency guidance. */
+  urgentHelp?: string;
   factors: string[];
   indiaContext?: string;
   /** Day 7: authored, grouped, uncapped doctor questions (optional override). */
@@ -359,6 +362,7 @@ export interface ParameterPageContent {
   hasIndiaRange: boolean;
   highMeans: string;
   lowMeans: string;
+  urgentHelp?: string;
   factorsAffecting: string[];
   indiaContext?: string;
   /** Day 7: grouped, uncapped doctor questions (replaces questionsForDoctor). */

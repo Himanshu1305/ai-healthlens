@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { bandLabel, bandText } from "@/lib/i18n/band-labels";
 import { foodLinkForResult } from "@/lib/results/food-link";
 import { HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
@@ -75,6 +76,7 @@ export async function ParameterCard({
   const loc = locale ?? "en";
   const t = await getTranslations({ locale: loc, namespace: "results" });
   const tp = await getTranslations({ locale: loc, namespace: "parameters" });
+  const ts = await getTranslations({ locale: loc, namespace: "scale" });
   const directionLabels = {
     higher_is_better: tp("directionHigher"),
     lower_is_better: tp("directionLower"),
@@ -197,7 +199,7 @@ export async function ParameterCard({
           list). Shown whenever the lab printed named bands; a simple single-range
           param has bands.length === 0 and keeps only the ValueLine above. */}
       {bands.length > 0 && !p.isQualitative && (
-        <BandedScale bands={bands} value={p.value} unit={p.unit} />
+        <BandedScale bands={bands} value={p.value} unit={p.unit} yourResultLabel={ts("yourResult")} scaleLabel={ts("scale")} />
       )}
 
       {/* NIGHT1B task-13 — when the lab printed NO named bands of its own, but a
@@ -206,11 +208,13 @@ export async function ParameterCard({
           the label names the published range, never a diagnosis. */}
       {bands.length === 0 && !p.isQualitative && authoredScale && authoredScale.activeIndex >= 0 && (
         <BandedScale
-          bands={authoredScale.bands}
+          bands={authoredScale.bands.map((b) => ({ ...b, label: bandLabel(b.label, loc), text: bandText(b.text, loc) }))}
           value={p.value}
           unit={p.unit}
           activeIndex={authoredScale.activeIndex}
           sourceNote={authoredScale.source}
+          yourResultLabel={ts("yourResult")}
+          scaleLabel={ts("scale")}
         />
       )}
 

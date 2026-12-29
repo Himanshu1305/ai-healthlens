@@ -1247,5 +1247,12 @@
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "chooseLanguage": "Choose language"
+  },
+  "scale": {
+    "yourResult": "Your result",
+    "scale": "Scale"
+  },
+  "urgent": {
+    "title": "Get help now"
   }
 }

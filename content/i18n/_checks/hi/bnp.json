@@ -1,12 +1,12 @@
 {
- "lowMeans": "A low value is reassuring and goes with a lower chance of major heart wall stretch.",
- "highMeans": "A higher value goes with higher pressure in the heart and a heavier load. Talk to your doctor.",
- "cannotTellYou": "One number is not enough. It is read with symptoms, history, exam and scans.",
- "faqAnswers": [
-  "No, they are different with different cut-offs.",
-  "Yes, levels run higher when kidneys clear it slowly.",
-  "It runs lower with extra weight even if the load is up.",
-  "BNP clears faster and reacts sooner to treatment changes.",
-  "Irregular heartbeat or lung pressure can raise it."
- ]
+  "lowMeans": "A low value is reassuring and goes with a lower chance of major heart wall stretch.",
+  "highMeans": "A higher value goes with higher pressure in the heart and a heavier load. Talk to your doctor. Sudden breathlessness much worse than usual needs help at once. So do chest pain or feeling faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One number is not enough. It is read with symptoms, history, exam and scans.",
+  "faqAnswers": [
+    "No, they are different with different cut-offs.",
+    "Yes, levels run higher when kidneys clear it slowly.",
+    "It runs lower with extra weight even if the load is up.",
+    "BNP clears faster and reacts sooner to treatment changes.",
+    "Irregular heartbeat or lung pressure can raise it."
+  ]
 }

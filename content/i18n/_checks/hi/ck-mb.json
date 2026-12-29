@@ -1,12 +1,12 @@
 {
- "lowMeans": "A normal value makes major heart muscle injury unlikely at that time. Repeat tests and symptoms still matter.",
- "highMeans": "A raised value, especially above 6% of total CK, suggests the heart is involved. Talk to your doctor.",
- "cannotTellYou": "One number is not enough. The doctor reads symptoms, history and other tests together.",
- "faqAnswers": [
-  "Yes, it goes up and then comes down over time.",
-  "Yes, with large amounts of muscle damage.",
-  "Poor kidney function slows its clearing.",
-  "Several readings over time tell more than one.",
-  "Troponin has largely replaced it, though doctors may still weigh it."
- ]
+  "lowMeans": "A normal value makes major heart muscle injury unlikely at that time. Repeat tests and symptoms still matter.",
+  "highMeans": "A raised value, especially above 6% of total CK, suggests the heart is involved. Talk to your doctor. Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One number is not enough. The doctor reads symptoms, history and other tests together.",
+  "faqAnswers": [
+    "Yes, it goes up and then comes down over time.",
+    "Yes, with large amounts of muscle damage.",
+    "Poor kidney function slows its clearing.",
+    "Several readings over time tell more than one.",
+    "Troponin has largely replaced it, though doctors may still weigh it."
+  ]
 }

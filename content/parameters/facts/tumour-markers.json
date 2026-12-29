@@ -1294,7 +1294,7 @@
     ],
     "seriousCauses": [
       {
-        "cause": "Breast cancer, which a specialist follows with CA 15-3 once it is known about, mainly when advanced",
+        "cause": "Breast cancer, which a specialist follows with CA 27-29 once it is known about, mainly when advanced",
         "source": {
           "body": "ASCO",
           "detail": "ASCO 2007 Update of Recommendations for the Use of Tumor Markers in Breast Cancer",
@@ -1312,7 +1312,7 @@
         }
       }
     ],
-    "trendNote": "One CA 15-3 reading means little alone. A specialist watches how it changes across tests, and reads it with an examination and imaging [ASCO, 2007].",
+    "trendNote": "One CA 27-29 reading means little alone. A specialist watches how it changes across tests, and reads it with an examination and imaging [ASCO, 2007].",
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Laboratories often report against a general figure of about 30 U/mL, but benign liver and breast conditions can raise it; what a value means depends on the wider picture [NACB, 2010]",
@@ -1330,8 +1330,8 @@
         "year": "2010"
       }
     ],
-    "highMeans": "A raised CA 15-3 often reflects a benign breast or liver condition. Your doctor weighs these first, with an examination and imaging, before any next step.",
-    "lowMeans": "A low or within-range CA 15-3 is reassuring when following a known condition. It is still read with your examination and scan, as no single marker is enough.",
+    "highMeans": "A raised CA 27-29 often reflects a benign breast or liver condition. Your doctor weighs these first, with an examination and imaging, before any next step.",
+    "lowMeans": "A low or within-range CA 27-29 is reassuring when following a known condition. It is still read with your examination and scan, as no single marker is enough.",
     "factors": [
       "Benign breast conditions",
       "Long-standing liver disease",

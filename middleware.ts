@@ -5,7 +5,7 @@ import { consentGateTarget } from "@/lib/auth/consent-gate";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 import { AUTH_COOKIE } from "@/lib/auth/auth-cookie";
 import { PLAN_COOKIE } from "@/lib/auth/plan-cookie";
-import { HOME_LANG_HEADER, homeLangFromPath, isHomeLang } from "@/lib/i18n/home-lang";
+import { HOME_LANG_HEADER, UI_LANG_HEADER, homeLangFromPath, isHomeLang, uiLangFor } from "@/lib/i18n/home-lang";
 import { LANG_COOKIE } from "@/lib/i18n/lang-cookie";
 
 /**
@@ -180,6 +180,10 @@ export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
   const homeLang = homeLangFromPath(pathname);
   if (homeLang && pathname === `/${homeLang}`) request.headers.set(HOME_LANG_HEADER, homeLang);
+  // Dec 2026 — the language of the top menu and footer on other pages.
+  request.headers.delete(UI_LANG_HEADER);
+  const uiLang = uiLangFor(pathname, request.cookies.get(LANG_COOKIE)?.value);
+  if (uiLang) request.headers.set(UI_LANG_HEADER, uiLang);
 
   const { response, user, plan, consentComplete } = await updateSession(request);
 

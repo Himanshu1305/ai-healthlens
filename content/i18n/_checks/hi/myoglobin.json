@@ -1,12 +1,12 @@
 {
- "lowMeans": "A normal value soon after an event makes major muscle injury less likely, but later rising markers are not ruled out.",
- "highMeans": "A higher value can reflect muscle or heart injury. It rises before troponin and is not heart specific.",
- "cannotTellYou": "It does not say where or why. Symptoms and other tests are needed.",
- "faqAnswers": [
-  "Yes, muscle injury including hard exercise is the most common reason.",
-  "No, it rises fast and clears fast.",
-  "Kidney disease slows clearing and keeps it higher.",
-  "A very high level can be hard on the kidneys. Talk to your doctor.",
-  "Sensitive troponin tests have spread, so it is used less."
- ]
+  "lowMeans": "A normal value soon after an event makes major muscle injury less likely, but later rising markers are not ruled out.",
+  "highMeans": "A higher value can reflect muscle or heart injury. It rises before troponin and is not heart specific. Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "It does not say where or why. Symptoms and other tests are needed.",
+  "faqAnswers": [
+    "Yes, muscle injury including hard exercise is the most common reason.",
+    "No, it rises fast and clears fast.",
+    "Kidney disease slows clearing and keeps it higher.",
+    "A very high level can be hard on the kidneys. Talk to your doctor.",
+    "Sensitive troponin tests have spread, so it is used less."
+  ]
 }

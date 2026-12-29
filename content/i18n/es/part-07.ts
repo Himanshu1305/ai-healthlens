@@ -325,7 +325,7 @@ export const PART_07: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[ESC, 2023]",
     "lowMeans": "Dentro del rango normal suele tranquilizar. Apunta a que no hay un daño grande del corazón en el momento de la muestra.",
-    "highMeans": "Por encima del límite del laboratorio y con síntomas, puede querer decir que las células del corazón sufrieron. Se lee junto con todo lo que te pasa.",
+    "highMeans": "Por encima del límite del laboratorio y con síntomas, puede querer decir que las células del corazón sufrieron. Se lee junto con todo lo que te pasa. El dolor o la presión en el pecho ahora mismo necesita ayuda ya. También el dolor que se pasa al brazo, cuello, mandíbula o espalda, el sudor, la falta de aire o el mareo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "Un solo número no lo dice todo. El momento de la muestra y tus síntomas importan mucho.",
     "faqs": [
       {

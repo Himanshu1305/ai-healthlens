@@ -454,6 +454,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
     hasIndiaRange: f.hasIndiaRange,
     highMeans: f.highMeans,
     lowMeans: f.lowMeans,
+    urgentHelp: f.urgentHelp && f.urgentHelp.trim() ? f.urgentHelp : undefined,
     factorsAffecting: f.factors ?? [],
     indiaContext: f.indiaContext && f.indiaContext.trim() ? f.indiaContext : undefined,
     questionGroups: buildQuestionGroups(f, related),

@@ -501,5 +501,12 @@
     "openMenu": "మెనూ తెరవండి",
     "closeMenu": "మెనూ మూసేయండి",
     "chooseLanguage": "భాష ఎంచుకోండి"
+  },
+  "scale": {
+    "yourResult": "మీ రిజల్ట్",
+    "scale": "స్కేల్"
+  },
+  "urgent": {
+    "title": "వెంటనే సాయం పొందండి"
   }
 }

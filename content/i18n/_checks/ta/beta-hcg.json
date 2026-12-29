@@ -1,12 +1,12 @@
 {
- "faqAnswers": [
-  "Early on it roughly doubles every 2 to 3 days.",
-  "In men a raised result always needs investigation.",
-  "In women of reproductive age, pregnancy is checked first.",
-  "Timing from last period and lab method affect it.",
-  "Certain rare growths can raise it outside pregnancy."
- ],
- "lowMeans": "Lower than expected for the stage can point to pregnancy outside the womb or early complication. See a doctor.",
- "highMeans": "A very high result can go with twins, molar pregnancy or rare growths.",
- "cannotTellYou": "Not cancer-specific: a raised result does not mean cancer and a normal one does not rule it out."
+  "faqAnswers": [
+    "Early on it roughly doubles every 2 to 3 days.",
+    "In men a raised result always needs investigation.",
+    "In women of reproductive age, pregnancy is checked first.",
+    "Timing from last period and lab method affect it.",
+    "Certain rare growths can raise it outside pregnancy."
+  ],
+  "lowMeans": "Lower than expected for the stage can point to pregnancy outside the womb or early complication. See a doctor. In pregnancy, sudden sharp tummy pain or pain in the tip of the shoulder needs help at once. So do heavy bleeding, or feeling very dizzy or faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "highMeans": "A very high result can go with twins, molar pregnancy or rare growths.",
+  "cannotTellYou": "Not cancer-specific: a raised result does not mean cancer and a normal one does not rule it out."
 }

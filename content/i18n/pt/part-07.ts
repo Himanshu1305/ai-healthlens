@@ -330,7 +330,7 @@ export const PART_07: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[ESC, 2023]",
     "lowMeans": "Um valor dentro da faixa normal costuma ser um bom sinal. Pode mostrar que não há lesão importante do coração no momento do exame.",
-    "highMeans": "Um valor acima do limite do laboratório, junto com sintomas, pode significar células do coração estressadas ou lesadas. É visto junto com todo o resto.",
+    "highMeans": "Um valor acima do limite do laboratório, junto com sintomas, pode significar células do coração estressadas ou lesadas. É visto junto com todo o resto. Dor ou pressão no peito agora precisa de ajuda na hora. Também dor que vai para o braço, pescoço, mandíbula ou costas, suor, falta de ar ou tontura. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
