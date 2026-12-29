@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative can simply mean the sample was too early. A repeat after a few days may be advised.",
+  "highMeans": "Positive can be linked with a recent infection. Related mosquito viruses can cross-react, so the doctor may confirm with another test.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "About four days or more after symptoms start.",
+    "When fever has lasted several days and dengue is possible.",
+    "Yes. Related viruses such as Zika can.",
+    "Often with NS1 and IgG; platelet counts are usually followed.",
+    "Yes, past infection can affect it, as can day of illness and the kit."
+  ]
+}

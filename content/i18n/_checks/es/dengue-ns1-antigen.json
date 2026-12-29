@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, especially after the first week. An antibody test may be added.",
+  "highMeans": "Positive can be linked with a current dengue infection. The doctor confirms it against symptoms and blood counts.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "In the first days of fever with body ache, especially in mosquito season.",
+    "Yes. A test taken late can be negative even with dengue.",
+    "So the doctor can plan monitoring for warning signs.",
+    "Seek urgent care for severe tummy pain, bleeding or persistent vomiting.",
+    "Day of illness, test method, earlier dengue and sample handling."
+  ]
+}

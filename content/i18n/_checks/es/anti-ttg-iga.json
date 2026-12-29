@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative makes coeliac disease less likely. It can be falsely negative with low total IgA or a gluten free diet.",
+  "highMeans": "With a positive, coeliac disease may be more likely. A specialist usually confirms with a small intestine biopsy.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. Keep eating wheat foods until testing is done and the doctor advises.",
+    "Low IgA can give a false negative; total IgA shows whether another antibody test is needed.",
+    "Usually the first blood test for coeliac disease, and to follow a gluten free diet.",
+    "Gluten intake, low total IgA, age under two, kit and time gluten free.",
+    "No. It helps decide who needs a closer look."
+  ]
+}

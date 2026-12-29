@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is the expected result.",
+  "highMeans": "A positive result can be linked with liver disease such as hepatitis or cirrhosis, blocked bile ducts or tumours. Blood tests and the doctor decide.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Usually with liver blood tests.",
+    "Yes. It can show before skin or eyes look yellow.",
+    "Jaundice with fever needs prompt medical review.",
+    "Light on the sample, gallstones or blocked ducts, medicines and liver health.",
+    "Yes, it is part of a routine urine test."
+  ]
+}

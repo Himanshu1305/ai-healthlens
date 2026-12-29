@@ -1,0 +1,12 @@
+{
+  "lowMeans": "There is no low result. If two reports differ, ask the lab to repeat and confirm.",
+  "highMeans": "A blood group is not high or low. The report simply names your type.",
+  "cannotTellYou": "This test alone says nothing about your health. Hospitals test again before any transfusion.",
+  "faqAnswers": [
+    "Before transfusion or transplant and routinely in pregnancy.",
+    "Matching blood prevents a serious immune reaction.",
+    "If Rh types of parent and baby differ, careful testing can prevent anaemia and jaundice in the newborn.",
+    "Keep it, but the hospital will still test again.",
+    "Inherited genes, markers on red cells, antibodies in plasma and the Rh marker."
+  ]
+}

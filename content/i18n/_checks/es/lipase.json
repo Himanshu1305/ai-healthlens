@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result is uncommon and can be linked with long-term pancreas damage. It is rarely acted on by itself.",
+  "highMeans": "A higher result can be linked with pancreas inflammation or blockage, gallbladder disease, bowel problems or kidney disease. It is read with symptoms and imaging.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "To check the pancreas, often with amylase.",
+    "A small rise without pain can have other explanations. Discuss it with your doctor.",
+    "Better not. Labs use different kits and cut-offs vary widely.",
+    "Kidney function, medicines, alcohol, gallbladder or bowel illness and lab method.",
+    "Yes. A doctor may add imaging and other tests."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means no blood was detected in that sample. It can still miss small or occasional bleeding.",
+  "highMeans": "A positive can be linked with ulcers, piles, polyps, benign growths or bowel cancer. A colonoscopy is often the next step.",
+  "cannotTellYou": "This test alone does not say where the blood comes from or why. The doctor reads it with symptoms and other checks.",
+  "faqAnswers": [
+    "To explain anaemia or bowel complaints, and in some bowel health programmes.",
+    "Do not assume it. Tell the doctor about any change in bowel habit.",
+    "Slow bleeding can drain iron unnoticed.",
+    "Some foods with chemical cards, some pain medicines, menstrual blood, piles and sample handling.",
+    "Not necessarily. Many causes are benign."
+  ]
+}

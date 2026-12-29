@@ -1,0 +1,12 @@
+{
+  "lowMeans": "With a lower ratio, LDL is large compared with HDL or HDL is low. It can be linked with diet, inactivity, weight, diabetes or thyroid function.",
+  "highMeans": "With a higher ratio, HDL is large compared with LDL. This is generally a friendlier pattern, though very high HDL is not always helpful.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes. Check which way round your lab divides the numbers.",
+    "Goals are usually set using LDL and overall risk.",
+    "It can prompt a fuller talk about heart risk and habits.",
+    "Diet, activity, weight, diabetes, thyroid and some medicines.",
+    "Yes. Low HDL pulls the ratio down."
+  ]
+}

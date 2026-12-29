@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is expected. Little protein was found in that sample.",
+  "highMeans": "A higher ratio can be linked with kidney damage, for example from diabetes or high blood pressure, or pregnancy complications. Exercise, dehydration or stress can raise it briefly.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "To check kidneys, follow known kidney disease and watch blood pressure in pregnancy.",
+    "One raised value may be temporary, so it is repeated before conclusions.",
+    "Yes. Hard exercise or stress can briefly push protein up.",
+    "Healthy filters hold back most protein, so leakage is worth tracking.",
+    "Diet, pregnancy, dehydration, stress and strenuous exercise."
+  ]
+}

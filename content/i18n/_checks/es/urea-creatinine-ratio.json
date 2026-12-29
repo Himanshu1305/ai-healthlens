@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can be linked with low protein intake or liver problems. It is read alongside the two values.",
+  "highMeans": "A higher ratio can be linked with dehydration, high protein intake or bleeding in the digestive tract. It does not identify a cause on its own.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "When urea is raised, to think about fluid loss, protein load or kidney function.",
+    "Urea responds to hydration and diet more than creatinine does.",
+    "No. They are not interchangeable.",
+    "Fluid, protein, muscle mass, medicines and lab units.",
+    "The urea and creatinine values; the ratio is only as useful as them."
+  ]
+}
