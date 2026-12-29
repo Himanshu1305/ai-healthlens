@@ -1,6 +1,6 @@
 # Morning report: 29–30 December night build
 
-Branch `night/dec29-native`, from `main` (PR #66 was already merged). Nothing was merged or
+Pull request #67, branch `night/dec29-native`, from `main` (PR #66 was already merged). Nothing was merged or
 deployed, and the database was not touched.
 
 ## What got done
@@ -48,10 +48,12 @@ These reviewers are AI too. A human reader of each language has not seen the pag
 - `npm test`: 4,908 passed, 9 failed, 108 skipped.
 - Before any change, the same checkout had 10 failures. Tonight's 9 are all in the same files:
   email "one caller" tests (7), the upload rate-limit source check (1), and a PDF test timing out (1).
-  The rate-limit one fails because this Windows copy has Windows line endings. I believe the
-  email ones do too, and the PDF one is slowness, but I did not prove either.
+- The check on pull request #67, which runs on Linux and includes `npm test`, **passed**.
+  So these failures belong to this Windows copy, not to the change.
 
 ## For you to decide
+
+Merging #67 to `main` deploys it to the live site automatically.
 
 1. **Dengue wording.** The English pages say a positive result "is a sign of infection". Some native
    pages now say "can be linked with", which is more careful. Do you want all languages (and
