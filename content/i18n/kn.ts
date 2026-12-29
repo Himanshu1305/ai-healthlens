@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const KN_LABELS: LangLabels = {
   normalRange: "ಸಾಮಾನ್ಯ ಪ್ರಮಾಣ",
+  cutoffRange: "ಕಟ್-ಆಫ್",
   whatItMeasures: "ಈ ಟೆಸ್ಟ್ ಏನು ತಿಳಿಸುತ್ತೆ?",
   lowMeans: "ಕಡಿಮೆ ಇದ್ದರೆ ಏನು ಅರ್ಥ?",
   highMeans: "ಹೆಚ್ಚು ಇದ್ದರೆ ಏನು ಅರ್ಥ?",

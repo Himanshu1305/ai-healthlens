@@ -194,7 +194,8 @@ const realSystemInvoke: SystemInvoke = async (key, system, user, model) => {
       return {
         text: result.response.text(),
         tokensIn: usage?.promptTokenCount ?? 0,
-        tokensOut: usage?.candidatesTokenCount ?? 0,
+        // Thinking tokens are billed as output, so count them too.
+        tokensOut: (usage?.candidatesTokenCount ?? 0) + ((usage as { thoughtsTokenCount?: number } | undefined)?.thoughtsTokenCount ?? 0),
       };
     } catch (err) {
       lastErr = err;
@@ -271,7 +272,8 @@ const realVisionInvoke: VisionInvoke = async (key, system, imageBytes, mimeType,
       return {
         text: result.response.text(),
         tokensIn: usage?.promptTokenCount ?? 0,
-        tokensOut: usage?.candidatesTokenCount ?? 0,
+        // Thinking tokens are billed as output, so count them too.
+        tokensOut: (usage?.candidatesTokenCount ?? 0) + ((usage as { thoughtsTokenCount?: number } | undefined)?.thoughtsTokenCount ?? 0),
       };
     } catch (err) {
       lastErr = err;
@@ -337,7 +339,8 @@ export async function callGeminiChat(
       return {
         text: result.response.text(),
         tokensIn: usage?.promptTokenCount ?? 0,
-        tokensOut: usage?.candidatesTokenCount ?? 0,
+        // Thinking tokens are billed as output, so count them too.
+        tokensOut: (usage?.candidatesTokenCount ?? 0) + ((usage as { thoughtsTokenCount?: number } | undefined)?.thoughtsTokenCount ?? 0),
       };
     });
   const { value, keyUsed } = await callWithKeyFailover(

@@ -628,6 +628,7 @@
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative: <14 IU/mL; weakly positive: 14–50 IU/mL; positive: >50 IU/mL (cut-offs vary by assay and laboratory)",
+    "rangeKind": "cutoff",
     "primarySource": {
       "body": "ACR/EULAR",
       "detail": "2010 Rheumatoid Arthritis Classification Criteria — An ACR/EULAR Collaborative Initiative",
@@ -673,6 +674,7 @@
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "Negative: <1:40 titer; low positive: 1:40–1:80; significant positive: ≥1:160 (HEp-2 cell substrate, indirect immunofluorescence; laboratory-specific cut-offs apply)",
+    "rangeKind": "cutoff",
     "primarySource": {
       "body": "ACR",
       "detail": "American College of Rheumatology Position Statement on the Use of the Antinuclear Antibody Test",

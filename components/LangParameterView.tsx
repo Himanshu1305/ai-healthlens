@@ -1,3 +1,5 @@
+import { getParameterPage } from "@/content/parameters/data";
+import { nativeRangeText, splitLtrRuns } from "@/lib/i18n/range-text";
 import Link from "next/link";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
@@ -29,6 +31,8 @@ export function LangParameterView({
   // headings/links flip to the correct side. The numeric range stays dir="ltr"
   // below so the scientific scale always reads low→high left-to-right.
   const dir = config.code === "ar" ? "rtl" : "ltr";
+  const nativeRange = nativeRangeText(config.code, page.rangeFact);
+  const isCutoff = getParameterPage(page.enSlug)?.rangeKind === "cutoff";
   const jsonLd = jsonLdString(
     { ...articleLd({ headline: page.h1, description: page.metaDescription, url, datePublished: page.lastReviewed }), inLanguage: config.htmlLang },
     faqPage(page.faqs),
@@ -86,10 +90,28 @@ export function LangParameterView({
 
       {page.rangeFact && (
         <section className="space-y-2 rounded-xl border border-hairline bg-surface p-5" data-testid="lang-range">
-          <h2 className="font-serif text-xl font-semibold text-ink">{labels.normalRange}</h2>
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {isCutoff && labels.cutoffRange ? labels.cutoffRange : labels.normalRange}
+          </h2>
           {/* The range is a scientific scale — always LTR (low→high), even on an
               RTL page, so Western digits and units read left-to-right. */}
-          <p dir="ltr" className="text-ink tabular-nums" data-testid="lang-range-value">{page.rangeFact}</p>
+          {nativeRange ? (
+            // Native wording (content/i18n/range-text.ts); numbers copied exactly.
+            // On RTL pages each number+unit run stays left-to-right.
+            <p className="text-ink tabular-nums" data-testid="lang-range-value" data-native="true">
+              {dir === "rtl"
+                ? splitLtrRuns(nativeRange).map((part, i) =>
+                    part.ltr ? (
+                      <bdi key={i} dir="ltr">{part.text}</bdi>
+                    ) : (
+                      <span key={i}>{part.text}</span>
+                    ),
+                  )
+                : nativeRange}
+            </p>
+          ) : (
+            <p dir="ltr" className="text-ink tabular-nums" data-testid="lang-range-value">{page.rangeFact}</p>
+          )}
           <p className="text-xs text-muted">{labels.source}: {page.citation}</p>
           <p className="text-sm text-status-warn">{labels.labsVary}</p>
         </section>

@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const TE_LABELS: LangLabels = {
   normalRange: "సాధారణ పరిధి",
+  cutoffRange: "కట్-ఆఫ్",
   whatItMeasures: "ఈ టెస్ట్ దేనిని కొలుస్తుంది",
   lowMeans: "తక్కువగా ఉంటే అర్థం ఏమిటి",
   highMeans: "ఎక్కువగా ఉంటే అర్థం ఏమిటి",

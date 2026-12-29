@@ -220,7 +220,13 @@ describe("POST /api/reports/manual", () => {
     expect((await call({ rows: [row()] }, { cookie: "rmr_anon_reports=99" })).status).toBe(402);
     state.user = { id: "u1" };
     state.reportCount = 9999;
-    expect((await call({ rows: [row()] })).status).toBe(402);
+    // The account limit applies once the Friends & Family beta (lib/beta.ts) ends.
+    process.env.RMR_BETA = "off";
+    try {
+      expect((await call({ rows: [row()] })).status).toBe(402);
+    } finally {
+      delete process.env.RMR_BETA;
+    }
     expect(state.inserts).toHaveLength(0);
   });
 

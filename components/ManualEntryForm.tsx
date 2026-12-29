@@ -27,7 +27,7 @@ export interface TestOption {
 type Row = PastedRow & { id: number };
 
 type Err =
-  | { key: "errNoRows" | "errRows" | "errLimit" | "errUnavailable" | "errGeneric" }
+  | { key: "errNoRows" | "errRows" | "errLimit" | "errUnavailable" | "errGeneric" | "errBusy" }
   | { key: "errRate"; seconds: number };
 
 const EMPTY: PastedRow = { name: "", value: "", unit: "", low: "", high: "" };
@@ -170,6 +170,7 @@ export function ManualEntryForm({
         retryAfterSeconds?: number;
       };
       if (res.status === 402) setErr({ key: "errLimit" });
+      else if (res.status === 503) setErr({ key: "errBusy" });
       else if (res.status === 429) setErr({ key: "errRate", seconds: body.retryAfterSeconds ?? 60 });
       else if (body.error === "manual_unavailable") setErr({ key: "errUnavailable" });
       else if (res.status === 400) setErr({ key: "errRows" });

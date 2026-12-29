@@ -5,7 +5,7 @@
  * gate resolves through `lib/entitlements.ts` (never an inline `plan === 'pro'`).
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
-import { entitlementsFor, type Entitlements } from "@/lib/entitlements";
+import { effectiveEntitlementsFor, type Entitlements } from "@/lib/entitlements";
 
 /** The plan string for a user, defaulting to 'free' (fails closed). */
 export async function getUserPlan(
@@ -25,5 +25,5 @@ export async function getUserEntitlements(
   client: SupabaseClient,
   userId: string,
 ): Promise<Entitlements> {
-  return entitlementsFor(await getUserPlan(client, userId));
+  return effectiveEntitlementsFor(await getUserPlan(client, userId));
 }

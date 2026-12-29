@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { isBetaActive } from "@/lib/beta";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { PricingPlans } from "@/components/PricingPlans";
@@ -34,8 +35,12 @@ export async function generateMetadata(): Promise<Metadata> {
  * resolved client-side from /api/pricing-context (Phase 6.0 caching decision),
  * so one visitor's country never sets the currency for everyone.
  */
+// The beta note ends by date (lib/beta.ts): re-render at least daily.
+export const revalidate = 86400;
+
 export default async function PricingPage() {
   const t = await getTranslations("pricing");
+  const bt = await getTranslations("beta");
 
   // RANGES C11 — the feature comparison table now lives ONLY on /compare (the
   // single source of truth for what each tier includes). This page owns price +
@@ -74,6 +79,15 @@ export default async function PricingPage() {
         {t("title")}
       </h1>
       <p className="mt-3 max-w-xl text-lg text-muted">{t("subtitle")}</p>
+
+      {isBetaActive() && (
+        <p
+          data-testid="pricing-beta-note"
+          className="mt-6 max-w-2xl rounded-xl border border-brand/30 bg-brand-wash px-4 py-3 font-medium text-ink"
+        >
+          {bt("pricingNote")}
+        </p>
+      )}
 
       <div className="mt-10">
         <PricingPlans />

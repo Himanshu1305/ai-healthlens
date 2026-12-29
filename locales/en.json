@@ -138,7 +138,8 @@
     "linkMedicalSafety": "Medical safety",
     "linkEditorial": "Editorial policy",
     "linkGrievance": "Grievance redressal",
-    "brandTagline": "Understand the report. Not just the numbers."
+    "brandTagline": "Understand the report. Not just the numbers.",
+    "linkFeedback": "Feedback"
   },
   "meera": {
     "metaTitle": "Ask Meera — Your AI Health Guide",
@@ -314,7 +315,8 @@
     "privacyNote": "For a PDF, your name never reaches the AI. The original is deleted within seconds of being read. For a photo of a printed report, the full image — including any name printed on it — is read by our AI to copy what is printed on it; we do not store the image after it is read.",
     "privacyLink": "See exactly where your data goes",
     "mechanicsQ": "New to lab reports?",
-    "mechanicsLink": "Learn how to read a blood test report"
+    "mechanicsLink": "Learn how to read a blood test report",
+    "errorBusy": "We have had a very busy day. Please try again tomorrow."
   },
   "processing": {
     "stage1": "Reading your report…",
@@ -947,7 +949,8 @@
     "unitToggleTo": "Show in {unit}",
     "unitShowing": "Showing values in {unit}. This is display only — your report's own value does not change.",
     "unitColPrimary": "Value ({unit})",
-    "unitColSecondary": "Same value ({unit})"
+    "unitColSecondary": "Same value ({unit})",
+    "qCutoff": "What cut-off is used for {name}?"
   },
   "analyze": {
     "breadcrumbHome": "Home",
@@ -1363,7 +1366,8 @@
     "a3": "Any test on your report. Common blood and urine tests are recognised by name and get an explanation; others are still compared with the range you type.",
     "q4": "Can I enter results from any lab?",
     "a4": "Yes. Copy the unit and reference range your own lab printed, because ranges differ between labs.",
-    "resultsNote": "You typed these values in, so please check them against your lab report."
+    "resultsNote": "You typed these values in, so please check them against your lab report.",
+    "errBusy": "We have had a very busy day. Please try again tomorrow."
   },
   "documents": {
     "typeDischarge": "Discharge summary",
@@ -1391,5 +1395,34 @@
     "failedBody": "We couldn't recognise this as a lab report, discharge summary, prescription or scan report. Please check the file and try again.",
     "privacyTitle": "Discharge summaries, prescriptions and scan reports",
     "privacyBody": "These are free text, so they are handled differently from lab reports. Our software removes the names, phone numbers, addresses and ID numbers it can recognise before the text goes to our AI. This is automatic and can miss some, such as a name written with no title or label, or a hospital name. A photo is read whole by the AI, including anything printed on it. We save the plain-language explanation with short quotes from your document, never the file. If that is a concern, cover personal details before you upload a photo."
+  },
+  "feedback": {
+    "reportQuestion": "Was this explanation helpful?",
+    "yes": "Yes",
+    "no": "No",
+    "whatWrong": "What was wrong? (optional)",
+    "whatWrongPlaceholder": "For example: a value was read wrong, or something was hard to understand…",
+    "anythingElse": "Anything to add? (optional)",
+    "send": "Send",
+    "sending": "Sending…",
+    "thanks": "Thank you! We read every message.",
+    "error": "Could not send. Please try again.",
+    "button": "Feedback",
+    "pageTitle": "Send us feedback",
+    "pageIntro": "Tell us what worked, what didn't, or what you want next. We read every message.",
+    "messageLabel": "Your message",
+    "emailLabel": "Email (optional, if you want a reply)",
+    "pageThanks": "Thank you! Your message has reached us.",
+    "empty": "Please write a message first.",
+    "tooMany": "Too many messages. Please try again in an hour."
+  },
+  "beta": {
+    "title": "Free during beta",
+    "signedInBody": "All Pro features are free until 31 January 2027. Tell us what you think.",
+    "guestTitle": "Pro is free during our beta",
+    "guestBody": "Sign up free to get every Pro feature until 31 January 2027: unlimited reports, Ask Meera, the doctor summary and trends.",
+    "signupCta": "Sign up free",
+    "feedbackCta": "Send feedback",
+    "pricingNote": "Beta offer: everyone who signs up gets all Pro features free until 31 January 2027. No card needed."
   }
 }

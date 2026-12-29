@@ -12,6 +12,8 @@ export interface LangFaq {
 /** In-language UI labels for the page chrome (generated once per language). */
 export interface LangLabels {
   normalRange: string;
+  /** Heading used instead of normalRange on cut-off tests (Widal, ASO…). */
+  cutoffRange?: string;
   whatItMeasures: string;
   lowMeans: string;
   highMeans: string;

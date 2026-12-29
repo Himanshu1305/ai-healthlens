@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
-import { getLocale, getMessages } from "next-intl/server";
+import { getLocale, getMessages, getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { FeedbackButton } from "@/components/FeedbackButton";
 import { AppShell } from "@/components/AppShell";
 import { HideOnNativeHome } from "@/components/home/native/HideOnNativeHome";
 import { localeDir } from "@/lib/i18n";
@@ -120,6 +121,8 @@ export default async function RootLayout({
   const messages = ui ? await getMessages({ locale: ui.lang }) : await getMessages();
   const htmlLang = isHomeLang(homeLang) ? htmlLangFor(homeLang) : ui ? htmlLangFor(ui.lang) : locale;
   const htmlDir = isHomeLang(homeLang) ? localeDir(homeLang) : ui?.fromPath ? localeDir(ui.lang) : undefined;
+  const chromeLang = isHomeLang(homeLang) ? homeLang : ui?.lang ?? locale;
+  const feedbackLabel = (await getTranslations({ locale: chromeLang, namespace: "feedback" }))("button");
 
   return (
     <html
@@ -140,6 +143,7 @@ export default async function RootLayout({
             <HideOnNativeHome>
               <SiteFooter lang={ui?.lang} />
             </HideOnNativeHome>
+            <FeedbackButton label={feedbackLabel} />
           </AppShell>
         </NextIntlClientProvider>
       </body>

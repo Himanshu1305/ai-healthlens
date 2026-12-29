@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const BN_LABELS: LangLabels = {
   normalRange: "নরমাল রেঞ্জ",
+  cutoffRange: "কাট-অফ",
   whatItMeasures: "এই টেস্টে কী মাপা হয়",
   lowMeans: "কম হলে কী মানে",
   highMeans: "বেশি হলে কী মানে",

@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const ML_LABELS: LangLabels = {
   normalRange: "സാധാരണ അളവ്",
+  cutoffRange: "കട്ട്-ഓഫ്",
   whatItMeasures: "എന്താണ് പരിശോധിക്കുന്നത്",
   lowMeans: "അളവ് കുറഞ്ഞാൽ",
   highMeans: "അളവ് കൂടിയാൽ",

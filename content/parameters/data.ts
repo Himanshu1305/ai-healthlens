@@ -217,7 +217,10 @@ function buildFaqs(f: ParameterFact): Faq[] {
     : `A typical adult range is around ${f.rangeGlobal}. ${NO_INDIA_RANGE} ${RANGE_NOTE}`;
   return [
     { q: `What is ${f.canonical}?`, a: `${f.whatItIs} ${f.whyTested}` },
-    { q: `What is a normal ${f.layTerm} range?`, a: rangeText },
+    {
+      q: f.rangeKind === "cutoff" ? `What cut-off is used for ${f.layTerm}?` : `What is a normal ${f.layTerm} range?`,
+      a: rangeText,
+    },
     { q: `What does a high ${f.canonical} result mean?`, a: f.highMeans },
     { q: `What does a low ${f.canonical} result mean?`, a: f.lowMeans },
     {
@@ -459,6 +462,7 @@ function generate(f: ParameterFact, all: ParameterFact[]): ParameterPageContent 
       note: RANGE_NOTE,
     },
     rangeContext: f.rangeContext ?? RANGE_CONTEXT[f.canonical],
+    rangeKind: f.rangeKind === "cutoff" ? "cutoff" : undefined,
     hasIndiaRange: f.hasIndiaRange,
     highMeans: f.highMeans,
     lowMeans: f.lowMeans,

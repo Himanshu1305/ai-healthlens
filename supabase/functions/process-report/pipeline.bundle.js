@@ -119,7 +119,8 @@ async function callGeminiChat(system, user, invoke) {
     return {
       text: result.response.text(),
       tokensIn: usage?.promptTokenCount ?? 0,
-      tokensOut: usage?.candidatesTokenCount ?? 0
+      // Thinking tokens are billed as output, so count them too.
+      tokensOut: (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0)
     };
   });
   const { value, keyUsed } = await callWithKeyFailover(
@@ -167,7 +168,8 @@ var init_gemini = __esm({
           return {
             text: result.response.text(),
             tokensIn: usage?.promptTokenCount ?? 0,
-            tokensOut: usage?.candidatesTokenCount ?? 0
+            // Thinking tokens are billed as output, so count them too.
+            tokensOut: (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0)
           };
         } catch (err) {
           lastErr = err;
@@ -204,7 +206,8 @@ var init_gemini = __esm({
           return {
             text: result.response.text(),
             tokensIn: usage?.promptTokenCount ?? 0,
-            tokensOut: usage?.candidatesTokenCount ?? 0
+            // Thinking tokens are billed as output, so count them too.
+            tokensOut: (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0)
           };
         } catch (err) {
           lastErr = err;
@@ -8376,9 +8379,14 @@ var AnalysisFailedError = class extends Error {
     this.name = "AnalysisFailedError";
   }
 };
+var PRICE_PER_MILLION_USD = {
+  "gemini-flash": [1.5, 7.5],
+  "gemini-pro": [4, 20],
+  "openai-mini": [0.4, 1.6]
+};
 function estimateCost(tier, tokensIn, tokensOut) {
-  const perK = tier === "gemini-flash" ? 0.15 : tier === "gemini-pro" ? 0.75 : 0.5;
-  return (tokensIn + tokensOut) / 1e3 * perK;
+  const [pin, pout] = PRICE_PER_MILLION_USD[tier] ?? PRICE_PER_MILLION_USD["gemini-pro"];
+  return (tokensIn * pin + tokensOut * pout) / 1e6;
 }
 var defaultCallModel = async (system, user, tier) => {
   if (tier === "gemini-flash" || tier === "gemini-pro") {

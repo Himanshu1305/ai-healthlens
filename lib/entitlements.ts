@@ -19,6 +19,8 @@
  * plan string never accidentally unlocks a paid feature.
  */
 
+import { isBetaActive } from "@/lib/beta";
+
 export type Plan = "free" | "pro" | "unlimited" | "admin";
 
 export interface Entitlements {
@@ -92,6 +94,35 @@ export function entitlementsFor(plan: string | null | undefined): Entitlements {
 /** Is this a paying plan? Fails closed: unknown/null → not paid. */
 export function isPaid(plan: string | null | undefined): boolean {
   return PAID_PLANS.has(plan ?? "free");
+}
+
+/**
+ * What a SIGNED-IN account can actually use right now. Same as
+ * `entitlementsFor`, except during the Friends & Family beta (lib/beta.ts),
+ * when every account gets the paid features. Use this for gates; keep
+ * `entitlementsFor` for showing what each plan includes (pricing).
+ */
+export function effectiveEntitlementsFor(
+  plan: string | null | undefined,
+  now: Date = new Date(),
+): Entitlements {
+  return isBetaActive(now) ? PAID_ENTITLEMENTS : entitlementsFor(plan);
+}
+
+/** Signed-in access to the Pro features right now (paid plan or beta). */
+export function hasProAccess(plan: string | null | undefined, now: Date = new Date()): boolean {
+  return isPaid(plan) || isBetaActive(now);
+}
+
+/** Upload limit check for a signed-in account, beta-aware. */
+export function canUploadReportNow(
+  plan: string | null | undefined,
+  currentCount: number,
+  now: Date = new Date(),
+): boolean {
+  const max = effectiveEntitlementsFor(plan, now).maxReports;
+  if (max === null) return true;
+  return currentCount < max;
 }
 
 /**

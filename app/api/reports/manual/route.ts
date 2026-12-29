@@ -10,6 +10,7 @@
  * The row is inserted as 'extracting', never 'queued', so the upload webhook
  * (0011) does not send it to the Edge Function.
  */
+import { checkDailyBudget, BUSY_BODY } from "@/lib/ai/budget";
 import { NextResponse, type NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
@@ -143,6 +144,14 @@ export async function POST(request: NextRequest) {
     const service = createServiceClient();
 
     // Same limiter (and same budget) as uploads.
+
+    // Daily AI spending cap (lib/ai/budget.ts) — checked before the rate-limit
+    // slot is taken, so a paused day never burns a user's attempt.
+    const budget = await checkDailyBudget(service);
+    if (budget.over) {
+      console.warn(`[budget] daily cap reached spent=${budget.spentUsd?.toFixed(2)} cap=${budget.budgetUsd}`);
+      return NextResponse.json(BUSY_BODY, { status: 503 });
+    }
     const ipSalt = process.env.RATE_LIMIT_IP_SALT ?? process.env.INTERNAL_API_SECRET;
     const rl = await checkUploadRateLimit(service, {
       userId: ownerId,
@@ -192,7 +201,7 @@ export async function POST(request: NextRequest) {
         .select("id", { count: "exact", head: true })
         .eq("owner_id", ownerId)
         .neq("status", "failed");
-      const gate = evaluateUploadGate(profile?.plan ?? "free", count ?? 0);
+      const gate = evaluateUploadGate(profile?.plan ?? "free", count ?? 0, { signedIn: true });
       if (!gate.allowed) return NextResponse.json(gate.body, { status: 402 });
     } else {
       guestCount = parseGuestCount(request.cookies.get(GUEST_UPLOAD_COOKIE)?.value);
