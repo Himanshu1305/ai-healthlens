@@ -13,6 +13,7 @@ import { savedLocale } from "@/lib/i18n/saved-lang";
 import { langFontStyle } from "@/content/i18n/fonts";
 import { localeDir } from "@/lib/i18n";
 import { htmlLangFor } from "@/lib/i18n/home-lang";
+import { documentsAvailable } from "@/lib/documents/store";
 
 export const metadata: Metadata = {
   title: `Upload your report | ${brand.name}`,
@@ -71,6 +72,10 @@ export default async function UploadPage() {
   const locale = await savedLocale();
   const t = await getTranslations({ locale, namespace: "upload" });
   const g = await getTranslations({ locale, namespace: "gating" });
+  const m = await getTranslations({ locale, namespace: "manual" });
+  const d = await getTranslations({ locale, namespace: "documents" });
+  // New copy only once migration 0035 is applied, so the page never over-promises.
+  const documents = await documentsAvailable(createServiceClient());
   const gated = await atReportLimit();
   const members = gated ? [] : await loadFamilyMembers();
 
@@ -85,6 +90,11 @@ export default async function UploadPage() {
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink">
         {t("title")}
       </h1>
+      {documents && (
+        <p className="mt-2 text-muted" data-testid="upload-accepts">
+          {d("uploadAccepts")}
+        </p>
+      )}
 
       {gated ? (
         <div className="mt-8" data-testid="upload-gated">
@@ -100,9 +110,14 @@ export default async function UploadPage() {
         <>
           <div className="mt-8">
             <LocalizedSection locale={locale} namespaces={["upload"]}>
-              <UploadForm members={members} />
+              <UploadForm members={members} documents={documents} />
             </LocalizedSection>
           </div>
+          <p className="mt-4 text-sm" data-testid="upload-manual-link">
+            <Link href="/enter-results" className="font-medium text-brand underline underline-offset-2">
+              {m("noPdfLink")}
+            </Link>
+          </p>
           <p className="mt-4 text-xs text-muted" data-testid="upload-privacy-link">
             {t("privacyNote")}{" "}
             <Link href="/privacy-first" className="text-brand hover:underline">
@@ -110,6 +125,11 @@ export default async function UploadPage() {
             </Link>
             .
           </p>
+          {documents && (
+            <p className="mt-2 text-xs text-muted" data-testid="upload-documents-privacy">
+              {d("uploadPrivacy")}
+            </p>
+          )}
           <p className="mt-2 text-xs text-muted" data-testid="upload-mechanics-link">
             {t("mechanicsQ")}{" "}
             <Link

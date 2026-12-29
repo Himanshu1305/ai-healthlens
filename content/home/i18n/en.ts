@@ -203,6 +203,7 @@ export const en: HomeDict = {
     all: "All tools →",
     items: [
       { k: "PDF", t: "Read my report", b: "Every value against your own lab’s range", tag: "" },
+      { k: "123", t: "Type your results", b: "No PDF? Enter the values by hand", tag: "new" },
       { k: "Age", t: "Biological age", b: "Blood age from 9 routine values", tag: "new" },
       { k: "Δ", t: "Compare reports", b: "See what changed since last time", tag: "" },
       { k: "Fam", t: "Family", b: "Your parents’ reports, from any country", tag: "pro" },

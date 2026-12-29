@@ -95,7 +95,9 @@ export async function ParameterCard({
   const bands = parseDisplayBands(p.refText);
   // NIGHT1B task-13 — the published (KDIGO/ADA/…) scale for this parameter, used
   // only when the lab printed no bands of its own and the value is placeable.
-  const authoredScale = p.isQualitative ? null : valueBandScale(p.canonical, p.value);
+  const authoredScale = p.isQualitative
+    ? null
+    : valueBandScale(p.canonical, p.value, p.enteredByHand ? p.unit : undefined);
   // FIX-6 — a one-sided printed range must read "<high" / ">low", never "—–55":
   // the two-bound rangeLabel template renders a null bound as an empty side plus a
   // bare dash. Pick the matching template from the bounds the lab actually printed.
@@ -234,11 +236,12 @@ export async function ParameterCard({
           page-less one-liner exists, an honest note is shown rather than a blank —
           so no card on the page is ever without an explanation. */}
       {/* NIGHT23 Task 6 — three-tier display. Tier 1: content-page one-liner.
+          Tier 1.5: curated sentence (content/parameters/curated-one-liners.ts).
           Tier 2: cached Gemini fallback. Tier 3: rewritten ask-your-doctor message
           (never the old flat dead-end). The value + range above render regardless,
           so nothing here blocks on the fallback. */}
       {m.oneLiner ? (
-        <p data-testid="param-oneliner" data-tier={1} className="text-sm text-ink/80">
+        <p data-testid="param-oneliner" data-tier={1} data-source={m.isCurated ? "curated" : "page"} className="text-sm text-ink/80">
           {say(m.oneLiner)}
         </p>
       ) : (

@@ -131,8 +131,8 @@ describe("batch2 phase3: repetition edge cases", () => {
   it("the fix did not overwrite adjacent parameters: 154 unique slugs, all present", () => {
     // 151 baseline + 3 FIXES2 tumour markers (Free PSA, Free:Total ratio, CA-125).
     const slugs = PARAMETER_PAGES.map((p) => p.slug);
-    expect(slugs).toHaveLength(180);
-    expect(new Set(slugs).size).toBe(180);
+    expect(slugs).toHaveLength(230);
+    expect(new Set(slugs).size).toBe(230);
     // Adjacent diabetes params keep distinct mechanism text (no clobber).
     const wa = new Set(DIABETES.map((s) => getParameterPage(s)!.whatItIs));
     expect(wa.size).toBe(DIABETES.length);

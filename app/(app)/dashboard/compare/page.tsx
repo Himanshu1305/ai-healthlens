@@ -20,6 +20,7 @@ import {
   type CompareParamInput,
   type CompareReportInput,
 } from "@/lib/compare/build";
+import { loadDocumentTypes } from "@/lib/documents/store";
 import { buildCompareChangeSummary } from "@/lib/compare/summary";
 
 // Authenticated app page → never indexed and excluded from the sitemap/llms.txt.
@@ -70,9 +71,11 @@ export default async function ComparePage({
   query = personId ? query.eq("member_id", personId) : query.is("member_id", null);
   const { data: reportRows } = await query
     .order("created_at", { ascending: false })
-    .limit(3);
+    .limit(12);
 
-  const reports = (reportRows ?? []) as Array<{
+  // Only lab reports are comparable.
+  const documents = await loadDocumentTypes(supabase, (reportRows ?? []).map((r) => r.id as string));
+  const reports = (reportRows ?? []).filter((r) => !documents.has(r.id as string)).slice(0, 3) as Array<{
     id: string;
     report_date: string | null;
     created_at: string;

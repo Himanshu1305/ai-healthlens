@@ -15,7 +15,7 @@ const block = css.slice(css.indexOf("NIGHT6 Task 9"));
 
 describe("NIGHT6 Task 9 — POSITIVE", () => {
   it("every parameter page root carries data-param-page (English, Hindi, shared languages)", () => {
-    expect(read("app/parameters/[slug]/page.tsx")).toMatch(/<div className="mx-auto max-w-3xl[^"]*" data-param-page>/);
+    expect(read("app/parameters/[slug]/page.tsx")).toMatch(/<ReadingLayout className="[^"]*" data-param-page[ >]/);
     expect(read("app/hi/parameters/[slug]/page.tsx")).toContain("<div data-param-page lang=\"hi\"");
     expect(read("components/LangParameterView.tsx")).toContain("data-param-page");
   });

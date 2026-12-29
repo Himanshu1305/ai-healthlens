@@ -5,6 +5,7 @@ import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -60,7 +61,7 @@ export default async function AnalyzePage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6 sm:py-16">
+    <ReadingLayout className="py-12 sm:py-16">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <h1 className="font-serif text-3xl font-semibold leading-tight tracking-tight text-ink sm:text-4xl">
@@ -135,6 +136,6 @@ export default async function AnalyzePage() {
       </div>
 
       <MedicalDisclaimer className="mt-10 max-w-2xl" />
-    </div>
+    </ReadingLayout>
   );
 }

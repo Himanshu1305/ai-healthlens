@@ -73,6 +73,9 @@ export interface DisplayParam extends ParamLike {
   /** NIGHT1B task-3 — the printed assay method, or null when absent. Display-only
    *  secondary metadata; never invented. */
   method?: string | null;
+  /** Typed in by hand (/enter-results): published scales apply only when the
+   *  typed unit is theirs. Absent for uploads. */
+  enteredByHand?: boolean;
 }
 
 /** Mirror of the pipeline's usable-range test (see flagFromBounds). */
@@ -117,10 +120,13 @@ function toDisplay(row: DbReportParameter): DisplayParam {
   // printed unit ("mg/dL Low" → "mg/dL"), so an in-range value never renders as a
   // pseudo-flag. Canonical-dictionary units are already clean; sanitising them is
   // a no-op. Applied at display so it protects already-stored reports too.
+  // A typed value with no typed unit stays unitless — never borrow the
+  // dictionary's unit for it.
+  const enteredByHand = (row.quality_flags ?? []).includes("manual_entry");
   const unit = sanitizeUnit(
     rangeIsCanonical
       ? row.parameters?.canonical_unit || row.unit || ""
-      : row.unit || (matched ? row.parameters?.canonical_unit : null) || "",
+      : row.unit || (matched && !enteredByHand ? row.parameters?.canonical_unit : null) || "",
   );
   const rawVal = rangeIsCanonical
     ? (row.canonical_value ?? row.value)
@@ -168,6 +174,7 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     isQualitative,
     // NIGHT1B task-3 — carry the printed method through; trim, null when blank.
     method: row.method?.trim() ? row.method.trim() : null,
+    ...(enteredByHand ? { enteredByHand } : {}),
   };
 }
 

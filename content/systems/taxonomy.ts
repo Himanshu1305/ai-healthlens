@@ -98,6 +98,24 @@ const PRIMARY_OVERRIDE: Record<string, SystemSlug> = {
   // NIGHT5 Task 11 — Beta-2 Microglobulin reads as an inflammation/immunity +
   // prognostic marker (its kidney panel default hides that); cross-listed below.
   "Beta-2 Microglobulin": "inflammation-immunity",
+  // Dec 2026 guide batch.
+  "HBsAg": "infection",
+  "Anti-HBs": "infection",
+  "Anti-HCV": "infection",
+  "VDRL": "infection",
+  "Dengue NS1 Antigen": "infection",
+  "Dengue IgM": "infection",
+  "Dengue IgG": "infection",
+  "Typhoid IgM": "infection",
+  "Widal S. Typhi O": "infection",
+  "Widal S. Typhi H": "infection",
+  Amylase: "pancreas",
+  Lipase: "pancreas",
+  "Post-Prandial Insulin": "pancreas",
+  "Corrected Calcium": "bone-calcium",
+  "Faecal Calprotectin": "inflammation-immunity",
+  "Neutrophil/Lymphocyte Ratio": "inflammation-immunity",
+  Lactate: "infection",
 };
 
 /** Canonical → secondary systems (cross-listing). Never includes the primary. */
@@ -153,6 +171,16 @@ const SECONDARY: Record<string, SystemSlug[]> = {
   "Serum Protein Electrophoresis (SPEP)": ["cancer-markers"],
   "Free Light Chains (Kappa/Lambda)": ["cancer-markers", "kidney"],
   "Beta-2 Microglobulin": ["cancer-markers", "kidney"],
+  // Dec 2026 guide batch.
+  "Vitamin D3": ["bone-calcium"],
+  "Corrected Calcium": ["kidney"],
+  "Post-Prandial Insulin": ["blood-sugar"],
+  HBsAg: ["liver"],
+  "Anti-HBs": ["liver"],
+  "Anti-HCV": ["liver"],
+  "Urine Bilirubin": ["liver"],
+  Lactate: ["inflammation-immunity"],
+  "Neutrophil/Lymphocyte Ratio": ["blood-haemoglobin"],
 };
 
 export interface ParameterSystems {

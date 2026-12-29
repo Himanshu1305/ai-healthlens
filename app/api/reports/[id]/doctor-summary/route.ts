@@ -29,6 +29,7 @@ import { recordDoctorPdfUsage } from "@/lib/pdf/metering";
 import { loadEngagementData } from "@/lib/engagement/load";
 import { buildProgress, type ProgressReading } from "@/lib/results/progress";
 import type { AnalysisOutput } from "@/lib/types";
+import { loadDocumentTypes } from "@/lib/documents/store";
 
 /**
  * GET /api/reports/[id]/doctor-summary — the doctor-visit summary PDF.
@@ -73,6 +74,11 @@ export async function GET(
       { error: "doctor_pdf_locked", plan: effectivePlanLabel(plan) },
       { status: 402 },
     );
+  }
+
+  // The doctor PDF summarises lab values; an explained document has none.
+  if ((await loadDocumentTypes(service, [id])).size) {
+    return NextResponse.json({ error: "not_a_lab_report" }, { status: 409 });
   }
 
   // Load parameters + analysis (same sources as the results page).
@@ -120,15 +126,17 @@ export async function GET(
     .eq("status", "complete")
     .neq("id", id)
     .order("created_at", { ascending: false })
-    .limit(1);
-  if (prev && prev.length) {
-    const prevRow = prev[0] as { id: string; report_date?: string | null; created_at?: string | null };
+    .limit(10);
+  const prevDocuments = await loadDocumentTypes(service, (prev ?? []).map((r) => r.id as string));
+  const previous = (prev ?? []).find((r) => !prevDocuments.has(r.id as string));
+  if (previous) {
+    const prevRow = previous as { id: string; report_date?: string | null; created_at?: string | null };
     previousReportDate =
       (prevRow.report_date as string | null) ?? (prevRow.created_at ? prevRow.created_at.slice(0, 10) : null);
     const { data: prevParams } = await service
       .from("report_parameters")
       .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
-      .eq("report_id", prev[0].id);
+      .eq("report_id", previous.id);
     priorReports = [
       {
         label: "your previous report",
@@ -180,6 +188,7 @@ export async function GET(
     valueDisplay: p.displayValue,
     refText: p.refText,
     method: p.method,
+    enteredByHand: p.enteredByHand,
     explanation: p.matched
       ? explanationFor(view.analysisByName[p.canonical]) || undefined
       : undefined,

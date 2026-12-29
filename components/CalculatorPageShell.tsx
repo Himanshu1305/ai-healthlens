@@ -9,6 +9,7 @@ import {
   medicalDevice,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 export function calcBaseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -71,7 +72,7 @@ export function CalculatorPageShell({
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14" related={c.related}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -149,7 +150,7 @@ export function CalculatorPageShell({
       <div className="pt-10">
         <MedicalDisclaimer className="max-w-2xl" />
       </div>
-    </div>
+    </ReadingLayout>
   );
 }
 

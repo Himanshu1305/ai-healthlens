@@ -9,6 +9,7 @@ import {
   medicalWebPage,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -98,7 +99,7 @@ export default function A1cCalculatorPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14" related={[{ label: "HOMA-IR calculator", href: "/calculators/homa-ir" }, { label: "HbA1c", href: "/parameters/hba1c" }, { label: "Fasting glucose", href: "/parameters/fasting-glucose" }, { label: "HbA1c test guide", href: "/blog/hba1c-test" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -194,6 +195,6 @@ export default function A1cCalculatorPage() {
       </div>
 
       <MedicalDisclaimer className="mt-10 max-w-2xl" />
-    </div>
+    </ReadingLayout>
   );
 }

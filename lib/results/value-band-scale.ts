@@ -12,6 +12,7 @@
  */
 import { VALUE_BANDS } from "@/content/parameters/value-bands";
 import type { DisplayBand } from "@/lib/results/bands";
+import { sameUnit } from "@/lib/manual/units";
 
 export interface ValueBandScale {
   bands: DisplayBand[];
@@ -33,11 +34,26 @@ function boundText(low: number | null, high: number | null): string {
  * Build the authored-band scale for a canonical parameter + value, or null when
  * the parameter has no VALUE_BANDS or the value is not a usable number. Bands are
  * ordered ascending by value (low→high, left→right).
+ *
+ * `onlyUnit` (hand-entered values): the scale is returned only when that unit is
+ * the scale's own unit, so a value in mmol/L is never placed on a mg/dL scale.
  */
-export function valueBandScale(canonical: string, value: number): ValueBandScale | null {
+export function valueBandScale(
+  canonical: string,
+  value: number,
+  onlyUnit?: string,
+): ValueBandScale | null {
   const sets = VALUE_BANDS[canonical];
   if (!sets || sets.length === 0) return null;
   if (!Number.isFinite(value)) return null;
+  // eGFR is often typed without the body-surface suffix.
+  const bare = (u: string) => u.replace(/\/1\.73\s*m(²|2)/i, "");
+  if (
+    onlyUnit !== undefined &&
+    !sets.every((s) => s.bands.every((b) => sameUnit(bare(b.unit), bare(onlyUnit))))
+  ) {
+    return null;
+  }
 
   const raw = sets
     .flatMap((s) => s.bands)

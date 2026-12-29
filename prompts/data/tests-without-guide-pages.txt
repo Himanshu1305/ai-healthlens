@@ -1,0 +1,298 @@
+1,25-Dihydroxy Vitamin D
+11-Deoxycorticosterone
+11-Deoxycortisol
+17-OH Pregnenolone
+21-Deoxycortisol
+24-Hour Urine Free Cortisol
+24-Hour Urine Protein
+5'-Nucleotidase
+ACE (Angiotensin Converting Enzyme)
+ADH (Vasopressin)
+ASO Titre
+Active B12 (Holotranscobalamin)
+Adenosine Deaminase (ADA)
+Adiponectin
+Albumin Fraction (Electrophoresis)
+Aldolase
+Aldosterone/Renin Ratio
+Alpha-1 Antitrypsin
+Alpha-1 Globulin
+Alpha-2 Globulin
+Aluminium
+Amorphous Deposits
+Amylase
+Androstenedione
+Anti-CCP
+Anti-Centromere Antibody
+Anti-GAD Antibody
+Anti-HBs
+Anti-HCV
+Anti-Jo-1
+Anti-SSA (Ro)
+Anti-SSB (La)
+Anti-Scl-70
+Anti-Sm
+Anti-Xa Level
+Anti-dsDNA
+Anti-tTG IgA
+Anti-tTG IgG
+Anticardiolipin IgG
+Anticardiolipin IgM
+Antimony
+Antithrombin III
+Arsenic
+Atherogenic Index of Plasma
+BUN (Blood Urea Nitrogen)
+Band Forms
+Barium
+Base Excess
+Beryllium
+Beta Globulin
+Beta-1 Globulin
+Beta-2 Globulin
+Beta-2 Glycoprotein I IgG
+Beta-2 Glycoprotein I IgM
+Beta-CrossLaps (CTX)
+Beta-Hydroxybutyrate
+Bioavailable Testosterone
+Bismuth
+Bleeding Time
+Blood Glucose
+Blood Group (ABO)
+Blood pH
+CD4 Count
+CD4/CD8 Ratio
+CD8 Count
+CMV IgG
+CMV IgM
+Cadmium
+Caesium
+Carbamazepine
+Carbohydrate-Deficient Transferrin (CDT)
+Ceruloplasmin
+Chikungunya IgM
+Cholinesterase
+Chromium
+Clotting Time
+Clozapine
+Cobalt
+Coenzyme Q10
+Complement C3
+Complement C4
+Corrected Calcium
+Corticosterone
+Cortisol (Evening)
+Cortisol (Morning)
+Cortisone
+Creatinine Clearance
+Cyclosporine
+DHEA
+Deamidated Gliadin IgG
+Dengue IgG
+Dengue IgM
+Dengue NS1 Antigen
+Digoxin
+Dihydrotestosterone (DHT)
+EBV VCA IgG
+EBV VCA IgM
+ELF Score
+ENA Screen
+Endomysial Antibody IgA
+Erythropoietin
+Estradiol, Sensitive
+Estriol (uE3)
+Estrone (E1)
+Ethanol (Blood Alcohol)
+Everolimus
+FIB-4 Index
+Factor IX
+Factor VIII
+Faecal Calprotectin
+Faecal Elastase
+Faecal Immunochemical Test (FIT)
+Fat Globules
+Fibrinogen
+Free Androgen Index
+G6PD (Quantitative)
+Galectin-3
+Gamma Globulin
+Gastrin
+Glucose (1 Hour)
+Glucose (2 Hours)
+H. pylori IgG
+H. pylori Stool Antigen
+HBV DNA (Viral Load)
+HBeAg
+HBsAg
+HBsAg Quantitative
+HCV RNA (Viral Load)
+HDL/LDL Ratio
+HIV 1 & 2 Antibody
+HIV-1 RNA (Viral Load)
+HSV-1 IgG
+HSV-1 IgM
+HSV-2 IgG
+HSV-2 IgM
+Haptoglobin
+HbA0
+HbA2
+HbF (Foetal Haemoglobin)
+HbS (Sickle Haemoglobin)
+Hepatitis A IgM
+Hepatitis B Core Antibody, Total
+Hepatitis E IgM
+High-Sensitivity Troponin I
+Hypochromic Red Cells
+IGFBP-3
+Immature Cells
+Immature Granulocyte %
+Immature Granulocytes (IG)
+Inhibin A
+Inhibin B
+Insulin (Random)
+Insulin Antibody
+Insulin Resistance Score
+Interleukin-6 (IL-6)
+Kappa Free Light Chain
+Kappa/Lambda Ratio
+Ketone Bodies
+Kidney Failure Risk (KFRE)
+LDL Particle Number
+Lactate
+Lambda Free Light Chain
+Large Unstained Cells (LUC)
+Lead (Blood)
+Leptin
+Leptospira IgM
+Levetiracetam
+Lipase
+Lithium
+Lp-PLA2
+Lupus Anticoagulant
+Lyme Disease Antibody
+M-Spike (Monoclonal Band)
+Macroprolactin
+Manganese
+Measles IgG
+Mentzer Index
+Mercury
+Methotrexate
+Methylmalonic Acid (MMA)
+Mixed Cells (MID)
+Molybdenum
+Mumps IgG
+Mycophenolic Acid
+Myeloperoxidase (MPO)
+Neutrophil/Lymphocyte Ratio
+Nickel
+Normal Morphology
+Normetanephrine
+Omega-3 Index
+Osteocalcin
+Ova & Cysts
+Oxygen Saturation (SaO2)
+P1NP
+PIVKA-II
+PSA Ratio (Free/Total)
+Paracetamol Level
+Phenobarbitone
+Phenytoin
+Phosphatidylethanol (PEth)
+PlGF (Placental Growth Factor)
+Plasma Metanephrines
+Plasma Viscosity
+Platelet Large Cell Count (P-LCC)
+Platelet Large Cell Ratio (P-LCR)
+Plateletcrit (PCT)
+Post-Prandial Insulin
+Prealbumin
+Pregnenolone
+ProGRP
+Progressive Motility
+Protein C
+Protein S
+RBC Folate
+ROMA Index
+Reducing Substances
+Reticulocyte Haemoglobin (Ret-He)
+Rh Factor
+Rheumatoid Factor IgA
+Rubella IgG
+Rubella IgM
+S-100 Protein
+SARS-CoV-2 IgG
+SCC Antigen
+Salivary Cortisol
+Scrub Typhus IgM
+Semen Volume
+Serotonin
+Silver
+Sirolimus
+Small Dense LDL
+Soluble Transferrin Receptor
+Sperm Concentration
+Spermatozoa (Urine)
+Stool Consistency
+Stool Occult Blood
+Stool Pus Cells
+Stool pH
+Strontium
+Syphilis Antibody
+TB Interferon-Gamma (IGRA)
+TMAO
+TSH Receptor Antibody (TRAb)
+Tacrolimus
+Thallium
+Theophylline
+Thrombin Time
+Tin
+Total Bile Acids
+Total IgE
+Total Motility
+Toxoplasma IgG
+Toxoplasma IgM
+Trichomonas
+Triglyceride/HDL Ratio
+Typhoid IgM
+Uranium
+Urine 5-HIAA
+Urine Albumin
+Urine Appearance
+Urine Bacteria
+Urine Bile Salts
+Urine Bilirubin
+Urine Calcium
+Urine Colour
+Urine Creatinine
+Urine Microprotein
+Urine Mucus
+Urine Osmolality
+Urine Potassium
+Urine Protein/Creatinine Ratio
+Urine Sodium
+Urine Uric Acid
+Urine VMA
+Urine Volume
+Urine Yeast Cells
+VDRL
+Valproic Acid
+Vanadium
+Vancomycin (Trough)
+Varicella-Zoster IgG
+Vitality
+Vitamin B3 (Niacin)
+Vitamin B5 (Pantothenic Acid)
+Vitamin B7 (Biotin)
+Vitamin D2
+Vitamin D3
+Widal S. Paratyphi AH
+Widal S. Paratyphi BH
+Widal S. Typhi H
+Widal S. Typhi O
+c-ANCA (PR3)
+eGFR (Creatinine-Cystatin C)
+eGFR (Cystatin C)
+p-ANCA (MPO)
+pCO2
+pO2
+sFlt-1/PlGF Ratio

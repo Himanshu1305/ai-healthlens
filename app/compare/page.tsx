@@ -64,7 +64,7 @@ export default function ComparePage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <div className="mx-auto max-w-[1400px] px-4 py-10 sm:px-6 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
@@ -77,7 +77,7 @@ export default function ComparePage() {
         {COMPARE_PAGE.h1}
       </h1>
 
-      <p className="mt-4 text-lg leading-relaxed text-ink" data-testid="answer-lede">
+      <p className="mt-4 max-w-[72ch] text-lg leading-relaxed text-ink" data-testid="answer-lede">
         {COMPARE_PAGE.intro}
       </p>
 
@@ -97,6 +97,7 @@ export default function ComparePage() {
         </Link>
       </p>
 
+      <div className="grid items-start gap-x-10 lg:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
       {/* The real comparison table (AI engines extract <table>; a grid fake is
           invisible to them). Header cells + a row header per feature. This section
           is self-contained static HTML with NO JavaScript dependency, so it renders
@@ -133,6 +134,7 @@ export default function ComparePage() {
         </div>
       </section>
 
+      <div>
       {/* The principle, plainly. */}
       <section className="mt-14 rounded-xl border border-brand/30 bg-brand/5 p-6" data-testid="compare-principle">
         <h2 className="flex items-start gap-2 font-serif text-2xl font-semibold text-ink">
@@ -158,6 +160,9 @@ export default function ComparePage() {
           ))}
         </dl>
       </section>
+
+      </div>
+      </div>
 
       <nav
         className="mt-12 flex flex-wrap gap-x-4 gap-y-2 text-sm"

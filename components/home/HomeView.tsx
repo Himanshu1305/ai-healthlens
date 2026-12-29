@@ -35,6 +35,7 @@ const TRUST_ICONS = [Lock, Ban, Scale];
 /** "More you can do" targets, in the same order as the dictionary's items. */
 const MORE = [
   { href: "/upload" },
+  { href: "/enter-results" },
   { href: "/calculators/biological-age" },
   { href: "/dashboard/compare" },
   { href: "/parents-health" },
@@ -138,7 +139,7 @@ export function HomeView({ lang }: { lang: "en" | HomeLang }) {
             <h2 id="home-more" className="font-serif text-[28px] font-bold text-ink">{d.more.title}</h2>
             <Link href="/calculators" className="text-[15px] font-bold text-brand hover:underline">{d.more.all}</Link>
           </div>
-          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {d.more.items.map((m, i) => (
               <li key={m.t}>
                 <Link href={MORE[i].href === "/parameters" ? testsHref : MORE[i].href} className="flex min-h-[64px] items-center gap-3 rounded-2xl border border-hairline bg-surface px-3 py-2.5 text-ink transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md">

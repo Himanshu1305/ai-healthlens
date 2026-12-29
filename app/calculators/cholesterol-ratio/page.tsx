@@ -10,6 +10,7 @@ import {
   medicalDevice,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -100,7 +101,7 @@ export default function CholesterolRatioCalculatorPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14" related={[{ label: "Total cholesterol", href: "/parameters/total-cholesterol" }, { label: "LDL cholesterol", href: "/parameters/ldl-cholesterol" }, { label: "HDL cholesterol", href: "/parameters/hdl-cholesterol" }, { label: "Lipid profile guide", href: "/blog/lipid-profile-test" }]}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -220,6 +221,6 @@ export default function CholesterolRatioCalculatorPage() {
       </div>
 
       <MedicalDisclaimer className="mt-10 max-w-2xl" />
-    </div>
+    </ReadingLayout>
   );
 }

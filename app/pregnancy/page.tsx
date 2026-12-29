@@ -20,6 +20,7 @@ import {
   medicalWebPage,
   jsonLdString,
 } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 const LAST_REVIEWED = "2026-08-16";
 
@@ -56,7 +57,7 @@ export default async function PregnancyPillarPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
@@ -135,6 +136,6 @@ export default async function PregnancyPillarPage() {
       <div className="mt-10">
         <MedicalDisclaimer />
       </div>
-    </div>
+    </ReadingLayout>
   );
 }
