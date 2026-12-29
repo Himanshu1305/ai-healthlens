@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative or low makes recent strep less likely; repeat after 2 to 4 weeks may turn positive.",
+  "highMeans": "Raised titre is taken to point at recent strep, even without symptoms; alone cannot show rheumatic fever or kidney trouble.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "When symptoms may follow an earlier strep, like joint pain or some kidney problems.",
+    "Weeks or months.",
+    "Shows the trend.",
+    "No, a single value should not be used as that label.",
+    "Time since, age, later sample, method, recent treatment."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means no blood was found in that sample. It can still miss small or occasional bleeding.",
+  "highMeans": "A positive result can be associated with ulcers, piles, polyps, benign growths or bowel cancer. A colonoscopy is often the next step.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Piles are one possible cause but do not assume it; report changes in bowel habit.",
+    "Some foods can affect guaiac cards.",
+    "Some anti-inflammatory pain medicines can affect it.",
+    "Menstrual blood or piles and sample handling can change the result.",
+    "Slow gut bleeding can drain iron unnoticed; this is a simple way to spot it."
+  ]
+}

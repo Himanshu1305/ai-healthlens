@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio means platelets are mostly small. It can be seen when the bone marrow is making fewer new ones.",
+  "highMeans": "A higher ratio means more large platelets. It can be seen when the body is replacing platelets quickly, among other reasons.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "New platelets tend to be larger, so size hints at how actively the marrow makes them.",
+    "No, it comes automatically with many blood counts.",
+    "It can add detail when looking into low or high platelets.",
+    "Time to testing, analyser model, platelet count, recent bleeding or infection and population differences.",
+    "A Haryana donor study found a much wider healthy spread than a Brazilian one, so local ranges matter."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level makes inflammatory bowel illness less likely; false negatives happen, especially in children.",
+  "highMeans": "A high level usually goes with bowel swelling; germs, coeliac, some painkillers and inflammatory bowel illness are possible reasons.",
+  "cannotTellYou": "It cannot name the condition; more checks are needed.",
+  "faqAnswers": [
+    "A gut germ can raise it; tell your doctor.",
+    "Yes, some anti-inflammatory painkillers can.",
+    "Yes, age can affect it.",
+    "Follow lab instructions; handling can change it.",
+    "No, labs vary; use your report's range."
+  ]
+}

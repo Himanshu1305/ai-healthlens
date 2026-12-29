@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can be linked with little sun, darker skin, diet, poor absorption, liver or kidney disease or some medicines.",
+  "highMeans": "A high level usually comes from too much supplement. It can raise blood calcium and harm the kidneys.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. Total vitamin D adds D2 and D3, and is usually used to judge status.",
+    "Yes. Sunlight exposure, skin colour and sunscreen all affect levels.",
+    "Sun exposure, sunscreen, skin colour, supplements, absorption, and liver and kidney health.",
+    "No. Too much can cause harm; discuss your total value with your doctor.",
+    "To show the source, or to follow supplement effect."
+  ]
+}

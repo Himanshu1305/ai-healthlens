@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is the expected finding; little protein was found in that sample.",
+  "highMeans": "A higher ratio can be associated with kidney damage, for example from diabetes or high blood pressure, or pregnancy complications. Short rises can follow exercise, low water or stress.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is often repeated before conclusions; stress or hard exercise can raise protein briefly.",
+    "It estimates from one spot sample and stands in for a longer collection.",
+    "Healthy kidneys hold back most protein; leakage is an early sign tracked over time.",
+    "Hard exercise, low body water, stress, diet and pregnancy.",
+    "Diabetes and high blood pressure are common in India, so it is part of many follow-ups."
+  ]
+}

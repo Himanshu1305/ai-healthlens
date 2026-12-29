@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, especially after the first week; antibody test may be added.",
+  "highMeans": "Positive is taken as possible current dengue; doctor confirms with symptoms and blood counts. Severe tummy pain, bleeding or non-stop vomiting: go to hospital at once.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "In the first days of fever with body ache, especially mosquito season.",
+    "It may be negative despite dengue, so the day of fever matters.",
+    "Doctor can plan watching for warning signs early.",
+    "Day of illness, rapid card or ELISA, earlier dengue, sample handling.",
+    "Severe tummy pain, bleeding or non-stop vomiting."
+  ]
+}

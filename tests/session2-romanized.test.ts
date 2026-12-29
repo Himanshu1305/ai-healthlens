@@ -39,6 +39,13 @@ describe("Task 5 — Romanised Hindi search FAQ", () => {
     }
   });
 
+  it("never calls a missing range or a study cut-off the normal range, or a urine test a blood test", () => {
+    const answer = (slug: string) => romanizedSearchFaq(HINDI_PARAMETERS.find((p) => p.slug === slug)!).a;
+    for (const slug of ["widal-s-typhi-o", "blood-group-abo"]) expect(answer(slug)).not.toContain("सामान्य रेंज");
+    expect(answer("urine-protein")).not.toContain("ब्लड");
+    expect(answer("hemoglobin")).toContain("ब्लड");
+  });
+
   it("the rendered FAQ list appends the Romanised FAQ (≥5 total)", () => {
     for (const p of HINDI_PARAMETERS) {
       const all = hindiFaqsWithRomanized(p);

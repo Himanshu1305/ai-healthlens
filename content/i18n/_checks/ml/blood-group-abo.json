@@ -1,0 +1,12 @@
+{
+  "lowMeans": "There is no low result. If two reports differ, ask the laboratory to repeat and confirm.",
+  "highMeans": "A blood group is not high or low. The report simply names your type.",
+  "cannotTellYou": "A blood group is not a health score. Before a transfusion the hospital will test again.",
+  "faqAnswers": [
+    "If the Rh types of parent and baby differ, careful testing and care can prevent anaemia and jaundice in the newborn.",
+    "Yes. Keep your record handy, but hospitals test again before any transfusion.",
+    "Through inherited genes.",
+    "No. No type is better than another.",
+    "Yes. The factors involved include markers on red cells, antibodies in plasma and the Rh marker."
+  ]
+}

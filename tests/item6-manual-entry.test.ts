@@ -121,8 +121,16 @@ beforeEach(() => {
 const flags = () => state.stored[0].matches.map((m) => m.flag);
 
 describe("validation", () => {
-  it.each(["abc", "5,6", "<5", "1e5", "0x10", "", "12 g"])("rejects the value %j", (value) => {
+  it.each(["abc", "5,6,7", "<5", "1e5", "0x10", "", "12 g"])("rejects the value %j", (value) => {
     expect(manualReportSchema.safeParse({ rows: [row({ value })] }).success).toBe(false);
+  });
+  it("reads a decimal comma as Spanish/Portuguese readers type it (29 Dec)", () => {
+    expect(parseStrictNumber("5,6")).toBe(5.6);
+    expect(parseStrictNumber("0,85")).toBe(0.85);
+    expect(parseStrictNumber("-1,5")).toBe(-1.5);
+    // three digits after the comma is a thousands separator, never a decimal
+    expect(parseStrictNumber("1,200")).toBe(1200);
+    expect(manualReportSchema.safeParse({ rows: [row({ value: "5,6" })] }).success).toBe(true);
   });
   it("reads plain and grouped numbers", () => {
     expect(parseStrictNumber("1,50,000")).toBe(150000);

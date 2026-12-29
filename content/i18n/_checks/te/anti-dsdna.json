@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means not found at measurable level; lupus can still be present.",
+  "highMeans": "Positive or raised can support a lupus assessment and sometimes tracks activity; confirms nothing alone.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "When lupus is suspected, often after positive ANA, and to follow people.",
+    "Kits can differ; ask the method.",
+    "Fairly specific to lupus, helps specialist.",
+    "Usually after ANA.",
+    "Method, activity, treatment, other immune conditions, timing."
+  ]
+}

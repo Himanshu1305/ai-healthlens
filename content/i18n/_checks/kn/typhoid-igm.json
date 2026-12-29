@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not exclude typhoid; timing and kit both affect the result.",
+  "highMeans": "A positive result can be linked with a recent typhoid infection, but false positives happen. Confirmatory testing and the doctor decide.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "It can give a quicker hint than culture while the doctor decides next steps.",
+    "Through contaminated food and water.",
+    "It is sometimes read beside a Widal test.",
+    "Day of fever, test method, past infection and other infections.",
+    "No. False positives happen and confirmatory testing may be needed."
+  ]
+}

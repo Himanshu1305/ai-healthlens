@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value of zero is normal. A low figure carries no concern.",
+  "highMeans": "A higher percentage can be linked with infection, inflammation or marrow conditions. Read with the rest of the count.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Because the percentage changes when other white cells rise or fall.",
+    "No. It cannot tell one cause of fever from another.",
+    "Fever, total white count and other findings.",
+    "Yes, acute stress can change it.",
+    "Yes, bone marrow health matters."
+  ]
+}

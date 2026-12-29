@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level makes recent injury less likely, especially when repeated; doctors still weigh symptoms.",
+  "highMeans": "A raised level goes with heart muscle injury; heart attack is one cause, others are kidney illness, heart failure, germs and clots. Chest pain or pressure, pain to arm, neck, jaw or back, sweating, breathlessness, light-headedness need help now. Call emergency or go to the nearest emergency.",
+  "cannotTellYou": "One number does not say why it rose; read with symptoms, timing and other tests.",
+  "faqAnswers": [
+    "Chest pain or breathlessness is an emergency whatever the number; do not wait to read it yourself.",
+    "To see if it is changing or steady.",
+    "Very long hard exercise can raise it.",
+    "Yes, sex, age and the assay can matter.",
+    "Go straight to hospital or call emergency; do not delay to book a test."
+  ]
+}

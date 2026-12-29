@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can be associated with low protein intake or liver problems. It is usually read only alongside the two source values.",
+  "highMeans": "A higher ratio can be associated with dehydration, high protein intake or bleeding in the digestive tract. It does not identify a cause on its own.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "When urea is raised, to think about fluid loss, protein load or kidney function.",
+    "Urea responds to hydration and diet more than creatinine, so their balance can hint at the reason.",
+    "Fluids, dietary protein, muscle mass, some medicines and lab units.",
+    "No, it is calculated from two existing results.",
+    "No. Some Indian reports show a urea ratio and others a BUN ratio; they are not interchangeable."
+  ]
+}

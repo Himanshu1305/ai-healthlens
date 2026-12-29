@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive: the protein was not found. It does not show whether you are protected.",
+  "highMeans": "Reactive: the protein was found, so hepatitis B infection may be present. Confirmatory testing and the doctor decide whether it is recent or long-term.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Before surgery or blood donation, in pregnancy and when checking the liver.",
+    "When the surface antigen stays in the blood for six months or more.",
+    "Yes, good care is available and the doctor guides the next step.",
+    "It is usually confirmed by a laboratory method.",
+    "Time since exposure, recent hepatitis B vaccination, the kit and method."
+  ]
+}

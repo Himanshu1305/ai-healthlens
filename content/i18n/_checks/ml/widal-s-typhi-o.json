@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative titre does not rule typhoid out, especially early in a fever. A blood culture is usually the firmer test.",
+  "highMeans": "A raised titre can occur with typhoid, but also after past infection, vaccination or other fevers. Confirming tests and your doctor decide.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "No. A positive Widal is often not reliable, so confirming tests and your doctor decide.",
+    "It can. Typhoid vaccination and past infection can raise the titre.",
+    "No. Labs set their own cut-off.",
+    "Yes. When the test was taken affects the result.",
+    "Yes, widely. It is often relied on despite its limits."
+  ]
+}

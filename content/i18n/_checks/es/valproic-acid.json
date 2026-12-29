@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may follow missed doses or interactions. Do not change the dose on your own.",
+  "highMeans": "A higher level may mean the dose needs review. Unusual sleepiness or confusion needs urgent care.",
+  "cannotTellYou": "The number alone does not say how you are. The doctor reads it with how you feel, symptoms and other tests.",
+  "faqAnswers": [
+    "To adjust the dose, check it is taken as planned or look into side effects.",
+    "Yes. The time after a dose changes the number.",
+    "Your dose timing and a list of everything you take, including traditional remedies.",
+    "Sample timing, missed doses, other things you take and how your body processes it.",
+    "No. That is for the prescriber to decide."
+  ]
+}

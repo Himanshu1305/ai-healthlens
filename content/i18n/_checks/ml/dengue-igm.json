@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative can simply mean the sample was too early. A repeat after a few days may be advised.",
+  "highMeans": "A positive result can be linked with a recent infection. Related mosquito viruses can cross-react, so your doctor may confirm with another test.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Indian fever panels often pair the three, and platelet counts are followed alongside.",
+    "Yes. Related viruses such as Zika can make it positive.",
+    "A past dengue infection can affect it. Tell your doctor.",
+    "Yes. The kit and the day of illness can change the result.",
+    "Do not rely on this alone. If symptoms continue, see your doctor again."
+  ]
+}

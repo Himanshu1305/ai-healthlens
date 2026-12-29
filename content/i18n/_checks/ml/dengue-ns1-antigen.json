@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, especially after the first week. An antibody test may be added.",
+  "highMeans": "A positive result can be linked with a current dengue infection. Your doctor confirms it with symptoms and blood counts. Severe tummy pain, bleeding or persistent vomiting need urgent care.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "NS1 is a test for the first days. Late testing can be negative. Tell your doctor the day of fever.",
+    "No. The test method can affect the result.",
+    "Tell your doctor. An earlier dengue infection can affect the result.",
+    "Yes. How the sample was handled can affect the result.",
+    "Go at once for severe tummy pain, bleeding or persistent vomiting."
+  ]
+}

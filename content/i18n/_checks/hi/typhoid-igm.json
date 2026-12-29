@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not exclude typhoid. Timing and the kit both affect it.",
+  "highMeans": "Positive supports a recent typhoid, but false positives happen. Confirming tests and the doctor decide.",
+  "cannotTellYou": "This card test alone does not confirm typhoid.",
+  "faqAnswers": [
+    "No, blood culture is usually the reference.",
+    "The day of fever when sampled can change the result.",
+    "Past or other illnesses caused by germs can affect it.",
+    "It is sometimes read beside a Widal test.",
+    "Through contaminated food and water."
+  ]
+}

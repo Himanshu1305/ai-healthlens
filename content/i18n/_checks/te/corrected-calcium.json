@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower may be linked with low vitamin D or magnesium, kidney illness or parathyroid problems; read with symptoms and tests.",
+  "highMeans": "Higher may be linked with overactive parathyroid, some cancers, bone conditions or too much vitamin D; confirmed before action.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Not always; a large study found plain total calcium often agreed better with ionised.",
+    "So low protein does not make calcium look falsely low.",
+    "Doctors may check ionised calcium.",
+    "Added automatically; formula can misjudge in some.",
+    "Albumin, kidney illness, formula, acute illness, supplements."
+  ]
+}

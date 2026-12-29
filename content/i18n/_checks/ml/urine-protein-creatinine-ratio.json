@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is the expected finding. Little protein was found in that sample.",
+  "highMeans": "A higher ratio can be linked with kidney damage from diabetes or high blood pressure, or with pregnancy complications. Short-lived rises can follow exercise, dehydration or stress.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Hard exercise can raise protein for a while. Tell your doctor.",
+    "Yes. Diabetes and high blood pressure are common, so it is routine in follow-up.",
+    "It can, as can dehydration and stress.",
+    "As part of watching blood pressure in pregnancy.",
+    "No. A raised result is often repeated."
+  ]
+}

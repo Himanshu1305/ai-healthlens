@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "highMeans": "A higher amount can be linked with concentrated urine, high meat intake or more muscle. Unusual values can also reflect kidney problems or muscle breakdown.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "The body releases it fairly steadily, so it is used to correct other readings.",
+    "Check your report's range; the range above is for a full 24-hour collection.",
+    "Fluid intake, muscle mass, age, meat, medicines and whether the whole sample was collected.",
+    "Yes, it helps assess kidney function.",
+    "For a 24-hour test; if some is missed, the number is off."
+  ]
+}

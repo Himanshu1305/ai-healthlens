@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may mean the dose is missed or not enough. Never change your dose without your prescriber.",
+  "highMeans": "A higher level can build up with dehydration, other medicines or other health problems. Contact your doctor promptly, urgently if unwell.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "The useful and harmful amounts are close, so regular checks are part of care.",
+    "Usually about half a day after the last dose.",
+    "Time since the last dose, dehydration, other medicines, kidney function and missed doses.",
+    "Hot weather and fluid loss matter. Ask what to do during fever, vomiting or diarrhoea.",
+    "Keeping it in its window helps it work while limiting harm."
+  ]
+}

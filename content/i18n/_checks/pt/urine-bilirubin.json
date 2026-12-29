@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is the expected result.",
+  "highMeans": "A positive result can be linked with liver disease such as hepatitis or cirrhosis, blocked bile ducts or tumours. Blood tests and the doctor decide.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Light exposure of the sample can affect the result.",
+    "It can show up before skin or eyes look yellow, prompting liver checks.",
+    "Yes, some medicines can.",
+    "It is usually checked against liver blood tests.",
+    "Jaundice with fever needs prompt medical review."
+  ]
+}

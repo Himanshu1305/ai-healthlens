@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level with high sugar can be linked with the pancreas not making enough insulin. Further tests are needed.",
+  "highMeans": "A higher level with normal or slightly high sugar can be linked with cells responding less to insulin. It is not proof alone.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Insulin alone says little; sugar from the same sample gives it meaning.",
+    "To see how the body responds to sugar, or when lows happen after meals.",
+    "How hard the pancreas is working to keep levels steady.",
+    "What and when you ate, weight, insulin use, exercise and lab method.",
+    "Whether glucose was measured on the same sample."
+  ]
+}

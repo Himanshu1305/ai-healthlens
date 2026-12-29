@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower may follow missed doses or interactions; do not change dose yourself.",
+  "highMeans": "Higher may mean dose needs review; unusual sleepiness or confusion needs urgent care.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "To adjust dose, check it is taken as planned, or look into side effects.",
+    "Yes, time after dose matters.",
+    "How you feel matters too.",
+    "Dose timing and list of everything used including traditional remedies.",
+    "Missed doses, other medicines, how body processes it."
+  ]
+}

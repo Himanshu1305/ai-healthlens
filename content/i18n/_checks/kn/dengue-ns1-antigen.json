@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, especially after the first week. An antibody test may be added.",
+  "highMeans": "A positive result can be linked with current dengue. The doctor confirms against symptoms and blood counts.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Usually in the first days of fever; a late test can be negative even with dengue.",
+    "It helps the doctor plan monitoring for warning signs.",
+    "Severe tummy pain, bleeding or persistent vomiting need urgent hospital care.",
+    "Day of illness, rapid card or ELISA, earlier dengue infection and sample handling.",
+    "Yes, dengue testing is common in India in mosquito season."
+  ]
+}

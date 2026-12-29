@@ -1,0 +1,12 @@
+{
+  "lowMeans": "There is no low result. If two reports differ, ask the laboratory to repeat and confirm.",
+  "highMeans": "A blood group is not high or low. Your report simply names your type.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "If the Rh types of parent and baby differ, careful testing and care can prevent anaemia and jaundice in the newborn.",
+    "Keep the record handy, but hospitals will still test again before any transfusion.",
+    "From inherited genes.",
+    "None. No type is better than another.",
+    "The Rh marker; antibodies in plasma also play a part."
+  ]
+}

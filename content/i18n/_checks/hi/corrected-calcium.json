@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result can be linked with low vitamin D or magnesium, kidney illness or parathyroid problems; read with symptoms and tests.",
+  "highMeans": "A high result can be linked with overactive parathyroid glands, some cancers, bone problems or much vitamin D; confirmed before action.",
+  "cannotTellYou": "It is not a direct measurement; doctors may check ionised calcium.",
+  "faqAnswers": [
+    "Not always; a large study found unadjusted total often agreed better with ionised.",
+    "Many Indian reports add it automatically.",
+    "Yes, studies show it can misjudge some patients.",
+    "Albumin, kidneys, sudden illness, supplements and the lab formula.",
+    "Each lab may use a different formula."
+  ]
+}

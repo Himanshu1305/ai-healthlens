@@ -1,0 +1,12 @@
+{
+  "lowMeans": "With a non-reactive result, infection is unlikely. It can be falsely negative in very early or very late stages.",
+  "highMeans": "Reactive means the antibodies were found. Other conditions can cause this too, so confirming tests and your doctor decide.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Hepatitis C or HIV, malaria and some pneumonias, Lyme disease, lupus and other autoimmune conditions.",
+    "The infection can pass to a baby, and early detection matters because it responds well to care.",
+    "Results are private and are discussed with your doctor.",
+    "It often appears on Indian pregnancy and pre-procedure panels.",
+    "No. A second, more specific test is needed."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "highMeans": "A higher amount can be linked with a concentrated sample, high meat intake or more muscle mass. Unusual values can also reflect kidney problems or muscle breakdown.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It changes the result, so collecting the whole 24-hour sample matters.",
+    "It is usually shown next to protein or microalbumin, mainly in diabetes follow-up.",
+    "How much you drank, muscle mass and age, meat intake and some medicines.",
+    "To correct for how dilute or concentrated the urine is.",
+    "No. This test counts how much is present in urine."
+  ]
+}

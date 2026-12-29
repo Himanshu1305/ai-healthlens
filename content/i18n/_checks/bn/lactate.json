@@ -1,0 +1,12 @@
+{
+  "lowMeans": "The test is mainly about high levels. Your doctor will say if a low figure matters.",
+  "highMeans": "A higher level can be associated with shock, serious infection, liver or kidney disease, some medicines, toxins or hard exercise. It does not show which one. Confusion or slurred speech, very fast or hard breathing, or pale, blue or blotchy skin need help at once. Feeling very unwell counts too. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. Recent exercise can change it.",
+    "Tourniquet or fist clenching can affect it.",
+    "A raised level signals tissues may be struggling, which guides how urgently to act.",
+    "It may arrive with a blood gas sample; ward and ICU doctors read it with vital signs.",
+    "Exercise, sampling technique, some medicines, liver and kidney disease."
+  ]
+}

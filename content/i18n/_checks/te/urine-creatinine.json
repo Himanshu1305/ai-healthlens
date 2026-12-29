@@ -1,0 +1,12 @@
+{
+  "lowMeans": "May be low with dilute urine, low muscle or reduced kidney work; repeat or timed sample may be asked.",
+  "highMeans": "Concentrated sample, more meat or muscle; unusual values may also come with kidney problems or muscle breakdown.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Body releases it steadily, so it is a yardstick for protein and albumin.",
+    "Yes, more water dilutes urine.",
+    "Missing part of 24-hour sample can change result.",
+    "Next to protein or microalbumin, mainly diabetes follow-up.",
+    "Muscle mass, age, meat, some medicines."
+  ]
+}

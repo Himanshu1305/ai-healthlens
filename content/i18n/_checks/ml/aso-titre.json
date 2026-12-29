@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative or low result makes recent strep less likely. A repeat after two to four weeks may still turn positive.",
+  "highMeans": "A positive or raised titre can be linked with a recent strep infection, even without symptoms. It cannot by itself show rheumatic fever or kidney trouble.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Do not read it that way. A single value is not a rheumatic fever label.",
+    "It can, and time since infection matters.",
+    "Recent treatment can affect it. Tell your doctor.",
+    "To see whether the level is rising or falling.",
+    "Yes. It can vary with the method."
+  ]
+}

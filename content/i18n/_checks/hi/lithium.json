@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level may mean a missed or too small amount; never change it without your doctor.",
+  "highMeans": "Lack of water, other medicines or health problems can let it build up; contact your doctor promptly, urgently if unwell.",
+  "cannotTellYou": "The number alone does not tell your whole state; read with symptoms and timing.",
+  "faqAnswers": [
+    "A sample too soon after a tablet may read higher.",
+    "Heat and fluid loss matter; ask what to do with fever, vomiting or diarrhoea.",
+    "Yes, kidney function affects it.",
+    "Tell your doctor; some medicines change the level.",
+    "Tell your doctor; do not raise the amount yourself."
+  ]
+}

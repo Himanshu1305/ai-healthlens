@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be linked with some diabetes medicines, too little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical attention.",
+  "highMeans": "A higher result can be linked with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes, very much. Check whether the sample was fasting, random or after a meal.",
+    "Neither. The body keeps sugar in a narrow band, and both directions can matter.",
+    "Yes, physical activity, stress or acute illness can change it.",
+    "Yes, alcohol and some medicines can affect it.",
+    "To look for high or low sugar and to follow diabetes care."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low number is uncommon and can be linked with long-term pancreas damage. It is rarely acted on alone.",
+  "highMeans": "A high number can be linked with pancreas swelling or blockage, or gallbladder, bowel or kidney problems. Read with symptoms and scans.",
+  "cannotTellYou": "Lipase alone does not give the reason. A small rise without pain can have other causes.",
+  "faqAnswers": [
+    "A small rise without pain can have other explanations. Talk to your doctor.",
+    "Indian labs use different kits, so use the range on your report.",
+    "How the kidneys work can affect the number.",
+    "Yes, alcohol and some medicines can affect it.",
+    "Yes, gallbladder or bowel illness can change it."
+  ]
+}

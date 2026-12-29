@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level makes inflammatory bowel disease less likely. False negatives can happen, especially in children.",
+  "highMeans": "A higher level usually goes with bowel inflammation. Infection, coeliac disease, some pain medicines and inflammatory bowel disease are possible reasons.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes. Tell your doctor about recent stomach upsets.",
+    "No. Labs vary.",
+    "Yes, age can change it.",
+    "Yes, sample handling matters.",
+    "It shows whether an invasive look inside is likely to be useful."
+  ]
+}

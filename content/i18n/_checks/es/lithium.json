@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level can be linked with missed doses or not enough. Never change your dose without your prescriber.",
+  "highMeans": "A higher level can build up with dehydration, other medicines or other health problems. Contact your doctor promptly, urgently if unwell.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "The useful and harmful amounts are close.",
+    "Usually about 12 hours after the last dose.",
+    "Ask your doctor what to do, especially in hot weather and fluid loss.",
+    "Time since last dose, dehydration, other medicines, kidney function and missed doses.",
+    "So it works while limiting harm."
+  ]
+}

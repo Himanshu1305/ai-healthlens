@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule typhoid out; timing and kit affect it.",
+  "highMeans": "Positive supports a possible recent typhoid, but false positives happen; confirming test and doctor decide.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Blood culture remains the main reference.",
+    "When fever has lasted several days and typhoid is considered.",
+    "It can give a quicker hint than culture.",
+    "Through contaminated food and water.",
+    "Sometimes; past and other infections can affect results."
+  ]
+}

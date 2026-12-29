@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is the expected result; little protein found in that sample.",
+  "highMeans": "May be higher with kidney damage, for example from diabetes or high BP, or pregnancy problems; exercise, low water, stress can raise it briefly.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Stress or hard exercise can raise protein briefly.",
+    "No, one sample stands in for a timed collection.",
+    "To check kidneys, follow known problems and watch BP in pregnancy.",
+    "Healthy filters hold protein, so leak is an early sign to track.",
+    "Diabetes and high BP common, routine in follow-ups."
+  ]
+}

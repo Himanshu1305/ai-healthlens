@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower means red cells are very alike; not usually a worry.",
+  "highMeans": "Higher means more size variation; may be linked with iron shortage or other low blood, or liver, kidney or heart conditions.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Both describe variation but are calculated differently; cannot be swapped.",
+    "Part of routine blood count; helps sort kinds of low blood.",
+    "May be an early hint something affects red cell making.",
+    "Often read with ferritin since iron shortage is common.",
+    "Iron, blood loss or transfusion, liver or kidney health, analyser, age."
+  ]
+}

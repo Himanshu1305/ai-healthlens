@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value of zero is normal. A low figure carries no concern.",
+  "highMeans": "A higher percentage can be associated with infection, inflammation or marrow conditions. It is read with the rest of the count.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. It can change because other white cells rose or fell; the absolute count helps check.",
+    "No. Indian fever panels often include it, but it cannot tell one cause of fever from another.",
+    "Total white count, infection or inflammation, acute stress, marrow health and the analyser.",
+    "Fever, total white count and other findings.",
+    "It is included in many blood counts."
+  ]
+}

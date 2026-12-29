@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can be linked with low protein intake or liver problems. Usually read alongside the two source values.",
+  "highMeans": "A higher ratio can be linked with dehydration, high protein intake or bleeding in the digestive tract. It does not identify a cause on its own.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes, fluid intake matters.",
+    "Yes, muscle mass can affect it.",
+    "Yes, some medicines can.",
+    "No. They are not interchangeable.",
+    "Yes, check which units your lab uses."
+  ]
+}

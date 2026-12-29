@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio is generally the more favourable pattern. It does not rule out heart or sugar problems.",
+  "highMeans": "A higher ratio has been associated in studies with a cluster of weight, sugar and blood pressure problems. It is not proof of any of them.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The mg/dL and mmol/L units give different numbers.",
+    "Fasting before the test, sugary foods and alcohol, body weight and physical activity.",
+    "Studies link a higher value with how the body handles insulin.",
+    "High triglycerides with low HDL is a common pairing on Indian reports.",
+    "It is not a standard test target."
+  ]
+}

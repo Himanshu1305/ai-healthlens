@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may follow missed doses or interactions. Do not change the dose on your own.",
+  "highMeans": "A higher level may mean the dose needs review. Unusual sleepiness or confusion needs urgent care.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "Time since the dose matters. Share your dose timing when you review the result.",
+    "Yes. Take a list of everything you take, including traditional remedies.",
+    "No. Each body processes it differently.",
+    "The level can come out lower. Tell your doctor honestly.",
+    "To check the dose and that the intended amount reaches your blood."
+  ]
+}

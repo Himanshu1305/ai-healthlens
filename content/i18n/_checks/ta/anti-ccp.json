@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result means the antibodies were not found. It does not fully rule out joint disease.",
+  "highMeans": "A positive result means the antibodies were found. With a positive rheumatoid factor and symptoms, it makes rheumatoid arthritis more likely. Only your doctor can conclude this.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They are often ordered together for persistent joint pain and read by a rheumatologist.",
+    "Rheumatoid factor status, the test kit, stage of joint illness, and some medicines and supplements.",
+    "It is meaningful mainly with painful or swollen joints. Speak to your doctor.",
+    "These antibodies are rarely found in people without the joint condition.",
+    "If joint symptoms continue, see your doctor."
+  ]
+}

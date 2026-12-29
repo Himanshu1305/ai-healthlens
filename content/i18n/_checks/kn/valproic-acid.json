@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may follow missed doses or interactions. Do not change the dose on your own.",
+  "highMeans": "A higher level may mean the dose needs review. Unusual sleepiness or confusion needs urgent hospital care.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Time since the last dose changes the result; tell the doctor when you took it.",
+    "Your dose timing and a list of everything you take, including traditional remedies.",
+    "Sample timing, missed doses, other things you take and how your body processes it.",
+    "The band is a guide only; how you feel is considered too.",
+    "Whether the amount reaching your blood matches what was intended."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative can simply mean the sample was too early; a repeat after a few days may be advised.",
+  "highMeans": "A positive result can be linked with a recent infection. Related mosquito viruses can cross-react, so the doctor may confirm with another test.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "When fever has lasted several days and dengue is possible.",
+    "Indian fever panels often pair NS1, IgM and IgG; platelet counts are followed too.",
+    "Day of illness, related viruses such as Zika, past dengue and the test kit.",
+    "A positive early antibody helps date the illness.",
+    "It can be negative if done early; ask the doctor if symptoms continue."
+  ]
+}

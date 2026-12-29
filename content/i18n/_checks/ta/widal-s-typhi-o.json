@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative titre does not rule typhoid out, especially early in a fever. A blood culture is usually the firmer test.",
+  "highMeans": "A raised titre can occur with typhoid, but also after past infection, vaccination or other fevers. Confirming tests and your doctor decide what it means.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. Its positive predictive value is low, so confirming tests and your doctor decide.",
+    "Each lab sets its own cut-off. The figure above is from one South Indian study.",
+    "Past typhoid, typhoid vaccination, timing within the fever, other infections and the lab cut-off.",
+    "Widal is still widely used in India, and studies note it is often relied on despite its limits.",
+    "A dilution figure saying how far the sample can be diluted and still show antibodies."
+  ]
+}

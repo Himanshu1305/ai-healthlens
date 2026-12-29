@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is the expected result.",
+  "highMeans": "A positive result can be associated with liver disease such as hepatitis or cirrhosis, blocked bile ducts or tumours. Blood tests and your doctor decide.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "It is part of a routine urine test and can flag liver or bile duct trouble early.",
+    "It can show up before skin or eyes look yellow, prompting liver checks.",
+    "Light exposure, gallstones or blocked ducts, some medicines and liver health.",
+    "Jaundice with fever needs prompt medical review.",
+    "The dipstick shows negative or positive."
+  ]
+}

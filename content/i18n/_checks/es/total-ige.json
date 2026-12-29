@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern. It does not fully exclude allergy to a specific thing.",
+  "highMeans": "A higher level may be linked with some allergy, but parasites and smoking can also raise it. It does not show severity or trigger.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. A separate specific IgE test is done for each suspect, checked against what has happened to you.",
+    "When allergy is considered, often before or with specific tests.",
+    "No. Parasites can raise it, so it is not automatically allergy.",
+    "Allergies, parasites, smoking, age and lab method.",
+    "Your story and sometimes specific tests."
+  ]
+}

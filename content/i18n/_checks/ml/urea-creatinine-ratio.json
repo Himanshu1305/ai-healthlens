@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can be linked with low protein intake or liver problems. It is usually read only alongside the two source values.",
+  "highMeans": "A higher ratio can be linked with dehydration, high protein intake or bleeding in the digestive tract. It does not identify a cause on its own.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, past health problems and related tests.",
+  "faqAnswers": [
+    "No. Some Indian reports show a urea ratio and others a BUN ratio. They cannot be swapped.",
+    "Yes, and so does dietary protein.",
+    "Yes. Muscle changes creatinine and so the ratio.",
+    "Some tablets can.",
+    "Yes. The number depends on the units the lab uses."
+  ]
+}

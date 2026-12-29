@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means no blood was detected in that sample. It can still miss small or occasional bleeding.",
+  "highMeans": "Positive can be associated with ulcers, piles, polyps, benign growths or bowel cancer. A colonoscopy is often the next step.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Some foods with guaiac cards, anti-inflammatory pain medicines, piles or menstrual blood, and sample handling.",
+    "Do not assume it. Piles are only one possible cause.",
+    "Any change in bowel habit.",
+    "No. An antibody method is also used.",
+    "Not necessarily. Many causes are benign and further checks are needed."
+  ]
+}

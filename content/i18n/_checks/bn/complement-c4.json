@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level can be associated with lupus, some kidney or liver conditions, or an inherited swelling disorder. Further tests sort these out.",
+  "highMeans": "A higher level can go along with inflammation, and sometimes certain cancers or bowel inflammation.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. It can be inherited or acquired, which is why doctors compare it with C3.",
+    "Usually sent to larger reference labs; method and units can differ.",
+    "Inherited gene copies, active autoimmune illness, infection, liver health and lab method.",
+    "To help assess autoimmune illness, recurrent infections or unexplained swelling.",
+    "No. Further tests sort things out."
+  ]
+}

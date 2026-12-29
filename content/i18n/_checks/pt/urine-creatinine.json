@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "highMeans": "A higher amount can be linked with concentrated urine, high meat intake or more muscle. Unusual values can also reflect kidney problems or muscle breakdown.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes, how much you drank matters.",
+    "Yes, meat intake can raise it.",
+    "Collecting the whole 24-hour sample matters.",
+    "Because the body releases it fairly steadily, it works as a yardstick for other substances.",
+    "Yes, both can change it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is the expected finding. It means little protein was found in that sample.",
+  "highMeans": "A higher ratio can be associated with kidney damage, for example from diabetes or high blood pressure, or with pregnancy complications. Short-lived rises can follow exercise, dehydration or stress.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Often one spot sample serves; the ratio stands in for a longer timed collection.",
+    "Strenuous exercise, dehydration, stress, diet and pregnancy.",
+    "No. It is often repeated before anyone draws conclusions.",
+    "Diabetes and high blood pressure are common in India, so urine protein checks are routine in follow-ups.",
+    "To watch blood pressure in pregnancy."
+  ]
+}

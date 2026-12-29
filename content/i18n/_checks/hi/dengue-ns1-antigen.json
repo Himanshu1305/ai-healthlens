@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, especially after the first week. An antibody test may be added.",
+  "highMeans": "Positive points toward a current dengue virus finding. The doctor confirms it with symptoms and blood counts.",
+  "cannotTellYou": "The test alone does not say how serious the illness is.",
+  "faqAnswers": [
+    "A late test can be negative even with dengue.",
+    "The test method can affect the result.",
+    "An earlier dengue can affect it. Tell your doctor.",
+    "Severe tummy pain, bleeding or repeated vomiting need care right away.",
+    "Yes, sample handling can change the result."
+  ]
+}

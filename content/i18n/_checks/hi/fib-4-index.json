@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 1.30 advanced scarring is unlikely; mild damage or fat can still be there.",
+  "highMeans": "Above 2.67 there is a higher chance of advanced scarring; more liver tests are needed.",
+  "cannotTellYou": "The score alone does not confirm the liver state; a doctor looks at symptoms and tests.",
+  "faqAnswers": [
+    "Age is part of the calculation.",
+    "Low platelets from another cause can change the score. Tell your doctor.",
+    "Ask your doctor if a FIB-4 score would help.",
+    "Not always. It can spare many people and picks others for more checks.",
+    "Not necessarily; fat or mild damage may still be there."
+  ]
+}

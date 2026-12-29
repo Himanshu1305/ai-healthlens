@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result is uncommon and can be linked with long-term pancreas damage. It is rarely acted on by itself.",
+  "highMeans": "A higher result can be linked with pancreas inflammation or blockage, gallbladder disease, bowel problems or kidney disease. It is read with symptoms and imaging.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "A small rise without pain can have other explanations. Show it to your doctor.",
+    "Yes, kidney function can change it.",
+    "Yes, some medicines and alcohol can affect it.",
+    "Better not. Kits differ widely. Compare with the range on your own report.",
+    "Both are often used to check the pancreas."
+  ]
+}

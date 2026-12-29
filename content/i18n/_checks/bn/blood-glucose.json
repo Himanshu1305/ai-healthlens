@@ -1,0 +1,12 @@
+{
+  "lowMeans": "It can be lower with some diabetes medicines, too little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical attention.",
+  "highMeans": "It can be associated with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The reading depends heavily on when you last ate, so check whether the report says fasting, random or post-meal.",
+    "Physical activity, stress or acute illness, some medicines and alcohol.",
+    "One number cannot settle that. A repeat test or HbA1c is often used before any conclusion.",
+    "Indian labs often report fasting and post-meal sugar separately; note the label and time.",
+    "Very low sugar needs prompt medical attention; do not wait."
+  ]
+}

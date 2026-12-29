@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative can simply mean the sample was too early. A repeat after a few days may be advised.",
+  "highMeans": "A positive result can be linked with a recent infection. Related mosquito viruses can cross-react, so your doctor may confirm with another test.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Antibodies need a few days. Testing about four days or more after symptoms start is more accurate.",
+    "Indian fever panels often pair NS1, IgM and IgG, and platelet counts are followed too.",
+    "Related viruses such as Zika, a past dengue infection and the test kit can affect it.",
+    "See your doctor. Severe tummy pain, bleeding or persistent vomiting need hospital care at once.",
+    "Some labs add a measured index beside the finding."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Hard exercise and some medicines can lower glucose. Tell your doctor if you felt shaky or faint.",
+  "highMeans": "From 140 to 199 mg/dL is called impaired glucose tolerance, and 200 or above falls in the diabetes range. The doctor confirms this.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. A test after a meal is not the same; the limits are for the drink.",
+    "No. Pregnancy testing uses different limits.",
+    "How the body handles a sugar load rather than at rest.",
+    "Drink or meal, exact timing, activity while waiting, recent illness and medicines.",
+    "Whether it was a drink or a meal, and the time."
+  ]
+}

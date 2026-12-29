@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low sugar can be linked with some diabetes medicines, too little food, heavy exercise, or gland, liver or kidney trouble. Very low sugar needs prompt medical help.",
+  "highMeans": "High sugar can be linked with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often done before deciding anything.",
+  "cannotTellYou": "One reading does not tell the whole story. A doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "Fasting is taken on an empty stomach, random at any time. Check the label on your report.",
+    "Sugar changes after food, so the time of the last meal is needed.",
+    "Yes, stress or sudden illness can raise it.",
+    "Yes, alcohol, exercise and some medicines can change it.",
+    "Indian labs often print empty-stomach and after-meal sugar separately."
+  ]
+}

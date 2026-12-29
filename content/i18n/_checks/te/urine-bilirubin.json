@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is expected.",
+  "highMeans": "Positive may be linked with liver illness like hepatitis or cirrhosis, blocked bile ducts or tumours; blood tests and doctor decide.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It can show before skin or eyes turn yellow.",
+    "Usually checked against liver blood tests.",
+    "Part of routine urine test; flags liver or bile duct trouble early.",
+    "See a doctor quickly.",
+    "Light on sample, gallstones or blocked ducts, some medicines."
+  ]
+}

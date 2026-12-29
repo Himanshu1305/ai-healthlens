@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative or low result makes recent strep less likely. A repeat after two to four weeks may still turn positive.",
+  "highMeans": "A positive or raised titre can be linked with a recent strep infection, even without symptoms. It cannot by itself show rheumatic fever or kidney trouble.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "When symptoms may follow an earlier strep infection, such as joint pain or certain kidney problems.",
+    "The antibody can stay weeks or months and helps trace a passed infection.",
+    "Time since infection, age, a later second sample, lab method and recent treatment.",
+    "ASO is antistreptolysin O, an antibody against a substance the bacteria release.",
+    "No. In India it is often ordered for joint pain; a single value should not be read as a rheumatic fever label."
+  ]
+}

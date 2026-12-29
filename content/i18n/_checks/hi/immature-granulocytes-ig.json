@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Zero or near zero is normal; no concern.",
+  "highMeans": "A higher number can be seen with germs, swelling or marrow problems. A slide or repeat test may be advised.",
+  "cannotTellYou": "The count alone does not give the reason. A clear or rising number gets more attention.",
+  "faqAnswers": [
+    "Yes, a few can be normal. A small value alone is rarely significant.",
+    "Yes, sudden stress can change it.",
+    "New machines count it, so many reports print it.",
+    "A blood slide or repeat test.",
+    "Germs, swelling, marrow health and the machine."
+  ]
+}

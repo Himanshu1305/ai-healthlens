@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower number usually goes with low platelets. The doctor looks at the count and bruising or bleeding.",
+  "highMeans": "A higher number usually goes with more platelets, larger ones or both. The count is read first.",
+  "cannotTellYou": "It is seldom judged without count and size, and alone does not give the reason.",
+  "faqAnswers": [
+    "No. Procalcitonin is a separate protein test for suspected serious germs. Plateletcrit is a blood count number.",
+    "Clumped platelets can spoil the result.",
+    "Yes, recent illness or bleeding can change it. Tell your doctor.",
+    "Different machines can give different numbers.",
+    "Look at the platelet count first and talk to your doctor."
+  ]
+}

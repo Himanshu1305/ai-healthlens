@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low insulin with high sugar can mean the pancreas is not making enough; further tests are needed.",
+  "highMeans": "Higher insulin with normal or slightly high sugar can mean cells respond less to insulin. Not proof alone.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "Yes, ask if sugar was measured on the same sample; insulin alone says little.",
+    "What and when you ate, weight, taking insulin, exercise and lab method.",
+    "No single agreed value; read the report with your doctor.",
+    "To see the body's response to sugar or look into lows after meals.",
+    "No, alone it is not proof."
+  ]
+}

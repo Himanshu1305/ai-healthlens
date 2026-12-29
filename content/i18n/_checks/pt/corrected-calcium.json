@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be linked with low vitamin D or magnesium, kidney disease or parathyroid problems. Read with symptoms and other tests.",
+  "highMeans": "A higher result can be linked with overactive parathyroid glands, some cancers, bone conditions or too much vitamin D. Confirmed before any action.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Not always. A large study found unadjusted total calcium often agreed better with ionised calcium.",
+    "Often beside total calcium, especially when albumin is low during illness.",
+    "Yes, supplements can affect it.",
+    "No. The formula your lab uses can differ.",
+    "Yes, it can."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle or reduced kidney function. A repeat or timed sample may be asked.",
+  "highMeans": "A higher amount can be linked with concentrated urine, much meat or more muscle. Odd values can also come from kidney trouble or muscle breakdown.",
+  "cannotTellYou": "This number alone does not tell the whole kidney picture. A doctor reads it with other tests and history.",
+  "faqAnswers": [
+    "Yes, how much you drank changes it.",
+    "Missed urine can make the number falsely low.",
+    "Eating more meat can raise it.",
+    "Yes, muscle mass and age change it.",
+    "Often next to protein or microalbumin, mainly in diabetes follow-up."
+  ]
+}

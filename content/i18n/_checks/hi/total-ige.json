@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern; it does not fully exclude a specific allergy.",
+  "highMeans": "A high level may be some allergy, but parasites and smoking can also raise it; no severity or trigger.",
+  "cannotTellYou": "Total IgE cannot name what you react to; history and specific tests are needed.",
+  "faqAnswers": [
+    "No, a separate specific IgE test is done for each suspect, checked with your history.",
+    "Parasites can raise it, so high is not automatically allergy.",
+    "Yes, smoking can raise it.",
+    "Yes, age affects it.",
+    "No, it does not show severity."
+  ]
+}

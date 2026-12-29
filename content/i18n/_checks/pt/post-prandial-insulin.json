@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level with high sugar can mean the pancreas is not making enough. Further tests are needed.",
+  "highMeans": "A higher level with normal or slightly high sugar can be linked with cells responding less to insulin. It is not proof alone.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes, what and when you ate matters.",
+    "Yes, insulin treatment affects it.",
+    "Yes, both can affect it.",
+    "No. Ask whether glucose was measured on the same sample.",
+    "The laboratory method can change the number."
+  ]
+}

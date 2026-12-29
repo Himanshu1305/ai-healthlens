@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative can be because the sample was too early. A repeat after a few days may be advised.",
+  "highMeans": "Positive points toward a recent one. Related mosquito viruses can also turn it positive, so another test may confirm.",
+  "cannotTellYou": "This test alone does not tell the whole story.",
+  "faqAnswers": [
+    "This antibody often does not show that early. Tell your doctor which day it is.",
+    "Yes, related viruses such as Zika can confuse it.",
+    "Yes, past dengue can affect it.",
+    "Indian fever panels often include all three together.",
+    "Platelet counts are usually followed alongside."
+  ]
+}

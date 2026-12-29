@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be linked with some diabetes medicines, little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical help.",
+  "highMeans": "A higher result can be linked with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "Fasting means on an empty stomach; random means any time of day. Check the label on the report.",
+    "Time of last meal, activity, stress or sudden illness, some medicines and alcohol.",
+    "Indian labs often report fasting and after-meal sugar separately; note the label and sample time.",
+    "One result cannot say that; a repeat test or HbA1c is often done.",
+    "It helps see whether the body is moving sugar from blood into cells well."
+  ]
+}

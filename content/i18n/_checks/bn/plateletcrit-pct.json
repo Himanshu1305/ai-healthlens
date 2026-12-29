@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value usually goes with a low platelet count. The doctor looks at the count and any bruising or bleeding.",
+  "highMeans": "A higher value usually goes with a high platelet count, larger platelets or both. It is read with the count first.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. Procalcitonin is a separate protein test for suspected serious infection; plateletcrit is a blood count index.",
+    "Both are shortened to PCT, so check the full name.",
+    "Platelet count and size, recent infection or bleeding, sample clumping and the analyser.",
+    "It is seldom judged without the platelet count and size.",
+    "It is printed as part of a full blood count and adds a little context to the count."
+  ]
+}

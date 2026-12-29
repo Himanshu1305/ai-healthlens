@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive: antibodies were not found. A very recent exposure may not show yet, so retesting may be advised.",
+  "highMeans": "Reactive: antibodies were found. An HCV RNA test is needed to show current infection, and the doctor decides the next step.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes. WHO notes about 30% clear the infection on their own yet still test antibody positive.",
+    "It is often in pre-surgery, blood donation and liver panels.",
+    "It shows who should have the viral test; effective care exists for this infection.",
+    "Yes, sometimes, so it is confirmed with the RNA test.",
+    "Time since exposure, a cleared past infection, weakened immunity and the kit."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is the expected result.",
+  "highMeans": "Positive can be linked with liver disease such as hepatitis or cirrhosis, blocked bile ducts or growths. Blood tests and the doctor decide.",
+  "cannotTellYou": "The strip alone does not give the reason. It is read with liver blood tests.",
+  "faqAnswers": [
+    "It is usually checked against liver blood tests.",
+    "Yes, light on the sample can change it.",
+    "Yes, some medicines can. Tell your doctor.",
+    "Gallstones or a blocked duct can affect it.",
+    "See a doctor promptly."
+  ]
+}

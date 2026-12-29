@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is expected; little protein was found in that sample.",
+  "highMeans": "A higher ratio can be associated with kidney damage from diabetes or high blood pressure, or with pregnancy complications. Short rises can follow exercise, dehydration or stress.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "One raised value is often repeated; stress or hard exercise can push protein up briefly.",
+    "A single spot sample is used; it stands in for a longer timed collection.",
+    "Strenuous exercise, dehydration, stress, diet and pregnancy.",
+    "Leakage is an early sign worth tracking; with diabetes and high blood pressure common in India it is routine in follow-ups.",
+    "Above 0.2 mg/mg is the common cut-off for raised protein; above 3.5 mg/mg is very high."
+  ]
+}

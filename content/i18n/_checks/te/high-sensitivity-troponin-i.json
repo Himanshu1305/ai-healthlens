@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Very low makes recent injury less likely, especially when repeated; symptoms still matter.",
+  "highMeans": "Raised goes with heart muscle injury; heart attack is one cause, also kidney illness, heart failure, infection, clots. Chest pain or pressure, spreading pain, sweating, breathlessness or light-headedness need help at once: call emergency or go to nearest emergency.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, call emergency or go to hospital.",
+    "Comparing shows if injury is happening now or steady.",
+    "In emergency care for suspected heart injury.",
+    "Measures much lower levels than older tests.",
+    "Time since symptoms, kidneys, long hard exercise, sex, age, assay."
+  ]
+}

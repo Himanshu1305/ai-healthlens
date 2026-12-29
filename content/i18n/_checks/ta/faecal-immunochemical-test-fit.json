@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the cut-off, serious bowel disease is less likely. Ongoing symptoms still need medical review.",
+  "highMeans": "At or above the cut-off, referral for bowel examination is advised. A positive finding does not always mean cancer.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The 10 µg/g figure is UK guidance, not Indian. Ask which cut-off your lab applies.",
+    "Piles and other bleeding sources, how the sample was collected, the test kit and bleeding that comes and goes.",
+    "It counts bleeding too slight to see and helps decide who needs colonoscopy sooner.",
+    "FIT uses antibodies to measure human haemoglobin.",
+    "No. See your doctor."
+  ]
+}

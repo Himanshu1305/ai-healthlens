@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low usually not a concern; does not fully exclude allergy.",
+  "highMeans": "High may mean some allergy, but parasites and smoking can also raise it; not severity or trigger.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, separate specific IgE per suspected allergen, checked with history.",
+    "When allergy considered, often before or with specific IgE.",
+    "No, parasites can raise it in India.",
+    "Allergic reactions push it up, giving broad sense.",
+    "Allergies, parasites, smoking, age, method."
+  ]
+}

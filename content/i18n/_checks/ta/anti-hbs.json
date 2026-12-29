@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet, or fading antibodies. Your doctor may suggest a booster or further tests.",
+  "highMeans": "A level of 10 mIU/mL or more after vaccination suggests protection. It can also appear after recovery from infection.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Number of vaccine doses, time since vaccination, age, smoking and body weight, and weakened immunity.",
+    "Many Indian adults are unsure. Bring any vaccination record to your appointment.",
+    "To check response to vaccination.",
+    "HBsAg is the viral protein; Anti-HBs is the antibody against it.",
+    "Some labs say positive or negative instead of giving a number."
+  ]
+}

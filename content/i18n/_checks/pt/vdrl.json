@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive makes an infection unlikely. It can be falsely negative very early or very late.",
+  "highMeans": "Reactive: antibodies were found. Other conditions can cause this too, so confirmatory testing and the doctor decide.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. A second, more specific test is needed.",
+    "For example lupus and other autoimmune conditions, malaria, some pneumonias, hepatitis C, HIV and Lyme disease.",
+    "Because this infection responds well to care and can pass to a baby.",
+    "Yes, the stage of infection affects it.",
+    "Results are private and are discussed with your doctor."
+  ]
+}

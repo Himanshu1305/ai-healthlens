@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means the antibody was not found; joint illness is not fully ruled out.",
+  "highMeans": "Positive means found. With positive rheumatoid factor and symptoms, rheumatoid arthritis becomes more likely. Only a doctor concludes.",
+  "cannotTellYou": "It is one clue among several and matters mainly with painful or swollen joints.",
+  "faqAnswers": [
+    "No, joint illness can still be there.",
+    "Reading both helps a specialist.",
+    "See a doctor; in India both are often ordered.",
+    "Some medicines and supplements can. Tell your doctor.",
+    "Yes, the kit and stage matter."
+  ]
+}

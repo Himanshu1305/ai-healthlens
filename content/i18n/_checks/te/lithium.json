@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower may mean dose missed or not enough; do not change without prescriber.",
+  "highMeans": "Higher may build with dehydration, other medicines or health problems; contact doctor promptly, urgently if unwell.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Useful and harmful amounts are close.",
+    "So it works while limiting harm.",
+    "Heat and fluid loss matter; ask what to do in fever, vomiting or diarrhoea.",
+    "Range is for 12 hours after a dose; follow instructions.",
+    "Time since dose, dehydration, medicines, kidneys, missed doses."
+  ]
+}

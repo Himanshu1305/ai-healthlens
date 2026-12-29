@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet, or fading antibodies. The doctor may suggest a booster or more tests.",
+  "highMeans": "10 mIU/mL or more after vaccination points to protection. It can also appear after recovery.",
+  "cannotTellYou": "The test alone does not say whether antibodies came from vaccine or past illness.",
+  "faqAnswers": [
+    "Yes, number of doses and time since matter.",
+    "Many Indians do not remember. Bring any old record.",
+    "Yes, smoking and body weight can affect it.",
+    "Weak immunity or older age can affect the level.",
+    "The doctor decides from your number and situation."
+  ]
+}

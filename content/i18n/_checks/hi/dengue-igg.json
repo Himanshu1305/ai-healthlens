@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means the antibody was not found. It may be early in the illness.",
+  "highMeans": "Positive can be linked with past or current dengue, or related viruses. The doctor and confirming tests decide.",
+  "cannotTellYou": "A positive IgG alone does not say today's fever is from dengue.",
+  "faqAnswers": [
+    "Yes, it often reflects an older encounter.",
+    "A second time carries a higher risk of severe illness, so tell your doctor.",
+    "Positive, negative or an index number.",
+    "Yes, related viruses such as Zika can affect it.",
+    "Dengue is common in tropical Asia, so a past one is possible."
+  ]
+}

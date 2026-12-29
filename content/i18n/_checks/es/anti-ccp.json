@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative: the antibodies were not found. It does not fully rule out joint disease.",
+  "highMeans": "Positive: the antibodies were found. With positive rheumatoid factor and symptoms, rheumatoid arthritis is more likely. Only the doctor can conclude this.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Mainly when joints are painful or swollen.",
+    "When rheumatoid arthritis is considered, often with rheumatoid factor.",
+    "They are rarely found in people without the joint condition.",
+    "Rheumatoid factor status, kit, stage, some medicines and supplements.",
+    "A rheumatologist reads Anti-CCP and rheumatoid factor together."
+  ]
+}

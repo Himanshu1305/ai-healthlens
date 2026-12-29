@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means antibodies were not found. A very recent exposure may not show yet, so retesting may be advised.",
+  "highMeans": "Reactive means antibodies were found. An HCV RNA test is needed to show current infection, and your doctor decides the next step.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with your symptoms, past health problems and other tests.",
+  "faqAnswers": [
+    "Yes. About 30% of people clear the infection on their own yet still test antibody positive.",
+    "Often in pre-surgery, blood donation and liver assessment panels.",
+    "Time since exposure, a cleared past infection, weakened immunity, the kit and false reactive results.",
+    "In India a reactive card result should be followed by an RNA test.",
+    "Effective care exists for this infection and the screen picks up who needs a viral genetic test."
+  ]
+}

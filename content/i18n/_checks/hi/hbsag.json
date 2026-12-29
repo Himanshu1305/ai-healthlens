@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means the protein was not found. It does not show whether you are protected.",
+  "highMeans": "Reactive is a reason for more tests, not panic. The protein was found, so hepatitis B may be present. Confirming tests and the doctor decide if recent or long-term.",
+  "cannotTellYou": "This test alone does not say when it began or how the liver is. A doctor looks at symptoms and other tests.",
+  "faqAnswers": [
+    "Usually when the protein stays in blood for 6 months or more.",
+    "In India a card result is usually confirmed by a lab method.",
+    "A recent hepatitis B vaccine can affect it. Tell your doctor.",
+    "Timing matters. Tell your doctor the dates.",
+    "Yes, good care is available and the doctor will guide the next step."
+  ]
+}

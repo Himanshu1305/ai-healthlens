@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower means LDL large versus HDL or HDL low; may be linked with diet, inactivity, weight, diabetes or thyroid function.",
+  "highMeans": "Higher means HDL large versus LDL; generally friendlier, though very high HDL not always helpful.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, only a summary.",
+    "Goals usually use LDL and overall risk.",
+    "Can prompt a talk on heart risk and habits.",
+    "Low HDL is common in Indian adults; check which way lab divides.",
+    "Diet, activity, weight, diabetes, thyroid, some medicines."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means red cells are very alike in size; not usually a worry.",
+  "highMeans": "A higher value means red cells vary more in size. It can be linked with iron shortage or other anaemia, or liver, kidney or heart conditions.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Both describe size variation but are calculated differently; numbers cannot be swapped.",
+    "Iron shortage is common in India, so doctors read them together.",
+    "A mix of small and large cells can be an early hint something affects red cell production.",
+    "Iron, blood loss or transfusion, liver or kidney health, analyser and age.",
+    "A lone change is often not important."
+  ]
+}

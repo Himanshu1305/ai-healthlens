@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio means neutrophils are few compared with lymphocytes. The doctor checks the actual counts.",
+  "highMeans": "A higher ratio can be seen with infection, inflammation and several long-term conditions. It does not point to one cause.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes, recent infection or inflammation changes it.",
+    "Yes, age can affect it.",
+    "Long-term heart or immune conditions can affect it.",
+    "A single raised value is rarely meaningful alone.",
+    "Yes, the analyser used can affect it."
+  ]
+}

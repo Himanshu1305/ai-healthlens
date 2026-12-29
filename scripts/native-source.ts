@@ -29,6 +29,7 @@ for (const slug of process.argv.slice(2)) {
     ["highMeans", p.highMeans],
     ["whenLow", p.consequencesLow],
     ["whenHigh", p.consequencesHigh],
+    ["urgentHelp", p.urgentHelp],
     ["cannotTellYou", p.cannotTellYou ?? "(none written: say only that one result is not enough on its own; a doctor reads it with symptoms, history and related tests)"],
     ["factors", p.factorsAffecting?.join(", ")],
     ["benignCauses", p.benignCauses?.map((c) => c.cause).join(" | ")],
