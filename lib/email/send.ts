@@ -55,8 +55,8 @@ export async function send({ to, subject, html, text, template, attachments }: S
         : {}),
     });
     if (error) {
-      console.error(`[email] failed template=${template} domain=${recipientDomain(to)}`);
-      return { success: false, error: "send_failed" };
+      console.error(`[email] failed template=${template} domain=${recipientDomain(to)} reason=${error.name ?? "unknown"}`);
+      return { success: false, error: `send_failed:${error.name ?? "unknown"}` };
     }
     // Never log the body (may contain health context) or the full recipient.
     console.log(`[email] sent template=${template} domain=${recipientDomain(to)}`);

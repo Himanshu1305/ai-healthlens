@@ -49,5 +49,12 @@ export async function POST(request: NextRequest) {
     html: dailyReportHtml(data),
     template: "founder-daily-report",
   });
-  return NextResponse.json({ ok: res.success, reports: data.reports.length, feedback: data.feedback.length });
+  // The send error (e.g. "no_api_key") is returned so a failed run can be
+  // diagnosed from net._http_response; this route is internal-only.
+  return NextResponse.json({
+    ok: res.success,
+    emailError: res.success ? undefined : res.error,
+    reports: data.reports.length,
+    feedback: data.feedback.length,
+  });
 }
