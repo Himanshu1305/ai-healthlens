@@ -12,6 +12,7 @@ import {
 import { getTranslations } from "next-intl/server";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { brand } from "@/lib/brand";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -51,7 +52,7 @@ export default async function SecurityPage() {
   ];
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
+    <ReadingLayout className="py-14 sm:py-20">
       <BreadcrumbJsonLd trail={[["Security", "/security"]]} />
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">
         {t("title")}
@@ -100,6 +101,6 @@ export default async function SecurityPage() {
       </div>
 
       <MedicalDisclaimer className="mt-10" />
-    </div>
+    </ReadingLayout>
   );
 }

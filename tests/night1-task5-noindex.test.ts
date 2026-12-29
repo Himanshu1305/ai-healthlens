@@ -1,3 +1,4 @@
+import dec27 from "@/content/parameters/facts/dec27-batch.json";
 /**
  * tests/night1-task5-noindex.test.ts — NIGHT1 Task 5 (per-page noindex switch).
  * The mechanism ships with ZERO pages flagged, so it must be a no-op today; these
@@ -34,11 +35,13 @@ describe("Task 5 — noindex per-page mechanism", () => {
       "serum-protein-electrophoresis-spep", "free-light-chains-kappa-lambda",
       "beta-2-microglobulin",
     ]);
+    // Dec 2026 guide batch: every new page ships reviewPending until reviewed.
+    const DEC27 = new Set((dec27 as { canonical: string }[]).map((f) => f.canonical));
     const flagged = PARAMETER_PAGES.filter((p) => p.reviewPending);
     expect(flagged.length).toBeGreaterThan(0);
     for (const p of flagged) {
       expect(robotsFor(p), p.slug).toEqual({ index: false, follow: true });
-      expect(p.isTumourMarker === true || ONCO2.has(p.slug), p.slug).toBe(true);
+      expect(p.isTumourMarker === true || ONCO2.has(p.slug) || DEC27.has(p.canonical), p.slug).toBe(true);
     }
   });
 

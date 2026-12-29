@@ -201,6 +201,7 @@ export const es: HomeDict = {
     all: "Todas las herramientas →",
     items: [
       { k: "PDF", t: "Leer mi informe", b: "Cada valor comparado con el rango de tu laboratorio", tag: "" },
+      { k: "123", t: "Escribe tus resultados", b: "¿Sin PDF? Pon los valores a mano", tag: "new" },
       { k: "Edad", t: "Edad biológica", b: "La edad de tu sangre con 9 valores", tag: "new" },
       { k: "Δ", t: "Comparar informes", b: "Mira qué cambió desde la última vez", tag: "" },
       { k: "Fam", t: "Familia", b: "Los informes de tus padres, desde cualquier país", tag: "pro" },

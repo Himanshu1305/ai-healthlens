@@ -5,6 +5,7 @@ import { Check, ShieldCheck } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("howItWorks");
@@ -49,7 +50,7 @@ export default async function HowItWorksPage() {
   };
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
+    <ReadingLayout className="py-12">
       <BreadcrumbJsonLd trail={[["How it works", "/how-it-works"]]} />
       <script
         type="application/ld+json"
@@ -154,6 +155,6 @@ export default async function HowItWorksPage() {
       <div className="mt-10">
         <MedicalDisclaimer />
       </div>
-    </div>
+    </ReadingLayout>
   );
 }

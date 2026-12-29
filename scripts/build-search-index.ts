@@ -98,6 +98,14 @@ function build(): SearchEntry[] {
       excerpt: "Upload a blood test report and get a plain-language explanation of every value, free.",
     },
     {
+      title: "Enter your blood test results by hand (free)",
+      slug: "/enter-results",
+      type: "page",
+      keywords: ["enter blood test results online free", "type lab results", "enter lab values"],
+      synonyms: ["manual entry", "enter results"],
+      excerpt: "No PDF? Type the values from your lab report and get a plain-language explanation.",
+    },
+    {
       title: "How it works",
       slug: "/how-it-works",
       type: "page",

@@ -164,8 +164,12 @@ describe("NIGHT6 Task 5 — EDGE", () => {
       // Dec 2026: + glance (At a glance box), localize (report in the reader's language),
       // and the namespaces the native upload, waiting and footer surfaces need;
       // + scale (the "Your result" / "Scale" captions on result cards, Dec 2026),
-      // + urgent (the "Get help now" box heading on acute-marker guides, Dec 2026).
-      const added = ["glance", "localize", "upload", "processing", "review", "footer", "disclaimer", "chrome", "scale", "urgent"];
+      // + urgent (the "Get help now" box heading on acute-marker guides, Dec 2026);
+      // + the 27 Dec features: reading sidebar, share card, voice, manual entry, documents.
+      const added = [
+        "glance", "localize", "upload", "processing", "review", "footer", "disclaimer", "chrome", "scale", "urgent",
+        "readingSidebar", "shareCard", "voice", "manual", "documents",
+      ];
       expect(Object.keys(mod).sort()).toEqual([...NS, ...added].sort());
     }
   });

@@ -61,6 +61,13 @@ import { periodMonth } from "@/lib/pdf/metering";
 import { analyzeReport, estimateCost } from "@/lib/ai/index";
 import { storeResults } from "@/lib/pipeline/store";
 import { sendCompletionEmails } from "@/lib/pipeline/notify";
+import { hasLongitudinalConsent } from "@/lib/pipeline/store";
+import { narrativeHint } from "@/lib/documents/detect";
+import { redactNarrative } from "@/lib/documents/redact";
+import { isEmptyExplanation, validateExplanation } from "@/lib/documents/validate";
+import { documentsAvailable, storeDocument } from "@/lib/documents/store";
+import { explainDocument, transcribeDocument, type ExplainCall, type TranscribeCall } from "@/lib/documents/explain";
+import { isDocumentType } from "@/lib/documents/types";
 import type { SanitizeInput } from "@/lib/pipeline/pii-strip";
 import { MAX_IMAGE_BYTES, pageNumberFromName } from "@/lib/upload/validation";
 
@@ -217,6 +224,9 @@ export interface PipelineDeps {
   analyze?: typeof analyzeReport;
   store?: typeof storeResults;
   notify?: typeof sendCompletionEmails;
+  /** Non-lab documents. Production default only, like `structured`. */
+  explain?: ExplainCall;
+  transcribe?: TranscribeCall;
   /** Overrides the shared-secret check (for tests). */
   internalSecret?: string;
   region?: Region;
@@ -444,6 +454,12 @@ export async function runEdgePipeline(
     (deps.extract || deps.extractPdf || deps.structured || deps.canonicalize || deps.vision || deps.download || deps.downloadAll
       ? undefined
       : makeNameResolver(supabase));
+  // Non-lab document explanation: same rule as the structured extractor — a test
+  // that injects extraction never reaches a model unless it injects these too.
+  const injected = !!(deps.extract || deps.extractPdf || deps.vision || deps.download || deps.downloadAll);
+  const doExplain: ExplainCall | undefined = deps.explain ?? (injected ? undefined : explainDocument);
+  const doTranscribe: TranscribeCall | undefined =
+    deps.transcribe ?? (injected ? undefined : transcribeDocument);
   const doAnalyze = deps.analyze ?? analyzeReport;
   const doStore = deps.store ?? storeResults;
   const doNotify = deps.notify ?? sendCompletionEmails;
@@ -585,6 +601,113 @@ export async function runEdgePipeline(
     return { ok: true, status: "complete" };
   };
 
+  /**
+   * Discharge summary / prescription / scan report. Returns null when this is
+   * not one (the caller carries on exactly as before). Only redacted text goes
+   * to the model; the text and the response are never logged.
+   */
+  const explainAsDocument = async (
+    text: string,
+    looksLikeLab: boolean,
+    meta: { inputKind: "pdf" | "image"; tokensIn: number; tokensOut: number },
+  ): Promise<PipelineResult | null> => {
+    if (!doExplain || !narrativeHint(text, looksLikeLab)) return null;
+    // Migration 0035 not applied yet → behave exactly as before.
+    if (!(await documentsAvailable(supabase))) return null;
+
+    const { clean, names } = redactNarrative(text, extractPatientName(text));
+    await setStatus("analyzing");
+    let response;
+    try {
+      response = await doExplain(clean);
+    } catch (err) {
+      console.error(`[edge] document explain failed report=${reportId}: ${(err as Error)?.name}`);
+      // A lab-shaped document can still take the lab path; otherwise it is retryable.
+      return looksLikeLab ? null : await fail("analysis");
+    }
+    const docType = (response.json as { doc_type?: unknown } | null)?.doc_type;
+    if (!isDocumentType(docType)) return null; // lab report or something else
+
+    const explanation = validateExplanation(response.json, docType, clean, names);
+    if (isEmptyExplanation(explanation)) {
+      return looksLikeLab ? null : await fail("analysis");
+    }
+
+    try {
+      await storeDocument(supabase, reportId, docType, explanation);
+    } catch (err) {
+      console.error(`[edge] document store failed report=${reportId}: ${(err as Error)?.message}`);
+      return await fail("analysis");
+    }
+
+    const tokensIn = meta.tokensIn + response.tokensIn;
+    const tokensOut = meta.tokensOut + response.tokensOut;
+    // No patient name is kept for a document — only the date and lab/hospital.
+    await supabase
+      .from("reports")
+      .update({
+        report_date: extractReportDate(text),
+        lab_name: extractLabName(text),
+        panel_summary: [],
+        input_kind: meta.inputKind,
+        model_used: response.model,
+        tokens_in: tokensIn,
+        tokens_out: tokensOut,
+        cost_usd: estimateCost("gemini-flash", tokensIn, tokensOut),
+      })
+      .eq("id", reportId);
+    // Same metering + audit rules as a lab report (lib/pipeline/store.ts).
+    if (r.owner_id && (await hasLongitudinalConsent(supabase, r.owner_id))) {
+      await supabase.from("usage_events").insert({
+        user_id: r.owner_id,
+        kind: "report_analysis",
+        report_id: reportId,
+        period_month: periodMonth(),
+      });
+    }
+    await supabase.from("audit_log").insert({
+      user_id: r.owner_id,
+      action: "report_analyzed",
+      table_name: "reports",
+      target_id: reportId,
+      metadata: { model: response.model, doc_type: docType },
+    });
+    await setStatus("complete");
+    console.log(`[edge] document explained report=${reportId} type=${docType}`);
+    return { ok: true, status: "complete" };
+  };
+
+  /**
+   * Photos the lab path could not read: transcribe each page (the image goes to
+   * the model, as in the lab photo path), then explain the redacted text.
+   */
+  const explainPhotos = async (files: DownloadedFile[]): Promise<PipelineResult | null> => {
+    if (!doTranscribe || !doExplain) return null;
+    if (!(await documentsAvailable(supabase))) return null;
+    const pages: string[] = [];
+    let tokensIn = 0;
+    let tokensOut = 0;
+    for (const file of files) {
+      if (file.buffer.byteLength > MAX_IMAGE_BYTES) continue;
+      if (!imageHeuristicGate(file.buffer, file.mimeType).ok) continue;
+      try {
+        const t = await doTranscribe(file.buffer, file.mimeType);
+        pages.push(t.text);
+        tokensIn += t.tokensIn;
+        tokensOut += t.tokensOut;
+      } catch (err) {
+        console.error(`[edge] document transcription failed report=${reportId}: ${(err as Error)?.name}`);
+      }
+    }
+    const result = await explainAsDocument(pages.join("\n"), false, {
+      inputKind: "image",
+      tokensIn,
+      tokensOut,
+    });
+    if (result) for (const f of files) await deleteIntake(f.path);
+    return result;
+  };
+
   // RESUME (Phase 9): a review-paused report whose user has confirmed/corrected the
   // candidates. Skip OCR/extraction entirely — run the single analysis call on the
   // (already code-flagged) candidates. Flags were recomputed in code on any
@@ -643,6 +766,17 @@ export async function runEdgePipeline(
         // canonicalisation and BEFORE any Gemini call. A non-lab-report PDF is
         // rejected here at ZERO AI cost. `low` confidence is a PASS (1.3).
         const gate = checkLabReportStructure(extracted.rawText);
+        // Non-lab documents (0035). Lab reports fall straight through.
+        if (narrativeHint(extracted.rawText, gate.isLabReport)) {
+          // Text is in memory; the file goes BEFORE any model call, as below.
+          await deleteIntake(file.path);
+          const explained = await explainAsDocument(extracted.rawText, gate.isLabReport, {
+            inputKind: "pdf",
+            tokensIn: 0,
+            tokensOut: 0,
+          });
+          if (explained) return explained;
+        }
         if (!gate.isLabReport) {
           throw new DocumentGateRejection(gate, "pdf", "structure");
         }
@@ -678,89 +812,103 @@ export async function runEdgePipeline(
         }
       } else if (kind === "image") {
         inputKind = "image";
-        // MULTIPAGE Part B — ONE vision call PER image (one image = one page). Each
-        // page is tier-one gated (free) then transcribed; its rows are tagged with
-        // the page number and merged. The tier-two structural gate runs ONCE on the
-        // MERGED transcription (11.4 — never reject the whole report because a
-        // single page happens to be a chart). Each image is deleted immediately
-        // after its own transcription (8.6). ONE analysis call for the whole report.
-        const perPage: VisionExtraction[] = [];
-        const candidateRows: CandidateRow[] = [];
-        let usageIn = 0;
-        let usageOut = 0;
-        let usageModel = "";
-        for (let idx = 0; idx < files.length; idx++) {
-          const file = files[idx];
-          const pageNo = idx + 1;
-          const onlyPage = files.length === 1;
-          if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
-            // A single oversize photo fails cleanly; in a set, skip just that page.
-            if (onlyPage) throw new Error(`image_too_large:${file.buffer.byteLength}`);
-            await deleteIntake(file.path);
-            continue;
-          }
-          // TIER ONE (3.1) — free heuristic. A single obviously-wrong page in a set
-          // is skipped, not fatal (8 edge); the sole page of a single upload being
-          // wrong IS a document-type rejection.
-          const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
-          if (!heuristic.ok) {
-            if (onlyPage) {
-              throw new DocumentGateRejection(
-                { signals: heuristic.signals },
-                "image",
-                "image_heuristic",
-              );
+        try {
+          // MULTIPAGE Part B — ONE vision call PER image (one image = one page). Each
+          // page is tier-one gated (free) then transcribed; its rows are tagged with
+          // the page number and merged. The tier-two structural gate runs ONCE on the
+          // MERGED transcription (11.4 — never reject the whole report because a
+          // single page happens to be a chart). Each image is deleted immediately
+          // after its own transcription (8.6). ONE analysis call for the whole report.
+          const perPage: VisionExtraction[] = [];
+          const candidateRows: CandidateRow[] = [];
+          let usageIn = 0;
+          let usageOut = 0;
+          let usageModel = "";
+          for (let idx = 0; idx < files.length; idx++) {
+            const file = files[idx];
+            const pageNo = idx + 1;
+            const onlyPage = files.length === 1;
+            if (file.buffer.byteLength > MAX_IMAGE_BYTES) {
+              // A single oversize photo fails cleanly; in a set, skip just that page.
+              if (onlyPage) throw new Error(`image_too_large:${file.buffer.byteLength}`);
+              await deleteIntake(file.path);
+              continue;
             }
+            // TIER ONE (3.1) — free heuristic. A single obviously-wrong page in a set
+            // is skipped, not fatal (8 edge); the sole page of a single upload being
+            // wrong IS a document-type rejection.
+            const heuristic = imageHeuristicGate(file.buffer, file.mimeType);
+            if (!heuristic.ok) {
+              if (onlyPage) {
+                throw new DocumentGateRejection(
+                  { signals: heuristic.signals },
+                  "image",
+                  "image_heuristic",
+                );
+              }
+              await deleteIntake(file.path);
+              continue;
+            }
+            // CALL 1 (per page) — Gemini vision, TRANSCRIPTION ONLY (contains PII).
+            let extraction: VisionExtraction;
+            try {
+              extraction = await doVision(file.buffer, file.mimeType);
+            } catch (visErr) {
+              // A page that cannot be transcribed does not fail the whole report
+              // (8 edge) — unless it is the only page.
+              if (onlyPage) throw visErr;
+              await deleteIntake(file.path);
+              continue;
+            }
+            // Delete this image IMMEDIATELY after its transcription (8.6 / T4).
             await deleteIntake(file.path);
-            continue;
+            perPage.push(extraction);
+            usageIn += extraction.usage?.tokensIn ?? 0;
+            usageOut += extraction.usage?.tokensOut ?? 0;
+            usageModel = extraction.usage?.model ?? usageModel;
+            // 8.5 — metadata from WHICHEVER page yields it (first non-empty wins),
+            // never page one specifically.
+            if (!reportDate && extraction.reportDate) {
+              reportDate = parseDateToken(extraction.reportDate);
+            }
+            if (!labName && extraction.labName) {
+              labName = sanitizeLabName(extraction.labName);
+            }
+            if (!patientName && extraction.patientName) patientName = extraction.patientName;
+            if (ageBand === null) {
+              const ageNum = parseAgeYears(extraction.age);
+              if (ageNum !== null) ageBand = ageToBand(ageNum);
+            }
+            if (!sex) sex = normalizeSexPrinted(extraction.sex);
+            // Page-tagged candidate rows (sourcePage → review attribution, Phase 9).
+            for (const c of visionRowsToCandidates(extraction.rows)) {
+              candidateRows.push({ ...c, sourcePage: pageNo });
+            }
           }
-          // CALL 1 (per page) — Gemini vision, TRANSCRIPTION ONLY (contains PII).
-          let extraction: VisionExtraction;
-          try {
-            extraction = await doVision(file.buffer, file.mimeType);
-          } catch (visErr) {
-            // A page that cannot be transcribed does not fail the whole report
-            // (8 edge) — unless it is the only page.
-            if (onlyPage) throw visErr;
-            await deleteIntake(file.path);
-            continue;
+          // Every page failed to yield anything — a genuine OCR failure.
+          if (perPage.length === 0) throw new Error(`all_pages_unreadable:${reportId}`);
+          // TIER TWO (3.2 / 11.4) — the SAME structural check, on the MERGED
+          // transcription, BEFORE the single (expensive) analysis call.
+          const mergedText = perPage.map(visionExtractionToText).join("\n");
+          const visionGate = checkLabReportStructure(mergedText);
+          if (!visionGate.isLabReport) {
+            throw new DocumentGateRejection(visionGate, "image", "structure");
           }
-          // Delete this image IMMEDIATELY after its transcription (8.6 / T4).
-          await deleteIntake(file.path);
-          perPage.push(extraction);
-          usageIn += extraction.usage?.tokensIn ?? 0;
-          usageOut += extraction.usage?.tokensOut ?? 0;
-          usageModel = extraction.usage?.model ?? usageModel;
-          // 8.5 — metadata from WHICHEVER page yields it (first non-empty wins),
-          // never page one specifically.
-          if (!reportDate && extraction.reportDate) {
-            reportDate = parseDateToken(extraction.reportDate);
+          visionUsage = { tokensIn: usageIn, tokensOut: usageOut, model: usageModel || "gemini-flash" };
+          rows = candidateRows;
+        } catch (labErr) {
+          // Only "could not read it as a lab report" reaches the document path:
+          // never a page the free image heuristic already rejected.
+          const notLab =
+            labErr instanceof DocumentGateRejection
+              ? labErr.tier === "structure"
+              : /^vision_extract_failed|^all_pages_unreadable/.test((labErr as Error)?.message ?? "");
+          if (notLab) {
+            const explained = await explainPhotos(files);
+            if (explained) return explained;
           }
-          if (!labName && extraction.labName) {
-            labName = sanitizeLabName(extraction.labName);
-          }
-          if (!patientName && extraction.patientName) patientName = extraction.patientName;
-          if (ageBand === null) {
-            const ageNum = parseAgeYears(extraction.age);
-            if (ageNum !== null) ageBand = ageToBand(ageNum);
-          }
-          if (!sex) sex = normalizeSexPrinted(extraction.sex);
-          // Page-tagged candidate rows (sourcePage → review attribution, Phase 9).
-          for (const c of visionRowsToCandidates(extraction.rows)) {
-            candidateRows.push({ ...c, sourcePage: pageNo });
-          }
+          throw labErr;
         }
-        // Every page failed to yield anything — a genuine OCR failure.
-        if (perPage.length === 0) throw new Error(`all_pages_unreadable:${reportId}`);
-        // TIER TWO (3.2 / 11.4) — the SAME structural check, on the MERGED
-        // transcription, BEFORE the single (expensive) analysis call.
-        const mergedText = perPage.map(visionExtractionToText).join("\n");
-        const visionGate = checkLabReportStructure(mergedText);
-        if (!visionGate.isLabReport) {
-          throw new DocumentGateRejection(visionGate, "image", "structure");
-        }
-        visionUsage = { tokensIn: usageIn, tokensOut: usageOut, model: usageModel || "gemini-flash" };
-        rows = candidateRows;
       } else {
         // HEIC/HEIF or anything else — fail cleanly (the client also blocks these).
         throw new Error(`unsupported_input:${files[0].mimeType || files[0].filename}`);

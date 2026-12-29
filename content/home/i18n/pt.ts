@@ -201,6 +201,7 @@ export const pt: HomeDict = {
     all: "Todas as ferramentas →",
     items: [
       { k: "PDF", t: "Ler meu exame", b: "Cada valor comparado com a faixa do seu laboratório", tag: "" },
+      { k: "123", t: "Digite seus resultados", b: "Sem PDF? Coloque os valores à mão", tag: "new" },
       { k: "Idade", t: "Idade biológica", b: "A idade do sangue com 9 valores", tag: "new" },
       { k: "Δ", t: "Comparar exames", b: "Veja o que mudou desde a última vez", tag: "" },
       { k: "Fam", t: "Família", b: "Os exames dos seus pais, de qualquer país", tag: "pro" },

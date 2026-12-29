@@ -97,12 +97,12 @@ export default function FamilyHealthPage() {
   const inr = Math.round(amounts.INR.monthly / 100).toLocaleString("en-IN");
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6" data-testid="parents-health-page">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6" data-testid="parents-health-page">
       <BreadcrumbJsonLd trail={[["Parents' health", "/parents-health"]]} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(faqPage(FAQS)) }} />
 
       <h1 className="font-serif text-3xl font-semibold tracking-tight text-ink sm:text-4xl">{TITLE}</h1>
-      <p className="mt-4 text-lg leading-relaxed text-ink">
+      <p className="mt-4 max-w-[72ch] text-lg leading-relaxed text-ink">
         When a parent&apos;s report arrives, you want to know what it says — even if you are in another city or another
         country. ReadMyReport keeps the whole family&apos;s reports in one place, explains each one in plain language, and
         shows what changed since the last test.
@@ -125,7 +125,7 @@ export default function FamilyHealthPage() {
 
       <section className="mt-12" data-testid="family-features">
         <h2 className="font-serif text-2xl font-semibold text-ink">What you get</h2>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {FEATURES.map((f) => (
             <li key={f.title} className="rounded-xl border border-hairline bg-surface p-5">
               <f.icon className="size-5 text-brand" aria-hidden />
@@ -136,6 +136,7 @@ export default function FamilyHealthPage() {
         </ul>
       </section>
 
+      <div className="grid gap-x-10 lg:grid-cols-2">
       <section className="mt-12" data-testid="family-how">
         <h2 className="font-serif text-2xl font-semibold text-ink">How it works for a parent far away</h2>
         <ol className="mt-4 list-decimal space-y-2 pl-5 text-ink">
@@ -158,6 +159,8 @@ export default function FamilyHealthPage() {
           ))}
         </dl>
       </section>
+
+      </div>
 
       <nav className="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm" aria-label="Related">
         <Link href="/annual-blood-test-review" className="text-brand hover:underline">Annual blood test review</Link>

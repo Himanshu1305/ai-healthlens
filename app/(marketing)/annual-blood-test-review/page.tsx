@@ -3,6 +3,7 @@ import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { faqPage, breadcrumbList, webPage, jsonLdString } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 /**
  * app/(marketing)/annual-blood-test-review/page.tsx — SEO Sprint 1 (A.3).
@@ -91,7 +92,7 @@ export default function AnnualBloodTestReviewPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="mb-4 text-sm text-muted" aria-label="Breadcrumb">
@@ -223,6 +224,6 @@ export default function AnnualBloodTestReviewPage() {
       </p>
 
       <MedicalDisclaimer className="mt-10 max-w-2xl" />
-    </div>
+    </ReadingLayout>
   );
 }

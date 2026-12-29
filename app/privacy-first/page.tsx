@@ -1,3 +1,5 @@
+import { createServiceClient } from "@/lib/supabase/server";
+import { documentsAvailable } from "@/lib/documents/store";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -21,6 +23,7 @@ import {
   type ComparisonRow,
 } from "@/content/privacy/privacy-first";
 import { faqPage, breadcrumbList, jsonLdString } from "@/lib/seo/jsonld";
+import { ReadingLayout } from "@/components/ReadingLayout";
 
 function baseUrl(): string {
   return process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
@@ -70,6 +73,11 @@ function StatusBadge({
 
 export default async function PrivacyFirstPage() {
   const t = await getTranslations("privacyFirst");
+  const d = await getTranslations("documents");
+  // Shown only once documents can actually be explained (migration 0035).
+  const documents = await Promise.resolve()
+    .then(() => documentsAvailable(createServiceClient()))
+    .catch(() => false);
   const base = baseUrl();
   const url = `${base}/privacy-first`;
 
@@ -82,7 +90,7 @@ export default async function PrivacyFirstPage() {
   );
 
   return (
-    <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
+    <ReadingLayout className="py-10 sm:py-14">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
 
       <nav className="text-sm text-muted" aria-label="Breadcrumb">
@@ -191,6 +199,13 @@ export default async function PrivacyFirstPage() {
         </p>
       </section>
 
+      {documents && (
+        <section className="mt-12" data-testid="documents-privacy">
+          <h2 className="font-serif text-2xl font-semibold text-ink">{d("privacyTitle")}</h2>
+          <p className="mt-4 leading-relaxed text-muted">{d("privacyBody")}</p>
+        </section>
+      )}
+
       {/* Deletion + lawful retention (FIXES4 10.6) — a user told "everything is
           deleted" who then learns invoices remain has been misled, even though
           the retention itself is lawful. So we state it plainly. */}
@@ -278,6 +293,6 @@ export default async function PrivacyFirstPage() {
       <div className="mt-10">
         <MedicalDisclaimer />
       </div>
-    </div>
+    </ReadingLayout>
   );
 }

@@ -129,7 +129,7 @@ export const UNDERSTAND_COMPARISONS: UnderstandComparison[] = [
   {
     kind: "comparison",
     slug: "alt-vs-ast",
-    h1: "ALT vs AST: What's the Difference?",
+    h1: "ALT vs AST Blood Test: What's the Difference?",
     title: "ALT (SGPT) vs AST (SGOT)",
     metaDescription: "ALT vs AST (SGPT vs SGOT): what each liver blood test measures, how they differ, and why a doctor may order both together — a plain-language guide.",
     primaryKeyword: "ALT vs AST blood test",

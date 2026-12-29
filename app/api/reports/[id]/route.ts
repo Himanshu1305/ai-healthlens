@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
+import { documentsAvailable } from "@/lib/documents/store";
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -41,5 +42,9 @@ export async function GET(
     failureStage: report.failure_stage ?? null,
     reportType: report.report_type,
     createdAt: report.created_at,
+    // Only for a rejected upload: which "not recognised" wording is truthful.
+    ...(report.failure_stage === "document_type"
+      ? { documentsSupported: await documentsAvailable(service) }
+      : {}),
   });
 }

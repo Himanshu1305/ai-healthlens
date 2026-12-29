@@ -42,6 +42,7 @@ import {
   type SynthParam,
 } from "@/lib/results/synthesis";
 import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { curatedOneLinerFor } from "@/content/parameters/curated-one-liners";
 import {
   generateReportQuestions,
   generateComparisonQuestions,
@@ -63,6 +64,8 @@ import { getUserEntitlements } from "@/lib/plans/current";
 import { entitlementsFor } from "@/lib/entitlements";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
 import { decideResultsView } from "@/lib/results/access";
+import { DocumentExplanation, DOCUMENT_TYPE_KEY } from "@/components/DocumentExplanation";
+import { documentsAvailable, loadDocument, loadDocumentTypes } from "@/lib/documents/store";
 // fixtures/mock-report.ts is used by tests only — not imported here.
 import {
   buildResultsView,
@@ -70,6 +73,7 @@ import {
 } from "@/lib/results/build";
 import { allWithinRange } from "@/lib/results/summary";
 import { buildGlance } from "@/lib/results/glance";
+import { buildVoiceScript, type VoiceTranslators } from "@/lib/results/voice-script";
 import { ReportGlance } from "@/components/ReportGlance";
 import type { AnalysisOutput } from "@/lib/types";
 import {
@@ -102,7 +106,7 @@ export default async function ResultsPage({
   const service = createServiceClient();
   const { data: report } = await service
     .from("reports")
-    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id, review_candidates")
+    .select("id, owner_id, status, failure_stage, patient_name, age_band, sex, member_id, review_candidates, input_kind")
     .eq("id", id)
     .maybeSingle();
 
@@ -178,6 +182,11 @@ export default async function ResultsPage({
     // never the "low-quality photo" wording — since the user did nothing wrong.
     const isDocType = rep.failure_stage === "document_type";
     const stageKey = failureKey(rep.failure_stage);
+    // Where documents can be explained (0035), the lab-only wording is untrue.
+    const dt =
+      isDocType && (await documentsAvailable(service))
+        ? await getTranslations({ locale, namespace: "documents" })
+        : null;
     return (
       <div
         className="mx-auto max-w-lg px-4 py-16 text-center sm:px-6"
@@ -187,10 +196,10 @@ export default async function ResultsPage({
           <TriangleAlert className="size-6" aria-hidden />
         </span>
         <h1 className="mt-4 font-serif text-2xl font-semibold text-ink">
-          {t(failureTitleKey(rep.failure_stage))}
+          {dt ? dt("failedTitle") : t(failureTitleKey(rep.failure_stage))}
         </h1>
         <p className="mt-2 text-muted" data-testid="failed-message">
-          {t(stageKey as "failedBody")}
+          {dt ? dt("failedBody") : t(stageKey as "failedBody")}
         </p>
         <Link
           href="/upload"
@@ -198,6 +207,68 @@ export default async function ResultsPage({
         >
           {t("failedCta")}
         </Link>
+      </div>
+    );
+  }
+
+  // Discharge summary / prescription / scan report: its own view. Reached only
+  // after the same access decision as a lab report. Null before 0035.
+  const explained = await loadDocument(service, id);
+  if (explained) {
+    const d = await getTranslations({ locale, namespace: "documents" });
+    const owner = !!(user && rep.owner_id);
+    return (
+      <div
+        className={`mx-auto max-w-[1400px] space-y-block px-4 py-10 sm:px-6${localeDir(locale) === "rtl" ? " rtl-mixed-text" : ""}`}
+        lang={locale}
+        dir={localeDir(locale)}
+      >
+        <LangCookieSync />
+        {owner && (
+          <Link
+            href="/dashboard"
+            data-testid="back-to-reports"
+            data-print-hide
+            className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink"
+          >
+            <ArrowLeft className="size-4 rtl:rotate-180" aria-hidden />
+            {t("backToReports")}
+          </Link>
+        )}
+        <MedicalDisclaimer />
+        <p data-testid="file-deleted-confirmation" className="flex items-center gap-1.5 text-sm text-muted">
+          <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
+          {t("fileDeleted")}
+        </p>
+        <div data-print-hide>
+          <SaveResultsBanner authed={!!user} />
+        </div>
+        <DocumentExplanation
+          docType={explained.docType}
+          explanation={explained.explanation}
+          labels={{
+            type: d(DOCUMENT_TYPE_KEY[explained.docType]),
+            intro: d("intro"),
+            englishNote: locale === "en" ? null : d("englishNote"),
+            summaryHeading: d("summaryHeading"),
+            findingsHeading: d("findingsHeading"),
+            meaningLabel: d("meaningLabel"),
+            termsHeading: d("termsHeading"),
+            medicinesHeading: d("medicinesHeading"),
+            medicineName: d("medicineName"),
+            medicineUse: d("medicineUse"),
+            medicineNoUse: d("medicineNoUse"),
+            medicineSafety: d("medicineSafety"),
+            doseNote: d("doseNote"),
+            followUpHeading: d("followUpHeading"),
+            followUpNote: d("followUpNote"),
+            questionsHeading: d("questionsHeading"),
+          }}
+        />
+        <div data-print-hide>
+          <PrintButton />
+        </div>
+        <MedicalDisclaimer variant="inline" />
       </div>
     );
   }
@@ -257,7 +328,7 @@ export default async function ResultsPage({
   }
   const fallbackByCanonical = new Map<string, string>();
   {
-    const noPage = [...new Set(ordered.map((p) => p.canonical).filter((c) => c && !getParameterPageByCanonical(c)))];
+    const noPage = [...new Set(ordered.map((p) => p.canonical).filter((c) => c && !getParameterPageByCanonical(c) && !curatedOneLinerFor(c)))];
     if (noPage.length > 0) {
       const { data: fbRows } = await service
         .from("parameter_fallbacks")
@@ -281,12 +352,15 @@ export default async function ResultsPage({
       .eq("status", "complete")
       .neq("id", id)
       .order("created_at", { ascending: false })
-      .limit(1);
-    if (prev && prev.length) {
+      .limit(10);
+    // An explained document has no values to compare against.
+    const documents = await loadDocumentTypes(service, (prev ?? []).map((r) => r.id as string));
+    const previous = (prev ?? []).find((r) => !documents.has(r.id as string));
+    if (previous) {
       const { data: prevParams } = await service
         .from("report_parameters")
         .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
-        .eq("report_id", prev[0].id);
+        .eq("report_id", previous.id);
       priorReports = [
         {
           // Finding 11 — the question is spoken by the PATIENT to their doctor,
@@ -371,6 +445,23 @@ export default async function ResultsPage({
     (c) => categoryByCanonical.get(c),
   );
   const gl = await getTranslations({ locale, namespace: "glance" });
+  const sc = await getTranslations({ locale, namespace: "shareCard" });
+  // "Listen" — the spoken summary, in the page language and in English (for a
+  // phone with no voice for that language). Test names only, never values.
+  const voiceScript = async (lang: string) => {
+    const [voice, glanceT, results, shareCard] = await Promise.all(
+      (["voice", "glance", "results", "shareCard"] as const).map((namespace) => getTranslations({ locale: lang, namespace })),
+    );
+    return buildVoiceScript(glance, reportSummary.triageLevel, lang, {
+      voice,
+      glance: glanceT,
+      results,
+      shareCard,
+    } as unknown as VoiceTranslators);
+  };
+  const spoken = await voiceScript(locale);
+  const spokenEnglish = locale === "en" ? spoken : await voiceScript("en");
+  const vo = await getTranslations({ locale, namespace: "voice" });
   const triageKey =
     reportSummary.triageLevel === "all-clear"
       ? "triageAllClear"
@@ -506,7 +597,8 @@ export default async function ResultsPage({
       service.from("family_members").select("id, label").eq("owner_id", user.id).is("deleted_at", null),
     ]);
     const famLabel = new Map((famRows ?? []).map((f) => [f.id as string, f.label as string]));
-    for (const r of myReports ?? []) {
+    const myDocuments = await loadDocumentTypes(service, (myReports ?? []).map((r) => r.id as string));
+    for (const r of (myReports ?? []).filter((x) => !myDocuments.has(x.id as string))) {
       const rr = r as { id: string; lab_name: string | null; report_date: string | null; member_id: string | null };
       const date = rr.report_date
         ? new Date(rr.report_date).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
@@ -560,13 +652,20 @@ export default async function ResultsPage({
 
       {/* C2 — visible trust at the moment it matters: the original file is gone.
           Only rendered on a COMPLETED report (a failed report returns earlier). */}
-      <p
-        data-testid="file-deleted-confirmation"
-        className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted"
-      >
-        <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
-        {t("fileDeleted")}
-      </p>
+      {(rep as { input_kind?: string | null }).input_kind === "manual" ? (
+        // Hand-entered: there was never a file, so never claim one was deleted.
+        <p data-testid="entered-by-hand" className="mt-4 text-sm text-muted">
+          {(await getTranslations({ locale, namespace: "manual" }))("resultsNote")}
+        </p>
+      ) : (
+        <p
+          data-testid="file-deleted-confirmation"
+          className="mt-4 inline-flex items-center gap-1.5 text-sm text-muted"
+        >
+          <Trash2 className="size-4 shrink-0 text-status-good" aria-hidden />
+          {t("fileDeleted")}
+        </p>
+      )}
 
       <div className="mt-4" data-print-hide>
         <SaveResultsBanner authed={!!user} />
@@ -677,15 +776,48 @@ export default async function ResultsPage({
       {ordered.length > 0 && (
         <div className="mt-4">
           <ReportGlance
-            glance={
-              tr
-                ? {
-                    ...glance,
-                    systems: glance.systems.map((s) => ({ ...s, name: say(s.name) })),
-                    foodTips: glance.foodTips.map((f) => ({ ...f, nutrient: say(f.nutrient) })),
-                  }
-                : glance
-            }
+            glance={{
+              ...glance,
+              // Body-system chips in the reader's language from the fixed system
+              // names (shareCard.system_*), with or without a localized report.
+              systems: glance.systems.map((s) => ({
+                ...s,
+                name: locale === "en" ? s.name : sc(`system_${s.slug}`),
+              })),
+              foodTips: tr ? glance.foodTips.map((f) => ({ ...f, nutrient: say(f.nutrient) })) : glance.foodTips,
+            }}
+            actions={{
+              listen: {
+                locale,
+                sentences: spoken,
+                englishSentences: spokenEnglish,
+                labels: {
+                  button: vo("button"),
+                  pause: vo("pause"),
+                  resume: vo("resume"),
+                  stop: vo("stop"),
+                  speaking: vo("speaking"),
+                  paused: vo("paused"),
+                  fallbackNote: vo("fallbackNote"),
+                  error: vo("error"),
+                },
+              },
+              share: {
+                reportId: id,
+                locale,
+                labels: {
+                  button: sc("button"),
+                  preparing: sc("preparing"),
+                  error: sc("error"),
+                  shareImage: sc("shareImage"),
+                  whatsapp: sc("whatsapp"),
+                  download: sc("download"),
+                  previewAlt: sc("previewAlt"),
+                  privacyNote: sc("privacyNote"),
+                  message: sc("message"),
+                },
+              },
+            }}
             labels={{
               heading: gl("heading"),
               scoreLabel: gl("scoreLabel"),

@@ -48,6 +48,12 @@ describe("At a glance — retest", () => {
   it("all within range → yearly", () => {
     expect(buildGlance([P("TSH", "normal")]).retest.weeks).toBe(ROUTINE_RETEST_WEEKS);
   });
+  it("never says everything is in range when a result could not be compared", () => {
+    const reactive = { canonical: "HBsAg", flag: "unparsed", hasRange: false, isQualitative: true };
+    expect(buildGlance([reactive]).retest.weeks).toBe(0);
+    expect(buildGlance([P("TSH", "normal"), reactive]).retest.weeks).toBe(0);
+    expect(buildGlance([P("X", "unparsed", false)]).retest.weeks).toBe(0);
+  });
   it("never suggests a schedule for tumour markers alone (left to the doctor)", () => {
     const g = buildGlance([P("CA-125", "high")]);
     expect(g.retest.weeks).toBe(0);
@@ -89,5 +95,15 @@ describe("results page wiring", () => {
       const g = JSON.parse(readFileSync(`locales/${l}.json`, "utf8")).glance;
       expect(Object.keys(g).sort(), l).toEqual(Object.keys(en).sort());
     }
+  });
+});
+
+describe("medicine levels never colour a body-system chip (29 Dec review)", () => {
+  it("Lithium and Valproic Acid sit under other tests, not vitamins or liver", async () => {
+    const { systemFor } = await import("@/lib/results/glance");
+    expect(systemFor("Lithium", "minerals")).toBe("other");
+    expect(systemFor("Valproic Acid", null)).toBe("other");
+    expect(systemFor("Something", "drug_levels")).toBe("other");
+    expect(systemFor("Hemoglobin", "cbc")).toBe("blood-haemoglobin");
   });
 });

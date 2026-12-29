@@ -53,7 +53,7 @@ describe("homepage orbit — every link is real (positive)", () => {
   it("every 'More you can do' tool links to a real route", () => {
     const more = PAGE.slice(PAGE.indexOf("const MORE"), PAGE.indexOf("const CALC_ORDER"));
     const hrefs = [...more.matchAll(/href: "([^"]+)"/g)].map((m) => m[1]);
-    expect(hrefs.length).toBe(8);
+    expect(hrefs.length).toBe(9);
     for (const h of hrefs) expect(routeExists(h), h).toBe(true);
   });
 
