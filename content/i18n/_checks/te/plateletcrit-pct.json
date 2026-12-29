@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower usually goes with low platelet count; doctor looks at count and bruising or bleeding.",
+  "highMeans": "Higher usually goes with high count, bigger platelets or both; read with count first.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, procalcitonin is a separate blood protein test.",
+    "It is part of a full blood count; doctor may glance at it.",
+    "They help stop bleeding.",
+    "Count, size, recent infection or bleeding, clumping, analyser.",
+    "Yes, common on Indian printouts."
+  ]
+}

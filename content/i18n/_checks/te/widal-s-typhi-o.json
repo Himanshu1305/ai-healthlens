@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low or negative does not rule typhoid out, especially early; blood culture is usually firmer.",
+  "highMeans": "Titre may rise with typhoid, also after past infection, vaccine or other fevers; confirming test and doctor decide.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, a positive can be wrong; confirming test and doctor decide.",
+    "Often when fever has lasted some days.",
+    "Used where culture is limited, knowing it can mislead.",
+    "Yes, widely used; studies say it is relied on despite limits.",
+    "Past typhoid, vaccine, timing, other infections, lab cut-off."
+  ]
+}

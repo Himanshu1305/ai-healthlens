@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative makes it less likely; low total IgA or gluten-free food can give false negative.",
+  "highMeans": "Positive makes coeliac more likely; usually confirmed by small bowel biopsy.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, keep eating wheat foods until testing is done and doctor advises.",
+    "Low IgA can give false negative; total IgA shows if another test is needed.",
+    "Usually first blood test when coeliac considered.",
+    "Can help follow a gluten-free diet.",
+    "Eating gluten, low total IgA, age under 2, kit, time gluten-free."
+  ]
+}

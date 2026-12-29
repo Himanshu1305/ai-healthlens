@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means the antibody was not found; may be early.",
+  "highMeans": "Positive may be past or current dengue; related viruses can also turn it positive; doctor and confirming tests decide.",
+  "cannotTellYou": "This alone does not show dengue causes today's fever; doctor reads with symptoms and tests.",
+  "faqAnswers": [
+    "To tell a first infection from a repeat one.",
+    "A second infection carries greater risk of severe illness.",
+    "Dengue is common in tropical Asia, so it may be an old one; needs context.",
+    "Yes, related viruses such as Zika can affect it.",
+    "Past dengue, day of illness, test kit."
+  ]
+}

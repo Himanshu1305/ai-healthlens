@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative may mean the sample was too early; a repeat may be advised.",
+  "highMeans": "Positive is taken as a possible recent infection; other mosquito viruses can also turn it positive, so another test may follow.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "About 4 days or more after symptoms start is more accurate.",
+    "When fever has lasted several days and dengue is possible.",
+    "Yes, related viruses can turn it positive.",
+    "Indian panels pair NS1, IgM, IgG; platelets are followed too.",
+    "Day of illness, related viruses, past dengue, test kit."
+  ]
+}

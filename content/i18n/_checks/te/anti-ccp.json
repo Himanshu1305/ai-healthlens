@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means not found; does not fully rule out joint illness.",
+  "highMeans": "Positive means found; with positive rheumatoid factor and symptoms, rheumatoid arthritis becomes more likely; only doctor can conclude.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "When rheumatoid arthritis is considered, often with rheumatoid factor.",
+    "Rarely found in people without the joint condition.",
+    "No, it is one clue.",
+    "A rheumatologist reads both together.",
+    "Rheumatoid factor, kit, stage, some medicines and supplements."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower is generally favourable; does not rule out heart or sugar problems.",
+  "highMeans": "Higher has been associated in studies with weight, sugar and BP problems; not proof.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, doctors rely on individual values.",
+    "Insulin moves sugar into cells; studies link higher value with how body handles it.",
+    "No, units change the number.",
+    "High triglycerides with low HDL is a common pairing.",
+    "Fasting, sugary food, alcohol, weight, activity, units."
+  ]
+}

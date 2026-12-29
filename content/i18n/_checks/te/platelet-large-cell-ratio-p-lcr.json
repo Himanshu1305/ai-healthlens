@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower means mostly small platelets; can be seen when marrow makes fewer new ones.",
+  "highMeans": "Higher means more large ones; can be seen when body replaces platelets quickly, among other reasons.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "New platelets tend to be larger, hinting how active the marrow is.",
+    "Comes automatically with many blood counts.",
+    "Adds detail when platelets are low or high.",
+    "Haryana donors had a wider spread than a Brazilian study; use local range.",
+    "Time before testing, analyser, count, bleeding or infection, population."
+  ]
+}

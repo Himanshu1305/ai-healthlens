@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below cut-off, serious bowel illness less likely; ongoing symptoms need review.",
+  "highMeans": "At or above cut-off, referral for bowel exam advised; positive is not always cancer.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "From UK guidance, not Indian; ask which your lab uses.",
+    "For bowel changes, low blood count or tummy complaints.",
+    "Helps decide who needs colonoscopy sooner.",
+    "See a doctor; a low value does not dismiss symptoms.",
+    "Piles and other bleeding, collection, kit, bleeding that comes and goes."
+  ]
+}

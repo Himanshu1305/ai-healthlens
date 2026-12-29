@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower means neutrophils few compared with lymphocytes; doctor checks counts.",
+  "highMeans": "Higher can be seen with infection, inflammation and long-term conditions; not one cause.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Extra context about inflammation.",
+    "Yes, counts add detail.",
+    "No, range is not from an Indian study.",
+    "A single raised value is rarely meaningful alone.",
+    "Recent infection, inflammation, long-term heart or immune conditions, age, analyser."
+  ]
+}

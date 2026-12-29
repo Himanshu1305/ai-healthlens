@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means infection unlikely; can be falsely negative very early or very late.",
+  "highMeans": "Reactive means antibodies found; other conditions can cause it; confirming test and doctor decide.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A second, more specific test is needed before anything is concluded.",
+    "In pregnancy, before some procedures, when exposure is a concern.",
+    "It responds well to treatment and can pass to a baby.",
+    "Yes: hepatitis C, HIV, malaria, some pneumonias, Lyme, lupus can affect it.",
+    "Results are private and discussed with your doctor."
+  ]
+}

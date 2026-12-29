@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is hoped for; no low value is a concern.",
+  "highMeans": "Raised means lead exposure; doctor decides repeat, source and treatment.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Workers around lead, children at risk, suspected exposure.",
+    "Growing brains are sensitive.",
+    "Battery or paint work, old paint, dust, old pipes, painted toys.",
+    "Say if you work with or live near battery or paint work.",
+    "Yes, limits differ for adults and children."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Zero is normal; low carries no concern.",
+  "highMeans": "Higher share may be linked with infection, inflammation or marrow conditions; read with the rest of the count.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Share moves when other cells change; absolute count helps check.",
+    "Fever, total white count and other findings.",
+    "Quick signal marrow may be pushing cells faster.",
+    "No, it cannot tell one fever cause from another.",
+    "Total white count, infection or inflammation, stress, marrow, analyser."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means the protein was not found; it does not show protection.",
+  "highMeans": "Reactive means the protein was found, so hepatitis B may be present; confirming tests and doctor decide if new or long-term.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Usually called chronic when antigen stays 6 months or more.",
+    "No need to panic; good care exists, doctor guides next step.",
+    "Before surgery or blood donation, in pregnancy, liver assessment.",
+    "Rapid card is usually confirmed by a lab method.",
+    "Time since exposure, recent vaccine, kit, method."
+  ]
+}

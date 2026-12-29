@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means no blood was detected in that sample. It can still miss small or occasional bleeding.",
+  "highMeans": "Positive can be associated with ulcers, piles, polyps, benign growths or bowel cancer. A colonoscopy is often the next step.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Piles are one possible cause, but do not assume it; tell your doctor about any change in bowel habit.",
+    "Some foods with guaiac cards, some pain medicines, piles or menstrual blood and sample handling.",
+    "Slow gut bleeding can drain iron unnoticed; this is a simple way to spot it.",
+    "No. Many causes are benign; it calls for further checks, not a conclusion.",
+    "Not fully; intermittent bleeding can be missed."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level makes inflammatory bowel disease less likely. False negatives can happen, especially in children.",
+  "highMeans": "A higher level usually means bowel inflammation. Infection, coeliac disease, some pain medicines and inflammatory bowel disease are possible reasons.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. It helps separate an inflamed bowel from other causes but cannot name the condition.",
+    "A gut infection can raise it; tell your doctor about recent upsets.",
+    "Gut infections, anti-inflammatory pain medicines, age, sample handling and treatment already given.",
+    "Studies often use 50 µg/g but labs vary.",
+    "A simple stool sample shows whether a look inside is likely to be useful."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may mean the dose is missed or not enough. Never change your dose without your prescriber.",
+  "highMeans": "A higher level can build up with dehydration, other medicines or other health problems. Contact your doctor promptly, urgently if unwell.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A sample taken too soon after a dose may read higher.",
+    "Heat and fluid loss matter; ask your doctor what to do during fever, vomiting or diarrhoea.",
+    "Time since last dose, dehydration, other medicines, kidney function and missed doses.",
+    "Keeping the level in its window helps it work while limiting harm.",
+    "Talk to your doctor; the number does not tell everything."
+  ]
+}

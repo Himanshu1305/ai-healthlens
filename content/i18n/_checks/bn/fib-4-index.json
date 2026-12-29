@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 1.30 makes advanced scarring unlikely. It does not exclude fat or mild damage in the liver.",
+  "highMeans": "Above 2.67 points to a higher chance of advanced scarring. Further liver tests are needed to confirm it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Using routine results it can spare many a biopsy and flag those to assess further.",
+    "Ask your doctor whether a FIB-4 score would help.",
+    "Age, AST and ALT, platelet count and other causes of low platelets.",
+    "No. It sorts who needs closer liver checks; it is not a direct view.",
+    "No. Fat or mild damage is not excluded."
+  ]
+}

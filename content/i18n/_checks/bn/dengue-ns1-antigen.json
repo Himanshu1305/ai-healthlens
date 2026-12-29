@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, particularly after the first week. An antibody test may be added.",
+  "highMeans": "Positive points toward current dengue infection. The doctor confirms with symptoms and blood counts. Severe tummy pain, bleeding or repeated vomiting need prompt care.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. A test taken late can be negative even with dengue.",
+    "Day of illness, rapid card or ELISA method, earlier dengue infection and sample handling.",
+    "Seek urgent care for severe tummy pain, bleeding or persistent vomiting.",
+    "Picking up the virus early lets the doctor plan monitoring for warning signs.",
+    "Tell your doctor; an antibody test may be added."
+  ]
+}

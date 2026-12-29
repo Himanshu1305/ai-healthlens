@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value may come from a low-protein diet, liver problems or a lot of fluid; alone it is often no worry.",
+  "highMeans": "A higher value may come from low body water, high-protein food, some medicines or reduced kidney work; one value does not show which.",
+  "cannotTellYou": "One value is not enough; a doctor reads it with symptoms, history and other tests such as creatinine.",
+  "faqAnswers": [
+    "No, BUN counts only nitrogen in urea, so it is lower than urea.",
+    "Many Indian reports give blood urea instead; check which.",
+    "Low body water may raise it, a lot of water may lower it.",
+    "Ordered with creatinine in kidney or metabolic panels, and to follow a known kidney problem.",
+    "Protein intake, medicines, pregnancy, liver and kidney health."
+  ]
+}

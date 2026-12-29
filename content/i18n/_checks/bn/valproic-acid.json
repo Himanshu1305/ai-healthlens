@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may follow missed doses or interactions. Do not change the dose on your own.",
+  "highMeans": "A higher level may mean the dose needs review. Unusual sleepiness or confusion needs urgent care.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. The target band is a guide; how you feel matters too.",
+    "Sample timing after a dose, missed doses, other medicines and how your body processes it.",
+    "Bring dose timing and a list of everything you take, including traditional remedies.",
+    "It shows whether the amount reaching the blood matches what was intended.",
+    "No. Do not change anything on your own; talk to your doctor."
+  ]
+}

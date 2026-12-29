@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Test is mainly about high values; doctor will say if low matters.",
+  "highMeans": "Higher may be linked with shock, serious infection, liver or kidney illness, medicines, toxins or hard exercise; not which. Confusion, slurred speech, hard or fast breathing, pale, blue or blotchy skin, feeling very unwell need help at once: call emergency or go to nearest emergency.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "In serious illness like shock or severe infection.",
+    "Signals tissues may be struggling; guides urgency.",
+    "Yes, tourniquet or fist clenching can change it.",
+    "Ward and ICU doctors read it with vital signs.",
+    "Exercise, medicines, liver and kidney illness."
+  ]
+}

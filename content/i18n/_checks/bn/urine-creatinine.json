@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower amount can be linked with dilute urine, low muscle mass or reduced kidney function. A repeat or timed sample may be advised.",
+  "highMeans": "A higher amount can be linked with a concentrated sample, high meat intake or more muscle. Unusual values can also reflect kidney problems or muscle breakdown.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The body releases it fairly steadily, so it is a yardstick for other substances in the same sample.",
+    "On its own it mostly reflects how concentrated the urine is.",
+    "Fluid intake, muscle mass and age, meat intake, some medicines and whether the full 24-hour sample was collected.",
+    "Usually next to protein or microalbumin, mainly in diabetes follow-up.",
+    "No. Neither higher nor lower is simply better; both directions can matter."
+  ]
+}

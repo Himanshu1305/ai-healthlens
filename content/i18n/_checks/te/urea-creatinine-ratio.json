@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower may be linked with low protein intake or liver problems; read with the two values.",
+  "highMeans": "Higher may be linked with dehydration, high protein or bleeding in the gut; alone not a cause.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "When urea is raised, to think about fluid loss, protein load or kidney work.",
+    "Urea responds more to water and diet, so balance may hint.",
+    "No, not interchangeable.",
+    "Yes, units change the number.",
+    "Fluids, protein, muscle, medicines."
+  ]
+}

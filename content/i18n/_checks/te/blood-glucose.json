@@ -1,0 +1,12 @@
+{
+  "lowMeans": "May be low with some sugar medicines, little food, heavy exercise, or gland, liver or kidney problems; very low needs medical help at once.",
+  "highMeans": "May be higher with diabetes or prediabetes, stress, illness or some medicines; a repeat or HbA1c comes before any conclusion.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "When the sample was taken after eating; check the label.",
+    "To look for high or low sugar and follow diabetes care.",
+    "Yes, stress or illness may raise it.",
+    "Yes, meal timing, activity, alcohol and medicines can change it.",
+    "Many labs report fasting and post-meal separately; note label and time."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet or fading antibodies; booster or tests may be suggested.",
+  "highMeans": "10 mIU/mL or more after vaccine is taken as protective; also after recovery.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Often good; after vaccine or cleared past infection.",
+    "To check vaccine response, often health workers, and in hepatitis B panel.",
+    "Time since vaccine, doses, age and more.",
+    "Many Indian adults are unsure; bring records.",
+    "Smoking, body weight, weak immunity."
+  ]
+}

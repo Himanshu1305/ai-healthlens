@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result is uncommon and can be linked with long-term pancreas damage. It is rarely acted on by itself.",
+  "highMeans": "It can be linked with pancreas inflammation or blockage, gallbladder disease, bowel problems or kidney disease. It is read with symptoms and imaging.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A small rise without pain can have other explanations; it is read with how you feel.",
+    "Kidney function, some medicines, alcohol, gallbladder or bowel illness and the lab method.",
+    "No. Indian labs use different kits, so compare only with the range on the same report.",
+    "When pancreas tissue is stressed, more enzyme spills into the blood, where it is counted.",
+    "Amylase is often paired with it, and symptoms and imaging are considered."
+  ]
+}
