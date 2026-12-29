@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be linked with long-term pancreas damage, kidney or liver disease, cystic fibrosis or pre-eclampsia. It is less often used on its own.",
+  "highMeans": "A higher result can be linked with pancreas inflammation, gallbladder or bile duct problems, salivary gland swelling, a blocked bowel or some cancers. Read with symptoms and other tests.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "In India emergency and outpatient labs often order both when upper tummy pain is assessed.",
+    "No. It can rise for reasons in the pancreas or elsewhere.",
+    "Ranges differ by lab method; look at the range on your report.",
+    "Alcohol, some medicines, kidney function, recent salivary gland illness and lab method.",
+    "An inflamed or blocked gland can leak the enzyme into blood."
+  ]
+}

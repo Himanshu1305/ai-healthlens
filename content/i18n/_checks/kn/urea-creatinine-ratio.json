@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can be associated with low protein intake or liver problems; usually read with the two source values.",
+  "highMeans": "A higher ratio can be associated with low body water, high protein intake or bleeding in the digestive tract. It does not identify a cause alone.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "No. Some Indian reports show a urea ratio and others a BUN ratio; not interchangeable.",
+    "No, it is calculated from existing results.",
+    "Fluids, dietary protein, muscle mass, some medicines and lab units.",
+    "No, it can hint but does not identify a cause alone.",
+    "Often when urea is raised."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may mean a dose was missed or is not enough. Never change the dose without your prescriber.",
+  "highMeans": "A higher level can build up with low body water, other medicines or other health problems. Contact the doctor promptly, urgently if unwell.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "The range is based on 12 hours after a dose; tell them your dose time.",
+    "Heat and fluid loss matter; ask what to do during fever, vomiting or diarrhoea.",
+    "Time since dose, dehydration, other medicines, kidney function and missed doses.",
+    "Useful and harmful amounts are close; testing keeps it in range.",
+    "No, do not change it yourself; ask the prescriber."
+  ]
+}

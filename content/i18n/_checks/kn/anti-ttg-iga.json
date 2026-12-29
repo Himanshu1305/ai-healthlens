@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative makes it less likely. It can be falsely negative with low total IgA or a gluten free diet.",
+  "highMeans": "Positive makes coeliac disease more likely. A specialist usually confirms with a small intestine biopsy.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "Low IgA can give a false negative; total IgA shows whether a different test is needed.",
+    "Wheat roti has gluten; keep eating until testing is complete and your doctor advises.",
+    "Age under 2 years can affect the result.",
+    "Eating gluten before testing, low IgA, age, kit and time off gluten.",
+    "No, the chance is higher; biopsy confirms."
+  ]
+}

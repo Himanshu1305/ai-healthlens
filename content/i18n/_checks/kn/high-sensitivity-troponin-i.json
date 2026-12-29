@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level makes recent injury less likely, especially when repeated. Doctors still weigh symptoms.",
+  "highMeans": "A raised level can be linked with heart muscle injury. A heart attack is one cause; kidney disease, heart failure, infection and clots are others. Chest pain or pressure now needs help at once, as does pain spreading to arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call emergency number or go to the nearest emergency.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. Call emergency services or go to hospital; do not delay to book a test.",
+    "Comparing values shows whether injury is happening now or steady.",
+    "Time since symptoms, kidney disease, very long hard exercise, sex and age, assay.",
+    "No, it is one cause; there are others.",
+    "It measures much lower levels."
+  ]
+}

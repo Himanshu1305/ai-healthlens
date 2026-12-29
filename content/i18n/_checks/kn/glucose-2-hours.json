@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Hard exercise and some medicines can lower glucose. Tell the doctor if you felt shaky or dizzy.",
+  "highMeans": "140 to 199 mg/dL is called impaired glucose tolerance and 200 or above falls in the diabetes range. The doctor confirms.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, a test after an ordinary meal is not the same as this drink test.",
+    "No, pregnancy testing uses different limits.",
+    "Drink or meal, exact timing, activity while waiting, recent illness, some medicines.",
+    "No, the doctor confirms.",
+    "2 hours after the drink."
+  ]
+}

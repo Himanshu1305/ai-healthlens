@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means infection is unlikely. It can be falsely negative very early or very late.",
+  "highMeans": "Reactive means antibodies were found. Other conditions can cause this too, so confirmatory testing and the doctor decide.",
+  "cannotTellYou": "One result is not enough; a doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "No. It is a first step; a more specific second test is needed.",
+    "Hepatitis C or HIV, malaria, some pneumonias, Lyme disease, lupus and other autoimmune conditions.",
+    "The infection can pass to a baby; finding it early allows good care.",
+    "It is often on Indian antenatal and pre-procedure panels.",
+    "Yes, results are private and discussed with your doctor."
+  ]
+}
