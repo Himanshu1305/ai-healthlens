@@ -22,6 +22,7 @@ export async function SiteFooter({ lang }: { lang?: string } = {}) {
     { href: "/why-readmyreport", label: t("linkWhy") },
     { href: "/compare", label: t("linkCompare") },
     { href: "/security", label: t("linkSecurity") },
+    { href: "/feedback", label: t("linkFeedback") },
   ];
   const legal = [
     { href: "/legal/privacy", label: t("linkPrivacy") },

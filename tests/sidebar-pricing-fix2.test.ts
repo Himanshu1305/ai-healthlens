@@ -23,7 +23,8 @@ describe("SIDEBAR_PRICING Fix 2 — Meera access nudge (state-aware)", () => {
   });
 
   it("Pro/paid users get a direct-entry callout (no upgrade nudge)", () => {
-    expect(access).toMatch(/view === "signed-in" && planReady && isPaid\(plan\)/);
+    // 29 Dec 2026: during the Friends & Family beta, free accounts get Pro too (hasProAccess).
+    expect(access).toMatch(/view === "signed-in" && planReady && hasProAccess\(plan\)/);
     expect(access).toContain('data-testid="meera-pro-direct"');
     expect(access).toMatch(/href="\/upload"[\s\S]*?meera-direct-cta|meera-direct-cta[\s\S]*?href="\/upload"/);
   });

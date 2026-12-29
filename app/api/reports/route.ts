@@ -1,3 +1,4 @@
+import { checkDailyBudget, BUSY_BODY } from "@/lib/ai/budget";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import {
@@ -78,6 +79,14 @@ export async function POST(request: NextRequest) {
     // a rate-limited request is a structured 429, a different failure entirely.
     // The count-then-insert is made atomic in the DB (advisory-locked function),
     // so a double-click / retry race cannot let a 4th request slip through.
+
+    // Daily AI spending cap (lib/ai/budget.ts) — checked before the rate-limit
+    // slot is taken, so a paused day never burns a user's attempt.
+    const budget = await checkDailyBudget(service);
+    if (budget.over) {
+      console.warn(`[budget] daily cap reached spent=${budget.spentUsd?.toFixed(2)} cap=${budget.budgetUsd}`);
+      return NextResponse.json(BUSY_BODY, { status: 503 });
+    }
     const ipSalt = process.env.RATE_LIMIT_IP_SALT ?? process.env.INTERNAL_API_SECRET;
     const rl = await checkUploadRateLimit(service, {
       userId: ownerId,
@@ -146,7 +155,7 @@ export async function POST(request: NextRequest) {
         .select("id", { count: "exact", head: true })
         .eq("owner_id", ownerId)
         .neq("status", "failed");
-      const gate = evaluateUploadGate(plan, count ?? 0);
+      const gate = evaluateUploadGate(plan, count ?? 0, { signedIn: true });
       if (!gate.allowed) {
         return NextResponse.json(gate.body, { status: 402 });
       }

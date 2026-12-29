@@ -32,7 +32,7 @@ function formatBytes(bytes: number): string {
   return `${Math.max(1, Math.round(bytes / 1024))}KB`;
 }
 
-type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | "too_many" | null;
+type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | "too_many" | "busy" | null;
 
 export function UploadForm({
   members = [],
@@ -157,6 +157,11 @@ export function UploadForm({
         setSubmitting(false);
         return;
       }
+      if (res.status === 503) {
+        setErr("busy");
+        setSubmitting(false);
+        return;
+      }
       if (!res.ok) {
         setErr("upload");
         setSubmitting(false);
@@ -183,7 +188,9 @@ export function UploadForm({
               ? t("errorLimit")
               : err === "too_many"
                 ? t("errorTooMany")
-                : "";
+                : err === "busy"
+                  ? t("errorBusy")
+                  : "";
 
   const submitDisabled =
     pages.length === 0 || submitting || (req.required && !attestationOk);

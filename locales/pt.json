@@ -239,7 +239,8 @@
     "unitToggleTo": "Mostrar em {unit}",
     "unitShowing": "Mostrando valores em {unit}. Isso muda só o que aparece na tela — o valor do seu exame não muda.",
     "unitColPrimary": "Valor ({unit})",
-    "unitColSecondary": "Mesmo valor ({unit})"
+    "unitColSecondary": "Mesmo valor ({unit})",
+    "qCutoff": "Qual ponto de corte é usado para {name}?"
   },
   "common": {
     "skipToContent": "Pular para o conteúdo",
@@ -352,7 +353,8 @@
     "privacyNote": "Num PDF, seu nome nunca chega à IA. O original é apagado poucos segundos depois de lido. Na foto de um exame impresso, nossa IA lê a imagem inteira para copiar os números, inclusive o nome que estiver nela. Não guardamos a imagem depois da leitura.",
     "privacyLink": "Veja exatamente para onde vão seus dados",
     "mechanicsQ": "Primeira vez com um exame?",
-    "mechanicsLink": "Aprenda a ler um exame de sangue"
+    "mechanicsLink": "Aprenda a ler um exame de sangue",
+    "errorBusy": "Hoje o movimento foi muito grande. Tente de novo amanhã."
   },
   "processing": {
     "stage1": "Lendo seu exame…",
@@ -427,7 +429,8 @@
     "linkMedicalSafety": "Segurança médica",
     "linkEditorial": "Política editorial",
     "linkGrievance": "Reclamações",
-    "brandTagline": "Entenda o exame. Não só os números."
+    "brandTagline": "Entenda o exame. Não só os números.",
+    "linkFeedback": "Opinião"
   },
   "disclaimer": {
     "inline": "Só para informar, não é orientação médica.",
@@ -560,7 +563,8 @@
     "a3": "Qualquer exame do seu laudo. Os exames comuns de sangue e urina são reconhecidos pelo nome e ganham explicação. Os outros ainda são comparados com a faixa que você digitar.",
     "q4": "Posso colocar resultados de qualquer laboratório?",
     "a4": "Sim. Copie a unidade e a faixa de referência que o seu laboratório imprimiu, porque as faixas mudam de um para outro.",
-    "resultsNote": "Foi você que digitou estes valores. Então, confira com o laudo do laboratório."
+    "resultsNote": "Foi você que digitou estes valores. Então, confira com o laudo do laboratório.",
+    "errBusy": "Hoje o movimento foi muito grande. Tente de novo amanhã."
   },
   "documents": {
     "typeDischarge": "Resumo de alta",
@@ -588,5 +592,34 @@
     "failedBody": "Não conseguimos reconhecer isto como exame de laboratório, resumo de alta, receita ou laudo de imagem. Confira o arquivo e tente de novo.",
     "privacyTitle": "Resumos de alta, receitas e laudos de imagem",
     "privacyBody": "Estes são textos livres, por isso são tratados de um jeito diferente dos exames de laboratório. Nosso programa tira os nomes, telefones, endereços e números de identificação que consegue reconhecer antes de o texto ir para a nossa IA. Isso é automático e pode deixar passar alguns, como um nome escrito sem “Sr.”, “Dra.” ou “Nome:” antes, ou o nome de um hospital. Uma foto é lida inteira pela IA, com tudo o que estiver impresso nela. Guardamos a explicação simples com trechos curtos do seu documento, nunca o arquivo. Se isso preocupa você, cubra os dados pessoais antes de enviar uma foto."
+  },
+  "feedback": {
+    "reportQuestion": "Esta explicação ajudou?",
+    "yes": "Sim",
+    "no": "Não",
+    "whatWrong": "O que estava errado? (opcional)",
+    "whatWrongPlaceholder": "Por exemplo: um valor foi lido errado, ou algo ficou difícil de entender…",
+    "anythingElse": "Quer contar mais alguma coisa? (opcional)",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "thanks": "Obrigado! Lemos cada mensagem.",
+    "error": "Não deu para enviar. Tente de novo.",
+    "button": "Opinião",
+    "pageTitle": "Conte o que você achou",
+    "pageIntro": "Diga o que funcionou, o que não funcionou, ou o que você quer a seguir. Lemos cada mensagem.",
+    "messageLabel": "Sua mensagem",
+    "emailLabel": "E-mail (opcional, se quiser resposta)",
+    "pageThanks": "Obrigado! Sua mensagem chegou até nós.",
+    "empty": "Escreva uma mensagem primeiro.",
+    "tooMany": "Muitas mensagens. Tente de novo daqui a uma hora."
+  },
+  "beta": {
+    "title": "Grátis durante o beta",
+    "signedInBody": "Todos os recursos Pro são grátis até 31 de janeiro de 2027. Conte o que você achou.",
+    "guestTitle": "O Pro é grátis durante o beta",
+    "guestBody": "Cadastre-se grátis e use todos os recursos Pro até 31 de janeiro de 2027: exames sem limite, perguntas para a Meera, o resumo para o médico e a evolução dos seus resultados.",
+    "signupCta": "Cadastre-se grátis",
+    "feedbackCta": "Enviar opinião",
+    "pricingNote": "Oferta beta: quem se cadastrar tem todos os recursos Pro grátis até 31 de janeiro de 2027. Sem cartão."
   }
 }

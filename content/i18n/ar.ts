@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const AR_LABELS: LangLabels = {
   normalRange: "النطاق الطبيعي",
+  cutoffRange: "الحد الفاصل",
   whatItMeasures: "ما الذي يقيسه هذا الاختبار",
   lowMeans: "ماذا يعني انخفاض النتيجة",
   highMeans: "ماذا يعني ارتفاع النتيجة",

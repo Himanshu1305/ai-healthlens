@@ -174,6 +174,10 @@ export interface ParameterFact {
   /** Dec 2026 — "get help now" signs for acute markers (heart, sepsis, early
    *  pregnancy), shown in its own box. Based on NHS emergency guidance. */
   urgentHelp?: string;
+  /** 29 Dec 2026 — "cutoff" when the range fact is a positive/negative or
+   *  decision cut-off (Widal, ASO, FIB-4…), not a normal range: the page then
+   *  says "cut-off" instead of "normal range". */
+  rangeKind?: "cutoff";
   factors: string[];
   indiaContext?: string;
   /** Day 7: authored, grouped, uncapped doctor questions (optional override). */
@@ -363,6 +367,8 @@ export interface ParameterPageContent {
   directionExplanation: string;
   directionSource?: Source;
   normalRange: { india: string; global: string; note: string };
+  /** See ParameterFact.rangeKind. */
+  rangeKind?: "cutoff";
   /** Optional cited context shown beneath the range (see RangeContext). */
   rangeContext?: RangeContext;
   hasIndiaRange: boolean;

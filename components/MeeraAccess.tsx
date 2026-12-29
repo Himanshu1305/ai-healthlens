@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Sparkles, UserPlus } from "lucide-react";
 import { useSignedIn } from "@/hooks/use-signed-in";
 import { usePlan } from "@/hooks/use-plan";
-import { isPaid } from "@/lib/entitlements";
+import { hasProAccess, isPaid } from "@/lib/entitlements";
 
 /**
  * MeeraAccess — SIDEBAR_PRICING Fix 2. A thin client wrapper around the /meera
@@ -32,7 +32,7 @@ export function MeeraAccess({ children }: { children: React.ReactNode }) {
 
   // Pro / unlimited / admin — direct entry, no upgrade nudge. (D4: no mt-* in
   // components — the page wrapper owns the top margin; inner spacing via space-y.)
-  if (view === "signed-in" && planReady && isPaid(plan)) {
+  if (view === "signed-in" && planReady && hasProAccess(plan)) {
     return (
       <section
         data-testid="meera-pro-direct"
@@ -40,7 +40,7 @@ export function MeeraAccess({ children }: { children: React.ReactNode }) {
       >
         <h2 className="flex items-center gap-2 font-serif text-lg font-semibold text-ink">
           <Sparkles className="size-5 shrink-0 text-brand" aria-hidden />
-          You&rsquo;re on Pro
+          {isPaid(plan) ? <>You&rsquo;re on Pro</> : <>Pro is free during the beta</>}
         </h2>
         <p className="text-sm text-muted">
           Ask Meera about any report you&rsquo;ve uploaded — start from your results.

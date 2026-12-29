@@ -222,7 +222,8 @@
     "unitToggleTo": "Mostrar en {unit}",
     "unitShowing": "Se muestran los valores en {unit}. Es solo para verlos: el valor de tu propio informe no cambia.",
     "unitColPrimary": "Valor ({unit})",
-    "unitColSecondary": "Mismo valor ({unit})"
+    "unitColSecondary": "Mismo valor ({unit})",
+    "qCutoff": "¿Qué punto de corte se usa para {name}?"
   },
   "common": {
     "skipToContent": "Saltar al contenido",
@@ -335,7 +336,8 @@
     "privacyNote": "En un PDF, tu nombre nunca llega a la IA. El original se borra pocos segundos después de leerlo. En la foto de un informe impreso, nuestra IA lee la imagen completa para copiar los números, incluido el nombre que aparezca. No guardamos la imagen después de leerla.",
     "privacyLink": "Mira adónde van exactamente tus datos",
     "mechanicsQ": "¿Es tu primera vez con un análisis?",
-    "mechanicsLink": "Aprende a leer un análisis de sangre"
+    "mechanicsLink": "Aprende a leer un análisis de sangre",
+    "errorBusy": "Hoy hubo muchísima demanda. Inténtalo de nuevo mañana."
   },
   "processing": {
     "stage1": "Leyendo tu informe…",
@@ -410,7 +412,8 @@
     "linkMedicalSafety": "Seguridad médica",
     "linkEditorial": "Política editorial",
     "linkGrievance": "Reclamaciones",
-    "brandTagline": "Entiende el informe. No solo los números."
+    "brandTagline": "Entiende el informe. No solo los números.",
+    "linkFeedback": "Opinión"
   },
   "disclaimer": {
     "inline": "Solo para informarte, no es consejo médico.",
@@ -560,7 +563,8 @@
     "a3": "Cualquier prueba de tu informe. Las pruebas comunes de sangre y orina se reconocen por su nombre y traen explicación. Las demás se comparan con el rango que escribas.",
     "q4": "¿Puedo escribir resultados de cualquier laboratorio?",
     "a4": "Sí. Copia la unidad y el rango de referencia de tu propio laboratorio, porque cambian de un laboratorio a otro.",
-    "resultsNote": "Estos valores los escribiste tú, así que compáralos con tu informe del laboratorio."
+    "resultsNote": "Estos valores los escribiste tú, así que compáralos con tu informe del laboratorio.",
+    "errBusy": "Hoy hubo muchísima demanda. Inténtalo de nuevo mañana."
   },
   "documents": {
     "typeDischarge": "Informe de alta",
@@ -588,5 +592,34 @@
     "failedBody": "No reconocimos un informe de laboratorio, informe de alta, receta o informe de imagen. Revisa el archivo y prueba otra vez.",
     "privacyTitle": "Informes de alta, recetas e informes de escáner o imagen",
     "privacyBody": "Son texto libre, así que se manejan distinto que los informes de laboratorio. Nuestro programa quita los nombres, teléfonos, direcciones y números de identificación que reconoce, antes de que el texto vaya a nuestra IA. Es automático y se le pueden escapar algunos, como un nombre sin título ni etiqueta, o el nombre de un hospital. Una foto la lee entera la IA, con todo lo que tenga impreso. Guardamos la explicación sencilla con frases cortas de tu documento, nunca el archivo. Si eso te preocupa, tapa tus datos personales antes de subir una foto."
+  },
+  "feedback": {
+    "reportQuestion": "¿Te sirvió esta explicación?",
+    "yes": "Sí",
+    "no": "No",
+    "whatWrong": "¿Qué estuvo mal? (opcional)",
+    "whatWrongPlaceholder": "Por ejemplo: se leyó mal un valor, o algo no se entendía…",
+    "anythingElse": "¿Algo más que contarnos? (opcional)",
+    "send": "Enviar",
+    "sending": "Enviando…",
+    "thanks": "¡Gracias! Leemos cada mensaje.",
+    "error": "No se pudo enviar. Inténtalo de nuevo.",
+    "button": "Opinión",
+    "pageTitle": "Cuéntanos qué te parece",
+    "pageIntro": "Dinos qué te gustó, qué no, o qué quieres que agreguemos. Leemos cada mensaje.",
+    "messageLabel": "Tu mensaje",
+    "emailLabel": "Correo (opcional, si quieres respuesta)",
+    "pageThanks": "¡Gracias! Tu mensaje nos llegó.",
+    "empty": "Primero escribe un mensaje.",
+    "tooMany": "Demasiados mensajes. Inténtalo de nuevo en una hora."
+  },
+  "beta": {
+    "title": "Gratis durante la beta",
+    "signedInBody": "Todas las funciones Pro son gratis hasta el 31 de enero de 2027. Cuéntanos qué te parece.",
+    "guestTitle": "Pro es gratis durante la beta",
+    "guestBody": "Regístrate gratis y usa todas las funciones Pro hasta el 31 de enero de 2027: informes sin límite, preguntas a Meera, el resumen para tu médico y la evolución de tus resultados.",
+    "signupCta": "Regístrate gratis",
+    "feedbackCta": "Enviar opinión",
+    "pricingNote": "Oferta beta: quien se registre tiene todas las funciones Pro gratis hasta el 31 de enero de 2027. Sin tarjeta."
   }
 }

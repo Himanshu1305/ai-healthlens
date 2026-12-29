@@ -1,3 +1,4 @@
+import { nativeRangeText } from "@/lib/i18n/range-text";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -141,8 +142,12 @@ export default async function HindiParameterPage({
       {/* Reference range — the fixed, cited fact. */}
       {p.rangeFact && (
         <section className="mt-8 rounded-xl border border-hairline bg-surface p-5" data-testid="hi-range">
-          <h2 className="font-serif text-xl font-semibold text-ink">सामान्य रेंज</h2>
-          <p className="mt-2 text-ink tabular-nums">{p.rangeFact}</p>
+          <h2 className="font-serif text-xl font-semibold text-ink">
+            {getParameterPage(p.enSlug)?.rangeKind === "cutoff" ? "कट-ऑफ़" : "सामान्य रेंज"}
+          </h2>
+          <p className="mt-2 text-ink tabular-nums" data-testid="hi-range-value">
+            {nativeRangeText("hi", p.rangeFact) ?? p.rangeFact}
+          </p>
           <p className="mt-2 text-xs text-muted">स्रोत (Source): {p.citation}</p>
           <p className="mt-2 text-sm text-status-warn">
             हर लैब की रेंज थोड़ी अलग हो सकती है — आपकी रिपोर्ट पर छपी रेंज ही आप पर लागू होती है।

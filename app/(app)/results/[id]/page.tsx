@@ -62,6 +62,8 @@ import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { hasAiChatConsent } from "@/lib/ai/assistant-consent";
 import { getUserEntitlements } from "@/lib/plans/current";
 import { entitlementsFor } from "@/lib/entitlements";
+import { isBetaActive } from "@/lib/beta";
+import { ReportFeedback } from "@/components/ReportFeedback";
 import { ProcessingScreen } from "@/app/(app)/results/[id]/processing";
 import { decideResultsView } from "@/lib/results/access";
 import { DocumentExplanation, DOCUMENT_TYPE_KEY } from "@/components/DocumentExplanation";
@@ -526,6 +528,8 @@ export default async function ResultsPage({
     ? await getUserEntitlements(supabase, user.id)
     : entitlementsFor("free");
   const g = await getTranslations({ locale, namespace: "gating" });
+  const bt = await getTranslations({ locale, namespace: "beta" });
+  const betaActive = isBetaActive();
 
   // Related reading — up to 3 articles for non-normal parameters. Carries no
   // user/report identifiers, just article URLs.
@@ -1020,9 +1024,39 @@ export default async function ResultsPage({
         </div>
       )}
 
+      {/* Friends & Family beta: thumbs + comment on every report. */}
+      {ordered.length > 0 && (
+        <div className="mt-8">
+          <ReportFeedback reportId={id} />
+        </div>
+      )}
+
+      {/* Beta note (lib/beta.ts): signed-in readers have Pro free; guests are
+          invited to sign up free. Replaces the Pro card while the beta runs. */}
+      {betaActive && ordered.length > 0 && (
+        <aside
+          data-testid={user ? "beta-note" : "beta-signup"}
+          data-print-hide
+          className="mt-4 flex flex-col gap-3 rounded-xl border border-hairline bg-brand-wash px-4 py-3 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div className="text-sm">
+            <p className="font-semibold text-ink">{user ? bt("title") : bt("guestTitle")}</p>
+            <p className="text-muted">{user ? bt("signedInBody") : bt("guestBody")}</p>
+          </div>
+          {!user && (
+            <Link
+              href="/signup"
+              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-brand-foreground"
+            >
+              {bt("signupCta")}
+            </Link>
+          )}
+        </aside>
+      )}
+
       {/* Slim Pro card — AFTER the free results, never above them, never blurred.
           Shown only to readers who don't already have the Pro features. */}
-      {!entitlements.assistant && ordered.length > 0 && (
+      {!betaActive && !entitlements.assistant && ordered.length > 0 && (
         <aside
           data-testid="pro-strip"
           data-print-hide

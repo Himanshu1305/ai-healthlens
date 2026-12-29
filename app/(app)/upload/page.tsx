@@ -6,7 +6,7 @@ import { UploadForm, type UploadMember } from "@/components/UploadForm";
 import { UpgradePrompt } from "@/components/UpgradePrompt";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
-import { canUploadReport } from "@/lib/entitlements";
+import { canUploadReportNow } from "@/lib/entitlements";
 import { LocalizedSection } from "@/components/LocalizedSection";
 import { LangCookieSync } from "@/components/LangCookieSync";
 import { savedLocale } from "@/lib/i18n/saved-lang";
@@ -45,7 +45,7 @@ async function atReportLimit(): Promise<boolean> {
     .eq("owner_id", user.id)
     .neq("status", "failed");
 
-  return !canUploadReport(profile?.plan ?? "free", count ?? 0);
+  return !canUploadReportNow(profile?.plan ?? "free", count ?? 0);
 }
 
 /** The account holder's family members, for the "whose report is this?" selector. */

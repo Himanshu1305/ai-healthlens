@@ -19,13 +19,13 @@ describe("Phase 6 — cost + performance", () => {
     expect(logged.some((l) => /\[extract2\].*tokensIn=\d+ tokensOut=\d+/.test(l))).toBe(true);
   });
 
-  it("the flash cost model matches the measured 13-page envelope", () => {
-    // Measured (scripts/extraction2-cost.ts, dense 273-param report):
-    // tokensIn 7810, tokensOut 24990 → INR at 0.15/1K.
-    const inr = estimateCost("gemini-flash", 7810, 24990);
-    expect(inr).toBeCloseTo(4.92, 1); // dense worst case exceeds the ₹2 note (6.3)
-    // A typical ~70-parameter 13-page report is far smaller:
-    expect(estimateCost("gemini-flash", 5000, 7000)).toBeLessThan(2); // ~₹1.8
+  it("the flash cost model is in US$ at the standard per-million list price", () => {
+    // Measured dense 273-param report: 7810 in, 24990 out.
+    // 7810 x $1.50/M + 24990 x $7.50/M = $0.0117 + $0.1874 = ~$0.199.
+    expect(estimateCost("gemini-flash", 7810, 24990)).toBeCloseTo(0.199, 3);
+    // A typical report (6269 in / 2768 out) costs about 3 US cents.
+    expect(estimateCost("gemini-flash", 6269, 2768)).toBeCloseTo(0.0302, 3);
+    expect(estimateCost("gemini-flash", 6269, 2768)).toBeLessThan(0.05);
   });
 
   it("negative: a total Layer-1 failure returns null (→ regex fallback → never stuck, X8)", async () => {

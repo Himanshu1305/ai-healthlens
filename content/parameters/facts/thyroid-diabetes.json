@@ -877,6 +877,7 @@
     "hasIndiaRange": false,
     "rangeIndia": "",
     "rangeGlobal": "<2.0 often used as a reference cutoff; values vary by population and study methodology",
+    "rangeKind": "cutoff",
     "primarySource": {
       "body": "Endocrine Society",
       "detail": "Consensus statement on insulin resistance assessment using HOMA",

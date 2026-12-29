@@ -6,7 +6,7 @@
  * if not, the exact 402 body the UI renders. Keeping it pure makes the gate
  * unit-testable without a database.
  */
-import { canUploadReport, entitlementsFor } from "@/lib/entitlements";
+import { canUploadReport, canUploadReportNow, entitlementsFor } from "@/lib/entitlements";
 
 /** The structured 402 body — never a 500, never a silent failure. */
 export interface ReportLimitBody {
@@ -34,8 +34,14 @@ export function effectivePlanLabel(plan: string | null | undefined): string {
 export function evaluateUploadGate(
   plan: string | null | undefined,
   currentCount: number,
+  opts: { signedIn?: boolean; now?: Date } = {},
 ): UploadGateResult {
-  if (canUploadReport(plan, currentCount)) return { allowed: true };
+  // Signed-in accounts get the Friends & Family beta lift; guests keep the
+  // free try-it limit (sign up free to unlock the beta).
+  const ok = opts.signedIn
+    ? canUploadReportNow(plan, currentCount, opts.now)
+    : canUploadReport(plan, currentCount);
+  if (ok) return { allowed: true };
   const ent = entitlementsFor(plan);
   return {
     allowed: false,

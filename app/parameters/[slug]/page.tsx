@@ -494,7 +494,7 @@ export default async function ParameterPage({
       {/* Reference ranges (region-aware, India + international both visible) */}
       <section className="mt-8 rounded-xl border border-hairline bg-surface p-5">
         <h2 className="font-serif text-xl font-semibold text-ink">
-          {t("qRange", { name: p.canonical })}
+          {p.rangeKind === "cutoff" ? t("qCutoff", { name: p.canonical }) : t("qRange", { name: p.canonical })}
         </h2>
         <dl className="mt-3 grid gap-3 sm:grid-cols-2">
           <div className="rounded-lg border border-hairline p-3">

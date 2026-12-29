@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const PT_LABELS: LangLabels = {
   normalRange: "Faixa normal",
+  cutoffRange: "Ponto de corte",
   whatItMeasures: "O que este exame mede",
   lowMeans: "O que significa um resultado baixo",
   highMeans: "O que significa um resultado alto",

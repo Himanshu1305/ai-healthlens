@@ -72,9 +72,23 @@ export type CallModel = (
 }>;
 
 /** Rough cost estimate (INR) per the Day-4 pricing note. */
+/**
+ * US$ per 1M tokens, [input, output]. Deliberately the STANDARD list price of
+ * the `*-latest` aliases (Gemini Flash: $1.50 in / $7.50 out from 1 Jan 2027;
+ * the intro price until then is half), so the stored figure never understates
+ * spend. Earlier versions multiplied all tokens by 0.15 per 1K, which stored
+ * roughly 40x the real cost in reports.cost_usd.
+ */
+export const PRICE_PER_MILLION_USD: Record<ModelTier, readonly [number, number]> = {
+  "gemini-flash": [1.5, 7.5],
+  "gemini-pro": [4, 20],
+  "openai-mini": [0.4, 1.6],
+};
+
+/** Estimated cost of one model call in US dollars. */
 export function estimateCost(tier: ModelTier, tokensIn: number, tokensOut: number): number {
-  const perK = tier === "gemini-flash" ? 0.15 : tier === "gemini-pro" ? 0.75 : 0.5;
-  return ((tokensIn + tokensOut) / 1000) * perK;
+  const [pin, pout] = PRICE_PER_MILLION_USD[tier] ?? PRICE_PER_MILLION_USD["gemini-pro"];
+  return (tokensIn * pin + tokensOut * pout) / 1_000_000;
 }
 
 const defaultCallModel: CallModel = async (system, user, tier) => {

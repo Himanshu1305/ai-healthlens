@@ -2,6 +2,7 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const TA_LABELS: LangLabels = {
   normalRange: "நார்மல் அளவு",
+  cutoffRange: "கட்-ஆஃப் அளவு",
   whatItMeasures: "இந்த டெஸ்ட் எதை அளக்கிறது",
   lowMeans: "குறைவாக இருந்தால் என்ன அர்த்தம்",
   highMeans: "அதிகமாக இருந்தால் என்ன அர்த்தம்",

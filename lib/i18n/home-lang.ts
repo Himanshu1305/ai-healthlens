@@ -18,7 +18,7 @@ export const HOME_LANG_HEADER = "x-rmr-home-lang";
 export const UI_LANG_HEADER = "x-rmr-ui-lang";
 
 /** App pages whose menu/footer follow the reader's saved language. */
-const SAVED_LANG_PREFIXES = ["/results/", "/upload", "/dashboard/compare"];
+const SAVED_LANG_PREFIXES = ["/results/", "/upload", "/dashboard/compare", "/feedback"];
 
 /**
  * The chrome language for a request, or null for English. Pure, so middleware
