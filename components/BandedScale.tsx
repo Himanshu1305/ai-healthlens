@@ -21,6 +21,8 @@ export function BandedScale({
   unit,
   activeIndex: activeIndexProp,
   sourceNote,
+  yourResultLabel = "Your result",
+  scaleLabel = "Scale",
 }: {
   bands: DisplayBand[];
   value: number;
@@ -30,6 +32,9 @@ export function BandedScale({
   activeIndex?: number;
   /** NIGHT1B task-13 — governing body for a compact "Scale: KDIGO" caption. */
   sourceNote?: string | null;
+  /** Dec 2026 — the two caption words in the reader's language. */
+  yourResultLabel?: string;
+  scaleLabel?: string;
 }) {
   const activeIndex = activeIndexProp ?? bandIndexForValue(bands, value);
   const unitSuffix = unit ? ` ${unit}` : "";
@@ -55,11 +60,11 @@ export function BandedScale({
       </div>
       {activeIndex >= 0 && (
         <p data-testid="band-marker" className="text-xs font-medium text-brand">
-          ↑ Your result: <span className="tabular-nums">{value}{unitSuffix}</span> — {bands[activeIndex].label}
+          ↑ {yourResultLabel}: <span className="tabular-nums">{value}{unitSuffix}</span> — {bands[activeIndex].label}
         </p>
       )}
       {sourceNote && (
-        <p data-testid="band-source" className="text-[11px] text-muted">Scale: {sourceNote}</p>
+        <p data-testid="band-source" className="text-[11px] text-muted">{scaleLabel}: {sourceNote}</p>
       )}
     </div>
   );

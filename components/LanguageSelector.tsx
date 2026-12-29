@@ -48,7 +48,9 @@ export function LanguageSelector({
   // A homepage IS a language, so there the page wins over the stored choice.
   const homeLang = homeLangFromPath(pathname);
   const onHome = pathname === "/" || homeLang !== null;
-  const active = onHome ? (homeLang ?? "en") : ready ? lang : currentLanguageFromPath(pathname);
+  // Dec 2026 — a /<lang>/… page IS that language too, so the URL wins there as well.
+  const pathLang = currentLanguageFromPath(pathname);
+  const active = onHome ? (homeLang ?? "en") : pathLang !== "en" ? pathLang : ready ? lang : pathLang;
 
   useEffect(() => {
     function onClick(e: MouseEvent) {

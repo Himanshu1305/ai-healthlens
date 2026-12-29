@@ -162,8 +162,10 @@ describe("NIGHT6 Task 5 — EDGE", () => {
     for (const code of CODES) {
       const mod = (await import(`../locales/${code}.json`)).default as Msgs;
       // Dec 2026: + glance (At a glance box), localize (report in the reader's language),
-      // and the namespaces the native upload, waiting and footer surfaces need.
-      const added = ["glance", "localize", "upload", "processing", "review", "footer", "disclaimer", "chrome"];
+      // and the namespaces the native upload, waiting and footer surfaces need;
+      // + scale (the "Your result" / "Scale" captions on result cards, Dec 2026),
+      // + urgent (the "Get help now" box heading on acute-marker guides, Dec 2026).
+      const added = ["glance", "localize", "upload", "processing", "review", "footer", "disclaimer", "chrome", "scale", "urgent"];
       expect(Object.keys(mod).sort()).toEqual([...NS, ...added].sort());
     }
   });

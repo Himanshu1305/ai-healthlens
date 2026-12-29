@@ -1,12 +1,12 @@
 {
- "faqAnswers": [
-  "Muscle injury, including hard exercise, is the most common cause.",
-  "Yes, it rises and clears quickly.",
-  "Kidney disease slows clearance and raises the baseline.",
-  "Very high levels can be hard on the kidneys; see a doctor.",
-  "Its use has faded as sensitive troponin tests spread."
- ],
- "lowMeans": "A normal value soon after an event helps rule out major muscle injury, but not later-rising markers.",
- "highMeans": "A higher value can reflect muscle or heart injury; it is read with more specific markers.",
- "cannotTellYou": "One result cannot say where the injury is; read with symptoms and related tests."
+  "faqAnswers": [
+    "Muscle injury, including hard exercise, is the most common cause.",
+    "Yes, it rises and clears quickly.",
+    "Kidney disease slows clearance and raises the baseline.",
+    "Very high levels can be hard on the kidneys; see a doctor.",
+    "Its use has faded as sensitive troponin tests spread."
+  ],
+  "lowMeans": "A normal value soon after an event helps rule out major muscle injury, but not later-rising markers.",
+  "highMeans": "A higher value can reflect muscle or heart injury; it is read with more specific markers. Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One result cannot say where the injury is; read with symptoms and related tests."
 }

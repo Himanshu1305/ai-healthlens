@@ -444,5 +444,12 @@
     "groupBigger": "El panorama general",
     "countResults": "{count, plural, one {# resultado} other {# resultados}}",
     "unknownTest": "{name}: todavía no conocemos esta prueba. Pregunta a tu médico qué mide y si tu valor está bien para ti."
+  },
+  "scale": {
+    "yourResult": "Tu resultado",
+    "scale": "Escala"
+  },
+  "urgent": {
+    "title": "Busca ayuda ya"
   }
 }

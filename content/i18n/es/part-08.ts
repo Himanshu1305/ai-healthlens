@@ -13,7 +13,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Activity: <25 U/L; CK-MB as percentage of total CK: <6% (laboratory-specific ranges apply) [AHA/ACC, 2012]",
     "citation": "[AHA/ACC, 2012]",
     "lowMeans": "Una CK-MB normal hace poco probable un daño grande del corazón en ese momento. Aun así, importan las repeticiones y tus síntomas.",
-    "highMeans": "Un valor alto, sobre todo si es más del 6% de la CK total, apunta a que el corazón participa en el daño. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto, sobre todo si es más del 6% de la CK total, apunta a que el corazón participa en el daño. Coméntalo con tu doctor. El dolor o la presión en el pecho ahora mismo necesita ayuda ya. También el dolor que se pasa al brazo, cuello, mandíbula o espalda, el sudor, la falta de aire o el mareo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "Un solo valor no basta. Cambia con el tiempo y se une a otros tests y síntomas.",
     "faqs": [
       {
@@ -91,7 +91,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[ESC, 2021]",
     "lowMeans": "Un valor bajo hace menos probable una gran sobrecarga de líquido en el corazón, según tu situación.",
-    "highMeans": "Un valor alto puede mostrar más tensión en la pared del corazón. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto puede mostrar más tensión en la pared del corazón. Coméntalo con tu doctor. Si de repente falta el aire mucho más de lo normal, necesitas ayuda ya. También si hay dolor en el pecho o sensación de desmayo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "No basta solo. Se lee junto con la exploración y las imágenes del corazón si las hay.",
     "faqs": [
       {
@@ -130,7 +130,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[AHA/ACC, 2022]",
     "lowMeans": "Un BNP bajo tranquiliza. Hace menos probable que el corazón tenga mucha tensión, según tu situación.",
-    "highMeans": "Un BNP alto puede mostrar más presión de llenado en el corazón, cuando trabaja contra una carga mayor. Coméntalo con tu doctor.",
+    "highMeans": "Un BNP alto puede mostrar más presión de llenado en el corazón, cuando trabaja contra una carga mayor. Coméntalo con tu doctor. Si de repente falta el aire mucho más de lo normal, necesitas ayuda ya. También si hay dolor en el pecho o sensación de desmayo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "No resume solo el estado del corazón. Tu doctor lo junta con síntomas y otros estudios.",
     "faqs": [
       {
@@ -169,7 +169,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Males: <90 ng/mL; Females: <75 ng/mL (values vary by laboratory) [NACB, 2007]",
     "citation": "[NACB, 2007]",
     "lowMeans": "Normal poco después del suceso, ayuda a descartar un daño muscular grande. No descarta marcadores que suben más tarde.",
-    "highMeans": "Un valor alto puede reflejar daño del músculo o del corazón, y sube antes que la troponina. Se lee con marcadores más precisos.",
+    "highMeans": "Un valor alto puede reflejar daño del músculo o del corazón, y sube antes que la troponina. Se lee con marcadores más precisos. El dolor o la presión en el pecho ahora mismo necesita ayuda ya. También el dolor que se pasa al brazo, cuello, mandíbula o espalda, el sudor, la falta de aire o el mareo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "Solo no distingue corazón de otro músculo.",
     "faqs": [
       {
@@ -208,7 +208,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "99th-percentile upper reference limit: approximately 19 ng/L (Roche Elecsys assay; laboratory- and assay-specific values must be used) [ESC, 2023]",
     "citation": "[ESC, 2023]",
     "lowMeans": "Muy bajo, sobre todo si ni se detecta, hace poco probable un daño grande del corazón en ese momento.",
-    "highMeans": "Un valor que sube o baja por encima del límite, en varias muestras, puede mostrar que el músculo del corazón sufrió hace poco. Se lee junto con todo lo demás.",
+    "highMeans": "Un valor que sube o baja por encima del límite, en varias muestras, puede mostrar que el músculo del corazón sufrió hace poco. Se lee junto con todo lo demás. El dolor o la presión en el pecho ahora mismo necesita ayuda ya. También el dolor que se pasa al brazo, cuello, mandíbula o espalda, el sudor, la falta de aire o el mareo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "Una sola muestra cuenta poco. Las repeticiones, tus síntomas y la historia importan.",
     "faqs": [
       {
@@ -247,7 +247,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[IDSA, 2019]",
     "lowMeans": "Un valor bajo o no detectable hace menos probable una infección bacteriana importante, sobre todo de sepsis.",
-    "highMeans": "Un valor alto, sobre todo si es grande, hace más probable una infección por bacterias en todo el cuerpo. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto, sobre todo si es grande, hace más probable una infección por bacterias en todo el cuerpo. Coméntalo con tu doctor. Algunas señales necesitan ayuda ya: confusión o habla trabada, respiración muy rápida o difícil, o piel pálida, azulada o con manchas. Sentirse muy mal también cuenta. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "cannotTellYou": "No identifica por sí sola qué infección hay. Se lee con los síntomas y otros tests.",
     "faqs": [
       {

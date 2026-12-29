@@ -13,7 +13,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Activity: <25 U/L; CK-MB as percentage of total CK: <6% (laboratory-specific ranges apply) [AHA/ACC, 2012]",
     "citation": "[AHA/ACC, 2012]",
     "lowMeans": "Uma CK-MB normal torna pouco provável uma grande lesão do coração no momento do exame. Repetir o exame e olhar os sintomas ainda importa.",
-    "highMeans": "Uma CK-MB alta, principalmente acima de 6% da CK total, pode mostrar que o coração é parte da lesão muscular. Converse com seu médico.",
+    "highMeans": "Uma CK-MB alta, principalmente acima de 6% da CK total, pode mostrar que o coração é parte da lesão muscular. Converse com seu médico. Dor ou pressão no peito agora precisa de ajuda na hora. Também dor que vai para o braço, pescoço, mandíbula ou costas, suor, falta de ar ou tontura. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
@@ -91,7 +91,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[ESC, 2021]",
     "lowMeans": "Um NT-proBNP baixo torna menos provável um grande acúmulo de líquido por causa do coração, dependendo da situação.",
-    "highMeans": "Um NT-proBNP mais alto anda junto com mais tensão na parede do coração. Converse com seu médico.",
+    "highMeans": "Um NT-proBNP mais alto anda junto com mais tensão na parede do coração. Converse com seu médico. Falta de ar repentina, muito pior do que o normal, precisa de ajuda na hora. Também dor no peito ou sensação de desmaio. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
@@ -130,7 +130,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[AHA/ACC, 2022]",
     "lowMeans": "Um BNP baixo é um bom sinal. Dependendo da situação, anda junto com menor chance de grande tensão no coração.",
-    "highMeans": "Um BNP alto anda junto com mais pressão de enchimento no coração. Converse com seu médico.",
+    "highMeans": "Um BNP alto anda junto com mais pressão de enchimento no coração. Converse com seu médico. Falta de ar repentina, muito pior do que o normal, precisa de ajuda na hora. Também dor no peito ou sensação de desmaio. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
@@ -169,7 +169,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "Males: <90 ng/mL; Females: <75 ng/mL (values vary by laboratory) [NACB, 2007]",
     "citation": "[NACB, 2007]",
     "lowMeans": "Uma mioglobina normal logo após o evento pode ajudar a afastar uma grande lesão muscular. Ela não afasta marcadores que sobem mais tarde.",
-    "highMeans": "Uma mioglobina alta pode vir de lesão nos músculos ou no coração. É vista junto com exames mais específicos.",
+    "highMeans": "Uma mioglobina alta pode vir de lesão nos músculos ou no coração. É vista junto com exames mais específicos. Dor ou pressão no peito agora precisa de ajuda na hora. Também dor que vai para o braço, pescoço, mandíbula ou costas, suor, falta de ar ou tontura. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
@@ -208,7 +208,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "99th-percentile upper reference limit: approximately 19 ng/L (Roche Elecsys assay; laboratory- and assay-specific values must be used) [ESC, 2023]",
     "citation": "[ESC, 2023]",
     "lowMeans": "Um valor muito baixo anda junto com pouca chance de grande lesão do coração naquele momento.",
-    "highMeans": "Um valor acima do limite do laboratório, subindo ou caindo em coletas repetidas, anda junto com sofrimento recente do coração. O médico olha o conjunto todo.",
+    "highMeans": "Um valor acima do limite do laboratório, subindo ou caindo em coletas repetidas, anda junto com sofrimento recente do coração. O médico olha o conjunto todo. Dor ou pressão no peito agora precisa de ajuda na hora. Também dor que vai para o braço, pescoço, mandíbula ou costas, suor, falta de ar ou tontura. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {
@@ -247,7 +247,7 @@ export const PART_08: LangParameterPage[] = [
     "rangeFact": "",
     "citation": "[IDSA, 2019]",
     "lowMeans": "Um valor baixo anda junto com menor chance de infecção grave por bactéria, em especial no corpo todo.",
-    "highMeans": "Um valor alto, ainda mais quando muito alto, anda junto com maior chance de infecção por bactéria no corpo todo. Converse com seu médico.",
+    "highMeans": "Um valor alto, ainda mais quando muito alto, anda junto com maior chance de infecção por bactéria no corpo todo. Converse com seu médico. Alguns sinais precisam de ajuda na hora: confusão ou fala enrolada, respiração muito rápida ou difícil, ou pele pálida, azulada ou manchada. Sentir-se muito mal também conta. Não espere pelo exame: ligue para o número de emergência ou vá ao pronto-socorro mais próximo.",
     "cannotTellYou": "Um resultado sozinho não basta. O médico olha junto com o que você sente, seu histórico e outros exames.",
     "faqs": [
       {

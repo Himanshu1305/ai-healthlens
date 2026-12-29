@@ -1,6 +1,6 @@
 {
   "lowMeans": "A very low value goes with a low chance of major heart muscle injury at that time.",
-  "highMeans": "A rising or falling value above the cut-off on repeat samples goes with fresh heart muscle strain; see a doctor at once.",
+  "highMeans": "A rising or falling value above the cut-off on repeat samples goes with fresh heart muscle strain; see a doctor at once. Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
   "cannotTellYou": "One reading does not give the cause; it is read with ECG, symptoms and repeat tests.",
   "faqAnswers": [
     "Samples at 0 and then 1 or 3 hours show the change, which tells more than one reading.",

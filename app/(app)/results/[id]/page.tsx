@@ -550,7 +550,7 @@ export default async function ResultsPage({
           {t("reportFor", { name: patientName })}
         </p>
       )}
-      <MedicalDisclaimer />
+      <MedicalDisclaimer locale={locale} />
 
       {needsLocalizing && lz && (
         <div className="mt-4">
@@ -1116,7 +1116,7 @@ export default async function ResultsPage({
       </div>
 
       <div className="mt-10">
-        <MedicalDisclaimer variant="inline" />
+        <MedicalDisclaimer variant="inline" locale={locale} />
       </div>
     </div>
   );

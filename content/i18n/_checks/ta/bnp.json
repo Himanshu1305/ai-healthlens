@@ -1,12 +1,12 @@
 {
- "faqAnswers": [
-  "Yes, kidney disease slows clearance so levels run higher.",
-  "Extra weight goes with lower BNP even when heart load is up.",
-  "BNP clears faster than NT-proBNP and reacts sooner.",
-  "Yes, irregular heartbeat or lung pressure can raise it.",
-  "No, they are not the same test."
- ],
- "lowMeans": "A low BNP is reassuring and goes with a lower chance of major heart wall stress.",
- "highMeans": "A higher BNP goes with higher filling pressure in the heart. Discuss with a doctor.",
- "cannotTellYou": "One result is not enough; read with symptoms, history and related tests."
+  "faqAnswers": [
+    "Yes, kidney disease slows clearance so levels run higher.",
+    "Extra weight goes with lower BNP even when heart load is up.",
+    "BNP clears faster than NT-proBNP and reacts sooner.",
+    "Yes, irregular heartbeat or lung pressure can raise it.",
+    "No, they are not the same test."
+  ],
+  "lowMeans": "A low BNP is reassuring and goes with a lower chance of major heart wall stress.",
+  "highMeans": "A higher BNP goes with higher filling pressure in the heart. Discuss with a doctor. Sudden breathlessness much worse than usual needs help at once. So do chest pain or feeling faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One result is not enough; read with symptoms, history and related tests."
 }

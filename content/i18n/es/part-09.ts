@@ -363,7 +363,7 @@ export const PART_09: LangParameterPage[] = [
     "whatItMeasures": "Es una parte de una hormona que hacen las primeras células de la placenta. Sirve para buscar un embarazo y seguir cómo avanza.",
     "rangeFact": "",
     "citation": "[ACOG, 2018]",
-    "lowMeans": "Más baja de lo esperado para las semanas puede apuntar a un embarazo fuera del útero o un problema temprano. Coméntalo con tu doctor.",
+    "lowMeans": "Más baja de lo esperado para las semanas puede apuntar a un embarazo fuera del útero o un problema temprano. Coméntalo con tu doctor. En el embarazo, un dolor de barriga fuerte y repentino o dolor en la punta del hombro necesita ayuda ya. También el sangrado abundante, o un mareo fuerte o sensación de desmayo. No esperes al informe: llama al número de emergencias o ve a la urgencia más cercana.",
     "highMeans": "Muy alta puede relacionarse con gemelos, un embarazo molar o ciertos crecimientos raros. Tu doctor la interpreta en tu caso.",
     "cannotTellYou": "Un valor alto no quiere decir cáncer y uno normal no lo descarta. En una mujer en edad fértil, primero se comprueba si hay embarazo.",
     "faqs": [

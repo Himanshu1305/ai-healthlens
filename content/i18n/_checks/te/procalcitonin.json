@@ -1,6 +1,6 @@
 {
   "lowMeans": "A low value goes with a lower chance of major bacterial infection, especially sepsis.",
-  "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection; talk to a doctor promptly.",
+  "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection; talk to a doctor promptly. Some signs need help at once: confusion or slurred speech, very fast or hard breathing, or pale, blue or blotchy skin. Feeling very unwell counts too. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
   "cannotTellYou": "It does not say which germ or where; a doctor reads the full situation.",
   "faqAnswers": [
     "Repeating over a day or two shows whether an infection is easing.",

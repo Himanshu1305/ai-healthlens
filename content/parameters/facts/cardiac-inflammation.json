@@ -146,6 +146,7 @@
     ],
     "highMeans": "A troponin I above the lab's cut-off, along with symptoms, can mean heart muscle cells have been stressed or hurt. It is read with the full clinical picture.",
     "lowMeans": "A troponin I within the normal range is usually reassuring. It suggests no major heart muscle injury at the time of the test.",
+    "urgentHelp": "Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "When the sample is taken after symptoms start strongly affects the result",
       "Kidney (renal) disease can slow clearance and raise the level",
@@ -235,6 +236,7 @@
     "extraSources": [],
     "highMeans": "A higher CK-MB, especially when it is more than 6% of total CK, suggests the heart is part of the muscle injury. It is worth discussing with your doctor.",
     "lowMeans": "A normal CK-MB suggests major heart muscle injury is unlikely at the time of the test. Repeat tests and your symptoms still matter.",
+    "urgentHelp": "Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "When the blood is drawn matters, since CK-MB peaks and then falls over time",
       "CK-MB can also rise with large amounts of other muscle damage",
@@ -330,6 +332,7 @@
     ],
     "highMeans": "A higher NT-proBNP goes with more heart wall stress. It is seen when the pumping chambers face higher filling pressure or tension. It is worth discussing with your doctor.",
     "lowMeans": "A low NT-proBNP helps make major heart fluid overload less likely. This holds in the right clinical setting.",
+    "urgentHelp": "Sudden breathlessness much worse than usual needs help at once. So do chest pain or feeling faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "Age raises NT-proBNP even in healthy people, so age-adjusted values are used",
       "Kidney (renal) disease slows clearance and pushes the value up",
@@ -380,6 +383,7 @@
     ],
     "highMeans": "A higher BNP goes with higher filling pressure in the heart. It is seen when the heart works against a heavier load. It is worth discussing with your doctor.",
     "lowMeans": "A low BNP is reassuring. It goes with a lower chance of major heart wall stress in the right clinical setting.",
+    "urgentHelp": "Sudden breathlessness much worse than usual needs help at once. So do chest pain or feeling faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "Kidney (renal) disease slows BNP clearance, so levels run higher",
       "Extra body weight goes with lower BNP even when the heart load is up",
@@ -424,6 +428,7 @@
     "extraSources": [],
     "highMeans": "A higher myoglobin can reflect injury to muscle or the heart, and it rises before troponin. Because it is not heart-specific, it is read with more specific markers.",
     "lowMeans": "A normal myoglobin soon after an event can help rule out major muscle injury. A normal result does not rule out later-rising markers.",
+    "urgentHelp": "Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "Muscle injury, including hard exercise, is the most common cause of a rise",
       "Myoglobin rises very fast but also clears from the blood quickly",
@@ -475,6 +480,7 @@
     ],
     "highMeans": "A rising or falling hs-TnT above the lab's cut-off, seen across repeat samples, goes with fresh heart muscle strain. It is read within the full clinical picture.",
     "lowMeans": "A very low hs-TnT, especially below what the test can detect, goes with a low chance of major heart muscle injury at that time.",
+    "urgentHelp": "Chest pain or pressure right now needs help at once. So does pain spreading to the arm, neck, jaw or back, sweating, breathlessness or light-headedness. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "Repeat samples, such as at 0 and 1 or 3 hours, tell more than one reading",
       "Kidney (renal) disease raises the baseline even without a primary heart problem",
@@ -585,6 +591,7 @@
     ],
     "highMeans": "A higher procalcitonin, especially at larger values, goes with a greater chance of body-wide bacterial infection. It is worth discussing with your doctor.",
     "lowMeans": "A low or undetectable procalcitonin goes with a lower chance of a major bacterial infection, especially body-wide sepsis.",
+    "urgentHelp": "Some signs need help at once: confusion or slurred speech, very fast or hard breathing, or pale, blue or blotchy skin. Feeling very unwell counts too. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
     "factors": [
       "Procalcitonin rises less with viral infections than bacterial ones, which makes the split useful",
       "Serious kidney (renal) problems can raise it apart from infection",

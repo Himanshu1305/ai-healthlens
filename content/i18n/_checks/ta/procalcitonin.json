@@ -1,12 +1,12 @@
 {
- "faqAnswers": [
-  "Much less than with bacteria, which makes the split useful.",
-  "Serious kidney problems can raise it.",
-  "It usually falls within a day or two once the source is controlled.",
-  "A rare thyroid cancer can keep it high.",
-  "Repeat tests over time tell more than one value."
- ],
- "lowMeans": "A low value goes with a lower chance of major bacterial infection, especially sepsis.",
- "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection. Discuss with a doctor.",
- "cannotTellYou": "One result is not enough; read with symptoms, history and related tests."
+  "faqAnswers": [
+    "Much less than with bacteria, which makes the split useful.",
+    "Serious kidney problems can raise it.",
+    "It usually falls within a day or two once the source is controlled.",
+    "A rare thyroid cancer can keep it high.",
+    "Repeat tests over time tell more than one value."
+  ],
+  "lowMeans": "A low value goes with a lower chance of major bacterial infection, especially sepsis.",
+  "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection. Discuss with a doctor. Some signs need help at once: confusion or slurred speech, very fast or hard breathing, or pale, blue or blotchy skin. Feeling very unwell counts too. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
+  "cannotTellYou": "One result is not enough; read with symptoms, history and related tests."
 }

@@ -135,6 +135,7 @@ export default async function ParameterPage({
   }
 
   const t = await getTranslations("parameters");
+  const tu = await getTranslations("urgent");
   const base = baseUrl();
   const url = `${base}/parameters/${p.slug}`;
   const panel = PANEL_BY_KEY[p.panel];
@@ -595,6 +596,18 @@ export default async function ParameterPage({
         <div className="mt-8">
           <UnitConverterCard canonical={p.canonical} samples={converterSamples} />
         </div>
+      )}
+
+      {/* Dec 2026 — acute markers (heart, sepsis, early pregnancy): the signs that
+          mean "get help now", in their own calm box before the value meanings. */}
+      {p.urgentHelp && (
+        <section
+          data-testid="urgent-help"
+          className="mt-8 rounded-xl border border-status-warn/40 bg-surface p-4"
+        >
+          <h2 className="font-serif text-lg font-semibold text-ink">{tu("title")}</h2>
+          <p className="mt-2 leading-relaxed text-ink/90">{p.urgentHelp}</p>
+        </section>
       )}
 
       <section className="mt-8">

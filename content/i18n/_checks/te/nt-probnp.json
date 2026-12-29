@@ -1,6 +1,6 @@
 {
   "lowMeans": "A low value makes major heart fluid overload less likely, in the right setting.",
-  "highMeans": "A higher value goes with more heart wall stress; talk to a doctor.",
+  "highMeans": "A higher value goes with more heart wall stress; talk to a doctor. Sudden breathlessness much worse than usual needs help at once. So do chest pain or feeling faint. Do not wait for the report: call your local emergency number or go to the nearest emergency department.",
   "cannotTellYou": "It is a pointer, not a final word, and is read with symptoms, exam and scans.",
   "faqAnswers": [
     "Yes, it rises with age even in healthy people, so age-adjusted values are used.",
