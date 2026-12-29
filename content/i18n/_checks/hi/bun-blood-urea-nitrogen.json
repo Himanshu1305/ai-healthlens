@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower number can be linked with a low-protein diet, liver problems or drinking a lot of water. Alone it is often not a worry.",
+  "highMeans": "A higher number can be linked with lack of water, a high-protein diet, some medicines or slower kidneys. One raised number does not say which.",
+  "cannotTellYou": "BUN alone does not tell the whole story. A doctor reads it with symptoms, history and other tests.",
+  "faqAnswers": [
+    "No. BUN counts only the nitrogen inside urea, so it is a smaller number.",
+    "Many Indian reports print blood urea instead. They are different numbers, so check which yours shows.",
+    "Yes, how much water you drink changes it.",
+    "More or less protein in food can move it.",
+    "Some medicines, pregnancy, and liver and kidney health also affect it."
+  ]
+}

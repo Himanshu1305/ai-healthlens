@@ -13,6 +13,7 @@
  * The answer carries no banned phrase, no diagnosis and no medicine.
  */
 import type { HindiParameterPage, HindiFaq } from "@/content/hi/types";
+import { getParameterPage } from "@/content/parameters/data";
 
 /** The clean test name for the query (drop a trailing "(…)" qualifier). */
 function queryName(page: HindiParameterPage): string {
@@ -22,9 +23,15 @@ function queryName(page: HindiParameterPage): string {
 /** The Romanised-question FAQ for a Hindi page (Latin question, Devanagari answer). */
 export function romanizedSearchFaq(page: HindiParameterPage): HindiFaq {
   const name = queryName(page);
+  const kind = getParameterPage(page.enSlug)?.sampleType === "blood" ? "ब्लड" : "लैब";
+  // No range on the English page, or a study's cut-off: never call it the "normal range".
+  const hasRange = page.rangeFact !== "" && !/\bstudy\b|\bstudies\b/i.test(page.rangeFact);
+  const range = hasRange
+    ? `वयस्कों के लिए इसकी सामान्य रेंज ${page.rangeFact} मानी जाती है।`
+    : "इसकी कोई एक तय रेंज नहीं है, इसलिए अपनी रिपोर्ट पर लिखी बात देखें।";
   return {
     q: `${name} test kya hota hai aur normal range kya hai?`,
-    a: `${page.testName} एक सामान्य ब्लड टेस्ट है। वयस्कों के लिए इसकी सामान्य रेंज ${page.rangeFact} मानी जाती है। रिपोर्ट की पूरी व्याख्या आपके डॉक्टर आपके लक्षणों और इतिहास के साथ करते हैं।`,
+    a: `${page.testName} एक सामान्य ${kind} टेस्ट है। ${range} रिपोर्ट की पूरी व्याख्या आपके डॉक्टर आपके लक्षणों और इतिहास के साथ करते हैं।`,
   };
 }
 

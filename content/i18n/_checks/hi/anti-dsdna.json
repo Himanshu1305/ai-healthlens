@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means no measurable antibodies; lupus can still be present.",
+  "highMeans": "A positive or raised result can support a lupus assessment and sometimes track activity. It confirms nothing alone.",
+  "cannotTellYou": "Alone it confirms nothing; symptoms and other blood and urine tests are read together.",
+  "faqAnswers": [
+    "Different kits can give different answers; ask which method was used.",
+    "In India it is usually sent after ANA.",
+    "Ongoing care and disease activity can change it.",
+    "Yes, other immune conditions can affect it.",
+    "The doctor decides; repeat timing matters when reading."
+  ]
+}

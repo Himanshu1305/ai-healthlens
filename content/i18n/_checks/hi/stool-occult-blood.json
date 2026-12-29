@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative means no blood in that sample. Small or occasional bleeding can still be missed.",
+  "highMeans": "Positive can be linked with ulcers, piles, polyps, harmless growths or bowel cancer. A colonoscopy is often next.",
+  "cannotTellYou": "The test does not say where the blood comes from or why.",
+  "faqAnswers": [
+    "Yes, some foods affect guaiac card tests.",
+    "Yes, some anti-inflammatory painkillers can.",
+    "Yes, menstrual blood or piles can affect the sample.",
+    "Do not assume it. Tell your doctor if bowel habit changes.",
+    "No, many causes are harmless. Further checks tell."
+  ]
+}

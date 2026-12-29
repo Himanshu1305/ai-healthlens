@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level may follow missed doses or interactions. Do not change the amount yourself.",
+  "highMeans": "A high level may need the doctor to review the amount. Unusual sleepiness or confusion needs a doctor at once.",
+  "cannotTellYou": "The range is not a fixed rule for everyone; how you feel also matters.",
+  "faqAnswers": [
+    "Time since the dose changes the level.",
+    "Tell the doctor; it can lower the level.",
+    "Yes. Tell the doctor all you take, including traditional remedies.",
+    "No, each body handles it differently.",
+    "Dose timing and a full list."
+  ]
+}

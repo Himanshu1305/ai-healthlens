@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can be linked with low protein intake or liver problems; read with both source values.",
+  "highMeans": "A high ratio can be linked with lack of water, much protein or bleeding in the gut. It does not give a cause alone.",
+  "cannotTellYou": "The ratio is only as useful as the two numbers. Look at urea and creatinine first.",
+  "faqAnswers": [
+    "No. Do not swap them.",
+    "Yes, lack of water can raise it.",
+    "Yes, muscle changes creatinine and so the ratio.",
+    "Yes, the units your lab uses change the number.",
+    "Some medicines can. Tell your doctor."
+  ]
+}

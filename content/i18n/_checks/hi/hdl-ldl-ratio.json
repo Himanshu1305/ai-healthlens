@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio means LDL is large compared with HDL, or HDL is low. Linked with diet, inactivity, weight, diabetes or thyroid.",
+  "highMeans": "A high ratio means HDL is large compared with LDL; generally friendlier, but very high HDL is not always helpful.",
+  "cannotTellYou": "The ratio alone does not give the full heart picture; the actual values matter more.",
+  "faqAnswers": [
+    "Some labs divide the other way; check which is which.",
+    "Indian adults often have low HDL, which lowers it.",
+    "Yes, both, and weight too.",
+    "Yes, both can change these numbers.",
+    "Usually not; the doctor uses LDL and overall risk."
+  ]
+}

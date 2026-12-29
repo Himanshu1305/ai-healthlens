@@ -1,0 +1,12 @@
+{
+  "lowMeans": "There is no low result. If two reports differ, ask the lab to repeat and confirm.",
+  "highMeans": "A blood group is not high or low. The report just names your group.",
+  "cannotTellYou": "Blood group says nothing about your health or any illness.",
+  "faqAnswers": [
+    "If parent and baby Rh types differ, careful testing and care can prevent anaemia and jaundice in the newborn.",
+    "No group is better than another.",
+    "Hospitals test again before every transfusion. Keep your record handy.",
+    "It comes from genes passed on by parents.",
+    "Plasma has antibodies tied to the group, so matching matters."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio means platelets are mostly small; can be seen when marrow makes fewer new ones.",
+  "highMeans": "A high ratio means more large platelets; seen when the body replaces them quickly, among other reasons.",
+  "cannotTellYou": "This number alone does not give the reason; the full blood count gives it meaning.",
+  "faqAnswers": [
+    "That is common. The doctor looks at the whole count.",
+    "Time between sampling and testing can change it.",
+    "A Haryana donor study had a much wider range than a Brazilian one. Check your lab range.",
+    "Yes, the analyser model can affect it.",
+    "It can affect the number. Tell your doctor."
+  ]
+}

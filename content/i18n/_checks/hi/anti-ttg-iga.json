@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative makes it less likely; it can be falsely negative with low total IgA or a gluten free diet.",
+  "highMeans": "Positive makes coeliac more likely; a specialist usually confirms with a small intestine biopsy.",
+  "cannotTellYou": "The blood test alone does not confirm it.",
+  "faqAnswers": [
+    "No. Keep eating wheat foods like roti until testing is done and your doctor advises.",
+    "Low IgA can give a false negative; total IgA shows if a different test is needed.",
+    "Under 2 years the result can be affected.",
+    "Yes, the kit affects it.",
+    "Tell your doctor; it can change the result."
+  ]
+}

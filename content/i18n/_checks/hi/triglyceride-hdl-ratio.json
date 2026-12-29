@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is generally better; it does not rule out heart or sugar problems.",
+  "highMeans": "In studies a high ratio is linked with weight, sugar and BP problems together. It is not proof of any.",
+  "cannotTellYou": "The ratio alone confirms no illness; doctors rely on individual values.",
+  "faqAnswers": [
+    "Yes, mg/dL and mmol/L give different numbers.",
+    "Whether you ate before the test can matter.",
+    "Yes, sweets and alcohol can change it.",
+    "Many reports here show high triglycerides with low HDL.",
+    "Studies link a high value with how the body handles insulin."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is the expected finding: little protein in that sample.",
+  "highMeans": "A high ratio can be linked with kidney damage from diabetes or high BP, or pregnancy problems. Exercise, lack of water or stress can raise it briefly.",
+  "cannotTellYou": "One raised number does not give the reason. It is often repeated.",
+  "faqAnswers": [
+    "The ratio stands in for a longer timed collection.",
+    "Yes, briefly. Stress too.",
+    "Protein leak is watched along with BP.",
+    "Yes, diet and lack of water can affect it.",
+    "Diabetes and high BP are common in India, so urine protein is often checked in follow-up."
+  ]
+}

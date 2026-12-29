@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative titre does not rule typhoid out, especially early. Blood culture is usually firmer.",
+  "highMeans": "A raised titre can occur with typhoid, but also after past illness, vaccine or other fevers. Confirming tests and the doctor decide.",
+  "cannotTellYou": "One titre alone does not confirm typhoid. Fever history and culture matter more.",
+  "faqAnswers": [
+    "No, its positive result is not very reliable. Confirming tests and the doctor decide.",
+    "Yes, typhoid vaccine can raise the titre.",
+    "Each lab sets its own cut-off.",
+    "It is still widely used and often relied on despite its limits.",
+    "The titre can be low early. Tell your doctor how long you have had fever."
+  ]
+}

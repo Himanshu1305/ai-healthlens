@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low number means red cells are very alike; usually not a worry.",
+  "highMeans": "A high number means more size variety; can be linked with iron or other blood shortage, or liver, kidney or heart problems.",
+  "cannotTellYou": "A lone change is often not important and does not give the reason.",
+  "faqAnswers": [
+    "Both show size variation but are calculated differently; compare each with its own range.",
+    "It can rise. Iron shortage is common in India, so ferritin is often read alongside.",
+    "A transfusion or recent blood loss can change it.",
+    "Yes, age can play a part.",
+    "It makes most sense with haemoglobin and average cell size."
+  ]
+}

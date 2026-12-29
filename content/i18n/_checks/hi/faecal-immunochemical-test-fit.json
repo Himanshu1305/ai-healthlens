@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the cut-off, serious bowel illness is less likely. Ongoing symptoms still need a doctor.",
+  "highMeans": "At or above the cut-off, referral for a bowel exam is advised. Positive does not always mean cancer.",
+  "cannotTellYou": "A single number is not a full answer; it helps decide who needs a closer look.",
+  "faqAnswers": [
+    "No, it is from UK guidance. Ask which cut-off your lab uses.",
+    "Keep seeing your doctor and do not ignore symptoms.",
+    "Yes, piles and other bleeding sources can.",
+    "Yes, follow the kit instructions.",
+    "Yes, bleeding that comes and goes may be missed."
+  ]
+}

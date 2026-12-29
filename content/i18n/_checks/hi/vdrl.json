@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means it is less likely. It can be falsely negative very early or very late.",
+  "highMeans": "Reactive means antibodies were found. Other things cause this too, so confirming tests and the doctor decide.",
+  "cannotTellYou": "VDRL alone does not confirm syphilis. A second, more specific test is needed.",
+  "faqAnswers": [
+    "Yes: malaria, some pneumonias, Lyme, lupus and other autoimmune problems.",
+    "Yes, hepatitis C or HIV can affect it.",
+    "Because it can pass to a baby and early finding helps.",
+    "Yes, results are private and discussed by your doctor.",
+    "Tell your doctor; a very early test can miss it."
+  ]
+}
