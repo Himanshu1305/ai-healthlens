@@ -18,7 +18,6 @@ export interface ShareSummaryLabels {
   download: string;
   previewAlt: string;
   privacyNote: string;
-  linkNote: string;
   message: string;
 }
 
@@ -42,7 +41,6 @@ const BUTTON =
 interface Ready {
   file: File;
   preview: string;
-  url: string | null;
   canShareFile: boolean;
 }
 
@@ -75,12 +73,12 @@ function ShareSummaryButton({ reportId, locale, labels }: GlanceActionsProps["sh
         body: JSON.stringify({ reportId, purpose: "card" }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      const { token, url } = (await res.json()) as { token: string; url?: string };
+      const { token } = (await res.json()) as { token: string };
       const img = await fetch(`/api/share/card/${token}?lang=${encodeURIComponent(locale)}`);
       if (!img.ok) throw new Error(String(img.status));
       const file = new File([await img.blob()], "readmyreport-summary.png", { type: "image/png" });
       const canShareFile = typeof navigator.share === "function" && !!navigator.canShare?.({ files: [file] });
-      setReady({ file, preview: URL.createObjectURL(file), url: url ?? null, canShareFile });
+      setReady({ file, preview: URL.createObjectURL(file), canShareFile });
       setState("idle");
       if (canShareFile) await shareFile(file, labels.message);
     } catch {
@@ -104,7 +102,8 @@ function ShareSummaryButton({ reportId, locale, labels }: GlanceActionsProps["sh
     );
   }
 
-  const message = ready.url ? `${labels.message}\n${ready.url}` : labels.message;
+  // The image alone: never a link to the results (29 Dec review).
+  const message = labels.message;
   return (
     <div data-testid="share-summary-panel" className="flex basis-full flex-col gap-3 sm:flex-row sm:items-start">
       {/* eslint-disable-next-line @next/next/no-img-element -- a local blob: preview */}
@@ -133,7 +132,6 @@ function ShareSummaryButton({ reportId, locale, labels }: GlanceActionsProps["sh
           </a>
         </div>
         <p className="text-sm text-muted">{labels.privacyNote}</p>
-        {ready.url && <p className="text-sm text-muted">{labels.linkNote}</p>}
       </div>
     </div>
   );

@@ -99,7 +99,12 @@ function isComparable(p: GlanceParam): boolean {
   return p.hasRange && !p.isQualitative && (OUT.has(p.flag) || p.flag === "normal");
 }
 
+/** Medicine levels say how much of a drug is in the blood, not how an organ is
+ *  doing, so they never colour a body-system chip (29 Dec review). */
+const MEDICINE_LEVELS = new Set(["Lithium", "Valproic Acid", "lithium", "valproate", "Digoxin", "Phenytoin", "Carbamazepine", "Tacrolimus", "Cyclosporine"]);
+
 export function systemFor(canonical: string, category: string | null | undefined): SystemSlug | "other" {
+  if (MEDICINE_LEVELS.has(canonical) || category === "drug_levels") return "other";
   const page = getParameterPageByCanonical(canonical);
   if (page?.primarySystem) return page.primarySystem as SystemSlug;
   const mapped = category ? CATEGORY_TO_SYSTEM[category] : undefined;

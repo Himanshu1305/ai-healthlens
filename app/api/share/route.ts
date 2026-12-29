@@ -12,9 +12,14 @@ import { shareLinkExpiry, buildShareUrl, whatsappShareMessage } from "@/lib/shar
  *
  * Dec 2026 — `purpose: "card"` issues the token behind the shareable summary image.
  * Owned report: owner only, as above. Unowned (anonymous) report: whoever can view
- * it may make its card, but gets ONLY the token — never a link to the full summary.
- * An unexpired link for the report is reused instead of adding a row per tap.
+ * it may make its card. Either way the caller gets ONLY the token, used to draw the
+ * image — never a link to the full results (29 Dec review: a WhatsApp message must
+ * not carry a link to someone's results). A new card-only token lives 15 minutes;
+ * an unexpired link for the report is reused instead of adding a row per tap.
  */
+/** A card-only token is needed just long enough to draw the image. */
+const CARD_TOKEN_MINUTES = 15;
+
 export async function POST(req: NextRequest) {
   const supabase = await createClient();
   const {
@@ -54,7 +59,9 @@ export async function POST(req: NextRequest) {
   }
 
   const nowISO = new Date().toISOString();
-  let expiresAt = shareLinkExpiry(nowISO);
+  let expiresAt = forCard
+    ? new Date(Date.parse(nowISO) + CARD_TOKEN_MINUTES * 60_000).toISOString()
+    : shareLinkExpiry(nowISO);
   let token: string | undefined;
   try {
     if (forCard) {
@@ -90,7 +97,8 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  if (!isOwner) return NextResponse.json({ token, expiresAt });
+  // The card never comes with a link to the results, for owners too.
+  if (forCard || !isOwner) return NextResponse.json({ token, expiresAt });
 
   const base = process.env.NEXT_PUBLIC_APP_URL ?? brand.deployedUrl;
   const url = buildShareUrl(base, token);

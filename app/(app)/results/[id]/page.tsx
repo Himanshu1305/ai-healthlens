@@ -776,15 +776,16 @@ export default async function ResultsPage({
       {ordered.length > 0 && (
         <div className="mt-4">
           <ReportGlance
-            glance={
-              tr
-                ? {
-                    ...glance,
-                    systems: glance.systems.map((s) => ({ ...s, name: say(s.name) })),
-                    foodTips: glance.foodTips.map((f) => ({ ...f, nutrient: say(f.nutrient) })),
-                  }
-                : glance
-            }
+            glance={{
+              ...glance,
+              // Body-system chips in the reader's language from the fixed system
+              // names (shareCard.system_*), with or without a localized report.
+              systems: glance.systems.map((s) => ({
+                ...s,
+                name: locale === "en" ? s.name : sc(`system_${s.slug}`),
+              })),
+              foodTips: tr ? glance.foodTips.map((f) => ({ ...f, nutrient: say(f.nutrient) })) : glance.foodTips,
+            }}
             actions={{
               listen: {
                 locale,
@@ -813,7 +814,6 @@ export default async function ResultsPage({
                   download: sc("download"),
                   previewAlt: sc("previewAlt"),
                   privacyNote: sc("privacyNote"),
-                  linkNote: sc("linkNote"),
                   message: sc("message"),
                 },
               },

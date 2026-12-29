@@ -3,7 +3,15 @@
 // absent and the DB-dependent describe blocks self-gate via `describe.runIf`.
 import { loadDevVars } from "../scripts/_env";
 
-loadDevVars();
+// 29 Dec 2026 — the only Supabase project IS production, so a plain `npm test`
+// must never reach it: .dev.vars is loaded ONLY when explicitly asked for with
+// RMR_TESTS_LIVE_DB=1. Without it the live-DB describe blocks skip themselves,
+// exactly as in CI.
+if (process.env.RMR_TESTS_LIVE_DB === "1") {
+  loadDevVars();
+} else {
+  delete process.env.SUPABASE_SERVICE_ROLE_KEY;
+}
 
 // Provide test-only dummy secrets so functions that require env vars don't
 // throw or misbehave in environments without a .dev.vars file (CI, cloud).

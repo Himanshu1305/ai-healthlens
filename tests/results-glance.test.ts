@@ -97,3 +97,13 @@ describe("results page wiring", () => {
     }
   });
 });
+
+describe("medicine levels never colour a body-system chip (29 Dec review)", () => {
+  it("Lithium and Valproic Acid sit under other tests, not vitamins or liver", async () => {
+    const { systemFor } = await import("@/lib/results/glance");
+    expect(systemFor("Lithium", "minerals")).toBe("other");
+    expect(systemFor("Valproic Acid", null)).toBe("other");
+    expect(systemFor("Something", "drug_levels")).toBe("other");
+    expect(systemFor("Hemoglobin", "cbc")).toBe("blood-haemoglobin");
+  });
+});

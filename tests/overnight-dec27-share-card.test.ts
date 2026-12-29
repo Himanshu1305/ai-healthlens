@@ -199,7 +199,7 @@ describe("card share token — owner check", () => {
     expect(body.whatsappUrl).toBeUndefined();
   });
 
-  it("an owned report: anonymous and other users are refused; the owner gets the link", async () => {
+  it("an owned report: anonymous and other users are refused; the owner gets a card token but no results link", async () => {
     state.tables.reports = { id: "r1", status: "complete", owner_id: "u1" };
     expect((await post({ reportId: "r1", purpose: "card" })).status).toBe(403);
     state.user = { id: "u2" };
@@ -207,7 +207,19 @@ describe("card share token — owner check", () => {
     expect(state.inserts).toEqual([]);
     state.user = { id: "u1" };
     const res = await post({ reportId: "r1", purpose: "card" });
-    expect((await res.json()).url).toContain(`/share/${TOKEN}`);
+    const body = await res.json();
+    expect(body.token).toBe(TOKEN);
+    expect(body.url).toBeUndefined();
+    expect(body.whatsappUrl).toBeUndefined();
+  });
+
+  it("a new card-only token lives minutes, not 72 hours", async () => {
+    const before = Date.now();
+    await post({ reportId: "r1", purpose: "card" });
+    const row = state.inserts[0] as { expires_at: string };
+    const ms = Date.parse(row.expires_at) - before;
+    expect(ms).toBeGreaterThan(10 * 60_000);
+    expect(ms).toBeLessThanOrEqual(16 * 60_000);
   });
 
   it("reuses an unexpired link instead of adding a row per tap", async () => {

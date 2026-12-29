@@ -311,7 +311,7 @@
     "attestMinor": "This person is under 18 and I am their parent or legal guardian.",
     "attestSignatureLabel": "Type your full name to sign.",
     "attestSignaturePlaceholder": "Your full name",
-    "privacyNote": "For a PDF, your name never reaches the AI. The original is deleted within seconds of being read. For a photo of a printed report, the full image — including any name printed on it — is read by our AI to transcribe the numbers; we do not store the image after it is read.",
+    "privacyNote": "For a PDF, your name never reaches the AI. The original is deleted within seconds of being read. For a photo of a printed report, the full image — including any name printed on it — is read by our AI to copy what is printed on it; we do not store the image after it is read.",
     "privacyLink": "See exactly where your data goes",
     "mechanicsQ": "New to lab reports?",
     "mechanicsLink": "Learn how to read a blood test report"
@@ -1271,7 +1271,6 @@
     "download": "Download image",
     "previewAlt": "Your summary card",
     "privacyNote": "The card shows no name, test values or dates.",
-    "linkNote": "The link in the WhatsApp message opens a read-only page with your results for 72 hours. Send it only to people you trust.",
     "message": "My health report at a glance. Understand your own report free — readmyreport.com",
     "cardTitle": "My report at a glance",
     "more": "+{count} more",

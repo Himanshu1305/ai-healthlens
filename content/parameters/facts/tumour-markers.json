@@ -1080,7 +1080,9 @@
       "Some benign lung conditions"
     ],
     "relatedParameterCanonicals": [
-      "CA-125"
+      "CA-125",
+      "CEA",
+      "AFP"
     ],
     "questionGroups": [
       {
@@ -1452,7 +1454,9 @@
       "The laboratory assay — the same lab is used for monitoring"
     ],
     "relatedParameterCanonicals": [
-      "Calcitonin"
+      "Calcitonin",
+      "TSH",
+      "Anti-Thyroglobulin Antibody"
     ],
     "questionGroups": [
       {
@@ -1565,7 +1569,9 @@
       "The laboratory assay"
     ],
     "relatedParameterCanonicals": [
-      "Thyroglobulin"
+      "Thyroglobulin",
+      "CEA",
+      "Calcium"
     ],
     "questionGroups": [
       {
