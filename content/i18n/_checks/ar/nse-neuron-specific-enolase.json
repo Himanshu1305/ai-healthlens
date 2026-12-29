@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring when following a known condition.",
+  "highMeans": "A raised value most often has a benign cause, above all a haemolysed sample or a recent neurological event.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "Broken red cells release NSE and falsely raise it.",
+    "A clean draw and prompt processing matter.",
+    "Recent brain injury can raise it.",
+    "Recent stroke or seizures can raise it.",
+    "Results vary between labs."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is read with the rest of the blood count. Discuss it.",
+  "highMeans": "A high count can go with recovery or ongoing inflammation. Discuss it.",
+  "cannotTellYou": "Not enough alone; read with symptoms, history and other counts.",
+  "faqAnswers": [
+    "The percentage is a share; this is a real number.",
+    "Recent infection, chronic inflammation, marrow activity and some medicines.",
+    "Neither; it is kept in a narrow band.",
+    "Read it with your doctor within the full count.",
+    "Ask whether to repeat it after recent illness."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel; discuss with a doctor.",
+  "highMeans": "A longer time is read with INR and your medicines; discuss with a doctor.",
+  "cannotTellYou": "The number alone does not show the cause.",
+  "faqAnswers": [
+    "Yes. Tell a doctor what you take; do not stop it yourself.",
+    "Yes. Vitamin K level affects it.",
+    "Yes. Liver function matters.",
+    "The time varies with the lab reagent.",
+    "It is PT standardised so labs can be compared."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Early, often within a few hours.",
+    "It rises fast and clears fast.",
+    "Muscle injury, including hard exercise, is the commonest cause.",
+    "Kidney disease raises the baseline; very high levels can be hard on kidneys.",
+    "Its use has faded with sensitive troponin tests."
+  ],
+  "lowMeans": "A normal result soon after helps rule out major muscle injury but not later markers.",
+  "highMeans": "A higher value can reflect muscle or heart injury; read with more specific markers.",
+  "cannotTellYou": "It cannot tell heart from other muscle."
+}

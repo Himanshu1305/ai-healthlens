@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Low folate, B6 or B12 is the commonest.",
+  "B12 comes mainly from animal foods; vegetarian diets can be low and raise it.",
+  "Reduced kidney clearance lets it build up.",
+  "Some MTHFR gene forms can raise it, and it rises a little with age.",
+  "Smoking and lots of red meat are linked to higher levels."
+ ],
+ "lowMeans": "Usually a good sign, not a concern.",
+ "highMeans": "Linked in studies to stiffer arteries and vessel wall stress. Discuss with a doctor.",
+ "cannotTellYou": "It does not by itself show which vitamin is low or the cause; a doctor looks at other tests."
+}

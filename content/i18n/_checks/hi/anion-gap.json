@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low gap is uncommon; can follow low albumin, some protein conditions or a lab issue.",
+  "highMeans": "A high gap means extra acids. Doctors look at sugar control, long fasting, kidney function or poisonings. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "To sort out why blood has too much acid.",
+    "Yes, an albumin-corrected range is given.",
+    "Albumin, lactate or ketones, kidneys, breathing, medicines and poisons.",
+    "No, it is calculated from panel salts.",
+    "Talk to a doctor soon."
+  ]
+}

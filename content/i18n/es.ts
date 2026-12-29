@@ -2,1039 +2,1745 @@
 import type { LangParameterPage, LangLabels } from "@/content/i18n/types";
 export const ES_LABELS: LangLabels = {
   normalRange: "Rango normal",
-  whatItMeasures: "Qué mide esta prueba",
-  lowMeans: "Qué significa un resultado bajo",
-  highMeans: "Qué significa un resultado alto",
-  foods: "Alimentos relacionados",
+  whatItMeasures: "Qué mide este test",
+  lowMeans: "Qué puede querer decir un valor bajo",
+  highMeans: "Qué puede querer decir un valor alto",
+  cannotTellYou: "Lo que este test solo no puede decirte",
+  foods: "Comidas relacionadas",
   faq: "Preguntas frecuentes",
   source: "Fuente",
-  labsVary: "Los rangos normales pueden variar entre laboratorios — usa siempre el rango indicado en tu informe de laboratorio.",
+  labsVary: "Cada laboratorio puede usar un rango distinto. Mira siempre el rango de tu informe.",
   readInEnglish: "Leer en inglés",
-  fullInfoEnglish: "Información completa en inglés",
+  fullInfoEnglish: "Toda la información en inglés",
+  shareRow: "Comparte esta página",
+  langRow: "Lee en tu idioma",
+  shareWhatsApp: "Compartir por WhatsApp",
 };
 export const ES_PAGES: LangParameterPage[] = [
   {
-    lang: "es",
-    slug: "hemoglobin",
-    enSlug: "hemoglobin",
-    testName: "Haemoglobin",
-    h1: "Haemoglobin valores normales: hombre 13.0–17.0 g/dL, mujer 12.0–15.0 g/dL | interpretar análisis",
-    metaDescription: "Revisa qué evalúa el análisis de Haemoglobin en sangre, sus valores de referencia y cómo interpreta los niveles tu equipo médico.",
-    intro: "El análisis de Haemoglobin mide la proteína presente en los glóbulos rojos responsable del transporte de oxígeno hacia todo el cuerpo. Esta cifra ayuda a comprender la oxigenación celular y el estado general del sistema circulatorio. Un profesional de la salud evalúa este parámetro en conjunto con otros datos clínicos para valorar tu bienestar.",
-    whatItMeasures: "Esta prueba determina la concentración de la proteína que traslada el oxígeno en la sangre. Los intervalos de referencia establecidos son: Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL [ICMR-NIN, 2020]. Estos márgenes sirven como guía de comparación frente a las muestras analizadas en el laboratorio.",
-    rangeFact: "Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un número por debajo del estándar habitual indica que los tejidos podrían estar recibiendo menor aporte de oxígeno. Ante este hallazgo, el médico suele indagar posibles pérdidas de sangre, deficiencias en ciertos nutrientes o desequilibrios en la producción de células sanguíneas antes de determinar una conclusión clínica [ICMR-NIN, 2020].",
-    highMeans: "Un valor elevado refleja una concentración superior a lo esperado en la muestra. El personal médico valorará factores como la deshidratación temporal, el hábito de fumar, la exposición a grandes altitudes o alteraciones en la médula ósea para interpretar este patrón adecuadamente [ICMR-NIN, 2020].",
-    foodsNote: "Desde el punto de vista nutricional, existen alimentos con un aporte destacado de hierro, tales como las lentejas, los vegetales de hoja verde y el jaggery (panela o azúcar no refinada de caña) [ICMR-NIN, 2020]. La literatura científica reconoce estos productos por su contenido mineral en planes de alimentación equilibrados.",
-    foodHubSlug: "iron-rich-foods",
-    faqs: [
-      { q: "¿Qué significa tener la Haemoglobin baja?", a: "Refleja una cantidad menor de glóbulos rojos funcionales para movilizar oxígeno. El médico analizará si se debe a falta de hierro u otros factores fisiológicos [ICMR-NIN, 2020]." },
-      { q: "¿Por qué sube la Haemoglobin en la sangre?", a: "Puede elevarse por condiciones como deshidratación, vivir a gran altura o respuestas pulmonares específicas. El especialista revisa cada caso de forma individual [ICMR-NIN, 2020]." },
-      { q: "¿Cuáles son los valores normales de Haemoglobin?", a: "Según los estándares oficiales, se ubican en Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL [ICMR-NIN, 2020]. Cualquier variación debe ser comentada en consulta médica." },
-      { q: "¿El resultado de Haemoglobin varía entre hombres y mujeres?", a: "Sí, las diferencias fisiológicas y hormonales hacen que los rangos estándar sean distintos según el sexo biológico [ICMR-NIN, 2020]." },
-      { q: "¿Qué alimentos contienen hierro según las guías nutricionales?", a: "Las investigaciones señalan a las lentejas, el jaggery y las verduras de hoja verde como fuentes notables de este mineral [ICMR-NIN, 2020]." },
+    "lang": "es",
+    "slug": "hemoglobin",
+    "enSlug": "hemoglobin",
+    "testName": "Haemoglobin",
+    "h1": "Hemoglobina: qué es y qué muestra tu resultado",
+    "metaDescription": "Qué mide la hemoglobina, qué puede haber detrás de un valor bajo o alto y más.",
+    "intro": "La hemoglobina lleva el oxígeno desde tus pulmones al resto del cuerpo.",
+    "whatItMeasures": "Es una proteína que está dentro de los glóbulos rojos. Este test mide cuánta hay en tu sangre.",
+    "rangeFact": "Men: 13.0–17.0 g/dL; Women: 12.0–15.0 g/dL [ICMR-NIN, 2020]",
+    "citation": "[ICMR-NIN, 2020]",
+    "lowMeans": "Un valor bajo suele querer decir menos glóbulos rojos, o más pequeños. Por eso a veces hay cansancio o falta de aire al subir escaleras. Puede unirse a poco hierro u otros nutrientes.",
+    "highMeans": "Un valor alto puede pasar si te falta agua o vives muy alto en las montañas. A veces la médula del hueso hace glóbulos rojos de más. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Para qué sirve la hemoglobina?",
+        "a": "Para llevar oxígeno a todo el cuerpo."
+      },
+      {
+        "q": "¿Por qué me canso si está baja?",
+        "a": "Llega menos oxígeno, y eso puede dar cansancio."
+      },
+      {
+        "q": "¿Tomar poca agua la cambia?",
+        "a": "Sí. Puede hacer que salga más alta."
+      },
+      {
+        "q": "¿El rango es igual para hombres y mujeres?",
+        "a": "No. Mira el rango de cada uno en tu informe."
+      },
+      {
+        "q": "¿Qué le pregunto a mi doctor?",
+        "a": "Pregunta qué puede haber detrás y si conviene mirar el hierro u otros análisis."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production",
+    "foodsNote": "Si tu doctor ve que te falta hierro, pregúntale qué comidas con hierro te convienen.",
+    "foodHubSlug": "iron-rich-foods"
   },
   {
-    lang: "es",
-    slug: "vitamin-d",
-    enSlug: "vitamin-d-25-oh",
-    testName: "Vitamin D (25-OH)",
-    h1: "Vitamin D valores normales: deficiencia <12 ng/mL, insuficiencia 12–20, normal >20 ng/mL | análisis",
-    metaDescription: "Explicación clara sobre los valores de Vitamin D (25-OH) en tu análisis de sangre, rangos de referencia y qué evalúa el profesional de salud.",
-    intro: "El análisis de Vitamin D (25-OH) refleja la cantidad total de esta vitamina presente en el organismo. Este nutriente cumple un rol fundamental en el bienestar óseo y en el funcionamiento del sistema inmune. Contar con este dato permite conocer si los niveles corporales se encuentran en equilibrio.",
-    whatItMeasures: "Esta prueba mide la concentración sérica de 25-hidroxivitamina D, la forma principal de almacenamiento circulante. Los rangos de referencia oficiales establecen lo siguiente: Deficiency <12 ng/mL, Insufficiency 12–20 ng/mL, Sufficiency >20 ng/mL [ICMR, 2020]. El médico utiliza estos valores para comparar tu resultado con los parámetros poblacionales esperados.",
-    rangeFact: "Deficiency <12 ng/mL, Insufficiency 12–20 ng/mL, Sufficiency >20 ng/mL [ICMR, 2020]",
-    citation: "[ICMR, 2020]",
-    lowMeans: "Un valor por debajo de lo esperado sugiere reservas insuficientes en el cuerpo. Ante un hallazgo así, el profesional médico suele investigar factores como escasa exposición solar, absorción digestiva limitada o una ingesta reducida en la dieta, evaluando el cuadro general de salud.",
-    highMeans: "Una cifra elevada se sitúa por encima de los límites de suficiencia habituales y puede asociarse a una suplementación excesiva en el tiempo. Frente a este escenario, el equipo médico revisará el uso de complementos nutricionales y solicitará pruebas adicionales de calcio o función renal para vigilar tu organismo.",
-    foodsNote: "La síntesis cutánea generada por la luz solar directa aporta gran parte de este nutriente, mientras que fuentes dietéticas clave abarcan pescados grasos, yema de huevo y alimentos fortificados [ICMR, 2020].",
-    foodHubSlug: "vitamin-d-rich-foods",
-    faqs: [
-      { q: "¿por que piden el estudio de Vitamin D (25-OH)?", a: "Los médicos solicitan esta prueba para revisar la salud de los huesos, examinar molestias musculares o vigilar la asimilación de nutrientes en personas con poca exposición al sol." },
-      { q: "¿cuales son los valores normales de Vitamin D (25-OH)?", a: "Según los lineamientos internacionales, un nivel superior a 20 ng/mL se considera suficiente en adultos [ICMR, 2020]. Su médico interpretará su cifra personal según su situación individual." },
-      { q: "¿como prepararse para el analisis de Vitamin D (25-OH)?", a: "Generalmente se realiza mediante una extracción de sangre venosa de rutina. Algunos laboratorios solicitan unas horas de ayuno previo, por lo que conviene confirmar las indicaciones del centro clínico." },
-      { q: "¿que factores bajan la Vitamin D (25-OH) en sangre?", a: "Una baja exposición a los rayos solares, piel con alta pigmentación, problemas de absorción intestinal o ingesta dietética escasa pueden reducir sus concentraciones corporales [ICMR, 2020]." },
-      { q: "¿el sol es suficiente para mantener la Vitamin D (25-OH)?", a: "La exposición al sol estimula la producción natural de esta vitamina en la piel, aunque factores como la estación del año, el uso de protectores y la dieta también influyen en los niveles finales [ICMR, 2020]." },
+    "lang": "es",
+    "slug": "vitamin-d",
+    "enSlug": "vitamin-d-25-oh",
+    "testName": "Vitamin D (25-OH)",
+    "h1": "Vitamina D: huesos, músculos y tu resultado",
+    "metaDescription": "La vitamina D ayuda a tus huesos. Aprende qué muestra un valor bajo o alto.",
+    "intro": "La vitamina D ayuda a tu cuerpo a aprovechar el calcio y a tener huesos y músculos fuertes.",
+    "whatItMeasures": "Este test mide cuánta vitamina D hay en tu sangre ahora. En tu informe puede salir como 25-OH.",
+    "rangeFact": "Deficiency <12 ng/mL, Insufficiency 12–20 ng/mL, Sufficiency >20 ng/mL [ICMR, 2020]",
+    "citation": "[ICMR, 2020]",
+    "lowMeans": "Con poca vitamina D absorbes menos calcio. Suele unirse a poco sol, poco en la comida o algunos problemas de salud. Son comunes el cansancio y el dolor de huesos o músculos.",
+    "highMeans": "Un valor muy alto suele venir de tomar demasiado en suplementos. Puede subir el calcio de la sangre. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no dice la causa de un valor bajo ni cuánto afecta a tus huesos.",
+    "faqs": [
+      {
+        "q": "¿Para qué sirve la vitamina D?",
+        "a": "Ayuda a usar el calcio y cuida huesos y músculos."
+      },
+      {
+        "q": "¿El sol influye?",
+        "a": "Sí. Tomar poco sol se asocia a valores bajos."
+      },
+      {
+        "q": "¿Se puede tener demasiada?",
+        "a": "Sí, sobre todo por tomar muchos suplementos."
+      },
+      {
+        "q": "¿Qué comidas la tienen?",
+        "a": "Pescados grasos, yema de huevo y leche o cereales con vitamina D añadida."
+      },
+      {
+        "q": "¿Tengo que comentar mis suplementos?",
+        "a": "Sí. Dile a tu doctor todo lo que tomas."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production",
+    "foodsNote": "Comidas con vitamina D: caballa, rohu, salmón, sardinas, yema de huevo y leche o cereales con vitamina D añadida.",
+    "foodHubSlug": "vitamin-d-rich-foods"
   },
   {
-    lang: "es",
-    slug: "hba1c",
-    enSlug: "hba1c",
-    testName: "HbA1c",
-    h1: "HbA1c valores normales: <5.7% normal, 5.7–6.4% prediabetes, ≥6.5% diabetes | interpretar resultado",
-    metaDescription: "Entiende qué indica tu prueba de HbA1c, cuáles son los valores de referencia según [ADA, 2024] y qué aspectos evaluará tu médico.",
-    intro: "El examen de HbA1c refleja el nivel promedio de glucosa en sangre durante los últimos dos o tres meses. Este análisis es fundamental porque muestra una visión continua del control glucémico en lugar de una foto fija del día. Con este dato en mano, los profesionales de salud pueden comprender mejor tu metabolismo a lo largo del tiempo [ADA, 2024].",
-    whatItMeasures: "Esta prueba calcula el porcentaje de hemoglobina unida al azúcar en los glóbulos rojos. Para interpretar los resultados, las guías clínicas señalan estos parámetros: <5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with a diabetes diagnosis) [ADA, 2024].",
-    rangeFact: "<5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with a diabetes diagnosis) [ADA, 2024]",
-    citation: "[ADA, 2024]",
-    lowMeans: "Una cifra por debajo de los rangos habituales no siempre indica un problema, pero requiere revisión clínica. Tu médico examinará factores como anemias particulares, alteraciones en los glóbulos rojos o episodios recientes de bajas de azúcar para comprender el origen de este número [ADA, 2024].",
-    highMeans: "Un valor elevado sugiere una acumulación mayor de glucosa en el torrente sanguíneo durante las semanas previas. Frente a este hallazgo, el equipo médico analizará tu historial, solicitará pruebas complementarias y evaluará tus hábitos cotidianos para definir los pasos a seguir [ADA, 2024].",
-    faqs: [
-      { q: "¿Es necesario ir en ayunas para la prueba HbA1c?", a: "No, por lo general no se requiere ayuno porque el resultado mide el promedio de varios meses y una comida reciente no altera la cifra [ADA, 2024]. Aun así, confirma con tu laboratorio si te realizarán otras pruebas conjuntas." },
-      { q: "¿Cada cuánto tiempo se debe repetir el examen HbA1c?", a: "La frecuencia depende de tu estado de salud y los objetivos fijados por el personal médico, variando habitualmente entre dos y cuatro veces al año [ADA, 2024]." },
-      { q: "¿Puede salir alterada la HbA1c por el estrés o un resfriado?", a: "El estrés temporal o una infección breve tienen un impacto mínimo en este valor, ya que refleja un periodo extenso de unos tres meses [ADA, 2024]." },
-      { q: "¿Por qué mi glucosa diaria es distinta a mi HbA1c?", a: "La punción capilar diaria muestra la glucosa exacta de ese instante, mientras que la HbA1c ofrece un promedio acumulado a largo plazo [ADA, 2024]." },
-      { q: "¿Qué situaciones pueden falsear el resultado de HbA1c?", a: "Condiciones que afectan la vida útil de los glóbulos rojos, como ciertas variantes de hemoglobina o pérdidas de sangre recientes, pueden modificar el valor final sin reflejar la glucosa real [ADA, 2024]." },
+    "lang": "es",
+    "slug": "hba1c",
+    "enSlug": "hba1c",
+    "testName": "HbA1c",
+    "h1": "HbA1c: tu promedio de azúcar de los últimos meses",
+    "metaDescription": "La HbA1c muestra el azúcar de varios meses, no de un día. Aprende a leerla.",
+    "intro": "La HbA1c te da una idea de tu azúcar en la sangre durante los últimos meses, no solo hoy.",
+    "whatItMeasures": "El azúcar se pega a la hemoglobina de los glóbulos rojos. Este test mide cuánto se ha pegado.",
+    "rangeFact": "<5.7% (normal); 5.7–6.4% (prediabetes); ≥6.5% (consistent with diabetes diagnosis, ADA) [ADA, 2024]",
+    "citation": "[ADA, 2024]",
+    "lowMeans": "Una HbA1c baja suele reflejar un azúcar promedio más bajo. Si es muy baja, puede haber algo que acorta la vida de los glóbulos rojos. Tu doctor te lo explica.",
+    "highMeans": "Una HbA1c alta puede querer decir que tu azúcar ha estado elevada estos meses. Por lo general se busca que sea más baja. Coméntalo con tu doctor.",
+    "cannotTellYou": "Una sola HbA1c no puede confirmar ni descartar diabetes. Hace falta repetir y que tu doctor lo revise.",
+    "faqs": [
+      {
+        "q": "¿Qué muestra la HbA1c?",
+        "a": "El promedio de azúcar de los últimos meses."
+      },
+      {
+        "q": "¿En qué se diferencia del azúcar en ayunas?",
+        "a": "El de ayunas mira un momento. La HbA1c mira varios meses."
+      },
+      {
+        "q": "¿Los glóbulos rojos influyen?",
+        "a": "Sí. Si viven menos, el resultado puede salir más bajo."
+      },
+      {
+        "q": "¿Basta un solo test?",
+        "a": "No. Hace falta repetir y la opinión de tu doctor."
+      },
+      {
+        "q": "¿Qué pregunto en la consulta?",
+        "a": "Pregunta qué meta es buena para ti y cuándo repetirlo."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "tsh",
-    enSlug: "tsh",
-    testName: "TSH",
-    h1: "TSH valores normales: 0.4–4.0 mIU/L | cómo interpretar el análisis de tiroides",
-    metaDescription: "Revisa qué mide la prueba de TSH, sus valores de referencia normales y qué evalúa el personal médico ante cifras altas o bajas.",
-    intro: "La hormona estimulante de la tiroides, conocida como TSH, ayuda a regular el funcionamiento del tiroides en el organismo. Este análisis permite conocer si la glándula tiroidea está trabajando a un ritmo adecuado, acelerado o lento. Su lectura brinda información valiosa para que tu médico analice tu salud metabólica general.",
-    whatItMeasures: "Esta prueba cuantifica los niveles de la tirotropina en el torrente sanguíneo, una señal enviada por la hipófisis para activar la producción hormonal en el tiroides. El rango de referencia comúnmente aceptado es 0.4–4.0 mIU/L (adults) [ATA, 2014]. Los límites específicos pueden variar levemente según la edad, el embarazo o el laboratorio que procesa la muestra.",
-    rangeFact: "0.4–4.0 mIU/L (adults) [ATA, 2014]",
-    citation: "[ATA, 2014]",
-    lowMeans: "Una cifra por debajo del intervalo establecido sugiere que el tiroides podría hallarse hiperactivo, produciendo un exceso de hormonas que inhibe la liberación de TSH. Frente a este hallazgo, un profesional de la salud evaluará signos clínicos como pérdida de peso involuntaria, palpitaciones o intolerancia al calor, y podrá solicitar estudios complementarios de T3 y T4 libre [ATA, 2014].",
-    highMeans: "Un nivel superior al rango normal suele indicar que la hipófisis envía más estímulo porque la glándula tiroidea trabaja con lentitud. En estos casos, el equipo médico considerará posibles factores como fatiga persistente, aumento de peso, piel seca o sensibilidad al frío, además de revisar si existen antecedentes familiares o variaciones temporales [ATA, 2014].",
-    faqs: [
-      { q: "¿Tengo que ir en ayunas a hacerme el análisis de TSH?", a: "Muchos laboratorios sugieren un ayuno de 8 horas, preferiblemente a primera hora de la mañana, ya que las concentraciones hormonales fluctúan a lo largo del día [ATA, 2014]. Sigue siempre las indicaciones previas de tu centro médico." },
-      { q: "¿El estrés puede alterar los valores de TSH?", a: "El estrés agudo o prolongado puede provocar oscilaciones temporales en las hormonas del cuerpo, influyendo en los resultados de sangre [ATA, 2014]. Es conveniente comentar cualquier situación de tensión física o emocional con tu médico." },
-      { q: "¿Qué diferencia hay entre TSH y T4 libre?", a: "La TSH es la hormona hipofisaria que da la orden al tiroides, mientras que la T4 libre es la hormona que el propio tiroides produce y vierte a la sangre [ATA, 2014]. Ambas se analizan en conjunto para una visión global del metabolismo." },
-      { q: "¿Cambian los valores normales de TSH durante el embarazo?", a: "Sí, durante la gestación la demanda metabólica cambia y los niveles de referencia suelen ser distintos a los de la población general adulta [ATA, 2014]. Tu especialista revisará las tablas adecuadas para cada trimestre de gestación." },
-      { q: "¿Con qué frecuencia se debe repetir el estudio de TSH?", a: "El intervalo depende del criterio clínico de tu médico y de si estás bajo observación por variaciones previas [ATA, 2014]. En revisiones generales, suele solicitarse de manera periódica según la edad y los síntomas." },
+    "lang": "es",
+    "slug": "tsh",
+    "enSlug": "tsh",
+    "testName": "TSH",
+    "h1": "TSH: la señal que le habla a tu tiroides",
+    "metaDescription": "Qué es la TSH, qué muestra un valor bajo o alto y qué puede cambiarla.",
+    "intro": "La TSH es una señal del cerebro. Le dice a tu tiroides cuánta hormona fabricar.",
+    "whatItMeasures": "La tiroides es una glándula del cuello que ayuda a manejar tu energía. Este test mide la TSH en tu sangre.",
+    "rangeFact": "0.4–4.0 mIU/L (adults) [ATA, 2014]",
+    "citation": "[ATA, 2014]",
+    "lowMeans": "Una TSH baja suele querer decir que la tiroides trabaja más de lo normal. Puede haber latido rápido, calor o pérdida de peso.",
+    "highMeans": "Una TSH alta suele querer decir que la tiroides trabaja más lento. Algunas personas notan cansancio, frío o subida de peso poco a poco.",
+    "cannotTellYou": "La TSH sola no dice la causa ni si hace falta hacer algo. Se lee con las hormonas tiroideas y tus síntomas.",
+    "faqs": [
+      {
+        "q": "¿Qué es un valor normal?",
+        "a": "Para la mayoría de adultos sin embarazo es el rango de arriba. Cambia con el laboratorio, la edad y el embarazo."
+      },
+      {
+        "q": "¿Qué puede querer decir una TSH alta?",
+        "a": "Que la tiroides va más lenta. Tu doctor mira otros análisis y tus síntomas."
+      },
+      {
+        "q": "¿Y una TSH baja?",
+        "a": "Que la tiroides puede estar haciendo más hormona. Quizá pidan más análisis."
+      },
+      {
+        "q": "¿Puede cambiar sin problema de tiroides?",
+        "a": "Sí. Cambia con la hora, el embarazo, una enfermedad reciente y algunas pastillas."
+      },
+      {
+        "q": "¿Se repite a veces?",
+        "a": "Sí. Un resultado se lee con síntomas y a veces con otra prueba."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "lipid-profile",
-    enSlug: "total-cholesterol",
-    testName: "Total Cholesterol",
-    h1: "Total Cholesterol valores normales: <200 mg/dL normal, 200–239 límite, ≥240 alto | análisis sangre",
-    metaDescription: "Explicación clara sobre el examen de Total Cholesterol, sus valores de referencia y qué revisa el médico tras recibir tu análisis.",
-    intro: "El análisis de Total Cholesterol evalúa la cantidad global de sustancias lipídicas presentes en el torrente sanguíneo. Esta cifra refleja tanto las partículas de baja densidad como las de alta densidad que circulan por el organismo. Su monitoreo permite a los profesionales de la salud valorar el estado metabólico general de cada individuo [NCEP ATP III, 2002].",
-    whatItMeasures: "Este examen cuantifica la suma de las distintas fracciones lipídicas circulantes en sangre, incluyendo las formas asociadas a lipoproteínas diversas. Para interpretar los hallazgos de laboratorio se emplean los siguientes intervalos estandarizados: Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL [NCEP ATP III, 2002].",
-    rangeFact: "Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL [NCEP ATP III, 2002]",
-    citation: "[NCEP ATP III, 2002]",
-    lowMeans: "Una cifra inferior al rango esperado no constituye una conclusión definitiva por sí sola. Frente a este hallazgo, el médico suele analizar posibles deficiencias nutricionales, alteraciones en la absorción intestinal, hiperactividad tiroidea o variaciones genéticas particulares. El profesional siempre evalúa este dato en conjunto con el historial clínico completo y otros exámenes complementarios [NCEP ATP III, 2002].",
-    highMeans: "Un valor por encima de los límites recomendados sugiere una mayor concentración de lípidos en el organismo. Ante este reporte, el personal médico indagará sobre hábitos alimentarios, antecedentes familiares, función hepática y estilo de vida para comprender el origen del incremento, determinando si amerita seguimiento periódico o revisiones adicionales [NCEP ATP III, 2002].",
-    foodsNote: "Desde el punto de vista nutricional, la fibra soluble se encuentra en alimentos como cereales integrales y frutas, mientras que las grasas saturadas y trans están presentes en productos procesados, frituras o cortes grasos [NCEP ATP III, 2002]. Estas distinciones forman parte del conocimiento biológico sobre cómo interactúan los nutrientes con el metabolismo lipídico [NCEP ATP III, 2002].",
-    foodHubSlug: "fibre-rich-foods",
-    faqs: [
-      { q: "total cholesterol alto que significa", a: "Indica que la concentración total de lípidos en sangre sobrepasa los niveles deseables según las tablas de referencia. El médico examinará el perfil lipídico detallado para orientar los siguientes pasos de control [NCEP ATP III, 2002]." },
-      { q: "cuanto es lo normal de total cholesterol en adultos", a: "De acuerdo con las guías estándar, una concentración menor a 200 mg/dL se considera deseable para la población adulta [NCEP ATP III, 2002]. Su profesional de salud interpretará este número según su condición individual." },
-      { q: "tengo que ir en ayunas para la prueba de total cholesterol", a: "Generalmente se solicita un ayuno de 9 a 12 horas previo a la extracción sanguínea, especialmente si el laboratorio incluye triglicéridos en la misma orden [NCEP ATP III, 2002]. Consulte siempre las instrucciones específicas de su centro médico." },
-      { q: "que diferencia hay entre total cholesterol y ldl", a: "Total Cholesterol abarca todas las fracciones de lípidos en sangre, mientras que LDL corresponde exclusivamente a las lipoproteínas de baja densidad [NCEP ATP III, 2002]. El médico revisa ambos datos para obtener una visión completa." },
-      { q: "por que sale bajo el total cholesterol en el examen", a: "Valores inusualmente bajos pueden vincularse a factores genéticos, desnutrición o problemas en el funcionamiento del tiroides o del hígado [NCEP ATP III, 2002]. Su equipo de salud revisará su historial para valorar si requiere estudios adicionales." },
+    "lang": "es",
+    "slug": "lipid-profile",
+    "enSlug": "total-cholesterol",
+    "testName": "Total Cholesterol",
+    "h1": "Colesterol total: toda la grasa que viaja en tu sangre",
+    "metaDescription": "El colesterol total suma el colesterol de tu sangre. Aprende a leerlo.",
+    "intro": "El colesterol total suma todo el colesterol que lleva tu sangre en un momento.",
+    "whatItMeasures": "El colesterol es una grasa que tu cuerpo usa. Viaja en varios tipos de partículas. Este número las junta todas.",
+    "rangeFact": "Desirable: <200 mg/dL; Borderline High: 200–239 mg/dL; High: ≥240 mg/dL [NCEP ATP III, 2002]",
+    "citation": "[NCEP ATP III, 2002]",
+    "lowMeans": "Un valor bajo suele reflejar un buen equilibrio de grasas. Si es muy bajo, a veces conviene revisar otras cosas de salud.",
+    "highMeans": "Un valor alto quiere decir que circula más colesterol. Puede apuntar a más riesgo para el corazón. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿El total junta todo?",
+        "a": "Sí. Suma el colesterol bueno, el malo y otros."
+      },
+      {
+        "q": "¿Basta con este número?",
+        "a": "No. Se mira junto con LDL, HDL y triglicéridos."
+      },
+      {
+        "q": "¿Por qué importa el corazón?",
+        "a": "Un valor alto puede apuntar a más riesgo para el corazón."
+      },
+      {
+        "q": "¿Un valor muy bajo es siempre bueno?",
+        "a": "No siempre. A veces conviene revisar otras cosas."
+      },
+      {
+        "q": "¿Qué pregunto a mi doctor?",
+        "a": "Pregunta qué números importan más en tu caso."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "uric-acid",
-    enSlug: "uric-acid",
-    testName: "Uric Acid",
-    h1: "Uric Acid valores normales: hombre 3.5–7.2 mg/dL, mujer 2.6–6.0 mg/dL | interpretar resultado",
-    metaDescription: "Aprende qué indica el nivel de Uric Acid en tu análisis de sangre, sus rangos de referencia y qué aspectos evalúa el profesional de la salud.",
-    intro: "El análisis de Uric Acid mide la cantidad de este compuesto químico en el torrente sanguíneo, el cual se genera cuando el cuerpo descompone unas sustancias llamadas purinas. La mayor parte se disuelve en la sangre, viaja a los riñones y sale del organismo a través de la orina. Conocer sus cifras ayuda a los profesionales de la salud a vigilar el metabolismo y el bienestar de los riñones.",
-    whatItMeasures: "Esta prueba evalúa la concentración del producto final de la degradación de las purinas en el plasma sanguíneo. Los rangos de referencia comúnmente aceptados son: Men: 3.5–7.2 mg/dL; Women: 2.6–6.0 mg/dL [American College of Rheumatology, 2020]. Mantenerse en estos parámetros refleja un balance adecuado entre la producción de este residuo orgánico y su eliminación renal.",
-    rangeFact: "Men: 3.5–7.2 mg/dL; Women: 2.6–6.0 mg/dL [American College of Rheumatology, 2020]",
-    citation: "[American College of Rheumatology, 2020]",
-    lowMeans: "Un valor por debajo de lo habitual es poco común, pero un médico puede revisar posibles motivos vinculados. El personal clínico suele considerar factores como un bajo consumo de proteínas en la dieta, alteraciones hepáticas específicas o particularidades en la reabsorción renal. Este resultado se analiza en conjunto con otros parámetros clínicos para comprender el estado general.",
-    highMeans: "Cuando las cifras sobrepasan el límite superior, una condición conocida como hiperuricemia, el médico evalúa diferentes posibilidades. El profesional observará si existe una mayor producción corporal o una menor capacidad renal para expulsarlo. También considerará la presencia de molestias articulares o la formación de piedras renales [American College of Rheumatology, 2020].",
-    faqs: [
-      { q: "¿Por qué sube el Uric Acid en la sangre?", a: "Puede elevarse por consumir carnes rojas, mariscos o bebidas alcohólicas, así como por una eliminación renal disminuida. Un médico analizará tus hábitos y tu función renal para comprender el origen [American College of Rheumatology, 2020]." },
-      { q: "¿Tener el Uric Acid alto siempre produce molestias en las articulaciones?", a: "No necesariamente, ya que bastantes personas con cifras elevadas no refieren molestias corporales. El equipo de salud valorará si existen depósitos de cristales antes de indicar los pasos convenientes." },
-      { q: "¿Se necesita ayuno para la prueba de Uric Acid?", a: "Por lo general se aconseja un ayuno de 8 a 12 horas previo a la extracción sanguínea. Conviene seguir de forma estricta las indicaciones que brinde el laboratorio clínico." },
-      { q: "¿Qué alimentos influyen en los niveles de Uric Acid?", a: "Los productos con jarabe de maíz rico en fructosa, las bebidas con alcohol y ciertos mariscos elevan sus cifras. Beber agua en cantidad suficiente facilita que los riñones procesen esta sustancia." },
-      { q: "¿Cómo evalúa el médico un resultado alterado de Uric Acid?", a: "El profesional revisará tu historial clínico, tus hábitos diarios y puede solicitar estudios complementarios de orina o sangre si lo considera oportuno." },
+    "lang": "es",
+    "slug": "uric-acid",
+    "enSlug": "uric-acid",
+    "testName": "Uric Acid",
+    "h1": "Ácido úrico: el desecho que puede juntarse",
+    "metaDescription": "Qué es el ácido úrico y qué puede haber detrás de un valor alto o bajo.",
+    "intro": "El ácido úrico es un desecho que tus riñones limpian. A veces se acumula y afecta las articulaciones o los riñones.",
+    "whatItMeasures": "Este test mide cuánto ácido úrico hay en tu sangre.",
+    "rangeFact": "3.5–7.2 mg/dL (males); 2.6–6.0 mg/dL (females) [American College of Rheumatology (ACR), 2020]",
+    "citation": "[American College of Rheumatology (ACR), 2020]",
+    "lowMeans": "Un valor muy bajo es raro. Puede unirse a diferencias en algunas enzimas.",
+    "highMeans": "Un valor alto puede querer decir que los riñones sacan menos, que entran más purinas o que se rompen más células. Coméntalo con tu doctor.",
+    "cannotTellYou": "El número solo no dice la causa ni qué significa para ti.",
+    "faqs": [
+      {
+        "q": "¿Qué son las purinas?",
+        "a": "Son sustancias de la comida y las células. Al romperse dan ácido úrico."
+      },
+      {
+        "q": "¿Quién limpia el ácido úrico?",
+        "a": "Sobre todo tus riñones."
+      },
+      {
+        "q": "¿Puede afectar las articulaciones?",
+        "a": "Sí, si se acumula."
+      },
+      {
+        "q": "¿Cambia el rango entre hombres y mujeres?",
+        "a": "Sí. Mira el que corresponde en tu informe."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta qué puede estar detrás y si hay que repetirlo."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "creatinine",
-    enSlug: "creatinine",
-    testName: "Creatinine",
-    h1: "Creatinine valores normales: hombre 0.7–1.3 mg/dL, mujer 0.6–1.1 mg/dL | análisis de sangre",
-    metaDescription: "Comprende tus resultados de Creatinine en sangre, los valores de referencia según KDIGO y qué aspectos evalúa tu médico especialista.",
-    intro: "El examen de Creatinine evalúa la cantidad de este desecho químico en el torrente sanguíneo, originado por el desgaste normal de los músculos. Unos riñones saludables filtran esta sustancia y la expulsan del cuerpo mediante la orina. Por ello, observar sus cifras permite a los profesionales de la salud revisar cómo están desempeñando su labor los filtros renales.",
-    whatItMeasures: "Esta prueba cuantifica la tasa de un subproducto generado por el metabolismo energético muscular continuo. Los rangos estándar de referencia son: Men: 0.7–1.3 mg/dL; Women: 0.6–1.1 mg/dL [KDIGO, 2024]. Es habitual que los hombres presenten cifras ligeramente más elevadas debido a que poseen una mayor proporción de masa muscular en comparación con las mujeres.",
-    rangeFact: "Men: 0.7–1.3 mg/dL; Women: 0.6–1.1 mg/dL [KDIGO, 2024]",
-    citation: "[KDIGO, 2024]",
-    lowMeans: "Si el reporte muestra un número inferior al rango regular, un médico suele valorar factores como una baja masa muscular, cambios en la nutrición con escaso aporte proteico o variaciones durante el embarazo. El profesional de la salud indagará sobre la contextura física, hábitos diarios o pérdida de peso involuntaria antes de determinar si se requiere alguna exploración complementaria.",
-    highMeans: "Un hallazgo por encima de lo esperado motiva a que el médico analice diversas posibilidades, tales como deshidratación temporal, consumo elevado de carnes rojas, uso de suplementos con creatina o sobreesfuerzo en el gimnasio. Asimismo, evaluará si existe alguna disminución en la capacidad de filtración renal para guiar los pasos de seguimiento pertinentes.",
-    faqs: [
-      { q: "¿por qué sube la Creatinine en un análisis?", a: "Puede elevarse por deshidratación, ejercicio físico muy intenso, ingesta abundante de proteínas o menor eficacia en los filtros de los riñones [KDIGO, 2024]. El personal médico revisará tus antecedentes para comprender el motivo específico." },
-      { q: "¿debo estar en ayunas para el examen de Creatinine?", a: "Generalmente se aconseja un ayuno de varias horas y evitar consumir carne roja la noche anterior, ya que esto puede alterar la cifra temporalmente. Sigue siempre las indicaciones dadas por el laboratorio donde te realizarás la toma." },
-      { q: "¿tener la Creatinine baja es peligroso?", a: "Rara vez representa un problema grave por sí solo; con frecuencia refleja poca masa muscular, dietas estrictas vegetarianas o pérdida de peso [KDIGO, 2024]. Tu doctor revisará el panorama clínico general para contextualizar el valor." },
-      { q: "¿el ejercicio pesado altera los niveles de Creatinine?", a: "Sí, el esfuerzo físico intenso y los entrenamientos de fuerza generan mayor descomposición de tejido muscular, liberando más de esta sustancia al torrente sanguíneo [KDIGO, 2024]. Es prudente mencionar estas actividades a tu médico al revisar el reporte." },
-      { q: "¿cómo saber si mis riñones están funcionando bien con la Creatinine?", a: "Los médicos no usan este número de manera aislada, sino que calculan la tasa de filtrado glomerular combinándolo con tu edad, sexo y peso [KDIGO, 2024]. Esa estimación ofrece una perspectiva mucho más precisa de la salud renal." },
+    "lang": "es",
+    "slug": "creatinine",
+    "enSlug": "creatinine",
+    "testName": "Creatinine",
+    "h1": "Creatinina: cómo trabajan tus riñones",
+    "metaDescription": "La creatinina ayuda a ver cómo filtran tus riñones. Aprende a leerla.",
+    "intro": "La creatinina es un desecho que tus riñones sacan de la sangre. Por eso muestra cómo trabajan.",
+    "whatItMeasures": "Este test mide cuánta creatinina queda en tu sangre.",
+    "rangeFact": "0.7–1.3 mg/dL (males); 0.6–1.1 mg/dL (females) [KDIGO, 2024]",
+    "citation": "[KDIGO, 2024]",
+    "lowMeans": "Un valor bajo suele reflejar menos músculo, más que un problema de riñón.",
+    "highMeans": "Un valor alto puede querer decir que los riñones filtran menos, o que se rompe más músculo. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo valor no separa una bajada corta de un problema de largo tiempo. Hace falta repetir.",
+    "faqs": [
+      {
+        "q": "¿De dónde sale la creatinina?",
+        "a": "Del trabajo normal de los músculos."
+      },
+      {
+        "q": "¿El músculo influye?",
+        "a": "Sí. Con poco músculo suele salir más baja."
+      },
+      {
+        "q": "¿Un valor alto es siempre algo serio?",
+        "a": "No siempre. Por eso se repite y se mira con otros datos."
+      },
+      {
+        "q": "¿Qué otro número acompaña?",
+        "a": "A menudo el eGFR, que estima cómo filtran los riñones."
+      },
+      {
+        "q": "¿Debo comentar mis suplementos?",
+        "a": "Sí. Cuenta a tu doctor todo lo que tomas."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "vitamin-b12",
-    enSlug: "vitamin-b12",
-    testName: "Vitamin B12",
-    h1: "Vitamin B12 valores normales: 200–900 pg/mL, deficiencia <200 pg/mL | interpretar análisis",
-    metaDescription: "Aprende a interpretar tus valores de Vitamin B12 en sangre según pautas internacionales y conoce qué aspectos revisa el personal médico.",
-    intro: "El análisis de Vitamin B12 evalúa la cantidad circulante de este nutriente vital en el torrente sanguíneo. Esta vitamina hidrosoluble participa activamente en la formación de glóbulos rojos y en el funcionamiento adecuado del sistema nervioso. Conocer este valor ayuda a su equipo de salud a entender el estado nutricional general de su organismo.",
-    whatItMeasures: "Este análisis de laboratorio cuantifica la concentración sérica del nutriente en la sangre. Los rangos de referencia oficiales establecen: Normal: 200–900 pg/mL; Deficiency: <200 pg/mL [WHO, 2015].",
-    rangeFact: "Normal: 200–900 pg/mL; Deficiency: <200 pg/mL [WHO, 2015]",
-    citation: "[WHO, 2015]",
-    lowMeans: "Cuando el nivel se ubica por debajo del rango habitual, el profesional de salud suele investigar posibles causas de absorción deficiente, cambios en la alimentación o problemas gástricos. Asimismo, el médico observará si existen manifestaciones asociadas a la fatiga o alteraciones neurológicas leves para determinar el origen de la carencia observada [WHO, 2015].",
-    highMeans: "Un valor por encima del límite superior no siempre indica un problema grave. En muchas ocasiones se asocia al consumo reciente de suplementos vitamínicos, aunque el médico también puede revisar la función del hígado o los riñones para descartar cualquier alteración metabólica subyacente [WHO, 2015].",
-    foodsNote: "En la nutrición humana, las fuentes naturales de este componente incluyen lácteos, huevos, pescado y carne, además de ciertos cereales enriquecidos disponibles en el mercado [WHO, 2015].",
-    foodHubSlug: "vitamin-b12-rich-foods",
-    faqs: [
-      { q: "¿Por qué me piden un examen de Vitamin B12?", a: "El médico suele solicitarlo si usted presenta cansancio persistente, debilidad o ciertas señales neurológicas. También es frecuente en revisiones de rutina para personas con dietas vegetarianas o con problemas digestivos [WHO, 2015]." },
-      { q: "¿Qué pasa si tengo la Vitamin B12 baja?", a: "Un nivel bajo sugiere que las reservas corporales están disminuidas, lo cual puede vincularse con anemia o debilidad general. Su médico revisará su historial clínico para definir los pasos a seguir [WHO, 2015]." },
-      { q: "¿Se necesita ayuno para la prueba de Vitamin B12?", a: "La mayoría de los laboratorios sugiere un ayuno de 6 a 8 horas antes de la toma de muestra de sangre. Consulte siempre las instrucciones previas específicas que brinde su laboratorio [WHO, 2015]." },
-      { q: "¿Los valores altos de Vitamin B12 son peligrosos?", a: "Tener un valor elevado frecuentemente refleja el uso de complementos nutricionales orales o inyectables. No obstante, su médico valorará el cuadro completo para descartar otras causas metabólicas [WHO, 2015]." },
-      { q: "¿Cuánto tarda en normalizarse la Vitamin B12?", a: "El tiempo de recuperación varía según la causa particular y la respuesta corporal de cada individuo. La evolución del nivel debe ser supervisada periódicamente por un médico [WHO, 2015]." },
+    "lang": "es",
+    "slug": "vitamin-b12",
+    "enSlug": "vitamin-b12",
+    "testName": "Vitamin B12",
+    "h1": "Vitamina B12: sangre sana y nervios",
+    "metaDescription": "La B12 cuida tus glóbulos rojos y nervios. Aprende qué muestra tu valor.",
+    "intro": "La vitamina B12 ayuda a fabricar glóbulos rojos sanos y a que tus nervios funcionen bien.",
+    "whatItMeasures": "Este test mide cuánta B12 hay en tu sangre.",
+    "rangeFact": "Normal: 200–900 pg/mL; Deficiency: <200 pg/mL [WHO, 2015]",
+    "citation": "[WHO, 2015]",
+    "lowMeans": "Un valor bajo puede dar cansancio y hormigueo o adormecimiento en manos y pies. También puede hacer más grandes los glóbulos rojos.",
+    "highMeans": "Un valor alto es raro solo por comida. Suele venir de suplementos recientes. A veces refleja algo del hígado o de la sangre.",
+    "cannotTellYou": "La B12 sola puede confundir. No siempre muestra si tu cuerpo la usa bien. A veces hacen falta más análisis.",
+    "faqs": [
+      {
+        "q": "¿Para qué sirve la B12?",
+        "a": "Para hacer glóbulos rojos sanos y cuidar los nervios."
+      },
+      {
+        "q": "¿Si como solo vegetales me puede faltar?",
+        "a": "Sí puede, porque las plantas casi no la tienen."
+      },
+      {
+        "q": "¿Por qué siento hormigueo?",
+        "a": "Un valor bajo puede afectar los nervios. Cuéntalo a tu doctor."
+      },
+      {
+        "q": "¿Los suplementos cambian el valor?",
+        "a": "Sí, pueden subirlo. Dilo antes del análisis."
+      },
+      {
+        "q": "¿Puede salir normal y faltar?",
+        "a": "Puede confundir a veces. Tu doctor puede pedir más pruebas."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production",
+    "foodsNote": "Comidas con B12: leche, yogur, paneer, huevos, pescado y carne. En las plantas casi no hay.",
+    "foodHubSlug": "vitamin-b12-rich-foods"
   },
   {
-    lang: "es",
-    slug: "calcium",
-    enSlug: "calcium",
-    testName: "Calcium",
-    h1: "Calcium valores normales: 8.5–10.5 mg/dL | cómo interpretar el resultado en sangre",
-    metaDescription: "Descubre qué indica la prueba de Calcium en sangre, sus valores normales de referencia y cómo interpreta un médico tus resultados clínicos.",
-    intro: "El análisis de Calcium mide la cantidad total de este mineral fundamental presente en el torrente sanguíneo. Desempeña un papel clave en la salud ósea, la contracción muscular y la señalización nerviosa. Conocer este valor ayuda a los profesionales de la salud a evaluar el equilibrio metabólico de tu organismo.",
-    whatItMeasures: "Esta prueba cuantifica tanto el ion libre como el unido a proteínas en la circulación sanguínea. El rango de referencia comúnmente aceptado es 8.5–10.5 mg/dL [Endocrine Society, 2015]. Los valores dentro de este intervalo suelen reflejar una adecuada regulación mineral entre los huesos, los riñones y el sistema digestivo.",
-    rangeFact: "8.5–10.5 mg/dL [Endocrine Society, 2015]",
-    citation: "[Endocrine Society, 2015]",
-    lowMeans: "Un nivel inferior al rango estándar sugiere hipocalcemia. Ante este hallazgo, el equipo médico suele considerar factores como alteraciones en la hormona paratiroidea, deficiencia de vitamina D, problemas renales o baja albúmina sérica. El profesional de la salud solicitará análisis complementarios para comprender el contexto individual sin emitir conclusiones apresuradas.",
-    highMeans: "Un resultado por encima de los límites normales se asocia con hipercalcemia. En este escenario, el médico suele valorar causas potenciales como el hiperparatiroidismo primario, un exceso de suplementación o la presencia de ciertas afecciones metabólicas sistémicas. Siempre se requiere una revisión médica detallada junto con otros marcadores clínicos para una valoración integral.",
-    foodsNote: "Diversas fuentes nutricionales aportan este mineral esencial en la dieta diaria, entre las cuales destacan la leche (milk), el yogur o cuajada (curd), el queso fresco o paneer, las semillas de sésamo (sesame), el mijo ragi y las verduras de hoja verde (leafy greens) [Endocrine Society, 2015].",
-    foodHubSlug: "calcium-rich-foods",
-    faqs: [
-      { q: "¿Por qué me pidieron un estudio de Calcium en sangre?", a: "Los profesionales médicos solicitan esta prueba para revisar el estado de los huesos, los riñones o cuando hay síntomas como calambres musculares o fatiga inexplicable." },
-      { q: "¿El ayuno es necesario antes de hacer la prueba de Calcium?", a: "Por lo general, no se requiere un ayuno estricto para medir este elemento solo, aunque si se combina con un panel metabólico completo, el laboratorio podría pedir entre 8 y 12 horas sin alimentos." },
-      { q: "¿Qué relación existe entre la vitamina D y el Calcium?", a: "La vitamina D resulta indispensable para que el intestino absorba de forma eficiente este mineral desde los alimentos hacia el flujo sanguíneo." },
-      { q: "¿Un nivel alterado de Calcium produce síntomas inmediatos?", a: "Las variaciones leves con frecuencia pasan desapercibidas y no provocan molestias evidentes. Sin embargo, cambios significativos pueden generar debilidad, sed excesiva o espasmos musculares." },
-      { q: "¿Puede la deshidratación modificar el resultado de Calcium?", a: "Sí, una disminución del volumen de líquidos corporales puede elevar ligeramente la concentración medida en el reporte sin que exista un exceso real en el cuerpo." },
+    "lang": "es",
+    "slug": "calcium",
+    "enSlug": "calcium",
+    "testName": "Calcium",
+    "h1": "Calcio en la sangre: huesos, músculos y nervios",
+    "metaDescription": "El calcio cuida huesos, músculos y nervios. Aprende qué muestra tu valor.",
+    "intro": "El calcio mantiene fuertes los huesos y dientes. También ayuda a músculos, nervios y sangre.",
+    "whatItMeasures": "Este test mide el calcio total de tu sangre.",
+    "rangeFact": "Normal: 8.5–10.5 mg/dL [Endocrine Society, 2015]",
+    "citation": "[Endocrine Society, 2015]",
+    "lowMeans": "Un valor bajo puede dar calambres y hormigueo. Si baja mucho, puede afectar el ritmo del corazón. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto puede venir de glándulas paratiroides muy activas, demasiada vitamina D o ciertos problemas de los huesos.",
+    "cannotTellYou": "El calcio total depende de la albúmina. Sin ese dato, un solo valor no muestra tu calcio real.",
+    "faqs": [
+      {
+        "q": "¿Por qué miran la albúmina?",
+        "a": "Parte del calcio va unido a ella y cambia el total."
+      },
+      {
+        "q": "¿Qué son las paratiroides?",
+        "a": "Glándulas pequeñas del cuello que manejan el calcio."
+      },
+      {
+        "q": "¿La vitamina D influye?",
+        "a": "Sí. Demasiada puede subir el calcio."
+      },
+      {
+        "q": "¿Qué comidas tienen calcio?",
+        "a": "Lácteos, ragi, sésamo, tofu, almendras y hojas verdes."
+      },
+      {
+        "q": "¿Debo avisar de los calambres?",
+        "a": "Sí, cuéntaselo a tu doctor."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production",
+    "foodsNote": "Comidas con calcio: leche, yogur, paneer, ragi, semillas de sésamo, tofu, almendras y hojas verdes.",
+    "foodHubSlug": "calcium-rich-foods"
   },
   {
-    lang: "es",
-    slug: "platelet-count",
-    enSlug: "platelet-count",
-    testName: "Platelet Count",
-    h1: "Platelet Count valores normales: 150,000–400,000 /µL | interpretar resultado de plaquetas",
-    metaDescription: "Descubre qué indica el examen de Platelet Count en sangre, cuáles son sus valores de referencia y cómo interpreta un médico tus resultados.",
-    intro: "El análisis de Platelet Count mide la cantidad de plaquetas presentes en una muestra sanguínea. Estos pequeños fragmentos celulares son fundamentales para la coagulación y para evitar pérdidas excesivas de sangre ante cualquier herida. Conocer su nivel ayuda a los profesionales de la salud a valorar el estado general de tu sistema circulatorio.",
-    whatItMeasures: "Esta prueba cuantifica las plaquetas circulantes por microlitro de sangre completa. Un intervalo estándar reportado en los laboratorios clínicos es 1,50,000–4,00,000 /µL [CLSI, 2010]. Estar dentro de estos parámetros sugiere una capacidad de coagulación equilibrada frente a cortaduras o contusiones cotidianas.",
-    rangeFact: "1,50,000–4,00,000 /µL [CLSI, 2010]",
-    citation: "[CLSI, 2010]",
-    lowMeans: "Una cifra por debajo del límite habitual sugiere trombocitopenia. Ante este hallazgo, el médico suele evaluar posibles causas como infecciones recientes, deficiencias nutricionales de folato o vitamina B12, o alteraciones en la médula ósea. Asimismo, indagará sobre la presencia de moretones sin motivo aparente o sangrados inusuales en encías y nariz para decidir los pasos clínicos a seguir.",
-    highMeans: "Un recuento por encima de los límites normales se asocia con trombocitosis. Frente a esto, el personal médico buscará determinar si corresponde a una respuesta reactiva ante inflamación, falta de hierro o recuperación tras una cirugía, o bien a un desorden hematológico primario. El equipo de salud integrará esta cifra con tu historial personal y otros estudios de laboratorio.",
-    faqs: [
-      { q: "¿Por qué bajan las plaquetas en un examen de sangre?", a: "Pueden descender por múltiples factores, desde infecciones virales pasajeras hasta desnutrición o respuestas del sistema inmunitario. Un médico revisará tu hemograma completo para determinar el origen." },
-      { q: "¿Tener el Platelet Count alto es peligroso?", a: "Un número elevado eleva la posibilidad de formar coágulos no deseados en los vasos sanguíneos, aunque a menudo solo refleja un proceso inflamatorio temporal. El profesional de salud valorará tu caso individual." },
-      { q: "¿Qué debo hacer si mis plaquetas salieron fuera de rango?", a: "Lo más aconsejable es mostrar el reporte a tu médico sin entrar en pánico. Muchas variaciones son transitorias y se resuelven o aclaran con una simple repetición del análisis semanas después." },
-      { q: "¿Se necesita ayuno para la prueba de Platelet Count?", a: "Por lo general, un hemograma básico no exige ayuno estricto, a menos que se soliciten otros análisis simultáneos como glucosa o perfil lipídico. Sigue siempre las instrucciones específicas de tu laboratorio." },
-      { q: "¿El ejercicio intenso puede alterar el resultado de plaquetas?", a: "Sí, una sesión de entrenamiento físico muy demandante previa a la extracción puede elevar de forma pasajera el recuento plaquetario. Si realizaste deporte extenuante, comunícaselo al personal de salud." },
+    "lang": "es",
+    "slug": "platelet-count",
+    "enSlug": "platelet-count",
+    "testName": "Platelet Count",
+    "h1": "Plaquetas: las que ayudan a frenar el sangrado",
+    "metaDescription": "Qué son las plaquetas y qué puede haber detrás de un valor bajo o alto.",
+    "intro": "Las plaquetas son células muy pequeñas que se juntan para frenar el sangrado cuando te cortas.",
+    "whatItMeasures": "Este test cuenta cuántas plaquetas hay en tu sangre.",
+    "rangeFact": "150,000–400,000 /µL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un conteo bajo puede querer decir que se gastan, se rompen o se fabrican menos. Algunas infecciones, como el dengue, lo hacen. Pueden salir moretones fácil o tardar en parar un corte.",
+    "highMeans": "Un conteo alto puede venir tras una infección, poco hierro o inflamación. Suele ser algo pasajero. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Para qué sirven las plaquetas?",
+        "a": "Para tapar las heridas y frenar el sangrado."
+      },
+      {
+        "q": "¿El dengue las baja?",
+        "a": "Puede bajarlas, sí."
+      },
+      {
+        "q": "¿Cuándo debo avisar rápido?",
+        "a": "Si sangras sin razón o salen muchos moretones, habla con un doctor pronto."
+      },
+      {
+        "q": "¿El poco hierro influye?",
+        "a": "Puede hacer que salgan más altas."
+      },
+      {
+        "q": "¿Se repite el análisis?",
+        "a": "A menudo se repite para ver cómo cambian."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "esr",
-    enSlug: "esr",
-    testName: "ESR",
-    h1: "ESR valores normales: hombre 0–15 mm/hr, mujer 0–20 mm/hr | interpretar análisis de sangre",
-    metaDescription: "Descubre qué indica el valor de ESR en tu analítica, sus valores normales según ICSH y qué factores valora el personal médico.",
-    intro: "La prueba de ESR mide la rapidez con la que los glóbulos rojos caen al fondo de un tubo durante una hora. Este dato ayuda a saber si existe algún proceso inflamatorio activo en el organismo. Su análisis permite al equipo médico vigilar la evolución de diversas situaciones de salud [ICSH, 2017].",
-    whatItMeasures: "Este parámetro cuantifica la sedimentación globular como reflejo indirecto de proteínas inflamatorias en sangre. El intervalo habitual de referencia corresponde a: Men: 0–15 mm/hr; Women: 0–20 mm/hr (Westergren method) [ICSH, 2017].",
-    rangeFact: "Men: 0–15 mm/hr; Women: 0–20 mm/hr (Westergren method) [ICSH, 2017]",
-    citation: "[ICSH, 2017]",
-    lowMeans: "Tener una cifra muy baja suele ser común y en muchos casos no suscita inquietud. No obstante, el personal de salud podría valorar alteraciones en la forma de las células sanguíneas, cambios en la densidad de la sangre o variaciones en las proteínas plasmáticas [ICSH, 2017].",
-    highMeans: "Un nivel por encima de lo previsto sugiere la presencia de inflamación o respuesta inmune en el cuerpo. Ante este hallazgo, el médico buscará el origen evaluando posibles infecciones, afecciones articulares, alteraciones autoinmunes o factores temporales como el embarazo [ICSH, 2017].",
-    faqs: [
-      { q: "esr alto en sangre que significa", a: "Señala que los eritrocitos decantan más rápido debido a una mayor concentración de proteínas en plasma. Esto suele asociarse a inflamación, infecciones o procesos reumatológicos que un profesional médico debe explorar [ICSH, 2017]." },
-      { q: "que puede alterar el resultado de esr", a: "Aspectos como la edad avanzada, el ciclo menstrual, el embarazo o la anemia leve pueden elevar sus cifras. Por ello, el resultado siempre se interpreta junto con otros signos y pruebas complementarias [ICSH, 2017]." },
-      { q: "es necesario estar en ayunas para la prueba esr", a: "Con frecuencia se solicita un ayuno breve de unas horas, en especial si la extracción incluye glucosa o perfil lipídico. Lo más conveniente es confirmar las instrucciones previas con el laboratorio o el centro de salud [ICSH, 2017]." },
-      { q: "cual es la diferencia entre esr y pcr", a: "Ambas pruebas detectan inflamación, pero la PCR reacciona de forma inmediata ante estímulos agudos. El marcador ESR cambia de manera más gradual y resulta útil para observar procesos prolongados en el tiempo [ICSH, 2017]." },
-      { q: "tener esr normal descarta cualquier problema", a: "No necesariamente, ya que algunas situaciones clínicas transcurren sin alterar este parámetro. Su médico siempre revisará el conjunto de sus síntomas y el resto de los estudios clínicos [ICSH, 2017]." },
+    "lang": "es",
+    "slug": "esr",
+    "enSlug": "esr",
+    "testName": "ESR",
+    "h1": "ESR: una pista de inflamación en el cuerpo",
+    "metaDescription": "La ESR da una pista de inflamación, pero no dice dónde. Aprende a leerla.",
+    "intro": "Es un test sencillo que da una pista de si hay inflamación en alguna parte del cuerpo.",
+    "whatItMeasures": "Mide qué tan rápido bajan los glóbulos rojos en un tubo. Con ciertas proteínas de la inflamación bajan más rápido.",
+    "rangeFact": "Men: 0–15 mm/hr; Women: 0–20 mm/hr (Westergren method); values rise gradually with age [ICSH, 2017]",
+    "citation": "[ICSH, 2017]",
+    "lowMeans": "Un valor bajo rara vez preocupa. Puede verse cuando los glóbulos rojos cambian de forma.",
+    "highMeans": "Un valor alto puede querer decir más proteínas de inflamación. Puede pasar con infección, inflamación o anemia. Coméntalo con tu doctor.",
+    "cannotTellYou": "La ESR no es específica. Sube con muchas cosas, también en el embarazo. Sola no señala una causa.",
+    "faqs": [
+      {
+        "q": "¿La edad influye?",
+        "a": "Sí. Los valores suben poco a poco con los años."
+      },
+      {
+        "q": "¿Me dice dónde está la inflamación?",
+        "a": "No. Solo da una pista general."
+      },
+      {
+        "q": "¿El embarazo la cambia?",
+        "a": "Sí, puede subirla."
+      },
+      {
+        "q": "¿Importa el método?",
+        "a": "Sí. El rango depende del método, como Westergren o Wintrobe."
+      },
+      {
+        "q": "¿Qué otro análisis la acompaña?",
+        "a": "A veces la CRP. Tu doctor decide."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "crp",
-    enSlug: "crp",
-    testName: "CRP",
-    h1: "CRP valores normales: <10 mg/L | interpretar proteína C reactiva en análisis de sangre",
-    metaDescription: "Aprende qué indica el valor de CRP en tu análisis de sangre, cuáles son los niveles habituales según la OMS y cómo interpreta tu médico este examen.",
-    intro: "La prueba de CRP permite detectar la presencia de inflamación en el cuerpo. Este estudio mide una proteína producida por el hígado cuando ocurre una respuesta inmunitaria o una infección. Conocer este valor ayuda a que el personal de salud evalúe tu estado general de manera oportuna.",
-    whatItMeasures: "Este análisis cuantifica la proteína C reactiva en el torrente sanguíneo, la cual se eleva con rapidez ante procesos inflamatorios agudos. En personas sanas sin inflamación activa, el intervalo de referencia estándar se sitúa en <10 mg/L for conventional CRP assays [WHO, 2014]. Los valores pueden cambiar según el método empleado en el laboratorio.",
-    rangeFact: "<10 mg/L for conventional CRP assays [WHO, 2014]",
-    citation: "[WHO, 2014]",
-    lowMeans: "Tener una cifra reducida o indetectable suele sugerir la ausencia de una inflamación activa de importancia en el organismo. Ante este hallazgo, el médico suele valorar que los sistemas corporales se encuentran en equilibrio fisiológico basal, aunque siempre revisará este dato junto con tus síntomas físicos y tu historia clínica completa.",
-    highMeans: "Un nivel elevado señala que existe un proceso inflamatorio activo que el organismo intenta responder. Frente a una cifra alta, un profesional médico considerará factores como infecciones recientes, lesiones tisulares o condiciones autoinmunes, solicitando estudios complementarios para identificar el origen exacto del malestar.",
-    faqs: [
-      { q: "¿Tener la CRP alta es grave?", a: "No siempre representa una emergencia médica. Una elevación puede deberse a un resfriado común o un esfuerzo físico intenso, por lo que el médico analizará el contexto para emitir una valoración precisa." },
-      { q: "¿Cómo se hace el examen de CRP?", a: "Se realiza mediante una extracción estándar de sangre en el brazo. El proceso toma apenas unos minutos y por lo general no requiere preparaciones complejas, salvo indicación previa de tu centro de salud." },
-      { q: "¿Se necesita ayuno para la prueba de CRP?", a: "Por lo regular no es indispensable estar en ayunas solo para medir la CRP. Sin embargo, si la orden médica incluye glucosa o perfil lipídico, deberás abstenerte de ingerir alimentos según las horas que te indiquen." },
-      { q: "¿Qué diferencia hay entre CRP y eritrosedimentación?", a: "Ambos son marcadores inflamatorios, pero la CRP responde más rápido a los cambios biológicos del cuerpo. Tu médico puede solicitar uno o ambos exámenes para observar la evolución temporal de una respuesta corporal." },
-      { q: "¿El estrés puede subir los niveles de CRP?", a: "Situaciones de estrés físico prolongado, falta de sueño o traumatismos leves pueden generar elevaciones moderadas en esta proteína. El especialista tomará en cuenta tu estilo de vida antes de llegar a conclusiones clínicas." },
+    "lang": "es",
+    "slug": "crp",
+    "enSlug": "crp",
+    "testName": "CRP",
+    "h1": "CRP: la proteína que sube con la inflamación",
+    "metaDescription": "La CRP sube con inflamación o infección. Aprende qué muestra y qué no.",
+    "intro": "La CRP es una proteína que sube en la sangre cuando hay inflamación o infección.",
+    "whatItMeasures": "El hígado la fabrica cuando el cuerpo responde a algo. Este test mide cuánta hay.",
+    "rangeFact": "<10 mg/L generally considered within the normal range for conventional CRP assays; values >10 mg/L suggest significant inflammation or infection [WHO, 2014]",
+    "citation": "[WHO, 2014]",
+    "lowMeans": "Una CRP baja o que no se detecta muestra que no hay una inflamación grande en el cuerpo en ese momento.",
+    "highMeans": "Una CRP alta muestra que el cuerpo está respondiendo. Puede ser por infección, problemas de las defensas, un golpe u otra causa. Coméntalo con tu doctor.",
+    "cannotTellYou": "La CRP sola no dice dónde está la inflamación ni qué la causa.",
+    "faqs": [
+      {
+        "q": "¿Sirve para saber si hay infección?",
+        "a": "No por sí sola. Sube con infección, pero también por otras cosas."
+      },
+      {
+        "q": "¿Un golpe la sube?",
+        "a": "Sí, una lesión puede subirla."
+      },
+      {
+        "q": "¿Es lo mismo que la ESR?",
+        "a": "No. Las dos miran inflamación de forma distinta."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A veces se repite para ver si baja."
+      },
+      {
+        "q": "¿Qué le cuento a mi doctor?",
+        "a": "Cuenta fiebre, dolor, golpes o enfermedades recientes."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "sgpt-alt",
-    enSlug: "alt-sgpt",
-    testName: "SGPT (ALT)",
-    h1: "SGPT (ALT) valores normales: hombre 7–56 U/L, mujer 7–45 U/L | interpretar función hepática",
-    metaDescription: "Comprende qué significa el nivel de SGPT (ALT) en tu análisis de sangre, sus rangos normales y cuándo consultar con un profesional de la salud.",
-    intro: "La prueba de SGPT (ALT) mide la concentración de una enzima presente principalmente en las células del hígado. Cuando este órgano sufre alguna alteración o sobrecarga, libera mayores cantidades de dicha proteína al torrente sanguíneo. Por eso, este análisis ayuda a vigilar el bienestar hepático de forma rápida y sencilla.",
-    whatItMeasures: "Este examen cuantifica la alanina aminotransferasa en sangre, un marcador clave para revisar la integridad de los hepatocitos. Los intervalos de referencia establecidos son: Men: 7–56 U/L; Women: 7–45 U/L [AASLD, 2023]. Valores dentro de este rango suelen reflejar una función celular hepática estable.",
-    rangeFact: "Men: 7–56 U/L; Women: 7–45 U/L [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Tener niveles por debajo de lo habitual rara vez genera preocupación clínica. En una consulta de control, el personal médico suele considerar estos valores como normales o vinculados a estados nutricionales específicos, deficiencias leves de vitamina B6 o variaciones biológicas individuales [AASLD, 2023].",
-    highMeans: "Un resultado elevado sugiere que las células del hígado podrían haber liberado más enzima de lo esperado. Ante esto, el médico valorará factores cotidianos como el consumo de alcohol, el esfuerzo muscular intenso, el uso de ciertos productos de farmacia o posibles procesos inflamatorios antes de definir pasos complementarios [AASLD, 2023].",
-    faqs: [
-      { q: "¿por que sale alto el SGPT ALT?", a: "Un valor por encima del rango puede asociarse a sobrepeso, ingesta de alcohol, actividad física extenuante o inflamación hepática [AASLD, 2023]. Un profesional médico revisará tu historial clínico global para evaluar la causa." },
-      { q: "¿como bajar el SGPT ALT rapido?", a: "No existen soluciones inmediatas ni fórmulas mágicas; cualquier plan debe enfocarse en hábitos saludables guiados por tu médico [AASLD, 2023]. Mejorar la alimentación, reducir bebidas alcohólicas y hacer ejercicio regular suelen ser las recomendaciones habituales." },
-      { q: "¿es peligroso tener SGPT ALT alto?", a: "Un nivel alto no indica una emergencia por sí solo, pero sí requiere seguimiento profesional para entender su origen [AASLD, 2023]. La gravedad depende de cuánto se eleve y de otros marcadores de laboratorio." },
-      { q: "¿que diferencia hay entre SGPT ALT y SGOT AST?", a: "Ambas son enzimas hepáticas, pero la SGPT es mucho más específica del tejido del hígado [AASLD, 2023]. La SGOT también se localiza en el corazón y los músculos, por lo que suelen solicitarse juntas para comparar." },
-      { q: "¿se necesita ayuno para la prueba de SGPT ALT?", a: "Por lo general, los laboratorios solicitan un ayuno de 8 a 12 horas antes de la extracción sanguínea [AASLD, 2023]. Sigue siempre las indicaciones previas que te haya dado tu centro de salud." },
+    "lang": "es",
+    "slug": "sgpt-alt",
+    "enSlug": "alt-sgpt",
+    "testName": "SGPT (ALT)",
+    "h1": "SGPT (ALT): una señal de las células del hígado",
+    "metaDescription": "La SGPT sube si las células del hígado sufren. Aprende qué muestra.",
+    "intro": "La ALT es una enzima que sale de las células del hígado cuando están estresadas o dañadas.",
+    "whatItMeasures": "Este test mide cuánta ALT hay en tu sangre. En muchos informes sale como SGPT.",
+    "rangeFact": "7–56 U/L (males); 7–45 U/L (females) [AASLD, 2023]",
+    "citation": "[AASLD, 2023]",
+    "lowMeans": "Un valor muy bajo no suele preocupar y es común en personas sanas.",
+    "highMeans": "Un valor alto puede querer decir que las células del hígado están inflamadas o dañadas. Coméntalo con tu doctor.",
+    "cannotTellYou": "Una ALT alta sola no dice por qué. Tampoco muestra cómo trabaja todo el hígado. Se lee con otros marcadores.",
+    "faqs": [
+      {
+        "q": "¿ALT y SGPT son lo mismo?",
+        "a": "Sí, son dos nombres del mismo test."
+      },
+      {
+        "q": "¿Un valor alto quiere decir hígado enfermo?",
+        "a": "No por sí solo. Muestra estrés de las células."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "Otros marcadores del hígado, como AST y bilirrubina."
+      },
+      {
+        "q": "¿Debo contar lo que tomo?",
+        "a": "Sí. Di a tu doctor todo lo que tomas, también suplementos."
+      },
+      {
+        "q": "¿Se repite el análisis?",
+        "a": "A menudo sí, para ver si baja."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "urea",
-    enSlug: "urea",
-    testName: "Urea",
-    h1: "Urea valores normales: 15–40 mg/dL | cómo interpretar el resultado en análisis de sangre",
-    metaDescription: "Entiende qué indica el nivel de Urea en sangre, sus valores normales y cuándo conviene hablar con tu médico para revisar tus riñones.",
-    intro: "El examen de Urea en sangre permite evaluar el funcionamiento de tus riñones y cómo tu cuerpo procesa las proteínas. Cuando las células descomponen proteínas, generan amoníaco, que el hígado transforma en este residuo orgánico para luego filtrarlo a través de la orina. Por eso, sus cifras en el informe clínico ofrecen pistas valiosas sobre la salud renal y el balance hídrico general.",
-    whatItMeasures: "Esta prueba cuantifica la concentración del principal producto de degradación proteica que circula en el torrente sanguíneo antes de ser eliminado por los riñones. De acuerdo con las guías clínicas internacionales, el rango habitual de referencia se ubica en 15–40 mg/dL [KDIGO, 2024]. Variaciones fuera de esta escala pueden sugerir cambios en la función de filtrado o alteraciones en la hidratación corporal.",
-    rangeFact: "15–40 mg/dL [KDIGO, 2024]",
-    citation: "[KDIGO, 2024]",
-    lowMeans: "Si el informe muestra una cifra por debajo de los valores previstos, el personal médico suele contemplar factores cotidianos y nutricionales. Un resultado bajo puede vincularse con una dieta muy pobre en proteínas, un exceso de líquidos en el cuerpo (hiperhidratación) o un ritmo hepático disminuido, ya que el hígado es el órgano responsable de generar esta sustancia. El equipo de salud valorará tu historia clínica y tus hábitos alimenticios para entender el motivo.",
-    highMeans: "Un valor elevado generalmente motiva al profesional de salud a verificar el estado de los riñones, evaluando si están filtrando la sangre con la debida eficacia. Entre las causas frecuentes que un médico suele revisar figuran la deshidratación severa, el consumo abundante de alimentos proteicos, hemorragias digestivas o dificultades renales. El especialista siempre comparará este dato con otros marcadores, como la creatinina, antes de plantear un abordaje integral.",
-    faqs: [
-      { q: "¿Por qué sube la Urea si tomo poca agua?", a: "La deshidratación reduce el volumen de sangre que llega a los riñones, provocando que estos concentren los desechos y retengan más cantidad de este compuesto en la sangre. Beber suficiente líquido restablece el equilibrio habitual." },
-      { q: "¿Qué diferencia existe entre Urea y Creatinina?", a: "Ambas sustancias sirven para revisar la función de los riñones, pero la creatinina proviene del desgaste muscular y varía poco con la dieta, mientras que los niveles del otro residuo fluctúan bastante según el agua que bebes y las proteínas que consumes." },
-      { q: "¿Tener la Urea alta significa daño en los riñones?", a: "No necesariamente. Aunque puede indicar una menor filtración renal, situaciones temporales como hacer ejercicio físico intenso, consumir mucha carne o beber poca agua también elevan su concentración. Tu médico analizará el contexto global de tus análisis." },
-      { q: "¿Cómo debo prepararme para el análisis de Urea?", a: "Habitualmente se requiere un ayuno de 8 a 12 horas antes de la extracción de sangre. Asimismo, conviene evitar comidas excesivamente ricas en carne o esfuerzos físicos extenuantes durante la jornada previa para evitar alteraciones en los resultados." },
-      { q: "¿El embarazo puede cambiar los niveles de Urea?", a: "Sí, durante el periodo de gestación el volumen de líquidos corporales aumenta y los riñones filtran a mayor velocidad. Por esta razón, es habitual observar cifras más bajas en las analíticas de mujeres embarazadas sin que signifique un problema." },
+    "lang": "es",
+    "slug": "urea",
+    "enSlug": "urea",
+    "testName": "Urea",
+    "h1": "Urea: un desecho que limpian los riñones",
+    "metaDescription": "La urea sale de las proteínas y los riñones la limpian. Aprende más.",
+    "intro": "La urea es un desecho de las proteínas. La fabrica el hígado y la limpian los riñones.",
+    "whatItMeasures": "Este test mide cuánta urea hay en tu sangre.",
+    "rangeFact": "15–40 mg/dL [KDIGO, 2024]",
+    "citation": "[KDIGO, 2024]",
+    "lowMeans": "Un valor bajo puede unirse a comer poca proteína o a que el hígado fabrique menos urea.",
+    "highMeans": "Un valor alto puede venir de riñones que limpian menos, de comer mucha proteína o de que el cuerpo rompa más proteína. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿De dónde sale la urea?",
+        "a": "De las proteínas. El hígado la forma."
+      },
+      {
+        "q": "¿La comida influye?",
+        "a": "Sí. Mucha o poca proteína la cambia."
+      },
+      {
+        "q": "¿Solo habla de los riñones?",
+        "a": "No. La comida y el hígado también influyen."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "A menudo la creatinina."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta si tu comida o tus riñones explican el valor."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "thyroid-profile",
-    enSlug: "tsh",
-    testName: "Thyroid Profile",
-    h1: "Thyroid Profile valores normales: TSH 0.4–4.0, T3 80–200 ng/dL, T4 5.0–12.0 µg/dL | interpretar",
-    metaDescription: "Revisa los valores de tu examen Thyroid Profile, qué evalúan TSH, Total T3 y Total T4, y qué factores revisará el médico en tu análisis.",
-    intro: "El estudio de Thyroid Profile analiza las sustancias químicas producidas por la glándula tiroides para conocer su funcionamiento general. Estas hormonas regulan el ritmo del metabolismo, la energía diaria y diversas funciones corporales. Contar con estos datos le brinda al personal médico una guía inicial para revisar tu bienestar metabólico.",
-    whatItMeasures: "Este análisis cuantifica la presencia de la hormona estimulante de la tiroides junto con las formas circulantes de triyodotironina y tiroxina en el torrente sanguíneo. Los rangos de referencia comúnmente observados corresponden a: TSH 0.4–4.0 mIU/L; Total T3 80–200 ng/dL; Total T4 5.0–12.0 µg/dL [ATA, 2014]. Cada laboratorio puede presentar variaciones ligeras en sus estándares analíticos.",
-    rangeFact: "TSH 0.4–4.0 mIU/L; Total T3 80–200 ng/dL; Total T4 5.0–12.0 µg/dL [ATA, 2014]",
-    citation: "[ATA, 2014]",
-    lowMeans: "Un valor por debajo de los límites de referencia en TSH, Total T3 o Total T4 puede reflejar diferentes estados en el ritmo endocrino. Frente a un hallazgo bajo, un médico suele considerar factores como la respuesta hipofisaria, etapas de fatiga glandular, variaciones nutricionales o interacciones con suplementos antes de sugerir evaluaciones adicionales.",
-    highMeans: "Cifras elevadas en estas hormonas o en la reguladora TSH indican patrones que requieren revisión clínica minuciosa. Un profesional de la salud evaluará el contexto general del paciente, analizando posibles aumentos en el ritmo tiroideo, niveles de estrés fisiológico o requerimientos especiales del metabolismo en ese periodo.",
-    foodsNote: "Nutrientes como el yodo y el selenio contribuyen al equilibrio de las hormonas tiroideas normales, encontrándose de forma natural en la sal yodada, cereales integrales y lácteos [ATA, 2014]. Esta información nutricional describe el papel biológico de tales elementos en la química corporal, sin representar una indicación dietética particular.",
-    foodHubSlug: "selenium-rich-foods",
-    faqs: [
-      { q: "por que sale la TSH alta en el Thyroid Profile", a: "Un nivel alto de TSH suele reflejar un esfuerzo adicional del cuerpo para estimular la glándula. Un profesional médico evaluará estos resultados junto con Total T3 y Total T4 para comprender el cuadro global." },
-      { q: "que significa tener Total T3 y Total T4 bajos", a: "Tener cifras disminuidas en Total T3 o Total T4 sugiere una menor disponibilidad hormonal en circulación [ATA, 2014]. El personal de salud revisará tu caso para determinar si se requieren pruebas de seguimiento." },
-      { q: "se necesita ayuno para la prueba de Thyroid Profile", a: "Muchos laboratorios sugieren acudir en ayunas y durante las primeras horas de la mañana, ya que las concentraciones hormonales presentan fluctuaciones a lo largo del día. Es recomendable confirmar las instrucciones con tu centro de toma de muestras." },
-      { q: "puede el estres alterar los valores de Thyroid Profile", a: "El estrés físico severo y procesos metabólicos intensos pueden influir de forma temporal en la secreción hormonal. Por esta razón, el médico valora el contexto físico integral al momento de interpretar los números." },
-      { q: "que relacion tienen el yodo y el selenio con la tiroides", a: "El yodo y el selenio son minerales fundamentales para la formación normal de Total T3 y Total T4 dentro del organismo [ATA, 2014]. La presencia equilibrada de ambos minerales apoya la función fisiológica sin sustituir la orientación médica." },
+    "lang": "es",
+    "slug": "thyroid-profile",
+    "enSlug": "tsh",
+    "testName": "Thyroid Profile",
+    "h1": "Perfil de tiroides: TSH, T3 y T4",
+    "metaDescription": "Qué miden TSH, T3 y T4 y cómo se leen juntos en el perfil de tiroides.",
+    "intro": "El perfil de tiroides junta TSH, T3 y T4. Así se ve cómo trabaja tu tiroides.",
+    "whatItMeasures": "La tiroides es una glándula del cuello que marca el ritmo del cuerpo. TSH es la señal del cerebro. T3 y T4 son sus hormonas.",
+    "rangeFact": "TSH 0.4–4.0 mIU/L; Total T3 80–200 ng/dL; Total T4 5.0–12.0 µg/dL [ATA, 2014]",
+    "citation": "[ATA, 2014]",
+    "lowMeans": "Una TSH baja suele querer decir una tiroides más activa. Una T3 baja puede querer decir menos hormona disponible, a veces con cansancio o lentitud.",
+    "highMeans": "Una TSH alta suele querer decir una tiroides más lenta. Una T3 alta puede querer decir más hormona, con calor, inquietud o latido rápido.",
+    "cannotTellYou": "Ningún valor solo dice la causa. Se leen juntos, con tus síntomas y a veces repitiendo.",
+    "faqs": [
+      {
+        "q": "¿Por qué van juntas las tres?",
+        "a": "La señal y las hormonas dan una imagen más completa."
+      },
+      {
+        "q": "¿La TSH alta es tiroides rápida?",
+        "a": "No. Suele ser al revés, más lenta."
+      },
+      {
+        "q": "¿El embarazo cambia los valores?",
+        "a": "Sí. Díselo a tu doctor y al laboratorio."
+      },
+      {
+        "q": "¿Las pastillas influyen?",
+        "a": "Algunas sí. Cuenta todo lo que tomas."
+      },
+      {
+        "q": "¿Cambian con la hora?",
+        "a": "La TSH puede cambiar según la hora del día."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "rbc",
-    enSlug: "rbc",
-    testName: "RBC",
-    h1: "RBC Count valores normales: hombre 4.5–5.5 M/µL, mujer 4.0–5.0 M/µL | análisis de sangre",
-    metaDescription: "Aprende qué indica el nivel de RBC en tu examen CBC, cuáles son sus valores normales y qué evalúa tu médico ante cifras bajas o altas.",
-    intro: "El conteo de RBC refleja la cantidad de glóbulos rojos presentes en la circulación sanguínea. Estas células cumplen una función vital al transportar oxígeno desde los pulmones hacia todos los tejidos corporales. Conocer este número permite entender mejor el estado general de oxigenación del organismo.",
-    whatItMeasures: "Este parámetro forma parte del panel CBC y evalúa la concentración total de eritrocitos en una muestra de sangre. De acuerdo con las guías médicas internacionales, el intervalo de referencia estándar es: Men 4.5–5.5 M/µL, Women 4.0–5.0 M/µL [ICMR-NIN, 2020]. Mantener estos niveles ayuda a asegurar que los órganos reciban el flujo constante de oxígeno que requieren para funcionar de manera óptima.",
-    rangeFact: "Men 4.5–5.5 M/µL, Women 4.0–5.0 M/µL [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Cuando el conteo de RBC se sitúa por debajo del rango habitual, el profesional de salud suele valorar causas como deficiencia de hierro o de ciertas vitaminas, pérdidas hemáticas recientes o alteraciones en la médula ósea. Un médico analizará estos datos junto con otros índices del informe para identificar el origen de un posible cuadro anémico o fatiga persistente.",
-    highMeans: "Un valor elevado de RBC indica una mayor concentración de glóbulos rojos, una situación que los médicos revisan considerando factores como deshidratación, tabaquismo o exposición a grandes altitudes. En revisiones clínicas más detalladas, el equipo médico también puede explorar cómo funcionan los pulmones o el corazón para descartar sobreproducción celular.",
-    faqs: [
-      { q: "¿Qué significa tener los glóbulos rojos bajos en la sangre?", a: "Un resultado inferior sugiere que el cuerpo podría no estar transportando suficiente oxígeno a los tejidos. El médico suele revisar factores nutricionales, como el hierro, y solicitar pruebas complementarias para entender el motivo." },
-      { q: "¿Por qué sale alto el RBC en mi examen?", a: "Niveles altos de RBC pueden surgir por falta de líquidos corporales, vivir en zonas montañosas o hábitos como fumar. Tu médico evaluará tu hidratación y antecedentes personales para interpretar este hallazgo correctamente." },
-      { q: "¿El RBC es lo mismo que la hemoglobina?", a: "No son idénticos, aunque ambos pertenecen al panel CBC. El RBC cuenta la cantidad total de células rojas, mientras que la hemoglobina es la proteína contenida en ellas encargada de fijar el oxígeno." },
-      { q: "¿Cómo prepararse para una prueba de sangre de RBC?", a: "En general, la extracción de sangre para un CBC no exige un ayuno estricto a menos que se combine con otras determinaciones bioquímicas. Sigue siempre las indicaciones específicas proporcionadas por tu laboratorio o centro de salud." },
-      { q: "¿El ejercicio intenso puede alterar el resultado de RBC?", a: "Sí, el esfuerzo físico extremo o el entrenamiento prolongado pueden modificar temporalmente el volumen de líquidos en la sangre y hacer variar las cifras. Por ello, conviene informar al médico sobre tu nivel regular de actividad física." },
+    "lang": "es",
+    "slug": "rbc",
+    "enSlug": "rbc",
+    "testName": "RBC",
+    "h1": "RBC: cuántos glóbulos rojos tienes",
+    "metaDescription": "El conteo de glóbulos rojos y qué puede haber detrás de un cambio.",
+    "intro": "El RBC cuenta los glóbulos rojos, que llevan oxígeno desde los pulmones al cuerpo.",
+    "whatItMeasures": "Este test cuenta cuántos glóbulos rojos hay en tu sangre.",
+    "rangeFact": "Men: 4.5–5.9 million/µL; Women: 4.0–5.2 million/µL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un conteo bajo puede querer decir que se fabrican menos, se pierden o se rompen más rápido. Por eso a veces hay cansancio.",
+    "highMeans": "Un conteo alto puede pasar si te falta agua o vives muy alto. También puede que el cuerpo fabrique de más. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué hacen los glóbulos rojos?",
+        "a": "Llevan oxígeno por todo el cuerpo."
+      },
+      {
+        "q": "¿Es lo mismo que la hemoglobina?",
+        "a": "No. Uno cuenta células, el otro mide la proteína que llevan."
+      },
+      {
+        "q": "¿La altura influye?",
+        "a": "Sí. Vivir muy alto puede subirlo."
+      },
+      {
+        "q": "¿Por qué difiere entre hombres y mujeres?",
+        "a": "Cada grupo tiene su rango. Mira el tuyo."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "La hemoglobina y el hematocrito, entre otros."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "wbc",
-    enSlug: "wbc",
-    testName: "WBC",
-    h1: "WBC Count valores normales: 4,000–11,000 /µL | interpretar leucocitos en análisis de sangre",
-    metaDescription: "Descubre qué indican los niveles de WBC en tu examen CBC, los valores de referencia y por qué el médico revisa estos glóbulos blancos.",
-    intro: "El parámetro WBC analiza la cantidad total de glóbulos blancos presentes en el torrente sanguíneo. Estas células forman una barrera esencial para defender al cuerpo frente a diversos gérmenes y agentes externos. Conocer su nivel ayuda a los profesionales de la salud a vigilar la respuesta del sistema inmune ante diferentes procesos biológicos.",
-    whatItMeasures: "Dentro del panel CBC, el recuento de WBC indica la concentración de leucocitos que circulan en la sangre. El intervalo habitual de referencia para una persona adulta se ubica en 4,000–11,000 /µL [ICMR-NIN, 2020]. Mantener estos valores permite vigilar si la médula ósea produce defensas con normalidad o si existe alguna respuesta inmunológica activa.",
-    rangeFact: "4,000–11,000 /µL [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Una cifra inferior al rango esperado se conoce como leucopenia. Al observar este hallazgo, el personal médico suele analizar posibles causas en la médula ósea, deficiencias nutricionales, infecciones virales recientes o el impacto secundario de ciertas terapias y fármacos sobre la producción celular. Su médico valorará el cuadro completo junto con sus antecedentes y otros parámetros de laboratorio.",
-    highMeans: "Un valor por encima del límite superior suele denominarse leucocitosis. Frente a un número elevado, el médico considerará la presencia de infecciones bacterianas, inflamación tisular, estrés físico intenso o reacciones a determinadas sustancias. Este incremento refleja con frecuencia un esfuerzo biológico activo para proteger los tejidos corporales.",
-    faqs: [
-      { q: "¿Por qué suben los leucocitos o WBC en sangre?", a: "El incremento puede deberse a procesos infecciosos, episodios de inflamación, quemaduras, cirugías recientes o estrés agudo. Un profesional médico evaluará el contexto clínico individual para definir el origen del cambio." },
-      { q: "¿Tener WBC bajo siempre es peligroso?", a: "No necesariamente; pequeñas variaciones temporales pueden ocurrir por infecciones víricas comunes o diferencias biológicas individuales. Sin embargo, su médico revisará si existen factores adicionales que requieran seguimiento periódico." },
-      { q: "¿Qué factores cotidianos pueden alterar el resultado de WBC?", a: "El ejercicio físico extenuante, el tabaquismo, el estrés emocional severo y el embarazo pueden elevar temporalmente este conteo celular. Por ello, conviene informar al especialista sobre su estilo de vida antes del análisis." },
-      { q: "¿Se necesita ayuno para medir el WBC en un panel CBC?", a: "Por lo general, la medición aislada de WBC no exige ayuno estricto, pero el panel CBC completo con frecuencia se solicita junto con análisis de glucosa o lípidos. Siempre siga las instrucciones previas del laboratorio." },
-      { q: "¿Cuál es la diferencia entre WBC y la fórmula leucocitaria?", a: "El parámetro WBC señala el total global de glóbulos blancos, mientras que la fórmula leucocitaria desglosa los tipos específicos, como neutrófilos y linfocitos. Ambos datos se complementan para ofrecer una visión detallada de las defensas." },
+    "lang": "es",
+    "slug": "wbc",
+    "enSlug": "wbc",
+    "testName": "WBC",
+    "h1": "WBC: tus glóbulos blancos, las defensas",
+    "metaDescription": "El WBC cuenta tus defensas. Aprende qué puede subirlo o bajarlo.",
+    "intro": "El WBC cuenta tus glóbulos blancos, las defensas que el cuerpo manda ante una infección.",
+    "whatItMeasures": "Este test cuenta cuántos glóbulos blancos hay en tu sangre.",
+    "rangeFact": "4,000–11,000 /µL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un conteo bajo puede querer decir que se fabrican menos o se gastan. Esto puede dejarte más expuesto a infecciones.",
+    "highMeans": "Un conteo alto suele querer decir que el cuerpo lucha contra una infección o inflamación. El estrés también puede subirlo. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué son los glóbulos blancos?",
+        "a": "Células de defensa de la sangre."
+      },
+      {
+        "q": "¿El estrés influye?",
+        "a": "Sí, puede subirlos."
+      },
+      {
+        "q": "¿Cuántos tipos hay?",
+        "a": "Varios, como neutrófilos y linfocitos. El informe los separa."
+      },
+      {
+        "q": "¿Cuándo debo avisar?",
+        "a": "Si tienes fiebre o infecciones seguidas, habla con tu doctor."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A menudo sí, para ver si vuelve a lo normal."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "hematocrit-pcv",
-    enSlug: "hematocrit-pcv",
-    testName: "Hematocrit (PCV)",
-    h1: "Hematocrit (PCV) valores normales: hombre 40–52%, mujer 36–48% | interpretar CBC",
-    metaDescription: "Aprende qué indica el Hematocrit (PCV) en tu análisis CBC, sus valores normales y cómo interpreta un profesional médico los resultados.",
-    intro: "El examen de Hematocrit, conocido de igual manera como PCV (Packed Cell Volume), evalúa la proporción de glóbulos rojos en el torrente sanguíneo. Esta cifra es fundamental para valorar cómo viaja el oxígeno hacia todos los tejidos del organismo. Un profesional de la salud analiza este dato junto con otros índices para comprender tu estado hematológico general.",
-    whatItMeasures: "Este parámetro forma parte del panel CBC y mide el porcentaje del volumen total de sangre ocupado por los eritrocitos, a diferencia de otros valores que expresan una concentración. También denominado PCV (Packed Cell Volume), sus intervalos de referencia estándar son: Men 40–52%, Women 36–48% [ICMR-NIN, 2020]. Esta proporción permite estimar si la masa de glóbulos rojos se encuentra en niveles esperados para tu cuerpo [ICMR-NIN, 2020].",
-    rangeFact: "Men 40–52%, Women 36–48% [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Cuando el porcentaje se sitúa por debajo del rango habitual, el personal médico suele contemplar factores como una menor producción de glóbulos rojos, deficiencias nutricionales de hierro o vitaminas, pérdidas sanguíneas recientes o hemodilución por exceso de líquidos. Su evaluación clínica ayuda a esclarecer el origen exacto mediante pruebas adicionales.",
-    highMeans: "Un valor por encima de lo esperado sugiere una mayor concentración celular en relación con el plasma líquido. El médico considerará posibles situaciones como deshidratación, exposición prolongada a grandes alturas, problemas respiratorios o alteraciones primarias de la médula ósea. Para definir la causa, el equipo de salud revisará tu historia clínica completa.",
-    faqs: [
-      { q: "que es el hematocrito o pcv en un examen de sangre", a: "El Hematocrit o PCV (Packed Cell Volume) es una medida incluida en el CBC que señala el porcentaje de glóbulos rojos presentes en la sangre total [ICMR-NIN, 2020]. Refleja el espacio que ocupan estas células frente a la porción líquida del plasma." },
-      { q: "por que sale bajo el Hematocrit en mi CBC", a: "Un resultado bajo suele indicar que la proporción de eritrocitos es reducida. Un médico evalúa si esto responde a deficiencias nutricionales, hemorragias o afecciones crónicas [ICMR-NIN, 2020]." },
-      { q: "que significa tener el Hematocrit alto", a: "Tener un nivel elevado significa que los glóbulos rojos ocupan una fracción mayor de la habitual en la sangre [ICMR-NIN, 2020]. Puede asociarse a deshidratación severa o a una adaptación fisiológica por vivir a gran altitud." },
-      { q: "en que se diferencia Hematocrit de hemoglobina", a: "El Hematocrit (PCV) representa un porcentaje de volumen celular en la sangre, mientras que la hemoglobina mide el peso o concentración de la proteína que transporta oxígeno [ICMR-NIN, 2020]. Ambos parámetros se complementan dentro del CBC." },
-      { q: "puede variar el Hematocrit si no tome suficiente agua", a: "Sí, una hidratación insuficiente reduce el volumen de plasma, haciendo que el porcentaje de células rojas parezca más alto sin que exista un incremento real de las mismas [ICMR-NIN, 2020]." },
+    "lang": "es",
+    "slug": "hematocrit-pcv",
+    "enSlug": "hematocrit-pcv",
+    "testName": "Hematocrit (PCV)",
+    "h1": "Hematocrito (PCV): parte roja de tu sangre",
+    "metaDescription": "El hematocrito es la parte de la sangre que son glóbulos rojos. Aprende más.",
+    "intro": "El hematocrito es la parte de tu sangre formada por glóbulos rojos, como almendras en un frasco de nueces.",
+    "whatItMeasures": "Este test mide qué porcentaje de la sangre ocupan los glóbulos rojos. En el informe puede salir como PCV.",
+    "rangeFact": "Men: 41–53%; Women: 36–46% [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede apuntar a anemia, pérdida de sangre o demasiado líquido. Puede haber cansancio o falta de aire.",
+    "highMeans": "Un valor alto puede querer decir falta de agua o más glóbulos rojos de lo usual. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué es PCV?",
+        "a": "Otro nombre del hematocrito."
+      },
+      {
+        "q": "¿El agua influye?",
+        "a": "Sí. Con poca agua puede salir más alto."
+      },
+      {
+        "q": "¿Y con mucho líquido?",
+        "a": "Puede salir más bajo."
+      },
+      {
+        "q": "¿Se mira solo?",
+        "a": "No. Se mira con la hemoglobina y el RBC."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta qué puede explicar el cambio."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "mcv",
-    enSlug: "mcv",
-    testName: "MCV",
-    h1: "MCV valores normales: 80–100 fL | interpretar volumen corpuscular medio en análisis de sangre",
-    metaDescription: "Conoce qué indica el valor de MCV en tu examen de sangre CBC, sus niveles normales según la OMS y cómo interpreta tu médico este índice.",
-    intro: "El examen de MCV permite conocer el tamaño promedio de tus glóbulos rojos a partir de una muestra sanguínea. Esta información ayuda al personal médico a comprender mejor las características de tus células y el estado general de tu sangre. Analizar este dato junto con otros parámetros ofrece una visión integral de tu salud.",
-    whatItMeasures: "Este índice evalúa el volumen corpuscular medio, es decir, el espacio físico que ocupa cada glóbulo rojo de manera individual dentro del panel CBC. Según los estándares internacionales, el rango de referencia habitual es 80–100 fL [WHO, 2011]. Mantenerse en este intervalo sugiere dimensiones celulares estándar, lo que facilita el transporte adecuado de oxígeno en el organismo.",
-    rangeFact: "80–100 fL [WHO, 2011]",
-    citation: "[WHO, 2011]",
-    lowMeans: "Un número por debajo de la referencia señala que los glóbulos rojos son más pequeños de lo habitual, una condición que en medicina se conoce como microcitosis. En estos casos, el profesional de salud suele evaluar posibles deficiencias de hierro o variaciones genéticas en la hemoglobina, revisando el cuadro clínico completo antes de sugerir pasos a seguir.",
-    highMeans: "Cuando la cifra supera el límite superior, indica la presencia de células rojas de mayor tamaño, fenómeno denominado macrocitosis. Frente a este hallazgo, el equipo de salud indagará sobre factores como los niveles de vitamina B12 o ácido fólico, el consumo de ciertas sustancias o la función del hígado, con el fin de clarificar el origen de la alteración.",
-    faqs: [
-      { q: "¿Por qué el MCV aparece junto a MCH y MCHC?", a: "El MCV, MCH y MCHC forman los índices eritrocitarios básicos del panel CBC. Mientras el primero evalúa el volumen celular, los otros dos analizan el peso y la concentración de hemoglobina en cada glóbulo rojo, aportando información complementaria a tu médico." },
-      { q: "¿Tener el MCV fuera de rango indica una enfermedad grave?", a: "No necesariamente, ya que variaciones leves ocurren por factores temporales, hábitos de alimentación o cambios en la hidratación. Tu médico analizará la cifra en conjunto con tu historia personal y otros análisis antes de emitir una valoración clínica." },
-      { q: "¿Cómo debo prepararme para un análisis de MCV?", a: "Al formar parte de un panel CBC, generalmente solo se requiere un ayuno breve si va acompañado de otros estudios como glucosa o lípidos. Sigue siempre las indicaciones previas que te haya dado el laboratorio o tu médico." },
-      { q: "¿El resultado de MCV puede variar según la edad?", a: "Sí, los valores de referencia pueden presentar diferencias naturales en recién nacidos, niños pequeños y personas de edad avanzada. Por esta razón, el personal de salud siempre interpreta el informe según la etapa de vida del paciente." },
-      { q: "¿Qué especialista revisa estos resultados sanguíneos?", a: "Un médico general puede interpretar los datos iniciales de tu examen y orientarte. Si existen alteraciones complejas en las células sanguíneas, podría sugerir una consulta con un hematólogo para una evaluación más detallada." },
+    "lang": "es",
+    "slug": "mcv",
+    "enSlug": "mcv",
+    "testName": "MCV",
+    "h1": "MCV: el tamaño de tus glóbulos rojos",
+    "metaDescription": "El MCV muestra si tus glóbulos rojos son pequeños o grandes. Aprende más.",
+    "intro": "El MCV muestra el tamaño promedio de los glóbulos rojos que llevan el oxígeno.",
+    "whatItMeasures": "Se mide en femtolitros (fL), una medida muy pequeña. Sale en el conteo completo de sangre.",
+    "rangeFact": "80–100 fL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo quiere decir células más pequeñas. Puede unirse a poco hierro o al rasgo de talasemia, algo heredado.",
+    "highMeans": "Un valor alto quiere decir células más grandes. Puede unirse a poca vitamina B12 o folato, o a mucho alcohol. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué quiere decir MCV?",
+        "a": "Es el volumen medio de cada glóbulo rojo."
+      },
+      {
+        "q": "¿Qué puede haber si está alto?",
+        "a": "A menudo poca B12 o folato, alcohol o algunas pastillas. Tu doctor lo revisa."
+      },
+      {
+        "q": "¿Qué se mira si está bajo?",
+        "a": "La ferritina y la hemoglobina, por el hierro."
+      },
+      {
+        "q": "¿Debo preocuparme si está alto?",
+        "a": "Un solo valor no prueba algo serio. Coméntalo."
+      },
+      {
+        "q": "¿Cambia según el laboratorio?",
+        "a": "Sí. Compara con el rango de tu informe."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "mch",
-    enSlug: "mch",
-    testName: "MCH",
-    h1: "MCH valores normales: 27–33 pg | interpretar hemoglobina corpuscular media en análisis",
-    metaDescription: "Descubre qué es el MCH en el hemograma CBC, sus valores de referencia normales y qué evalúa un médico ante cifras altas o bajas.",
-    intro: "El parámetro MCH indica la masa promedio de hemoglobina presente en cada glóbulo rojo. Este dato ayuda a comprender cómo las células sanguíneas transportan oxígeno por todo el cuerpo. Los profesionales de la salud evalúan este número junto con otros marcadores para conocer el estado general de la sangre.",
-    whatItMeasures: "Dentro del panel CBC, el MCH mide el peso medio de la hemoglobina contenida en un eritrocito individual. El rango de referencia comúnmente aceptado es 27–33 pg [WHO, 2011]. Un resultado dentro de esta escala señala un contenido de hemoglobina adecuado para el tamaño celular habitual [WHO, 2011].",
-    rangeFact: "27–33 pg [WHO, 2011]",
-    citation: "[WHO, 2011]",
-    lowMeans: "Si el valor resulta menor a 27–33 pg [WHO, 2011], un médico suele analizar posibles deficiencias de hierro o problemas en la síntesis de hemoglobina. También revisará si existe pérdida de sangre o alguna condición hereditaria que altere los glóbulos rojos. Para confirmar el origen, el especialista solicitará evaluaciones complementarias adicionales.",
-    highMeans: "Una cifra superior a 27–33 pg [WHO, 2011] sugiere que los eritrocitos contienen una cantidad mayor de hemoglobina, algo frecuente cuando las células son inusualmente grandes. El personal médico valorará factores como niveles bajos de vitamina B12 o ácido fólico, así como la función del hígado o el consumo de alcohol. El médico interpretará este hallazgo de manera individualizada.",
-    faqs: [
-      { q: "¿Qué diferencia hay entre MCH, MCV y MCHC?", a: "Todos son índices eritrocitarios del panel CBC [WHO, 2011]. Mientras que el MCV describe el tamaño del glóbulo rojo, el MCH cuantifica el peso de la hemoglobina por célula y el MCHC calcula la concentración de esa proteína respecto al volumen total del eritrocito." },
-      { q: "¿Por qué baja el MCH en sangre?", a: "Un MCH por debajo de 27–33 pg [WHO, 2011] puede aparecer por escasez de hierro en el organismo o por alteraciones en la producción de hemoglobina. Un médico valorará el cuadro clínico integral antes de indicar pasos a seguir." },
-      { q: "¿Cuáles son los valores normales de MCH?", a: "El intervalo de referencia estándar para adultos se sitúa en 27–33 pg [WHO, 2011]. No obstante, cada laboratorio puede mostrar pequeñas variaciones según la tecnología empleada en el CBC." },
-      { q: "¿Tener el MCH alto es peligroso?", a: "Un valor elevado respecto a 27–33 pg [WHO, 2011] no define una emergencia por sí solo. El médico examina el resultado en conjunto con la clínica y otros parámetros sanguíneos para determinar su relevancia." },
-      { q: "¿Necesito estar en ayunas para la prueba de MCH?", a: "El análisis de MCH forma parte del CBC, examen que habitualmente no exige un ayuno prolongado a menos que la orden médica incluya determinaciones de glucosa o perfil lipídico. Siempre conviene revisar las instrucciones del laboratorio." },
+    "lang": "es",
+    "slug": "mch",
+    "enSlug": "mch",
+    "testName": "MCH",
+    "h1": "MCH: cuánta hemoglobina lleva cada célula",
+    "metaDescription": "El MCH muestra la hemoglobina de cada glóbulo rojo. Aprende a leerlo.",
+    "intro": "El MCH muestra cuánta proteína que lleva oxígeno hay en cada glóbulo rojo, en promedio.",
+    "whatItMeasures": "La proteína es la hemoglobina. Este número sale en el conteo de sangre.",
+    "rangeFact": "27–33 pg [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo quiere decir menos hemoglobina en cada célula. Suele unirse a poco hierro.",
+    "highMeans": "Un valor alto suele verse con células más grandes. Puede unirse a poca vitamina B12 o folato. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿En qué se diferencia del MCV?",
+        "a": "El MCV mide el tamaño. El MCH, la hemoglobina de cada célula."
+      },
+      {
+        "q": "¿El hierro influye?",
+        "a": "Sí. Con poco hierro suele bajar."
+      },
+      {
+        "q": "¿Se lee solo?",
+        "a": "No. Se mira con otros datos del conteo."
+      },
+      {
+        "q": "¿Qué comentar al doctor?",
+        "a": "Tu cansancio, tu comida y lo que tomas."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A veces, para ver cómo cambia."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "mchc",
-    enSlug: "mchc",
-    testName: "MCHC",
-    h1: "MCHC valores normales: 32–36 g/dL | interpretar concentración de hemoglobina corpuscular",
-    metaDescription: "Descubre qué significa MCHC en tu examen de sangre CBC, sus valores normales de referencia y cómo interpreta un médico tus resultados.",
-    intro: "El MCHC evalúa la concentración promedio de hemoglobina presente en cada glóbulo rojo. Esta medición ayuda a comprender la densidad de oxígeno que pueden transportar las células sanguíneas. Conocer este parámetro permite que los profesionales de la salud obtengan un panorama claro sobre la sangre.",
-    whatItMeasures: "Dentro del panel CBC, el MCHC calcula cuánta hemoglobina hay en proporción al volumen total del eritrocito. El rango de referencia establecido es 32–36 g/dL [WHO, 2011]. Un resultado dentro de este intervalo indica una proporción habitual de proteínas transportadoras de oxígeno en el torrente sanguíneo [WHO, 2011].",
-    rangeFact: "32–36 g/dL [WHO, 2011]",
-    citation: "[WHO, 2011]",
-    lowMeans: "Cuando el índice se sitúa por debajo del rango habitual, el médico valorará una posible deficiencia en la producción de hemoglobina o problemas en la absorción de hierro [WHO, 2011]. El equipo médico suele revisar otros índices complementarios para investigar si existe pérdida de sangre o alteraciones nutricionales antes de llegar a una conclusión [WHO, 2011].",
-    highMeans: "Una cifra por encima del límite superior suele señalar que la hemoglobina se encuentra muy concentrada dentro de los glóbulos rojos [WHO, 2011]. Frente a este hallazgo, el médico considerará factores como la deshidratación o variaciones en la forma física de las células, solicitando exámenes adicionales para corroborar la muestra si fuese necesario [WHO, 2011].",
-    faqs: [
-      { q: "¿Qué diferencia hay entre MCHC, MCV y MCH en mi estudio?", a: "El MCV mide el tamaño físico de los glóbulos rojos, mientras que MCH indica el peso de la hemoglobina por célula [WHO, 2011]. En cambio, el MCHC refleja la concentración de esa hemoglobina según el volumen celular total [WHO, 2011]." },
-      { q: "¿Por qué sale bajo el MCHC en mi hemograma?", a: "Un nivel bajo ocurre con frecuencia cuando el cuerpo dispone de poco hierro o cuando la síntesis de hemoglobina disminuye [WHO, 2011]. El profesional médico analizará el cuadro general para determinar el origen de esta variación [WHO, 2011]." },
-      { q: "¿Tener MCHC alto es peligroso?", a: "No siempre representa un problema grave, ya que a veces surge por deshidratación o por la presencia de aglutininas en la muestra [WHO, 2011]. Corresponde a un médico evaluar si requiere seguimiento o pruebas complementarias [WHO, 2011]." },
-      { q: "¿Cómo debo prepararme para una prueba de MCHC?", a: "Dado que forma parte de la analítica CBC habitual, las indicaciones suelen ser mínimas, aunque algunos laboratorios solicitan un breve ayuno [WHO, 2011]. Lo ideal es consultar las instrucciones previas con el centro de toma de muestras [WHO, 2011]." },
-      { q: "¿Puede cambiar el resultado de MCHC por tomar poca agua?", a: "Sí, una reducción importante de líquidos corporales puede alterar el volumen del plasma y elevar temporalmente esta cifra [WHO, 2011]. Al rehidratarse de forma adecuada, los valores sanguíneos suelen estabilizarse nuevamente [WHO, 2011]." },
+    "lang": "es",
+    "slug": "mchc",
+    "enSlug": "mchc",
+    "testName": "MCHC",
+    "h1": "MCHC: qué tan llenos están tus glóbulos rojos",
+    "metaDescription": "El MCHC muestra cuánta hemoglobina va concentrada en cada célula.",
+    "intro": "El MCHC muestra qué tan apretada está la hemoglobina dentro de tus glóbulos rojos.",
+    "whatItMeasures": "La hemoglobina es la proteína que lleva oxígeno. Este número compara su cantidad con el tamaño de las células.",
+    "rangeFact": "32–36 g/dL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede unirse a poco hierro o al rasgo de talasemia. Las células van menos llenas de hemoglobina.",
+    "highMeans": "Un valor alto puede verse en algunos cambios heredados de los glóbulos rojos o con mucha falta de agua. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué es el rasgo de talasemia?",
+        "a": "Algo heredado que puede cambiar el tamaño y contenido de los glóbulos rojos."
+      },
+      {
+        "q": "¿En qué se diferencia del MCH?",
+        "a": "El MCH mide la cantidad por célula. El MCHC, qué tan concentrada va."
+      },
+      {
+        "q": "¿El agua influye?",
+        "a": "Mucha falta de agua puede subirlo."
+      },
+      {
+        "q": "¿Se lee solo?",
+        "a": "No. Se lee con el resto del conteo de sangre."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta si conviene mirar el hierro u otros análisis."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "neutrophils",
-    enSlug: "neutrophils",
-    testName: "Neutrophils",
-    h1: "Neutrophils valores normales: 40–70% del WBC | interpretar neutrófilos en análisis de sangre",
-    metaDescription: "Conoce qué indican los Neutrophils en tu examen CBC, sus valores de referencia normales y qué evalúa el médico ante cifras altas o bajas.",
-    intro: "Los Neutrophils son el tipo más común de glóbulos blancos que circulan por el torrente sanguíneo para defender al cuerpo frente a infecciones bacterianas y otros desafíos biológicos. Conocer su proporción ayuda a entender la respuesta inmunológica activa del organismo. Si acabas de recibir los resultados de tu laboratorio, este parámetro orienta al personal médico sobre posibles procesos inflamatorios en curso.",
-    whatItMeasures: "Esta prueba evalúa la cantidad relativa de estas células defensivas dentro del diferencial de WBC en un panel CBC, expresada como una proporción de los glóbulos blancos y no como una concentración aislada. El intervalo de referencia estándar corresponde a 40–70% of WBC [ICMR-NIN, 2020]. Su medición permite vigilar el equilibrio celular del sistema inmune ante diversas condiciones fisiológicas [ICMR-NIN, 2020].",
-    rangeFact: "40–70% of WBC [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un porcentaje inferior al rango esperado, conocido técnicamente como neutropenia, sugiere que la médula ósea produce menos defensas o que estas se consumen con rapidez. Ante este hallazgo, el médico analizará posibles infecciones virales recientes, deficiencias nutricionales o el impacto de ciertas terapias previas antes de establecer una conclusión.",
-    highMeans: "Un nivel superior al intervalo normal suele reflejar una reacción defensiva rápida del organismo, habitualmente frente a infecciones bacterianas agudas, lesiones tisulares o periodos de tensión física intensa. El profesional de la salud considerará estos resultados junto con tus síntomas clínicos y el resto de los parámetros hemáticos para comprender el cuadro general.",
-    faqs: [
-      { q: "¿Por qué aparecen los Neutrophils altos en un examen CBC?", a: "Un valor elevado suele indicar que el cuerpo responde a una infección bacteriana, quemadura o inflamación aguda. El médico revisará tus síntomas para determinar el origen exacto del incremento [ICMR-NIN, 2020]." },
-      { q: "¿Qué pasa si mis Neutrophils están bajos?", a: "Cifras bajas pueden hacer que el cuerpo sea más vulnerable a microorganismos. Tu médico evaluará si se debe a un virus reciente, factores autoinmunes o efectos secundarios de alguna terapia [ICMR-NIN, 2020]." },
-      { q: "¿Es lo mismo Neutrophils que WBC total?", a: "No; el WBC total cuenta todos los glóbulos blancos reunidos, mientras que los Neutrophils miden el porcentaje específico de este subtipo celular dentro del panel CBC [ICMR-NIN, 2020]." },
-      { q: "¿El estrés puede alterar el nivel de Neutrophils?", a: "Sí, el esfuerzo físico intenso o el estrés biológico agudo pueden elevar temporalmente este porcentaje sin que exista una infección real. El médico siempre interpreta los números según el contexto de cada persona." },
-      { q: "¿Qué hacer si tengo los Neutrophils fuera de rango?", a: "Lo ideal es llevar el informe analítico a una consulta médica para una valoración completa. El profesional de la salud determinará si necesitas pruebas adicionales o simplemente seguimiento." },
+    "lang": "es",
+    "slug": "neutrophils",
+    "enSlug": "neutrophils",
+    "testName": "Neutrophils",
+    "h1": "Neutrófilos: las primeras defensas en llegar",
+    "metaDescription": "Los neutrófilos frenan infecciones. Aprende qué puede cambiar su valor.",
+    "intro": "Los neutrófilos son glóbulos blancos que llegan primero a pelear contra las infecciones.",
+    "whatItMeasures": "Este número suele salir como porcentaje de todos tus glóbulos blancos.",
+    "rangeFact": "50–70% [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un porcentaje bajo puede unirse a un virus, a algunas pastillas o a que la médula del hueso fabrique menos. Coméntalo con tu doctor.",
+    "highMeans": "Un porcentaje alto suele querer decir que el cuerpo lucha contra bacterias. El estrés físico o algunas pastillas también lo suben.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Porcentaje o número, cuál importa?",
+        "a": "Se miran los dos. El número absoluto ayuda a entender el porcentaje."
+      },
+      {
+        "q": "¿El estrés los sube?",
+        "a": "El estrés del cuerpo puede subirlos."
+      },
+      {
+        "q": "¿Las pastillas influyen?",
+        "a": "Algunas sí. Cuenta todo lo que tomas."
+      },
+      {
+        "q": "¿Cuándo avisar rápido?",
+        "a": "Si tienes fiebre y este valor está bajo, habla pronto con un doctor."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A menudo sí."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "lymphocytes",
-    enSlug: "lymphocytes",
-    testName: "Lymphocytes",
-    h1: "Lymphocytes valores normales: 20–40% del WBC | interpretar linfocitos en análisis CBC",
-    metaDescription: "Descubre qué indican los Lymphocytes en tu informe de CBC, sus valores de referencia normales y cómo interpreta los resultados el personal médico.",
-    intro: "Los Lymphocytes son un tipo esencial de glóbulos blancos que forman parte activa del sistema inmunitario. Esta prueba examina la proporción de estas células encargadas de defender al organismo frente a diversas infecciones. Su análisis regular ayuda a comprender el estado general de las defensas biológicas.",
-    whatItMeasures: "Dentro del panel CBC, el recuento diferencial de WBC no evalúa este parámetro de forma aislada, sino como un porcentaje del total de glóbulos blancos. El rango de referencia habitual se sitúa en 20–40% of WBC [ICMR-NIN, 2020]. Esta proporción refleja cuántas células de defensa pertenecen específicamente a esta estirpe inmunológica frente a otros tipos celulares presentes en la circulación.",
-    rangeFact: "20–40% of WBC [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Cuando la cifra se ubica por debajo del nivel esperado, un profesional médico revisará el contexto completo de salud. Un porcentaje disminuido puede vincularse a periodos de estrés físico agudo, respuestas inmunológicas específicas o efectos secundarios de ciertas terapias. El especialista complementará este hallazgo con otros exámenes para entender la situación global sin apresurar conclusiones.",
-    highMeans: "Una elevación en este porcentaje suele motivar al médico a investigar la presencia de procesos infecciosos recientes o en curso, comúnmente de origen viral. El médico valorará si este incremento representa una reacción esperada del cuerpo ante un agente externo o si amerita un seguimiento prolongado mediante análisis de sangre adicionales.",
-    faqs: [
-      { q: "¿Por qué aparecen los Lymphocytes dentro del panel CBC?", a: "Los Lymphocytes forman parte de la fórmula leucocitaria o recuento diferencial de WBC dentro del panel CBC. Indican el porcentaje de glóbulos blancos especializados en la respuesta inmune adaptativa." },
-      { q: "¿Cuál es el valor normal de Lymphocytes en la sangre?", a: "De acuerdo con las guías estándar, el rango esperado suele ser 20–40% of WBC [ICMR-NIN, 2020]. No obstante, cada laboratorio puede presentar pequeñas variaciones según su metodología de análisis." },
-      { q: "¿Tener Lymphocytes altos siempre significa una infección grave?", a: "No necesariamente. Un porcentaje alto a menudo refleja una reacción habitual y transitoria del cuerpo frente a virus comunes como un resfriado, por lo que el médico siempre analiza los síntomas globales." },
-      { q: "¿Es necesario estar en ayunas para medir los Lymphocytes?", a: "Generalmente el CBC completo se realiza con un ayuno breve de unas pocas horas si se combina con otras pruebas, aunque para medir los Lymphocytes por sí solos no siempre se exige una restricción estricta de alimentos." },
-      { q: "¿Qué debo hacer si mis resultados de Lymphocytes están alterados?", a: "Lo adecuado es llevar el reporte ante un médico calificado. El profesional interpretará los números junto con tu historial clínico antes de decidir si requiere pruebas complementarias." },
+    "lang": "es",
+    "slug": "lymphocytes",
+    "enSlug": "lymphocytes",
+    "testName": "Lymphocytes",
+    "h1": "Linfocitos: defensas que recuerdan a los gérmenes",
+    "metaDescription": "Los linfocitos fabrican anticuerpos. Aprende qué puede subirlos o bajarlos.",
+    "intro": "Los linfocitos son glóbulos blancos que fabrican anticuerpos y atacan gérmenes concretos.",
+    "whatItMeasures": "El resultado suele salir como porcentaje de tus glóbulos blancos.",
+    "rangeFact": "20–40% [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un porcentaje bajo puede unirse a una infección fuerte, a pastillas que bajan las defensas o a mala nutrición. Coméntalo con tu doctor.",
+    "highMeans": "Un porcentaje alto suele querer decir que el cuerpo pelea con un virus. También puede ser una respuesta normal de defensa.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué hacen los linfocitos?",
+        "a": "Fabrican anticuerpos y atacan gérmenes."
+      },
+      {
+        "q": "¿Un virus los sube?",
+        "a": "A menudo sí."
+      },
+      {
+        "q": "¿La comida influye?",
+        "a": "La mala nutrición puede bajarlos."
+      },
+      {
+        "q": "¿El porcentaje basta?",
+        "a": "No. Se mira con el número total de glóbulos blancos."
+      },
+      {
+        "q": "¿Qué le cuento al doctor?",
+        "a": "Infecciones recientes y lo que tomas."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "monocytes",
-    enSlug: "monocytes",
-    testName: "Monocytes",
-    h1: "Monocytes valores normales: 2–10% del WBC | interpretar monocitos en análisis de sangre",
-    metaDescription: "Aprende qué indican los Monocytes en tu prueba de sangre CBC, sus valores normales y cuándo consultar con un profesional de la salud.",
-    intro: "Los Monocytes son un tipo de glóbulo blanco fundamental para las defensas del organismo, encargados de combatir agentes invasores y limpiar desechos celulares. Conocer su proporción ayuda a entender cómo responde el cuerpo ante diversas situaciones clínicas. Un médico evalúa estos resultados siempre en conjunto con otros marcadores globales.",
-    whatItMeasures: "Este parámetro evalúa el porcentaje de estos glóbulos blancos frente al total de leucocitos dentro de la fórmula leucocitaria del panel CBC. El intervalo de referencia estándar es 2–10% of WBC [ICMR-NIN, 2020]. Al no ser una prueba aislada, su interpretación depende del conteo global de WBC.",
-    rangeFact: "2–10% of WBC [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Una cifra inferior al rango esperado se conoce como monocitopenia. Frente a este hallazgo, el equipo médico indagará posibles causas en la médula ósea, infecciones agudas o reacciones a ciertas terapias previas. El especialista valorará el cuadro clínico integral antes de definir los pasos a seguir.",
-    highMeans: "Un valor elevado suele denominarse monocitosis. En esta situación, el médico revisará si existen procesos inflamatorios prolongados, infecciones crónicas o alteraciones hematológicas. La presencia de cifras altas orienta la búsqueda clínica, pero requiere un análisis pormenorizado junto con la historia del paciente.",
-    faqs: [
-      { q: "¿Por qué se miden los Monocytes en un examen CBC?", a: "Se miden para conocer la distribución de las defensas celulares y vigilar cómo reacciona el organismo ante posibles infecciones o inflamaciones. Ayudan al médico a obtener una visión detallada del estado inmune." },
-      { q: "¿Qué factores pueden alterar el porcentaje de Monocytes?", a: "Infecciones virales, bacterias, estrés físico severo y procesos inflamatorios pueden modificar este valor. Por ello, el profesional médico siempre analiza el resultado junto con el resto del panel." },
-      { q: "¿Tener Monocytes altos significa una enfermedad grave?", a: "No necesariamente. Un aumento temporal puede responder a una infección reciente en fase de resolución o a una inflamación leve que el médico evaluará en consulta." },
-      { q: "¿Es necesario repetir el análisis de sangre si salen alterados?", a: "El médico puede solicitar una nueva muestra para confirmar si la variación fue transitoria o si amerita estudios adicionales más específicos." },
-      { q: "¿Se analiza este valor por separado o con otros glóbulos blancos?", a: "Forma parte del desglose diferencial de WBC en el panel CBC, por lo que nunca se evalúa de manera aislada sino en conjunto con neutrófilos, linfocitos y eosinófilos." },
+    "lang": "es",
+    "slug": "monocytes",
+    "enSlug": "monocytes",
+    "testName": "Monocytes",
+    "h1": "Monocitos: las defensas que limpian",
+    "metaDescription": "Los monocitos tragan gérmenes. Aprende qué muestra un valor alto o bajo.",
+    "intro": "Los monocitos son glóbulos blancos grandes que tragan gérmenes y ayudan a calmar la inflamación.",
+    "whatItMeasures": "Este número suele salir como porcentaje de tus glóbulos blancos.",
+    "rangeFact": "2–8% [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un porcentaje bajo es menos común. Puede unirse a que la médula del hueso fabrique menos. Coméntalo con tu doctor.",
+    "highMeans": "Un porcentaje alto puede apuntar a una infección o inflamación que dura. También puede salir al recuperarte de una enfermedad.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Para qué sirven?",
+        "a": "Para tragar gérmenes y limpiar."
+      },
+      {
+        "q": "¿Sube al recuperarme?",
+        "a": "Puede pasar, sí."
+      },
+      {
+        "q": "¿Se mira solo?",
+        "a": "No. Con los demás glóbulos blancos."
+      },
+      {
+        "q": "¿Cada laboratorio da el mismo rango?",
+        "a": "No siempre. Mira el de tu informe."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A veces, para ver si vuelve a lo normal."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "eosinophils",
-    enSlug: "eosinophils",
-    testName: "Eosinophils",
-    h1: "Eosinophils valores normales: 1–6% del WBC | interpretar eosinófilos en análisis CBC",
-    metaDescription: "Revisa qué significa el nivel de Eosinophils en tu análisis CBC, sus valores normales y cuándo consultar con un médico sobre tus glóbulos blancos.",
-    intro: "Los Eosinophils son un tipo específico de glóbulos blancos que forman parte del sistema inmunitario. Esta prueba evalúa su proporción en la sangre para entender cómo responde el cuerpo ante diversas condiciones o estímulos externos. Su análisis permite al profesional médico observar el equilibrio de las células de defensa en el organismo.",
-    whatItMeasures: "Dentro del panel CBC, los Eosinophils no se analizan de forma aislada, sino como un porcentaje de los WBC en el diferencial leucocitario. Este recuento refleja la fracción de estas células defensivas activas, con un intervalo de referencia de 1–6% of WBC [ICMR-NIN, 2020]. Su presencia adecuada ayuda a evaluar la respuesta inmunitaria general [ICMR-NIN, 2020].",
-    rangeFact: "1–6% of WBC [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un porcentaje bajo suele ser un hallazgo frecuente y muchas veces carece de repercusión clínica aislada. El personal médico valorará si este resultado coincide con situaciones de estrés físico severo, infecciones agudas o el uso de ciertas terapias con esteroides, interpretando la cifra siempre en conjunto con los demás componentes del hemograma [ICMR-NIN, 2020].",
-    highMeans: "Un valor por encima de lo habitual orientará al médico a investigar posibles reacciones alérgicas, episodios de asma, afecciones de la piel o la presencia de parásitos en el organismo [ICMR-NIN, 2020]. El especialista revisará su historial clínico completo y sus síntomas para determinar si se requieren pruebas complementarias antes de emitir un juicio definitivo [ICMR-NIN, 2020].",
-    faqs: [
-      { q: "¿Qué significa tener Eosinophils altos en mi análisis CBC?", a: "Tener una cifra elevada sugiere que el sistema inmune podría estar reaccionando ante alérgenos, infecciones parasitarias o procesos inflamatorios [ICMR-NIN, 2020]. Su médico analizará este porcentaje junto con los WBC totales para brindar una explicación precisa." },
-      { q: "¿Cuál es el valor normal de Eosinophils en sangre?", a: "El rango establecido para un adulto saludable es de 1–6% of WBC [ICMR-NIN, 2020]. Este número representa la proporción relativa de estas células defensivas respecto al total de glóbulos blancos." },
-      { q: "¿Por qué los Eosinophils no se piden como una prueba individual?", a: "Porque funcionan como un subgrupo dentro del diferencial de leucocitos en el panel CBC [ICMR-NIN, 2020]. Observarlos en combinación con otros WBC ofrece una visión clínica mucho más completa que analizarlos por separado." },
-      { q: "¿Puede el estrés laboral o físico alterar mis Eosinophils?", a: "Sí, estados de estrés fisiológico intenso o descargas elevadas de cortisol pueden hacer que este porcentaje disminuya temporalmente [ICMR-NIN, 2020]. Un profesional médico siempre contextualiza estos valores con su situación diaria y de salud." },
-      { q: "¿Tener Eosinophils en 0% es peligroso?", a: "Un valor de cero o cercano a cero no suele ser alarmante por sí solo si el resto del panel CBC se encuentra equilibrado [ICMR-NIN, 2020]. Solo un médico puede determinar si este dato requiere seguimiento específico según sus síntomas." },
+    "lang": "es",
+    "slug": "eosinophils",
+    "enSlug": "eosinophils",
+    "testName": "Eosinophils",
+    "h1": "Eosinófilos: alergias y parásitos",
+    "metaDescription": "Los eosinófilos suben con alergias o parásitos. Aprende qué muestran.",
+    "intro": "Los eosinófilos son glóbulos blancos que actúan en las alergias y contra algunos parásitos.",
+    "whatItMeasures": "El resultado suele salir como porcentaje de tus glóbulos blancos.",
+    "rangeFact": "1–4% [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un porcentaje bajo normalmente no es motivo de preocupación.",
+    "highMeans": "Un porcentaje alto puede apuntar a alergias, asma o una infección por parásitos. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Una alergia los sube?",
+        "a": "Puede subirlos."
+      },
+      {
+        "q": "¿Y los parásitos?",
+        "a": "También pueden subirlos."
+      },
+      {
+        "q": "¿Me preocupo si están bajos?",
+        "a": "Normalmente no."
+      },
+      {
+        "q": "¿Qué le cuento al doctor?",
+        "a": "Picor, problemas para respirar, viajes y lo que tomas."
+      },
+      {
+        "q": "¿Se lee solo?",
+        "a": "No. Con tus síntomas y el resto del conteo."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "basophils",
-    enSlug: "basophils",
-    testName: "Basophils",
-    h1: "Basophils valores normales: 0–1% del WBC | interpretar basófilos en análisis de sangre",
-    metaDescription: "Descubre qué son los Basophils en tu examen CBC, sus valores de referencia normales y qué evalúa un médico ante cifras altas o bajas.",
-    intro: "Los Basophils son un tipo de glóbulo blanco que participa en las respuestas inmunitarias y alérgicas del cuerpo. Aunque representan una porción pequeña de las defensas, su análisis permite al personal médico valorar la presencia de inflamación o reacciones del organismo. Este parámetro siempre se examina en conjunto con los demás componentes sanguíneos para comprender el estado de salud general.",
-    whatItMeasures: "Dentro del panel CBC, el recuento diferencial de WBC incluye a los Basophils como un porcentaje de los glóbulos blancos totales y no como un análisis aislado. Esta medición ayuda a evaluar cómo responde el sistema inmune ante diversas condiciones. Su valor de referencia estándar es 0–1% of WBC [ICMR-NIN, 2020].",
-    rangeFact: "0–1% of WBC [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un porcentaje bajo o de cero suele considerarse habitual debido a que su proporción estándar ya es sumamente reducida. Frente a un nivel disminuido, un profesional de la salud suele examinar el cuadro completo del paciente, considerando factores como estrés intenso o reacciones alérgicas agudas, sin asumir una patología específica de forma aislada.",
-    highMeans: "Un nivel elevado, conocido como basofilia, puede ser revisado por el médico como un indicio de procesos inflamatorios continuos, afecciones alérgicas o ciertas alteraciones en la médula ósea. El especialista valorará estos hallazgos junto con otros marcadores del CBC e historial clínico para determinar los pasos a seguir.",
-    faqs: [
-      { q: "¿Qué función tienen los Basophils en el cuerpo?", a: "Son células que liberan histamina y otras sustancias químicas esenciales para responder a infecciones parasitarias y procesos de hipersensibilidad o alergia." },
-      { q: "¿Tener Basophils en 0% es malo?", a: "Generalmente no, ya que el rango normal comienza en cero según el estándar 0–1% of WBC [ICMR-NIN, 2020]. Su médico interpretará este número junto con el total de WBC." },
-      { q: "¿Por qué suben los Basophils en la sangre?", a: "Pueden incrementarse ante inflamación persistente, asma, rinitis o alteraciones hematológicas, por lo que el especialista siempre busca la causa subyacente." },
-      { q: "¿Los Basophils se piden como una prueba individual?", a: "No se solicitan solos; forman parte del diferencial de leucocitos dentro de un análisis general de sangre conocido como CBC." },
-      { q: "¿Qué debo hacer si mis Basophils salieron alterados?", a: "Lo más aconsejable es compartir los resultados de su CBC con un profesional médico para una evaluación integral y personalizada." },
+    "lang": "es",
+    "slug": "basophils",
+    "enSlug": "basophils",
+    "testName": "Basophils",
+    "h1": "Basófilos: los glóbulos blancos menos comunes",
+    "metaDescription": "Los basófilos son muy pocos. Aprende qué puede subirlos y cómo leerlos.",
+    "intro": "Los basófilos son los glóbulos blancos más raros y participan en alergias e inflamación.",
+    "whatItMeasures": "El resultado suele salir como porcentaje de tus glóbulos blancos. Normalmente hay muy pocos.",
+    "rangeFact": "0–1% [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo normalmente no preocupa. Ya de por sí hay muy pocos.",
+    "highMeans": "Un porcentaje alto puede verse con algunas reacciones alérgicas o inflamaciones. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Por qué salen tan pocos?",
+        "a": "Son los menos comunes de los glóbulos blancos."
+      },
+      {
+        "q": "¿Cero es malo?",
+        "a": "Un valor bajo normalmente no preocupa."
+      },
+      {
+        "q": "¿Las alergias los suben?",
+        "a": "Pueden subirlos."
+      },
+      {
+        "q": "¿Se miran solos?",
+        "a": "No. Con el resto del conteo."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta si tus alergias u otra cosa lo explican."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "sgot-ast",
-    enSlug: "ast-sgot",
-    testName: "AST (SGOT)",
-    h1: "SGOT (AST) valores normales: 10–40 U/L | interpretar transaminasa en análisis hepático",
-    metaDescription: "Aprende qué evalúa el análisis de AST (SGOT) en el perfil LFT, sus valores normales de referencia y cómo interpreta un médico tus resultados.",
-    intro: "El análisis de AST, también llamado SGOT, evalúa una enzima presente principalmente en el hígado y el tejido muscular. Conocer su concentración en sangre ayuda a vigilar el bienestar hepático de forma preventiva o rutinaria. Un profesional de la salud revisa este valor en conjunto con otros marcadores para comprender mejor tu estado general.",
-    whatItMeasures: "Este examen cuantifica la aspartato aminotransferasa, identificada habitualmente como AST o SGOT, la cual forma parte esencial del panel LFT (Liver Function Test). La mayor parte de esta proteína reside dentro de las células del hígado, el corazón y los músculos, pasando al torrente sanguíneo cuando ocurren alteraciones celulares. El intervalo de referencia habitual es 10–40 U/L [AASLD, 2023]. Un médico analiza este dato junto con la enzima ALT para observar la integridad de los tejidos analizados.",
-    rangeFact: "10–40 U/L [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Tener cifras por debajo de lo habitual en este parámetro rara vez indica una complicación relevante y suele considerarse normal en muchas personas sanas. El personal médico valorará si este hallazgo aislado se relaciona con deficiencias nutricionales específicas, como niveles bajos de vitamina B6, o si simplemente refleja una actividad celular reducida sin impacto negativo sobre el organismo.",
-    highMeans: "Un nivel superior al rango normal sugiere que ciertas células del hígado o los músculos han liberado más enzimas hacia la sangre. En la consulta, el médico examinará posibles causas como esfuerzo físico intenso, inflamación del tejido hepático o el efecto de suplementos y toxinas, indicando si conviene realizar exploraciones adicionales para entender el origen de esta elevación.",
-    faqs: [
-      { q: "que significa AST SGOT en un examen de sangre", a: "Representa la enzima aspartato aminotransferasa, evaluada dentro del panel LFT para conocer la salud del hígado y otros tejidos corporales." },
-      { q: "por que sale el AST alto en el analisis", a: "Puede elevarse por ejercicio muscular muy intenso, sobrecarga hepática o el consumo de ciertas sustancias; el médico revisará la causa de forma individualizada." },
-      { q: "cual es la diferencia entre AST y ALT", a: "Ambas integran el panel LFT, pero ALT se concentra casi exclusivamente en el hígado, mientras que AST o SGOT también se encuentra ampliamente en los músculos y el corazón." },
-      { q: "que debo hacer si mi resultado de SGOT es anormal", a: "Lo más aconsejable es mostrar el informe de laboratorio a un médico para que interprete la cifra globalmente junto con otros parámetros clínicos." },
-      { q: "se necesita ayuno para la prueba de AST", a: "Frecuentemente se aconseja un ayuno de 8 a 12 horas antes de la extracción sanguínea, según las indicaciones específicas que señale el laboratorio." },
+    "lang": "es",
+    "slug": "sgot-ast",
+    "enSlug": "ast-sgot",
+    "testName": "AST (SGOT)",
+    "h1": "AST (SGOT): hígado, corazón y músculos",
+    "metaDescription": "La AST sale del hígado, corazón o músculos. Aprende qué muestra.",
+    "intro": "La AST es una enzima que pasa a la sangre cuando células del hígado, corazón o músculos sufren.",
+    "whatItMeasures": "Este test mide cuánta AST hay en tu sangre. En muchos informes sale como SGOT.",
+    "rangeFact": "10–40 U/L [AASLD, 2023]",
+    "citation": "[AASLD, 2023]",
+    "lowMeans": "Un valor bajo normalmente no preocupa.",
+    "highMeans": "Un valor alto puede querer decir daño en células del hígado, del corazón o de los músculos. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿AST y SGOT son lo mismo?",
+        "a": "Sí."
+      },
+      {
+        "q": "¿Solo habla del hígado?",
+        "a": "No. El corazón y los músculos también la tienen."
+      },
+      {
+        "q": "¿El ejercicio importa?",
+        "a": "Cuenta a tu doctor si hiciste ejercicio fuerte, porque los músculos influyen."
+      },
+      {
+        "q": "¿Qué otro valor la acompaña?",
+        "a": "A menudo la ALT."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A menudo sí."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "alkaline-phosphatase",
-    enSlug: "alkaline-phosphatase-alp",
-    testName: "Alkaline Phosphatase (ALP)",
-    h1: "ALP (Alkaline Phosphatase) valores normales: 44–147 U/L | interpretar fosfatasa alcalina",
-    metaDescription: "Aprende qué indica el nivel de ALP en tu perfil LFT, sus valores normales y qué evalúa el médico ante resultados altos o bajos.",
-    intro: "La fosfatasa alcalina o ALP es una enzima presente en varios tejidos del organismo, principalmente en el hígado y en los huesos. Medir su concentración ayuda a conocer el estado de las vías biliares y del sistema esquelético. Una cifra fuera de lo habitual orienta al personal de salud sobre los pasos a seguir.",
-    whatItMeasures: "Este análisis cuantifica la actividad de la enzima ALP en el torrente sanguíneo y forma parte habitual del panel LFT. El intervalo de referencia estándar para adultos es 44–147 U/L [AASLD, 2023]. Los valores pueden variar según la edad, el sexo y factores fisiológicos como el crecimiento óseo o el embarazo.",
-    rangeFact: "44–147 U/L [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Un valor por debajo del rango suele ser infrecuente. Cuando ocurre, el médico suele evaluar deficiencias nutricionales específicas, como niveles bajos de zinc o magnesio, o alteraciones metabólicas poco comunes. El profesional revisará el cuadro clínico integral antes de definir alguna conclusión clínica.",
-    highMeans: "Un nivel elevado sugiere una mayor liberación de la enzima hacia la sangre. En esta situación, el médico revisará posibles causas en las vías biliares, el tejido hepático o una remodelación ósea acelerada. Para esclarecer el origen, es habitual que se soliciten estudios adicionales o pruebas complementarias como la GGT.",
-    faqs: [
-      { q: "fosfatasa alcalina alta que significa", a: "Un resultado elevado de ALP suele reflejar mayor actividad en el hígado, las vías biliares o los huesos. El médico valorará otros marcadores sanguíneos para identificar de dónde proviene la enzima." },
-      { q: "por que sube la ALP en el embarazo", a: "Durante la gestación, la placenta produce su propia forma de ALP, lo cual incrementa sus niveles en sangre de manera normal, especialmente en el tercer trimestre [AASLD, 2023]." },
-      { q: "que relacion hay entre ALP y GGT", a: "Ambas enzimas se analizan en conjunto para saber de dónde proviene un aumento de ALP. Si la GGT también está alta, el origen suele ser hepático o biliar; si la GGT es normal, el foco suele ser óseo." },
-      { q: "como prepararse para el analisis de ALP", a: "Por lo general se solicita un ayuno de 8 a 12 horas antes de la extracción de sangre. Siga siempre las instrucciones del laboratorio o de su médico previo al estudio." },
-      { q: "los niños tienen la ALP mas alta", a: "Sí, en la infancia y adolescencia es común hallar cifras más elevadas debido al rápido crecimiento y recambio óseo [AASLD, 2023]." },
+    "lang": "es",
+    "slug": "alkaline-phosphatase",
+    "enSlug": "alkaline-phosphatase-alp",
+    "testName": "Alkaline Phosphatase (ALP)",
+    "h1": "Fosfatasa alcalina (ALP): hígado y huesos",
+    "metaDescription": "La ALP viene del hígado o de los huesos. Aprende qué puede cambiarla.",
+    "intro": "La fosfatasa alcalina es una enzima del hígado, las vías de la bilis y los huesos.",
+    "whatItMeasures": "Este test mide cuánta ALP hay en tu sangre. Refleja la actividad de esos tejidos.",
+    "rangeFact": "44–147 U/L (adults) [AASLD, 2023]",
+    "citation": "[AASLD, 2023]",
+    "lowMeans": "Un valor bajo a veces se une a faltas en la comida o a problemas de la tiroides.",
+    "highMeans": "Un valor alto puede querer decir una vía de la bilis tapada, inflamación del hígado o huesos muy activos. Coméntalo con tu doctor.",
+    "cannotTellYou": "La ALP puede venir del hígado o de los huesos. Sola no dice de dónde sale un valor alto.",
+    "faqs": [
+      {
+        "q": "¿Qué son las vías de la bilis?",
+        "a": "Tubos que llevan la bilis desde el hígado."
+      },
+      {
+        "q": "¿Los huesos la suben?",
+        "a": "Sí, cuando están muy activos."
+      },
+      {
+        "q": "¿Cómo saben de dónde viene?",
+        "a": "Con más análisis."
+      },
+      {
+        "q": "¿El rango es para adultos?",
+        "a": "Sí, el de arriba es para adultos."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta si conviene mirar GGT u otros análisis."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "ggt",
-    enSlug: "ggt",
-    testName: "GGT",
-    h1: "GGT valores normales: hombre <55 U/L, mujer <38 U/L | interpretar enzima hepática en sangre",
-    metaDescription: "Aprende qué indica el nivel de GGT en el perfil LFT, sus valores de referencia normales y qué evalúa el personal médico en tus análisis.",
-    intro: "La GGT (gamma-glutamil transferasa) es una enzima que se halla principalmente en el hígado y las vías biliares. Su medición en sangre permite conocer el estado funcional del tejido hepático y orientar la evaluación ante posibles alteraciones. Comprender este resultado ayuda a dialogar de manera informada con el equipo de salud.",
-    whatItMeasures: "Esta prueba evalúa la concentración de gamma-glutamil transferasa en sangre y forma parte habitual del panel LFT (pruebas de función hepática). Ayuda a detectar si existe sobrecarga, irritación o congestión en los conductos biliares y el hígado. El rango de referencia establecido es Men <55 U/L, Women <38 U/L [AASLD, 2023].",
-    rangeFact: "Men <55 U/L, Women <38 U/L [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Un valor bajo de GGT suele considerarse una señal favorable y rara vez sugiere alguna anomalía médica. En la consulta, el profesional de la salud interpretará una cifra baja o reducida como algo normal, asociándolo a un hígado libre de inflamación activa.",
-    highMeans: "Cuando la GGT se encuentra por encima del rango, el médico buscará indagar en posibles causas como el consumo de alcohol, el uso de ciertos fármacos, hígado graso o problemas en las vías biliares. Un valor elevado señala que el tejido hepático experimenta estrés o inflamación, requiriendo estudios complementarios para determinar su origen.",
-    faqs: [
-      { q: "¿Por qué se eleva la GGT en un examen de sangre?", a: "La elevación de GGT suele asociarse a irritación en el hígado, flujo biliar obstruido, consumo habitual de alcohol o interacción con ciertos fármacos. Su aumento avisa que existe algún proceso inflamatorio hepático." },
-      { q: "¿Qué diferencia hay entre GGT y otras enzimas del panel LFT?", a: "A diferencia de enzimas como ALT o AST que también están en los músculos, la GGT es muy específica del sistema biliar y hepático. Por ello, ayuda a clarificar si un aumento de fosfatasa alcalina proviene del hígado o del hueso." },
-      { q: "¿El alcohol puede alterar el resultado de GGT?", a: "Sí, la ingesta frecuente de bebidas alcohólicas es uno de los factores que más induce la producción de esta enzima. Un médico puede observar si sus niveles descienden tras semanas de abstinencia." },
-      { q: "¿Tener la GGT alta es peligroso?", a: "Un nivel alto no representa un peligro inmediato en sí mismo, sino una señal de alerta para investigar el estado del hígado. El profesional de la salud revisará este dato junto con otros marcadores antes de sugerir pasos a seguir." },
-      { q: "¿Cómo prepararse para la prueba de GGT?", a: "Generalmente se solicita acudir en ayunas de 8 a 12 horas y evitar el consumo de bebidas alcohólicas al menos 24 horas antes de la toma de sangre. Siempre consulte las instrucciones particulares de su laboratorio." },
+    "lang": "es",
+    "slug": "ggt",
+    "enSlug": "ggt",
+    "testName": "GGT",
+    "h1": "GGT: una señal del hígado y la bilis",
+    "metaDescription": "La GGT sube si el hígado o la bilis están exigidos. Aprende más.",
+    "intro": "La GGT es una enzima del hígado y las vías de la bilis. Sube cuando están exigidos.",
+    "whatItMeasures": "Este test mide cuánta GGT hay en tu sangre.",
+    "rangeFact": "9–48 U/L (males); 9–32 U/L (females) [AASLD, 2023]",
+    "citation": "[AASLD, 2023]",
+    "lowMeans": "Un valor bajo normalmente no preocupa.",
+    "highMeans": "Un valor alto puede querer decir células del hígado exigidas, vías de la bilis irritadas o consumo de alcohol. Coméntalo con tu doctor.",
+    "cannotTellYou": "La GGT sube por muchas razones. Sola no dice la causa.",
+    "faqs": [
+      {
+        "q": "¿El alcohol la sube?",
+        "a": "Sí, el alcohol puede subirla."
+      },
+      {
+        "q": "¿Debo decir cuánto bebo?",
+        "a": "Sí, con confianza. Ayuda a leer bien el valor."
+      },
+      {
+        "q": "¿Se mira sola?",
+        "a": "No. Con otros análisis del hígado y tu historia."
+      },
+      {
+        "q": "¿Los rangos cambian?",
+        "a": "Son distintos en hombres y mujeres."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A menudo sí."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "bilirubin",
-    enSlug: "total-bilirubin",
-    testName: "Total Bilirubin",
-    h1: "Total Bilirubin valores normales: 0.2–1.2 mg/dL | interpretar bilirrubina en análisis de sangre",
-    metaDescription: "Explicación de la Total Bilirubin en el perfil LFT, sus valores normales de referencia y cómo interpreta un médico este análisis de sangre.",
-    intro: "La prueba de Total Bilirubin evalúa los niveles de este pigmento amarillento que surge tras la descomposición normal de los glóbulos rojos. Este valor permite al personal de salud observar el funcionamiento del hígado y de las vías biliares. Un resultado fuera de rango orienta al profesional médico sobre qué exploraciones adicionales podrían convenir.",
-    whatItMeasures: "Este análisis calcula la suma de las fracciones directa e indirecta presentes en el suero sanguíneo. Como parte fundamental del perfil LFT, sirve para vigilar la salud hepática general. El rango de referencia habitual es 0.2–1.2 mg/dL [AASLD, 2023]. Los laboratorios suelen reportar las variantes directa e indirecta para brindar una imagen más completa de la función hepatobiliar.",
-    rangeFact: "0.2–1.2 mg/dL [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Tener cifras por debajo de lo esperado es poco común y generalmente no genera alarma clínica. El equipo médico considerará este dato junto con otros marcadores globales y el contexto particular de la persona. En la mayoría de los casos, un número bajo no sugiere afecciones serias.",
-    highMeans: "Una cifra elevada puede motivar al médico a investigar posibles demoras en el flujo biliar, alteraciones hepáticas o un aumento en la destrucción de glóbulos rojos. Ante este hallazgo, el especialista revisará los síntomas físicos, como una coloración amarillenta en ojos o piel, y evaluará si hacen falta más estudios.",
-    faqs: [
-      { q: "¿Por qué me piden una prueba de Total Bilirubin?", a: "El médico suele solicitarla como parte de un panel LFT para revisar la función del hígado si presentas cansancio, piel amarilla o dolor abdominal." },
-      { q: "¿Qué diferencia hay entre bilirrubina directa, indirecta y Total Bilirubin?", a: "Total Bilirubin representa la suma completa en la sangre. La fracción indirecta viaja hacia el hígado, mientras que la directa ya ha sido procesada por este órgano." },
-      { q: "¿Tengo que ayunar antes de hacer este análisis?", a: "Muchos laboratorios sugieren no ingerir alimentos por unas cuatro a ocho horas antes de la extracción sanguínea. Conviene confirmar las instrucciones exactas con el centro de salud." },
-      { q: "¿El ejercicio intenso puede alterar el resultado de Total Bilirubin?", a: "La actividad física muy demandante puede elevar de forma temporal estos valores en algunas personas. El médico evaluará tus hábitos cotidianos al interpretar el reporte." },
-      { q: "¿Qué otros exámenes acompañan a la Total Bilirubin en el perfil LFT?", a: "Suele analizarse junto a enzimas hepáticas como ALT, AST, ALP y GGT. Esta combinación permite a los profesionales obtener un panorama mucho más completo del hígado." },
+    "lang": "es",
+    "slug": "bilirubin",
+    "enSlug": "total-bilirubin",
+    "testName": "Total Bilirubin",
+    "h1": "Bilirrubina total: cómo limpia tu hígado",
+    "metaDescription": "La bilirrubina es una sustancia amarilla que limpia el hígado. Aprende más.",
+    "intro": "La bilirrubina es una sustancia amarilla que el hígado saca de la sangre.",
+    "whatItMeasures": "Se forma al romperse glóbulos rojos viejos. Este test mide el total en tu sangre.",
+    "rangeFact": "0.2–1.2 mg/dL [American Association for the Study of Liver Diseases (AASLD), 2023]",
+    "citation": "[American Association for the Study of Liver Diseases (AASLD), 2023]",
+    "lowMeans": "Un valor muy bajo normalmente no preocupa.",
+    "highMeans": "Un valor alto puede querer decir que el hígado no la limpia bien o que se rompen glóbulos rojos más rápido. Coméntalo con tu doctor.",
+    "cannotTellYou": "La bilirrubina puede subir por varias razones comunes. Sola no dice la causa.",
+    "faqs": [
+      {
+        "q": "¿Puede poner amarilla la piel?",
+        "a": "Sí, si sube bastante. Avisa a tu doctor."
+      },
+      {
+        "q": "¿De dónde sale?",
+        "a": "De los glóbulos rojos viejos."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "ALT, AST y ALP, entre otros."
+      },
+      {
+        "q": "¿Total quiere decir todo?",
+        "a": "Sí, junta las distintas formas."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta si hay que separar la directa y la indirecta."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "albumin",
-    enSlug: "albumin",
-    testName: "Albumin",
-    h1: "Albumin valores normales: 3.5–5.0 g/dL | interpretar albúmina en análisis de sangre",
-    metaDescription: "Aprende qué indica el nivel de Albumin en tu perfil LFT, sus valores de referencia normales y cómo interpretar un resultado alto o bajo.",
-    intro: "La Albumin es la proteína más abundante en el plasma sanguíneo, producida principalmente por el hígado. Ayuda a mantener el equilibrio de líquidos en el cuerpo para evitar que se filtren hacia otros tejidos. Conocer su concentración permite evaluar el estado nutricional y el funcionamiento de órganos vitales.",
-    whatItMeasures: "Esta prueba mide la cantidad de dicha proteína en el torrente sanguíneo como parte del panel LFT. Los valores de referencia comúnmente aceptados se sitúan en 3.5–5.0 g/dL [AASLD, 2023]. Un valor dentro de este intervalo suele reflejar una síntesis proteica adecuada por parte del tejido hepático.",
-    rangeFact: "3.5–5.0 g/dL [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Si el nivel aparece por debajo de lo esperado, un profesional de la salud considerará diversos factores. Podría sugerir dificultades en la síntesis hepática, pérdidas a nivel renal o intestinal, o bien una ingesta insuficiente de nutrientes. Su médico analizará estos datos junto con otros marcadores antes de llegar a una conclusión clínica.",
-    highMeans: "Un valor por encima del rango suele estar asociado a una pérdida temporal de agua corporal, como sucede en cuadros de deshidratación severa. Al reducirse el volumen de líquido en la sangre, las proteínas se concentran artificialmente. El personal médico valorará su estado de hidratación y repetirá la prueba si lo considera oportuno.",
-    faqs: [
-      { q: "¿Por qué el médico pide la prueba de Albumin?", a: "Se solicita frecuentemente dentro del panel LFT para revisar la salud hepática, monitorizar el estado de nutrición o investigar hinchazón en piernas y abdomen. Permite obtener una visión general del balance proteico en el organismo." },
-      { q: "¿Qué síntomas produce tener la Albumin baja?", a: "Los niveles bajos pueden asociarse con acumulación de líquidos, como edema en los tobillos o hinchazón abdominal. También es posible experimentar fatiga persistente o debilidad muscular generalizada." },
-      { q: "¿El agua que bebo afecta el resultado de Albumin?", a: "Sí, beber muy poca agua antes del análisis puede concentrar la sangre y elevar falsamente el nivel. Por el contrario, una sobrehidratación extrema podría diluir la muestra ligeramente." },
-      { q: "¿La Albumin baja siempre indica un problema grave en el hígado?", a: "No necesariamente, ya que condiciones renales, inflamaciones agudas o dietas deficientes en proteínas también pueden alterar los resultados. El equipo de salud evaluará el contexto general antes de definir cualquier paso a seguir." },
-      { q: "¿Cómo debo prepararme para el examen de Albumin?", a: "Por lo general no se requiere una preparación especial, aunque si se realiza junto con otros análisis del panel LFT, el laboratorio podría pedir ayuno de varias horas. Siga siempre las indicaciones previas dadas por su centro de salud." },
+    "lang": "es",
+    "slug": "albumin",
+    "enSlug": "albumin",
+    "testName": "Albumin",
+    "h1": "Albúmina: la proteína principal de tu sangre",
+    "metaDescription": "La albúmina ayuda a guardar el líquido en su sitio. Aprende qué muestra.",
+    "intro": "La albúmina es la proteína principal que fabrica el hígado.",
+    "whatItMeasures": "Ayuda a mantener el equilibrio de líquidos y lleva cosas por el cuerpo. Este test mide cuánta hay en la sangre.",
+    "rangeFact": "3.5–5.0 g/dL [AASLD, 2023]",
+    "citation": "[AASLD, 2023]",
+    "lowMeans": "Un valor bajo puede querer decir que el hígado fabrica menos, que comes poca proteína o que el cuerpo la pierde. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto casi siempre se debe a poco líquido en el cuerpo, no a un problema de salud.",
+    "cannotTellYou": "Sola no dice la causa de un valor bajo. Depende de la comida, el hígado y otras cosas.",
+    "faqs": [
+      {
+        "q": "¿Quién la fabrica?",
+        "a": "El hígado."
+      },
+      {
+        "q": "¿Tomar poca agua la sube?",
+        "a": "Sí, puede."
+      },
+      {
+        "q": "¿La comida influye?",
+        "a": "Comer muy poca proteína puede bajarla."
+      },
+      {
+        "q": "¿Por qué importa para el calcio?",
+        "a": "Parte del calcio viaja unido a ella."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "La proteína total y otros análisis del hígado."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "total-protein",
-    enSlug: "total-protein",
-    testName: "Total Protein",
-    h1: "Total Protein valores normales: 6.0–8.3 g/dL | interpretar proteínas totales en análisis",
-    metaDescription: "Descubre qué indica el nivel de Total Protein en tu panel LFT, sus valores normales de referencia y cómo interpreta los resultados el médico.",
-    intro: "El análisis de Total Protein cuantifica la suma de las proteínas presentes en la porción líquida de la sangre, principalmente albúmina y globulinas. Estas moléculas desempeñan labores fundamentales en el sistema inmunitario y el equilibrio de líquidos corporales. Conocer este valor ayuda al personal de salud a evaluar tu bienestar general y el funcionamiento orgánico.",
-    whatItMeasures: "Esta prueba forma parte del panel LFT y refleja la concentración combinada de las dos clases principales de proteínas sanguíneas: la albúmina y las globulinas [AASLD, 2023]. El rango de referencia comúnmente aceptado es 6.0–8.3 g/dL [AASLD, 2023]. Estos componentes son vitales para mantener la presión oncótica en los vasos sanguíneos y para transportar sustancias esenciales a través del organismo.",
-    rangeFact: "6.0–8.3 g/dL [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Cuando se observa un nivel inferior al rango de referencia, el médico valorará diversas explicaciones posibles según el contexto clínico [AASLD, 2023]. Podría sugerir dificultades en la síntesis hepática de albúmina, pérdidas proteicas a nivel renal o digestivo, deficiencias nutricionales o estados de sobrehidratación. El profesional médico analizará otros parámetros complementarios antes de establecer alguna conclusión.",
-    highMeans: "Un resultado por encima de los límites esperados suele llevar al médico a considerar situaciones como la deshidratación, donde la menor cantidad de agua en sangre concentra las proteínas [AASLD, 2023]. También puede asociarse con procesos inflamatorios crónicos, infecciones prolongadas o alteraciones en la médula ósea que eleven la producción de globulinas. El equipo médico siempre interpretará este hallazgo junto con tu historial clínico.",
-    faqs: [
-      { q: "¿Qué significa tener Total Protein baja en sangre?", a: "Una cifra baja puede vincularse a problemas de absorción de nutrientes, alteraciones hepáticas o pérdidas por los riñones [AASLD, 2023]. Tu médico revisará este dato junto con la albúmina para comprender el origen exacto." },
-      { q: "¿Por qué sale alta la Total Protein en el estudio LFT?", a: "La causa más habitual de elevación leve es la falta de hidratación adecuada al momento de la toma de muestra [AASLD, 2023]. Otras veces refleja una respuesta defensiva del cuerpo frente a inflamaciones o infecciones persistentes." },
-      { q: "¿Es necesario estar en ayunas para la prueba de Total Protein?", a: "Por lo general, los laboratorios solicitan un ayuno de 8 a 12 horas si se realiza dentro del panel LFT completo [AASLD, 2023]. Sigue siempre las instrucciones específicas que te brinde el centro de análisis." },
-      { q: "¿Qué diferencia existe entre albúmina y Total Protein?", a: "Total Protein abarca todas las proteínas sanguíneas en conjunto, mientras que la albúmina es solo una fracción de ellas, aunque sea la más abundante [AASLD, 2023]. Ambas aportan información complementaria sobre el estado nutricional y hepático." },
-      { q: "¿Cuándo debo consultar a un médico por mi resultado de Total Protein?", a: "Es aconsejable acudir a consulta médica cada vez que tus valores queden fuera del intervalo 6.0–8.3 g/dL [AASLD, 2023]. Un profesional de la salud podrá valorar el cuadro global y decidir si necesitas exámenes adicionales." },
+    "lang": "es",
+    "slug": "total-protein",
+    "enSlug": "total-protein",
+    "testName": "Total Protein",
+    "h1": "Proteínas totales: albúmina y globulinas",
+    "metaDescription": "Las proteínas totales ayudan a ver tu nutrición y tu hígado.",
+    "intro": "Este test mide las proteínas principales de tu sangre y ayuda a ver la nutrición y el hígado.",
+    "whatItMeasures": "Suma sobre todo la albúmina y las globulinas.",
+    "rangeFact": "6.0–8.3 g/dL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede querer decir que el hígado fabrica menos proteínas o que comes poca proteína.",
+    "highMeans": "Un valor alto puede reflejar más globulinas o poco líquido en el cuerpo. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué son las globulinas?",
+        "a": "Otro grupo de proteínas, muchas de defensa."
+      },
+      {
+        "q": "¿Poca agua influye?",
+        "a": "Puede subir el valor."
+      },
+      {
+        "q": "¿La dieta importa?",
+        "a": "Sí, comer poca proteína puede bajarlo."
+      },
+      {
+        "q": "¿Cómo se lee un cambio?",
+        "a": "Mirando la albúmina y las globulinas por separado."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta qué parte está cambiada."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "globulin",
-    enSlug: "globulin",
-    testName: "Globulin",
-    h1: "Globulin valores normales: 2.0–3.5 g/dL | interpretar globulinas en análisis de sangre",
-    metaDescription: "Aprende qué indica el valor de Globulin en tu panel LFT, cómo se calcula y las razones por las que un médico evalúa sus variaciones.",
-    intro: "Globulin representa un grupo de proteínas esenciales producidas por el hígado y el sistema inmunitario. Esta prueba ayuda a evaluar la función hepática, el estado nutricional y las defensas del organismo. Un profesional de la salud revisa este número junto con otros marcadores para comprender el bienestar general.",
-    whatItMeasures: "Globulin no se mide de forma directa en el laboratorio, sino que se calcula restando Albumin de Total Protein dentro del panel LFT. Este conjunto incluye diversas proteínas, como anticuerpos y proteínas de transporte. Su rango de referencia es 2.0–3.5 g/dL (derived: Total Protein − Albumin) [AASLD, 2023].",
-    rangeFact: "2.0–3.5 g/dL (derived: Total Protein − Albumin) [AASLD, 2023]",
-    citation: "[AASLD, 2023]",
-    lowMeans: "Un nivel bajo de Globulin puede sugerir que el cuerpo está perdiendo proteínas o produciendo menos cantidad. Frente a este resultado, el personal médico suele considerar aspectos vinculados con el funcionamiento renal o hepático, problemas de malabsorción digestiva o alteraciones en la inmunidad [AASLD, 2023]. Siempre se interpretará en conjunto con el resto de la analítica.",
-    highMeans: "Una cifra elevada de Globulin orienta al profesional clínico hacia respuestas inflamatorias activas, infecciones prolongadas o ciertas condiciones del sistema inmunitario que estimulan la producción de anticuerpos [AASLD, 2023]. Para determinar la causa exacta, el médico analizará estos datos junto con la historia clínica y estudios adicionales.",
-    faqs: [
-      { q: "¿Por qué Globulin no se mide directamente en el laboratorio?", a: "Globulin es un cálculo matemático que surge de restar Albumin al valor de Total Protein en el panel LFT [AASLD, 2023]. Este método indirecto ofrece una estimación rápida y confiable del conjunto de estas proteínas." },
-      { q: "¿Qué relación tiene Globulin con el panel LFT?", a: "El panel LFT examina la salud del hígado, órgano responsable de sintetizar una porción significativa de estas proteínas [AASLD, 2023]. Evaluar Globulin ayuda a valorar la función hepática global." },
-      { q: "¿Qué factores cotidianos pueden alterar el resultado de Globulin?", a: "La deshidratación puede concentrar la sangre y elevar falsamente las cifras de proteínas [AASLD, 2023]. De igual modo, infecciones recientes o el embarazo pueden modificar temporalmente estos valores." },
-      { q: "¿Qué significa la relación Albumin/Globulin?", a: "Es una comparación numérica entre ambas proteínas que orienta al médico sobre desequilibrios en el organismo [AASLD, 2023]. Un cambio en esta proporción suele requerir una revisión clínica más detallada." },
-      { q: "¿Qué debo hacer si mi valor de Globulin sale fuera de rango?", a: "Lo adecuado es acudir a consulta para que un médico revise el perfil completo [AASLD, 2023]. Un único valor alterado no define una condición sin el contexto de otros exámenes y síntomas." },
+    "lang": "es",
+    "slug": "globulin",
+    "enSlug": "globulin",
+    "testName": "Globulin",
+    "h1": "Globulinas: proteínas de defensa y transporte",
+    "metaDescription": "Las globulinas incluyen tus anticuerpos. Aprende qué muestra su valor.",
+    "intro": "Las globulinas son proteínas de la sangre. Entre ellas están tus anticuerpos.",
+    "whatItMeasures": "Este número agrupa esas proteínas, que también ayudan a llevar cosas por el cuerpo.",
+    "rangeFact": "2.0–3.5 g/dL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo a veces quiere decir que el cuerpo fabrica menos proteínas de defensa.",
+    "highMeans": "Un valor alto puede reflejar unas defensas más activas o más anticuerpos. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué son los anticuerpos?",
+        "a": "Proteínas que ayudan a defenderte."
+      },
+      {
+        "q": "¿Cómo se calculan?",
+        "a": "A menudo restando la albúmina de la proteína total."
+      },
+      {
+        "q": "¿Alto quiere decir infección?",
+        "a": "No siempre. Tu doctor lo mira con todo."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "Albúmina y proteínas totales."
+      },
+      {
+        "q": "¿Se piden más análisis?",
+        "a": "A veces una electroforesis para separarlas."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "egfr",
-    enSlug: "egfr",
-    testName: "eGFR",
-    h1: "eGFR valores normales: ≥60 mL/min/1.73m² | interpretar función renal en análisis de sangre",
-    metaDescription: "Entiende qué indica el valor de eGFR en tu prueba KFT renal, sus rangos de referencia y cómo se calcula este parámetro según KDIGO 2024.",
-    intro: "El valor de eGFR estima la capacidad de los riñones para filtrar desechos de la sangre en cada minuto. Esta cifra ayuda a conocer el estado funcional del sistema renal de forma rápida y sencilla. Los profesionales de la salud la revisan para vigilar la salud renal a lo largo del tiempo.",
-    whatItMeasures: "El eGFR no se mide de forma directa en el laboratorio, sino que se calcula a partir del nivel de creatinine en sangre, la edad y el sexo biológico. Forma parte del panel KFT (Kidney Function Test). El intervalo de referencia estándar es ≥60 mL/min/1.73m² [KDIGO, 2024]. Las etapas descritas por KDIGO sirven únicamente como marco de referencia para la interpretación clínica, sin constituir una conclusión médica definitiva por sí solas [KDIGO, 2024].",
-    rangeFact: "≥60 mL/min/1.73m² [KDIGO, 2024]",
-    citation: "[KDIGO, 2024]",
-    lowMeans: "Un valor inferior a la referencia habitual suele sugerir una disminución en la tasa de filtración de los riñones. Frente a este resultado, el personal médico suele analizar posibles causas temporales como deshidratación o el efecto de ciertos fármacos, antes de ordenar nuevos análisis para observar si el cambio persiste en el tiempo [KDIGO, 2024].",
-    highMeans: "Una cifra alta o superior a los rangos estándar generalmente indica un filtrado renal adecuado. En ciertas situaciones clínicas, una tasa inusualmente elevada puede reflejar hiperfiltración renal, un fenómeno que el equipo médico valorará considerando antecedentes individuales como niveles de glucosa o hábitos de alimentación [KDIGO, 2024].",
-    faqs: [
-      { q: "que significa egfr en un analisis de sangre", a: "Representa la tasa estimada de filtración glomerular calculada a partir de la creatinine, edad y sexo dentro del panel KFT. Indica qué tan bien están filtrando los desechos tus riñones [KDIGO, 2024]." },
-      { q: "egfr bajo que hacer", a: "Lo más aconsejable es mostrar el informe a tu médico de cabecera. Es frecuente repetir la prueba KFT semanas después para verificar si fue un cambio transitorio o prolongado [KDIGO, 2024]." },
-      { q: "cual es el nivel normal de egfr", a: "Se considera un nivel adecuado una cifra de ≥60 mL/min/1.73m² [KDIGO, 2024]. Cualquier variación debe ser analizada junto con otros parámetros de la función renal." },
-      { q: "por que baja el egfr", a: "Factores como una ingesta insuficiente de agua, infecciones, el paso de los años o el uso de ciertos fármacos pueden reducir temporalmente este valor [KDIGO, 2024]." },
-      { q: "egfr y creatinina es lo mismo", a: "No son lo mismo; la creatinine es una sustancia medible en sangre y el eGFR es una fórmula matemática calculada usando ese valor junto con tu edad y sexo biológico [KDIGO, 2024]." },
+    "lang": "es",
+    "slug": "egfr",
+    "enSlug": "egfr",
+    "testName": "eGFR",
+    "h1": "eGFR: cuánto limpian tus riñones",
+    "metaDescription": "El eGFR estima cómo filtran tus riñones. Aprende a leer el número.",
+    "intro": "El eGFR estima cuánta sangre limpian tus riñones cada minuto. Por eso un número más alto suele ser mejor.",
+    "whatItMeasures": "Es un cálculo que usa la creatinina, la edad y el sexo.",
+    "rangeFact": "≥60 mL/min/1.73m² (normal kidney function in adults) [KDIGO, 2024]",
+    "citation": "[KDIGO, 2024]",
+    "lowMeans": "Un eGFR bajo puede querer decir que los riñones filtran menos. Coméntalo con tu doctor.",
+    "highMeans": "Un eGFR alto suele reflejar riñones que trabajan bien. En este test, más alto suele ser mejor.",
+    "cannotTellYou": "Es una estimación. Sola no confirma cómo están tus riñones. Hace falta repetir y ver todo en conjunto.",
+    "faqs": [
+      {
+        "q": "¿Es una medida directa?",
+        "a": "No. Es un cálculo a partir de la creatinina."
+      },
+      {
+        "q": "¿La edad influye?",
+        "a": "Sí, entra en el cálculo."
+      },
+      {
+        "q": "¿Un solo valor bajo basta?",
+        "a": "No. Se repite con el tiempo."
+      },
+      {
+        "q": "¿Qué otro análisis ayuda?",
+        "a": "Creatinina y análisis de orina, según tu doctor."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta cuándo repetirlo."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "sodium",
-    enSlug: "sodium",
-    testName: "Sodium",
-    h1: "Sodium valores normales: 136–145 mEq/L | interpretar sodio en análisis de sangre",
-    metaDescription: "Aprende qué indica el nivel de Sodium en tu perfil KFT, sus valores normales de referencia y cómo interpreta estos resultados tu médico.",
-    intro: "El análisis de Sodium evalúa la concentración de este mineral esencial en el torrente sanguíneo para vigilar el equilibrio de líquidos corporales. Mantener una cantidad adecuada de agua y solutos permite el funcionamiento óptimo de los nervios y los músculos. Un profesional de la salud suele solicitar esta prueba para revisar el estado general del organismo.",
-    whatItMeasures: "Sodium es un electrolito fundamental que ayuda a regular la presión y el volumen de agua en el cuerpo. Esta prueba con frecuencia forma parte de un panel de electrolitos dentro del perfil KFT, el cual valora la función renal. El intervalo de referencia estándar para este parámetro es 136–145 mEq/L [ICMR-NIN, 2020].",
-    rangeFact: "136–145 mEq/L [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Una cifra por debajo del rango habitual sugiere una condición conocida como hiponatremia. Frente a este hallazgo, el médico suele evaluar posibles causas como exceso de hidratación, pérdidas digestivas por vómitos o diarrea, o alteraciones en la función de los riñones y las glándulas suprarrenales. El especialista analizará estos números junto con otros datos clínicos para entender el cuadro general.",
-    highMeans: "Un resultado por encima de los límites normales se denomina hipernatremia. El profesional de la salud suele considerar situaciones como deshidratación severa, ingesta insuficiente de agua, sudoración excesiva o ciertas disfunciones renales que afectan la eliminación de agua. Su evaluación incluirá una revisión detallada de tus hábitos de hidratación y tus síntomas recientes.",
-    faqs: [
-      { q: "¿Por qué me piden un examen de Sodium en sangre?", a: "Los profesionales médicos suelen pedirlo para valorar el balance hídrico, vigilar la salud de los riñones o investigar síntomas como fatiga, confusión o debilidad muscular." },
-      { q: "¿Qué relación tiene el Sodium con el panel KFT?", a: "El panel KFT examina el rendimiento de los riñones, y el Sodium es un electrolito clave que estos órganos regulan constantemente para equilibrar los fluidos corporales." },
-      { q: "¿Debo estar en ayunas antes de medir el Sodium?", a: "Por lo general no se requiere ayuno exclusivo para este electrolito, pero si se solicita junto con otras pruebas del perfil KFT, el laboratorio podría indicar no ingerir alimentos horas antes." },
-      { q: "¿El consumo de sal altera de inmediato el nivel de Sodium en sangre?", a: "El organismo regula con precisión este mineral mediante la sed y la función renal, por lo que una comida salada rara vez altera drásticamente el resultado en personas con riñones sanos." },
-      { q: "¿Qué debo hacer si mi resultado de Sodium sale alterado?", a: "Es fundamental acudir a una consulta médica para que el especialista interprete la cifra en el contexto de tu historial de salud y decida los siguientes pasos apropiados." },
+    "lang": "es",
+    "slug": "sodium",
+    "enSlug": "sodium",
+    "testName": "Sodium",
+    "h1": "Sodio: el equilibrio de agua en tu cuerpo",
+    "metaDescription": "El sodio maneja el agua del cuerpo. Aprende qué muestra bajo o alto.",
+    "intro": "El sodio ayuda a manejar el agua del cuerpo. También apoya la presión, los nervios y los músculos.",
+    "whatItMeasures": "Este test mide cuánto sodio hay en tu sangre.",
+    "rangeFact": "Normal: 136–145 mEq/L [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede venir de guardar mucha agua, algunos cambios hormonales o beber demasiado. Puede dar náuseas, dolor de cabeza o confusión. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto suele querer decir que perdiste más agua que sal, a menudo por falta de agua. Puede dar sed y confusión. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo valor no dice la causa. Se lee con cómo estás de líquidos y con las pastillas que tomas.",
+    "faqs": [
+      {
+        "q": "¿Mi sal de la comida lo decide?",
+        "a": "El valor refleja sobre todo el equilibrio de agua y sal."
+      },
+      {
+        "q": "¿Beber mucha agua lo baja?",
+        "a": "Demasiado líquido puede bajarlo."
+      },
+      {
+        "q": "¿Las pastillas influyen?",
+        "a": "Algunas sí. Cuenta todo lo que tomas."
+      },
+      {
+        "q": "¿La confusión es urgente?",
+        "a": "Si hay confusión, busca atención médica pronto."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A menudo sí."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "potassium",
-    enSlug: "potassium",
-    testName: "Potassium",
-    h1: "Potassium valores normales: 3.5–5.0 mEq/L | interpretar potasio en análisis de sangre",
-    metaDescription: "Descubre qué significa el nivel de Potassium en tu perfil KFT, sus valores normales de referencia y cómo interpreta los resultados tu médico.",
-    intro: "El análisis de Potassium evalúa la cantidad de este electrolito fundamental presente en la sangre. Cumple un rol esencial en el funcionamiento de los músculos, los nervios y el ritmo cardíaco. Conocer este valor permite que el profesional de la salud evalúe el equilibrio químico de tu organismo.",
-    whatItMeasures: "Este análisis mide la concentración de Potassium, un electrolito indispensable para el equilibrio celular, el cual suele evaluarse como parte de un panel de electrolitos dentro del KFT. El intervalo de referencia estándar es 3.5–5.0 mEq/L [ICMR-NIN, 2020]. Mantener estos niveles bajo observación ayuda a verificar la función de los riñones, órganos encargados de regular su presencia en el torrente sanguíneo [ICMR-NIN, 2020].",
-    rangeFact: "3.5–5.0 mEq/L [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un nivel por debajo de los valores esperados se conoce en medicina como hipopotasemia. Frente a esta situación, el médico suele analizar posibles causas como pérdidas de líquidos por sudoración excesiva, diarrea prolongada, vómitos o alteraciones en la absorción nutricional [ICMR-NIN, 2020]. También revisará tu historial clínico y solicitará pruebas complementarias si lo considera pertinente.",
-    highMeans: "Un resultado elevado se denomina hiperpotasemia. Cuando esto ocurre, el especialista evaluará cómo están filtrando los riñones, ya que son los encargados de excretar los excesos de este ion [ICMR-NIN, 2020]. Asimismo, considerará factores como la deshidratación aguda, lesiones celulares extensas o el uso de ciertas sustancias antes de definir los pasos a seguir.",
-    faqs: [
-      { q: "¿Por qué el Potassium forma parte del panel KFT?", a: "Los riñones regulan la eliminación y conservación de este elemento en el cuerpo. Por ello, medir Potassium en el KFT ayuda al médico a vigilar de forma directa la salud renal [ICMR-NIN, 2020]." },
-      { q: "¿Qué síntomas puede causar el Potassium fuera de rango?", a: "Tanto niveles muy bajos como muy altos pueden asociarse con debilidad muscular, calambres, fatiga o alteraciones en el pulso cardíaco. Ante cualquier molestia, es vital consultar a un profesional médico." },
-      { q: "¿Qué alimentos contienen Potassium?", a: "Se encuentra de manera natural en plátanos, naranjas, patatas, espinacas, legumbres y frutos secos. Tu médico te indicará si requieres ajustes en tu alimentación habitual." },
-      { q: "¿Se necesita ayuno para la prueba de Potassium?", a: "Por lo general, la prueba aislada no requiere ayuno estricto, pero al solicitarse junto a otros parámetros del KFT, el laboratorio podría pedir entre 8 y 12 horas sin ingerir alimentos." },
-      { q: "¿Puede una muestra de sangre dar un falso resultado alto de Potassium?", a: "Sí, si los glóbulos rojos se rompen durante la extracción o el procesamiento de la muestra (hemólisis), el contenido interno se libera y eleva artificialmente la cifra. En esos casos, el médico suele pedir una repetición del análisis." },
+    "lang": "es",
+    "slug": "potassium",
+    "enSlug": "potassium",
+    "testName": "Potassium",
+    "h1": "Potasio: clave para el ritmo del corazón",
+    "metaDescription": "El potasio cuida el latido y los músculos. Aprende qué muestra tu valor.",
+    "intro": "El potasio mantiene estable el latido y ayuda a que músculos y nervios trabajen bien.",
+    "whatItMeasures": "Este test mide cuánto potasio hay en tu sangre.",
+    "rangeFact": "Normal: 3.5–5.1 mEq/L [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede dar debilidad, calambres y cansancio. También puede afectar el ritmo del corazón. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto puede afectar el ritmo del corazón. Suele unirse a problemas de riñón, algunas pastillas o daño de tejidos. Coméntalo pronto con tu doctor.",
+    "cannotTellYou": "La forma de sacar la sangre puede cambiar el valor. A veces hace falta repetir para confirmarlo.",
+    "faqs": [
+      {
+        "q": "¿Qué comidas lo tienen?",
+        "a": "Plátano, agua de coco, lentejas, papas, frijoles y hojas verdes."
+      },
+      {
+        "q": "¿Debo cambiar mi comida solo?",
+        "a": "No. Primero habla con tu doctor, sobre todo si tienes problemas de riñón."
+      },
+      {
+        "q": "¿Puede salir falso?",
+        "a": "Sí, por cómo se tomó la muestra."
+      },
+      {
+        "q": "¿Las pastillas lo cambian?",
+        "a": "Algunas sí. Cuéntalas todas."
+      },
+      {
+        "q": "¿Los riñones importan?",
+        "a": "Sí, ayudan a sacar el potasio."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production",
+    "foodsNote": "Comidas con potasio: plátano, agua de coco, lentejas (dal), papas, frijoles y hojas verdes."
   },
   {
-    lang: "es",
-    slug: "chloride",
-    enSlug: "chloride",
-    testName: "Chloride",
-    h1: "Chloride valores normales: 98–107 mEq/L | interpretar cloruro en análisis de sangre",
-    metaDescription: "Aprende qué indica el nivel de Chloride en tu prueba de KFT, sus valores normales y cómo interpreta los resultados el personal médico.",
-    intro: "El examen de Chloride evalúa la cantidad de este electrolito esencial en el torrente sanguíneo. Junto con otros iones, ayuda a mantener el equilibrio hídrico y el balance ácido-base en el cuerpo. Conocer su nivel permite entender mejor el estado general de hidratación y la función de los riñones.",
-    whatItMeasures: "Este análisis cuantifica los iones de cloro disueltos en el suero. Chloride es un electrolito clave que suele solicitarse dentro del perfil KFT para revisar el balance hidroelectrolítico y el funcionamiento renal. El rango de referencia estándar es 98–107 mEq/L [ICMR-NIN, 2020]. Mantenerse dentro de este intervalo refleja una adecuada regulación de líquidos corporales.",
-    rangeFact: "98–107 mEq/L [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un valor por debajo del rango habitual sugiere una pérdida excesiva de líquidos o sales, algo que un médico suele asociar con vómitos prolongados, sudoración intensa o problemas en la retención renal. El profesional de la salud evaluará estos datos junto con otros electrolitos para determinar el origen de la alteración.",
-    highMeans: "Una cifra superior a lo esperado puede señalar deshidratación severa o ciertas alteraciones en el filtrado de los riñones. Frente a este resultado, el equipo médico analizará posibles desequilibrios en el pH sanguíneo y revisará la ingesta de agua antes de sacar conclusiones definitivas.",
-    faqs: [
-      { q: "¿Por qué me pidieron un examen de Chloride en mi perfil KFT?", a: "Los médicos solicitan esta prueba para vigilar cómo los riñones regulan los líquidos y los ácidos en el organismo. Es una herramienta rutinaria para verificar la estabilidad de los electrolitos." },
-      { q: "¿Tengo que ayunar antes de hacerme la prueba de Chloride?", a: "Generalmente no se requiere ayuno si solo se mide este parámetro, pero si forma parte de un panel KFT completo, el laboratorio podría pedir varias horas sin alimentos. Consulta siempre las instrucciones previas del centro de análisis." },
-      { q: "¿Tomar mucha agua puede alterar el resultado de Chloride?", a: "Sí, beber cantidades extremas de agua o presentar deshidratación puede influir temporalmente en la concentración de los electrolitos en sangre. El médico valorará tu estado de hidratación al leer el informe." },
-      { q: "¿Qué síntomas se asocian con un Chloride fuera de rango?", a: "Las variaciones notables pueden manifestarse con fatiga, debilidad muscular, confusión o dificultades para respirar. Sin embargo, muchas veces no hay señales evidentes y el hallazgo surge en una revisión de rutina." },
-      { q: "¿Qué hace el médico si mi nivel de Chloride sale alterado?", a: "El especialista suele repetir la prueba o solicitar exámenes complementarios de orina y sangre para observar el cuadro completo. A partir de esa información, indicará los pasos a seguir según la situación individual." },
+    "lang": "es",
+    "slug": "chloride",
+    "enSlug": "chloride",
+    "testName": "Chloride",
+    "h1": "Cloruro: agua y equilibrio de ácidos",
+    "metaDescription": "El cloruro trabaja con el sodio. Aprende qué puede cambiar su valor.",
+    "intro": "El cloruro trabaja con el sodio para manejar el agua y el equilibrio de ácidos del cuerpo.",
+    "whatItMeasures": "Este test mide cuánto cloruro hay en tu sangre.",
+    "rangeFact": "Normal: 98–106 mEq/L [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede venir de vómitos largos, algunos problemas de riñón o un cambio hacia poco ácido en la sangre.",
+    "highMeans": "Un valor alto suele unirse a falta de agua, problemas de riñón o más ácido en la sangre. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Con quién trabaja?",
+        "a": "Con el sodio."
+      },
+      {
+        "q": "¿Vomitar lo baja?",
+        "a": "Vómitos largos pueden bajarlo."
+      },
+      {
+        "q": "¿Poca agua lo sube?",
+        "a": "Puede subirlo."
+      },
+      {
+        "q": "¿Se lee solo?",
+        "a": "No. Con sodio, potasio y bicarbonato."
+      },
+      {
+        "q": "¿Qué le cuento al doctor?",
+        "a": "Vómitos, diarrea y lo que tomas."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "phosphorus",
-    enSlug: "phosphorus",
-    testName: "Phosphorus",
-    h1: "Phosphorus valores normales: 2.5–4.5 mg/dL | interpretar fósforo en análisis de sangre",
-    metaDescription: "Aprende qué indica el Phosphorus en tu análisis KFT, cuáles son sus valores de referencia y cómo interpreta los resultados un médico.",
-    intro: "El examen de Phosphorus mide la cantidad de fosfato presente en el torrente sanguíneo, un mineral esencial para la formación de huesos y dientes. Junto con otros elementos del perfil KFT, ayuda a verificar cómo están funcionando los riñones y el balance de energía en el organismo. Este parámetro también se suele denominar phosphate en varios informes de laboratorio.",
-    whatItMeasures: "Esta prueba evalúa los niveles de fósforo inorgánico, que en muchas órdenes médicas aparece como Phosphorus o phosphate dentro del panel KFT. El intervalo de referencia habitual en adultos sanos es 2.5–4.5 mg/dL [ICMR-NIN, 2020]. Mantener estas cifras equilibradas permite que las células funcionen de forma óptima y que los riñones filtren adecuadamente los minerales del cuerpo [ICMR-NIN, 2020].",
-    rangeFact: "2.5–4.5 mg/dL [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un nivel por debajo de 2.5 mg/dL [ICMR-NIN, 2020] se conoce como hipofosfatemia. Frente a este hallazgo, el profesional de la salud suele considerar factores como una ingesta insuficiente de nutrientes, alteraciones en la absorción intestinal o pérdidas excesivas a nivel renal. También podrá solicitar pruebas complementarias para revisar el calcio o la vitamina D antes de sacar conclusiones clínicas.",
-    highMeans: "Una cifra superior a 4.5 mg/dL [ICMR-NIN, 2020] se denomina hiperfosfatemia. En estos casos, el médico suele analizar el desempeño general de los riñones, ya que cuando la filtración se reduce, este mineral puede acumularse en la sangre. Asimismo, se suele vigilar el equilibrio con las glándulas paratiroides y los hábitos de alimentación para entender el origen de la alteración.",
-    faqs: [
-      { q: "¿Por qué se pide el examen de Phosphorus en sangre?", a: "El personal médico lo solicita habitualmente dentro del panel KFT para revisar la función renal y el balance mineral del cuerpo [ICMR-NIN, 2020]. También resulta útil si existen sospechas de alteraciones óseas o nutricionales." },
-      { q: "¿Es lo mismo Phosphorus que phosphate en mi informe?", a: "Sí, ambos nombres hacen referencia al mismo mineral en los análisis clínicos. La mayoría de los laboratorios emplean los términos de forma indistinta dentro del panel KFT [ICMR-NIN, 2020]." },
-      { q: "¿Cuál es el valor normal de Phosphorus según las guías?", a: "El rango establecido para un adulto oscila entre 2.5–4.5 mg/dL [ICMR-NIN, 2020]. Cualquier variación significativa requiere una revisión con un profesional médico para evaluar la situación de cada persona." },
-      { q: "¿Debo hacer ayuno antes de medir el Phosphorus?", a: "Generalmente se aconseja un ayuno de 8 a 12 horas, ya que la ingesta reciente de comida puede alterar temporalmente las concentraciones de este mineral en sangre [ICMR-NIN, 2020]. Siga siempre las instrucciones específicas de su laboratorio." },
-      { q: "¿Qué alimentos influyen en los niveles de Phosphorus?", a: "Alimentos como lácteos, carnes, pescados, frutos secos y bebidas con aditivos contienen cantidades elevadas de este elemento [ICMR-NIN, 2020]. Su médico puede sugerir ajustes en la dieta si observa valores fuera del rango esperado." },
+    "lang": "es",
+    "slug": "phosphorus",
+    "enSlug": "phosphorus",
+    "testName": "Phosphorus",
+    "h1": "Fósforo: huesos y energía",
+    "metaDescription": "El fósforo ayuda a huesos y energía. Aprende qué muestra bajo o alto.",
+    "intro": "El fósforo trabaja con el calcio para tener huesos fuertes y ayuda a las células a usar energía.",
+    "whatItMeasures": "Este test mide cuánto fósforo hay en tu sangre.",
+    "rangeFact": "Normal (adults): 2.5–4.5 mg/dL [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo puede dar debilidad muscular y dolor de huesos. Si baja mucho, puede afectar la respiración y el pensamiento. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto suele querer decir que los riñones sacan menos. Con el tiempo puede alterar el calcio y afectar los huesos. Coméntalo con tu doctor.",
+    "cannotTellYou": "Se lee con el calcio y los marcadores de riñón. Solo no dice la causa.",
+    "faqs": [
+      {
+        "q": "¿Para qué sirve?",
+        "a": "Para los huesos y la energía."
+      },
+      {
+        "q": "¿Qué comidas lo tienen?",
+        "a": "Lácteos, lentejas, frutos secos, granos enteros, carne y pescado."
+      },
+      {
+        "q": "¿Los riñones influyen?",
+        "a": "Sí, mucho."
+      },
+      {
+        "q": "¿Se mira con el calcio?",
+        "a": "Sí."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta si conviene mirar riñones y vitamina D."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production",
+    "foodsNote": "Comidas con fósforo: leche, lentejas (dal), frutos secos, granos enteros, carne y pescado."
   },
   {
-    lang: "es",
-    slug: "bicarbonate",
-    enSlug: "bicarbonate",
-    testName: "Bicarbonate",
-    h1: "Bicarbonate valores normales: 22–29 mEq/L | interpretar bicarbonato en análisis de sangre",
-    metaDescription: "Aprende qué indica el Bicarbonate en tu panel KFT, sus valores de referencia y cómo interpreta tu médico este electrolito esencial.",
-    intro: "El Bicarbonate es una forma de dióxido de carbono que ayuda a mantener el balance ácido-base en el organismo. Este parámetro evalúa la forma en que los riñones y pulmones regulan los fluidos corporales y el pH sanguíneo. Su revisión periódica permite entender el estado metabólico general.",
-    whatItMeasures: "Esta prueba mide la cantidad de iones de bicarbonato disueltos en el torrente sanguíneo. El Bicarbonate es un electrolito clave que suele incluirse en las pruebas de electrolitos dentro del panel KFT para evaluar la función renal. Un valor normal de referencia es 22–29 mEq/L [ICMR-NIN, 2020]. Mantener estos niveles equilibrados resulta fundamental para el buen funcionamiento de órganos vitales.",
-    rangeFact: "22–29 mEq/L [ICMR-NIN, 2020]",
-    citation: "[ICMR-NIN, 2020]",
-    lowMeans: "Un nivel bajo de Bicarbonate puede sugerir una acumulación de ácidos o una pérdida excesiva de bases en el cuerpo. Ante este hallazgo, el profesional de salud valorará causas como problemas renales, deshidratación severa, diarrea prolongada o acidosis metabólica. Siempre se analizará este dato en conjunto con otros marcadores y síntomas clínicos.",
-    highMeans: "Un resultado elevado de Bicarbonate indica un posible exceso de bases o retención de este ión. El médico considerará situaciones como vómitos intensos, pérdida de potasio, afecciones pulmonares que dificultan la expulsión de gases o alteraciones en los riñones. La confirmación requerirá revisiones clínicas adicionales para comprender el origen exacto.",
-    faqs: [
-      { q: "¿Por qué me piden la prueba de Bicarbonate en el KFT?", a: "Los profesionales de la salud la solicitan para revisar el equilibrio químico y el pH de la sangre. También ayuda a verificar el rendimiento renal si existen sospechas de alteraciones en los filtros corporales." },
-      { q: "¿Qué factores pueden alterar los niveles de Bicarbonate?", a: "Vómitos frecuentes, diarrea intensa, problemas respiratorios o cambios repentinos en la hidratación pueden modificar este valor. Ciertas sustancias o suplementos también pueden influir en el resultado." },
-      { q: "¿Es necesario ayunar antes de medir el Bicarbonate?", a: "Por lo general no requiere ayuno estricto si se mide de forma aislada, pero al formar parte del panel KFT, el laboratorio suele pedir varias horas sin alimentos. Sigue siempre las instrucciones de tu centro de salud." },
-      { q: "¿El Bicarbonate alto es peligroso?", a: "Un valor elevado señala un desequilibrio que debe ser revisado por un médico para identificar el origen. No indica una emergencia por sí solo, pero exige una valoración integral de tu estado físico." },
-      { q: "¿Cuál es la diferencia entre Bicarbonate y CO2 en sangre?", a: "La mayor parte del dióxido de carbono en la sangre viaja en forma de Bicarbonate, por lo que muchas veces ambos términos se emplean de manera casi intercambiable en las pruebas de laboratorio." },
+    "lang": "es",
+    "slug": "bicarbonate",
+    "enSlug": "bicarbonate",
+    "testName": "Bicarbonate",
+    "h1": "Bicarbonato: ácido y base en tu sangre",
+    "metaDescription": "El bicarbonato evita que la sangre se vuelva muy ácida. Aprende más.",
+    "intro": "El bicarbonato evita que la sangre se vuelva demasiado ácida. Trabaja con los pulmones y los riñones.",
+    "whatItMeasures": "Este test mide cuánto bicarbonato hay en tu sangre.",
+    "rangeFact": "Normal: 22–29 mEq/L [CLSI, 2010]",
+    "citation": "[CLSI, 2010]",
+    "lowMeans": "Un valor bajo quiere decir sangre más ácida. Puede venir de problemas de riñón, diabetes mal controlada o diarrea fuerte. Coméntalo con tu doctor.",
+    "highMeans": "Un valor alto quiere decir sangre menos ácida. Puede venir de vómitos largos, pastillas para orinar o muchos productos para la acidez. Coméntalo con tu doctor.",
+    "cannotTellYou": "Solo no dice la causa. Se lee con los otros electrolitos.",
+    "faqs": [
+      {
+        "q": "¿Qué son los electrolitos?",
+        "a": "Sales de la sangre, como sodio y potasio."
+      },
+      {
+        "q": "¿La diarrea lo baja?",
+        "a": "La diarrea fuerte puede bajarlo."
+      },
+      {
+        "q": "¿Los productos para la acidez influyen?",
+        "a": "Usar muchos puede subirlo."
+      },
+      {
+        "q": "¿Los pulmones importan?",
+        "a": "Sí, ayudan a mantener el equilibrio."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "A menudo sí."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "ldl-cholesterol",
-    enSlug: "ldl-cholesterol",
-    testName: "LDL Cholesterol",
-    h1: "LDL Cholesterol valores normales: <100 mg/dL óptimo | interpretar colesterol LDL en análisis",
-    metaDescription: "Conoce qué evalúa el LDL Cholesterol dentro del Lipid Profile, sus valores de referencia y qué analiza el médico en tus resultados.",
-    intro: "El análisis de LDL Cholesterol evalúa el nivel de lipoproteínas de baja densidad presentes en el torrente sanguíneo, conocidas comúnmente como colesterol malo. Esta molécula transporta grasas desde el hígado hacia el resto del cuerpo, por lo que su vigilancia periódica es clave para evaluar la salud cardiovascular general.",
-    whatItMeasures: "Esta prueba forma parte del panel Lipid Profile y cuantifica la concentración de lipoproteínas de baja densidad en sangre. De acuerdo con las guías clínicas, el nivel establecido es <100 mg/dL optimal [NCEP ATP III / RSSDI 2022]. Asimismo, las pautas de RSSDI 2022 fijan metas de <100 mg/dL para la población general y de <70 mg/dL para personas en condición de alto riesgo [NCEP ATP III / RSSDI 2022].",
-    rangeFact: "<100 mg/dL optimal [NCEP ATP III / RSSDI 2022]",
-    citation: "[NCEP ATP III / RSSDI 2022]",
-    lowMeans: "Un resultado por debajo de los rangos habituales es poco común y requiere revisión profesional. El personal médico valorará causas como problemas de absorción intestinal, desnutrición severa, hipertiroidismo o alteraciones genéticas específicas, revisando siempre la condición global [NCEP ATP III / RSSDI 2022].",
-    highMeans: "Una cifra elevada sugiere una acumulación excesiva de partículas lipídicas en las arterias, lo cual eleva el riesgo vascular. En estos casos, el equipo de salud analizará factores como la alimentación, el sedentarismo, antecedentes familiares o desórdenes metabólicos para definir los pasos preventivos correspondientes [NCEP ATP III / RSSDI 2022].",
-    faqs: [
-      { q: "¿Por qué se conoce al LDL como colesterol malo?", a: "Se le llama así porque el exceso de estas partículas puede depositarse en las paredes arteriales, formando placas que reducen el flujo sanguíneo [NCEP ATP III / RSSDI 2022]." },
-      { q: "¿Qué factores hacen que suba el LDL Cholesterol?", a: "Una dieta con alto contenido de grasas saturadas, el tabaquismo, la inactividad física y ciertas predisposiciones genéticas pueden elevar sus cifras en sangre [NCEP ATP III / RSSDI 2022]." },
-      { q: "¿Se necesita ayuno para la prueba de LDL Cholesterol dentro del Lipid Profile?", a: "Generalmente se aconseja un ayuno de 9 a 12 horas antes de la extracción de sangre para obtener una medición precisa de los lípidos [NCEP ATP III / RSSDI 2022]." },
-      { q: "¿Cuál es la diferencia entre LDL y HDL en un análisis?", a: "El LDL transporta el colesterol hacia los tejidos periféricos, mientras que el HDL recoge el exceso y lo devuelve al hígado para su eliminación [NCEP ATP III / RSSDI 2022]." },
-      { q: "¿Con qué frecuencia se debe revisar el perfil lipídico?", a: "Los especialistas sugieren realizar este chequeo cada pocos años en adultos sanos, o con mayor frecuencia si existen factores de riesgo cardiovascular [NCEP ATP III / RSSDI 2022]." },
+    "lang": "es",
+    "slug": "ldl-cholesterol",
+    "enSlug": "ldl-cholesterol",
+    "testName": "LDL Cholesterol",
+    "h1": "LDL: el colesterol que se puede acumular",
+    "metaDescription": "El LDL puede acumularse en las arterias. Aprende qué muestra tu número.",
+    "intro": "El LDL es el colesterol que con el tiempo se puede acumular dentro de tus arterias.",
+    "whatItMeasures": "Este test mide el colesterol LDL de tu sangre. A menudo lo llaman colesterol malo.",
+    "rangeFact": "Optimal: <100 mg/dL; Near optimal: 100–129 mg/dL; Borderline High: 130–159 mg/dL; High: 160–189 mg/dL; Very High: ≥190 mg/dL [NCEP ATP III, 2002]",
+    "citation": "[NCEP ATP III, 2002]",
+    "lowMeans": "Un LDL bajo suele tranquilizar y se une a menos riesgo para el corazón. Importa mucho si ya tienes un problema del corazón.",
+    "highMeans": "Un LDL alto quiere decir que probablemente más colesterol se queda en las paredes de las arterias. Puede subir el riesgo. Coméntalo con tu doctor.",
+    "cannotTellYou": "El LDL es solo una parte. Tu riesgo total se mira con la presión, la familia y otras cosas.",
+    "faqs": [
+      {
+        "q": "¿Por qué le dicen malo?",
+        "a": "Porque se puede acumular en las arterias."
+      },
+      {
+        "q": "¿Qué número me conviene?",
+        "a": "Depende de tu riesgo. Pregúntalo a tu doctor."
+      },
+      {
+        "q": "¿Se lee solo?",
+        "a": "No. Con HDL, triglicéridos y total."
+      },
+      {
+        "q": "¿La familia importa?",
+        "a": "Sí, cuenta si hay problemas de corazón en tu familia."
+      },
+      {
+        "q": "¿Se repite?",
+        "a": "Sí, para ver los cambios."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "hdl-cholesterol",
-    enSlug: "hdl-cholesterol",
-    testName: "HDL Cholesterol",
-    h1: "HDL Cholesterol valores normales: hombre >40 mg/dL, mujer >50 mg/dL | interpretar resultado",
-    metaDescription: "Descubre qué indica el HDL Cholesterol en tu Lipid Profile, por qué un valor alto es favorable y qué valores vigila el médico [NCEP ATP III].",
-    intro: "El análisis de HDL Cholesterol mide la presencia de lipoproteínas de alta densidad en la sangre, conocidas popularmente como colesterol bueno. Este parámetro resulta esencial para evaluar el equilibrio lipídico del organismo y el estado cardiovascular. Su función primordial consiste en transportar el exceso de grasas desde los tejidos hacia el hígado para su eliminación [NCEP ATP III].",
-    whatItMeasures: "Esta prueba forma parte del Lipid Profile y cuantifica las partículas lipídicas encargadas de despejar las arterias. A diferencia de casi todos los demás análisis sanguíneos donde se busca una cifra reducida, en este caso un número más alto es mucho más favorable: Men >40 mg/dL, Women >50 mg/dL [NCEP ATP III].",
-    rangeFact: "Men >40 mg/dL, Women >50 mg/dL [NCEP ATP III]",
-    citation: "[NCEP ATP III]",
-    lowMeans: "Cuando el HDL Cholesterol se ubica por debajo del rango de referencia, el médico prestará atención especial. Un valor disminuido suele reflejar una menor capacidad del cuerpo para retirar grasas de las arterias, por lo que el profesional examinará la alimentación, la actividad física y el resto del perfil sanguíneo para valorar el bienestar cardiovascular [NCEP ATP III].",
-    highMeans: "Un resultado elevado de HDL Cholesterol representa una noticia favorable, ya que en este marcador específico un valor superior es mejor. Un médico interpretará esta cifra alta como un escudo natural que ayuda a mantener los vasos sanguíneos libres de depósitos grasos, asociándolo con un perfil metabólico protector [NCEP ATP III].",
-    faqs: [
-      { q: "¿Por qué tener el HDL Cholesterol alto es una buena señal?", a: "Es una excelente señal porque estas lipoproteínas recogen el colesterol sobrante de las paredes arteriales y lo conducen al hígado, protegiendo los vasos sanguíneos [NCEP ATP III]." },
-      { q: "¿Cuáles son los valores esperados de HDL Cholesterol?", a: "Las referencias estándar indican Men >40 mg/dL, Women >50 mg/dL [NCEP ATP III]." },
-      { q: "¿En qué panel de laboratorio se revisa el HDL Cholesterol?", a: "Se incluye dentro del Lipid Profile, junto con la medición del colesterol total, el LDL y los triglicéridos [NCEP ATP III]." },
-      { q: "¿Por qué puede salir bajo el HDL Cholesterol?", a: "Factores como la inactividad física, el consumo de tabaco, antecedentes familiares o hábitos alimenticios desfavorables pueden hacer descender este valor [NCEP ATP III]." },
-      { q: "¿Qué evalúa el médico si mi resultado de HDL Cholesterol es reducido?", a: "El médico analiza el cuadro completo del Lipid Profile, el índice de masa corporal y el estilo de vida para sugerir cambios cotidianos que impulsen este marcador al alza [NCEP ATP III]." },
+    "lang": "es",
+    "slug": "hdl-cholesterol",
+    "enSlug": "hdl-cholesterol",
+    "testName": "HDL Cholesterol",
+    "h1": "HDL: el colesterol que ayuda a limpiar",
+    "metaDescription": "El HDL ayuda a sacar colesterol de las arterias. Aprende más.",
+    "intro": "El HDL es el colesterol que ayuda a sacar otro colesterol de tus arterias.",
+    "whatItMeasures": "Este test mide cuánto HDL hay en tu sangre. A menudo lo llaman colesterol bueno.",
+    "rangeFact": "Low (higher risk): <40 mg/dL (men), <50 mg/dL (women); Desirable: ≥60 mg/dL [NCEP ATP III, 2002]",
+    "citation": "[NCEP ATP III, 2002]",
+    "lowMeans": "Un HDL bajo quiere decir menos ayuda para limpiar. Puede relacionarse con más riesgo para el corazón. Coméntalo con tu doctor.",
+    "highMeans": "Un HDL más alto suele verse como algo bueno para el corazón.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Por qué le dicen bueno?",
+        "a": "Porque ayuda a llevarse otro colesterol."
+      },
+      {
+        "q": "¿El rango es igual para todos?",
+        "a": "No. Cambia entre hombres y mujeres."
+      },
+      {
+        "q": "¿Un HDL alto quita todo riesgo?",
+        "a": "No. Se mira junto con lo demás."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "LDL, triglicéridos y colesterol total."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta qué hábitos te convienen."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "triglycerides",
-    enSlug: "triglycerides",
-    testName: "Triglycerides",
-    h1: "Triglycerides valores normales: <150 mg/dL | interpretar triglicéridos en análisis de sangre",
-    metaDescription: "Aprende qué indica el nivel de Triglycerides en tu Lipid Profile, los rangos de referencia y qué evalúa el personal de salud en tu análisis.",
-    intro: "Los Triglycerides son un tipo común de grasa presente en el torrente sanguíneo que el cuerpo utiliza como reserva de energía. Conocer su concentración permite evaluar la salud cardiovascular y metabólica general. Este parámetro forma parte del panel Lipid Profile rutinario.",
-    whatItMeasures: "Esta prueba cuantifica la cantidad de grasas neutras circulantes en el plasma, provenientes de la alimentación o sintetizadas por el hígado. Dentro del estudio Lipid Profile, el valor de referencia deseable es <150 mg/dL [NCEP ATP III / RSSDI 2022]. Mantener los valores dentro de este margen sugiere un balance lipídico adecuado.",
-    rangeFact: "<150 mg/dL [NCEP ATP III / RSSDI 2022]",
-    citation: "[NCEP ATP III / RSSDI 2022]",
-    lowMeans: "Una cifra inferior a lo esperado es poco habitual, pero un profesional de la salud podría revisar aspectos como la absorción de nutrientes, desnutrición severa o hiperactividad de la glándula tiroides. El doctor valorará estos datos junto con tu historial clínico y hábitos cotidianos para comprender el contexto general.",
-    highMeans: "Un resultado elevado suele motivar que el médico examine la ingesta calórica, el consumo de carbohidratos refinados, el uso de alcohol o la presencia de resistencia a la insulina. El equipo clínico considerará estos hallazgos para diseñar pautas de estilo de vida que ayuden a proteger las arterias y el corazón.",
-    faqs: [
-      { q: "¿Por qué me piden ayuno para medir Triglycerides?", a: "Los alimentos consumidos recientemente elevan de inmediato las grasas en sangre. Estar en ayunas asegura que la medición refleje la base real del organismo y no una comida reciente." },
-      { q: "¿Qué diferencia hay entre colesterol y Triglycerides?", a: "Ambos pertenecen al Lipid Profile, pero cumplen funciones distintas. El colesterol construye células y hormonas, mientras que estas partículas almacenan calorías no utilizadas para brindar energía futura." },
-      { q: "¿El ejercicio ayuda a bajar los Triglycerides?", a: "La actividad física frecuente estimula enzimas que movilizan las grasas para usarlas como combustible celular. Un médico suele recomendar movimiento aeróbico regular como parte del bienestar general." },
-      { q: "¿El consumo de alcohol altera el resultado de Triglycerides?", a: "Sí, las bebidas alcohólicas aumentan de forma rápida la producción hepática de estas grasas. Incluso cantidades moderadas previas al análisis pueden alterar significativamente los números." },
-      { q: "¿Cada cuánto tiempo se debe repetir este análisis de Lipid Profile?", a: "En adultos sanos suele aconsejarse cada cuatro a seis años según las guías generales. No obstante, el doctor indicará una periodicidad menor si existen antecedentes familiares o factores de riesgo." },
+    "lang": "es",
+    "slug": "triglycerides",
+    "enSlug": "triglycerides",
+    "testName": "Triglycerides",
+    "h1": "Triglicéridos: la grasa que da energía",
+    "metaDescription": "Los triglicéridos son grasa de la sangre. Aprende qué puede subirlos.",
+    "intro": "Los triglicéridos son la principal grasa de tu sangre. Sirven de energía entre comidas.",
+    "whatItMeasures": "Este test mide cuántos triglicéridos hay en tu sangre.",
+    "rangeFact": "Normal: <150 mg/dL; Borderline High: 150–199 mg/dL; High: 200–499 mg/dL; Very High: ≥500 mg/dL [NCEP ATP III, 2002]",
+    "citation": "[NCEP ATP III, 2002]",
+    "lowMeans": "Un valor bajo suele reflejar un buen manejo de las grasas. Si es muy bajo, a veces se ve con mala nutrición.",
+    "highMeans": "Un valor alto puede venir de calorías de más, resistencia a la insulina u otros cambios. Se une a riesgo para el corazón. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Qué es la resistencia a la insulina?",
+        "a": "Cuando el cuerpo responde menos a la insulina, la hormona del azúcar."
+      },
+      {
+        "q": "¿La comida influye?",
+        "a": "Sí, comer de más puede subirlos."
+      },
+      {
+        "q": "¿Debo ayunar?",
+        "a": "Pregunta al laboratorio. A veces se pide."
+      },
+      {
+        "q": "¿Se miran solos?",
+        "a": "No. Con el colesterol."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta qué cambios de comida o ejercicio te sirven."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "vldl",
-    enSlug: "vldl-cholesterol",
-    testName: "VLDL Cholesterol",
-    h1: "VLDL Cholesterol valores normales: 2–30 mg/dL | interpretar colesterol VLDL en análisis",
-    metaDescription: "Aprende qué indica el VLDL Cholesterol en tu panel Lipid, cómo se calcula y qué evalúa el médico ante cifras altas o bajas.",
-    intro: "El VLDL Cholesterol es una partícula que transporta lípidos, principalmente triglicéridos, desde el hígado hacia el resto del cuerpo. Conocer su concentración ayuda a entender el perfil de grasas circulantes y el estado cardiovascular general. Al recibir un análisis sanguíneo, interpretar este dato junto con otros valores lipídicos permite tener una visión clara de la salud metabólica.",
-    whatItMeasures: "Esta prueba forma parte del perfil Lipid. A diferencia de otros parámetros, el VLDL Cholesterol casi nunca se mide de forma directa en el laboratorio; se obtiene mediante una estimación matemática dividiendo el valor de los triglicéridos entre 5 (Triglicéridos ÷ 5). Por esta razón, el intervalo de referencia es una aproximación y suele ubicarse en 2–30 mg/dL [NCEP ATP III]. Un profesional de la salud analiza esta cifra en conjunto con el colesterol total y las demás lipoproteínas.",
-    rangeFact: "2–30 mg/dL [NCEP ATP III]",
-    citation: "[NCEP ATP III]",
-    lowMeans: "Un resultado por debajo de lo habitual es poco frecuente y rara vez genera alarma clínica por sí solo. El personal médico suele revisar si existen condiciones asociadas a una nutrición deficiente, malabsorción de nutrientes o alteraciones hepáticas que reduzcan la producción de grasas en el organismo. Ante este hallazgo, el médico valora el contexto general del paciente para determinar si se requieren pruebas adicionales de control.",
-    highMeans: "Tener niveles elevados de VLDL Cholesterol sugiere una mayor presencia de triglicéridos y partículas ricas en lípidos en el torrente sanguíneo. Un médico considerará hábitos de vida, ingesta calórica, consumo de azúcares simples o alcohol, así como la posibilidad de resistencia a la insulina o afecciones tiroideas. Esta información guía al especialista para sugerir cambios en la alimentación o planes de seguimiento preventivo.",
-    faqs: [
-      { q: "¿Cómo se calcula el VLDL Cholesterol en el laboratorio?", a: "Por lo general, los laboratorios no realizan una medición directa de esta partícula. Se calcula dividiendo el nivel de triglicéridos entre cinco, siempre que estos últimos se encuentren dentro de rangos estándar [NCEP ATP III]." },
-      { q: "¿Cuál es la diferencia entre LDL y VLDL Cholesterol?", a: "Aunque ambos son tipos de lipoproteínas, el VLDL transporta primordialmente triglicéridos desde el hígado, mientras que el LDL transporta principalmente colesterol a los tejidos periféricos [NCEP ATP III]." },
-      { q: "¿Por qué es necesario ayunar antes de medir el perfil Lipid?", a: "El ayuno de 9 a 12 horas es fundamental porque la ingesta reciente de alimentos eleva rápidamente los triglicéridos en sangre. Dado que el VLDL se calcula a partir de ellos, comer antes de la extracción alteraría el resultado [NCEP ATP III]." },
-      { q: "¿Qué factores hacen que suba el VLDL Cholesterol?", a: "El sedentarismo, una alimentación rica en carbohidratos refinados, el consumo excesivo de bebidas alcohólicas y el exceso de peso corporal pueden incrementar esta partícula en la sangre [NCEP ATP III]." },
-      { q: "¿Qué debo hacer si mi resultado de VLDL Cholesterol sale alterado?", a: "Lo más aconsejable es mostrar el informe completo a un médico de confianza. El profesional interpretará los números en relación con tu estado físico y tu historia médica para definir los pasos a seguir [NCEP ATP III]." },
+    "lang": "es",
+    "slug": "vldl",
+    "enSlug": "vldl-cholesterol",
+    "testName": "VLDL Cholesterol",
+    "h1": "VLDL: partículas que llevan grasa",
+    "metaDescription": "El VLDL lleva grasa por la sangre. Aprende cómo se relaciona con otros.",
+    "intro": "El VLDL es una partícula de colesterol que sobre todo lleva grasa por la sangre para dar energía.",
+    "whatItMeasures": "A menudo no se mide directo. Se calcula a partir de los triglicéridos.",
+    "rangeFact": "Normal: 2–30 mg/dL (commonly estimated as triglycerides ÷ 5) [NCEP ATP III, 2002]",
+    "citation": "[NCEP ATP III, 2002]",
+    "lowMeans": "Un VLDL bajo suele reflejar menos triglicéridos en la sangre. Suele tranquilizar.",
+    "highMeans": "Un VLDL alto suele reflejar más partículas con grasa. Puede relacionarse con cambios del metabolismo y más riesgo para el corazón. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Cómo se calcula?",
+        "a": "A menudo a partir de los triglicéridos."
+      },
+      {
+        "q": "¿Qué es el metabolismo?",
+        "a": "La forma en que el cuerpo usa la comida y la energía."
+      },
+      {
+        "q": "¿Se relaciona con los triglicéridos?",
+        "a": "Sí, muy de cerca."
+      },
+      {
+        "q": "¿Se lee solo?",
+        "a": "No. Con el resto del perfil de grasas."
+      },
+      {
+        "q": "¿Qué pregunto?",
+        "a": "Pregunta cómo bajar los triglicéridos si están altos."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
   {
-    lang: "es",
-    slug: "non-hdl-cholesterol",
-    enSlug: "non-hdl-cholesterol",
-    testName: "Non-HDL Cholesterol",
-    h1: "Non-HDL Cholesterol valores normales: <130 mg/dL | interpretar colesterol no-HDL en análisis",
-    metaDescription: "Aprende qué indica el Non-HDL Cholesterol en tu Lipid Profile, cómo se calcula y cuáles son los niveles de referencia sugeridos.",
-    intro: "El examen de Non-HDL Cholesterol evalúa la cantidad total de lípidos potencialmente perjudiciales en la sangre. Este valor aporta una visión global sobre las partículas que pueden acumularse en los vasos sanguíneos. Su análisis ayuda a entender mejor el estado cardiovascular general junto con las demás pruebas de laboratorio.",
-    whatItMeasures: "Esta prueba forma parte del panel Lipid Profile y no se mide de forma directa en el laboratorio, sino que es un valor calculado que surge de restar HDL del Total Cholesterol. Esta cifra reúne a todas las lipoproteínas aterogénicas que circulan en la sangre. El rango de referencia sugerido es <130 mg/dL [NCEP ATP III].",
-    rangeFact: "<130 mg/dL [NCEP ATP III]",
-    citation: "[NCEP ATP III]",
-    lowMeans: "Un nivel inferior al valor de referencia suele considerarse favorable para el sistema circulatorio, pues refleja una menor presencia de partículas aterogénicas. No obstante, el profesional de la salud valorará este resultado en conjunto con la historia clínica y el estado de nutrición global para evaluar cualquier alteración metabólica asociada.",
-    highMeans: "Un valor por encima de <130 mg/dL [NCEP ATP III] sugiere una mayor concentración de lipoproteínas con potencial para formar placas en las paredes arteriales. Ante este resultado, el médico revisará factores como la alimentación, el nivel de actividad física y los antecedentes personales para establecer las pautas preventivas pertinentes.",
-    faqs: [
-      { q: "como se calcula el non hdl cholesterol", a: "Se obtiene mediante una resta directa: Total Cholesterol menos HDL. Este cálculo agrupa en un solo número a todas las partículas lipídicas con capacidad de acumularse en las arterias." },
-      { q: "por que piden non hdl cholesterol en un lipid profile", a: "Los profesionales lo solicitan porque engloba no solo el LDL, sino también otras partículas como VLDL. Esto ofrece una estimación más completa del perfil aterogénico en comparación con una sola fracción lipídica." },
-      { q: "se necesita ayuno para non hdl cholesterol", a: "Debido a que es un valor derivado de otros componentes del Lipid Profile, la necesidad de ayuno dependerá de las instrucciones previas indicadas por el centro médico o el laboratorio para la extracción de sangre." },
-      { q: "cual es la diferencia entre ldl y non hdl cholesterol", a: "El LDL cuantifica únicamente un tipo específico de lipoproteína. En cambio, el Non-HDL Cholesterol suma el LDL junto con el resto de fracciones lipídicas densas que pueden adherirse a los vasos sanguíneos." },
-      { q: "que significa tener non hdl cholesterol alto", a: "Indica una cantidad elevada de partículas lipídicas aterogénicas en circulación. Un profesional médico analizará el contexto individual para sugerir ajustes en el estilo de vida y realizar un seguimiento adecuado." },
+    "lang": "es",
+    "slug": "non-hdl-cholesterol",
+    "enSlug": "non-hdl-cholesterol",
+    "testName": "Non-HDL Cholesterol",
+    "h1": "Colesterol no HDL: el que puede hacer daño",
+    "metaDescription": "El no HDL junta el colesterol que daña las arterias. Aprende a leerlo.",
+    "intro": "El colesterol no HDL junta todos los tipos de colesterol que pueden dañar tus arterias.",
+    "whatItMeasures": "Se saca restando el HDL al colesterol total.",
+    "rangeFact": "Desirable: <130 mg/dL; High Risk: ≥160 mg/dL [NCEP ATP III, 2002]",
+    "citation": "[NCEP ATP III, 2002]",
+    "lowMeans": "Un valor bajo apunta a menos partículas dañinas. Suele ser buena señal para el corazón.",
+    "highMeans": "Un valor alto quiere decir más partículas que se pueden acumular en las arterias. Coméntalo con tu doctor.",
+    "cannotTellYou": "Un solo resultado no basta. Tu doctor lo lee con tus síntomas, tu historia y otros análisis.",
+    "faqs": [
+      {
+        "q": "¿Cómo se calcula?",
+        "a": "Colesterol total menos HDL."
+      },
+      {
+        "q": "¿Incluye el LDL?",
+        "a": "Sí, y otros tipos como VLDL."
+      },
+      {
+        "q": "¿Por qué mirarlo?",
+        "a": "Da una idea conjunta del colesterol que puede dañar."
+      },
+      {
+        "q": "¿Qué meta tengo?",
+        "a": "Depende de tu riesgo. Pregunta a tu doctor."
+      },
+      {
+        "q": "¿Qué más se mira?",
+        "a": "La presión y la historia familiar, entre otras."
+      }
     ],
-    lastReviewed: "2026-09-09",
-    publishEnv: "production",
+    "lastReviewed": "2026-12-29",
+    "publishEnv": "production"
   },
 ];

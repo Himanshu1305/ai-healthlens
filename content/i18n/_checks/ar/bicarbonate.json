@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means blood leans acidic and can come with kidney conditions, poorly controlled diabetes or severe diarrhoea. Discuss it.",
+  "highMeans": "A high level means blood leans less acidic and can follow long vomiting, water pills or heavy antacid use. Discuss it.",
+  "cannotTellYou": "It cannot tell the cause alone; read with other electrolytes.",
+  "faqAnswers": [
+    "Kidneys handle bicarbonate.",
+    "Lung clearance of carbon dioxide is a factor.",
+    "Vomiting or diarrhoea affect it.",
+    "Medicines affect it.",
+    "Acid made by the body affects it."
+  ]
+}

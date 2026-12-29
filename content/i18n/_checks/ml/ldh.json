@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low LDH is not important and is usually not read into.",
+  "highMeans": "A higher level points to cell damage somewhere. A doctor looks at symptoms and other tests to find where.",
+  "cannotTellYou": "It cannot tell which cells, where or why without further checks.",
+  "faqAnswers": [
+    "Yes. Viral infection, muscle injury, hard exercise, liver disease and heavy drinking can raise it.",
+    "Red cells breaking during collection can falsely raise it.",
+    "It is watched in some cancers, but a single reading cannot be interpreted alone.",
+    "Yes. LDH stays in blood longer than CK-MB or troponin.",
+    "Take the report to a doctor, who decides the next step."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below the threshold is generally expected.",
+  "highMeans": "Above the threshold usually leads to a further test.",
+  "cannotTellYou": "Not enough for a conclusion; needs follow-up and the doctor.",
+  "faqAnswers": [
+    "No fasting is needed.",
+    "Food, time of day, activity, illness, medicines.",
+    "FOGSI and DIPSI describe it as a convenient early screen.",
+    "Single reading after one hour, no fasting.",
+    "Usually a further test comes first."
+  ]
+}

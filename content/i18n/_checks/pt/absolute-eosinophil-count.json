@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is common and read with the rest of the blood count.",
+  "highMeans": "A high count can accompany allergies, asthma or a parasitic cause.",
+  "cannotTellYou": "The number alone does not show which allergy or cause; a doctor looks further.",
+  "faqAnswers": [
+    "When allergy, asthma or a parasite is considered.",
+    "Yes, some skin conditions can.",
+    "Certain medicines can.",
+    "It is usually common; the whole picture matters.",
+    "Whether allergy complaints or history explain it."
+  ]
+}

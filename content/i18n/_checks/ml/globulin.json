@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can sometimes mean fewer immune proteins are made.",
+  "highMeans": "A high level can reflect a more active immune system or more antibody making. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Usually no; it is worked out as total protein minus albumin.",
+    "Yes, when the immune system is busy the level can change.",
+    "Yes, liver function, nutrition and age affect it.",
+    "The balance of albumin to globulin; globulin helps make sense of it.",
+    "The total alone cannot show this side, so it adds information."
+  ]
+}

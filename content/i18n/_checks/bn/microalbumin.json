@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Within range means no leak at these levels.",
+  "highMeans": "Higher can be an early filter change, with long high sugar or pressure; tell the doctor.",
+  "cannotTellYou": "One high value does not confirm damage.",
+  "faqAnswers": [
+    "People with type 2 diabetes or high pressure.",
+    "Recent hard exercise raises it.",
+    "It can; repeat later.",
+    "Menstrual blood can affect it.",
+    "Yes, and timing matters."
+  ]
+}

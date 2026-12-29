@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Sun is one source; location and skin tone matter.",
+  "From oily fish, egg yolk and fortified milk.",
+  "Not on your own; too much can raise calcium.",
+  "Yes, age and weight affect it.",
+  "Kidney and liver function affect it."
+ ],
+ "lowMeans": "Low means less calcium absorbed; often limited sun, low intake or health conditions; tiredness and aches common.",
+ "highMeans": "Very high usually from too many supplements and can raise blood calcium. Discuss with a doctor.",
+ "cannotTellYou": "One reading cannot give the cause or the effect on bones."
+}

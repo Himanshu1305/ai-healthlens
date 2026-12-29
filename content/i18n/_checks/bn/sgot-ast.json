@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean injury to liver cells, heart muscle or other muscles. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, muscle also contains AST, so exercise or injury can raise it.",
+    "AST is in several tissues; the pair helps hint where the strain is.",
+    "Yes, alcohol and some medicines can.",
+    "Red cells breaking in the sample can affect it.",
+    "It can be raised after muscle injury or surgery; mention it."
+  ]
+}

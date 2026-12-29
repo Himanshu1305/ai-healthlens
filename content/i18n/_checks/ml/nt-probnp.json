@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level makes major heart fluid overload less likely in the right clinical setting.",
+  "highMeans": "A higher level goes with more heart wall stress. Discuss it with a doctor.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, scans and other tests.",
+  "faqAnswers": [
+    "Yes. It rises with age even in healthy people, so age-adjusted values are used.",
+    "Kidney disease slows clearance and pushes the value up.",
+    "Extra body weight can lower it and hide an expected rise.",
+    "An irregular heartbeat can raise it apart from pumping strength.",
+    "India has much rheumatic heart disease and BP-related heart strain, often in younger adults."
+  ]
+}

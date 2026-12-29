@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean less active hormone, sometimes with tiredness or sluggishness. A doctor reads it with other reports.",
+  "highMeans": "A high value can mean more hormone is circulating. Some feel warm, jittery or notice a fast heartbeat. Tell your doctor.",
+  "cannotTellYou": "FT3 alone cannot settle a thyroid question. TSH, Free T4 and symptoms are considered together.",
+  "faqAnswers": [
+    "A sudden illness can shift the number. Tell your doctor.",
+    "Lab methods differ, so using the same lab makes comparison easier.",
+    "Fasting status can have some effect. Follow the lab instruction.",
+    "Age can affect it and a doctor keeps age in mind.",
+    "Both are free parts of thyroid hormones, one of T3 and one of T4."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Fluid intake affects it; let the doctor say how much to drink.",
+    "Alcohol and similar substances can raise it.",
+    "It helps the doctor look into low sodium.",
+    "Concentrated blood can cause thirst and confusion; tell a doctor.",
+    "Yes, glucose is one of the main particles.",
+    "In blood; a doctor may sometimes ask for urine too."
+  ],
+  "lowMeans": "Blood is diluted, often from drinking too much water or hormone conditions that lower sodium.",
+  "highMeans": "Blood is concentrated, often from dehydration, high sugar or urea; thirst and confusion may follow; discuss with a doctor.",
+  "cannotTellYou": "It does not say why water balance is off; sodium, sugar, urine tests and symptoms are needed."
+}

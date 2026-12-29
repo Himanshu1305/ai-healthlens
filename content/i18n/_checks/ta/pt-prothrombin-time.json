@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Anticoagulants affect it; do not stop or change on your own.",
+  "Vitamin K level affects it.",
+  "Liver function affects it.",
+  "The lab reagent affects it.",
+  "To compare across labs."
+ ],
+ "lowMeans": "A shorter time is read with the panel. Discuss with a doctor.",
+ "highMeans": "A longer time is read with INR and medicines.",
+ "cannotTellYou": "It does not give the cause alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal value is reassuring alongside CA-125.",
+  "highMeans": "A raised value often reflects reduced kidney clearance or age.",
+  "cannotTellYou": "It is not a stand-alone cancer test; a normal value does not rule it out.",
+  "faqAnswers": [
+    "Reduced kidney function raises it.",
+    "Older age, especially after menopause, raises it.",
+    "Some benign lung conditions can raise it.",
+    "No single marker is enough.",
+    "The same lab is used for monitoring."
+  ]
+}

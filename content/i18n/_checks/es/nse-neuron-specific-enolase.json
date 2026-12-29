@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range value is usual. If a known condition is followed, it is reassuring. It is read with symptoms.",
+  "highMeans": "The commonest reason is a sample with broken red cells. A head injury, stroke or recent seizures can also do it.",
+  "cannotTellYou": "It cannot confirm or rule out cancer alone. Your doctor reads it with history, examination and other tests.",
+  "faqAnswers": [
+    "It is called that, but it does not mean cancer is present.",
+    "Yes. Broken red cells release NSE. The test is sometimes repeated.",
+    "No. A damaged sample, injury, stroke or seizures can raise it.",
+    "No. It is not recommended for that.",
+    "The trend. Several tests are compared, ideally at the same lab."
+  ]
+}

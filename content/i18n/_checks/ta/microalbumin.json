@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Recent hard exercise can raise it.",
+  "Fever or urine infection affects it.",
+  "A poorly timed sample affects it.",
+  "Blood pressure swings affect it.",
+  "Menstrual blood can affect it."
+ ],
+ "lowMeans": "Within range suggests no leakage at these low levels.",
+ "highMeans": "Above range can be an early sign of filter change, often with long-term high sugar or blood pressure. Discuss with a doctor.",
+ "cannotTellYou": "One sample is not enough; read with repeats and other information."
+}

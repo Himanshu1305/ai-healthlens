@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level may mean too little dietary iron, poor absorption or extra loss; other iron tests help confirm.",
+  "highMeans": "A high level can reflect extra intake, less use, or storage and release issues.",
+  "cannotTellYou": "It is read as part of iron studies with TIBC, transferrin saturation and ferritin.",
+  "faqAnswers": [
+    "Yes, it swings with meals and time of day.",
+    "Ferritin shows stores; serum iron shows what circulates now.",
+    "Vitamin C intake is one factor.",
+    "Menstrual blood loss is a factor.",
+    "Yes, especially in women of childbearing age and children."
+  ]
+}

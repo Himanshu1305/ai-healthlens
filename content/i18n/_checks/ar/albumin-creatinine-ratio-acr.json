@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal ratio is reassuring: little albumin leaks compared with creatinine.",
+  "highMeans": "A higher ratio can mean more albumin passes the filter, linked to strain from sugar or pressure.",
+  "cannotTellYou": "One sample is not enough; a doctor reads it with other kidney tests over time.",
+  "faqAnswers": [
+    "Indian guidance advises ACR at least yearly with diabetes or high blood pressure.",
+    "A first morning sample is preferred.",
+    "Hard exercise, fever or illness, menstrual blood and low muscle mass.",
+    "Dilution changes a plain measure; comparing with creatinine cancels that.",
+    "Yes, a doctor tracks whether the ratio rises over time."
+  ]
+}

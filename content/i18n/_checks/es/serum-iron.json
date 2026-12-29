@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "It can vary with the time of day.",
+    "Vitamin C intake can affect it.",
+    "Menstrual blood loss can affect it.",
+    "A recent illness can change it.",
+    "Each shows a different part and together give the full picture."
+  ],
+  "lowMeans": "A low level may reflect little iron in food, poor absorption or losses; other iron tests help confirm.",
+  "highMeans": "A high level can reflect more intake, less use or changes in storage and release. Discuss it.",
+  "cannotTellYou": "It is not read alone; it is read with TIBC, transferrin saturation and ferritin."
+}

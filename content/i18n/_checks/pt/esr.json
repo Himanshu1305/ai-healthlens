@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is rarely a concern.",
+  "highMeans": "A high value can reflect inflammatory proteins from infection, inflammation or anaemia.",
+  "cannotTellYou": "It is non-specific and alone does not point to a single cause.",
+  "faqAnswers": [
+    "Pregnancy raises it.",
+    "Values rise gradually with age.",
+    "Generally higher in women.",
+    "The method changes the reference range.",
+    "It is a low-cost test that helps track conditions such as tuberculosis."
+  ]
+}

@@ -4,8 +4,15 @@ import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 
 /** Footer with tagline, disclaimer, and legal links. */
-export async function SiteFooter() {
-  const t = await getTranslations("footer");
+export async function SiteFooter({ lang }: { lang?: string } = {}) {
+  // Native homepages pass their language explicitly; everywhere else is English.
+  const t = lang ? await getTranslations({ locale: lang, namespace: "footer" }) : await getTranslations("footer");
+  const inLang = (href: string) => {
+    if (!lang) return href;
+    if (href === "/parameters") return `/${lang}/parameters`;
+    if (href === "/patterns" && ["hi", "es", "pt"].includes(lang)) return `/${lang}/patterns`;
+    return href;
+  };
 
   const product = [
     { href: "/analyze", label: t("linkAnalyze") },
@@ -44,8 +51,8 @@ export async function SiteFooter() {
     { href: "/about/methodology", label: t("linkMethodology") },
     { href: "/about/medical-safety", label: t("linkMedicalSafety") },
     // NIGHT23 Task 31 — trust pages.
-    { href: "/about/editorial-policy", label: "Editorial policy" },
-    { href: "/about/grievance-redressal", label: "Grievance redressal" },
+    { href: "/about/editorial-policy", label: t("linkEditorial") },
+    { href: "/about/grievance-redressal", label: t("linkGrievance") },
   ];
 
   return (
@@ -59,7 +66,7 @@ export async function SiteFooter() {
           <div className="col-span-2 lg:col-span-1">
             <p className="mb-2 max-w-md font-serif text-base text-ink">{t("tagline")}</p>
             <p data-testid="footer-tagline" className="max-w-md text-sm font-medium text-brand">
-              {brand.tagline}
+              {lang ? t("brandTagline") : <>{brand.tagline}</>}
             </p>
           </div>
           <div>
@@ -79,7 +86,7 @@ export async function SiteFooter() {
             <ul className="gap-x-6 text-muted sm:columns-2 [&>li]:pb-1" data-testid="footer-learn">
               {learn.map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="hover:text-ink">
+                  <Link href={inLang(l.href)} className="hover:text-ink">
                     {l.label}
                   </Link>
                 </li>
@@ -101,7 +108,7 @@ export async function SiteFooter() {
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-4">
-          <MedicalDisclaimer variant="inline" />
+          <MedicalDisclaimer variant="inline" locale={lang} />
           <p className="text-xs text-muted">
             © {brand.name}. {t("rightsReserved")}
           </p>

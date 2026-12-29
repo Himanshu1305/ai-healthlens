@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is rarely a concern. It can appear when red cells change shape.",
+  "highMeans": "A high value can mean more inflammatory proteins. Infection, inflammation or anaemia can cause it. Discuss it with your doctor.",
+  "cannotTellYou": "ESR is not specific. It rises with many things, including pregnancy. Alone it points to no cause.",
+  "faqAnswers": [
+    "Yes. Values rise gradually with age.",
+    "No. It only gives a general hint.",
+    "Yes, it can raise it.",
+    "Yes. The range depends on the method, Westergren or Wintrobe.",
+    "Sometimes CRP. Your doctor decides."
+  ]
+}

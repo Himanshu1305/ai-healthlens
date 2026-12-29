@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count in range is expected and suggests little inflammatory activity.",
+  "highMeans": "A raised count can mean inflammation or infection in the urinary tract; a doctor may send a culture.",
+  "cannotTellYou": "The count alone cannot settle whether it is an infection.",
+  "faqAnswers": [
+    "Yes. Some kidney conditions can raise it without infection.",
+    "A mid-stream sample; poor technique can mislead.",
+    "Rough catheter use can raise it.",
+    "Genital secretions can affect it.",
+    "Promptly; delay can change the result."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Negative is usual and suggests little white cell activity was picked up.",
+ "highMeans": "Positive suggests white cells may be present, which can go with inflammation or infection; discuss.",
+ "cannotTellYou": "The strip does not confirm infection; symptoms and a culture if needed.",
+ "faqAnswers": [
+  "Mention burning or a frequent urge to the doctor.",
+  "A culture checks which germs grow and helps confirm.",
+  "Delay can change the result; hand it in quickly.",
+  "Genital secretions can affect it; collect a mid-stream sample.",
+  "Concentration, high urine sugar and some medicines can also affect it."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value alone is usually not a concern and is read with other results.",
+  "highMeans": "A high value can mean hormone is shifting to the inactive form, often in illness or stress. Tell your doctor.",
+  "cannotTellYou": "It cannot settle a thyroid question alone. TSH, T3, T4 and your state are needed.",
+  "faqAnswers": [
+    "Fasting can affect it.",
+    "Liver function plays a role.",
+    "In serious illness the body often makes less active and more inactive hormone.",
+    "No, it is usually for special situations.",
+    "Show it to your doctor with details of illness and what you take."
+  ]
+}

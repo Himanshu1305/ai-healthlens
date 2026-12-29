@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Not measured; calculated.",
+    "Yes, fasting matters.",
+    "Insulin or glucose-lowering drugs can affect it.",
+    "Alongside insulin sensitivity.",
+    "Ask how output and response fit."
+  ],
+  "lowMeans": "A low figure points to estimated output below reference; read with glucose and insulin.",
+  "highMeans": "A high figure points to estimated output above reference.",
+  "cannotTellYou": "It is never read alone; it is an estimate."
+}

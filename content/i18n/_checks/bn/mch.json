@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means less haemoglobin per cell, often linked to low iron.",
+  "highMeans": "A high value often goes with larger cells and can be linked to low B12 or folate. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Even with a normal count, the blood can deliver less oxygen.",
+    "Often short iron supplies.",
+    "B12 and folate, thalassemia trait, liver function and hydration.",
+    "The doctor uses it as a clue when looking into tiredness or low counts.",
+    "No. MCV is cell size; MCH is haemoglobin per cell."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value points to fewer harmful particles and a more favourable heart picture.",
+  "highMeans": "A higher value means more harmful particles that can build up in artery walls. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is worked out from total cholesterol and HDL.",
+    "It counts several risky particle types together, a wider marker.",
+    "Regular aerobic exercise is cited as one of the most effective lifestyle factors.",
+    "High LDL or VLDL, metabolic syndrome, diet quality, inactivity and family history.",
+    "Ask where this number should be given your overall heart risk."
+  ]
+}

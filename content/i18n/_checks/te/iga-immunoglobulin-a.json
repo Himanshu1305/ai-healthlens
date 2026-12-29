@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is fairly common and sometimes has no consequence.",
+  "highMeans": "A high level most often reflects a benign cause such as chronic infection, autoimmune or liver disease.",
+  "cannotTellYou": "One value cannot show the condition; a low value alone does not confirm a problem.",
+  "faqAnswers": [
+    "It guards mucosal linings; blood level is only part of the picture.",
+    "Often harmless, sometimes linked to more infections.",
+    "Yes, long-standing liver disease can raise it.",
+    "Results vary between labs.",
+    "No, trend and other classes are read together."
+  ]
+}

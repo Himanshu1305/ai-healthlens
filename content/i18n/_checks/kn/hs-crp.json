@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "To look at heart-related inflammation; it adds to a cholesterol test.",
+  "Yes, a recent infection or illness can briefly raise it.",
+  "Reading it on two separate days avoids being misled by a short spike.",
+  "Extra weight and smoking can raise it; some cholesterol-lowering medicines can lower it. Tell the doctor what you take.",
+  "Indian studies found higher levels in city populations, perhaps linked to diet."
+ ],
+ "lowMeans": "A low level is usually a good sign and not a concern.",
+ "highMeans": "A higher level points to more inflammation. Studies link it to a greater chance of heart problems over time. Discuss with a doctor.",
+ "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests."
+}

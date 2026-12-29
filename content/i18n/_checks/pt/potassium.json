@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause weakness, cramps, tiredness and affect heart rhythm.",
+  "highMeans": "A high level can affect heart rhythm, often from kidney conditions, medicines or tissue breakdown.",
+  "cannotTellYou": "Collection can affect it; one value cannot confirm without a repeat when needed.",
+  "faqAnswers": [
+    "Some blood pressure or water pills can.",
+    "Vomiting or diarrhoea affects it.",
+    "Insulin and acid balance matter.",
+    "The kidneys control it.",
+    "Fruit, vegetables and beans matter."
+  ]
+}

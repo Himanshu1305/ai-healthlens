@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Morning levels are highest.",
+  "Yes, the cycle phase changes it.",
+  "Age and stage of puberty matter.",
+  "Inherited enzyme differences can affect it.",
+  "Recent illness or stress can raise it."
+ ],
+ "lowMeans": "A low result usually sits within the expected range and carries no meaning alone.",
+ "highMeans": "A high result can suggest an adrenal cortisol-making step is working less well. Discuss with a doctor.",
+ "cannotTellYou": "One result is not enough; read with timing, cycle and related tests."
+}

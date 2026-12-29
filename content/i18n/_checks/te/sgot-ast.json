@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean injury to liver cells, heart muscle or body muscles. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is also in muscle, so it is less specific to the liver than ALT.",
+    "Exercise or muscle injury can raise it.",
+    "Yes, alcohol and some medicines can raise it.",
+    "Blood cells breaking in the sample can affect it.",
+    "No, two names for one test."
+  ]
+}

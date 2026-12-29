@@ -4,7 +4,7 @@ import { useCallback, useMemo, type CSSProperties } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { IndexItem } from "@/content/i18n/index-meta";
-import { LANG_NAMES } from "@/content/i18n/hub";
+import { LANG_NAMES } from "@/content/i18n/names";
 import { LANG_CODES } from "@/content/i18n/config";
 import {
   LANG_ACCORDION_LABELS,

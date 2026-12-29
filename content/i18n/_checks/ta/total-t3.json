@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower level can mean less thyroid hormone, sometimes with tiredness or sluggishness; a doctor reads it with other results.",
+ "highMeans": "A higher level can mean the thyroid makes more; some feel restless, warm or notice a fast heartbeat. Discuss it.",
+ "cannotTellYou": "Changes in blood proteins shift the total, so it alone does not describe thyroid status.",
+ "faqAnswers": [
+  "Total includes the protein-bound share; free is only the unbound part.",
+  "Yes, pregnancy can change it.",
+  "Conditions changing blood proteins, medicines, sudden illness and nutrition.",
+  "A doctor usually reads it with other results.",
+  "The range shown is for adults."
+ ]
+}

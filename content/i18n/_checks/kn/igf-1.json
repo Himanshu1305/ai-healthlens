@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low result can go with low growth hormone, poor nutrition, liver problems or low thyroid. Discuss with a doctor.",
+ "highMeans": "A high result can link to too much growth hormone. A doctor can interpret it.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with age, symptoms and other tests.",
+ "faqAnswers": [
+  "It peaks in the teens, then falls.",
+  "It drops when nutrition is poor.",
+  "The liver is where it is mainly made.",
+  "Thyroid status affects it.",
+  "Outside growth hormone or IGF-1 changes it; tell your doctor."
+ ]
+}

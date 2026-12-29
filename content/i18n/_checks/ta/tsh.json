@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, age and pregnancy can change it.",
+  "Time of day affects it.",
+  "Some medicines affect it.",
+  "A recent illness can affect it.",
+  "Often read with the thyroid hormones."
+ ],
+ "lowMeans": "Lower often means a more active thyroid, with fast heartbeat, warmth or weight loss.",
+ "highMeans": "Higher often means a slower thyroid, with tiredness, cold, weight gain. Discuss with a doctor.",
+ "cannotTellYou": "TSH alone cannot give the cause or need for treatment."
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Together with TSH it gives a fuller picture of how the thyroid is working.",
+    "No. Total T4 includes the protein-bound part; Free T4 is only the unbound part.",
+    "Pregnancy can affect the level, so tell the doctor if pregnant.",
+    "Some medicines, kidney problems, body weight and lab test interference can affect it. Ask a doctor.",
+    "It helps set the metabolic pace of the tissues."
+  ],
+  "lowMeans": "There may be less active thyroid hormone than usual. It can go with tiredness, feeling cold or low mood. A doctor can explain.",
+  "highMeans": "There may be more active hormone than usual. Some feel warm, anxious or notice weight loss. Discuss with a doctor.",
+  "cannotTellYou": "FT4 alone cannot tell the whole thyroid picture. TSH, symptoms and history are needed."
+}

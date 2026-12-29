@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower C-peptide can mean the pancreas is making less insulin than usual.",
+ "highMeans": "A higher value can mean the body is making plenty of its own insulin.",
+ "cannotTellYou": "This number alone does not settle what the sugar problem is.",
+ "faqAnswers": [
+  "Yes, injected insulin is not counted, so own output can be seen.",
+  "Weight, kidney function, fasting, some medicines and sample timing.",
+  "Neither direction is simply good.",
+  "RSSDI guidance uses it to help tell diabetes types apart when treatment is unclear.",
+  "The printed range is a fasting one; ask the lab about preparation."
+ ]
+}

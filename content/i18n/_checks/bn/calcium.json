@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause cramps and tingling; if very low it can affect heart rhythm.",
+  "highMeans": "A high level can come from overactive parathyroid glands, too much vitamin D or some bone conditions; it can slow the gut and affect the heartbeat.",
+  "cannotTellYou": "Total calcium depends on albumin, so a single value cannot show true calcium status without it.",
+  "faqAnswers": [
+    "Intake is often below the recommended amount, more so for vegetarians who avoid dairy.",
+    "Yes. In pregnancy total calcium is about 8.1–9.5 mg/dL.",
+    "Vitamin D, parathyroid hormone, kidney function, age, hormones and diet.",
+    "Low calcium makes nerve and muscle cells easier to trigger, causing cramps and tingling.",
+    "Often part of a routine panel, to check bone, kidney and gland balance."
+  ]
+}

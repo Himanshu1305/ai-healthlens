@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value often reflects a healthy balance of fats. Very low levels are sometimes linked to other health matters worth checking.",
+  "highMeans": "A high value means more cholesterol is circulating. It can point to higher heart risk. Discuss it with your doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. It adds good, bad and other cholesterol.",
+    "No. It is read with LDL, HDL and triglycerides.",
+    "A high value can point to more heart risk.",
+    "Not always. Other things are sometimes worth checking.",
+    "Ask which numbers matter most for you."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, dietary protein.",
+  "Inflammation affects it.",
+  "Age affects it.",
+  "The liver makes it.",
+  "Dehydration can show it higher."
+ ],
+ "lowMeans": "Low can mean less made, too little protein, or losing protein.",
+ "highMeans": "High is most often just low body fluid.",
+ "cannotTellYou": "Alone it cannot give the cause of a low value."
+}

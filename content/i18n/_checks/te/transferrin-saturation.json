@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Too little iron may reach tissues; goes with low iron or long-term inflammation.",
+  "highMeans": "More iron than usual circulating; iron overload or high intake; discuss with doctor.",
+  "cannotTellYou": "It is calculated from serum iron and TIBC, so read the whole iron pattern.",
+  "faqAnswers": [
+    "Transfusion or recent iron can change it.",
+    "Inherited iron conditions can matter.",
+    "Iron stores and diet affect it.",
+    "Liver health and inflammation affect it.",
+    "Ask what it shows with ferritin and TIBC."
+  ]
+}

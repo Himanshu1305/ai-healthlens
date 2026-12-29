@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result is normal and suggests little white cell activity.",
+ "highMeans": "A positive result suggests white cells, which can go with inflammation or urine infection. Mention burning or urgency to a doctor.",
+ "cannotTellYou": "Alone it does not confirm infection; a doctor uses other tests and symptoms.",
+ "faqAnswers": [
+  "Genital secretions can affect the sample.",
+  "Some antibiotics can change it; tell the lab.",
+  "High sugar in urine can affect it.",
+  "Delay before testing can change it.",
+  "Concentrated or dilute urine can change it."
+ ]
+}

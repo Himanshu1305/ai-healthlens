@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is common and is read with the rest of the blood count.",
+  "highMeans": "A high count can go with allergy, asthma or parasites. See your doctor.",
+  "cannotTellYou": "It does not show which allergy or parasite. Symptoms and maybe more tests are needed.",
+  "faqAnswers": [
+    "Some skin states affect it, so mention rash or itching.",
+    "Say since when, when breathing gets tight and what you take.",
+    "It may be needed, the blood number is only a clue.",
+    "The absolute number comes from the percentage and total white count.",
+    "A low number alone usually says little, the full CBC is read."
+  ]
+}

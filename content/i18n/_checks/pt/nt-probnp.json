@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low NT-proBNP makes major heart fluid overload less likely in the right setting.",
+  "highMeans": "A higher NT-proBNP goes with more heart wall stress. Discuss it with your doctor.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It rises with age even in healthy people, so age-based values are used.",
+    "Kidney disease slows clearance and raises the value.",
+    "Extra body weight can lower it and hide a rise.",
+    "An irregular heartbeat can raise it apart from pumping strength.",
+    "It is read alongside the exam and any scans."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value points to fewer harmful particles and a more favourable heart picture.",
+  "highMeans": "A higher value means more harmful cholesterol particles that can build up in artery walls. Worth discussing.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total cholesterol minus HDL.",
+    "It also includes VLDL and other harmful particles beyond LDL.",
+    "High LDL or VLDL, metabolic syndrome, diet, inactivity and family history.",
+    "Regular aerobic exercise is cited as one of the most effective habits.",
+    "No, it is calculated from the lipid profile."
+  ]
+}

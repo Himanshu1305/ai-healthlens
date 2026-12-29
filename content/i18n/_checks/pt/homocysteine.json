@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is usually a good sign and no concern.",
+  "highMeans": "A higher value has been linked in studies to stiffer arteries and vessel wall stress.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Low folate, B6 or B12.",
+    "Yes, reduced clearance lets it build up.",
+    "Some inherited MTHFR forms can raise it.",
+    "Smoking and lots of red meat are linked to higher levels.",
+    "Indian vegetarian diets can be low in B12, which may raise it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Age raises it, so age-adjusted values are used.",
+    "Kidney disease raises it.",
+    "Extra weight can lower it and hide a rise.",
+    "Irregular heartbeat can raise it.",
+    "A sense of pumping strength and fluid load."
+  ],
+  "lowMeans": "A low value helps make major heart fluid overload less likely in the right setting.",
+  "highMeans": "A high value goes with more heart wall stress.",
+  "cannotTellYou": "Not enough alone; read with exam and scans."
+}

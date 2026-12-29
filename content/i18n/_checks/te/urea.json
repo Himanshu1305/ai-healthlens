@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can go with low protein intake or the liver making less urea.",
+  "highMeans": "A high level can mean the kidneys clear less well, high protein intake or more protein breakdown. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Reading them together helps separate diet effects from kidney filtering.",
+    "Yes, it can rise when you are low on fluid.",
+    "Yes, it moves with how much protein you eat.",
+    "Fever or injury can raise protein breakdown and so raise urea.",
+    "The liver makes urea, so liver function can affect it."
+  ]
+}

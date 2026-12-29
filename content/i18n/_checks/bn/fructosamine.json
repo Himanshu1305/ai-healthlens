@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower can mean lower average sugar or low blood protein.",
+  "highMeans": "Higher can mean average sugar was raised over recent weeks.",
+  "cannotTellYou": "It does not show months or daily changes.",
+  "faqAnswers": [
+    "It covers about two to three weeks.",
+    "Thyroid, kidney or liver problems can affect it.",
+    "Low albumin can lower the number.",
+    "RSSDI notes it helps with haemoglobin variants.",
+    "Sugar sticking to proteins affects vessels and nerves over time."
+  ]
+}

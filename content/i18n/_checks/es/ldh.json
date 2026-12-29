@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Viral infection, haemolysis, muscle injury or exercise, liver disease and heavy alcohol.",
+    "Red cells breaking during collection falsely raise it.",
+    "Also watched in some cancers and blood disorders, never alone.",
+    "It stays longer than CK-MB or troponin.",
+    "Hard exercise can briefly raise it."
+  ],
+  "lowMeans": "A low LDH is not important.",
+  "highMeans": "A high LDH points to cell damage somewhere; sub-types and symptoms help locate it.",
+  "cannotTellYou": "It cannot say which cells, where or why; a single reading is not interpretable alone."
+}

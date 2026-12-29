@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Lower values are read with the ratio and kidney function; discuss with a doctor.",
+ "highMeans": "A rise in both with a normal ratio often reflects reduced kidney clearance or benign causes; a skewed ratio prompts testing.",
+ "cannotTellYou": "One reading cannot be interpreted alone; the ratio, kidney results and monitoring are needed.",
+ "faqAnswers": [
+  "Benign causes raise both, keeping the ratio near normal; a skewed ratio is more specific.",
+  "Yes, reduced kidney function raises both.",
+  "Often yes; the ratio and values are monitored over time.",
+  "Infection, autoimmune conditions and liver disease can affect it.",
+  "No, the reference ratio varies between labs."
+ ]
+}

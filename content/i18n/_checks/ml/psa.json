@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is reassuring, though not a guarantee.",
+  "highMeans": "A raised level most often reflects a benign cause such as an enlarged or inflamed prostate, which a doctor weighs first.",
+  "cannotTellYou": "PSA is not a test for cancer. High does not mean cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "Age, prostate size, urine or prostate infection, cycling or a recent exam can raise it.",
+    "An ejaculation within about 2 days can affect it.",
+    "Finasteride and dutasteride roughly halve it. Note your medicines and do not stop them yourself.",
+    "No. Doctors look at change over time.",
+    "It is sometimes called one, but it is never proof of cancer on its own."
+  ]
+}

@@ -10,7 +10,13 @@ import { TUMOUR_MARKER_BANNER } from "@/content/parameters/types";
  * confirmation. This sits ALONGSIDE the critical urgent-care message when a marker
  * is critical (C5), never instead of it.
  */
-export function TumourMarkerBanner({ className = "" }: { className?: string }) {
+export function TumourMarkerBanner({
+  className = "",
+  text = TUMOUR_MARKER_BANNER,
+}: {
+  className?: string;
+  text?: string;
+}) {
   return (
     <div
       data-testid="tumour-marker-banner"
@@ -18,7 +24,7 @@ export function TumourMarkerBanner({ className = "" }: { className?: string }) {
       className={`flex items-start gap-2 rounded-lg border border-hairline bg-surface p-card text-sm text-ink/80 ${className}`}
     >
       <Info className="size-4 shrink-0 translate-y-0.5 text-brand" aria-hidden />
-      <p className="m-0">{TUMOUR_MARKER_BANNER}</p>
+      <p className="m-0">{text}</p>
     </div>
   );
 }

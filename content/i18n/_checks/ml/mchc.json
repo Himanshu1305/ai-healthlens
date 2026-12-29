@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can be linked to low iron or thalassaemia trait; cells are less densely filled.",
+  "highMeans": "A high value can be seen in some inherited red cell conditions or strong dehydration. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It does not give the total amount per cell; that is MCH. MCHC shows concentration.",
+    "A low value often goes along with iron shortage.",
+    "Red cell membrane conditions, hydration, thalassaemia trait and ongoing blood loss.",
+    "It is more useful read with haemoglobin, MCV and MCH.",
+    "Do not draw conclusions yourself; show it to a doctor with the other results."
+  ]
+}

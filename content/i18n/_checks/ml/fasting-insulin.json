@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "The sugar test measures glucose; this measures the hormone that manages that glucose.",
+    "The insulin reference varies by laboratory, so check the range printed on your report.",
+    "Yes. Weight, where fat is carried, activity, diet and some medicines all play a part.",
+    "It is a fasting test, so ask the lab beforehand what you may drink.",
+    "With less insulin, sugar has a harder time leaving the blood, so levels can stay higher."
+  ],
+  "lowMeans": "The pancreas may be making less insulin than usual. A doctor can read it with sugar results.",
+  "highMeans": "The pancreas may be making extra insulin, which sometimes happens when cells respond less well. Discuss it with a doctor.",
+  "cannotTellYou": "The insulin level alone cannot describe your sugar status. Sugar tests, symptoms and history are also needed."
+}

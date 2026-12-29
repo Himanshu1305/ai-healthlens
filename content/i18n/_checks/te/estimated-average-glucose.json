@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Average sugar over recent months was lower.",
+  "highMeans": "Average sugar over recent months was higher; read with HbA1c.",
+  "cannotTellYou": "The average does not show when sugar rose or fell; a doctor uses symptoms and other tests too.",
+  "faqAnswers": [
+    "Same meaning, different units.",
+    "A meter shows one moment; eAG is a months-long average estimate.",
+    "Anaemia, haemoglobin types and red cell lifespan can affect it.",
+    "HbA1c method and lab calibration can cause differences.",
+    "Often shown with HbA1c in line with RSSDI guidance to make the average easier to picture."
+  ]
+}

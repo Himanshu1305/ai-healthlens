@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Cramps, tiredness, uneven heartbeat; can lower calcium and potassium.",
+  "highMeans": "Uncommon, from supplements or reduced kidney function; low BP and weakness.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, alcohol can affect it.",
+    "Some acid-lowering drugs and water pills can change it.",
+    "Poor gut absorption can lower it.",
+    "Kidneys remove extra magnesium.",
+    "Ask whether calcium and potassium need checking."
+  ]
+}

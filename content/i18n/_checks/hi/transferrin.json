@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can appear with long inflammation, liver strain or poor nutrition.",
+  "highMeans": "A high level often means more carrier protein to grab iron, usually when stores are low.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "In the liver.",
+    "To check iron transport.",
+    "Adds context to serum iron and TIBC.",
+    "Stores, liver, protein, inflammation, pregnancy.",
+    "Discuss it with a doctor."
+  ]
+}

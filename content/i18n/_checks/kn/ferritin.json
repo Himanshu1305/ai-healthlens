@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Infection can raise it and hide low stores; a doctor may retest after recovery.",
+  "Green leafy vegetables, dals, jaggery and dates; vitamin C helps absorption.",
+  "Rebuilding usually takes 3-6 months even with consistent diet changes.",
+  "Low stores are common in women of reproductive age; with fatigue they may ask a doctor about testing.",
+  "Iron deficiency is common in India, so it is used in surveys, especially for women and young children."
+ ],
+ "lowMeans": "Iron stores are likely running down; tiredness, low stamina or paleness may be noticed.",
+ "highMeans": "Stored iron may be high; it also rises with inflammation, infection or liver strain, so a doctor reads it in context.",
+ "cannotTellYou": "Infection or inflammation can raise it, so it cannot alone confirm why a reading is low or high."
+}

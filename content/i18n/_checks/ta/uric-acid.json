@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Red meat and shellfish.",
+  "Some medicines such as water pills affect it.",
+  "Body weight affects it.",
+  "Sex and age change it.",
+  "Kidneys clear it."
+ ],
+ "lowMeans": "Very low is uncommon, linked to enzyme differences.",
+ "highMeans": "High can mean less kidney clearance, more purines or more cell breakdown. Discuss with a doctor.",
+ "cannotTellYou": "Alone it cannot give cause or meaning; read with symptoms and history."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower share is usually nothing to worry about.",
+  "highMeans": "A higher share can point to allergies, asthma or parasites.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Allergies can raise them.",
+    "Parasites, including soil-spread ones, can raise them.",
+    "Asthma can.",
+    "Some such as certain antibiotics can.",
+    "Skin conditions can."
+  ]
+}

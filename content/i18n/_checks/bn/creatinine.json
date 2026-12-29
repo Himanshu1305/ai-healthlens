@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level often reflects less muscle rather than a kidney problem.",
+  "highMeans": "A high level can mean the kidneys filter less well or there is more muscle breakdown. Discuss with a doctor.",
+  "cannotTellYou": "A single value cannot separate a short-term dip from long-term kidney health; repeat testing is needed.",
+  "faqAnswers": [
+    "Yes. Hard exercise in the previous 24 hours, dehydration or a very high protein meal can raise it temporarily.",
+    "A big meat meal, especially red meat before the test, can shift it; the doctor may retest.",
+    "It rises quickly with dehydration or illness and usually returns within days of recovery.",
+    "Yes. Muscle mass, age and sex affect it.",
+    "The body makes it predictably, so a rise hints that less is being cleared."
+  ]
+}

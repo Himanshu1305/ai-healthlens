@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result often means lots of fluid. Sometimes kidneys are not concentrating urine as well.",
+  "highMeans": "A high result often means dehydration at sampling, or the kidneys holding more water.",
+  "cannotTellYou": "It does not show kidney health on its own; one sample depends on fluid intake.",
+  "faqAnswers": [
+    "Recent fluid intake can lower it.",
+    "Yes, water tablets affect it; tell a doctor.",
+    "Dye from a scan can affect it.",
+    "Sugar or protein in urine affects it.",
+    "Show a doctor, who reads it with other findings."
+  ]
+}

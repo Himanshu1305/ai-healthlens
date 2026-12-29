@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Recent hard exercise can.",
+  "Alcohol affects it.",
+  "Muscle injury or surgery can.",
+  "Cells breaking in the sample affect it.",
+  "Some medicines affect it."
+ ],
+ "lowMeans": "Low is usually not a concern.",
+ "highMeans": "High can mean injury to liver, heart or muscle.",
+ "cannotTellYou": "It alone does not say where the injury is."
+}

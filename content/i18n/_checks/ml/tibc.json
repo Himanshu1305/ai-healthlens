@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Not quite; it often hints iron is running short.",
+    "Pregnancy affects it.",
+    "The liver makes transferrin, so liver health matters.",
+    "Inflammation can change it; the doctor considers context.",
+    "Nutrition and protein are a factor.",
+    "Serum iron, ferritin, TIBC and saturation are done together."
+  ],
+  "lowMeans": "A low TIBC can appear when the carrier protein is reduced, as in long-term illness, poor nutrition or excess stored iron.",
+  "highMeans": "The carrier has lots of spare room; the body raises it when iron is low.",
+  "cannotTellYou": "Iron status cannot be read from TIBC alone; serum iron, saturation and ferritin are needed."
+}

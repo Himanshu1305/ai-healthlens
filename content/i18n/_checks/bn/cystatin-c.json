@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not a concern.",
+  "highMeans": "A high level can mean kidneys filter less and may pick up early changes. See your doctor.",
+  "cannotTellYou": "It does not say why filtering is low or whether the kidney is the reason. Thyroid and inflammation also shift it.",
+  "faqAnswers": [
+    "Creatinine may mislead in very thin or muscular people.",
+    "Thyroid function affects it.",
+    "Yes, steroids can affect it.",
+    "Age is a factor.",
+    "A doctor reads both and decides."
+  ]
+}

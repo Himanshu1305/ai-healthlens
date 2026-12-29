@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Veg raises it, high protein lowers it.",
+  "First-morning urine can affect it.",
+  "Delay before testing can change it.",
+  "Hydration affects it.",
+  "Some medicines affect it."
+ ],
+ "lowMeans": "Steadily acidic can follow high-protein diet, hard exercise or more body acid.",
+ "highMeans": "Steadily alkaline can come from a veg diet, kidney tube conditions or urine infection.",
+ "cannotTellYou": "One pH is not enough; read with symptoms and related tests."
+}

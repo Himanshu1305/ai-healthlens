@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A low or in-range value is reassuring but is read with history.",
+  "highMeans": "A raised value often reflects weak kidneys or certain medicines, weighed first and often repeated.",
+  "cannotTellYou": "It is not a routine cancer screen and needs a specialist to interpret it in context.",
+  "faqAnswers": [
+    "Reduced kidney function raises it.",
+    "Some acid-reducing medicines taken long term can raise it.",
+    "Smoking is a factor.",
+    "A high blood calcium level is a factor.",
+    "A mild rise is repeated before any next step.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

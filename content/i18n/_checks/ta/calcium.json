@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, vitamin D affects it.",
+  "Small neck glands controlling calcium.",
+  "Kidney function affects it.",
+  "Age and hormones affect it.",
+  "Ask a doctor first."
+ ],
+ "lowMeans": "Low can cause cramps and tingling; very low can affect rhythm. Discuss with a doctor.",
+ "highMeans": "High can come from overactive parathyroids, too much vitamin D or bone conditions.",
+ "cannotTellYou": "Without albumin context one value cannot tell true calcium status."
+}

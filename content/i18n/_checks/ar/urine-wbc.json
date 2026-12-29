@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal count is expected and suggests little inflammatory activity.",
+  "highMeans": "A raised count can mean inflammation or infection. Mention burning or frequent urge.",
+  "cannotTellYou": "It does not confirm infection alone; a doctor may request a culture.",
+  "faqAnswers": [
+    "Poor mid-stream technique can raise the count.",
+    "Genital secretions can inflate it.",
+    "Delay before testing can change it.",
+    "Some kidney conditions raise it without infection.",
+    "Rough catheter use can raise it."
+  ]
+}

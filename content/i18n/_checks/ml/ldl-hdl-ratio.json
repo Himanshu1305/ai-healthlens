@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No fixed range is given here; go by your report and doctor.",
+    "Whether the sample was fasting can affect it; follow the lab's advice.",
+    "Yes. A higher HDL lowers the ratio.",
+    "That one uses total cholesterol on top; this one uses only LDL.",
+    "Diet fats, exercise, body composition and smoking influence it."
+  ],
+  "lowMeans": "A lower ratio leans towards the protective side and is generally viewed favourably.",
+  "highMeans": "A higher ratio leans towards the harmful side, seen as less favourable. Discuss with a doctor.",
+  "cannotTellYou": "It is a calculated number and cannot be read without the individual LDL and HDL values and other risk factors."
+}

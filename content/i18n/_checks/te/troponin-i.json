@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Within range is usually reassuring; no major heart muscle injury at test time.",
+  "highMeans": "Above cut-off with symptoms can mean heart muscle stressed or hurt; read with full picture.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Timing after symptoms strongly affects the result.",
+    "Yes, kidneys clear it more slowly.",
+    "Hard exercise can briefly raise it.",
+    "Serious illness such as sepsis can raise it.",
+    "No, each machine has its own cut-off."
+  ]
+}

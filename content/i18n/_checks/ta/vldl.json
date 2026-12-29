@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Carbs and sugar affect it.",
+  "Alcohol affects it.",
+  "Insulin resistance and diabetes affect it.",
+  "Weight affects it.",
+  "It matters."
+ ],
+ "lowMeans": "Lower is usually reassuring.",
+ "highMeans": "Higher can go with metabolic issues and raised heart risk.",
+ "cannotTellYou": "VLDL alone does not give heart risk."
+}

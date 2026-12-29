@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean injury to liver cells, heart muscle or other muscles. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, recent hard exercise or muscle injury can raise it.",
+    "ALT is mainly in the liver; AST is also in muscle, so it is less liver-specific.",
+    "Yes, alcohol and some medicines can affect it.",
+    "Blood cells breaking in the sample can affect it.",
+    "A doctor decides; reading them together gives a clearer picture."
+  ]
+}

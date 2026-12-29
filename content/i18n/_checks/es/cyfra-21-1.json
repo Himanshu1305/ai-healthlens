@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range value shows normal turnover. If a known condition is followed, it is reassuring. It is read with symptoms.",
+  "highMeans": "A high value usually has benign causes: slower kidney clearance, a lung condition or smoking.",
+  "cannotTellYou": "It cannot confirm or rule out cancer alone. Your doctor reads it with history, examination and other tests.",
+  "faqAnswers": [
+    "It is called that, but it does not mean cancer is present.",
+    "No. Kidney, liver, lung problems and smoking can raise it.",
+    "No. It is not recommended for that.",
+    "Not fully. It is only one piece of the picture.",
+    "Yes, it helps because methods give different values."
+  ]
+}

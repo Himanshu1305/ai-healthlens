@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Repeat samples a few hours apart tell more than one reading.",
+  "Kidney disease raises the baseline even without a primary heart problem.",
+  "No, age, sex and body size shift the cut-off.",
+  "Long-standing heart conditions can keep it mildly raised.",
+  "Each machine has its own cut-off, so results do not match across machines."
+ ],
+ "lowMeans": "A very low value goes with a low chance of major heart muscle injury at that time.",
+ "highMeans": "A rising or falling value above the cut-off across repeats goes with fresh heart muscle strain; see a doctor.",
+ "cannotTellYou": "One result is not enough; read in the full clinical picture."
+}

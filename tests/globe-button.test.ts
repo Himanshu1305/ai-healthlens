@@ -35,19 +35,20 @@ describe("Language Hub Task 2 — language discovery on the English parameter pa
     expect(bar).toMatch(/languages\.length\s*>\s*1\s*&&/);
   });
 
-  it("there exists a parameter with NO native version (no language row)", () => {
-    const noLang = publishedParameterPages().find((p) => languageCountFor(p.slug) === 1);
-    expect(noLang, "expected an English-only parameter").toBeTruthy();
+  // Dec 2026: every published test now has native versions, so the two cases
+  // below no longer pick a real "English only" / "exactly 2" parameter.
+  it("a slug with NO native version shows no language row", () => {
     // liveLanguagesFor returns only English → the bar's >1 gate hides the row.
-    expect(liveLanguagesFor(noLang!.slug).length).toBe(1);
+    expect(liveLanguagesFor("no-such-parameter").length).toBe(1);
   });
 
-  it("a parameter with English + 1 live version yields exactly 2 pills (no 404)", () => {
-    const twoLang = publishedParameterPages().find((p) => liveLanguagesFor(p.slug).length === 2);
-    expect(twoLang, "expected a parameter live in exactly 2 languages").toBeTruthy();
-    const live = liveLanguagesFor(twoLang!.slug);
-    expect(live.length).toBe(2);
-    expect(live.every((l) => l.href.length > 0)).toBe(true);
+  it("every pill of every parameter has a link, one per language (no 404)", () => {
+    for (const p of publishedParameterPages()) {
+      const live = liveLanguagesFor(p.slug);
+      expect(live.length, p.slug).toBe(languageCountFor(p.slug));
+      expect(new Set(live.map((l) => l.code)).size, p.slug).toBe(live.length);
+      expect(live.every((l) => l.href.length > 0), p.slug).toBe(true);
+    }
   });
 
   it("x-default on the English page points to the hub, not the English URL", () => {

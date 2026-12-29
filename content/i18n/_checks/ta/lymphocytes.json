@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, age affects it.",
+  "Nutrition matters.",
+  "Chronic illness affects it.",
+  "Some lower immunity.",
+  "May rise; see a doctor."
+ ],
+ "lowMeans": "Low can be seen with immune-lowering medicines, poor nutrition or a strong infection.",
+ "highMeans": "High often means fighting a viral infection; can be a normal reaction.",
+ "cannotTellYou": "The share alone does not give the cause."
+}

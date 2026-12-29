@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value can suggest fewer eggs but does not decide whether you can conceive. Talk to your doctor.",
+ "highMeans": "A high value can link to polycystic ovary syndrome or more follicles.",
+ "cannotTellYou": "It says little about egg quality or chance of pregnancy.",
+ "faqAnswers": [
+  "Yes, the pill can lower it for a while.",
+  "The test method changes numbers.",
+  "Some data suggest small differences.",
+  "These can affect it. Tell your doctor.",
+  "It falls with age."
+ ]
+}

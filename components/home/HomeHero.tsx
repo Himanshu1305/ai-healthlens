@@ -3,8 +3,9 @@
 import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Pause, Play } from "lucide-react";
-import { ORBIT_TOPICS, HERO_I18N, type MarkerFlag } from "@/content/home/orbit";
-import { useLanguagePreference } from "@/hooks/useLanguagePreference";
+import { ORBIT_TOPICS, type MarkerFlag } from "@/content/home/orbit";
+import type { HomeDict } from "@/content/home/i18n/types";
+import { emph, fill, guideHref } from "@/lib/i18n/home-format";
 import { TopicArt } from "@/components/home/TopicArt";
 import { TestSearch, type SearchItem } from "@/components/home/TestSearch";
 import { SampleReport, FLAG_TEXT } from "@/components/home/SampleReport";
@@ -16,7 +17,8 @@ import { SampleReport, FLAG_TEXT } from "@/components/home/SampleReport";
  * with its lab markers orbiting it; tapping a marker shows what it measures and a
  * question to bring to a doctor, with a link to the full guide. Every value is a
  * labelled SAMPLE. The H1 is the brand tagline ("Understand the report. Not just
- * the numbers.") and follows the header language selector (rmr_lang_pref). The
+ * the numbers."). Every word comes from the page's dictionary
+ * (content/home/i18n/<lang>.ts): "/" is English, /hi /ta … are native. The
  * topics advance on their own until the visitor interacts or presses Pause, and
  * never under prefers-reduced-motion (WCAG 2.2.2). First render is SSR, so all
  * copy is in the static HTML.
@@ -31,10 +33,21 @@ const LINE_COLOR: Record<MarkerFlag, string> = {
   Normal: "var(--status-good)",
 };
 
-export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; counts: Record<string, number> }) {
-  const { lang } = useLanguagePreference();
-  const t = HERO_I18N[lang] ?? HERO_I18N.en;
-  const rtl = lang === "ar";
+export function HomeHero({
+  lang,
+  dict,
+  guides,
+  searchItems,
+  counts,
+}: {
+  lang: string;
+  dict: Pick<HomeDict, "hero" | "flags" | "topics" | "search" | "sample">;
+  /** English slug → this language's guide page (empty on the English homepage). */
+  guides: Record<string, string>;
+  searchItems: SearchItem[];
+  counts: Record<string, number>;
+}) {
+  const { hero: t, flags } = dict;
 
   const [ti, setTi] = useState(0);
   const [mi, setMi] = useState(0);
@@ -59,8 +72,10 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
   const closeSample = useCallback(() => setSample(false), []);
 
   const topic = ORBIT_TOPICS[ti];
+  const tt = dict.topics[topic.key];
   const markers = topic.markers;
   const m = markers[Math.min(mi, markers.length - 1)];
+  const [mName, mWhy, mAsk] = tt.markers[m.slug];
   const flagged = markers.filter((x) => x.flag !== "Normal").length;
   const pos = markers.map((_, i) => {
     const a = -Math.PI / 2 + (i * 2 * Math.PI) / markers.length;
@@ -72,7 +87,7 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
     <section className="w-full border-b border-hairline bg-paper" data-testid="home-hero">
       <div className="mx-auto max-w-[1560px] px-5 pb-5 pt-3">
         <div className="flex flex-wrap items-center justify-center gap-2">
-          <div role="tablist" aria-label="Health topics" className="-mx-5 flex max-w-[100vw] gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
+          <div role="tablist" aria-label={t.topicsAria} className="-mx-5 flex max-w-[100vw] gap-2 overflow-x-auto px-5 pb-1 sm:mx-0 sm:flex-wrap sm:justify-center sm:overflow-visible sm:px-0 sm:pb-0">
             {ORBIT_TOPICS.map((tp, i) => {
               const on = i === ti;
               return (
@@ -93,7 +108,7 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
                   style={on ? { background: tp.color, borderColor: tp.color } : undefined}
                 >
                   <span className="size-2.5 rounded-full" style={{ background: on ? "white" : tp.color }} aria-hidden />
-                  {tp.label}
+                  {dict.topics[tp.key].label}
                   <span className={`rounded-full px-1.5 text-xs ${on ? "bg-white/25" : "bg-paper text-muted"}`}>
                     {counts[tp.system] ?? ""}
                   </span>
@@ -111,28 +126,28 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
             aria-pressed={paused || touched}
           >
             {paused || touched ? <Play className="size-4" aria-hidden /> : <Pause className="size-4" aria-hidden />}
-            {paused || touched ? "Play tour" : "Pause tour"}
+            {paused || touched ? t.playTour : t.pauseTour}
           </button>
         </div>
 
         <div className="grid items-center gap-6 pt-3 lg:grid-cols-[minmax(0,1fr)_470px_minmax(0,1fr)]">
           <div className="flex flex-col gap-3">
-            <h1 className="font-serif text-[clamp(26px,2.6vw,36px)] font-bold leading-tight text-brand" lang={lang} dir={rtl ? "rtl" : "ltr"}>
+            <h1 className="font-serif text-[clamp(26px,2.6vw,36px)] font-bold leading-tight text-brand">
               {t.tagline[0]} <span className="text-ink">{t.tagline[1]}</span>
             </h1>
             <p className="font-serif text-[clamp(22px,2.2vw,30px)] font-bold leading-tight text-ink">
-              What your report says about your <em style={{ color: topic.color }}>{topic.word}</em>
+              {emph(tt.headline, (w) => <em style={{ color: topic.color }}>{w}</em>)}
             </p>
-            <p className="text-[17px] leading-normal text-muted">{topic.intro}</p>
-            <TestSearch items={searchItems} />
+            <p className="text-[17px] leading-normal text-muted">{tt.intro}</p>
+            <TestSearch t={dict.search} items={searchItems} guides={guides} />
             <div className="flex items-center gap-3 rounded-2xl border border-hairline bg-surface px-3.5 py-2.5">
               <span className="grid size-10 shrink-0 place-items-center rounded-xl text-xl font-extrabold text-white" style={{ background: topic.color }}>
                 {flagged}
               </span>
               <span className="text-[15px] text-muted">
-                of <strong className="text-ink">{markers.length} markers</strong> sit outside the sample lab’s range.{" "}
+                {emph(t.flagged, (w) => <strong className="text-ink">{w}</strong>, { n: markers.length })}{" "}
                 <Link href={`/systems/${topic.system}`} className="font-semibold text-brand hover:underline">
-                  All {counts[topic.system] ?? ""} {topic.label.toLowerCase()} guides →
+                  {fill(tt.allGuides, { n: counts[topic.system] ?? "" })}
                 </Link>
               </span>
             </div>
@@ -140,8 +155,6 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
               <Link
                 href="/upload"
                 data-testid="hero-cta"
-                lang={lang}
-                dir={rtl ? "rtl" : "ltr"}
                 className="rounded-full bg-brand px-5 py-3.5 text-[17px] font-bold text-brand-foreground shadow-lg shadow-brand/30 hover:opacity-95"
               >
                 {t.cta}
@@ -154,23 +167,23 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
                 }}
                 className="min-h-[48px] rounded-full border-[1.5px] border-ink bg-surface px-5 text-base font-bold text-ink hover:border-brand hover:text-brand"
               >
-                Try a sample report →
+                {t.trySample}
               </button>
             </div>
             <p className="text-[13px] text-muted">
-              Sample values · educational only, not a diagnosis
+              {t.sampleNote}
               {t.guides && (
                 <>
                   {" · "}
-                  <Link href={`/${lang}/parameters`} lang={lang} className="font-semibold text-brand hover:underline">
-                    {t.guides} →
+                  <Link href={`/${lang}/parameters`} className="font-semibold text-brand hover:underline">
+                    {t.guides} {lang === "ar" ? "←" : "→"}
                   </Link>
                 </>
               )}
             </p>
           </div>
 
-          <div id="home-orbit-panel" role="tabpanel" aria-label={`${topic.label} markers`}>
+          <div id="home-orbit-panel" role="tabpanel" aria-label={tt.markersAria}>
             {/* Phones — a compact panel instead of the 560px orbit (Dec 2026): the
                 topic art in the first cell and the markers as a tappable 3-column
                 grid, about half the orbit's height. Same state, same taps. */}
@@ -201,18 +214,18 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
                       }`}
                       style={{ animationDelay: `${i * 0.05}s`, borderColor: on ? topic.color : undefined }}
                     >
-                      <span className="w-full truncate text-[11px] font-bold opacity-80">{x.name}</span>
-                      <strong className="text-sm leading-none tabular-nums">
+                      <span className="w-full truncate text-[11px] font-bold opacity-80">{tt.markers[x.slug][0]}</span>
+                      <strong dir="ltr" className="text-sm leading-none tabular-nums">
                         {v} <span className="text-[10px] font-medium opacity-75">{u}</span>
                       </strong>
-                      <span className={`rounded-full px-1.5 text-[10px] font-bold leading-tight ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{x.flag}</span>
+                      <span className={`rounded-full px-1.5 text-[10px] font-bold leading-tight ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{flags[x.flag]}</span>
                     </button>
                   </li>
                 );
               })}
             </ul>
             <div className="hidden justify-center sm:flex">
-              <div className="home-orbit relative size-[560px]">
+              <div dir="ltr" className="home-orbit relative size-[560px]">
                 <div className="home-spin-slow absolute left-10 top-10 size-[480px] rounded-full border border-dashed border-hairline" aria-hidden />
                 <div
                   className="home-glow absolute left-[150px] top-[150px] size-[260px] rounded-full"
@@ -262,11 +275,11 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
                         borderColor: on ? topic.color : undefined,
                       }}
                     >
-                      <span className="text-xs font-bold opacity-80">{x.name}</span>
-                      <strong className="text-[17px] tabular-nums">
+                      <span className="text-xs font-bold opacity-80">{tt.markers[x.slug][0]}</span>
+                      <strong dir="ltr" className="text-[17px] tabular-nums">
                         {v} <span className="text-[11px] font-medium opacity-75">{u}</span>
                       </strong>
-                      <span className={`rounded-full px-2 text-[11px] font-bold ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{x.flag}</span>
+                      <span className={`rounded-full px-2 text-[11px] font-bold ${on ? "bg-white/20 text-white" : FLAG_TEXT[x.flag]}`}>{flags[x.flag]}</span>
                     </button>
                   );
                 })}
@@ -276,32 +289,32 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
 
           <div aria-live="polite" key={`${topic.key}-${mi}`} className="home-in flex flex-col gap-2.5 rounded-3xl border border-hairline bg-surface p-[18px] shadow-xl shadow-ink/5">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-bold uppercase tracking-widest text-brand">{topic.eyebrow}</span>
-              <span className="rounded-md bg-paper px-2 py-0.5 text-xs text-muted">Sample</span>
+              <span className="text-xs font-bold uppercase tracking-widest text-brand">{tt.eyebrow}</span>
+              <span className="rounded-md bg-paper px-2 py-0.5 text-xs text-muted">{t.sample}</span>
             </div>
-            <h2 className="font-serif text-[26px] font-bold leading-tight text-ink">{m.name}</h2>
+            <h2 className="font-serif text-[26px] font-bold leading-tight text-ink">{mName}</h2>
             <p className="flex items-baseline gap-2.5">
-              <span className="text-[34px] font-bold tabular-nums text-ink">{mv}</span>
-              <span className="text-muted">{mu}</span>
-              <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${FLAG_TEXT[m.flag]}`}>{m.flag}</span>
+              <span dir="ltr" className="text-[34px] font-bold tabular-nums text-ink">{mv}</span>
+              <span dir="ltr" className="text-muted">{mu}</span>
+              <span className={`rounded-full px-2.5 py-0.5 text-xs font-bold ${FLAG_TEXT[m.flag]}`}>{flags[m.flag]}</span>
             </p>
             <div>
-              <p className="text-[13px] font-bold uppercase text-muted">Why it matters here</p>
-              <p className="pt-1 text-base leading-normal text-ink">{m.why}</p>
+              <p className="text-[13px] font-bold uppercase text-muted">{t.whyTitle}</p>
+              <p className="pt-1 text-base leading-normal text-ink">{mWhy}</p>
             </div>
             <div className="rounded-2xl bg-brand-wash px-3.5 py-3">
-              <p className="text-[13px] font-bold uppercase text-brand">Ask your doctor</p>
-              <p className="pt-1 text-[15px] leading-snug text-ink">“{m.ask}”</p>
+              <p className="text-[13px] font-bold uppercase text-brand">{t.askTitle}</p>
+              <p className="pt-1 text-[15px] leading-snug text-ink">“{mAsk}”</p>
             </div>
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <Link href={`/parameters/${m.slug}`} className="font-bold text-brand hover:underline">
-                Read the {m.name} guide →
+              <Link href={guideHref(guides, m.slug)} className="font-bold text-brand hover:underline">
+                {fill(t.readGuide, { name: mName })}
               </Link>
-              <div role="group" aria-label="Units" className="flex rounded-full bg-paper p-[3px]">
+              <div role="group" aria-label={t.unitsAria} className="flex rounded-full bg-paper p-[3px]">
                 {(
                   [
-                    ["US units", false],
-                    ["SI units", true],
+                    [t.usUnits, false],
+                    [t.siUnits, true],
                   ] as const
                 ).map(([label, v]) => (
                   <button
@@ -319,7 +332,7 @@ export function HomeHero({ searchItems, counts }: { searchItems: SearchItem[]; c
           </div>
         </div>
       </div>
-      <SampleReport open={sample} onClose={closeSample} cta={t.cta} />
+      <SampleReport open={sample} onClose={closeSample} cta={t.cta} t={dict.sample} flags={flags} guides={guides} />
     </section>
   );
 }

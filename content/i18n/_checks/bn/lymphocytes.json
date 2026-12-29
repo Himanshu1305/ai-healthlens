@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low share can be seen with a strong infection, medicines that lower immunity or poor nutrition. Discuss with a doctor.",
+  "highMeans": "A high share often means fighting a viral infection; it can be a normal immune reaction. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "The share often rises while fighting a virus.",
+    "They learn a germ's shape, giving lasting protection.",
+    "Yes, age, nutrition and chronic illness affect it.",
+    "A drop can signal targeted defences running low.",
+    "Usually part of the white cell breakdown."
+  ]
+}

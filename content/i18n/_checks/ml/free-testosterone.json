@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result, even with normal total, can go with low-androgen symptoms in some people. Discuss with a doctor.",
+  "highMeans": "A high result can link to extra androgen production, or to less binding protein. A doctor can interpret it.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "SHBG is a carrier protein; when high, the free share falls.",
+    "Often it is, but when binding proteins change the free level explains more.",
+    "Yes. Calculated and dialysis methods can differ.",
+    "Time of day affects it; follow the timing you are given.",
+    "Yes. Age and body mass index can change it."
+  ]
+}

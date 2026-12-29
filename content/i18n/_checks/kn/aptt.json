@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A shorter time is read with the rest of the panel; discuss with a doctor.",
+ "highMeans": "A longer time is read with PT and medicines; discuss with a doctor.",
+ "cannotTellYou": "Alone it does not give the cause; a doctor uses PT, medicines and liver function.",
+ "faqAnswers": [
+  "Yes, heparin and some other medicines change it.",
+  "Clotting protein levels affect it.",
+  "Liver function matters too.",
+  "They look at different pathways and are read together.",
+  "The reagent used can change the result."
+ ]
+}

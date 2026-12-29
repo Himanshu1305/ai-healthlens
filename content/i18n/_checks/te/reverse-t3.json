@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value alone is usually not a concern.",
+  "highMeans": "A high value can mean hormone is being shifted to the inactive form, often seen in illness or stress.",
+  "cannotTellYou": "The test alone cannot give a cause; illness, medicines and other tests are needed.",
+  "faqAnswers": [
+    "Fasting and physical stress can change it.",
+    "Liver function can affect it.",
+    "Some medicines can change it.",
+    "Normal T3 drives cells; reverse T3 does little.",
+    "Ask whether to repeat after recovery."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low two-hour value can mean quick clearing.",
+  "highMeans": "A high two-hour value can mean slower clearing.",
+  "cannotTellYou": "Not enough alone; read with symptoms, history, other tests.",
+  "faqAnswers": [
+    "Activity, illness, medicines, fasting length, diet.",
+    "A single non-fasting 75g test in pregnancy.",
+    "A second sample about two hours later.",
+    "Activity affects it; follow lab instructions.",
+    "To see how the body handles sugar then."
+  ]
+}

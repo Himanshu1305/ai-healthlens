@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low percentage may lead to more tests; not proof.",
+  "highMeans": "A higher percentage is the more reassuring direction, read with the rest.",
+  "cannotTellYou": "It does not show presence or absence, only shifts odds.",
+  "faqAnswers": [
+    "It helps the shared decision.",
+    "Inflammation or infection can affect it.",
+    "No, methods differ.",
+    "It pushes higher, reassuring.",
+    "Often repeated before deciding."
+  ]
+}

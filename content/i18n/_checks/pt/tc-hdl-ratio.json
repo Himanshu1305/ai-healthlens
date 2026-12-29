@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio suggests a healthier balance and is generally linked to lower heart risk.",
+  "highMeans": "A higher ratio suggests the balance is tipped to the harmful side; discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is the helpful, protective cholesterol.",
+    "Diet fats, activity, body composition, smoking, age and hormones.",
+    "Generally yes.",
+    "Yes, smoking is a factor.",
+    "Yes, a doctor reads it with the lipid results and overall health."
+  ]
+}

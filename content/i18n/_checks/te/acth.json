@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result with high cortisol can point to adrenals making cortisol on their own, or outside steroids.",
+  "highMeans": "A high result can link to adrenals making too little cortisol or ACTH from outside the pituitary.",
+  "cannotTellYou": "It means little without cortisol and does not show the source alone.",
+  "faqAnswers": [
+    "It peaks in the early morning.",
+    "It breaks down fast and needs cold transport.",
+    "Physical or emotional stress can change it.",
+    "Sleep and wake pattern affects it.",
+    "Steroids lower it; tell the doctor and do not stop them alone."
+  ]
+}

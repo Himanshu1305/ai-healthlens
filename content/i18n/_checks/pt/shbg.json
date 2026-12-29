@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value leaves more free hormone and often goes with higher weight, insulin resistance or underactive thyroid.",
+  "highMeans": "A high value means more hormone held by the protein and less free for tissues.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Estrogen pills raise it.",
+    "Higher weight and insulin resistance lower it.",
+    "Thyroid status affects it.",
+    "The liver is the main place it is made.",
+    "It tends to rise with age in men."
+  ]
+}

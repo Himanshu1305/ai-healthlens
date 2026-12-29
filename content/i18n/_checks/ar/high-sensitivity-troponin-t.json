@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low result, especially below detection, goes with a low chance of major heart injury at that time.",
+  "highMeans": "A rising or falling level above the cut-off on repeat samples goes with fresh heart muscle strain, read in full context.",
+  "cannotTellYou": "One number is not enough. A doctor compares samples and reads them with symptoms.",
+  "faqAnswers": [
+    "The change between samples tells more than one reading.",
+    "Kidney disease raises the baseline even without a primary heart problem.",
+    "Age, sex and body size shift the cut-off used.",
+    "Each machine has its own cut-off, so results do not match across machines.",
+    "Long-standing heart conditions can keep it mildly raised."
+  ]
+}

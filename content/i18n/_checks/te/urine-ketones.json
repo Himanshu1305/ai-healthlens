@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result suggests no extra ketones.",
+  "highMeans": "A positive result usually means more fat burning from low food or low-carb; with high sugar talk to a doctor promptly.",
+  "cannotTellYou": "It does not alone tell whether fasting or a sugar handling problem caused it.",
+  "faqAnswers": [
+    "Fasting or skipping meals can raise it harmlessly.",
+    "Long hard exercise can raise it.",
+    "Vomiting and poor intake can cause it.",
+    "Overnight fasting can show them in first morning urine.",
+    "With high sugar and ketones together, speak to a doctor promptly."
+  ]
+}

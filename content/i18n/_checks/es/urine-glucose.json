@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A carb-heavy meal can.",
+    "Yes, pregnancy can change it; tell your doctor.",
+    "Vitamin C supplements can.",
+    "Some diabetes drugs can.",
+    "Concentration can."
+  ],
+  "lowMeans": "A negative result is normal.",
+  "highMeans": "A positive result may mean blood sugar rose enough to spill, or kidneys letting it through early.",
+  "cannotTellYou": "It does not give blood sugar level; blood tests are needed."
+}

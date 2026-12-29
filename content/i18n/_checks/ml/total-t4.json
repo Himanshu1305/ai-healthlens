@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Yes. The contraceptive pill can affect total T4.",
+    "Liver problems can change blood proteins and affect it, but it is not a liver test.",
+    "It converts to active hormone that sets metabolic pace, affecting energy, warmth and weight.",
+    "The doctor may ask for free T4 if protein changes are a concern.",
+    "Some medicines can change the level; show the doctor the full list."
+  ],
+  "lowMeans": "The thyroid may be making less hormone; can go with tiredness, feeling cold or dry skin. A doctor can explain.",
+  "highMeans": "There may be more thyroid hormone than usual; some feel warm, anxious or lose weight. Discuss with a doctor.",
+  "cannotTellYou": "A change in total T4 can be due to blood proteins, so it is not read without TSH."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal or low value is read with the rest of the picture.",
+  "highMeans": "A higher value has many ordinary causes and is read in context by a specialist.",
+  "cannotTellYou": "A raised value does not mean cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "Pancreatitis, cirrhosis, rheumatoid arthritis, ovarian cysts and benign lung disease.",
+    "Its standalone accuracy varies.",
+    "The trend matters more.",
+    "Yes, but never proof alone.",
+    "Ask whether an ordinary cause could explain it."
+  ]
+}

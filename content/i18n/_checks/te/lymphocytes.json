@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower share can be seen with a strong infection, medicines that lower immunity or poor nutrition. Worth discussing with a doctor.",
+  "highMeans": "A higher share often means fighting a viral infection and can be a normal reaction. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They remember germs, giving lasting protection.",
+    "Yes, the share often rises while fighting a virus.",
+    "Yes, poor nutrition can lower it.",
+    "Age and chronic illness can also affect it.",
+    "It is only one clue, read with the total count and symptoms."
+  ]
+}

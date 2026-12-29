@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Vegetarian or vegan diets affect it.",
+  "Stomach acid and absorption matter.",
+  "Some long-term medicines affect absorption.",
+  "Age affects it.",
+  "Tell the doctor about supplements."
+ ],
+ "lowMeans": "Low can cause tiredness, numbness or tingling and larger red cells.",
+ "highMeans": "High often follows supplements; sometimes a liver or blood condition. Discuss with a doctor.",
+ "cannotTellYou": "A level cannot always show whether B12 is used well."
+}

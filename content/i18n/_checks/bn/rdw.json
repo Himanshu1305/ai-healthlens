@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means red cells are very even in size, usually nothing to worry about.",
+  "highMeans": "A high value means more size variation, seen with mixed nutrient shortages or early anaemia. Show your doctor.",
+  "cannotTellYou": "RDW alone cannot say what is happening. A doctor reads it with haemoglobin, MCV, symptoms and history.",
+  "faqAnswers": [
+    "Iron, B12 or folate levels, thalassemia and chronic illness affect it.",
+    "A recent blood transfusion can change it, so tell your doctor.",
+    "Usually not, it is part of the CBC.",
+    "Do not decide on your own. Take the full CBC to your doctor, who will say if more tests are needed.",
+    "The variation is worked out relative to the average size, so it is written as a percentage."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low LDL is reassuring and linked to lower heart risk, especially with existing heart disease.",
+  "highMeans": "A high LDL means more cholesterol likely settles in artery walls. It can raise heart risk. Discuss it.",
+  "cannotTellYou": "LDL is one part. Overall risk is weighed with blood pressure, family history and more.",
+  "faqAnswers": [
+    "Because it can build up in arteries.",
+    "It depends on your risk. Ask your doctor.",
+    "No. With HDL, triglycerides and total.",
+    "Yes, mention family heart problems.",
+    "Yes, to watch changes."
+  ]
+}

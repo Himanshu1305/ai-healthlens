@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is usual and reassuring when following a known condition.",
+  "highMeans": "A raised level most often reflects a haemolysed sample or a recent neurological event.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "Yes. Broken red cells release it; a doctor may repeat the test.",
+    "No. Brain injury, stroke or seizures can lift it.",
+    "No. It monitors diagnosed cancers and is not for screening.",
+    "A recent cardiac arrest can raise it.",
+    "Use the same lab for monitoring."
+  ]
+}

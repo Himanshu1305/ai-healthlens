@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count within range suggests little inflammation.",
+  "highMeans": "A raised count can mean inflammation or infection; a culture may follow; mention burning or urgency.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Genital secretions can affect it.",
+    "A good mid-stream sample matters.",
+    "Delay before testing changes it.",
+    "Some kidney conditions raise it without infection.",
+    "Catheter use can affect it."
+  ]
+}

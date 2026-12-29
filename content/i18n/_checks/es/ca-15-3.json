@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Fibroadenoma or mastitis.",
+    "Long-standing liver disease can.",
+    "Pregnancy and breastfeeding can.",
+    "Methods differ; same lab for monitoring."
+  ],
+  "lowMeans": "Low or in range is reassuring when following a known condition.",
+  "highMeans": "A raised value often reflects a benign breast or liver condition, weighed first.",
+  "cannotTellYou": "Not a screening test; normal does not rule cancer out."
+}

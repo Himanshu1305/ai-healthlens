@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value can mean sugar was cleared quickly, or follow a low-carbohydrate meal.",
+  "highMeans": "A higher value can mean the body is slower at clearing sugar; a doctor reads it with other results.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "About two hours after a meal.",
+    "Yes, what and how much you ate matters.",
+    "Yes, moving around after eating is a factor.",
+    "Over time, high sugar affects blood vessels and nerves.",
+    "Many South Asian meals are high in carbohydrates and can push sugar higher."
+  ]
+}

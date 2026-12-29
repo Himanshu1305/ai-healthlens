@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal result suggests albumin is not leaking at these low levels.",
+  "highMeans": "Above normal can be an early sign of change in the kidney filter, often with long-standing high sugar or pressure.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Recent hard exercise can raise it.",
+    "Fever or urine infection can affect it.",
+    "A poorly timed sample can mislead.",
+    "Menstrual blood can interfere.",
+    "Regular checks are advised with diabetes or high blood pressure."
+  ]
+}

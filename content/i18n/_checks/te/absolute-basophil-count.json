@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count has little standalone meaning and is read with the rest.",
+  "highMeans": "A high count is uncommon and read with the rest. Talk to a doctor.",
+  "cannotTellYou": "One number cannot settle anything; symptoms, history and results together.",
+  "faqAnswers": [
+    "The range starts at zero; a doctor reads it with the rest.",
+    "They take part in allergic responses.",
+    "Allergic responses, chronic inflammation, marrow activity and medicines.",
+    "It usually comes within the white cell differential.",
+    "Ask whether the other white cell counts look fine."
+  ]
+}

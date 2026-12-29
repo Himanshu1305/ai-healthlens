@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Long vomiting, some kidney conditions or a shift to less acidic blood can lower it. Discuss with a doctor.",
+ "highMeans": "Dehydration, kidney issues or a shift to more acidic blood can raise it. Discuss with a doctor.",
+ "cannotTellYou": "Chloride alone cannot give the reason; it is read with sodium and bicarbonate.",
+ "faqAnswers": [
+  "Yes, heavy sweating can change it.",
+  "Prolonged vomiting can lower it.",
+  "Together they manage water balance.",
+  "Salt intake, water, kidneys and some medicines all matter.",
+  "Show the whole electrolyte report to a doctor."
+ ]
+}

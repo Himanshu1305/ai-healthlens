@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Together they give a fuller picture of thyroid function.",
+  "Free T4 counts only the unbound part that tissues can use.",
+  "Yes, pregnancy can affect it; tell your doctor.",
+  "Some medicines, kidney problems, body weight and lab interference.",
+  "It sets metabolic pace, which shapes energy, warmth and weight."
+ ],
+ "lowMeans": "Less active hormone than usual; sometimes tiredness, feeling cold or low mood. A doctor can explain.",
+ "highMeans": "More active hormone than usual; some feel warm, anxious or lose weight. Discuss with a doctor.",
+ "cannotTellYou": "Free T4 alone does not show the whole thyroid picture; it is usually read with TSH."
+}

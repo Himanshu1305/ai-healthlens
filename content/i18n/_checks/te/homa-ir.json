@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low score shows cells responding well to insulin, generally reassuring.",
+  "highMeans": "A high score can mean cells respond less well to insulin. A doctor reads it with weight and other results.",
+  "cannotTellYou": "The score is only an estimate. A doctor also looks at symptoms, history and other tests.",
+  "faqAnswers": [
+    "If fasting sugar and insulin are already measured, nothing extra is needed.",
+    "Whether you fasted, weight, fat distribution, some medicines and sudden illness.",
+    "Studies such as ICMR-INDIAB found insulin resistance at lower body weight in Indians.",
+    "The HOMA2 calculator is not for people on injected insulin and only works within set ranges.",
+    "Insulin resistance shapes long-term sugar control. Talk to a doctor."
+  ]
+}

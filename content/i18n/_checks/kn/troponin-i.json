@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Very much; timing after symptoms strongly affects it.",
+  "Kidney disease slows clearance and can raise it.",
+  "It can briefly raise it in some people.",
+  "Serious illness such as sepsis can raise it apart from the heart.",
+  "No, each machine has its own cut-off."
+ ],
+ "lowMeans": "Within range is usually reassuring: no major heart muscle injury at that time.",
+ "highMeans": "Above cut-off with symptoms can mean heart muscle stress or hurt; read with the full picture. Show a doctor at once.",
+ "cannotTellYou": "One result does not give the cause; a doctor needs timing, symptoms, history and other tests."
+}

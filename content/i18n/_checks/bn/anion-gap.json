@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is uncommon; low albumin, some protein conditions or lab issues.",
+  "highMeans": "High means extra acids; poorly controlled sugar, starvation, kidney failure or poisoning can do this.",
+  "cannotTellYou": "It does not say which acid or why.",
+  "faqAnswers": [
+    "Low albumin can make the gap look small.",
+    "Breathing helps balance acid.",
+    "The kidney clears acid.",
+    "Show the report to your doctor.",
+    "It is calculated with or without albumin."
+  ]
+}

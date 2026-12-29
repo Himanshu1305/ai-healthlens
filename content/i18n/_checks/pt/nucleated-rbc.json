@@ -1,0 +1,12 @@
+{
+  "lowMeans": "None of these cells in adult blood is the normal result; no action is needed.",
+  "highMeans": "Finding them can mean the marrow is under strain or releasing cells early; it usually calls for a closer look.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, it is normal in newborns.",
+    "Marrow strain, marked anaemia, low oxygen and certain blood conditions.",
+    "It is the central control part of the cell.",
+    "Cells normally mature in the marrow before leaving.",
+    "They may look more closely at the bone marrow."
+  ]
+}

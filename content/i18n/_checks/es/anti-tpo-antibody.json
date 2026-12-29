@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Personal or family history of immune conditions can matter.",
+    "Pregnancy can matter; tell the doctor.",
+    "Iodine intake can play a part.",
+    "Yes, smoking can affect it, and so can age.",
+    "It helps see whether the body's defences act against the thyroid."
+  ],
+  "lowMeans": "A low or negative level is common and reassuring; little immune activity against the enzyme.",
+  "highMeans": "A high level can mean immune activity on the thyroid, often seen in ongoing thyroid conditions. Discuss it.",
+  "cannotTellYou": "It does not show how the thyroid works now; that needs TSH, hormones and symptoms."
+}

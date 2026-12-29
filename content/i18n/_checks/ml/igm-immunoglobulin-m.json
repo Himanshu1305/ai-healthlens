@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level can reflect reduced early antibody output, read with history and other classes.",
+  "highMeans": "A higher level most often reflects a recent infection, or an autoimmune or liver condition.",
+  "cannotTellYou": "One reading cannot tell benign from significant; further tests may be needed.",
+  "faqAnswers": [
+    "It is the first antibody made; the level usually settles.",
+    "Most often not; recent infection is the commonest reason.",
+    "Sometimes, to see whether the rise is broad or from one clone; this is routine.",
+    "Chronic liver disease and inflammation can raise it.",
+    "No. Change across tests and the clinical picture matter."
+  ]
+}

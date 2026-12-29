@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually nothing to worry about.",
+  "highMeans": "A raised level can mean the liver is not clearing it well or faster red cell breakdown. Discuss it.",
+  "cannotTellYou": "It can rise for ordinary reasons; alone it cannot tell the cause.",
+  "faqAnswers": [
+    "Fasting before the test can affect it.",
+    "Hydration is a factor.",
+    "Red cell breakdown affects it.",
+    "Bile flow affects it.",
+    "Liver processing matters."
+  ]
+}

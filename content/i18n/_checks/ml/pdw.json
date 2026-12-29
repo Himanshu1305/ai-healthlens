@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "MPV is the average size; PDW is how widely sizes spread.",
+    "Infections can influence it, as can inflammation and nutrition.",
+    "Doctors read it with MPV to see whether platelets are made evenly.",
+    "Yes. Bone marrow function and speed of production can affect PDW.",
+    "The doctor decides based on the rest of the blood count and symptoms."
+  ],
+  "lowMeans": "Platelets are very even in size; usually nothing to worry about.",
+  "highMeans": "Platelets vary more in size, which can go along with some inflammatory or blood conditions. Discuss with a doctor.",
+  "cannotTellYou": "This spread cannot show a blood problem by itself; MPV, platelet count and symptoms are needed."
+}

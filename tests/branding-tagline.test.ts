@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { homepageSource } from "./_homepage";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { brand } from "@/lib/brand";
@@ -13,7 +14,7 @@ const ROOT = process.cwd();
 const FINAL_TAGLINE = "Understand your results. Ask better questions.";
 
 const footer = readFileSync(join(ROOT, "components/SiteFooter.tsx"), "utf8");
-const home = readFileSync(join(ROOT, "app/(marketing)/page.tsx"), "utf8");
+const home = homepageSource();
 const layout = readFileSync(join(ROOT, "app/layout.tsx"), "utf8");
 
 /** Every source file under the given dirs (skips node_modules/.next/etc.). */

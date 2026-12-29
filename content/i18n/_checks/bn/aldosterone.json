@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low keeps less sodium and more potassium; fluid and pressure can drop; tell the doctor.",
+  "highMeans": "High holds sodium and loses potassium; pressure can rise.",
+  "cannotTellYou": "It alone does not explain high pressure.",
+  "faqAnswers": [
+    "Yes, posture matters.",
+    "Salt intake changes it.",
+    "Some do; do not stop unless told.",
+    "Potassium affects it.",
+    "Yes, time of day changes it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean the liver makes fewer proteins or too little dietary protein.",
+  "highMeans": "A high level can reflect more globulin or too little body fluid. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, posture during the draw can sway it.",
+    "Yes, less body fluid can raise it.",
+    "The doctor looks at the two groups separately.",
+    "Antibodies are proteins, so immune activity affects it.",
+    "It gives a broad read on nutrition and liver protein making."
+  ]
+}

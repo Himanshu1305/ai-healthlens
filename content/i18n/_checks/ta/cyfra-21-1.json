@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No, many benign conditions raise it.",
+  "No; kidney, liver and lung conditions and smoking raise it.",
+  "Not recommended for screening.",
+  "Reassuring but does not rule it out.",
+  "Results vary between labs."
+ ],
+ "lowMeans": "Within range is usual and reassuring when following.",
+ "highMeans": "Raised most often reflects kidney clearance, lung condition or smoking.",
+ "cannotTellYou": "It cannot confirm or rule out cancer alone."
+}

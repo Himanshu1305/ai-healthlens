@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often means the thyroid is more active than usual, with possible fast heartbeat, feeling warm or weight loss. A doctor can explain.",
+  "highMeans": "A higher value often means the thyroid is working slower, with possible tiredness, feeling cold or slow weight gain. Worth discussing with a doctor.",
+  "cannotTellYou": "TSH is a first signal; alone it cannot show the cause or whether anything is needed without thyroid hormones and symptoms.",
+  "faqAnswers": [
+    "Yes, each trimester has a different range; the doctor says which applies.",
+    "Yes, time of day, pregnancy, some medicines and recent illness can change it.",
+    "Yes, tell the doctor; biotin in hair and nail supplements can make TSH read falsely low in some tests.",
+    "TSH can take some weeks to settle after a medicine change or serious illness; the doctor decides when to retest.",
+    "Thyroid conditions can run in families, so mention a very unusual value to close relatives."
+  ]
+}

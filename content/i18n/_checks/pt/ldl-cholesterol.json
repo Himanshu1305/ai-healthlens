@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower LDL is generally reassuring and linked to lower risk.",
+  "highMeans": "A higher LDL means more cholesterol settling in artery walls, raising risk.",
+  "cannotTellYou": "It is one part of heart risk.",
+  "faqAnswers": [
+    "Saturated and trans fat matter.",
+    "Fibre is one factor.",
+    "NCEP cites regular aerobic activity, even 30 minutes of brisk walking, as meaningful.",
+    "Diabetes matters.",
+    "Higher-risk people are usually given a lower goal."
+  ]
+}

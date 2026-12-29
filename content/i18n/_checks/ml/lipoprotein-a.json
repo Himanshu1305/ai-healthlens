@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "The amount is largely fixed at birth, so one reading in adulthood usually tells the story. Follow the doctor's advice.",
+    "Yes. This test is used to spot inherited risk that standard cholesterol tests can miss.",
+    "It comes through genes, so you can ask the doctor whether family members should be checked.",
+    "Studies suggest South Asians have higher median levels than European groups, which may add to heart risk at younger ages.",
+    "Kidney health, menopause and low thyroid activity can also affect the level."
+  ],
+  "lowMeans": "A low level is generally reassuring and not usually linked to added heart risk.",
+  "highMeans": "A higher level can mean more inherited heart risk. The particle can help clots form and plaque build up, so discuss it with a doctor.",
+  "cannotTellYou": "This result alone cannot show the full state of your heart. A doctor reads it with symptoms, family history and related tests."
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes.",
+  "They affect cell size.",
+  "An inherited blood condition.",
+  "Alcohol intake affects it.",
+  "Do not self-medicate; ask a doctor."
+ ],
+ "lowMeans": "Low means smaller cells; low iron or thalassemia trait.",
+ "highMeans": "High means larger cells; low B12 or folate.",
+ "cannotTellYou": "MCV alone does not give the cause."
+}

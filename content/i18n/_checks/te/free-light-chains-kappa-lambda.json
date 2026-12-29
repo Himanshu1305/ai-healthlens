@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower values are read with the ratio and kidney function.",
+  "highMeans": "Both raised with normal ratio most often reflects reduced kidney clearance; a skewed ratio needs more tests.",
+  "cannotTellYou": "A single reading cannot be interpreted alone.",
+  "faqAnswers": [
+    "Both rise together in benign cases; a skewed ratio is more specific.",
+    "Yes, reduced kidney function raises both.",
+    "Often yes, to follow over time.",
+    "No, results and ratio range vary.",
+    "Inflammation can raise both types."
+  ]
+}

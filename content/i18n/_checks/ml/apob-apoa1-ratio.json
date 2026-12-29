@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No. Thresholds differ by sex and vary by guideline.",
+    "The particle balance can sharpen a plain cholesterol reading.",
+    "Diet quality, activity, insulin resistance, family history and smoking.",
+    "Both proteins are measured and then the ratio is calculated.",
+    "Show the report to a doctor and discuss your overall risk; do not start anything yourself."
+  ],
+  "lowMeans": "A lower ratio points to a healthier balance and is more reassuring.",
+  "highMeans": "Harmful particles outnumber protective ones by more, linked to greater heart risk. Discuss with a doctor.",
+  "cannotTellYou": "The ratio cannot say what will happen to a person; a doctor weighs it with other risk factors."
+}

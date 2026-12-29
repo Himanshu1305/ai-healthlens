@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio can reflect a different pattern, often seen with liver conditions not linked to alcohol.",
+  "highMeans": "A higher ratio can go with alcohol-related strain or other liver cell injury. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "To narrow down why liver enzymes are raised.",
+    "No, it only gives a hint.",
+    "Type of injury, alcohol, muscle, vitamin B6 and liver scarring.",
+    "AST also sits in muscle.",
+    "The two enzyme values and the wider picture."
+  ]
+}

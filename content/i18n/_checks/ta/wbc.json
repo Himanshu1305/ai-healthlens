@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Steroids or chemotherapy affect it.",
+  "Smoking affects it.",
+  "Stress can raise it.",
+  "Marrow function affects it.",
+  "Sudden infection changes it."
+ ],
+ "lowMeans": "Low can mean fewer immune cells and more open to infection.",
+ "highMeans": "High often means fighting infection or inflammation; stress can raise it.",
+ "cannotTellYou": "The total alone does not give the cause."
+}

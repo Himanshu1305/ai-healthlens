@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value means diluted blood, often from too much water or hormone conditions lowering sodium.",
+ "highMeans": "A high value means concentrated blood, such as dehydration, high sugar or urea; thirst and confusion can occur.",
+ "cannotTellYou": "It does not show which dissolved substance is responsible.",
+ "faqAnswers": [
+  "Yes, dehydration can raise it.",
+  "Dissolved sugar is counted, so it can rise.",
+  "Alcohol or other substances can change it.",
+  "It helps understand the dilution state when sodium is low.",
+  "Very large amounts can dilute blood; ask a doctor."
+ ]
+}

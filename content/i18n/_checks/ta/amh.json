@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, it falls with age.",
+  "Birth control pills can lower it for a while.",
+  "The test method affects the numbers.",
+  "Chemotherapy or ovarian surgery can affect it.",
+  "Some data suggest small ethnic differences."
+ ],
+ "lowMeans": "A low result can suggest smaller egg supply but does not firmly predict conception.",
+ "highMeans": "A high result can link to PCOS or a larger follicle pool.",
+ "cannotTellYou": "AMH alone cannot settle fertility; review the full picture with a doctor."
+}

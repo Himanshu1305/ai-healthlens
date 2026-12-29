@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is not important.",
+  "highMeans": "Higher means cells are being damaged somewhere; subtypes and symptoms help locate it.",
+  "cannotTellYou": "It cannot say which cells or why; common causes also raise it.",
+  "faqAnswers": [
+    "Broken red cells in the sample can falsely raise it.",
+    "Hard exercise can briefly raise it.",
+    "No; many ordinary causes raise it and alone it says nothing about cancer.",
+    "It stays in blood longer than other heart markers.",
+    "Doctors use other tests to find the source."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel.",
+  "highMeans": "A longer time means that pathway is slower; read with PT and medicines.",
+  "cannotTellYou": "It does not give the cause alone.",
+  "faqAnswers": [
+    "The two check different arms of clotting.",
+    "Heparin changes it; tell the lab.",
+    "Yes, liver function and clotting proteins affect it.",
+    "Yes, the reagent matters.",
+    "To assess clotting before procedures."
+  ]
+}

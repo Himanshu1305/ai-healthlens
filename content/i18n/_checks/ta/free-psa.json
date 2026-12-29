@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Prostate size affects it.",
+  "Lab method matters.",
+  "Inflammation or recent infection affects it.",
+  "Time before testing affects it.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "A lower free fraction lowers the ratio; a doctor may look further; it decides nothing alone.",
+ "highMeans": "A higher free fraction is generally more reassuring.",
+ "cannotTellYou": "Free PSA alone tells little and is never a cancer test."
+}

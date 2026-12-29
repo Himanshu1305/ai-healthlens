@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, recent surgery raises it.",
+  "Infection can.",
+  "Pregnancy can raise it.",
+  "Older age raises it.",
+  "The doctor decides on more tests; seek care for sudden breathlessness or leg swelling."
+ ],
+ "lowMeans": "Normal or low makes a recent clot less likely.",
+ "highMeans": "Many ordinary causes; read with the clinical picture.",
+ "cannotTellYou": "It cannot tell the cause; surgery, infection, pregnancy and ageing raise it."
+}

@@ -50,8 +50,8 @@ describe("NIGHT5 Task 4 — doctor PDF Hindi labels", () => {
 
   it("POSITIVE: flag words + change labels localise to Hindi via labels", () => {
     expect(statusWord("low", hiLabels)).toBe("कम");
-    expect(statusWord("high", hiLabels)).toBe("अधिक");
-    expect(statusWord("normal", hiLabels)).toBe("सामान्य सीमा में");
+    expect(statusWord("high", hiLabels)).toBe("ज़्यादा");
+    expect(statusWord("normal", hiLabels)).toBe("नॉर्मल रेंज में");
     expect(changeClassLabel("worsened", hiLabels)).toBe("बिगड़ा");
     for (const w of [statusWord("low", hiLabels), changeClassLabel("new", hiLabels)]) {
       expect(DEV.test(w)).toBe(true);

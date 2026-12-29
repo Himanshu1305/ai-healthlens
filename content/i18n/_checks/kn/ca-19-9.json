@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is reassuring when following a condition, but some people never make it, so read with imaging.",
+ "highMeans": "A raised value often reflects blocked bile or inflammation, checked with a scan first.",
+ "cannotTellYou": "It is not a screening test; about one person in ten cannot make it, and a normal result does not rule cancer out.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof of cancer on its own.",
+  "They lack the Lewis antigen, a common inherited variation.",
+  "Blocked bile and jaundice can raise it.",
+  "Pancreatitis or bile duct infection can raise it.",
+  "Use the same lab for monitoring."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value can reflect reduced antibody production; a doctor reads it with infection history and other classes.",
+ "highMeans": "A higher value most often has a benign cause such as long infection, autoimmune or liver disease; the doctor checks whether it is from many clones or one.",
+ "cannotTellYou": "One high value cannot identify the cause without further tests; a normal value does not rule out an immune problem.",
+ "faqAnswers": [
+  "Not necessarily; IgG reflects longer-term stores.",
+  "IgG for lasting immunity, IgA on linings, IgM first responder; usually read together.",
+  "A small difference is common and often harmless; the trend matters.",
+  "Long infection, autoimmune conditions, liver disease or inflammation.",
+  "No, methods differ between labs."
+ ]
+}

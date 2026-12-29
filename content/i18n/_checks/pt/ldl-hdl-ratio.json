@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio leans to the protective side, generally viewed favourably.",
+  "highMeans": "A higher ratio leans to the harmful side; discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No, it is calculated from LDL and HDL.",
+    "Whether the sample was fasting can matter.",
+    "Physical activity is a factor.",
+    "Yes, diet quality and fat type.",
+    "Check the report and ask the doctor what applies."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower ratio is a healthier balance, generally linked to lower heart risk.",
+  "highMeans": "A higher ratio tips the balance to the harmful side and is less favourable. Discuss with your doctor.",
+  "cannotTellYou": "One ratio does not show the whole heart picture. LDL, blood pressure, sugar, history and symptoms matter.",
+  "faqAnswers": [
+    "Yes, divide total cholesterol by HDL.",
+    "Low HDL makes the result larger.",
+    "Yes, type of fat eaten and exercise matter.",
+    "Smoking affects it, as do body shape, age and hormones.",
+    "Ask your target and which habit to change first."
+  ]
+}

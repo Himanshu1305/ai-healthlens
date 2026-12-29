@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Recent activity can change it; follow the lab's or doctor's instructions.",
+  "Illness or infection can change it; tell your doctor first.",
+  "Fasting length matters; follow what you were told.",
+  "Yes, DIPSI supports a single non-fasting 75g test in pregnancy.",
+  "Use the cut-offs on your report and your doctor's advice."
+ ],
+ "lowMeans": "The body may have brought sugar down quickly; a doctor can explain.",
+ "highMeans": "The body may be slower at bringing sugar down; discuss with a doctor with other results.",
+ "cannotTellYou": "Illness, medicines and recent diet can change it; one result is not enough, a doctor looks at the whole picture."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Muscle spasms and tingling; a big drop can affect heart rhythm, discuss with doctor.",
+  "highMeans": "Can come from overactive parathyroid, some vitamin D states or bone conditions; nerve and muscle cells fire less readily.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total calcium is affected by proteins; this shows the active part.",
+    "Blood acid level and albumin can change it.",
+    "Magnesium, vitamin D and parathyroid hormone affect it.",
+    "Low free calcium makes nerves and muscles easier to trigger.",
+    "Ask whether parathyroid and vitamin D need checking."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means a lean toward too much acid; can come with kidney conditions, poorly controlled diabetes or severe diarrhoea.",
+  "highMeans": "A high level means too little acid; can follow long vomiting, water pills or heavy antacid use.",
+  "cannotTellYou": "It reflects acid-base balance but not the cause, read with other electrolytes.",
+  "faqAnswers": [
+    "It soaks up spare acid.",
+    "Lungs release carbon dioxide; kidneys hold or release bicarbonate.",
+    "Usually a metabolic panel.",
+    "Kidneys, lungs, acid made by the body, vomiting or diarrhoea and medicines.",
+    "Discuss it with a doctor."
+  ]
+}

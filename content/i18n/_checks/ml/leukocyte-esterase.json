@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is the usual finding; little white cell activity was picked up.",
+  "highMeans": "A positive result suggests white cells are present, which can go with inflammation or a possible urine infection.",
+  "cannotTellYou": "The strip alone cannot settle whether there is an infection.",
+  "faqAnswers": [
+    "Genital secretions can affect it; clean before collecting.",
+    "Some antibiotics can affect it; tell a doctor.",
+    "High sugar in urine can affect it.",
+    "Delay before testing can affect it.",
+    "Yes. Very concentrated or dilute urine can affect it."
+  ]
+}

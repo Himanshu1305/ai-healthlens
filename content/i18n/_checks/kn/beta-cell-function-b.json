@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "No, calculated from fasting glucose and insulin.",
+  "The estimate can mislead; true fasting matters.",
+  "Such medicines affect it; tell your doctor.",
+  "%B estimates output; HOMA-IR estimates cell response.",
+  "There is no fixed range here; a doctor explains with your report."
+ ],
+ "lowMeans": "Estimated insulin output is below reference; read with glucose and insulin.",
+ "highMeans": "Estimated output is above reference; a doctor reads it with other insulin markers.",
+ "cannotTellYou": "It is a calculated estimate and alone cannot confirm the state of the pancreas."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result can go with menopause, early ovarian shutdown, or reduced brain signals.",
+  "highMeans": "A high result can link to ovarian cysts, certain growths, or outside estrogen. Ask a doctor.",
+  "cannotTellYou": "One result is not enough. A doctor reads it with life stage, symptoms and other tests.",
+  "faqAnswers": [
+    "Yes. The level changes with the cycle phase.",
+    "Yes. Body weight can affect it.",
+    "The liver helps process estrogen, so liver function matters.",
+    "Yes. Hormones taken from outside change the result.",
+    "Yes. Men make a little too."
+  ]
+}

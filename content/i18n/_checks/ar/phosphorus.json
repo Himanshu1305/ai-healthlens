@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause weakness and bone pain and, if very low, affect breathing and thinking. Discuss it.",
+  "highMeans": "A high level often means less kidney clearance and over time can upset calcium balance and bones. Discuss it.",
+  "cannotTellYou": "It is read with calcium and kidney markers; alone it cannot tell the cause.",
+  "faqAnswers": [
+    "Parathyroid hormone affects it.",
+    "Kidney function matters.",
+    "Vitamin D levels affect it.",
+    "Some antacids can affect it.",
+    "Dairy, meat and fish affect it."
+  ]
+}

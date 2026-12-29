@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A very low value after care is reassuring, but antibodies can mask the true value.",
+ "highMeans": "A detectable or rising value after care may reflect leftover tissue or return of disease.",
+ "cannotTellYou": "Not a screening test; healthy tissue and inflammation raise it.",
+ "faqAnswers": [
+  "The antibodies interfere and can make the result unreliable.",
+  "Healthy cells make it, so seeing it is normal.",
+  "Thyroiditis, nodule, goitre, overactive thyroid.",
+  "The same lab is used for monitoring.",
+  "No; trend, antibodies and scan are read together."
+ ]
+}

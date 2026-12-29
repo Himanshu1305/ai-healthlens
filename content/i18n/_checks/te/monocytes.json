@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower share is less common and can be linked to lower bone marrow output. Worth discussing with a doctor.",
+  "highMeans": "A higher share can be seen with long-lasting infection or inflammation, or during recovery. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They clean up dead cells and debris and signal other immune cells.",
+    "It can be raised during recovery.",
+    "Long-lasting infection, inflammatory conditions, medicines and bone marrow activity.",
+    "One value decides nothing; a doctor reads it in context.",
+    "It comes in the differential of a blood count."
+  ]
+}

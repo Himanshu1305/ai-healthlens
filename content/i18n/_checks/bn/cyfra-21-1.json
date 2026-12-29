@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low is usual and reassuring in monitoring.",
+  "highMeans": "Usually kidney clearance, benign lung conditions or smoking.",
+  "cannotTellYou": "It neither confirms nor rules out cancer.",
+  "faqAnswers": [
+    "Yes, and COPD.",
+    "Baseline can be higher.",
+    "Cirrhosis or hepatitis can raise it.",
+    "No, not for screening.",
+    "Trend says more."
+  ]
+}

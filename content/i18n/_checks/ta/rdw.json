@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value means red cells are very even in size, usually nothing to worry about.",
+ "highMeans": "A higher value means cells vary more in size. A doctor may look at nutrient levels and red cell counts. Discuss it.",
+ "cannotTellYou": "RDW alone does not say whether there is anaemia or why; a doctor reads it with haemoglobin, MCV and others.",
+ "faqAnswers": [
+  "How even red cell sizes are helps tell apart different causes of anaemia.",
+  "Low iron, B12 and folate levels, recent transfusion, thalassemia and chronic illness.",
+  "Yes, a recent transfusion can affect the result.",
+  "Neither is simply better; both directions can matter.",
+  "It is usually looked at with other blood cell results; ask the doctor why it is needed."
+ ]
+}

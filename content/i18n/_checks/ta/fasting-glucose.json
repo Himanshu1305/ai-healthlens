@@ -1,0 +1,12 @@
+{
+ "lowMeans": "It means sugar dropped below the usual fasting range. Some feel shaky, sweaty or lightheaded. A doctor can explain what it means for you.",
+ "highMeans": "It can mean the body is not keeping sugar steady while fasting. Discuss it with a doctor, who can read it with other results.",
+ "cannotTellYou": "One reading is not enough on its own and it does not show sugar after meals. A doctor reads it with symptoms, history and related tests.",
+ "faqAnswers": [
+  "The printed range is usually for people without diabetes. For someone with diabetes the doctor's target can differ.",
+  "Extra glucose sticks to proteins in blood vessels and nerves and affects them over time.",
+  "Recent food or drink, physical activity, stress, some medicines and sleep can all affect it.",
+  "ICMR-INDIAB data show Indian clinics use the same cut-offs as worldwide. Type 2 diabetes is common in India.",
+  "The ADA cites 150 minutes of moderate aerobic activity a week as a meaningful lifestyle factor."
+ ]
+}

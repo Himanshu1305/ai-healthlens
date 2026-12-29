@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean less of your own insulin is being made.",
+  "highMeans": "A high value can mean plenty of your own insulin; read with sugar results.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It reflects only your own output, not injected insulin.",
+    "Yes, kidney function is a factor.",
+    "Yes, timing and fasting matter.",
+    "Indian guidance uses it to help tell diabetes types apart when management is unclear.",
+    "Yes, weight is a factor."
+  ]
+}

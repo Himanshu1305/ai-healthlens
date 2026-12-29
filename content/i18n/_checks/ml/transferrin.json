@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "No. Transferrin carries iron; ferritin stores it.",
+    "Pregnancy can affect it; mention it.",
+    "Dietary protein is a factor.",
+    "It varies; use your report's range.",
+    "The liver makes it, so it can be low; the doctor takes it into account.",
+    "Not always; TIBC is often given, and the doctor asks for this when needed."
+  ],
+  "lowMeans": "A low level can appear with long-term inflammation, liver strain or poor nutrition.",
+  "highMeans": "The body is making more carrier to grab iron, usually when stores are low.",
+  "cannotTellYou": "It does not show directly how much iron there is; ferritin and a doctor's reading are needed."
+}

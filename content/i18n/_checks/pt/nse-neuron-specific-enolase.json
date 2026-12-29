@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal value is reassuring in follow-up.",
+  "highMeans": "A raised value most often has a benign cause, above all a haemolysed sample or recent neurological event.",
+  "cannotTellYou": "It cannot confirm or rule out cancer; broken red cells raise it falsely.",
+  "faqAnswers": [
+    "Red cells break in the sample and release NSE.",
+    "Recent stroke or seizures can raise it.",
+    "Recent brain injury can.",
+    "A clean draw and prompt processing matter.",
+    "Doctors watch the trend."
+  ]
+}

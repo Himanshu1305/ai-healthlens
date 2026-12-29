@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower two-hour value can mean sugar was brought down quickly.",
+ "highMeans": "A higher two-hour value can mean the body brings sugar down more slowly than usual.",
+ "cannotTellYou": "One test is not the full picture.",
+ "faqAnswers": [
+  "Fasting length, recent diet and activity matter.",
+  "Illness can affect the result; tell the doctor.",
+  "DIPSI supports a single non-fasting 75g test in pregnancy.",
+  "The difference shows how the sugar load was handled.",
+  "Check the printed limit and ask the doctor."
+ ]
+}

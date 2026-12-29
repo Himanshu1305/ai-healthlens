@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "TIBC is total capacity; UIBC is the unused part.",
+  "The iron level is needed to see how full the carrier is.",
+  "Yes, liver transferrin and dietary protein matter.",
+  "Inflammation can change it.",
+  "No, show a doctor first; too much iron is also a problem."
+ ],
+ "lowMeans": "Carrier nearly full; can happen with iron overload.",
+ "highMeans": "Plenty of spare room; can appear when iron stores are low.",
+ "cannotTellYou": "It does not confirm iron status alone; a doctor looks at other iron tests, symptoms and history."
+}

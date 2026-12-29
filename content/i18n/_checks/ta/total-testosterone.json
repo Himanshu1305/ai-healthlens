@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Levels are highest in the early morning; ask the doctor about timing.",
+  "It declines with age in men.",
+  "Recent illness or stress can change it.",
+  "Body weight and fat affect it.",
+  "Some medicines such as opioids or steroids can affect it."
+ ],
+ "lowMeans": "Below range can go with tiredness, lower sex drive and muscle or bone changes.",
+ "highMeans": "Above range can link to adrenal or gonadal conditions or outside testosterone. Discuss with a doctor.",
+ "cannotTellYou": "One result is not enough; read with symptoms, history and related tests."
+}

@@ -1,0 +1,13 @@
+{
+  "lowMeans": "A low albumin or gamma region can reflect nutrition, protein loss or reduced antibody production.",
+  "highMeans": "A broad gamma rise most often reflects infection, inflammation or liver disease; a single narrow band prompts follow-up testing.",
+  "cannotTellYou": "It cannot name a condition alone; an unusual band needs follow-up tests to judge its significance.",
+  "faqAnswers": [
+    "It is followed up; a doctor considers MGUS, which is common.",
+    "Serum free light chains and sometimes a bone marrow biopsy.",
+    "Dehydration raises all bands together.",
+    "Pregnancy typically raises the alpha-2 band.",
+    "Liver disease alters several bands.",
+    "Pattern interpretation varies between labs."
+  ]
+}

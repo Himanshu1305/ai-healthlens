@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Menstrual blood.",
+    "Long-distance running can.",
+    "Blood thinners can; do not stop them, talk to the doctor.",
+    "Collection matters.",
+    "Delay before processing can."
+  ],
+  "lowMeans": "A normal count is expected.",
+  "highMeans": "A high count can mean bleeding or inflammation, or menstrual blood; shape helps show the source.",
+  "cannotTellYou": "It does not give the cause alone."
+}

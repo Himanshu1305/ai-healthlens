@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means less calcium is absorbed. It is often linked to limited sun, low intake or some conditions. Tiredness and aching are common.",
+  "highMeans": "A very high level usually comes from too many supplements and can raise blood calcium. Discuss with a doctor.",
+  "cannotTellYou": "A single reading cannot tell the cause of a low value or how much it affects bones.",
+  "faqAnswers": [
+    "Yes. Shortage is very common even in sunny areas; studies suggest roughly 70–90% of people.",
+    "ICMR cites 15–20 minutes of midday sun on most days with arms and legs exposed.",
+    "Yes. Winter or early morning results tend to be lower, and lab methods differ slightly.",
+    "A meaningful change typically takes 2-3 months.",
+    "Shortage is common at all ages; family members, especially children and older adults, may ask their doctor about testing."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower means average sugar was lower over recent months.",
+  "highMeans": "Higher means average sugar was higher over recent months. Show it with HbA1c.",
+  "cannotTellYou": "It does not show daily ups and downs.",
+  "faqAnswers": [
+    "A meter shows one moment; eAG is a long average.",
+    "Low blood or red cell lifespan changes can move it.",
+    "Unusual haemoglobin types can affect it.",
+    "Methods and lab calibration differ.",
+    "No, it is calculated from HbA1c."
+  ]
+}

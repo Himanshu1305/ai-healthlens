@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A shorter time is read with the rest of the panel. Discuss it.",
+  "highMeans": "A longer time is read with the PT and your medicines. Discuss it.",
+  "cannotTellYou": "It is not enough alone; a doctor reads it with symptoms and history.",
+  "faqAnswers": [
+    "Some blood thinners and other medicines affect it.",
+    "Clotting-protein levels are a factor.",
+    "Liver function affects it.",
+    "The lab reagent differs.",
+    "Each measures part of clotting and they are read together."
+  ]
+}

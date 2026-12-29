@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level after treatment is reassuring but read with antibody levels.",
+  "highMeans": "A detectable or rising level after treatment may reflect leftover tissue or return of disease.",
+  "cannotTellYou": "Not a screening test; antibodies can make it unreliable.",
+  "faqAnswers": [
+    "Antibodies can mask the true value.",
+    "Thyroiditis, goitre, nodules or overactive thyroid can raise it.",
+    "Methods differ between labs.",
+    "No, the trend matters.",
+    "It is used as one after treatment, never proof alone."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Sometimes called a cancer marker; never proof on its own.",
+    "Smoking raises it most.",
+    "Inflammatory bowel disease, pancreatitis, ulcer or gastritis.",
+    "Benign lung conditions, infections and long-standing liver disease.",
+    "Use the same lab for monitoring."
+  ],
+  "lowMeans": "Low or in range is usual and reassuring when monitoring.",
+  "highMeans": "A raised value most often reflects a benign cause such as smoking or inflammation.",
+  "cannotTellYou": "It is not a screening test; normal does not rule cancer out."
+}

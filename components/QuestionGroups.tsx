@@ -21,7 +21,15 @@ export interface QuestionSaveTarget {
   reportId: string | null;
 }
 
-function QuestionList({ questions, save }: { questions: string[]; save?: QuestionSaveTarget }) {
+function QuestionList({
+  questions,
+  save,
+  display,
+}: {
+  questions: string[];
+  save?: QuestionSaveTarget;
+  display?: (q: string) => string;
+}) {
   return (
     <ul className="space-y-2 pt-2">
       {questions.map((q) => (
@@ -29,7 +37,7 @@ function QuestionList({ questions, save }: { questions: string[]; save?: Questio
           key={q}
           className="flex items-start justify-between gap-3 rounded-lg border border-hairline bg-surface p-3 text-sm text-ink"
         >
-          <span>{q}</span>
+          <span>{display ? display(q) : q}</span>
           {save && <SaveQuestionButton question={q} reportId={save.reportId} />}
         </li>
       ))}
@@ -43,12 +51,17 @@ export function QuestionGroups({
   intro,
   testId,
   save,
+  display,
+  groupLabels = GROUP_LABEL,
 }: {
   groups: QuestionGroup[];
   title: string;
   intro?: string;
   testId?: string;
   save?: QuestionSaveTarget;
+  /** How a question is shown; the saved text stays the English original. */
+  display?: (q: string) => string;
+  groupLabels?: Record<QuestionGroupKey, string>;
 }) {
   const nonEmpty = groups.filter((g) => g.questions.length > 0);
   if (nonEmpty.length === 0) return null;
@@ -62,9 +75,9 @@ export function QuestionGroups({
       {/* First group — always visible. */}
       <div className="mb-section" data-question-group={first.group}>
         <h3 className="mb-2 font-serif text-base font-semibold text-ink">
-          {GROUP_LABEL[first.group]}
+          {groupLabels[first.group]}
         </h3>
-        <QuestionList questions={first.questions} save={save} />
+        <QuestionList questions={first.questions} save={save} display={display} />
       </div>
 
       {/* Remaining groups — accordions on mobile, expanded on desktop. */}
@@ -72,10 +85,10 @@ export function QuestionGroups({
         <Disclosure
           key={g.group}
           level={3}
-          title={GROUP_LABEL[g.group]}
+          title={groupLabels[g.group]}
           testId={`qgroup-${g.group}`}
         >
-          <QuestionList questions={g.questions} save={save} />
+          <QuestionList questions={g.questions} save={save} display={display} />
         </Disclosure>
       ))}
     </section>

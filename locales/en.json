@@ -1,4 +1,21 @@
 {
+  "localize": {
+    "writing": "We are writing your report in your language. This takes about a minute.",
+    "failed": "We could not write this in your language just now. Your report is shown in English.",
+    "apptHeading": "Prepare for your appointment",
+    "apptBring": "What to bring",
+    "apptTell": "What to tell your doctor",
+    "apptQuestions": "Your questions",
+    "apptQuestionsNote": "These questions relate to your specific results.",
+    "apptNext": "What your doctor may check next",
+    "groupThisResult": "About this result",
+    "groupNext": "What to do next",
+    "groupRetest": "About retesting",
+    "groupChanges": "Changes since your last report",
+    "groupBigger": "The bigger picture",
+    "countResults": "{count, plural, one {# result} other {# results}}",
+    "unknownTest": "{name}: we do not know this test yet. Ask your doctor what it checks and whether your value is okay for you."
+  },
   "common": {
     "skipToContent": "Skip to content",
     "loading": "Loading…",
@@ -118,7 +135,10 @@
     "linkPatterns": "Test patterns",
     "linkConditions": "Tests by condition",
     "linkMethodology": "Editorial methodology",
-    "linkMedicalSafety": "Medical safety"
+    "linkMedicalSafety": "Medical safety",
+    "linkEditorial": "Editorial policy",
+    "linkGrievance": "Grievance redressal",
+    "brandTagline": "Understand the report. Not just the numbers."
   },
   "meera": {
     "metaTitle": "Ask Meera — Your AI Health Guide",
@@ -290,7 +310,11 @@
     "attestPermission": "I have this person's permission to upload and analyse their report.",
     "attestMinor": "This person is under 18 and I am their parent or legal guardian.",
     "attestSignatureLabel": "Type your full name to sign.",
-    "attestSignaturePlaceholder": "Your full name"
+    "attestSignaturePlaceholder": "Your full name",
+    "privacyNote": "For a PDF, your name never reaches the AI. The original is deleted within seconds of being read. For a photo of a printed report, the full image — including any name printed on it — is read by our AI to transcribe the numbers; we do not store the image after it is read.",
+    "privacyLink": "See exactly where your data goes",
+    "mechanicsQ": "New to lab reports?",
+    "mechanicsLink": "Learn how to read a blood test report"
   },
   "processing": {
     "stage1": "Reading your report…",
@@ -1212,5 +1236,16 @@
     "retestIcs": "Add to calendar",
     "retestGoogle": "Google Calendar",
     "retestDateLabel": "Suggested date:"
+  },
+  "chrome": {
+    "tests": "Tests",
+    "languages": "Languages",
+    "families": "For families",
+    "pricing": "Pricing",
+    "signIn": "Sign in",
+    "upload": "Upload report",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "chooseLanguage": "Choose language"
   }
 }

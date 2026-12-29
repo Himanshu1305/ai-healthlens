@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A level lower than expected for the stage can point to a pregnancy outside the womb or an early complication. See a doctor promptly.",
+  "highMeans": "A very high result can go with twins, a molar pregnancy or certain rare growths.",
+  "cannotTellYou": "A raised result does not mean cancer and a normal one does not rule it out. One reading is not enough.",
+  "faqAnswers": [
+    "Early on it roughly doubles every 2 to 3 days.",
+    "No. Doctors read the trend across several readings.",
+    "Yes. After a recent pregnancy or miscarriage the level takes time to settle.",
+    "Rarely. The pituitary can make small amounts around menopause, and some growths raise it.",
+    "In men a raised level always needs looking into."
+  ]
+}

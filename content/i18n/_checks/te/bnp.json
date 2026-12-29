@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is reassuring and goes with a lower chance of major heart wall stress.",
+  "highMeans": "A higher value goes with higher filling pressure and a heavier heart load; talk to a doctor.",
+  "cannotTellYou": "It is one signal among several and does not give a cause alone.",
+  "faqAnswers": [
+    "No, they are different tests with their own cut-offs.",
+    "BNP clears faster and reacts sooner to changes.",
+    "Extra weight goes with lower BNP even when heart load is up.",
+    "Kidney disease slows clearance, so levels run higher.",
+    "Yes, lung pressure or irregular heartbeat can also raise it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result does not rule out a urine infection because many bacteria do not make it.",
+  "highMeans": "A positive result suggests certain bacteria may be present; a doctor may request a culture.",
+  "cannotTellYou": "It is not enough alone either way; a doctor reads it with symptoms and other findings.",
+  "faqAnswers": [
+    "Some bacteria lack it.",
+    "A short time in the bladder can affect it.",
+    "A low-nitrate diet can affect it.",
+    "Vitamin C is a factor.",
+    "Delay before testing can change it."
+  ]
+}

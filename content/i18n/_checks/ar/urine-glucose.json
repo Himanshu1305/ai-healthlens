@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is normal and means the kidneys are holding on to sugar.",
+  "highMeans": "A positive result may mean blood sugar rose enough to spill over, or the kidneys pass sugar at a lower level.",
+  "cannotTellYou": "It is a rough clue; a blood test gives the real picture.",
+  "faqAnswers": [
+    "A carb-heavy meal beforehand can affect it.",
+    "Some diabetes medicines affect it.",
+    "Vitamin C supplements are a factor.",
+    "Pregnancy can affect it.",
+    "How concentrated the urine is affects it."
+  ]
+}

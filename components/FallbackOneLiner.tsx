@@ -12,10 +12,13 @@ import { tier3Message } from "@/lib/parameters/fallback-tier";
 export function FallbackOneLiner({
   canonical,
   initialDescription,
+  unknownText,
 }: {
   canonical: string;
   /** Server cache hit, if any — renders Tier 2 straight away (no fetch needed). */
   initialDescription?: string | null;
+  /** Tier-3 message in the reader's language; absent → English. */
+  unknownText?: string;
 }) {
   const [description, setDescription] = useState<string | null>(initialDescription ?? null);
 
@@ -40,7 +43,7 @@ export function FallbackOneLiner({
       data-tier={tier}
       className={tier === 3 ? "text-sm text-muted" : "text-sm text-ink/80"}
     >
-      {description ?? tier3Message(canonical)}
+      {description ?? unknownText ?? tier3Message(canonical)}
     </p>
   );
 }

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Benign causes move both so the ratio stays near normal.",
+  "Yes, the kidneys clear them.",
+  "Often yes.",
+  "Infection, autoimmune and inflammation affect it.",
+  "Results and reference ratio vary between labs."
+ ],
+ "lowMeans": "Lower values are read with the ratio and kidney function.",
+ "highMeans": "Both up with normal ratio often reflects reduced kidney clearance; a skewed ratio prompts testing.",
+ "cannotTellYou": "Needs ratio, kidney context and serial monitoring."
+}

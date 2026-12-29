@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Bananas, coconut water, dals, greens.",
+  "Water or BP pills affect it.",
+  "Vomiting or diarrhoea affect it.",
+  "Insulin and acid balance affect it.",
+  "Ask a doctor, especially with kidney conditions."
+ ],
+ "lowMeans": "Low can cause weakness, cramps, tiredness and affect rhythm.",
+ "highMeans": "High can affect rhythm; linked to kidney conditions, medicines or tissue breakdown.",
+ "cannotTellYou": "Sample collection can affect it; confirm with a repeat."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low can mean lower sugar or low blood protein.",
+  "highMeans": "High can mean raised average sugar in recent weeks.",
+  "cannotTellYou": "Not enough alone; read with sugar tests and albumin.",
+  "faqAnswers": [
+    "When a short view helps or HbA1c is unreliable.",
+    "Albumin, thyroid, medicines, kidney or liver, red cell breakdown.",
+    "It helps with haemoglobin variants seen in parts of India.",
+    "Sugar has bound to blood proteins; over time this may affect vessels and nerves.",
+    "It is a weeks-long average; follow your lab."
+  ]
+}

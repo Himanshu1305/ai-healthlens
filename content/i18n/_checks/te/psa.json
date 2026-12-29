@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is reassuring but not a guarantee.",
+  "highMeans": "A raised value most often has a benign cause such as enlarged prostate or inflammation, which a doctor checks first.",
+  "cannotTellYou": "It is not a cancer test; high does not mean cancer and normal does not rule it out; some prostate medicines halve it.",
+  "faqAnswers": [
+    "It is called a cancer or tumour marker but is never proof alone.",
+    "Recent ejaculation within about 2 days, cycling or prostate exam can raise it.",
+    "Urine or prostate infection can raise it.",
+    "No, the trend over time matters more.",
+    "Always mention prostate medicines since they lower the number."
+  ]
+}

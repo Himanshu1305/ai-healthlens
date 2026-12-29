@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A negative result is normal and suggests no meaningful blood.",
+ "highMeans": "A positive result means red cells or their pigment are present. Discuss with a doctor to look into the cause.",
+ "cannotTellYou": "The strip does not say where or why; a doctor uses microscopy and symptoms.",
+ "faqAnswers": [
+  "Menstrual blood can cause a positive; tell the lab.",
+  "Long-distance running can cause it.",
+  "Beetroot or berries change colour only.",
+  "Bleach in the container can affect it.",
+  "The collection method matters; follow lab instructions."
+ ]
+}

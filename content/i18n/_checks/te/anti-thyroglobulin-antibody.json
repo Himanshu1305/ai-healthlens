@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative result is common and reassuring.",
+  "highMeans": "A high level can mean the immune system is acting on thyroid proteins; read with other results.",
+  "cannotTellYou": "The value alone does not show thyroid function; other tests, symptoms and history are needed.",
+  "faqAnswers": [
+    "The antibodies can stick to the sample and skew that reading.",
+    "Family history is one factor; tell the doctor.",
+    "Immune conditions, iodine intake, sex and age.",
+    "No, it looks at a different thyroid protein.",
+    "Ask whether it affects other reports."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower ratio suggests a healthier balance, generally linked to lower heart risk.",
+ "highMeans": "A higher ratio means the balance tips to the harmful side, generally less favourable. Discuss it.",
+ "cannotTellYou": "The ratio does not give LDL or triglycerides; heart risk is judged with blood pressure, sugar, age and history.",
+ "faqAnswers": [
+  "It is the protective portion, so a larger share lowers the ratio.",
+  "Diet and fat type, activity, body composition, smoking, age and hormones.",
+  "A low HDL can push the ratio up even if the total is fine; discuss it.",
+  "Smoking affects it; ask a doctor about quitting.",
+  "Yes, read it with the individual numbers."
+ ]
+}

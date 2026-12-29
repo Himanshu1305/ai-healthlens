@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Mainly during serious illness or heavy stress.",
+    "Fasting can change it.",
+    "Yes, liver function can affect it.",
+    "Some drugs can affect it.",
+    "Serious illness or physical stress can raise it."
+  ],
+  "lowMeans": "A low value on its own is usually not a concern.",
+  "highMeans": "A high value can mean a shift to the inactive form, often during illness or stress.",
+  "cannotTellYou": "It does not explain thyroid status alone."
+}

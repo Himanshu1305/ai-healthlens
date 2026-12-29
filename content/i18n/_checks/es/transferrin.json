@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Adds context to serum iron and TIBC.",
+    "Yes, pregnancy can change it; tell your doctor.",
+    "Dietary protein can affect it.",
+    "It is made in the liver.",
+    "Long-term inflammation can."
+  ],
+  "lowMeans": "A low level can appear with long inflammation, liver strain or poor nutrition.",
+  "highMeans": "A high level often means making more to grab iron, usually with low stores.",
+  "cannotTellYou": "It does not show stores alone."
+}

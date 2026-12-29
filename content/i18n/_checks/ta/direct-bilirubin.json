@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level is normal and usually not a concern.",
+ "highMeans": "A raised level can mean bile is not flowing well out of the liver or bile ducts. Discuss it.",
+ "cannotTellYou": "It does not show where or why flow is affected; a doctor reads it with other liver results.",
+ "faqAnswers": [
+  "Total is made of direct and indirect; this is one part.",
+  "Breaking of cells in the sample and fasting can affect it.",
+  "Some medicines can; tell the doctor.",
+  "Direct bilirubin can then rise; a doctor looks for the cause.",
+  "Yes, liver cell function plays a part."
+ ]
+}

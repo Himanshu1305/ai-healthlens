@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Yes. Ferritin is often the first marker to change when iron shifts.",
+    "Yes. Infection can raise ferritin and mask low stores. The doctor may want a retest after recovery.",
+    "Stores typically take 3-6 months to rebuild even with consistent dietary change.",
+    "Low stores are particularly common in women of reproductive age. Those with fatigue may ask a doctor about testing.",
+    "Yes. The range is usually given separately for men and women."
+  ],
+  "lowMeans": "A low level strongly suggests iron stores are running down. People may notice tiredness, less stamina or looking pale.",
+  "highMeans": "Stored iron may be high, but inflammation, infection or liver strain can also raise it, so a doctor reads it in context.",
+  "cannotTellYou": "Ferritin can rise with infection or inflammation, so on its own it cannot confirm the cause of a low or high reading."
+}

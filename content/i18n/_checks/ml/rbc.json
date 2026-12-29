@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may mean fewer cells are made, lost or broken down faster, often with tiredness.",
+  "highMeans": "A high count can happen with dehydration or high altitude, or extra cell production. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. RBC is the number of cells; haemoglobin is the oxygen-carrying protein inside them.",
+    "Altitude, hydration, marrow health, nutrition, sex and age.",
+    "It is among the most common findings on Indian tests, especially in women, children and those with little iron in diet.",
+    "Blood flows more thickly and slowly, so the heart works harder.",
+    "It differs for men and women; also check the range on your lab report."
+  ]
+}

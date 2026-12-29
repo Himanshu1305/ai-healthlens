@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low value after surgery is reassuring and is read with antibody levels.",
+  "highMeans": "A detectable or rising value after surgery may reflect leftover tissue or returning disease.",
+  "cannotTellYou": "It is not a screening test; healthy tissue and inflammation raise it and antibodies can make it unreliable.",
+  "faqAnswers": [
+    "Antibodies can mask the true value.",
+    "Thyroiditis can raise it.",
+    "Benign goitre or nodules can.",
+    "An overactive thyroid such as Graves can.",
+    "The trend matters."
+  ]
+}

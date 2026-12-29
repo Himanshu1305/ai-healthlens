@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Iron intake, altitude, hydration, menstrual loss, chronic illness.",
+  "It can be one reason, but not the only one.",
+  "Dehydration can show a higher level.",
+  "Menstrual blood loss can affect it.",
+  "No, check the range for you on your report."
+ ],
+ "lowMeans": "Lower often means fewer or smaller red cells, with tiredness or breathlessness; can link to low iron or nutrients.",
+ "highMeans": "Higher can be from dehydration or altitude; sometimes the marrow makes extra cells. Discuss with a doctor.",
+ "cannotTellYou": "One result does not give the cause; read with symptoms, history and related tests."
+}

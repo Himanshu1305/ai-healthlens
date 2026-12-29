@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Recent fluid changes it.",
+    "Diuretics can affect it.",
+    "Scan dye can affect it.",
+    "Sugar or protein in urine can affect it.",
+    "Concentrating ability and hydration."
+  ],
+  "lowMeans": "A low result often means much fluid; sometimes weaker concentration.",
+  "highMeans": "A high result often means dehydration; sometimes kidneys holding water.",
+  "cannotTellYou": "One value depends on fluid; it does not judge kidneys alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal value is reassuring but not a guarantee, as some ovarian conditions do not raise it.",
+  "highMeans": "A raised value most often has a benign cause, especially before menopause; the doctor reads it with a scan.",
+  "cannotTellYou": "It is not a test for ovarian cancer; high does not mean cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "It is often higher around a period.",
+    "Endometriosis or fibroids can raise it.",
+    "Pregnancy, especially the first 3 months, can raise it.",
+    "Pelvic infection can raise it.",
+    "Doctors watch how it changes over time."
+  ]
+}

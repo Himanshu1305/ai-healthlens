@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A few common crystals in an otherwise normal test can be a harmless finding.",
+  "highMeans": "Many or certain types can reflect diet or urine chemistry; some go with a higher stone chance. Discuss it.",
+  "cannotTellYou": "They are not enough alone; a doctor reads them with history and the rest of the test.",
+  "faqAnswers": [
+    "Oxalate-rich or purine-rich foods can affect it.",
+    "Low fluid concentrates urine and affects it.",
+    "Urine acidity is a factor.",
+    "Sample temperature affects it.",
+    "Mention it if you have passed stones before."
+  ]
+}

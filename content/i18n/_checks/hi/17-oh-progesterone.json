@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value usually sits within the expected range and means little on its own.",
+ "highMeans": "A high value can suggest an adrenal step for making cortisol works less well.",
+ "cannotTellYou": "One number does not give the reason.",
+ "faqAnswers": [
+  "Levels are highest in the morning.",
+  "The ranges differ across the cycle.",
+  "Age and puberty stage change it.",
+  "Some people have inherited enzyme differences.",
+  "A stress signal can raise it."
+ ]
+}

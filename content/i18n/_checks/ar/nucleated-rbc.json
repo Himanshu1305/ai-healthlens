@@ -1,0 +1,12 @@
+{
+  "lowMeans": "None in adult blood is normal.",
+  "highMeans": "Finding them can mean marrow strain or early release; needs a closer look.",
+  "cannotTellYou": "It does not give the cause alone.",
+  "faqAnswers": [
+    "Yes, normal in newborns.",
+    "Marrow strain, marked anaemia, low oxygen, blood conditions.",
+    "It is unusual in adults.",
+    "The doctor may look more closely; they decide.",
+    "Ask what comes next and why."
+  ]
+}

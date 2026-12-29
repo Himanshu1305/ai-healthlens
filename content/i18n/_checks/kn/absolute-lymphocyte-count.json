@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Fewer antibodies are made and holding off viruses is harder.",
+  "Yes, age is one factor.",
+  "Such treatments can change it; tell your doctor.",
+  "Yes, poor nutrition can go with a low count.",
+  "The percentage is their share of white cells; absolute is the actual number."
+ ],
+ "lowMeans": "May point to lowered immunity, poor nutrition or some long-term illnesses. Discuss with a doctor.",
+ "highMeans": "Often fighting a viral infection; can also be a normal immune reaction. Discuss with a doctor.",
+ "cannotTellYou": "One number does not show your whole immune state; a doctor reads it with symptoms, history and tests."
+}

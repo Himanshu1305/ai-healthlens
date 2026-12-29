@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level usually shows iron stores are running down; tiredness, less stamina or paleness may appear.",
+  "highMeans": "A high level can mean high stored iron, or rise with inflammation, infection or liver strain.",
+  "cannotTellYou": "It reflects iron stores but rises with infection or inflammation, so alone it cannot confirm the cause.",
+  "faqAnswers": [
+    "Ferritin shows storage; serum iron shows what circulates now.",
+    "Yes, infections raise it and can hide low stores; a retest may be wanted.",
+    "Stores typically take 3-6 months to rebuild.",
+    "Low stores are particularly common in women of reproductive age.",
+    "Diet, blood loss, inflammation, liver health and family history."
+  ]
+}

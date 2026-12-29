@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value is usually not a concern.",
+ "highMeans": "A high value can go with metabolic problems and heart risk. Discuss with a doctor.",
+ "cannotTellYou": "It is a calculated number and alone cannot give the cause or overall risk.",
+ "faqAnswers": [
+  "Usually triglycerides divided by 5.",
+  "Excess carbohydrates, sugar and alcohol.",
+  "Insulin resistance and diabetes can raise it.",
+  "Weight and family history both matter.",
+  "After unloading fat, VLDL turns into LDL."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can be linked to low iron or thalassemia trait; cells are less densely filled.",
+  "highMeans": "A high value can appear with some inherited red cell conditions or strong dehydration. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "32 to 36 g/dL.",
+    "MCH is total per cell; MCHC is how concentrated.",
+    "To help understand certain types of anaemia.",
+    "Iron, red cell membrane conditions, hydration, thalassemia trait, ongoing blood loss.",
+    "Less filled cells carry less oxygen for their size."
+  ]
+}

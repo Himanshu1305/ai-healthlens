@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Kidney function affects it.",
+  "Age and menopausal status matter.",
+  "Some benign lung conditions can raise it.",
+  "Use the same lab for monitoring.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Low with CA-125 is reassuring; scan and exam still guide.",
+ "highMeans": "Raised often reflects reduced kidney clearance or age.",
+ "cannotTellYou": "Not a stand-alone cancer test; normal does not rule it out."
+}

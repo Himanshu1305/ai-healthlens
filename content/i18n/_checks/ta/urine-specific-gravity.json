@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Recent fluid intake lowers it.",
+  "Water tablets affect it.",
+  "Scan dye can affect it.",
+  "Sugar or protein can affect it.",
+  "Yes, hydration is a key factor."
+ ],
+ "lowMeans": "Low often means lots of fluid; sometimes weaker concentrating.",
+ "highMeans": "High often means dehydration; sometimes the kidneys hold more water.",
+ "cannotTellYou": "One result does not describe kidney status."
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "IGF-1 is steadier.",
+    "Peaks in teens, then falls.",
+    "Poor nutrition lowers it.",
+    "Made mainly in the liver.",
+    "Outside hormone changes it."
+  ],
+  "lowMeans": "A low result can go with low growth hormone, poor nutrition, liver problems or underactive thyroid.",
+  "highMeans": "A high result can link to excess growth hormone.",
+  "cannotTellYou": "It does not give the cause alone."
+}

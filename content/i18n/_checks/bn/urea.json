@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can go with low protein intake or the liver making less urea.",
+  "highMeans": "A high level can mean the kidneys clear less, high protein intake or more protein breakdown. Discuss with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, since urea comes from protein breakdown.",
+    "Yes, hydration moves the level.",
+    "Fever or injury can raise protein breakdown and the level.",
+    "Reading it beside creatinine helps separate the two jobs it reflects.",
+    "Urea is made in the liver, so liver function affects it."
+  ]
+}

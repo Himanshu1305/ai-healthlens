@@ -1,0 +1,192 @@
+/**
+ * lib/results/report-prose.ts — every English sentence the results page shows
+ * for one report, so the server can write it in the reader's language. The
+ * localize API rebuilds these from the database itself; it never accepts text
+ * from the browser. No patient name, lab name or id is ever included.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import type { AnalysisOutput, QuestionGroup } from "@/lib/types";
+import { buildResultsView, type DbReportParameter, type DisplayParam, type AnalysisParam } from "@/lib/results/build";
+import { buildCardModel } from "@/lib/results/parameter-card";
+import { buildReportSummary, type ReportSummary, type SynthParam } from "@/lib/results/synthesis";
+import { buildAppointmentGuide, type AppointmentGuide } from "@/lib/results/appointment-guide";
+import { buildGlance, plainLabel, type Glance } from "@/lib/results/glance";
+import { triageParams } from "@/lib/results/triage";
+import { generateReportQuestions, generateComparisonQuestions, type PriorReport } from "@/lib/questions/generate";
+import { getParameterPageByCanonical } from "@/content/parameters/data";
+import { PANEL_BY_KEY, TUMOUR_MARKER_BANNER } from "@/content/parameters/types";
+import { analysisProse, uniqueStrings } from "@/lib/ai/localize-analysis";
+
+/** English → native lookup; anything not localized stays English. */
+export type Translate = (english: string) => string;
+
+export function translator(output: unknown): Translate | null {
+  const strings = (output as { strings?: unknown } | null)?.strings;
+  if (!strings || typeof strings !== "object") return null;
+  const map = strings as Record<string, unknown>;
+  return (s) => (Object.hasOwn(map, s) && typeof map[s] === "string" ? (map[s] as string) : s);
+}
+
+export function translateSummary(s: ReportSummary, tr: Translate): ReportSummary {
+  return {
+    ...s,
+    partA: s.partA.map(tr),
+    partB: s.partB.map((b) => ({ ...b, text: tr(b.text) })),
+    reassuring: s.reassuring.map(tr),
+    partC: tr(s.partC),
+    cannotDetermine: s.cannotDetermine.map(tr),
+  };
+}
+
+export function translateGuide(g: AppointmentGuide, tr: Translate): AppointmentGuide {
+  return {
+    ...g,
+    whatToBring: g.whatToBring.map(tr),
+    whatToTell: g.whatToTell.map(tr),
+    questions: g.questions.map(tr),
+    nextChecks: g.nextChecks.map(tr),
+  };
+}
+
+export interface ReportProseParts {
+  params: DisplayParam[];
+  analysis: AnalysisOutput | null;
+  analysisByName: Record<string, AnalysisParam>;
+  fallbackByCanonical: Map<string, string>;
+  reportSummary: ReportSummary;
+  questionGroups: QuestionGroup[];
+  guide: AppointmentGuide;
+  glance: Glance;
+}
+
+export function panelOf(canonical: string) {
+  const pg = getParameterPageByCanonical(canonical);
+  return pg ? { key: pg.panel, label: PANEL_BY_KEY[pg.panel].name } : { key: "other", label: "Other results" };
+}
+
+/** Shown text first, then the rest of the analysis prose. */
+export function collectReportStrings(p: ReportProseParts): string[] {
+  const out: Array<string | null | undefined> = [];
+  for (const param of p.params) {
+    const m = buildCardModel(param, p.analysisByName[param.canonical]);
+    out.push(plainLabel(param.canonical), m.oneLiner, m.valueMeaning, m.rangeContextNote, m.cannotTellYou);
+    if (!m.oneLiner) out.push(p.fallbackByCanonical.get(param.canonical));
+    if (m.isTumourMarker) out.push(TUMOUR_MARKER_BANNER);
+  }
+  const s = p.reportSummary;
+  out.push(...s.partA, ...s.partB.map((b) => b.text), ...s.reassuring, s.partC, ...s.cannotDetermine);
+  for (const g of p.questionGroups) out.push(...g.questions);
+  out.push(...p.guide.whatToBring, ...p.guide.whatToTell, ...p.guide.questions, ...p.guide.nextChecks);
+  out.push(...p.glance.systems.map((g) => g.name), ...p.glance.foodTips.map((f) => f.nutrient));
+  out.push(p.glance.retest.systemName);
+  const triage = triageParams(p.params, panelOf, (c) => getParameterPageByCanonical(c)?.isTumourMarker === true);
+  out.push(...triage.withinGroups.map((g) => g.label));
+  out.push(...analysisProse(p.analysis));
+  return uniqueStrings(out);
+}
+
+interface ReportRow {
+  id: string;
+  owner_id: string | null;
+  sex?: string | null;
+  age_band?: string | null;
+}
+
+/** Load the same data the results page shows and list its English sentences. */
+export async function loadReportStrings(
+  service: SupabaseClient,
+  report: ReportRow,
+  analysis: AnalysisOutput | null,
+): Promise<string[]> {
+  const base =
+    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit, category)";
+  const ext = await service.from("report_parameters").select(`${base}, value_text, value_operator`).eq("report_id", report.id);
+  const res = ext.error ? await service.from("report_parameters").select(base).eq("report_id", report.id) : ext;
+  if (res.error) throw new Error("parameters lookup failed");
+  const rows = (res.data ?? []) as unknown as Array<
+    DbReportParameter & { parameters?: { display_name?: string | null; category?: string | null } | null }
+  >;
+
+  const view = buildResultsView(rows, analysis);
+  const params = view.params;
+
+  const categories = new Map<string, string>();
+  for (const r of rows) {
+    const name = r.parameters?.display_name || r.raw_name || "";
+    if (name && r.parameters?.category) categories.set(name, r.parameters.category);
+  }
+
+  const fallbackByCanonical = new Map<string, string>();
+  const noPage = [...new Set(params.map((p) => p.canonical).filter((c) => c && !getParameterPageByCanonical(c)))];
+  if (noPage.length > 0) {
+    const { data } = await service.from("parameter_fallbacks").select("name, description, t2_passed").in("name", noPage);
+    for (const r of (data ?? []) as Array<{ name: string; description: string | null; t2_passed: boolean | null }>) {
+      if (r.description && r.t2_passed !== false) fallbackByCanonical.set(r.name, r.description);
+    }
+  }
+
+  const priorReports: PriorReport[] = [];
+  if (report.owner_id) {
+    const { data: prev } = await service
+      .from("reports")
+      .select("id")
+      .eq("owner_id", report.owner_id)
+      .eq("status", "complete")
+      .neq("id", report.id)
+      .order("created_at", { ascending: false })
+      .limit(1);
+    if (prev && prev.length) {
+      const { data: prevParams } = await service
+        .from("report_parameters")
+        .select("raw_name, value, canonical_value, unit, parameters(display_name, canonical_unit)")
+        .eq("report_id", prev[0].id);
+      priorReports.push({
+        label: "my last report",
+        params: ((prevParams ?? []) as unknown as Array<{
+          raw_name: string | null;
+          value: number | null;
+          canonical_value: number | null;
+          unit: string | null;
+          parameters?: { display_name?: string | null; canonical_unit?: string | null } | null;
+        }>)
+          .map((r) => ({
+            canonical: r.parameters?.display_name || r.raw_name || "",
+            value: r.value ?? r.canonical_value ?? 0,
+            unit: r.unit || r.parameters?.canonical_unit || "",
+          }))
+          .filter((p) => p.canonical),
+      });
+    }
+  }
+
+  const engine = params.map((p) => ({
+    canonical: p.canonical, value: p.value, unit: p.unit, flag: p.flag, refLow: p.refLow, refHigh: p.refHigh,
+  }));
+  const single = generateReportQuestions(engine, { sex: report.sex ?? null, ageBand: report.age_band ?? null });
+  const synth: SynthParam[] = params.map((p) => ({
+    canonical: p.canonical,
+    value: p.value,
+    unit: p.unit,
+    flag: p.flag,
+    refLow: p.hasRange ? p.refLow : null,
+    refHigh: p.hasRange ? p.refHigh : null,
+    bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
+  }));
+
+  return collectReportStrings({
+    params,
+    analysis,
+    analysisByName: view.analysisByName,
+    fallbackByCanonical,
+    reportSummary: buildReportSummary(synth, { partACap: Infinity }),
+    questionGroups: [...single, ...generateComparisonQuestions(engine, priorReports)],
+    guide: buildAppointmentGuide({
+      params: engine.map((p) => ({ canonical: p.canonical, flag: p.flag })),
+      questions: single.flatMap((g) => g.questions),
+    }),
+    glance: buildGlance(
+      params.map((p) => ({ canonical: p.canonical, flag: p.flag, hasRange: p.hasRange, isQualitative: p.isQualitative })),
+      (c) => categories.get(c),
+    ),
+  });
+}

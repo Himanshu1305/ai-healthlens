@@ -1,0 +1,12 @@
+{
+  "lowMeans": "An in-range value is reassuring when following a known condition and is read with symptoms.",
+  "highMeans": "A raised value most often has a benign cause such as smoking or inflammation, weighed first.",
+  "cannotTellYou": "It is not a cancer screening test and a normal result does not rule cancer out.",
+  "faqAnswers": [
+    "A smoker often has a higher baseline.",
+    "Bowel inflammation, pancreatitis, liver disease, chest infection or stomach ulcer.",
+    "Results vary between labs.",
+    "The change across tests matters more than one value.",
+    "It is sometimes called a marker but is never proof alone."
+  ]
+}

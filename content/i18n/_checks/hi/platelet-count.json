@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count may mean platelets are used up, broken down or made less. Infections such as dengue can do this. Easy bruising or slow-to-stop bleeding may be noticed.",
+  "highMeans": "A high count can follow infection, low iron or inflammation and is often short-term. Blood may clot more readily, so discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "150,000 to 400,000 per microlitre.",
+    "Minor knocks may bruise easily and cuts may take longer to stop bleeding.",
+    "Dengue is common in India and a frequent cause of a short-term drop.",
+    "Viral infections, nutrient shortages, some medicines, bone marrow activity and spleen size.",
+    "Often not; it is frequently a short-term reaction. A doctor decides what to check."
+  ]
+}

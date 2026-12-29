@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower percentage may lead the doctor to suggest looking further; one input only.",
+ "highMeans": "A higher percentage is generally the more reassuring direction; still read with the whole picture.",
+ "cannotTellYou": "The ratio is not a cancer test and neither confirms nor rules out.",
+ "faqAnswers": [
+  "When total PSA is in the borderline band.",
+  "An enlarged prostate pushes the percentage higher.",
+  "Inflammation, infection and sample handling can affect it.",
+  "A repeat is often done before any decision.",
+  "No, the method shifts where a cutoff sits."
+ ]
+}

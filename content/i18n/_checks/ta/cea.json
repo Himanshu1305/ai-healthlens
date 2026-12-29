@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Smoking raises it most.",
+  "Inflammatory bowel disease and long liver disease can raise it.",
+  "Results vary between labs, so use the same lab.",
+  "Recent infection or inflammation can raise it.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Within range is usual output and reassuring when following a condition.",
+ "highMeans": "Raised most often reflects smoking or inflammation.",
+ "cannotTellYou": "Not a screening test; normal does not rule cancer out."
+}

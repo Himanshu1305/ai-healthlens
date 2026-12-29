@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or undetectable CRP suggests no major body-wide inflammation at the time.",
+  "highMeans": "A higher CRP means an inflammatory response, from infection, autoimmune activity, injury or other causes. Discuss it.",
+  "cannotTellYou": "CRP rises with inflammation anywhere, so alone it cannot show where or why.",
+  "faqAnswers": [
+    "Under 10 mg/L is generally within normal for conventional assays; values above 10 are considered high.",
+    "It rises within about 6 to 8 hours and peaks around a day or two.",
+    "Bacterial infections usually raise CRP more than viral ones.",
+    "Extra weight can raise the baseline; immune-lowering medicines can blunt the rise.",
+    "Widely used to track fever, rheumatic fever and infection after surgery."
+  ]
+}

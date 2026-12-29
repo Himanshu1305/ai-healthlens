@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Low calcium raises PTH.",
+  "It keeps pulling calcium from bone, which can weaken bone over time.",
+  "Vitamin D, kidney function, magnesium and mild daily variation.",
+  "Yes, ranges vary by laboratory and assay.",
+  "Show the calcium report along with PTH."
+ ],
+ "lowMeans": "With high calcium it can mean the body senses enough; with low calcium it can point to underactive glands. Discuss with a doctor.",
+ "highMeans": "Can link to overactive glands, low vitamin D or long-term kidney disease; a doctor reads it with calcium.",
+ "cannotTellYou": "PTH cannot be understood alone; it needs calcium, history and other tests."
+}

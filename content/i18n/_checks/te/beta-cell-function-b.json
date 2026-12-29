@@ -1,0 +1,12 @@
+{
+  "lowMeans": "The estimated insulin output is below the reference; read with glucose and insulin.",
+  "highMeans": "The estimated insulin output is above the reference; read with other insulin markers.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Together with %S it shows the balance between insulin made and used.",
+    "No, not valid for people on injected insulin.",
+    "Only valid for fasting insulin 2.9–57.6 µU/mL and glucose 54.1–450.5 mg/dL.",
+    "Whether the sample was truly fasting changes it.",
+    "Insulin or glucose-lowering medicines can affect it."
+  ]
+}

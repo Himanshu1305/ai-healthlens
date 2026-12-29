@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Usually the opposite; it rises when iron is low.",
+  "Yes, pregnancy can affect it.",
+  "Liver health can change it, as it relates to the carrier protein.",
+  "Inflammation can change it; a doctor considers that.",
+  "Nutrition, protein and iron stores affect it."
+ ],
+ "lowMeans": "Seen with less carrier protein: long-term illness, poor nutrition or too much stored iron.",
+ "highMeans": "Lots of spare room; the body raises it when iron is low to grab more.",
+ "cannotTellYou": "It is not read alone but with serum iron, transferrin saturation and ferritin."
+}

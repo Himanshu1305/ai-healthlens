@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A ratio in range is reassuring; little albumin appears to leak.",
+  "highMeans": "A higher ratio can mean more albumin passes the filter, sometimes with high sugar or blood pressure.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A first morning sample is preferred.",
+    "Hard exercise, fever, illness, menstrual blood and low muscle mass can affect it.",
+    "Creatinine shows how concentrated the sample is.",
+    "Indian guidelines advise at least yearly with diabetes or high blood pressure.",
+    "A doctor tracks it over time."
+  ]
+}

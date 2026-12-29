@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value can mean the pancreas is making less insulin, and sugar may stay in blood longer. A doctor reads it with sugar results.",
+  "highMeans": "A high value can mean the pancreas is making extra insulin, sometimes when cells respond less well. Talk to a doctor.",
+  "cannotTellYou": "Insulin alone is not enough. A doctor also needs sugar tests, symptoms and history.",
+  "faqAnswers": [
+    "To see how much insulin the body makes and estimate how cells respond.",
+    "Weight, fat distribution, activity, diet and some medicines.",
+    "Neither direction is better; the body keeps it within a band.",
+    "It is done after an overnight fast to see the steady level.",
+    "Ask how sugar and insulin look together, and about weight and walking."
+  ]
+}

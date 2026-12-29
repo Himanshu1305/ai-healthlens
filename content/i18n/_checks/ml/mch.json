@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means each red cell holds less haemoglobin, often linked to low iron.",
+  "highMeans": "A high value often goes with larger cells, which can be linked to low B12 or folate. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes. With less haemoglobin per cell, less oxygen is delivered even if the count looks fine.",
+    "MCH is the amount per cell; MCHC is how concentrated it is inside the cell.",
+    "Iron, B12 and folate, thalassaemia trait, liver function and hydration.",
+    "You can ask whether iron tests are needed.",
+    "It is best read along with MCV and haemoglobin."
+  ]
+}

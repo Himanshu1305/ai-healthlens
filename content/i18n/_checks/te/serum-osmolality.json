@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Blood is diluted, often from too much water or hormone conditions lowering sodium.",
+  "highMeans": "Blood is concentrated: dehydration, high sugar or urea; thirst and confusion, discuss with doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, fluid intake affects it.",
+    "High sugar can raise it.",
+    "Alcohol and similar substances can change it.",
+    "It helps look into why sodium is low.",
+    "Ask how much water to drink."
+  ]
+}

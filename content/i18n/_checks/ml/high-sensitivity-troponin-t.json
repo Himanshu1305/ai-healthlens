@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level, especially below detection, goes with a low chance of major heart muscle injury at that time.",
+  "highMeans": "A rising or falling level above the lab cut-off across repeat samples goes with fresh heart muscle strain. See a doctor promptly.",
+  "cannotTellYou": "A single number is not enough. A doctor reads the trend with symptoms and the wider picture.",
+  "faqAnswers": [
+    "Samples at 0 and 1 or 3 hours show the trend, which tells more than one reading.",
+    "Kidney disease raises the baseline even without a primary heart problem.",
+    "No. Age, sex, body size and the machine used shift the cut-off.",
+    "Results do not match across machines.",
+    "Long-standing heart conditions can keep it mildly raised."
+  ]
+}

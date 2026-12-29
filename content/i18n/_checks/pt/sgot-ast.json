@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern.",
+  "highMeans": "A high level can mean injury to liver, heart or skeletal muscle.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Recent hard exercise can raise it.",
+    "Alcohol affects it.",
+    "Some medicines can.",
+    "Muscle injury or surgery can.",
+    "Cells breaking in the sample can affect it."
+  ]
+}

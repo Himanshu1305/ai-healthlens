@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A very low level is usually not a concern.",
+  "highMeans": "A high level can mean weaker filtering and may pick up early changes creatinine misses.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It does not depend on muscle mass.",
+    "Yes, thyroid function can affect it.",
+    "Steroid medicines are a factor.",
+    "Yes, both can influence it.",
+    "A doctor reads it with other kidney tests."
+  ]
+}

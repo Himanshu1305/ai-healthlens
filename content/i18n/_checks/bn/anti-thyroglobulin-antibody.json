@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative level is common and usually reassuring.",
+  "highMeans": "A high level can mean the immune system is acting on thyroid proteins. A doctor reads it with other thyroid results.",
+  "cannotTellYou": "It does not show whether the thyroid is working well now. TSH and hormone tests are needed.",
+  "faqAnswers": [
+    "Yes, they target different things.",
+    "Yes, tell your doctor the family history.",
+    "Sex and age affect it.",
+    "Iodine intake is a factor.",
+    "Antibodies can disturb that result, so both are read together."
+  ]
+}

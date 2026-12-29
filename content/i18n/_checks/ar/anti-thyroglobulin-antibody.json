@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative level is common and reassuring.",
+  "highMeans": "A high level can mean immune action on thyroid proteins.",
+  "cannotTellYou": "It does not show thyroid function alone.",
+  "faqAnswers": [
+    "The antibodies can stick and skew a thyroglobulin reading.",
+    "Immune conditions, family history, iodine, sex, age.",
+    "Both target the thyroid but different things.",
+    "Yes, negative is common.",
+    "Ask whether thyroid function needs follow-up."
+  ]
+}

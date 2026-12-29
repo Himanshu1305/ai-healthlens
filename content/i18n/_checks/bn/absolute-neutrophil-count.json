@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count can make bacterial infections easier. It is often linked to chemotherapy or certain medicines. Talk to your doctor soon.",
+  "highMeans": "A high count often means the body is fighting bacteria. Stress and steroids also raise it. See your doctor.",
+  "cannotTellYou": "It is watched during chemotherapy, but one reading is hard to read without the treating team's knowledge.",
+  "faqAnswers": [
+    "It is worked out from total white count and neutrophil percentage, and many labs print it.",
+    "Viral illness can affect it, so tell your doctor about fever.",
+    "White cells are made in the marrow, and if it is strained the count can fall.",
+    "Tell your treatment team and do not wait if you feel feverish or unwell.",
+    "It can read higher, so tell your doctor what you take."
+  ]
+}

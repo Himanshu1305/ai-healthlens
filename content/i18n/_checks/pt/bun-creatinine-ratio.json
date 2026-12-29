@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can go with low protein intake, less liver urea or muscle breakdown.",
+  "highMeans": "A high ratio can mean less blood reaching kidneys, more protein breakdown or gut bleeding.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Hydration is a factor.",
+    "Yes, dietary protein matters.",
+    "Muscle mass is a factor.",
+    "Yes, the liver makes urea.",
+    "No, a doctor also looks at each value."
+  ]
+}

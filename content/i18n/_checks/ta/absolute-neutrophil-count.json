@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower count can leave you more open to bacterial infections, often linked to chemotherapy or certain medicines. Discuss it.",
+ "highMeans": "A higher count often means the body is fighting a bacterial infection; stress or steroid medicines can also raise it. Discuss it.",
+ "cannotTellYou": "A single reading without the treating team's clinical context is hard to interpret, especially during chemotherapy.",
+ "faqAnswers": [
+  "It is watched to judge infection risk, important in chemotherapy and weak immunity.",
+  "Viral illness and bone marrow suppression can also affect the count.",
+  "Discuss the report with the treating doctor.",
+  "Yes, stress can raise it.",
+  "It is calculated from the white cell count and neutrophil share; ask the doctor if it is not listed."
+ ]
+}

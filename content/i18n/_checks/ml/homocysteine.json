@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "B12 comes mainly from animal foods, so vegetarian diets low in it may raise homocysteine.",
+    "Low folate, B6 or B12.",
+    "Reduced kidney clearance lets it build up.",
+    "An inherited gene; some forms can raise the level.",
+    "Smoking and lots of red meat are linked to higher levels.",
+    "Levels tend to rise a little with age."
+  ],
+  "lowMeans": "A lower level is usually a good sign and needs no concern.",
+  "highMeans": "Studies link higher levels to stiffer arteries and vessel wall stress; discuss with a doctor.",
+  "cannotTellYou": "It does not show the vessels directly, nor which vitamin is low."
+}

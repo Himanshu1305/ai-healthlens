@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A ratio in the normal range is reassuring; little albumin is leaking into urine.",
+  "highMeans": "A higher ratio can mean more albumin is passing the kidney filter, which can go with strain from high sugar or blood pressure. Show a doctor.",
+  "cannotTellYou": "One sample is not enough. It is read with history, symptoms and other kidney tests.",
+  "faqAnswers": [
+    "A first morning sample is usually preferred.",
+    "Hard exercise, fever or illness, menstrual blood and low muscle mass.",
+    "Indian guidelines advise at least yearly with diabetes or high blood pressure.",
+    "Comparing with creatinine corrects for how watery the urine is.",
+    "Ask whether the ratio is rising and when to repeat."
+  ]
+}

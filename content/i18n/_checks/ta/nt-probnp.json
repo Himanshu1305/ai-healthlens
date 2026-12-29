@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, age raises it, so age-adjusted values are used.",
+  "Kidney disease slows clearance and pushes it up.",
+  "Extra weight can lower it and hide a rise.",
+  "Yes, an irregular heartbeat can raise it.",
+  "No, they are different tests with their own cut-offs."
+ ],
+ "lowMeans": "A low value makes major heart fluid overload less likely in the right setting.",
+ "highMeans": "A higher value goes with more heart wall stress. Discuss with a doctor.",
+ "cannotTellYou": "One result is not enough; a doctor reads it with the exam, scans and symptoms."
+}

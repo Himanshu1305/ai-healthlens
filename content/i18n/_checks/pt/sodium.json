@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can come from water retention, hormone imbalance or excess drinking, with nausea, headache or confusion.",
+  "highMeans": "A high level usually means more water lost than salt, with thirst and confusion.",
+  "cannotTellYou": "A single value cannot tell the cause.",
+  "faqAnswers": [
+    "Vomiting, diarrhoea or sweating can.",
+    "Water pills affect it.",
+    "Salt intake matters.",
+    "Kidneys and hormones control it.",
+    "Fluid intake matters."
+  ]
+}

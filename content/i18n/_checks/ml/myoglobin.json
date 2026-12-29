@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal level soon after an event can help rule out major muscle injury. It does not rule out later-rising markers.",
+  "highMeans": "A higher level can reflect injury to muscle or heart. It is read with more specific markers.",
+  "cannotTellYou": "It cannot tell which muscle it came from, and one result is not enough.",
+  "faqAnswers": [
+    "Yes. Muscle injury including hard exercise is the most common cause.",
+    "It rises very fast and also clears quickly.",
+    "Kidney disease slows clearance, and very high levels can be hard on the kidneys.",
+    "Its use has faded as sensitive troponin tests spread.",
+    "Yes. It rises before troponin."
+  ]
+}

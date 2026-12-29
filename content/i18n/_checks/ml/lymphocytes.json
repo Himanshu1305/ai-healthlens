@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low share may go with a strong infection, some medicines that lower immunity or poor nutrition. Ask a doctor.",
+  "highMeans": "A high share often means the body is fighting a viral infection, or can be a normal immune reaction. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "They remember a germ and give lasting protection after illness.",
+    "Neutrophils respond first; lymphocytes give targeted defence.",
+    "Yes, age, nutrition and long-term illness can affect it.",
+    "The share often rises while fighting a virus; a doctor decides on a recheck.",
+    "Better read with the total white cell count."
+  ]
+}

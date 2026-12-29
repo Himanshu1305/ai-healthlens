@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, red cells breaking during collection can falsely raise LDH.",
+  "Hard exercise can briefly raise it.",
+  "Yes, LDH stays longer than CK-MB or troponin.",
+  "Some cancers and blood conditions go with a high LDH, so it is sometimes watched; one result decides nothing.",
+  "No, liver, muscle and blood conditions are common causes too."
+ ],
+ "lowMeans": "A low LDH is not important and is usually not read into.",
+ "highMeans": "A higher LDH points to cell damage somewhere; sub-types and symptoms help find the tissue. Discuss with a doctor.",
+ "cannotTellYou": "It cannot tell which cells, where or why; many ordinary causes raise it, and one reading is not enough on its own."
+}

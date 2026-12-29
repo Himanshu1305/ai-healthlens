@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "About 1 in 10 cannot make it because they lack the Lewis antigen.",
+  "Blocked bile and jaundice raise it.",
+  "Pancreatitis or cholangitis raise it.",
+  "Long-standing liver disease affects it.",
+  "Never proof of cancer alone."
+ ],
+ "lowMeans": "Reassuring when following, but some never make it; read with imaging.",
+ "highMeans": "Raised often reflects blocked bile or inflammation.",
+ "cannotTellYou": "Not a screening test; normal does not rule cancer out."
+}

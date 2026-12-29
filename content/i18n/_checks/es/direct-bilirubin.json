@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "To help show whether raised bilirubin comes from liver or ducts.",
+    "Fasting can affect it.",
+    "Some drugs can affect it.",
+    "Blood cells breaking in the sample can change it.",
+    "Also on liver cell function."
+  ],
+  "lowMeans": "A low level is normal and usually not a concern.",
+  "highMeans": "A raised level can mean bile is not flowing well out of the liver or ducts.",
+  "cannotTellYou": "Alone it does not show where the issue is; read with other liver tests."
+}

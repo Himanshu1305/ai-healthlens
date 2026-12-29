@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level can appear with long-term inflammation, liver strain or poor nutrition, which lower liver production.",
+ "highMeans": "A high level often means more carrier is being made to grab iron, usually with low stores.",
+ "cannotTellYou": "It does not directly show stored iron; serum iron, TIBC and ferritin are needed.",
+ "faqAnswers": [
+  "TIBC mainly reflects how much transferrin there is.",
+  "Yes, pregnancy can change it.",
+  "Iron stores, liver health, dietary protein and inflammation.",
+  "Nutrition matters, but do not start supplements yourself.",
+  "It varies by laboratory."
+ ]
+}

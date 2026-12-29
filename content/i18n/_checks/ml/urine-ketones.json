@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is the usual finding; no extra ketones are being made.",
+  "highMeans": "A positive result usually means more fat is burnt, from little food or a low-carb diet, sometimes a change in sugar use.",
+  "cannotTellYou": "The strip does not show the cause; a doctor reads it with symptoms and sugar levels.",
+  "faqAnswers": [
+    "Yes. Fasting or a low-carb diet can raise them.",
+    "Vomiting or eating little can raise them.",
+    "Long hard exercise can affect it.",
+    "First morning urine can affect it.",
+    "Contact a doctor without delay so any change in sugar use can be checked."
+  ]
+}

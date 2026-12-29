@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower can mean the pancreas is making less insulin, so clearing sugar is harder.",
+  "highMeans": "Higher can mean the body is making plenty of insulin. A doctor reads it with sugar results.",
+  "cannotTellYou": "It cannot alone tell the type of a sugar problem.",
+  "faqAnswers": [
+    "Yes, it shows the body's own output.",
+    "The range is for fasting; follow the lab.",
+    "Kidney function can change it.",
+    "Weight and sample timing can matter.",
+    "RSSDI guidance uses it when the type is unclear. The doctor decides."
+  ]
+}

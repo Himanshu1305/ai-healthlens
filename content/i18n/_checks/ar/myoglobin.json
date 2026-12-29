@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A normal result soon after an event can help rule out major muscle injury, but not markers that rise later.",
+  "highMeans": "A higher result can reflect injury to muscle or heart and rises before troponin. It is read with more specific tests.",
+  "cannotTellYou": "It cannot say which muscle was affected. More specific tests are needed.",
+  "faqAnswers": [
+    "Muscle injury, including hard exercise, is the most common cause of a rise.",
+    "It rises very fast and also clears quickly.",
+    "Kidney disease slows its clearance and can raise the baseline.",
+    "Its use has faded as sensitive troponin tests spread.",
+    "Very high levels can be hard on the kidneys. Discuss with your doctor."
+  ]
+}

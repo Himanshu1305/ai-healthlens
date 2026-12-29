@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low result, especially with high aldosterone, can point to extra adrenal hormone. Discuss with a doctor.",
+ "highMeans": "A high result can go with less kidney blood flow, low body fluids or other BP conditions. A doctor can interpret.",
+ "cannotTellYou": "Renin alone is not enough; a doctor reads it with aldosterone, medicines and BP.",
+ "faqAnswers": [
+  "Yes, sitting up raises it.",
+  "Some BP medicines lower it, some raise it; do not stop them yourself.",
+  "Salt intake affects it.",
+  "Yes, time of day matters.",
+  "It comes from the kidneys, so kidney function matters."
+ ]
+}

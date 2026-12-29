@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No extra procedure is needed if fasting glucose and fasting insulin are available.",
+    "No. Values vary by population and study method.",
+    "The HOMA2 calculator is not valid for people on injected insulin and works only within set insulin and glucose limits.",
+    "Indian studies have found insulin resistance often appears at a lower body weight in Indians.",
+    "Not fasting properly, a sudden illness and some medicines can affect it."
+  ],
+  "lowMeans": "A lower score suggests cells are responding to insulin well. This is generally the reassuring direction.",
+  "highMeans": "A higher score suggests cells may be responding less well. A doctor reads it with weight and other results. Worth discussing.",
+  "cannotTellYou": "The score is only an estimate and is not enough on its own. Symptoms and other tests are needed."
+}

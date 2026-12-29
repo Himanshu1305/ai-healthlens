@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often reflects a healthy balance; very low levels are occasionally linked to other matters.",
+  "highMeans": "A higher value means more cholesterol in the blood and can point to raised heart risk. Discuss it.",
+  "cannotTellYou": "One number is not enough; a doctor reads it with other fats, history and symptoms.",
+  "faqAnswers": [
+    "Saturated and trans fat in food affect it.",
+    "Family history matters.",
+    "Physical activity affects it.",
+    "Thyroid function is a factor.",
+    "Age and sex both affect it."
+  ]
+}

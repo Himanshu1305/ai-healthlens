@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower LDL is generally reassuring and linked to lower heart risk, especially for those with heart disease.",
+  "highMeans": "A higher LDL means more cholesterol likely settling into artery walls and can raise heart risk. Discuss it.",
+  "cannotTellYou": "It is one part of heart risk, weighed with blood pressure, family history and other factors.",
+  "faqAnswers": [
+    "Saturated and trans fat affect it.",
+    "Fibre in food affects it.",
+    "Family history matters.",
+    "Weight and activity matter.",
+    "Diabetes is a factor."
+  ]
+}

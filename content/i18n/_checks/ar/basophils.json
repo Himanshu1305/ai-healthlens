@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is usually nothing to worry about as they are very few.",
+  "highMeans": "A higher share can appear with some allergic or inflammatory conditions. Discuss it.",
+  "cannotTellYou": "It is not enough alone to show the cause.",
+  "faqAnswers": [
+    "Allergic reactions affect it.",
+    "Thyroid conditions affect it.",
+    "Medicines affect it.",
+    "Infection can affect it.",
+    "Inflammatory conditions affect it."
+  ]
+}

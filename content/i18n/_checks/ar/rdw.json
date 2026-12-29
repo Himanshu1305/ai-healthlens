@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low means very even sizes; usually nothing to worry about.",
+  "highMeans": "High means more variation; may go with mixed shortages or early low blood.",
+  "cannotTellYou": "Not enough alone; read with haemoglobin, MCV, symptoms.",
+  "faqAnswers": [
+    "To help tell apart causes of low blood.",
+    "Iron, B12, folate, transfusion, thalassemia, chronic illness.",
+    "It can change before other counts.",
+    "Yes, mention recent transfusion.",
+    "No direction is always better."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low share can go with a viral illness, some medicines or lower bone marrow output, leaving you more exposed to infection. Discuss with a doctor.",
+ "highMeans": "A high share often means the body is fighting a bacterial infection; physical stress or steroids can also raise it. Discuss with a doctor.",
+ "cannotTellYou": "The percentage cannot say whether or where there is infection. A doctor reads it with the WBC count and symptoms.",
+ "faqAnswers": [
+  "It is a percentage: the share of all white cells.",
+  "Hard exercise or stress can raise it.",
+  "Viral illness, some medicines or bone marrow suppression.",
+  "Neither. The body keeps it within a band.",
+  "Show the full CBC to a doctor."
+ ]
+}

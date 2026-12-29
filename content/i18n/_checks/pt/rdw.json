@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means very even cell sizes, usually nothing to worry about.",
+  "highMeans": "A higher value means more variation, seen with mixed nutrient shortages among other things.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is usually reported in the blood count.",
+    "To help tell apart causes of anaemia.",
+    "Yes, a recent transfusion can affect it.",
+    "Yes, low iron, B12 and folate can affect it.",
+    "Thalassemia is one factor."
+  ]
+}

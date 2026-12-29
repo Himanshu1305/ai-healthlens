@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value means less haemoglobin per cell, often linked to low iron.",
+  "highMeans": "A higher value often goes with larger cells and can link to low B12 or folate. Discuss it.",
+  "cannotTellYou": "It is not enough alone; read with other indices.",
+  "faqAnswers": [
+    "Iron levels affect it.",
+    "B12 and folate affect it.",
+    "Thalassaemia trait is a factor.",
+    "Liver function can affect it.",
+    "Hydration is a factor."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause muscle weakness and bone pain; very low can affect breathing and thinking. Ask a doctor.",
+  "highMeans": "A high level often means the kidneys are clearing less, which over time can upset calcium balance and bones. Ask a doctor.",
+  "cannotTellYou": "Read with calcium and kidney markers; one value cannot show the cause.",
+  "faqAnswers": [
+    "Milk, dals, nuts, whole grains, meat and fish.",
+    "Yes, and kidney function also sets the level.",
+    "Some antacids can change it; tell the doctor.",
+    "It helps form the energy-storage molecule and cell membranes.",
+    "Together they harden bone; extra phosphate also binds calcium."
+  ]
+}

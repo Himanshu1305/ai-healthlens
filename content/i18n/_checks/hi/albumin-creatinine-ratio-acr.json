@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A ratio in the normal range is reassuring; albumin is not leaking much.",
+  "highMeans": "A higher ratio can mean more albumin passes the filter; can go with sugar or blood pressure strain.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It cancels out dilution of the sample.",
+    "A first morning sample is preferred.",
+    "Indian guidelines advise at least once a year with diabetes or high blood pressure.",
+    "Exercise, illness or fever, menstrual blood, low muscle mass.",
+    "Discuss it; a doctor tracks it over time."
+  ]
+}

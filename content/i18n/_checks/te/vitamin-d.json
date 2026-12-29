@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level means less calcium is absorbed. It is often linked to little sun, low intake or some health conditions. Tiredness and aching bones or muscles are common.",
+  "highMeans": "A very high level usually comes from too many supplements and can raise blood calcium. Worth discussing with a doctor.",
+  "cannotTellYou": "It shows the current level only; one reading cannot show why it is low or how much it affects bones.",
+  "faqAnswers": [
+    "It may be ordered for tiredness, bone or muscle aches, or little sun exposure.",
+    "Yes, a shortage is very common across India even in sunny areas.",
+    "Sun exposure, skin tone, food, age, weight and kidney and liver function can change it.",
+    "Yes, winter or early-morning results tend to be lower, and lab methods differ a little.",
+    "If yours is low, family members, especially children and older adults, could ask their doctor about testing."
+  ]
+}

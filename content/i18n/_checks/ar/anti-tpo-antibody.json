@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or negative level is common and usually reassuring.",
+  "highMeans": "A higher level can mean the immune system is acting on the thyroid; discuss it.",
+  "cannotTellYou": "It does not show current thyroid function; read with TSH, symptoms and history.",
+  "faqAnswers": [
+    "To see if the body's defences act against the thyroid.",
+    "Personal or family immune history, pregnancy, iodine, smoking and age.",
+    "Hormone making can be strained over time.",
+    "Yes, common and usually reassuring.",
+    "It can vary by lab; read your report's range."
+  ]
+}

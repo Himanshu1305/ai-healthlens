@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Usually a good sign, no concern.",
+  "highMeans": "Linked in studies to stiffer arteries and vessel wall stress; discuss with doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Low folate, B6 or B12.",
+    "B12 is mainly in animal foods; vegetarian diets can be low and raise it.",
+    "Poor kidney clearance lets it build up.",
+    "Some MTHFR forms, smoking and lots of red meat are linked.",
+    "It tends to rise a little with age."
+  ]
+}

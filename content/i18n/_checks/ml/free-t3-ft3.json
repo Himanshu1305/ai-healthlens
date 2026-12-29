@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Whether you fasted can affect the value. Follow the lab's instruction.",
+    "Lab methods differ. Compare each report with its own range.",
+    "A sudden illness can change FT3, so tell the doctor you were unwell.",
+    "Age is one of the factors that affect it, as are some medicines.",
+    "Both are the free part of thyroid hormones: FT3 of T3 and FT4 of T4."
+  ],
+  "lowMeans": "There may be less active hormone available. It can go with tiredness or sluggishness. A doctor reads it with other results.",
+  "highMeans": "More active hormone may be circulating. Some feel warm, jittery or notice a fast heartbeat. Discuss with a doctor.",
+  "cannotTellYou": "This value alone confirms nothing; even a sudden illness can change it. A doctor also looks at TSH, FT4 and symptoms."
+}

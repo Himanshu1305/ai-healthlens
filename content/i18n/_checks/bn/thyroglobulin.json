@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Very low after treatment is reassuring but antibodies can mask.",
+  "highMeans": "Detectable or rising may be leftover tissue or returning disease; checked with antibodies and scan.",
+  "cannotTellYou": "Not a screening test.",
+  "faqAnswers": [
+    "Antibodies interfere.",
+    "Can raise it.",
+    "Benign goitre, nodule or Graves' can.",
+    "Remaining healthy cells make some.",
+    "Use the same lab."
+  ]
+}

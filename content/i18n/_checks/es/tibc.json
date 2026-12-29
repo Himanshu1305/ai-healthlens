@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "With serum iron and ferritin.",
+    "Pregnancy can affect it.",
+    "Yes, liver health can affect it.",
+    "Inflammation can change it.",
+    "Nutrition and protein matter."
+  ],
+  "lowMeans": "A low TIBC can appear when the carrier protein is reduced, as in long illness, poor nutrition or excess stored iron.",
+  "highMeans": "A high TIBC often means lots of spare room, raised when iron is low.",
+  "cannotTellYou": "It is not read alone."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A few plain casts are normal and cell casts are not expected.",
+  "highMeans": "Casts carrying cells can reflect something affecting kidney tubes or filters; talk to a doctor.",
+  "cannotTellYou": "It does not name a kidney problem alone.",
+  "faqAnswers": [
+    "A few plain casts can follow hard exercise and mean little.",
+    "Concentrated or acidic urine affects what is seen.",
+    "Long storage can break them; give a fresh sample.",
+    "Correct spinning of the sample affects the result.",
+    "Show a doctor without delay."
+  ]
+}

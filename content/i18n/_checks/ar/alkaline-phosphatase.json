@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is sometimes linked with nutrition gaps or thyroid conditions.",
+  "highMeans": "A high level can mean a blocked bile duct, liver inflammation or busier bone cells. Discuss it.",
+  "cannotTellYou": "On its own it cannot tell the source of a raised value.",
+  "faqAnswers": [
+    "It is higher in children during growth.",
+    "Pregnancy affects it.",
+    "A recent meal can affect it.",
+    "Bone activity affects it.",
+    "Some medicines affect it."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level usually sits within the expected range and carries little meaning on its own.",
+  "highMeans": "A high level can mean an adrenal step for making cortisol is working less well.",
+  "cannotTellYou": "One result is not enough. It is read with cycle phase, timing and symptoms.",
+  "faqAnswers": [
+    "Morning levels are highest.",
+    "Yes. The range changes with cycle phase.",
+    "Yes. A stress signal raises it.",
+    "Yes. It varies with age and stage of puberty.",
+    "Inherited enzyme differences can affect it."
+  ]
+}

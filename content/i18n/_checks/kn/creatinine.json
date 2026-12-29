@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level often reflects less muscle rather than a kidney problem.",
+ "highMeans": "A high level can mean less filtering or more muscle breakdown. Discuss with a doctor.",
+ "cannotTellYou": "A single value cannot separate a short dip from long-term kidney health; repeats are needed.",
+ "faqAnswers": [
+  "Strenuous exercise within 24 hours can raise it temporarily.",
+  "Red meat or a very high protein meal before the test can raise it.",
+  "Dehydration or illness raises it quickly; it usually returns within days.",
+  "Age, sex and muscle mass change it.",
+  "A doctor may suggest retesting if a temporary cause applied."
+ ]
+}

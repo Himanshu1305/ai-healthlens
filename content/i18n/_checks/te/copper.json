@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Anaemia not improving with iron, nerve problems, bone changes.",
+  "highMeans": "Can point to liver problem or inherited copper build-up such as Wilson disease; discuss with doctor.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Zinc supplements can affect it.",
+    "Inherited copper conditions exist; tell family history.",
+    "Copper is needed to move iron for red cells.",
+    "Absorption problems can lower it.",
+    "The copper-carrying blood protein affects it."
+  ]
+}

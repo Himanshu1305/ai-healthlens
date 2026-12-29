@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower percentage raises the chance a doctor suggests looking further; it is not a diagnosis.",
+  "highMeans": "A higher percentage is generally the more reassuring direction.",
+  "cannotTellYou": "The ratio is not a cancer test; a reassuring figure does not rule it out and a low one does not confirm it.",
+  "faqAnswers": [
+    "When total PSA is borderline, in the 4 to 10 range.",
+    "An enlarged prostate tends to push it higher.",
+    "Inflammation or infection can affect it.",
+    "The method shifts the cut-off.",
+    "A repeat is often done before deciding."
+  ]
+}

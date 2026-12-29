@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low value makes major fluid load on the heart less likely, in the right setting.",
+ "highMeans": "A higher value goes with more stretch on the heart wall and more pressure. Talk to your doctor.",
+ "cannotTellYou": "One number is not enough. Symptoms, history, exam and scans are read together.",
+ "faqAnswers": [
+  "Yes, it rises with age, so age is considered.",
+  "Weak kidneys clear it slowly, so it reads higher.",
+  "Extra weight can lower it and hide a rise.",
+  "An irregular heartbeat can raise it apart from pumping strength.",
+  "India has much rheumatic and BP related heart strain in younger adults, and hospitals use it more in them."
+ ]
+}

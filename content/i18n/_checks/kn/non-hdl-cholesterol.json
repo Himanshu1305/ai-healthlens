@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value is generally better.",
+ "highMeans": "A high value means more particles that can settle in arteries. Discuss with a doctor.",
+ "cannotTellYou": "It alone does not give your full heart risk; other risk factors matter too.",
+ "faqAnswers": [
+  "Total cholesterol minus HDL.",
+  "It counts VLDL and other harmful particles along with LDL.",
+  "High LDL or VLDL, metabolic syndrome, diet, inactivity and family history.",
+  "Regular aerobic exercise is a good habit.",
+  "Show the full lipid profile to a doctor."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low may mean less antibody; read with infection history.",
+  "highMeans": "Usually long infection, autoimmune or liver disease; doctor checks single or many clones.",
+  "cannotTellYou": "One value cannot show which condition; normal does not rule out a problem.",
+  "faqAnswers": [
+    "One cell family making the same antibody.",
+    "Protein electrophoresis.",
+    "Can raise it.",
+    "Often raises it.",
+    "Methods differ."
+  ]
+}

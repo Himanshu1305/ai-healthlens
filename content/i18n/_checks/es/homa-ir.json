@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No extra procedure; it uses two values you may already have.",
+    "Both values should be fasting, so eating can change it.",
+    "A sudden illness can affect it.",
+    "Weight, fat distribution and some drugs.",
+    "Ask how it fits with weight and sugar and whether to repeat it."
+  ],
+  "lowMeans": "A lower score generally points to cells responding well to insulin, the reassuring direction.",
+  "highMeans": "A higher score points to cells perhaps responding less well; a doctor reads it with weight and other results.",
+  "cannotTellYou": "It is an estimate, read with symptoms, history and other tests."
+}

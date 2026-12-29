@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "The albumin-corrected value has its own range.",
+    "Breathing adjusts acid balance, and how it adjusts is one of the factors.",
+    "Some medicines and poisons can; tell the doctor everything taken.",
+    "The kidneys clear acid; if that drops the gap can rise.",
+    "The doctor judges with other values and your condition.",
+    "No, it is calculated from electrolytes."
+  ],
+  "lowMeans": "A low gap is uncommon and can follow low albumin, some protein conditions or a lab issue.",
+  "highMeans": "A high gap means extra acids have built up. It is worth discussing with a doctor, who can look for the reason.",
+  "cannotTellYou": "It does not say which acid has built up; sugar, ketone, lactate and kidney tests are needed."
+}

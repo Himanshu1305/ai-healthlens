@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Genital secretions can raise it.",
+  "Poor mid-stream technique affects it.",
+  "Some kidney conditions raise it without infection.",
+  "Rough catheter use can affect it.",
+  "Delay can change it."
+ ],
+ "lowMeans": "Within range is expected.",
+ "highMeans": "Raised can mean inflammation or infection; doctor may culture. Mention burning or urgency.",
+ "cannotTellYou": "A count alone does not confirm infection."
+}

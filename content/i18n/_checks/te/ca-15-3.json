@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is reassuring when following a known condition, read with exam and scan.",
+  "highMeans": "A raised value often reflects a benign breast or liver condition.",
+  "cannotTellYou": "It is not a screening test and normal does not rule cancer out.",
+  "faqAnswers": [
+    "It is not used to screen; see a doctor for breast concerns.",
+    "Fibroadenoma, mastitis, liver disease and some ovarian or womb-lining conditions.",
+    "Pregnancy and breastfeeding can affect it.",
+    "No, the change across tests matters.",
+    "Yes, but never proof alone."
+  ]
+}

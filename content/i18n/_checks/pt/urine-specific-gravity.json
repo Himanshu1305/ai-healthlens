@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value often means lots of fluid; sometimes the kidneys concentrate less well.",
+  "highMeans": "A high value often just means dehydration; sometimes the kidneys hold more water.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Recent fluid intake changes it.",
+    "Water tablets affect it.",
+    "Scan dye can change it.",
+    "Sugar or protein in urine affects it.",
+    "It gives a rough sense of hydration."
+  ]
+}

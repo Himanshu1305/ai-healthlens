@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value often reflects a healthy balance of blood fats; very low levels are occasionally linked to other health matters.",
+  "highMeans": "A higher value means more cholesterol in the blood and can point to raised heart risk. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Not always. It can be high because HDL is plentiful; the split matters more than the total.",
+    "Saturated and trans fats can raise it.",
+    "Family history, activity level, thyroid function, age and sex.",
+    "South Asians often develop heart disease younger, even at lower cholesterol levels, studies note.",
+    "To get a first sense of heart risk."
+  ]
+}

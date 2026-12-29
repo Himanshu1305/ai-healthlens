@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Show both results to a doctor, who will say what to follow up.",
+    "A personal or family history of immune conditions is relevant. Tell the doctor.",
+    "Iodine intake, smoking and age are factors that can influence it.",
+    "Pregnancy can affect the level. Tell the doctor if you are pregnant or planning a pregnancy.",
+    "No. It measures immune proteins, not hormones."
+  ],
+  "lowMeans": "A low or negative level is common and suggests little immune activity against this enzyme.",
+  "highMeans": "The immune system may be acting on the thyroid. It is often seen in ongoing thyroid conditions. Discuss with a doctor.",
+  "cannotTellYou": "The antibody alone cannot show how the thyroid is working now. Hormone tests and a doctor's review are needed."
+}

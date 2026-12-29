@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low IgM can show less early defence. Your doctor reads it with your infections and the other antibodies.",
+  "highMeans": "The commonest reason is a recent infection. Immune or liver problems can also raise it.",
+  "cannotTellYou": "A high IgM alone does not tell the cause or whether it is serious. Another protein test may be needed.",
+  "faqAnswers": [
+    "It is the first antibody to respond. It usually falls when IgG takes over.",
+    "Most of the time it is not. A recent infection is the commonest reason.",
+    "Sometimes it is repeated or a protein electrophoresis is added. This is routine follow-up.",
+    "Long infections, immune problems and liver disease.",
+    "Yes, the method changes results. Compare with the range on your report."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "A recent infection or illness can briefly raise hs-CRP. Tell the doctor about it.",
+    "Reading it on two separate days avoids a short-lived spike. The doctor decides about repeating.",
+    "Extra body weight, metabolic syndrome and smoking are linked with higher hs-CRP.",
+    "Some cholesterol-lowering medicines can lower hs-CRP. Tell the doctor what you take and do not change anything on your own.",
+    "It measures the same protein, but the high-sensitivity method picks up very small amounts an ordinary test misses."
+  ],
+  "lowMeans": "A lower hs-CRP is usually seen as a good sign and is not something that needs concern.",
+  "highMeans": "A higher hs-CRP points to more inflammation in the body. Studies link long-term higher levels to a greater chance of heart problems. Worth discussing with a doctor.",
+  "cannotTellYou": "One result cannot show where or why there is inflammation. A doctor reads it with symptoms, history and related tests."
+}

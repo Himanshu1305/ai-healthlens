@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value means sugar fell below the usual range. Some people feel shaky, sweaty or lightheaded. A doctor can explain it.",
+  "highMeans": "A higher value can mean the body is not holding sugar steady while fasting. Long-term high sugar affects vessels and nerves. See your doctor.",
+  "cannotTellYou": "One number does not tell everything. A doctor reads it with symptoms, history and other sugar tests.",
+  "faqAnswers": [
+    "Food or drink taken recently can change the number. Ask the lab what is allowed.",
+    "Sleep, stress and physical activity can change the number.",
+    "Targets may differ for people with diabetes, set by the doctor by age and other conditions.",
+    "Type 2 diabetes is common in India, and Indian clinics use the same cut-offs used worldwide.",
+    "The ADA cites 150 minutes of moderate exercise a week as helpful for blood sugar. Talk with a doctor first."
+  ]
+}

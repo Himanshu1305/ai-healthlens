@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value within range is usually reassuring, suggesting no major heart muscle injury at that time.",
+  "highMeans": "A value above the cut-off, with symptoms, can mean heart muscle cells were stressed or hurt.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, timing after symptoms strongly affects it.",
+    "Yes, kidney disease can raise it.",
+    "Yes, briefly in some people.",
+    "Yes, serious illness can raise it apart from the heart.",
+    "No, each machine has its own cut-off."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is normal.",
+  "highMeans": "A high level can mean bile is not flowing well from liver or bile ducts. See your doctor.",
+  "cannotTellYou": "It does not say where or why. Other liver tests, maybe a scan, and symptoms are needed.",
+  "faqAnswers": [
+    "Total includes both forms and direct is one part.",
+    "Long fasting can affect it, follow the lab.",
+    "Broken cells in the sample can disturb it.",
+    "The liver attaches a sugar group so it dissolves and can leave.",
+    "It is the thin tube carrying bile from liver to gut."
+  ]
+}

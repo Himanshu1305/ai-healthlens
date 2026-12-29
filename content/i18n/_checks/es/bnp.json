@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No, different tests with different cut-offs.",
+    "BNP clears faster and reacts sooner to changes.",
+    "Kidney disease makes levels higher.",
+    "Extra weight goes with lower BNP.",
+    "Irregular heartbeat or lung pressure can raise it."
+  ],
+  "lowMeans": "A low BNP is reassuring.",
+  "highMeans": "A higher BNP goes with higher filling pressure.",
+  "cannotTellYou": "It does not summarise heart health alone."
+}

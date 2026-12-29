@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is the usual normal finding, with no meaningful protein leak.",
+  "highMeans": "A positive result can go with kidney strain, high blood pressure or other conditions.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Recent hard exercise can affect it.",
+    "Fever or illness can affect it.",
+    "Long standing can affect it.",
+    "Very concentrated or dilute urine affects it.",
+    "Some painkillers can."
+  ]
+}

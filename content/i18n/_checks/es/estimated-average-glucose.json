@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "No, calculated from HbA1c.",
+    "To make the percentage a familiar number.",
+    "Anaemia and red cell lifespan can affect it.",
+    "Unusual haemoglobin types can change it.",
+    "Lab method and calibration matter."
+  ],
+  "lowMeans": "A low eAG reflects lower average sugar in recent months.",
+  "highMeans": "A high eAG reflects higher average sugar; read with HbA1c.",
+  "cannotTellYou": "It is an average and does not show daily ups and downs."
+}

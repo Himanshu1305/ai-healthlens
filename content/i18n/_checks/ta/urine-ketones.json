@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Fasting or low-carb diet can cause it.",
+  "Long hard exercise can.",
+  "Vomiting or eating little affects it.",
+  "First morning urine can affect it.",
+  "Some medicines affect it."
+ ],
+ "lowMeans": "Negative is the usual normal finding.",
+ "highMeans": "Positive usually means more fat burning; sometimes a change in sugar use. Discuss with a doctor.",
+ "cannotTellYou": "One result does not give the cause; read with sugar levels and symptoms."
+}

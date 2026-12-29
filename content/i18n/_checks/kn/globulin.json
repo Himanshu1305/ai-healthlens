@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low level can mean the body makes fewer immune proteins. Discuss with a doctor.",
+ "highMeans": "A high level can point to a more active immune system making antibodies. Discuss with a doctor.",
+ "cannotTellYou": "It moves for several reasons; the rest of the report is needed to know the cause.",
+ "faqAnswers": [
+  "Usually it is calculated from total protein and albumin.",
+  "The comparison of albumin to globulin.",
+  "Immune activity and inflammation can change it.",
+  "Age, nutrition and liver function all matter.",
+  "Show the whole report to a doctor."
+ ]
+}

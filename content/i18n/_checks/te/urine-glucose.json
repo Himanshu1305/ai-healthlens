@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative result is the usual normal finding.",
+  "highMeans": "A positive result may mean blood sugar rose enough to spill into urine; talk to a doctor.",
+  "cannotTellYou": "It cannot judge sugar control alone; blood tests are needed.",
+  "faqAnswers": [
+    "Do not panic, but get a blood sugar test and see a doctor.",
+    "A carb-heavy meal can affect it.",
+    "Some diabetes medicines cause it.",
+    "Vitamin C supplements can affect it.",
+    "It can appear in pregnancy; still show the doctor."
+  ]
+}

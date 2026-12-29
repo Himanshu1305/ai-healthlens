@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low HDL means less clean-up, which can go with higher heart risk. Discuss with a doctor.",
+  "highMeans": "A higher HDL is generally seen as helpful for the heart.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Aerobic exercise is one of few factors shown to raise it.",
+    "Yes, smoking lowers it.",
+    "Studies find Indians often have lower average HDL than European groups.",
+    "Weight, waist size, alcohol and family history matter.",
+    "Lower HDL tends to go with higher risk."
+  ]
+}

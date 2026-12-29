@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower free fraction may be looked into further; on its own it decides nothing.",
+ "highMeans": "A higher free fraction is generally more reassuring, read with total PSA and history.",
+ "cannotTellYou": "Alone it says very little, is not a cancer test, and neither confirms nor rules out anything.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof of cancer on its own.",
+  "Prostate size, inflammation or infection can change it.",
+  "The time a sample sits before testing matters.",
+  "Yes, the lab method can change it.",
+  "When total PSA is borderline."
+ ]
+}

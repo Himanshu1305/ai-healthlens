@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Suggests the body responds less readily to insulin; read with glucose and insulin.",
+  "highMeans": "Suggests the body responds to insulin more readily relative to reference.",
+  "cannotTellYou": "One result alone is not enough; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Activity and body composition can affect it.",
+    "%B estimates insulin output, %S response; together they show balance.",
+    "Not valid on injected insulin or outside the stated insulin and glucose limits.",
+    "It needs fasting values; say if you ate.",
+    "Ask what to watch from %B and %S together."
+  ]
+}

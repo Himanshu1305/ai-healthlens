@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A value lower than expected can point to a pregnancy outside the womb or an early complication. Talk to your doctor.",
+ "highMeans": "A very high value can go with twins, a molar pregnancy or certain rare growths.",
+ "cannotTellYou": "A raised value does not prove cancer and a normal one does not rule it out. Women of reproductive age need a pregnancy test first, and raised values in men always need a check.",
+ "faqAnswers": [
+  "It roughly doubles every 2 to 3 days early on.",
+  "In women of reproductive age it is pregnancy, not cancer.",
+  "Yes, it settles slowly after a pregnancy or miscarriage.",
+  "The pituitary can make small amounts then.",
+  "The stage of pregnancy decides how to read it."
+ ]
+}

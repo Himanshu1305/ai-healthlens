@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low TIBC appears when carrier protein is reduced: long illness, poor nutrition or too much stored iron.",
+  "highMeans": "High TIBC often means lots of spare room; the body raises it when iron is low.",
+  "cannotTellYou": "It is read as part of the iron studies, not alone.",
+  "faqAnswers": [
+    "Total iron-binding capacity.",
+    "With serum iron, saturation and ferritin.",
+    "Often that iron is running short.",
+    "Stores, nutrition, liver, inflammation, pregnancy.",
+    "Discuss it with a doctor."
+  ]
+}

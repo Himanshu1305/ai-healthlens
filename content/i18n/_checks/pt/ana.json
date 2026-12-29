@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A negative ANA makes many autoimmune connective tissue diseases less likely, with rare exceptions.",
+  "highMeans": "A meaningful positive with a certain pattern raises the chance of an autoimmune condition and calls for more specific tests.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Low levels occur in healthy people, more with age.",
+    "Some medicines can bring on a positive ANA.",
+    "The pattern guides which antibody tests come next.",
+    "The lab method strongly shifts sensitivity.",
+    "It must be read within the clinical picture."
+  ]
+}

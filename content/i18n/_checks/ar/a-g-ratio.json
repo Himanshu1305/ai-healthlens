@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio can mean less albumin or more globulin.",
+  "highMeans": "A high ratio is often not meaningful alone; may reflect low globulin.",
+  "cannotTellYou": "It does not say which changed or why.",
+  "faqAnswers": [
+    "Each protein level, liver building, immune activity, hydration.",
+    "To compare liver and immune proteins.",
+    "Hydration is a factor.",
+    "Ask which protein changed and whether to repeat.",
+    "It is calculated from both results."
+  ]
+}

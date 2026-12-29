@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value goes with a lower chance of major bacterial infection, especially sepsis.",
+  "highMeans": "A higher value goes with a greater chance of body-wide bacterial infection; talk to a doctor promptly.",
+  "cannotTellYou": "It does not say which germ or where; a doctor reads the full situation.",
+  "faqAnswers": [
+    "Repeating over a day or two shows whether an infection is easing.",
+    "It usually falls within a day or two once the source is controlled.",
+    "Serious kidney problems and a rare thyroid cancer can raise it.",
+    "No, any change to antibiotics is for the doctor.",
+    "Indian ICUs use it to guide antibiotics and watch for sepsis, where drug-resistant germs are common."
+  ]
+}

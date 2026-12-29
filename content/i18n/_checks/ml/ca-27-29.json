@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range level is reassuring when following a known condition, read with exam and scan.",
+  "highMeans": "A raised level often reflects a benign breast or liver condition, weighed first.",
+  "cannotTellYou": "It is not a screening test for breast cancer and normal does not rule it out.",
+  "faqAnswers": [
+    "Reduced kidney function can raise it.",
+    "It can be raised in the first months of pregnancy.",
+    "No. A specialist watches change across tests.",
+    "Use the same lab for monitoring.",
+    "Sometimes called one, but never proof on its own."
+  ]
+}

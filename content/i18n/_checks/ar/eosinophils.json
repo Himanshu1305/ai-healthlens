@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower share is usually nothing to worry about.",
+  "highMeans": "A higher share can point to allergies, asthma or a parasite infection. Discuss it.",
+  "cannotTellYou": "It cannot show the cause alone.",
+  "faqAnswers": [
+    "Allergies affect it.",
+    "Parasite infections affect it.",
+    "Some painkillers or antibiotics can affect it.",
+    "Asthma affects it.",
+    "Skin conditions affect it."
+  ]
+}

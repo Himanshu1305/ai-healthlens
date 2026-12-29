@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause weakness, cramps and tiredness and can affect heart rhythm.",
+  "highMeans": "A high level can affect heart rhythm; often linked to kidney conditions, some medicines or tissue breakdown.",
+  "cannotTellYou": "Sample collection can affect it, so a true high or low may need a repeat test.",
+  "faqAnswers": [
+    "Water or blood pressure pills can change it.",
+    "Vomiting or diarrhoea can affect it.",
+    "The way the sample was taken can affect it, so a repeat checks it.",
+    "Yes, small shifts can disturb rhythm, so the body keeps it tight.",
+    "Yes, insulin and acid balance affect it."
+  ]
+}

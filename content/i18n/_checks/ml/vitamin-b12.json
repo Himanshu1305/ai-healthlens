@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause tiredness and tingling or numbness in hands and feet, and can make red cells larger.",
+  "highMeans": "A high level is unusual from food alone; it often follows supplements and sometimes reflects a liver or blood condition. Ask a doctor.",
+  "cannotTellYou": "The level alone can mislead and does not always show whether the body uses B12 well.",
+  "faqAnswers": [
+    "Yes. Low B12 is common in India, especially among vegetarians; some groups report over 40%.",
+    "Some long-term medicines, including ones used for diabetes and PCOS, can lower it. Mention them to the doctor.",
+    "Yes. Stomach acid, absorption and age also affect the level.",
+    "Depending on the cause, several weeks to months.",
+    "Shared diets mean it can run in families; others may benefit from asking their doctor about testing."
+  ]
+}

@@ -6,6 +6,7 @@ import {
   PARAMETER_PAGES,
   PANELS,
   getPanelPillar,
+  getParameterPage,
 } from "@/content/parameters/data";
 import { PREGNANCY_TESTS, trimesterMetaDescription } from "@/content/pregnancy/data";
 import { getAllArticles } from "@/content/learn/articles";
@@ -74,8 +75,8 @@ describe("phase 7 — sitemap", () => {
       HINDI_PATTERN_PAGES.length + // Session 4 Task 7: each Hindi pattern page
       1 + ES_PATTERN_PAGES.length + // NIGHT5 Task 17: /es/patterns index + pages
       1 + PT_PATTERN_PAGES.length + // NIGHT5 Task 18: /pt/patterns index + pages
-      HINDI_PARAMETERS.length + // GROWTH Tasks 6-7: /hi/parameters/*
-      allPublishedLangPages().length + // CONTENT_NIGHT Task 2: /te|kn|ml/parameters/* (env-aware)
+      HINDI_PARAMETERS.filter((p) => !getParameterPage(p.enSlug)?.reviewPending).length + // /hi/parameters/* (review-pending ones are noindex)
+      allPublishedLangPages().filter(({ page }) => !getParameterPage(page.enSlug)?.reviewPending).length + // other languages
       9 + // LANG_INDEX: /[lang]/parameters index (hi + 8 LANG_CODES)
       1 + // NIGHT1B Task 10: /systems index
       SYSTEM_SLUGS.length + // NIGHT1B Task 10: each /systems/[slug] hub (13)
@@ -91,7 +92,8 @@ describe("phase 7 — sitemap", () => {
       1 + // Dec 2026: /best-ai-medical-report-readers
       1 + // Dec 2026: /calculators/biological-age
       1 + // Dec 2026: /parents-health
-      2; // SEO overnight: /te/glossary, /ml/glossary (staging only)
+      2 + // SEO overnight: /te/glossary, /ml/glossary (staging only)
+      9; // Dec 2026: native homepages /hi /bn /te /ta /kn /ml /es /pt /ar
     expect(entries.length).toBe(expected);
   });
 

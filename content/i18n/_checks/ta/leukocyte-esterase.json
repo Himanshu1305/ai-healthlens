@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Genital secretions can affect it.",
+  "Some antibiotics affect it.",
+  "High sugar in urine can affect it.",
+  "Delay before testing can change it.",
+  "Concentration affects it."
+ ],
+ "lowMeans": "Negative is the usual normal finding.",
+ "highMeans": "Positive suggests white cells; may go with inflammation or infection. Mention burning or urgency.",
+ "cannotTellYou": "A strip alone cannot confirm infection; read with symptoms and related tests."
+}

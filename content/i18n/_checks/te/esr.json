@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value is rarely a concern and can appear when red cell shape changes.",
+  "highMeans": "A higher value can mean raised inflammatory proteins, seen with infection, inflammation or anaemia. Worth discussing with a doctor.",
+  "cannotTellYou": "ESR rises for many reasons including infection, autoimmune conditions, anaemia, some cancers and pregnancy, so one raised value points to no single cause.",
+  "faqAnswers": [
+    "It is a broad check for inflammation; in India it is a low-cost way to track conditions such as tuberculosis.",
+    "Yes, values rise gradually with age and are higher in women.",
+    "Yes, the range depends on whether the Westergren or Wintrobe method was used.",
+    "Yes, it can rise in pregnancy, so tell the doctor.",
+    "It is only a broad signal; the doctor may order other tests to find the cause."
+  ]
+}

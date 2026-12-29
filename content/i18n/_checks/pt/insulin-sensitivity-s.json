@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower figure suggests a less ready response to insulin; read with glucose and insulin.",
+  "highMeans": "A higher figure suggests a more ready response relative to reference.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is the inverse of resistance.",
+    "Activity and body composition are factors.",
+    "It uses fasting values, so this matters.",
+    "No, it is calculated.",
+    "No, take it to a doctor with other markers."
+  ]
+}

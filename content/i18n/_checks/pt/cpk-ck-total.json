@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is usually not important; very low can go with less muscle mass.",
+  "highMeans": "A higher value can reflect injury to muscle, heart or rarely brain; symptoms help find the source.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, it is one of the most common causes of a brief rise.",
+    "Yes, for a few days.",
+    "An underactive thyroid can keep it higher.",
+    "Some long-term medicines can.",
+    "No, sex and muscle mass shift it."
+  ]
+}

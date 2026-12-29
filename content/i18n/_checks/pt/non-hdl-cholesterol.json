@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower value points to fewer harmful particles.",
+  "highMeans": "A higher value means more cholesterol that can build up in arteries.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total cholesterol minus HDL.",
+    "It includes LDL and other particles.",
+    "NCEP cites regular aerobic exercise as effective.",
+    "Diet quality matters.",
+    "Family history matters."
+  ]
+}

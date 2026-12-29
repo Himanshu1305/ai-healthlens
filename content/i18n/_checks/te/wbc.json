@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower count may mean fewer immune cells are made or they are used up, leaving more risk of infection.",
+  "highMeans": "A higher count often means the body is fighting infection or inflammation; stress can also raise it. Worth discussing with a doctor.",
+  "cannotTellYou": "One result is not enough on its own; a doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It shows the share of the five types of white cells.",
+    "The body often makes more white cells to fight germs.",
+    "Steroids or chemotherapy can change it; tell your doctor.",
+    "Yes, smoking and stress can affect it.",
+    "It is rarely read alone; the differential adds detail."
+  ]
+}

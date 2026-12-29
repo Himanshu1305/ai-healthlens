@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower value often reflects a healthy balance of blood fats. Very low levels sometimes need other health matters checked.",
+ "highMeans": "More cholesterol is moving through the blood, which can point to raised heart risk. Discuss with a doctor.",
+ "cannotTellYou": "The total can mislead, since plenty of good HDL can also raise it. Alone it cannot tell your overall risk.",
+ "faqAnswers": [
+  "No. The total includes all types. LDL is one part that can settle in blood vessels.",
+  "Saturated and trans fat, family history, activity, thyroid, age and sex.",
+  "Indians often develop heart disease younger, sometimes at lower cholesterol levels.",
+  "Generally yes, but the doctor also looks at the good and bad split.",
+  "Look at HDL and LDL, and show the full lipid profile to a doctor."
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can mean less liver production, low protein intake or protein loss.",
+  "highMeans": "A high level is most often just low body fluid.",
+  "cannotTellYou": "On its own it cannot tell the cause of a low value.",
+  "faqAnswers": [
+    "Protein in the diet matters.",
+    "Inflammation can change it.",
+    "Age matters.",
+    "Dehydration raises it.",
+    "The liver builds it."
+  ]
+}

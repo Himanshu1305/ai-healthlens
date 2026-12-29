@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is fairly common and can be isolated and of no consequence; read with infection history.",
+  "highMeans": "A higher value most often reflects chronic infection, autoimmune or liver disease, weighed first.",
+  "cannotTellYou": "It cannot identify the cause alone without further tests and context.",
+  "faqAnswers": [
+    "Long gut or airway infection can.",
+    "Alcohol-related liver disease or cirrhosis classically lifts it.",
+    "A low value does not confirm a problem alone.",
+    "Autoimmune conditions can broadly raise antibodies.",
+    "Results vary between assays."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result, even with normal total level, can go with low-androgen symptoms in some people.",
+  "highMeans": "A high result can link to extra androgen production or less binding protein.",
+  "cannotTellYou": "It does not explain symptoms alone; other tests and history are needed.",
+  "faqAnswers": [
+    "SHBG is a carrier protein that lowers the free share.",
+    "No, some calculate and some use dialysis, so results can differ.",
+    "Yes, age and body mass index affect it.",
+    "Time of day matters; ask the doctor or lab.",
+    "Yes, women have small amounts that also matter."
+  ]
+}

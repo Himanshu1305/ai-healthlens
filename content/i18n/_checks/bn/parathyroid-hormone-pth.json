@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Low PTH with high calcium can mean the body senses enough calcium. Both low can point to underactive glands. See your doctor.",
+  "highMeans": "High PTH can link to overactive glands, low vitamin D or long-term kidney disease. A doctor reads it with calcium.",
+  "cannotTellYou": "PTH is hard to read without calcium. Symptoms, history and other tests are also needed.",
+  "faqAnswers": [
+    "Kidneys take part in calcium and phosphate balance, so kidney state affects PTH.",
+    "Vitamin D status changes PTH and doctors often check both.",
+    "Yes, magnesium levels can affect PTH.",
+    "Mild daily variation is normal, so test at a similar time to compare.",
+    "Labs use different methods, so use the range on your report."
+  ]
+}

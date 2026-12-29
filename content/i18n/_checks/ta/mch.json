@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes.",
+  "They affect it.",
+  "It can affect it.",
+  "Liver function affects it.",
+  "Hydration affects it."
+ ],
+ "lowMeans": "Low means less haemoglobin per cell, often low iron.",
+ "highMeans": "High often goes with larger cells; low B12 or folate.",
+ "cannotTellYou": "MCH alone does not give the cause."
+}

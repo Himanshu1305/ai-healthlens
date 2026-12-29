@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "Yes, age affects it.",
+  "Higher in women.",
+  "Pregnancy raises it.",
+  "Westergren or Wintrobe method changes the range.",
+  "Not by itself; a doctor reads it with other information."
+ ],
+ "lowMeans": "Low is rarely a concern.",
+ "highMeans": "High can mean raised inflammatory proteins, from infection, inflammation or anaemia.",
+ "cannotTellYou": "ESR is non-specific and rises for many reasons including pregnancy; range depends on method."
+}

@@ -3,6 +3,7 @@
  * corrected calcium maths, plus page contracts (schema, index, sitemap) and the
  * breadcrumb JSON-LD added to static pages.
  */
+import { homepageSource } from "./_homepage";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -136,9 +137,9 @@ describe("internal links to guides and calculators", () => {
   it("the homepage and /learn hub render the guides-and-tools block", () => {
     // Dec 2026 orbit homepage — calculators are a section of their own and the
     // blog guides are listed in the test library (ExploreLinks).
-    const home = read("app/(marketing)/page.tsx");
+    const home = homepageSource();
     expect(home).toContain("CALCULATORS");
-    expect(home).toContain("<ExploreLinks />");
+    expect(home).toContain("<ExploreLinks ");
     expect(read("components/home/ExploreLinks.tsx")).toContain("BLOG_ARTICLES.map");
     expect(read("app/learn/page.tsx")).toContain("<GuidesAndToolsLinks");
   });

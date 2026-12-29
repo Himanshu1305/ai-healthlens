@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Stale or light-exposed samples can.",
+    "Afternoon reads higher.",
+    "High fluid intake can.",
+    "Some antibiotics and drugs can.",
+    "Ask whether liver tests are worth checking."
+  ],
+  "lowMeans": "None at all can mean bile is not flowing into the gut.",
+  "highMeans": "A raised result can go with faster red cell breakdown or less smooth liver handling.",
+  "cannotTellYou": "It does not say which cause."
+}

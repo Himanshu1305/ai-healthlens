@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is read with the rest of the blood count. Talk to a doctor.",
+  "highMeans": "A high count can go with recovery from infection or ongoing inflammation. Show a doctor.",
+  "cannotTellYou": "The number alone gives no cause; symptoms, history and other reports are needed.",
+  "faqAnswers": [
+    "The real number does not get confused when the total count shifts.",
+    "Yes, a recent or resolving infection can change it.",
+    "Chronic inflammation, marrow activity and some medicines.",
+    "Not necessarily; it is read with other results.",
+    "Ask whether anything in the white cells needs watching."
+  ]
+}

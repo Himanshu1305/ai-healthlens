@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or in-range value is usual. If a known condition is followed, it is reassuring. It is read with symptoms.",
+  "highMeans": "The commonest reasons are acid-reducing tablets or slower kidney clearance. Liver or bowel problems or high blood pressure also count.",
+  "cannotTellYou": "It cannot confirm or rule out cancer alone. Your doctor reads it with history, examination and other tests.",
+  "faqAnswers": [
+    "It is called that, but it does not mean cancer is present.",
+    "Yes, a lot. Do not stop them unless your doctor says so. The test is sometimes repeated after a supervised pause.",
+    "No. The tablets, kidney, liver or bowel problems can raise it.",
+    "No. It is not recommended for that.",
+    "Everything you take, especially for acidity, and your other health problems."
+  ]
+}

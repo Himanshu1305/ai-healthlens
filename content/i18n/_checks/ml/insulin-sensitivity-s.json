@@ -1,0 +1,13 @@
+{
+  "faqAnswers": [
+    "Physical activity and body composition affect it.",
+    "They view the same thing from opposite sides.",
+    "The sample must be truly fasting and values within the calculator's limits.",
+    "The calculator is not valid for them.",
+    "See a doctor with your sugar results and ask about habits.",
+    "To describe the balance between how much insulin is made and how well it is used."
+  ],
+  "lowMeans": "The body may be responding less readily to insulin; a doctor reads it with glucose and insulin.",
+  "highMeans": "Suggests the body responds more readily relative to the reference; read with other insulin markers.",
+  "cannotTellYou": "It is an estimate, not a direct measure, and one score cannot describe all of sugar health."
+}

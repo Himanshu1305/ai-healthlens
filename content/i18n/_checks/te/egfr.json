@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower eGFR can mean the kidneys filter less well. Worth discussing with a doctor.",
+  "highMeans": "A higher eGFR usually reflects well-working kidneys.",
+  "cannotTellYou": "It is an estimate from creatinine, age and sex and alone cannot confirm kidney health without repeat testing.",
+  "faqAnswers": [
+    "Yes, after hard exercise, dehydration or a high-protein meal.",
+    "NSAID painkillers and some antibiotics can affect kidney markers.",
+    "Muscle mass affects creatinine and so the estimate.",
+    "Following it between visits shows how the kidneys are doing.",
+    "The printed range is for adults; ask a doctor about children."
+  ]
+}

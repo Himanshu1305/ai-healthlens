@@ -15,6 +15,7 @@ import { valueBandScale } from "@/lib/results/value-band-scale";
 import { FallbackOneLiner } from "@/components/FallbackOneLiner";
 import { isBorderline } from "@/lib/results/borderline";
 import { plainLabel } from "@/lib/results/glance";
+import { TUMOUR_MARKER_BANNER } from "@/content/parameters/types";
 
 /**
  * ParameterCard — one card per parameter, IN RANGE OR NOT, carrying all of:
@@ -54,6 +55,8 @@ export async function ParameterCard({
   analysisParam,
   fallbackDescription,
   locale,
+  translate,
+  unknownTestText,
 }: {
   p: DisplayParam;
   analysisParam: AnalysisParam | undefined;
@@ -64,6 +67,10 @@ export async function ParameterCard({
    *  page). Absent → the English default; only static UI labels localise, never
    *  the lab's own values/ranges/names. */
   locale?: string;
+  /** English sentence → the reader's language, once it has been written. */
+  translate?: (english: string) => string;
+  /** The "we don't know this test" line in the reader's language. */
+  unknownTestText?: (name: string) => string;
 }) {
   const loc = locale ?? "en";
   const t = await getTranslations({ locale: loc, namespace: "results" });
@@ -75,6 +82,8 @@ export async function ParameterCard({
   } as const;
 
   const m = buildCardModel(p, analysisParam);
+  const say = translate ?? ((s: string) => s);
+  const plain = plainLabel(p.canonical);
   const foodLink = p.isQualitative ? null : foodLinkForResult(p.canonical, p.flag);
   const tone = statusTone(p.flag);
   const c = TONE[tone];
@@ -120,10 +129,10 @@ export async function ParameterCard({
           the critical section), never instead of it (C5). */}
       {m.isTumourMarker && (
         <div className="flex flex-col gap-2" data-testid="card-tumour-lead">
-          <TumourMarkerBanner />
+          <TumourMarkerBanner text={say(TUMOUR_MARKER_BANNER)} />
           {m.cannotTellYou && (
             <p data-testid="card-cannot-tell-you" className="text-sm text-ink/80">
-              {m.cannotTellYou}
+              {say(m.cannotTellYou)}
             </p>
           )}
         </div>
@@ -134,8 +143,8 @@ export async function ParameterCard({
         <h3 className="font-medium text-ink">
           {p.canonical}
           {/* Dec 2026 — plain words next to the lab name, only when they add meaning. */}
-          {plainLabel(p.canonical) && (
-            <span data-testid="card-plain-label" className="font-normal text-muted"> · {plainLabel(p.canonical)}</span>
+          {plain && (
+            <span data-testid="card-plain-label" className="font-normal text-muted"> · {say(plain)}</span>
           )}
         </h3>
         {(showValue || p.isQualitative) && (
@@ -214,7 +223,7 @@ export async function ParameterCard({
       )}
 
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
-      {m.rangeContextNote && <RangeContextNote note={m.rangeContextNote} />}
+      {m.rangeContextNote && <RangeContextNote note={say(m.rangeContextNote)} />}
 
       {/* The one-liner: WHAT THIS PARAMETER IS — every parameter, in range or not
           (the founder's point 1 + finding 9). When neither a content page nor a
@@ -226,17 +235,20 @@ export async function ParameterCard({
           so nothing here blocks on the fallback. */}
       {m.oneLiner ? (
         <p data-testid="param-oneliner" data-tier={1} className="text-sm text-ink/80">
-          {m.oneLiner}
+          {say(m.oneLiner)}
         </p>
       ) : (
-        <FallbackOneLiner canonical={p.canonical} initialDescription={fallbackDescription} />
+        <FallbackOneLiner canonical={p.canonical}
+          initialDescription={fallbackDescription ? say(fallbackDescription) : fallbackDescription}
+          unknownText={unknownTestText?.(p.canonical)}
+        />
       )}
       {!m.oneLiner && <span className="sr-only" data-testid="param-oneliner-fallback" />}
 
       {/* What THIS value means — the model's prose, when present. */}
       {m.valueMeaning && (
         <p data-testid="ai-explanation" className="text-sm text-ink/70">
-          {m.valueMeaning}
+          {say(m.valueMeaning)}
         </p>
       )}
 
@@ -249,7 +261,7 @@ export async function ParameterCard({
             <HelpCircle className="size-3.5 text-muted" aria-hidden />
             {t("cannotTellYouLabel")}
           </p>
-          <p className="text-sm text-ink/70">{m.cannotTellYou}</p>
+          <p className="text-sm text-ink/70">{say(m.cannotTellYou)}</p>
         </div>
       )}
 

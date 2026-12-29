@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "They are done together to check calcium and phosphate balance.",
+    "Yes. Vitamin D status influences PTH.",
+    "There is mild variation through the day; follow the lab's timing.",
+    "Over years, too much can thin bone.",
+    "Yes. Magnesium, kidney function and blood calcium all matter."
+  ],
+  "lowMeans": "Low PTH with high calcium can mean the body senses enough calcium; with low calcium it can point to underactive glands. Discuss with a doctor.",
+  "highMeans": "A high result can link to overactive parathyroid glands, low vitamin D or long-term kidney disease. A doctor reads it with calcium.",
+  "cannotTellYou": "Without calcium the PTH number says little; a doctor also looks at symptoms and history."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is usually nothing to worry about.",
+  "highMeans": "A high share can appear with some allergic reactions or inflammatory conditions. Ask a doctor.",
+  "cannotTellYou": "One result alone is not enough. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Usually not; they are normally very few.",
+    "It widens blood vessels and drives swelling.",
+    "Some thyroid conditions, medicines and infections can change it.",
+    "It is just one small clue in the white cell picture.",
+    "Note any allergy symptoms and tell a doctor."
+  ]
+}

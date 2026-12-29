@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "When total PSA is borderline.",
+  "Prostate size affects it.",
+  "Inflammation or infection affects it.",
+  "Method and handling affect it.",
+  "No, it gives no conclusion alone."
+ ],
+ "lowMeans": "A lower percentage raises the chance the doctor looks further; it is one input.",
+ "highMeans": "A higher percentage is generally the reassuring direction, read with total PSA.",
+ "cannotTellYou": "Not a cancer test; cannot rule in or out."
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative is normal.",
+  "highMeans": "Positive can mean blood sugar high enough to spill, or a lower kidney threshold.",
+  "cannotTellYou": "It cannot show diabetes or control; blood tests are needed.",
+  "faqAnswers": [
+    "A carb heavy meal can affect it.",
+    "It can happen; tell the doctor.",
+    "Supplements can affect the strip.",
+    "Some can; mention them.",
+    "Not enough on its own."
+  ]
+}

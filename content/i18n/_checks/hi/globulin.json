@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can sometimes mean fewer immune proteins are being made.",
+  "highMeans": "A high level can reflect a more active immune system or more antibody making. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Total protein minus albumin.",
+    "To check immune proteins and the ratio.",
+    "Immune activity, inflammation, liver function, nutrition and age.",
+    "Beside inflammation and liver findings.",
+    "No, the total alone does not show this side."
+  ]
+}

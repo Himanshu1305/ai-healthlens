@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A low or in-range value is reassuring, read with history.",
+ "highMeans": "A raised value often reflects reduced kidney function or certain medicines; a mild rise is repeated.",
+ "cannotTellYou": "Not a routine cancer screen; one number does not give the cause.",
+ "faqAnswers": [
+  "Yes, smoking can raise it.",
+  "Some acid-reducing medicines taken long term can raise it.",
+  "A high blood calcium can raise it.",
+  "It is often repeated first.",
+  "Medicines, kidney health and family history."
+ ]
+}

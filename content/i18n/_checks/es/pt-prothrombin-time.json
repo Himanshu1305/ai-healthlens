@@ -1,0 +1,12 @@
+{
+  "faqAnswers": [
+    "Before procedures, for bleeding or monitoring some drugs.",
+    "Anticoagulants change it; do not adjust them yourself.",
+    "Vitamin K matters.",
+    "Liver function matters.",
+    "Reagents differ, hence INR."
+  ],
+  "lowMeans": "A shorter time is read with the rest of the panel.",
+  "highMeans": "A longer time is read with INR and current drugs.",
+  "cannotTellYou": "It does not explain alone."
+}

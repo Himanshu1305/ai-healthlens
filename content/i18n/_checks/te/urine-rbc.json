@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count in range is expected.",
+  "highMeans": "A count above range can mean bleeding or inflammation, or menstrual blood in the sample.",
+  "cannotTellYou": "The count alone does not give the cause.",
+  "faqAnswers": [
+    "The strip is a colour reaction; microscopy sees real cells.",
+    "Blood-thinning medicines can affect it; do not stop on your own.",
+    "Long-distance running can do it.",
+    "Delay before processing can distort the count.",
+    "Clean first and collect mid-stream urine."
+  ]
+}

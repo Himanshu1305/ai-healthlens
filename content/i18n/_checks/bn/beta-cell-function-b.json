@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Lower means the estimate of insulin output is below the reference.",
+  "highMeans": "Higher means the estimate of insulin output is above the reference.",
+  "cannotTellYou": "It is an estimate and cannot describe the pancreas alone.",
+  "faqAnswers": [
+    "Yes, it moves when either input moves.",
+    "It is not valid with injected insulin.",
+    "It is valid only within set input limits.",
+    "Without fasting it is not reliable.",
+    "It is read with insulin sensitivity."
+  ]
+}

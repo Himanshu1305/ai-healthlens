@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can cause tiredness and numbness or tingling in hands and feet. Red cells can become larger.",
+  "highMeans": "A high level is unusual from food alone. It often follows supplements, sometimes reflects a liver or blood matter, so tell a doctor.",
+  "cannotTellYou": "A B12 level can mislead alone. It cannot always show whether the body uses it well, which may need further tests.",
+  "faqAnswers": [
+    "200 to 900 pg/mL is normal. Below 200 pg/mL is deficiency.",
+    "Yes, low B12 is common in India especially among vegetarians, over 40% in some groups.",
+    "Some long-term medicines, including some for diabetes, can lower B12. Tell the doctor all medicines.",
+    "It can take several weeks to months depending on the cause.",
+    "Yes, shared diet, especially vegetarian households. Family may ask a doctor about testing."
+  ]
+}

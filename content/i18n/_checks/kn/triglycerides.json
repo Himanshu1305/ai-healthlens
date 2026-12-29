@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Low is usually healthy; very low is occasionally seen with poor nutrition.",
+ "highMeans": "Extra calories, insulin resistance or metabolic changes can raise it, linked to heart risk. Discuss with a doctor.",
+ "cannotTellYou": "Alone it cannot give the cause or total risk; the full lipid profile and history are needed.",
+ "faqAnswers": [
+  "High-carb meals can raise it; watch rice, sugar and refined flour.",
+  "Yes, alcohol can raise it.",
+  "Inactivity is a known factor.",
+  "Uncontrolled diabetes can raise it.",
+  "Family history also plays a part."
+ ]
+}

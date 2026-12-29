@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low or normal value is reassuring in follow-up.",
+  "highMeans": "A raised value most often has a benign cause such as reduced kidney clearance, lung condition or smoking.",
+  "cannotTellYou": "It cannot confirm or rule out cancer on its own.",
+  "faqAnswers": [
+    "Kidney disease lets it build up.",
+    "Smoking can lift the baseline.",
+    "Benign lung conditions can raise it.",
+    "Long-standing liver disease can.",
+    "Use the same lab for monitoring."
+  ]
+}

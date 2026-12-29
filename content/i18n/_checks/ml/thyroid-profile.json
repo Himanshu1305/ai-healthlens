@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low TSH often goes with a faster thyroid. Low T3 or T4 can mean less hormone, with tiredness or feeling cold.",
+  "highMeans": "A high TSH often goes with a slower thyroid. High T3 or T4 can mean more hormone, with warmth or restlessness. Ask a doctor.",
+  "cannotTellYou": "The numbers alone cannot show the cause; a doctor reads them with symptoms and history.",
+  "faqAnswers": [
+    "TSH is the first signal while T3 and T4 show the hormone supply; together the picture is clearer.",
+    "Yes. They change blood proteins and so total T3 and T4; the TSH range also differs in pregnancy.",
+    "No. Time of day, some medicines and recent illness can also change TSH.",
+    "Yes. It can make TSH read falsely low in some tests.",
+    "Thyroid conditions can run in families; tell the doctor."
+  ]
+}

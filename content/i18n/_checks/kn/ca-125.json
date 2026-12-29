@@ -1,0 +1,12 @@
+{
+ "lowMeans": "An in-range value is reassuring but not a guarantee, as some ovarian conditions do not raise it.",
+ "highMeans": "A raised value most often has a benign cause, especially before menopause; a doctor weighs it with a scan.",
+ "cannotTellYou": "It is not an ovarian cancer test; high does not mean cancer and normal does not rule it out.",
+ "faqAnswers": [
+  "More precisely a tumour marker; never proof of cancer on its own.",
+  "The menstrual cycle phase affects it.",
+  "Endometriosis, fibroids or pelvic infection can raise it.",
+  "Pregnancy can change it.",
+  "Yes, the lab method can change it."
+ ]
+}

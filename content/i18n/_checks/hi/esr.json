@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low value is rarely a concern. It can appear with conditions that change red cell shape.",
+  "highMeans": "A higher value can mean raised inflammatory proteins, with infection, inflammation or anaemia. Discuss it.",
+  "cannotTellYou": "ESR rises with many things, including infections, autoimmune conditions, anaemia, some cancers and pregnancy, so it does not point to one cause.",
+  "faqAnswers": [
+    "Men 0 to 15, women 0 to 20 mm/hr by the Westergren method; rises with age.",
+    "The doctor looks for swelling or germ activity and changes in blood proteins.",
+    "No, only that something may be present, not where.",
+    "It is a low-cost test that helps track conditions such as tuberculosis.",
+    "Yes, the range depends on whether Westergren or Wintrobe was used."
+  ]
+}

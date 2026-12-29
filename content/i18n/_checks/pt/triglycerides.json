@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level usually reflects healthy fat handling; very low can go with poor nutrition.",
+  "highMeans": "A high level can reflect extra calories or insulin resistance and is linked to heart risk.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Refined carbs and sugar raise it.",
+    "Alcohol can raise it.",
+    "Inactivity matters.",
+    "Uncontrolled diabetes matters.",
+    "Less refined carbs and sugar and more activity."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "lowMeans": "A lower or negative level is common and usually reassuring, suggesting little immune activity against this protein.",
+ "highMeans": "A higher level can mean the immune system is acting on thyroid proteins; a doctor reads it with other thyroid results.",
+ "cannotTellYou": "It does not show thyroid hormone levels; TSH and T4 are needed for that.",
+ "faqAnswers": [
+  "No; both are thyroid antibodies but aim at different proteins.",
+  "Immune conditions, family history, iodine intake, sex and age can affect it.",
+  "To check whether antibodies might affect the thyroglobulin result.",
+  "No; discuss it with a doctor along with other thyroid results.",
+  "No, it varies by laboratory."
+ ]
+}

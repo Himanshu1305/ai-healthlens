@@ -1,0 +1,12 @@
+{
+ "lowMeans": "When low, less salt is kept and more potassium held, which can lower fluid and blood pressure. Talk to your doctor.",
+ "highMeans": "When high, salt is kept and potassium released, raising fluid and pressure.",
+ "cannotTellYou": "It alone does not explain blood pressure.",
+ "faqAnswers": [
+  "Yes, posture matters and ranges differ.",
+  "Salt intake changes it.",
+  "Some medicines affect it, so give your doctor the list.",
+  "Potassium and aldosterone affect each other.",
+  "Yes, time of day."
+ ]
+}

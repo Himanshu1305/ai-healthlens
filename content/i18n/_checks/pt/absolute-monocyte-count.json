@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low count is read with the rest of the blood count.",
+  "highMeans": "A high count can accompany recovery from infection or ongoing inflammation.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Yes, a recent or resolving infection can affect it.",
+    "Yes, chronic inflammation is a factor.",
+    "Yes, bone marrow activity matters.",
+    "Some medicines can; tell the doctor.",
+    "The real number shows how many cells there are, not just the share."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+ "faqAnswers": [
+  "They swallow bacteria at the front line.",
+  "Even everyday germs can gain a foothold more easily.",
+  "Viral illness can affect it too.",
+  "Marrow suppression can lower the count.",
+  "Yes; steroids and some other medicines change the count."
+ ],
+ "lowMeans": "More open to bacterial infections; often linked to chemotherapy or certain medicines. Discuss with a doctor.",
+ "highMeans": "Often the body is fighting a bacterial infection; stress or steroid medicines can also raise it. Discuss with a doctor.",
+ "cannotTellYou": "Watched during chemotherapy, but one reading without the treating team's context is hard to interpret."
+}

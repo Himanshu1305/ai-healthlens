@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result with high aldosterone can point to adrenals making extra hormone.",
+  "highMeans": "A high result can go with less kidney blood flow, low body fluid or other blood pressure conditions.",
+  "cannotTellYou": "One value does not settle the cause of blood pressure.",
+  "faqAnswers": [
+    "Yes, sitting up raises it.",
+    "Yes, salt intake changes it.",
+    "Some BP medicines lower it, some raise it; tell the doctor and do not stop on your own.",
+    "Time of day matters.",
+    "Yes, the kidneys make it so their function matters."
+  ]
+}

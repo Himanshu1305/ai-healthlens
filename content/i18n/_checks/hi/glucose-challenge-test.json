@@ -1,0 +1,12 @@
+{
+ "lowMeans": "Below the threshold is generally within the expected range for this early check.",
+ "highMeans": "Above the threshold usually leads to a fuller follow-up test.",
+ "cannotTellYou": "It is a screening step and settles nothing alone.",
+ "faqAnswers": [
+  "Fasting is not required, though food can affect the result.",
+  "No, thresholds vary by institution.",
+  "The next step is usually another test.",
+  "Time of day, activity, sudden illness, some medicines.",
+  "FOGSI and DIPSI describe it as an early convenient screen without fasting."
+ ]
+}

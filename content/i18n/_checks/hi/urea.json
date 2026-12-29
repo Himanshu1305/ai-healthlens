@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can go with low protein intake or the liver making less.",
+  "highMeans": "A high level can mean kidneys clear less, much protein is eaten, or more is broken down. Discuss it.",
+  "cannotTellYou": "One result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "15 to 40 mg/dL.",
+    "No, high protein intake or breakdown can also raise it.",
+    "Yes, fever or injury raise protein breakdown.",
+    "Reading both helps separate kidney and protein causes.",
+    "Urea is made in the liver, so liver function affects it."
+  ]
+}
