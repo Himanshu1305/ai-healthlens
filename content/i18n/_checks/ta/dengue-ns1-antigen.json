@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not rule dengue out, particularly after the first week. An antibody test may be added.",
+  "highMeans": "A positive result can be linked with current dengue infection. Your doctor confirms this against your symptoms and blood counts.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "In the first days of fever with body ache, especially in mosquito season.",
+    "Day of illness, rapid card or ELISA method, earlier dengue infection and sample handling.",
+    "Speak to your doctor again. An antibody test may be added.",
+    "Seek urgent care for severe tummy pain, bleeding or persistent vomiting.",
+    "Labs usually answer with a plain yes or no style finding."
+  ]
+}

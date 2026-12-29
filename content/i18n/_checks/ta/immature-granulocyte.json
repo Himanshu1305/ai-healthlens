@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A value of zero is normal. A low figure carries no concern.",
+  "highMeans": "A higher percentage can be associated with infection, inflammation or marrow conditions. It is interpreted with the rest of the count.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It can change just because other white cells rose or fell; check the absolute count.",
+    "No. It cannot tell one cause of fever from another.",
+    "Total white count, infection or inflammation, acute stress, marrow health and the analyser.",
+    "It is a quick signal that the marrow may be pushing out white cells faster than usual.",
+    "From one study of healthy donors."
+  ]
+}

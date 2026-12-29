@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may mean the dose is missed or not enough. Never change your dose without your prescriber.",
+  "highMeans": "A higher level can build up with dehydration, other medicines or other health problems. Contact your doctor promptly, urgently if unwell.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Heat and fluid loss matter in India. Ask your doctor what to do during fever, vomiting or diarrhoea.",
+    "The range above is measured 12 hours after a dose.",
+    "The useful and harmful amounts are close.",
+    "Time since the last dose, dehydration, other medicines, kidney function and missed doses.",
+    "No. Ask your prescriber."
+  ]
+}

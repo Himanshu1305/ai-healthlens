@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count of zero or near zero is normal. There is no concern attached to a low value.",
+  "highMeans": "A higher count can be seen with infection, inflammation or bone marrow conditions. A blood film or repeat test may be advised.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "A small value on its own is rarely significant.",
+    "Current infection, inflammation, acute stress, bone marrow health and the analyser.",
+    "Modern analysers count it during a blood count; Indian reports increasingly print it.",
+    "No. It only supports the doctor's assessment.",
+    "Show your doctor; a rising number gets more attention."
+  ]
+}

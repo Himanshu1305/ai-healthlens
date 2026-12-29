@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be associated with some sugar medicines, too little food, heavy exercise, or gland, liver or kidney problems. Very low sugar needs prompt medical attention.",
+  "highMeans": "A higher result can be associated with diabetes or prediabetes, stress, illness or some medicines. A repeat test or HbA1c is often used before any conclusion.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "These labels tell when the sample was taken. Check which one your report shows.",
+    "Timing of your last meal, physical activity, stress or acute illness, some medicines and alcohol.",
+    "Not always. It may be done fasting or at any time of day.",
+    "No. A repeat test or HbA1c is often used before any conclusion.",
+    "Neither. The body keeps it in a narrow band, and both directions can matter."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower result can be linked with a low-protein diet, liver problems or drinking a lot of fluid. It is often not a concern on its own.",
+  "highMeans": "A higher result can be linked with low body water, a high-protein diet, some medicines, or reduced kidney function. One raised value does not say which applies.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "No. BUN counts only the nitrogen inside urea, so it is lower than the urea figure for the same sample.",
+    "Many Indian reports print blood urea instead of BUN. Check which one your report shows.",
+    "How much water you drink, protein in your diet, some medicines, pregnancy, and liver and kidney health.",
+    "Usually with creatinine, in a kidney or metabolic panel.",
+    "Water intake, food and kidney function all move it, so it is read with other information."
+  ]
+}

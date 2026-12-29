@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Non-reactive means the protein was not found. It does not show whether you are protected.",
+  "highMeans": "Reactive means the surface protein was found, so hepatitis B infection may be present. Confirming tests and your doctor decide whether it is recent or long-term.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "It is usually called chronic when the surface antigen stays in the blood for six months or more.",
+    "In India a rapid card result is usually confirmed by a laboratory method.",
+    "Timing after exposure, recent hepatitis B vaccination, the test kit and rapid versus lab method.",
+    "It is often part of pre-surgery and pregnancy panels, and helps protect others too.",
+    "No. HBsAg looks for the viral protein; Anti-HBs looks for the body antibody."
+  ]
+}

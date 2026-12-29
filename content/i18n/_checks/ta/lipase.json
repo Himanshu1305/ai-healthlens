@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low result is uncommon and can be linked with long-term pancreas damage. It is rarely acted on by itself.",
+  "highMeans": "A higher result can be linked with pancreas swelling or blockage, gallbladder disease, bowel problems or kidney disease. It is read with symptoms and scans.",
+  "cannotTellYou": "This one result is not enough on its own. A doctor reads it with symptoms, history and related tests.",
+  "faqAnswers": [
+    "Indian labs use different kits, so cut-offs vary widely. Compare only with the range on the same report.",
+    "They are often paired. Your doctor decides which are needed.",
+    "Kidney function, some medicines, alcohol, gallbladder or bowel illness, and the lab method.",
+    "A small rise without pain can have other explanations. Show it to your doctor.",
+    "From the pancreas, which releases it into the gut to digest fat."
+  ]
+}
