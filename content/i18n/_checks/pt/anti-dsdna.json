@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative: antibodies not found at a measurable level. Lupus can still be present.",
+  "highMeans": "A positive or raised result can support a lupus assessment and sometimes tracks its activity. It does not confirm anything alone.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes. Ask which method was used before comparing two reports.",
+    "Yes, treatment can change the value.",
+    "Other immune conditions can affect it.",
+    "Repeat timing matters; the doctor chooses.",
+    "Because these antibodies are fairly specific to lupus."
+  ]
+}

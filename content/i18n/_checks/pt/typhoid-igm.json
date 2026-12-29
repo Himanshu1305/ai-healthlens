@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative does not exclude typhoid. Timing and the kit both affect the result.",
+  "highMeans": "A positive result supports recent typhoid, but false positives happen. Confirmatory testing and the doctor decide.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "When fever has lasted several days and typhoid is considered.",
+    "No. It can give a quicker hint, but culture remains the reference.",
+    "Yes, other infections can affect it.",
+    "It can. Tell your doctor.",
+    "Through contaminated food and water."
+  ]
+}

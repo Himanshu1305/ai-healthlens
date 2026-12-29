@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A count of zero or near zero is normal. No concern with a low value.",
+  "highMeans": "A higher count can be seen with infection, inflammation or marrow conditions. A blood film or repeat test may be advised.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "When the number is clearly raised or keeps rising.",
+    "Yes, acute stress can affect it.",
+    "When demand for white cells surges, the marrow may release them early.",
+    "The analyser used can affect it.",
+    "A small value on its own is rarely significant."
+  ]
+}

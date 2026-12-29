@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A lower level may mean a missed or insufficient dose. Never change your dose without your prescriber.",
+  "highMeans": "A higher level can build up with dehydration, other medicines or other health problems. Contact your doctor promptly, urgently if unwell.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Because the useful and harmful amounts are close.",
+    "Yes. Ask your doctor what to do during fever, vomiting or diarrhoea.",
+    "Yes, kidney function can change it.",
+    "Yes, they can.",
+    "Yes, missed doses change it."
+  ]
+}

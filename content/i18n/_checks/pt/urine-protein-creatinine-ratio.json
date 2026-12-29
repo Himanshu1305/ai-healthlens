@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low ratio is the expected finding. Little protein was found in that sample.",
+  "highMeans": "A higher ratio can be linked with kidney damage, for example from diabetes or high blood pressure, or pregnancy complications. Short rises can follow exercise, dehydration or stress.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Because stress or hard exercise can raise protein briefly.",
+    "This test uses one spot sample in place of a longer collection.",
+    "Yes, diet can affect it.",
+    "Healthy filters hold back most protein, so leakage is an early sign worth tracking.",
+    "Often people with diabetes, high blood pressure or known kidney disease."
+  ]
+}

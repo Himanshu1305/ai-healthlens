@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative can simply mean the sample was too early. A repeat after a few days may be advised.",
+  "highMeans": "A positive result can go with a recent infection. Related mosquito viruses can cross-react, so the doctor may confirm with another test.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "The antibodies need a few days to appear.",
+    "Yes, related viruses such as Zika can affect it.",
+    "It can. Tell your doctor if you had it before.",
+    "Yes, the test kit can affect the result.",
+    "NS1, IgM and IgG are often paired, and platelets are followed."
+  ]
+}

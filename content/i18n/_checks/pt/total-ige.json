@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level is usually not a concern. It does not fully exclude allergy to a particular substance.",
+  "highMeans": "A higher level may be linked with some allergy, but parasite infections and smoking can also raise it. It does not show severity or trigger.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. A specific IgE test is done for each suspected allergen, checked against your history.",
+    "Yes. A high value is not automatically allergy.",
+    "Yes, smoking can raise it.",
+    "Yes, age can change it.",
+    "The laboratory method can change the result."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "lowMeans": "A low level can be linked with little sun, darker skin, diet, poor absorption, liver or kidney disease or some medicines.",
+  "highMeans": "A high level usually comes from too much supplement. It can raise blood calcium and harm the kidneys.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. Total adds D2 and D3 and is usually used to judge status.",
+    "Yes, sun exposure and sunscreen affect the level.",
+    "Yes, skin colour matters.",
+    "No. Skin colour and sunscreen also affect levels even in sunny places.",
+    "To show the source or follow the effect of a supplement."
+  ]
+}

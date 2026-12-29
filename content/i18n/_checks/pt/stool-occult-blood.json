@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative: no blood detected in that sample. It can still miss small or occasional bleeding.",
+  "highMeans": "Positive can be linked with ulcers, piles, polyps, benign growths or bowel cancer. A colonoscopy is often next.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "With guaiac cards, some foods can affect it.",
+    "Some anti-inflammatory pain medicines can affect it.",
+    "Yes, menstrual blood or piles can affect it.",
+    "Do not assume it is that. Tell your doctor about any change in bowel habit.",
+    "When anaemia or bowel complaints need explaining, and in some bowel health programmes."
+  ]
+}

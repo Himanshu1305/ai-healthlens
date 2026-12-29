@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Below 10 mIU/mL may mean no measurable protection yet, or fading antibodies. A booster or further tests may be suggested.",
+  "highMeans": "10 mIU/mL or more after vaccination suggests protection. It can also appear after recovery from infection.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "Yes, the number of doses matters.",
+    "Antibodies can fade with time since vaccination.",
+    "Yes, smoking, body weight and age can affect it.",
+    "Often health workers, and it is part of a hepatitis B panel.",
+    "Yes, bring any vaccination record to your appointment."
+  ]
+}

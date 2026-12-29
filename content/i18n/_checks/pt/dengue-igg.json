@@ -1,0 +1,12 @@
+{
+  "lowMeans": "Negative: the antibody was not found. It may be too early in the illness.",
+  "highMeans": "A positive result suggests past or current dengue, and related viruses can cross-react. The doctor and confirmatory tests decide which.",
+  "cannotTellYou": "Only this test is not enough. A doctor reads it with symptoms, past health and related tests.",
+  "faqAnswers": [
+    "No. On its own it does not show dengue is causing the current fever.",
+    "Because a second infection carries a greater risk of severe illness.",
+    "Yes, related viruses such as Zika can affect it.",
+    "Yes, the timing of the sample matters.",
+    "Yes. Where dengue is common, a past infection is possible."
+  ]
+}
