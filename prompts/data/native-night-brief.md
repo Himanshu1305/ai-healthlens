@@ -56,3 +56,5 @@ and up to 10 tough words you think `plain-words.ts` should also ban for your lan
 - Words for tissue, significant, management, gallbladder that nobody says aloud. Use the everyday or
   English word.
 - In app strings, a phrase like "PDF or?" that reads wrong in your word order.
+- "Points to", "indicates", "means", "a sign of" about a high or low result, even where the English
+  uses "means". Say it "can be linked with". Be as cautious as the English or more.
