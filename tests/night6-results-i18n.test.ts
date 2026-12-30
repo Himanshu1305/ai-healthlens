@@ -170,7 +170,7 @@ describe("NIGHT6 Task 5 — EDGE", () => {
       // + 30 Dec: dashboard and consent follow the reader's language.
       const added = [
         "glance", "localize", "upload", "processing", "review", "footer", "disclaimer", "chrome", "scale", "urgent",
-        "readingSidebar", "shareCard", "voice", "manual", "documents", "feedback", "beta", "dashboard", "consent",
+        "readingSidebar", "shareCard", "voice", "manual", "documents", "feedback", "beta", "dashboard", "consent", "assistant",
       ];
       expect(Object.keys(mod).sort()).toEqual([...NS, ...added].sort());
     }

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Send, Sparkles } from "lucide-react";
+import { useTranslations } from "next-intl";
 import { AGENT_MESSAGE_CAP } from "@/lib/ai/agent";
 import { useLanguagePreference } from "@/hooks/useLanguagePreference";
 
@@ -20,9 +21,11 @@ interface Msg {
 function optionLabel(r: AgentReportOption): string {
   return r.personLabel ? `${r.personLabel} — ${r.label}` : r.label;
 }
-function opening(r: AgentReportOption | undefined): string {
+// English default: I can see your ${r.label} report. (30 Dec 2026 — now from
+// assistant.chatOpening so it follows the reader's language.)
+function opening(r: AgentReportOption | undefined, t: (k: "chatOpening", v: { report: string }) => string): string {
   if (!r) return "";
-  return `I can see your ${r.label} report. What would you like to know about your results? I can help with diet, exercise and lifestyle, and explain what your values mean.`;
+  return t("chatOpening", { report: r.label });
 }
 
 /**
@@ -49,6 +52,7 @@ export function AgentChat({
   // NIGHT4 — the reader's remembered language preference (localStorage rmr_lang_pref).
   // Passed to /api/agent so Meera answers in Hindi when it is set to "hi".
   const { lang: langPref } = useLanguagePreference();
+  const t = useTranslations("assistant");
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -61,7 +65,7 @@ export function AgentChat({
   // Reset only the CONVERSATION when the selected report changes — the daily
   // counter carries across reports.
   useEffect(() => {
-    setMessages(selected ? [{ role: "agent", content: opening(selected) }] : []);
+    setMessages(selected ? [{ role: "agent", content: opening(selected, t) }] : []);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [reportId]);
 
@@ -100,10 +104,8 @@ export function AgentChat({
     return (
       <div className="rounded-xl border border-hairline bg-surface p-6 text-center" data-testid="agent-empty">
         <Sparkles className="mx-auto mb-3 size-6 text-brand" aria-hidden />
-        <h3 className="mb-1 font-serif text-lg font-semibold text-ink">No reports to discuss yet</h3>
-        <p className="text-sm text-muted">
-          Upload a lab report and I can help you understand your results and prepare questions for your doctor.
-        </p>
+        <h3 className="mb-1 font-serif text-lg font-semibold text-ink">{t("chatEmptyTitle")}</h3>
+        <p className="text-sm text-muted">{t("chatEmptyBody")}</p>
       </div>
     );
   }
@@ -112,7 +114,7 @@ export function AgentChat({
     <div className="flex flex-col" data-testid="agent-chat">
       {/* Report selector (D2) */}
       <label className="mb-3 block">
-        <span className="mb-1 block text-sm font-medium text-ink">Talk about</span>
+        <span className="mb-1 block text-sm font-medium text-ink">{t("chatTalkAbout")}</span>
         <select
           data-testid="agent-report-select"
           value={reportId}
@@ -148,7 +150,7 @@ export function AgentChat({
         ))}
         {busy && (
           <div className="flex justify-start" data-testid="agent-thinking">
-            <p className="rounded-2xl bg-surface px-4 py-2.5 text-sm text-muted">Thinking…</p>
+            <p className="rounded-2xl bg-surface px-4 py-2.5 text-sm text-muted">{t("thinking")}</p>
           </div>
         )}
       </div>
@@ -156,10 +158,10 @@ export function AgentChat({
       {/* Disclaimer (persistent, not dismissible) + counter */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-muted" data-testid="agent-disclaimer">
-          I can help with diet and lifestyle questions. For medical advice, please consult your doctor.
+          {t("chatDisclaimer")}
         </p>
         <p className="text-xs text-muted tabular-nums" data-testid="agent-counter">
-          {remaining} question{remaining === 1 ? "" : "s"} remaining today
+          {t("chatRemaining", { count: remaining })}
         </p>
       </div>
 
@@ -182,14 +184,14 @@ export function AgentChat({
             }
           }}
           rows={1}
-          placeholder={remaining > 0 ? "Ask about your results…" : "Daily limit reached — resets tomorrow"}
+          placeholder={remaining > 0 ? t("chatPlaceholder") : t("chatLimit")}
           disabled={busy || remaining <= 0}
           className="min-h-11 flex-1 resize-none rounded-md border border-hairline bg-surface px-3 py-2.5 text-base text-ink placeholder:text-muted disabled:opacity-60"
         />
         <button
           type="submit"
           data-testid="agent-send"
-          aria-label="Send message"
+          aria-label={t("chatSendLabel")}
           disabled={busy || remaining <= 0 || !input.trim()}
           className="inline-flex size-11 shrink-0 items-center justify-center rounded-md bg-brand text-brand-foreground hover:opacity-95 disabled:opacity-50"
         >

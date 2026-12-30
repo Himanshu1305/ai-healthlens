@@ -38,7 +38,7 @@ export interface DashboardReport {
 export interface ReportCardVM {
   id: string;
   status: string;
-  testDate: { label: string; isUpload: boolean };
+  testDate: { label: string; isUpload: boolean; iso?: string };
   labName: string;
   panels: { labels: string[]; moreCount: number };
   flags: { count: number; tone: CardTone; label: string; unreadable: boolean };
@@ -105,6 +105,31 @@ const PANEL_LABELS: Record<string, string> = {
   urine: "Urine",
   hormones: "Hormones",
 };
+
+/** 30 Dec 2026 — the dashboard locale key for an English panel label, if any. */
+const PANEL_KEY: Record<string, string> = {
+  CBC: "panelCBC", "Lipid Profile": "panelLipid", "Liver Function": "panelLiver", "Kidney Function": "panelKidney",
+  Thyroid: "panelThyroid", Diabetes: "panelDiabetes", Vitamins: "panelVitamins", Minerals: "panelMinerals",
+  Electrolytes: "panelElectrolytes", "Iron Studies": "panelIron", "Cardiac Markers": "panelCardiac",
+  Inflammation: "panelInflammation", Urine: "panelUrine", Hormones: "panelHormones",
+};
+export function panelLabelKey(label: string): string | null {
+  return PANEL_KEY[label] ?? null;
+}
+
+/** A card date in the reader's language ("27 दिस॰ 2026"), Western digits always. */
+export function localDate(iso: string | undefined, fallback: string, htmlLang: string): string {
+  if (!iso || htmlLang === "en") return fallback;
+  const m = iso.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!m) return fallback;
+  try {
+    return new Intl.DateTimeFormat(`${htmlLang}-u-nu-latn`, { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(
+      new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])),
+    );
+  } catch {
+    return fallback;
+  }
+}
 
 export function panelLabel(key: string): string {
   const k = (key ?? "").trim().toLowerCase();
@@ -180,8 +205,8 @@ export function buildReportCard(
   params: readonly CardParam[],
 ): ReportCardVM {
   const testDate = report.report_date
-    ? { label: formatDmy(report.report_date), isUpload: false }
-    : { label: formatDmy(report.created_at), isUpload: true };
+    ? { label: formatDmy(report.report_date), isUpload: false, iso: report.report_date.slice(0, 10) }
+    : { label: formatDmy(report.created_at), isUpload: true, iso: report.created_at.slice(0, 10) };
 
   const labName = report.lab_name?.trim() || "Lab not identified";
 

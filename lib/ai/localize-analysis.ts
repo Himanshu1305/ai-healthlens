@@ -52,8 +52,12 @@ export function buildLocalizeSystem(lang: LocalizeLang): string {
 How to write:
 - Short sentences, one idea each, ideally under 15 words, never over 20.
 - Talk to the reader: ${l.you}.
-- Use everyday words, including the English medical words people really say (test, report, sugar, BP, cholesterol, thyroid, kidney, liver, doctor, normal, range).
-- Test names stay exactly as printed (HbA1c, TSH, SGPT, LDL). Units stay exactly as they are.
+- Use everyday words, including the English medical words people really say (test, report, sugar, BP, cholesterol, thyroid, kidney, liver, doctor, normal, range).${
+    l.script
+      ? `\n- Write those everyday words in ${l.name} script, never in Latin letters (as in: ${l.use}). Write doctor, normal, range, balance, pattern, ratio, profile and fasting the way they sound, in ${l.name} script. A phrase like "unfavourable lipid balance" is said in plain ${l.name}, not copied.`
+      : ""
+  }
+- Test names stay exactly as printed (HbA1c, TSH, SGPT, LDL). Units stay exactly as they are. Only test names, units and citations stay in Latin letters.
 - Use only words an average school-leaver knows.
 - Prefer these: ${l.use}.
 - Never use these words: ${AVOID_WORDS[lang].join(", ")}.

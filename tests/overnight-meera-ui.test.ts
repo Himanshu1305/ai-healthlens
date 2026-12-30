@@ -17,6 +17,7 @@ const chat = read("components/AgentChat.tsx");
 const tabs = read("components/Tabs.tsx");
 const locales = read("locales/en.json");
 const route = read("app/api/agent/route.ts");
+const en = JSON.parse(locales);
 
 describe("Phase 1 — positive: tab order, indicator, signposts, counter", () => {
   it("the three tabs are in order: Report summary (overall) → Ask Meera (agent) → For your doctor", () => {
@@ -46,7 +47,8 @@ describe("Phase 1 — positive: tab order, indicator, signposts, counter", () =>
 
   it("the counter reads 'X questions remaining today' and seeds from the daily cap of 10", () => {
     expect(AGENT_MESSAGE_CAP).toBe(10);
-    expect(chat).toMatch(/data-testid="agent-counter"[\s\S]*?question[\s\S]*?remaining today/);
+    expect(chat).toMatch(/data-testid="agent-counter"[\s\S]*?t\("chatRemaining", \{ count: remaining \}\)/);
+    expect(en.assistant.chatRemaining).toMatch(/Questions left today: \{count\}/);
     // The initial value is the server-seeded daily remaining (survives reload).
     expect(chat).toMatch(/initialRemaining\s*=\s*AGENT_MESSAGE_CAP/);
     expect(page).toMatch(/initialRemaining=\{agentRemaining\}/);
@@ -84,7 +86,8 @@ describe("Phase 1 — negative (critical)", () => {
 
 describe("Phase 1 — edge", () => {
   it("a user with 0 remaining sees a clear message and cannot send", () => {
-    expect(chat).toMatch(/placeholder=\{remaining > 0 \? "Ask about your results…" : "Daily limit reached/);
+    expect(chat).toMatch(/placeholder=\{remaining > 0 \? t\("chatPlaceholder"\) : t\("chatLimit"\)\}/);
+    expect(en.assistant.chatLimit).toMatch(/^Daily limit reached/);
     expect(chat).toMatch(/disabled=\{busy \|\| remaining <= 0/); // input
     expect(chat).toMatch(/disabled=\{busy \|\| remaining <= 0 \|\| !input\.trim\(\)\}/); // send
   });
