@@ -281,3 +281,77 @@ describe("release A — cost, timings, Hindi wait", () => {
     expect(typeof r?.durationMs).toBe("number");
   });
 });
+
+describe("release B — slim explanation, shown-only language text, translation memory", () => {
+  it("the slim prompt keeps every safety rule and drops only unshown fields", async () => {
+    const { ANALYSIS_SYSTEM_PROMPT, ANALYSIS_SYSTEM_PROMPT_SLIM } = await import("@/prompts/analysis-v3");
+    for (const rule of ["THE LINE YOU NEVER CROSS", "Never recommend a medication", "Never invent a reference range", "CRITICAL: urgentCare", "DOCTOR QUESTIONS"]) {
+      expect(ANALYSIS_SYSTEM_PROMPT_SLIM).toContain(rule);
+      expect(ANALYSIS_SYSTEM_PROMPT).toContain(rule);
+    }
+    const schema = ANALYSIS_SYSTEM_PROMPT_SLIM.slice(ANALYSIS_SYSTEM_PROMPT_SLIM.indexOf("OUTPUT:"));
+    expect(schema).toContain('"whatYourValueMeans"');
+    expect(schema).not.toMatch(/inPlainWords|whatItMeasures|lifestyle|overallLifestyle/);
+  });
+  it("the validator accepts slim output without inPlainWords but still checks a present one", async () => {
+    const { validateAnalysisV3 } = await import("@/lib/ai/validate");
+    const input = {
+      expectedNames: ["HDL Cholesterol"],
+      expectUrgent: false,
+      flagByName: { "HDL Cholesterol": "low" },
+      directionByName: { "HDL Cholesterol": "higher_is_better" },
+      providedQuestions: ["Is my HDL Cholesterol of 25 mg/dL worth rechecking?"],
+      allowedSummaryNumbers: ["25", "40"],
+    };
+    const out = (p: Record<string, unknown>) =>
+      JSON.stringify({
+        summary: "One result is below the range your lab printed.",
+        reportSummary: "Your HDL Cholesterol of 25 mg/dL is below your lab's range.",
+        urgentCare: false,
+        parameters: [{ canonicalName: "HDL Cholesterol", whatYourValueMeans: "Your value is below the range your lab printed.", direction: "higher_is_better", ...p }],
+        questionGroups: [{ group: "about_this_result", questions: ["Is my HDL Cholesterol of 25 mg/dL worth rechecking?"] }],
+      });
+    expect(validateAnalysisV3(out({}), { ...input, slim: true }).ok).toBe(true);
+    expect(validateAnalysisV3(out({}), input).ok).toBe(false);
+    expect(validateAnalysisV3(out({ inPlainWords: "It has 2 jobs (sometimes)." }), { ...input, slim: true }).ok).toBe(false);
+  });
+  it("shown-only collection leaves out the AI's unshown fields and marks library text", async () => {
+    const { collectReportStrings } = await import("@/lib/results/report-prose");
+    const parts = {
+      params: [],
+      analysis: { summary: "A hidden summary sentence.", urgentCare: false, parameters: [], language: "en" } as never,
+      analysisByName: {},
+      fallbackByCanonical: new Map(),
+      reportSummary: { partA: [], partB: [], reassuring: [], partC: "", cannotDetermine: [] } as never,
+      questionGroups: [],
+      guide: { whatToBring: ["Your lab report (the original)"], whatToTell: [], questions: [], nextChecks: [] } as never,
+      glance: { systems: [], foodTips: [], retest: { systemName: "" } } as never,
+    };
+    const library = new Set<string>();
+    expect(collectReportStrings(parts as never)).toContain("A hidden summary sentence.");
+    const shown = collectReportStrings(parts as never, { shownOnly: true, library });
+    expect(shown).not.toContain("A hidden summary sentence.");
+    expect(library.has("Your lab report (the original)")).toBe(true);
+  });
+  it("a sentence kept in English is marked in the reader's language", async () => {
+    const { translator } = await import("@/lib/results/report-prose");
+    const tr = translator({ strings: { Hello: "नमस्ते" }, rejected: ["Kept"] }, "अभी हिंदी में नहीं")!;
+    expect(tr("Hello")).toBe("नमस्ते");
+    expect(tr("Kept")).toBe("Kept (अभी हिंदी में नहीं)");
+    expect(tr("Other")).toBe("Other");
+  });
+  it("translation memory keys on the exact English text", async () => {
+    const { sourceHash, memoryLookup } = await import("@/lib/ai/translation-memory");
+    expect(await sourceHash("a")).not.toBe(await sourceHash("a "));
+    const rows = [{ source_hash: await sourceHash("Liver"), source: "Liver", target: "लिवर" }];
+    const fake = { from: () => ({ select: () => ({ eq: () => ({ in: async () => ({ data: rows, error: null }) }) }) }) };
+    const got = await memoryLookup(fake as never, "hi", ["Liver", "Kidney"]);
+    expect(got.get("Liver")).toBe("लिवर");
+    expect(got.has("Kidney")).toBe(false);
+  });
+  it("every switch exists and defaults on", () => {
+    const sql = readFileSync("supabase/migrations/0040_feature_flags_translation_memory.sql", "utf8");
+    for (const k of ["slim_analysis", "lang_shown_only", "lang_memory", "lang_english_note"]) expect(sql).toContain(`('${k}', true`);
+    for (const lang of ["en", ...LANGS]) expect(locale(lang).localize.englishOnly).toBeTruthy();
+  });
+});

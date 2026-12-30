@@ -17,7 +17,8 @@
     "unknownTest": "{name}: ainda não conhecemos este exame. Pergunte ao seu médico o que ele mede e se o seu valor está bom para você.",
     "apptCopy": "Copiar perguntas",
     "apptCopied": "Copiadas",
-    "apptPrint": "Imprimir"
+    "apptPrint": "Imprimir",
+    "englishOnly": "ainda sem tradução"
   },
   "results": {
     "reportFor": "Exame de {name}",

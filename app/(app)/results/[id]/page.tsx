@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { flagOn } from "@/lib/flags";
 import { cookies } from "next/headers";
 import Link from "next/link";
 import {
@@ -501,7 +502,11 @@ export default async function ResultsPage({
       .eq("language", locale)
       .maybeSingle();
     if (!locError) {
-      tr = translator(loc?.output);
+      // 31 Dec 2026 — sentences the checks kept in English carry a native note.
+      const note = (await flagOn(service, "lang_english_note", true))
+        ? (await getTranslations({ locale, namespace: "localize" }))("englishOnly")
+        : undefined;
+      tr = translator(loc?.output, note);
       needsLocalizing = !tr;
     }
   }

@@ -17,7 +17,8 @@
     "unknownTest": "{name}: لا نعرف هذا التحليل بعد. اسأل طبيبك ماذا يقيس، وهل رقمك مناسب لك.",
     "apptCopy": "انسخ الأسئلة",
     "apptCopied": "تم النسخ",
-    "apptPrint": "اطبع"
+    "apptPrint": "اطبع",
+    "englishOnly": "لم تُترجم بعد"
   },
   "results": {
     "reportFor": "تقرير {name}",

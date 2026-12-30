@@ -190,6 +190,8 @@ export interface LocalizeResult {
   tokensOut: number;
   /** 31 Dec 2026 — timing, so slow batches are visible in the database. */
   durationMs?: number;
+  /** Strings sent but kept in English by the checks. */
+  rejected?: string[];
   batches?: Array<{ chars: number; writeMs: number; backMs: number; attempts: number; ok: boolean }>;
   modelVersion?: string;
 }
@@ -319,6 +321,7 @@ export async function localizeStrings(
     tokensIn,
     tokensOut,
     durationMs: Date.now() - started,
+    rejected: strings.filter((s) => !pairs.some(([en]) => en === s)),
     batches: batchLog,
     modelVersion,
   };

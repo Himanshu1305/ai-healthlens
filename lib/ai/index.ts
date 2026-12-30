@@ -21,6 +21,8 @@ import {
 import {
   ANALYSIS_SYSTEM_PROMPT,
   ANALYSIS_PROMPT_VERSION,
+  ANALYSIS_SYSTEM_PROMPT_SLIM,
+  ANALYSIS_PROMPT_VERSION_SLIM,
   buildUserPrompt,
   type UserPromptParamV2,
 } from "@/prompts/analysis-v3";
@@ -108,6 +110,8 @@ const defaultCallModel: CallModel = async (system, user, tier) => {
 export interface AnalyzeOptions {
   callModel?: CallModel;
   referenceYear?: number;
+  /** 31 Dec 2026 — write only the fields the page shows (flag slim_analysis). */
+  slim?: boolean;
 }
 
 /**
@@ -199,7 +203,7 @@ export async function analyzeReport(
     ),
   ];
 
-  const userPrompt = buildUserPrompt({
+  const builtPrompt = buildUserPrompt({
     ageRange: sanitized.ageRange,
     sex: sanitized.sex,
     knownConditions: sanitized.knownConditions,
@@ -210,8 +214,12 @@ export async function analyzeReport(
     readTogether: reportSummary.partB.map((b) => b.text),
     steady: reportSummary.partC,
   });
+  // Slim output has no lifestyle lists, so the dietary-context line is dropped
+  // (it would only invite diet advice into the value explanation).
+  const userPrompt = opts.slim ? builtPrompt.replace(/^For (Indian|global) users:[^\n]*\n?/m, "") : builtPrompt;
 
   // 2. Route + call, escalating on model failure.
+  const systemPrompt = opts.slim ? ANALYSIS_SYSTEM_PROMPT_SLIM : ANALYSIS_SYSTEM_PROMPT;
   const failed: ModelTier[] = [];
   let text = "";
   let tier: ModelTier = routeModel(avgConfidence, failed).model;
@@ -225,7 +233,7 @@ export async function analyzeReport(
   for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
     tier = routeModel(avgConfidence, failed).model;
     try {
-      const r = await callModel(ANALYSIS_SYSTEM_PROMPT, userPrompt, tier);
+      const r = await callModel(systemPrompt, userPrompt, tier);
       text = r.text;
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
@@ -249,6 +257,7 @@ export async function analyzeReport(
     directionByName,
     providedQuestions,
     allowedSummaryNumbers,
+    slim: !!opts.slim,
   };
   let result: ValidationResult = validateAnalysisV3(text, v3Input);
   if (!result.ok) {
@@ -256,7 +265,7 @@ export async function analyzeReport(
       userPrompt +
       `\n\nYour previous response was rejected (${result.reason}). Respond again with ONLY valid JSON matching the schema, using exactly these canonicalName values: ${expectedNames.join(", ") || "(none)"}, and set urgentCare to ${expectUrgent}.`;
     try {
-      const retry = await callModel(ANALYSIS_SYSTEM_PROMPT, corrective, tier);
+      const retry = await callModel(systemPrompt, corrective, tier);
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
@@ -281,6 +290,6 @@ export async function analyzeReport(
       gemini_key_used: geminiKeyUsed,
       ...(modelVersion ? { model_version: modelVersion } : {}),
     },
-    promptVersion: ANALYSIS_PROMPT_VERSION,
+    promptVersion: opts.slim ? ANALYSIS_PROMPT_VERSION_SLIM : ANALYSIS_PROMPT_VERSION,
   };
 }
