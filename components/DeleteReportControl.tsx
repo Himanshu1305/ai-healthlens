@@ -18,15 +18,32 @@ import {
  * It sits as a SIBLING of the report-card link (never nested inside it), so a
  * click here never navigates to the report.
  */
+export type DeleteLabels = {
+  deleteReport: string;
+  deleteReportConfirm: string;
+  /** Contains "{name}". */
+  deleteReportConfirmMember: string;
+  deleteAttestPermission: string;
+  deleteAttestSignaturePlaceholder: string;
+  deleteReportYes: string;
+  deleteReportError: string;
+  cancel: string;
+};
+
 export function DeleteReportControl({
   reportId,
   memberLabel,
+  labels,
 }: {
   reportId: string;
   memberLabel?: string | null;
+  /** 30 Dec 2026 — the dashboard passes these in the reader's language. */
+  labels?: DeleteLabels;
 }) {
-  const t = useTranslations("profile");
-  const ts = useTranslations("settings");
+  const tp = useTranslations("profile");
+  const tsp = useTranslations("settings");
+  const t = (k: Exclude<keyof DeleteLabels, "deleteReportConfirmMember" | "cancel">) => labels?.[k] ?? tp(k);
+  const ts = (k: "cancel") => labels?.cancel ?? tsp(k);
   const [state, formAction] = useActionState<DeleteReportState, FormData>(deleteReportAction, {});
   const [confirming, setConfirming] = useState(false);
   const [permission, setPermission] = useState(false);
@@ -52,7 +69,11 @@ export function DeleteReportControl({
         <div data-testid="delete-report-confirm">
           <p className="mb-2 flex items-center gap-2 text-sm text-ink">
             <TriangleAlert className="size-4 shrink-0 text-status-warn" aria-hidden />
-            {memberLabel ? t("deleteReportConfirmMember", { name: memberLabel }) : t("deleteReportConfirm")}
+            {memberLabel
+              ? labels
+                ? labels.deleteReportConfirmMember.replace("{name}", memberLabel)
+                : tp("deleteReportConfirmMember", { name: memberLabel })
+              : t("deleteReportConfirm")}
           </p>
           {memberLabel && (
             <div className="mb-3 space-y-2" data-testid="delete-attestation">

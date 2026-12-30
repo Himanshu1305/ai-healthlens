@@ -195,3 +195,38 @@ describe("lab's printed note per test", () => {
     expect(readFileSync("supabase/migrations/0038_report_parameter_lab_note.sql", "utf8")).toContain("add column if not exists lab_note");
   });
 });
+
+describe("round 3 — dashboard cards, delete, assistant, native script", () => {
+  it("card, delete and assistant strings exist in every language with the same placeholders", () => {
+    const en = locale("en");
+    const keys = (ns: string) => Object.keys(en[ns]).filter((k) => en[ns][k] !== "");
+    for (const lang of LANGS) {
+      const l = locale(lang);
+      for (const ns of ["dashboard", "assistant"]) {
+        for (const k of keys(ns)) {
+          expect(l[ns]?.[k], `${lang}.${ns}.${k}`).toBeTruthy();
+          const ph = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+          expect(ph(l[ns][k])).toBe(ph(en[ns][k]));
+        }
+      }
+    }
+  });
+  it("the dashboard card uses the translated words", () => {
+    const page = readFileSync("app/(app)/dashboard/page.tsx", "utf8");
+    expect(page).toContain('t("cardFlagged", { count: vm.flags.count })');
+    expect(page).toContain("labels={deleteLabels}");
+    expect(page).toContain("text={cardText}");
+  });
+  it("the Hindi writer is told to keep everyday words in Devanagari", async () => {
+    const { buildLocalizeSystem } = await import("@/lib/ai/localize-analysis");
+    expect(buildLocalizeSystem("hi")).toContain("never in Latin letters");
+    expect(buildLocalizeSystem("es")).not.toContain("never in Latin letters");
+  });
+  it("card dates read natively with Western digits", async () => {
+    const { localDate } = await import("@/lib/dashboard/report-card");
+    expect(localDate("2026-12-27", "27 Dec 2026", "en")).toBe("27 Dec 2026");
+    const bn = localDate("2026-12-27", "27 Dec 2026", "bn");
+    expect(bn).toMatch(/27/);
+    expect(bn).toMatch(/2026/);
+  });
+});

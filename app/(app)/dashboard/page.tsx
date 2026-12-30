@@ -13,6 +13,8 @@ import { familyCompleteness } from "@/lib/engagement/family";
 import {
   buildReportCard,
   reportDateLine,
+  localDate,
+  panelLabelKey,
   sortReports,
   visibleReports,
   type CardParam,
@@ -52,7 +54,15 @@ const TONE: Record<CardTone, { text: string; Icon: typeof Check }> = {
   muted: { text: "text-muted", Icon: HelpCircle },
 };
 
-function FlagSummary({ vm }: { vm: ReportCardVM }) {
+/** 30 Dec 2026 — the card's words in the reader's language (built on the server). */
+type CardText = {
+  date: (vm: ReportCardVM) => string;
+  flags: (vm: ReportCardVM) => string;
+  panel: (label: string) => string;
+  more: (n: number) => string;
+};
+
+function FlagSummary({ vm, text }: { vm: ReportCardVM; text?: CardText }) {
   const c = TONE[vm.flags.tone];
   const Icon = c.Icon;
   return (
@@ -61,7 +71,7 @@ function FlagSummary({ vm }: { vm: ReportCardVM }) {
       data-testid="card-flags"
     >
       <Icon className="size-4 shrink-0" aria-hidden />
-      {vm.flags.label}
+      {text ? text.flags(vm) : vm.flags.label}
     </span>
   );
 }
@@ -70,8 +80,10 @@ function ReportCard({
   vm,
   personLabel,
   documentLabel,
+  text,
 }: {
   vm: ReportCardVM;
+  text?: CardText;
   personLabel?: string | null;
   /** Set for an explained document, which has no flag count. */
   documentLabel?: string | null;
@@ -101,7 +113,7 @@ function ReportCard({
             className={`tabular-nums ${whose ? "text-sm text-muted" : "font-medium text-ink"}`}
             data-testid="card-test-date"
           >
-            {reportDateLine(vm.testDate)}
+            {text ? text.date(vm) : reportDateLine(vm.testDate)}
           </p>
           <p className="text-sm text-muted" data-testid="card-lab-name">
             {vm.labName}
@@ -112,15 +124,15 @@ function ReportCard({
             {documentLabel}
           </span>
         ) : (
-          <FlagSummary vm={vm} />
+          <FlagSummary vm={vm} text={text} />
         )}
       </div>
 
       {vm.panels.labels.length > 0 && (
         <p className="mt-3 text-sm text-ink/80" data-testid="card-panels">
-          {vm.panels.labels.join(" · ")}
+          {vm.panels.labels.map((l) => (text ? text.panel(l) : l)).join(" · ")}
           {vm.panels.moreCount > 0 && (
-            <span className="text-muted"> +{vm.panels.moreCount} more</span>
+            <span className="text-muted"> {text ? text.more(vm.panels.moreCount) : `+${vm.panels.moreCount} more`}</span>
           )}
         </p>
       )}
@@ -165,6 +177,38 @@ export default async function DashboardPage({
   const locale = await savedLocale();
   const t = await getTranslations({ locale, namespace: "dashboard" });
   const beta = isBetaActive();
+  const hl = htmlLangFor(locale);
+  type DashKey = Parameters<typeof t>[0];
+  const cardText = {
+    date: (vm: ReportCardVM) =>
+      locale === "en"
+        ? reportDateLine(vm.testDate)
+        : t(vm.testDate.isUpload ? "cardUploaded" : "cardTested", {
+            date: localDate(vm.testDate.iso, vm.testDate.label, hl),
+          }),
+    flags: (vm: ReportCardVM) =>
+      vm.flags.unreadable
+        ? t("cardUnreadable")
+        : vm.flags.count === 0
+          ? t("cardAllInRange")
+          : t("cardFlagged", { count: vm.flags.count }),
+    panel: (label: string) => {
+      const k = panelLabelKey(label);
+      return k ? t(k as DashKey) : label;
+    },
+    more: (n: number) => t("cardMore", { count: n }),
+  };
+  const deleteLabels = {
+    deleteReport: t("delDelete"),
+    deleteReportConfirm: t("delConfirm"),
+    // A plain string with {name} (functions cannot cross to a client component).
+    deleteReportConfirmMember: t.raw("delConfirmMember") as string,
+    deleteAttestPermission: t("delAttest"),
+    deleteAttestSignaturePlaceholder: t("delSignPlaceholder"),
+    deleteReportYes: t("delYes"),
+    deleteReportError: t("delError"),
+    cancel: t("delCancel"),
+  };
   const langAttrs = {
     lang: htmlLangFor(locale),
     dir: localeDir(locale),
@@ -438,16 +482,17 @@ export default async function DashboardPage({
                     vm={buildReportCard(r, paramsByReport.get(r.id) ?? [])}
                     personLabel={personLabel}
                     documentLabel={documents.has(r.id) ? d(DOCUMENT_TYPE_KEY[documents.get(r.id)!]) : null}
+                    text={cardText}
                   />
                 ) : (
                   <PendingCard
                     id={r.id}
-                    dateLabel={reportDateLine(buildReportCard(r, []).testDate)}
+                    dateLabel={cardText.date(buildReportCard(r, []))}
                     statusLabel={statusLabel(r.status)}
                   />
                 )}
                 {/* Report deletion — the SINGLE implementation, on the Dashboard. */}
-                <DeleteReportControl reportId={r.id} memberLabel={memberLabel} />
+                <DeleteReportControl reportId={r.id} memberLabel={memberLabel} labels={deleteLabels} />
               </div>
             </li>
           );

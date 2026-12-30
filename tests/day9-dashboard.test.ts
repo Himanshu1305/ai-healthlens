@@ -39,7 +39,7 @@ const P = (over: Partial<CardParam>): CardParam => ({
 describe("day9 dashboard card — positive", () => {
   it("a report with report_date shows the test date (not upload)", () => {
     const vm = buildReportCard(report(), []);
-    expect(vm.testDate).toEqual({ label: "10 Oct 2024", isUpload: false });
+    expect(vm.testDate).toMatchObject({ label: "10 Oct 2024", isUpload: false });
   });
 
   it("panel summary renders human labels", () => {
