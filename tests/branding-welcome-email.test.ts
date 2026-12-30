@@ -114,7 +114,8 @@ describe("welcome email — edge", () => {
   it("the plain-text alternative conveys the same information as the HTML", () => {
     const text = htmlToText(rendered.html);
     expect(text).toContain("Welcome to ReadMyReport.");
-    expect(text).toContain("Your first two reports are free");
+    // During the Friends & Family beta (lib/beta.ts) the offer line changes.
+    expect(text).toMatch(/Your first two reports are free|Every Pro feature is free until 31 January 2027/);
     expect(text).toContain(`${APP}/upload`); // CTA survives as a real link
     expect(text).not.toContain("<"); // no leftover markup
   });
@@ -132,7 +133,7 @@ describe("welcome email — compliance (B7)", () => {
   it("a deliberate preheader is set (not the logo alt or a stray link)", () => {
     // The hidden preheader span carries the deliberate ~90-char string.
     expect(rendered.html).toMatch(
-      /display:none[^>]*>Thanks for signing up — your first two reports are free, every value explained in plain English\./,
+      /display:none[^>]*>Thanks for signing up — (your first two reports are free|every Pro feature is free until 31 January 2027), every value explained in plain English\./,
     );
   });
 
@@ -142,5 +143,18 @@ describe("welcome email — compliance (B7)", () => {
 
   it("a non-empty plain-text alternative can be derived", () => {
     expect(htmlToText(rendered.html).length).toBeGreaterThan(200);
+  });
+
+  it("greets by first name, shows the beta offer, and links the free tools (30 Dec 2026)", () => {
+    const inBeta = welcome({ brand: brand.name, appUrl: APP, name: "Asha Rao", email: "a@example.com", now: new Date("2027-01-10T00:00:00Z") });
+    expect(inBeta.html).toContain("Hi Asha,");
+    expect(inBeta.html).toContain("Every Pro feature is free until 31 January 2027");
+    for (const path of ["/calculators/biological-age", "/calculators", "/enter-results", "/meera", "/annual-blood-test-review", "/parents-health", "/languages"]) {
+      expect(inBeta.html).toContain(`href="${APP}${path}"`);
+    }
+    expect(inBeta.html).toContain("PhenoAge");
+    const after = welcome({ brand: brand.name, appUrl: APP, name: null, email: null, now: new Date("2027-02-02T00:00:00Z") });
+    expect(after.html).toContain("Your first two reports are free.");
+    expect(after.html).toContain("Hi there,");
   });
 });
