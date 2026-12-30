@@ -15,7 +15,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (p: string) => readFileSync(join(root, p), "utf8");
 const locales = JSON.parse(read("locales/en.json")) as Record<string, Record<string, string>>;
 const APP = "https://readmyreport.com";
-const rendered = renderWelcome({ brand: "ReadMyReport", appUrl: APP, name: "Asha", email: "a@x.com" });
+// Rendered as after the Friends & Family beta (lib/beta.ts), when the standard copy returns.
+const rendered = renderWelcome({ brand: "ReadMyReport", appUrl: APP, name: "Asha", email: "a@x.com", now: new Date("2027-02-15T00:00:00Z") });
 
 describe("Phase 4 — positive: the new welcome copy + consent label", () => {
   it("the welcome template renders the final verbatim copy", () => {
