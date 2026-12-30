@@ -172,22 +172,38 @@ export interface GeminiResult {
 
 /** One system-prompt invocation against ONE key. Injectable so tests never call
  *  the live API. Includes the same-key transient backoff loop. */
+export interface SystemCallOptions {
+  /** 30 Dec 2026 — "minimal" asks the model to think as little as possible:
+   *  right for rewriting/translating, where thinking only added time (a 43-test
+   *  Hindi report took ~110 s). If the model rejects the setting, the call is
+   *  retried once without it, so this can never break a request. */
+  thinking?: "minimal";
+}
+
 export type SystemInvoke = (
   key: string,
   system: string,
   user: string,
   model: "flash" | "pro",
+  opts?: SystemCallOptions,
 ) => Promise<GeminiResult>;
 
-const realSystemInvoke: SystemInvoke = async (key, system, user, model) => {
+const realSystemInvoke: SystemInvoke = async (key, system, user, model, opts) => {
   const genAI = new GoogleGenerativeAI(key);
   let lastErr: unknown;
+  let thinkingRejected = false;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
       const client = genAI.getGenerativeModel({
         model: MODEL_IDS[model],
         systemInstruction: system,
-        generationConfig: { responseMimeType: "application/json" },
+        generationConfig: {
+          responseMimeType: "application/json",
+          // Not in this SDK's types yet; the REST API accepts it as-is.
+          ...(opts?.thinking && !thinkingRejected
+            ? ({ thinkingConfig: { thinkingLevel: opts.thinking } } as Record<string, unknown>)
+            : {}),
+        },
       });
       const result = await client.generateContent(user);
       const usage = result.response.usageMetadata;
@@ -200,6 +216,13 @@ const realSystemInvoke: SystemInvoke = async (key, system, user, model) => {
     } catch (err) {
       lastErr = err;
       const msg = (err as Error)?.message ?? "";
+      if (opts?.thinking && !thinkingRejected && /thinking/i.test(msg)) {
+        // The model does not accept this thinking setting: go on without it.
+        thinkingRejected = true;
+        console.warn(`[gemini] thinking setting rejected for model=${model}; retrying without it`);
+        attempt--;
+        continue;
+      }
       if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
         console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
         await sleep(BACKOFF_MS[attempt]);
@@ -226,9 +249,10 @@ export async function callGeminiWithSystem(
   user: string,
   model: "flash" | "pro",
   invoke: SystemInvoke = realSystemInvoke,
+  opts?: SystemCallOptions,
 ): Promise<GeminiResult & { keyUsed: GeminiKeyUsed }> {
   const { value, keyUsed } = await callWithKeyFailover(
-    (key) => invoke(key, system, user, model),
+    (key) => (opts ? invoke(key, system, user, model, opts) : invoke(key, system, user, model)),
     `analysis:${model}`,
   );
   return { ...value, keyUsed };

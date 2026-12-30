@@ -8,7 +8,7 @@ import { structuredExtract, type StructuredInvoke } from "@/lib/pipeline/structu
 
 const ORDER = [
   "name", "sourceText", "resultType", "value", "valueText",
-  "valueOperator", "unit", "refLow", "refHigh", "refText", "confidence",
+  "valueOperator", "unit", "refLow", "refHigh", "refText", "labNote", "confidence",
 ];
 
 function okInvoke(rows: unknown[]): StructuredInvoke {

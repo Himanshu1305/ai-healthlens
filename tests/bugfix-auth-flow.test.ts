@@ -21,7 +21,7 @@ describe("bugfix-auth-flow: confirmation callback (positive)", () => {
     ).toBe("/dashboard");
   });
 
-  it("a valid confirmation for a new user routes via consent (signed in)", () => {
+  it("a valid confirmation for a new user lands on the dashboard; consent waits for the first upload (30 Dec 2026)", () => {
     expect(
       decideCallbackRedirect({
         code: "abc",
@@ -30,7 +30,16 @@ describe("bugfix-auth-flow: confirmation callback (positive)", () => {
         profileExists: false,
         confirmationContext: true,
       }),
-    ).toBe("/consent?next=%2Fdashboard");
+    ).toBe("/dashboard");
+    expect(
+      decideCallbackRedirect({
+        code: "abc",
+        next: "/upload",
+        exchangeOk: true,
+        profileExists: false,
+        confirmationContext: true,
+      }),
+    ).toBe("/consent?next=%2Fupload");
   });
 });
 

@@ -15,6 +15,17 @@ import { bandIndexForValue, type DisplayBand } from "@/lib/results/bands";
  * The `printed-bands` testid is retained (earlier journeys assert the band labels
  * are visible); the value marker adds the new "where do I fall" signal.
  */
+/** Where a value sits inside a band's printed bounds, 0..1 (kept off the edges).
+ *  "5.7–6.4" with 6 → 0.43; one-sided ("6.5+", "under 40") → the middle. */
+export function positionInBand(text: string, value: number): number {
+  const nums = (text.replace(/,/g, "").match(/\d+(?:\.\d+)?/g) ?? []).map(Number);
+  if (nums.length >= 2 && Number.isFinite(value)) {
+    const [lo, hi] = [Math.min(nums[0], nums[1]), Math.max(nums[0], nums[1])];
+    if (hi > lo) return Math.min(0.9, Math.max(0.1, (value - lo) / (hi - lo)));
+  }
+  return 0.5;
+}
+
 export function BandedScale({
   bands,
   value,
@@ -54,6 +65,17 @@ export function BandedScale({
             >
               <span className="block truncate font-medium text-ink/70">{b.label}</span>
               <span className="block tabular-nums">{b.text}</span>
+              {active && (
+                // 30 Dec 2026 — the reader's dot sits INSIDE their band, placed by
+                // where the value falls between the band's printed bounds.
+                <span aria-hidden className="relative block h-2.5 translate-y-1">
+                  <span
+                    data-testid="band-dot"
+                    className="absolute top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-brand ring-2 ring-paper"
+                    style={{ left: `${positionInBand(b.text, value) * 100}%` }}
+                  />
+                </span>
+              )}
             </div>
           );
         })}

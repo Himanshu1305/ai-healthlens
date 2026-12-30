@@ -33,6 +33,10 @@ export function ProcessingScreen({
   const [documentsSupported, setDocumentsSupported] = useState(false);
   const router = useRouter();
   const [view, setView] = useState<View>("processing");
+  // 30 Dec 2026 — past 90 s we KEEP the progress screen and add a calm note.
+  // Swapping it for "taking longer than usual" read as a failure while the
+  // report was still on track (a 43-test report takes ~2 minutes).
+  const [longWait, setLongWait] = useState(false);
   const [status, setStatus] = useState<string>("queued");
   const [failureStage, setFailureStage] = useState<string | null>(null);
 
@@ -67,7 +71,7 @@ export function ProcessingScreen({
         stopped = true;
         setView("slow");
       } else if (decision === "timeout") {
-        setView("slow");
+        setLongWait(true);
       }
     }
 
@@ -123,7 +127,7 @@ export function ProcessingScreen({
         clearInterval(tick);
         return;
       }
-      if (ms >= TIMEOUT_MS) setView((v) => (v === "processing" ? "slow" : v));
+      if (ms >= TIMEOUT_MS) setLongWait(true);
       if (ms % POLL_INTERVAL_MS < 1000) void poll();
     }, 1000);
 
@@ -196,6 +200,11 @@ export function ProcessingScreen({
       >
         {stageText}
       </p>
+      {longWait && (
+        <p data-testid="processing-long-wait" className="mt-3 text-sm text-muted">
+          {t("longWait")}
+        </p>
+      )}
     </div>
   );
 }

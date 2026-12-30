@@ -48,6 +48,17 @@ function matches(flag: string, pattern: FlagPattern): boolean {
   return flag === "normal";
 }
 
+/** Pattern families, so related rules (three lipid patterns) give one line. */
+export function checkFamily(label: string): string {
+  const l = label.toLowerCase();
+  if (/lipid|cholesterol|hdl|ldl|triglycer/.test(l)) return "lipid";
+  if (/sugar|glucose|insulin|hba1c|diabet/.test(l)) return "sugar";
+  if (/thyroid|tsh/.test(l)) return "thyroid";
+  if (/liver|\balt\b|\bast\b|bilirubin/.test(l)) return "liver";
+  if (/kidney|creatinine|urea|egfr/.test(l)) return "kidney";
+  return l;
+}
+
 export interface GuideParam {
   canonical: string;
   flag: string;
@@ -94,15 +105,29 @@ export function buildAppointmentGuide(input: {
   // Section D — nextTests from the combination rules that fired on this report.
   const flagByName = new Map(input.params.map((p) => [p.canonical, p.flag]));
   const nextChecks: string[] = [];
+  const fired_: Array<{ pattern: string; tests: string }> = [];
   for (const rule of COMBINATION_RULES) {
     const fired = rule.params.every((rp) => {
       const f = flagByName.get(rp.canonical);
       return f != null && matches(f, rp.pattern);
     });
     if (fired && rule.patternName && rule.nextTests) {
-      nextChecks.push(`For ${rule.patternName}, your doctor may want to check ${rule.nextTests}.`);
+      fired_.push({ pattern: rule.patternName, tests: rule.nextTests });
     }
   }
+  // 30 Dec 2026 — several lipid rules fired on one report and printed four
+  // near-identical lines. Keep one line per pattern family, and drop a test list
+  // already contained in a longer one.
+  const byFamily = new Map<string, { pattern: string; tests: string }>();
+  for (const f of fired_) {
+    const key = checkFamily(f.pattern);
+    const prev = byFamily.get(key);
+    if (!prev || f.tests.length > prev.tests.length) byFamily.set(key, f);
+  }
+  const kept = [...byFamily.values()].filter(
+    (f, _i, all) => !all.some((o) => o !== f && o.tests.length > f.tests.length && o.tests.includes(f.tests)),
+  );
+  for (const f of kept) nextChecks.push(`For ${f.pattern}, your doctor may want to check ${f.tests}.`);
   if (nextChecks.length === 0) {
     nextChecks.push("Your doctor will review your results alongside your symptoms and history.");
   }

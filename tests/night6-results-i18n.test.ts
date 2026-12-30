@@ -78,7 +78,7 @@ describe("NIGHT6 Task 5 — POSITIVE", () => {
           n++;
         }
       }
-      expect(n).toBe(263); // Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading, + parameters.qCutoff
+      expect(n).toBe(265); // 30 Dec 2026: + results.status_calculated, + results.labNoteLabel. Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading, + parameters.qCutoff
     });
 
     it(`${code}: every string parses + formats as ICU under the '${code}' locale (plurals 1 and 5)`, () => {
@@ -140,7 +140,7 @@ describe("NIGHT6 Task 5 — NEGATIVE", () => {
         }
       }
     }
-    expect(checked).toBe(5 * 263);
+    expect(checked).toBe(5 * 265);
   });
 
   it("brand + product names are never translated", () => {
@@ -166,10 +166,11 @@ describe("NIGHT6 Task 5 — EDGE", () => {
       // + scale (the "Your result" / "Scale" captions on result cards, Dec 2026),
       // + urgent (the "Get help now" box heading on acute-marker guides, Dec 2026);
       // + the 27 Dec features: reading sidebar, share card, voice, manual entry, documents;
-      // + the Friends & Family beta (29 Dec): feedback, beta.
+      // + the Friends & Family beta (29 Dec): feedback, beta;
+      // + 30 Dec: dashboard and consent follow the reader's language.
       const added = [
         "glance", "localize", "upload", "processing", "review", "footer", "disclaimer", "chrome", "scale", "urgent",
-        "readingSidebar", "shareCard", "voice", "manual", "documents", "feedback", "beta",
+        "readingSidebar", "shareCard", "voice", "manual", "documents", "feedback", "beta", "dashboard", "consent",
       ];
       expect(Object.keys(mod).sort()).toEqual([...NS, ...added].sort());
     }

@@ -14,7 +14,10 @@
     "groupChanges": "Changes since your last report",
     "groupBigger": "The bigger picture",
     "countResults": "{count, plural, one {# result} other {# results}}",
-    "unknownTest": "{name}: we do not know this test yet. Ask your doctor what it checks and whether your value is okay for you."
+    "unknownTest": "{name}: we do not know this test yet. Ask your doctor what it checks and whether your value is okay for you.",
+    "apptCopy": "Copy questions",
+    "apptCopied": "Copied",
+    "apptPrint": "Print"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -275,7 +278,9 @@
     "c3Label": "Email me reminders",
     "c3Desc": "A gentle nudge when a retest is due. No marketing emails.",
     "continue": "Continue",
-    "requiredError": "This is needed to use {brand}"
+    "requiredError": "This is needed to use {brand}",
+    "requiredTag": "Required",
+    "c2Safety": "Stored in India on SOC 2 Type 2 and ISO 27001 certified infrastructure, encrypted at rest and in transit. Only you can see it. We never sell it or use it to train AI."
   },
   "upload": {
     "title": "Upload your report",
@@ -334,7 +339,8 @@
     "failedExtraction": "We couldn't extract results from this report format.",
     "failedAnalysis": "We had trouble analysing this report. Please try again.",
     "failedDocumentTypeTitle": "This doesn't look like a lab report.",
-    "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents."
+    "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents.",
+    "longWait": "Big reports can take 2–3 minutes. Keep this page open — your results will open by themselves."
   },
   "review": {
     "title": "Check these values before we analyse",
@@ -456,7 +462,9 @@
     "systemGroupOut": "Out of range",
     "systemGroupWithin": "Within range",
     "systemGroupNotTested": "Not tested in this report",
-    "systemNotTestedNote": "For completeness — these tests in this group were not part of this report."
+    "systemNotTestedNote": "For completeness — these tests in this group were not part of this report.",
+    "status_calculated": "Worked out from your other results — no separate range printed",
+    "labNoteLabel": "Note printed by your lab"
   },
   "errors": {
     "genericTitle": "Something went wrong",
@@ -497,7 +505,10 @@
     "personSelectorLabel": "Whose reports to show",
     "compareNeedsTwo": "Comparison needs at least two reports. Upload another to see how your results change.",
     "personEmpty": "No reports for {name} yet. Upload one to start their history.",
-    "personEmptyCta": "Upload a report"
+    "personEmptyCta": "Upload a report",
+    "emptyCtaBeta": "Analyse a report",
+    "emptyFreeTitleBeta": "Free during our beta",
+    "emptyFreeBodyBeta": "All Pro features are free until 31 January 2027 — no card needed. Every value is always visible; safety is never gated."
   },
   "annualReview": {
     "title": "Your year in review",

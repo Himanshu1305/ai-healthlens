@@ -45,7 +45,7 @@ describe("OVERNIGHT2 Task 11 — positive", () => {
     expect(card).toMatch(/refLow=\{p\.hasRange \? p\.refLow : null\}/);
     expect(card).toMatch(/refHigh=\{p\.hasRange \? p\.refHigh : null\}/);
     // The dual-threshold note renders alongside, from the content layer.
-    expect(card).toMatch(/m\.rangeContextNote && <RangeContextNote/);
+    expect(card).toMatch(/m\.rangeContextNote && \(?\s*<RangeContextNote/);
   });
 });
 

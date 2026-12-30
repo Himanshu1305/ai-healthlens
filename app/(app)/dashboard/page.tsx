@@ -2,6 +2,11 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Check, TriangleAlert, OctagonAlert, HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { savedLocale } from "@/lib/i18n/saved-lang";
+import { localeDir } from "@/lib/i18n";
+import { htmlLangFor } from "@/lib/i18n/home-lang";
+import { langFontStyle } from "@/content/i18n/fonts";
+import { isBetaActive } from "@/lib/beta";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { loadEngagementData } from "@/lib/engagement/load";
 import { familyCompleteness } from "@/lib/engagement/family";
@@ -156,7 +161,15 @@ export default async function DashboardPage({
   } = await supabase.auth.getUser();
   if (!user) redirect("/login?next=%2Fdashboard");
 
-  const t = await getTranslations("dashboard");
+  // 30 Dec 2026 — the dashboard follows the reader's saved language.
+  const locale = await savedLocale();
+  const t = await getTranslations({ locale, namespace: "dashboard" });
+  const beta = isBetaActive();
+  const langAttrs = {
+    lang: htmlLangFor(locale),
+    dir: localeDir(locale),
+    style: langFontStyle(locale) as React.CSSProperties,
+  };
   const { data } = await supabase
     .from("reports")
     .select("id, created_at, report_date, lab_name, panel_summary, status, patient_name, member_id")
@@ -179,7 +192,7 @@ export default async function DashboardPage({
       { title: t("emptyStep3Title"), body: t("emptyStep3Body") },
     ];
     return (
-      <div className="px-4 py-16 sm:px-6" data-testid="dashboard-empty">
+      <div className="px-4 py-16 sm:px-6" data-testid="dashboard-empty" {...langAttrs}>
         <div className="flex justify-center">
           <EmptyIllustration />
         </div>
@@ -208,8 +221,8 @@ export default async function DashboardPage({
             <p className="mt-1 text-sm text-muted">{t("emptySeeBody")}</p>
           </div>
           <div className="rounded-xl border border-brand/30 bg-brand/5 p-card">
-            <h2 className="font-serif text-lg font-semibold text-ink">{t("emptyFreeTitle")}</h2>
-            <p className="mt-1 text-sm text-ink/80">{t("emptyFreeBody")}</p>
+            <h2 className="font-serif text-lg font-semibold text-ink">{t(beta ? "emptyFreeTitleBeta" : "emptyFreeTitle")}</h2>
+            <p className="mt-1 text-sm text-ink/80">{t(beta ? "emptyFreeBodyBeta" : "emptyFreeBody")}</p>
           </div>
         </div>
 
@@ -218,7 +231,7 @@ export default async function DashboardPage({
             href="/upload"
             className="inline-flex rounded-md bg-brand px-6 py-3 text-sm font-medium text-brand-foreground hover:opacity-95"
           >
-            {t("emptyCta")}
+            {t(beta ? "emptyCtaBeta" : "emptyCta")}
           </Link>
           {/* Calm privacy line — the moat, on the first screen. */}
           <p className="mt-5 text-center text-sm text-muted">
@@ -265,7 +278,7 @@ export default async function DashboardPage({
   // Comparison availability is PER-PERSON (Phase 5) — computed from this
   // person's reports only, so it never offers to compare across people.
   const documents = await loadDocumentTypes(supabase, reports.map((r) => r.id));
-  const d = await getTranslations("documents");
+  const d = await getTranslations({ locale, namespace: "documents" });
   const compare = compareAvailability(reports.filter((r) => !documents.has(r.id)).length);
 
   // Load all parameters for the selected person's COMPLETE reports in one query,
@@ -317,7 +330,7 @@ export default async function DashboardPage({
   const family = familyCompleteness(eng.family, nowISO);
 
   return (
-    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6" data-testid="dashboard-timeline">
+    <div className="mx-auto max-w-[1400px] px-4 py-12 sm:px-6" data-testid="dashboard-timeline" {...langAttrs}>
       <div className="flex items-center justify-between">
         <h1 className="font-serif text-3xl font-semibold text-ink">{t("title")}</h1>
         <Link

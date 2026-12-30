@@ -188,9 +188,11 @@ export interface LocalizeResult {
 
 const CALL_TIMEOUT_MS = 45_000;
 const CHUNK_CHARS = 3500;
-const PARALLEL = 4;
+const PARALLEL = 8;
 
-const defaultCall: LocalizeCall = (system, user) => callGeminiWithSystem(system, user, "flash");
+// Thinking off: a rewrite needs no reasoning pass, and it was most of the wait.
+const defaultCall: LocalizeCall = (system, user) =>
+  callGeminiWithSystem(system, user, "flash", undefined, { thinking: "minimal" });
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;

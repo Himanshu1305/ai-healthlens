@@ -1,7 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
-import { isProtectedPath } from "@/lib/auth/routes";
+import { isConsentGatedPath } from "@/lib/auth/routes";
 import { hasCompletedOnboardingConsent } from "@/lib/consent/write";
 
 /**
@@ -75,7 +75,7 @@ export async function updateSession(
         plan = "free";
       }
       // Only pay for the consent read where it matters — a protected surface.
-      if (isProtectedPath(request.nextUrl.pathname)) {
+      if (isConsentGatedPath(request.nextUrl.pathname)) {
         consentComplete = await hasCompletedOnboardingConsent(
           supabase,
           (user as { id: string }).id,

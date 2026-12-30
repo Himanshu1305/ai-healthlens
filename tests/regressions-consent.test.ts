@@ -20,8 +20,9 @@ const read = (p: string) => readFileSync(join(root, p), "utf8");
 
 describe("finding B — the consent GATE (the real fix; would fail if removed)", () => {
   it("sends a signed-in, NOT-consented user on a protected path to /consent (with next)", () => {
-    expect(consentGateTarget("/dashboard", true, false)).toBe("/consent?next=%2Fdashboard");
-    expect(consentGateTarget("/settings", true, false)).toBe("/consent?next=%2Fsettings");
+    // 30 Dec 2026 — asked at the first upload: the surfaces that start processing.
+    expect(consentGateTarget("/upload", true, false)).toBe("/consent?next=%2Fupload");
+    expect(consentGateTarget("/enter-results", true, false)).toBe("/consent?next=%2Fenter-results");
     expect(consentGateTarget("/family", true, false)).toBe("/consent?next=%2Ffamily");
   });
 
@@ -35,7 +36,8 @@ describe("finding B — the consent GATE (the real fix; would fail if removed)",
 
   it("does NOT gate /consent itself (no redirect loop) or public/upload paths", () => {
     expect(consentGateTarget("/consent", true, false)).toBeNull();
-    expect(consentGateTarget("/upload", true, false)).toBeNull();
+    expect(consentGateTarget("/dashboard", true, false)).toBeNull();
+    expect(consentGateTarget("/settings", true, false)).toBeNull();
     expect(consentGateTarget("/", true, false)).toBeNull();
     expect(consentGateTarget("/parameters/cbc", true, false)).toBeNull();
   });
