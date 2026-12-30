@@ -37,7 +37,18 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "query_failed" }, { status: 500 });
   }
 
+  // 31 Dec 2026 — other-language versions cost money too (migration 0039).
+  let languageSpendUsd = 0;
+  try {
+    const loc = await service.from("analysis_localizations").select("cost_usd").gte("created_at", since).limit(5000);
+    if (!loc.error && Array.isArray(loc.data)) {
+      languageSpendUsd = loc.data.reduce((a, r) => a + (Number((r as { cost_usd: unknown }).cost_usd) || 0), 0);
+    }
+  } catch {
+    /* reports only */
+  }
   const data = {
+    languageSpendUsd,
     reports: (reports.data ?? []) as DailyReportRow[],
     feedback: (feedback.data ?? []) as DailyFeedbackRow[],
     signups: signups.count ?? 0,

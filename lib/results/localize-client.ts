@@ -5,7 +5,10 @@
  * stop waiting for it.
  */
 export const LOCALIZE_POLL_MS = 4000;
-export const LOCALIZE_DEADLINE_MS = 90_000;
+// 31 Dec 2026 — 4 minutes (was 90 s): a big report takes ~2 minutes to write,
+// and at 90 s the page said "couldn't write it" just before it finished. Matches
+// the server's stale-job window (STALE_MS in the localize route).
+export const LOCALIZE_DEADLINE_MS = 240_000;
 
 export type LocalizeOutcome = "ready" | "failed";
 

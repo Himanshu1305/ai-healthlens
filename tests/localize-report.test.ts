@@ -447,12 +447,14 @@ describe("waiting in the browser", () => {
     expect(fetcher).toHaveBeenCalledTimes(3);
   });
 
-  it("gives up at 90s even if the request never returns", async () => {
+  it("gives up at 4 minutes (the server's stale window) even if the request never returns", async () => {
     vi.useFakeTimers();
     const done = waitForLocalization(RID, "hi", { fetcher: vi.fn(() => new Promise<Response>(() => {})) });
     await vi.advanceTimersByTimeAsync(LOCALIZE_DEADLINE_MS);
     expect(await done).toBe("failed");
-    expect(LOCALIZE_DEADLINE_MS).toBeLessThanOrEqual(90_000);
+    // 31 Dec 2026 — big reports take ~2 minutes; 90 s reported a failure just
+    // before the language version finished.
+    expect(LOCALIZE_DEADLINE_MS).toBe(240_000);
     expect(LOCALIZE_POLL_MS).toBeGreaterThanOrEqual(4000);
   });
 

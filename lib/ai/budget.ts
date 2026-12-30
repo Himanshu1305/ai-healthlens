@@ -31,14 +31,29 @@ export function sumCosts(rows: ReadonlyArray<{ cost_usd: number | string | null 
 
 export async function spentTodayUsd(service: SupabaseClient, now: Date = new Date()): Promise<number | null> {
   try {
+    const since = istDayStartIso(now);
     const { data, error } = await service
       .from("reports")
       .select("cost_usd")
-      .gte("created_at", istDayStartIso(now))
+      .gte("created_at", since)
       .not("cost_usd", "is", null)
       .limit(5000);
     if (error || !Array.isArray(data)) return null;
-    return sumCosts(data as Array<{ cost_usd: number | null }>);
+    // 31 Dec 2026 — other-language versions cost money too (migration 0039).
+    // Missing column / table error → count reports only, as before.
+    let langSpend = 0;
+    try {
+      const loc = await service
+        .from("analysis_localizations")
+        .select("cost_usd")
+        .gte("created_at", since)
+        .not("cost_usd", "is", null)
+        .limit(5000);
+      if (!loc.error && Array.isArray(loc.data)) langSpend = sumCosts(loc.data as Array<{ cost_usd: number | null }>);
+    } catch {
+      /* reports only */
+    }
+    return sumCosts(data as Array<{ cost_usd: number | null }>) + langSpend;
   } catch {
     return null; // fail open
   }

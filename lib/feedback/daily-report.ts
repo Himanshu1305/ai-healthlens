@@ -30,6 +30,8 @@ export interface DailyReportData {
   feedback: DailyFeedbackRow[];
   signups: number;
   budgetUsd: number;
+  /** 31 Dec 2026 — spend on other-language versions in the same window. */
+  languageSpendUsd?: number;
 }
 
 /** Plain-words reason for each pipeline failure stage. */
@@ -54,12 +56,17 @@ const ist = (iso: string) =>
 
 export function summarise(d: DailyReportData) {
   const total = d.reports.length;
-  const completed = d.reports.filter((r) => r.status === "completed").length;
+  // 31 Dec 2026 — the stored status is "complete" (not "completed"): every
+  // finished report used to be listed as stuck.
+  const done = (st: string) => st === "complete" || st === "completed";
+  const completed = d.reports.filter((r) => done(r.status)).length;
   const failed = d.reports.filter((r) => r.status === "failed");
   const stuck = d.reports.filter(
-    (r) => r.status !== "completed" && r.status !== "failed" && Date.now() - Date.parse(r.created_at) > 30 * 60 * 1000,
+    (r) => !done(r.status) && r.status !== "failed" && r.status !== "review" && Date.now() - Date.parse(r.created_at) > 30 * 60 * 1000,
   );
-  const spend = d.reports.reduce((a, r) => a + (Number(r.cost_usd) || 0), 0);
+  const spend =
+    d.reports.reduce((a, r) => a + (Number(r.cost_usd) || 0), 0) +
+    (d.languageSpendUsd ?? 0);
   const ups = d.feedback.filter((f) => f.rating === "up").length;
   const downs = d.feedback.filter((f) => f.rating === "down").length;
   return { total, completed, failed, stuck, spend, ups, downs };
