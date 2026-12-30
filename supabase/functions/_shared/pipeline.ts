@@ -427,6 +427,18 @@ export async function runEdgePipeline(
   const setStatus = async (status: ReportStatus) => {
     await supabase.from("reports").update({ status }).eq("id", reportId);
   };
+  // 31 Dec 2026 — step timings (ms) and the reading call's usage, so the stored
+  // cost covers every AI call and slow steps are visible in the database.
+  const t0 = Date.now();
+  const stageMs: Record<string, number> = {};
+  let lastMark = t0;
+  const mark = (name: string) => {
+    const now = Date.now();
+    stageMs[name] = (stageMs[name] ?? 0) + (now - lastMark);
+    lastMark = now;
+  };
+  const readingUsage = { tokensIn: 0, tokensOut: 0, attempts: 0 };
+  let servedModel: string | undefined;
   const fail = async (stage: FailureStage): Promise<PipelineResult> => {
     await supabase
       .from("reports")
@@ -531,6 +543,7 @@ export async function runEdgePipeline(
     visionUsage: VisionExtraction["usage"] | null | undefined,
     labComments: LabComment[] = [],
   ): Promise<PipelineResult> => {
+    mark("pre_analysis");
     await setStatus("analyzing");
     let analysis;
     try {
@@ -538,6 +551,7 @@ export async function runEdgePipeline(
       analysis = await doAnalyze(matches, ctx, 1, region, {
         referenceYear: deps.referenceYear,
       });
+      mark("explanation");
     } catch (err) {
       console.error(`[edge] analysis failed report=${reportId}: ${(err as Error)?.message}`);
       return await fail("analysis");
@@ -563,22 +577,40 @@ export async function runEdgePipeline(
       geminiKeyUsed: analysis.meta.gemini_key_used,
     });
 
-    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
-    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
+    mark("store");
+    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0) + readingUsage.tokensIn;
+    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0) + readingUsage.tokensOut;
     const visionCost = visionUsage
       ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut)
       : 0;
+    // 31 Dec 2026 — the reading (structured extraction) call is part of the cost
+    // too; before this only the explanation was counted. (Photos read through the
+    // vision call, which is already counted as visionUsage.)
+    const readingCost = estimateCost("gemini-flash", readingUsage.tokensIn, readingUsage.tokensOut);
     await supabase
       .from("reports")
       .update({
         tokens_in: totalTokensIn,
         tokens_out: totalTokensOut,
-        cost_usd: analysis.meta.cost_usd + visionCost,
+        cost_usd: analysis.meta.cost_usd + visionCost + readingCost,
         // Clear the transient candidates — the final rows now live in
         // report_parameters; no duplicate health data is retained.
         review_candidates: null,
       })
       .eq("id", reportId);
+    // Timings + served model: own update, so a missing column (before migration
+    // 0039) can never block completing the report.
+    try {
+      await supabase
+        .from("reports")
+        .update({
+          stage_ms: { ...stageMs, total: Date.now() - t0, reading_attempts: readingUsage.attempts },
+          model_version: analysis.meta.model_version ?? servedModel ?? null,
+        })
+        .eq("id", reportId);
+    } catch {
+      /* best effort */
+    }
 
     await setStatus("complete");
 
@@ -797,7 +829,14 @@ export async function runEdgePipeline(
         if (doStructured) {
           try {
             const scrubbed = scrubForExtraction(extracted.rawText, patientName);
-            structuredRows = await doStructured(scrubbed);
+            mark("pdf_text");
+            structuredRows = await doStructured(scrubbed, undefined, (u) => {
+              readingUsage.tokensIn += u.tokensIn;
+              readingUsage.tokensOut += u.tokensOut;
+              readingUsage.attempts += 1;
+              if (u.modelVersion) servedModel = u.modelVersion;
+            });
+            mark("reading");
           } catch (sErr) {
             console.error(`[extract2] structured path threw report=${reportId}: ${(sErr as Error)?.message}`);
             structuredRows = null;

@@ -35,6 +35,8 @@ export interface AnalysisMeta {
   cost_usd: number;
   /** Which Gemini key served the analysis call — 'fallback' means failover fired. */
   gemini_key_used: GeminiKeyUsed;
+  /** 31 Dec 2026 — the concrete model that served the call, when reported. */
+  model_version?: string;
 }
 
 export const MOCK_META: AnalysisMeta = {
@@ -69,6 +71,7 @@ export type CallModel = (
   tokensIn: number;
   tokensOut: number;
   keyUsed?: GeminiKeyUsed;
+  modelVersion?: string;
 }>;
 
 /** Rough cost estimate (INR) per the Day-4 pricing note. */
@@ -217,6 +220,7 @@ export async function analyzeReport(
   // Which Gemini key served the request. Defaults to primary; a transport
   // failover inside the provider flips this to 'fallback'.
   let geminiKeyUsed: GeminiKeyUsed = "primary";
+  let modelVersion: string | undefined;
 
   for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
     tier = routeModel(avgConfidence, failed).model;
@@ -226,6 +230,7 @@ export async function analyzeReport(
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
       geminiKeyUsed = r.keyUsed ?? "primary";
+      modelVersion = r.modelVersion;
       break;
     } catch (err) {
       console.warn(`[analyze] model ${tier} failed: ${(err as Error)?.message}`);
@@ -274,6 +279,7 @@ export async function analyzeReport(
       tokens_out: tokensOut,
       cost_usd: estimateCost(tier, tokensIn, tokensOut),
       gemini_key_used: geminiKeyUsed,
+      ...(modelVersion ? { model_version: modelVersion } : {}),
     },
     promptVersion: ANALYSIS_PROMPT_VERSION,
   };

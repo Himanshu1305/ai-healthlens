@@ -18,7 +18,8 @@ __export(gemini_exports, {
   callGeminiVision: () => callGeminiVision,
   callGeminiWithSystem: () => callGeminiWithSystem,
   callWithKeyFailover: () => callWithKeyFailover,
-  isTransportFailure: () => isTransportFailure
+  isTransportFailure: () => isTransportFailure,
+  responseModelVersion: () => responseModelVersion
 });
 import { GoogleGenerativeAI } from "npm:@google/generative-ai@0.24.1";
 function readEnv(name) {
@@ -95,6 +96,10 @@ async function callGemini(prompt, model) {
     `plain:${model}`
   );
   return value;
+}
+function responseModelVersion(response) {
+  const v = response?.modelVersion;
+  return typeof v === "string" && v ? v.slice(0, 80) : void 0;
 }
 async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke, opts) {
   const { value, keyUsed } = await callWithKeyFailover(
@@ -174,7 +179,8 @@ var init_gemini = __esm({
             text: result.response.text(),
             tokensIn: usage?.promptTokenCount ?? 0,
             // Thinking tokens are billed as output, so count them too.
-            tokensOut: (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0)
+            tokensOut: (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0),
+            modelVersion: responseModelVersion(result.response)
           };
         } catch (err) {
           lastErr = err;
@@ -1539,7 +1545,9 @@ var realStructuredInvoke = async (key, system, documentText, model) => {
   return {
     text: result.response.text(),
     tokensIn: usage?.promptTokenCount ?? 0,
-    tokensOut: usage?.candidatesTokenCount ?? 0
+    // Thinking tokens are billed as output, so they count too.
+    tokensOut: (usage?.candidatesTokenCount ?? 0) + (usage?.thoughtsTokenCount ?? 0),
+    modelVersion: responseModelVersion(result.response)
   };
 };
 function parseRows(text) {
@@ -1549,7 +1557,7 @@ function parseRows(text) {
   }
   return parsed.parameters;
 }
-async function structuredExtract(documentText, invoke = realStructuredInvoke, model = "flash") {
+async function structuredExtract(documentText, invoke = realStructuredInvoke, model = "flash", onUsage) {
   if (!documentText || !documentText.trim()) return [];
   let lastErr;
   for (let attempt = 0; attempt < 3; attempt++) {
@@ -1558,6 +1566,7 @@ async function structuredExtract(documentText, invoke = realStructuredInvoke, mo
         (key) => invoke(key, SYSTEM_PROMPT, documentText, model),
         `extract2:${model}`
       );
+      onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });
       const rows = parseRows(value.text);
       console.log(
         `[extract2] rows=${rows.length} tokensIn=${value.tokensIn} tokensOut=${value.tokensOut} key=${keyUsed} attempt=${attempt + 1}`
@@ -1701,8 +1710,8 @@ function cleanLabNote(note) {
   if (t.length < 15) return null;
   return t.length > 700 ? `${t.slice(0, 697).trimEnd()}\u2026` : t;
 }
-async function extractStructuredRows(documentText, invoke) {
-  const rows = await structuredExtract(documentText, invoke);
+async function extractStructuredRows(documentText, invoke, onUsage) {
+  const rows = await structuredExtract(documentText, invoke, "flash", onUsage);
   if (rows === null) return null;
   const { valid } = validateEvidence(rows, documentText);
   if (valid.length === 0) return null;
@@ -8527,6 +8536,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
   let tokensIn = 0;
   let tokensOut = 0;
   let geminiKeyUsed = "primary";
+  let modelVersion;
   for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
     tier = routeModel(avgConfidence, failed).model;
     try {
@@ -8535,6 +8545,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
       geminiKeyUsed = r.keyUsed ?? "primary";
+      modelVersion = r.modelVersion;
       break;
     } catch (err) {
       console.warn(`[analyze] model ${tier} failed: ${err?.message}`);
@@ -8578,7 +8589,8 @@ Your previous response was rejected (${result.reason}). Respond again with ONLY 
       tokens_in: tokensIn,
       tokens_out: tokensOut,
       cost_usd: estimateCost(tier, tokensIn, tokensOut),
-      gemini_key_used: geminiKeyUsed
+      gemini_key_used: geminiKeyUsed,
+      ...modelVersion ? { model_version: modelVersion } : {}
     },
     promptVersion: ANALYSIS_PROMPT_VERSION
   };
@@ -9250,6 +9262,16 @@ async function runEdgePipeline(reportId, deps = {}) {
   const setStatus = async (status) => {
     await supabase.from("reports").update({ status }).eq("id", reportId);
   };
+  const t0 = Date.now();
+  const stageMs = {};
+  let lastMark = t0;
+  const mark = (name) => {
+    const now = Date.now();
+    stageMs[name] = (stageMs[name] ?? 0) + (now - lastMark);
+    lastMark = now;
+  };
+  const readingUsage = { tokensIn: 0, tokensOut: 0, attempts: 0 };
+  let servedModel;
   const fail = async (stage2) => {
     await supabase.from("reports").update({ status: "failed", failure_stage: stage2 }).eq("id", reportId);
     await supabase.from("usage_events").delete().eq("report_id", reportId);
@@ -9296,6 +9318,7 @@ async function runEdgePipeline(reportId, deps = {}) {
     return { ok: false, status: "failed", failure_stage: "document_type" };
   };
   const analyzeAndComplete = async (matches, ctxMeta, visionUsage, labComments = []) => {
+    mark("pre_analysis");
     await setStatus("analyzing");
     let analysis;
     try {
@@ -9303,6 +9326,7 @@ async function runEdgePipeline(reportId, deps = {}) {
       analysis = await doAnalyze(matches, ctx, 1, region, {
         referenceYear: deps.referenceYear
       });
+      mark("explanation");
     } catch (err) {
       console.error(`[edge] analysis failed report=${reportId}: ${err?.message}`);
       return await fail("analysis");
@@ -9323,17 +9347,26 @@ async function runEdgePipeline(reportId, deps = {}) {
       promptVersion: analysis.promptVersion,
       geminiKeyUsed: analysis.meta.gemini_key_used
     });
-    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0);
-    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0);
+    mark("store");
+    const totalTokensIn = analysis.meta.tokens_in + (visionUsage?.tokensIn ?? 0) + readingUsage.tokensIn;
+    const totalTokensOut = analysis.meta.tokens_out + (visionUsage?.tokensOut ?? 0) + readingUsage.tokensOut;
     const visionCost = visionUsage ? estimateCost("gemini-flash", visionUsage.tokensIn, visionUsage.tokensOut) : 0;
+    const readingCost = estimateCost("gemini-flash", readingUsage.tokensIn, readingUsage.tokensOut);
     await supabase.from("reports").update({
       tokens_in: totalTokensIn,
       tokens_out: totalTokensOut,
-      cost_usd: analysis.meta.cost_usd + visionCost,
+      cost_usd: analysis.meta.cost_usd + visionCost + readingCost,
       // Clear the transient candidates — the final rows now live in
       // report_parameters; no duplicate health data is retained.
       review_candidates: null
     }).eq("id", reportId);
+    try {
+      await supabase.from("reports").update({
+        stage_ms: { ...stageMs, total: Date.now() - t0, reading_attempts: readingUsage.attempts },
+        model_version: analysis.meta.model_version ?? servedModel ?? null
+      }).eq("id", reportId);
+    } catch {
+    }
     await setStatus("complete");
     try {
       await doNotify(supabase, { id: r.id, owner_id: r.owner_id }, matches);
@@ -9491,7 +9524,14 @@ async function runEdgePipeline(reportId, deps = {}) {
         if (doStructured) {
           try {
             const scrubbed = scrubForExtraction(extracted.rawText, patientName);
-            structuredRows = await doStructured(scrubbed);
+            mark("pdf_text");
+            structuredRows = await doStructured(scrubbed, void 0, (u) => {
+              readingUsage.tokensIn += u.tokensIn;
+              readingUsage.tokensOut += u.tokensOut;
+              readingUsage.attempts += 1;
+              if (u.modelVersion) servedModel = u.modelVersion;
+            });
+            mark("reading");
           } catch (sErr) {
             console.error(`[extract2] structured path threw report=${reportId}: ${sErr?.message}`);
             structuredRows = null;

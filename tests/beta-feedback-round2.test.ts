@@ -230,3 +230,54 @@ describe("round 3 — dashboard cards, delete, assistant, native script", () => 
     expect(bn).toMatch(/2026/);
   });
 });
+
+describe("release A — cost, timings, Hindi wait", () => {
+  it("the reading call's usage is reported and added to the report cost", async () => {
+    const { structuredExtract } = await import("@/lib/pipeline/structured-extract");
+    const seen: number[] = [];
+    await structuredExtract(
+      "Haemoglobin 13.2 g/dL 13-17",
+      async () => ({ text: '{"parameters":[]}', tokensIn: 100, tokensOut: 50, modelVersion: "gemini-x" }),
+      "flash",
+      (u) => seen.push(u.tokensIn, u.tokensOut),
+    ).catch(() => null);
+    expect(seen.slice(0, 2)).toEqual([100, 50]);
+    const pipe = readFileSync("supabase/functions/_shared/pipeline.ts", "utf8");
+    expect(pipe).toContain("analysis.meta.cost_usd + visionCost + readingCost");
+    expect(pipe).toContain("stage_ms:");
+  });
+  it("other-language cost counts toward the daily cap and the daily email", () => {
+    expect(readFileSync("lib/ai/budget.ts", "utf8")).toContain('from("analysis_localizations")');
+    expect(readFileSync("app/api/cron/daily-report/route.ts", "utf8")).toContain("languageSpendUsd");
+    expect(readFileSync("app/api/reports/[id]/localize/route.ts", "utf8")).toContain("cost_usd: estimateCost(");
+  });
+  it("the daily email counts 'complete' reports as done, not stuck", async () => {
+    const { summarise } = await import("@/lib/feedback/daily-report");
+    const old = new Date(Date.now() - 2 * 3600_000).toISOString();
+    const s = summarise({
+      reports: [{ id: "x", status: "complete", failure_stage: null, input_kind: "pdf", cost_usd: 0.1, created_at: old, owner_id: null }],
+      feedback: [],
+      signups: 0,
+      budgetUsd: 5,
+      languageSpendUsd: 0.05,
+    } as never);
+    expect(s.completed).toBe(1);
+    expect(s.stuck).toHaveLength(0);
+    expect(s.spend).toBeCloseTo(0.15);
+  });
+  it("Hindi writing uses 'low' thinking, at most 6 calls at once, and times each batch", async () => {
+    const src = readFileSync("lib/ai/localize-analysis.ts", "utf8");
+    expect(src).toContain('{ thinking: "low" }');
+    expect(src).toContain("const PARALLEL = 6;");
+    const { localizeStrings } = await import("@/lib/ai/localize-analysis");
+    const call = async (_s: string, user: string) => {
+      const items = JSON.parse(user).items as Record<string, string>;
+      const out = Object.fromEntries(Object.keys(items).map((k) => [k, _s.includes("plain English") ? items[k] : "यह एक टेस्ट है"]));
+      return { text: JSON.stringify({ items: out }), tokensIn: 10, tokensOut: 5, modelVersion: "m1" };
+    };
+    const r = await localizeStrings(["This is a test."], "hi", call);
+    expect(r?.batches?.[0].attempts).toBe(1);
+    expect(r?.modelVersion).toBe("m1");
+    expect(typeof r?.durationMs).toBe("number");
+  });
+});

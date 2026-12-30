@@ -12,7 +12,7 @@
  * Never logs the document text, the key, or the model response.
  */
 import { GoogleGenerativeAI, type ResponseSchema } from "@google/generative-ai";
-import { callWithKeyFailover } from "@/lib/ai/providers/gemini";
+import { callWithKeyFailover, responseModelVersion } from "@/lib/ai/providers/gemini";
 import { EXTRACTION_SCHEMA, type ExtractedRow } from "@/lib/pipeline/extraction-schema";
 
 const MODEL_IDS = { flash: "gemini-flash-latest", pro: "gemini-pro-latest" } as const;
@@ -98,6 +98,15 @@ export interface StructuredInvokeResult {
   text: string;
   tokensIn: number;
   tokensOut: number;
+  modelVersion?: string;
+}
+
+/** 31 Dec 2026 — what the reading call used, so the report's cost is complete. */
+export interface StructuredUsage {
+  tokensIn: number;
+  tokensOut: number;
+  modelVersion?: string;
+  attempts: number;
 }
 
 /** One schema-constrained invocation against ONE key. Injectable for tests. */
@@ -123,7 +132,9 @@ const realStructuredInvoke: StructuredInvoke = async (key, system, documentText,
   return {
     text: result.response.text(),
     tokensIn: usage?.promptTokenCount ?? 0,
-    tokensOut: usage?.candidatesTokenCount ?? 0,
+    // Thinking tokens are billed as output, so they count too.
+    tokensOut: (usage?.candidatesTokenCount ?? 0) + ((usage as { thoughtsTokenCount?: number } | undefined)?.thoughtsTokenCount ?? 0),
+    modelVersion: responseModelVersion(result.response),
   };
 };
 
@@ -145,6 +156,7 @@ export async function structuredExtract(
   documentText: string,
   invoke: StructuredInvoke = realStructuredInvoke,
   model: "flash" | "pro" = "flash",
+  onUsage?: (u: StructuredUsage) => void,
 ): Promise<ExtractedRow[] | null> {
   if (!documentText || !documentText.trim()) return [];
   let lastErr: unknown;
@@ -154,6 +166,7 @@ export async function structuredExtract(
         (key) => invoke(key, SYSTEM_PROMPT, documentText, model),
         `extract2:${model}`,
       );
+      onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });
       const rows = parseRows(value.text);
       console.log(
         `[extract2] rows=${rows.length} tokensIn=${value.tokensIn} tokensOut=${value.tokensOut} key=${keyUsed} attempt=${attempt + 1}`,

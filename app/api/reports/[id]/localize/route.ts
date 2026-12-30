@@ -13,6 +13,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { checkUploadRateLimit, guestIpHash, rateLimitedBody } from "@/lib/upload/rate-limit";
 import { isLocalizeLang, localizeStrings, LOCALIZE_MODEL } from "@/lib/ai/localize-analysis";
+import { estimateCost } from "@/lib/ai";
 import { loadReportStrings } from "@/lib/results/report-prose";
 import type { AnalysisOutput } from "@/lib/types";
 
@@ -141,23 +142,35 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       await markFailed();
       return answer("failed");
     }
-    const saved = await service.from(ROWS).upsert(
-      {
-        analysis_id: analysisId,
-        language: lang,
-        output: { strings: result.strings },
-        model: LOCALIZE_MODEL,
-        fallback_fields: result.fallbackFields,
-      },
-      { onConflict: "analysis_id,language", ignoreDuplicates: true },
-    );
+    const base = {
+      analysis_id: analysisId,
+      language: lang,
+      output: { strings: result.strings },
+      model: LOCALIZE_MODEL,
+      fallback_fields: result.fallbackFields,
+    };
+    // 31 Dec 2026 — cost and timing (migration 0039). Before the migration the
+    // columns are missing: save without them rather than lose the language.
+    const withMetrics = {
+      ...base,
+      tokens_in: result.tokensIn,
+      tokens_out: result.tokensOut,
+      cost_usd: estimateCost("gemini-flash", result.tokensIn, result.tokensOut),
+      duration_ms: result.durationMs ?? null,
+      batches: result.batches ?? null,
+      model_version: result.modelVersion ?? null,
+    };
+    let saved = await service.from(ROWS).upsert(withMetrics, { onConflict: "analysis_id,language", ignoreDuplicates: true });
+    if (saved.error && /column|schema cache/i.test(saved.error.message ?? "")) {
+      saved = await service.from(ROWS).upsert(base, { onConflict: "analysis_id,language", ignoreDuplicates: true });
+    }
     if (saved.error) {
       await markFailed();
       return answer("failed");
     }
     await release();
     console.info(
-      `[localize] ${lang} done: tokensIn=${result.tokensIn} tokensOut=${result.tokensOut} fallbackFields=${result.fallbackFields}`,
+      `[localize] ${lang} done: ms=${result.durationMs} batches=${result.batches?.length} tokensIn=${result.tokensIn} tokensOut=${result.tokensOut} fallbackFields=${result.fallbackFields} model=${result.modelVersion}`,
     );
     return answer("ready");
   } catch (e) {

@@ -180,7 +180,7 @@ export function backCheckFails(back: unknown, english: string): boolean {
 export type LocalizeCall = (
   system: string,
   user: string,
-) => Promise<{ text: string; tokensIn?: number; tokensOut?: number }>;
+) => Promise<{ text: string; tokensIn?: number; tokensOut?: number; modelVersion?: string }>;
 
 export interface LocalizeResult {
   /** English → native, only for strings that passed every check. */
@@ -188,15 +188,23 @@ export interface LocalizeResult {
   fallbackFields: number;
   tokensIn: number;
   tokensOut: number;
+  /** 31 Dec 2026 — timing, so slow batches are visible in the database. */
+  durationMs?: number;
+  batches?: Array<{ chars: number; writeMs: number; backMs: number; attempts: number; ok: boolean }>;
+  modelVersion?: string;
 }
 
 const CALL_TIMEOUT_MS = 45_000;
 const CHUNK_CHARS = 3500;
-const PARALLEL = 8;
+// 31 Dec 2026 — 6, not 8: a Cloudflare Worker request holds at most 6 outgoing
+// connections that are waiting for a response, so the 7th and 8th calls only
+// queued behind the others (and stretched the whole wait).
+const PARALLEL = 6;
 
-// Thinking off: a rewrite needs no reasoning pass, and it was most of the wait.
+// Low thinking: a rewrite needs little reasoning. ("minimal" is not accepted by
+// the current Flash model, which silently fell back to the default level.)
 const defaultCall: LocalizeCall = (system, user) =>
-  callGeminiWithSystem(system, user, "flash", undefined, { thinking: "minimal" });
+  callGeminiWithSystem(system, user, "flash", undefined, { thinking: "low" });
 
 function withTimeout<T>(p: Promise<T>, ms: number): Promise<T> {
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -240,18 +248,24 @@ export async function localizeStrings(
   timeoutMs: number = CALL_TIMEOUT_MS,
 ): Promise<LocalizeResult | null> {
   if (strings.length === 0) return null;
+  const started = Date.now();
   let tokensIn = 0;
   let tokensOut = 0;
+  let modelVersion: string | undefined;
   const ask = async (system: string, user: string) => {
     const r = await withTimeout(call(system, user), timeoutMs);
     tokensIn += r.tokensIn ?? 0;
     tokensOut += r.tokensOut ?? 0;
+    if (r.modelVersion) modelVersion = r.modelVersion;
     return parseItems(r.text);
   };
+  const batchLog: NonNullable<LocalizeResult["batches"]> = [];
 
-  async function once(part: string[]): Promise<Array<[string, string]>> {
+  async function once(part: string[], log: { writeMs: number; backMs: number }): Promise<Array<[string, string]>> {
     const { system, user } = buildLocalizePrompt(part, lang);
+    let t = Date.now();
     const native = await ask(system, user);
+    log.writeMs += Date.now() - t;
     const keys = Object.keys(toItems(part));
     if (!keys.some((k) => k in native)) throw new Error("localize no matching keys");
     const passed = new Map<string, string>();
@@ -259,7 +273,9 @@ export async function localizeStrings(
       if (nativeProblem(part[i], native[k], lang) === null) passed.set(k, (native[k] as string).trim());
     });
     if (passed.size === 0) return [];
+    t = Date.now();
     const back = await ask(BACK_CHECK_SYSTEM, JSON.stringify({ items: Object.fromEntries(passed) }));
+    log.backMs += Date.now() - t;
     const out: Array<[string, string]> = [];
     keys.forEach((k, i) => {
       const n = passed.get(k);
@@ -270,9 +286,14 @@ export async function localizeStrings(
 
   let dead = false;
   async function withRetry(part: string[]) {
+    const log = { chars: part.reduce((n, s) => n + s.length, 0), writeMs: 0, backMs: 0, attempts: 0, ok: false };
+    batchLog.push(log);
     for (let attempt = 0; attempt < 2 && !dead; attempt++) {
+      log.attempts = attempt + 1;
       try {
-        return await once(part);
+        const out = await once(part, log);
+        log.ok = true;
+        return out;
       } catch (e) {
         // Message only — never the prompt or the response (health data).
         console.warn(`[localize] ${lang} attempt ${attempt + 1} failed: ${(e as Error)?.message?.slice(0, 120)}`);
@@ -297,5 +318,8 @@ export async function localizeStrings(
     fallbackFields: strings.length - pairs.length,
     tokensIn,
     tokensOut,
+    durationMs: Date.now() - started,
+    batches: batchLog,
+    modelVersion,
   };
 }

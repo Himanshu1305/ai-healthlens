@@ -11,7 +11,7 @@
 import type { CandidateRow } from "@/lib/types";
 import { normalizeUnit } from "@/lib/pipeline/extract";
 import { sanitizeUnit } from "@/lib/results/unit";
-import { structuredExtract, type StructuredInvoke } from "@/lib/pipeline/structured-extract";
+import { structuredExtract, type StructuredInvoke, type StructuredUsage } from "@/lib/pipeline/structured-extract";
 import { validateEvidence } from "@/lib/pipeline/evidence-validator";
 import type { ExtractedRow } from "@/lib/pipeline/extraction-schema";
 
@@ -119,8 +119,9 @@ export function cleanLabNote(note: string | null | undefined): string | null {
 export async function extractStructuredRows(
   documentText: string,
   invoke?: StructuredInvoke,
+  onUsage?: (u: StructuredUsage) => void,
 ): Promise<CandidateRow[] | null> {
-  const rows = await structuredExtract(documentText, invoke);
+  const rows = await structuredExtract(documentText, invoke, "flash", onUsage);
   if (rows === null) return null; // Layer 1 exhausted its retries
   const { valid } = validateEvidence(rows, documentText);
   if (valid.length === 0) return null; // nothing survived → fallback

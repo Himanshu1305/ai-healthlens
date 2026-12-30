@@ -168,6 +168,14 @@ export interface GeminiResult {
   text: string;
   tokensIn: number;
   tokensOut: number;
+  /** The concrete model that served the call (the alias resolves server-side). */
+  modelVersion?: string;
+}
+
+/** The concrete model id the API reports for a response, when it reports one. */
+export function responseModelVersion(response: unknown): string | undefined {
+  const v = (response as { modelVersion?: unknown } | null)?.modelVersion;
+  return typeof v === "string" && v ? v.slice(0, 80) : undefined;
 }
 
 /** One system-prompt invocation against ONE key. Injectable so tests never call
@@ -177,7 +185,7 @@ export interface SystemCallOptions {
    *  right for rewriting/translating, where thinking only added time (a 43-test
    *  Hindi report took ~110 s). If the model rejects the setting, the call is
    *  retried once without it, so this can never break a request. */
-  thinking?: "minimal";
+  thinking?: "minimal" | "low";
 }
 
 export type SystemInvoke = (
@@ -212,6 +220,7 @@ const realSystemInvoke: SystemInvoke = async (key, system, user, model, opts) =>
         tokensIn: usage?.promptTokenCount ?? 0,
         // Thinking tokens are billed as output, so count them too.
         tokensOut: (usage?.candidatesTokenCount ?? 0) + ((usage as { thoughtsTokenCount?: number } | undefined)?.thoughtsTokenCount ?? 0),
+        modelVersion: responseModelVersion(result.response),
       };
     } catch (err) {
       lastErr = err;
