@@ -1,7 +1,7 @@
 "use client";
 
 import { useActionState, useState } from "react";
-import { TriangleAlert } from "lucide-react";
+import { TriangleAlert, ShieldCheck } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { brand } from "@/lib/brand";
 import { submitConsent, type ConsentState } from "@/app/(app)/consent/actions";
@@ -12,9 +12,13 @@ interface CheckboxRowProps {
   description: string;
   checked: boolean;
   onChange: (v: boolean) => void;
+  /** Shown as a small pill next to the label (the one required consent). */
+  tag?: string;
+  /** A reassurance line under the description (storage safety). */
+  note?: string;
 }
 
-function CheckboxRow({ name, label, description, checked, onChange }: CheckboxRowProps) {
+function CheckboxRow({ name, label, description, checked, onChange, tag, note }: CheckboxRowProps) {
   return (
     <label className="flex cursor-pointer gap-3 rounded-lg border border-hairline bg-surface p-4">
       <input
@@ -25,8 +29,24 @@ function CheckboxRow({ name, label, description, checked, onChange }: CheckboxRo
         className="size-4 shrink-0 translate-y-1 accent-[var(--brand)]"
       />
       <span>
-        <span className="mb-1 block font-medium text-ink">{label}</span>
+        <span className="mb-1 flex flex-wrap items-center gap-2 font-medium text-ink">
+          {label}
+          {tag && (
+            <span
+              data-testid={`consent-tag-${name}`}
+              className="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-semibold text-brand"
+            >
+              {tag}
+            </span>
+          )}
+        </span>
         <span className="block text-sm text-muted">{description}</span>
+        {note && (
+          <span data-testid={`consent-note-${name}`} className="flex gap-1.5 pt-2 text-sm text-ink/80">
+            <ShieldCheck className="size-4 shrink-0 translate-y-0.5 text-brand" aria-hidden />
+            {note}
+          </span>
+        )}
       </span>
     </label>
   );
@@ -62,6 +82,7 @@ export function ConsentForm({ next }: { next: string }) {
         name="analysis"
         label={t("c1Label")}
         description={t("c1Desc", { brand: brand.name })}
+        tag={t("requiredTag")}
         checked={c1}
         onChange={(v) => {
           setC1(v);
@@ -72,6 +93,7 @@ export function ConsentForm({ next }: { next: string }) {
         name="longitudinal_storage"
         label={t("c2Label")}
         description={t("c2Desc")}
+        note={t("c2Safety")}
         checked={c2}
         onChange={setC2}
       />

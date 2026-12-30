@@ -7,6 +7,16 @@
  * question is guaranteed to exist in the input, because the question is built
  * from that input — asserted in tests (anti-hallucination).
  */
+import { checkFamily } from "@/lib/results/appointment-guide";
+
+/** Plain group names for families of related combination rules. */
+const FAMILY_LABEL: Record<string, string> = {
+  lipid: "the cholesterol markers",
+  sugar: "the blood-sugar markers",
+  thyroid: "the thyroid markers",
+  liver: "the liver markers",
+  kidney: "the kidney markers",
+};
 import type { QuestionGroup, QuestionGroupKey } from "@/lib/types";
 import { COMBINATION_RULES, type FlagPattern } from "@/lib/questions/combinations";
 import { buildActionableQuestion, buildHba1cQuestion } from "@/lib/questions/actionable";
@@ -175,21 +185,30 @@ export function generateReportQuestions(
       return p != null && matchesPattern(p.flag, rp.pattern);
     }),
   );
+  // 30 Dec 2026 — one question per family: three lipid rules used to give three
+  // near-identical questions ("the LDL and HDL…", "the non-HDL and HDL…", "the
+  // cholesterol ratios"). Related labels collapse into one plain group name.
+  const seenFamilies = new Set<string>();
   for (const rule of firedRules) {
+    const fam = checkFamily(rule.groupLabel);
+    if (seenFamilies.has(fam)) continue;
+    seenFamilies.add(fam);
+    const label = FAMILY_LABEL[fam] ?? rule.groupLabel;
     aboutThis.push(
-      `Two of my results came back flagged together — ${rule.groupLabel}. Could these be connected, and is there something I should look into?`,
+      `Some of my results came back flagged together — ${label}. Could these be connected, and is there something I should look into?`,
     );
   }
   if (firedRules.length > 0) {
     const first = firedRules[0];
+    const firstLabel = FAMILY_LABEL[checkFamily(first.groupLabel)] ?? first.groupLabel;
     whatNext.push(
-      `What would the next step usually be when ${first.groupLabel} show up flagged together?`,
+      `What would the next step usually be when ${firstLabel} show up flagged together?`,
     );
     const slug = patternSlugForRule(first.id);
     const pattern = slug ? getPatternPage(slug) : null;
     if (pattern && (pattern.foodHubSlug || pattern.lifestyleNote)) {
       whatNext.push(
-        `Is there anything I could try in terms of diet or activity that might help with ${first.groupLabel}?`,
+        `Is there anything I could try in terms of diet or activity that might help with ${firstLabel}?`,
       );
     }
     bigger.push(`Is this the kind of thing that changes quickly, or is it usually slow-moving?`);

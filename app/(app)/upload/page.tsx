@@ -109,7 +109,7 @@ export default async function UploadPage() {
       ) : (
         <>
           <div className="mt-8">
-            <LocalizedSection locale={locale} namespaces={["upload"]}>
+            <LocalizedSection locale={locale} namespaces={["upload", "documents"]}>
               <UploadForm members={members} documents={documents} />
             </LocalizedSection>
           </div>

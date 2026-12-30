@@ -487,7 +487,7 @@
       "A:G Ratio"
     ],
     "layTerm": "protein balance ratio",
-    "inPlainWords": "This ratio compares your two main blood proteins to show how they balance against each other.",
+    "inPlainWords": "Albumin divided by globulin, your two main blood proteins; doctors read it alongside your liver and protein results.",
     "whatItIs": "The A/G ratio compares albumin with globulin. It shows the balance between the protein your liver makes and your immune proteins.",
     "whyTested": "You have this test to compare albumin, which the liver makes, with globulin from your immune system.",
     "purpose": "This figure weighs the liver's flagship builder next to your defence proteins, catching shifts that either number alone might hide. It is a quick sense-check on whether the two sit in step. On its own it settles little, so your care team reads it beside the separate levels [CLSI, 2010].",
@@ -528,7 +528,7 @@
       "SGOT/SGPT Ratio"
     ],
     "layTerm": "liver enzyme ratio",
-    "inPlainWords": "This ratio compares two liver enzymes to help show the pattern behind a raised enzyme result.",
+    "inPlainWords": "One liver enzyme divided by another; doctors use this pattern to understand what may lie behind a raised enzyme.",
     "whatItIs": "This divides the AST level by the ALT level to give a proportion rather than a single number. Because each enzyme sits in different amounts across tissues, their proportion hints at the source of injury.",
     "whyTested": "You have this test alongside the single enzyme levels to help show what may be raising your liver enzymes.",
     "purpose": "The value here is the pattern, not the size. How the two enzymes sit relative to each other can hint at the kind of strain behind a rise. That shape helps your care team narrow the story rather than name it. It reads best next to the two enzyme numbers and your wider picture [AASLD, 2023].",
@@ -942,7 +942,7 @@
       "Urea/Creatinine Ratio"
     ],
     "layTerm": "kidney stress pattern ratio",
-    "inPlainWords": "This ratio compares two kidney waste markers to help show what pattern of kidney strain you may have.",
+    "inPlainWords": "Urea divided by creatinine, two wastes your kidneys clear; doctors read it alongside your other kidney results.",
     "whatItIs": "The BUN/creatinine ratio compares blood urea nitrogen, a value based on urea, with creatinine. It helps show the pattern behind kidney strain.",
     "whyTested": "You have this test to help show whether raised kidney markers point to a fluid or blood flow issue. It helps tell that apart from a problem in the kidneys themselves.",
     "purpose": "Setting two waste markers side by side lets their relationship, not just their size, come through. That pattern can hint at whether too little fluid or blood reaching the kidneys is at play, rather than the kidneys alone. It is a pointer your care team weighs beside the separate values [KDIGO, 2024].",

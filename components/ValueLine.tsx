@@ -37,6 +37,7 @@ export function ValueLine({
   statusLabel,
   rangeLabel,
   noRangeLabel = "Your lab did not print a reference range for this test.",
+  hideTrack = false,
 }: {
   value: number;
   unit: string;
@@ -49,6 +50,10 @@ export function ValueLine({
   /** Localised "low – high unit" range label; falls back to a plain join. */
   rangeLabel?: string;
   noRangeLabel?: string;
+  /** 30 Dec 2026 — when a band scale (lab bands / ADA / KDIGO) is shown below,
+   *  the dot lives on THAT scale; drawing a second dot on this bar made a value
+   *  of 6% look like it sat in the 6.5+ band. Keep only the text row. */
+  hideTrack?: boolean;
 }) {
   const m = valueLineModel({ value, unit, refLow, refHigh, flag });
   const c = TONE[m.tone];
@@ -102,6 +107,7 @@ export function ValueLine({
           Finding 8: the band now has real contrast and explicit edge "goalposts"
           so it clearly reads as a RANGE, and a marker sitting left/right of those
           edges reads as deliberately below/above — not a rendering error. */}
+      {!hideTrack && (
       <div
         aria-hidden
         className="relative h-3 w-full rounded-full bg-surface ring-1 ring-hairline"
@@ -133,6 +139,7 @@ export function ValueLine({
           style={{ left: `${m.markerPercent}%` }}
         />
       </div>
+      )}
 
       {/* Range endpoints + status label (colour + icon + text, never colour alone). */}
       <div className="flex items-center justify-between gap-2">

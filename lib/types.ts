@@ -120,6 +120,8 @@ export interface CandidateRow {
    * the desirable one that becomes ref_low/ref_high.
    */
   printedRangeText?: string;
+  /** 30 Dec 2026 — the lab's own printed note for this test (verbatim), or null. */
+  labNote?: string | null;
   confidence: number;
   sourceLocation: string;
   qualityFlags: string[];

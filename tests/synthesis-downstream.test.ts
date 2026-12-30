@@ -71,7 +71,7 @@ describe("8.2 — synthesis and questions do not duplicate", () => {
     const questions = generateReportQuestions(engine).flatMap((g) => g.questions);
     // Session 3 Task 8: the combination question now describes the pattern in
     // plain language (the rule's groupLabel), never the parameter values.
-    const combinationQ = questions.find((q) => /came back flagged together/.test(q) && /lipid markers/i.test(q));
+    const combinationQ = questions.find((q) => /came back flagged together/.test(q) && /(lipid|cholesterol) markers/i.test(q));
 
     expect(partB).toBeTruthy();
     expect(combinationQ).toBeTruthy();

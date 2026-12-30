@@ -99,10 +99,18 @@ export async function storeResults(
     // so the card renders "<0.005" / "Non-Reactive". Non-PII (a value, not a name).
     value_text: (m as { valueText?: string | null }).valueText ?? null,
     value_operator: (m as { valueOperator?: string }).valueOperator ?? "none",
+    // 30 Dec 2026 — the lab's printed note for this test (migration 0038).
+    lab_note: m.labNote ?? null,
   }));
 
   if (rows.length) {
-    const { error } = await supabase.from("report_parameters").insert(rows);
+    let { error } = await supabase.from("report_parameters").insert(rows);
+    // Before migration 0038 the lab_note column does not exist: store without it
+    // rather than fail the whole report.
+    if (error && /lab_note/.test(error.message ?? "")) {
+      const bare = rows.map(({ lab_note: _drop, ...r }) => r);
+      ({ error } = await supabase.from("report_parameters").insert(bare));
+    }
     if (error) throw new Error(`store_parameters_failed:${error.message}`);
   }
 

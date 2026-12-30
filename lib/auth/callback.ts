@@ -6,6 +6,7 @@
  * only thing that reaches /auth/callback is the signup EMAIL CONFIRMATION link.
  */
 import { sanitizeNext } from "./redirect";
+import { isConsentGatedPath } from "./routes";
 
 export interface CallbackDecisionInput {
   code: string | null;
@@ -45,7 +46,9 @@ export function decideCallbackRedirect(input: CallbackDecisionInput): string {
   // legacy `profileExists` proxy (kept for existing callers/tests).
   if (input.exchangeOk) {
     const consentDone = input.consentComplete ?? input.profileExists;
-    return consentDone
+    // 30 Dec 2026 — consent is asked at the first upload: only a next that starts
+    // processing data goes through /consent; the dashboard welcome comes first.
+    return consentDone || !isConsentGatedPath(safeNext.split("?")[0])
       ? safeNext
       : `/consent?next=${encodeURIComponent(safeNext)}`;
   }

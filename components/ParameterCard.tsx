@@ -5,12 +5,13 @@ import { HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
+import { nativeRangeContext } from "@/content/i18n/range-context-text";
 import { TumourMarkerBanner } from "@/components/TumourMarkerBanner";
 import { ValueLine } from "@/components/ValueLine";
 import { statusTone, type Tone } from "@/lib/results/summary";
 import type { DisplayParam, AnalysisParam } from "@/lib/results/build";
 import { buildCardModel } from "@/lib/results/parameter-card";
-import { parseDisplayBands } from "@/lib/results/bands";
+import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
 import { BandedScale } from "@/components/BandedScale";
 import { valueBandScale } from "@/lib/results/value-band-scale";
 import { FallbackOneLiner } from "@/components/FallbackOneLiner";
@@ -102,6 +103,10 @@ export async function ParameterCard({
   // the two-bound rangeLabel template renders a null bound as an empty side plus a
   // bare dash. Pick the matching template from the bounds the lab actually printed.
   const hasBound = (n: number | null) => n !== null && Number.isFinite(n);
+  // 30 Dec 2026 — one scale only: when named bands are shown, the dot goes there.
+  const hasBandScale =
+    !p.isQualitative &&
+    (bands.length > 0 || Boolean(authoredScale && authoredScale.activeIndex >= 0));
   const rangeLabelText = !p.hasRange
     ? undefined
     : !hasBound(p.refLow) && hasBound(p.refHigh)
@@ -171,7 +176,13 @@ export async function ParameterCard({
       {p.isQualitative ? null : m.isUnparsed ? (
         <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted">
           <HelpCircle className="size-4 shrink-0" aria-hidden />
-          {t((p.unparsedReason === "no_range" ? "status_no_range" : "status_unparsed") as "status_normal")}
+          {t(
+            (p.unparsedReason === "calculated"
+              ? "status_calculated"
+              : p.unparsedReason === "no_range"
+                ? "status_no_range"
+                : "status_unparsed") as "status_normal",
+          )}
         </span>
       ) : (
         <ValueLine
@@ -184,6 +195,7 @@ export async function ParameterCard({
           statusLabel={t(statusKey(p.flag) as "status_normal")}
           rangeLabel={rangeLabelText}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
+          hideTrack={hasBandScale}
         />
       )}
 
@@ -201,7 +213,14 @@ export async function ParameterCard({
           list). Shown whenever the lab printed named bands; a simple single-range
           param has bands.length === 0 and keeps only the ValueLine above. */}
       {bands.length > 0 && !p.isQualitative && (
-        <BandedScale bands={bands} value={p.value} unit={p.unit} yourResultLabel={ts("yourResult")} scaleLabel={ts("scale")} />
+        <BandedScale
+          bands={bands.map((b) => ({ ...b, label: bandLabel(b.label, loc), text: bandText(b.text, loc) }))}
+          activeIndex={bandIndexForValue(bands, p.value)}
+          value={p.value}
+          unit={p.unit}
+          yourResultLabel={ts("yourResult")}
+          scaleLabel={ts("scale")}
+        />
       )}
 
       {/* NIGHT1B task-13 — when the lab printed NO named bands of its own, but a
@@ -228,8 +247,23 @@ export async function ParameterCard({
         </p>
       )}
 
+      {/* 30 Dec 2026 — the lab's own printed note for this test, verbatim and
+          labelled as the lab's words (never rewritten, never translated). */}
+      {p.labNote && (
+        <div data-testid="param-lab-note" className="rounded-lg border border-hairline bg-white p-3 text-sm">
+          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+            {t("labNoteLabel" as "blurb_normal")}
+          </p>
+          <p className="text-ink/80" lang="en" dir="ltr">
+            “{p.labNote}”
+          </p>
+        </div>
+      )}
+
       {/* Cited range-context note (e.g. HbA1c), when the parameter carries one. */}
-      {m.rangeContextNote && <RangeContextNote note={say(m.rangeContextNote)} />}
+      {m.rangeContextNote && (
+        <RangeContextNote note={nativeRangeContext(loc, p.canonical) ?? say(m.rangeContextNote)} />
+      )}
 
       {/* The one-liner: WHAT THIS PARAMETER IS — every parameter, in range or not
           (the founder's point 1 + finding 9). When neither a content page nor a

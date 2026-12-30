@@ -288,7 +288,9 @@ export default async function ResultsPage({
   const EXT_COLS = `${BASE_COLS}, value_text, value_operator`;
   let paramRows: unknown[] | null = null;
   {
-    const ext = await service.from("report_parameters").select(EXT_COLS).eq("report_id", id);
+    // 30 Dec 2026 — lab_note (0038) when present; each step falls back cleanly.
+    const withNote = await service.from("report_parameters").select(`${EXT_COLS}, lab_note`).eq("report_id", id);
+    const ext = withNote.error ? await service.from("report_parameters").select(EXT_COLS).eq("report_id", id) : withNote;
     if (ext.error) {
       const base = await service.from("report_parameters").select(BASE_COLS).eq("report_id", id);
       paramRows = base.data ?? null;
@@ -864,6 +866,9 @@ export default async function ResultsPage({
                   questions: lz("apptQuestions"),
                   questionsNote: lz("apptQuestionsNote"),
                   next: lz("apptNext"),
+                  copy: lz("apptCopy"),
+                  copied: lz("apptCopied"),
+                  print: lz("apptPrint"),
                 }
               : undefined
           }

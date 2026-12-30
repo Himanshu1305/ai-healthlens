@@ -9,8 +9,8 @@ export interface ParamLike {
   canonical: string;
   value: number;
   unit: string;
-  refLow: number;
-  refHigh: number;
+  refLow: number | null;
+  refHigh: number | null;
   flag: string;
 }
 

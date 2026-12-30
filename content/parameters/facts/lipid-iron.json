@@ -335,7 +335,7 @@
       "Cardiac Risk Ratio"
     ],
     "layTerm": "cholesterol risk ratio",
-    "inPlainWords": "This ratio compares your total cholesterol against the helpful kind to show your overall balance.",
+    "inPlainWords": "Compares total cholesterol with the helpful HDL kind; a lower ratio usually means a healthier cholesterol balance.",
     "whatItIs": "TC/HDL Ratio is your total cholesterol divided by your helpful HDL cholesterol. It gives one number that reflects the balance between the two.",
     "whyTested": "Your doctor uses it as a quick summary of heart risk. It weighs both the harmful and the protective cholesterol together.",
     "hasIndiaRange": false,

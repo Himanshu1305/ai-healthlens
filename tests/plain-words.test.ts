@@ -8,7 +8,7 @@ import { AVOID_WORDS } from "@/content/i18n/plain-words";
 import { HOME_DICTS } from "@/content/home/i18n";
 import { HOME_LANGS } from "@/lib/i18n/home-lang";
 
-const NAMESPACES = ["upload", "processing", "review", "footer", "disclaimer", "chrome"];
+const NAMESPACES = ["upload", "processing", "review", "footer", "disclaimer", "chrome", "dashboard", "consent"];
 
 function strings(v: unknown): string[] {
   if (typeof v === "string") return [v];

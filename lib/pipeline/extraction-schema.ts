@@ -32,6 +32,8 @@ export interface ExtractedRow {
   refLow: number | null;
   refHigh: number | null;
   refText: string | null;
+  /** 30 Dec 2026 — a note the lab printed for THIS test, verbatim; null when none. */
+  labNote?: string | null;
   confidence: "high" | "medium" | "low";
 }
 
@@ -97,6 +99,12 @@ export const EXTRACTION_SCHEMA = {
             description:
               "The full reference range text as printed, including every named band if the lab prints bands.",
           },
+          labNote: {
+            type: "string",
+            nullable: true,
+            description:
+              "A short interpretation note or comment the lab printed specifically for THIS test (for example a paragraph under HOMA IR saying what the score means), copied verbatim. Null when the lab printed none. Never the reference range or its bands, never a method, never a page footer or a note about the whole report.",
+          },
           confidence: {
             type: "string",
             enum: ["high", "medium", "low"],
@@ -104,11 +112,11 @@ export const EXTRACTION_SCHEMA = {
         },
         required: [
           "name", "sourceText", "resultType", "value", "valueText",
-          "valueOperator", "unit", "refLow", "refHigh", "refText", "confidence",
+          "valueOperator", "unit", "refLow", "refHigh", "refText", "labNote", "confidence",
         ],
         propertyOrdering: [
           "name", "sourceText", "resultType", "value", "valueText",
-          "valueOperator", "unit", "refLow", "refHigh", "refText", "confidence",
+          "valueOperator", "unit", "refLow", "refHigh", "refText", "labNote", "confidence",
         ],
       },
     },

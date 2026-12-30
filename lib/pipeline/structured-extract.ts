@@ -80,6 +80,9 @@ A report may print the same test twice — a summary page and a detail page, or 
 WHEN THERE IS NO RANGE:
 If the lab printed no reference range for a parameter, set refLow null, refHigh null and refText null. Never supply a range from your own knowledge. A missing range is correct and safe; an invented one is a serious error.
 
+LAB NOTES:
+Some labs print a short interpretation note right under one test (e.g. under HOMA IR: "HOMA-IR above 2.5 suggests insulin resistance…"). Copy that note verbatim into labNote for that test only. Leave labNote null when there is none — most tests have none. Never put the reference range, its bands, a method name, or a note about the whole report in labNote, and never write a note yourself.
+
 UNITS:
 Copy the unit as printed, joining it if the lab split it across lines ("Millions/" + "cumm" → "Millions/cumm"). Indian units such as Lakhs/cumm and Millions/cumm are valid — do not convert them.
 

@@ -1,0 +1,197 @@
+/**
+ * 30 Dec 2026 — beta feedback round 2 (report bb356e77): one-sided ranges, band
+ * dot position, doctor-section duplicates, localized bands / range notes,
+ * consent at first upload, dashboard + consent translations, lab notes.
+ */
+import { readFileSync } from "node:fs";
+import { describe, it, expect } from "vitest";
+import { buildResultsView, isCalculatedName, type DbReportParameter } from "@/lib/results/build";
+import { computeMarkerPercent } from "@/lib/results/value-line";
+import { positionInBand } from "@/components/BandedScale";
+import { buildAppointmentGuide, checkFamily } from "@/lib/results/appointment-guide";
+import { generateReportQuestions } from "@/lib/questions/generate";
+import { bandLabel, bandText } from "@/lib/i18n/band-labels";
+import { parseDisplayBands, bandIndexForValue } from "@/lib/results/bands";
+import { RANGE_CONTEXT_TEXT, nativeRangeContext } from "@/content/i18n/range-context-text";
+import { RANGE_CONTEXT } from "@/content/parameters/range-context";
+import { AVOID_WORDS } from "@/content/i18n/plain-words";
+import { consentGateTarget } from "@/lib/auth/consent-gate";
+import { decideCallbackRedirect } from "@/lib/auth/callback";
+import { uiLangFor } from "@/lib/i18n/home-lang";
+import { cleanLabNote, toCandidateRow } from "@/lib/pipeline/structured-candidates";
+import { EXTRACTION_SCHEMA } from "@/lib/pipeline/extraction-schema";
+
+const LANGS = ["hi", "bn", "te", "ta", "kn", "ml", "es", "pt", "ar"] as const;
+const locale = (l: string) => JSON.parse(readFileSync(`locales/${l}.json`, "utf8"));
+
+function row(over: Partial<DbReportParameter>): DbReportParameter {
+  return {
+    parameter_id: "x",
+    raw_name: "Cholesterol - HDL",
+    value: 25,
+    canonical_value: 25,
+    unit: "mg/dL",
+    ref_low: 40,
+    ref_high: null,
+    ref_source: "printed_range",
+    flag: "low",
+    parameters: { display_name: "HDL Cholesterol", canonical_unit: "mg/dL" },
+    ...over,
+  } as DbReportParameter;
+}
+
+describe("one-sided ranges keep a missing bound as null (no '40 – 0')", () => {
+  it("HDL ≥40 → refHigh null, and 25 is drawn below the low edge", () => {
+    const [p] = buildResultsView([row({})], null).params;
+    expect(p.refLow).toBe(40);
+    expect(p.refHigh).toBeNull();
+    expect(computeMarkerPercent(25, p.refLow, p.refHigh)).toBeLessThan(28);
+  });
+  it("LDL <100 → refLow null", () => {
+    const [p] = buildResultsView(
+      [row({ raw_name: "LDL", value: 117, canonical_value: 117, ref_low: null, ref_high: 100, flag: "high", parameters: { display_name: "LDL Cholesterol" } })],
+      null,
+    ).params;
+    expect(p.refLow).toBeNull();
+    expect(p.refHigh).toBe(100);
+  });
+});
+
+describe("calculated scores with no printed range", () => {
+  it("recognises eAG, eGFR, %B, %S and ratios", () => {
+    for (const n of ["Estimated average glucose (eAG)", "eGFR", "Beta Cell Function (%B)", "Insulin Sensitivity (%S)", "SGOT/SGPT"]) {
+      expect(isCalculatedName(n)).toBe(true);
+    }
+    expect(isCalculatedName("Haemoglobin")).toBe(false);
+  });
+});
+
+describe("band dot sits inside the band at the value's position", () => {
+  it("6.0 in 5.7–6.4 is left of centre, not at the 6.5+ edge", () => {
+    expect(positionInBand("5.7–6.4", 6.0)).toBeCloseTo(0.43, 1);
+  });
+  it("one-sided bands centre the dot", () => {
+    expect(positionInBand("under 40", 25)).toBe(0.5);
+  });
+});
+
+describe("doctor section: no duplicate lipid lines", () => {
+  const lipids = [
+    { canonical: "LDL Cholesterol", flag: "high" },
+    { canonical: "HDL Cholesterol", flag: "low" },
+    { canonical: "Non-HDL Cholesterol", flag: "high" },
+    { canonical: "Total Cholesterol", flag: "high" },
+    { canonical: "Triglycerides", flag: "high" },
+    { canonical: "TC/HDL Ratio", flag: "high" },
+  ];
+  it("one 'what your doctor may check' line per family", () => {
+    const g = buildAppointmentGuide({ params: lipids, questions: [] });
+    const lipidLines = g.nextChecks.filter((l) => checkFamily(l) === "lipid");
+    expect(lipidLines.length).toBeLessThanOrEqual(1);
+  });
+  it("one 'flagged together' question per family", () => {
+    const groups = generateReportQuestions(
+      lipids.map((p) => ({ ...p, value: 1, unit: "mg/dL", refLow: null, refHigh: 1 })),
+    );
+    const together = groups.flatMap((g) => g.questions).filter((q) => q.includes("flagged together —"));
+    expect(together.length).toBe(1);
+  });
+});
+
+describe("lab-printed band names and bounds are localized", () => {
+  const bands = parseDisplayBands("High risk <40mg/dL Low risk>=40mg/dL");
+  it("labels and bounds read natively, active band from the English bounds", () => {
+    expect(bands.map((b) => bandLabel(b.label, "hi"))).toEqual(["ज़्यादा रिस्क", "कम रिस्क"]);
+    expect(bandText(bands[0].text, "hi")).toBe("40 से कम");
+    expect(bandText("40 and above", "hi")).toBe("40 या ज़्यादा");
+    expect(bandIndexForValue(bands, 25)).toBe(0);
+  });
+  it("case-insensitive, English untouched", () => {
+    expect(bandLabel("high RISK", "es")).toBe("Riesgo alto");
+    expect(bandLabel("High risk", "en")).toBe("High risk");
+  });
+});
+
+describe("range-context notes are native in all 9 languages", () => {
+  it("every note, every language, same citations, no avoided words", () => {
+    for (const lang of LANGS) {
+      for (const [canonical, ctx] of Object.entries(RANGE_CONTEXT)) {
+        const native = nativeRangeContext(lang, canonical);
+        expect(native, `${lang} ${canonical}`).toBeTruthy();
+        const cites = (s: string) => (s.match(/\[[^\]]+\]/g) ?? []).join("|");
+        expect(cites(native!)).toBe(cites(ctx.note));
+        for (const w of AVOID_WORDS[lang] ?? []) expect(native!.includes(w), `${lang} ${canonical} ${w}`).toBe(false);
+      }
+    }
+    expect(nativeRangeContext("en", "HbA1c")).toBeNull();
+    expect(Object.keys(RANGE_CONTEXT_TEXT)).toHaveLength(9);
+  });
+});
+
+describe("consent is asked at the first upload, not after confirm", () => {
+  it("dashboard and settings are not gated; upload is", () => {
+    expect(consentGateTarget("/dashboard", true, false)).toBeNull();
+    expect(consentGateTarget("/upload", true, false)).toBe("/consent?next=%2Fupload");
+    expect(consentGateTarget("/upload", true, true)).toBeNull();
+  });
+  it("the confirm link lands on the dashboard welcome", () => {
+    expect(
+      decideCallbackRedirect({ code: "c", next: "/dashboard", exchangeOk: true, profileExists: true, consentComplete: false }),
+    ).toBe("/dashboard");
+  });
+  it("the consent form shows Required and the storage safety line", () => {
+    const form = readFileSync("components/ConsentForm.tsx", "utf8");
+    expect(form).toContain('tag={t("requiredTag")}');
+    expect(form).toContain('note={t("c2Safety")}');
+    expect(locale("en").consent.c2Safety).toContain("SOC 2 Type 2");
+  });
+});
+
+describe("dashboard, consent and long-wait copy exist in every language", () => {
+  it("same keys as English, same placeholders", () => {
+    const en = locale("en");
+    for (const lang of LANGS) {
+      const l = locale(lang);
+      for (const ns of ["dashboard", "consent"]) {
+        for (const k of Object.keys(en[ns])) {
+          expect(l[ns]?.[k], `${lang}.${ns}.${k}`).toBeTruthy();
+          const ph = (s: string) => (s.match(/\{\w+\}/g) ?? []).sort().join();
+          expect(ph(l[ns][k])).toBe(ph(en[ns][k]));
+        }
+      }
+      expect(l.processing.longWait).toBeTruthy();
+      expect(l.localize.apptCopy).toBeTruthy();
+      expect(l.results.labNoteLabel).toBeTruthy();
+    }
+  });
+  it("dashboard and consent follow the saved language", () => {
+    expect(uiLangFor("/dashboard", "hi")).toBe("saved:hi");
+    expect(uiLangFor("/consent", "ta")).toBe("saved:ta");
+  });
+});
+
+describe("lab's printed note per test", () => {
+  it("is in the extraction schema and cleaned", () => {
+    const props = EXTRACTION_SCHEMA.properties.parameters.items.properties as Record<string, unknown>;
+    expect(props.labNote).toBeTruthy();
+    expect(cleanLabNote("  ok ")).toBeNull();
+    expect(cleanLabNote("HOMA-IR above 2.5 suggests insulin resistance.")).toBe("HOMA-IR above 2.5 suggests insulin resistance.");
+    expect(cleanLabNote("x".repeat(900))!.length).toBe(698);
+  });
+  it("flows from the extracted row to the candidate", () => {
+    const c = toCandidateRow(
+      {
+        name: "HOMA IR", sourceText: "HOMA IR 7.14 <2.5", resultType: "numeric", value: 7.14, valueText: null,
+        valueOperator: "none", unit: null, refLow: null, refHigh: 2.5, refText: "<2.5",
+        labNote: "Values above 2.5 indicate insulin resistance.", confidence: "high",
+      },
+      0,
+    );
+    expect(c.labNote).toBe("Values above 2.5 indicate insulin resistance.");
+  });
+  it("is stored and shown, labelled as the lab's words", () => {
+    expect(readFileSync("lib/pipeline/store.ts", "utf8")).toContain("lab_note: m.labNote ?? null");
+    expect(readFileSync("components/ParameterCard.tsx", "utf8")).toContain('data-testid="param-lab-note"');
+    expect(readFileSync("supabase/migrations/0038_report_parameter_lab_note.sql", "utf8")).toContain("add column if not exists lab_note");
+  });
+});

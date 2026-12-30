@@ -101,7 +101,9 @@
     "systemGroupOut": "Fuera del rango",
     "systemGroupWithin": "Dentro del rango",
     "systemGroupNotTested": "No analizados en este informe",
-    "systemNotTestedNote": "Para que lo tengas completo: estas pruebas del grupo no estaban en este informe."
+    "systemNotTestedNote": "Para que lo tengas completo: estas pruebas del grupo no estaban en este informe.",
+    "status_calculated": "Calculado a partir de tus otros resultados — sin rango propio impreso",
+    "labNoteLabel": "Nota impresa por tu laboratorio"
   },
   "compare": {
     "heading": "Qué cambió desde tu último informe",
@@ -355,7 +357,8 @@
     "failedExtraction": "No pudimos sacar los resultados de este tipo de informe.",
     "failedAnalysis": "Nos costó analizar este informe. Inténtalo de nuevo.",
     "failedDocumentTypeTitle": "Esto no parece un análisis de laboratorio.",
-    "failedDocumentType": "No parece un análisis de sangre ni de orina. Por ahora ReadMyReport explica resultados de laboratorio. Todavía no puede ayudar con informes de imágenes, recetas u otros documentos médicos."
+    "failedDocumentType": "No parece un análisis de sangre ni de orina. Por ahora ReadMyReport explica resultados de laboratorio. Todavía no puede ayudar con informes de imágenes, recetas u otros documentos médicos.",
+    "longWait": "Los informes grandes pueden tardar 2–3 minutos. Deja esta página abierta: tus resultados se abrirán solos."
   },
   "review": {
     "title": "Revisa estos valores antes de analizarlos",
@@ -446,7 +449,10 @@
     "groupChanges": "Cambios desde tu último informe",
     "groupBigger": "El panorama general",
     "countResults": "{count, plural, one {# resultado} other {# resultados}}",
-    "unknownTest": "{name}: todavía no conocemos esta prueba. Pregunta a tu médico qué mide y si tu valor está bien para ti."
+    "unknownTest": "{name}: todavía no conocemos esta prueba. Pregunta a tu médico qué mide y si tu valor está bien para ti.",
+    "apptCopy": "Copiar preguntas",
+    "apptCopied": "Copiadas",
+    "apptPrint": "Imprimir"
   },
   "scale": {
     "yourResult": "Tu resultado",
@@ -621,5 +627,55 @@
     "signupCta": "Regístrate gratis",
     "feedbackCta": "Enviar opinión",
     "pricingNote": "Oferta beta: quien se registre tiene todas las funciones Pro gratis hasta el 31 de enero de 2027. Sin tarjeta."
+  },
+  "dashboard": {
+    "title": "Tus informes",
+    "emptyTitle": "Te damos la bienvenida — vamos a entender tu informe de laboratorio.",
+    "emptyBody": "Sube un informe y te explicamos cada valor con palabras sencillas, comparado con el rango de tu propio laboratorio. Esto es lo que pasa después:",
+    "emptyCta": "Entender un informe (gratis)",
+    "emptyCtaBeta": "Entender un informe",
+    "emptyStep1Title": "Sube tu informe",
+    "emptyStep1Body": "Sirve un PDF o una foto. Tu archivo original se borra a los pocos segundos de leerlo — nunca lo guardamos.",
+    "emptyStep2Title": "Lo leemos y lo revisamos",
+    "emptyStep2Body": "Cada valor se compara con el rango impreso en tu propio informe.",
+    "emptyStep3Title": "Recibes respuestas claras",
+    "emptyStep3Body": "Cada valor explicado de forma sencilla, con preguntas que vale la pena llevarle a tu médico.",
+    "emptySeeTitle": "Lo que vas a ver",
+    "emptySeeBody": "Cada valor explicado con palabras sencillas, comparado con el rango de tu laboratorio y ordenado para que primero aparezcan los que merecen más atención.",
+    "emptyFreeTitle": "Qué es gratis",
+    "emptyFreeBody": "Tus dos primeros informes, la explicación completa y cada valor — siempre visibles, nunca detrás de un pago. Lo que importa para tu seguridad nunca se oculta.",
+    "emptyFreeTitleBeta": "Todo gratis durante la beta",
+    "emptyFreeBodyBeta": "Todas las funciones Pro gratis hasta el 31 de enero de 2027 — sin tarjeta. Cada valor siempre visible; lo que importa para tu seguridad nunca se oculta.",
+    "emptyPrivacyLine": "Tu informe es tuyo. Te contamos con claridad qué pasa con él y qué nunca hacemos.",
+    "emptyPrivacyLink": "Lee nuestra promesa de privacidad",
+    "uploadAnother": "Subir otro informe",
+    "reportLabel": "Análisis de sangre",
+    "statusComplete": "Listo",
+    "statusProcessing": "Leyendo",
+    "statusFailed": "No se pudo leer",
+    "improvementTitle": "Van en buena dirección",
+    "familyTitle": "Familia",
+    "compareLastReports": "Comparar los últimos 3 informes",
+    "annualReviewLink": "Mira tu año en resumen",
+    "questionsNotebookLink": "Preguntas para tu médico",
+    "askAgentLink": "Pregunta sobre tus resultados →",
+    "personSelectorLabel": "De quién mostrar los informes",
+    "compareNeedsTwo": "Para comparar hacen falta al menos dos informes. Sube otro para ver cómo cambian tus resultados.",
+    "personEmpty": "Todavía no hay informes de {name}. Sube uno para empezar su historial.",
+    "personEmptyCta": "Subir un informe"
+  },
+  "consent": {
+    "title": "Antes de empezar",
+    "subtitle": "Cuéntanos cómo quieres usar {brand}",
+    "c1Label": "Explicar mis informes",
+    "c1Desc": "{brand} leerá tu informe y te explicará cada resultado con palabras sencillas. Es la función principal.",
+    "c2Label": "Guardar mi historial para ver los cambios con el tiempo",
+    "c2Desc": "Guardaremos tus resultados para que veas cómo cambian de un informe a otro. Puedes retirarlo cuando quieras en Ajustes.",
+    "c2Safety": "Se guarda en la India, en infraestructura con certificación SOC 2 Type 2 e ISO 27001, cifrado tanto guardado como en tránsito. Solo tú puedes verlo. Nunca lo vendemos ni lo usamos para entrenar IA.",
+    "c3Label": "Enviarme recordatorios por email",
+    "c3Desc": "Un aviso amable cuando toque repetir un análisis. Nada de emails de marketing.",
+    "continue": "Continuar",
+    "requiredError": "Esto es necesario para usar {brand}",
+    "requiredTag": "Obligatorio"
   }
 }

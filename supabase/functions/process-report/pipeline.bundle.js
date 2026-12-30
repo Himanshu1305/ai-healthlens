@@ -96,9 +96,9 @@ async function callGemini(prompt, model) {
   );
   return value;
 }
-async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke) {
+async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke, opts) {
   const { value, keyUsed } = await callWithKeyFailover(
-    (key) => invoke(key, system, user, model),
+    (key) => opts ? invoke(key, system, user, model, opts) : invoke(key, system, user, model),
     `analysis:${model}`
   );
   return { ...value, keyUsed };
@@ -153,15 +153,20 @@ var init_gemini = __esm({
     BACKOFF_MS = [1e3, 2e3];
     sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     FAILOVER_PREFIX = "[gemini][FAILOVER]";
-    realSystemInvoke = async (key, system, user, model) => {
+    realSystemInvoke = async (key, system, user, model, opts) => {
       const genAI = new GoogleGenerativeAI(key);
       let lastErr;
+      let thinkingRejected = false;
       for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
         try {
           const client = genAI.getGenerativeModel({
             model: MODEL_IDS[model],
             systemInstruction: system,
-            generationConfig: { responseMimeType: "application/json" }
+            generationConfig: {
+              responseMimeType: "application/json",
+              // Not in this SDK's types yet; the REST API accepts it as-is.
+              ...opts?.thinking && !thinkingRejected ? { thinkingConfig: { thinkingLevel: opts.thinking } } : {}
+            }
           });
           const result = await client.generateContent(user);
           const usage = result.response.usageMetadata;
@@ -174,6 +179,12 @@ var init_gemini = __esm({
         } catch (err) {
           lastErr = err;
           const msg = err?.message ?? "";
+          if (opts?.thinking && !thinkingRejected && /thinking/i.test(msg)) {
+            thinkingRejected = true;
+            console.warn(`[gemini] thinking setting rejected for model=${model}; retrying without it`);
+            attempt--;
+            continue;
+          }
           if (attempt < BACKOFF_MS.length && RETRIABLE.test(msg)) {
             console.warn(`[gemini] retry ${attempt + 1} for model=${model}`);
             await sleep(BACKOFF_MS[attempt]);
@@ -1392,6 +1403,11 @@ var EXTRACTION_SCHEMA = {
             nullable: true,
             description: "The full reference range text as printed, including every named band if the lab prints bands."
           },
+          labNote: {
+            type: "string",
+            nullable: true,
+            description: "A short interpretation note or comment the lab printed specifically for THIS test (for example a paragraph under HOMA IR saying what the score means), copied verbatim. Null when the lab printed none. Never the reference range or its bands, never a method, never a page footer or a note about the whole report."
+          },
           confidence: {
             type: "string",
             enum: ["high", "medium", "low"]
@@ -1408,6 +1424,7 @@ var EXTRACTION_SCHEMA = {
           "refLow",
           "refHigh",
           "refText",
+          "labNote",
           "confidence"
         ],
         propertyOrdering: [
@@ -1421,6 +1438,7 @@ var EXTRACTION_SCHEMA = {
           "refLow",
           "refHigh",
           "refText",
+          "labNote",
           "confidence"
         ]
       }
@@ -1492,6 +1510,9 @@ A report may print the same test twice \u2014 a summary page and a detail page, 
 
 WHEN THERE IS NO RANGE:
 If the lab printed no reference range for a parameter, set refLow null, refHigh null and refText null. Never supply a range from your own knowledge. A missing range is correct and safe; an invented one is a serious error.
+
+LAB NOTES:
+Some labs print a short interpretation note right under one test (e.g. under HOMA IR: "HOMA-IR above 2.5 suggests insulin resistance\u2026"). Copy that note verbatim into labNote for that test only. Leave labNote null when there is none \u2014 most tests have none. Never put the reference range, its bands, a method name, or a note about the whole report in labNote, and never write a note yourself.
 
 UNITS:
 Copy the unit as printed, joining it if the lab split it across lines ("Millions/" + "cumm" \u2192 "Millions/cumm"). Indian units such as Lakhs/cumm and Millions/cumm are valid \u2014 do not convert them.
@@ -1671,8 +1692,14 @@ function toCandidateRow(row, index) {
     sourceLocation: `structured:${index}`,
     qualityFlags: qualityFlags2,
     valueText,
-    valueOperator: row.valueOperator ?? "none"
+    valueOperator: row.valueOperator ?? "none",
+    labNote: cleanLabNote(row.labNote)
   };
+}
+function cleanLabNote(note) {
+  const t = (note ?? "").replace(/\s+/g, " ").trim();
+  if (t.length < 15) return null;
+  return t.length > 700 ? `${t.slice(0, 697).trimEnd()}\u2026` : t;
 }
 async function extractStructuredRows(documentText, invoke) {
   const rows = await structuredExtract(documentText, invoke);
@@ -5652,6 +5679,17 @@ var COMBINATION_RULES = [
   ...NIGHT6_COMBINATION_RULES
 ];
 
+// lib/results/appointment-guide.ts
+function checkFamily(label) {
+  const l = label.toLowerCase();
+  if (/lipid|cholesterol|hdl|ldl|triglycer/.test(l)) return "lipid";
+  if (/sugar|glucose|insulin|hba1c|diabet/.test(l)) return "sugar";
+  if (/thyroid|tsh/.test(l)) return "thyroid";
+  if (/liver|\balt\b|\bast\b|bilirubin/.test(l)) return "liver";
+  if (/kidney|creatinine|urea|egfr/.test(l)) return "kidney";
+  return l;
+}
+
 // lib/questions/actionable.ts
 var ageClause = (c) => c.hasAge ? "at my age, " : "";
 var RULES = [
@@ -8249,6 +8287,13 @@ function buildReportSummary(params, opts = {}) {
 }
 
 // lib/questions/generate.ts
+var FAMILY_LABEL = {
+  lipid: "the cholesterol markers",
+  sugar: "the blood-sugar markers",
+  thyroid: "the thyroid markers",
+  liver: "the liver markers",
+  kidney: "the kidney markers"
+};
 var DEFAULT_MAX = 6;
 function sexNoun(sex) {
   const s = sex.trim().toLowerCase();
@@ -8297,21 +8342,27 @@ function generateReportQuestions(params, opts = {}) {
       return p != null && matchesPattern2(p.flag, rp.pattern);
     })
   );
+  const seenFamilies = /* @__PURE__ */ new Set();
   for (const rule of firedRules) {
+    const fam = checkFamily(rule.groupLabel);
+    if (seenFamilies.has(fam)) continue;
+    seenFamilies.add(fam);
+    const label = FAMILY_LABEL[fam] ?? rule.groupLabel;
     aboutThis.push(
-      `Two of my results came back flagged together \u2014 ${rule.groupLabel}. Could these be connected, and is there something I should look into?`
+      `Some of my results came back flagged together \u2014 ${label}. Could these be connected, and is there something I should look into?`
     );
   }
   if (firedRules.length > 0) {
     const first = firedRules[0];
+    const firstLabel = FAMILY_LABEL[checkFamily(first.groupLabel)] ?? first.groupLabel;
     whatNext.push(
-      `What would the next step usually be when ${first.groupLabel} show up flagged together?`
+      `What would the next step usually be when ${firstLabel} show up flagged together?`
     );
     const slug = patternSlugForRule(first.id);
     const pattern = slug ? getPatternPage(slug) : null;
     if (pattern && (pattern.foodHubSlug || pattern.lifestyleNote)) {
       whatNext.push(
-        `Is there anything I could try in terms of diet or activity that might help with ${first.groupLabel}?`
+        `Is there anything I could try in terms of diet or activity that might help with ${firstLabel}?`
       );
     }
     bigger.push(`Is this the kind of thing that changes quickly, or is it usually slow-moving?`);
@@ -8571,10 +8622,16 @@ async function storeResults(supabase, params, deps = {}) {
     // EXTRACTION2 display fields (FINAL task-2) — plaintext printed form + operator,
     // so the card renders "<0.005" / "Non-Reactive". Non-PII (a value, not a name).
     value_text: m.valueText ?? null,
-    value_operator: m.valueOperator ?? "none"
+    value_operator: m.valueOperator ?? "none",
+    // 30 Dec 2026 — the lab's printed note for this test (migration 0038).
+    lab_note: m.labNote ?? null
   }));
   if (rows.length) {
-    const { error } = await supabase.from("report_parameters").insert(rows);
+    let { error } = await supabase.from("report_parameters").insert(rows);
+    if (error && /lab_note/.test(error.message ?? "")) {
+      const bare = rows.map(({ lab_note: _drop, ...r }) => r);
+      ({ error } = await supabase.from("report_parameters").insert(bare));
+    }
     if (error) throw new Error(`store_parameters_failed:${error.message}`);
   }
   const { error: aErr } = await supabase.from("analyses").insert({

@@ -20,18 +20,18 @@ const read = (rel: string) =>
   readFileSync(fileURLToPath(new URL(`../${rel}`, import.meta.url)), "utf8");
 
 describe("FIXES4 P5 positive: consent is presented at signup and recorded", () => {
-  it("a user who has NOT recorded consent is routed to /consent", () => {
+  it("a user who has NOT recorded consent is routed to /consent before an upload (30 Dec 2026: asked at first upload)", () => {
     const target = decideCallbackRedirect({
-      code: "c", next: "/dashboard", exchangeOk: true, profileExists: true, consentComplete: false,
+      code: "c", next: "/upload", exchangeOk: true, profileExists: true, consentComplete: false,
     });
-    expect(target).toBe("/consent?next=%2Fdashboard");
+    expect(target).toBe("/consent?next=%2Fupload");
   });
 
   it("consentComplete overrides the broken profileExists proxy (new user, profile exists)", () => {
     // This is the exact production bug: profileExists true (trigger ran) but the
     // user has not consented — they must still see /consent.
     expect(
-      decideCallbackRedirect({ code: "c", next: null, exchangeOk: true, profileExists: true, consentComplete: false }),
+      decideCallbackRedirect({ code: "c", next: "/upload", exchangeOk: true, profileExists: true, consentComplete: false }),
     ).toContain("/consent");
     // Once recorded, they proceed.
     expect(

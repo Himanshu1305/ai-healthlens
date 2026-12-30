@@ -38,6 +38,8 @@ export interface DbReportParameter {
    *  Enzymatic, …), captured verbatim during extraction. null/absent when the lab
    *  printed none — NEVER invented or carried over from another parameter. */
   method?: string | null;
+  /** 30 Dec 2026 — the lab's printed note for this test (migration 0038). */
+  lab_note?: string | null;
   // Embedded dictionary row (supabase select embed); null for unmatched rows.
   parameters?: { display_name?: string | null; canonical_unit?: string | null } | null;
 }
@@ -49,7 +51,16 @@ export interface DbReportParameter {
  *   - "unreadable": the value itself could not be parsed as a number.
  * `null` when the flag was computed (normal/low/high/borderline/critical).
  */
-export type UnparsedReason = "no_range" | "unreadable" | null;
+export type UnparsedReason = "no_range" | "calculated" | "unreadable" | null;
+
+/** 30 Dec 2026 — values a lab WORKS OUT from other results (eAG, eGFR, HOMA %B/%S,
+ *  ratios). They usually carry no separate printed range; saying "couldn't
+ *  compare" read as a failure. */
+const CALCULATED_NAME =
+  /\b(eAG|estimated average glucose|eGFR|glomerular filtration|beta cell|insulin sensitivity|HOMA|ratio)\b|%\s*[BS]\b|\w\s*\/\s*\w/i;
+export function isCalculatedName(name: string): boolean {
+  return CALCULATED_NAME.test(name);
+}
 
 export interface DisplayParam extends ParamLike {
   rawName: string;
@@ -70,6 +81,8 @@ export interface DisplayParam extends ParamLike {
   /** FINAL task-2 — a qualitative result: render as text, no ValueLine, no flag.
    *  Optional so hand-built fixtures/tests default it to false (undefined). */
   isQualitative?: boolean;
+  /** 30 Dec 2026 — the lab's own printed note for this test, verbatim, or null. */
+  labNote?: string | null;
   /** NIGHT1B task-3 — the printed assay method, or null when absent. Display-only
    *  secondary metadata; never invented. */
   method?: string | null;
@@ -139,7 +152,12 @@ function toDisplay(row: DbReportParameter): DisplayParam {
   // non-contradictory message (Phase 4 / BUG 5).
   let unparsedReason: UnparsedReason = null;
   if (flag === "unparsed") {
-    unparsedReason = valueNumeric && !hasRange ? "no_range" : "unreadable";
+    unparsedReason =
+      valueNumeric && !hasRange
+        ? isCalculatedName(`${row.raw_name ?? ""} ${canonical}`)
+          ? "calculated"
+          : "no_range"
+        : "unreadable";
   }
 
   // FINAL task-2 — detection-limit / qualitative DISPLAY. The printed form is the
@@ -161,8 +179,8 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     canonical,
     value: valueNumeric ? (rawVal as number) : 0,
     unit,
-    refLow: row.ref_low ?? 0,
-    refHigh: row.ref_high ?? 0,
+    refLow: row.ref_low ?? null,
+    refHigh: row.ref_high ?? null,
     flag,
     rawName: row.raw_name ?? canonical,
     refSource: row.ref_source ?? "none",
@@ -174,6 +192,7 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     isQualitative,
     // NIGHT1B task-3 — carry the printed method through; trim, null when blank.
     method: row.method?.trim() ? row.method.trim() : null,
+    labNote: row.lab_note?.trim() ? row.lab_note.trim() : null,
     ...(enteredByHand ? { enteredByHand } : {}),
   };
 }

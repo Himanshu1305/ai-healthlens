@@ -99,7 +99,15 @@ export function toCandidateRow(row: ExtractedRow, index: number): CandidateRow {
     qualityFlags,
     valueText,
     valueOperator: row.valueOperator ?? "none",
+    labNote: cleanLabNote(row.labNote),
   };
+}
+
+/** A lab's printed note for one test: trimmed, capped, null when blank or tiny. */
+export function cleanLabNote(note: string | null | undefined): string | null {
+  const t = (note ?? "").replace(/\s+/g, " ").trim();
+  if (t.length < 15) return null;
+  return t.length > 700 ? `${t.slice(0, 697).trimEnd()}…` : t;
 }
 
 /**

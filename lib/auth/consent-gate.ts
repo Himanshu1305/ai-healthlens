@@ -14,7 +14,7 @@
  * they can use any protected surface, regardless of how they authenticated.
  * `/consent` itself is NOT a protected path, so there is no redirect loop.
  */
-import { isProtectedPath } from "@/lib/auth/routes";
+import { isConsentGatedPath } from "@/lib/auth/routes";
 
 /**
  * Returns the `/consent` redirect target, or null when no gate is needed.
@@ -26,7 +26,7 @@ export function consentGateTarget(
   consentComplete: boolean,
 ): string | null {
   if (!hasUser) return null; // anonymous → the auth gate handles it
-  if (!isProtectedPath(pathname)) return null; // /consent, /upload, content, etc.
+  if (!isConsentGatedPath(pathname)) return null; // /consent, /dashboard, content, etc.
   if (consentComplete) return null; // already consented
   return `/consent?next=${encodeURIComponent(pathname)}`;
 }
