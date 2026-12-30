@@ -20,6 +20,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@supabase/supabase-js";
+import { flagOn } from "@/lib/flags";
 import type {
   ReportStatus,
   ParameterMatch,
@@ -548,9 +549,22 @@ export async function runEdgePipeline(
     let analysis;
     try {
       const ctx = await buildContext(supabase, r, deps.referenceYear, ctxMeta);
-      analysis = await doAnalyze(matches, ctx, 1, region, {
-        referenceYear: deps.referenceYear,
-      });
+      // 31 Dec 2026 — slim output (flag slim_analysis, default on): the model
+      // writes only what the results page shows. Off → the full v3 output.
+      const slim = deps.analyze ? false : await flagOn(supabase, "slim_analysis", true);
+      try {
+        analysis = await doAnalyze(matches, ctx, 1, region, {
+          referenceYear: deps.referenceYear,
+          slim,
+        });
+      } catch (slimErr) {
+        if (!slim) throw slimErr;
+        // Safety net: a slim answer that fails its checks never fails the
+        // report — fall back to the full v3 output once.
+        console.warn(`[edge] slim analysis failed report=${reportId}: ${(slimErr as Error)?.message}; retrying full`);
+        stageMs.slim_failed = 1;
+        analysis = await doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear });
+      }
       mark("explanation");
     } catch (err) {
       console.error(`[edge] analysis failed report=${reportId}: ${(err as Error)?.message}`);

@@ -110,6 +110,44 @@ code fences, no commentary):
 CRITICAL: urgentCare must be true ONLY if any parameter has flag critical_low or
 critical_high. For all other flags, urgentCare is false.`;
 
+/**
+ * 31 Dec 2026 — the SLIM variant (feature flag slim_analysis). Every rule above
+ * is kept word for word; only the output shrinks to what the results page shows:
+ * per test only whatYourValueMeans (+ the direction echo). The page takes "what
+ * the test is" from our cited library, and the doctor questions from the
+ * deterministic generator, so asking the model to write inPlainWords,
+ * whatItMeasures and lifestyle lists only made every report wait for text nobody
+ * saw (about 70% of the output on a 43-test report).
+ */
+export const ANALYSIS_PROMPT_VERSION_SLIM = "v3-slim";
+
+export const ANALYSIS_SYSTEM_PROMPT_SLIM = ANALYSIS_SYSTEM_PROMPT.replace(
+  `- Give each parameter a one-sentence "inPlainWords" line: no numbers, no
+  brackets, 20 words or fewer, saying what the thing does in the body.
+`,
+  "",
+).replace(
+  /OUTPUT: Respond ONLY[\s\S]*?\n\}\n/,
+  `OUTPUT: Respond ONLY with valid JSON matching this exact schema (no markdown, no
+code fences, no commentary). Write nothing that is not in this schema:
+{
+  "summary": "string — 1-2 calm sentences",
+  "reportSummary": "string — the warm 2-4 sentence opening rephrasing WHAT STANDS OUT",
+  "urgentCare": boolean,
+  "parameters": [
+    {
+      "canonicalName": "string — exactly matching the input name",
+      "whatYourValueMeans": "string — 1-2 calm sentences, in the context of the range",
+      "direction": "higher_is_better | lower_is_better | balance — echo the input value"
+    }
+  ],
+  "questionGroups": [
+    { "group": "about_this_result | what_to_do_next | about_retesting | about_the_bigger_picture", "questions": ["string"] }
+  ]
+}
+`,
+);
+
 export interface BuildUserPromptInputV3 {
   ageRange: string;
   sex: string;

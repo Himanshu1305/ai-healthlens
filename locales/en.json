@@ -17,7 +17,8 @@
     "unknownTest": "{name}: we do not know this test yet. Ask your doctor what it checks and whether your value is okay for you.",
     "apptCopy": "Copy questions",
     "apptCopied": "Copied",
-    "apptPrint": "Print"
+    "apptPrint": "Print",
+    "englishOnly": "not yet translated"
   },
   "common": {
     "skipToContent": "Skip to content",

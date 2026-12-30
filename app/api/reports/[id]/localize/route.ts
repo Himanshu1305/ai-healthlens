@@ -15,6 +15,8 @@ import { checkUploadRateLimit, guestIpHash, rateLimitedBody } from "@/lib/upload
 import { isLocalizeLang, localizeStrings, LOCALIZE_MODEL } from "@/lib/ai/localize-analysis";
 import { estimateCost } from "@/lib/ai";
 import { loadReportStrings } from "@/lib/results/report-prose";
+import { flagOn } from "@/lib/flags";
+import { memoryLookup, memoryStore } from "@/lib/ai/translation-memory";
 import type { AnalysisOutput } from "@/lib/types";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -136,8 +138,30 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
       return NextResponse.json({ status: "rate_limited", ...rateLimitedBody(rl.retryAfterSeconds) }, { status: 429 });
     }
 
-    const strings = await loadReportStrings(service, report, analysisRow.output as AnalysisOutput);
-    const result = await localizeStrings(strings, lang);
+    // 31 Dec 2026 — speed release B (each behind a switch in feature_flags):
+    // only text the page shows; our library text from translation memory.
+    const shownOnly = await flagOn(service, "lang_shown_only", true);
+    const useMemory = await flagOn(service, "lang_memory", true);
+    const library = new Set<string>();
+    const allStrings = await loadReportStrings(service, report, analysisRow.output as AnalysisOutput, {
+      shownOnly,
+      lang,
+      library,
+    });
+    const remembered = useMemory ? await memoryLookup(service, lang, allStrings.filter((s) => library.has(s))) : new Map<string, string>();
+    const strings = allStrings.filter((s) => !remembered.has(s));
+    const fresh = strings.length > 0 ? await localizeStrings(strings, lang) : null;
+    const result =
+      strings.length === 0
+        ? { strings: {}, fallbackFields: 0, tokensIn: 0, tokensOut: 0, durationMs: 0, batches: [], rejected: [] as string[] }
+        : fresh;
+    if (result) {
+      if (useMemory) {
+        const newLibrary = Object.entries(result.strings).filter(([en]) => library.has(en));
+        await memoryStore(service, lang, newLibrary as Array<[string, string]>, LOCALIZE_MODEL);
+      }
+      for (const [en, native] of remembered) result.strings[en] = native;
+    }
     if (!result) {
       await markFailed();
       return answer("failed");
@@ -145,7 +169,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     const base = {
       analysis_id: analysisId,
       language: lang,
-      output: { strings: result.strings },
+      output: { strings: result.strings, rejected: result.rejected ?? [] },
       model: LOCALIZE_MODEL,
       fallback_fields: result.fallbackFields,
     };
@@ -170,7 +194,7 @@ export async function POST(request: NextRequest, { params }: { params: Promise<{
     }
     await release();
     console.info(
-      `[localize] ${lang} done: ms=${result.durationMs} batches=${result.batches?.length} tokensIn=${result.tokensIn} tokensOut=${result.tokensOut} fallbackFields=${result.fallbackFields} model=${result.modelVersion}`,
+      `[localize] ${lang} done: remembered=${remembered.size} sent=${strings.length} ms=${result.durationMs} batches=${result.batches?.length} tokensIn=${result.tokensIn} tokensOut=${result.tokensOut} fallbackFields=${result.fallbackFields} model=${result.modelVersion}`,
     );
     return answer("ready");
   } catch (e) {

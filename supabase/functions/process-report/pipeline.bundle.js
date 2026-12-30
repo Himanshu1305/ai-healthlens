@@ -456,6 +456,25 @@ Rules: output ONE sentence only. Never reference a patient's value or result. Ne
 // supabase/functions/_shared/pipeline.ts
 import { createClient } from "npm:@supabase/supabase-js@2.112.3";
 
+// lib/flags.ts
+var TTL_MS = 3e4;
+var cache = null;
+async function loadFlags(service) {
+  if (cache && Date.now() - cache.at < TTL_MS) return cache.values;
+  const values = /* @__PURE__ */ new Map();
+  try {
+    const { data, error } = await service.from("feature_flags").select("key, enabled");
+    if (!error && Array.isArray(data)) for (const r of data) values.set(r.key, !!r.enabled);
+  } catch {
+  }
+  cache = { at: Date.now(), values };
+  return values;
+}
+async function flagOn(service, key, fallback = false) {
+  const v = (await loadFlags(service)).get(key);
+  return v === void 0 ? fallback : v;
+}
+
 // lib/crypto/fields.ts
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 var VERSION = "v1";
@@ -3414,7 +3433,7 @@ function validateAnalysisV2(parsed, input) {
     if (!name) return { ok: false, reason: "parameter_missing_name" };
     if (!allowed.has(name)) return { ok: false, reason: `invented_parameter:${name}` };
     const inPlainWords = typeof rawP.inPlainWords === "string" ? rawP.inPlainWords : "";
-    if (inPlainWordsViolations(inPlainWords).length)
+    if (!(input.slim && !inPlainWords.trim()) && inPlainWordsViolations(inPlainWords).length)
       return { ok: false, reason: `plain_words_invalid:${name}` };
     const direction = typeof rawP.direction === "string" ? rawP.direction : "";
     const expectedDir = directionByName[name];
@@ -3589,6 +3608,33 @@ code fences, no commentary):
 
 CRITICAL: urgentCare must be true ONLY if any parameter has flag critical_low or
 critical_high. For all other flags, urgentCare is false.`;
+var ANALYSIS_PROMPT_VERSION_SLIM = "v3-slim";
+var ANALYSIS_SYSTEM_PROMPT_SLIM = ANALYSIS_SYSTEM_PROMPT.replace(
+  `- Give each parameter a one-sentence "inPlainWords" line: no numbers, no
+  brackets, 20 words or fewer, saying what the thing does in the body.
+`,
+  ""
+).replace(
+  /OUTPUT: Respond ONLY[\s\S]*?\n\}\n/,
+  `OUTPUT: Respond ONLY with valid JSON matching this exact schema (no markdown, no
+code fences, no commentary). Write nothing that is not in this schema:
+{
+  "summary": "string \u2014 1-2 calm sentences",
+  "reportSummary": "string \u2014 the warm 2-4 sentence opening rephrasing WHAT STANDS OUT",
+  "urgentCare": boolean,
+  "parameters": [
+    {
+      "canonicalName": "string \u2014 exactly matching the input name",
+      "whatYourValueMeans": "string \u2014 1-2 calm sentences, in the context of the range",
+      "direction": "higher_is_better | lower_is_better | balance \u2014 echo the input value"
+    }
+  ],
+  "questionGroups": [
+    { "group": "about_this_result | what_to_do_next | about_retesting | about_the_bigger_picture", "questions": ["string"] }
+  ]
+}
+`
+);
 function buildUserPrompt(p) {
   const conditions = p.knownConditions.length ? p.knownConditions.join(", ") : "none reported";
   const lines = p.parameters.map((param, i) => {
@@ -8519,7 +8565,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
       (p) => [p.value, p.refLow, p.refHigh].filter((n) => n !== null).map(String)
     )
   ];
-  const userPrompt = buildUserPrompt({
+  const builtPrompt = buildUserPrompt({
     ageRange: sanitized.ageRange,
     sex: sanitized.sex,
     knownConditions: sanitized.knownConditions,
@@ -8530,6 +8576,8 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
     readTogether: reportSummary.partB.map((b) => b.text),
     steady: reportSummary.partC
   });
+  const userPrompt = opts.slim ? builtPrompt.replace(/^For (Indian|global) users:[^\n]*\n?/m, "") : builtPrompt;
+  const systemPrompt = opts.slim ? ANALYSIS_SYSTEM_PROMPT_SLIM : ANALYSIS_SYSTEM_PROMPT;
   const failed = [];
   let text = "";
   let tier = routeModel(avgConfidence, failed).model;
@@ -8540,7 +8588,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
   for (let modelAttempt = 0; modelAttempt < 3; modelAttempt++) {
     tier = routeModel(avgConfidence, failed).model;
     try {
-      const r = await callModel(ANALYSIS_SYSTEM_PROMPT, userPrompt, tier);
+      const r = await callModel(systemPrompt, userPrompt, tier);
       text = r.text;
       tokensIn = r.tokensIn;
       tokensOut = r.tokensOut;
@@ -8561,7 +8609,8 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
     flagByName,
     directionByName,
     providedQuestions,
-    allowedSummaryNumbers
+    allowedSummaryNumbers,
+    slim: !!opts.slim
   };
   let result = validateAnalysisV3(text, v3Input);
   if (!result.ok) {
@@ -8569,7 +8618,7 @@ async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
 
 Your previous response was rejected (${result.reason}). Respond again with ONLY valid JSON matching the schema, using exactly these canonicalName values: ${expectedNames.join(", ") || "(none)"}, and set urgentCare to ${expectUrgent}.`;
     try {
-      const retry = await callModel(ANALYSIS_SYSTEM_PROMPT, corrective, tier);
+      const retry = await callModel(systemPrompt, corrective, tier);
       text = retry.text;
       tokensIn += retry.tokensIn;
       tokensOut += retry.tokensOut;
@@ -8592,7 +8641,7 @@ Your previous response was rejected (${result.reason}). Respond again with ONLY 
       gemini_key_used: geminiKeyUsed,
       ...modelVersion ? { model_version: modelVersion } : {}
     },
-    promptVersion: ANALYSIS_PROMPT_VERSION
+    promptVersion: opts.slim ? ANALYSIS_PROMPT_VERSION_SLIM : ANALYSIS_PROMPT_VERSION
   };
 }
 
@@ -9323,9 +9372,18 @@ async function runEdgePipeline(reportId, deps = {}) {
     let analysis;
     try {
       const ctx = await buildContext(supabase, r, deps.referenceYear, ctxMeta);
-      analysis = await doAnalyze(matches, ctx, 1, region, {
-        referenceYear: deps.referenceYear
-      });
+      const slim = deps.analyze ? false : await flagOn(supabase, "slim_analysis", true);
+      try {
+        analysis = await doAnalyze(matches, ctx, 1, region, {
+          referenceYear: deps.referenceYear,
+          slim
+        });
+      } catch (slimErr) {
+        if (!slim) throw slimErr;
+        console.warn(`[edge] slim analysis failed report=${reportId}: ${slimErr?.message}; retrying full`);
+        stageMs.slim_failed = 1;
+        analysis = await doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear });
+      }
       mark("explanation");
     } catch (err) {
       console.error(`[edge] analysis failed report=${reportId}: ${err?.message}`);

@@ -16,15 +16,24 @@ import { generateReportQuestions, generateComparisonQuestions, type PriorReport 
 import { getParameterPageByCanonical } from "@/content/parameters/data";
 import { PANEL_BY_KEY, TUMOUR_MARKER_BANNER } from "@/content/parameters/types";
 import { analysisProse, uniqueStrings } from "@/lib/ai/localize-analysis";
+import { nativeRangeContext } from "@/content/i18n/range-context-text";
 
 /** English → native lookup; anything not localized stays English. */
 export type Translate = (english: string) => string;
 
-export function translator(output: unknown): Translate | null {
+export function translator(output: unknown, englishOnlyLabel?: string): Translate | null {
   const strings = (output as { strings?: unknown } | null)?.strings;
   if (!strings || typeof strings !== "object") return null;
   const map = strings as Record<string, unknown>;
-  return (s) => (Object.hasOwn(map, s) && typeof map[s] === "string" ? (map[s] as string) : s);
+  // 31 Dec 2026 — a sentence the safety check kept in English is marked, in the
+  // reader's language, so it is never read as part of a complete translation.
+  const rejectedList = (output as { rejected?: unknown } | null)?.rejected;
+  const rejected = new Set(Array.isArray(rejectedList) ? rejectedList.filter((x): x is string => typeof x === "string") : []);
+  return (s) => {
+    if (Object.hasOwn(map, s) && typeof map[s] === "string") return map[s] as string;
+    if (englishOnlyLabel && rejected.has(s)) return `${s} (${englishOnlyLabel})`;
+    return s;
+  };
 }
 
 export function translateSummary(s: ReportSummary, tr: Translate): ReportSummary {
@@ -65,23 +74,43 @@ export function panelOf(canonical: string) {
 }
 
 /** Shown text first, then the rest of the analysis prose. */
-export function collectReportStrings(p: ReportProseParts): string[] {
+export interface CollectOptions {
+  /** 31 Dec 2026 (flag lang_shown_only) — only text the results page shows. */
+  shownOnly?: boolean;
+  /** The reader's language: range notes that exist natively are not sent. */
+  lang?: string;
+  /** Filled with the strings that are OUR library text (safe to reuse). */
+  library?: Set<string>;
+}
+
+export function collectReportStrings(p: ReportProseParts, opts: CollectOptions = {}): string[] {
   const out: Array<string | null | undefined> = [];
+  const lib = (...xs: Array<string | null | undefined>) => {
+    for (const x of xs) {
+      out.push(x);
+      if (x) opts.library?.add(x);
+    }
+  };
   for (const param of p.params) {
     const m = buildCardModel(param, p.analysisByName[param.canonical]);
-    out.push(plainLabel(param.canonical), m.oneLiner, m.valueMeaning, m.rangeContextNote, m.cannotTellYou);
-    if (!m.oneLiner) out.push(p.fallbackByCanonical.get(param.canonical));
-    if (m.isTumourMarker) out.push(TUMOUR_MARKER_BANNER);
+    lib(plainLabel(param.canonical), m.oneLiner, m.cannotTellYou);
+    out.push(m.valueMeaning);
+    if (!(opts.lang && nativeRangeContext(opts.lang, param.canonical))) lib(m.rangeContextNote);
+    if (!m.oneLiner) lib(p.fallbackByCanonical.get(param.canonical));
+    if (m.isTumourMarker) lib(TUMOUR_MARKER_BANNER);
   }
   const s = p.reportSummary;
   out.push(...s.partA, ...s.partB.map((b) => b.text), ...s.reassuring, s.partC, ...s.cannotDetermine);
   for (const g of p.questionGroups) out.push(...g.questions);
-  out.push(...p.guide.whatToBring, ...p.guide.whatToTell, ...p.guide.questions, ...p.guide.nextChecks);
-  out.push(...p.glance.systems.map((g) => g.name), ...p.glance.foodTips.map((f) => f.nutrient));
-  out.push(p.glance.retest.systemName);
+  lib(...p.guide.whatToBring);
+  out.push(...p.guide.whatToTell, ...p.guide.questions, ...p.guide.nextChecks);
+  lib(...p.glance.systems.map((g) => g.name), ...p.glance.foodTips.map((f) => f.nutrient));
+  lib(p.glance.retest.systemName);
   const triage = triageParams(p.params, panelOf, (c) => getParameterPageByCanonical(c)?.isTumourMarker === true);
-  out.push(...triage.withinGroups.map((g) => g.label));
-  out.push(...analysisProse(p.analysis));
+  lib(...triage.withinGroups.map((g) => g.label));
+  // The AI's other fields (what-it-measures, lifestyle lists, summary drafts) are
+  // not shown on the page; translating them only made readers wait.
+  if (!opts.shownOnly) out.push(...analysisProse(p.analysis));
   return uniqueStrings(out);
 }
 
@@ -97,6 +126,7 @@ export async function loadReportStrings(
   service: SupabaseClient,
   report: ReportRow,
   analysis: AnalysisOutput | null,
+  opts: CollectOptions = {},
 ): Promise<string[]> {
   const base =
     "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit, category)";
@@ -188,5 +218,5 @@ export async function loadReportStrings(
       params.map((p) => ({ canonical: p.canonical, flag: p.flag, hasRange: p.hasRange, isQualitative: p.isQualitative })),
       (c) => categories.get(c),
     ),
-  });
+  }, opts);
 }

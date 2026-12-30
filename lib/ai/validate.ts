@@ -212,6 +212,9 @@ export interface ValidateV2Input {
   directionByName: Record<string, string>;
   /** The deterministic Phase-5 questions the model may only rephrase. */
   providedQuestions: string[];
+  /** 31 Dec 2026 — slim output (no inPlainWords): an absent line is allowed, a
+   *  present one is still held to every rule. */
+  slim?: boolean;
 }
 
 /**
@@ -250,7 +253,7 @@ export function validateAnalysisV2(
     if (!allowed.has(name)) return { ok: false, reason: `invented_parameter:${name}` };
 
     const inPlainWords = typeof rawP.inPlainWords === "string" ? rawP.inPlainWords : "";
-    if (inPlainWordsViolations(inPlainWords).length)
+    if (!(input.slim && !inPlainWords.trim()) && inPlainWordsViolations(inPlainWords).length)
       return { ok: false, reason: `plain_words_invalid:${name}` };
 
     const direction = typeof rawP.direction === "string" ? rawP.direction : "";

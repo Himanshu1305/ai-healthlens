@@ -452,7 +452,8 @@
     "unknownTest": "{name}: todavía no conocemos esta prueba. Pregunta a tu médico qué mide y si tu valor está bien para ti.",
     "apptCopy": "Copiar preguntas",
     "apptCopied": "Copiadas",
-    "apptPrint": "Imprimir"
+    "apptPrint": "Imprimir",
+    "englishOnly": "aún sin traducir"
   },
   "scale": {
     "yourResult": "Tu resultado",
