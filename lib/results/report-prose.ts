@@ -220,3 +220,81 @@ export async function loadReportStrings(
     ),
   }, opts);
 }
+
+/**
+ * 31 Dec 2026 — every piece of OUR library text a report can show for the tests
+ * users have actually uploaded (or, with scope "all", every dictionary test):
+ * test names, one-liners, "what this cannot tell you", range notes, generic
+ * fallback descriptions, fixed guide lines, body-system and food-tip names and
+ * triage group labels. Used to pre-fill translation memory once per language,
+ * so even a first report in a language only waits for its own text. Never
+ * contains report-specific text: the fake rows carry no real values.
+ */
+export async function loadLibraryStrings(
+  service: SupabaseClient,
+  lang: string,
+  scope: "seen" | "all" = "seen",
+): Promise<string[]> {
+  const { data: dict, error } = await service.from("parameters").select("display_name, category");
+  if (error) throw new Error("dictionary lookup failed");
+  let names = [...new Set(((dict ?? []) as Array<{ display_name: string | null }>).map((d) => d.display_name).filter((n): n is string => !!n))];
+  if (scope === "seen") {
+    const { data: seen } = await service.from("report_parameters").select("parameters(display_name)").not("parameter_id", "is", null).limit(20000);
+    const seenNames = new Set(
+      ((seen ?? []) as unknown as Array<{ parameters?: { display_name?: string | null } | null }>)
+        .map((r) => r.parameters?.display_name)
+        .filter((n): n is string => !!n),
+    );
+    names = names.filter((n) => seenNames.has(n));
+  }
+  const categories = new Map<string, string>();
+  for (const d of (dict ?? []) as Array<{ display_name: string | null; category: string | null }>) {
+    if (d.display_name && d.category) categories.set(d.display_name, d.category);
+  }
+  const fallbackByCanonical = new Map<string, string>();
+  const noPage = names.filter((c) => !getParameterPageByCanonical(c));
+  for (let i = 0; i < noPage.length; i += 200) {
+    const { data } = await service.from("parameter_fallbacks").select("name, description, t2_passed").in("name", noPage.slice(i, i + 200));
+    for (const r of (data ?? []) as Array<{ name: string; description: string | null; t2_passed: boolean | null }>) {
+      if (r.description && r.t2_passed !== false) fallbackByCanonical.set(r.name, r.description);
+    }
+  }
+  const library = new Set<string>();
+  // Two passes (all in range, all above range) so every group label, body-system
+  // name and food tip a real report could show is included.
+  for (const flag of ["normal", "high"] as const) {
+    const rows = names.map(
+      (n) =>
+        ({
+          parameter_id: "library",
+          raw_name: n,
+          value: 1,
+          canonical_value: 1,
+          unit: null,
+          ref_low: 0,
+          ref_high: 2,
+          ref_source: "printed_range",
+          flag,
+          parameters: { display_name: n, category: categories.get(n) ?? null },
+        }) as unknown as DbReportParameter,
+    );
+    const params = buildResultsView(rows, null).params;
+    collectReportStrings(
+      {
+        params,
+        analysis: null,
+        analysisByName: {},
+        fallbackByCanonical,
+        reportSummary: { partA: [], partB: [], reassuring: [], partC: "", cannotDetermine: [] } as unknown as ReportSummary,
+        questionGroups: [],
+        guide: buildAppointmentGuide({ params: [], questions: [] }),
+        glance: buildGlance(
+          params.map((p) => ({ canonical: p.canonical, flag: p.flag, hasRange: p.hasRange, isQualitative: p.isQualitative })),
+          (c) => categories.get(c),
+        ),
+      },
+      { shownOnly: true, lang, library },
+    );
+  }
+  return [...library];
+}

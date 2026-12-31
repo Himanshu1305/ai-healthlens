@@ -379,7 +379,11 @@
     "failedAnalysis": "Tivemos dificuldade para analisar este exame. Tente de novo.",
     "failedDocumentTypeTitle": "Isto não parece um exame de laboratório.",
     "failedDocumentType": "Não parece um exame de sangue ou de urina. Por enquanto o ReadMyReport explica resultados de laboratório. Ainda não ajuda com laudos de imagem, receitas ou outros documentos médicos.",
-    "longWait": "Exames grandes podem levar 2–3 minutos. Deixe esta página aberta — seus resultados vão abrir sozinhos."
+    "longWait": "Exames grandes podem levar 2–3 minutos. Deixe esta página aberta — seus resultados vão abrir sozinhos.",
+    "previewTitle": "Seus valores",
+    "previewNote": "Exatamente como estão no seu exame. Estamos escrevendo agora o que eles significam.",
+    "previewAbove": "Acima da faixa do seu laboratório",
+    "previewBelow": "Abaixo da faixa do seu laboratório"
   },
   "review": {
     "title": "Confira estes valores antes da análise",

@@ -115,19 +115,34 @@ export type StructuredInvoke = (
   system: string,
   documentText: string,
   model: "flash" | "pro",
+  opts?: ReadingOptions,
 ) => Promise<StructuredInvokeResult>;
 
-const realStructuredInvoke: StructuredInvoke = async (key, system, documentText, model) => {
+/** 31 Dec 2026 — reading options (switch reading_low_thinking). */
+export interface ReadingOptions {
+  thinking?: "low";
+}
+
+const realStructuredInvoke: StructuredInvoke = async (key, system, documentText, model, opts = {}) => {
   const genAI = new GoogleGenerativeAI(key);
-  const client = genAI.getGenerativeModel({
-    model: MODEL_IDS[model],
-    systemInstruction: system,
-    generationConfig: {
-      responseMimeType: "application/json",
-      responseSchema: EXTRACTION_SCHEMA as unknown as ResponseSchema,
-    },
-  });
-  const result = await client.generateContent(documentText);
+  const build = (withThinking: boolean) =>
+    genAI.getGenerativeModel({
+      model: MODEL_IDS[model],
+      systemInstruction: system,
+      generationConfig: {
+        responseMimeType: "application/json",
+        responseSchema: EXTRACTION_SCHEMA as unknown as ResponseSchema,
+        ...(withThinking && opts.thinking ? { thinkingConfig: { thinkingLevel: opts.thinking } } : {}),
+      } as never,
+    });
+  let result;
+  try {
+    result = await build(true).generateContent(documentText);
+  } catch (e) {
+    // A model that rejects the thinking setting is asked again without it.
+    if (!opts.thinking || !/thinking/i.test(String((e as Error)?.message))) throw e;
+    result = await build(false).generateContent(documentText);
+  }
   const usage = result.response.usageMetadata;
   return {
     text: result.response.text(),
@@ -157,13 +172,14 @@ export async function structuredExtract(
   invoke: StructuredInvoke = realStructuredInvoke,
   model: "flash" | "pro" = "flash",
   onUsage?: (u: StructuredUsage) => void,
+  opts: ReadingOptions = {},
 ): Promise<ExtractedRow[] | null> {
   if (!documentText || !documentText.trim()) return [];
   let lastErr: unknown;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const { value, keyUsed } = await callWithKeyFailover(
-        (key) => invoke(key, SYSTEM_PROMPT, documentText, model),
+        (key) => invoke(key, SYSTEM_PROMPT, documentText, model, opts),
         `extract2:${model}`,
       );
       onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });
