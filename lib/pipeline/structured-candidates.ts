@@ -86,6 +86,7 @@ export function toCandidateRow(row: ExtractedRow, index: number): CandidateRow {
   const qualityFlags: string[] = [];
   if (!unit) qualityFlags.push("missing_unit");
   if (low == null && high == null) qualityFlags.push("missing_range");
+  else if (row.rangeFromTable) qualityFlags.push("range_from_table");
   if (row.resultType === "qualitative" || row.value === null) qualityFlags.push("qualitative");
   // Display fields (FINAL task-2): keep the printed form + operator as PLAINTEXT
   // so the card can show "<0.005" / "Non-Reactive". A qualitative row carries its

@@ -124,7 +124,9 @@
     "systemGroupNotTested": "لم تُفحص في هذا التقرير",
     "systemNotTestedNote": "للعلم فقط: هذه التحاليل من هذه المجموعة لم تكن في هذا التقرير.",
     "status_calculated": "محسوب من نتائجك الأخرى — لا يوجد له مدى مطبوع خاص",
-    "labNoteLabel": "ملاحظة مطبوعة من مختبرك"
+    "labNoteLabel": "ملاحظة مطبوعة من مختبرك",
+    "printedNameLabel": "في تقريرك",
+    "rangeFromTableNote": "من جدول المختبر لعمرك وجنسك"
   },
   "compare": {
     "heading": "ما الذي تغيّر منذ تقريرك الأخير",

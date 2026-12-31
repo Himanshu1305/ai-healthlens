@@ -58,12 +58,45 @@ export type UnparsedReason = "no_range" | "calculated" | "unreadable" | null;
  *  compare" read as a failure. */
 const CALCULATED_NAME =
   /\b(eAG|estimated average glucose|eGFR|glomerular filtration|beta cell|insulin sensitivity|HOMA|ratio)\b|%\s*[BS]\b|\w\s*\/\s*\w/i;
+/**
+ * 31 Dec 2026 — the name the lab printed, when it differs enough from ours that
+ * a reader could not find the test in their report ("SGOT/SGPT" for "AST/ALT
+ * Ratio"). Null when the names match apart from case, spacing, symbols, one
+ * containing the other, or a small spelling difference (Haemoglobin/Hemoglobin).
+ */
+export function printedNameIfDifferent(raw: string | null | undefined, canonical: string): string | null {
+  const r = (raw ?? "").replace(/\s+/g, " ").trim();
+  if (!r) return null;
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const a = key(r);
+  const b = key(canonical);
+  if (!a || !b || a === b || a.includes(b) || b.includes(a)) return null;
+  if (Math.max(a.length, b.length) <= 20 && editDistance(a, b) <= 2) return null;
+  return r.length > 70 ? `${r.slice(0, 67).trimEnd()}…` : r;
+}
+
+function editDistance(a: string, b: string): number {
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = tmp;
+    }
+  }
+  return prev[b.length];
+}
+
 export function isCalculatedName(name: string): boolean {
   return CALCULATED_NAME.test(name);
 }
 
 export interface DisplayParam extends ParamLike {
   rawName: string;
+  /** 31 Dec 2026 — the range came from the lab's age/sex table for this test. */
+  rangeFromTable?: boolean;
   refSource: string;
   matched: boolean;
   /** Does a usable reference range exist (drives whether we show the range row)? */
@@ -193,6 +226,7 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     // NIGHT1B task-3 — carry the printed method through; trim, null when blank.
     method: row.method?.trim() ? row.method.trim() : null,
     labNote: row.lab_note?.trim() ? row.lab_note.trim() : null,
+    ...((row.quality_flags ?? []).includes("range_from_table") ? { rangeFromTable: true } : {}),
     ...(enteredByHand ? { enteredByHand } : {}),
   };
 }

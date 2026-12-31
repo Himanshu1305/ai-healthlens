@@ -126,6 +126,15 @@ export function rejectionReason(row: ExtractedRow, docNorm: string, docCompact?:
     }
   }
 
+  // (4b) 31 Dec 2026 — a range picked from the lab's age/sex table must be a
+  //      real cell of that table: both bounds printed in the document itself.
+  if (row.rangeFromTable && (row.refLow !== null || row.refHigh !== null)) {
+    if (row.refLow === null || row.refHigh === null) return "table range without both bounds";
+    if (!numberPresent(row.refLow, docNorm) || !numberPresent(row.refHigh, docNorm)) {
+      return "table range not printed in the document (invented range)";
+    }
+  }
+
   // (4) any non-null range bound appears inside sourceText OR refText (X5 spirit).
   const rangeHay = `${row.sourceText} ${row.refText ?? ""}`;
   if (row.refLow !== null && !numberPresent(row.refLow, rangeHay)) {

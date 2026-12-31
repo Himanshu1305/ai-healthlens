@@ -103,7 +103,9 @@
     "systemGroupNotTested": "No analizados en este informe",
     "systemNotTestedNote": "Para que lo tengas completo: estas pruebas del grupo no estaban en este informe.",
     "status_calculated": "Calculado a partir de tus otros resultados — sin rango propio impreso",
-    "labNoteLabel": "Nota impresa por tu laboratorio"
+    "labNoteLabel": "Nota impresa por tu laboratorio",
+    "printedNameLabel": "En tu informe",
+    "rangeFromTableNote": "De la tabla del laboratorio para tu edad y sexo"
   },
   "compare": {
     "heading": "Qué cambió desde tu último informe",

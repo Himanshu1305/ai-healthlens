@@ -124,7 +124,9 @@
     "systemGroupNotTested": "Não avaliados neste exame",
     "systemNotTestedNote": "Só para você saber: estes exames deste grupo não estavam neste laudo.",
     "status_calculated": "Calculado a partir dos seus outros resultados — sem faixa própria impressa",
-    "labNoteLabel": "Nota impressa pelo seu laboratório"
+    "labNoteLabel": "Nota impressa pelo seu laboratório",
+    "printedNameLabel": "No seu laudo",
+    "rangeFromTableNote": "Da tabela do laboratório para a sua idade e sexo"
   },
   "compare": {
     "heading": "O que mudou desde o seu último exame",

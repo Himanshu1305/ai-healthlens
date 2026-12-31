@@ -78,7 +78,7 @@ describe("NIGHT6 Task 5 — POSITIVE", () => {
           n++;
         }
       }
-      expect(n).toBe(265); // 30 Dec 2026: + results.status_calculated, + results.labNoteLabel. Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading, + parameters.qCutoff
+      expect(n).toBe(267); // 31 Dec 2026: + results.printedNameLabel, + results.rangeFromTableNote. 30 Dec 2026: + results.status_calculated, + results.labNoteLabel. Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading, + parameters.qCutoff
     });
 
     it(`${code}: every string parses + formats as ICU under the '${code}' locale (plurals 1 and 5)`, () => {
@@ -140,7 +140,7 @@ describe("NIGHT6 Task 5 — NEGATIVE", () => {
         }
       }
     }
-    expect(checked).toBe(5 * 265);
+    expect(checked).toBe(5 * 267);
   });
 
   it("brand + product names are never translated", () => {

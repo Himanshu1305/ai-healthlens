@@ -214,3 +214,37 @@ describe("31 Dec 2026 — tests are not lost when the copied text differs slight
     expect(calls).toBe(1);
   });
 });
+
+describe("31 Dec 2026 — ranges from the lab's age/sex table", () => {
+  const doc = "Age/Gender : 46Y 7M 5D /Male\nTestosterone free 5.94 pg/mL See Index EIA\nRange [pg/mL]\nAge Female Male\n20-39 0.84 - 3.4 7.0 - 22.7\n40-60 0.82 - 2.3 6.3 - 17.8";
+  const tf = (p: Partial<ExtractedRow>) => erow({ name: "Testosterone free", sourceText: "Testosterone free 5.94 pg/mL See Index", value: 5.94, unit: "pg/mL", refLow: 6.3, refHigh: 17.8, refText: "6.3 - 17.8", rangeFromTable: true, ...p });
+  it("a table range printed in the document is kept and marked", async () => {
+    const out = await extractStructuredRows(doc, okInvoke([tf({})]));
+    expect(out?.[0].printedRangeLow).toBe(6.3);
+    expect(out?.[0].printedRangeHigh).toBe(17.8);
+    expect(out?.[0].qualityFlags).toContain("range_from_table");
+  });
+  it("a table range that is not in the document is rejected", async () => {
+    const out = await extractStructuredRows(doc + "\nHaemoglobin 13.2 g/dL 13.0 - 17.0", okInvoke([erow({}), tf({ refLow: 8.6, refHigh: 29, refText: "8.6 - 29" })]));
+    expect(out?.map((r) => r.rawName)).toEqual(["Haemoglobin"]);
+  });
+  it("the reading prompt asks for the patient's printed age and sex, and the schema has the field", async () => {
+    const { EXTRACTION_SCHEMA } = await import("@/lib/pipeline/extraction-schema");
+    expect(JSON.stringify(EXTRACTION_SCHEMA)).toMatch(/rangeFromTable/);
+    const src = readFileSync(join(root, "lib/pipeline/structured-extract.ts"), "utf8");
+    expect(src).toMatch(/RANGES IN A TABLE BY AGE OR SEX/);
+  });
+});
+
+describe("31 Dec 2026 — the lab's own test name when ours differs", () => {
+  it("shows the printed name only when a reader could not match it", async () => {
+    const { printedNameIfDifferent } = await import("@/lib/results/build");
+    expect(printedNameIfDifferent("SGOT/SGPT", "AST/ALT Ratio")).toBe("SGOT/SGPT");
+    expect(printedNameIfDifferent("Glomerular Filtration Rate (estimated)", "eGFR")).toBe("Glomerular Filtration Rate (estimated)");
+    expect(printedNameIfDifferent("Haemoglobin", "Hemoglobin")).toBeNull();
+    expect(printedNameIfDifferent("Testosterone free", "Free Testosterone")).toBe("Testosterone free");
+    expect(printedNameIfDifferent("HbA1c", "HbA1c")).toBeNull();
+    expect(printedNameIfDifferent("Serum Creatinine", "Creatinine")).toBeNull();
+    expect(printedNameIfDifferent("", "TSH")).toBeNull();
+  });
+});

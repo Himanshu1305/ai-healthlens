@@ -469,7 +469,9 @@
     "systemGroupNotTested": "Not tested in this report",
     "systemNotTestedNote": "For completeness — these tests in this group were not part of this report.",
     "status_calculated": "Worked out from your other results — no separate range printed",
-    "labNoteLabel": "Note printed by your lab"
+    "labNoteLabel": "Note printed by your lab",
+    "printedNameLabel": "On your report",
+    "rangeFromTableNote": "From your lab's table for your age and sex"
   },
   "errors": {
     "genericTitle": "Something went wrong",

@@ -1428,6 +1428,11 @@ var EXTRACTION_SCHEMA = {
             nullable: true,
             description: "The full reference range text as printed, including every named band if the lab prints bands."
           },
+          rangeFromTable: {
+            type: "boolean",
+            nullable: true,
+            description: "true ONLY when this test's own range cell gave no numbers (e.g. 'See Index', 'Refer table') and you took refLow/refHigh from a table of ranges by age and/or sex that the lab printed for this test, using the age and sex printed on this report. Otherwise false."
+          },
           labNote: {
             type: "string",
             nullable: true,
@@ -1449,6 +1454,7 @@ var EXTRACTION_SCHEMA = {
           "refLow",
           "refHigh",
           "refText",
+          "rangeFromTable",
           "labNote",
           "confidence"
         ],
@@ -1463,6 +1469,7 @@ var EXTRACTION_SCHEMA = {
           "refLow",
           "refHigh",
           "refText",
+          "rangeFromTable",
           "labNote",
           "confidence"
         ]
@@ -1535,6 +1542,9 @@ A report may print the same test twice \u2014 a summary page and a detail page, 
 
 WHEN THERE IS NO RANGE:
 If the lab printed no reference range for a parameter, set refLow null, refHigh null and refText null. Never supply a range from your own knowledge. A missing range is correct and safe; an invented one is a serious error.
+
+RANGES IN A TABLE BY AGE OR SEX:
+Some labs print "See Index", "Refer table" or nothing in a test's range column, and print a table of ranges by age and/or sex just below that test (for example Testosterone: age bands \xD7 Female/Male). When that happens, use the patient's age and sex as printed on THIS report (e.g. "Age/Gender: 46Y 7M 5D /Male") to pick the ONE matching row and column. Set refLow and refHigh from that cell, set refText to that cell's range exactly as printed (e.g. "6.3 - 17.8"), and set rangeFromTable true. If the report does not print the age or the sex the table needs, or no row clearly matches, or the table is for a different test, leave the range null and rangeFromTable false. Never use a table from your own knowledge. In every other case rangeFromTable is false.
 
 LAB NOTES:
 Some labs print a short interpretation note right under one test (e.g. under HOMA IR: "HOMA-IR above 2.5 suggests insulin resistance\u2026"). Copy that note verbatim into labNote for that test only. Leave labNote null when there is none \u2014 most tests have none. Never put the reference range, its bands, a method name, or a note about the whole report in labNote, and never write a note yourself.
@@ -1674,6 +1684,12 @@ function rejectionReason(row, docNorm, docCompact) {
       return `value ${row.value} does not appear in sourceText (X4 \u2014 hallucination)`;
     }
   }
+  if (row.rangeFromTable && (row.refLow !== null || row.refHigh !== null)) {
+    if (row.refLow === null || row.refHigh === null) return "table range without both bounds";
+    if (!numberPresent(row.refLow, docNorm) || !numberPresent(row.refHigh, docNorm)) {
+      return "table range not printed in the document (invented range)";
+    }
+  }
   const rangeHay = `${row.sourceText} ${row.refText ?? ""}`;
   if (row.refLow !== null && !numberPresent(row.refLow, rangeHay)) {
     return `refLow ${row.refLow} appears in neither sourceText nor refText (invented range)`;
@@ -1732,6 +1748,7 @@ function toCandidateRow(row, index) {
   const qualityFlags2 = [];
   if (!unit) qualityFlags2.push("missing_unit");
   if (low == null && high == null) qualityFlags2.push("missing_range");
+  else if (row.rangeFromTable) qualityFlags2.push("range_from_table");
   if (row.resultType === "qualitative" || row.value === null) qualityFlags2.push("qualitative");
   const isQualitative = row.resultType === "qualitative" || row.value === null;
   const valueText = isQualitative ? (row.valueText ?? "").trim() || null : row.valueOperator && row.valueOperator !== "none" ? (row.valueText ?? "").trim() || null : null;
