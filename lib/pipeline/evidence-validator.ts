@@ -33,6 +33,26 @@ function normWs(s: string): string {
   return (s ?? "").replace(/\s+/g, " ").trim();
 }
 
+/**
+ * 31 Dec 2026 — a second, tolerant form for the X3 check. The model sometimes
+ * copies a span with a different micro sign (µ/μ), dash, quote or "≤", or with
+ * the spaces around "-" or a unit moved. Same characters otherwise, so the row
+ * is still proven to be in the document; the value and range checks below still
+ * run on it. (A real report lost TSH and hs-CRP this way.)
+ */
+export function compactForMatch(s: string): string {
+  return (s ?? "")
+    .normalize("NFKC")
+    .replace(/[\u00B5\u03BC]/g, "u")
+    .replace(/[\u2010-\u2015\u2212]/g, "-")
+    .replace(/[\u2018\u2019\u201A\u201B]/g, "'")
+    .replace(/[\u201C\u201D\u201E]/g, '"')
+    .replace(/\u2264/g, "<=")
+    .replace(/\u2265/g, ">=")
+    .toLowerCase()
+    .replace(/\s+/g, "");
+}
+
 /** Every numeric token in a text, comma separators stripped ("1,50,000" → 150000). */
 function numberTokens(text: string): number[] {
   const noCommas = (text ?? "").replace(/(\d),(?=\d)/g, "$1");
@@ -65,6 +85,8 @@ const FURNITURE_RE = /^(page\s+\d+(\s+of\s+\d+)?|phone|tel|fax|email|e-mail|www\
 const PHONE_RE = /^\+?\d[\d\s().-]{6,}$/; // a bare phone/fax number as a "name"
 const ACCRED_RE = /\b(nabl|cap\s+accredit\w*|iso\s*\d|accredited)\b/i;
 
+export const X3_REASON = "sourceText not found verbatim in document (X3)";
+
 /** Returns a rejection reason if the name is not a real parameter, else null. */
 export function notAParameterReason(name: string): string | null {
   const n = normWs(name);
@@ -79,7 +101,7 @@ export function notAParameterReason(name: string): string | null {
 }
 
 /** Validate one row against the source document. Returns a reason, or null if OK. */
-export function rejectionReason(row: ExtractedRow, docNorm: string): string | null {
+export function rejectionReason(row: ExtractedRow, docNorm: string, docCompact?: string): string | null {
   // (5) name safety net.
   const nameReason = notAParameterReason(row.name);
   if (nameReason) return nameReason;
@@ -87,7 +109,11 @@ export function rejectionReason(row: ExtractedRow, docNorm: string): string | nu
   // (2) sourceText appears verbatim (whitespace-normalised) in the document (X3).
   const snippet = normWs(row.sourceText);
   if (!snippet) return "empty sourceText";
-  if (!docNorm.includes(snippet)) return "sourceText not found verbatim in document (X3)";
+  if (!docNorm.includes(snippet)) {
+    const compact = compactForMatch(snippet);
+    const hay = docCompact ?? compactForMatch(docNorm);
+    if (compact.length < 6 || !hay.includes(compact)) return X3_REASON;
+  }
 
   // (3) the value appears as a number inside sourceText (X4). Skipped for
   //     qualitative rows (value is null by design).
@@ -118,10 +144,11 @@ export function rejectionReason(row: ExtractedRow, docNorm: string): string | nu
  */
 export function validateEvidence(rows: ExtractedRow[], documentText: string): EvidenceResult {
   const docNorm = normWs(documentText);
+  const docCompact = compactForMatch(docNorm);
   const valid: ExtractedRow[] = [];
   const rejected: RejectedRow[] = [];
   for (const row of rows) {
-    const reason = rejectionReason(row, docNorm);
+    const reason = rejectionReason(row, docNorm, docCompact);
     if (reason) {
       rejected.push({ row, reason });
       // Log the NAME + reason only — never the value or the document text.

@@ -1549,6 +1549,14 @@ confidence:
 "high"   \u2014 name, value and range all unambiguous
 "medium" \u2014 value clear, range ambiguous or absent
 "low"    \u2014 you are unsure this is a parameter at all`;
+function focusInstruction(names) {
+  const list2 = names.map((n) => `- ${n.replace(/\s+/g, " ").trim().slice(0, 80)}`).join("\n");
+  return `
+
+SECOND READ \u2014 ONLY THESE TESTS:
+An earlier read of this document returned the tests below, but their sourceText could not be found in the document. Return rows ONLY for these tests (nothing else). For each, copy sourceText character for character from the input \u2014 same spaces, symbols and line order \u2014 choosing the shortest span that holds the name, value, unit and range. If a test is not in the document, leave it out.
+${list2}`;
+}
 var realStructuredInvoke = async (key, system, documentText, model, opts = {}) => {
   const genAI = new GoogleGenerativeAI2(key);
   const build = (withThinking) => genAI.getGenerativeModel({
@@ -1589,7 +1597,7 @@ async function structuredExtract(documentText, invoke = realStructuredInvoke, mo
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const { value, keyUsed } = await callWithKeyFailover(
-        (key) => invoke(key, SYSTEM_PROMPT, documentText, model, opts),
+        (key) => invoke(key, opts.onlyNames?.length ? SYSTEM_PROMPT + focusInstruction(opts.onlyNames) : SYSTEM_PROMPT, documentText, model, opts),
         `extract2:${model}`
       );
       onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });
@@ -1614,6 +1622,9 @@ async function structuredExtract(documentText, invoke = realStructuredInvoke, mo
 function normWs(s) {
   return (s ?? "").replace(/\s+/g, " ").trim();
 }
+function compactForMatch(s) {
+  return (s ?? "").normalize("NFKC").replace(/[\u00B5\u03BC]/g, "u").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\u2018\u2019\u201A\u201B]/g, "'").replace(/[\u201C\u201D\u201E]/g, '"').replace(/\u2264/g, "<=").replace(/\u2265/g, ">=").toLowerCase().replace(/\s+/g, "");
+}
 function numberTokens(text) {
   const noCommas = (text ?? "").replace(/(\d),(?=\d)/g, "$1");
   const spaced = noCommas.replace(/(\d)\s*-\s*(\d)/g, "$1 $2");
@@ -1633,6 +1644,7 @@ var PANEL_RE = /^(lipid\s+profile|complete\s+blood\s+count|cbc\b|liver\s+functio
 var FURNITURE_RE = /^(page\s+\d+(\s+of\s+\d+)?|phone|tel|fax|email|e-mail|www\.|https?:)/i;
 var PHONE_RE = /^\+?\d[\d\s().-]{6,}$/;
 var ACCRED_RE = /\b(nabl|cap\s+accredit\w*|iso\s*\d|accredited)\b/i;
+var X3_REASON = "sourceText not found verbatim in document (X3)";
 function notAParameterReason(name) {
   const n = normWs(name);
   if (!n) return "empty name";
@@ -1644,12 +1656,16 @@ function notAParameterReason(name) {
   if (ACCRED_RE.test(n)) return `looks like an accreditation mark ("${n}")`;
   return null;
 }
-function rejectionReason(row, docNorm) {
+function rejectionReason(row, docNorm, docCompact) {
   const nameReason = notAParameterReason(row.name);
   if (nameReason) return nameReason;
   const snippet = normWs(row.sourceText);
   if (!snippet) return "empty sourceText";
-  if (!docNorm.includes(snippet)) return "sourceText not found verbatim in document (X3)";
+  if (!docNorm.includes(snippet)) {
+    const compact = compactForMatch(snippet);
+    const hay = docCompact ?? compactForMatch(docNorm);
+    if (compact.length < 6 || !hay.includes(compact)) return X3_REASON;
+  }
   if (row.resultType === "numeric") {
     if (row.value === null || !Number.isFinite(row.value)) {
       return "numeric row with no value";
@@ -1669,10 +1685,11 @@ function rejectionReason(row, docNorm) {
 }
 function validateEvidence(rows, documentText) {
   const docNorm = normWs(documentText);
+  const docCompact = compactForMatch(docNorm);
   const valid = [];
   const rejected = [];
   for (const row of rows) {
-    const reason = rejectionReason(row, docNorm);
+    const reason = rejectionReason(row, docNorm, docCompact);
     if (reason) {
       rejected.push({ row, reason });
       console.error(`[extract2][reject] name="${normWs(row.name).slice(0, 40)}" reason=${reason}`);
@@ -1684,6 +1701,8 @@ function validateEvidence(rows, documentText) {
 }
 
 // lib/pipeline/structured-candidates.ts
+var MAX_SECOND_READ = 12;
+var nameKey = (n) => (n ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 var CONFIDENCE_SCORE = {
   high: 1,
   medium: 0.8,
@@ -1739,7 +1758,24 @@ function cleanLabNote(note) {
 async function extractStructuredRows(documentText, invoke, onUsage, opts = {}) {
   const rows = await structuredExtract(documentText, invoke, "flash", onUsage, opts);
   if (rows === null) return null;
-  const { valid } = validateEvidence(rows, documentText);
+  const { valid, rejected } = validateEvidence(rows, documentText);
+  const missed = rejected.filter((r) => r.reason === X3_REASON).map((r) => r.row.name).filter((n, i, a) => n && a.indexOf(n) === i).slice(0, MAX_SECOND_READ);
+  if (missed.length > 0) {
+    try {
+      const again = await structuredExtract(documentText, invoke, "flash", onUsage, { ...opts, onlyNames: missed });
+      if (again && again.length) {
+        const have = new Set(valid.map((r) => nameKey(r.name)));
+        const second = validateEvidence(
+          again.filter((r) => !have.has(nameKey(r.name))),
+          documentText
+        );
+        console.log(`[extract2][second-read] asked=${missed.length} recovered=${second.valid.length}`);
+        valid.push(...second.valid);
+      }
+    } catch (err) {
+      console.error(`[extract2][second-read] failed: ${err?.message ?? "unknown"}`);
+    }
+  }
   if (valid.length === 0) return null;
   return valid.map(toCandidateRow);
 }

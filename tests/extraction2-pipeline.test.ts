@@ -170,3 +170,47 @@ describe("Phase 3 — pipeline path selection", () => {
     expect(names.some((n) => /haemoglobin|hemoglobin/.test(n))).toBe(true);
   });
 });
+
+describe("31 Dec 2026 — tests are not lost when the copied text differs slightly", () => {
+  const doc = "Haemoglobin 13.2 g/dL 13.0 - 17.0\nTSH 2.039 µIU/mL 0.35 - 4.94\nhs-CRP 2.77 mg/L ≤ 3.0";
+  const hb = erow({});
+  it("a different micro sign / spacing still passes the check (no second read)", async () => {
+    let calls = 0;
+    const invoke: StructuredInvoke = async () => {
+      calls++;
+      return { text: JSON.stringify({ parameters: [hb, erow({ name: "TSH", sourceText: "TSH 2.039 μIU/mL 0.35-4.94", value: 2.039, unit: "μIU/mL", refLow: 0.35, refHigh: 4.94, refText: "0.35-4.94" })] }), tokensIn: 1, tokensOut: 1 };
+    };
+    const out = await extractStructuredRows(doc, invoke);
+    expect(out?.map((r) => r.rawName)).toEqual(["Haemoglobin", "TSH"]);
+    expect(calls).toBe(1);
+  });
+  it("a row whose text is not in the document is read once more, and recovered", async () => {
+    const asked: string[] = [];
+    const invoke: StructuredInvoke = async (_k, system) => {
+      asked.push(system);
+      const second = system.includes("SECOND READ");
+      const crp = second
+        ? erow({ name: "hs-CRP", sourceText: "hs-CRP 2.77 mg/L ≤ 3.0", value: 2.77, unit: "mg/L", refLow: null, refHigh: 3, refText: "≤ 3.0" })
+        : erow({ name: "hs-CRP", sourceText: "High sensitivity CRP 2.77 mg/L", value: 2.77, unit: "mg/L", refLow: null, refHigh: 3, refText: "≤ 3.0" });
+      return { text: JSON.stringify({ parameters: second ? [crp] : [hb, crp] }), tokensIn: 1, tokensOut: 1 };
+    };
+    const out = await extractStructuredRows(doc, invoke);
+    expect(asked).toHaveLength(2);
+    expect(asked[1]).toMatch(/- hs-CRP/);
+    expect(out?.map((r) => r.rawName)).toEqual(["Haemoglobin", "hs-CRP"]);
+  });
+  it("an invented row is still dropped after the second read", async () => {
+    const invoke: StructuredInvoke = async (_k, system) => ({
+      text: JSON.stringify({ parameters: system.includes("SECOND READ") ? [erow({ name: "Ferritin", sourceText: "Ferritin 88 ng/mL", value: 88 })] : [hb, erow({ name: "Ferritin", sourceText: "Ferritin 88 ng/mL", value: 88 })] }),
+      tokensIn: 1, tokensOut: 1,
+    });
+    const out = await extractStructuredRows(doc, invoke);
+    expect(out?.map((r) => r.rawName)).toEqual(["Haemoglobin"]);
+  });
+  it("no second read when nothing failed the copy check", async () => {
+    let calls = 0;
+    const out = await extractStructuredRows(doc, async () => { calls++; return { text: JSON.stringify({ parameters: [hb] }), tokensIn: 1, tokensOut: 1 }; });
+    expect(out).toHaveLength(1);
+    expect(calls).toBe(1);
+  });
+});
