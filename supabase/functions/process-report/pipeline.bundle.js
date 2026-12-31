@@ -9318,6 +9318,16 @@ function derivePanelSummary(matches) {
   }
   return out;
 }
+var EDGE_BUDGET_MS = 14e4;
+var STORE_RESERVE_MS = 8e3;
+var RETRY_MIN_MS = 6e4;
+function withDeadline(p, ms) {
+  let timer;
+  const limit = new Promise((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`deadline: no answer within ${Math.round(ms / 1e3)} s`)), Math.max(0, ms));
+  });
+  return Promise.race([p, limit]).finally(() => clearTimeout(timer));
+}
 async function runEdgePipeline(reportId, deps = {}) {
   const supabase = (deps.getSupabase ?? defaultGetSupabase)();
   const region = deps.region ?? "IN";
@@ -9335,6 +9345,8 @@ async function runEdgePipeline(reportId, deps = {}) {
     await supabase.from("reports").update({ status }).eq("id", reportId);
   };
   const t0 = Date.now();
+  const budgetMs = deps.budgetMs ?? EDGE_BUDGET_MS;
+  const timeLeft = () => budgetMs - (Date.now() - t0);
   const stageMs = {};
   let lastMark = t0;
   const mark = (name) => {
@@ -9407,15 +9419,19 @@ async function runEdgePipeline(reportId, deps = {}) {
       const ctx = await buildContext(supabase, r, deps.referenceYear, ctxMeta);
       const slim = deps.analyze ? false : await flagOn(supabase, "slim_analysis", true);
       try {
-        analysis = await doAnalyze(matches, ctx, 1, region, {
-          referenceYear: deps.referenceYear,
-          slim
-        });
+        analysis = await withDeadline(
+          doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear, slim }),
+          timeLeft() - STORE_RESERVE_MS
+        );
       } catch (slimErr) {
         if (!slim) throw slimErr;
+        if (timeLeft() < RETRY_MIN_MS) throw slimErr;
         console.warn(`[edge] slim analysis failed report=${reportId}: ${slimErr?.message}; retrying full`);
         stageMs.slim_failed = 1;
-        analysis = await doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear });
+        analysis = await withDeadline(
+          doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear }),
+          timeLeft() - STORE_RESERVE_MS
+        );
       }
       mark("explanation");
     } catch (err) {
@@ -9794,6 +9810,7 @@ async function handleRequest(req, deps = {}) {
 export {
   BENCH_LOW_THINKING_MARKER,
   DocumentGateRejection,
+  EDGE_BUDGET_MS,
   buildPreview,
   classifyInput,
   derivePanelSummary,
@@ -9801,5 +9818,6 @@ export {
   keepQualityMatch,
   runEdgePipeline,
   visionExtractionToText,
-  visionRowsToCandidates
+  visionRowsToCandidates,
+  withDeadline
 };

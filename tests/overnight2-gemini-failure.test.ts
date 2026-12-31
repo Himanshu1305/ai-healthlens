@@ -120,6 +120,37 @@ describe("OVERNIGHT2 Task 22 — the pipeline degrades to a calm failure, no cra
     expect((tables.report_parameters as Row[]).length).toBe(0);
   });
 
+  it("31 Dec 2026 — an explanation that never answers fails cleanly before the function is stopped", async () => {
+    const tables = dictionaryTables();
+    tables.reports = [queuedReport()];
+    const sb = makeSupabase(tables);
+    await runEdgePipeline("r-1", {
+      getSupabase: () => sb,
+      downloadAll: (async () => [img()]) as never,
+      vision: (async () => visionOf([HB])) as never,
+      analyze: fakeAnalyze,
+      notify: (async () => {}) as never,
+    });
+    const hangingAnalyze = (() => new Promise(() => {})) as unknown as typeof analyzeReport;
+    const res = await runEdgePipeline("r-1", {
+      getSupabase: () => sb,
+      analyze: hangingAnalyze,
+      notify: (async () => {}) as never,
+      stage: "analyze",
+      budgetMs: 8_300, // 300 ms left after the store reserve
+    });
+    expect(res.status).toBe("failed");
+    expect(res.failure_stage).toBe("analysis");
+    expect(tables.reports[0].status).toBe("failed");
+  });
+
+  it("the run budget stays under the Edge Function's ~150 s stop", async () => {
+    const mod = await import("@/supabase/functions/_shared/pipeline");
+    expect(mod.EDGE_BUDGET_MS).toBeLessThanOrEqual(145_000);
+    await expect(mod.withDeadline(new Promise(() => {}), 20)).rejects.toThrow(/deadline/);
+    await expect(mod.withDeadline(Promise.resolve(7), 1000)).resolves.toBe(7);
+  });
+
   it("the results page renders a calm failure state (not a 500) for a failed report", () => {
     expect(resultsPage).toMatch(/rep\.status === "failed"/);
     expect(resultsPage).toMatch(/data-testid=\{isDocType \? "failed-document-type" : "failed-report"\}/);

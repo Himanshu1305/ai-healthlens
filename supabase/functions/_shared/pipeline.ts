@@ -240,6 +240,8 @@ interface DownloadedFile {
 
 export interface PipelineDeps {
   getSupabase?: () => SupabaseClient;
+  /** Total time this run may take before it must finish or fail (tests shorten it). */
+  budgetMs?: number;
   /** Single-file download (kept for the existing single-image / PDF tests). */
   download?: (supabase: SupabaseClient, report: ReportRow) => Promise<DownloadedFile>;
   /** Multi-page download — all pages of a report, in capture order. */
@@ -429,6 +431,23 @@ export function derivePanelSummary(matches: ParameterMatch[]): string[] {
  * refunds any usage credit, and resolves (never throws) so the DB webhook does
  * not retry indefinitely.
  */
+/** 31 Dec 2026 — the Edge Function is stopped at ~150 s. A run must finish (or
+ *  fail cleanly, refunding the credit) before then, or the report would stay
+ *  "analyzing" for ever. */
+export const EDGE_BUDGET_MS = 140_000;
+/** Time kept back after the explanation, for storing the results. */
+const STORE_RESERVE_MS = 8_000;
+/** A second (full) explanation attempt is only tried with at least this left. */
+const RETRY_MIN_MS = 60_000;
+
+export function withDeadline<T>(p: Promise<T>, ms: number): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const limit = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`deadline: no answer within ${Math.round(ms / 1000)} s`)), Math.max(0, ms));
+  });
+  return Promise.race([p, limit]).finally(() => clearTimeout(timer));
+}
+
 export async function runEdgePipeline(
   reportId: string,
   deps: PipelineDeps = {},
@@ -462,6 +481,8 @@ export async function runEdgePipeline(
   // 31 Dec 2026 — step timings (ms) and the reading call's usage, so the stored
   // cost covers every AI call and slow steps are visible in the database.
   const t0 = Date.now();
+  const budgetMs = deps.budgetMs ?? EDGE_BUDGET_MS;
+  const timeLeft = () => budgetMs - (Date.now() - t0);
   const stageMs: Record<string, number> = {};
   let lastMark = t0;
   const mark = (name: string) => {
@@ -598,17 +619,21 @@ export async function runEdgePipeline(
       // writes only what the results page shows. Off → the full v3 output.
       const slim = deps.analyze ? false : await flagOn(supabase, "slim_analysis", true);
       try {
-        analysis = await doAnalyze(matches, ctx, 1, region, {
-          referenceYear: deps.referenceYear,
-          slim,
-        });
+        analysis = await withDeadline(
+          doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear, slim }),
+          timeLeft() - STORE_RESERVE_MS,
+        );
       } catch (slimErr) {
         if (!slim) throw slimErr;
+        if (timeLeft() < RETRY_MIN_MS) throw slimErr;
         // Safety net: a slim answer that fails its checks never fails the
         // report — fall back to the full v3 output once.
         console.warn(`[edge] slim analysis failed report=${reportId}: ${(slimErr as Error)?.message}; retrying full`);
         stageMs.slim_failed = 1;
-        analysis = await doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear });
+        analysis = await withDeadline(
+          doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear }),
+          timeLeft() - STORE_RESERVE_MS,
+        );
       }
       mark("explanation");
     } catch (err) {
