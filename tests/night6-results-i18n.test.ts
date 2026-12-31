@@ -52,7 +52,7 @@ const COMPARE_PRIORITY = ["new", "persistent", "resolved", "improved", "worsened
 /** Sample values for every placeholder used in the files (so format() exercises them). */
 const SAMPLE: Record<string, string | number> = {
   name: "TSH", nutrient: "Iron", total: 12, count: 3, normal: 9, outside: 3, low: 0.4, high: 4, unit: "mIU/L",
-  date: "1 Oct", panel: "Thyroid", other: "Free T4", value: 6.2, values: "6.2", out: 2, tested: 5,
+  date: "1 Oct", panel: "Thyroid", other: "Free T4", value: 6.2, values: "6.2", out: 2, tested: 5, n: 4, band: "Average risk",
 };
 
 describe("NIGHT6 Task 5 — POSITIVE", () => {
@@ -78,7 +78,7 @@ describe("NIGHT6 Task 5 — POSITIVE", () => {
           n++;
         }
       }
-      expect(n).toBe(267); // 31 Dec 2026: + results.printedNameLabel, + results.rangeFromTableNote. 30 Dec 2026: + results.status_calculated, + results.labNoteLabel. Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading, + parameters.qCutoff
+      expect(n).toBe(269); // 31 Dec 2026: + results.printedNameLabel, rangeFromTableNote, pageOfReport, status_inBand. 30 Dec 2026: + results.status_calculated, + results.labNoteLabel. Dec 2026: + results.foodsRichIn, + 4 nav keys, + gating.proStripHeading, + parameters.qCutoff
     });
 
     it(`${code}: every string parses + formats as ICU under the '${code}' locale (plurals 1 and 5)`, () => {
@@ -140,7 +140,7 @@ describe("NIGHT6 Task 5 — NEGATIVE", () => {
         }
       }
     }
-    expect(checked).toBe(5 * 267);
+    expect(checked).toBe(5 * 269);
   });
 
   it("brand + product names are never translated", () => {

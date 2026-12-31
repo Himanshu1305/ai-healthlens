@@ -17,7 +17,7 @@ import {
   type StructuredInvoke,
   type StructuredUsage,
 } from "@/lib/pipeline/structured-extract";
-import { validateEvidence, X3_REASON } from "@/lib/pipeline/evidence-validator";
+import { compactForMatch, pageOfSource, validateEvidence, X3_REASON } from "@/lib/pipeline/evidence-validator";
 
 /** At most this many tests are read a second time (time and cost cap). */
 export const MAX_SECOND_READ = 12;
@@ -74,7 +74,7 @@ export function scrubForExtraction(rawText: string, patientName: string | null):
 }
 
 /** Convert one validated ExtractedRow into the pipeline's CandidateRow shape. */
-export function toCandidateRow(row: ExtractedRow, index: number): CandidateRow {
+export function toCandidateRow(row: ExtractedRow, index: number, page: number | null = null): CandidateRow {
   const unit = sanitizeUnit(normalizeUnit(row.unit ?? ""));
   // rawValue preserves the printed form: "<0.005" (detection limit) and
   // "Non-Reactive" (qualitative) are kept verbatim so display never loses the
@@ -105,7 +105,8 @@ export function toCandidateRow(row: ExtractedRow, index: number): CandidateRow {
     printedRangeHigh: high == null ? undefined : high,
     printedRangeText: (row.refText ?? "").trim() || undefined,
     confidence: CONFIDENCE_SCORE[row.confidence] ?? 0.7,
-    sourceLocation: `structured:${index}`,
+    // 31 Dec 2026 — ";page:N" lets the card say which PDF page the test is on.
+    sourceLocation: page ? `structured:${index};page:${page}` : `structured:${index}`,
     qualityFlags,
     valueText,
     valueOperator: row.valueOperator ?? "none",
@@ -159,5 +160,6 @@ export async function extractStructuredRows(
     }
   }
   if (valid.length === 0) return null; // nothing survived → fallback
-  return valid.map(toCandidateRow);
+  const pagesCompact = (opts.pages ?? []).map(compactForMatch);
+  return valid.map((row, i) => toCandidateRow(row, i, pageOfSource(row.sourceText, pagesCompact)));
 }

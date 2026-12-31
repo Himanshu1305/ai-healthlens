@@ -126,6 +126,8 @@ export interface ReadingOptions {
   thinking?: "low";
   /** 31 Dec 2026 — read again ONLY these tests (their first copy failed the check). */
   onlyNames?: string[];
+  /** 31 Dec 2026 — the (scrubbed) text of each PDF page, to find each test's page. */
+  pages?: string[];
 }
 
 /** The extra instruction for a focused second read. */

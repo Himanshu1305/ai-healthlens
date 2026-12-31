@@ -532,6 +532,74 @@ function isEncrypted(value) {
   return typeof value === "string" && value.startsWith(`${VERSION}:`);
 }
 
+// lib/results/bands.ts
+function normalize(s) {
+  return s.replace(/[–—]/g, "-").replace(/>\s*\/\s*=/g, ">=").replace(/<\s*\/\s*=/g, "<=").replace(/≥/g, ">=").replace(/≤/g, "<=");
+}
+function formatBound(b) {
+  const t = b.trim();
+  let m;
+  if (m = t.match(/^<\s*=\s*(\d[\d.]*)/)) return `${m[1]} or under`;
+  if (m = t.match(/^<\s*(\d[\d.]*)/)) return `under ${m[1]}`;
+  if (m = t.match(/^>\s*=\s*(\d[\d.]*)/)) return `${m[1]} and above`;
+  if (m = t.match(/^>\s*(\d[\d.]*)/)) return `over ${m[1]}`;
+  if (m = t.match(/^(\d[\d.]*)\s*-\s*(\d[\d.]*)/)) return `${m[1]}\u2013${m[2]}`;
+  return t;
+}
+var UNIT_FRAG = /\b(mg|dl|ml|ng|pg|iu|miu|mmol|umol|µmol|g|u|l|cumm|cells|lakhs|millions|ratio|fl|nmol)\b/gi;
+function cleanLabel(raw) {
+  const paren = raw.match(/\(([^)]+)\)/);
+  let label = paren ? paren[1] : raw.replace(/\([^)]*\)/g, "");
+  label = label.replace(/[:,;]/g, " ").replace(UNIT_FRAG, "").replace(/[/]/g, " ").replace(/\s+/g, " ").trim();
+  if (!label) return "";
+  return label.charAt(0).toUpperCase() + label.slice(1);
+}
+function parseDisplayBands(refText) {
+  if (!refText || !refText.trim()) return [];
+  const norm2 = normalize(refText);
+  const boundRe = /(<=?\s*\d+(?:\.\d+)?|>=?\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?)/g;
+  const bands = [];
+  let prevEnd = 0;
+  let m;
+  while ((m = boundRe.exec(norm2)) !== null) {
+    const label = cleanLabel(norm2.slice(prevEnd, m.index));
+    if (label) bands.push({ label, text: formatBound(m[0]) });
+    prevEnd = m.index + m[0].length;
+  }
+  return bands.length >= 2 ? bands : [];
+}
+function bandBounds(text) {
+  let m;
+  if (m = text.match(/^under\s+([\d.]+)/i)) return { min: null, max: Number(m[1]) };
+  if (m = text.match(/^([\d.]+)\s+or under/i)) return { min: null, max: Number(m[1]) };
+  if (m = text.match(/^over\s+([\d.]+)/i)) return { min: Number(m[1]), max: null };
+  if (m = text.match(/^([\d.]+)\s+and above/i)) return { min: Number(m[1]), max: null };
+  if (m = text.match(/^([\d.]+)\s*[–-]\s*([\d.]+)/)) return { min: Number(m[1]), max: Number(m[2]) };
+  return { min: null, max: null };
+}
+function bandIndexForValue(bands, value) {
+  if (!Number.isFinite(value)) return -1;
+  for (let i = 0; i < bands.length; i++) {
+    const { min, max } = bandBounds(bands[i].text);
+    if (min === null && max === null) continue;
+    const okMin = min === null || value >= min;
+    const okMax = max === null || (min === null ? value < max : value <= max);
+    if (okMin && okMax) return i;
+  }
+  return -1;
+}
+function middleBandFor(flag, value, refText) {
+  if (flag !== "high" && flag !== "low") return null;
+  const bands = parseDisplayBands(refText);
+  if (bands.length < 3 || !Number.isFinite(value)) return null;
+  const idx = bandIndexForValue(bands, value);
+  if (idx < 0) return null;
+  const mine = bandBounds(bands[idx].text);
+  const others = bands.filter((_, i) => i !== idx).map((b) => bandBounds(b.text));
+  const further = flag === "high" ? others.some((o) => o.min !== null && mine.max !== null && o.min >= mine.max) : others.some((o) => o.max !== null && mine.min !== null && o.max <= mine.min);
+  return further ? bands[idx].label : null;
+}
+
 // supabase/functions/_shared/pdf-text.ts
 import { extractText, getDocumentProxy } from "npm:unpdf@1.8.1";
 var EMPTY = { rawText: "", pageCount: 0, perPageText: [] };
@@ -1635,6 +1703,16 @@ function normWs(s) {
 function compactForMatch(s) {
   return (s ?? "").normalize("NFKC").replace(/[\u00B5\u03BC]/g, "u").replace(/[\u2010-\u2015\u2212]/g, "-").replace(/[\u2018\u2019\u201A\u201B]/g, "'").replace(/[\u201C\u201D\u201E]/g, '"').replace(/\u2264/g, "<=").replace(/\u2265/g, ">=").toLowerCase().replace(/\s+/g, "");
 }
+function pageOfSource(sourceText, pagesCompact) {
+  if (!pagesCompact || pagesCompact.length < 2) return null;
+  const needle = compactForMatch(sourceText);
+  if (needle.length < 6) return null;
+  const hits = [];
+  pagesCompact.forEach((pg, i) => {
+    if (pg.includes(needle)) hits.push(i + 1);
+  });
+  return hits.length >= 1 ? hits[0] : null;
+}
 function numberTokens(text) {
   const noCommas = (text ?? "").replace(/(\d),(?=\d)/g, "$1");
   const spaced = noCommas.replace(/(\d)\s*-\s*(\d)/g, "$1 $2");
@@ -1740,7 +1818,7 @@ function scrubForExtraction(rawText, patientName) {
   }
   return clean;
 }
-function toCandidateRow(row, index) {
+function toCandidateRow(row, index, page = null) {
   const unit = sanitizeUnit(normalizeUnit(row.unit ?? ""));
   const rawValue = (row.valueText ?? (row.value !== null ? String(row.value) : "")).trim();
   const low = row.refLow;
@@ -1760,7 +1838,8 @@ function toCandidateRow(row, index) {
     printedRangeHigh: high == null ? void 0 : high,
     printedRangeText: (row.refText ?? "").trim() || void 0,
     confidence: CONFIDENCE_SCORE[row.confidence] ?? 0.7,
-    sourceLocation: `structured:${index}`,
+    // 31 Dec 2026 — ";page:N" lets the card say which PDF page the test is on.
+    sourceLocation: page ? `structured:${index};page:${page}` : `structured:${index}`,
     qualityFlags: qualityFlags2,
     valueText,
     valueOperator: row.valueOperator ?? "none",
@@ -1794,7 +1873,8 @@ async function extractStructuredRows(documentText, invoke, onUsage, opts = {}) {
     }
   }
   if (valid.length === 0) return null;
-  return valid.map(toCandidateRow);
+  const pagesCompact = (opts.pages ?? []).map(compactForMatch);
+  return valid.map((row, i) => toCandidateRow(row, i, pageOfSource(row.sourceText, pagesCompact)));
 }
 
 // lib/pipeline/canonicalize.ts
@@ -2502,7 +2582,7 @@ function nameCandidates(raw) {
 // lib/pipeline/canonicalize.ts
 var FUZZY_MAX_DISTANCE = 2;
 var FUZZY_MIN_LEN = 4;
-function normalize(raw) {
+function normalize2(raw) {
   return (raw ?? "").toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 }
 function eqUnit(a, b) {
@@ -2569,12 +2649,12 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       category: p.category ?? null,
       canonicalUnit: p.canonical_unit ?? null
     });
-    for (const key of [normalize(p.canonical_name), normalize(p.display_name)]) {
+    for (const key of [normalize2(p.canonical_name), normalize2(p.display_name)]) {
       if (key) canonicalKeys.set(key, p.id);
     }
   }
   for (const s of synonyms) {
-    const key = normalize(s.synonym);
+    const key = normalize2(s.synonym);
     if (key && !synonymKeys.has(key)) synonymKeys.set(key, s.parameter_id);
   }
   const rangesByParam = /* @__PURE__ */ new Map();
@@ -2593,11 +2673,11 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
   for (const [key, paramId] of canonicalKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
   for (const [key, paramId] of synonymKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
   const lookup = (s) => {
-    const n = normalize(s);
+    const n = normalize2(s);
     if (!n) return null;
     if (canonicalKeys.has(n)) return { id: canonicalKeys.get(n), how: "exact" };
     const aliasCanonical = resolveAlias(s);
-    const aliasKey = aliasCanonical ? normalize(aliasCanonical) : null;
+    const aliasKey = aliasCanonical ? normalize2(aliasCanonical) : null;
     if (aliasKey && canonicalKeys.has(aliasKey)) return { id: canonicalKeys.get(aliasKey), how: "alias" };
     if (synonymKeys.has(n)) return { id: synonymKeys.get(n), how: "synonym" };
     return null;
@@ -2616,7 +2696,7 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       const sides = splitParts.map(lookup);
       if (sides.every((h) => h && h.id === sides[0].id)) return { id: sides[0].id, how: "alias" };
     }
-    const norm2 = normalize(primary[1] ?? raw);
+    const norm2 = normalize2(primary[1] ?? raw);
     if (norm2.length >= FUZZY_MIN_LEN) {
       let best = null;
       const maxD = norm2.length >= 9 ? FUZZY_MAX_DISTANCE : norm2.length >= 5 ? 1 : 0;
@@ -2872,7 +2952,11 @@ function conf(m) {
 var rangeTextLen = (m) => (m.printedRangeText ?? "").trim().length;
 function isEmptyRow(m) {
   const noValue = m.canonicalValue === null || !Number.isFinite(m.canonicalValue);
+  if (isWordResult(m)) return false;
   return noValue && !hasRange(m) && !hasUnit(m);
+}
+function isWordResult(m) {
+  return (m.qualityFlags ?? []).includes("qualitative") && !!(m.rawValue && m.rawValue.trim());
 }
 function morePreferred(cand, best) {
   if (hasUnit(cand) !== hasUnit(best)) return hasUnit(cand);
@@ -2932,6 +3016,7 @@ function dedupeMatches(matches) {
   }).filter((m) => !isEmptyRow(m));
   const byIdentity = /* @__PURE__ */ new Map();
   for (const m of survivors) {
+    if (isWordResult(m)) continue;
     const id = identityKey(m);
     const g = byIdentity.get(id);
     if (g) g.push(m);
@@ -3173,7 +3258,7 @@ var PARAM_ALLOWLIST = [
   { canonical: "AST (SGOT)", tokens: ["ast", "sgot", "aspartate aminotransferase"] },
   { canonical: "Total Bilirubin", tokens: ["total bilirubin", "bilirubin total", "bilirubin"] }
 ];
-function normalize2(raw) {
+function normalize3(raw) {
   return raw.toLowerCase().replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 }
 function phraseIncluded(haystack, needle) {
@@ -3191,7 +3276,7 @@ function phraseIncluded(haystack, needle) {
   return false;
 }
 function mapParameterName(rawName) {
-  const norm2 = normalize2(rawName ?? "");
+  const norm2 = normalize3(rawName ?? "");
   if (!norm2) return null;
   const words = norm2.split(" ");
   for (const entry of PARAM_ALLOWLIST) {
@@ -3256,7 +3341,7 @@ function filterConditions(conditions) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const c of conditions) {
-    const norm2 = normalize2(c ?? "");
+    const norm2 = normalize3(c ?? "");
     if (CONDITION_ALLOWLIST.has(norm2) && !seen.has(norm2)) {
       seen.add(norm2);
       out.push(norm2);
@@ -8565,7 +8650,7 @@ ${user}`);
   return { text, tokensIn: 0, tokensOut: 0, keyUsed: "primary" };
 };
 async function analyzeReport(matches, ctx, avgConfidence, region, opts = {}) {
-  const callModel = opts.callModel ?? defaultCallModel;
+  const callModel = opts.callModel ?? (opts.thinking ? async (system, user, tier2) => tier2 === "gemini-flash" || tier2 === "gemini-pro" ? callGeminiWithSystem(system, user, tier2 === "gemini-flash" ? "flash" : "pro", void 0, { thinking: opts.thinking }) : defaultCallModel(system, user, tier2) : defaultCallModel);
   const sanitized = buildSanitizedContext(matches, {
     ...ctx,
     referenceYear: opts.referenceYear ?? ctx.referenceYear
@@ -9211,16 +9296,19 @@ function buildPreview(matches) {
     const lo = fmt4(m.refLow);
     const hi = fmt4(m.refHigh);
     const range = m.printedRangeText || (lo && hi ? `${lo} \u2013 ${hi}` : lo ? `> ${lo}` : hi ? `< ${hi}` : null);
+    const band = m.canonicalValue !== null && Number.isFinite(m.canonicalValue) ? middleBandFor(m.flag, m.canonicalValue, m.printedRangeText) : null;
     return {
       name: (m.canonicalName || m.rawName || "").slice(0, 80),
       value: (m.valueText || m.rawValue || "").slice(0, 40),
       unit: m.unit || null,
       range: range ? range.slice(0, 120) : null,
-      flag: m.flag
+      flag: band ? m.flag === "high" ? "borderline_high" : "borderline_low" : m.flag,
+      ...band ? { band: band.slice(0, 40) } : {}
     };
   });
 }
 var BENCH_LOW_THINKING_MARKER = "RMR-BENCH-READING-LOW";
+var BENCH_EXPLAIN_LOW_MARKER = "RMR-BENCH-EXPLAIN-LOW";
 var IMAGE_MIME = /* @__PURE__ */ new Set(["image/jpeg", "image/png", "image/webp"]);
 var DocumentGateRejection = class extends Error {
   constructor(gate, kind, tier) {
@@ -9400,6 +9488,7 @@ async function runEdgePipeline(reportId, deps = {}) {
   const t0 = Date.now();
   const budgetMs = deps.budgetMs ?? EDGE_BUDGET_MS;
   const timeLeft = () => budgetMs - (Date.now() - t0);
+  let benchExplainLow = false;
   const stageMs = {};
   let lastMark = t0;
   const mark = (name) => {
@@ -9471,9 +9560,15 @@ async function runEdgePipeline(reportId, deps = {}) {
     try {
       const ctx = await buildContext(supabase, r, deps.referenceYear, ctxMeta);
       const slim = deps.analyze ? false : await flagOn(supabase, "slim_analysis", true);
+      const explainLow = !deps.analyze && (await flagOn(supabase, "explanation_low_thinking", false) || benchExplainLow && await flagOn(supabase, "explanation_low_thinking_bench", false));
+      if (explainLow) stageMs.explanation_low_thinking = 1;
       try {
         analysis = await withDeadline(
-          doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear, slim }),
+          doAnalyze(matches, ctx, 1, region, {
+            referenceYear: deps.referenceYear,
+            slim,
+            ...explainLow ? { thinking: "low" } : {}
+          }),
           timeLeft() - STORE_RESERVE_MS
         );
       } catch (slimErr) {
@@ -9688,12 +9783,16 @@ async function runEdgePipeline(reportId, deps = {}) {
             mark("pdf_text");
             const lowThinking = !deps.structured && (await flagOn(supabase, "reading_low_thinking", false) || scrubbed.includes(BENCH_LOW_THINKING_MARKER) && await flagOn(supabase, "reading_low_thinking_bench", false));
             if (lowThinking) stageMs.reading_low_thinking = 1;
+            benchExplainLow = scrubbed.includes(BENCH_EXPLAIN_LOW_MARKER);
             structuredRows = await doStructured(scrubbed, void 0, (u) => {
               readingUsage.tokensIn += u.tokensIn;
               readingUsage.tokensOut += u.tokensOut;
               readingUsage.attempts += 1;
               if (u.modelVersion) servedModel = u.modelVersion;
-            }, lowThinking ? { thinking: "low" } : {});
+            }, {
+              ...lowThinking ? { thinking: "low" } : {},
+              pages: (extracted.perPageText ?? []).map((pg) => scrubForExtraction(pg, patientName))
+            });
             mark("reading");
           } catch (sErr) {
             console.error(`[extract2] structured path threw report=${reportId}: ${sErr?.message}`);
@@ -9861,6 +9960,7 @@ async function handleRequest(req, deps = {}) {
   return jsonResponse(result, 200);
 }
 export {
+  BENCH_EXPLAIN_LOW_MARKER,
   BENCH_LOW_THINKING_MARKER,
   DocumentGateRejection,
   EDGE_BUDGET_MS,

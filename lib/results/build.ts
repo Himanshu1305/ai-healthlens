@@ -7,6 +7,7 @@
  * The AI never determines a flag or a range here. Pure + testable (no I/O), so
  * the async server component stays thin (see lesson #10).
  */
+import { middleBandFor } from "@/lib/results/bands";
 import type { AnalysisOutput } from "@/lib/types";
 import {
   computeSummary,
@@ -30,6 +31,8 @@ export interface DbReportParameter {
   ref_text?: string | null;
   flag: string;
   quality_flags?: string[] | null;
+  /** 31 Dec 2026 — carries ";page:N" for multi-page PDFs. */
+  source_location?: string | null;
   /** FINAL task-2 — the value exactly as printed ("<0.005", "Non-Reactive"). */
   value_text?: string | null;
   /** FINAL task-2 — printed operator: 'none' | 'lessThan' | 'greaterThan'. */
@@ -64,6 +67,12 @@ const CALCULATED_NAME =
  * Ratio"). Null when the names match apart from case, spacing, symbols, one
  * containing the other, or a small spelling difference (Haemoglobin/Hemoglobin).
  */
+/** 31 Dec 2026 — the page number stored in source_location (";page:N"). */
+export function pageFromLocation(loc: string | null | undefined): number | null {
+  const m = /;page:(\d{1,3})\b/.exec(loc ?? "");
+  return m ? Number(m[1]) : null;
+}
+
 export function printedNameIfDifferent(raw: string | null | undefined, canonical: string): string | null {
   const r = (raw ?? "").replace(/\s+/g, " ").trim();
   if (!r) return null;
@@ -97,6 +106,10 @@ export interface DisplayParam extends ParamLike {
   rawName: string;
   /** 31 Dec 2026 — the range came from the lab's age/sex table for this test. */
   rangeFromTable?: boolean;
+  /** 31 Dec 2026 — the PDF page this test was read from (multi-page PDFs). */
+  page?: number;
+  /** 31 Dec 2026 — the lab's named middle band the value sits in ("Average risk"). */
+  middleBand?: string;
   refSource: string;
   matched: boolean;
   /** Does a usable reference range exist (drives whether we show the range row)? */
@@ -178,7 +191,11 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     ? (row.canonical_value ?? row.value)
     : (row.value ?? row.canonical_value);
   const valueNumeric = rawVal !== null && rawVal !== undefined && Number.isFinite(rawVal);
-  const flag = row.flag ?? "unparsed";
+  const storedFlag = row.flag ?? "unparsed";
+  // 31 Dec 2026 — a value in one of the lab's named MIDDLE bands ("Average risk",
+  // "Borderline", "Prediabetes") is shown as that band, not as plain "high".
+  const middleBand = valueNumeric ? middleBandFor(storedFlag, rawVal as number, row.ref_text) : null;
+  const flag = middleBand ? (storedFlag === "high" ? "borderline_high" : "borderline_low") : storedFlag;
   const hasRange = hasUsableRange(row.ref_low ?? null, row.ref_high ?? null);
 
   // Distinguish the two "unparsed" situations so the card can show the correct,
@@ -227,6 +244,8 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     method: row.method?.trim() ? row.method.trim() : null,
     labNote: row.lab_note?.trim() ? row.lab_note.trim() : null,
     ...((row.quality_flags ?? []).includes("range_from_table") ? { rangeFromTable: true } : {}),
+    ...(middleBand ? { middleBand } : {}),
+    ...(pageFromLocation(row.source_location) ? { page: pageFromLocation(row.source_location)! } : {}),
     ...(enteredByHand ? { enteredByHand } : {}),
   };
 }

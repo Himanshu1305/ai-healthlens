@@ -171,9 +171,17 @@ export async function ParameterCard({
 
       {/* 31 Dec 2026 — the name exactly as the lab printed it, when ours differs
           enough that the reader could not find the test in their report. */}
-      {printedName && (
+      {(printedName || p.page) && (
         <p data-testid="card-printed-name" className="text-xs text-muted">
-          {t("printedNameLabel" as "blurb_normal")}: <span className="text-ink/70" lang="en" dir="ltr">{printedName}</span>
+          {printedName && (
+            <>
+              {t("printedNameLabel" as "blurb_normal")}: <span className="text-ink/70" lang="en" dir="ltr">{printedName}</span>
+            </>
+          )}
+          {printedName && p.page ? " · " : null}
+          {p.page ? (
+            <span data-testid="card-page">{t("pageOfReport" as "blurb_normal", { n: p.page } as never)}</span>
+          ) : null}
         </p>
       )}
 
@@ -202,7 +210,11 @@ export async function ParameterCard({
           refLow={p.hasRange ? p.refLow : null}
           refHigh={p.hasRange ? p.refHigh : null}
           flag={p.flag}
-          statusLabel={t(statusKey(p.flag) as "status_normal")}
+          statusLabel={
+            p.middleBand
+              ? t("status_inBand" as "status_normal", { band: p.middleBand } as never)
+              : t(statusKey(p.flag) as "status_normal")
+          }
           rangeLabel={rangeLabelText}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
           hideTrack={hasBandScale}
@@ -219,7 +231,7 @@ export async function ParameterCard({
       {/* Session 3 Task 5 — borderline context. Only on a borderline flag: a calm,
           medically-accurate note that reference ranges cover 95% of healthy people.
           Never shown on high/low/critical/normal. Informational, never alarming. */}
-      {isBorderline(p.flag) && (
+      {isBorderline(p.flag) && !p.middleBand && (
         <p data-testid="borderline-context" className="text-sm text-muted">
           {t("borderlineContext" as "blurb_normal")}
         </p>

@@ -123,10 +123,12 @@
     "systemGroupWithin": "नॉर्मल रेंज में",
     "systemGroupNotTested": "इस रिपोर्ट में टेस्ट नहीं हुआ",
     "systemNotTestedNote": "पूरी जानकारी के लिए — इस ग्रुप के ये टेस्ट इस रिपोर्ट में नहीं थे।",
-    "status_calculated": "आपके दूसरे रिज़ल्ट से निकाला गया — इसकी अलग रेंज नहीं छपी",
+    "status_calculated": "आपकी लैब ने आपके दूसरे रिज़ल्ट से निकाला — इसकी अलग रेंज नहीं छपी",
     "labNoteLabel": "आपकी लैब का छपा हुआ नोट",
     "printedNameLabel": "आपकी रिपोर्ट में",
-    "rangeFromTableNote": "आपकी उम्र और जेंडर के लिए लैब की टेबल से"
+    "rangeFromTableNote": "आपकी उम्र और जेंडर के लिए लैब की टेबल से",
+    "pageOfReport": "आपकी रिपोर्ट का पेज {n}",
+    "status_inBand": "आपकी लैब के “{band}” वाले हिस्से में"
   },
   "compare": {
     "heading": "आपकी पिछली रिपोर्ट के बाद क्या बदला",
@@ -378,7 +380,9 @@
     "retestNoInterval": "ये टेस्ट दोबारा कब कराने हैं, अपने डॉक्टर से पूछें।",
     "retestIcs": "कैलेंडर में जोड़ें",
     "retestGoogle": "Google Calendar",
-    "retestDateLabel": "सुझाई गई तारीख:"
+    "retestDateLabel": "सुझाई गई तारीख:",
+    "scoreExplainOut": "{total} में से {within} रिज़ल्ट आपकी लैब की रेंज के अंदर हैं — {out} पर ध्यान देना है।",
+    "scoreNotCounted": "{n} और टेस्ट की तुलना के लिए रेंज नहीं है, इसलिए वे गिने नहीं गए।"
   },
   "upload": {
     "title": "अपनी रिपोर्ट अपलोड करें",
@@ -442,7 +446,9 @@
     "previewTitle": "आपके नंबर",
     "previewNote": "आपकी रिपोर्ट से जैसे पढ़े गए, वैसे ही। इनका मतलब अभी लिखा जा रहा है।",
     "previewAbove": "आपकी लैब की रेंज से ऊपर",
-    "previewBelow": "आपकी लैब की रेंज से नीचे"
+    "previewBelow": "आपकी लैब की रेंज से नीचे",
+    "previewSummary": "{total} में से {within} आपकी लैब की रेंज के अंदर हैं — {out} पर ध्यान देना है।",
+    "previewBand": "आपकी लैब के “{band}” वाले हिस्से में"
   },
   "review": {
     "title": "समझाने से पहले ये नंबर जाँच लें",

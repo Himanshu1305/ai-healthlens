@@ -123,10 +123,12 @@
     "systemGroupWithin": "Dentro da faixa",
     "systemGroupNotTested": "Não avaliados neste exame",
     "systemNotTestedNote": "Só para você saber: estes exames deste grupo não estavam neste laudo.",
-    "status_calculated": "Calculado a partir dos seus outros resultados — sem faixa própria impressa",
+    "status_calculated": "Calculado pelo seu laboratório a partir dos seus outros resultados — sem faixa própria impressa",
     "labNoteLabel": "Nota impressa pelo seu laboratório",
     "printedNameLabel": "No seu laudo",
-    "rangeFromTableNote": "Da tabela do laboratório para a sua idade e sexo"
+    "rangeFromTableNote": "Da tabela do laboratório para a sua idade e sexo",
+    "pageOfReport": "Página {n} do seu laudo",
+    "status_inBand": "Na faixa “{band}” do seu laboratório"
   },
   "compare": {
     "heading": "O que mudou desde o seu último exame",
@@ -321,7 +323,9 @@
     "retestNoInterval": "Pergunte ao seu médico quando repetir estes exames.",
     "retestIcs": "Adicionar ao calendário",
     "retestGoogle": "Google Calendar",
-    "retestDateLabel": "Data sugerida:"
+    "retestDateLabel": "Data sugerida:",
+    "scoreExplainOut": "{within} de {total} resultados estão dentro da faixa do seu laboratório — {out} merecem atenção.",
+    "scoreNotCounted": "Outros {n} exames não têm faixa para comparar, então não entram na conta."
   },
   "upload": {
     "title": "Envie seu exame",
@@ -385,7 +389,9 @@
     "previewTitle": "Seus valores",
     "previewNote": "Exatamente como estão no seu exame. Estamos escrevendo agora o que eles significam.",
     "previewAbove": "Acima da faixa do seu laboratório",
-    "previewBelow": "Abaixo da faixa do seu laboratório"
+    "previewBelow": "Abaixo da faixa do seu laboratório",
+    "previewSummary": "{within} de {total} estão dentro da faixa do seu laboratório — {out} merecem atenção.",
+    "previewBand": "Na faixa “{band}” do seu laboratório"
   },
   "review": {
     "title": "Confira estes valores antes da análise",
