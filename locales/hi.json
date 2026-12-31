@@ -18,7 +18,8 @@
     "apptCopy": "सवाल कॉपी करें",
     "apptCopied": "कॉपी हो गया",
     "apptPrint": "प्रिंट करें",
-    "englishOnly": "अभी हिंदी में नहीं"
+    "englishOnly": "अभी हिंदी में नहीं",
+    "jumpLabel": "सीधे जाएँ"
   },
   "results": {
     "reportFor": "{name} की रिपोर्ट",

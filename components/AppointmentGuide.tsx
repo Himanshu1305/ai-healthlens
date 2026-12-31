@@ -15,7 +15,7 @@ import { QuestionsActions } from "@/components/QuestionsActions";
  */
 const EN_LABELS = {
   heading: "Prepare for your appointment",
-  bring: "What to bring",
+  bring: "What to carry",
   tell: "What to tell your doctor",
   questions: "Your questions",
   questionsNote: "These questions relate to your specific results.",

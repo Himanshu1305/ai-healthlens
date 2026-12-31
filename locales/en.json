@@ -3,7 +3,7 @@
     "writing": "We are writing your report in your language. This takes about a minute.",
     "failed": "We could not write this in your language just now. Your report is shown in English.",
     "apptHeading": "Prepare for your appointment",
-    "apptBring": "What to bring",
+    "apptBring": "What to carry",
     "apptTell": "What to tell your doctor",
     "apptQuestions": "Your questions",
     "apptQuestionsNote": "These questions relate to your specific results.",
@@ -18,7 +18,8 @@
     "apptCopy": "Copy questions",
     "apptCopied": "Copied",
     "apptPrint": "Print",
-    "englishOnly": "not yet translated"
+    "englishOnly": "not yet translated",
+    "jumpLabel": "Jump to"
   },
   "common": {
     "skipToContent": "Skip to content",
@@ -1238,7 +1239,7 @@
     "progImproving": "Moving in the right direction",
     "progNeedsAttention": "Worth keeping an eye on",
     "progStable": "Staying steady",
-    "whatToBring": "What to bring",
+    "whatToBring": "What to carry",
     "whatToTell": "What to tell your doctor",
     "yourQuestions": "Your questions",
     "nextChecks": "What your doctor may check next",

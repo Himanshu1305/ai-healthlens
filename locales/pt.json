@@ -18,7 +18,8 @@
     "apptCopy": "Copiar perguntas",
     "apptCopied": "Copiadas",
     "apptPrint": "Imprimir",
-    "englishOnly": "ainda sem tradução"
+    "englishOnly": "ainda sem tradução",
+    "jumpLabel": "Ir para"
   },
   "results": {
     "reportFor": "Exame de {name}",

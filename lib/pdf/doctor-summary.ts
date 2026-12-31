@@ -211,7 +211,7 @@ export const EN_PDF_LABELS: DoctorPdfLabels = {
   progImproving: "Moving in the right direction",
   progNeedsAttention: "Worth keeping an eye on",
   progStable: "Staying steady",
-  whatToBring: "What to bring",
+  whatToBring: "What to carry",
   whatToTell: "What to tell your doctor",
   yourQuestions: "Your questions",
   nextChecks: "What your doctor may check next",
@@ -522,7 +522,7 @@ export function buildDoctorSummaryHtml(data: DoctorSummaryData): string {
   const agList = (items: string[]) => `<ul>${items.map((s) => `<li>${esc(s)}</li>`).join("")}</ul>`;
   const appointmentSection = `<section data-testid="pdf-appointment-guide">
       <h2>Prepare for your appointment</h2>
-      <h3>What to bring</h3>${agList(ag.whatToBring)}
+      <h3>What to carry</h3>${agList(ag.whatToBring)}
       <h3>What to tell your doctor</h3>${agList(ag.whatToTell)}
       ${ag.questions.length > 0 ? `<h3>Your questions</h3>${agList(ag.questions)}` : ""}
       <h3>What your doctor may check next</h3>${agList(ag.nextChecks)}

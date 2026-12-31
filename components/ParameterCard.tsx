@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { bandLabel, bandText } from "@/lib/i18n/band-labels";
 import { foodLinkForResult } from "@/lib/results/food-link";
-import { HelpCircle } from "lucide-react";
+import { ChevronDown, HelpCircle } from "lucide-react";
 import { getTranslations } from "next-intl/server";
 import { DirectionChip } from "@/components/DirectionChip";
 import { RangeContextNote } from "@/components/RangeContextNote";
@@ -91,6 +91,9 @@ export async function ParameterCard({
   const printedName = printedNameIfDifferent(p.rawName, p.canonical);
   const foodLink = p.isQualitative ? null : foodLinkForResult(p.canonical, p.flag);
   const tone = statusTone(p.flag);
+  const collapsible = !m.isTumourMarker;
+  const Shell = collapsible ? "details" : "div";
+  const Head = collapsible ? "summary" : "div";
   const c = TONE[tone];
   // RANGES Phase 3 — every band the lab printed, shown as plain text beneath the
   // value line (never as extra markers — the visual stays simple). Empty for a
@@ -128,10 +131,13 @@ export async function ParameterCard({
     : `${p.displayValue ?? p.value}${p.unit ? ` ${p.unit}` : ""}`;
 
   return (
-    <div
+    // 31 Dec 2026 — every card (except a tumour marker, which is never collapsed)
+    // folds to its name + value with the arrow, so the reader can move on.
+    <Shell
       data-testid="parameter-card"
       data-flag={p.flag}
-      className={`flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
+      {...(collapsible ? { open: true } : {})}
+      className={`group flex flex-col gap-2 rounded-lg border p-card ${c.border} ${c.bg}`}
     >
       {/* Part B — a tumour marker leads with the calm C4 banner and the C1 framing
           (what it cannot tell you), PER CARD, so a reader scanning cards never has
@@ -149,8 +155,11 @@ export async function ParameterCard({
         </div>
       )}
 
-      {/* Row 1 — name + value */}
-      <div className="flex items-baseline justify-between gap-3">
+      {/* Row 1 — name + value (the fold header) */}
+      <Head
+        data-testid={collapsible ? "card-toggle" : undefined}
+        className={`flex items-baseline justify-between gap-3${collapsible ? " cursor-pointer list-none [&::-webkit-details-marker]:hidden" : ""}`}
+      >
         <h3 className="font-medium text-ink">
           {p.canonical}
           {/* Dec 2026 — plain words next to the lab name, only when they add meaning. */}
@@ -167,7 +176,14 @@ export async function ParameterCard({
             {valueLabel}
           </span>
         )}
-      </div>
+        {collapsible && (
+          <ChevronDown
+            data-testid="card-chevron"
+            className="size-4 shrink-0 self-center text-muted transition-transform group-open:rotate-180"
+            aria-hidden
+          />
+        )}
+      </Head>
 
       {/* 31 Dec 2026 — the name exactly as the lab printed it, when ours differs
           enough that the reader could not find the test in their report. */}
@@ -294,6 +310,13 @@ export async function ParameterCard({
         <RangeContextNote note={nativeRangeContext(loc, p.canonical) ?? say(m.rangeContextNote)} />
       )}
 
+      {/* Direction chip (educational; never red, never replaces the flag).
+          31 Dec 2026 — moved up, next to the value, so "lower is generally
+          better" is read before the explanation. */}
+      {m.direction && (
+        <DirectionChip direction={m.direction} labels={directionLabels} className="self-start" />
+      )}
+
       {/* The one-liner: WHAT THIS PARAMETER IS — every parameter, in range or not
           (the founder's point 1 + finding 9). When neither a content page nor a
           page-less one-liner exists, an honest note is shown rather than a blank —
@@ -335,10 +358,6 @@ export async function ParameterCard({
         </div>
       )}
 
-      {/* Direction chip (educational; never red, never replaces the flag). */}
-      {m.direction && (
-        <DirectionChip direction={m.direction} labels={directionLabels} className="self-start" />
-      )}
 
       {/* Dec 2026 — "Foods rich in X" for a LOW result with a cited nutrient hub. */}
       {foodLink && (
@@ -361,6 +380,6 @@ export async function ParameterCard({
           {t("learnAbout", { name: p.canonical })} →
         </Link>
       )}
-    </div>
+    </Shell>
   );
 }
