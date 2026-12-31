@@ -242,7 +242,10 @@ describe("31 Dec 2026 — the lab's own test name when ours differs", () => {
     expect(printedNameIfDifferent("SGOT/SGPT", "AST/ALT Ratio")).toBe("SGOT/SGPT");
     expect(printedNameIfDifferent("Glomerular Filtration Rate (estimated)", "eGFR")).toBe("Glomerular Filtration Rate (estimated)");
     expect(printedNameIfDifferent("Haemoglobin", "Hemoglobin")).toBeNull();
-    expect(printedNameIfDifferent("Testosterone free", "Free Testosterone")).toBe("Testosterone free");
+    expect(printedNameIfDifferent("Testosterone free", "Free Testosterone")).toBeNull();
+    expect(printedNameIfDifferent("Cholesterol - HDL", "HDL Cholesterol")).toBeNull();
+    expect(printedNameIfDifferent("Glucose - Fasting", "Fasting Glucose")).toBeNull();
+    expect(printedNameIfDifferent("Packed Cell Volume (PCV)", "Hematocrit (PCV)")).toBe("Packed Cell Volume (PCV)");
     expect(printedNameIfDifferent("HbA1c", "HbA1c")).toBeNull();
     expect(printedNameIfDifferent("Serum Creatinine", "Creatinine")).toBeNull();
     expect(printedNameIfDifferent("", "TSH")).toBeNull();
