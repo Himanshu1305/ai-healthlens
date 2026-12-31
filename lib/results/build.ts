@@ -80,6 +80,9 @@ export function printedNameIfDifferent(raw: string | null | undefined, canonical
   const a = key(r);
   const b = key(canonical);
   if (!a || !b || a === b || a.includes(b) || b.includes(a)) return null;
+  // Same words in another order ("Cholesterol - HDL" / "HDL Cholesterol").
+  const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).sort().join(" ");
+  if (words(r) === words(canonical)) return null;
   if (Math.max(a.length, b.length) <= 20 && editDistance(a, b) <= 2) return null;
   return r.length > 70 ? `${r.slice(0, 67).trimEnd()}…` : r;
 }
