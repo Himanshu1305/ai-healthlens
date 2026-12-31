@@ -121,6 +121,14 @@ export type StructuredInvoke = (
 /** 31 Dec 2026 — reading options (switch reading_low_thinking). */
 export interface ReadingOptions {
   thinking?: "low";
+  /** 31 Dec 2026 — read again ONLY these tests (their first copy failed the check). */
+  onlyNames?: string[];
+}
+
+/** The extra instruction for a focused second read. */
+export function focusInstruction(names: string[]): string {
+  const list = names.map((n) => `- ${n.replace(/\s+/g, " ").trim().slice(0, 80)}`).join("\n");
+  return `\n\nSECOND READ — ONLY THESE TESTS:\nAn earlier read of this document returned the tests below, but their sourceText could not be found in the document. Return rows ONLY for these tests (nothing else). For each, copy sourceText character for character from the input — same spaces, symbols and line order — choosing the shortest span that holds the name, value, unit and range. If a test is not in the document, leave it out.\n${list}`;
 }
 
 const realStructuredInvoke: StructuredInvoke = async (key, system, documentText, model, opts = {}) => {
@@ -179,7 +187,7 @@ export async function structuredExtract(
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const { value, keyUsed } = await callWithKeyFailover(
-        (key) => invoke(key, SYSTEM_PROMPT, documentText, model, opts),
+        (key) => invoke(key, opts.onlyNames?.length ? SYSTEM_PROMPT + focusInstruction(opts.onlyNames) : SYSTEM_PROMPT, documentText, model, opts),
         `extract2:${model}`,
       );
       onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });

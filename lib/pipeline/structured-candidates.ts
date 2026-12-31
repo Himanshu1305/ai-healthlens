@@ -17,7 +17,11 @@ import {
   type StructuredInvoke,
   type StructuredUsage,
 } from "@/lib/pipeline/structured-extract";
-import { validateEvidence } from "@/lib/pipeline/evidence-validator";
+import { validateEvidence, X3_REASON } from "@/lib/pipeline/evidence-validator";
+
+/** At most this many tests are read a second time (time and cost cap). */
+export const MAX_SECOND_READ = 12;
+const nameKey = (n: string) => (n ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
 import type { ExtractedRow } from "@/lib/pipeline/extraction-schema";
 
 const CONFIDENCE_SCORE: Record<ExtractedRow["confidence"], number> = {
@@ -129,7 +133,30 @@ export async function extractStructuredRows(
 ): Promise<CandidateRow[] | null> {
   const rows = await structuredExtract(documentText, invoke, "flash", onUsage, opts);
   if (rows === null) return null; // Layer 1 exhausted its retries
-  const { valid } = validateEvidence(rows, documentText);
+  const { valid, rejected } = validateEvidence(rows, documentText);
+  // 31 Dec 2026 — a row dropped only because its copied text did not match is
+  // usually a real test: read those tests once more, instead of losing them.
+  const missed = rejected
+    .filter((r) => r.reason === X3_REASON)
+    .map((r) => r.row.name)
+    .filter((n, i, a) => n && a.indexOf(n) === i)
+    .slice(0, MAX_SECOND_READ);
+  if (missed.length > 0) {
+    try {
+      const again = await structuredExtract(documentText, invoke, "flash", onUsage, { ...opts, onlyNames: missed });
+      if (again && again.length) {
+        const have = new Set(valid.map((r) => nameKey(r.name)));
+        const second = validateEvidence(
+          again.filter((r) => !have.has(nameKey(r.name))),
+          documentText,
+        );
+        console.log(`[extract2][second-read] asked=${missed.length} recovered=${second.valid.length}`);
+        valid.push(...second.valid);
+      }
+    } catch (err) {
+      console.error(`[extract2][second-read] failed: ${(err as Error)?.message ?? "unknown"}`);
+    }
+  }
   if (valid.length === 0) return null; // nothing survived → fallback
   return valid.map(toCandidateRow);
 }
