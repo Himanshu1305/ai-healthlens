@@ -5,7 +5,14 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 
-export type FlagKey = "slim_analysis" | "lang_shown_only" | "lang_memory" | "lang_english_note";
+export type FlagKey =
+  | "slim_analysis"
+  | "lang_shown_only"
+  | "lang_memory"
+  | "lang_english_note"
+  | "reading_low_thinking"
+  | "reading_low_thinking_bench"
+  | "early_values";
 
 const TTL_MS = 30_000;
 let cache: { at: number; values: Map<string, boolean> } | null = null;

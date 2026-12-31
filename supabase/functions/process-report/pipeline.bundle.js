@@ -1549,17 +1549,24 @@ confidence:
 "high"   \u2014 name, value and range all unambiguous
 "medium" \u2014 value clear, range ambiguous or absent
 "low"    \u2014 you are unsure this is a parameter at all`;
-var realStructuredInvoke = async (key, system, documentText, model) => {
+var realStructuredInvoke = async (key, system, documentText, model, opts = {}) => {
   const genAI = new GoogleGenerativeAI2(key);
-  const client = genAI.getGenerativeModel({
+  const build = (withThinking) => genAI.getGenerativeModel({
     model: MODEL_IDS2[model],
     systemInstruction: system,
     generationConfig: {
       responseMimeType: "application/json",
-      responseSchema: EXTRACTION_SCHEMA
+      responseSchema: EXTRACTION_SCHEMA,
+      ...withThinking && opts.thinking ? { thinkingConfig: { thinkingLevel: opts.thinking } } : {}
     }
   });
-  const result = await client.generateContent(documentText);
+  let result;
+  try {
+    result = await build(true).generateContent(documentText);
+  } catch (e) {
+    if (!opts.thinking || !/thinking/i.test(String(e?.message))) throw e;
+    result = await build(false).generateContent(documentText);
+  }
   const usage = result.response.usageMetadata;
   return {
     text: result.response.text(),
@@ -1576,13 +1583,13 @@ function parseRows(text) {
   }
   return parsed.parameters;
 }
-async function structuredExtract(documentText, invoke = realStructuredInvoke, model = "flash", onUsage) {
+async function structuredExtract(documentText, invoke = realStructuredInvoke, model = "flash", onUsage, opts = {}) {
   if (!documentText || !documentText.trim()) return [];
   let lastErr;
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const { value, keyUsed } = await callWithKeyFailover(
-        (key) => invoke(key, SYSTEM_PROMPT, documentText, model),
+        (key) => invoke(key, SYSTEM_PROMPT, documentText, model, opts),
         `extract2:${model}`
       );
       onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });
@@ -1729,8 +1736,8 @@ function cleanLabNote(note) {
   if (t.length < 15) return null;
   return t.length > 700 ? `${t.slice(0, 697).trimEnd()}\u2026` : t;
 }
-async function extractStructuredRows(documentText, invoke, onUsage) {
-  const rows = await structuredExtract(documentText, invoke, "flash", onUsage);
+async function extractStructuredRows(documentText, invoke, onUsage, opts = {}) {
+  const rows = await structuredExtract(documentText, invoke, "flash", onUsage, opts);
   if (rows === null) return null;
   const { valid } = validateEvidence(rows, documentText);
   if (valid.length === 0) return null;
@@ -9145,6 +9152,22 @@ function pageNumberFromName(name) {
 }
 
 // supabase/functions/_shared/pipeline.ts
+function buildPreview(matches) {
+  const fmt4 = (n) => n === null || !Number.isFinite(n) ? null : String(n);
+  return matches.slice(0, 80).map((m) => {
+    const lo = fmt4(m.refLow);
+    const hi = fmt4(m.refHigh);
+    const range = m.printedRangeText || (lo && hi ? `${lo} \u2013 ${hi}` : lo ? `> ${lo}` : hi ? `< ${hi}` : null);
+    return {
+      name: (m.canonicalName || m.rawName || "").slice(0, 80),
+      value: (m.valueText || m.rawValue || "").slice(0, 40),
+      unit: m.unit || null,
+      range: range ? range.slice(0, 120) : null,
+      flag: m.flag
+    };
+  });
+}
+var BENCH_LOW_THINKING_MARKER = "RMR-BENCH-READING-LOW";
 var IMAGE_MIME = /* @__PURE__ */ new Set(["image/jpeg", "image/png", "image/webp"]);
 var DocumentGateRejection = class extends Error {
   constructor(gate, kind, tier) {
@@ -9323,6 +9346,10 @@ async function runEdgePipeline(reportId, deps = {}) {
   let servedModel;
   const fail = async (stage2) => {
     await supabase.from("reports").update({ status: "failed", failure_stage: stage2 }).eq("id", reportId);
+    try {
+      await supabase.from("reports").update({ preview: null }).eq("id", reportId);
+    } catch {
+    }
     await supabase.from("usage_events").delete().eq("report_id", reportId);
     return { ok: false, status: "failed", failure_stage: stage2 };
   };
@@ -9368,6 +9395,12 @@ async function runEdgePipeline(reportId, deps = {}) {
   };
   const analyzeAndComplete = async (matches, ctxMeta, visionUsage, labComments = []) => {
     mark("pre_analysis");
+    if (!deps.analyze && await flagOn(supabase, "early_values", false)) {
+      try {
+        await supabase.from("reports").update({ preview: buildPreview(matches) }).eq("id", reportId);
+      } catch {
+      }
+    }
     await setStatus("analyzing");
     let analysis;
     try {
@@ -9421,6 +9454,7 @@ async function runEdgePipeline(reportId, deps = {}) {
     try {
       await supabase.from("reports").update({
         stage_ms: { ...stageMs, total: Date.now() - t0, reading_attempts: readingUsage.attempts },
+        preview: null,
         model_version: analysis.meta.model_version ?? servedModel ?? null
       }).eq("id", reportId);
     } catch {
@@ -9583,12 +9617,14 @@ async function runEdgePipeline(reportId, deps = {}) {
           try {
             const scrubbed = scrubForExtraction(extracted.rawText, patientName);
             mark("pdf_text");
+            const lowThinking = !deps.structured && (await flagOn(supabase, "reading_low_thinking", false) || scrubbed.includes(BENCH_LOW_THINKING_MARKER) && await flagOn(supabase, "reading_low_thinking_bench", false));
+            if (lowThinking) stageMs.reading_low_thinking = 1;
             structuredRows = await doStructured(scrubbed, void 0, (u) => {
               readingUsage.tokensIn += u.tokensIn;
               readingUsage.tokensOut += u.tokensOut;
               readingUsage.attempts += 1;
               if (u.modelVersion) servedModel = u.modelVersion;
-            });
+            }, lowThinking ? { thinking: "low" } : {});
             mark("reading");
           } catch (sErr) {
             console.error(`[extract2] structured path threw report=${reportId}: ${sErr?.message}`);
@@ -9756,7 +9792,9 @@ async function handleRequest(req, deps = {}) {
   return jsonResponse(result, 200);
 }
 export {
+  BENCH_LOW_THINKING_MARKER,
   DocumentGateRejection,
+  buildPreview,
   classifyInput,
   derivePanelSummary,
   handleRequest,

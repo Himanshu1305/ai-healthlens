@@ -21,6 +21,37 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@supabase/supabase-js";
 import { flagOn } from "@/lib/flags";
+
+/** One row of the wait-screen value list (switch early_values). */
+export interface PreviewRow {
+  name: string;
+  value: string;
+  unit: string | null;
+  range: string | null;
+  flag: string;
+}
+
+/** The values exactly as read and flagged — no interpretation. Max 80 rows. */
+export function buildPreview(matches: ParameterMatch[]): PreviewRow[] {
+  const fmt = (n: number | null) => (n === null || !Number.isFinite(n) ? null : String(n));
+  return matches.slice(0, 80).map((m) => {
+    const lo = fmt(m.refLow);
+    const hi = fmt(m.refHigh);
+    const range =
+      (m as { printedRangeText?: string }).printedRangeText ||
+      (lo && hi ? `${lo} – ${hi}` : lo ? `> ${lo}` : hi ? `< ${hi}` : null);
+    return {
+      name: (m.canonicalName || m.rawName || "").slice(0, 80),
+      value: ((m as { valueText?: string | null }).valueText || m.rawValue || "").slice(0, 40),
+      unit: m.unit || null,
+      range: range ? range.slice(0, 120) : null,
+      flag: m.flag,
+    };
+  });
+}
+
+/** Printed only in made-up benchmark PDFs (never in a real lab report). */
+export const BENCH_LOW_THINKING_MARKER = "RMR-BENCH-READING-LOW";
 import type {
   ReportStatus,
   ParameterMatch,
@@ -445,6 +476,11 @@ export async function runEdgePipeline(
       .from("reports")
       .update({ status: "failed", failure_stage: stage })
       .eq("id", reportId);
+    try {
+      await supabase.from("reports").update({ preview: null }).eq("id", reportId);
+    } catch {
+      /* column may not exist yet */
+    }
     // Refund any usage credit already metered for this report.
     await supabase.from("usage_events").delete().eq("report_id", reportId);
     return { ok: false, status: "failed", failure_stage: stage };
@@ -545,6 +581,15 @@ export async function runEdgePipeline(
     labComments: LabComment[] = [],
   ): Promise<PipelineResult> => {
     mark("pre_analysis");
+    // 31 Dec 2026 (switch early_values) — the values, readable while the
+    // explanation is written. Cleared when the report completes or fails.
+    if (!deps.analyze && (await flagOn(supabase, "early_values", false))) {
+      try {
+        await supabase.from("reports").update({ preview: buildPreview(matches) }).eq("id", reportId);
+      } catch {
+        /* the wait screen simply shows no values */
+      }
+    }
     await setStatus("analyzing");
     let analysis;
     try {
@@ -619,6 +664,7 @@ export async function runEdgePipeline(
         .from("reports")
         .update({
           stage_ms: { ...stageMs, total: Date.now() - t0, reading_attempts: readingUsage.attempts },
+          preview: null,
           model_version: analysis.meta.model_version ?? servedModel ?? null,
         })
         .eq("id", reportId);
@@ -844,12 +890,21 @@ export async function runEdgePipeline(
           try {
             const scrubbed = scrubForExtraction(extracted.rawText, patientName);
             mark("pdf_text");
+            // 31 Dec 2026 — low thinking on the reading call is being tested: it
+            // runs only for benchmark reports (a marker printed in the made-up
+            // test PDFs) unless the reading_low_thinking switch is turned on for
+            // everyone. Real reports keep the default until it is proven.
+            const lowThinking =
+              !deps.structured &&
+              ((await flagOn(supabase, "reading_low_thinking", false)) ||
+                (scrubbed.includes(BENCH_LOW_THINKING_MARKER) && (await flagOn(supabase, "reading_low_thinking_bench", false))));
+            if (lowThinking) stageMs.reading_low_thinking = 1;
             structuredRows = await doStructured(scrubbed, undefined, (u) => {
               readingUsage.tokensIn += u.tokensIn;
               readingUsage.tokensOut += u.tokensOut;
               readingUsage.attempts += 1;
               if (u.modelVersion) servedModel = u.modelVersion;
-            });
+            }, lowThinking ? { thinking: "low" } : {});
             mark("reading");
           } catch (sErr) {
             console.error(`[extract2] structured path threw report=${reportId}: ${(sErr as Error)?.message}`);

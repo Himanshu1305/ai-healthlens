@@ -355,3 +355,64 @@ describe("release B — slim explanation, shown-only language text, translation 
     for (const lang of ["en", ...LANGS]) expect(locale(lang).localize.englishOnly).toBeTruthy();
   });
 });
+
+describe("round 3b — library pre-fill, low-thinking reading (test-only), values while waiting", () => {
+  it("low thinking on reading runs only for benchmark PDFs unless switched on for all", () => {
+    const pipe = readFileSync("supabase/functions/_shared/pipeline.ts", "utf8");
+    expect(pipe).toContain('flagOn(supabase, "reading_low_thinking", false)');
+    expect(pipe).toContain("scrubbed.includes(BENCH_LOW_THINKING_MARKER)");
+    const sql = readFileSync("supabase/migrations/0041_report_preview.sql", "utf8");
+    expect(sql).toContain("('reading_low_thinking', false");
+    expect(sql).toContain("('early_values', false");
+  });
+  it("the reading call passes the thinking option through", async () => {
+    const { structuredExtract } = await import("@/lib/pipeline/structured-extract");
+    let seen: unknown;
+    await structuredExtract(
+      "Haemoglobin 13.2 g/dL 13-17",
+      async (_k, _s, _d, _m, opts) => {
+        seen = opts;
+        return { text: '{"parameters":[]}', tokensIn: 1, tokensOut: 1 };
+      },
+      "flash",
+      undefined,
+      { thinking: "low" },
+    );
+    expect(seen).toEqual({ thinking: "low" });
+  });
+  it("the wait-screen preview is the values as read, with no interpretation", async () => {
+    const { buildPreview } = await import("@/supabase/functions/_shared/pipeline");
+    const rows = buildPreview([
+      { rawName: "HDL", rawValue: "38", unit: "mg/dL", canonicalName: "HDL Cholesterol", refLow: 40, refHigh: null, flag: "low" } as never,
+      { rawName: "TSH", rawValue: "5.4", unit: "uIU/mL", canonicalName: "TSH", refLow: 0.4, refHigh: 4.2, flag: "high", printedRangeText: "0.4 - 4.2" } as never,
+    ]);
+    expect(rows[0]).toEqual({ name: "HDL Cholesterol", value: "38", unit: "mg/dL", range: "> 40", flag: "low" });
+    expect(rows[1].range).toBe("0.4 - 4.2");
+    const pipe = readFileSync("supabase/functions/_shared/pipeline.ts", "utf8");
+    expect(pipe).toContain("preview: null,");
+    expect(readFileSync("app/api/reports/[id]/route.ts", "utf8")).toContain('report.status === "analyzing"');
+    for (const lang of ["en", ...LANGS]) expect(locale(lang).processing.previewTitle).toBeTruthy();
+  });
+  it("the pre-fill route is admin-only and stores only library text", () => {
+    const route = readFileSync("app/api/admin/prefill-translations/route.ts", "utf8");
+    expect(route).toContain("canAccessAdmin(await getUserPlan(supabase, user.id))");
+    expect(route).toContain("loadLibraryStrings(service, lang, scope)");
+  });
+  it("library strings never include report values", async () => {
+    const { loadLibraryStrings } = await import("@/lib/results/report-prose");
+    const tables: Record<string, unknown[]> = {
+      parameters: [{ display_name: "HDL Cholesterol", category: "lipid" }, { display_name: "TSH", category: "thyroid" }],
+      parameter_fallbacks: [],
+    };
+    const q = (t: string) => {
+      const res = { data: tables[t] ?? [], error: null };
+      const chain: Record<string, unknown> = {};
+      for (const m of ["select", "not", "limit", "in", "eq"]) chain[m] = () => chain;
+      (chain as { then: unknown }).then = (r: (v: unknown) => unknown) => r(res);
+      return chain;
+    };
+    const lib = await loadLibraryStrings({ from: q } as never, "hi", "all");
+    expect(lib.length).toBeGreaterThan(2);
+    expect(lib.some((s) => /\b1\b/.test(s) && /Your/.test(s))).toBe(false);
+  });
+});

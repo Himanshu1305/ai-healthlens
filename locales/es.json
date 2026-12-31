@@ -358,7 +358,11 @@
     "failedAnalysis": "Nos costó analizar este informe. Inténtalo de nuevo.",
     "failedDocumentTypeTitle": "Esto no parece un análisis de laboratorio.",
     "failedDocumentType": "No parece un análisis de sangre ni de orina. Por ahora ReadMyReport explica resultados de laboratorio. Todavía no puede ayudar con informes de imágenes, recetas u otros documentos médicos.",
-    "longWait": "Los informes grandes pueden tardar 2–3 minutos. Deja esta página abierta: tus resultados se abrirán solos."
+    "longWait": "Los informes grandes pueden tardar 2–3 minutos. Deja esta página abierta: tus resultados se abrirán solos.",
+    "previewTitle": "Tus valores",
+    "previewNote": "Tal como aparecen en tu informe. Ahora estamos escribiendo qué significan.",
+    "previewAbove": "Por encima del rango de tu laboratorio",
+    "previewBelow": "Por debajo del rango de tu laboratorio"
   },
   "review": {
     "title": "Revisa estos valores antes de analizarlos",

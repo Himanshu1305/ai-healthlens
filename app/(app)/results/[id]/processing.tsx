@@ -37,6 +37,8 @@ export function ProcessingScreen({
   // Swapping it for "taking longer than usual" read as a failure while the
   // report was still on track (a 43-test report takes ~2 minutes).
   const [longWait, setLongWait] = useState(false);
+  // 31 Dec 2026 (switch early_values) — values shown while the explanation is written.
+  const [preview, setPreview] = useState<PreviewRow[] | null>(null);
   const [status, setStatus] = useState<string>("queued");
   const [failureStage, setFailureStage] = useState<string | null>(null);
 
@@ -81,6 +83,7 @@ export function ProcessingScreen({
         if (res.ok) {
           const data = await res.json();
           setDocumentsSupported(!!data.documentsSupported);
+          if (Array.isArray(data.preview)) setPreview(data.preview as PreviewRow[]);
           apply(data.status ?? "queued", data.failureStage ?? null);
         }
       } catch {
@@ -205,6 +208,38 @@ export function ProcessingScreen({
           {t("longWait")}
         </p>
       )}
+      {preview && preview.length > 0 && (
+        <section data-testid="processing-preview" className="mt-10 text-left">
+          <h2 className="font-serif text-lg font-semibold text-ink">{t("previewTitle")}</h2>
+          <p className="mb-3 text-sm text-muted">{t("previewNote")}</p>
+          <ul className="divide-y divide-hairline rounded-lg border border-hairline bg-white">
+            {preview.map((r, i) => {
+              const out = r.flag !== "normal" && r.flag !== "unparsed";
+              return (
+                <li key={i} className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm">
+                  <span className="min-w-0 text-ink" dir="ltr">
+                    {r.name}
+                  </span>
+                  <span className="shrink-0 text-right" dir="ltr">
+                    <span className={out ? "font-semibold text-amber-700" : "text-ink"}>
+                      {r.value}
+                      {r.unit ? ` ${r.unit}` : ""}
+                    </span>
+                    {r.range && <span className="block text-xs text-muted">{r.range}</span>}
+                    {out && (
+                      <span className="block text-xs font-medium text-amber-700" dir="auto">
+                        {t(r.flag.endsWith("low") ? "previewBelow" : "previewAbove")}
+                      </span>
+                    )}
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      )}
     </div>
   );
 }
+
+type PreviewRow = { name: string; value: string; unit: string | null; range: string | null; flag: string };

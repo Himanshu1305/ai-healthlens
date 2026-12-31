@@ -341,7 +341,11 @@
     "failedAnalysis": "We had trouble analysing this report. Please try again.",
     "failedDocumentTypeTitle": "This doesn't look like a lab report.",
     "failedDocumentType": "This doesn't look like a blood or urine test report. ReadMyReport currently explains lab test results — it can't yet help with imaging reports, prescriptions, or other medical documents.",
-    "longWait": "Big reports can take 2–3 minutes. Keep this page open — your results will open by themselves."
+    "longWait": "Big reports can take 2–3 minutes. Keep this page open — your results will open by themselves.",
+    "previewTitle": "Your values",
+    "previewNote": "Exactly as read from your report. What they mean is being written now.",
+    "previewAbove": "Above your lab's range",
+    "previewBelow": "Below your lab's range"
   },
   "review": {
     "title": "Check these values before we analyse",

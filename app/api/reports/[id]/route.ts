@@ -26,6 +26,13 @@ export async function GET(
     .select("id, owner_id, status, failure_stage, report_type, created_at")
     .eq("id", id)
     .maybeSingle();
+  // 31 Dec 2026 — values readable while the explanation is written (switch
+  // early_values). Separate read so a missing column never breaks polling.
+  let preview: unknown = null;
+  if (report && report.status === "analyzing") {
+    const pv = await service.from("reports").select("preview").eq("id", id).maybeSingle();
+    if (!pv.error) preview = (pv.data as { preview?: unknown } | null)?.preview ?? null;
+  }
 
   if (error) {
     return NextResponse.json({ error: "Lookup failed" }, { status: 500 });
@@ -42,6 +49,7 @@ export async function GET(
     failureStage: report.failure_stage ?? null,
     reportType: report.report_type,
     createdAt: report.created_at,
+    ...(Array.isArray(preview) && preview.length > 0 ? { preview } : {}),
     // Only for a rejected upload: which "not recognised" wording is truthful.
     ...(report.failure_stage === "document_type"
       ? { documentsSupported: await documentsAvailable(service) }
