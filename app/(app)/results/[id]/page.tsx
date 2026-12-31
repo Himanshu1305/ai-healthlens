@@ -285,7 +285,7 @@ export default async function ResultsPage({
   // breaks the results page (fall back to the base column set on an undefined-column
   // error). Once 0028 is applied the extended select simply succeeds.
   const BASE_COLS =
-    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, parameters(display_name, canonical_unit, category)";
+    "parameter_id, raw_name, value, canonical_value, unit, ref_low, ref_high, ref_source, ref_text, flag, quality_flags, source_location, parameters(display_name, canonical_unit, category)";
   const EXT_COLS = `${BASE_COLS}, value_text, value_operator`;
   let paramRows: unknown[] | null = null;
   {
@@ -832,7 +832,15 @@ export default async function ResultsPage({
             labels={{
               heading: gl("heading"),
               scoreLabel: gl("scoreLabel"),
-              scoreExplain: gl("scoreExplain", { within: glance.within, total: glance.comparable }),
+              // 31 Dec 2026 — say how many need a look, and why some tests are not counted.
+              scoreExplain: [
+                glance.flagged > 0
+                  ? gl("scoreExplainOut", { within: glance.within, total: glance.comparable, out: glance.flagged })
+                  : gl("scoreExplain", { within: glance.within, total: glance.comparable }),
+                ordered.length > glance.comparable
+                  ? gl("scoreNotCounted", { n: ordered.length - glance.comparable })
+                  : "",
+              ].filter(Boolean).join(" "),
               noScore: gl("noScore"),
               nextStep: gl("nextStep"),
               triageText: t(triageKey as "summaryReadingHeading"),

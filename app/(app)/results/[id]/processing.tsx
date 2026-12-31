@@ -212,9 +212,22 @@ export function ProcessingScreen({
         <section data-testid="processing-preview" className="mt-10 text-left">
           <h2 className="font-serif text-lg font-semibold text-ink">{t("previewTitle")}</h2>
           <p className="mb-3 text-sm text-muted">{t("previewNote")}</p>
+          {/* 31 Dec 2026 — the headline first: how many are in range, then the
+              ones that need a look at the top of the list. */}
+          {(() => {
+            const comparable = preview.filter((r) => r.flag !== "unparsed").length;
+            const out = preview.filter((r) => r.flag !== "normal" && r.flag !== "unparsed").length;
+            return comparable > 0 ? (
+              <p data-testid="processing-preview-summary" className="mb-3 text-sm font-medium text-ink">
+                {t("previewSummary", { within: comparable - out, total: comparable, out })}
+              </p>
+            ) : null;
+          })()}
           <ul className="divide-y divide-hairline rounded-lg border border-hairline bg-white">
-            {preview.map((r, i) => {
-              const out = r.flag !== "normal" && r.flag !== "unparsed";
+            {[...preview]
+              .sort((a, b) => Number(isOut(b.flag)) - Number(isOut(a.flag)))
+              .map((r, i) => {
+              const out = isOut(r.flag);
               return (
                 <li key={i} className="flex items-baseline justify-between gap-3 px-3 py-2 text-sm">
                   <span className="min-w-0 text-ink" dir="ltr">
@@ -228,7 +241,9 @@ export function ProcessingScreen({
                     {r.range && <span className="block text-xs text-muted">{r.range}</span>}
                     {out && (
                       <span className="block text-xs font-medium text-amber-700" dir="auto">
-                        {t(r.flag.endsWith("low") ? "previewBelow" : "previewAbove")}
+                        {r.band
+                          ? t("previewBand", { band: r.band })
+                          : t(r.flag.endsWith("low") ? "previewBelow" : "previewAbove")}
                       </span>
                     )}
                   </span>
@@ -242,4 +257,8 @@ export function ProcessingScreen({
   );
 }
 
-type PreviewRow = { name: string; value: string; unit: string | null; range: string | null; flag: string };
+type PreviewRow = { name: string; value: string; unit: string | null; range: string | null; flag: string; band?: string };
+
+function isOut(flag: string): boolean {
+  return flag !== "normal" && flag !== "unparsed";
+}

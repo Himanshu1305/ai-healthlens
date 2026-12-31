@@ -57,7 +57,15 @@ const rangeTextLen = (m: ParameterMatch): number => (m.printedRangeText ?? "").t
 /** A row with nothing to render: no finite value AND no range AND no unit. */
 export function isEmptyRow(m: ParameterMatch): boolean {
   const noValue = m.canonicalValue === null || !Number.isFinite(m.canonicalValue as number);
+  // 31 Dec 2026 — a word result the lab printed ("Non-Reactive", "Nil",
+  // "B Positive") is a real result, not an empty stub: keep it. On a test report
+  // 8 of 15 tests (HIV, HBsAg, urine glucose, blood group…) vanished here.
+  if (isWordResult(m)) return false;
   return noValue && !hasRange(m) && !hasUnit(m);
+}
+
+function isWordResult(m: ParameterMatch): boolean {
+  return (m.qualityFlags ?? []).includes("qualitative") && !!(m.rawValue && m.rawValue.trim());
 }
 
 /**
@@ -154,6 +162,7 @@ export function dedupeMatches(matches: ParameterMatch[]): ParameterMatch[] {
   // `value_mismatch` so the extraction-review step / results page surfaces it.
   const byIdentity = new Map<string, ParameterMatch[]>();
   for (const m of survivors) {
+    if (isWordResult(m)) continue; // a word result never conflicts with a number
     const id = identityKey(m);
     const g = byIdentity.get(id);
     if (g) g.push(m);

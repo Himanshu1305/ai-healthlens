@@ -24,6 +24,7 @@ import { flagOn } from "@/lib/flags";
 
 /** One row of the wait-screen value list (switch early_values). */
 export interface PreviewRow {
+  band?: string;
   name: string;
   value: string;
   unit: string | null;
@@ -40,18 +41,25 @@ export function buildPreview(matches: ParameterMatch[]): PreviewRow[] {
     const range =
       (m as { printedRangeText?: string }).printedRangeText ||
       (lo && hi ? `${lo} – ${hi}` : lo ? `> ${lo}` : hi ? `< ${hi}` : null);
+    const band =
+      m.canonicalValue !== null && Number.isFinite(m.canonicalValue)
+        ? middleBandFor(m.flag, m.canonicalValue, (m as { printedRangeText?: string }).printedRangeText)
+        : null;
     return {
       name: (m.canonicalName || m.rawName || "").slice(0, 80),
       value: ((m as { valueText?: string | null }).valueText || m.rawValue || "").slice(0, 40),
       unit: m.unit || null,
       range: range ? range.slice(0, 120) : null,
-      flag: m.flag,
+      flag: band ? (m.flag === "high" ? "borderline_high" : "borderline_low") : m.flag,
+      ...(band ? { band: band.slice(0, 40) } : {}),
     };
   });
 }
 
 /** Printed only in made-up benchmark PDFs (never in a real lab report). */
 export const BENCH_LOW_THINKING_MARKER = "RMR-BENCH-READING-LOW";
+/** 31 Dec 2026 — made-up benchmark PDFs that test low thinking on the EXPLANATION. */
+export const BENCH_EXPLAIN_LOW_MARKER = "RMR-BENCH-EXPLAIN-LOW";
 import type {
   ReportStatus,
   ParameterMatch,
@@ -60,6 +68,7 @@ import type {
   CandidateRow,
 } from "@/lib/types";
 import { decrypt, encrypt, isEncrypted } from "@/lib/crypto/fields";
+import { middleBandFor } from "@/lib/results/bands";
 import { extractPdfText } from "@/supabase/functions/_shared/pdf-text";
 import {
   extractReportDate,
@@ -483,6 +492,8 @@ export async function runEdgePipeline(
   const t0 = Date.now();
   const budgetMs = deps.budgetMs ?? EDGE_BUDGET_MS;
   const timeLeft = () => budgetMs - (Date.now() - t0);
+  /** 31 Dec 2026 — set when the PDF carries the explanation benchmark marker. */
+  let benchExplainLow = false;
   const stageMs: Record<string, number> = {};
   let lastMark = t0;
   const mark = (name: string) => {
@@ -618,9 +629,20 @@ export async function runEdgePipeline(
       // 31 Dec 2026 — slim output (flag slim_analysis, default on): the model
       // writes only what the results page shows. Off → the full v3 output.
       const slim = deps.analyze ? false : await flagOn(supabase, "slim_analysis", true);
+      // 31 Dec 2026 — low thinking on the explanation: benchmark PDFs only, until
+      // proven (switch explanation_low_thinking turns it on for everyone).
+      const explainLow =
+        !deps.analyze &&
+        ((await flagOn(supabase, "explanation_low_thinking", false)) ||
+          (benchExplainLow && (await flagOn(supabase, "explanation_low_thinking_bench", false))));
+      if (explainLow) stageMs.explanation_low_thinking = 1;
       try {
         analysis = await withDeadline(
-          doAnalyze(matches, ctx, 1, region, { referenceYear: deps.referenceYear, slim }),
+          doAnalyze(matches, ctx, 1, region, {
+            referenceYear: deps.referenceYear,
+            slim,
+            ...(explainLow ? { thinking: "low" as const } : {}),
+          }),
           timeLeft() - STORE_RESERVE_MS,
         );
       } catch (slimErr) {
@@ -924,12 +946,16 @@ export async function runEdgePipeline(
               ((await flagOn(supabase, "reading_low_thinking", false)) ||
                 (scrubbed.includes(BENCH_LOW_THINKING_MARKER) && (await flagOn(supabase, "reading_low_thinking_bench", false))));
             if (lowThinking) stageMs.reading_low_thinking = 1;
+            benchExplainLow = scrubbed.includes(BENCH_EXPLAIN_LOW_MARKER);
             structuredRows = await doStructured(scrubbed, undefined, (u) => {
               readingUsage.tokensIn += u.tokensIn;
               readingUsage.tokensOut += u.tokensOut;
               readingUsage.attempts += 1;
               if (u.modelVersion) servedModel = u.modelVersion;
-            }, lowThinking ? { thinking: "low" } : {});
+            }, {
+              ...(lowThinking ? { thinking: "low" as const } : {}),
+              pages: (extracted.perPageText ?? []).map((pg) => scrubForExtraction(pg, patientName)),
+            });
             mark("reading");
           } catch (sErr) {
             console.error(`[extract2] structured path threw report=${reportId}: ${(sErr as Error)?.message}`);

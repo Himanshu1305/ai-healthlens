@@ -345,7 +345,9 @@
     "previewTitle": "Your values",
     "previewNote": "Exactly as read from your report. What they mean is being written now.",
     "previewAbove": "Above your lab's range",
-    "previewBelow": "Below your lab's range"
+    "previewBelow": "Below your lab's range",
+    "previewSummary": "{within} of {total} are inside your lab's range — {out} need a look.",
+    "previewBand": "In your lab's “{band}” band"
   },
   "review": {
     "title": "Check these values before we analyse",
@@ -468,8 +470,12 @@
     "systemGroupWithin": "Within range",
     "systemGroupNotTested": "Not tested in this report",
     "systemNotTestedNote": "For completeness — these tests in this group were not part of this report.",
-    "status_calculated": "Worked out from your other results — no separate range printed",
-    "labNoteLabel": "Note printed by your lab"
+    "status_calculated": "Calculated by your lab from your other results — no separate range printed",
+    "labNoteLabel": "Note printed by your lab",
+    "printedNameLabel": "On your report",
+    "rangeFromTableNote": "From your lab's table for your age and sex",
+    "pageOfReport": "Page {n} of your report",
+    "status_inBand": "In your lab's “{band}” band"
   },
   "errors": {
     "genericTitle": "Something went wrong",
@@ -1291,7 +1297,9 @@
     "retestNoInterval": "Ask your doctor when to repeat these tests.",
     "retestIcs": "Add to calendar",
     "retestGoogle": "Google Calendar",
-    "retestDateLabel": "Suggested date:"
+    "retestDateLabel": "Suggested date:",
+    "scoreExplainOut": "{within} of {total} results are inside your lab's range — {out} need a look.",
+    "scoreNotCounted": "{n} more tests have no range to compare against, so they are not counted."
   },
   "chrome": {
     "tests": "Tests",

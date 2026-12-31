@@ -112,6 +112,8 @@ export interface AnalyzeOptions {
   referenceYear?: number;
   /** 31 Dec 2026 — write only the fields the page shows (flag slim_analysis). */
   slim?: boolean;
+  /** 31 Dec 2026 — low thinking on the explanation call (benchmark test only). */
+  thinking?: "low";
 }
 
 /**
@@ -126,7 +128,14 @@ export async function analyzeReport(
   region: string,
   opts: AnalyzeOptions = {},
 ): Promise<AnalysisResult> {
-  const callModel = opts.callModel ?? defaultCallModel;
+  const callModel: CallModel =
+    opts.callModel ??
+    (opts.thinking
+      ? async (system, user, tier) =>
+          tier === "gemini-flash" || tier === "gemini-pro"
+            ? callGeminiWithSystem(system, user, tier === "gemini-flash" ? "flash" : "pro", undefined, { thinking: opts.thinking })
+            : defaultCallModel(system, user, tier)
+      : defaultCallModel);
 
   // 1. PII-safe allowlist gate (FROZEN). Only allowlisted canonical names with
   //    numeric values + sanitized units survive — this is the AI boundary.

@@ -53,6 +53,22 @@ export function compactForMatch(s: string): string {
     .replace(/\s+/g, "");
 }
 
+/**
+ * 31 Dec 2026 — which page (1-based) of the PDF a row's quoted text is on, so the
+ * card can say "Page 4 of your report". Null when there is one page or the text
+ * is not found on exactly one page (a test printed on two pages stays unpaged).
+ */
+export function pageOfSource(sourceText: string, pagesCompact: string[]): number | null {
+  if (!pagesCompact || pagesCompact.length < 2) return null;
+  const needle = compactForMatch(sourceText);
+  if (needle.length < 6) return null;
+  const hits: number[] = [];
+  pagesCompact.forEach((pg, i) => {
+    if (pg.includes(needle)) hits.push(i + 1);
+  });
+  return hits.length >= 1 ? hits[0] : null;
+}
+
 /** Every numeric token in a text, comma separators stripped ("1,50,000" → 150000). */
 function numberTokens(text: string): number[] {
   const noCommas = (text ?? "").replace(/(\d),(?=\d)/g, "$1");
@@ -123,6 +139,15 @@ export function rejectionReason(row: ExtractedRow, docNorm: string, docCompact?:
     }
     if (!numberPresent(row.value, row.sourceText)) {
       return `value ${row.value} does not appear in sourceText (X4 — hallucination)`;
+    }
+  }
+
+  // (4b) 31 Dec 2026 — a range picked from the lab's age/sex table must be a
+  //      real cell of that table: both bounds printed in the document itself.
+  if (row.rangeFromTable && (row.refLow !== null || row.refHigh !== null)) {
+    if (row.refLow === null || row.refHigh === null) return "table range without both bounds";
+    if (!numberPresent(row.refLow, docNorm) || !numberPresent(row.refHigh, docNorm)) {
+      return "table range not printed in the document (invented range)";
     }
   }
 

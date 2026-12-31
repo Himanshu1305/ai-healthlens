@@ -32,6 +32,9 @@ export interface ExtractedRow {
   refLow: number | null;
   refHigh: number | null;
   refText: string | null;
+  /** 31 Dec 2026 — the range was picked from the lab's age/sex table printed
+   *  for this test (the row's own range cell said "See Index" or similar). */
+  rangeFromTable?: boolean | null;
   /** 30 Dec 2026 — a note the lab printed for THIS test, verbatim; null when none. */
   labNote?: string | null;
   confidence: "high" | "medium" | "low";
@@ -99,6 +102,12 @@ export const EXTRACTION_SCHEMA = {
             description:
               "The full reference range text as printed, including every named band if the lab prints bands.",
           },
+          rangeFromTable: {
+            type: "boolean",
+            nullable: true,
+            description:
+              "true ONLY when this test's own range cell gave no numbers (e.g. 'See Index', 'Refer table') and you took refLow/refHigh from a table of ranges by age and/or sex that the lab printed for this test, using the age and sex printed on this report. Otherwise false.",
+          },
           labNote: {
             type: "string",
             nullable: true,
@@ -112,11 +121,11 @@ export const EXTRACTION_SCHEMA = {
         },
         required: [
           "name", "sourceText", "resultType", "value", "valueText",
-          "valueOperator", "unit", "refLow", "refHigh", "refText", "labNote", "confidence",
+          "valueOperator", "unit", "refLow", "refHigh", "refText", "rangeFromTable", "labNote", "confidence",
         ],
         propertyOrdering: [
           "name", "sourceText", "resultType", "value", "valueText",
-          "valueOperator", "unit", "refLow", "refHigh", "refText", "labNote", "confidence",
+          "valueOperator", "unit", "refLow", "refHigh", "refText", "rangeFromTable", "labNote", "confidence",
         ],
       },
     },

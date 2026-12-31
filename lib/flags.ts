@@ -12,7 +12,9 @@ export type FlagKey =
   | "lang_english_note"
   | "reading_low_thinking"
   | "reading_low_thinking_bench"
-  | "early_values";
+  | "early_values"
+  | "explanation_low_thinking"
+  | "explanation_low_thinking_bench";
 
 const TTL_MS = 30_000;
 let cache: { at: number; values: Map<string, boolean> } | null = null;

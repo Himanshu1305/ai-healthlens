@@ -102,8 +102,12 @@
     "systemGroupWithin": "Dentro del rango",
     "systemGroupNotTested": "No analizados en este informe",
     "systemNotTestedNote": "Para que lo tengas completo: estas pruebas del grupo no estaban en este informe.",
-    "status_calculated": "Calculado a partir de tus otros resultados — sin rango propio impreso",
-    "labNoteLabel": "Nota impresa por tu laboratorio"
+    "status_calculated": "Calculado por tu laboratorio a partir de tus otros resultados — no imprimió un rango aparte",
+    "labNoteLabel": "Nota impresa por tu laboratorio",
+    "printedNameLabel": "En tu informe",
+    "rangeFromTableNote": "De la tabla del laboratorio para tu edad y sexo",
+    "pageOfReport": "Página {n} de tu informe",
+    "status_inBand": "En la franja “{band}” de tu laboratorio"
   },
   "compare": {
     "heading": "Qué cambió desde tu último informe",
@@ -298,7 +302,9 @@
     "retestNoInterval": "Pregunta a tu médico cuándo repetir estas pruebas.",
     "retestIcs": "Añadir al calendario",
     "retestGoogle": "Google Calendar",
-    "retestDateLabel": "Fecha sugerida:"
+    "retestDateLabel": "Fecha sugerida:",
+    "scoreExplainOut": "{within} de {total} resultados están dentro del rango de tu laboratorio — {out} conviene revisarlos.",
+    "scoreNotCounted": "Otras {n} pruebas no tienen rango con el que comparar, así que no se cuentan."
   },
   "upload": {
     "title": "Sube tu informe",
@@ -362,7 +368,9 @@
     "previewTitle": "Tus valores",
     "previewNote": "Tal como aparecen en tu informe. Ahora estamos escribiendo qué significan.",
     "previewAbove": "Por encima del rango de tu laboratorio",
-    "previewBelow": "Por debajo del rango de tu laboratorio"
+    "previewBelow": "Por debajo del rango de tu laboratorio",
+    "previewSummary": "{within} de {total} están dentro del rango de tu laboratorio — {out} conviene revisarlos.",
+    "previewBand": "En la franja “{band}” de tu laboratorio"
   },
   "review": {
     "title": "Revisa estos valores antes de analizarlos",

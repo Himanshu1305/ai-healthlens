@@ -7,6 +7,7 @@
  * The AI never determines a flag or a range here. Pure + testable (no I/O), so
  * the async server component stays thin (see lesson #10).
  */
+import { middleBandFor } from "@/lib/results/bands";
 import type { AnalysisOutput } from "@/lib/types";
 import {
   computeSummary,
@@ -30,6 +31,8 @@ export interface DbReportParameter {
   ref_text?: string | null;
   flag: string;
   quality_flags?: string[] | null;
+  /** 31 Dec 2026 — carries ";page:N" for multi-page PDFs. */
+  source_location?: string | null;
   /** FINAL task-2 — the value exactly as printed ("<0.005", "Non-Reactive"). */
   value_text?: string | null;
   /** FINAL task-2 — printed operator: 'none' | 'lessThan' | 'greaterThan'. */
@@ -58,12 +61,55 @@ export type UnparsedReason = "no_range" | "calculated" | "unreadable" | null;
  *  compare" read as a failure. */
 const CALCULATED_NAME =
   /\b(eAG|estimated average glucose|eGFR|glomerular filtration|beta cell|insulin sensitivity|HOMA|ratio)\b|%\s*[BS]\b|\w\s*\/\s*\w/i;
+/**
+ * 31 Dec 2026 — the name the lab printed, when it differs enough from ours that
+ * a reader could not find the test in their report ("SGOT/SGPT" for "AST/ALT
+ * Ratio"). Null when the names match apart from case, spacing, symbols, one
+ * containing the other, or a small spelling difference (Haemoglobin/Hemoglobin).
+ */
+/** 31 Dec 2026 — the page number stored in source_location (";page:N"). */
+export function pageFromLocation(loc: string | null | undefined): number | null {
+  const m = /;page:(\d{1,3})\b/.exec(loc ?? "");
+  return m ? Number(m[1]) : null;
+}
+
+export function printedNameIfDifferent(raw: string | null | undefined, canonical: string): string | null {
+  const r = (raw ?? "").replace(/\s+/g, " ").trim();
+  if (!r) return null;
+  const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+  const a = key(r);
+  const b = key(canonical);
+  if (!a || !b || a === b || a.includes(b) || b.includes(a)) return null;
+  if (Math.max(a.length, b.length) <= 20 && editDistance(a, b) <= 2) return null;
+  return r.length > 70 ? `${r.slice(0, 67).trimEnd()}…` : r;
+}
+
+function editDistance(a: string, b: string): number {
+  const prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    let diag = prev[0];
+    prev[0] = i;
+    for (let j = 1; j <= b.length; j++) {
+      const tmp = prev[j];
+      prev[j] = Math.min(prev[j] + 1, prev[j - 1] + 1, diag + (a[i - 1] === b[j - 1] ? 0 : 1));
+      diag = tmp;
+    }
+  }
+  return prev[b.length];
+}
+
 export function isCalculatedName(name: string): boolean {
   return CALCULATED_NAME.test(name);
 }
 
 export interface DisplayParam extends ParamLike {
   rawName: string;
+  /** 31 Dec 2026 — the range came from the lab's age/sex table for this test. */
+  rangeFromTable?: boolean;
+  /** 31 Dec 2026 — the PDF page this test was read from (multi-page PDFs). */
+  page?: number;
+  /** 31 Dec 2026 — the lab's named middle band the value sits in ("Average risk"). */
+  middleBand?: string;
   refSource: string;
   matched: boolean;
   /** Does a usable reference range exist (drives whether we show the range row)? */
@@ -145,7 +191,11 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     ? (row.canonical_value ?? row.value)
     : (row.value ?? row.canonical_value);
   const valueNumeric = rawVal !== null && rawVal !== undefined && Number.isFinite(rawVal);
-  const flag = row.flag ?? "unparsed";
+  const storedFlag = row.flag ?? "unparsed";
+  // 31 Dec 2026 — a value in one of the lab's named MIDDLE bands ("Average risk",
+  // "Borderline", "Prediabetes") is shown as that band, not as plain "high".
+  const middleBand = valueNumeric ? middleBandFor(storedFlag, rawVal as number, row.ref_text) : null;
+  const flag = middleBand ? (storedFlag === "high" ? "borderline_high" : "borderline_low") : storedFlag;
   const hasRange = hasUsableRange(row.ref_low ?? null, row.ref_high ?? null);
 
   // Distinguish the two "unparsed" situations so the card can show the correct,
@@ -193,6 +243,9 @@ function toDisplay(row: DbReportParameter): DisplayParam {
     // NIGHT1B task-3 — carry the printed method through; trim, null when blank.
     method: row.method?.trim() ? row.method.trim() : null,
     labNote: row.lab_note?.trim() ? row.lab_note.trim() : null,
+    ...((row.quality_flags ?? []).includes("range_from_table") ? { rangeFromTable: true } : {}),
+    ...(middleBand ? { middleBand } : {}),
+    ...(pageFromLocation(row.source_location) ? { page: pageFromLocation(row.source_location)! } : {}),
     ...(enteredByHand ? { enteredByHand } : {}),
   };
 }

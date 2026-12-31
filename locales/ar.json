@@ -123,8 +123,12 @@
     "systemGroupWithin": "في المعدل",
     "systemGroupNotTested": "لم تُفحص في هذا التقرير",
     "systemNotTestedNote": "للعلم فقط: هذه التحاليل من هذه المجموعة لم تكن في هذا التقرير.",
-    "status_calculated": "محسوب من نتائجك الأخرى — لا يوجد له مدى مطبوع خاص",
-    "labNoteLabel": "ملاحظة مطبوعة من مختبرك"
+    "status_calculated": "حسبه مختبرك من نتائجك الأخرى — لم يطبع نطاقًا منفصلًا",
+    "labNoteLabel": "ملاحظة مطبوعة من مختبرك",
+    "printedNameLabel": "في تقريرك",
+    "rangeFromTableNote": "من جدول المختبر لعمرك وجنسك",
+    "pageOfReport": "الصفحة {n} من تقريرك",
+    "status_inBand": "ضمن فئة “{band}” لدى مختبرك"
   },
   "compare": {
     "heading": "ما الذي تغيّر منذ تقريرك الأخير",
@@ -319,7 +323,9 @@
     "retestNoInterval": "اسأل طبيبك متى تعيد هذه التحاليل.",
     "retestIcs": "أضف إلى التقويم",
     "retestGoogle": "Google Calendar",
-    "retestDateLabel": "التاريخ المقترح:"
+    "retestDateLabel": "التاريخ المقترح:",
+    "scoreExplainOut": "{within} من {total} نتيجة ضمن نطاق مختبرك — {out} تحتاج إلى مراجعة.",
+    "scoreNotCounted": "{n} فحوصات أخرى ليس لها نطاق للمقارنة، لذلك لم تُحسب."
   },
   "upload": {
     "title": "ارفع تقريرك",
@@ -383,7 +389,9 @@
     "previewTitle": "أرقامك",
     "previewNote": "كما وردت في تقريرك تمامًا. نكتب الآن ما تعنيه.",
     "previewAbove": "أعلى من معدّل مختبرك",
-    "previewBelow": "أقل من معدّل مختبرك"
+    "previewBelow": "أقل من معدّل مختبرك",
+    "previewSummary": "{within} من {total} ضمن نطاق مختبرك — {out} تحتاج إلى مراجعة.",
+    "previewBand": "ضمن فئة “{band}” لدى مختبرك"
   },
   "review": {
     "title": "راجع هذه الأرقام قبل التحليل",

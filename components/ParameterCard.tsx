@@ -17,6 +17,7 @@ import { valueBandScale } from "@/lib/results/value-band-scale";
 import { FallbackOneLiner } from "@/components/FallbackOneLiner";
 import { isBorderline } from "@/lib/results/borderline";
 import { plainLabel } from "@/lib/results/glance";
+import { printedNameIfDifferent } from "@/lib/results/build";
 import { TUMOUR_MARKER_BANNER } from "@/content/parameters/types";
 
 /**
@@ -87,6 +88,7 @@ export async function ParameterCard({
   const m = buildCardModel(p, analysisParam);
   const say = translate ?? ((s: string) => s);
   const plain = plainLabel(p.canonical);
+  const printedName = printedNameIfDifferent(p.rawName, p.canonical);
   const foodLink = p.isQualitative ? null : foodLinkForResult(p.canonical, p.flag);
   const tone = statusTone(p.flag);
   const c = TONE[tone];
@@ -167,6 +169,22 @@ export async function ParameterCard({
         )}
       </div>
 
+      {/* 31 Dec 2026 — the name exactly as the lab printed it, when ours differs
+          enough that the reader could not find the test in their report. */}
+      {(printedName || p.page) && (
+        <p data-testid="card-printed-name" className="text-xs text-muted">
+          {printedName && (
+            <>
+              {t("printedNameLabel" as "blurb_normal")}: <span className="text-ink/70" lang="en" dir="ltr">{printedName}</span>
+            </>
+          )}
+          {printedName && p.page ? " · " : null}
+          {p.page ? (
+            <span data-testid="card-page">{t("pageOfReport" as "blurb_normal", { n: p.page } as never)}</span>
+          ) : null}
+        </p>
+      )}
+
       {/* Row 2 — the number line (or an honest note for an unparsed value). The
           ValueLine renders the range + the colour/icon/text status label itself.
           FINAL task-2: a QUALITATIVE result (e.g. "Non-Reactive") is a word, not a
@@ -192,17 +210,28 @@ export async function ParameterCard({
           refLow={p.hasRange ? p.refLow : null}
           refHigh={p.hasRange ? p.refHigh : null}
           flag={p.flag}
-          statusLabel={t(statusKey(p.flag) as "status_normal")}
+          statusLabel={
+            p.middleBand
+              ? t("status_inBand" as "status_normal", { band: p.middleBand } as never)
+              : t(statusKey(p.flag) as "status_normal")
+          }
           rangeLabel={rangeLabelText}
           noRangeLabel={t("blurb_no_range" as "blurb_normal")}
           hideTrack={hasBandScale}
         />
       )}
 
+      {/* 31 Dec 2026 — the range came from the lab's own age/sex table. */}
+      {p.rangeFromTable && !p.isQualitative && (
+        <p data-testid="card-range-from-table" className="text-xs text-muted">
+          {t("rangeFromTableNote" as "blurb_normal")}
+        </p>
+      )}
+
       {/* Session 3 Task 5 — borderline context. Only on a borderline flag: a calm,
           medically-accurate note that reference ranges cover 95% of healthy people.
           Never shown on high/low/critical/normal. Informational, never alarming. */}
-      {isBorderline(p.flag) && (
+      {isBorderline(p.flag) && !p.middleBand && (
         <p data-testid="borderline-context" className="text-sm text-muted">
           {t("borderlineContext" as "blurb_normal")}
         </p>
