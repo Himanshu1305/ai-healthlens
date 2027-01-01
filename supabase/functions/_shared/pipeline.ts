@@ -88,6 +88,7 @@ import {
 } from "@/supabase/functions/_shared/vision-extract";
 import { extractCandidateRows, normalizeUnit, parseNumeric } from "@/lib/pipeline/extract";
 import { extractStructuredRows, scrubForExtraction } from "@/lib/pipeline/structured-candidates";
+import { compareReaders } from "@/lib/pipeline/shadow-compare";
 import { sanitizeUnit } from "@/lib/results/unit";
 import { canonicalizeRows, type Region } from "@/lib/pipeline/canonicalize";
 import { makeNameResolver, type NameResolver } from "@/lib/parameters/ai-resolve";
@@ -965,6 +966,18 @@ export async function runEdgePipeline(
         if (structuredRows && structuredRows.length > 0) {
           rows = structuredRows;
           console.log(`[extract2][path=structured] report=${reportId} rows=${rows.length}`);
+          // 1 Jan 2027 — SHADOW TEST: the free reader runs beside the AI (no cost,
+          // a few ms) and the comparison is stored. Users see nothing of it.
+          if (!deps.structured && (await flagOn(supabase, "free_reader_shadow", false))) {
+            try {
+              const s0 = Date.now();
+              const free = extractCandidateRows(ocr);
+              const shadow = compareReaders(structuredRows, free, extracted.rawText, Date.now() - s0);
+              await supabase.from("reports").update({ shadow_compare: shadow }).eq("id", reportId);
+            } catch (e) {
+              console.warn(`[shadow] compare failed report=${reportId}: ${(e as Error)?.message}`);
+            }
+          }
         } else {
           rows = doExtract(ocr);
           console.log(`[extract2][path=regex] report=${reportId} rows=${rows.length}`);
