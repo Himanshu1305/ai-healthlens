@@ -107,7 +107,9 @@
     "printedNameLabel": "En tu informe",
     "rangeFromTableNote": "De la tabla del laboratorio para tu edad y sexo",
     "pageOfReport": "Página {n} de tu informe",
-    "status_inBand": "En la franja “{band}” de tu laboratorio"
+    "status_inBand": "En la franja “{band}” de tu laboratorio",
+    "status_wordMatch": "Igual a lo que espera tu laboratorio ({expected})",
+    "status_wordDiffers": "Distinto de lo que espera tu laboratorio (esperado: {expected})"
   },
   "compare": {
     "heading": "Qué cambió desde tu último informe",

@@ -102,6 +102,7 @@ export default async function SharedReportPage({
     canonical: p.canonical, value: p.value, unit: p.unit, flag: p.flag,
     refLow: p.hasRange ? p.refLow : null, refHigh: p.hasRange ? p.refHigh : null,
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
+    word: p.isQualitative && p.displayValue && p.refText ? { value: p.displayValue, expected: p.refText.replace(/\s+/g, " ").trim() } : undefined,
   }));
   const reportSummary = buildReportSummary(synthParams, { partACap: Infinity });
 

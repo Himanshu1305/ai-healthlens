@@ -129,7 +129,9 @@
     "printedNameLabel": "في تقريرك",
     "rangeFromTableNote": "من جدول المختبر لعمرك وجنسك",
     "pageOfReport": "الصفحة {n} من تقريرك",
-    "status_inBand": "ضمن فئة “{band}” لدى مختبرك"
+    "status_inBand": "ضمن فئة “{band}” لدى مختبرك",
+    "status_wordMatch": "مطابق لما يتوقعه مختبرك ({expected})",
+    "status_wordDiffers": "مختلف عما يتوقعه مختبرك (المتوقع: {expected})"
   },
   "compare": {
     "heading": "ما الذي تغيّر منذ تقريرك الأخير",

@@ -207,7 +207,19 @@ export async function ParameterCard({
           measurement — it gets NO ValueLine and NO flag/status (there is no scale
           to place it on). A detection-limit value ("<0.005") is still numeric, so
           it keeps its ValueLine + flag against the lab's range. */}
-      {p.isQualitative ? null : m.isUnparsed ? (
+      {p.isQualitative ? (
+        // 1 Jan 2027 — a word result compared with the lab's expected word.
+        p.refText && (p.flag === "normal" || p.flag === "high") ? (
+          <span
+            data-testid="card-word-status"
+            className={`inline-flex items-center gap-1.5 text-sm font-medium ${p.flag === "high" ? "text-status-warn" : "text-muted"}`}
+          >
+            {t((p.flag === "high" ? "status_wordDiffers" : "status_wordMatch") as "status_normal", {
+              expected: p.refText.replace(/\s+/g, " ").trim(),
+            } as never)}
+          </span>
+        ) : null
+      ) : m.isUnparsed ? (
         <span className="inline-flex items-center gap-1.5 text-sm font-medium text-muted">
           <HelpCircle className="size-4 shrink-0" aria-hidden />
           {t(

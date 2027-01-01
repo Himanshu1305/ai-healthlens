@@ -432,6 +432,7 @@ export default async function ResultsPage({
     // Content V2 — so the summary explains "so what?", not just the numbers.
     // Undefined for an unmatched parameter → Part A names it plainly (2.4).
     bodyRole: getParameterPageByCanonical(p.canonical)?.inPlainWords,
+    word: p.isQualitative && p.displayValue && p.refText ? { value: p.displayValue, expected: p.refText.replace(/\s+/g, " ").trim() } : undefined,
   }));
   // NIGHT5 Task 1 — the results screen now lists EVERY flagged parameter in Part A,
   // matching the doctor PDF (which already passes Infinity). The old 4-item cap +

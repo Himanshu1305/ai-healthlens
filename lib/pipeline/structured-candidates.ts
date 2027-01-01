@@ -64,14 +64,29 @@ export function scrubForExtraction(rawText: string, patientName: string | null):
   if (name.length >= 3) {
     // Redact the whole name and each of its word tokens (case-insensitive), so a
     // "Name: RAMESH KUMAR" line is stripped even without an honorific.
-    const tokens = [name, ...name.split(/\s+/).filter((t) => t.length >= 3)];
+    // 1 Jan 2027 — WHOLE WORDS only: a patient called "Test" must not turn
+    // "Testosterone" into "[redacted]osterone". A name token that is also a common
+    // report word ("Test", "Sample", "Patient") is not redacted on its own; the
+    // full name still is.
+    const tokens = [
+      name,
+      ...name
+        .split(/\s+/)
+        .filter((t) => t.length >= 3 && !NAME_TOKEN_STOPWORDS.has(t.toLowerCase())),
+    ];
     for (const t of tokens) {
-      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, "giu");
       clean = clean.replace(re, REDACT);
     }
   }
   return clean;
 }
+
+/** Report words that may appear in a (test or real) name but are never identifying alone. */
+const NAME_TOKEN_STOPWORDS = new Set([
+  "test", "tests", "patient", "sample", "report", "blood", "male", "female", "self", "name",
+]);
 
 /** Convert one validated ExtractedRow into the pipeline's CandidateRow shape. */
 export function toCandidateRow(row: ExtractedRow, index: number, page: number | null = null): CandidateRow {

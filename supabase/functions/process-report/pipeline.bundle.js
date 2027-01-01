@@ -556,13 +556,13 @@ function cleanLabel(raw) {
 }
 function parseDisplayBands(refText) {
   if (!refText || !refText.trim()) return [];
-  const norm2 = normalize(refText);
+  const norm3 = normalize(refText);
   const boundRe = /(<=?\s*\d+(?:\.\d+)?|>=?\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?)/g;
   const bands = [];
   let prevEnd = 0;
   let m;
-  while ((m = boundRe.exec(norm2)) !== null) {
-    const label = cleanLabel(norm2.slice(prevEnd, m.index));
+  while ((m = boundRe.exec(norm3)) !== null) {
+    const label = cleanLabel(norm3.slice(prevEnd, m.index));
     if (label) bands.push({ label, text: formatBound(m[0]) });
     prevEnd = m.index + m[0].length;
   }
@@ -1810,14 +1810,30 @@ function scrubForExtraction(rawText, patientName) {
   let clean = (rawText ?? "").replace(EMAIL_RE, REDACT).replace(URL_RE, REDACT).replace(HONORIFIC_NAME_RE, REDACT);
   const name = (patientName ?? "").trim();
   if (name.length >= 3) {
-    const tokens = [name, ...name.split(/\s+/).filter((t) => t.length >= 3)];
+    const tokens = [
+      name,
+      ...name.split(/\s+/).filter((t) => t.length >= 3 && !NAME_TOKEN_STOPWORDS.has(t.toLowerCase()))
+    ];
     for (const t of tokens) {
-      const re = new RegExp(t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi");
+      const escaped = t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const re = new RegExp(`(?<![\\p{L}\\p{M}\\p{N}])${escaped}(?![\\p{L}\\p{M}\\p{N}])`, "giu");
       clean = clean.replace(re, REDACT);
     }
   }
   return clean;
 }
+var NAME_TOKEN_STOPWORDS = /* @__PURE__ */ new Set([
+  "test",
+  "tests",
+  "patient",
+  "sample",
+  "report",
+  "blood",
+  "male",
+  "female",
+  "self",
+  "name"
+]);
 function toCandidateRow(row, index, page = null) {
   const unit = sanitizeUnit(normalizeUnit(row.unit ?? ""));
   const rawValue = (row.valueText ?? (row.value !== null ? String(row.value) : "")).trim();
@@ -1979,6 +1995,59 @@ function computeFlag(value, refLow, refHigh, criticalLow, criticalHigh) {
     return value - refHigh <= highMargin ? "borderline_high" : "high";
   }
   return "normal";
+}
+
+// lib/pipeline/word-flag.ts
+var NOTHING_FOUND = /* @__PURE__ */ new Set([
+  "absent",
+  "nil",
+  "negative",
+  "neg",
+  "non reactive",
+  "nonreactive",
+  "not detected",
+  "none",
+  "not seen",
+  "none seen",
+  "not present"
+]);
+var SOMETHING_FOUND = /* @__PURE__ */ new Set([
+  "present",
+  "trace",
+  "traces",
+  "positive",
+  "pos",
+  "reactive",
+  "detected",
+  "seen",
+  "+",
+  "++",
+  "+++",
+  "++++",
+  "1+",
+  "2+",
+  "3+",
+  "4+"
+]);
+function norm(s) {
+  return s.toLowerCase().replace(/[()[\]{}.:;*]/g, " ").replace(/-/g, " ").replace(/\s+/g, " ").trim();
+}
+function expectedWords(refText) {
+  return refText.split(/\/|,|\bor\b|\n/i).map(norm).filter(Boolean);
+}
+function flagFromWords(value, refText) {
+  const v = norm(value ?? "");
+  const ref = (refText ?? "").trim();
+  if (!v || !ref) return "unparsed";
+  if (/\d/.test(v.replace(/^[1-4]\+$/, ""))) return "unparsed";
+  const expected = expectedWords(ref);
+  if (!expected.length) return "unparsed";
+  if (expected.includes(v)) return "normal";
+  const expectsNothing = expected.every((e) => NOTHING_FOUND.has(e));
+  if (!expectsNothing) return "unparsed";
+  if (NOTHING_FOUND.has(v)) return "normal";
+  if (SOMETHING_FOUND.has(v)) return "high";
+  return "unparsed";
 }
 
 // lib/parameters/aliases.ts
@@ -2772,14 +2841,14 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       const sides = splitParts.map(lookup);
       if (sides.every((h) => h && h.id === sides[0].id)) return { id: sides[0].id, how: "alias" };
     }
-    const norm2 = normalize2(primary[1] ?? raw);
-    if (norm2.length >= FUZZY_MIN_LEN) {
+    const norm3 = normalize2(primary[1] ?? raw);
+    if (norm3.length >= FUZZY_MIN_LEN) {
       let best = null;
-      const maxD = norm2.length >= 9 ? FUZZY_MAX_DISTANCE : norm2.length >= 5 ? 1 : 0;
+      const maxD = norm3.length >= 9 ? FUZZY_MAX_DISTANCE : norm3.length >= 5 ? 1 : 0;
       for (const { key: key2, paramId: pid } of fuzzyKeys) {
         if (maxD === 0) break;
-        if (Math.abs(key2.length - norm2.length) > maxD) continue;
-        const d = distance(norm2, key2);
+        if (Math.abs(key2.length - norm3.length) > maxD) continue;
+        const d = distance(norm3, key2);
         if (d <= maxD && (!best || d < best.d)) best = { paramId: pid, d };
       }
       if (best) return { id: best.paramId, how: "fuzzy" };
@@ -2828,7 +2897,7 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
         criticalLow: null,
         criticalHigh: null,
         refSource: printedLow !== null || printedHigh !== null ? "printed_range" : "none",
-        flag: flagFromBounds(printedValue, printedLow, printedHigh),
+        flag: printedValue === null ? flagFromWords(row.rawValue, row.printedRangeText) : flagFromBounds(printedValue, printedLow, printedHigh),
         matchMethod: "unmatched"
       });
       continue;
@@ -2872,13 +2941,7 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       refHigh = null;
       refSource = "none";
     }
-    const flag = flagFromBounds(
-      canonicalValue,
-      refLow,
-      refHigh,
-      criticalLow,
-      criticalHigh
-    );
+    const flag = printedValue === null ? flagFromWords(row.rawValue, row.printedRangeText) : flagFromBounds(canonicalValue, refLow, refHigh, criticalLow, criticalHigh);
     matches.push({
       ...row,
       parameterId: paramId,
@@ -3352,9 +3415,9 @@ function phraseIncluded(haystack, needle) {
   return false;
 }
 function mapParameterName(rawName) {
-  const norm2 = normalize3(rawName ?? "");
-  if (!norm2) return null;
-  const words = norm2.split(" ");
+  const norm3 = normalize3(rawName ?? "");
+  if (!norm3) return null;
+  const words = norm3.split(" ");
   for (const entry of PARAM_ALLOWLIST) {
     for (const token of entry.tokens) {
       if (phraseIncluded(words, token.split(" "))) return entry.canonical;
@@ -3417,10 +3480,10 @@ function filterConditions(conditions) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const c of conditions) {
-    const norm2 = normalize3(c ?? "");
-    if (CONDITION_ALLOWLIST.has(norm2) && !seen.has(norm2)) {
-      seen.add(norm2);
-      out.push(norm2);
+    const norm3 = normalize3(c ?? "");
+    if (CONDITION_ALLOWLIST.has(norm3) && !seen.has(norm3)) {
+      seen.add(norm3);
+      out.push(norm3);
     }
   }
   return out;
@@ -3556,8 +3619,8 @@ function normalizeForSplit(text) {
 }
 function splitSentences(text) {
   if (!text) return [];
-  const norm2 = normalizeForSplit(text);
-  return norm2.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.replace(/[^A-Za-z0-9]/g, "").length > 0);
+  const norm3 = normalizeForSplit(text);
+  return norm3.split(/(?<=[.!?])\s+/).map((s) => s.trim()).filter((s) => s.replace(/[^A-Za-z0-9]/g, "").length > 0);
 }
 function wordCount(s) {
   return s.trim().split(/\s+/).filter((w) => /[A-Za-z0-9]/.test(w)).length;
@@ -8404,7 +8467,9 @@ function buildSynthesisPartA(params, cap = MAX_PART_A_SENTENCES) {
   const ordered = orderFlaggedForSummary(params);
   if (ordered.length === 0) return [];
   const named = ordered.slice(0, cap);
-  return named.map((p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`);
+  return named.map(
+    (p) => p.word ? `Your ${p.canonical} shows ${p.word.value}, where your lab expects ${p.word.expected}.` : `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt3(p.value, p.unit)}.`
+  );
 }
 function partAOverflowCount(params, cap = MAX_PART_A_SENTENCES) {
   return Math.max(0, orderFlaggedForSummary(params).length - cap);
@@ -8417,7 +8482,7 @@ function buildSynthesisPartB(params) {
     if (rule.reviewPending) continue;
     const matched = rule.params.map((rp) => {
       const p = byName.get(rp.canonical);
-      return p && matchesPattern(p.flag, rp.pattern) ? p : null;
+      return p && !p.word && matchesPattern(p.flag, rp.pattern) ? p : null;
     });
     if (!matched.every((m) => m !== null)) continue;
     const involved = matched;
@@ -9161,9 +9226,9 @@ var DRUG_PREFIX_RE = /\b(?:tab|cap|syp|syr|inj|tablet|capsule|syrup|injection|in
 var URL_RE2 = /https?:\/\/|www\./i;
 var LIMITS = { findings: 20, terms: 25, medicines: 25, followUp: 12, questions: 8, sentences: 5 };
 var MAX_LEN = 400;
-var norm = (s) => ` ${s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim()} `;
+var norm2 = (s) => ` ${s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, " ").trim()} `;
 function isGrounded(snippet, haystack) {
-  const n = norm(snippet);
+  const n = norm2(snippet);
   return n.trim().length >= 3 && haystack.includes(n);
 }
 function str(v) {
@@ -9202,7 +9267,7 @@ function medicineName(raw) {
 }
 function validateExplanation(raw, docType, sentText, names = []) {
   const o = raw && typeof raw === "object" ? raw : {};
-  const source = norm(sentText);
+  const source = norm2(sentText);
   const medicineDoc = docType !== "radiology_report";
   const sentences = (Array.isArray(o.summary) ? o.summary : [o.summary]).flatMap((s) => str(s).split(/(?<=[.!?।])\s+/));
   const summary = sentences.map((s) => authored(s, names)).filter((s) => !!s).slice(0, LIMITS.sentences);
@@ -9217,7 +9282,7 @@ function validateExplanation(raw, docType, sentText, names = []) {
       medicines.push({ name, usedFor: authored(rec.used_for, names) });
     }
   }
-  const namesMedicine = (s) => medicines.some((m) => norm(s).includes(norm(m.name)));
+  const namesMedicine = (s) => medicines.some((m) => norm2(s).includes(norm2(m.name)));
   const keyFindings = [];
   for (const f of arr(o.key_findings)) {
     const rec = f ?? {};

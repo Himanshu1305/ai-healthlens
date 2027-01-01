@@ -129,7 +129,9 @@
     "printedNameLabel": "আপনার রিপোর্টে",
     "rangeFromTableNote": "আপনার বয়স ও লিঙ্গ অনুযায়ী ল্যাবের তালিকা থেকে",
     "pageOfReport": "আপনার রিপোর্টের পেজ {n}",
-    "status_inBand": "আপনার ল্যাবের “{band}” ভাগে"
+    "status_inBand": "আপনার ল্যাবের “{band}” ভাগে",
+    "status_wordMatch": "ল্যাব যেমন বলেছে তেমনই ({expected})",
+    "status_wordDiffers": "ল্যাব যা বলেছে তার থেকে আলাদা (ল্যাব: {expected})"
   },
   "compare": {
     "heading": "আপনার শেষ রিপোর্টের পর থেকে কী বদলেছে",

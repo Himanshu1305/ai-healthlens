@@ -129,7 +129,9 @@
     "printedNameLabel": "No seu laudo",
     "rangeFromTableNote": "Da tabela do laboratório para a sua idade e sexo",
     "pageOfReport": "Página {n} do seu laudo",
-    "status_inBand": "Na faixa “{band}” do seu laboratório"
+    "status_inBand": "Na faixa “{band}” do seu laboratório",
+    "status_wordMatch": "Igual ao que o seu laboratório espera ({expected})",
+    "status_wordDiffers": "Diferente do que o seu laboratório espera (esperado: {expected})"
   },
   "compare": {
     "heading": "O que mudou desde o seu último exame",
