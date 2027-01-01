@@ -75,3 +75,35 @@ describe("word results", () => {
     expect(buildSynthesisPartB([p])).toEqual([]);
   });
 });
+
+describe("word results survive dedupe (the step that re-flags rows)", () => {
+  it("keeps Trace vs Absent flagged after dedupeMatches", async () => {
+    const { dedupeMatches } = await import("@/lib/pipeline/dedupe");
+    const row = {
+      rawName: "Urine Protein",
+      rawValue: "Trace",
+      unit: "",
+      printedRangeText: "Absent",
+      confidence: 0.9,
+      sourceLocation: "structured:23;page:2",
+      qualityFlags: ["missing_unit", "missing_range", "qualitative"],
+      parameterId: null,
+      canonicalName: null,
+      category: null,
+      canonicalUnit: null,
+      conversionFactor: null,
+      canonicalValue: null,
+      refLow: null,
+      refHigh: null,
+      criticalLow: null,
+      criticalHigh: null,
+      refSource: "none",
+      flag: "high",
+      matchMethod: "unmatched",
+    };
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const out = dedupeMatches([row as any]);
+    expect(out).toHaveLength(1);
+    expect(out[0].flag).toBe("high");
+  });
+});

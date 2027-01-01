@@ -22,6 +22,7 @@
  */
 import type { ParameterMatch } from "@/lib/types";
 import { flagFromBounds } from "@/lib/pipeline/canonicalize";
+import { flagFromWords } from "@/lib/pipeline/word-flag";
 
 function normIdentityName(raw: string | null | undefined): string {
   return (raw ?? "")
@@ -147,7 +148,11 @@ export function dedupeMatches(matches: ParameterMatch[]): ParameterMatch[] {
       const m = buckets.get(key)!;
       // Recompute the flag from the (possibly merged) range so the stored flag and
       // range never disagree. Frozen flagging path; a no-op for un-merged rows.
-      m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
+      // 1 Jan 2027 — a WORD result keeps its word-to-word comparison.
+      m.flag =
+        isWordResult(m) && (m.canonicalValue === null || !Number.isFinite(m.canonicalValue as number))
+          ? flagFromWords(m.rawValue, m.printedRangeText)
+          : flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
       return m;
     })
     // Drop a row that carries NO DATA: no finite value AND no range AND no unit.

@@ -3150,7 +3150,7 @@ function dedupeMatches(matches) {
   }
   const survivors = order.map((key2) => {
     const m = buckets.get(key2);
-    m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
+    m.flag = isWordResult(m) && (m.canonicalValue === null || !Number.isFinite(m.canonicalValue)) ? flagFromWords(m.rawValue, m.printedRangeText) : flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
     return m;
   }).filter((m) => !isEmptyRow(m));
   const byIdentity = /* @__PURE__ */ new Map();
