@@ -129,7 +129,9 @@
     "printedNameLabel": "ನಿಮ್ಮ ರಿಪೋರ್ಟ್‌ನಲ್ಲಿ",
     "rangeFromTableNote": "ನಿಮ್ಮ ವಯಸ್ಸು ಮತ್ತು ಲಿಂಗಕ್ಕೆ ಲ್ಯಾಬ್ ಕೊಟ್ಟ ಟೇಬಲ್‌ನಿಂದ",
     "pageOfReport": "ನಿಮ್ಮ ರಿಪೋರ್ಟ್‌ನ ಪುಟ {n}",
-    "status_inBand": "ನಿಮ್ಮ ಲ್ಯಾಬ್ ಹೇಳಿದ “{band}” ಭಾಗದಲ್ಲಿ"
+    "status_inBand": "ನಿಮ್ಮ ಲ್ಯಾಬ್ ಹೇಳಿದ “{band}” ಭಾಗದಲ್ಲಿ",
+    "status_wordMatch": "ಲ್ಯಾಬ್ ಹೇಳಿದಂತೆಯೇ ಇದೆ ({expected})",
+    "status_wordDiffers": "ಲ್ಯಾಬ್ ಹೇಳಿದ್ದಕ್ಕಿಂತ ಬೇರೆ ಇದೆ (ಲ್ಯಾಬ್: {expected})"
   },
   "compare": {
     "heading": "ನಿಮ್ಮ ಕೊನೆಯ ರಿಪೋರ್ಟ್ ನಂತರ ಏನು ಬದಲಾಗಿದೆ",

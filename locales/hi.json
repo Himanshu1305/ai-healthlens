@@ -129,7 +129,9 @@
     "printedNameLabel": "आपकी रिपोर्ट में",
     "rangeFromTableNote": "आपकी उम्र और जेंडर के लिए लैब की टेबल से",
     "pageOfReport": "आपकी रिपोर्ट का पेज {n}",
-    "status_inBand": "आपकी लैब के “{band}” वाले हिस्से में"
+    "status_inBand": "आपकी लैब के “{band}” वाले हिस्से में",
+    "status_wordMatch": "लैब में लिखे नतीजे जैसा ({expected})",
+    "status_wordDiffers": "लैब में लिखे नतीजे से अलग (लैब: {expected})"
   },
   "compare": {
     "heading": "आपकी पिछली रिपोर्ट के बाद क्या बदला",

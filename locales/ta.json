@@ -107,7 +107,9 @@
     "printedNameLabel": "உங்கள் ரிப்போர்ட்டில்",
     "rangeFromTableNote": "உங்கள் வயது, பாலினத்துக்கு லேப் கொடுத்த டேபிளிலிருந்து",
     "pageOfReport": "உங்கள் ரிப்போர்ட்டின் பக்கம் {n}",
-    "status_inBand": "உங்கள் லேப் சொன்ன “{band}” பகுதியில்"
+    "status_inBand": "உங்கள் லேப் சொன்ன “{band}” பகுதியில்",
+    "status_wordMatch": "லேப் சொன்னது போலவே ({expected})",
+    "status_wordDiffers": "லேப் சொன்னதிலிருந்து வேறு (லேப்: {expected})"
   },
   "compare": {
     "heading": "போன ரிப்போர்ட்டுக்குப் பிறகு என்ன மாறியது",

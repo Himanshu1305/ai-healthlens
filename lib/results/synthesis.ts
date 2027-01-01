@@ -104,6 +104,12 @@ export interface SynthParam {
    * or unknown parameter) → Part A names it plainly, inventing nothing (2.4).
    */
   bodyRole?: string;
+  /**
+   * 1 Jan 2027 — a WORD result ("Trace") with the lab's expected word ("Absent").
+   * Part A then says "shows Trace, where your lab expects Absent" instead of a
+   * number it does not have.
+   */
+  word?: { value: string; expected: string };
 }
 
 export interface PartBStatement {
@@ -305,7 +311,11 @@ export function buildSynthesisPartA(
   // FIX-7 — the "another N …" overflow line is NO LONGER appended here; it is a
   // structured count (partAOverflow) so the screen can render it as a clickable
   // anchor to the cards below, and the PDF (uncapped) omits it entirely.
-  return named.map((p) => `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`);
+  return named.map((p) =>
+    p.word
+      ? `Your ${p.canonical} shows ${p.word.value}, where your lab expects ${p.word.expected}.`
+      : `Your ${p.canonical} is ${directionPhrase(p.flag)}, at ${fmt(p.value, p.unit)}.`,
+  );
 }
 
 /** FIX-7 — how many flagged parameters were left out of Part A by the cap. */
@@ -326,7 +336,7 @@ export function buildSynthesisPartB(params: readonly SynthParam[]): PartBStateme
     if (rule.reviewPending) continue;
     const matched = rule.params.map((rp) => {
       const p = byName.get(rp.canonical);
-      return p && matchesPattern(p.flag, rp.pattern) ? p : null;
+      return p && !p.word && matchesPattern(p.flag, rp.pattern) ? p : null;
     });
     if (!matched.every((m) => m !== null)) continue;
     const involved = matched as SynthParam[];

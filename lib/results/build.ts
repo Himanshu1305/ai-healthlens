@@ -76,6 +76,8 @@ export function pageFromLocation(loc: string | null | undefined): number | null 
 export function printedNameIfDifferent(raw: string | null | undefined, canonical: string): string | null {
   const r = (raw ?? "").replace(/\s+/g, " ").trim();
   if (!r) return null;
+  // 1 Jan 2027 — never show a name our privacy filter has touched.
+  if (r.includes("[redacted]")) return null;
   const key = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
   const a = key(r);
   const b = key(canonical);

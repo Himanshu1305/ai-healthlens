@@ -129,7 +129,9 @@
     "printedNameLabel": "మీ రిపోర్ట్‌లో",
     "rangeFromTableNote": "మీ వయసు, లింగానికి ల్యాబ్ పట్టిక నుండి",
     "pageOfReport": "మీ రిపోర్ట్ పేజీ {n}",
-    "status_inBand": "మీ ల్యాబ్ చెప్పిన “{band}” భాగంలో"
+    "status_inBand": "మీ ల్యాబ్ చెప్పిన “{band}” భాగంలో",
+    "status_wordMatch": "ల్యాబ్ చెప్పినట్టే ఉంది ({expected})",
+    "status_wordDiffers": "ల్యాబ్ చెప్పినదానికంటే వేరుగా ఉంది (ల్యాబ్: {expected})"
   },
   "compare": {
     "heading": "మీ చివరి రిపోర్ట్ నుండి ఏం మారింది",

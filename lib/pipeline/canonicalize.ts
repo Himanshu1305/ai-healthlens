@@ -11,6 +11,7 @@ import { distance } from "fastest-levenshtein";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CandidateRow, ParameterMatch, Flag } from "@/lib/types";
 import { computeFlag } from "@/lib/pipeline/flagging";
+import { flagFromWords } from "@/lib/pipeline/word-flag";
 import { parseNumeric } from "@/lib/pipeline/extract";
 import { resolveAlias } from "@/lib/parameters/aliases";
 import { nameCandidates } from "@/lib/parameters/name-candidates";
@@ -315,7 +316,10 @@ export async function canonicalizeRows(
         criticalLow: null,
         criticalHigh: null,
         refSource: printedLow !== null || printedHigh !== null ? "printed_range" : "none",
-        flag: flagFromBounds(printedValue, printedLow, printedHigh),
+        flag:
+          printedValue === null
+            ? flagFromWords(row.rawValue, row.printedRangeText)
+            : flagFromBounds(printedValue, printedLow, printedHigh),
         matchMethod: "unmatched",
       });
       continue;
@@ -370,13 +374,12 @@ export async function canonicalizeRows(
     // Same rule as the unmatched branch: flag from whatever usable range we have
     // (dictionary-sourced or printed), including one-sided ranges. Identical
     // inputs produce an identical flag whether or not the row matched the dict.
-    const flag: Flag = flagFromBounds(
-      canonicalValue,
-      refLow,
-      refHigh,
-      criticalLow,
-      criticalHigh,
-    );
+    // 1 Jan 2027 — a WORD result ("Trace" vs "Absent") is compared word to word
+    // against the lab's printed expected result; numbers go to the frozen flagger.
+    const flag: Flag =
+      printedValue === null
+        ? flagFromWords(row.rawValue, row.printedRangeText)
+        : flagFromBounds(canonicalValue, refLow, refHigh, criticalLow, criticalHigh);
 
     matches.push({
       ...row,

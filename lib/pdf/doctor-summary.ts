@@ -763,6 +763,10 @@ export function buildDoctorSummaryData(input: {
     refLow: p.hasRange ? p.refLow : null,
     refHigh: p.hasRange ? p.refHigh : null,
     bodyRole: p.bodyRole,
+    word:
+      p.valueDisplay && p.refText && !/\d/.test(p.valueDisplay)
+        ? { value: p.valueDisplay, expected: p.refText.replace(/\s+/g, " ").trim() }
+        : undefined,
   }));
 
   return {

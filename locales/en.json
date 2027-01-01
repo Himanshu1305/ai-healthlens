@@ -476,7 +476,9 @@
     "printedNameLabel": "On your report",
     "rangeFromTableNote": "From your lab's table for your age and sex",
     "pageOfReport": "Page {n} of your report",
-    "status_inBand": "In your lab's “{band}” band"
+    "status_inBand": "In your lab's “{band}” band",
+    "status_wordMatch": "Matches what your lab expects ({expected})",
+    "status_wordDiffers": "Not what your lab expects (lab expects: {expected})"
   },
   "errors": {
     "genericTitle": "Something went wrong",
