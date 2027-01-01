@@ -63,8 +63,8 @@ async function callWithKeyFailover(attempt, label) {
     }
   }
 }
-async function generateWithBackoff(key, model, build, logLabel) {
-  const genAI = new GoogleGenerativeAI(key);
+async function generateWithBackoff(key2, model, build, logLabel) {
+  const genAI = new GoogleGenerativeAI(key2);
   let lastErr;
   for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
     try {
@@ -87,8 +87,8 @@ async function generateWithBackoff(key, model, build, logLabel) {
 }
 async function callGemini(prompt, model) {
   const { value } = await callWithKeyFailover(
-    (key) => generateWithBackoff(
-      key,
+    (key2) => generateWithBackoff(
+      key2,
       model,
       async (client) => (await client.generateContent(prompt)).response.text(),
       "plain"
@@ -103,21 +103,21 @@ function responseModelVersion(response) {
 }
 async function callGeminiWithSystem(system, user, model, invoke = realSystemInvoke, opts) {
   const { value, keyUsed } = await callWithKeyFailover(
-    (key) => opts ? invoke(key, system, user, model, opts) : invoke(key, system, user, model),
+    (key2) => opts ? invoke(key2, system, user, model, opts) : invoke(key2, system, user, model),
     `analysis:${model}`
   );
   return { ...value, keyUsed };
 }
 async function callGeminiVision(system, imageBytes, mimeType, model, invoke = realVisionInvoke) {
   const { value } = await callWithKeyFailover(
-    (key) => invoke(key, system, imageBytes, mimeType, model),
+    (key2) => invoke(key2, system, imageBytes, mimeType, model),
     `vision:${model}`
   );
   return value;
 }
 async function callGeminiChat(system, user, invoke) {
-  const runner = invoke ?? (async (key, sys, usr) => {
-    const genAI = new GoogleGenerativeAI(key);
+  const runner = invoke ?? (async (key2, sys, usr) => {
+    const genAI = new GoogleGenerativeAI(key2);
     const client = genAI.getGenerativeModel({ model: MODEL_IDS.flash, systemInstruction: sys });
     const result = await client.generateContent(usr);
     const usage = result.response.usageMetadata;
@@ -129,14 +129,14 @@ async function callGeminiChat(system, user, invoke) {
     };
   });
   const { value, keyUsed } = await callWithKeyFailover(
-    (key) => runner(key, system, user),
+    (key2) => runner(key2, system, user),
     "agent:flash"
   );
   return { ...value, keyUsed };
 }
 async function callGeminiText(system, user) {
-  const { value } = await callWithKeyFailover(async (key) => {
-    const genAI = new GoogleGenerativeAI(key);
+  const { value } = await callWithKeyFailover(async (key2) => {
+    const genAI = new GoogleGenerativeAI(key2);
     const client = genAI.getGenerativeModel({
       model: MODEL_IDS.flash,
       systemInstruction: system
@@ -158,8 +158,8 @@ var init_gemini = __esm({
     BACKOFF_MS = [1e3, 2e3];
     sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     FAILOVER_PREFIX = "[gemini][FAILOVER]";
-    realSystemInvoke = async (key, system, user, model, opts) => {
-      const genAI = new GoogleGenerativeAI(key);
+    realSystemInvoke = async (key2, system, user, model, opts) => {
+      const genAI = new GoogleGenerativeAI(key2);
       let lastErr;
       let thinkingRejected = false;
       for (let attempt = 0; attempt <= BACKOFF_MS.length; attempt++) {
@@ -203,8 +203,8 @@ var init_gemini = __esm({
         `gemini-${model} failed: ${lastErr?.message ?? "unknown error"}`
       );
     };
-    realVisionInvoke = async (key, system, imageBytes, mimeType, model) => {
-      const genAI = new GoogleGenerativeAI(key);
+    realVisionInvoke = async (key2, system, imageBytes, mimeType, model) => {
+      const genAI = new GoogleGenerativeAI(key2);
       const base64 = Buffer.from(imageBytes).toString("base64");
       const parts = [
         { inlineData: { data: base64, mimeType } },
@@ -470,8 +470,8 @@ async function loadFlags(service) {
   cache = { at: Date.now(), values };
   return values;
 }
-async function flagOn(service, key, fallback = false) {
-  const v = (await loadFlags(service)).get(key);
+async function flagOn(service, key2, fallback = false) {
+  const v = (await loadFlags(service)).get(key2);
   return v === void 0 ? fallback : v;
 }
 
@@ -488,18 +488,18 @@ function getKey() {
       "FIELD_ENCRYPTION_KEY is required \u2014 see .dev.vars.example"
     );
   }
-  const key = Buffer.from(hex, "hex");
-  if (key.length !== KEY_BYTES) {
+  const key2 = Buffer.from(hex, "hex");
+  if (key2.length !== KEY_BYTES) {
     throw new Error(
       "FIELD_ENCRYPTION_KEY must be a 32-byte hex string (64 hex chars)"
     );
   }
-  return key;
+  return key2;
 }
 function encrypt(plaintext) {
-  const key = getKey();
+  const key2 = getKey();
   const iv = randomBytes(IV_BYTES);
-  const cipher = createCipheriv(ALGO, key, iv);
+  const cipher = createCipheriv(ALGO, key2, iv);
   const ciphertext = Buffer.concat([
     cipher.update(String(plaintext), "utf8"),
     cipher.final()
@@ -508,7 +508,7 @@ function encrypt(plaintext) {
   return `${VERSION}:${iv.toString("hex")}:${tag.toString("hex")}:${ciphertext.toString("hex")}`;
 }
 function decrypt(ciphertext) {
-  const key = getKey();
+  const key2 = getKey();
   if (typeof ciphertext !== "string" || !ciphertext.startsWith(`${VERSION}:`)) {
     throw new Error("Invalid ciphertext: missing version prefix");
   }
@@ -523,7 +523,7 @@ function decrypt(ciphertext) {
   if (iv.length !== IV_BYTES) {
     throw new Error("Invalid ciphertext: bad IV length");
   }
-  const decipher = createDecipheriv(ALGO, key, iv);
+  const decipher = createDecipheriv(ALGO, key2, iv);
   decipher.setAuthTag(tag);
   const plaintext = Buffer.concat([decipher.update(data), decipher.final()]);
   return plaintext.toString("utf8");
@@ -610,16 +610,16 @@ function linesFromItems(items) {
     if (!s || !s.trim() || !it.transform) continue;
     const y = Math.round(it.transform[5]);
     const x = it.transform[4] ?? 0;
-    let key = y;
-    if (!buckets.has(key)) {
-      if (buckets.has(y + 1)) key = y + 1;
-      else if (buckets.has(y - 1)) key = y - 1;
-      else if (buckets.has(y + 2)) key = y + 2;
-      else if (buckets.has(y - 2)) key = y - 2;
+    let key2 = y;
+    if (!buckets.has(key2)) {
+      if (buckets.has(y + 1)) key2 = y + 1;
+      else if (buckets.has(y - 1)) key2 = y - 1;
+      else if (buckets.has(y + 2)) key2 = y + 2;
+      else if (buckets.has(y - 2)) key2 = y - 2;
     }
-    const arr2 = buckets.get(key) ?? [];
+    const arr2 = buckets.get(key2) ?? [];
     arr2.push([x, s]);
-    buckets.set(key, arr2);
+    buckets.set(key2, arr2);
   }
   return [...buckets.entries()].sort((a, b) => b[0] - a[0]).map(
     ([, arr2]) => arr2.sort((a, b) => a[0] - b[0]).map((i) => i[1]).join(" ").replace(/\s+/g, " ").trim()
@@ -1635,8 +1635,8 @@ SECOND READ \u2014 ONLY THESE TESTS:
 An earlier read of this document returned the tests below, but their sourceText could not be found in the document. Return rows ONLY for these tests (nothing else). For each, copy sourceText character for character from the input \u2014 same spaces, symbols and line order \u2014 choosing the shortest span that holds the name, value, unit and range. If a test is not in the document, leave it out.
 ${list2}`;
 }
-var realStructuredInvoke = async (key, system, documentText, model, opts = {}) => {
-  const genAI = new GoogleGenerativeAI2(key);
+var realStructuredInvoke = async (key2, system, documentText, model, opts = {}) => {
+  const genAI = new GoogleGenerativeAI2(key2);
   const build = (withThinking) => genAI.getGenerativeModel({
     model: MODEL_IDS2[model],
     systemInstruction: system,
@@ -1675,7 +1675,7 @@ async function structuredExtract(documentText, invoke = realStructuredInvoke, mo
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       const { value, keyUsed } = await callWithKeyFailover(
-        (key) => invoke(key, opts.onlyNames?.length ? SYSTEM_PROMPT + focusInstruction(opts.onlyNames) : SYSTEM_PROMPT, documentText, model, opts),
+        (key2) => invoke(key2, opts.onlyNames?.length ? SYSTEM_PROMPT + focusInstruction(opts.onlyNames) : SYSTEM_PROMPT, documentText, model, opts),
         `extract2:${model}`
       );
       onUsage?.({ tokensIn: value.tokensIn, tokensOut: value.tokensOut, modelVersion: value.modelVersion, attempts: attempt + 1 });
@@ -1875,6 +1875,82 @@ async function extractStructuredRows(documentText, invoke, onUsage, opts = {}) {
   if (valid.length === 0) return null;
   const pagesCompact = (opts.pages ?? []).map(compactForMatch);
   return valid.map((row, i) => toCandidateRow(row, i, pageOfSource(row.sourceText, pagesCompact)));
+}
+
+// lib/pipeline/shadow-compare.ts
+var LABS = [
+  [/tata\s*1\s*mg/i, "Tata 1mg"],
+  [/thyrocare/i, "Thyrocare"],
+  [/dr\.?\s*lal\s*path\s*labs/i, "Dr Lal PathLabs"],
+  [/metropolis/i, "Metropolis"],
+  [/redcliffe/i, "Redcliffe"],
+  [/apollo\s*(diagnostics|hospitals?|24\|7)?/i, "Apollo"],
+  [/\bsrl\b|agilus/i, "Agilus (SRL)"],
+  [/orange\s*health/i, "Orange Health"],
+  [/healthians/i, "Healthians"],
+  [/neuberg/i, "Neuberg"],
+  [/vijaya\s*diagnostic/i, "Vijaya Diagnostic"],
+  [/max\s*(lab|healthcare)/i, "Max Lab"],
+  [/pharmeasy/i, "PharmEasy"],
+  [/quest\s*diagnostics/i, "Quest"],
+  [/labcorp/i, "Labcorp"]
+];
+function detectLab(text) {
+  const head = (text ?? "").slice(0, 4e3);
+  for (const [re, name] of LABS) if (re.test(head)) return name;
+  return null;
+}
+var key = (s) => (s ?? "").toLowerCase().replace(/[^a-z0-9]/g, "");
+var num = (s) => {
+  const n = Number(String(s ?? "").replace(/,/g, "").replace(/^[<>≤≥=]+/, ""));
+  return Number.isFinite(n) ? n : null;
+};
+var sameNum = (a, b) => a == null && b == null || a != null && b != null && Math.abs(a - b) <= 1e-9 * Math.max(1, Math.abs(a));
+var unitKey = (u) => (u ?? "").toLowerCase().replace(/[\s.]/g, "").replace(/[µμ]/g, "u");
+function compareReaders(ai, free, text, ms) {
+  const freeByKey = /* @__PURE__ */ new Map();
+  for (const r of free) if (!freeByKey.has(key(r.rawName))) freeByKey.set(key(r.rawName), r);
+  const used = /* @__PURE__ */ new Set();
+  let matched = 0, valueDiff = 0, rangeOrUnitDiff = 0, missed = 0;
+  const diffNames = [];
+  for (const a of ai) {
+    const k = key(a.rawName);
+    const f = freeByKey.get(k);
+    if (!f) {
+      missed++;
+      diffNames.push(a.rawName);
+      continue;
+    }
+    used.add(k);
+    const av = num(a.rawValue), fv = num(f.rawValue);
+    const valueSame = av != null ? sameNum(av, fv) : key(a.rawValue) === key(f.rawValue);
+    if (!valueSame) {
+      valueDiff++;
+      diffNames.push(a.rawName);
+      continue;
+    }
+    const rangeSame = sameNum(a.printedRangeLow ?? null, f.printedRangeLow ?? null) && sameNum(a.printedRangeHigh ?? null, f.printedRangeHigh ?? null) && unitKey(a.unit) === unitKey(f.unit);
+    if (rangeSame) matched++;
+    else {
+      rangeOrUnitDiff++;
+      diffNames.push(a.rawName);
+    }
+  }
+  const extra = [...freeByKey.keys()].filter((k) => !used.has(k)).length;
+  return {
+    v: 1,
+    lab: detectLab(text),
+    aiRows: ai.length,
+    freeRows: free.length,
+    matched,
+    valueDiff,
+    rangeOrUnitDiff,
+    missed,
+    extra,
+    agreement: ai.length ? Math.round(matched / ai.length * 1e3) / 1e3 : 0,
+    diffNames: diffNames.slice(0, 40).map((n) => n.slice(0, 60)),
+    ms
+  };
 }
 
 // lib/pipeline/canonicalize.ts
@@ -2484,9 +2560,9 @@ var ALIAS_TO_CANONICAL = new Map(
   RAW_ALIASES.map(([alias, canonical]) => [normalizeAlias(alias), canonical])
 );
 function resolveAlias(raw) {
-  const key = normalizeAlias(raw);
-  if (!key) return null;
-  return ALIAS_TO_CANONICAL.get(key) ?? null;
+  const key2 = normalizeAlias(raw);
+  if (!key2) return null;
+  return ALIAS_TO_CANONICAL.get(key2) ?? null;
 }
 
 // lib/parameters/name-candidates.ts
@@ -2588,7 +2664,7 @@ function normalize2(raw) {
 function eqUnit(a, b) {
   return (a ?? "").trim().toLowerCase() === (b ?? "").trim().toLowerCase();
 }
-function num(v) {
+function num2(v) {
   if (v === null || v === void 0) return null;
   const n = typeof v === "number" ? v : Number.parseFloat(String(v));
   return Number.isFinite(n) ? n : null;
@@ -2649,13 +2725,13 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       category: p.category ?? null,
       canonicalUnit: p.canonical_unit ?? null
     });
-    for (const key of [normalize2(p.canonical_name), normalize2(p.display_name)]) {
-      if (key) canonicalKeys.set(key, p.id);
+    for (const key2 of [normalize2(p.canonical_name), normalize2(p.display_name)]) {
+      if (key2) canonicalKeys.set(key2, p.id);
     }
   }
   for (const s of synonyms) {
-    const key = normalize2(s.synonym);
-    if (key && !synonymKeys.has(key)) synonymKeys.set(key, s.parameter_id);
+    const key2 = normalize2(s.synonym);
+    if (key2 && !synonymKeys.has(key2)) synonymKeys.set(key2, s.parameter_id);
   }
   const rangesByParam = /* @__PURE__ */ new Map();
   for (const r of refRanges) {
@@ -2670,8 +2746,8 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
     convByParam.set(c.parameter_id, arr2);
   }
   const fuzzyKeys = [];
-  for (const [key, paramId] of canonicalKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
-  for (const [key, paramId] of synonymKeys) if (key.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key, paramId });
+  for (const [key2, paramId] of canonicalKeys) if (key2.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key: key2, paramId });
+  for (const [key2, paramId] of synonymKeys) if (key2.length >= FUZZY_MIN_LEN) fuzzyKeys.push({ key: key2, paramId });
   const lookup = (s) => {
     const n = normalize2(s);
     if (!n) return null;
@@ -2700,10 +2776,10 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
     if (norm2.length >= FUZZY_MIN_LEN) {
       let best = null;
       const maxD = norm2.length >= 9 ? FUZZY_MAX_DISTANCE : norm2.length >= 5 ? 1 : 0;
-      for (const { key, paramId: pid } of fuzzyKeys) {
+      for (const { key: key2, paramId: pid } of fuzzyKeys) {
         if (maxD === 0) break;
-        if (Math.abs(key.length - norm2.length) > maxD) continue;
-        const d = distance(norm2, key);
+        if (Math.abs(key2.length - norm2.length) > maxD) continue;
+        const d = distance(norm2, key2);
         if (d <= maxD && (!best || d < best.d)) best = { paramId: pid, d };
       }
       if (best) return { id: best.paramId, how: "fuzzy" };
@@ -2782,10 +2858,10 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       refHigh = printedHigh;
       refSource = "printed_range";
     } else if (chosen) {
-      refLow = num(chosen.low);
-      refHigh = num(chosen.high);
-      criticalLow = num(chosen.critical_low);
-      criticalHigh = num(chosen.critical_high);
+      refLow = num2(chosen.low);
+      refHigh = num2(chosen.high);
+      criticalLow = num2(chosen.critical_low);
+      criticalHigh = num2(chosen.critical_high);
       refSource = chosen.source;
     } else if (printedLow !== null || printedHigh !== null) {
       refLow = printedLow;
@@ -2998,19 +3074,19 @@ function dedupeMatches(matches) {
   const buckets = /* @__PURE__ */ new Map();
   for (const row of matches ?? []) {
     if (!row) continue;
-    const key = `${identityKey(row)}|${valueKey(row.canonicalValue)}`;
-    const existing = buckets.get(key);
+    const key2 = `${identityKey(row)}|${valueKey(row.canonicalValue)}`;
+    const existing = buckets.get(key2);
     if (!existing) {
-      order.push(key);
-      buckets.set(key, { ...row });
+      order.push(key2);
+      buckets.set(key2, { ...row });
       continue;
     }
     const winner = morePreferred(row, existing) ? { ...row } : existing;
     const loser = winner === existing ? row : existing;
-    buckets.set(key, mergeInto(winner, loser));
+    buckets.set(key2, mergeInto(winner, loser));
   }
-  const survivors = order.map((key) => {
-    const m = buckets.get(key);
+  const survivors = order.map((key2) => {
+    const m = buckets.get(key2);
     m.flag = flagFromBounds(m.canonicalValue, m.refLow, m.refHigh, m.criticalLow, m.criticalHigh);
     return m;
   }).filter((m) => !isEmptyRow(m));
@@ -3052,9 +3128,9 @@ function collectLabComments(matches) {
     if (!text) continue;
     if (hasNumericContext(m)) continue;
     const name = (m.rawName ?? "").trim() || "Comment";
-    const key = `${name.toLowerCase()}|${text.toLowerCase()}`;
-    if (seen.has(key)) continue;
-    seen.add(key);
+    const key2 = `${name.toLowerCase()}|${text.toLowerCase()}`;
+    if (seen.has(key2)) continue;
+    seen.add(key2);
     out.push({ name, text });
   }
   return out;
@@ -3410,8 +3486,8 @@ var RETRIABLE2 = /* @__PURE__ */ new Set([429, 500, 503]);
 var BACKOFF_MS3 = [1e3, 2e3];
 var sleep3 = (ms) => new Promise((r) => setTimeout(r, ms));
 async function callOpenAI(prompt) {
-  const key = process.env.OPENAI_API_KEY;
-  if (!key) {
+  const key2 = process.env.OPENAI_API_KEY;
+  if (!key2) {
     console.warn("[openai] OPENAI_API_KEY not set \u2014 provider unavailable");
     throw new Error(
       "OpenAI not configured \u2014 add OPENAI_API_KEY to .dev.vars"
@@ -3424,7 +3500,7 @@ async function callOpenAI(prompt) {
         method: "POST",
         headers: {
           "content-type": "application/json",
-          authorization: `Bearer ${key}`
+          authorization: `Bearer ${key2}`
         },
         body: JSON.stringify({
           model: MODEL,
@@ -3614,18 +3690,18 @@ function validateAnalysisV2(parsed, input) {
   );
   const outGroups = [];
   for (const g of obj2.questionGroups) {
-    const key = typeof g.group === "string" ? g.group : "";
-    if (!QUESTION_GROUP_ORDER.includes(key))
-      return { ok: false, reason: `invalid_question_group:${key}` };
+    const key2 = typeof g.group === "string" ? g.group : "";
+    if (!QUESTION_GROUP_ORDER.includes(key2))
+      return { ok: false, reason: `invalid_question_group:${key2}` };
     const questions = strArr(g.questions);
     if (questions.length === 0) return { ok: false, reason: "empty_question_group" };
     for (const q of questions) {
       if (questionViolations(q).length) return { ok: false, reason: "banned_question" };
-      for (const num2 of numbersIn(q, expectedNames))
-        if (!providedNums.has(num2)) return { ok: false, reason: "invented_number" };
+      for (const num3 of numbersIn(q, expectedNames))
+        if (!providedNums.has(num3)) return { ok: false, reason: "invented_number" };
       scanBuckets.push(q);
     }
-    outGroups.push({ group: key, questions });
+    outGroups.push({ group: key2, questions });
   }
   const overallLifestyle = {
     diet: strArr(obj2.overallLifestyle?.diet),
@@ -3667,8 +3743,8 @@ function validateAnalysisV3(parsed, input) {
   }
   if (longSentences(reportSummary).length) return { ok: false, reason: "sentence_too_long" };
   const allowed = new Set(input.allowedSummaryNumbers);
-  for (const num2 of numbersIn(reportSummary, input.expectedNames))
-    if (!allowed.has(num2)) return { ok: false, reason: "invented_number" };
+  for (const num3 of numbersIn(reportSummary, input.expectedNames))
+    if (!allowed.has(num3)) return { ok: false, reason: "invented_number" };
   return { ok: true, output: { ...base.output, reportSummary } };
 }
 
@@ -9243,8 +9319,8 @@ ${safe}
 </document>`;
 }
 var explainDocument = async (redactedText) => {
-  const { value } = await callWithKeyFailover(async (key) => {
-    const client = new GoogleGenerativeAI3(key).getGenerativeModel({
+  const { value } = await callWithKeyFailover(async (key2) => {
+    const client = new GoogleGenerativeAI3(key2).getGenerativeModel({
       model: MODEL2,
       systemInstruction: EXPLAIN_SYSTEM,
       generationConfig: {
@@ -9368,9 +9444,9 @@ function visionExtractionToText(extraction) {
 }
 function defaultGetSupabase() {
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
-  if (!url || !key) throw new Error("supabase_env_missing");
-  return createClient(url, key, {
+  const key2 = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key2) throw new Error("supabase_env_missing");
+  return createClient(url, key2, {
     auth: { autoRefreshToken: false, persistSession: false }
   });
 }
@@ -9452,10 +9528,10 @@ function derivePanelSummary(matches) {
   const out = [];
   const seen = /* @__PURE__ */ new Set();
   for (const m of matches) {
-    const key = (m.category ?? "").trim();
-    if (!key || seen.has(key)) continue;
-    seen.add(key);
-    out.push(key);
+    const key2 = (m.category ?? "").trim();
+    if (!key2 || seen.has(key2)) continue;
+    seen.add(key2);
+    out.push(key2);
   }
   return out;
 }
@@ -9802,6 +9878,16 @@ async function runEdgePipeline(reportId, deps = {}) {
         if (structuredRows && structuredRows.length > 0) {
           rows = structuredRows;
           console.log(`[extract2][path=structured] report=${reportId} rows=${rows.length}`);
+          if (!deps.structured && await flagOn(supabase, "free_reader_shadow", false)) {
+            try {
+              const s0 = Date.now();
+              const free = extractCandidateRows(ocr);
+              const shadow = compareReaders(structuredRows, free, extracted.rawText, Date.now() - s0);
+              await supabase.from("reports").update({ shadow_compare: shadow }).eq("id", reportId);
+            } catch (e) {
+              console.warn(`[shadow] compare failed report=${reportId}: ${e?.message}`);
+            }
+          }
         } else {
           rows = doExtract(ocr);
           console.log(`[extract2][path=regex] report=${reportId} rows=${rows.length}`);
