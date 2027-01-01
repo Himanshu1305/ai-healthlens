@@ -865,28 +865,21 @@ export default async function ResultsPage({
         </div>
       )}
 
-      {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
-          free users too), so it sits OUTSIDE the Pro-gated summary above. */}
-      <div className="mt-6" data-testid="appointment-guide-slot">
-        <AppointmentGuide
-          guide={tr ? translateGuide(appointmentGuide, tr) : appointmentGuide}
-          labels={
-            lz
-              ? {
-                  heading: lz("apptHeading"),
-                  bring: lz("apptBring"),
-                  tell: lz("apptTell"),
-                  questions: lz("apptQuestions"),
-                  questionsNote: lz("apptQuestionsNote"),
-                  next: lz("apptNext"),
-                  copy: lz("apptCopy"),
-                  copied: lz("apptCopied"),
-                  print: lz("apptPrint"),
-                }
-              : undefined
-          }
-        />
-      </div>
+      {/* 31 Dec 2026 — a jump bar: the results come first, but the reader can see
+          up front that "Prepare for your appointment" exists further down. */}
+      <nav data-testid="results-jump" aria-label={lz ? lz("jumpLabel") : "Jump to"} className="mt-6 flex flex-wrap gap-2 text-sm">
+        {triage.attention.length > 0 && (
+          <a href="#attention-section" className="rounded-full border border-hairline bg-white px-3 py-1 text-ink hover:border-brand">
+            {t("attentionHeading")}
+          </a>
+        )}
+        <a href="#system-results" className="rounded-full border border-hairline bg-white px-3 py-1 text-ink hover:border-brand">
+          {t("systemHeading")}
+        </a>
+        <a href="#appointment-guide" data-testid="jump-appointment" className="rounded-full border border-brand/40 bg-brand/5 px-3 py-1 font-medium text-brand hover:border-brand">
+          {lz ? lz("apptHeading") : "Prepare for your appointment"} ↓
+        </a>
+      </nav>
 
       {/* SECTION 3 — Results needing attention. Every out-of-range (non-critical)
           parameter is a FULL expanded card — number line, one-liner, explanation —
@@ -945,7 +938,7 @@ export default async function ResultsPage({
           (tested / out of range / within range), per-system out-of-range fraction,
           and a completeness-only "not tested" list. Additive to the attention +
           panel sections above (which stay the primary, heavily-tested layout). */}
-      <div className="mt-8">
+      <div id="system-results" className="mt-8 scroll-mt-24">
         {(() => {
           const bySystem = groupResultsBySystem(view.params);
           const grouped = tr
@@ -1031,6 +1024,30 @@ export default async function ResultsPage({
           </PanelGroup>
         </section>
       )}
+
+      {/* Session 4 Task 3 — appointment preparation guide. Educational (shown to
+          free users too). 31 Dec 2026 — AFTER the results: questions make sense
+          once the reader has seen and understood their values. */}
+      <div id="appointment-guide" className="mt-8 scroll-mt-24" data-testid="appointment-guide-slot">
+        <AppointmentGuide
+          guide={tr ? translateGuide(appointmentGuide, tr) : appointmentGuide}
+          labels={
+            lz
+              ? {
+                  heading: lz("apptHeading"),
+                  bring: lz("apptBring"),
+                  tell: lz("apptTell"),
+                  questions: lz("apptQuestions"),
+                  questionsNote: lz("apptQuestionsNote"),
+                  next: lz("apptNext"),
+                  copy: lz("apptCopy"),
+                  copied: lz("apptCopied"),
+                  print: lz("apptPrint"),
+                }
+              : undefined
+          }
+        />
+      </div>
 
       {/* Empty state — no parameters matched at all. */}
       {ordered.length === 0 && (

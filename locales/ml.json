@@ -18,7 +18,8 @@
     "apptCopy": "ചോദ്യങ്ങൾ കോപ്പി ചെയ്യൂ",
     "apptCopied": "കോപ്പി ആയി",
     "apptPrint": "പ്രിന്റ് ചെയ്യൂ",
-    "englishOnly": "ഇതുവരെ മലയാളത്തിൽ ഇല്ല"
+    "englishOnly": "ഇതുവരെ മലയാളത്തിൽ ഇല്ല",
+    "jumpLabel": "നേരെ പോകാം"
   },
   "results": {
     "reportFor": "{name} എന്നവരുടെ റിപ്പോർട്ട്",

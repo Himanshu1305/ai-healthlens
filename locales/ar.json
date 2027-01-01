@@ -18,7 +18,8 @@
     "apptCopy": "انسخ الأسئلة",
     "apptCopied": "تم النسخ",
     "apptPrint": "اطبع",
-    "englishOnly": "لم تُترجم بعد"
+    "englishOnly": "لم تُترجم بعد",
+    "jumpLabel": "انتقل إلى"
   },
   "results": {
     "reportFor": "تقرير {name}",

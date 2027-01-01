@@ -107,7 +107,7 @@ describe("Task 3 — appointment preparation guide", () => {
     expect(data.appointmentGuide.flaggedNames).toContain("Ferritin");
     const html = buildDoctorSummaryHtml(data);
     expect(html).toContain("Prepare for your appointment");
-    expect(html).toContain("What to bring");
+    expect(html).toContain("What to carry");
     expect(html).toContain("What your doctor may check next");
   });
 });

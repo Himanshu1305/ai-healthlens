@@ -18,7 +18,8 @@
     "apptCopy": "ప్రశ్నలు కాపీ చేయండి",
     "apptCopied": "కాపీ అయింది",
     "apptPrint": "ప్రింట్ చేయండి",
-    "englishOnly": "ఇంకా తెలుగులో లేదు"
+    "englishOnly": "ఇంకా తెలుగులో లేదు",
+    "jumpLabel": "నేరుగా వెళ్ళండి"
   },
   "results": {
     "reportFor": "{name} రిపోర్ట్",

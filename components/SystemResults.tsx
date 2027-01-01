@@ -1,3 +1,4 @@
+import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import type { SystemGroupedResults } from "@/lib/results/system-groups";
 
@@ -75,8 +76,16 @@ export function SystemResults({
               <span>
                 <Link href={`/systems/${g.slug}`} className="hover:underline">{g.name}</Link>
               </span>
-              <span data-testid="system-fraction" className="tabular-nums text-muted">
-                {labels.fraction(g.outOfRangeCount, g.testedCount)}
+              <span className="flex items-center gap-2">
+                <span data-testid="system-fraction" className="tabular-nums text-muted">
+                  {labels.fraction(g.outOfRangeCount, g.testedCount)}
+                </span>
+                {/* 31 Dec 2026 — a visible arrow, so readers know it folds. */}
+                <ChevronDown
+                  data-testid="system-chevron"
+                  className="size-4 shrink-0 text-muted transition-transform group-open:rotate-180"
+                  aria-hidden
+                />
               </span>
             </summary>
 

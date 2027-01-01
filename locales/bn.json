@@ -18,7 +18,8 @@
     "apptCopy": "প্রশ্নগুলো কপি করুন",
     "apptCopied": "কপি হয়েছে",
     "apptPrint": "প্রিন্ট করুন",
-    "englishOnly": "এখনো বাংলায় নেই"
+    "englishOnly": "এখনো বাংলায় নেই",
+    "jumpLabel": "সরাসরি যান"
   },
   "results": {
     "reportFor": "{name}-এর রিপোর্ট",

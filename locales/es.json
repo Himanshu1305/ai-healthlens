@@ -465,7 +465,8 @@
     "apptCopy": "Copiar preguntas",
     "apptCopied": "Copiadas",
     "apptPrint": "Imprimir",
-    "englishOnly": "aún sin traducir"
+    "englishOnly": "aún sin traducir",
+    "jumpLabel": "Ir a"
   },
   "scale": {
     "yourResult": "Tu resultado",
