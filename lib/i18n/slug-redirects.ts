@@ -27,13 +27,30 @@ export function langParamRedirect(lang: string, slug: string): string | null {
   return null;
 }
 
+const norm = (t: string) => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * The real slug inside a glued one, or null. An old crawl glued the link text
+ * onto the slug: "rbcRBC", "hs-crphs-CRP", "egfreGFR", "ca-125CA-125". Match
+ * the longest real slug the bad one starts with, where the rest is that test's
+ * name (same letters, any case/punctuation) or starts with a capital letter.
+ * Real slugs are all lowercase, so a real page can never match.
+ */
+export function gluedSlugTarget(slug: string, known: Iterable<string>): string | null {
+  let best: string | null = null;
+  for (const k of known) {
+    if (slug.length <= k.length || !slug.startsWith(k)) continue;
+    const rest = slug.slice(k.length);
+    if (!/[A-Z]/.test(rest)) continue;
+    if (norm(rest) === norm(k) || /^[A-Z]/.test(rest)) {
+      if (!best || k.length > best.length) best = k;
+    }
+  }
+  return best;
+}
+
 /** Destination for a missing English /parameters/<slug>, or null for a real 404. */
 export function gluedParamRedirect(slug: string): string | null {
-  // Longest real slug that the bad slug starts with, followed by a capital letter.
-  let best: string | null = null;
-  for (const p of PARAMETER_PAGES) {
-    if (slug.length > p.slug.length && slug.startsWith(p.slug) && /[A-Z]/.test(slug[p.slug.length]))
-      if (!best || p.slug.length > best.length) best = p.slug;
-  }
-  return best ? `/parameters/${best}` : null;
+  const to = gluedSlugTarget(slug, PARAMETER_PAGES.map((p) => p.slug));
+  return to ? `/parameters/${to}` : null;
 }

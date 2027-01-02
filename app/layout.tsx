@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
 import { Fraunces, Source_Sans_3 } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
@@ -8,9 +7,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteFooter } from "@/components/SiteFooter";
 import { FeedbackButton } from "@/components/FeedbackButton";
 import { AppShell } from "@/components/AppShell";
-import { HideOnNativeHome } from "@/components/home/native/HideOnNativeHome";
-import { localeDir } from "@/lib/i18n";
-import { HOME_LANG_HEADER, UI_LANG_HEADER, htmlLangFor, isHomeLang, parseUiLang } from "@/lib/i18n/home-lang";
+import { HideOnLangPaths } from "@/components/LangChrome";
 import "./globals.css";
 
 // Self-hosted (build-time inlined) subsets. Inter is banned by the design system.
@@ -38,28 +35,13 @@ const OG_DESCRIPTION =
   "Understand your lab results, track your health over time, and prepare better questions for your doctor.";
 const OG_IMAGE = `${brand.deployedUrl}/og-default.png`;
 
-const STANDARD_PORTS = new Set(["", "80", "443"]);
 
 /**
- * GSC FIX — dynamic metadata to noindex non-standard-port requests.
- *
- * cPanel/WHM exposes this app on :2096 (Webmail SSL) and :2083 (cPanel SSL).
- * Those ports bypass Cloudflare entirely, so middleware.ts never fires for them.
- * Google crawled and indexed those URLs (e.g. readmyreport.com:2096/ml/parameters/mch)
- * with real clicks, diluting ranking signals for the canonical readmyreport.com URLs.
- *
- * generateMetadata runs at the Next.js render layer — it fires even when the
- * Cloudflare Worker is not in the request path — and injects
- *   <meta name="robots" content="noindex,nofollow">
- * into every page served on a non-standard port, so Googlebot de-indexes those
- * URLs on its next crawl.
+ * Site-wide metadata. Jan 2027: no request headers are read here (that made
+ * every page dynamic). Non-standard-port requests (:2096 / :2083) are 301'd to
+ * the clean address by middleware.ts before any page renders.
  */
 export async function generateMetadata(): Promise<Metadata> {
-  const headersList = await headers();
-  const host = headersList.get("host") ?? "";
-  const port = host.split(":")[1] ?? "";
-  const onNonStandardPort = !STANDARD_PORTS.has(port);
-
   const baseMetadata: Metadata = {
     metadataBase: new URL(brand.deployedUrl),
     title: brand.name,
@@ -93,15 +75,6 @@ export async function generateMetadata(): Promise<Metadata> {
     },
   };
 
-  if (onNonStandardPort) {
-    // Stamp noindex on every page rendered on a non-standard port so Google
-    // de-indexes the cPanel-port URLs (:2096, :2083) on its next crawl.
-    baseMetadata.robots = {
-      index: false,
-      follow: false,
-      googleBot: { index: false, follow: false },
-    };
-  }
 
   return baseMetadata;
 }
@@ -111,38 +84,34 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
+  // Jan 2027 — NO request headers or cookies are read here. Reading them in the root
+  // layout made EVERY page dynamic, so the Worker rebuilt each page on every
+  // visit and hit Cloudflare's "Worker exceeded resource limits" (503). Pages are
+  // now pre-built and served from the static cache. Native-language sections
+  // (/hi, /ta, … and /<lang>/…) bring their own header, footer and messages via
+  // app/<lang>/layout.tsx; see components/LangChrome.tsx.
   const locale = await getLocale();
-  const h = await headers();
-  // Set by middleware for /hi, /ta, … so <html lang dir> is right in the HTML.
-  const homeLang = h.get(HOME_LANG_HEADER);
-  // Dec 2026 — on /<lang>/… pages and on the reader's own upload/results pages the
-  // top menu, footer and every client component speak the reader's language.
-  const ui = isHomeLang(homeLang) ? null : parseUiLang(h.get(UI_LANG_HEADER));
-  const messages = ui ? await getMessages({ locale: ui.lang }) : await getMessages();
-  const htmlLang = isHomeLang(homeLang) ? htmlLangFor(homeLang) : ui ? htmlLangFor(ui.lang) : locale;
-  const htmlDir = isHomeLang(homeLang) ? localeDir(homeLang) : ui?.fromPath ? localeDir(ui.lang) : undefined;
-  const chromeLang = isHomeLang(homeLang) ? homeLang : ui?.lang ?? locale;
-  const feedbackLabel = (await getTranslations({ locale: chromeLang, namespace: "feedback" }))("button");
+  const messages = await getMessages();
+  const feedbackLabel = (await getTranslations({ locale, namespace: "feedback" }))("button");
 
   return (
     <html
-      lang={htmlLang}
-      dir={htmlDir}
+      lang={locale}
       className={`${fraunces.variable} ${sourceSans.variable} h-full`}
     >
       <body className="min-h-full flex flex-col bg-paper text-ink">
-        <NextIntlClientProvider locale={ui?.lang ?? locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={messages}>
           {/* NAV_UX Fix 1 — AppShell adds the persistent left sidebar for signed-in
               users and shifts this content right on desktop via a CSS margin. It
               renders nothing extra for signed-out users or on /share/[token]. */}
           <AppShell>
-            <HideOnNativeHome>
+            <HideOnLangPaths>
               <SiteHeader />
-            </HideOnNativeHome>
+            </HideOnLangPaths>
             <main className="flex-1">{children}</main>
-            <HideOnNativeHome>
-              <SiteFooter lang={ui?.lang} />
-            </HideOnNativeHome>
+            <HideOnLangPaths>
+              <SiteFooter />
+            </HideOnLangPaths>
             <FeedbackButton label={feedbackLabel} />
           </AppShell>
         </NextIntlClientProvider>

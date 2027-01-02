@@ -5,7 +5,7 @@ import { consentGateTarget } from "@/lib/auth/consent-gate";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
 import { AUTH_COOKIE } from "@/lib/auth/auth-cookie";
 import { PLAN_COOKIE } from "@/lib/auth/plan-cookie";
-import { HOME_LANG_HEADER, UI_LANG_HEADER, homeLangFromPath, isHomeLang, uiLangFor } from "@/lib/i18n/home-lang";
+import { isHomeLang } from "@/lib/i18n/home-lang";
 import { LANG_COOKIE } from "@/lib/i18n/lang-cookie";
 
 /**
@@ -76,48 +76,26 @@ function isNonStandardPort(request: NextRequest): boolean {
 }
 
 /**
- * GSC FIX #2b — 301 redirect from non-standard ports to canonical URL.
+ * Canonical host — ONE permanent redirect to https://readmyreport.com<path>.
  *
- * Pages served on :2096 / :2083 accumulated wasted impressions in GSC. The
- * noindex header (fix #2a, above) stops future indexing, but a permanent
- * redirect consolidates any existing signals onto the canonical apex URL and
- * tells crawlers not to come back to those ports.
- *
- * Only fires on the real production domain so dev workflows are unaffected.
- * Strips the port and forces https so the redirect always lands on the
- * canonical origin.
+ * Jan 2027: Search Console listed 551 "Redirect error" URLs. The old www → apex
+ * redirect kept the port, so https://www.readmyreport.com:2083/x went to
+ * https://readmyreport.com:2083/x, which does not load. Now www AND any
+ * non-standard port go straight to the clean address in a single hop.
+ * Only on the real production domain (never workers.dev / localhost).
  */
-function portRedirect(request: NextRequest): NextResponse | null {
-  const host = request.headers.get("host") ?? request.nextUrl.host;
-  const port = host.split(":")[1] ?? "";
-  if (STANDARD_PORTS.has(port)) return null;
-  // Only redirect on the real production domain, not on workers.dev / localhost.
-  if (!host.includes("readmyreport.com")) return null;
-  const url = request.nextUrl.clone();
-  url.host = host.split(":")[0]; // strip the port
-  url.protocol = "https:";
-  return NextResponse.redirect(url, { status: 301 });
+export function canonicalHostTarget(rawHost: string, pathAndQuery: string): string | null {
+  const [hostname, port = ""] = rawHost.toLowerCase().split(":");
+  if (!/(^|\.)readmyreport\.com$/.test(hostname)) return null;
+  const isWww = hostname.startsWith("www.");
+  if (!isWww && STANDARD_PORTS.has(port)) return null;
+  return `https://readmyreport.com${pathAndQuery}`;
 }
 
-/**
- * GSC FIX #1 — www → apex 301 redirect.
- *
- * Both `readmyreport.com` and `www.readmyreport.com` were indexed as separate
- * properties in Google Search Console, splitting PageRank and impression budget.
- * Redirect all www traffic to the canonical apex domain with a permanent 301
- * so Google consolidates signals onto `readmyreport.com`.
- *
- * Skipped in local dev (localhost) and on the staging workers.dev host so it
- * never interferes with development workflows.
- */
-function wwwRedirect(request: NextRequest): NextResponse | null {
+function canonicalHostRedirect(request: NextRequest): NextResponse | null {
   const host = request.headers.get("host") ?? request.nextUrl.host;
-  if (!host.startsWith("www.")) return null;
-  // Only redirect on the real production domain, not on workers.dev / localhost.
-  if (!host.includes("readmyreport.com")) return null;
-  const url = request.nextUrl.clone();
-  url.host = host.replace(/^www\./, "");
-  return NextResponse.redirect(url, { status: 301 });
+  const to = canonicalHostTarget(host, request.nextUrl.pathname + request.nextUrl.search);
+  return to ? NextResponse.redirect(to, { status: 301 }) : null;
 }
 
 /** 301 to the same URL without Unicode private-use characters (U+E000–U+F8FF), or null. */
@@ -157,15 +135,10 @@ export async function middleware(request: NextRequest) {
   const junkFree = stripPrivateUseChars(request);
   if (junkFree) return junkFree;
 
-  // www → apex redirect must run before any auth logic so Googlebot is
-  // redirected immediately without triggering a Supabase session lookup.
-  const wwwRedir = wwwRedirect(request);
-  if (wwwRedir) return wwwRedir;
-
-  // GSC FIX #2b — 301 redirect from non-standard port URLs to canonical.
-  // Runs before the session lookup so bots are bounced cheaply.
-  const portRedir = portRedirect(request);
-  if (portRedir) return portRedir;
+  // www / non-standard port → https://readmyreport.com, one hop, before any
+  // auth logic so crawlers are bounced cheaply.
+  const hostRedir = canonicalHostRedirect(request);
+  if (hostRedir) return hostRedir;
 
   // GSC FIX #2 — stamp noindex on responses from non-standard ports so Google
   // de-indexes dev/staging environments (:2096, :2083) on next crawl.
@@ -174,16 +147,7 @@ export async function middleware(request: NextRequest) {
   const langRedirect = savedLanguageRedirect(request);
   if (langRedirect) return langRedirect;
 
-  // Tell the root layout which native homepage this is (for <html lang dir>).
-  // Always drop an incoming value first so a client cannot set it.
-  request.headers.delete(HOME_LANG_HEADER);
   const { pathname } = request.nextUrl;
-  const homeLang = homeLangFromPath(pathname);
-  if (homeLang && pathname === `/${homeLang}`) request.headers.set(HOME_LANG_HEADER, homeLang);
-  // Dec 2026 — the language of the top menu and footer on other pages.
-  request.headers.delete(UI_LANG_HEADER);
-  const uiLang = uiLangFor(pathname, request.cookies.get(LANG_COOKIE)?.value);
-  if (uiLang) request.headers.set(UI_LANG_HEADER, uiLang);
 
   const { response, user, plan, consentComplete } = await updateSession(request);
 
