@@ -19,7 +19,7 @@ import {
 
 describe("phase1B grandfathering — pure", () => {
   it("a NULL plan resolves to free entitlements (not a crash)", () => {
-    expect(entitlementsFor(null).maxReports).toBe(2);
+    expect(entitlementsFor(null).maxReports).toBe(1);
     expect(entitlementsFor(undefined).assistant).toBe(false);
   });
 

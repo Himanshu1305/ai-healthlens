@@ -148,7 +148,7 @@
     "unlockButton": "Desbloquear com o Pro",
     "safety": "Informações de segurança nunca são cobradas.",
     "lockedLabel": "Recurso Pro",
-    "uploadHeading": "Você já analisou seus 2 exames gratuitos",
+    "uploadHeading": "Você já usou seu exame grátis deste mês",
     "uploadBody": "Passe para o Pro para continuar enviando exames e ver como seus resultados mudam.",
     "benefitReports": "Exames ilimitados",
     "benefitTrends": "Resumo do que mudou nos seus exames",
@@ -369,7 +369,9 @@
     "privacyLink": "Veja exatamente para onde vão seus dados",
     "mechanicsQ": "Primeira vez com um exame?",
     "mechanicsLink": "Aprenda a ler um exame de sangue",
-    "errorBusy": "Hoje o movimento foi muito grande. Tente de novo amanhã."
+    "errorBusy": "Hoje o movimento foi muito grande. Tente de novo amanhã.",
+    "guestConsent": "Concordo que o ReadMyReport leia este exame para me explicar os resultados.",
+    "guestConsentLink": "Política de Privacidade"
   },
   "processing": {
     "stage1": "Lendo seu exame…",

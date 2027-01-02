@@ -30,7 +30,7 @@ describe("NAV Phase 4 — positive", () => {
   it("the corrected N8 copy renders", () => {
     expect(en.meera.upsellTitle).toBe("Meera is available on the Pro plan");
     expect(en.meera.upsellBody).toBe(
-      "Your first two reports are free to upload and read. To ask Meera about your results, upgrade to Pro.",
+      "One report a month is free to upload and read, with a doctor-visit PDF. To ask Meera about your results, upgrade to Pro.",
     );
     // The callout links to /pricing.
     expect(meera).toMatch(/data-testid="meera-upsell-cta"[\s\S]*?href="\/pricing"|href="\/pricing"[\s\S]*?data-testid="meera-upsell-cta"/);

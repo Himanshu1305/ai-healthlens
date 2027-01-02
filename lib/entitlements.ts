@@ -6,7 +6,9 @@
  * gating line lives in exactly one place.
  *
  * The commercial model (Session B):
- *   - free       — 2 reports EVER; interpretation + tools locked.
+ *   - free       — 1 report per calendar month (UTC) + the doctor-visit PDF;
+ *                  other interpretation + tools locked. (Jan 2027; was 2 EVER.)
+ *                  Guests without an account get 1 report to try.
  *   - pro        — unlimited reports; everything unlocked; up to 4 family members.
  *   - unlimited  — same entitlements as pro (the price differs, not the access).
  *   - admin      — same as unlimited (internal).
@@ -24,8 +26,10 @@ import { isBetaActive } from "@/lib/beta";
 export type Plan = "free" | "pro" | "unlimited" | "admin";
 
 export interface Entitlements {
-  /** Maximum reports the user may EVER store. `null` = unlimited. */
+  /** Maximum reports per `reportsPeriod`. `null` = unlimited. */
   maxReports: number | null;
+  /** "month" = counted per calendar month (UTC); "ever" = all stored reports. */
+  reportsPeriod: "month" | "ever";
   /** The cross-report trend summary — "what this pattern means". */
   trendInsights: boolean;
   /** Comparison-derived, cross-report doctor questions. */
@@ -41,10 +45,13 @@ export interface Entitlements {
 }
 
 const FREE_ENTITLEMENTS: Entitlements = {
-  maxReports: 2,
+  maxReports: 1,
+  reportsPeriod: "month",
   trendInsights: false,
   comparisonQuestions: false,
-  doctorVisitPdf: false,
+  // Jan 2027 — the doctor PDF is free: it costs almost nothing and every copy a
+  // doctor sees shows them ReadMyReport.
+  doctorVisitPdf: true,
   assistant: false,
   familyMembers: 0,
   retestReminders: false,
@@ -53,6 +60,7 @@ const FREE_ENTITLEMENTS: Entitlements = {
 /** pro / unlimited / admin all share the full entitlement set. */
 const PAID_ENTITLEMENTS: Entitlements = {
   maxReports: null,
+  reportsPeriod: "ever",
   trendInsights: true,
   comparisonQuestions: true,
   doctorVisitPdf: true,
@@ -137,4 +145,17 @@ export function canUploadReport(
   const max = entitlementsFor(plan).maxReports;
   if (max === null) return true;
   return currentCount < max;
+}
+
+/**
+ * Start of the window the report limit counts over, as an ISO string, or null
+ * to count every stored report. Free accounts count the current calendar month
+ * (UTC). Beta-aware callers pass the same `now`.
+ */
+export function reportCountSince(
+  plan: string | null | undefined,
+  now: Date = new Date(),
+): string | null {
+  if (entitlementsFor(plan).reportsPeriod !== "month") return null;
+  return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1)).toISOString();
 }

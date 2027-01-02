@@ -126,7 +126,7 @@
     "unlockButton": "Desbloquear con Pro",
     "safety": "La información de seguridad nunca se cobra.",
     "lockedLabel": "Función Pro",
-    "uploadHeading": "Ya analizaste tus 2 informes gratis",
+    "uploadHeading": "Ya usaste tu informe gratis de este mes",
     "uploadBody": "Pasa a Pro para seguir subiendo informes y ver cómo cambian tus resultados.",
     "benefitReports": "Informes ilimitados",
     "benefitTrends": "Resumen de los cambios en tus informes",
@@ -347,7 +347,9 @@
     "privacyLink": "Mira adónde van exactamente tus datos",
     "mechanicsQ": "¿Es tu primera vez con un análisis?",
     "mechanicsLink": "Aprende a leer un análisis de sangre",
-    "errorBusy": "Hoy hubo muchísima demanda. Inténtalo de nuevo mañana."
+    "errorBusy": "Hoy hubo muchísima demanda. Inténtalo de nuevo mañana.",
+    "guestConsent": "Acepto que ReadMyReport lea este informe para explicarme mis resultados.",
+    "guestConsentLink": "Política de privacidad"
   },
   "processing": {
     "stage1": "Leyendo tu informe…",

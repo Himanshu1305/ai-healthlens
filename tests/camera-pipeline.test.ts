@@ -448,10 +448,10 @@ describe("camera pipeline — classification, validation, free-tier gate", () =>
   });
 
   it("an image counts toward the free limit exactly as a PDF does (mime-agnostic gate)", () => {
-    // The upload gate counts REPORTS, not file types — a free user at 2 reports is
-    // blocked whether the next upload is a PDF or an image.
-    expect(evaluateUploadGate("free", 2).allowed).toBe(false);
-    expect(evaluateUploadGate("free", 1).allowed).toBe(true);
+    // The upload gate counts REPORTS, not file types — a free user at the limit
+    // (1 a month) is blocked whether the next upload is a PDF or an image.
+    expect(evaluateUploadGate("free", 1).allowed).toBe(false);
+    expect(evaluateUploadGate("free", 0).allowed).toBe(true);
     expect(evaluateUploadGate("pro", 50).allowed).toBe(true);
   });
 });

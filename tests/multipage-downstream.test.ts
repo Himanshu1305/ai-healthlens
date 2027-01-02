@@ -9,7 +9,7 @@
  * 11.2/11.3 The doctor PDF + comparison read report_parameters, so a multi-page
  *      report flows through both unchanged (source invariant).
  */
-import { describe, it, expect } from "vitest";
+import { vi, describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import {
@@ -22,6 +22,13 @@ import {
   type Row,
 } from "./fixtures/camera-harness";
 import type { VisionRow } from "@/supabase/functions/_shared/vision-extract";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 
 function makePng(width = 1240, height = 1754, totalLen = 300_000): Uint8Array<ArrayBuffer> {
   const buf = new Uint8Array(new ArrayBuffer(Math.max(24, totalLen)));

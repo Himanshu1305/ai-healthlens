@@ -62,8 +62,8 @@ describe("docgate rejection — free-tier exclusion (the critical test)", () => 
     // reads is 1 — the rejection gave the user nothing and consumed nothing.
     const count = billableCount(tables.reports as Row[], "u1");
     expect(count).toBe(1);
-    // A free user at 1 billable report may still upload again — not blocked.
-    expect(evaluateUploadGate("free", count).allowed).toBe(true);
+    // The gate sees exactly what it would see without the rejected upload.
+    expect(evaluateUploadGate("free", count).allowed).toBe(evaluateUploadGate("free", 1).allowed);
   });
 
   it("a user rejected twice in a row is still not blocked by the free-tier gate", async () => {

@@ -10,9 +10,16 @@
  * no insert — lives in ratelimit-upload.test.ts). They guard against a future
  * edit that meters or writes usage before the rate gate.
  */
-import { describe, it, expect } from "vitest";
+import { vi, describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 
 const routeSrc = readFileSync(
   join(process.cwd(), "app/api/reports/route.ts"),

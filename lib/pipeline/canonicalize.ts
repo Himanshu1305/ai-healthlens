@@ -7,6 +7,7 @@
  * deterministic flagging. The AI NEVER determines a flag or a range — only this
  * module (and the printed range) does.
  */
+import { criticalLimitFor } from "@/lib/pipeline/critical-limits";
 import { distance } from "fastest-levenshtein";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { CandidateRow, ParameterMatch, Flag } from "@/lib/types";
@@ -153,7 +154,7 @@ export async function canonicalizeRows(
   rows: CandidateRow[],
   supabase: SupabaseClient,
   region: Region = "GLOBAL",
-  opts: { resolver?: NameResolver } = {},
+  opts: { resolver?: NameResolver; criticalLimits?: boolean } = {},
 ): Promise<ParameterMatch[]> {
   const params = await selectAll<{
     id: string;
@@ -369,6 +370,17 @@ export async function canonicalizeRows(
       refLow = null;
       refHigh = null;
       refSource = "none";
+    }
+
+    // Jan 2027 — "get help now" danger limits, applied ON TOP of whichever range
+    // decides normal/high/low (never replacing the lab's printed range). Only
+    // when switched on (doctor-reviewed) and only in a unit we recognise.
+    if (opts.criticalLimits && criticalLow === null && criticalHigh === null && printedValue !== null) {
+      const lim = criticalLimitFor(param.canonicalName, row.unit);
+      if (lim) {
+        criticalLow = lim.low;
+        criticalHigh = lim.high;
+      }
     }
 
     // Same rule as the unmatched branch: flag from whatever usable range we have

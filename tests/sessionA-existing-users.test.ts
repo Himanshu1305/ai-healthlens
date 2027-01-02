@@ -63,7 +63,7 @@ describe("phase2B downgrade sweep — negative", () => {
     expect(r.downgrade).toHaveLength(0);
     expect(r.decisions[0].action).toBe("skip_free");
     // And entitlements fail closed to free for a NULL plan.
-    expect(entitlementsFor(null).maxReports).toBe(2);
+    expect(entitlementsFor(null).maxReports).toBe(1);
     expect(entitlementsFor(null).assistant).toBe(false);
   });
 

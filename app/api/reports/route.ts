@@ -1,4 +1,6 @@
+import { reportCountSince } from "@/lib/entitlements";
 import { checkDailyBudget, BUSY_BODY } from "@/lib/ai/budget";
+import { parseGuestConsent, uploadConsentOk } from "@/lib/consent/upload-gate";
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
 import {
@@ -61,6 +63,12 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
+    // Jan 2027 — consent is enforced on the SERVER, not only by the /upload page
+    // (lib/consent/upload-gate.ts): an account needs its recorded consent; a guest
+    // needs the explicit consent tick from the form.
+    if (!(await uploadConsentOk(supabase, user?.id ?? null, parseGuestConsent(form.get("guestConsent"))))) {
+      return NextResponse.json({ error: "consent_required" }, { status: 403 });
+    }
     const ownerId = user?.id ?? null;
 
     // Privileged, server-side writes (anon reports have owner_id null, which RLS
@@ -137,7 +145,7 @@ export async function POST(request: NextRequest) {
     }
 
     // --- Report-limit gate (Session B, Phase 2). ----------------------------
-    // The free tier stores 2 reports EVER; "report 3 and beyond" is what Pro
+    // The free tier allows 1 report per calendar month (Jan 2027); more is what Pro
     // unlocks. We check BEFORE writing anything and return a structured 402 on a
     // block — never a 500, never a silent failure. Failed reports do not count
     // (the user got no value from them).
@@ -154,7 +162,8 @@ export async function POST(request: NextRequest) {
         .from("reports")
         .select("id", { count: "exact", head: true })
         .eq("owner_id", ownerId)
-        .neq("status", "failed");
+        .neq("status", "failed")
+        .gte("created_at", reportCountSince(plan) ?? "1970-01-01T00:00:00Z");
       const gate = evaluateUploadGate(plan, count ?? 0, { signedIn: true });
       if (!gate.allowed) {
         return NextResponse.json(gate.body, { status: 402 });

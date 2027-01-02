@@ -3,7 +3,7 @@
  * real AI cost + daily cap, daily founder email, native range text and the
  * cut-off heading.
  */
-import { describe, it, expect, afterEach } from "vitest";
+import { vi, describe, it, expect, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import { isBetaActive, BETA_ENDS_AT } from "@/lib/beta";
 import { effectiveEntitlementsFor, entitlementsFor, hasProAccess, canUploadReportNow } from "@/lib/entitlements";
@@ -18,6 +18,13 @@ import { RANGE_TEXT } from "@/content/i18n/range-text";
 import { langPagesAll } from "@/content/i18n/data";
 import { HINDI_PARAMETERS } from "@/content/hi/parameters";
 import { getParameterPage, getParameterPageByCanonical } from "@/content/parameters/data";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 
 const IN_BETA = new Date("2027-01-15T12:00:00+05:30");
 const AFTER_BETA = new Date("2027-02-01T00:00:01+05:30");
@@ -53,7 +60,7 @@ describe("beta entitlements", () => {
     expect(canUploadReportNow("free", 2, AFTER_BETA)).toBe(false);
   });
   it("pricing keeps showing the real free-plan limit", () => {
-    expect(entitlementsFor("free").maxReports).toBe(2);
+    expect(entitlementsFor("free").maxReports).toBe(1);
     expect(entitlementsFor("free").assistant).toBe(false);
   });
   it("signed-in uploads are lifted; guests keep the free try-it limit", () => {

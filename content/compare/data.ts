@@ -33,7 +33,7 @@ export function buildCompareRows(): CompareRow[] {
   const pro = entitlementsFor("pro");
 
   const reportsCell = (e: Entitlements): string =>
-    e.maxReports === null ? "Unlimited" : `${e.maxReports} ever`;
+    e.maxReports === null ? "Unlimited" : e.reportsPeriod === "month" ? `${e.maxReports} a month` : `${e.maxReports} ever`;
   const familyCell = (e: Entitlements): string =>
     e.familyMembers > 0 ? `Up to ${e.familyMembers}` : NO;
 

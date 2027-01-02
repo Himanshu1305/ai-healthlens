@@ -37,8 +37,11 @@ type ErrKind = "type" | "size" | "heic" | "upload" | "limit" | "too_many" | "bus
 export function UploadForm({
   members = [],
   documents = false,
+  signedIn = true,
 }: {
   members?: UploadMember[];
+  /** Guests see a consent tick-box (checked again on the server). */
+  signedIn?: boolean;
   /** Other medical documents can be explained (server-detected). */
   documents?: boolean;
 }) {
@@ -58,6 +61,7 @@ export function UploadForm({
   // other than the account holder.)
   const [forWhom, setForWhom] = useState<string>("self");
   const [permission, setPermission] = useState(false);
+  const [guestConsent, setGuestConsent] = useState(false);
   const [minorGuardian, setMinorGuardian] = useState(false);
   const [signature, setSignature] = useState("");
 
@@ -139,12 +143,14 @@ export function UploadForm({
   async function onSubmit() {
     if (pages.length === 0 || submitting) return;
     if (req.required && !attestationOk) return; // guard (button is also disabled)
+    if (!signedIn && !guestConsent) return;
     setSubmitting(true);
     setErr(null);
     try {
       const body = new FormData();
       // Append every page IN ORDER — the server stores them page-01, page-02, …
       for (const p of pages) body.append("file", p);
+      if (!signedIn) body.append("guestConsent", guestConsent ? "true" : "false");
       if (!isForSelf && selectedMember) {
         body.append("memberId", selectedMember.id);
         body.append("permissionGranted", permission ? "true" : "false");
@@ -193,7 +199,7 @@ export function UploadForm({
                   : "";
 
   const submitDisabled =
-    pages.length === 0 || submitting || (req.required && !attestationOk);
+    pages.length === 0 || submitting || (req.required && !attestationOk) || (!signedIn && !guestConsent);
 
   return (
     <div data-testid="upload-form">
@@ -438,6 +444,25 @@ export function UploadForm({
           </p>
         )}
       </div>
+
+      {/* Jan 2027 — a guest's consent to reading the report, never pre-ticked.
+          The server refuses a guest upload without it (lib/consent/upload-gate). */}
+      {!signedIn && (
+        <label className="mb-6 flex min-h-11 items-start gap-3" data-testid="guest-consent">
+          <input
+            type="checkbox"
+            checked={guestConsent}
+            onChange={(e) => setGuestConsent(e.target.checked)}
+            className="size-5 shrink-0 translate-y-0.5"
+          />
+          <span className="text-sm text-ink">
+            {t("guestConsent")}{" "}
+            <a href="/legal/privacy" className="underline">
+              {t("guestConsentLink")}
+            </a>
+          </span>
+        </label>
+      )}
 
       {/* Third-party attestation — shown only for someone other than the account
           holder. Two SEPARATE checkboxes, NEITHER pre-ticked, plus a typed-name

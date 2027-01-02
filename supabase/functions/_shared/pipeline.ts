@@ -21,6 +21,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient } from "@supabase/supabase-js";
 import { flagOn } from "@/lib/flags";
+import { removeReportFiles } from "@/lib/storage/intake-files";
 
 /** One row of the wait-screen value list (switch early_values). */
 export interface PreviewRow {
@@ -516,6 +517,16 @@ export async function runEdgePipeline(
     }
     // Refund any usage credit already metered for this report.
     await supabase.from("usage_events").delete().eq("report_id", reportId);
+    // Jan 2027 — a failed report keeps no file (privacy policy: files are deleted
+    // within seconds). Best-effort; the hourly sweep catches anything missed.
+    if (!deps.download && !deps.downloadAll) {
+      try {
+        const { data: r } = await supabase.from("reports").select("owner_id").eq("id", reportId).maybeSingle();
+        await removeReportFiles(supabase, (r as { owner_id: string | null } | null)?.owner_id ?? null, reportId);
+      } catch {
+        /* never let clean-up change the failure result */
+      }
+    }
     return { ok: false, status: "failed", failure_stage: stage };
   };
 
@@ -1105,7 +1116,21 @@ export async function runEdgePipeline(
     let labComments: LabComment[] = [];
     let panelSummary: string[] = [];
     try {
-      const allMatches = await doCanon(rows, supabase, region, { resolver: nameResolver });
+      // "Get help now" danger limits: only once a doctor has approved them (flag),
+      // and never for someone known to be under 18 (the limits are adult limits).
+      let criticalLimits = false;
+      if (!deps.canonicalize && ageBand !== "under 18" && (await flagOn(supabase, "critical_limits", false))) {
+        criticalLimits = true;
+        if (report.member_id) {
+          const { data: m } = await supabase
+            .from("family_members")
+            .select("is_minor")
+            .eq("id", report.member_id)
+            .maybeSingle();
+          if (m?.is_minor) criticalLimits = false;
+        }
+      }
+      const allMatches = await doCanon(rows, supabase, region, { resolver: nameResolver, criticalLimits });
       // Collect qualitative morphology comments BEFORE dedupe drops them (9B).
       labComments = collectLabComments(allMatches.filter(keepQualityMatch));
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));

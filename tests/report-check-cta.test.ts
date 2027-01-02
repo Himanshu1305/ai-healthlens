@@ -16,8 +16,9 @@ describe("ReportCheckCta copy", () => {
       expect(text).not.toMatch(/diagnos|you have|cure/i);
     }
   });
-  it("'first 2 reports free' matches the free plan", () => {
-    expect(entitlementsFor("free").maxReports).toBe(2);
+  it("'1 report free every month' matches the free plan", () => {
+    expect(entitlementsFor("free").maxReports).toBe(1);
+    expect(entitlementsFor("free").reportsPeriod).toBe("month");
   });
 });
 

@@ -11,12 +11,19 @@
  * The end-to-end "count went up by ONE, not N" is proven in the journey e2e; here
  * we lock the invariants the gate and the route rely on.
  */
-import { describe, it, expect } from "vitest";
+import { vi, describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import enMessages from "@/locales/en.json";
 import { evaluateUploadGate } from "@/lib/upload/gate";
 import { validateUploadSet, MAX_PAGES } from "@/lib/upload/validation";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 
 describe("multipage gating — 10.1 the upload page explains multi-page capture", () => {
   it("the multi-page hint exists and mentions pages and the PDF option", () => {
@@ -29,10 +36,10 @@ describe("multipage gating — 10.1 the upload page explains multi-page capture"
 });
 
 describe("multipage gating — 10.2 a multi-page upload counts as ONE report", () => {
-  it("a free user at one report may still upload another (a 10-page report is one)", () => {
-    // The gate reads a COUNT OF REPORT ROWS, not pages. A free user storing one
-    // report may upload again whether that upload is 1 page or 10.
-    expect(evaluateUploadGate("free", 1).allowed).toBe(true);
+  it("a free user with no report this month may upload (a 10-page report is one)", () => {
+    // The gate reads a COUNT OF REPORT ROWS, not pages. A free user with no report
+    // this month may upload whether that upload is 1 page or 10.
+    expect(evaluateUploadGate("free", 0).allowed).toBe(true);
   });
 
   it("a free user AT the limit is gated regardless of the page count", () => {

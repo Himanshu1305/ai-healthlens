@@ -128,7 +128,7 @@ vi.mock("@/lib/supabase/server", () => ({
       if (table === "reports") {
         return {
           // count query: .select(...).eq(...).neq(...) resolves { count }
-          select: () => ({ eq: () => ({ neq: () => Promise.resolve({ count: 0 }) }) }),
+          select: () => ({ eq: () => ({ neq: () => ({ gte: () => Promise.resolve({ count: 0 }) }) }) }),
           // insert: .insert(...).select(...).single()
           insert: (...args: unknown[]) => {
             insertMock(...args);
@@ -148,6 +148,13 @@ vi.mock("@/lib/supabase/server", () => ({
 }));
 
 import * as routeModule from "@/app/api/reports/route";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 const { POST } = routeModule;
 
 const OWNER = "11111111-1111-1111-1111-111111111111";
