@@ -85,6 +85,8 @@ export async function takePhoto(page: number): Promise<File | null> {
     return await cleanPhoto(await readThenRemove(shot), page);
   } catch (e) {
     if (cancelled(e)) return null;
+    // Only in the build used by the automatic test, never in the app people install.
+    if (import.meta.env.VITE_EXTRA_CONNECT) console.warn("photo:", String((e as Error)?.message ?? e), (e as { code?: string })?.code ?? "");
     throw e;
   } finally {
     await clearLeftovers();

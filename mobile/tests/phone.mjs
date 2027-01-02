@@ -35,6 +35,7 @@ async function open(apk) {
   device.setDefaultTimeout(60000);
   const page = await (await device.webView({ pkg: PKG })).page();
   page.setDefaultTimeout(25000);
+  page.on("console", (m) => /^photo:/.test(m.text()) && console.log("PHOTO", m.text()));
   return { device, page };
 }
 
@@ -110,6 +111,7 @@ if (engine < 95) {
 } catch (e) {
   failed = 1;
   console.error(e);
+  try { console.log(adb("logcat", "-d").toString().split("\n").filter((l) => /IONCAMR|BitmapFactory|ExifInterface|skia|OutOfMemory|FileNotFound|EACCES|am_proc_died|am_kill|lowmemorykiller/i.test(l)).slice(-40).map((l) => "LOG " + l).join("\n")); } catch { /* best effort */ }
   try { shot("failed"); writeFileSync(`${out}failed.xml`, ui()); writeFileSync(`${out}logcat.txt`, adb("logcat", "-d", "-t", "3000")); } catch { /* best effort */ }
 }
 // Small copies of the (made-up) screens in the build log, so they can be looked at from there.
