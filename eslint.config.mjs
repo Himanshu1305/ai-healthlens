@@ -18,6 +18,8 @@ const eslintConfig = [
       "next-env.d.ts",
       "playwright-report/**",
       "test-results/**",
+      // The Android app has its own toolchain.
+      "mobile/**",
       // Deno-only Edge Function entrypoint + its generated bundle (uses Deno
       // globals; linted/typechecked under Deno, not the app toolchain).
       "supabase/functions/process-report/**",

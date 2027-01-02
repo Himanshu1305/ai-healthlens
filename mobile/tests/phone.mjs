@@ -1,0 +1,93 @@
+/**
+ * On a real Android system (emulator): the real test app starts, reaches the real
+ * sign-in service and refuses a wrong password; then the same app pointed at a
+ * pretend server goes through the whole walk, camera included.
+ */
+import { _android as android } from "playwright";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, writeFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { startMock } from "./mock-server.mjs";
+import { journey } from "./journey.mjs";
+
+const PKG = "com.readmyreport.app.test", out = "test-output/";
+mkdirSync(out, { recursive: true });
+const adb = (...a) => execFileSync("adb", a, { maxBuffer: 64e6 });
+const sh = (...a) => adb("shell", ...a).toString();
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const shot = (n) => writeFileSync(`${out}${n}.png`, adb("exec-out", "screencap", "-p"));
+const ui = () => { try { sh("uiautomator", "dump", "/sdcard/u.xml"); return sh("cat", "/sdcard/u.xml"); } catch { return ""; } };
+/** Press something in another app (the camera) by its id or words. */
+function press(re) {
+  for (const node of ui().match(/<node [^>]*>/g) ?? []) {
+    if (!re.test(node)) continue;
+    const b = /bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/.exec(node);
+    if (b) { sh("input", "tap", String((+b[1] + +b[3]) >> 1), String((+b[2] + +b[4]) >> 1)); return true; }
+  }
+  return false;
+}
+async function open(apk) {
+  adb("install", "-r", "-g", apk);
+  sh("pm", "clear", PKG);
+  sh("am", "start", "-W", "-n", `${PKG}/com.readmyreport.app.MainActivity`);
+  const [device] = await android.devices();
+  device.setDefaultTimeout(60000);
+  const page = await (await device.webView({ pkg: PKG })).page();
+  page.setDefaultTimeout(25000);
+  return { device, page };
+}
+
+let failed = 0;
+const server = await startMock();
+try {
+  sh("settings", "put", "global", "window_animation_scale", "0");
+  sh("locale", "list").slice(0, 1);
+} catch { /* not every version has it */ }
+try {
+  // 1. The app that people install.
+  let { device, page } = await open("apk/ReadMyReport-test.apk");
+  await page.getByText("Welcome to ReadMyReport").waitFor();
+  await page.getByLabel("Email").fill("nobody-app-test@example.com");
+  await page.getByRole("textbox", { name: "Password" }).fill("not-a-real-password");
+  await page.getByRole("button", { name: "Sign in", exact: true }).click();
+  await page.getByText("That email or password is not right.").waitFor();
+  await wait(800); shot("real-01-wrong-password");
+  const dump = sh("dumpsys", "package", PKG);
+  const asked = [...new Set((dump.match(/requested permissions:([\s\S]*?)install permissions:/)?.[1] ?? "").match(/[\w.]+permission[\w.]*/gi) ?? [])];
+  console.log("permissions:", asked.join(", "), "| target:", /targetSdk=(\d+)/.exec(dump)?.[1]);
+  assert.ok(!asked.some((p) => /CAMERA|STORAGE|LOCATION|CONTACTS|RECORD_AUDIO|READ_MEDIA/.test(p)), "asks for more than it needs");
+  assert.ok(!/ALLOW_BACKUP/.test(dump), "backup must be off");
+  await device.close();
+
+  // 2. The full walk.
+  ({ device, page } = await open("apk/mock.apk"));
+  await journey(page, server, {
+    shot: async (n) => { await wait(500); shot(n); },
+    back: async () => { sh("input", "keyevent", "4"); await wait(700); },
+    photo: async () => {
+      await wait(4000); shot("camera");
+      for (let i = 0; i < 12; i++) {
+        if (press(/resource-id="[^"]*(done_button|btn_done)"|content-desc="Done"/i)) break;
+        if (!press(/text="(NEXT|Next|OK|Allow|ALLOW|While using the app|Got it|GOT IT|CONFIRM|DENY|Deny)"/)) press(/resource-id="[^"]*shutter_button"|content-desc="(Shutter|Take photo)"/);
+        await wait(2500);
+      }
+      await wait(1500);
+    },
+  });
+  await wait(500);
+  // The camera's temporary copy must be gone.
+  const left = sh("run-as", PKG, "find", "cache", "files", "-type", "f").split("\n").filter((f) => /\.(jpe?g|png|pdf)$/i.test(f) && !/WebView/i.test(f));
+  assert.deepEqual(left, [], "a photo or PDF was left on the phone");
+  const log = adb("logcat", "-d").toString();
+  assert.ok(!/FATAL EXCEPTION[\s\S]{0,300}readmyreport/.test(log), "the app crashed");
+  const leak = log.split("\n").filter((l) => /Hemoglobin|what your result means|right-password|test@example\.com/.test(l));
+  assert.deepEqual(leak, [], "health data or sign-in details in the phone's log");
+  console.log("phone walk ok");
+  await device.close();
+} catch (e) {
+  failed = 1;
+  console.error(e);
+  try { shot("failed"); writeFileSync(`${out}failed.xml`, ui()); writeFileSync(`${out}logcat.txt`, adb("logcat", "-d", "-t", "3000")); } catch { /* best effort */ }
+}
+server.close();
+process.exit(failed);

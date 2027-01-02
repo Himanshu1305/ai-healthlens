@@ -1,0 +1,111 @@
+name: Android app
+
+# Builds the Android test app from the mobile folder. Never deploys anything and uses no
+# secrets, so the website and the Play Store are not touched from here.
+on:
+  push:
+    branches: [android-app]
+    paths: ["mobile/**", "app/api/app/**", "lib/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    working-directory: mobile
+
+jobs:
+  # The website must still build, and the new addresses must answer, in the same
+  # Cloudflare runtime it uses live. Nothing is deployed.
+  website:
+    runs-on: ubuntu-24.04
+    defaults: { run: { working-directory: . } }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: NEXT_PUBLIC_PUBLISH_ENV=production npm run cf:build
+      - name: Ask the built site
+        run: |
+          npx wrangler dev --port 8787 > wrangler.log 2>&1 &
+          for i in $(seq 1 40); do curl -sf -o /dev/null http://localhost:8787/login && break; sleep 2; done
+          ask() { curl -s -o body.txt -w '%{http_code}' "$@" http://localhost:8787$URL; echo; cat body.txt | head -c 200; echo; }
+          URL=/api/app/me; test "$(ask | head -1)" = 401
+          test "$(ask -H 'Authorization: Bearer aaa.bbb.ccc' | head -1)" = 401
+          curl -si -X OPTIONS -H 'Origin: https://localhost' http://localhost:8787/api/app/reports | grep -i 'access-control-allow-origin: https://localhost'
+          ! curl -si -X OPTIONS -H 'Origin: https://example.com' http://localhost:8787/api/app/reports | grep -i 'access-control-allow-origin'
+          URL=/login; test "$(ask | head -1)" = 200
+      - if: failure()
+        run: tail -80 wrangler.log || true
+
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ hashFiles('mobile/android/**/*.gradle', 'mobile/package-lock.json') }}
+      # One throwaway test key for every test build, so a new test app installs over
+      # the old one. It signs only "ReadMyReport Test", never the Play app.
+      - uses: actions/cache@v4
+        with: { path: ~/.android/debug.keystore, key: rmr-test-key-v1 }
+      - run: npm ci
+      - run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+      - name: Test app (talks to readmyreport.com)
+        run: |
+          npm run android
+          cd android && ./gradlew --no-daemon assembleDebug
+          cp app/build/outputs/apk/debug/app-debug.apk ../ReadMyReport-test.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: ReadMyReport-test, path: mobile/ReadMyReport-test.apk }
+      - name: Same app pointed at a pretend server, for the automatic test
+        env:
+          VITE_API: http://10.0.2.2:4310
+          VITE_SUPABASE_URL: http://10.0.2.2:4310
+          VITE_EXTRA_CONNECT: http://10.0.2.2:4310
+        run: |
+          sed -i 's/"android": { /"android": { "allowMixedContent": true, /' capacitor.config.json
+          npm run android
+          cd android && ./gradlew --no-daemon assembleDebug -PrmrMock=true
+          cp app/build/outputs/apk/debug/app-debug.apk ../mock.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: mock, path: mobile/mock.apk, retention-days: 2 }
+
+  phone-test:
+    needs: build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        api: [29, 36]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24, cache: npm, cache-dependency-path: mobile/package-lock.json }
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with: { path: mobile/apk, merge-multiple: true }
+      - name: Allow fast emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          working-directory: mobile
+          script: node tests/phone.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: "phone-${{ matrix.api }}", path: mobile/test-output }
