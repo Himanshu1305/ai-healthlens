@@ -35,7 +35,7 @@ const LONG_EDGE = 2400;
 /** Straighten, shrink and re-save as JPEG. This also drops the photo's hidden
  *  data (place, time, phone model). */
 export async function cleanPhoto(source: Blob, page: number): Promise<File> {
-  const bitmap = await createImageBitmap(source, { imageOrientation: "from-image" });
+  const bitmap = await createImageBitmap(source); // turned upright by default; naming the option breaks older phones
   const scale = Math.min(1, LONG_EDGE / Math.max(bitmap.width, bitmap.height));
   const canvas = document.createElement("canvas");
   canvas.width = Math.round(bitmap.width * scale);
