@@ -57,12 +57,13 @@ describe("batch2 phase1: report-limit bypass logic (pure)", () => {
   // Session B changed the commercial model: the free tier is now 2 reports EVER
   // (was 1/month) and pro is UNLIMITED reports (was 10/month) — "report 3 and
   // beyond" is what Pro unlocks. Limits are derived from lib/entitlements.ts.
-  it("plan 'free' is still subject to the report count limit (now 2)", () => {
+  // Jan 2027: the free tier is 1 report per calendar month.
+  it("plan 'free' is still subject to the report count limit (now 1 a month)", () => {
     expect(planBypassesReportLimit("free")).toBe(false);
-    expect(REPORT_LIMITS.free).toBe(2);
-    // The 1st and 2nd reports are allowed; a 3rd is not.
+    expect(REPORT_LIMITS.free).toBe(1);
+    // The month's 1st report is allowed; a 2nd is not.
     expect(isWithinReportLimit("free", 0)).toBe(true);
-    expect(isWithinReportLimit("free", 1)).toBe(true);
+    expect(isWithinReportLimit("free", 1)).toBe(false);
     expect(isWithinReportLimit("free", 2)).toBe(false);
   });
 
@@ -94,8 +95,7 @@ describe("batch2 phase1: report-limit bypass logic (pure)", () => {
     expect(planBypassesReportLimit(null)).toBe(false);
     expect(planBypassesReportLimit(undefined)).toBe(false);
     expect(isWithinReportLimit(undefined, 0)).toBe(true); // free's first report
-    expect(isWithinReportLimit(undefined, 1)).toBe(true); // free's second report
-    expect(isWithinReportLimit(undefined, 2)).toBe(false); // at the free limit
+    expect(isWithinReportLimit(undefined, 1)).toBe(false); // at the free limit (1 a month)
   });
 });
 

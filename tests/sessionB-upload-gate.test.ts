@@ -19,9 +19,8 @@ import { canUploadReport } from "@/lib/entitlements";
 
 describe("upload gate — pure decision", () => {
   // --- Positive ---
-  it("free with 0 or 1 reports is allowed", () => {
+  it("free with no report this month is allowed", () => {
     expect(evaluateUploadGate("free", 0).allowed).toBe(true);
-    expect(evaluateUploadGate("free", 1).allowed).toBe(true);
   });
 
   it("a pro user with 50 reports is allowed", () => {
@@ -29,12 +28,12 @@ describe("upload gate — pure decision", () => {
   });
 
   // --- Negative ---
-  it("free with 2 reports is blocked with the structured 402 body", () => {
-    const r = evaluateUploadGate("free", 2);
+  it("free with 1 report this month is blocked with the structured 402 body", () => {
+    const r = evaluateUploadGate("free", 1);
     expect(r.allowed).toBe(false);
     expect(r.body).toEqual({
       error: "report_limit_reached",
-      limit: 2,
+      limit: 1,
       plan: "free",
     });
   });
@@ -42,7 +41,7 @@ describe("upload gate — pure decision", () => {
   it("the 402 body always carries error, limit and plan", () => {
     const b = evaluateUploadGate("free", 5).body!;
     expect(b).toHaveProperty("error", "report_limit_reached");
-    expect(b).toHaveProperty("limit", 2);
+    expect(b).toHaveProperty("limit", 1);
     expect(b).toHaveProperty("plan", "free");
   });
 

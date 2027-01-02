@@ -15,7 +15,8 @@ export type FlagKey =
   | "early_values"
   | "explanation_low_thinking"
   | "explanation_low_thinking_bench"
-  | "free_reader_shadow";
+  | "free_reader_shadow"
+  | "critical_limits";
 
 const TTL_MS = 30_000;
 let cache: { at: number; values: Map<string, boolean> } | null = null;

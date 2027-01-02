@@ -27,7 +27,8 @@ export const PRICING_TIERS: PricingTier[] = [
     priceUSD: 0,
     tagline: "Understand a report, at no cost.",
     features: [
-      "2 reports, kept until you delete them",
+      "1 report every month, kept until you delete it",
+      "Doctor-visit PDF",
       "Every value, unit, range and flag in full",
       "Plain-language explanations",
       "Questions to bring to your doctor",
@@ -77,8 +78,8 @@ export type PlanId = "free" | "pro" | "unlimited" | "admin";
 
 /**
  * Report allowance per plan, DERIVED from `lib/entitlements.ts` (never a
- * duplicated literal). `null` = unlimited (bypasses the limit). Session B set
- * the free tier to 2 reports EVER (was 1); pro and up are unlimited.
+ * duplicated literal). `null` = unlimited (bypasses the limit). Jan 2027: the free
+ * tier is 1 report per calendar month (was 2 EVER); pro and up are unlimited.
  */
 export const REPORT_LIMITS: Record<PlanId, number | null> = {
   free: entitlementsFor("free").maxReports,

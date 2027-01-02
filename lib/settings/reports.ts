@@ -6,6 +6,7 @@
  * on a report the caller owns. Pure ownership check + a service-role cascade.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { removeReportFiles } from "@/lib/storage/intake-files";
 
 /** A report may be deleted only by its owner. */
 export function canDeleteReport(
@@ -39,6 +40,8 @@ export async function deleteReport(
   }
 
   // Remove derived rows first, then the report. Scoped strictly to this id.
+  // Jan 2027 — also remove any uploaded file still in storage.
+  await removeReportFiles(admin, userId, reportId);
   await admin.from("report_parameters").delete().eq("report_id", reportId);
   await admin.from("analyses").delete().eq("report_id", reportId);
   await admin.from("reports").delete().eq("id", reportId);

@@ -475,6 +475,24 @@ async function flagOn(service, key2, fallback = false) {
   return v === void 0 ? fallback : v;
 }
 
+// lib/storage/intake-files.ts
+var BUCKET = "intake";
+async function removeFolder(service, folder) {
+  try {
+    const { data: files } = await service.storage.from(BUCKET).list(folder, { limit: 1e3 });
+    const paths = (files ?? []).filter((f) => f.name).map((f) => `${folder}/${f.name}`);
+    if (!paths.length) return 0;
+    await service.storage.from(BUCKET).remove(paths);
+    return paths.length;
+  } catch (err) {
+    console.error(`[intake] remove ${folder} failed: ${err?.message}`);
+    return 0;
+  }
+}
+async function removeReportFiles(service, ownerId, reportId) {
+  return removeFolder(service, `${ownerId ?? "anon"}/${reportId}`);
+}
+
 // lib/crypto/fields.ts
 import { createCipheriv, createDecipheriv, randomBytes } from "node:crypto";
 var VERSION = "v1";
@@ -1969,6 +1987,48 @@ function compareReaders(ai, free, text, ms) {
   };
 }
 
+// lib/pipeline/critical-limits.ts
+function unitGroup(raw) {
+  const u = (raw ?? "").toLowerCase().replace(/[µμ]/g, "u").replace(/³/g, "^3").replace(/\s+/g, "").replace(/^x/, "").replace(/\*/g, "^").replace(/(per|cells)/g, "").replace(/\./g, "");
+  if (u === "" || u === "ratio" || u === "inr") return "ratio";
+  if (/^(10\^3|thou|k)\/(ul|cumm|cmm|mm3|mm\^3)$/.test(u) || /^10\^9\/l$/.test(u)) return "k_per_ul";
+  if (/^\/?(ul|cumm|cmm|mm3|mm\^3)$/.test(u)) return "per_ul";
+  if (/^lakhs?\/(cumm|ul|mm3)$/.test(u)) return "lakh_per_ul";
+  if (u === "mmol/l" || u === "meq/l") return "mmol_l";
+  if (u === "mg/dl") return "mg_dl";
+  if (u === "g/dl" || u === "gm/dl" || u === "gms/dl") return "g_dl";
+  return null;
+}
+var MAYO = "Mayo Clinic Laboratories, Critical Values / Critical Results List";
+var IOWA = "University of Iowa Health Care, Critical Laboratory Tests and Values (adults)";
+var MSSM = "Mount Sinai (Icahn) Pathology, Critical Value Notification List";
+var CRITICAL_LIMITS = [
+  { canonicalName: "hemoglobin", group: "g_dl", low: 6, high: 20, source: MAYO },
+  { canonicalName: "platelet_count", group: "k_per_ul", low: 40, high: 1e3, source: MAYO },
+  { canonicalName: "platelet_count", group: "per_ul", low: 4e4, high: 1e6, source: MAYO },
+  { canonicalName: "platelet_count", group: "lakh_per_ul", low: 0.4, high: 10, source: MAYO },
+  { canonicalName: "wbc", group: "k_per_ul", low: null, high: 100, source: MAYO },
+  { canonicalName: "wbc", group: "per_ul", low: null, high: 1e5, source: MAYO },
+  { canonicalName: "absolute_neutrophil_count", group: "k_per_ul", low: 0.5, high: null, source: MAYO },
+  { canonicalName: "absolute_neutrophil_count", group: "per_ul", low: 500, high: null, source: MAYO },
+  { canonicalName: "sodium", group: "mmol_l", low: 120, high: 160, source: MAYO },
+  { canonicalName: "potassium", group: "mmol_l", low: 2.8, high: 6.2, source: IOWA },
+  { canonicalName: "fasting_glucose", group: "mg_dl", low: 50, high: 450, source: IOWA },
+  { canonicalName: "random_glucose", group: "mg_dl", low: 50, high: 450, source: IOWA },
+  { canonicalName: "calcium", group: "mg_dl", low: 6.5, high: 13, source: MSSM },
+  { canonicalName: "magnesium", group: "mg_dl", low: 1, high: 5, source: MSSM },
+  { canonicalName: "bicarbonate", group: "mmol_l", low: 12, high: 40, source: MSSM },
+  { canonicalName: "total_bilirubin", group: "mg_dl", low: null, high: 15, source: MSSM },
+  { canonicalName: "inr", group: "ratio", low: null, high: 5, source: MAYO }
+];
+function criticalLimitFor(canonicalName, printedUnit) {
+  if (!canonicalName) return null;
+  const g = unitGroup(printedUnit);
+  if (!g) return null;
+  const hit = CRITICAL_LIMITS.find((l) => l.canonicalName === canonicalName && l.group === g);
+  return hit ? { low: hit.low, high: hit.high } : null;
+}
+
 // lib/pipeline/canonicalize.ts
 import { distance } from "npm:fastest-levenshtein@1.0.16";
 
@@ -2940,6 +3000,13 @@ async function canonicalizeRows(rows, supabase, region = "GLOBAL", opts = {}) {
       refLow = null;
       refHigh = null;
       refSource = "none";
+    }
+    if (opts.criticalLimits && criticalLow === null && criticalHigh === null && printedValue !== null) {
+      const lim = criticalLimitFor(param.canonicalName, row.unit);
+      if (lim) {
+        criticalLow = lim.low;
+        criticalHigh = lim.high;
+      }
     }
     const flag = printedValue === null ? flagFromWords(row.rawValue, row.printedRangeText) : flagFromBounds(canonicalValue, refLow, refHigh, criticalLow, criticalHigh);
     matches.push({
@@ -9646,6 +9713,13 @@ async function runEdgePipeline(reportId, deps = {}) {
     } catch {
     }
     await supabase.from("usage_events").delete().eq("report_id", reportId);
+    if (!deps.download && !deps.downloadAll) {
+      try {
+        const { data: r2 } = await supabase.from("reports").select("owner_id").eq("id", reportId).maybeSingle();
+        await removeReportFiles(supabase, r2?.owner_id ?? null, reportId);
+      } catch {
+      }
+    }
     return { ok: false, status: "failed", failure_stage: stage2 };
   };
   const doExtractPdf = deps.extractPdf ?? extractPdfText;
@@ -10049,7 +10123,15 @@ async function runEdgePipeline(reportId, deps = {}) {
     let labComments = [];
     let panelSummary = [];
     try {
-      const allMatches = await doCanon(rows, supabase, region, { resolver: nameResolver });
+      let criticalLimits = false;
+      if (!deps.canonicalize && ageBand2 !== "under 18" && await flagOn(supabase, "critical_limits", false)) {
+        criticalLimits = true;
+        if (report.member_id) {
+          const { data: m } = await supabase.from("family_members").select("is_minor").eq("id", report.member_id).maybeSingle();
+          if (m?.is_minor) criticalLimits = false;
+        }
+      }
+      const allMatches = await doCanon(rows, supabase, region, { resolver: nameResolver, criticalLimits });
       labComments = collectLabComments(allMatches.filter(keepQualityMatch));
       matches = dedupeMatches(allMatches.filter(keepQualityMatch));
       if (!matches.length) throw new Error("no_parameters_extracted");

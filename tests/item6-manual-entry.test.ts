@@ -40,6 +40,7 @@ function fakeService() {
       b.select = chain;
       b.eq = chain;
       b.neq = chain;
+      b.gte = chain;
       b.insert = (row: Record<string, unknown>) => {
         state.inserts.push({ table, row });
         return Promise.resolve({ error: table === "reports" ? state.insertError : null });
@@ -92,6 +93,13 @@ import { sameUnit } from "@/lib/manual/units";
 import { valueBandScale } from "@/lib/results/value-band-scale";
 import { buildResultsView } from "@/lib/results/build";
 import { synthesisSafetyViolations } from "@/lib/content/synthesis-safety";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 
 const row = (o: Record<string, unknown> = {}) => ({ name: "Hemoglobin", value: "11", unit: "g/dL", ...o });
 

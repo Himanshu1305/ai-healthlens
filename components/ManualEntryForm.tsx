@@ -49,12 +49,16 @@ const INPUT =
 export function ManualEntryForm({
   tests,
   members = [],
+  signedIn = true,
 }: {
   tests: TestOption[];
   members?: UploadMember[];
+  /** Guests see a consent tick-box (checked again on the server). */
+  signedIn?: boolean;
 }) {
   const t = useTranslations("manual");
   const u = useTranslations("upload");
+  const [guestConsent, setGuestConsent] = useState(false);
   const router = useRouter();
   const listId = useId();
   const nextId = useRef(1);
@@ -129,7 +133,7 @@ export function ManualEntryForm({
 
   async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (submitting || (req.required && !attestationOk)) return;
+    if (submitting || (req.required && !attestationOk) || (!signedIn && !guestConsent)) return;
     const filled = rows.filter((r) => !isBlank(r));
     if (filled.length === 0) return setErr({ key: "errNoRows" });
     if (filled.some(isBadRow)) {
@@ -150,6 +154,7 @@ export function ManualEntryForm({
             low: low.trim(),
             high: high.trim(),
           })),
+          ...(!signedIn ? { guestConsent } : {}),
           ...(member
             ? {
                 memberId: member.id,
@@ -433,10 +438,27 @@ export function ManualEntryForm({
         </p>
       )}
 
+      {!signedIn && (
+        <label className="flex min-h-11 items-start gap-3" data-testid="guest-consent">
+          <input
+            type="checkbox"
+            checked={guestConsent}
+            onChange={(e) => setGuestConsent(e.target.checked)}
+            className="size-5 shrink-0 translate-y-0.5"
+          />
+          <span className="text-sm text-ink">
+            {u("guestConsent")}{" "}
+            <a href="/legal/privacy" className="underline">
+              {u("guestConsentLink")}
+            </a>
+          </span>
+        </label>
+      )}
+
       <button
         type="submit"
         data-testid="manual-submit"
-        disabled={submitting || (req.required && !attestationOk)}
+        disabled={submitting || (req.required && !attestationOk) || (!signedIn && !guestConsent)}
         className="min-h-12 w-full rounded-md bg-brand px-5 py-3 text-base font-medium text-brand-foreground hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-50"
       >
         {submitting ? t("submitting") : t("submit")}

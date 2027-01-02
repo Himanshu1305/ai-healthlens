@@ -77,6 +77,13 @@ export default async function EnterResultsPage() {
   const t = await getTranslations({ locale, namespace: "manual" });
   const messages = await getMessages({ locale });
   const members = await loadFamilyMembers();
+  // Guests (no account) tick a consent box on the form; the server checks it.
+  let signedIn = false;
+  try {
+    signedIn = !!(await (await createClient()).auth.getUser()).data.user;
+  } catch {
+    signedIn = false;
+  }
 
   // Structured data stays English, matching the page's metadata.
   const m = en.manual;
@@ -138,7 +145,7 @@ export default async function EnterResultsPage() {
           locale={locale}
           messages={{ manual: messages.manual, upload: messages.upload }}
         >
-          <ManualEntryForm tests={TESTS} members={members} />
+          <ManualEntryForm tests={TESTS} members={members} signedIn={signedIn} />
         </NextIntlClientProvider>
       </div>
 

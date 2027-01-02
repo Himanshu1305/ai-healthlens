@@ -5,6 +5,13 @@
  */
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
+// Jan 2027 — server-side consent gate: these tests are about other behaviour,
+// so consent is granted here (the gate itself is tested in consent-upload-gate).
+vi.mock("@/lib/consent/upload-gate", () => ({
+  uploadConsentOk: async () => true,
+  parseGuestConsent: () => true,
+}));
+
 
 const ME = "11111111-1111-4111-8111-111111111111";
 const OTHER = "99999999-9999-4999-8999-999999999999";

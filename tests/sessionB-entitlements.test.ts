@@ -27,8 +27,9 @@ function reqWith(headers: Record<string, string>): Request {
 }
 
 describe("sessionB entitlements — positive", () => {
-  it("free has maxReports 2", () => {
-    expect(entitlementsFor("free").maxReports).toBe(2);
+  it("free has maxReports 1 a month (Jan 2027)", () => {
+    expect(entitlementsFor("free").maxReports).toBe(1);
+    expect(entitlementsFor("free").reportsPeriod).toBe("month");
   });
 
   it("pro has maxReports null (unlimited)", () => {
@@ -41,8 +42,9 @@ describe("sessionB entitlements — positive", () => {
     expect(entitlementsFor("admin").assistant).toBe(true);
   });
 
-  it("canUploadReport('free', 1) is true", () => {
-    expect(canUploadReport("free", 1)).toBe(true);
+  it("canUploadReport('free', 0) is true and ('free', 1) is false", () => {
+    expect(canUploadReport("free", 0)).toBe(true);
+    expect(canUploadReport("free", 1)).toBe(false);
   });
 
   it("canUploadReport('pro', 500) is true", () => {
@@ -75,10 +77,10 @@ describe("sessionB entitlements — negative (fail closed)", () => {
   it("an unknown plan string returns free entitlements (fail closed)", () => {
     const e = entitlementsFor("superadmin");
     expect(e).toEqual(entitlementsFor("free"));
-    expect(e.maxReports).toBe(2);
+    expect(e.maxReports).toBe(1);
     expect(e.assistant).toBe(false);
     expect(isPaid("superadmin")).toBe(false);
-    expect(canUploadReport("superadmin", 2)).toBe(false);
+    expect(canUploadReport("superadmin", 1)).toBe(false);
   });
 
   it("free has zero family members", () => {
@@ -89,11 +91,11 @@ describe("sessionB entitlements — negative (fail closed)", () => {
     expect(currencyForCountry(null)).toBe("USD");
   });
 
-  it("free grants none of the gated tools", () => {
+  it("free grants none of the gated tools except the doctor PDF (Jan 2027)", () => {
     const e = entitlementsFor("free");
     expect(e.trendInsights).toBe(false);
     expect(e.comparisonQuestions).toBe(false);
-    expect(e.doctorVisitPdf).toBe(false);
+    expect(e.doctorVisitPdf).toBe(true);
     expect(e.assistant).toBe(false);
     expect(e.retestReminders).toBe(false);
     expect(isPaid("free")).toBe(false);
@@ -123,14 +125,14 @@ describe("sessionB entitlements — edge", () => {
   });
 
   it("null/undefined plan resolves to free entitlements", () => {
-    expect(entitlementsFor(null).maxReports).toBe(2);
-    expect(entitlementsFor(undefined).maxReports).toBe(2);
+    expect(entitlementsFor(null).maxReports).toBe(1);
+    expect(entitlementsFor(undefined).maxReports).toBe(1);
   });
 });
 
 describe("sessionB pricing constants", () => {
   it("REPORT_LIMITS is derived from entitlements", () => {
-    expect(REPORT_LIMITS.free).toBe(2);
+    expect(REPORT_LIMITS.free).toBe(1);
     expect(REPORT_LIMITS.pro).toBeNull();
     expect(REPORT_LIMITS.unlimited).toBeNull();
     expect(REPORT_LIMITS.admin).toBeNull();

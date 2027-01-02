@@ -1,3 +1,4 @@
+import { reportCountSince } from "@/lib/entitlements";
 /**
  * POST /api/reports/manual — create a report from hand-entered values.
  *
@@ -11,6 +12,7 @@
  * (0011) does not send it to the Edge Function.
  */
 import { checkDailyBudget, BUSY_BODY } from "@/lib/ai/budget";
+import { parseGuestConsent, uploadConsentOk } from "@/lib/consent/upload-gate";
 import { NextResponse, type NextRequest } from "next/server";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createClient, createServiceClient } from "@/lib/supabase/server";
@@ -140,6 +142,12 @@ export async function POST(request: NextRequest) {
     const {
       data: { user },
     } = await supabase.auth.getUser();
+    // Jan 2027 — consent is enforced on the SERVER, not only by the /upload page
+    // (lib/consent/upload-gate.ts): an account needs its recorded consent; a guest
+    // needs the explicit consent tick from the form.
+    if (!(await uploadConsentOk(supabase, user?.id ?? null, parseGuestConsent(input.guestConsent)))) {
+      return NextResponse.json({ error: "consent_required" }, { status: 403 });
+    }
     const ownerId = user?.id ?? null;
     const service = createServiceClient();
 
@@ -200,7 +208,8 @@ export async function POST(request: NextRequest) {
         .from("reports")
         .select("id", { count: "exact", head: true })
         .eq("owner_id", ownerId)
-        .neq("status", "failed");
+        .neq("status", "failed")
+        .gte("created_at", reportCountSince(profile?.plan ?? "free") ?? "1970-01-01T00:00:00Z");
       const gate = evaluateUploadGate(profile?.plan ?? "free", count ?? 0, { signedIn: true });
       if (!gate.allowed) return NextResponse.json(gate.body, { status: 402 });
     } else {

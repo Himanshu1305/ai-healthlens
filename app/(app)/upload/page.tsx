@@ -1,3 +1,4 @@
+import { reportCountSince } from "@/lib/entitlements";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
@@ -43,7 +44,8 @@ async function atReportLimit(): Promise<boolean> {
     .from("reports")
     .select("id", { count: "exact", head: true })
     .eq("owner_id", user.id)
-    .neq("status", "failed");
+    .neq("status", "failed")
+    .gte("created_at", reportCountSince(profile?.plan ?? "free") ?? "1970-01-01T00:00:00Z");
 
   return !canUploadReportNow(profile?.plan ?? "free", count ?? 0);
 }
@@ -78,6 +80,8 @@ export default async function UploadPage() {
   const documents = await documentsAvailable(createServiceClient());
   const gated = await atReportLimit();
   const members = gated ? [] : await loadFamilyMembers();
+  // Guests (no account) tick a consent box on the form; the server checks it.
+  const signedIn = !!(await (await createClient()).auth.getUser()).data.user;
 
   return (
     <div
@@ -110,7 +114,7 @@ export default async function UploadPage() {
         <>
           <div className="mt-8">
             <LocalizedSection locale={locale} namespaces={["upload", "documents"]}>
-              <UploadForm members={members} documents={documents} />
+              <UploadForm members={members} documents={documents} signedIn={signedIn} />
             </LocalizedSection>
           </div>
           <p className="mt-4 text-sm" data-testid="upload-manual-link">

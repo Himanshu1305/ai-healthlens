@@ -180,7 +180,7 @@ export default function AnnualBloodTestReviewPage() {
       >
         <h2 className="font-serif text-xl font-semibold text-ink">Start tracking your results</h2>
         <p className="mt-1.5 text-sm text-muted">
-          Your first 2 reports are free to upload and read. The annual review is part of Pro, once
+          One report a month is free to upload and read. The annual review is part of Pro, once
           you have reports to compare.
         </p>
         <div className="mt-4 flex flex-wrap gap-3">

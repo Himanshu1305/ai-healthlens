@@ -15,7 +15,7 @@ const rows = buildCompareRows();
 
 function expectedCell(e: Entitlements, field: keyof Entitlements): string {
   const v = e[field];
-  if (field === "maxReports") return v === null ? "Unlimited" : `${v} ever`;
+  if (field === "maxReports") return v === null ? "Unlimited" : e.reportsPeriod === "month" ? `${v} a month` : `${v} ever`;
   if (field === "familyMembers") return (v as number) > 0 ? `Up to ${v}` : "—";
   return v ? "Yes" : "—";
 }
@@ -29,9 +29,9 @@ describe("compare rows — derived from entitlements (source of truth)", () => {
     }
   });
 
-  it("the reports row reflects the plan limits (2 ever vs Unlimited)", () => {
+  it("the reports row reflects the plan limits (1 a month vs Unlimited)", () => {
     const reports = rows.find((r) => r.field === "maxReports")!;
-    expect(reports.free).toBe("2 ever");
+    expect(reports.free).toBe("1 a month");
     expect(reports.pro).toBe("Unlimited");
   });
 

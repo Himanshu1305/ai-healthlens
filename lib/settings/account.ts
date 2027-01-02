@@ -1,4 +1,5 @@
 /** lib/settings/account.ts — account deletion (two-step, cascade). */
+import { removeAccountFiles } from "@/lib/storage/intake-files";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { brand } from "@/lib/brand";
 
@@ -46,6 +47,8 @@ export async function deleteAccount(
   admin: SupabaseClient,
   userId: string,
 ): Promise<void> {
+  // Jan 2027 — remove uploaded files first (the database cascade can't reach storage).
+  await removeAccountFiles(admin, userId);
   const { error } = await admin.auth.admin.deleteUser(userId);
   if (error) throw error;
 }

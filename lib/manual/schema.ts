@@ -50,6 +50,8 @@ export const manualReportSchema = z.strictObject({
   permissionGranted: z.boolean().optional(),
   minorGuardian: z.boolean().optional(),
   signature: z.string().max(MANUAL_MAX_NAME).optional(),
+  /** Guests only: the explicit consent tick (lib/consent/upload-gate). */
+  guestConsent: z.boolean().optional(),
 });
 
 export type ManualReportInput = z.infer<typeof manualReportSchema>;

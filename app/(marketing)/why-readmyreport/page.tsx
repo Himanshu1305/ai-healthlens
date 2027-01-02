@@ -160,7 +160,7 @@ export default async function WhyReadMyReportPage() {
           href="/upload"
           className="inline-flex min-h-11 items-center justify-center rounded-full border border-hairline px-5 py-3 text-sm font-medium text-ink hover:border-ink/40"
         >
-          Try it free — your first two reports are free
+          Try it free — 1 report free every month
         </Link>
         </div>
       </div>
