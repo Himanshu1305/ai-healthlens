@@ -47,6 +47,9 @@ try {
   sh("settings", "put", "global", "window_animation_scale", "0");
   sh("locale", "list").slice(0, 1);
 } catch { /* not every version has it */ }
+// The emulator's own home screen sometimes freezes; its pop-up would swallow our key presses.
+try { sh("settings", "put", "global", "hide_error_dialogs", "1"); } catch { /* not every version has it */ }
+for (let i = 0; i < 5 && /isn't responding|isn&apos;t responding|keeps stopping/.test(ui()); i++) { press(/text="(Wait|Close app)"/); await wait(3000); }
 const engine = +(/Current WebView package.*\([\w.]+, (\d+)\./.exec(sh("dumpsys", "webviewupdate"))?.[1] ?? 999);
 console.log("browser engine:", engine);
 if (engine < 95) {
@@ -98,6 +101,7 @@ if (engine < 95) {
   left.push(...outside.split("\n").filter((f) => /\.(jpe?g|png|pdf)$/i.test(f)));
   assert.deepEqual(left, [], "a photo or PDF was left on the phone");
   const log = adb("logcat", "-d").toString();
+  assert.ok(!/ANR in com\.readmyreport/.test(log), "the app froze");
   assert.ok(!/FATAL EXCEPTION[\s\S]{0,300}readmyreport/.test(log), "the app crashed");
   const leak = log.split("\n").filter((l) => /Hemoglobin|what your result means|right-password|test@example\.com/.test(l));
   assert.deepEqual(leak, [], "health data or sign-in details in the phone's log");
