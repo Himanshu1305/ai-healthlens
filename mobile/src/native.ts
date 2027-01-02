@@ -64,6 +64,18 @@ async function readThenRemove(item: { uri?: string; webPath?: string }): Promise
   }
 }
 
+/** The camera tool also leaves its own full-size copy behind. Remove every photo
+ *  or PDF from the app's temporary folders: after each use and at every start. */
+export async function clearLeftovers() {
+  if (!isPhone) return;
+  for (const [directory, path] of [[Directory.Cache, ""], [Directory.External, "Pictures"]] as const) {
+    const { files } = await Filesystem.readdir({ directory, path }).catch(() => ({ files: [] }));
+    for (const f of files)
+      if (f.type === "file" && /\.(jpe?g|png|webp|heic|pdf)$/i.test(f.name))
+        await Filesystem.deleteFile({ directory, path: path ? `${path}/${f.name}` : f.name }).catch(() => {});
+  }
+}
+
 const cancelled = (e: unknown) => /cancel/i.test(String((e as Error)?.message ?? e)) || (e as { code?: string })?.code === "OS-PLUG-CAMR-0006";
 
 /** null = the person closed the camera. */
@@ -74,6 +86,8 @@ export async function takePhoto(page: number): Promise<File | null> {
   } catch (e) {
     if (cancelled(e)) return null;
     throw e;
+  } finally {
+    await clearLeftovers();
   }
 }
 
@@ -90,6 +104,8 @@ export async function pickPhotos(have: number): Promise<File[]> {
   } catch (e) {
     if (cancelled(e)) return [];
     throw e;
+  } finally {
+    await clearLeftovers();
   }
 }
 

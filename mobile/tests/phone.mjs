@@ -6,6 +6,7 @@
 import { _android as android } from "playwright";
 import { execFileSync } from "node:child_process";
 import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import sharp from "sharp";
 import assert from "node:assert/strict";
 import { startMock } from "./mock-server.mjs";
 import { journey } from "./journey.mjs";
@@ -63,7 +64,8 @@ try {
   ({ device, page } = await open("apk/mock.apk"));
   await journey(page, server, {
     shot: async (n) => { await wait(500); shot(n); },
-    back: async () => { sh("input", "keyevent", "4"); await wait(700); },
+    // Let the keyboard finish closing first: Android gives it the first Back press.
+    back: async () => { await wait(900); sh("input", "keyevent", "4"); await wait(700); },
     photo: async () => {
       await wait(4000); shot("camera");
       for (let i = 0; i < 12; i++) {
@@ -77,6 +79,9 @@ try {
   await wait(500);
   // The camera's temporary copy must be gone.
   const left = sh("run-as", PKG, "find", "cache", "files", "-type", "f").split("\n").filter((f) => /\.(jpe?g|png|pdf)$/i.test(f) && !/WebView/i.test(f));
+  let outside = "";
+  try { outside = sh("find", `/sdcard/Android/data/${PKG}`, "/sdcard/Pictures", "-type", "f"); } catch { /* nothing there */ }
+  left.push(...outside.split("\n").filter((f) => /\.(jpe?g|png|pdf)$/i.test(f)));
   assert.deepEqual(left, [], "a photo or PDF was left on the phone");
   const log = adb("logcat", "-d").toString();
   assert.ok(!/FATAL EXCEPTION[\s\S]{0,300}readmyreport/.test(log), "the app crashed");
@@ -92,7 +97,7 @@ try {
 // Small copies of the (made-up) screens in the build log, so they can be looked at from there.
 for (const f of readdirSync(out).filter((x) => x.endsWith(".png")).sort()) {
   try {
-    const jpg = execFileSync("convert", [out + f, "-resize", "360x", "-quality", "55", "jpg:-"], { maxBuffer: 9e6 }).toString("base64");
+    const jpg = (await sharp(out + f).resize(360).jpeg({ quality: 55 }).toBuffer()).toString("base64");
     console.log(`SHOT ${f} ${jpg}`);
   } catch { /* no picture tool */ }
 }

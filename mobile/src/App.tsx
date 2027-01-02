@@ -3,7 +3,7 @@ import { App as Phone } from "@capacitor/app";
 import { api, ApiError, setApiLang, type Consents, type FullReport, type Me } from "./api";
 import { signOut, supabase } from "./auth";
 import { LangContext, WORDS, type Lang } from "./i18n";
-import { canLock, clearShared, isOutside, isPhone, unlock, vault } from "./native";
+import { canLock, clearLeftovers, clearShared, isOutside, isPhone, unlock, vault } from "./native";
 import { Button, Icon, Problem, Spinner } from "./ui";
 import { SignIn } from "./screens/SignIn";
 import { Consent } from "./screens/Consent";
@@ -41,7 +41,7 @@ export function App() {
       setLang(l);
       setLockOn(savedLock === "on");
       setLocked(savedLock === "on");
-      if (isPhone) void clearShared();
+      if (isPhone) void Promise.all([clearShared(), clearLeftovers()]);
       const { data } = await supabase.auth.getSession().catch(() => ({ data: { session: null } }));
       setUserId(data.session?.user.id ?? null);
       setReady(true);
