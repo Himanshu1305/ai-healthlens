@@ -2,6 +2,8 @@ import { getParameterPage } from "@/content/parameters/data";
 import { nativeRangeText, splitLtrRuns } from "@/lib/i18n/range-text";
 import Link from "next/link";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
+import { ReportCheckCta } from "@/components/ReportCheckCta";
+import { relatedLangLinks, RELATED_HEADING } from "@/lib/i18n/related-lang";
 import { Disclosure } from "@/components/Disclosure";
 import { brand } from "@/lib/brand";
 import { article as articleLd, faqPage, breadcrumbList, jsonLdString, medicalTest } from "@/lib/seo/jsonld";
@@ -33,6 +35,7 @@ export function LangParameterView({
   const dir = config.code === "ar" ? "rtl" : "ltr";
   const nativeRange = nativeRangeText(config.code, page.rangeFact);
   const isCutoff = getParameterPage(page.enSlug)?.rangeKind === "cutoff";
+  const related = relatedLangLinks(config.code, page.enSlug);
   const jsonLd = jsonLdString(
     { ...articleLd({ headline: page.h1, description: page.metaDescription, url, datePublished: page.lastReviewed }), inLanguage: config.htmlLang },
     faqPage(page.faqs),
@@ -117,6 +120,8 @@ export function LangParameterView({
         </section>
       )}
 
+      <ReportCheckCta lang={config.code} source="lang-parameter" />
+
       <section className="space-y-2">
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.lowMeans}</h2>
         <p className="leading-relaxed text-muted">{page.lowMeans}</p>
@@ -147,6 +152,19 @@ export function LangParameterView({
             </p>
           )}
         </section>
+      )}
+
+      {related.length > 0 && (
+        <nav className="space-y-2" aria-label={RELATED_HEADING[config.code] ?? "Related"} data-testid="lang-related">
+          <h2 className="font-serif text-xl font-semibold text-ink">{RELATED_HEADING[config.code] ?? "Related"}</h2>
+          <ul className="flex flex-wrap gap-x-4 gap-y-2">
+            {related.map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="font-medium text-brand underline underline-offset-4">{r.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
 
       <div>

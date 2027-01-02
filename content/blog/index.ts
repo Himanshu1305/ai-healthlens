@@ -17,6 +17,9 @@ import { CRP_ARTICLE } from "./crp";
 import { LIPID_PROFILE_ARTICLE } from "./lipid-profile";
 import { LFT_ARTICLE } from "./liver-function-test";
 import { THYROID_PROFILE_ARTICLE } from "./thyroid-profile";
+import { NITRITES_ARTICLE } from "./nitrites-in-urine";
+import { MICROALBUMIN_ARTICLE } from "./microalbumin";
+import { PUS_CELLS_ARTICLE } from "./pus-cells-in-urine";
 
 export const BLOG_ARTICLES: BlogArticle[] = [
   MCV_ARTICLE,
@@ -32,4 +35,7 @@ export const BLOG_ARTICLES: BlogArticle[] = [
   LIPID_PROFILE_ARTICLE,
   LFT_ARTICLE,
   THYROID_PROFILE_ARTICLE,
+  NITRITES_ARTICLE,
+  MICROALBUMIN_ARTICLE,
+  PUS_CELLS_ARTICLE,
 ];

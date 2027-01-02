@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import Link from "next/link";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -216,6 +217,8 @@ export function BlogArticleView({ article: a, path }: { article: BlogArticle; pa
           </Link>
         </div>
       )}
+
+      <ReportCheckCta source="blog" />
 
       <div className="mt-10 max-w-none text-ink">
         {a.sections.map((s) => (

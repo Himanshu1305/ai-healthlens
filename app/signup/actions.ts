@@ -4,6 +4,7 @@ import { createClient, createServiceClient } from "@/lib/supabase/server";
 import { validateSignup, type ValidationError } from "@/lib/auth/validate";
 import { encryptName } from "@/lib/profile/name";
 import { isKnownCountry } from "@/lib/countries";
+import { sanitizeNext } from "@/lib/auth/redirect";
 import { setEducationalEmailPreference, educationalOptInFromForm } from "@/lib/profile/notifications";
 
 export interface SignupState {
@@ -27,6 +28,10 @@ export async function signUp(
   const countryRaw = String(formData.get("country") ?? "").trim().toUpperCase();
   const country = isKnownCountry(countryRaw) ? countryRaw : null;
 
+  // Where to land after the confirmation link (e.g. /upload from a page's
+  // "check my report free" box). Same-origin paths only; default /dashboard.
+  const next = sanitizeNext(String(formData.get("next") ?? ""), "/dashboard");
+
   const v = validateSignup({ name, email, password, confirm });
   if (!v.ok) return { error: v.error };
 
@@ -36,7 +41,7 @@ export async function signUp(
     password,
     options: {
       // Confirmation link establishes the session, then routes new users → /consent.
-      emailRedirectTo: `${appUrl()}/auth/callback?next=%2Fdashboard`,
+      emailRedirectTo: `${appUrl()}/auth/callback?next=${encodeURIComponent(next)}`,
     },
   });
 

@@ -7,7 +7,7 @@ import { signUp, type SignupState } from "@/app/signup/actions";
 import { isValidEmail, isStrongPassword, isValidName } from "@/lib/auth/validate";
 import { countryOptions } from "@/lib/countries";
 
-export function SignupForm({ defaultCountry = "" }: { defaultCountry?: string }) {
+export function SignupForm({ defaultCountry = "", next = "/dashboard" }: { defaultCountry?: string; next?: string }) {
   const t = useTranslations("signup");
   const [name, setName] = useState("");
   const [country, setCountry] = useState(defaultCountry);
@@ -60,6 +60,7 @@ export function SignupForm({ defaultCountry = "" }: { defaultCountry?: string })
 
   return (
     <form action={action} data-testid="signup-form" className="space-y-4">
+      <input type="hidden" name="next" value={next} />
       {errorMessage && (
         <p
           data-testid="signup-error"
