@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import { gluedSlugTarget } from "@/lib/i18n/slug-redirects";
 import { getTranslations } from "next-intl/server";
 import { brand } from "@/lib/brand";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
@@ -62,7 +63,11 @@ export default async function PregnancyTestPage({
 }) {
   const { slug } = await params;
   const test = getPregnancyTest(slug);
-  if (!test) notFound();
+  if (!test) {
+    const to = gluedSlugTarget(slug, PREGNANCY_TESTS.map((t) => t.slug));
+    if (to) permanentRedirect(`/pregnancy/${to}`);
+    notFound();
+  }
 
   const t = await getTranslations("pregnancy");
   const base = baseUrl();

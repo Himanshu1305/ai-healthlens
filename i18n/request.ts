@@ -38,8 +38,13 @@ function deepMerge(
   return out;
 }
 
-export default getRequestConfig(async ({ requestLocale }) => {
-  const requested = await requestLocale;
+// Jan 2027 — do NOT await `requestLocale` unless no locale was passed in:
+// resolving it reads request headers, which made every page on the site
+// dynamic (rebuilt per visit → Cloudflare "Worker exceeded resource limits").
+// This app has no locale routing, so an explicit `locale` (getTranslations /
+// getMessages({ locale })) is the only way a non-English locale is asked for.
+export default getRequestConfig(async ({ locale: explicit }) => {
+  const requested = explicit;
   const locale = requested && MESSAGE_LOCALES.has(requested) ? requested : defaultLocale;
   if (locale === defaultLocale) {
     return { locale: defaultLocale, messages: en };
