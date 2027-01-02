@@ -40,7 +40,7 @@ export function num1(n: number): string {
 
 /** USDA's long labels → the words people use ("Total lipid (fat)" → "fat"). */
 export function nutrientLabel(raw: string): string {
-  let t = raw.replace(/,\s*(by difference|total dietary|total)$/i, "").trim();
+  const t = raw.replace(/,\s*(by difference|total dietary|total)$/i, "").trim();
   if (/^total lipid/i.test(t) || /^total fat$/i.test(t)) return "fat";
   if (/fib(er|re)/i.test(t)) return "fibre";
   if (/^carbohydrate/i.test(t)) return "carbs";
