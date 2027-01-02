@@ -103,7 +103,7 @@ export function ReportCheckCta({
         <p className="leading-relaxed text-ink">{c.body}</p>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <Link
-            href="/upload"
+            href="/signup?next=%2Fupload"
             className="inline-flex rounded-md bg-brand px-5 py-2.5 text-sm font-medium text-brand-foreground hover:opacity-95"
             data-testid="report-check-cta-button"
           >
