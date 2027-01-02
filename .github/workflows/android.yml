@@ -83,10 +83,11 @@ jobs:
   phone-test:
     needs: build
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        api: [29, 36]
+        api: [29, 33, 36]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

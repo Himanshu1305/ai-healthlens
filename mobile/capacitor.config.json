@@ -3,8 +3,8 @@
   "appName": "ReadMyReport",
   "webDir": "dist",
   "loggingBehavior": "none",
-  "server": { "androidScheme": "https" },
-  "android": { "backgroundColor": "#FAF7F2" },
+  "server": { "androidScheme": "https", "errorPath": "outdated.html" },
+  "android": { "backgroundColor": "#FAF7F2", "minWebViewVersion": 95 },
   "plugins": {
     "SplashScreen": { "launchAutoHide": true, "launchShowDuration": 500, "backgroundColor": "#FAF7F2", "showSpinner": false },
     "SystemBars": { "insetsHandling": "css", "initialViewportFitValueHint": "cover", "style": "LIGHT" }

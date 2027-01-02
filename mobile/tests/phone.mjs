@@ -38,13 +38,27 @@ async function open(apk) {
   return { device, page };
 }
 
+// A stuck phone must fail, not run for hours.
+setTimeout(() => { console.error("Error: the phone test got stuck"); try { shot("stuck"); } catch { /* best effort */ } process.exit(1); }, 14 * 60000).unref();
+
 let failed = 0;
 const server = await startMock();
 try {
   sh("settings", "put", "global", "window_animation_scale", "0");
   sh("locale", "list").slice(0, 1);
 } catch { /* not every version has it */ }
-try {
+const engine = +(/Current WebView package[^(]*\([^,]+, (\d+)/.exec(sh("dumpsys", "webviewupdate"))?.[1] ?? 0);
+console.log("browser engine:", engine);
+if (engine < 95) {
+  // An outdated phone must say what to do, never show a blank page.
+  adb("install", "-r", "-g", "apk/ReadMyReport-test.apk");
+  sh("am", "start", "-W", "-n", `${PKG}/com.readmyreport.app.MainActivity`);
+  let seen = "";
+  for (let i = 0; i < 20 && !/Update your phone/.test(seen); i++) { await wait(3000); seen = ui(); }
+  shot("outdated-phone");
+  failed = /Update your phone/.test(seen) ? 0 : 1;
+  console.log(failed ? "Error: no update message" : "outdated phone ok");
+} else try {
   // 1. The app that people install.
   let { device, page } = await open("apk/ReadMyReport-test.apk");
   await page.getByText("Welcome to ReadMyReport").waitFor();
