@@ -21,8 +21,10 @@ export const Logo = ({ size = 28 }: { size?: number }) => (
   </svg>
 );
 
+// Pressing a button while typing: the keyboard closes only after the press counts,
+// so the button cannot slide away from under the finger.
 export const Button = ({ kind = "main", icon, children, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { kind?: "main" | "line" | "red" | "redline" | "text"; icon?: string }) => (
-  <button type="button" {...p} className={`btn ${kind} ${p.className ?? ""}`}>{icon && <Icon name={icon} size={22} />}{children}</button>
+  <button type="button" {...p} onMouseDown={(e) => e.preventDefault()} onClick={(e) => { (document.activeElement as HTMLElement | null)?.blur(); p.onClick?.(e); }} className={`btn ${kind} ${p.className ?? ""}`}>{icon && <Icon name={icon} size={22} />}{children}</button>
 );
 
 export function Bar({ title, onBack, right }: { title: string; onBack: () => void; right?: ReactNode }) {

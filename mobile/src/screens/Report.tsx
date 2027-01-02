@@ -92,7 +92,7 @@ function Check({ id, values, onBack, onNew, onDone }: { id: string; values: Revi
           const r = rangeText(x.low, x.high);
           return (
             <div key={x.index} className={`card tight ${x.unsure ? "unsure" : ""}`}>
-              <div className="between"><label htmlFor={`v${x.index}`}><b>{x.name}</b></label><span className="val"><input id={`v${x.index}`} inputMode="decimal" aria-invalid={wrong(x)} value={v[x.index]} onChange={(e) => setV(v.map((o, i) => (i === x.index ? e.target.value : o)))} /><small>{x.unit}</small></span></div>
+              <div className="between"><label htmlFor={`v${x.index}`}><b>{x.name}</b></label><span className="val"><input id={`v${x.index}`} inputMode="decimal" aria-invalid={wrong(x)} value={v[x.index]} onChange={(e) => { setBad(""); setV(v.map((o, i) => (i === x.index ? e.target.value : o))); }} /><small>{x.unit}</small></span></div>
               <p className="soft small">{r ? fill(t.labRange, { r }) : t.noRange} · {fill(t.onPage, { n: x.page })}</p>
               {x.unsure && <p className="warn small flag"><Icon name="warn" size={17} />{t.unsure}</p>}
             </div>
