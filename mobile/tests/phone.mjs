@@ -47,7 +47,7 @@ try {
   sh("settings", "put", "global", "window_animation_scale", "0");
   sh("locale", "list").slice(0, 1);
 } catch { /* not every version has it */ }
-const engine = +(/Current WebView package[^(]*\([^,]+, (\d+)/.exec(sh("dumpsys", "webviewupdate"))?.[1] ?? 0);
+const engine = +(/Current WebView package.*\([\w.]+, (\d+)\./.exec(sh("dumpsys", "webviewupdate"))?.[1] ?? 999);
 console.log("browser engine:", engine);
 if (engine < 95) {
   // An outdated phone must say what to do, never show a blank page.
