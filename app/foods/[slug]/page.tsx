@@ -1,3 +1,4 @@
+import { foodPageTitle, foodPageDescription, hubTitle, hubDescription } from "@/lib/seo/ctr-titles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,9 +40,9 @@ export async function generateMetadata({
   const hub = getFoodHub(slug);
   const foodPage = hub ? null : getFoodPage(slug);
   const meta = hub
-    ? { title: hub.title, description: hub.metaDescription, path: hub.slug }
+    ? { title: hubTitle(hub), description: hubDescription(hub), path: hub.slug }
     : foodPage
-      ? { title: foodPage.title, description: foodPage.metaDescription, path: foodPage.slug }
+      ? { title: foodPageTitle(foodPage), description: foodPageDescription(foodPage), path: foodPage.slug }
       : null;
   if (!meta) return {};
   const url = `${base()}/foods/${meta.path}`;

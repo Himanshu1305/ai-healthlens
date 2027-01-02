@@ -1,3 +1,4 @@
+import { langParamTitle, langParamDescription } from "@/lib/seo/ctr-titles";
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
 import { langParamRedirect } from "@/lib/i18n/slug-redirects";
@@ -26,11 +27,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const url = `${base}/${LANG}/parameters/${p.slug}`;
   const enUrl = `${base}/parameters/${p.enSlug}`;
   return {
-    title: `${p.h1} — ${p.testName} | ${brand.name}`,
-    description: p.metaDescription,
+    title: `${langParamTitle("ta", p.testName, p.h1)} | ${brand.name}`,
+    description: langParamDescription("ta", p.testName, p.metaDescription),
     robots: robotsFor(getParameterPage(p.enSlug)),
     alternates: { canonical: url, languages: { ...hreflangFor(p.enSlug, base), [LANG]: url, en: enUrl, "x-default": `${base}/parameters/${p.enSlug}/languages` } },
-    openGraph: { title: `${p.h1} — ${p.testName}`, description: p.metaDescription, url, images: [`${base}/og-default.png`] },
+    openGraph: { title: langParamTitle("ta", p.testName, p.h1), description: langParamDescription("ta", p.testName, p.metaDescription), url, images: [`${base}/og-default.png`] },
   };
 }
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
