@@ -24,7 +24,8 @@ android {
         applicationId "com.readmyreport.app"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        versionCode 1
+        // Google needs a higher number for every upload; the build server counts up.
+        versionCode((project.findProperty('rmrCode') ?: '1').toString().toInteger())
         versionName "0.1.0"
         manifestPlaceholders = [appLabel: 'ReadMyReport', usesCleartext: mock ? 'true' : 'false']
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
@@ -52,8 +53,8 @@ android {
         }
         release {
             if (hasKey) signingConfig signingConfigs.release
-            minifyEnabled true
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            // The Play app holds the same code as the one the phone tests walk through.
+            minifyEnabled false
         }
     }
 }

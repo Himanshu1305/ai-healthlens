@@ -108,6 +108,23 @@ if (engine < 95) {
   assert.deepEqual(leak, [], "health data or sign-in details in the phone's log");
   console.log("phone walk ok");
   await device.close();
+
+  // 3. The Play version. It is locked against inspection, so use it like a person would.
+  const PLAY = "com.readmyreport.app";
+  adb("install", "-r", "apk/release-check.apk");
+  sh("am", "start", "-W", "-n", `${PLAY}/${PLAY}.MainActivity`);
+  const until = async (re, what) => { for (let i = 0; i < 25; i++) { if (re.test(ui())) return; await wait(1500); } throw new Error(`Play version: no ${what}`); };
+  await until(/Welcome to ReadMyReport/, "sign-in screen");
+  assert.ok(press(/class="android.widget.EditText"[^>]*password="false"/), "email box"); await wait(1200);
+  sh("input", "text", "nobody-app-test@example.com");
+  assert.ok(press(/class="android.widget.EditText"[^>]*password="true"/), "password box"); await wait(1200);
+  sh("input", "text", "not-a-real-password");
+  sh("input", "keyevent", "KEYCODE_ENTER");
+  await until(/That email or password is not right/, "answer from the sign-in service");
+  shot("play-01-wrong-password");
+  const play = sh("dumpsys", "package", PLAY);
+  assert.ok(!/DEBUGGABLE/.test(play.match(/flags=\[[^\]]*\]/)?.[0] ?? ""), "the Play version must not be open to inspection");
+  console.log("phone walk play version ok", /versionCode=(\d+)/.exec(play)?.[1]);
 } catch (e) {
   failed = 1;
   console.error(e);

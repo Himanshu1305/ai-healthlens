@@ -67,6 +67,22 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk ../ReadMyReport-test.apk
       - uses: actions/upload-artifact@v4
         with: { name: ReadMyReport-test, path: mobile/ReadMyReport-test.apk }
+      # The Play file leaves here UNSIGNED: the upload key never touches GitHub.
+      # A copy signed with the throwaway test key is only for the check on test phones.
+      - name: Play app (unsigned)
+        run: |
+          cd android && ./gradlew --no-daemon bundleRelease assembleRelease -PrmrCode=${{ github.run_number }}
+          cp app/build/outputs/bundle/release/app-release.aab ../ReadMyReport-play-unsigned.aab
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -f -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk ../release-check.apk
+          "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android ../release-check.apk
+          "$BT/aapt2" dump badging ../release-check.apk | grep -E "^package|targetSdk|application-label:|uses-permission|debuggable"
+          ! "$BT/aapt2" dump badging ../release-check.apk | grep -q application-debuggable
+          sha256sum ../ReadMyReport-play-unsigned.aab
+      - uses: actions/upload-artifact@v4
+        with: { name: ReadMyReport-play-unsigned, path: mobile/ReadMyReport-play-unsigned.aab }
+      - uses: actions/upload-artifact@v4
+        with: { name: release-check, path: mobile/release-check.apk, retention-days: 2 }
       - name: Same app pointed at a pretend server, for the automatic test
         env:
           VITE_API: http://10.0.2.2:4310
