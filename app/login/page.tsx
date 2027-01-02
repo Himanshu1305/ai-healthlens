@@ -69,7 +69,7 @@ export default async function LoginPage({
 
       <p className="mt-6 text-sm text-muted">
         {t("noAccount")}{" "}
-        <Link href="/signup" className="font-medium text-brand hover:underline">
+        <Link href={next === "/dashboard" ? "/signup" : `/signup?next=${encodeURIComponent(next)}`} className="font-medium text-brand hover:underline">
           {t("signUpLink")}
         </Link>
       </p>

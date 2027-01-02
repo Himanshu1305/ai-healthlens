@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -91,6 +92,8 @@ export default async function HindiPatternRoute({
         <h2 className="font-serif text-xl font-semibold text-ink">डॉक्टर इन्हें एक साथ क्यों देखते हैं</h2>
         <p className="mt-2 leading-relaxed text-muted">{p.whyTogether} [{en.source.body}]।</p>
       </section>
+
+      <ReportCheckCta lang="hi" source="hi-pattern" />
 
       <section className="mt-8" data-testid="hi-pattern-common-causes">
         <h2 className="font-serif text-xl font-semibold text-ink">डॉक्टर इस पैटर्न के आम कारण</h2>

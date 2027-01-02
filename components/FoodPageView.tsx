@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
 import type { FoodPage } from "@/content/foods/food-page-types";
@@ -93,6 +94,8 @@ export function FoodPageView({ page }: { page: FoodPage }) {
       </section>
 
       {/* Which lab parameters does this food relate to? — cited nutrient → parameter. */}
+      <ReportCheckCta source="food" title="Had a blood test recently? See what your numbers mean." />
+
       <section className="pt-10" data-testid="food-parameters">
         <h2 className="font-serif text-2xl font-semibold text-ink">
           Which lab parameters does {page.name.toLowerCase()} relate to?

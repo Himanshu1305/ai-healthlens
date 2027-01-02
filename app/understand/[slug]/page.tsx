@@ -1,3 +1,5 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
+import { understandTitle } from "@/lib/seo/ctr-titles";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -39,11 +41,11 @@ export async function generateMetadata({
   if (!p) return {};
   const url = `${baseUrl()}/understand/${p.slug}`;
   return {
-    title: `${p.title} | ${brand.name}`,
+    title: `${understandTitle(p.title)} | ${brand.name}`,
     description: p.metaDescription,
     alternates: { canonical: url },
     openGraph: {
-      title: p.title,
+      title: understandTitle(p.title),
       description: p.metaDescription,
       url,
       images: [`${baseUrl()}/og-default.png`],
@@ -146,6 +148,8 @@ function LandingView({ page }: { page: UnderstandLanding }) {
           </p>
         )}
       </section>
+
+      <ReportCheckCta source="understand" />
 
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">{headings[0]}</h2>
