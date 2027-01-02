@@ -1,6 +1,8 @@
 import { createServerClient } from "@supabase/ssr";
 import { cookies, headers } from "next/headers";
 import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
+import { currentAppCall } from "@/lib/app-api/context";
+import { bearerClient } from "@/lib/app-api/bearer";
 
 /**
  * Server Supabase client (Server Components, Route Handlers, Server Actions).
@@ -11,6 +13,11 @@ import { cookieDomainForHost } from "@/lib/auth/cookie-domain";
  * lesson on OpenNext compatibility.
  */
 export async function createClient() {
+  // The Android app's own addresses (/api/app/*) run inside an app context that
+  // carries an already verified token. Website requests never have one.
+  const app = currentAppCall();
+  if (app) return bearerClient(app.token);
+
   const cookieStore = await cookies();
 
   // Scope auth cookies to the registrable domain (apex + www share the session).

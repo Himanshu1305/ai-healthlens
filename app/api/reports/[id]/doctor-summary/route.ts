@@ -30,6 +30,7 @@ import { loadEngagementData } from "@/lib/engagement/load";
 import { buildProgress, type ProgressReading } from "@/lib/results/progress";
 import type { AnalysisOutput } from "@/lib/types";
 import { loadDocumentTypes } from "@/lib/documents/store";
+import { currentAppCall } from "@/lib/app-api/context";
 
 /**
  * GET /api/reports/[id]/doctor-summary — the doctor-visit summary PDF.
@@ -271,7 +272,7 @@ export async function GET(
   // names, values, units and ranges stay English (set in `data`, never here).
   // NIGHT6 Task 3 — + Telugu, Tamil, Kannada (embedded Noto per script; see
   // lib/pdf/doctor-summary-pdf.ts). Any other preference → the English PDF.
-  const localePref = (await cookies()).get("rmr_lang_pref")?.value;
+  const localePref = currentAppCall()?.lang ?? (await cookies()).get("rmr_lang_pref")?.value;
   const pdfLocale = localePref && PDF_LOCALES.has(localePref) ? localePref : "en";
   let labels = EN_PDF_LABELS;
   if (pdfLocale !== "en") {
