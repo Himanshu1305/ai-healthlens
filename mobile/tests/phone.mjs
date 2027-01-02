@@ -5,7 +5,7 @@
  */
 import { _android as android } from "playwright";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { startMock } from "./mock-server.mjs";
 import { journey } from "./journey.mjs";
@@ -88,6 +88,13 @@ try {
   failed = 1;
   console.error(e);
   try { shot("failed"); writeFileSync(`${out}failed.xml`, ui()); writeFileSync(`${out}logcat.txt`, adb("logcat", "-d", "-t", "3000")); } catch { /* best effort */ }
+}
+// Small copies of the (made-up) screens in the build log, so they can be looked at from there.
+for (const f of readdirSync(out).filter((x) => x.endsWith(".png")).sort()) {
+  try {
+    const jpg = execFileSync("convert", [out + f, "-resize", "360x", "-quality", "55", "jpg:-"], { maxBuffer: 9e6 }).toString("base64");
+    console.log(`SHOT ${f} ${jpg}`);
+  } catch { /* no picture tool */ }
 }
 server.close();
 process.exit(failed);
