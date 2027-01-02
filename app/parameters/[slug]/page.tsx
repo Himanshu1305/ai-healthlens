@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -610,6 +611,8 @@ export default async function ParameterPage({
           <p className="mt-2 leading-relaxed text-ink/90">{p.urgentHelp}</p>
         </section>
       )}
+
+      <ReportCheckCta source="parameter" />
 
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">

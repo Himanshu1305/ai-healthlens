@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import Link from "next/link";
 import { MedicalDisclaimer } from "@/components/MedicalDisclaimer";
 import { Disclosure } from "@/components/Disclosure";
@@ -57,6 +58,8 @@ export function LangPatternView({
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.whyTogether}</h2>
         <p className="leading-relaxed text-muted">{pattern.whyTogether} [{en.source.body}].</p>
       </section>
+
+      <ReportCheckCta lang={lang} source="lang-pattern" />
 
       <section className="space-y-2" data-testid={`${testPrefix}-common-causes`}>
         <h2 className="font-serif text-xl font-semibold text-ink">{labels.commonCauses}</h2>

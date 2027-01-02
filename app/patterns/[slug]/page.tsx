@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -151,6 +152,8 @@ export default async function PatternPageRoute({
       </section>
 
       {/* 3. Common reasons — benign causes first, each cited. Never "diagnoses". */}
+      <ReportCheckCta source="pattern" />
+
       <section className="mt-8" data-testid="pattern-common-causes">
         <h2 className="font-serif text-xl font-semibold text-ink">
           Common reasons doctors see this pattern

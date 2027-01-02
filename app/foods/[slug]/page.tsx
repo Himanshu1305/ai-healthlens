@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import { foodPageTitle, foodPageDescription, hubTitle, hubDescription } from "@/lib/seo/ctr-titles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -188,6 +189,8 @@ export default async function FoodHubPage({
           </table>
         </div>
       </section>
+
+      <ReportCheckCta source="food-hub" title={`Want to know your own ${hub.nutrient} level? Check your blood report.`} />
 
       {/* Vegetarian / vegan section. */}
       {hub.vegetarian && (

@@ -1,3 +1,4 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
 import { understandTitle } from "@/lib/seo/ctr-titles";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -147,6 +148,8 @@ function LandingView({ page }: { page: UnderstandLanding }) {
           </p>
         )}
       </section>
+
+      <ReportCheckCta source="understand" />
 
       <section className="mt-8">
         <h2 className="font-serif text-xl font-semibold text-ink">{headings[0]}</h2>

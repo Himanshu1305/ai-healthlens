@@ -1,3 +1,5 @@
+import { ReportCheckCta } from "@/components/ReportCheckCta";
+import { relatedLangLinks, RELATED_HEADING } from "@/lib/i18n/related-lang";
 import { langParamTitle, langParamDescription } from "@/lib/seo/ctr-titles";
 import { nativeRangeText } from "@/lib/i18n/range-text";
 import type { Metadata } from "next";
@@ -156,6 +158,8 @@ export default async function HindiParameterPage({
         </section>
       )}
 
+      <ReportCheckCta lang="hi" source="hi-parameter" />
+
       <section className="mt-6">
         <h2 className="font-serif text-xl font-semibold text-ink">स्तर कम होने का क्या मतलब है?</h2>
         <p className="mt-2 leading-relaxed text-muted">{p.lowMeans}</p>
@@ -207,6 +211,19 @@ export default async function HindiParameterPage({
           </dl>
         </Disclosure>
       </div>
+
+      {relatedLangLinks("hi", p.enSlug).length > 0 && (
+        <nav className="mt-10" aria-label={RELATED_HEADING.hi} data-testid="lang-related">
+          <h2 className="font-serif text-xl font-semibold text-ink">{RELATED_HEADING.hi}</h2>
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+            {relatedLangLinks("hi", p.enSlug).map((r) => (
+              <li key={r.href}>
+                <Link href={r.href} className="font-medium text-brand underline underline-offset-4">{r.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      )}
 
       {/* English cross-link again at the foot + upload CTA. */}
       <section className="mt-10 rounded-xl border border-hairline bg-surface p-5">
