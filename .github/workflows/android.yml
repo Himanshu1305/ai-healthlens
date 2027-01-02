@@ -75,7 +75,8 @@ jobs:
           cp app/build/outputs/bundle/release/app-release.aab ../ReadMyReport-play-unsigned.aab
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/zipalign" -f -P 16 4 app/build/outputs/apk/release/app-release-unsigned.apk ../release-check.apk
-          "$BT/apksigner" sign --ks ~/.android/debug.keystore --ks-pass pass:android --key-pass pass:android ../release-check.apk
+          keytool -genkeypair -keystore /tmp/check.jks -alias c -keyalg RSA -keysize 2048 -validity 30 -dname CN=check -storepass android -keypass android
+          "$BT/apksigner" sign --ks /tmp/check.jks --ks-pass pass:android --key-pass pass:android ../release-check.apk
           "$BT/aapt2" dump badging ../release-check.apk | grep -E "^package|targetSdk|application-label:|uses-permission|debuggable"
           ! "$BT/aapt2" dump badging ../release-check.apk | grep -q application-debuggable
           sha256sum ../ReadMyReport-play-unsigned.aab
